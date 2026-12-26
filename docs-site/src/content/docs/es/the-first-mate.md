@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "52b1633c393565a3"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
@@ -13,20 +13,20 @@ source:
   "#add-pictures-and-files":
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "e0453815b6e9e9fe"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "990b1a5573480551"
   "#keep-its-computer-on":
-    "08c683de7b7b2fe4"
+    "5ff8ef7d67599d09"
 title: El primer oficial
 description: Quién es tu primer oficial, qué hace y qué no hace, cómo hablarle y cómo elegir el modelo con el que responde.
 ---
 
-Tu primer oficial es con quien hablas en Infinitary.
+Tu primer oficial es con quien hablas en Miko Crew.
 Está dibujado en el centro de la ventana y dirige a tu tripulación.
 
 ## Lo que hace tu primer oficial {#what-your-first-mate-does}
@@ -90,7 +90,7 @@ Presiona o mantén presionada la tecla de dictado para hablar.
 La indicación del cuadro de mensaje la nombra: «escribe, o presiona o mantén ⌥ derecha para hablar».
 En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
-Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
+Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Miko Crew sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
 Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
 
 ### Responder en una tarjeta {#answer-it-on-a-card}
@@ -126,7 +126,7 @@ Abrirla y leerla no le dice nada a tu primer oficial.
 
 Tu primer oficial responde a través de una de tus suscripciones.
 Para elegir qué modelo, abre Configuración → Inteligencia y usa **Modelo del primer oficial**.
-**Automático (según las suscripciones)** deja que Infinitary elija entre lo que ofrecen tus suscripciones.
+**Automático (según las suscripciones)** deja que Miko Crew elija entre lo que ofrecen tus suscripciones.
 Un cambio se aplica la próxima vez que tu primer oficial esté inactivo.
 
 Si tienes dos cuentas con el mismo proveedor, la fila dice **Modelo y cuenta del primer oficial**, y también puedes elegir la cuenta.
@@ -142,7 +142,7 @@ Tu primer oficial vive en una computadora.
 Tu teléfono y tus otras computadoras lo alcanzan ahí.
 Configúralo en una computadora que permanezca encendida tanto como sea posible.
 
-Cuando esa computadora está en reposo o Infinitary está cerrado en ella, tu primer oficial no puede responder.
-Para abrir Infinitary cuando inicias sesión, activa **Abrir al iniciar sesión** en Configuración → General.
+Cuando esa computadora está en reposo o Miko Crew está cerrado en ella, tu primer oficial no puede responder.
+Para abrir Miko Crew cuando inicias sesión, activa **Abrir al iniciar sesión** en Configuración → General.
 
 Para alcanzar a tu primer oficial desde otro lugar, consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).

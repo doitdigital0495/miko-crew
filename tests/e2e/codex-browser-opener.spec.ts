@@ -64,7 +64,7 @@ test("Codex browser sign-in keeps copyable address and shows alert when opener f
 
 test("Linux app detects failing xdg-open through real host.openExternal wiring", async () => {
   test.skip(process.platform !== "linux", "Linux xdg-open opener runs only on Linux");
-  const binDir = mkdtempSync(join(tmpdir(), "inf-xdg-open-"));
+  const binDir = mkdtempSync(join(tmpdir(), "miko-xdg-open-"));
   const recorded = join(binDir, "opened.txt");
   const script = join(binDir, "xdg-open");
   writeFileSync(

@@ -5,7 +5,7 @@ import { createDarwinSecretCustody, type DarwinCustodyApi } from "./darwinSecret
 // what the Keychain answers is what the owner hears, and a locked store is
 // never opened with a dialog the person did not ask for (docs/secrets.md,
 // "Native custody"). The real Keychain is the opt-in scratch probe's.
-const SERVICE = "Infinitary Secrets (development)";
+const SERVICE = "Miko Crew Secrets (development)";
 
 function keychain(status?: number) {
   const items = new Map<string, Buffer>();
@@ -151,7 +151,7 @@ describe("macOS Keychain custody", () => {
     expect(await broken.remove?.("root")).toBe("unavailable");
   });
 
-  // Intent: Reset Infinitary clears its Secrets items, or Secrets would open
+  // Intent: Reset Miko Crew clears its Secrets items, or Secrets would open
   // as tampered beside the fresh folder (docs/reset.md, "Outside the folder").
   it("removes one slot's item under its own service, and says when none was there", async () => {
     const { api, items } = keychain();

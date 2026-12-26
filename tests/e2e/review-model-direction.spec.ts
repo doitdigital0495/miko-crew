@@ -132,7 +132,7 @@ let github: GitHubStub;
 let jev: StubJev;
 
 test.beforeEach(async () => {
-  const userDataDir = scratchDir("infinitary-review-model-");
+  const userDataDir = scratchDir("miko-crew-review-model-");
   const repo = seedRepo(userDataDir);
   const repoDir = repo.repoDir;
   github = await startGitHubStub();
@@ -216,10 +216,10 @@ test.beforeEach(async () => {
   });
   const { page } = launched;
   // Jev answers decisions, through the channels the Decisions form drives.
-  await page.evaluate((key) => window.infinitary.models.setDecisionKey("jev", key), STUB_KEY);
+  await page.evaluate((key) => window.mikocrew.models.setDecisionKey("jev", key), STUB_KEY);
   await page.evaluate(
     (version) =>
-      window.infinitary.models.setDecisions({
+      window.mikocrew.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "jev" },
         egress: { jev: { enabled: true, consentedVersion: version } },
@@ -236,7 +236,7 @@ test.afterEach(async () => {
 
 async function taskRow(match: (task: TaskView) => boolean): Promise<TaskView> {
   const find = async () =>
-    (await launched.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(match) ?? null;
+    (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(match) ?? null;
   await expect.poll(find, { timeout: 30_000 }).not.toBeNull();
   return (await find()) as TaskView;
 }
@@ -291,7 +291,7 @@ test("a careful review asked for from the merge card runs on the model a standin
     undefined,
   ).split(NAME);
   const notes = async () =>
-    (await page.evaluate((id) => window.infinitary.tasks.detail(id), review.id)).events
+    (await page.evaluate((id) => window.mikocrew.tasks.detail(id), review.id)).events
       .filter((event) => event.kind === "note")
       .map((event) => event.text);
   await expect

@@ -3,7 +3,7 @@ import { withoutSkipped } from "@shared/cardAnswerLines";
 import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { type CardNote, markNumbers, noteText, noteTexts } from "@shared/cardNotes";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
-import type { Spelling } from "@shared/codeNames";
+import { cardMarkupIn, OWN_SPELLING, type Spelling } from "@shared/codeNames";
 import {
   type DecisionsView,
   decisionsViewBeforeChecks,
@@ -84,7 +84,7 @@ export const HOME_ADDED_ADDRESSES = contractChange("home-added-addresses");
 /** A phone's own Tailscale on its device entry (`phone-tailscale.md`). */
 export const PHONE_TAILSCALE = contractChange(PHONE_TAILSCALE_CHANGE);
 /** The answers and push of where devices find a home, which an older desktop reads strictly. */
-const ADDRESS_CHANNELS = new Set(["inf:devices:addresses", "inf:devices:address:set"]);
+const ADDRESS_CHANNELS = new Set(["miko:devices:addresses", "miko:devices:address:set"]);
 
 /** A view that can edit a local MCP command reads the row’s capability flag. */
 export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
@@ -188,7 +188,7 @@ function withoutPlaces(text: unknown, notes: readonly CardNote[]): Record<string
 /** A card button that carries the field's notes, files and pictures (`choice-attachments.md`). */
 const CHOICE_ATTACHMENTS_CHANGE = contractChange(CHOICE_ATTACHMENTS);
 
-/** The pictures a captain's line or choice sent, each read with `inf:pictures:sent` (`sent-pictures.md`). */
+/** The pictures a captain's line or choice sent, each read with `miko:pictures:sent` (`sent-pictures.md`). */
 export const SENT_PICTURES = contractChange("sent-pictures");
 
 /** A captain's line's text files and their words apart from them (`sent-files.md`). */
@@ -198,7 +198,7 @@ export const SENT_FILES = contractChange("sent-files");
 export const PLAN_STEPS_IN_BODY = contractChange("plan-steps-in-body");
 
 /** The replies that may hold a past card. */
-const PAST_CARD_CHANNELS = new Set(["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]);
+const PAST_CARD_CHANNELS = new Set(["miko:cards:show", "miko:cards:past", "miko:cards:show-past"]);
 
 /** A past card's task key for its PAST strip (`past-card-task-key.md`). */
 export const PAST_CARD_TASK_KEY = contractChange("past-card-task-key");
@@ -364,7 +364,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   if (unread.length === 0 || !value || typeof value !== "object") return value;
   if (
     unread.includes("commitIdentity") &&
-    ["inf:forges", "inf:forges:list", "inf:forges:cancel", "inf:forges:sign-out"].includes(
+    ["miko:forges", "miko:forges:list", "miko:forges:cancel", "miko:forges:sign-out"].includes(
       channel,
     ) &&
     "signIns" in value &&
@@ -374,7 +374,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       ...value,
       signIns: value.signIns.map((row) => without(row, ["commitIdentity", "identityRevision"])),
     };
-  if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
+  if (channel === "miko:settings:appearance:get") return appearanceFor(value, unread);
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
@@ -398,15 +398,15 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     };
     return Array.isArray(value) ? value.map(drop) : drop(value);
   }
-  if (channel === "inf:plugins:personal:list" || channel === "inf:plugins:personal") {
+  if (channel === "miko:plugins:personal:list" || channel === "miko:plugins:personal") {
     return unread.includes(SETTINGS_READ) ? panelsWithoutSettingsRead(value) : value;
   }
   if (
     (unread.includes("onepassword") || unread.includes("alwaysAllowed")) &&
-    (channel === "inf:secrets:view" ||
-      channel === "inf:secrets:entry" ||
-      channel === "inf:secrets:link" ||
-      channel === "inf:secrets:action") &&
+    (channel === "miko:secrets:view" ||
+      channel === "miko:secrets:entry" ||
+      channel === "miko:secrets:link" ||
+      channel === "miko:secrets:action") &&
     "entries" in value &&
     Array.isArray((value as { entries?: unknown }).entries)
   ) {
@@ -521,7 +521,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     if (Array.isArray(view.integrations)) return strip(view as Listed);
     if (Array.isArray(view.view?.integrations)) return { ...view, view: strip(view.view) };
   }
-  if (channel !== "inf:shell:preferences") return value;
+  if (channel !== "miko:shell:preferences") return value;
   const look = value as Record<string, unknown>;
   return { ...look, appearance: appearanceFor(look.appearance, unread) };
 }
@@ -577,7 +577,7 @@ function withNarrowedKind(device: unknown): unknown {
 /** A device list's answer or push, or a device's, holding a field or a system word the view cannot read. */
 function devicesRead(channel: string, unread: readonly string[]): boolean {
   return (
-    channel.startsWith("inf:devices") &&
+    channel.startsWith("miko:devices") &&
     (unread.includes(ANDROID_UNREAD) ||
       unread.includes(POLICY_FIXED_UNREAD) ||
       DEVICE_FIELDS.some((field) => unread.includes(field)))
@@ -586,7 +586,7 @@ function devicesRead(channel: string, unread: readonly string[]): boolean {
 
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
-    (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
+    (channel === "miko:integrations" || channel.startsWith("miko:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
       unread.includes("signInAttempt") ||
@@ -749,11 +749,11 @@ function readsEveryCardField(reads: CardReads): boolean {
  * wrote them.
  */
 export const THREAD_CHANNELS = new Set([
-  "inf:cards:show",
-  "inf:cards:thread",
-  "inf:cards:past",
-  "inf:cards:show-past",
-  "inf:cards:reply",
+  "miko:cards:show",
+  "miko:cards:thread",
+  "miko:cards:past",
+  "miko:cards:show-past",
+  "miko:cards:reply",
 ]);
 
 function readsEveryLineField(reads: CardReads, sharedCards: boolean): boolean {
@@ -791,12 +791,27 @@ export function cardPushFor(
   entry: JournalEntry,
   spelling: Spelling,
   reads: CardReads,
+  sharedCards?: boolean,
+  actionReads?: ActionReads,
+  unread?: readonly string[],
+): string {
+  const text = cardPushRead(entry, spelling, reads, sharedCards, actionReads, unread);
+  if (spelling === OWN_SPELLING || !carriesCardBodies(entry.channel)) return text;
+  const frame = JSON.parse(text);
+  const payload = cardBodiesFor(entry.channel, frame.payload, spelling);
+  return payload === frame.payload ? text : JSON.stringify({ ...frame, payload });
+}
+
+function cardPushRead(
+  entry: JournalEntry,
+  spelling: Spelling,
+  reads: CardReads,
   sharedCards = true,
   actionReads: ActionReads = { taskAllow: true, keepGoing: true },
   unread: readonly string[] = [],
 ): string {
   const spelled = lookPushFor(entry, spelling, unread);
-  const text = entry.channel.startsWith("inf:cards")
+  const text = entry.channel.startsWith("miko:cards")
     ? frameWithoutUnreadActions(spelled, actionReads)
     : spelled;
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
@@ -807,13 +822,50 @@ export function cardPushFor(
       payload: reads.fileKinds ? payload : withoutFileKinds(payload),
     });
   }
-  if (!readsEveryCardField(reads) && entry.channel === "inf:cards") {
+  if (!readsEveryCardField(reads) && entry.channel === "miko:cards") {
     const frame = JSON.parse(text);
     return JSON.stringify({ ...frame, payload: legacyCardSnapshot(frame.payload, reads) });
   }
   if (reads.fileKinds || !carriesFileKinds(entry.channel) || !text.includes('"kind"')) return text;
   const frame = JSON.parse(text);
   return JSON.stringify({ ...frame, payload: withoutFileKinds(frame.payload) });
+}
+
+/**
+ * The answers and pushes whose card bodies a view draws: a card, a past
+ * card, or a task's cards in its detail read.
+ */
+function carriesCardBodies(channel: string): boolean {
+  return channel.startsWith("miko:cards") || channel.startsWith("miko:tasks");
+}
+
+function withBodiesIn(value: unknown, spelling: Spelling): unknown {
+  if (Array.isArray(value)) {
+    const items = value.map((item) => withBodiesIn(item, spelling));
+    return items.some((item, index) => item !== value[index]) ? items : value;
+  }
+  if (!value || typeof value !== "object") return value;
+  let changed = false;
+  const entries = Object.entries(value).map(([field, inner]) => {
+    const read =
+      field === "body" && typeof inner === "string"
+        ? cardMarkupIn(inner, spelling)
+        : withBodiesIn(inner, spelling);
+    if (read !== inner) changed = true;
+    return [field, read] as const;
+  });
+  return changed ? Object.fromEntries(entries) : value;
+}
+
+/**
+ * An answer or push with each card body in the spelling its view reads. The
+ * bodies are the home's own markup and the crew's, written in this build's
+ * spelling (`@shared/codeNames`), whose hooks an older view does not know:
+ * a picked option, a demo or a press would do nothing there.
+ */
+export function cardBodiesFor(channel: string, value: unknown, spelling: Spelling): unknown {
+  if (spelling === OWN_SPELLING || !carriesCardBodies(channel)) return value;
+  return withBodiesIn(value, spelling);
 }
 
 /** What a card file's bytes said it is (`card-file-kind.md`). */
@@ -824,7 +876,7 @@ export const CARD_FILE_KIND = contractChange("card-file-kind");
  * past card, or a task's cards in its detail read for its Files tab.
  */
 export function carriesFileKinds(channel: string): boolean {
-  return channel.startsWith("inf:cards") || channel.startsWith("inf:tasks");
+  return channel.startsWith("miko:cards") || channel.startsWith("miko:tasks");
 }
 
 const isCardFile = (value: Record<string, unknown>): boolean =>
@@ -863,9 +915,9 @@ export function withoutFileKinds(value: unknown): unknown {
 function lookPushFor(entry: JournalEntry, spelling: Spelling, unread: readonly string[]): string {
   const spelled = pushFrameIn(entry, spelling);
   const looks =
-    entry.channel === "inf:forges" ||
-    entry.channel === "inf:shell:preferences" ||
-    entry.channel === "inf:plugins:personal" ||
+    entry.channel === "miko:forges" ||
+    entry.channel === "miko:shell:preferences" ||
+    entry.channel === "miko:plugins:personal" ||
     ADDRESS_CHANNELS.has(entry.channel) ||
     integrationRowsRead(entry.channel, unread) ||
     devicesRead(entry.channel, unread);
@@ -884,11 +936,11 @@ export const DECISION_GEMINI = contractChange("gemini-decision-model");
 export const DECISION_LAST_USE = contractChange("decision-last-use");
 /** The answers that carry the Decisions view, which an older view reads strictly. */
 const DECISIONS_CHANNELS = new Set([
-  "inf:settings:decisions",
-  "inf:settings:decisions:set",
-  "inf:decisions:key:set",
-  "inf:decisions:key:remove",
-  "inf:decisions:use:set",
+  "miko:settings:decisions",
+  "miko:settings:decisions:set",
+  "miko:decisions:key:set",
+  "miko:decisions:key:remove",
+  "miko:decisions:use:set",
 ]);
 
 /** The Decisions view as a view from before `decision-checks`, `decision-providers` or `decision-last-use` reads it. */

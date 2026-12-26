@@ -88,14 +88,14 @@ export const MOCK_REVIEW_ASK_CARD_TITLE = "Keep the Later copy?";
  */
 const MOCK_REVIEW_ASK_CARD_BODY =
   "<p>The meter now reads on time; one choice waits for you, and people will notice it.</p>" +
-  "<fieldset data-inf-options-only><legend>Should an empty meter still say Later? Worth fixing</legend>" +
+  "<fieldset data-miko-options-only><legend>Should an empty meter still say Later? Worth fixing</legend>" +
   '<figure aria-label="An empty meter reads Later"><svg viewBox="0 0 240 72" width="240">' +
   '<rect x="1" y="1" width="238" height="70" rx="8" fill="var(--bg-2)" stroke="var(--line-1)"/>' +
   '<text x="16" y="28" fill="var(--fg-2)">Meter</text>' +
   '<text x="16" y="54" font-size="14" fill="var(--accent)">Later</text>' +
   "</svg><figcaption>Now an empty meter says Later, the word you retired.</figcaption></figure>" +
-  '<label><input type="radio" name="later-copy" value="keep" data-inf-current> Keep the copy, nothing to change</label>' +
-  '<label><input type="radio" name="later-copy" value="change" data-inf-recommended> Say Nothing yet, one line</label>' +
+  '<label><input type="radio" name="later-copy" value="keep" data-miko-current> Keep the copy, nothing to change</label>' +
+  '<label><input type="radio" name="later-copy" value="change" data-miko-recommended> Say Nothing yet, one line</label>' +
   "<p>The reviewer picks Nothing yet, because you retired Later.</p></fieldset>" +
   `<details><summary>The finding as recorded</summary><p>${MOCK_REVIEW_ASK_FINDING}</p></details>`;
 /**

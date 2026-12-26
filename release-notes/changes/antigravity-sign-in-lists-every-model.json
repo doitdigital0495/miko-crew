@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "subscriptions",
       "title": "Antigravity lists every model your plan offers as soon as you sign in",
-      "body": "Signing in to Antigravity from Settings no longer leaves only Gemini 4 Hydrogen in your model lists for up to ten minutes. Right after the sign-in, Infinitary asks Antigravity which Gemini models your plan offers, so they all appear at once, along with your plan's name on the account.",
+      "body": "Signing in to Antigravity from Settings no longer leaves only Gemini 4 Hydrogen in your model lists for up to ten minutes. Right after the sign-in, Miko Crew asks Antigravity which Gemini models your plan offers, so they all appear at once, along with your plan's name on the account.",
       "picture": {
         "dark": "antigravity-sign-in-lists-every-model-dark.webp",
         "light": "antigravity-sign-in-lists-every-model-light.webp",

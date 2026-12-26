@@ -14,7 +14,7 @@ import { arrive, US, waitingOnEu } from "./mcpRefill";
 test("a card refilling the MCP form ends the earlier server's sign-in wait", async () => {
   const { bridge, attempt, form, settle, clear } = await waitingOnEu();
   expect(attempt).toEqual(expect.any(String));
-  bridge.answer("inf:integrations:sign-in-cancel", () => {
+  bridge.answer("miko:integrations:sign-in-cancel", () => {
     settle.add(new Error("The sign-in was cancelled."));
     return clear();
   });
@@ -26,7 +26,7 @@ test("a card refilling the MCP form ends the earlier server's sign-in wait", asy
   ];
   expect(fields.map((field) => field.value)).toEqual([US.name, US.runs]);
   expect(document.querySelector("[data-integration-mcp-signing-in]")).toBeNull();
-  expect(bridge.requests("inf:integrations:sign-in-cancel")).toEqual([[{ attempt }]]);
+  expect(bridge.requests("miko:integrations:sign-in-cancel")).toEqual([[{ attempt }]]);
   // The cancelled first sign-in's refusal belongs to the form it replaced.
   await expect.poll(() => page.getByText("The sign-in was cancelled.").elements()).toEqual([]);
 });

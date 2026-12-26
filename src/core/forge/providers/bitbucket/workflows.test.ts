@@ -32,9 +32,9 @@ const pipeline = {
   target: {
     type: "pipeline_ref_target",
     ref_type: "branch",
-    ref_name: "inf/add-field-notes",
+    ref_name: "miko/add-field-notes",
     commit: { type: "commit", hash: HEAD },
-    selector: { type: "branches", pattern: "inf/*" },
+    selector: { type: "branches", pattern: "miko/*" },
   },
   created_on: "2026-11-19T18:02:11.412Z",
   completed_on: "2026-11-19T18:06:40.118Z",
@@ -98,7 +98,7 @@ describe("Bitbucket Pipelines for the crewmate's evidence tools", () => {
     expect(run).toMatchObject({
       id: 57,
       headSha: HEAD,
-      branch: "inf/add-field-notes",
+      branch: "miko/add-field-notes",
       attempt: 2,
       status: "completed",
       conclusion: "failure",

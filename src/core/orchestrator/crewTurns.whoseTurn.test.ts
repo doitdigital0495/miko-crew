@@ -161,7 +161,7 @@ describe("CrewSupervisor", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
     const port = (server.address() as AddressInfo).port;
-    const dir = scratchDir("infinitary-cut-stream-");
+    const dir = scratchDir("miko-crew-cut-stream-");
     const modelsPath = join(dir, "models.json");
     writeFileSync(join(dir, "auth.json"), "{}", { mode: 0o600 });
     writeFileSync(

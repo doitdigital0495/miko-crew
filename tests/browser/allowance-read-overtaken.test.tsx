@@ -59,15 +59,15 @@ function reading(percent: number): QuotaSnapshotView {
 
 test("the allowance snapshot read a push overtook keeps the pushed reading", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", ACCOUNTS);
+  bridge.answer("miko:accounts:list", ACCOUNTS);
   const reads: ReturnType<typeof held<QuotaSnapshotView>>[] = [];
-  bridge.answer("inf:quota:snapshot", () => {
+  bridge.answer("miko:quota:snapshot", () => {
     const read = held<QuotaSnapshotView>();
     reads.push(read);
     return read.promise;
   });
   // A home with no allowance read only on a press answers the tab's opening with none.
-  bridge.answer("inf:quota:opened", null);
+  bridge.answer("miko:quota:opened", null);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -77,7 +77,7 @@ test("the allowance snapshot read a push overtook keeps the pushed reading", asy
   await expect.poll(() => reads.length).toBeGreaterThan(0);
 
   const before = reads.length;
-  bridge.push("inf:quota", reading(40));
+  bridge.push("miko:quota", reading(40));
   await expect.poll(() => meter()?.getAttribute("aria-label")).toContain("40");
   // Only the reads sent before the push answer older; a read sent after it reads it.
   for (const read of reads.slice(0, before)) read.resolve(reading(90));

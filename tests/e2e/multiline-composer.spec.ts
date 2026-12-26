@@ -68,7 +68,7 @@ async function typeLines(input: Locator, lines: string[], newline = "Shift+Enter
  * writes goes to a scratch folder of its own.
  */
 function spillAround(typed: string, paste: string): { before: string; after: string } {
-  initOverflowDir(scratchDir("infinitary-paste-pointer-"));
+  initOverflowDir(scratchDir("miko-crew-paste-pointer-"));
   const kept: MessageFile[] = [];
   const sent = withPastedFiles(typed, [{ text: paste }], kept);
   const path = kept[0]?.path;

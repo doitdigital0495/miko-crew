@@ -25,8 +25,8 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
     },
     unreadable: false,
   };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(customVim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
+  bridge.answer("miko:keyboard:keymap", keymapSnapshot(customVim, 1));
+  bridge.answer("miko:keyboard:panels", (panels) =>
     keymapSnapshot(customVim, 1, panels as PanelCommand[]),
   );
   await openSize();
@@ -57,7 +57,7 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   expect(document.activeElement).not.toBe(frame);
   expect(
     await inCardBody(CURSOR_MOVES_TITLE, () =>
-      document.querySelector("[data-inf-cursor]")?.getAttribute("aria-hidden"),
+      document.querySelector("[data-miko-cursor]")?.getAttribute("aria-hidden"),
     ),
   ).toBe("true");
   await expect.poll(() => strip()?.getAttribute("data-visual-keys")).toBe("cursor");
@@ -67,14 +67,14 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   await userEvent.keyboard("w");
   await expect.poll(() => cursorChar(CURSOR_MOVES_TITLE)).toBe("c");
   const colBefore = await inCardBody(CURSOR_MOVES_TITLE, () => {
-    const r = document.querySelector("[data-inf-cursor]")?.getBoundingClientRect();
+    const r = document.querySelector("[data-miko-cursor]")?.getBoundingClientRect();
     return r ? r.left : 0;
   });
   await userEvent.keyboard("j");
   await expect.poll(() => cursorChar(CURSOR_MOVES_TITLE)).toBe(".");
   await userEvent.keyboard("j");
   const colAfter = await inCardBody(CURSOR_MOVES_TITLE, () => {
-    const r = document.querySelector("[data-inf-cursor]")?.getBoundingClientRect();
+    const r = document.querySelector("[data-miko-cursor]")?.getBoundingClientRect();
     return r ? r.left : 0;
   });
   expect(Math.abs(colAfter - colBefore)).toBeLessThan(12);
@@ -96,7 +96,7 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   // Space scrolls and carries the cursor into the new viewport.
   const topBeforeSpace = scroller.scrollTop;
   const cursorTopBefore = await inCardBody(CURSOR_MOVES_TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
     return el ? Number.parseFloat(el.style.top || "0") : 0;
   });
   await userEvent.keyboard(" ");
@@ -104,7 +104,7 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   await expect
     .poll(() =>
       inCardBody(CURSOR_MOVES_TITLE, () => {
-        const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+        const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
         return el ? Number.parseFloat(el.style.top || "0") : 0;
       }),
     )
@@ -133,13 +133,13 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   await expect.poll(() => cursorChar(CURSOR_MOVES_TITLE)).toBe("c");
   expect(document.activeElement).toBe(entry);
 
-  // Click in the body followed by a main-routed move (j -> ArrowDown via inf:keyboard:move)
+  // Click in the body followed by a main-routed move (j -> ArrowDown via miko:keyboard:move)
   // also starts the cursor via handleFrameCursorMove and returns focus to the card.
   await userEvent.keyboard("{Escape}");
   await expect.poll(() => cursorDrawn(CURSOR_MOVES_TITLE)).toBe(false);
   await userEvent.click(frame, { position: clickAt });
   await new Promise((r) => setTimeout(r, 30));
-  bridge.push("inf:keyboard:move", { key: "ArrowDown", frame: frame.name });
+  bridge.push("miko:keyboard:move", { key: "ArrowDown", frame: frame.name });
   await expect.poll(() => cursorDrawn(CURSOR_MOVES_TITLE)).toBe(true);
   await expect.poll(() => cursorChar(CURSOR_MOVES_TITLE)).toBe(".");
   expect(document.activeElement).toBe(entry);

@@ -27,7 +27,7 @@ export async function revisingCardCommand(core: Core, route: string): Promise<un
     <fieldset><legend>Survey day</legend>
     <label><input type="radio" name="day" value="monday"> Monday</label>
     <label><input type="radio" name="day" value="tuesday"> Tuesday</label></fieldset>
-    <button data-inf-action="go">Start from the body</button>`,
+    <button data-miko-action="go">Start from the body</button>`,
     actions: [
       { id: "go", label: "Start the survey", default: true },
       { id: "wait", label: "Wait" },

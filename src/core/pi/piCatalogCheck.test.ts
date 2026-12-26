@@ -41,7 +41,7 @@ afterAll(async () => {
 });
 
 async function pinnedRuntime() {
-  const dir = scratchDir("infinitary-pi-catalog-");
+  const dir = scratchDir("miko-crew-pi-catalog-");
   writeFileSync(join(dir, "auth.json"), "{}", { mode: 0o600 });
   return createModelRuntime({
     authPath: join(dir, "auth.json"),

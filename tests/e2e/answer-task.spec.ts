@@ -80,7 +80,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [ownRentAnswer, answerTask],
-    userDataDir: scratchDir("infinitary-answer-task-"),
+    userDataDir: scratchDir("miko-crew-answer-task-"),
   });
 });
 
@@ -105,14 +105,14 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   });
 
   const rowOf = async (): Promise<TaskView | null> => {
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     return board.tasks.find((task) => task.title === ANSWER_TITLE) ?? null;
   };
   await expect.poll(async () => (await rowOf())?.key ?? null, { timeout: 30_000 }).not.toBeNull();
   const row = await rowOf();
   if (!row) throw new Error("the answer task never reached the board");
   const detail = async (): Promise<TaskDetail> =>
-    page.evaluate((id) => window.infinitary.tasks.detail(id), row.id);
+    page.evaluate((id) => window.mikocrew.tasks.detail(id), row.id);
 
   // The record carries the axis: the deliverable the host derived, and NO
   // rigor at all - a task that ships nothing takes no tier.
@@ -225,39 +225,39 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerTask],
-    userDataDir: scratchDir("infinitary-answer-put-away-"),
+    userDataDir: scratchDir("miko-crew-answer-put-away-"),
   });
   const { page } = own;
   try {
     await promptInput(page).fill(`${ANSWER_TASK_PROMPT_MARKER} why does the meter idle?`);
     await promptInput(page).press("Enter");
     await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.title === MOCK_ANSWER_CARD_TITLE,
     )!;
     await cardLeave(page).click();
     await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeHidden();
     expect(
-      await page.evaluate((id) => window.infinitary.tasks.detail(id), card.taskId!),
+      await page.evaluate((id) => window.mikocrew.tasks.detail(id), card.taskId!),
     ).toMatchObject({ status: "active", closedReason: null });
     expect(
       providerMessages((own.mockProvider?.requestBodies() ?? []).at(-1) ?? "{}").some((message) =>
         message.text.includes("The captain closed your card"),
       ),
     ).toBe(false);
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), card.taskId!);
+    const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), card.taskId!);
     await expandDock(page, "now");
     await pressRow(page, detail.key);
     await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeVisible();
     await shownEntry(page).getByRole("button", { name: MOCK_ANSWER_ACTION_LABEL }).click();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), card.taskId!))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), card.taskId!))
       .toMatchObject({ status: "done", closedReason: "answered" });
     // INF-1845: an explicit choice closes with its chosen label; plain Answered is for a close without a choice.
     await expect(
       statusLine(page, detail.key).filter({ hasText: MOCK_ANSWER_ACTION_LABEL }),
     ).toBeVisible({ timeout: 30_000 });
-    const closed = await page.evaluate((id) => window.infinitary.tasks.detail(id), card.taskId!);
+    const closed = await page.evaluate((id) => window.mikocrew.tasks.detail(id), card.taskId!);
     await test.info().attach("explicit-choice-closed-task", {
       body: JSON.stringify({
         id: closed.id,
@@ -287,7 +287,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerConsent],
-    userDataDir: scratchDir("infinitary-answer-consent-"),
+    userDataDir: scratchDir("miko-crew-answer-consent-"),
   });
   try {
     const { page, mockProvider } = own;
@@ -331,11 +331,11 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
 
     const consent = shownCard(page, CONSENT_CARD_TITLE);
     await expect(consent).toBeVisible({ timeout: 30_000 });
-    const [asked] = await page.evaluate(() => window.infinitary.cards.list());
+    const [asked] = await page.evaluate(() => window.mikocrew.cards.list());
     if (!asked?.taskId) throw new Error("the consent card names no task");
     const taskId = asked.taskId;
     const detail = async (): Promise<TaskDetail> =>
-      page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+      page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
     await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
       deliverable: "answer",
       status: "active",
@@ -357,7 +357,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
       ),
     ).toBe(true);
 
-    const [answer] = await page.evaluate(() => window.infinitary.cards.list());
+    const [answer] = await page.evaluate(() => window.mikocrew.cards.list());
     if (!answer || answer.taskId !== taskId) throw new Error("the answer card is not the task's");
     try {
       await signed.getByRole("button", { name: SIGNED_CHOICE.label }).click();
@@ -438,7 +438,7 @@ test("a Firstmate note on an answer task stays up after settle_task answered", a
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [ownRentAnswer, answerTask],
-    userDataDir: scratchDir("infinitary-answer-note-stays-"),
+    userDataDir: scratchDir("miko-crew-answer-note-stays-"),
   });
   try {
     const { page } = own;
@@ -448,11 +448,11 @@ test("a Firstmate note on an answer task stays up after settle_task answered", a
     await input.fill(`${ANSWER_TASK_PROMPT_MARKER} ${title}`);
     await input.press("Enter");
     await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const row = board.tasks.find((task) => task.title === title);
     if (!row) throw new Error("the answer task never reached the board");
     const detail = async (): Promise<TaskDetail> =>
-      page.evaluate((id) => window.infinitary.tasks.detail(id), row.id);
+      page.evaluate((id) => window.mikocrew.tasks.detail(id), row.id);
 
     await expectCardSeen(page, MOCK_ANSWER_CARD_TITLE);
     await cardReply(page).field.fill(ANSWER_READ_MARKER);
@@ -501,11 +501,11 @@ test("a choice on an answer card while its crewmate works closes it answered and
     // waits on the model.
     await expect(shownCard(page, ANSWER_MID_TURN_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
-    const [card] = await page.evaluate(() => window.infinitary.cards.list());
+    const [card] = await page.evaluate(() => window.mikocrew.cards.list());
     if (!card?.taskId) throw new Error("the answer card names no task");
     taskId = card.taskId;
     const detail = async (): Promise<TaskDetail> =>
-      page.evaluate((id) => window.infinitary.tasks.detail(id), card.taskId as string);
+      page.evaluate((id) => window.mikocrew.tasks.detail(id), card.taskId as string);
     await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
       deliverable: "answer",
       status: "active",
@@ -556,7 +556,7 @@ test("a choice on an answer card while its crewmate works closes it answered and
       await test.info().attach("answer-mid-turn.json", {
         body: JSON.stringify(
           {
-            task: await own.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId),
+            task: await own.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId),
             served: (own.mockProvider?.requestBodies() ?? []).flatMap((body) =>
               providerMessages(body)
                 .filter((message) => message.text.includes("answer_task_closed"))

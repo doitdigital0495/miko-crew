@@ -59,7 +59,7 @@ export const PLACED_SESSION_MEMBERS = {
   },
   shellCommands: {
     stays: "owns",
-    why: "each computer hears the shell commands of its own sessions for the audit stream (`OrgTelemetry`), and a computer that runs work sends them to the home with its browsers' audit events (docs/helper.md, `inf:work:browser-event`)",
+    why: "each computer hears the shell commands of its own sessions for the audit stream (`OrgTelemetry`), and a computer that runs work sends them to the home with its browsers' audit events (docs/helper.md, `miko:work:browser-event`)",
   },
   stopSafely: {
     stays: "owns",
@@ -67,7 +67,7 @@ export const PLACED_SESSION_MEMBERS = {
   },
 } as const satisfies Record<OptionalMember<ModelSession>, "serves" | Stays>;
 
-/** The open order's own fields beside its spec (`inf:session:open`). */
+/** The open order's own fields beside its spec (`miko:session:open`). */
 type OrderField = "task";
 
 /**
@@ -116,7 +116,7 @@ export const PLACED_SPEC_FIELDS = {
   approval: { carries: ["approval"] },
   actionGate: {
     stays: "owns",
-    why: "a computer that runs work asks the home's gate for each call over its own channel (`homeActionGate`, `inf:work:action-gate`), so the home's gate decides there as here (docs/action-gate.md)",
+    why: "a computer that runs work asks the home's gate for each call over its own channel (`homeActionGate`, `miko:work:action-gate`), so the home's gate decides there as here (docs/action-gate.md)",
   },
   edits: {
     stays: "owns",

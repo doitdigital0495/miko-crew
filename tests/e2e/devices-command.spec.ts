@@ -55,7 +55,7 @@ import { pressKey } from "./windowKeys";
  */
 
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-computer-project-");
+  const root = scratchDir("miko-crew-e2e-computer-project-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -74,7 +74,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
   const runs: HelperRun[] = [];
   try {
     const { page } = app;
-    const dataDir = scratchDir("infinitary-e2e-builder-");
+    const dataDir = scratchDir("miko-crew-e2e-builder-");
     const run = () => {
       const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
       if (!started.ok) throw new Error(started.reason);
@@ -93,7 +93,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
     expect(command).toContain("'work' 'join' '");
     const link = command.slice(command.indexOf(PAIRING_LINK_PREFIX), command.lastIndexOf("'"));
     expect(parsePairingLink(link).kind).toBe("work");
-    expect(JSON.stringify(await page.evaluate(() => window.infinitary.cards.list()))).not.toContain(
+    expect(JSON.stringify(await page.evaluate(() => window.mikocrew.cards.list()))).not.toContain(
       PAIRING_LINK_PREFIX,
     );
 
@@ -133,10 +133,10 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
     await expect(row).toContainText(DEVICE_ROW_WORDS.runsNoProject);
     await expect(row).toContainText(deviceState({ ...builder, inReach: true }).text);
     const { repo } = await page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+      (path) => window.mikocrew.repos.setup({ kind: "adopt", path }),
       projectWithOrigin(),
     );
-    await page.evaluate(([id, device]) => window.infinitary.devices.runsOn(id, device), [
+    await page.evaluate(([id, device]) => window.mikocrew.devices.runsOn(id, device), [
       repo.id,
       deviceId,
     ] as const);
@@ -183,9 +183,9 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
       }),
     );
     await page.getByRole("button", { name: "Done", exact: true }).click();
-    expect(
-      (await page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
-    ).toEqual([deviceId]);
+    expect((await page.evaluate(() => window.mikocrew.devices.list())).map(({ id }) => id)).toEqual(
+      [deviceId],
+    );
     await expect(row).toContainText(runsWebsite);
 
     const again = run();
@@ -225,7 +225,7 @@ test("this Mac's address changes: a computer added by a command says how it come
   process.env.PI_OFFLINE = "1";
   let app: LaunchedApp = await launchApp({ withMockProvider: true });
   const runs: HelperRun[] = [];
-  const dataDir = scratchDir("infinitary-e2e-builder-");
+  const dataDir = scratchDir("miko-crew-e2e-builder-");
   const run = workRuns(runs, dataDir);
   const runCommand = async (command: string) =>
     joinHome({
@@ -247,10 +247,10 @@ test("this Mac's address changes: a computer added by a command says how it come
       .poll(() => first.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
       .toBe("in-reach");
     const { repo } = await app.page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+      (path) => window.mikocrew.repos.setup({ kind: "adopt", path }),
       projectWithOrigin(),
     );
-    await app.page.evaluate(([id, device]) => window.infinitary.devices.runsOn(id, device), [
+    await app.page.evaluate(([id, device]) => window.mikocrew.devices.runsOn(id, device), [
       repo.id,
       deviceId,
     ] as const);
@@ -284,9 +284,9 @@ test("this Mac's address changes: a computer added by a command says how it come
       .toBe("in-reach");
     await expect(reachDot(row)).toHaveAttribute("data-tone", "ok");
     await expect(row.locator("[data-device-stranded]")).toHaveCount(0);
-    expect(
-      (await page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
-    ).toEqual([deviceId]);
+    expect((await page.evaluate(() => window.mikocrew.devices.list())).map(({ id }) => id)).toEqual(
+      [deviceId],
+    );
     expect((await addedProjects(page))[0]?.runsOn).toBe(deviceId);
   } finally {
     await Promise.all(runs.map((each) => each.stop()));
@@ -303,7 +303,7 @@ test("a computer on another version of Firstmate: the app brings an older one to
   try {
     const { page } = app;
     const thisVersion = await app.app.evaluate(({ app: electron }) => electron.getVersion());
-    const dataDir = scratchDir("infinitary-e2e-older-");
+    const dataDir = scratchDir("miko-crew-e2e-older-");
     const run = (versions: { appVersion: string; protocolVersion?: string }) => {
       const started = startHelper({
         dataDir,
@@ -348,7 +348,7 @@ test("a computer on another version of Firstmate: the app brings an older one to
     const row = await selectDevice(page, deviceId);
     const nudgeId = deviceUpdateCardId(deviceId);
     const nudge = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).filter(
+      (await page.evaluate(() => window.mikocrew.cards.list())).filter(
         (card) => card.id === nudgeId,
       );
     const older = run({ appVersion: oldApp });
@@ -364,7 +364,7 @@ test("a computer on another version of Firstmate: the app brings an older one to
       exact: true,
     });
     await expect(update).toHaveCount(0);
-    const devices = await page.evaluate(() => window.infinitary.devices.list());
+    const devices = await page.evaluate(() => window.mikocrew.devices.list());
     expect(devices.find((device) => device.id === deviceId)?.otherVersion).toBeUndefined();
     expect(await nudge()).toEqual([]);
 

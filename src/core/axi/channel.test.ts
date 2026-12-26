@@ -1386,7 +1386,7 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(calls).toEqual([]);
 
     // Forged key reaches nothing.
-    const forged = join(scratchDir("infinitary-bridge-forged-"), "k");
+    const forged = join(scratchDir("miko-crew-bridge-forged-"), "k");
     writeFileSync(forged, `x-infinitary-axi-key: ${"f".repeat(64)}\n`, { mode: 0o600 });
     calls.length = 0;
     const denied = await shell(

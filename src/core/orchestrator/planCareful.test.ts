@@ -36,7 +36,7 @@ const shownBody = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
 const section = (body: string) => body.slice(0, body.indexOf("</section>"));
 /** The English of each saved fact in a card body, in order. */
 const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-miko-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
     (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
 
@@ -54,33 +54,33 @@ describe("careful review on a plan card's part rows", () => {
       needs: [{ on: "guard" }],
     };
     const h = await plannerWithPlanCard({
-      body: '<fieldset><legend>Show the chain</legend><label><input type="radio" name="show-chain" value="draw"> Draw it</label><label><input type="radio" name="show-chain" value="list" data-inf-recommended> List it</label><label><input type="radio" name="show-chain" value="other" data-inf-write-in> Something else</label></fieldset>',
+      body: '<fieldset><legend>Show the chain</legend><label><input type="radio" name="show-chain" value="draw"> Draw it</label><label><input type="radio" name="show-chain" value="list" data-miko-recommended> List it</label><label><input type="radio" name="show-chain" value="other" data-miko-write-in> Something else</label></fieldset>',
       parts: [GUARD, PHONE],
       required_actions: [],
     });
     const rows = [
-      ...section(shownBody(h)).matchAll(/<li data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
+      ...section(shownBody(h)).matchAll(/<li data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
     ];
     expect(rows.map((row) => row[1])).toEqual(["guard", "phone"]);
     // Each row's words, before the chart's track beside them.
-    const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="inf-gantt"')[0]);
+    const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="miko-gantt"')[0]);
     expect(guard).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(lines(guard ?? "")).toEqual([
       "Starts when you approve this plan",
       "Build part 1 with a careful review",
     ]);
     expect(phone).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended>',
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended>',
     );
     expect(lines(phone ?? "")).toEqual([
       "Starts after part 1 merges",
       "Only if you choose “Draw it”",
       "Build part 2 with a careful review",
     ]);
-    expect(phone).toContain(`<p class="inf-plan-careful-why">${PHONE.review}</p>`);
+    expect(phone).toContain(`<p class="miko-plan-careful-why">${PHONE.review}</p>`);
     // The ticks are one question, labelled apart from the body's own questions.
     expect(section(shownBody(h))).toMatch(
-      /<span id="inf-plan-careful-prompt" hidden data-inf-said="[^"]*">Careful review<\/span><div role="group" aria-labelledby="inf-plan-careful-prompt">/,
+      /<span id="miko-plan-careful-prompt" hidden data-miko-said="[^"]*">Careful review<\/span><div role="group" aria-labelledby="miko-plan-careful-prompt">/,
     );
   });
 
@@ -92,7 +92,9 @@ describe("careful review on a plan card's part rows", () => {
       return { h, strip: section(shownBody(h)) };
     };
     const { h, strip } = await plan();
-    const rows = [...strip.matchAll(/<li[^>]*data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+    const rows = [
+      ...strip.matchAll(/<li[^>]*data-miko-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
+    ];
     expect(rows.map((row) => row[1])).toEqual(["guard"]);
     expect(rows[0]?.[2]).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(lines(rows[0]?.[2] ?? "")).toEqual([
@@ -269,7 +271,7 @@ describe("careful review on a plan card's part rows", () => {
     const box = (name: string, value: string, words: string) =>
       `<label><input type="checkbox" name="${name}" value="${value}"> ${words}</label>`;
     const list = (name: string, parts: (typeof GUARD)[]) =>
-      `<fieldset data-inf-options-only><legend>Careful review</legend>${parts.map((part) => box(name, part.id, part.title)).join("")}</fieldset>`;
+      `<fieldset data-miko-options-only><legend>Careful review</legend>${parts.map((part) => box(name, part.id, part.title)).join("")}</fieldset>`;
     for (const parts of [[GUARD, PRIVACY], [GUARD]])
       for (const name of ["review", "careful"])
         await expect(
@@ -295,7 +297,7 @@ describe("careful review on a plan card's part rows", () => {
   // kept before INF-9056 drew its tick, keeps its answers as they were, even one named as the ticks are.
   it("files a part of a chain kept without ticks by its own answer named careful, as before the ticks", async () => {
     const question = (name: string) =>
-      `<fieldset data-inf-options-only><legend>Build the guard?</legend><label><input type="radio" name="${name}" value="build" data-inf-recommended> Build it</label><label><input type="radio" name="${name}" value="skip"> Not now</label></fieldset>`;
+      `<fieldset data-miko-options-only><legend>Build the guard?</legend><label><input type="radio" name="${name}" value="build" data-miko-recommended> Build it</label><label><input type="radio" name="${name}" value="skip"> Not now</label></fieldset>`;
     const h = await plannerWithPlanCard({
       body: question("build-guard"),
       parts: [{ ...GUARD, when: { question: "build-guard", values: ["build"] } }],

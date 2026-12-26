@@ -15,7 +15,7 @@ const fixture = JSON.parse(
   readFileSync(
     resolve(
       __dirname,
-      "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneIntents.json",
+      "../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneIntents.json",
     ),
     "utf8",
   ),

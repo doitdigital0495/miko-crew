@@ -62,7 +62,7 @@ describe("a connection's actions as a computer that runs work shows them", () =>
   });
 
   it("gives every action whole to a computer that cannot ask for one", async () => {
-    const answered = (await home()("inf:work:integrations", { name: "stand-in" })) as {
+    const answered = (await home()("miko:work:integrations", { name: "stand-in" })) as {
       data: Shown;
     };
     expect(answered.data.actions).toHaveLength(11);

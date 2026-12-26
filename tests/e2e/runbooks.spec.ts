@@ -59,7 +59,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
     await expect(
       feedLine(at.page, ACTIONS.runbook.done({ name: workflows.name, enabled: false })),
     ).toBeVisible();
-    const off = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const off = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     const startsOff = books
       .filter((book) => book.startsOff)
       .map((book) => book.id)
@@ -80,7 +80,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
     ).toEqual([workflows.id, ...startsOff].sort());
     await at.close();
     at = await launchApp({ withMockProvider: true, userDataDir, homeDir });
-    const persisted = await at.page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const persisted = await at.page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(persisted.find((book) => book.id === workflows.id)?.enabled).toBe(false);
     // Each ask ends on the first mate's answer, never on the character looking idle:
     // after a relaunch the character settles back to idle while the turn still waits
@@ -120,7 +120,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
 // Intent: INF-7751's approved plan - Formal verification is off after the update that brings it,
 // and the switches an earlier version saved, which never named it, keep their choices.
 test("an update that brings an experiment keeps earlier switches and leaves the experiment off", async () => {
-  const userDataDir = scratchDir("inf-runbooks-update-");
+  const userDataDir = scratchDir("miko-runbooks-update-");
   const db = openDatabase(userDataDir);
   new SettingsStore(db).setRunbookStates({ lessons: false });
   db.close();
@@ -147,7 +147,7 @@ test("an update that brings an experiment keeps earlier switches and leaves the 
 // temporary built-in, never the signed bundle. Real bundle and host IPC; system opening is
 // recorded instead of opening Finder. No accounts or shared files are used.
 test("open Runbooks and its folders by keyboard without exposing built-ins for editing", async () => {
-  const temp = scratchDir("inf-runbook-view-journey-");
+  const temp = scratchDir("miko-runbook-view-journey-");
   const at = await launchApp({ withMockProvider: true });
   const opened: string[] = [];
   try {
@@ -169,9 +169,9 @@ test("open Runbooks and its folders by keyboard without exposing built-ins for e
       "aria-selected",
       "true",
     );
-    const unreadable = (
-      await at.page.evaluate(() => window.infinitary.settings.getRunbooks())
-    ).find((book) => book.path === unfinished);
+    const unreadable = (await at.page.evaluate(() => window.mikocrew.settings.getRunbooks())).find(
+      (book) => book.path === unfinished,
+    );
     if (!unreadable?.error)
       throw new Error("The unfinished runbook must explain what needs repair.");
     const broken = settingRow(at.page, `runbook-${unreadable.id}`);

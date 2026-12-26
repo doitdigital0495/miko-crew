@@ -58,23 +58,23 @@ for (const theme of ["dark"] as const) {
       // Show in dock is the Mac's: Settings offers it only beside a Dock.
       if (THIS_DESKTOP.dock) await expect(dock.getByRole("switch")).toBeChecked();
       const before = await page.evaluate(async () => ({
-        notifications: await window.infinitary.settings.getNotifications(),
-        presence: await window.infinitary.presence.get(),
+        notifications: await window.mikocrew.settings.getNotifications(),
+        presence: await window.mikocrew.presence.get(),
       }));
 
-      await refuseNext(app, "inf:settings:notifications:set", false, REFUSAL, true);
+      await refuseNext(app, "miko:settings:notifications:set", false, REFUSAL, true);
       await notify.getByRole("switch").click();
       await expect(notify.getByRole("switch")).toBeDisabled();
       await releaseSave(app);
       await assertRefusal(notify.getByRole("alert"), REFUSAL);
       await expect(notify.getByRole("switch")).toBeChecked();
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(
+      expect(await page.evaluate(() => window.mikocrew.settings.getNotifications())).toBe(
         before.notifications,
       );
       await page.screenshot({ path: test.info().outputPath(`notifications-${theme}.png`) });
       const notificationsFailure = await notify.getByRole("alert").textContent();
-      await refuseNext(app, "inf:settings:notifications:set");
-      await refuseNext(app, "inf:settings:notifications:get");
+      await refuseNext(app, "miko:settings:notifications:set");
+      await refuseNext(app, "miko:settings:notifications:get");
       await notify.getByRole("switch").click();
       await assertRefusal(notify.getByRole("alert"));
       await expect(notify.getByRole("alert")).not.toHaveText(notificationsFailure ?? "");
@@ -84,9 +84,9 @@ for (const theme of ["dark"] as const) {
       await notify.getByRole("switch").click();
       await expect(notify.getByRole("switch")).not.toBeChecked();
       await expect(notify.getByRole("alert")).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.settings.getNotifications())).toBe(false);
+      expect(await page.evaluate(() => window.mikocrew.settings.getNotifications())).toBe(false);
 
-      await refuseNext(app, "inf:presence:set");
+      await refuseNext(app, "miko:presence:set");
       await login.getByRole("switch").click();
       await assertRefusal(login.getByRole("alert"), REFUSAL);
       await expect(login.getByRole("switch")).not.toBeChecked();
@@ -99,11 +99,11 @@ for (const theme of ["dark"] as const) {
       // The dock setting persists before its native operation returns. A
       // refusal must re-read that partial success, not blindly undo the click.
       if (THIS_DESKTOP.dock) {
-        await refuseNext(app, "inf:presence:set", true);
+        await refuseNext(app, "miko:presence:set", true);
         await dock.getByRole("switch").click();
         await assertRefusal(dock.getByRole("alert"), REFUSAL);
         await expect(dock.getByRole("switch")).not.toBeChecked();
-        expect(await page.evaluate(() => window.infinitary.presence.get())).toEqual({
+        expect(await page.evaluate(() => window.mikocrew.presence.get())).toEqual({
           startAtLogin: true,
           showInDock: false,
         });
@@ -125,8 +125,8 @@ for (const theme of ["dark"] as const) {
         recoveryFailure,
         presenceFailure,
         after: await page.evaluate(async () => ({
-          notifications: await window.infinitary.settings.getNotifications(),
-          presence: await window.infinitary.presence.get(),
+          notifications: await window.mikocrew.settings.getNotifications(),
+          presence: await window.mikocrew.presence.get(),
         })),
         unhandled,
       });
@@ -140,8 +140,8 @@ for (const theme of ["dark"] as const) {
 function seedIntelligence() {
   const starterMap = STARTER_SLOTS["openai-codex"];
   if (!starterMap) throw new Error("The Codex starter map is missing");
-  const userDataDir = scratchDir("infinitary-settings-saves-");
-  const fixtureDir = scratchDir("infinitary-save-quota-");
+  const userDataDir = scratchDir("miko-crew-settings-saves-");
+  const fixtureDir = scratchDir("miko-crew-save-quota-");
   const accountId = "acct_save_feedback";
 
   seedAccountStore(userDataDir, "openai-codex", accountId, { recursive: true });
@@ -220,9 +220,9 @@ for (const theme of ["dark"] as const) {
       const models = modelsSection(page);
       await expect(models).toBeVisible();
       const before = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.mikocrew.settings.getRouting(),
+        slots: await window.mikocrew.models.slots(),
+        decisions: await window.mikocrew.models.decisions(),
       }));
       const selected = before.slots.models.find((model) => model.slots.includes("low"));
       if (!selected) throw new Error("The starter pool has no low-slot model");
@@ -234,32 +234,32 @@ for (const theme of ["dark"] as const) {
       await expect(row).toBeVisible();
       const panel = await openModelPanel(page, low, selected.label);
       const alwaysUse = alwaysUseSwitch(panel, selected.label);
-      await refuseNext(app, "inf:settings:routing:set", false, REFUSAL, true);
+      await refuseNext(app, "miko:settings:routing:set", false, REFUSAL, true);
       await alwaysUse.click();
       await expect(models.getByRole("button", { name: /^Models/ })).toBeDisabled();
       await releaseSave(app);
       await assertRefusal(routing, REFUSAL);
       await expect(alwaysUse).not.toBeChecked();
       await page.screenshot({ path: test.info().outputPath(`routing-${theme}.png`) });
-      expect((await page.evaluate(() => window.infinitary.settings.getRouting())).pins).toEqual(
+      expect((await page.evaluate(() => window.mikocrew.settings.getRouting())).pins).toEqual(
         before.routing.pins,
       );
       await alwaysUse.click();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.settings.getRouting())).pins.length,
+            (await page.evaluate(() => window.mikocrew.settings.getRouting())).pins.length,
         )
         .toBe(before.routing.pins.length + 1);
       await expect(routing).toHaveCount(0);
 
       const slotFeedback = settingsFeedback(page, "model-slots");
-      await refuseNext(app, "inf:models:slots:set");
+      await refuseNext(app, "miko:models:slots:set");
       await setLevelInPanel(panel, selected.label, "high", true);
       await assertRefusal(slotFeedback, REFUSAL);
       await expect(high.locator(`[data-model-row="${key}"]`)).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.models.slots())).models.find(
+        (await page.evaluate(() => window.mikocrew.models.slots())).models.find(
           (model) => offeringKey(model) === key,
         )?.slots,
       ).toEqual(selected.slots);
@@ -271,7 +271,7 @@ for (const theme of ["dark"] as const) {
 
       // Both reset entry points have their own confirmation but share recovery.
       for (const providerOnly of [false, true]) {
-        await refuseNext(app, "inf:models:slots:reset");
+        await refuseNext(app, "miko:models:slots:reset");
         if (providerOnly) {
           await page
             .locator("[data-account-row]")
@@ -304,17 +304,17 @@ for (const theme of ["dark"] as const) {
           .getByRole("button", { name: `Answer decisions with ${selected.label}`, exact: true })
           .click();
       };
-      await refuseNext(app, "inf:settings:decisions:set");
+      await refuseNext(app, "miko:settings:decisions:set");
       await chooseSpecific();
       await assertRefusal(decisionFeedback, REFUSAL);
-      expect((await page.evaluate(() => window.infinitary.models.decisions())).settings).toEqual(
+      expect((await page.evaluate(() => window.mikocrew.models.decisions())).settings).toEqual(
         before.decisions.settings,
       );
       await chooseSpecific();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.mikocrew.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "adapted", offering: key });
       await expect(decisionFeedback).toHaveCount(0);
@@ -328,19 +328,19 @@ for (const theme of ["dark"] as const) {
         await page.getByLabel(`${native.name} key`, { exact: true }).fill(KEY);
         await page.getByRole("button", { name: "Turn on", exact: true }).click();
       };
-      await refuseNext(app, "inf:decisions:key:set");
+      await refuseNext(app, "miko:decisions:key:set");
       await turnOn();
       await assertRefusal(decisionFeedback, REFUSAL);
-      let view = await page.evaluate(() => window.infinitary.models.decisions());
+      let view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(false);
       await expect(page.getByLabel(`${native.name} key`, { exact: true })).toHaveCount(0);
       await decisionFeedback.scrollIntoViewIfNeeded();
       await page.screenshot({ path: test.info().outputPath(`decision-key-${theme}.png`) });
-      await refuseNext(app, "inf:settings:decisions:set");
+      await refuseNext(app, "miko:settings:decisions:set");
       await turnOn();
       await assertRefusal(decisionFeedback, REFUSAL);
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.settings.answerer).toEqual({ kind: "adapted", offering: key });
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisionMenu.click();
@@ -350,37 +350,37 @@ for (const theme of ["dark"] as const) {
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).settings.answerer,
+            (await page.evaluate(() => window.mikocrew.models.decisions())).settings.answerer,
         )
         .toEqual({ kind: "native", id: native.id });
       await expect(decisionFeedback).toHaveCount(0);
 
-      await refuseNext(app, "inf:decisions:key:remove");
+      await refuseNext(app, "miko:decisions:key:remove");
       await decisionMenu.click();
       await page.getByRole("menuitem", { name: `Remove ${native.name}`, exact: true }).click();
       await assertRefusal(decisionFeedback, REFUSAL);
-      view = await page.evaluate(() => window.infinitary.models.decisions());
+      view = await page.evaluate(() => window.mikocrew.models.decisions());
       expect(view.natives.find((row) => row.id === native.id)?.keyStored).toBe(true);
       await decisionMenu.click();
       await page.getByRole("menuitem", { name: `Remove ${native.name}`, exact: true }).click();
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.models.decisions())).natives.find(
+            (await page.evaluate(() => window.mikocrew.models.decisions())).natives.find(
               (row) => row.id === native.id,
             )?.keyStored,
         )
         .toBe(false);
       await expect(decisionFeedback).toHaveCount(0);
       const after = await page.evaluate(async () => ({
-        routing: await window.infinitary.settings.getRouting(),
-        slots: await window.infinitary.models.slots(),
-        decisions: await window.infinitary.models.decisions(),
+        routing: await window.mikocrew.settings.getRouting(),
+        slots: await window.mikocrew.models.slots(),
+        decisions: await window.mikocrew.models.decisions(),
       }));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await page.getByRole("tab", { name: "Intelligence" }).click();
-      expect(await page.evaluate(() => window.infinitary.settings.getRouting())).toEqual(
+      expect(await page.evaluate(() => window.mikocrew.settings.getRouting())).toEqual(
         after.routing,
       );
       await openModelsBoard(page);
@@ -395,7 +395,7 @@ for (const theme of ["dark"] as const) {
 
 /** Every look choice a person can make, as the core saved it. */
 function savedLook(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getAppearance());
+  return page.evaluate(() => window.mikocrew.settings.getAppearance());
 }
 
 test("appearance refusals show the saved look again and say why beside the choice", {
@@ -414,7 +414,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     const bodyTheme = () => page.evaluate(() => document.body.dataset.theme);
 
     // The choice shows at once; refused, the window takes the saved theme again.
-    await refuseNext(app, "inf:settings:appearance:set", false, REFUSAL, true);
+    await refuseNext(app, "miko:settings:appearance:set", false, REFUSAL, true);
     await light.check();
     await expect.poll(bodyTheme).toBe("light");
     await releaseSave(app);
@@ -432,7 +432,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     const slider = wash.getByRole("slider", { name: "Window wash" });
     const savedWash = (await savedLook(page)).washStrength ?? 0;
     if (THIS_DESKTOP.material) {
-      await refuseNext(app, "inf:settings:appearance:set");
+      await refuseNext(app, "miko:settings:appearance:set");
       await slider.fill(String(savedWash + 30));
       await assertRefusal(wash.getByRole("alert"), REFUSAL);
       await expect(slider).toHaveValue(String(savedWash));
@@ -451,7 +451,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     // to what is saved: a pick still unanswered keeps the saved zoom. The
     // check reads the pill right after its click, as the window-picture
     // journeys' size choice does, so a pill that waited for the answer fails.
-    await refuseNext(app, "inf:settings:appearance:set", false, REFUSAL, true);
+    await refuseNext(app, "miko:settings:appearance:set", false, REFUSAL, true);
     await size.getByRole("radio", { name: "110%", exact: true }).check();
     expect(await zoom()).toBe(1);
     await releaseSave(app);
@@ -464,7 +464,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     // The unit is a look choice too, told where it is chosen.
     await page.getByRole("tab", { name: "Usage", exact: true }).click();
     const unit = page.getByRole("radiogroup", { name: "Show usage as", exact: true });
-    await refuseNext(app, "inf:settings:appearance:set");
+    await refuseNext(app, "miko:settings:appearance:set");
     await unit.getByRole("radio", { name: "Tokens", exact: true }).click();
     await assertRefusal(settingsFeedback(page, "usage-unit"), REFUSAL);
     await expect(unit.getByRole("radio", { name: "Estimated $", exact: true })).toBeChecked();

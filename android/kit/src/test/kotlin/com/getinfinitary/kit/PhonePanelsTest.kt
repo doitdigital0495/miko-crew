@@ -116,7 +116,7 @@ class PhonePanelsTest {
         }
     }
 
-    /** One entry of `inf:plugins:app-panels` as the computer answers it: no source, maker or presence of its own. */
+    /** One entry of `miko:plugins:app-panels` as the computer answers it: no source, maker or presence of its own. */
     private fun appPanel(id: String, title: String, order: Int, actions: List<String>? = null): JsonElement = json(
         buildMap {
             putAll(mapOf(

@@ -1,7 +1,7 @@
 import releaseIdentity from "../../packaging/release-identity.json" with { type: "json" };
 
 /**
- * The code requirement a Mac release of Infinitary meets: Apple's chain
+ * The code requirement a Mac release of Miko Crew meets: Apple's chain
  * through the Developer ID intermediate, the app's identifier, a Developer ID
  * leaf - the parts of codesign's own default - and one of the teams in
  * `acceptedTeamIds`. `teamId` is the one team that signs this version.

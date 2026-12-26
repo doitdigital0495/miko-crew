@@ -19,7 +19,7 @@ const untag = (source: string) => source.replace(/\{\s*tag: MAC_ONLY_TAG,?\s*\},
 const spec = (name: string) => readFileSync(new URL(`./e2e/${name}`, import.meta.url), "utf8");
 
 function lint(source: string): { line: number; message: string }[] {
-  const dir = join(scratchDir("infinitary-e2e-mac-tag-lint-"), "tests/e2e");
+  const dir = join(scratchDir("miko-crew-e2e-mac-tag-lint-"), "tests/e2e");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, "journey.spec.ts");
   writeFileSync(file, source);

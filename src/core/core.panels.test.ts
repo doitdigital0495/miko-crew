@@ -18,7 +18,7 @@ describe("the core, driven with no Electron in the process", () => {
   });
 
   it("keeps panel defaults on the shared write path and docks a fourth panel on a rail", async () => {
-    const old = await core.dispatch("inf:settings:layout:get", []);
+    const old = await core.dispatch("miko:settings:layout:get", []);
     const snapshot = vi.spyOn(core.services.personal, "snapshot").mockReturnValue({
       extensions: ["clock", "quota"].map((id) => ({
         id,
@@ -51,7 +51,7 @@ describe("the core, driven with no Electron in the process", () => {
     const change = tools.find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     try {
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
       ]);
       // INF-609, the captain: "allow more panels ... not refusing it." Tasks,
@@ -59,7 +59,7 @@ describe("the core, driven with no Electron in the process", () => {
       // INF-2344: each move lands in its slot's middle in the one saved
       // arrangement, and the placements an older build read stay as they were.
       const arranged = async () => {
-        const layout = await core.dispatch("inf:settings:layout:get", []);
+        const layout = await core.dispatch("miko:settings:layout:get", []);
         expect(layout.placements).toEqual({});
         return layout.arrangement;
       };
@@ -90,7 +90,7 @@ describe("the core, driven with no Electron in the process", () => {
       expect((await arranged())?.right.top).toEqual(["quota", "clock"]);
     } finally {
       // Restore the layout while the roster that owns any deviations is still present.
-      await core.dispatch("inf:settings:layout:set", [old]);
+      await core.dispatch("miko:settings:layout:set", [old]);
       snapshot.mockRestore();
     }
   });
@@ -99,7 +99,7 @@ describe("the core, driven with no Electron in the process", () => {
   // above or below a panel the captain names, and Activity says where it
   // went; a Reset to defaults that puts several back is one line.
   it("moves a panel just above or below another and says where in one Activity line, naming the panel moved", async () => {
-    const old = await core.dispatch("inf:settings:layout:get", []);
+    const old = await core.dispatch("miko:settings:layout:get", []);
     const extensions = ["clock", "quota"].map((id) => ({
       id,
       source: "yours" as const,
@@ -132,15 +132,15 @@ describe("the core, driven with no Electron in the process", () => {
     }).find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     const arrangement = async () =>
-      (await core.dispatch("inf:settings:layout:get", [])).arrangement;
+      (await core.dispatch("miko:settings:layout:get", [])).arrangement;
     const defaults = defaultArrangement(knownPanels({ extensions }));
     try {
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { collapsedPanels: {}, hiddenPanels: {}, placements: {}, arrangement: defaults },
       ]);
       detach = core.events.subscribe((channel, payload) => {
         const event = payload as { type: string; text?: string };
-        if (channel === "inf:event" && event.type === "personalized") feed.push(event.text ?? "");
+        if (channel === "miko:event" && event.type === "personalized") feed.push(event.text ?? "");
       });
       await change.run({
         action: "panel",
@@ -165,31 +165,31 @@ describe("the core, driven with no Electron in the process", () => {
       });
       expect(refused.text).toContain("not a panel to move next to");
       // The captain's Reset to defaults in Settings → Panels.
-      const layout = await core.dispatch("inf:settings:layout:get", []);
-      await core.dispatch("inf:settings:layout:set", [{ ...layout, arrangement: defaults }]);
+      const layout = await core.dispatch("miko:settings:layout:get", []);
+      await core.dispatch("miko:settings:layout:set", [{ ...layout, arrangement: defaults }]);
       expect(await arrangement()).toEqual(defaults);
       expect(feed.slice(2)).toEqual(["Panels put back where each asks to be"]);
       // The captain drags quota's header above clock: the two trade places,
       // which reads either way, so the window names the panel it moved.
-      const reset = await core.dispatch("inf:settings:layout:get", []);
+      const reset = await core.dispatch("miko:settings:layout:get", []);
       const dragged = movePanel(defaults, "quota", {
         slot: { x: "right", y: "top" },
         above: "clock",
       });
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { ...reset, arrangement: dragged },
         { moved: "quota" },
       ]);
       expect(feed.slice(3)).toEqual(["quota moved to the right rail, top, above clock"]);
     } finally {
       detach();
-      await core.dispatch("inf:settings:layout:set", [old]);
+      await core.dispatch("miko:settings:layout:set", [old]);
       snapshot.mockRestore();
     }
   });
 
   it("hides and shows the create-your-own-panel slot by its id and never moves it", async () => {
-    const old = await core.dispatch("inf:settings:layout:get", []);
+    const old = await core.dispatch("miko:settings:layout:get", []);
     const snapshot = vi.spyOn(core.services.personal, "snapshot").mockReturnValue({
       extensions: ["clock", "quota"].map((id) => ({
         id,
@@ -222,14 +222,14 @@ describe("the core, driven with no Electron in the process", () => {
       actor: () => ({ kind: "firstmate", wake: "captain" }),
     }).find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
-    const layout = () => core.dispatch("inf:settings:layout:get", []);
+    const layout = () => core.dispatch("miko:settings:layout:get", []);
     try {
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
       ]);
       detach = core.events.subscribe((channel, payload) => {
         const event = payload as { type: string; text?: string };
-        if (channel === "inf:event" && event.type === "personalized") feed.push(event.text ?? "");
+        if (channel === "miko:event" && event.type === "personalized") feed.push(event.text ?? "");
       });
       // "Hide it" to the Firstmate: one feed line, and the record the rails read.
       await change.run({
@@ -253,7 +253,7 @@ describe("the core, driven with no Electron in the process", () => {
       });
       expect((await layout()).hiddenPanels).toEqual({});
       // The slot's own Hide is the captain's write on the same path.
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { collapsedPanels: {}, hiddenPanels: { "create-panel": true }, placements: {} },
       ]);
       expect(feed).toEqual([
@@ -261,7 +261,7 @@ describe("the core, driven with no Electron in the process", () => {
         "Create your own panel shown",
         "Create your own panel hidden",
       ]);
-      await core.dispatch("inf:settings:layout:set", [
+      await core.dispatch("miko:settings:layout:set", [
         { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
       ]);
       // Two panels move to the left rail beside Activity and the slot, each
@@ -276,7 +276,7 @@ describe("the core, driven with no Electron in the process", () => {
     } finally {
       detach();
       // Restore the layout while the roster that owns any deviations is still present.
-      await core.dispatch("inf:settings:layout:set", [old]);
+      await core.dispatch("miko:settings:layout:set", [old]);
       snapshot.mockRestore();
     }
   });

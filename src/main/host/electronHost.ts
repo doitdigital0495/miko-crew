@@ -51,7 +51,7 @@ export type ElectronHostOptions = {
   prepareUpdateRestart?: () => Promise<void>;
   /**
    * What starts this program again once its own update replaced it, in
-   * place of quitting and reopening it: Infinitary started by a command
+   * place of quitting and reopening it: Miko Crew started by a command
    * ends for its starter to start the new copy (docs/run.md, "After an update").
    */
   relaunch?: (execPath?: string) => void;
@@ -165,7 +165,7 @@ export function startAtLoginFor(autostartName: string): {
 /**
  * Removes another app's Linux autostart entry by its name: after the
  * one-time move, Firstmate 3000's entry would start the program that now is
- * Infinitary a second time at login (src/main/handOver.ts).
+ * Miko Crew a second time at login (src/main/handOver.ts).
  */
 export function forgetAutostart(name: string): void {
   if (hostDesktop().autostartEntry) writeAutostart(autostartEntry(name), false);
@@ -328,7 +328,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
             if (win.isMinimized()) win.restore();
             win.show();
             win.focus();
-            if (cardId && !restarted) win.webContents.send("inf:cards:notified", {});
+            if (cardId && !restarted) win.webContents.send("miko:cards:notified", {});
           } else {
             openWindow?.();
           }
@@ -395,7 +395,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     ...(gitProcessPath
       ? {
           // i18n-exempt: Electron utility process service name
-          gitProcess: createSetAsideProcessSpawner(gitProcessPath, "Infinitary Git"),
+          gitProcess: createSetAsideProcessSpawner(gitProcessPath, "Miko Crew Git"),
         }
       : {}),
     ...(axiProcessPath ? { axiProcess: createAxiProcessSpawner(axiProcessPath) } : {}),
@@ -411,7 +411,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
           outlookMcpProcess: createSetAsideProcessSpawner(
             outlookMcpProcessPath,
             // i18n-exempt: Electron utility process service name
-            "Infinitary Outlook MCP",
+            "Miko Crew Outlook MCP",
           ),
         }
       : {}),

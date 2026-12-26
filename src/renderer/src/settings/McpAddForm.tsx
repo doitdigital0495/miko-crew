@@ -58,7 +58,7 @@ export async function addSigningIn({
   mcpFormAttempt = attempt;
   onSigningIn({ name: server.name.trim(), ...(attempt ? { attempt } : {}) });
   try {
-    const { id } = await window.infinitary.integrations.addMcp(server, {
+    const { id } = await window.mikocrew.integrations.addMcp(server, {
       signIn: true,
       ...(attempt ? { attempt } : {}),
       ...(app ? { app } : {}),
@@ -311,7 +311,7 @@ function McpOwnAppFields({
               {m.integrationsMcpOwnAppReturn()}
             </span>
             <div>
-              <code className="inf-mono" data-integration-mcp-own-app-return="">
+              <code className="miko-mono" data-integration-mcp-own-app-return="">
                 {address}
               </code>
               <Button

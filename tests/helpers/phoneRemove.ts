@@ -8,7 +8,7 @@ import type { Core } from "@core/index";
  */
 export async function removeEveryDevice(core: Core, body: string): Promise<void> {
   if (body && (JSON.parse(body) as { feedFirst?: boolean }).feedFirst)
-    core.events.emit("inf:event", { type: "firstmate_note", text: "Removing this phone." });
+    core.events.emit("miko:event", { type: "firstmate_note", text: "Removing this phone." });
   for (const device of core.services.devices.list())
-    await core.dispatch("inf:devices:remove", [device.id]);
+    await core.dispatch("miko:devices:remove", [device.id]);
 }

@@ -14,7 +14,7 @@ export function createAxiProcessSpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
       const child = utilityProcess.fork(entryPath, [], {
-        serviceName: "Infinitary Task Command",
+        serviceName: "Miko Crew Task Command",
         stdio: "ignore",
       });
       let exited = false;

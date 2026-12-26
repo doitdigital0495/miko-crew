@@ -72,7 +72,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
         window.addEventListener("message", (e) => e.data === "after-off" && done());
         window.postMessage("after-off", "*");
       });
-      return document.querySelector("[data-inf-cursor]") !== null;
+      return document.querySelector("[data-miko-cursor]") !== null;
     });
     expect(forgedOff).toBe(false);
 
@@ -120,8 +120,8 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
         window.postMessage("after-on", "*");
       });
       return {
-        drawn: document.querySelector("[data-inf-cursor]") !== null,
-        ch: document.querySelector("[data-inf-cursor]")?.textContent ?? "",
+        drawn: document.querySelector("[data-miko-cursor]") !== null,
+        ch: document.querySelector("[data-miko-cursor]")?.textContent ?? "",
       };
     });
     expect(afterForgedOn).toEqual({ drawn: true, ch: "A" });

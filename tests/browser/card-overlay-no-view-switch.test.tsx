@@ -38,10 +38,10 @@ async function expectStackAlone(bridge: FakeBridge, title: string, at: string) {
 
 test("the overlay shows its cards one at a time, with no view switch, while the window keeps the list, on a panel of any width", async () => {
   const seeded = await seededHome({ titles: TITLES });
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const, sideBySideViews: true },
     },
@@ -49,19 +49,19 @@ test("the overlay shows its cards one at a time, with no view switch, while the 
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   // The core takes an answered card off its list and tells every view.
-  let cards = home["inf:cards:list"] as Card[];
-  bridge.answer("inf:cards:act", (id) => {
+  let cards = home["miko:cards:list"] as Card[];
+  bridge.answer("miko:cards:act", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    bridge.answer("inf:cards:list", held);
-    setTimeout(() => bridge.push("inf:cards", held));
+    bridge.answer("miko:cards:list", held);
+    setTimeout(() => bridge.push("miko:cards", held));
     return {};
   });
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("miko:overlay:start", { cardId: null });
+  bridge.answer("miko:overlay:ready", { ok: true });
+  bridge.answer("miko:overlay:pointer", { ok: true });
+  bridge.answer("miko:overlay:wide", { ok: true });
+  bridge.answer("miko:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL_WIDTH, HEIGHT);
   await openWindow(bridge);

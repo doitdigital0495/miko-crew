@@ -178,7 +178,7 @@ export class ProjectChanges {
         // The card's digest goes with the move, which compares it in the
         // same run as its write (`moveRepositories`).
         const args = (await actionRequest(dispatch, offer.action, offer.value)) as unknown[];
-        await dispatch("inf:repos:move", [...args, offer.before], { kind: "captain" });
+        await dispatch("miko:repos:move", [...args, offer.before], { kind: "captain" });
       } else {
         if (!isDeepStrictEqual(offer.before, await this.current(offer.action, offer.value)))
           throw new Error("The project changed since this card was written. Ask for a new card.");
@@ -257,11 +257,11 @@ export class ProjectChanges {
       actor.evidence?.trim()
     ) {
       const args = await actionRequest(dispatch, "project-move", value);
-      await dispatch("inf:repos:move", args, actor);
+      await dispatch("miko:repos:move", args, actor);
       return {
         text: JSON.stringify({
           action: "project-move",
-          current: actionValue("project-move", await dispatch("inf:projects:list", [])),
+          current: actionValue("project-move", await dispatch("miko:projects:list", [])),
         }),
       };
     }
@@ -347,7 +347,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
     .map((repo) => {
       const from = sources.get(repo.from);
       const now = from ? `${from.name} (${from.key})` : "";
-      return `<tr><th>${escapeCardText(repo.name)}</th><td class="inf-mono">${escapeCardText(now)}</td><td class="inf-mono">${after}</td></tr>`;
+      return `<tr><th>${escapeCardText(repo.name)}</th><td class="miko-mono">${escapeCardText(now)}</td><td class="miko-mono">${after}</td></tr>`;
     })
     .join("");
   const project = plan.target.name;
@@ -366,7 +366,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
         `<ul>${open
           .map(
             (task) =>
-              `<li><span class="inf-mono">${escapeCardText(task.key)}</span> ${escapeCardText(task.title)}</li>`,
+              `<li><span class="miko-mono">${escapeCardText(task.key)}</span> ${escapeCardText(task.title)}</li>`,
           )
           .join("")}</ul>`,
       );
@@ -387,7 +387,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
       `<ul>${leaving
         .map(
           (source) =>
-            `<li>${escapeCardText(source.name)} (<span class="inf-mono">${escapeCardText(source.key)}</span>)</li>`,
+            `<li>${escapeCardText(source.name)} (<span class="miko-mono">${escapeCardText(source.key)}</span>)</li>`,
         )
         .join("")}</ul>`,
     );
@@ -488,7 +488,7 @@ function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
   )
     .map(
       ([key, value]) =>
-        `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="inf-mono">${escapeCardText(words(key, now(key)))}</td><td class="inf-mono">${escapeCardText(words(key, value))}</td></tr>`,
+        `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="miko-mono">${escapeCardText(words(key, now(key)))}</td><td class="miko-mono">${escapeCardText(words(key, value))}</td></tr>`,
     )
     .join("")}</tbody></table>`;
 }

@@ -3,7 +3,7 @@ import type {
   PanelMoveResult,
   PanelProps,
   PanelTaskRow,
-} from "@infinitary/contracts";
+} from "@mikocrew/contracts";
 import {
   Disclosure,
   focusWithRing,
@@ -11,7 +11,7 @@ import {
   TaskStatusMark,
   taskStatusOf,
   useMinute,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import * as m from "./messages.generated";
 import styles from "./panel.css";

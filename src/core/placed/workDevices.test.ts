@@ -62,7 +62,7 @@ describe("a computer welcomed before the connection is attached", () => {
     ]);
     expect(devices.inReach(workGrant.deviceId)).toBe(true);
     expect(devices.controlling(viewGrant.deviceId)).toBe(true);
-    await expect(devices.ask(workGrant.deviceId, "inf:session:roster", [])).resolves.toEqual([]);
+    await expect(devices.ask(workGrant.deviceId, "miko:session:roster", [])).resolves.toEqual([]);
     await work.close();
     await view.close();
     await expect.poll(() => devices.inReach(workGrant.deviceId)).toBe(false);

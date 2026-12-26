@@ -383,7 +383,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
       const s = get();
       const newest = revertible(s.lastTurn, Date.now());
       if (!newest || changesOff(s.thisMac)) return;
-      const result = await window.infinitary.conversation.takeBack(newest.askId).catch(() => null);
+      const result = await window.mikocrew.conversation.takeBack(newest.askId).catch(() => null);
       // A refusal for a message already taken back still draws it so.
       if (!result || (result.outcome === "refused" && result.reason !== "taken-back")) return;
       set((now) => ({
@@ -528,7 +528,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
                 ...(replaces ? { replaces } : {}),
               }
             : text;
-        return window.infinitary.conversation.send(turn).then(
+        return window.mikocrew.conversation.send(turn).then(
           async () => {
             // The core answers once the message is saved, and its receipt
             // (`user_turn`) brought the message's id for Up. The last turn is

@@ -3,8 +3,8 @@
     {
       "id": "feedback-command",
       "kind": "feature",
-      "title": "Tell Infinitary's maker about a problem or an idea with /feedback",
-      "body": "Type /feedback and a few words in any message box, or choose Send feedback from the Help menu or command search. Firstmate drafts an issue for Infinitary's public project with the details needed to reproduce or plan it, and leaves out your names, folders, projects and sign-ins. A card shows the exact issue before anything is sent, and only your click publishes it, under your own GitHub account. Without a GitHub sign-in, the card opens GitHub's new-issue page with the report filled in.",
+      "title": "Tell the Miko Crew project about a problem or an idea with /feedback",
+      "body": "Type /feedback and a few words in any message box, or choose Send feedback from the Help menu or command search. Firstmate drafts an issue for Miko Crew's public project with the details needed to reproduce or plan it, and leaves out your names, folders, projects and sign-ins. A card shows the exact issue before anything is sent, and only your click publishes it, under your own GitHub account. Without a GitHub sign-in, the card opens GitHub's new-issue page with the report filled in.",
       "area": "message-box",
       "picture": {
         "dark": "feedback-command-dark.webp",

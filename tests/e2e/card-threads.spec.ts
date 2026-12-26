@@ -128,7 +128,7 @@ test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSettle, firstmateThread],
-    userDataDir: scratchDir("infinitary-card-threads-"),
+    userDataDir: scratchDir("miko-crew-card-threads-"),
   });
 });
 
@@ -449,9 +449,9 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await box.press("Enter");
   await sendControl.click({ force: true });
   await expect(box).toHaveValue("x".repeat(CARD_REPLY_MAX_CHARS + 1));
-  expect(
-    (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages,
-  ).toEqual([]);
+  expect((await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId)).messages).toEqual(
+    [],
+  );
   await box.fill("");
   await expect(limit).toHaveCount(0);
 
@@ -473,7 +473,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await expect(thread.getByText("Changed the title, the text and the choices")).toBeVisible();
   await expect(thread.getByText(FM_THREAD_REVISE_ANSWER)).toBeVisible({ timeout: 30_000 });
   expect(
-    (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages
+    (await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId)).messages
       .slice(0, 3)
       .map((message) => message.who),
   ).toEqual(["captain", "host", "firstmate"]);
@@ -498,7 +498,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await threadBox.press("Enter");
   await expect(thread.getByText(FM_THREAD_PROSE_ANSWER)).toBeVisible({ timeout: 30_000 });
   expect(await cardLeftAgain()).toBe(false);
-  const sent = (await page.evaluate((id) => window.infinitary.cards.thread(id), cardId)).messages;
+  const sent = (await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId)).messages;
   // The thread keeps his words apart from the settings the card sent with
   // them (FI3-617), and the author still reads the two together.
   const captainMessages = sent.filter((message) => message.who === "captain");
@@ -535,7 +535,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await expect(closeQuestion(page)).toHaveCount(0);
   await expect
     .poll(async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).some(
+      (await page.evaluate(() => window.mikocrew.cards.list())).some(
         (card) => card.id === cardId && card.minimized,
       ),
     )
@@ -587,7 +587,7 @@ test("an image rides a thread reply on a transport that supports it", async () =
   const before = mockProvider?.requestBodies().length ?? 0;
   await page.evaluate(
     async ({ id, png, text }) => {
-      await window.infinitary.cards.reply(id, {
+      await window.mikocrew.cards.reply(id, {
         text,
         images: [{ mimeType: "image/png", data: png }],
       });
@@ -628,8 +628,8 @@ test("an image rides a thread reply on a transport that supports it", async () =
  */
 async function windowCaughtUp(page: LaunchedApp["page"], cardId: string): Promise<void> {
   await page.evaluate(async (id) => {
-    await window.infinitary.cards.thread(id);
-    await window.infinitary.cards.list();
+    await window.mikocrew.cards.thread(id);
+    await window.mikocrew.cards.list();
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, cardId);
 }
@@ -667,7 +667,7 @@ test("a reply keeps the card shown with its thread while another card waits; an 
   await expect.poll(() => mockProvider?.heldThreadAnswers() ?? 0, { timeout: 30_000 }).toBe(1);
   const said = await page.evaluate(
     async (id) =>
-      (await window.infinitary.cards.thread(id)).messages.map((message) => [
+      (await window.mikocrew.cards.thread(id)).messages.map((message) => [
         message.who,
         message.text,
       ]),
@@ -717,7 +717,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
   const cardId = (await cardReply(page).row.getAttribute("data-card-reply")) ?? "";
   expect(cardId).toBeTruthy();
   const taskId = await page.evaluate(
-    async (id) => (await window.infinitary.cards.list()).find((card) => card.id === id)?.taskId,
+    async (id) => (await window.mikocrew.cards.list()).find((card) => card.id === id)?.taskId,
     cardId,
   );
   expect(taskId).toBeTruthy();
@@ -731,7 +731,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
   await cardLeave(page, shownEntry(page).locator("[data-card-pair]")).click();
   await expect(shownCard(page, THREAD_CARD_TITLE)).toBeHidden();
   expect(
-    (await page.evaluate(() => window.infinitary.cards.list())).find((card) => card.id === cardId)
+    (await page.evaluate(() => window.mikocrew.cards.list())).find((card) => card.id === cardId)
       ?.minimized,
   ).toBe(true);
 
@@ -742,7 +742,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
       () =>
         page.evaluate(
           async (id) =>
-            (await window.infinitary.tasks.board()).tasks.find((task) => task.id === id)?.activity,
+            (await window.mikocrew.tasks.board()).tasks.find((task) => task.id === id)?.activity,
           taskId,
         ),
       { message: "the crewmate's answering turn has ended", timeout: 30_000 },
@@ -751,7 +751,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
   await windowCaughtUp(page, cardId);
   expect(
     await page.evaluate(
-      async (id) => (await window.infinitary.cards.list()).some((card) => card.id === id),
+      async (id) => (await window.mikocrew.cards.list()).some((card) => card.id === id),
       cardId,
     ),
   ).toBe(true);
@@ -761,7 +761,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
 });
 
 test("ready waiting follows reachable choices through a reply, reload and return beside working siblings", async () => {
-  const userDataDir = scratchDir("infinitary-ready-waiting-");
+  const userDataDir = scratchDir("miko-crew-ready-waiting-");
   const db = openDatabase(userDataDir);
   const parent = seedTask(new TaskService({ db, strict: true }), {
     id: "ready-parent",
@@ -791,13 +791,13 @@ test("ready waiting follows reachable choices through a reply, reload and return
     const { page, mockProvider } = own;
     await page.evaluate(async () => {
       const order: { channel: "cards" | "board" | "delta"; value: unknown }[] = [
-        { channel: "cards", value: await window.infinitary.cards.list() },
-        { channel: "board", value: await window.infinitary.tasks.board() },
+        { channel: "cards", value: await window.mikocrew.cards.list() },
+        { channel: "board", value: await window.mikocrew.tasks.board() },
       ];
       (window as unknown as { __readyOrder: typeof order }).__readyOrder = order;
-      window.infinitary.cards.onCards((value) => order.push({ channel: "cards", value }));
-      window.infinitary.tasks.onBoard((value) => order.push({ channel: "board", value }));
-      window.infinitary.tasks.onBoardDelta((value) => order.push({ channel: "delta", value }));
+      window.mikocrew.cards.onCards((value) => order.push({ channel: "cards", value }));
+      window.mikocrew.tasks.onBoard((value) => order.push({ channel: "board", value }));
+      window.mikocrew.tasks.onBoardDelta((value) => order.push({ channel: "delta", value }));
     });
     await sendPrompt(
       page,
@@ -808,7 +808,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
         () =>
           page.evaluate(
             async (title) =>
-              (await window.infinitary.cards.list()).some((c) => c.title === title && !c.awaiting),
+              (await window.mikocrew.cards.list()).some((c) => c.title === title && !c.awaiting),
             THREAD_CARD_TITLE,
           ),
         { timeout: 30_000 },
@@ -816,7 +816,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
       .toBe(true);
     const key = await taskKey(page, `${THREAD_PROMPT_MARKER} ${THREAD_TREE_PROMPT_MARKER}`);
     const ready = await page.evaluate(async (key) => {
-      const board = await window.infinitary.tasks.board();
+      const board = await window.mikocrew.tasks.board();
       return board.tasks.find((t) => t.key === key);
     }, key);
     if (!ready?.waitingCardId) throw new Error("The ready task has no reachable decision.");
@@ -828,7 +828,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
       .poll(() =>
         page.evaluate(
           async (key) =>
-            (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key)?.activity,
+            (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === key)?.activity,
           siblingKey,
         ),
       )
@@ -843,20 +843,20 @@ test("ready waiting follows reachable choices through a reply, reload and return
     await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible();
     await showCard(page, "Another card remains in front");
     expect(
-      (await page.evaluate(() => window.infinitary.projects.list()))[0]?.counts.waitingOnYou,
+      (await page.evaluate(() => window.mikocrew.projects.list()))[0]?.counts.waitingOnYou,
     ).toBe(1);
     await pressRow(page, key);
     await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible();
     // Retire only the unrelated note so the reply screenshots are unambiguous.
-    await page.evaluate(() => window.infinitary.cards.noteDone("other-ready-note"));
+    await page.evaluate(() => window.mikocrew.cards.noteDone("other-ready-note"));
     await page.screenshot({ path: test.info().outputPath("ready-waiting-tree.png") });
     const states: unknown[] = [];
     const capture = async (name: string) => {
       const state = await page.evaluate(
         async (id) => ({
-          cards: await window.infinitary.cards.list(),
-          detail: await window.infinitary.tasks.detail(id),
-          projects: await window.infinitary.projects.list(),
+          cards: await window.mikocrew.cards.list(),
+          detail: await window.mikocrew.tasks.detail(id),
+          projects: await window.mikocrew.projects.list(),
         }),
         ready.id,
       );
@@ -926,7 +926,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).find(
+          (await page.evaluate(() => window.mikocrew.cards.list())).find(
             (card) => card.id === cardId,
           )?.title,
       )
@@ -957,7 +957,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
  * here is removed.
  */
 function pastePointer(paste: string): { before: string; after: string } {
-  initOverflowDir(scratchDir("infinitary-paste-pointer-"));
+  initOverflowDir(scratchDir("miko-crew-paste-pointer-"));
   const kept: MessageFile[] = [];
   const sent = withPastedFiles("", [{ text: paste }], kept);
   const path = kept[0]?.path;
@@ -992,13 +992,13 @@ test("a large paste in a card reply becomes a file and reaches the author with i
   const pointer = pastePointer(text);
   await expect
     .poll(async () => {
-      const thread = await page.evaluate((id) => window.infinitary.cards.thread(id), cardId);
+      const thread = await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId);
       return thread.messages.some(
         (message) => message.who === "captain" && message.text.includes(pointer.before),
       );
     })
     .toBe(true);
-  const thread = await page.evaluate((id) => window.infinitary.cards.thread(id), cardId);
+  const thread = await page.evaluate((id) => window.mikocrew.cards.thread(id), cardId);
   const words =
     thread.messages.find(
       (message) => message.who === "captain" && message.text.includes(pointer.before),

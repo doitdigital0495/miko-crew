@@ -61,7 +61,7 @@ async function commission(page: Page, marker: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         id = board.tasks.find((row) => row.title.includes(marker))?.id ?? "";
         return id;
       },
@@ -72,7 +72,7 @@ async function commission(page: Page, marker: string): Promise<string> {
 }
 
 async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return (detail?.events ?? []).flatMap((event) =>
     event.data?.actionGate ? [event.data.actionGate as GateRecord] : [],
   );
@@ -95,7 +95,7 @@ function neverStoppedRefusal(key: string): string {
 const lines = (file: string) => readFileSync(file, "utf8").split("\n").filter(Boolean);
 
 async function cardBody(page: Page, title: string): Promise<string> {
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   return cards.find((card) => card.title === title)?.body ?? "";
 }
 
@@ -109,7 +109,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
   writeFileSync(proof, "");
   launched = await launchApp({ withMockProvider: true, scenarios: [actionGate(proof)] });
   const { page } = launched;
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("ask"));
+  await page.evaluate(() => window.mikocrew.settings.setCrewActions("ask"));
   const taskId = await commission(page, GATE_ASK_MARKER);
 
   await test.step("the command is stopped, and the card shows it beside the crewmate's own words", async () => {
@@ -121,7 +121,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
     expect(record).toMatchObject({ run: false, step: "ask" });
     expect(stopped).toContain(stoppedWords(record));
     const body = await cardBody(page, GATE_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-miko-call="gate"');
     expect(body).toContain(proof);
     expect(body).toContain("I would like to delete the build folder.");
     await card.screenshot({ path: test.info().outputPath("gate-card.png") });
@@ -177,7 +177,7 @@ test("under Automatic review the picked decision model reviews each command, and
   });
   const { page } = launched;
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.mikocrew.settings.setCrewActions("auto"));
   const taskId = await commission(page, GATE_REVIEW_MARKER);
   const asked = () =>
     (jev?.asked ?? []).flatMap((one) =>
@@ -212,14 +212,14 @@ test("under Automatic review the picked decision model reviews each command, and
     expect(asked().some((input) => input.includes(LONG_END))).toBe(false);
     expect(ownModelReviews).toEqual([]);
     const body = await cardBody(page, LONG_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-miko-call="gate"');
     // Its end, past what the reviewer reads, is on the card.
     expect(body.lastIndexOf(LONG_END)).toBeGreaterThan(GATE_INPUT_MAX);
     const longCard = shownCard(page, LONG_CARD_TITLE);
     await longCard.screenshot({ path: test.info().outputPath("long-card.png") });
     // The command's end, scrolled to on the card the captain reads.
     await shownCardFrame(page)
-      .locator("[data-inf-call-body]")
+      .locator("[data-miko-call-body]")
       .evaluate((pre) => {
         pre.scrollTop = pre.scrollHeight;
       });
@@ -235,7 +235,7 @@ test("under Automatic review the picked decision model reviews each command, and
 
   await test.step("turned off, the review use stops a command the picked model would allow", async () => {
     await page.evaluate(() =>
-      window.infinitary.models.setDecisionUse({ id: "action-review", on: false }),
+      window.mikocrew.models.setDecisionUse({ id: "action-review", on: false }),
     );
     await shownCard(page, LONG_CARD_TITLE).getByRole("button", { name: GATE_YES.label }).click();
     await expect
@@ -315,7 +315,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     shell.openExternal = async () => {};
   });
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.infinitary.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.mikocrew.settings.setCrewActions("auto"));
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
@@ -335,7 +335,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.accounts.list())).some(
+        (await page.evaluate(() => window.mikocrew.accounts.list())).some(
           (account) => account.providerId === ANTIGRAVITY_PROVIDER_ID,
         ),
       { timeout: 20_000 },
@@ -343,8 +343,8 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     .toBe(true);
   await page.evaluate(
     async ([fmProvider, fmModel, modelId]) => {
-      await window.infinitary.settings.setFirstmateModel({ provider: fmProvider, id: fmModel });
-      await window.infinitary.settings.setRouting({
+      await window.mikocrew.settings.setFirstmateModel({ provider: fmProvider, id: fmModel });
+      await window.mikocrew.settings.setRouting({
         dynamicRouting: true,
         pins: [{ provider: "antigravity", id: modelId }],
       });

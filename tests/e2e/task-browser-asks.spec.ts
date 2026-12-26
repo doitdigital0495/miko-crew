@@ -84,8 +84,8 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
   const title = `${TASK_BROWSER_TAKE_MARKER}${url} open`;
   const detail = async (): Promise<TaskDetail> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);
-      return (row ? await window.infinitary.tasks.detail(row.id) : null) as TaskDetail;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((t) => t.title === wanted);
+      return (row ? await window.mikocrew.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });

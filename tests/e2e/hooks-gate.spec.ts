@@ -43,7 +43,7 @@ async function commission(page: Page, marker: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         id = board.tasks.find((row) => row.title.includes(marker))?.id ?? "";
         return id;
       },
@@ -54,7 +54,7 @@ async function commission(page: Page, marker: string): Promise<string> {
 }
 
 async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return (detail?.events ?? []).flatMap((event) =>
     event.data?.actionGate ? [event.data.actionGate as GateRecord] : [],
   );
@@ -62,7 +62,7 @@ async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
 
 test("a Pi crewmate is stopped by a hook the person turned on, and reads an after-call hook's words", async () => {
   test.setTimeout(180_000);
-  const proof = join(scratchDir("infinitary-hooks-gate-"), "ran.txt");
+  const proof = join(scratchDir("miko-crew-hooks-gate-"), "ran.txt");
   writeFileSync(proof, "");
   launched = await launchApp({
     withMockProvider: true,
@@ -89,12 +89,12 @@ test("a Pi crewmate is stopped by a hook the person turned on, and reads an afte
 
   await test.step("both hooks are turned on as the person would, at the fingerprint they saw", async () => {
     await page.evaluate(async () => {
-      const api = window.infinitary.settings;
+      const api = window.mikocrew.settings;
       const view = await api.changeHooks({ kind: "enabled", enabled: true });
       for (const row of view.rows)
         await api.changeHooks({ kind: "on", id: row.hook.id, fingerprint: row.hook.fingerprint });
     });
-    const view = await page.evaluate(() => window.infinitary.settings.getHooks());
+    const view = await page.evaluate(() => window.mikocrew.settings.getHooks());
     expect(view.rows.map((row) => row.state)).toEqual(["on", "on"]);
   });
 

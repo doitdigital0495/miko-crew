@@ -1,32 +1,32 @@
 ---
 source:
   start:
-    "78e6646d23bafc62"
+    "4467a90431a8b51d"
   "#when-a-new-version-is-out":
-    "d311cf916f598c83"
+    "60c47aa26b5e9584"
   "#a-mac-copy-from-the-downloads-page":
-    "fd5b2b314d8b1410"
+    "8bce4d8078600ce1"
   "#a-mac-copy-from-homebrew":
-    "c6ad36d0920072a7"
+    "01543bf8dff334d3"
   "#linux":
-    "e0ce30057f1435ea"
+    "75bb3bfdfc7007aa"
   "#windows":
-    "87eab9a58ad7fddf"
+    "98fb1f93516bb77f"
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "1405c36a95fea1a7"
-  "#remove-infinitary":
-    "6e29f8f528dc984c"
+    "77bb816f1c0af595"
+  "#remove-miko-crew":
+    "a9f6e33831a98126"
   "#what-deletes-your-saved-work":
-    "349e8a9a01aed78c"
-  "#reset-infinitary":
-    "a7ac295a17a2ec48"
-title: Cập nhật và gỡ bỏ Infinitary
-description: Cách từng kiểu cài đặt nhận phiên bản ổn định mới, và cách gỡ bỏ Infinitary mà vẫn giữ công việc đã lưu của bạn.
+    "f88a164f3e32925d"
+  "#reset-miko-crew":
+    "80958896b036b1c1"
+title: Cập nhật và gỡ bỏ Miko Crew
+description: Cách từng kiểu cài đặt nhận phiên bản ổn định mới, và cách gỡ bỏ Miko Crew mà vẫn giữ công việc đã lưu của bạn.
 ---
 
-Infinitary kiểm tra phiên bản ổn định mới vài giờ một lần.
+Miko Crew kiểm tra phiên bản ổn định mới vài giờ một lần.
 Việc kiểm tra không tải gì xuống, và không có gì được cài đặt cho đến khi bạn chọn.
 Bản cập nhật giữ nguyên công việc đã lưu của bạn.
 
@@ -40,28 +40,28 @@ Cài đặt → **Chung** cũng hiển thị như vậy, dưới mục **Phiên 
 
 - **Kiểm tra bản cập nhật** dưới mục **Phiên bản** trong Cài đặt → **Chung**.
 - **Kiểm tra bản cập nhật** trong tìm kiếm lệnh.
-- Trên Mac, **Kiểm tra bản cập nhật…** trong menu Infinitary.
+- Trên Mac, **Kiểm tra bản cập nhật…** trong menu Miko Crew.
 
-Bước tiếp theo tùy thuộc vào cách bạn đã cài đặt Infinitary.
+Bước tiếp theo tùy thuộc vào cách bạn đã cài đặt Miko Crew.
 
 ## Bản cho Mac tải từ trang tải xuống {#a-mac-copy-from-the-downloads-page}
 
 1. Nhấn **Cập nhật và khởi động lại**.
-2. Infinitary tải phiên bản mới xuống và kiểm tra mã kiểm tra cùng chữ ký Apple của phiên bản đó.
+2. Miko Crew tải phiên bản mới xuống và kiểm tra mã kiểm tra cùng chữ ký Apple của phiên bản đó.
 3. Ứng dụng lưu công việc của thủy thủ đoàn.
    Công việc đang chạy sẽ hoàn tất phần đang chạy trước, nên không có gì bị mất.
-4. Infinitary khởi động lại trên phiên bản mới và tiếp tục công việc mà bản cập nhật đã tạm dừng.
+4. Miko Crew khởi động lại trên phiên bản mới và tiếp tục công việc mà bản cập nhật đã tạm dừng.
 
 Trong khi chờ công việc đang chạy, **Cập nhật sau** cho phép bỏ qua bản cập nhật cho đến khi bạn chọn lại.
 Công việc của bạn vẫn tiếp tục.
 
-Nếu sau 2 phút công việc vẫn đang chạy, Infinitary dừng nó tại chỗ và cập nhật.
+Nếu sau 2 phút công việc vẫn đang chạy, Miko Crew dừng nó tại chỗ và cập nhật.
 Công việc đó tiếp tục sau khi khởi động lại.
 
-Nếu Infinitary không thể khởi động lại xong, nút sẽ hiển thị **Khởi động lại**.
+Nếu Miko Crew không thể khởi động lại xong, nút sẽ hiển thị **Khởi động lại**.
 Hãy nhấn lại nút đó khi công việc đang chạy của bạn đã dừng.
 
-Infinitary chỉ tự cập nhật khi chạy từ thư mục Ứng dụng.
+Miko Crew chỉ tự cập nhật khi chạy từ thư mục Ứng dụng.
 Nếu ứng dụng đang chạy từ ảnh đĩa, hãy kéo nó vào Ứng dụng, đẩy ảnh đĩa ra và mở bản trong Ứng dụng.
 
 ## Bản cho Mac cài bằng Homebrew {#a-mac-copy-from-homebrew}
@@ -74,18 +74,18 @@ brew update && brew upgrade --cask infinitary-labs/tap/infinitary
 ```
 
 Hãy chạy lệnh đó trong Terminal.
-Homebrew sẽ thoát Infinitary trong lúc thay thế ứng dụng, nên hãy mở lại Infinitary khi quá trình hoàn tất.
+Homebrew sẽ thoát Miko Crew trong lúc thay thế ứng dụng, nên hãy mở lại Miko Crew khi quá trình hoàn tất.
 
 ## Linux {#linux}
 
 - **Ubuntu, Debian, Fedora và openSUSE**, cài từ gói .deb hoặc .rpm: nhấn **Cài đặt**.
-  Infinitary tải phiên bản mới xuống, kiểm tra nó, lưu công việc của thủy thủ đoàn và hỏi mật khẩu của bạn, rồi khởi chạy lại.
-  Để Infinitary không hỏi mật khẩu nữa, hãy đánh dấu **Từ nay, cài đặt bản cập nhật không cần mật khẩu** bên cạnh **Cài đặt** một lần.
+  Miko Crew tải phiên bản mới xuống, kiểm tra nó, lưu công việc của thủy thủ đoàn và hỏi mật khẩu của bạn, rồi khởi chạy lại.
+  Để Miko Crew không hỏi mật khẩu nữa, hãy đánh dấu **Từ nay, cài đặt bản cập nhật không cần mật khẩu** bên cạnh **Cài đặt** một lần.
   Mật khẩu chỉ được hỏi lần đó, và các bản cập nhật sau sẽ cài đặt không cần mật khẩu, kể cả từ máy tính khác và trên máy tính bạn đã thêm.
   Trên máy tính không có màn hình, hãy chạy dòng lệnh mà Cài đặt → **Chung** hiển thị dưới mục **Phiên bản**, kèm **Sao chép dòng lệnh**, một lần trong cửa sổ dòng lệnh tại máy đó.
-  **Tắt** dưới mục **Phiên bản** sẽ hỏi lại mật khẩu từ bản cập nhật tiếp theo, và gỡ bỏ Infinitary cũng gỡ bỏ quyền này.
+  **Tắt** dưới mục **Phiên bản** sẽ hỏi lại mật khẩu từ bản cập nhật tiếp theo, và gỡ bỏ Miko Crew cũng gỡ bỏ quyền này.
 - **Một AppImage**: nhấn **Cài đặt**.
-  Infinitary thay tệp AppImage bằng phiên bản mới rồi khởi chạy lại, không cần mật khẩu.
+  Miko Crew thay tệp AppImage bằng phiên bản mới rồi khởi chạy lại, không cần mật khẩu.
   Ứng dụng cần có quyền thay đổi thư mục chứa AppImage.
 - **Arch, Omarchy và NixOS** cập nhật qua trình quản lý gói của riêng chúng.
   Thông báo hiển thị lệnh, kèm **Sao chép lệnh**; hãy chạy lệnh đó trong một cửa sổ dòng lệnh.
@@ -96,8 +96,8 @@ Khi đó thông báo sẽ hiển thị một lệnh để cài đặt thủ côn
 ## Windows {#windows}
 
 1. Nhấn **Cập nhật và khởi động lại**.
-2. Infinitary tải trình cài đặt mới xuống, kiểm tra mã kiểm tra của nó và lưu công việc của thủy thủ đoàn.
-3. Infinitary đóng lại, trình cài đặt thay thế ứng dụng, và Infinitary mở lại trên phiên bản mới.
+2. Miko Crew tải trình cài đặt mới xuống, kiểm tra mã kiểm tra của nó và lưu công việc của thủy thủ đoàn.
+3. Miko Crew đóng lại, trình cài đặt thay thế ứng dụng, và Miko Crew mở lại trên phiên bản mới.
 
 Nếu không thể cài đặt xong, không có gì thay đổi và công việc của thủy thủ đoàn vẫn tiếp tục.
 
@@ -127,55 +127,55 @@ Bản cài từ Homebrew chạy lệnh nâng cấp của Homebrew ngay khi Homeb
 Khi ứng dụng đó không thể tự cập nhật, chẳng hạn bản cài từ gói .deb hoặc .rpm, vốn hỏi mật khẩu, hàng của nó và một thẻ sẽ cho biết cần làm gì tại đó.
 
 Từ một máy tính điều khiển thuyền phó của bạn, bạn cũng có thể cập nhật máy tính nơi thuyền phó của bạn ở.
-Cài đặt → **Chung** có một hàng cho Infinitary trên máy tính đó.
+Cài đặt → **Chung** có một hàng cho Miko Crew trên máy tính đó.
 Khi máy tính đó có bản cập nhật sẵn sàng, hãy nhấn **Cập nhật** kèm theo tên của máy.
-Infinitary hỏi trước: ứng dụng nêu công việc đang chạy sẽ hoàn tất trước khi khởi động lại, và cho biết cần có người ở máy tính đó nếu phiên bản mới không khởi chạy.
+Miko Crew hỏi trước: ứng dụng nêu công việc đang chạy sẽ hoàn tất trước khi khởi động lại, và cho biết cần có người ở máy tính đó nếu phiên bản mới không khởi chạy.
 Trong khi công việc đó được lưu, **Cập nhật sau** cho phép bỏ qua bản cập nhật.
 Điện thoại của bạn cũng có thể bắt đầu bản cập nhật đó, sau khi hỏi bạn trước.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone và iPad](/vi/iphone-and-ipad/).
 
-## Gỡ bỏ Infinitary {#remove-infinitary}
+## Gỡ bỏ Miko Crew {#remove-miko-crew}
 
-Gỡ bỏ ứng dụng vẫn để nguyên công việc đã lưu của bạn, nên khi cài lại Infinitary, bạn sẽ tiếp tục từ chỗ đã dừng.
+Gỡ bỏ ứng dụng vẫn để nguyên công việc đã lưu của bạn, nên khi cài lại Miko Crew, bạn sẽ tiếp tục từ chỗ đã dừng.
 Nếu máy tính này chạy công việc cho một máy khác, hãy nhấn **Rời khỏi** trong Cài đặt → **Thiết bị** trước.
 
-- **Bản cho Mac tải từ trang tải xuống**: thoát Infinitary và chuyển ứng dụng từ Ứng dụng vào Thùng rác.
+- **Bản cho Mac tải từ trang tải xuống**: thoát Miko Crew và chuyển ứng dụng từ Ứng dụng vào Thùng rác.
 - **Bản cho Mac cài bằng Homebrew**: chạy `brew uninstall --cask infinitary` trong Terminal.
   Đừng bao giờ thêm `--zap`: tùy chọn đó xóa công việc đã lưu của bạn.
 - **Linux**: gỡ gói bằng trình cài đặt phần mềm hoặc trình quản lý gói bạn đã dùng để cài.
   Với AppImage, hãy xóa tệp đó.
-- **Windows**: trong Cài đặt Windows → **Ứng dụng** → **Ứng dụng đã cài đặt**, chọn **Gỡ cài đặt** trong menu của Infinitary.
+- **Windows**: trong Cài đặt Windows → **Ứng dụng** → **Ứng dụng đã cài đặt**, chọn **Gỡ cài đặt** trong menu của Miko Crew.
 
 Công việc đã lưu của bạn vẫn nằm trong `~/Library/Application Support/infinitary` trên Mac, trong `~/.config/infinitary` trên Linux, và trong `%APPDATA%\infinitary` trên Windows.
 
 ### Những gì xóa công việc đã lưu của bạn {#what-deletes-your-saved-work}
 
-Những việc sau sẽ xóa thư mục đó, cùng mọi thứ Infinitary đã giữ trong đó:
+Những việc sau sẽ xóa thư mục đó, cùng mọi thứ Miko Crew đã giữ trong đó:
 
 - `brew uninstall --zap`.
 - Một ứng dụng gỡ cài đặt có xóa cả các tệp hỗ trợ của ứng dụng.
 - Chuyển chính thư mục đó vào Thùng rác, hoặc xóa nó.
-- **Đặt lại Infinitary**, dành cho việc bắt đầu lại từ đầu: xem [Đặt lại Infinitary](#reset-infinitary).
+- **Đặt lại Miko Crew**, dành cho việc bắt đầu lại từ đầu: xem [Đặt lại Miko Crew](#reset-miko-crew).
 
 Trên một máy tính chạy công việc cho máy khác, thư mục đó chứa khóa riêng của máy, các bản sao làm việc và tệp của các tác vụ trên máy.
 Không có thư mục này, máy tính sẽ tham gia lại như một mục mới, và công việc mà máy chưa mang về sẽ bị mất.
 Xem [Một máy tính xuất hiện hai lần](/vi/troubleshooting/#a-computer-is-listed-twice).
 
-## Đặt lại Infinitary {#reset-infinitary}
+## Đặt lại Miko Crew {#reset-miko-crew}
 
-**Đặt lại Infinitary**, một hàng trong Cài đặt → **Chung**, đưa Infinitary trên máy tính này về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
-Thao tác này xóa mọi thứ Infinitary giữ trên máy tính này, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
+**Đặt lại Miko Crew**, một hàng trong Cài đặt → **Chung**, đưa Miko Crew trên máy tính này về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
+Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính này, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
 Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 Để chỉ xóa tác vụ, hãy dùng **Xóa sạch dữ liệu tác vụ**, hàng nằm ngay trên.
 
 1. Nhấn **Đặt lại**.
-   Infinitary cho biết những gì sẽ bị xóa và bao nhiêu tác vụ đang mở sẽ dừng.
-2. Nhấn **Đặt lại Infinitary**, hoặc **Giữ lại mọi thứ** để không thay đổi gì.
+   Miko Crew cho biết những gì sẽ bị xóa và bao nhiêu tác vụ đang mở sẽ dừng.
+2. Nhấn **Đặt lại Miko Crew**, hoặc **Giữ lại mọi thứ** để không thay đổi gì.
 3. Xác nhận đó là bạn theo cách máy tính của bạn yêu cầu, chẳng hạn bằng Touch ID hoặc mật khẩu.
-4. Infinitary thoát, rồi mở ở màn hình chào mừng như vừa cài đặt.
+4. Miko Crew thoát, rồi mở ở màn hình chào mừng như vừa cài đặt.
 
 Một máy tính chạy công việc cho máy khác sẽ rời khỏi máy đó trong quá trình đặt lại.
-Trên một máy tính điều khiển thuyền phó của bạn, hàng này đặt lại Infinitary trên cả hai máy tính: máy đó, và máy tính nơi thuyền phó của bạn ở.
+Trên một máy tính điều khiển thuyền phó của bạn, hàng này đặt lại Miko Crew trên cả hai máy tính: máy đó, và máy tính nơi thuyền phó của bạn ở.
 Nếu máy tính kia không phản hồi, không có gì được đặt lại trên cả hai máy.
 
-Khi Infinitary không thể mở, bạn vẫn có thể đặt lại: xem [Infinitary không thể khởi chạy](/vi/troubleshooting/#infinitary-could-not-start).
+Khi Miko Crew không thể mở, bạn vẫn có thể đặt lại: xem [Miko Crew không thể khởi chạy](/vi/troubleshooting/#miko-crew-could-not-start).

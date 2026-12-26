@@ -18,7 +18,7 @@ import { pressKey, runFromSearch, typeInto } from "./windowKeys";
  *   held by the core's own sign-in view.
  * - Data: a github.com sign-in already on file (`seedGitHubSignIn`), which
  *   the app's real health read checks against the local GitHub stand-in.
- * - Completion signal: `window.infinitary.forges.list()` answers the saved
+ * - Completion signal: `window.mikocrew.forges.list()` answers the saved
  *   identity, then none.
  * - Platform prerequisites: none beyond the hermetic launcher; nothing
  *   reaches github.com.
@@ -38,7 +38,7 @@ test.afterEach(async () => {
 });
 
 test("Commits as under the GitHub row saves a name and email, and goes back to Git's settings, by keys alone", async () => {
-  const userDataDir = scratchDir("infinitary-commit-identity-");
+  const userDataDir = scratchDir("miko-crew-commit-identity-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({ withMockProvider: true, userDataDir, env: github.env });
@@ -46,7 +46,7 @@ test("Commits as under the GitHub row saves a name and email, and goes back to G
   const saved = () =>
     page.evaluate(
       async () =>
-        (await window.infinitary.forges.list()).signIns.find((row) => row.host === "github.com")
+        (await window.mikocrew.forges.list()).signIns.find((row) => row.host === "github.com")
           ?.commitIdentity,
     );
   await expect.poll(saved, { timeout: 15_000 }).toBeNull();

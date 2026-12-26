@@ -45,7 +45,7 @@ export function toolsCrew(saved: Card[] = []): {
   cardStore: CardStore;
   supervisor: CrewSupervisor;
 } {
-  const paths = appPathsFor(scratchDir("infinitary-firstmate-tools-"));
+  const paths = appPathsFor(scratchDir("miko-crew-firstmate-tools-"));
   const db = freshDatabase();
   const repos = new RepoRegistry(db, paths.fleetDir);
   const tasks = new TaskService({ db, strict: true });

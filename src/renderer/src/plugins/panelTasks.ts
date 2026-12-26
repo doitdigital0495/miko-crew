@@ -12,7 +12,7 @@ import { z } from "zod";
  * key").
  *
  * A move is one of the six the task record's own buttons and the task
- * board make, and runs the same `inf:task:run` with the same write-time
+ * board make, and runs the same `miko:task:run` with the same write-time
  * checks, so it lands on the task's record as the captain's own, naming
  * the panel it came from. It counts only from his own click or key in that
  * page (`gate`); one made otherwise writes nothing and says so. Merge and
@@ -21,7 +21,7 @@ import { z } from "zod";
  * on the task's record, not a move, written only on his click or key.
  */
 
-/** The id a panel's or a card's frame moves a task through (`inf.action`). */
+/** The id a panel's or a card's frame moves a task through (`miko.action`). */
 export const PANEL_TASKS_ACTIONS = ["tasks.run", "tasks.pin"] as const;
 
 /**
@@ -36,7 +36,7 @@ const pinSchema = z.strictObject({
   pinned: z.boolean(),
 });
 
-/** What `inf:task:pin` needs from the window: a task's pin, from the panel the captain pressed it in. */
+/** What `miko:task:pin` needs from the window: a task's pin, from the panel the captain pressed it in. */
 export type TaskPinner = (
   taskId: string,
   pinned: boolean,
@@ -44,7 +44,7 @@ export type TaskPinner = (
 ) => Promise<PanelMoveResult>;
 
 const pinForReal: TaskPinner = (taskId, pinned, from) =>
-  window.infinitary.task.pin(taskId, pinned, from);
+  window.mikocrew.task.pin(taskId, pinned, from);
 
 const runSchema = z.strictObject({
   taskId: z.string().min(1).max(64),
@@ -52,7 +52,7 @@ const runSchema = z.strictObject({
   review: dropTaskReviewSchema.optional(),
 });
 
-/** What `inf:task:run` needs from the window: the task record's one way to move a task. */
+/** What `miko:task:run` needs from the window: the task record's one way to move a task. */
 export type TaskRunner = (
   taskId: string,
   op: z.infer<typeof taskLifecycleOpSchema>,
@@ -61,7 +61,7 @@ export type TaskRunner = (
 ) => Promise<PanelMoveResult>;
 
 const runForReal: TaskRunner = (taskId, op, review, from) =>
-  window.infinitary.task.run(taskId, op, review, from);
+  window.mikocrew.task.run(taskId, op, review, from);
 
 /**
  * `PanelProps.tasks` for one page of `panel`, its title naming it on the

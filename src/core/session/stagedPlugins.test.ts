@@ -30,7 +30,7 @@ import { ownFile, stagePluginTrees } from "./stagedPlugins";
  */
 describe("a plugin staged for a session", () => {
   it("is a copy of its own files that writes never carry back, and one plugin that cannot be copied costs only itself", async () => {
-    const home = scratchDir("infinitary-staged-plugins-home-");
+    const home = scratchDir("miko-crew-staged-plugins-home-");
     const kept = installClaudePlugin(home, { name: "claude-security" });
     const broken = installClaudePlugin(home, { name: "hookify" });
     chmodSync(join(broken.root, "scripts", "render_report.py"), 0o000);
@@ -44,7 +44,7 @@ describe("a plugin staged for a session", () => {
     const notes: string[] = [];
     const staged = await stagePluginTrees(
       turnedOnClaudePlugins(home, setting ?? { plugins: {}, skillsDir: false }),
-      scratchDir("infinitary-staged-plugins-"),
+      scratchDir("miko-crew-staged-plugins-"),
       (line) => notes.push(line),
     );
     chmodSync(join(broken.root, "scripts", "render_report.py"), 0o644);
@@ -63,7 +63,7 @@ describe("a plugin staged for a session", () => {
   });
 
   it("refuses a file a link turned to lead outside the plugin after it was listed, in the set and in the stage", async () => {
-    const home = scratchDir("infinitary-staged-plugin-moved-");
+    const home = scratchDir("miko-crew-staged-plugin-moved-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     linkOutsidePlugin(home, plugin.root);
     const listed = join(plugin.root, "scripts", "render_report.py");
@@ -79,7 +79,7 @@ describe("a plugin staged for a session", () => {
   });
 
   it("refuses a file that grew past its listed size, in the set and in the stage", async () => {
-    const home = scratchDir("infinitary-staged-plugin-grown-");
+    const home = scratchDir("miko-crew-staged-plugin-grown-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     const listed = join(plugin.root, "scripts", "render_report.py");
     const size = statSync(listed).size;

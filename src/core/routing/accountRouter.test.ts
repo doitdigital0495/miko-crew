@@ -355,7 +355,7 @@ describe("an account withheld from serving", () => {
  * A subscription with no quota reading anywhere must still be selectable.
  * Unknown quota is not zero quota - reading it as empty would bench a whole
  * subscription that is probably fine. OpenRouter is the standing example:
- * Infinitary reads no allowance for it.
+ * Miko Crew reads no allowance for it.
  */
 describe("selecting an account of a provider with no quota reading at all", () => {
   function openRouterPool(ids: string[]): AccountPool & { marked: string[] } {

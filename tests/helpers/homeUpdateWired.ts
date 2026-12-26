@@ -7,7 +7,7 @@ import { dispatcherHomeUpdates } from "../../src/core/update/homeUpdateWiring";
 export type WindowAsk = Parameters<OwnWindow["ask"]>[0];
 
 /**
- * The home's `inf:home-update:*` handlers as the core wires them on a Mac
+ * The home's `miko:home-update:*` handlers as the core wires them on a Mac
  * whose first mate a command started (`dispatcherHomeUpdates`), with work
  * still running. Only the window beside that first mate,
  * which installs the copy, is stood in: it records each request it is asked.

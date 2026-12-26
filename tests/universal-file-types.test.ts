@@ -59,7 +59,7 @@ const UNIVERSAL = dirname(universal.resolve("./package.json"));
 const FILE = execFileSync("sh", ["-c", "command -v file"], { encoding: "utf8" }).trim();
 
 function countingFile(): () => string[] {
-  const bin = scratchDir("infinitary-universal-file-");
+  const bin = scratchDir("miko-crew-universal-file-");
   const log = join(bin, "launches.log");
   writeFileSync(log, "");
   writeFileSync(
@@ -126,7 +126,7 @@ describe("the patched universal file listing", () => {
   it.skipIf(process.getuid?.() === 0)(
     "asks `file` about a file whose header cannot be read",
     async () => {
-      const tree = scratchDir("infinitary-universal-unreadable-");
+      const tree = scratchDir("miko-crew-universal-unreadable-");
       copyFileSync(join(FSEVENTS, "fsevents.node"), join(tree, "fsevents.node"));
       copyFileSync(join(UNIVERSAL, "package.json"), join(tree, "Info.plist"));
       copyFileSync(join(UNIVERSAL, "package.json"), join(tree, "unreadable.json"));

@@ -29,7 +29,7 @@ import {
 
 /**
  * INF-1228's approved plan, piece 3: "`infinitary link` prints a link for
- * another computer or a code for a phone", from the Infinitary running in
+ * another computer or a code for a phone", from the Miko Crew running in
  * this account. These hold the words it takes, what it reads when no app
  * answers, and the code it prints; tests/e2e/link-command.spec.ts holds the
  * built command beside a real run.
@@ -42,7 +42,7 @@ afterEach(() => {
 
 /** A data folder whose app answers at its door, with real pairing behind it. */
 async function answering(invite?: () => never) {
-  const data = scratchDir("infinitary-link-command-");
+  const data = scratchDir("miko-crew-link-command-");
   const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
   doors.push(
     await PhoneDoor.open({
@@ -68,11 +68,11 @@ function readCode(lines: readonly string[]): boolean[][] {
 
 describe("the words after link", () => {
   it("reads link after Chromium's switches, as the work mode reads work", () => {
-    expect(linkCommand(["Infinitary", "--no-sandbox", "link", "--phone"], false)).toEqual([
+    expect(linkCommand(["Miko Crew", "--no-sandbox", "link", "--phone"], false)).toEqual([
       "--phone",
     ]);
     expect(linkCommand(["electron", "out", "link"], true)).toEqual([]);
-    expect(linkCommand(["Infinitary", "status"], false)).toBeNull();
+    expect(linkCommand(["Miko Crew", "status"], false)).toBeNull();
   });
 
   it("asks for a computer's link by default, a phone's with --phone, and JSON with --json", () => {
@@ -84,7 +84,7 @@ describe("the words after link", () => {
   });
 
   it("says how to use it and ends with 2 for words it does not take", async () => {
-    const said = await runLinkCommand(["--qr"], scratchDir("infinitary-link-command-"));
+    const said = await runLinkCommand(["--qr"], scratchDir("miko-crew-link-command-"));
     expect(said).toEqual({ code: 2, out: "", error: `${LINK_WORDS.usage.join("\n")}\n` });
   });
 });
@@ -134,7 +134,7 @@ describe("asking the app running here", () => {
   // kind"), review R10: a list that leaves only other accounts on this
   // computer refuses a link, in Settings' words for what it still allows.
   it("names the kinds the organization allows when none reaches this computer over a network", async () => {
-    const data = scratchDir("infinitary-link-command-");
+    const data = scratchDir("miko-crew-link-command-");
     const said = await runLinkCommand([], data, undefined, async () => ({
       disableRemoteAccess: false,
       allowRemoteAccess: ["this-computer-users"],
@@ -157,7 +157,7 @@ describe("asking the app running here", () => {
   });
 
   it("reads no running app from no door, or a door an app that stopped left", async () => {
-    expect(await askForLink(scratchDir("infinitary-link-command-"), "computer")).toEqual({
+    expect(await askForLink(scratchDir("miko-crew-link-command-"), "computer")).toEqual({
       kind: "not-running",
     });
     const { data } = await answering();
@@ -174,27 +174,27 @@ describe("asking the app running here", () => {
   });
 
   it("reads an open app with no door as one that did not answer", async () => {
-    const data = scratchDir("infinitary-link-command-");
+    const data = scratchDir("miko-crew-link-command-");
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
     expect(await askForLink(data, "computer")).toEqual({ kind: "no-answer" });
   });
 
   // On Windows Chromium's lock is a file it holds open, which names no process to ask after.
   it("reads a Windows lock file an app holds as an app that did not answer, and one nobody holds as none", async () => {
-    const free = scratchDir("infinitary-link-command-");
+    const free = scratchDir("miko-crew-link-command-");
     expect(await askForLink(free, "phone", () => true, "win32")).toEqual({ kind: "not-running" });
     // An app that ended leaves its lock file behind, which any program may open for writing.
     writeFileSync(join(free, "lockfile"), "");
     expect(await askForLink(free, "phone", () => true, "win32")).toEqual({ kind: "not-running" });
     // A file this test may not write stands in for one Chromium holds open.
-    const held = scratchDir("infinitary-link-command-");
+    const held = scratchDir("miko-crew-link-command-");
     writeFileSync(join(held, "lockfile"), "", { mode: 0o444 });
     expect(await askForLink(held, "phone", () => false, "win32")).toEqual({ kind: "no-answer" });
     expect(await askForLink(held, "computer", () => false, "win32")).toEqual({ kind: "no-answer" });
   });
 
   it("reads an app that controls a first mate on another computer", async () => {
-    const data = scratchDir("infinitary-link-command-");
+    const data = scratchDir("miko-crew-link-command-");
     mkdirSync(join(data, "joined"));
     writeFileSync(join(data, "joined", "home.json"), "{}");
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
@@ -205,7 +205,7 @@ describe("asking the app running here", () => {
 describe("what it prints", () => {
   const link = (phone: boolean) => {
     const { link, expiresAt } = new DevicePairing({
-      dir: join(scratchDir("infinitary-link-command-"), "devices"),
+      dir: join(scratchDir("miko-crew-link-command-"), "devices"),
       interfaces: () => ({}),
     }).invite({ kind: "mac", ...(phone ? { phone } : {}) });
     return { kind: "link", link, expiresAt } as const;
@@ -238,7 +238,7 @@ describe("what it prints", () => {
     expect(said.out.split("\n")).toEqual([
       ...LINK_SAY.phone,
       // INF-7401's approved plan, piece 6: the phone's words name the live App Store listing.
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
+      "Get Miko Crew for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
       "",
       ...terminalCode(phoneCodeModules(invite.link)),
       "",
@@ -250,7 +250,7 @@ describe("what it prints", () => {
   });
 
   // The android-contract part: `infinitary link --phone` offers Google Play beside the App Store.
-  it("prints Google Play's line under the App Store's once Infinitary is listed there", () => {
+  it("prints Google Play's line under the App Store's once Miko Crew is listed there", () => {
     const invite = link(true);
     const now = invite.expiresAt - PAIRING_LINK_TTL_MS;
     const play = "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
@@ -262,16 +262,16 @@ describe("what it prints", () => {
       phoneAppStores(play),
     ).out.split("\n");
     expect(said.slice(LINK_SAY.phone.length, LINK_SAY.phone.length + 3)).toEqual([
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
-      `Get Infinitary for Android phones on Google Play. ${play}`,
+      "Get Miko Crew for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
+      `Get Miko Crew for Android phones on Google Play. ${play}`,
       "",
     ]);
     expect(
       linkOutput({ for: "phone", json: false }, invite, now, null, phoneAppStores(null))
         .out.split("\n")
-        .filter((line) => line.startsWith("Get Infinitary")),
+        .filter((line) => line.startsWith("Get Miko Crew")),
     ).toEqual([
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
+      "Get Miko Crew for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
     ]);
   });
 

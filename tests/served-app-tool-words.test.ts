@@ -344,7 +344,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     name: "review brief",
     text: renderReviewBrief(intent, "direct-pr", {
       builderTitle: "Fix the pin",
-      branch: "inf/fix-pin",
+      branch: "miko/fix-pin",
       headSha: "0123456789abcdef0123456789abcdef01234567",
       changedFiles: ["src/pin.ts"],
       builderReport: "Intent: fix pin. What changed: one line. Verified: tests. Risk: low.",
@@ -354,7 +354,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     name: "review brief (careful, earlier records left out)",
     text: renderReviewBrief(intent, "direct-pr", {
       builderTitle: "Fix the pin",
-      branch: "inf/fix-pin",
+      branch: "miko/fix-pin",
       headSha: "0123456789abcdef0123456789abcdef01234567",
       changedFiles: ["src/pin.ts"],
       builderReport: "Intent: fix pin. What changed: one line. Verified: tests. Risk: low.",

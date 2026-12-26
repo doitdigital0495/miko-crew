@@ -35,15 +35,15 @@ const READING_BODY =
   `<table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
   `<pre>pnpm release --plan two</pre>` +
   `<img src="${PICTURE_SRC}" alt="The release calendar" width="${PICTURE}" height="400">` +
-  `<div class="inf-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing moves to Tuesday.</p></div>` +
+  `<div class="miko-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing moves to Tuesday.</p></div>` +
   `<table data-fixed style="table-layout:fixed"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr>` +
   `<td><figure style="margin:0"><img data-in-cell src="${TALL_SRC}" alt="The calendar before" width="${PICTURE}" height="${PICTURE}"></figure></td>` +
   `<td><figure style="margin:0"><img src="${SMALL_SRC}" alt="The calendar after" width="800" height="200"></figure></td>` +
   `</tr></tbody></table>` +
   `<details open><summary>Evidence</summary><table data-folded><tr><th>Plan</th><th>Ships</th></tr><tr><td>Two</td><td>Tuesday</td></tr></table></details>` +
-  `<div class="inf-panel"><pre data-paneled>${"pnpm release --plan two ".repeat(12)}</pre></div>` +
+  `<div class="miko-panel"><pre data-paneled>${"pnpm release --plan two ".repeat(12)}</pre></div>` +
   `<details open><summary>Earlier plans</summary><section><table data-nested><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Monday</td></tr></table></section></details>` +
-  `<section class="inf-panel"><pre data-sectioned>${"pnpm release --plan one ".repeat(12)}</pre></section>` +
+  `<section class="miko-panel"><pre data-sectioned>${"pnpm release --plan one ".repeat(12)}</pre></section>` +
   `<section><table data-in-section><tr><th>Plan</th><th>Ships</th></tr><tr><td>Three</td><td>Friday</td></tr></table></section>`;
 // The first mate's revision after the captain saw the card: a new paragraph and a
 // new table, each drawn with a change bar.
@@ -75,10 +75,10 @@ function readBody(selectors: string[]): Read {
   }
   return {
     boxes,
-    marked: document.documentElement.getAttribute("data-inf-maximized"),
-    barOverlap: [...document.querySelectorAll<HTMLElement>("[data-inf-bar]")].map((bar) => {
+    marked: document.documentElement.getAttribute("data-miko-maximized"),
+    barOverlap: [...document.querySelectorAll<HTMLElement>("[data-miko-bar]")].map((bar) => {
       const anchor = bar.style.getPropertyValue("position-anchor");
-      const part = [...document.querySelectorAll("[data-inf-changed]")].find(
+      const part = [...document.querySelectorAll("[data-miko-changed]")].find(
         (changed) => getComputedStyle(changed).getPropertyValue("anchor-name") === anchor,
       ) as Element;
       return bar.getBoundingClientRect().right - part.getBoundingClientRect().left;
@@ -151,11 +151,11 @@ test("a maximized card in a wide window centres its text and drawing and widens 
     "table[data-fixed] td + td",
     "details",
     "table[data-folded]",
-    "div.inf-panel",
+    "div.miko-panel",
     "pre[data-paneled]",
     "details:has(table[data-nested])",
     "table[data-nested]",
-    "section.inf-panel",
+    "section.miko-panel",
     "pre[data-sectioned]",
     "table[data-in-section]",
   );
@@ -195,9 +195,9 @@ test("a maximized card in a wide window centres its text and drawing and widens 
   // A table in a folded section and code in a panel stay inside their box.
   for (const [inner, outer] of [
     ["table[data-folded]", "details"],
-    ["pre[data-paneled]", "div.inf-panel"],
+    ["pre[data-paneled]", "div.miko-panel"],
     ["table[data-nested]", "details:has(table[data-nested])"],
-    ["pre[data-sectioned]", "section.inf-panel"],
+    ["pre[data-sectioned]", "section.miko-panel"],
   ] as const) {
     const { left, width } = wide.boxes[inner] as Across;
     const box = wide.boxes[outer] as Across;

@@ -30,7 +30,7 @@ import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
 /**
- * A Mac downloads its own copy of Infinitary (docs/devices.md, "Adding a
+ * A Mac downloads its own copy of Miko Crew (docs/devices.md, "Adding a
  * computer by its address"): one a command added updates by download, and
  * one added by its address adds and updates by download, each with its count
  * and its fallback to this Mac's copy. macOS only, so every test here carries
@@ -65,7 +65,7 @@ for (const operation of ["download", "fallback"] as const) {
       test.setTimeout(120_000);
       process.env.PI_OFFLINE = "1";
       const standIn = (marker: string) => {
-        const bundle = join(scratchDir("infinitary-e2e-command-app-"), "Infinitary.app");
+        const bundle = join(scratchDir("miko-crew-e2e-command-app-"), "Infinitary.app");
         mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
         mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
         writeFileSync(join(bundle, "Contents", "MacOS", "Infinitary"), "#!/bin/sh\n", {
@@ -105,7 +105,7 @@ for (const operation of ["download", "fallback"] as const) {
         // trusts its certificate alone. The app started without them.
         process.env.HTTPS_PROXY = release.proxy;
         process.env.CURL_CA_BUNDLE = release.cert;
-        const dataDir = scratchDir("infinitary-e2e-command-mini-");
+        const dataDir = scratchDir("miko-crew-e2e-command-mini-");
         const at = command.indexOf(PAIRING_LINK_PREFIX);
         const joined = await joinHome({
           text: command.slice(at, command.indexOf("'", at)),
@@ -144,7 +144,7 @@ for (const operation of ["download", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __updateEvents?: unknown[] };
           seen.__updateEvents = [];
-          window.infinitary.events.on((event) => {
+          window.mikocrew.events.on((event) => {
             if (event.type === "device_update") seen.__updateEvents?.push(event);
           });
         });
@@ -240,7 +240,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
       );
       test.setTimeout(120_000);
       process.env.PI_OFFLINE = "1";
-      const gateDir = scratchDir("infinitary-download-start-");
+      const gateDir = scratchDir("miko-crew-download-start-");
       const gate = {
         when: operation === "add" ? ("join" as const) : ("update" as const),
         ready: join(gateDir, "ready"),
@@ -281,7 +281,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         await page.evaluate(() => {
           const seen = window as Window & { __downloadEvents?: unknown[] };
           seen.__downloadEvents = [];
-          window.infinitary.events.on((event) => {
+          window.mikocrew.events.on((event) => {
             if (event.type === "device_setup") seen.__downloadEvents?.push(event);
           });
         });

@@ -60,7 +60,7 @@ function programChoice(category: "model" | "thought_level") {
 }
 
 function accountVault() {
-  const paths = appPathsFor(scratchDir("infinitary-vault-"));
+  const paths = appPathsFor(scratchDir("miko-crew-vault-"));
   mkdirSync(paths.accountsDir, { recursive: true });
   // The entry a sign-in writes, which is also how an account saved before Antigravity was removed reads.
   writeFileSync(
@@ -137,7 +137,7 @@ function routing(vault: AccountVault) {
 }
 
 function program(scenario: AgyScenario) {
-  const dir = scratchDir("infinitary-antigravity-home-");
+  const dir = scratchDir("miko-crew-antigravity-home-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));
@@ -205,7 +205,7 @@ describe("a restored Antigravity account on this computer", () => {
           cutOff,
           Date.now(),
         ),
-      { served: { refresh: async () => undefined }, accountsDir: scratchDir("infinitary-vault-") },
+      { served: { refresh: async () => undefined }, accountsDir: scratchDir("miko-crew-vault-") },
     );
     const spec = codingSpec({
       binding,

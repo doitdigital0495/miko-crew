@@ -136,14 +136,14 @@ const cardScroll = (page: Page) =>
 
 test("keys of a person's own move as the arrows, End and Escape do, everywhere they work", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-keyboard-moves-");
+  const userDataDir = scratchDir("miko-crew-keyboard-moves-");
   seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
     await resizeWindow(app, page, { width: 1280, height: 820 });
     await expect(promptInput(page)).toBeVisible();
-    await page.evaluate((keys) => window.infinitary.keyboard.save(keys), OWN_KEYS);
+    await page.evaluate((keys) => window.mikocrew.keyboard.save(keys), OWN_KEYS);
     const down = () => pressWindowKey(app, "j", ["alt"]);
     const up = () => pressWindowKey(app, "k", ["alt"]);
 

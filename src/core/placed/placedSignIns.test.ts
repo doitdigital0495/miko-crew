@@ -157,9 +157,9 @@ it("carries only the opt-in to the running computer, which reads its own local f
   const system = JSON.stringify(api.requests[first]?.body.system);
   expect(system).toContain("Computer user's local style.");
   expect(system).toContain("Computer rivet rules.");
-  const open = sent.mock.calls.find((call) => call[1] === "inf:session:open");
+  const open = sent.mock.calls.find((call) => call[1] === "miko:session:open");
   expect(open).toBeDefined();
-  const [order] = workOrders["inf:session:open"].request.parse(open?.[2]);
+  const [order] = workOrders["miko:session:open"].request.parse(open?.[2]);
   expect(order?.spec.personalResources).toBe(true);
   expect(order?.spec.instructions).not.toContain("Computer user's local style.");
   expect(order?.spec.instructions).not.toContain(computerHome);
@@ -192,12 +192,12 @@ it("sends the home's summary point to the running computer with the open and eac
   await expect
     .poll(() => at.home().tasks.get("t-summary-point")?.outcome)
     .toBe("Summary point served.");
-  const open = sent.mock.calls.find((call) => call[1] === "inf:session:open");
-  const [order] = workOrders["inf:session:open"].request.parse(open?.[2]);
+  const open = sent.mock.calls.find((call) => call[1] === "miko:session:open");
+  const [order] = workOrders["miko:session:open"].request.parse(open?.[2]);
   expect(order?.spec.compaction).toEqual({ maxContextTokens: 150_000 });
   const prompts = sent.mock.calls
-    .filter((call) => call[1] === "inf:session:prompt")
-    .map((call) => workOrders["inf:session:prompt"].request.parse(call[2])[0].compaction);
+    .filter((call) => call[1] === "miko:session:prompt")
+    .map((call) => workOrders["miko:session:prompt"].request.parse(call[2])[0].compaction);
   expect(prompts).toEqual([{ maxContextTokens: 150_000 }, { maxContextTokens: 500_000 }]);
   sent.mockRestore();
 });

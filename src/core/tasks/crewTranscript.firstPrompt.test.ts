@@ -33,7 +33,7 @@ const SESSION = "5a1d2c3e-0f00-4bcd-8e11-2a6f0c9d7b10";
 
 describe("the Crewmate tab's first prompt, as the crew assembles it", () => {
   it("reads the brief and its turn's context apart from a captain's line whose file quotes that context, when the prompt the session holds is a retry of one it refused, reading the brief back only when it moved", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-first-prompt-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-first-prompt-overflow-"));
     const crewmate = fakeCrewmate();
     const h = setup(crewmate);
     const install = deferred<{ outcome: "skipped" }>();
@@ -108,7 +108,7 @@ describe("the Crewmate tab's first prompt, as the crew assembles it", () => {
     await vi.waitFor(() => expect(accepted).toHaveLength(2));
     expect(accepted[1]).toContain(repeat);
 
-    const root = scratchDir("infinitary-crew-first-prompt-");
+    const root = scratchDir("miko-crew-crew-first-prompt-");
     const dir = join(root, taskId, "sessions");
     mkdirSync(dir, { recursive: true });
     writeFileSync(
@@ -190,7 +190,7 @@ describe("the Crewmate tab's first prompt, as the crew assembles it", () => {
   // by its own sender: in a first prompt the session took only once rebuilt, and in a retry batch
   // the sweep steered after both deliveries failed. A file's text never shows.
   it("reads a captain's line and the first mate's message delivered together as each sender's, in a first prompt and in a retry batch", async () => {
-    initOverflowDir(scratchDir("infinitary-crew-first-prompt-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-crew-first-prompt-overflow-"));
     const crewmate = fakeCrewmate();
     const h = setup(crewmate);
     const install = deferred<{ outcome: "skipped" }>();
@@ -260,7 +260,7 @@ describe("the Crewmate tab's first prompt, as the crew assembles it", () => {
       order: String(crewmate.steer.mock.calls[0]?.[2]),
     });
 
-    const root = scratchDir("infinitary-crew-co-delivered-");
+    const root = scratchDir("miko-crew-crew-co-delivered-");
     const dir = join(root, taskId, "sessions");
     mkdirSync(dir, { recursive: true });
     writeFileSync(

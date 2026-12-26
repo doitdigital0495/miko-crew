@@ -47,10 +47,10 @@ describe("the frame document", () => {
   it("marks a card's page held, and no other document (FI3-871)", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
     expect(buildFrameDocument({ ...parts, held: true })).toContain(
-      '<html lang="en" dir="ltr" data-theme="dark" data-inf-held>',
+      '<html lang="en" dir="ltr" data-theme="dark" data-miko-held>',
     );
     expect(buildFrameDocument(parts)).toContain('<html lang="en" dir="ltr" data-theme="dark">');
-    expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-inf-held/);
+    expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-miko-held/);
   });
 
   // INF-3674's approved plan: a right-to-left language ships in the first round, so a frame runs the way the window does.

@@ -20,7 +20,7 @@ import { openSize, openWindow } from "./window";
 /** The words of every turn the window sent, as sent. */
 function sentTexts(bridge: FakeBridge): string[] {
   return bridge
-    .requests("inf:converse")
+    .requests("miko:converse")
     .map(([turn]) => (typeof turn === "string" ? turn : (turn.text ?? "")));
 }
 
@@ -53,7 +53,7 @@ const pasteChips = () => document.querySelectorAll("[data-voice-input-paste]");
 
 test("the message box adds lines, pastes, recalls and undoes as the captain types, and sends the words as typed", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);

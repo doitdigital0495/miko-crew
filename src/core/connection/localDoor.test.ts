@@ -39,7 +39,7 @@ const LOCAL_GRANT = {} as DeviceGrant;
 // loopback door its key admits, with no pairing and no row on the list of devices.
 describe("the local door", () => {
   async function withDoor() {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("miko-crew-local-door-"), "local-door");
     const at = await home({ localDoor: door });
     await at.connection.settled();
     const local = () => connectClient(LOCAL_GRANT, { open: () => dialLocalDoor(door), as: "view" });
@@ -50,7 +50,7 @@ describe("the local door", () => {
   // from a run that is being replaced is never taken for the run started again
   // (docs/connection.md, "The local door"; docs/view.md, "Joining").
   it("names the run that opened it, and a socket dialed through it reached that run", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("miko-crew-local-door-"), "local-door");
     const run = { pid: 4242, startedAt: "2026-11-20T08:00:00.000Z" };
     const at = await home({ localDoor: door, localDoorRun: run });
     await at.connection.settled();
@@ -105,7 +105,7 @@ describe("the local door", () => {
     if (!stays) return;
     await expect(client.invoke(stays, [{}])).rejects.toThrow("malformed request");
     expect(at.asked).toEqual([{ channel: stays, args: [{}], actor: { kind: "captain" } }]);
-    await expect(client.invoke("inf:work:progress", [{}])).rejects.toThrow(
+    await expect(client.invoke("miko:work:progress", [{}])).rejects.toThrow(
       "asked only by a computer that runs work",
     );
     expect(at.asked).toHaveLength(1);
@@ -124,7 +124,7 @@ describe("the local door", () => {
     changed(at.events);
     const [toWindow, toCommand] = await Promise.all(
       [window, command].map((client) =>
-        client.push((push) => push.channel === "inf:models:changed"),
+        client.push((push) => push.channel === "miko:models:changed"),
       ),
     );
     // One push reaches both, under the same number.
@@ -149,7 +149,7 @@ describe("the local door", () => {
   });
 
   it("answers no pairing on the door, and a key from an earlier door no longer opens it", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("miko-crew-local-door-"), "local-door");
     const first = await home({ localDoor: door });
     await first.connection.settled();
     const earlier = readLocalDoor(door);
@@ -174,7 +174,7 @@ describe("the local door", () => {
   // The full journey suite's update-channels journey: a first mate standing in a newer contract
   // still takes changes from its own window, which is the same build on the same computer.
   it("lets a local client change things whatever contract the first mate says it is on", async () => {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("miko-crew-local-door-"), "local-door");
     const newerMajor = Number(PROTOCOL_VERSION.split(".")[0]) + 5;
     const at = await home({
       localDoor: door,
@@ -184,8 +184,8 @@ describe("the local door", () => {
     await at.connection.settled();
     const client = await connectClient(LOCAL_GRANT, { open: () => dialLocalDoor(door) });
     expect(client.welcome.access).toBe("full");
-    await expect(client.invoke("inf:cards:act", ["card-1"])).rejects.toThrow("malformed request");
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:cards:act"]);
+    await expect(client.invoke("miko:cards:act", ["card-1"])).rejects.toThrow("malformed request");
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["miko:cards:act"]);
     await client.close();
   });
 
@@ -230,7 +230,7 @@ describe("the local door", () => {
     });
     expect(back.welcome.catchUp).toBe("replay");
     expect(back.pushes.map((push) => [push.seq, push.channel])).toEqual([
-      [cursor.seq + 1, "inf:models:changed"],
+      [cursor.seq + 1, "miko:models:changed"],
     ]);
     await back.close();
   });
@@ -243,7 +243,7 @@ describe("the local door", () => {
     at.pairing.remove(grant.deviceId);
     await expect.poll(() => at.connection.listening()).toEqual([]);
     changed(at.events);
-    await client.push((push) => push.channel === "inf:models:changed");
+    await client.push((push) => push.channel === "miko:models:changed");
     expect(at.connection.localDoor()).not.toBeNull();
     await client.close();
   });
@@ -258,7 +258,7 @@ describe("the local door", () => {
  */
 describe("the local door's yes at this computer", () => {
   async function withCaller(crew: string | undefined) {
-    const door = join(scratchDir("infinitary-local-door-"), "local-door");
+    const door = join(scratchDir("miko-crew-local-door-"), "local-door");
     const seen: { clientPort: number; serverPort: number }[] = [];
     const at = await home({
       localDoor: door,
@@ -273,15 +273,15 @@ describe("the local door's yes at this computer", () => {
   }
 
   it("refuses an answer from a program the crew started, before it reaches the yes", async () => {
-    const at = await withCaller("A program Infinitary started asked.");
+    const at = await withCaller("A program Miko Crew started asked.");
     await expect(
-      at.local.invoke("inf:local-yes:answer", ["0b5d1c38-7a0e-4e8b-9f61-2a3c4d5e6f70", "allow"]),
-    ).rejects.toThrow("A program Infinitary started asked.");
-    await expect(at.local.invoke("inf:local-yes:end", [])).rejects.toThrow(
-      "A program Infinitary started asked.",
+      at.local.invoke("miko:local-yes:answer", ["0b5d1c38-7a0e-4e8b-9f61-2a3c4d5e6f70", "allow"]),
+    ).rejects.toThrow("A program Miko Crew started asked.");
+    await expect(at.local.invoke("miko:local-yes:end", [])).rejects.toThrow(
+      "A program Miko Crew started asked.",
     );
-    expect(at.asked.map((each) => each.channel)).not.toContain("inf:local-yes:answer");
-    expect(at.asked.map((each) => each.channel)).not.toContain("inf:local-yes:end");
+    expect(at.asked.map((each) => each.channel)).not.toContain("miko:local-yes:answer");
+    expect(at.asked.map((each) => each.channel)).not.toContain("miko:local-yes:end");
     expect(at.seen).toHaveLength(2);
     // It read the socket's own two loopback ports, which name the program at the other end.
     expect(at.seen[0]?.clientPort).toBeGreaterThan(0);
@@ -291,10 +291,10 @@ describe("the local door's yes at this computer", () => {
   it("passes the person's own answer on, and reads nothing for a channel that is not theirs", async () => {
     const at = await withCaller(undefined);
     await at.local
-      .invoke("inf:local-yes:answer", ["0b5d1c38-7a0e-4e8b-9f61-2a3c4d5e6f70", "allow"])
+      .invoke("miko:local-yes:answer", ["0b5d1c38-7a0e-4e8b-9f61-2a3c4d5e6f70", "allow"])
       .catch(() => undefined);
-    expect(at.asked.map((each) => each.channel)).toContain("inf:local-yes:answer");
-    await at.local.invoke("inf:local-yes:get", []).catch(() => undefined);
+    expect(at.asked.map((each) => each.channel)).toContain("miko:local-yes:answer");
+    await at.local.invoke("miko:local-yes:get", []).catch(() => undefined);
     expect(at.seen).toHaveLength(1);
   });
 });

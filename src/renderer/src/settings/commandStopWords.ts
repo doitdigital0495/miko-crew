@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 
 /**
- * Beside Infinitary started by a command (docs/run.md, "Quit and Stop"):
+ * Beside Miko Crew started by a command (docs/run.md, "Quit and Stop"):
  * the Settings → General row that offers Stop, since quitting closes only
  * the window, and what Start at login starts there. From the catalog
  * (docs/i18n.md): the window words each when it draws it; these are the

@@ -18,7 +18,7 @@ beforeEach(() => {
 });
 
 function store() {
-  const home = scratchDir("infinitary-claude-store-");
+  const home = scratchDir("miko-crew-claude-store-");
   const dir = join(home, ".claude");
   mkdirSync(dir);
   return { home, dir, env: { HOME: home, USER: "reader" } };

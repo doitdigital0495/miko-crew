@@ -1154,7 +1154,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await tick();
       const card = cards().find((entry) => entry.id === cardId);
       expect(card?.body).toContain(
-        `<span class="inf-foot-k">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}">${REVIEW_WORDS.pass}</span>`,
+        `<span class="miko-foot-k">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}">${REVIEW_WORDS.pass}</span>`,
       );
       // The review risk note remains; retired findings counts do not ride it.
       expect(card?.body).toContain('title="Passed 0123456 · risk low. one test file changed."');
@@ -1652,7 +1652,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const base = tasks.create({ id: "base", title: "Add the export", prompt: "p", repoId: null });
       tasks.placement.setBuiltOn(builderId, {
         task: base.key,
-        branch: "inf/export",
+        branch: "miko/export",
         head: APPROVED,
       });
       const transcript = "pnpm test src/meter.test.ts: 10 of 10 passed\n";

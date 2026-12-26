@@ -25,7 +25,7 @@ export function DeviceSignInWait({ device, line }: { device: DeviceSignIns; line
   const retry = async () => {
     setError(null);
     try {
-      const { asked } = await window.infinitary.devices.fixWork(device.deviceId);
+      const { asked } = await window.mikocrew.devices.fixWork(device.deviceId);
       if (!asked) setError(m.settingsDevicesTryAgainFailed());
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : m.settingsDevicesTryAgainFailed());

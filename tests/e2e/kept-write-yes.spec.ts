@@ -171,7 +171,7 @@ async function rowTitled(page: Page, title: string): Promise<{ id: string; key: 
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         const found = board.tasks.find((one) => one.title === title);
         row = { id: found?.id ?? "", key: found?.key ?? "" };
         return row.id;
@@ -196,7 +196,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
 
   await send(page, SEND_ON_DIRECTION.ask);
   const row = await rowTitled(page, SEND_ON_DIRECTION.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id);
   await expect
     .poll(() => github?.commentsOn(STUB_OPEN_ISSUE), { timeout: 60_000 })
     .toEqual([KEPT_REPLY]);
@@ -206,7 +206,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
       `${KEPT_REPLY_OUTCOME}Sent once on d:${INTAKE_DIRECTION.id}, which still stands, with no card`,
     );
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([REPLY_CALL]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.map((card) => card.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
   expect(keptAsks(userDataDir, row.id)).toMatchObject([
     {
@@ -254,7 +254,7 @@ test("a side-effect task's reply that names no yes waits for the captain's click
 
   await send(page, SEND_ON_CLICK.ask);
   const row = await rowTitled(page, SEND_ON_CLICK.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id);
   const card = shownCard(page, KEPT_REPLY_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 60_000 });
   expect(github?.requests()).not.toContain(REPLY_CALL);
@@ -287,14 +287,14 @@ test("a side-effect task's reply that names a direction never heard from the cap
 
   await send(page, SEND_ON_UNHEARD.ask);
   const row = await rowTitled(page, SEND_ON_UNHEARD.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
     .toContain(`${KEPT_REPLY_OUTCOME}${notStandingWords(SEND_ON_UNHEARD.allowance)}`);
   expect(github?.requests()).not.toContain(REPLY_CALL);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
   expect(keptAsks(userDataDir, row.id)).toEqual([]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.map((card) => card.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
 });
 
@@ -306,7 +306,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
 
   await send(page, SEND_AS_READER.ask);
   const row = await rowTitled(page, SEND_AS_READER.title);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id);
   await expect
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
     .toContain(passedNothingWords(SEND_AS_READER.allowance));
@@ -314,14 +314,14 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (one) => one.title === title,
         ),
       { timeout: 45_000 },
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-miko-ask-row]");
   await expect(rows).toHaveCount(1, { timeout: 45_000 });
   await expect(rows.nth(0)).toContainText(REPLY_CALL);
   expect(github?.requests()).not.toContain(REPLY_CALL);
@@ -342,7 +342,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   const { page } = await launch(userDataDir);
   const direction = async () => {
     const read = await page.evaluate(
-      (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+      (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
       STANDING_DIRECTION.id,
     );
     return read.state === "ready" ? read.direction : undefined;
@@ -372,7 +372,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   // kept write cannot carry one.
   await send(page, SEND_TO_STAND.ask);
   const row = await rowTitled(page, SEND_TO_STAND.title);
-  const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-inf-call="standing"]');
+  const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-miko-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
   expect(
     (launched?.mockProvider?.requestBodies() ?? []).some(
@@ -384,7 +384,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   ).toBe(true);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
 
-  const cardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const cardId = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (one) => one.title === KEPT_REPLY_CARD_TITLE,
   )?.id;
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
@@ -426,7 +426,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
     .toMatchObject([
       { yes: `d:${STANDING_DIRECTION.id}`, outcome: { kind: "answered", status: 201 } },
     ]);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.filter((one) => one.title === KEPT_REPLY_CARD_TITLE)).toEqual([]);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([
     REPLY_CALL,

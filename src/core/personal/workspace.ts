@@ -2,7 +2,7 @@ import { mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { PERSONAL_AGENTS_MD } from "./seed/agentsMd";
-import { INFINITARY_ENV_DTS } from "./seed/infinitaryEnv.generated";
+import { INFINITARY_ENV_DTS } from "./seed/mikoCrewEnv.generated";
 import { PERSONAL_TSCONFIG_JSON } from "./seed/tsconfigJson";
 import { seedWorkspaceSkills } from "./workspaceSkills";
 
@@ -32,16 +32,19 @@ export type ManagedFile = { path: string; content: string };
 
 export const MANAGED_FILES: readonly ManagedFile[] = [
   { path: "AGENTS.md", content: PERSONAL_AGENTS_MD },
-  { path: "infinitary-env.d.ts", content: INFINITARY_ENV_DTS },
+  { path: "miko-crew-env.d.ts", content: INFINITARY_ENV_DTS },
   { path: "tsconfig.json", content: PERSONAL_TSCONFIG_JSON },
 ];
 
 /**
- * Managed files the app no longer ships, removed at the next seed:
- * `firstmate-env.d.ts` is `infinitary-env.d.ts` since the Infinitary rename,
- * and the two side by side would declare every type twice.
+ * Managed files the app no longer ships, removed at the next seed: the
+ * names `miko-crew-env.d.ts` had in earlier versions, since two side by
+ * side would declare every type twice.
  */
-export const RETIRED_MANAGED_FILES: readonly string[] = ["firstmate-env.d.ts"];
+export const RETIRED_MANAGED_FILES: readonly string[] = [
+  "firstmate-env.d.ts",
+  "infinitary-env.d.ts",
+];
 
 export type SeedResult = {
   /** The directory (or its git repo) did not exist before this boot. */

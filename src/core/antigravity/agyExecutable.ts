@@ -72,7 +72,7 @@ export type AntigravityAppOptions = {
  * Whether Google's Antigravity desktop app or Antigravity IDE is on this
  * computer, which runs no `agy` by itself: Google's pages list the app, the
  * IDE and the command-line program as separate installs, and only the last
- * is what Infinitary runs. Read on macOS alone, where Google's install page
+ * is what Miko Crew runs. Read on macOS alone, where Google's install page
  * says to drag the app into Applications, and both bundles' names start with
  * Antigravity (`Antigravity.app`, the IDE's disk image `Antigravity IDE.dmg`).
  * Windows and Linux are never read: Google's pages name no install folder

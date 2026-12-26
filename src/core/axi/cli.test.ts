@@ -183,7 +183,7 @@ describe("the isolated task AXI runtime", () => {
   // ask, place and --how details verbatim alongside its existing description, and CREWMATE_SECRETS_LINE points to it.
   it("carries the moved secrets ask, place and --how sentences verbatim in secrets command help", async () => {
     const movedSentences = [
-      "When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Infinitary draws its own field for the captain, and you hear once which reference was kept, never the value.",
+      "When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: Miko Crew draws its own field for the captain, and you hear once which reference was kept, never the value.",
       "A place is only a short label such as staging that tells two secrets of one name apart.",
       "When the captain must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes.",
     ];
@@ -211,7 +211,7 @@ describe("the isolated task AXI runtime", () => {
         expect(description, `${argv.join(" ")} missing: ${sentence}`).toContain(sentence);
       }
       expect(description).toContain(
-        "Ask the captain to keep a secret, by name and reason, never a value: Infinitary draws its own field for them.",
+        "Ask the captain to keep a secret, by name and reason, never a value: Miko Crew draws its own field for them.",
       );
     }
     expect(CREWMATE_SECRETS_LINE).toContain("`infinitary-secrets-axi ask --help`");

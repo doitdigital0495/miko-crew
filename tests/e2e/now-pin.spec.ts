@@ -31,7 +31,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const OLD_TITLE = "Retire the lighthouse page";
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-now-pin-");
+  const userDataDir = scratchDir("miko-crew-now-pin-");
   const db = openDatabase(userDataDir);
   const now = Date.now();
   let clock = now - 9 * DAY;
@@ -60,7 +60,7 @@ function seeded(): string {
 
 const pinnedAt = (page: Page, id: string) =>
   page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId).then((task) => task.pinnedAt ?? null),
+    (taskId) => window.mikocrew.tasks.detail(taskId).then((task) => task.pinnedAt ?? null),
     id,
   );
 
@@ -69,7 +69,7 @@ test("a row's pin keeps its task at the top of Tasks by keys and by the pointer,
   const { app, page, close } = await launchApp({ userDataDir: seeded(), withMockProvider: true });
   try {
     const key = async (id: string) =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
     const firstKey = await key("pn-first");
     const secondKey = await key("pn-second");
     const oldKey = await key("pn-old");

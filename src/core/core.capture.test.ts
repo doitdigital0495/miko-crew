@@ -38,7 +38,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
  * Capture (task-system P1, design section 6, acceptance in section 12): the
  * seven turn shapes the six-way contract produces - answer, ask, steer,
  * spawn, settle, operate, and a turn that does nothing - each driven through
- * `inf:converse` against a real Pi session scripted by the e2e mock provider,
+ * `miko:converse` against a real Pi session scripted by the e2e mock provider,
  * and each ending with exactly one ask attached to a task. Plus the hinted
  * fallback: a turn that names a task and does nothing lands on that task.
  *
@@ -96,7 +96,7 @@ describe("capture: every captain ask lands in a task", () => {
 
   async function turn(payload: string | { text: string; taskId?: string }): Promise<AskRecord> {
     const before = new Set(core.services.tasks.capture.listAsks().map((ask) => ask.id));
-    await core.dispatch("inf:converse", [payload]);
+    await core.dispatch("miko:converse", [payload]);
     const opened = core.services.tasks.capture.listAsks().find((ask) => !before.has(ask.id));
     if (!opened) throw new Error("the turn opened no ask");
     turnAsks.push(opened.id);
@@ -142,7 +142,7 @@ describe("capture: every captain ask lands in a task", () => {
       .snapshot()
       .find((c) => c.title === SETUP_CARD_WORDS.title(basename(adoptDir)));
     expect(asked?.gate?.ref).toBe(card?.id);
-    await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+    await core.dispatch("miko:cards:act", [card?.id ?? "", "add", "chrome"]);
     await waitFor(() => core.services.repos.list().some((r) => r.path === adoptDir), 30_000);
     expect(core.services.tasks.get(ask.taskId ?? "")).toMatchObject({
       status: "done",
@@ -155,7 +155,7 @@ describe("capture: every captain ask lands in a task", () => {
     expect(task?.closedReason).toBe("settled");
     const repoId = task?.repoId ?? "";
     expect(core.services.repos.managesProjectPath(repoId, adoptDir)).toBe(true);
-    const board = await core.dispatch("inf:tasks:board", []);
+    const board = await core.dispatch("miko:tasks:board", []);
     expect(board.projects[0]?.id).toBe("scratch");
     expect(board.projects.find((project) => project.id === `proj-${repoId}`)?.repo?.name).toBe(
       core.services.repos.get(repoId)?.name,
@@ -187,7 +187,7 @@ describe("capture: every captain ask lands in a task", () => {
     const card = core.services.supervisor.cards.snapshot().find((c) => c.id === cardId);
     expect(card?.actions.length).toBeGreaterThan(0);
     const choice = card?.actions.find((action) => action.id !== "later");
-    await core.dispatch("inf:cards:act", [cardId, choice?.id ?? "", "chrome"]);
+    await core.dispatch("miko:cards:act", [cardId, choice?.id ?? "", "chrome"]);
     const closed = core.services.tasks.get(task?.id ?? "");
     expect(closed?.status).toBe("done");
     expect(closed?.closedReason).toBe("answered");
@@ -272,13 +272,13 @@ describe("capture: every captain ask lands in a task", () => {
       async () => {
         const key = core.services.tasks.get(taskId)?.key ?? "";
         expect(core.services.tasks.byKey(key)?.id).toBe(taskId);
-        const pushes: { channel: "inf:tasks" | "inf:tasks:delta"; payload: unknown }[] = [];
+        const pushes: { channel: "miko:tasks" | "miko:tasks:delta"; payload: unknown }[] = [];
         const events: FmEvent[] = [];
         let fresh: TaskBoard | undefined;
         const detach = core.events.subscribe((channel, payload) => {
-          if (channel === "inf:tasks" || channel === "inf:tasks:delta")
+          if (channel === "miko:tasks" || channel === "miko:tasks:delta")
             pushes.push({ channel, payload });
-          if (channel === "inf:event") events.push(payload as FmEvent);
+          if (channel === "miko:event") events.push(payload as FmEvent);
         });
         try {
           // The fold starts from a board read that matches the newest push: a
@@ -288,11 +288,11 @@ describe("capture: every captain ask lands in a task", () => {
           const newestPushed = () =>
             (pushes.at(-1)?.payload as { seq: number } | undefined)?.seq ?? -1;
           core.services.tasks.noteProgress(taskId, "protocol nudge", "host");
-          let before = await core.dispatch("inf:tasks:board", []);
+          let before = await core.dispatch("miko:tasks:board", []);
           while (newestPushed() !== before.seq) {
             const seen = before.seq;
             await waitFor(() => newestPushed() >= seen);
-            before = await core.dispatch("inf:tasks:board", []);
+            before = await core.dispatch("miko:tasks:board", []);
           }
           pushes.length = 0;
           events.length = 0;
@@ -305,12 +305,12 @@ describe("capture: every captain ask lands in a task", () => {
           for (const push of pushes) {
             if (!pushed) break;
             pushed =
-              push.channel === "inf:tasks"
+              push.channel === "miko:tasks"
                 ? (push.payload as TaskBoard)
                 : applyTaskBoardDelta(pushed, push.payload as TaskBoardDelta);
           }
           if (!pushed) throw new Error("a board push left a gap after the board read");
-          fresh = await core.dispatch("inf:tasks:board", []);
+          fresh = await core.dispatch("miko:tasks:board", []);
           expect(fresh.seq).toBe(pushed.seq);
           expect({ ...fresh, at: 0 }).toEqual({ ...pushed, at: 0 });
           const view = fresh.tasks.find((task) => task.id === taskId);
@@ -335,7 +335,7 @@ describe("capture: every captain ask lands in a task", () => {
         } finally {
           detach();
         }
-        const detail = await core.dispatch("inf:tasks:detail", [taskId]);
+        const detail = await core.dispatch("miko:tasks:detail", [taskId]);
         expect(detail.brief.length).toBeGreaterThan(0);
         expect(detail.intent?.userWords).toContain(title);
         const kinds = detail.events.map((event) => event.kind);
@@ -367,13 +367,13 @@ describe("capture: every captain ask lands in a task", () => {
           "host:fallback",
           "tool:settle_task",
         ]);
-        await expect(core.dispatch("inf:tasks:detail", ["nope"])).rejects.toThrow(
+        await expect(core.dispatch("miko:tasks:detail", ["nope"])).rejects.toThrow(
           'Unknown task "nope"',
         );
-        expect(await core.dispatch("inf:projects:list", [])).toEqual(fresh?.projects);
+        expect(await core.dispatch("miko:projects:list", [])).toEqual(fresh?.projects);
         // The feed reads the timeline back: the lines the runtime used to author
         // now come from the record, prefixed by its key.
-        const feed = await core.dispatch("inf:feed:recent", []);
+        const feed = await core.dispatch("miko:feed:recent", []);
         const keyed = feed.filter((line) => line.taskKey === key).map((line) => line.text);
         expect(keyed).toContain("Started");
         expect(keyed.some((text) => text.startsWith("Reported"))).toBe(true);

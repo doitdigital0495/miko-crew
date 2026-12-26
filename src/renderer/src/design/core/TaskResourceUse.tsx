@@ -31,7 +31,7 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
     });
     const read = () => {
       const requested = ++generation;
-      void window.infinitary.plugins
+      void window.mikocrew.plugins
         .read("computers.resources", {})
         .then((value) => {
           if (live && generation === requested) setView(value);

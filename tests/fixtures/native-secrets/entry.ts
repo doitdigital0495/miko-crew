@@ -222,7 +222,7 @@ startApp(mainDir, null, {
       };
     };
     core.events.subscribe((channel) => {
-      if (channel !== "inf:secrets:changed") return;
+      if (channel !== "miko:secrets:changed") return;
       const observed = pendingUi;
       void status().then((value) => {
         if (

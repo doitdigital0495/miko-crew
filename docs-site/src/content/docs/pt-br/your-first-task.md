@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "40ee84f52afe8229"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -85,9 +85,9 @@ Leia o cartão e escolha:
 - **Descartar** abandona o trabalho.
 
 Se as verificações ainda estiverem em execução, o botão diz **Mesclar quando as verificações passarem**.
-Clique nele, e o Infinitary mescla assim que elas passarem.
+Clique nele, e o Miko Crew mescla assim que elas passarem.
 Se as verificações falharam, o botão diz **Mesclar depois de corrigir os erros**.
-Clique nele, e o Infinitary mescla quando os erros forem corrigidos e as verificações passarem.
+Clique nele, e o Miko Crew mescla quando os erros forem corrigidos e as verificações passarem.
 
 Para pedir uma mudança, digite no campo do cartão, que diz “algo a acrescentar?”, e pressione **Chat**.
 O tripulante responde em uma conversa ao lado do cartão e atualiza o cartão quando termina.

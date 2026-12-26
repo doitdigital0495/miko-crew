@@ -6,7 +6,7 @@ import { hostEnv } from "../hostEnv";
  * person installed, started for one use with its home in a folder the
  * account's store owns, and closed after. It speaks JSON-RPC as one JSON
  * object per line on its standard input and output, without the `jsonrpc`
- * member. Only the account requests Infinitary needs are named here.
+ * member. Only the account requests Miko Crew needs are named here.
  *
  * Nothing it reads or writes is logged: its sign-in lives in its own home,
  * and no answer here carries a token.
@@ -82,7 +82,7 @@ export class CodexAppServer {
 
   /**
    * Starts Codex's app-server with `home` as its Codex home and greets it as
-   * Infinitary, with no experimental capability.
+   * Miko Crew, with no experimental capability.
    */
   static async start(input: {
     executable: string;
@@ -102,7 +102,7 @@ export class CodexAppServer {
       await server.request(
         "initialize",
         {
-          clientInfo: { name: "infinitary", title: "Infinitary", version: input.version },
+          clientInfo: { name: "infinitary", title: "Miko Crew", version: input.version },
           capabilities: null,
         },
         input.answerWithinMs,
@@ -201,7 +201,7 @@ export class CodexAppServer {
       error?: { code?: unknown; message?: unknown };
     };
     if (typeof message.method === "string") {
-      // A request Codex asks of its client has an id too; Infinitary asks
+      // A request Codex asks of its client has an id too; Miko Crew asks
       // for nothing that would send one, so it is only heard.
       for (const listener of this.listeners) listener(message.method, message.params);
       return;

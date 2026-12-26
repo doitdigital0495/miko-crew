@@ -123,7 +123,7 @@ function mount(options: { knowledge?: boolean; state?: unknown; home?: string } 
       setInterval: (callback: () => void) => {
         tick = callback;
       },
-      inf: {
+      miko: {
         action,
         state: options.state ?? null,
         onState: (callback: (value: unknown) => void) => {

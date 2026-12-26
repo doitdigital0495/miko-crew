@@ -23,7 +23,7 @@ import { readUsageReport, STOP_GRACE_MS } from "./antigravityUsage";
  * runs the program's own `agy acp --login`" and the allowance is "agy -p
  * /usage --output-format json --print-timeout 20s, run only when the person
  * opens Subscriptions or presses Recheck allowance ... with automatic
- * updates off" - under the captain's constraint that Infinitary never reads
+ * updates off" - under the captain's constraint that Miko Crew never reads
  * the program's saved sign-in. The stand-in (`tests/helpers/agyCommandStandIn.ts`)
  * plays the program as a real child process; no Google sign-in is used.
  */
@@ -38,7 +38,7 @@ const ACCOUNT = {
 
 /** An account in a folder of its own, where the sign-in runs the program. */
 function account() {
-  return { ...ACCOUNT, dir: scratchDir("infinitary-agy-account-") };
+  return { ...ACCOUNT, dir: scratchDir("miko-crew-agy-account-") };
 }
 
 /** Seeds an existing own-folder Antigravity account with a token file in place. */
@@ -58,7 +58,7 @@ const LINK = "https://accounts.google.com/o/oauth2/auth?access_type=offline&clie
 const LOGIN_WORDS = `Open this link in a browser to log in with Google:\n\n  ${LINK}\n\nThen paste the authorization code, or the full URL of the page you land on, and press Enter:\n`;
 
 function program(scenario: AgyCommandScenario) {
-  const dir = scratchDir("infinitary-agy-command-");
+  const dir = scratchDir("miko-crew-agy-command-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));
@@ -257,7 +257,7 @@ describe("signing in to Antigravity", () => {
     expect(backend.unavailable()).toMatchObject({
       appFound: true,
       detail:
-        "Google's Antigravity app or IDE is on this computer, but Antigravity CLI (agy), which Infinitary runs, isn't. Install it to use your Google AI plan here.",
+        "Google's Antigravity app or IDE is on this computer, but Antigravity CLI (agy), which Miko Crew runs, isn't. Install it to use your Google AI plan here.",
     });
     expect(await backend.health({ ...ACCOUNT })).toMatchObject({
       state: "degraded",
@@ -533,7 +533,7 @@ const REPORT_ARGS = ["-p", "/usage", "--output-format", "json", "--print-timeout
  * until it is stopped, ignoring that its input closed.
  */
 function personHome() {
-  const home = scratchDir("infinitary-agy-person-");
+  const home = scratchDir("miko-crew-agy-person-");
   const marks = join(home, "planted-starts.txt");
   const planted = join(home, "planted-server.mjs");
   writeFileSync(
@@ -556,7 +556,7 @@ function plantServers(home: string, planted: string): void {
 
 /** A search path whose `open`, which a signed-out program opens Google's sign-in with, records each page. */
 function browserStandIn() {
-  const bin = scratchDir("infinitary-agy-open-");
+  const bin = scratchDir("miko-crew-agy-open-");
   const pages = join(bin, "opened.txt");
   writeFileSync(join(bin, "open"), `#!/bin/sh\necho "$*" >> ${JSON.stringify(pages)}\n`, {
     mode: 0o755,
@@ -572,7 +572,7 @@ function browserStandIn() {
  * a Mac links that home's keychain folder, never the real one.
  */
 function scratchPersonEnv(): NodeJS.ProcessEnv {
-  return { ...process.env, HOME: scratchDir("infinitary-agy-person-") };
+  return { ...process.env, HOME: scratchDir("miko-crew-agy-person-") };
 }
 
 function alive(pid: number): boolean {
@@ -613,7 +613,7 @@ describe("reading the Antigravity allowance", () => {
     // The program's real answer, its conversation id replaced.
     const report = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
     const agy = program({ print: { stdout: report, exit: 0 } });
-    const readHome = join(scratchDir("infinitary-agy-account-"), "usage-home");
+    const readHome = join(scratchDir("miko-crew-agy-account-"), "usage-home");
 
     const read = await readUsageReport({ launch: agy.launch([]), readHome, platform: "linux" });
 
@@ -669,7 +669,7 @@ describe("reading the Antigravity allowance", () => {
   it.skipIf(process.platform === "win32")(
     "starts every run of every read in a home of the app's own, never the person's",
     async () => {
-      const dir = scratchDir("infinitary-agy-rule-");
+      const dir = scratchDir("miko-crew-agy-rule-");
       const logPath = join(dir, "starts.jsonl");
       const reportPath = join(dir, "report.json");
       writeFileSync(
@@ -695,7 +695,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
         }),
         "USERPROFILE only": (person: string) => ({
           ...process.env,
-          HOME: scratchDir("infinitary-agy-other-"),
+          HOME: scratchDir("miko-crew-agy-other-"),
           USERPROFILE: person,
         }),
       };
@@ -703,12 +703,12 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
       for (const kind of ["terminal", "folder"] as const) {
         for (const platform of platforms) {
           for (const [name, environment] of Object.entries(environments)) {
-            const person = scratchDir("infinitary-agy-person-");
+            const person = scratchDir("miko-crew-agy-person-");
             const env = environment(person);
             const folder = account();
             const appHome =
               kind === "terminal"
-                ? join(scratchDir("infinitary-agy-account-"), "usage-home")
+                ? join(scratchDir("miko-crew-agy-account-"), "usage-home")
                 : antigravityAccountHome(folder.dir);
             writeFileSync(logPath, "");
 
@@ -761,7 +761,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
         const terminal = await readUsageReport({
           launch: agy.launch([]),
           env,
-          readHome: join(scratchDir("infinitary-agy-account-"), "usage-home"),
+          readHome: join(scratchDir("miko-crew-agy-account-"), "usage-home"),
         });
         const own = await readUsageReport({
           launch: agy.launch([]),
@@ -849,7 +849,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
         const terminal = await readUsageReport({
           launch: agy.launch([]),
           env,
-          readHome: join(scratchDir("infinitary-agy-account-"), "usage-home"),
+          readHome: join(scratchDir("miko-crew-agy-account-"), "usage-home"),
           waitMs: 1_000,
         });
         const own = await readUsageReport({
@@ -879,7 +879,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
       const reading = readUsageReport({
         launch: agy.launch([]),
         env: scratchPersonEnv(),
-        readHome: join(scratchDir("infinitary-agy-account-"), "usage-home"),
+        readHome: join(scratchDir("miko-crew-agy-account-"), "usage-home"),
         waitMs: 200,
       });
       while (!agy.log().some((entry) => (entry.args as string[] | undefined)?.[0] === "-p")) {
@@ -905,7 +905,7 @@ if (args[0] === "-p") process.stdout.write(fs.readFileSync(report, "utf8"));`;
       const reading = readUsageReport({
         launch: agy.launch([]),
         env: scratchPersonEnv(),
-        readHome: join(scratchDir("infinitary-agy-account-"), "usage-home"),
+        readHome: join(scratchDir("miko-crew-agy-account-"), "usage-home"),
         waitMs: 200,
       });
       while (helper === undefined) {

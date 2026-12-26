@@ -7,16 +7,16 @@ plugins {
 }
 
 // android-release.yml hands the release build its version and Play's upload key (docs/android.md, "Releases on
-// Google Play"); fork-release.yml hands it the same version and `infinitary.signWith=debug`, which signs the fork's release app with the public debug key; every other build keeps the placeholders and stays unsigned for release. Play App Signing holds the
+// Google Play"); fork-release.yml hands it the same version and `mikocrew.signWith=debug`, which signs the fork's release app with the public debug key; every other build keeps the placeholders and stays unsigned for release. Play App Signing holds the
 // key the installed app is signed with, so this key only proves an upload came from us.
-val releaseVersionCode = providers.gradleProperty("infinitary.versionCode").map(String::toInt)
-val releaseVersionName = providers.gradleProperty("infinitary.versionName")
+val releaseVersionCode = providers.gradleProperty("mikocrew.versionCode").map(String::toInt)
+val releaseVersionName = providers.gradleProperty("mikocrew.versionName")
 val uploadKeystore = providers.environmentVariable("INFINITARY_UPLOAD_KEYSTORE")
 val uploadKeyPassword = providers.environmentVariable("INFINITARY_UPLOAD_KEY_PASSWORD")
-// fork-release.yml builds the release app for the fork's own home with -Pinfinitary.signWith=debug: the same public key
+// fork-release.yml builds the release app for the fork's own home with -Pmikocrew.signWith=debug: the same public key
 // every debug build carries, so a phone that joined with the first file keeps its join and its card alerts when it
 // updates (docs/android.md, "Fork releases"). No other build sets it.
-val signReleaseWithDebugKey = providers.gradleProperty("infinitary.signWith").map { it == "debug" }.orElse(false)
+val signReleaseWithDebugKey = providers.gradleProperty("mikocrew.signWith").map { it == "debug" }.orElse(false)
 
 android {
     namespace = "com.getinfinitary.app"
@@ -86,9 +86,9 @@ android {
         unitTests.isIncludeAndroidResources = true
         // The words tests read the catalog itself, the source every language's strings.xml is written from.
         unitTests.all {
-            it.systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
+            it.systemProperty("mikocrew.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
             // The screen tests' stand-in computer holds the iPhone kit's own Home fixture, as the kit's tests do.
-            it.systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
+            it.systemProperty("mikocrew.iosFixtures", rootDir.resolve("../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures").absolutePath)
         }
     }
 }

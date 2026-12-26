@@ -32,7 +32,7 @@ const bridge = (): AuthInteractionBridge => ({
 // active account leaves none active.
 describe("AccountVault one-active lifecycle (INF-9071 part 1)", () => {
   it("activates the first connected one-active account by itself and clears on pause or remove", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-one-active-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-one-active-vault-"));
     const vault = AccountVault.create(paths, {
       backends: [fakeAntigravityBackend()],
     });
@@ -54,7 +54,7 @@ describe("AccountVault one-active lifecycle (INF-9071 part 1)", () => {
   });
 
   it("leaves none active when the active account is paused or removed with a sibling present", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-one-active-two-"));
+    const paths = appPathsFor(scratchDir("miko-crew-one-active-two-"));
     mkdirSync(paths.accountsDir, { recursive: true, mode: 0o700 });
     writeFileSync(
       join(paths.accountsDir, "registry.json"),
@@ -102,7 +102,7 @@ describe("AccountVault one-active lifecycle (INF-9071 part 1)", () => {
   // INF-9510 finding: pre-update Antigravity accounts with no pin migrate once to
   // pin the earliest-created enabled account, and stay unpinned after pause/remove.
   it("migrates pre-update unpinned one-active accounts once without re-pinning after pause", () => {
-    const paths = appPathsFor(scratchDir("infinitary-one-active-migrate-"));
+    const paths = appPathsFor(scratchDir("miko-crew-one-active-migrate-"));
     mkdirSync(paths.accountsDir, { recursive: true, mode: 0o700 });
     writeFileSync(
       join(paths.accountsDir, "registry.json"),

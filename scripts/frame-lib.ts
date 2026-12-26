@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { build, type Plugin, type Rollup, runnerImport } from "vite";
-import { brandPlugin } from "./brand-vite";
 import { inlineCatalogPlugin } from "./generate-messages";
 import {
   BUILTIN_FRAME_PANELS,
@@ -39,7 +38,7 @@ import { FILE_VIEWER_LIB_DIR } from "../src/shared/fileViewer";
  * panels are ordinary folders", or a built-in runbook's panel folder,
  * `builtinPanelSource`) that the PANEL COMPILER builds for the
  * frame realm, exactly as it builds a panel added from elsewhere - the same
- * allowlist, so the folder reaches nothing but React, `@infinitary/ui` and
+ * allowlist, so the folder reaches nothing but React, `@mikocrew/ui` and
  * its own files - and its output is copied into the lib under
  * `builtin/<id>/` and pinned with the rest.
  */
@@ -71,7 +70,7 @@ export async function buildFrameLib(root: string, outDir: string): Promise<Recor
     // A frame's document speaks its language from its first draw, so the lib
     // keeps every language of the few messages it words, with nothing to load
     // (docs/i18n.md, "The catalog").
-    plugins: [react(), inlineCatalogPlugin(root), brandPlugin(root, { chunks: true })],
+    plugins: [react(), inlineCatalogPlugin(root)],
     // electron-vite dev sets NODE_ENV=development before this build, and
     // Vite then compiles JSX to React's development-only `jsxDEV`, which the
     // production React below leaves undefined: every panel threw. The lib's
@@ -90,7 +89,7 @@ export async function buildFrameLib(root: string, outDir: string): Promise<Recor
       sourcemap: false,
       modulePreload: false,
       reportCompressedSize: false,
-      // Electron 43's Chromium, and the WebKit of Infinitary on iPhone and iPad from iOS 18, which draws the
+      // Electron 43's Chromium, and the WebKit of Miko Crew on iPhone and iPad from iOS 18, which draws the
       // computer's panels from this same library (docs/ios.md, "Panels").
       target: ["chrome140", "safari18"],
       rollupOptions: {

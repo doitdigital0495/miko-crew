@@ -28,9 +28,9 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * A page's saved start (docs/task-browser.md, "Starting a page again";
- * INF-5474's plan, piece 2, the captain's pick that Infinitary starts the
+ * INF-5474's plan, piece 2, the captain's pick that Miko Crew starts the
  * build). The crewmate opens its build's page with `--start` while nothing
- * answers there, so Infinitary starts it and opens the page; the captain's
+ * answers there, so Miko Crew starts it and opens the page; the captain's
  * Stop browser stops that build with it; and the captain's Try it press
  * starts it again and shows the page, with no turn of the crewmate's.
  *
@@ -77,15 +77,13 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
   const url = `http://127.0.0.1:${port}/`;
   const title = `${TASK_BROWSER_START_MARKER}${url} then`;
   // The build answers only while its gate is open: each step opens or shuts it.
-  const gate = join(scratchDir("infinitary-build-gate-"), "open");
+  const gate = join(scratchDir("miko-crew-build-gate-"), "open");
   BUILD_PAGE_GATES.set(port, gate);
   writeFileSync(gate, "");
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   const wakes = () =>
     (launched.mockProvider?.requestBodies() ?? [])
@@ -97,22 +95,22 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const task =
-      await test.step("the crewmate opens its page with --start while nothing answers, and Infinitary starts it", async () => {
+      await test.step("the crewmate opens its page with --start while nothing answers, and Miko Crew starts it", async () => {
         expect(await answers(url)).toBe(false);
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
         await expect
           .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
           .toContain(MOCK_START_CARD_REPORT);
-        // The open's answer, which the report carries, says Infinitary ran the command.
-        expect((await detail())?.outcome).toContain("Infinitary ran your --start command");
+        // The open's answer, which the report carries, says Miko Crew ran the command.
+        expect((await detail())?.outcome).toContain("Miko Crew ran your --start command");
         expect((await detail())?.browser).toMatchObject({ state: "open", url });
         expect(await answers(url)).toBe(true);
         return (await detail()) as TaskDetail;
       });
 
     const strip = page.locator(`${SHOWN_ENTRY} [data-card-attachment="browser"]`);
-    await test.step("the captain's Stop browser stops the build Infinitary started with it", async () => {
+    await test.step("the captain's Stop browser stops the build Miko Crew started with it", async () => {
       await showCard(page, MOCK_START_CARD_TITLE);
       await strip.getByRole("button", { name: MOCK_BROWSER_BUTTON }).click();
       await view(page, task.id).locator('[aria-haspopup="menu"]').click();
@@ -130,7 +128,7 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
       await focusOn(tryIt);
       await pressKey(tryIt, "Enter");
       await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "stopped");
-      // While the build starts, the view says Infinitary is starting it.
+      // While the build starts, the view says Miko Crew is starting it.
       const notice = view(page, task.id).locator("[data-browser-notice]");
       await expect(notice).toHaveText(unansweredWords(`127.0.0.1:${port}`, "nobody", true));
       expect((await detail())?.browser).toMatchObject({
@@ -163,7 +161,7 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
       expect((await detail())?.outcome).not.toContain(MOCK_START_WOKEN_REPORT);
     });
   } finally {
-    // Stopping its browser stops the build Infinitary started.
+    // Stopping its browser stops the build Miko Crew started.
     await stopTaskBrowsers(page);
     await expect.poll(() => answers(url), { timeout: 10_000 }).toBe(false);
     BUILD_PAGE_GATES.delete(port);

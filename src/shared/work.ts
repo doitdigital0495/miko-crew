@@ -105,17 +105,17 @@ export {
 
 /**
  * The refs a source bundle may name its starting work by
- * (`inf:working-copy:source-ref`): a branch or a kept ref, in letters,
+ * (`miko:working-copy:source-ref`): a branch or a kept ref, in letters,
  * digits, `_`, `-` and `/`. A branch git takes with other characters, such
  * as `release/1.2`, crosses under a stand-in ref the sender makes.
  */
 export const SOURCE_REF_FROM = /^refs\/(heads|infinitary\/kept|fm3000\/kept)\/[A-Za-z0-9_/-]+$/;
 
-/** The most events one `inf:work:events` request carries. */
+/** The most events one `miko:work:events` request carries. */
 export const PLACED_EVENTS_MAX_PER_REQUEST = 512;
 
 /**
- * The most files one `inf:session:copy` order names in `from`; a computer
+ * The most files one `miko:session:copy` order names in `from`; a computer
  * refuses an order that names more. Staged skill folders are omitted from
  * copies (`PlacedTasks.copy`, `RecordCopy`), and offsets of staged files from
  * an older work computer fill only the remaining room within this limit.
@@ -191,7 +191,7 @@ export const placedStateSchema = z.object({
   resume: z.string().optional(),
   /**
    * Its record, by its path under the task's `sessions` folder: the name the
-   * home's copy of it goes by (`inf:session:copy`).
+   * home's copy of it goes by (`miko:session:copy`).
    */
   record: z.string().min(1).max(1024).optional(),
   model: modelRefSchema.optional(),
@@ -213,7 +213,7 @@ export const placedStateSchema = z.object({
    * older than this.
    */
   accountId: z.string().min(1).max(256).optional(),
-  /** The home's personal set it read as it opened (`inf:session:personal`); absent when none. */
+  /** The home's personal set it read as it opened (`miko:session:personal`); absent when none. */
   personal: personalVersionSchema.optional(),
 });
 export type PlacedState = z.infer<typeof placedStateSchema>;
@@ -279,7 +279,7 @@ export const placedSpecSchema = z.object({
    * Web search list has it off or serves the routed `web_search` among
    * `tools` instead (docs/web-search.md). The home sends it only to a
    * computer that lists `web-search-list`. "ask" keeps it and asks the home
-   * with `inf:work:web-search-choice` before each of Claude's searches, so
+   * with `miko:work:web-search-choice` before each of Claude's searches, so
    * a switch turned off reaches a session already open there.
    */
   providerSearch: z.union([z.literal(false), z.literal("ask")]).optional(),
@@ -325,8 +325,8 @@ export const placedSpecSchema = z.object({
   /**
    * The task's crewmate reaches the home's integrations through
    * `infinitary-integrations-axi` in its shell there, each list, show and
-   * call asked of the home (`inf:work:integrations`,
-   * `inf:work:use-integration`; docs/integrations.md, "On a computer that
+   * call asked of the home (`miko:work:integrations`,
+   * `miko:work:use-integration`; docs/integrations.md, "On a computer that
    * runs work"). The home sends it only to a computer on the current work
    * major with a task channel.
    */
@@ -334,7 +334,7 @@ export const placedSpecSchema = z.object({
   /**
    * The task's crewmate reads files on the captain's other computers through
    * `infinitary-files-axi` in its shell there, each list and copy asked of
-   * the home (`inf:work:files`, `inf:work:copy-file`; docs/files.md). The
+   * the home (`miko:work:files`, `miko:work:copy-file`; docs/files.md). The
    * home sends it only to a computer on the current work major with a task
    * channel.
    */
@@ -354,7 +354,7 @@ export const placedSpecSchema = z.object({
   /**
    * The task's crewmate lists the captain's secrets through
    * `infinitary-secrets-axi` in its shell there, each list asked of the home
-   * (`inf:work:secrets`; docs/secrets.md, "Current command seam"): metadata
+   * (`miko:work:secrets`; docs/secrets.md, "Current command seam"): metadata
    * only, with no use, receipt or value. The home sends it only to a
    * computer on the current work major with a task channel.
    */
@@ -480,7 +480,7 @@ export const placedEventRecordSchema = z.object({
 });
 export type PlacedEventRecord = z.infer<typeof placedEventRecordSchema>;
 
-/** The answer to `inf:work:events`: what the home took in, and what it keeps for good. */
+/** The answer to `miko:work:events`: what the home took in, and what it keeps for good. */
 export const placedEventsAnswerSchema = z.object({
   /** The newest number the home has; the computer sends on from the next. */
   through: z.number().int().nonnegative(),
@@ -508,19 +508,19 @@ const integrationAnswerSchema = z.object({
 export const workRequests = {
   // Each crewmate tool's own request, declared once in src/shared/workTools.ts.
   ...workRequestsOfTools(),
-  "inf:work:card-refused": {
+  "miko:work:card-refused": {
     effect: "change",
     request: asked({
       refusal: z.object({ title: z.string(), reason: cardRefusalReasonSchema, why: z.string() }),
     }),
     response: doneSchema,
   },
-  "inf:work:speed-note": {
+  "miko:work:speed-note": {
     effect: "change",
     request: asked({ model: modelRefSchema, selection: speedSelectionSchema }),
     response: doneSchema,
   },
-  "inf:work:speed": {
+  "miko:work:speed": {
     effect: "read",
     request: asked({ model: modelRefSchema }),
     response: crewSpeedSchema,
@@ -530,7 +530,7 @@ export const workRequests = {
    * docs/axi-commands.md): the home reads its own record for the command
    * named, as it does for a crewmate of its own.
    */
-  "inf:work:task-command-facts": {
+  "miko:work:task-command-facts": {
     effect: "read",
     request: asked({ command: z.string().min(1).max(128) }),
     response: z.object({ facts: z.record(z.string(), z.unknown()) }),
@@ -541,7 +541,7 @@ export const workRequests = {
    * search the computer runs beside the crewmate, before each row it asks,
    * and before each of a Claude crewmate's own searches (`web-search-list.md`).
    */
-  "inf:work:web-search-choice": {
+  "miko:work:web-search-choice": {
     effect: "read",
     request: asked({}),
     response: z.object({
@@ -556,7 +556,7 @@ export const workRequests = {
    * service was limited, refused the key or failed, in fixed words; never
    * the key or its reference.
    */
-  "inf:work:web-search-service": {
+  "miko:work:web-search-service": {
     effect: "read",
     request: asked({ service: searchServiceSchema, query: z.string().min(1).max(2_000) }),
     response: serviceSearchOutcomeSchema,
@@ -566,7 +566,7 @@ export const workRequests = {
    * home under the task on the account and model it ran on there. A cut-off
    * is not asked again, so a search is never counted twice.
    */
-  "inf:work:web-search-usage": {
+  "miko:work:web-search-usage": {
     effect: "change",
     request: asked({
       accountId: z.string().min(1).max(256).optional(),
@@ -581,7 +581,7 @@ export const workRequests = {
    * `generate_image` call the computer runs beside the crewmate
    * (`image-generation.md`).
    */
-  "inf:work:image-choice": {
+  "miko:work:image-choice": {
     effect: "read",
     request: asked({}),
     response: z.object({ choice: imageGenerationChoiceSchema, model: modelRefSchema.optional() }),
@@ -590,7 +590,7 @@ export const workRequests = {
    * What a picture the computer made beside the crewmate spent, booked at
    * the home under the task on the account and model it ran on there.
    */
-  "inf:work:image-usage": {
+  "miko:work:image-usage": {
     effect: "change",
     request: asked({
       accountId: z.string().min(1).max(256),
@@ -606,7 +606,7 @@ export const workRequests = {
    * yes the call runs on and records the verdict on the task's timeline. A
    * cut-off answer is never asked again, and the call does not run.
    */
-  "inf:work:action-gate": {
+  "miko:work:action-gate": {
     effect: "change",
     // `approval` is the one the call is held under there: the home decides
     // under the stricter of it and its own for that computer.
@@ -618,7 +618,7 @@ export const workRequests = {
    * reads its own integrations for the crewmate, as for a crewmate of its
    * own (docs/integrations.md, "On a computer that runs work").
    */
-  "inf:work:integrations": {
+  "miko:work:integrations": {
     effect: "read",
     request: asked({ input: integrationsShownInputSchema }),
     response: integrationAnswerSchema,
@@ -628,7 +628,7 @@ export const workRequests = {
    * sign-in under the task's rules - a read runs, a change is kept as an ask
    * the captain's click sends - and answers with its words.
    */
-  "inf:work:use-integration": {
+  "miko:work:use-integration": {
     effect: "change",
     request: asked({
       input: z.object({
@@ -645,7 +645,7 @@ export const workRequests = {
    * docs/integrations.md, "Asking ahead"): the home checks each row under
    * the task's rules and keeps the rest on its approval card. Nothing runs.
    */
-  "inf:work:ask-integrations-ahead": {
+  "miko:work:ask-integrations-ahead": {
     effect: "change",
     request: asked({ input: z.object({ rows: z.unknown() }) }),
     response: integrationAnswerSchema,
@@ -654,7 +654,7 @@ export const workRequests = {
    * The files command's computers and one folder's listing on another of
    * them (docs/files.md): the home answers as for a crewmate of its own.
    */
-  "inf:work:files": {
+  "miko:work:files": {
     effect: "read",
     request: asked({ input: filesReadInputSchema }),
     response: filesAnswerSchema,
@@ -665,7 +665,7 @@ export const workRequests = {
    * answers. Asked again, it copies the same file again, which lands under
    * the same name.
    */
-  "inf:work:copy-file": {
+  "miko:work:copy-file": {
     effect: "change",
     repeats: "safe",
     request: asked({ input: z.object({ target: z.string().min(1).max(4200) }) }),
@@ -674,7 +674,7 @@ export const workRequests = {
   // The Secrets command's requests there (docs/secrets.md, "On a computer that runs work").
   ...secretWorkRequests,
   /** One card picture's verified copy, asked before the card that names it. */
-  "inf:work:picture": {
+  "miko:work:picture": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -690,7 +690,7 @@ export const workRequests = {
    * before the card (docs/helper.md): the home keeps the file once its last
    * piece arrives.
    */
-  "inf:work:media": {
+  "miko:work:media": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -717,7 +717,7 @@ export const workRequests = {
    * once its last piece arrives whole, checked against its sha256. Its
    * content is never logged or printed on either side.
    */
-  "inf:work:handover-file": {
+  "miko:work:handover-file": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -740,7 +740,7 @@ export const workRequests = {
    * One project font's verified copy, asked before the card whose preview
    * names it (docs/helper.md), from `CARD_TYPEFACES_SINCE` on.
    */
-  "inf:work:typeface": {
+  "miko:work:typeface": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -762,7 +762,7 @@ export const workRequests = {
    * that computer ran on. It repeats safely: the home keeps each job's end
    * once by its id, so an end asked again after a cut-off wakes nobody twice.
    */
-  "inf:work:job-exit": {
+  "miko:work:job-exit": {
     effect: "change",
     repeats: "safe",
     request: asked({
@@ -783,7 +783,7 @@ export const workRequests = {
    * What the conversation did, numbered: one request at a time per task, in
    * order, from the number after the last answer's `through`.
    */
-  "inf:work:events": {
+  "miko:work:events": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -799,7 +799,7 @@ export const workRequests = {
    * home is in reach and never again, since the next one says it whole;
    * null once that computer keeps no fact of it.
    */
-  "inf:work:browser": {
+  "miko:work:browser": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -815,7 +815,7 @@ export const workRequests = {
     response: doneSchema,
   },
   /** A live read only: credentials never enter the durable conversation ledger. */
-  "inf:work:browser-sign-in": {
+  "miko:work:browser-sign-in": {
     effect: "read",
     request: z.tuple([z.object({ task: placedTaskIdSchema, site: z.string().min(1) })]),
     response: z.object({
@@ -834,7 +834,7 @@ export const workRequests = {
    * opens a page (docs/task-browser.md, "Private sites"; major 15):
    * the home lends it and that computer keeps no copy.
    */
-  "inf:work:private-sites": {
+  "miko:work:private-sites": {
     effect: "read",
     request: z.tuple([z.strictObject({ task: placedTaskIdSchema })]),
     response: z.object({ sites: z.array(privateSiteSchema) }),
@@ -846,13 +846,13 @@ export const workRequests = {
    * `managed-browser-engine.md`): that computer combines it with its own
    * policy, true winning; with it, its browser keys (`browserPolicyAnswerSchema`).
    */
-  "inf:work:browser-policy": {
+  "miko:work:browser-policy": {
     effect: "read",
     request: z.tuple([z.strictObject({ task: placedTaskIdSchema })]),
     response: browserPolicyAnswerSchema,
   },
   /** One picture of a task's page while the captain watches it there; asked once, like the fact. */
-  "inf:work:browser-frame": {
+  "miko:work:browser-frame": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -869,7 +869,7 @@ export const workRequests = {
    * the home lent it or made from it as it stops, or an audit event for the
    * home's own managed collector.
    */
-  "inf:work:browser-event": {
+  "miko:work:browser-event": {
     effect: "change",
     request: asked({
       event: z.discriminatedUnion("kind", [
@@ -921,7 +921,7 @@ export const workRequests = {
     response: doneSchema,
   },
 } as const satisfies Record<
-  `inf:work:${string}`,
+  `miko:work:${string}`,
   {
     effect: "read" | "change";
     /** A change that may be asked again: a cut-off is safe, and the home marks none begun. */
@@ -957,7 +957,7 @@ export const placedRosterTaskSchema = z.object({
    * older than this (`claude-login-on-account-rows.md`).
    */
   accountId: z.string().min(1).max(256).optional(),
-  /** Its working copy is there, not yet retired (`inf:working-copy:retire`). */
+  /** Its working copy is there, not yet retired (`miko:working-copy:retire`). */
   workingCopy: z.boolean().optional(),
 });
 export type PlacedRosterTask = z.infer<typeof placedRosterTaskSchema>;
@@ -987,7 +987,7 @@ export const workOrders = {
     response: placementFactsAnswerSchema,
   },
   /** Verified source-card files, media and git bundles kept outside the working copy. */
-  "inf:session:source-file": {
+  "miko:session:source-file": {
     effect: "change",
     request: z.tuple([
       z.union([
@@ -1011,7 +1011,7 @@ export const workOrders = {
     response: z.object({ file: z.string(), complete: z.boolean() }),
   },
   /** Imports a verified source bundle into this task's repository, never its checked-out branch. */
-  "inf:working-copy:source-ref": {
+  "miko:working-copy:source-ref": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -1030,7 +1030,7 @@ export const workOrders = {
     response: z.object({ ref: z.string() }),
   },
   /** What the computer holds, the folder its tasks live under, and the one its working copies do. */
-  "inf:session:roster": {
+  "miko:session:roster": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({
@@ -1045,7 +1045,7 @@ export const workOrders = {
       browsers: z.boolean().optional(),
       /** Shell task channel support. Only when absent does the home fall back to `browsers`. */
       taskCommands: z.boolean().optional(),
-      /** The home's personal set kept here (`inf:session:personal`); absent before one arrives. */
+      /** The home's personal set kept here (`miko:session:personal`); absent before one arrives. */
       personal: personalVersionSchema.optional(),
     }),
   },
@@ -1057,7 +1057,7 @@ export const workOrders = {
    * Sent when the home's set changed, never with a task. Paths are under
    * the home's own folder, each `data` its bytes in base64.
    */
-  "inf:session:personal": {
+  "miko:session:personal": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -1075,7 +1075,7 @@ export const workOrders = {
     response: z.object({ personal: personalVersionSchema }),
   },
   /** Opens the task's conversation; one already open answers its state. */
-  "inf:session:open": {
+  "miko:session:open": {
     effect: "change",
     request: ordered({ spec: placedSpecSchema }),
     /**
@@ -1094,7 +1094,7 @@ export const workOrders = {
    * Starts a turn, with the home's summary rule now (`summary-point.md`) and
    * the crew's approval now (`crew-approval.md`); answers once it has started.
    */
-  "inf:session:prompt": {
+  "miko:session:prompt": {
     effect: "change",
     request: ordered({
       text: z.string(),
@@ -1108,7 +1108,7 @@ export const workOrders = {
     response: z.object({ turn: z.number().int().positive() }),
   },
   /** Words into the running turn; `delivered: false` when no turn runs, so nothing took them. */
-  "inf:session:steer": {
+  "miko:session:steer": {
     effect: "change",
     request: ordered({
       text: z.string(),
@@ -1123,7 +1123,7 @@ export const workOrders = {
     }),
     response: z.object({ delivered: z.boolean() }),
   },
-  "inf:session:abort": {
+  "miko:session:abort": {
     effect: "change",
     request: ordered({
       failure: z.string().optional(),
@@ -1139,7 +1139,7 @@ export const workOrders = {
    * asked again, it answers only reads still open. Answered outside the
    * task's order of orders, so an order waiting on the turn never holds it.
    */
-  "inf:session:answer-reads": {
+  "miko:session:answer-reads": {
     effect: "change",
     request: z.tuple([
       z.object({ task: placedTaskIdSchema, through: z.number().int().nonnegative() }),
@@ -1156,13 +1156,13 @@ export const workOrders = {
    * its client's own background work included, and `letGo` answers whether
    * no client runs for it now (`idle-let-go.md`).
    */
-  "inf:session:detach": {
+  "miko:session:detach": {
     effect: "change",
     request: ordered({ idle: z.literal(true).optional() }),
     response: z.object({ ok: z.literal(true), letGo: z.boolean().optional() }),
   },
   /** Ends the conversation for good; its stops run there first (`closeOrder`, docs/leftover-programs.md). */
-  "inf:session:close": {
+  "miko:session:close": {
     effect: "change",
     request: ordered(closeOrder.request),
     response: closeOrder.response,
@@ -1172,7 +1172,7 @@ export const workOrders = {
    * With `keep` (`kept-files-there.md`) it moves them into that computer's
    * kept-files folder instead, and `keptFiles` and `keptBytes` say what moved.
    */
-  "inf:session:clean-files": {
+  "miko:session:clean-files": {
     effect: "change",
     request: ordered({ keep: keptFilesKeepSchema.optional() }),
     response: z.object({
@@ -1192,7 +1192,7 @@ export const workOrders = {
    * computer's kept-files folder instead, answered as removed from the task's
    * folder with `kept`; ephemeral session folders are still removed.
    */
-  "inf:session:clean-temp": {
+  "miko:session:clean-temp": {
     effect: "change",
     request: ordered({ keep: keptFilesKeepSchema.optional() }),
     response: z.object({
@@ -1210,9 +1210,9 @@ export const workOrders = {
    * fenced (`legacy`). `waiting` while it works; a conversation open there
    * is let go of and opened again from its files, and `state` is its own
    * after, unless `holdReopen` leaves the open to the home. `files` names what changed under its record's folder, by the
-   * names `inf:session:copy` uses, for the home to copy whole.
+   * names `miko:session:copy` uses, for the home to copy whole.
    */
-  "inf:session:delete-outside": {
+  "miko:session:delete-outside": {
     effect: "change",
     request: ordered({
       kinds: z
@@ -1255,7 +1255,7 @@ export const workOrders = {
    * conversation is closed for good and its working copy is gone. One
    * already removed answers the same.
    */
-  "inf:session:remove": {
+  "miko:session:remove": {
     effect: "change",
     request: ordered({}),
     response: doneSchema,
@@ -1264,7 +1264,7 @@ export const workOrders = {
    * The conversation's record, from where the home's copy of each file ends:
    * at most `PLACED_COPY_CHUNK_BYTES` per answer, `more` while there is more.
    */
-  "inf:session:copy": {
+  "miko:session:copy": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -1296,7 +1296,7 @@ export const workOrders = {
   },
   ...workingCopyOrders,
 } as const satisfies Record<
-  `inf:session:${string}` | `inf:working-copy:${string}` | typeof PLACEMENT_FACTS_ORDER,
+  `miko:session:${string}` | `miko:working-copy:${string}` | typeof PLACEMENT_FACTS_ORDER,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 

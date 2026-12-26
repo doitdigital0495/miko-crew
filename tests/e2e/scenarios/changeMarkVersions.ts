@@ -43,7 +43,7 @@ const CHANGE_MARKS_V2 =
 
 const CHANGE_MARKS_QUESTION =
   `<fieldset><legend>${CHANGE_MARKS_SIGNS[3]}</legend>` +
-  '<label><input type="radio" name="route" value="clock" checked> Mock the clock</label><label><input type="radio" name="route" value="queue"> Await the queue</label><label><input type="radio" name="route" value="other" data-inf-write-in> Something else</label></fieldset>';
+  '<label><input type="radio" name="route" value="clock" checked> Mock the clock</label><label><input type="radio" name="route" value="queue"> Await the queue</label><label><input type="radio" name="route" value="other" data-miko-write-in> Something else</label></fieldset>';
 
 const CHANGE_MARKS_PLAYABLE_FIGURE =
   `<figure aria-label="${CHANGE_MARKS_PLAYABLE_NAME}">` +

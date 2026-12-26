@@ -31,7 +31,7 @@ test("the stand-in Mac's held card reaches the phone's stage each time the home 
         minimized?: boolean;
       };
       const cards = async () => {
-        const answer = await ask("inf:cards:list", []);
+        const answer = await ask("miko:cards:list", []);
         expect(answer.ok, JSON.stringify(answer)).toBe(true);
         return answer.value as WireCard[];
       };
@@ -44,7 +44,7 @@ test("the stand-in Mac's held card reaches the phone's stage each time the home 
         );
       expect((await stage()).map((card) => card.title)).toEqual([ready]);
       const witness = (await cards()).find((card) => card.title === ready);
-      expect(await ask("inf:cards:minimize", [witness?.id, true])).toMatchObject({ ok: true });
+      expect(await ask("miko:cards:minimize", [witness?.id, true])).toMatchObject({ ok: true });
       expect(await stage()).toEqual([]);
 
       await post("release-held-card");

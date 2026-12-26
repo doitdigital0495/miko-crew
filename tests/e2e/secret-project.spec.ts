@@ -33,7 +33,7 @@ const SH = basename(realpathSync("/bin/sh"));
 const TITLE = SECRET_APPROVAL_CARD_WORDS.titleProgram([secretName([ENTRY], ENTRY.ref)], SH);
 
 test("Always allow in one task lets a later task of the same project run the same script with no card", async () => {
-  const userDataDir = scratchDir("infinitary-secret-project-");
+  const userDataDir = scratchDir("miko-crew-secret-project-");
   const worktrees = join(userDataDir, "worktrees");
   const db = openDatabase(userDataDir);
   const now = Date.now();

@@ -1,5 +1,5 @@
 # An OpenTelemetry Collector (the contrib distribution) for an organization
-# whose computers run Infinitary and Claude Code. It takes every report on the
+# whose computers run Miko Crew and Claude Code. It takes every report on the
 # usual OTLP ports, sends usage, errors and the heartbeat to an observability
 # backend, and forwards the audit events to a SIEM by event name.
 # Replace each example.com address with your own.
@@ -21,11 +21,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "mikocrew.browser.page"
+          or body == "mikocrew.browser.download"
+          or body == "mikocrew.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "mikocrew.shell.job_end")
 
 exporters:
   otlphttp/observability:

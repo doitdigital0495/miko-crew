@@ -61,7 +61,7 @@ afterEach(async () => {
 });
 
 function box(deps: Partial<ClaudeSessionDeps> = {}) {
-  const home = scratchDir("infinitary-claude-reattach-");
+  const home = scratchDir("miko-crew-claude-reattach-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: {

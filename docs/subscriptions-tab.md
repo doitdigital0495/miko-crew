@@ -39,8 +39,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The Subscriptions tab is the Instruments direction (captain's pick from the three-way prototype review, 2026-09-05; spec and evidence in the mini's `fm3000-subscriptions-ux-proto-s1/report.md`, handoff section): ONE flat list of accounts in catalog order then age - status dot, provider, label + plan/identity, every window as a `QuotaMicroMeter` with the row's one verdict, actions behind a `RowMenu` kebab - providers with no account are chips in the "Add account" foot, and Models is a disclosure expanded by default.
   Claude's row follows the current identity from the shared store reader, including when that reading arrives with its allowance, and has no Rename action; other providers retain their account labels and Rename.
-  On the first mate's computer its second line ends "signed in for Infinitary only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
-  On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for Infinitary only" as here, and the chip there stays a live way to add another account.
+  On the first mate's computer its second line ends "signed in for Miko Crew only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
+  On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for Miko Crew only" as here, and the chip there stays a live way to add another account.
   One still on that computer's terminal login, or any on an older computer, ends "Claude sign-in on" that computer, since its terminal shares that one sign-in and switching it switches the row (`docs/quota.md`, "A changed login"); on an older computer the chip there is off with a mono "one sign-in per computer" note, and its reason on rest names the account and says to sign in to another in a terminal there; neither names the client, which the hide-the-machinery check in `tests/e2e/phase5-quota.spec.ts` holds.
   The row's state is one function (`rowView` in `src/renderer/src/settings/accountRows.ts`, which the phone's Intelligence page reads too, `docs/ios.md` "Settings pages in the computer's words") and its honesty rules must not regress: the verdict comes from `providerScopes().allModels` where a combined bound exists, a stale row dims its raw numbers and says `as of 3h ago` where the verdict goes, only `auth_required` (and an empty store) says "sign in again" and keeps the ONE inline action - `accounts.signIn` re-runs the provider's login into the account's EXISTING store (`AccountVault.signIn`), never a new account - `not_measured` renders the sensor's `detail` verbatim, an unread window is "–", and the internal account id never renders.
   A Claude row on access set up for Claude Code (`access`, `docs/claude-client.md` "Access a company set up") is named "Claude Code access" and names where the access comes from in place of a plan and email, a subscription whose requests go to an address in Claude Code's settings (`gateway`) says so after its email, and its sign-out hold asks for the access to be renewed and offers Try again, which opens no browser.
@@ -58,18 +58,18 @@ An account-wide scope stays authoritative even when its headroom or runway is un
 When only narrower scopes exist, the row uses the lowest-headroom scope, giving unknown headroom precedence, and never adds the all-models check mark.
 Each scope includes all its own bounds, excludes extra usage, and warns of projected exhaustion only before the limiting window's reset.
 A reading that says what the provider does past the allowance adds one line under the meters, such as "Extra usage on · 12% of your monthly limit used · change it on claude.ai" or "Credits: 15 left · change it on chatgpt.com" (`creditsLine`, `docs/quota.md` "Credits past the allowance").
-An unknown fact, a row that is not a reading and a provider Infinitary reads no credits for say nothing.
+An unknown fact, a row that is not a reading and a provider Miko Crew reads no credits for say nothing.
 A Codex reading that says the account holds saved resets adds one more line under the meters, such as "1 saved reset · use it on chatgpt.com" (`savedResetsLine`, `docs/quota.md` "Saved resets"); none held, or an unknown count, says nothing.
 A Claude or Codex row's menu holds "Keep going on credits", the account's switch (`docs/quota.md`, "Keep going on credits"), with "Only after every included allowance" under it; while the provider says its credits are off the item is dim and says so, such as "Extra usage is off on claude.ai".
 Its switch shows whether it is on, and while it is on the credits line ends "keeps going on credits" in place of where to change it, so the line stays one line.
 The item is reached like every menu item, by Tab to the row's menu and the arrows inside it; it is a setting chosen now and then, so it adds no command.
 While a saved reset applies now, a Codex row's menu also holds "Use a saved reset", with "Codex signs in and uses the one that expires first" under it (`savedResetItem`, `docs/codex-client.md`).
 Choosing it runs the use on the row: Codex's sign-in, when it needs one, shows its link and asks for the address the browser ended on under the row as a sign-in does; a refusal stays under the row, and the feed says what the use came to.
-On a computer that runs work's own account the item is dim, with a note to update Infinitary there first, until that computer lists the `use-saved-reset` change.
+On a computer that runs work's own account the item is dim, with a note to update Miko Crew there first, until that computer lists the `use-saved-reset` change.
 It is reached the same way and is chosen rarely, so it adds no command either; a card's Use a saved reset opens this tab and starts it on the account's row.
 Every Codex row's menu also holds "Use saved resets on their own", the account's switch (`autoResetsItem`, `docs/quota.md` "Saved resets on their own"), with "Only when work waits and no account has room" under it.
 Turning it on while Codex is not signed in to the account shows Codex's sign-in under the row first, as Use a saved reset does, and uses nothing.
-On a computer that runs work's own account the item is dim, with a note to update Infinitary there first, until that computer lists the `auto-saved-resets` change; it is a setting chosen now and then, so it adds no command.
+On a computer that runs work's own account the item is dim, with a note to update Miko Crew there first, until that computer lists the `auto-saved-resets` change; it is a setting chosen now and then, so it adds no command.
 An unknown runway has no verdict, while an already empty scope still reports empty now.
 `SubscriptionsTab.test.ts` owns verdict wording and boundaries; `tests/e2e/subscriptions-instruments.spec.ts` checks that the tab renders the scope projection from an isolated allowance snapshot.
 
@@ -93,7 +93,7 @@ The first mate's own account is the persisted `firstmate-account` setting (`docs
 The first mate model row carries a second dropdown, first mate account (`FirstmateAccountSelect`), beside the model's, when two or more accounts here of the provider of the first mate's model can answer (the captain, FI3-215); the row is then titled "First mate model and account" and its description names the provider (`firstmateSeatDescription`).
 With fewer there is no choice, the row is the model's alone, and the tag alone shows the first mate's account.
 The picker lists that provider's accounts by label in the list's order, and an account its row shows as paused, needing a sign-in or not ready stays listed with that word and cannot be picked (`firstmateAccountChoices`).
-A pick goes through the `firstmate-account` catalog line, so it leaves one feed line naming the account, moves the first mate at once when it is idle and otherwise at its next idle moment, and pushes `inf:models:changed` so an open tab shows it whoever made it.
+A pick goes through the `firstmate-account` catalog line, so it leaves one feed line naming the account, moves the first mate at once when it is idle and otherwise at its next idle moment, and pushes `miko:models:changed` so an open tab shows it whoever made it.
 The setter refuses an ineligible account with the seat's own reason, and an account of another provider in words that point at the first mate model; the picker shows a refusal through the readable request boundary.
 From the keyboard, Tab from the model's dropdown reaches the account's, which draws the focus ring, and typing an account's first letter picks it (`docs/keyboard.md`, "A new feature").
 It is a setting chosen now and then rather than an action a person repeats, so it adds no command, as First mate model adds none.
@@ -119,8 +119,8 @@ Save sends only listed projects, so a project removed since the account named it
 Save is off until Selected names a project, and says so; Escape or Cancel closes it unsaved; an error the save met shows beside the buttons.
 A limited row shows a quiet mono tag, such as "2 projects", a Tab stop whose rest label names the projects (`docs/keyboard.md`, "Facts shown on rest").
 A Custom API connection, here or on a computer, has a Use on button beside its actions that opens the same picker.
-This Mac saves it with `inf:accounts:use-on`; a computer that runs work saves its own with the `inf:sign-ins:use-on` order (`account-use-on`), and a computer whose Infinitary predates it shows the item dimmed with "update Infinitary there first".
-Add project appends the new project on the account’s own computer using `inf:sign-ins:allow-new-project`; without `project-setup-account-choices` on that computer, its box is dimmed with “Update Infinitary there first”.
+This Mac saves it with `miko:accounts:use-on`; a computer that runs work saves its own with the `miko:sign-ins:use-on` order (`account-use-on`), and a computer whose Miko Crew predates it shows the item dimmed with "update Miko Crew there first".
+Add project appends the new project on the account’s own computer using `miko:sign-ins:allow-new-project`; without `project-setup-account-choices` on that computer, its box is dimmed with “Update Miko Crew there first”.
 
 Routing reads Use on wherever it binds an account: a spawn, a review, a project decision, a reopened conversation, a run-out move and the switch card's offer (`AccountSelector.allows`, `candidatesFor`, `offers`), the same selector on this Mac and on each computer that runs work.
 A provider with no allowed account offers the task no model.
@@ -156,7 +156,7 @@ The step shows the code with Copy code, a main button that copies the code and o
 Copilot assumes github.com: Pi's Enterprise question is answered before it reaches the screen, and a Use GitHub Enterprise row opens an address field that refuses a bad address with one sentence beside it.
 Sign in again answers it from the account's stored Enterprise address, so it asks nothing the account already knows.
 The code lasts as long as the provider says (`expiresAt` on the notice), not the app's own five-minute limit; an expired code reads "The code expired." with Get a new code.
-Cancel ends the wait at once over `inf:auth:cancel` and shows no error, and an approved sign-in brings the window forward.
+Cancel ends the wait at once over `miko:auth:cancel` and shows no error, and an approved sign-in brings the window forward.
 A new Copilot account is named by the GitHub username that signed in: once the sign-in lands, the Pi backend reads GitHub's `/user` once with the read-user permission the sign-in already holds (`copilotGitHubLogin` in `src/core/pi/copilotMeter.ts`) and reports it as the account's identity, so the row opens with no rename box.
 When GitHub does not answer with a username, the account keeps its positional name and the rename box opens as for any other.
 A sign-in that fails shows its reason beside the row or chip it started from (`data-settings-error="sign-in"`), not at the foot of the tab.
@@ -173,7 +173,7 @@ That computer reads the address, fetches the model list, checks each model and s
 The key and headers go there once, and this Mac keeps no copy.
 A saved connection shows in the group with each model's status, Edit and Disconnect, and never offers the first mate's own model.
 Its checked models join the one Models board tagged with the computer, start not in use, and only a task on that computer routes to a placed one.
-While that computer runs an older Infinitary, the chip stays and reads "update Infinitary there first".
+While that computer runs an older Miko Crew, the chip stays and reads "update Miko Crew there first".
 Its Claude chip says "install Claude Code there first" when Claude Code is not there.
 The sign-in runs there and is drawn by the same sign-in step under the row or foot that started it, headed "Sign in to Codex on Mac mini": a code to read with Copy code and Copy code and open, and Get a new code once it runs out, a code to paste back, the address the browser ends on, or a key, with "It goes to Mac mini once.
 This computer keeps no copy." under a box that takes typing.
@@ -182,7 +182,7 @@ A browser sign-in whose link sends the browser back to the Mac it opens on (Code
 A computer older than `FORGE_SIGN_INS_SINCE` still ends a Claude sign-in with no login there as "Claude Code signs in on Mac mini itself", and the step says to log in there once.
 A Claude row shows the allowance that computer read with its own login, or, when macOS there would have to ask first, why it is not read there, with no Retry: that computer never asks on a screen nobody may be at (`docs/helper.md`, "Claude's allowance, never asking").
 A row's menu holds Prefer for crew work, Rename (not for Claude) and Pause, each saved on that computer (`docs/helper.md`, "Prefer, rename and pause, saved here"), and Disconnect, which signs that computer out, and the feed says so; Sign in again runs on that computer too.
-A computer whose Infinitary predates those orders shows the three dimmed, with a note to update it there first; its saved Custom API connections gain Pause and Resume beside Disconnect on the same terms.
+A computer whose Miko Crew predates those orders shows the three dimmed, with a note to update it there first; its saved Custom API connections gain Pause and Resume beside Disconnect on the same terms.
 Refresh asks each computer to read its allowance now.
 For Claude, Disconnect signs the account's own folder there out, leaves that computer's terminal login, and the feed line says which (`docs/helper.md`, "Its own sign-ins").
 A card asking to sign in to an account there lands on its row and starts it there (`accountArrival`; "Landing on a row" in the design skill's `SignInOnAMac`), once the home publishes current `flows`.
@@ -206,10 +206,10 @@ See `custom-api.md`.
 ## Amazon Bedrock
 
 Add Amazon Bedrock under Add account with a named AWS profile already on this computer or a long-term Bedrock API key and an AWS region.
-Infinitary checks which Claude models that sign-in can use in the chosen region; AWS may bill those small requests.
+Miko Crew checks which Claude models that sign-in can use in the chosen region; AWS may bill those small requests.
 The first mate and crew run them through the built-in agent, not through Claude Code.
 After the region the sign-in asks where requests go: straight to AWS, or the organization's own address.
-The person types the address; Infinitary reads the network class from every DNS answer of its name (this computer, a private network or the public internet, as a custom API's address is read) and shows the host and class with one button, Send requests there.
+The person types the address; Miko Crew reads the network class from every DNS answer of its name (this computer, a private network or the public internet, as a custom API's address is read) and shows the host and class with one button, Send requests there.
 The address and its class are saved beside the region (`INFINITARY_BEDROCK_ADDRESS`, `INFINITARY_BEDROCK_NETWORK`); a saved address without its class is no sign-in.
 Each new connection resolves the name again and connects only to answers in the approved class, over HTTP/1.1, with no redirect and no proxy; plain http is only for an address on this computer.
 Nothing around the app moves a request: proxy variables, AWS endpoint variables and a profile's `endpoint_url` are never read.
@@ -219,4 +219,4 @@ When Claude Code's settings turn Bedrock on (`CLAUDE_CODE_USE_BEDROCK`), from th
 Signing in again answers every step from what was saved but the key; when the address's name now reads as another network class, the approval step shows the new class for the person to approve.
 The account's row says sent through and the address's host.
 Connect separately on each computer that runs work.
-The account is billed by use and shows this month's estimate from Infinitary's own usage record, not an AWS bill (`docs/usage.md`, "A pay-per-use account's month"); with a spending budget it also shows the budget's meter and what it spent of the budget (`docs/quota.md`, "A spending budget").
+The account is billed by use and shows this month's estimate from Miko Crew's own usage record, not an AWS bill (`docs/usage.md`, "A pay-per-use account's month"); with a spending budget it also shows the budget's meter and what it spent of the budget (`docs/quota.md`, "A spending budget").

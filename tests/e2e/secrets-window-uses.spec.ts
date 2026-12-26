@@ -149,13 +149,13 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
             globalThis as SecretsJourneyGlobal
           ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
       );
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     // The same build as the first mate's, so no Update the app card takes either window's stage.
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -452,7 +452,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         .publicKey.export({ format: "der", type: "spki" })
         .toString("base64");
       const { link } = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
+        window.mikocrew.devices.invite({ kind: "mac" }),
       );
       const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
       const phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
@@ -469,10 +469,10 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("miko:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("miko:secrets:enroll", [{ ...PHONE, key }]);
         const homeRow = pro.page.locator(`[data-device-row="${grant.deviceId}"]`);
         const compare = homeRow.getByRole("button", {
           name: SECRET_DEVICE_WORDS.compare,
@@ -554,7 +554,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       if (!entry) throw new Error("no row");
       expect(
         (
-          await page.evaluate((input) => window.infinitary.secrets.action(input), {
+          await page.evaluate((input) => window.mikocrew.secrets.action(input), {
             kind: "unlock",
           } as SecretAction)
         ).message,
@@ -572,7 +572,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       ];
       for (const action of refused)
         expect(
-          (await page.evaluate((input) => window.infinitary.secrets.action(input), action)).message,
+          (await page.evaluate((input) => window.mikocrew.secrets.action(input), action)).message,
           action.kind,
         ).toBe(there);
       const fixture = await pro.app.evaluate(() => {
@@ -633,11 +633,11 @@ test("a window on another computer sets up and unlocks a GNOME Keyring there wit
     await pro.app.evaluate(() => {
       (globalThis as SecretsJourneyGlobal).secretsJourney.custody.lacks = "no-keyring";
     });
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -750,11 +750,11 @@ test("a window on another computer shows Secrets needing recovery there, with St
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -797,7 +797,7 @@ test("a window on another computer shows Secrets needing recovery there, with St
 });
 
 // INF-7970's approved plan, part 1: a first mate's computer without the change shows Secrets
-// in the window with one line saying to update Infinitary there, and sends nothing. Data: the
+// in the window with one line saying to update Miko Crew there, and sends nothing. Data: the
 // first mate's welcome leaves the change out (`INFINITARY_CONTRACT_CHANGES_WITHOUT`, a
 // development stand-in for an older copy), and a second app joined as a window. Completion:
 // the window's line, and the home's Secrets reads counted while the window asks.
@@ -811,11 +811,11 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -840,7 +840,7 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
     );
     await expect(section.locator("li[data-secret-row]")).toHaveCount(0);
     const asked = await page.evaluate(() =>
-      window.infinitary.secrets.view().then(
+      window.mikocrew.secrets.view().then(
         () => "answered",
         (error: Error) => error.message,
       ),
@@ -875,11 +875,11 @@ test("a window on another computer reads Secrets again when its link returns", a
         environment: "",
       });
     }, CALENDAR);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     const control = page.locator("[data-remote-control]");
     // Joining starts the window over, which takes longer than one look.
@@ -890,7 +890,7 @@ test("a window on another computer reads Secrets again when its link returns", a
     await expect(rowOf(CALENDAR)).toBeVisible();
     // Settings stays open over the top line, so the window's contact is read from its backend.
     const contact = async () => {
-      const mac = await page.evaluate(() => window.infinitary.devices.thisMac());
+      const mac = await page.evaluate(() => window.mikocrew.devices.thisMac());
       return mac.role === "view" ? mac.contact : mac.role;
     };
 

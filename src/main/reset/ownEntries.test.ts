@@ -47,9 +47,9 @@ describe("a run ending for good takes away what would start it again", () => {
   });
 
   function entries() {
-    const homeDir = scratchDir("inf-own-entries-home-");
+    const homeDir = scratchDir("miko-own-entries-home-");
     process.env.HOME = homeDir;
-    const dataDir = scratchDir("inf-own-entries-data-");
+    const dataDir = scratchDir("miko-own-entries-data-");
     const login = loginAgentFile({ homeDir, label: runLabelOf("dev") });
     const session = sessionAgentFile({ dataDir });
     for (const file of [login, session]) {

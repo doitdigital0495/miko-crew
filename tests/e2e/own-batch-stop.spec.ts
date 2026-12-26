@@ -45,7 +45,7 @@ const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }
  */
 test("a stop that ends a batched change's approval tells its crewmate and the first mate that it left the line", async () => {
   test.setTimeout(4 * 60_000);
-  const userDataDir = scratchDir("infinitary-own-batch-stop-");
+  const userDataDir = scratchDir("miko-crew-own-batch-stop-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   github.headOf((branch) =>
@@ -80,9 +80,9 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
     const { page } = launched;
     const title = ownBatchTitle("dates");
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
     const meterlab = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.mikocrew.repos.list())).find(
         (repo) => repo.id === "repo-meterlab",
       );
 
@@ -91,7 +91,7 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
     await input.fill(ownBatchPrompt("meterlab", ["dates"]));
     await input.press("Enter");
     await expect.poll(cardTitles, { timeout: 120_000 }).toContain(title);
-    const board = (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+    const board = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
     const taskId = board.find((task) => task.title === ownBatchTask("meterlab", "dates"))?.id;
     if (!taskId) throw new Error("The first mate started the crewmate of the change");
     const saved = () => readSavedData(userDataDir, (savedDb) => new TaskStore(savedDb).get(taskId));

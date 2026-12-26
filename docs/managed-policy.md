@@ -1,6 +1,6 @@
 # Administrator policy
 
-An organization's administrator can turn parts of Infinitary off, or limit them to a list, on a computer they manage, with a policy that the person using it and the repositories it works in cannot loosen.
+An organization's administrator can turn parts of Miko Crew off, or limit them to a list, on a computer they manage, with a policy that the person using it and the repositories it works in cannot loosen.
 Each computer reads its own policy, and the home reads every computer's through the computer port (`docs/helper.md`, "A new feature").
 The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/core/policy/`.
 
@@ -87,7 +87,7 @@ A source on the computer may also name a policy address, which is read and merge
 A list, and a key's locks, hold at most 256 items of at most 2,048 characters each, as does a choice; a longer list is not cut, since a shorter block list would loosen it, so the source is unreadable.
 A source's hooks hold at most 256 hooks in all, 256 events and 256 matcher groups per event, an event name of at most 64 characters, a matcher of at most 1,024 and a command of at most 8,192; past them, or a hook that is not an object with a string `type`, makes the source unreadable rather than dropping a hook.
 A hook keeps only `type`, `command`, `timeout`, `args` and `if`; other fields Claude Code knows, such as `statusMessage`, are left out.
-Infinitary does not read `if`, Claude Code's permission-rule filter: the hook runs on every call its matcher covers, and Settings shows the rule beside it saying so.
+Miko Crew does not read `if`, Claude Code's permission-rule filter: the hook runs on every call its matcher covers, and Settings shows the rule beside it saying so.
 An item a list repeats counts once.
 A list whose items are entries (`allowedMcpServers`, `deniedMcpTools`) holds each as an object where the source can, a profile's `<dict>` or a JSON object, or as that object's JSON text in any source, the registry's one way; either is read as one canonical text (`policyEntryText`, `src/shared/mcpPolicy.ts`), so an entry written both ways counts once, and an entry of a shape the key does not know is listed as an unknown item.
 A Windows list item is read without the spaces around it, through `reg` and PowerShell alike; PowerShell expands an expandable string's `%NAME%` variables where `reg` keeps them as written, so a list item holds none.
@@ -168,7 +168,7 @@ The signing key stays off every computer the policy manages; a second pinned key
 
 ### How it is read
 
-Each computer reads it at its start and every `policyRefreshMinutes` (`src/core/policy/policyAddress.ts`): one GET with no cookie, sign-in or anything else naming the computer or person, `Infinitary/<version>` as its User-Agent, certificates checked against the computer's trusted list (`computerRoots`, `src/core/trustedRoots.ts`), redirects refused, no conditional header such as `If-None-Match` (an ETag is a token the server chooses, which could tell computers apart), and the whole read held to 10 seconds and 1 MiB.
+Each computer reads it at its start and every `policyRefreshMinutes` (`src/core/policy/policyAddress.ts`): one GET with no cookie, sign-in or anything else naming the computer or person, `MikoCrew/<version>` as its User-Agent, certificates checked against the computer's trusted list (`computerRoots`, `src/core/trustedRoots.ts`), redirects refused, no conditional header such as `If-None-Match` (an ETag is a token the server chooses, which could tell computers apart), and the whole read held to 10 seconds and 1 MiB.
 The read connects to the address directly and goes through no proxy, so on a network that only reaches the outside through a proxy the address gives no answer: the last good copy applies until its `expires`, and the address is unreadable after it or with none.
 While it has no good copy and gets no answer, it is tried again each minute.
 
@@ -240,7 +240,7 @@ Refusals on the command line name the kinds the organization allows, as Settings
 
 Five keys limit what the crew's browser does, on whichever engine it runs (`docs/task-browser.md`, "An organization's rules").
 A computer that runs work holds its browsers to the strictest of its own effective policy and its home's for these keys, as a task's policy is for every other key (`rules`, `src/core/browser/taskBrowserOptions.ts`; `strictestBrowserRules`, `src/shared/managedPolicy.ts`), and an unreadable source there turns `disableBrowser` on before any of them is read.
-It reads the home's five keys in the home's answer to `inf:work:browser-policy`, asked as each browser opens, before each address the crewmate or the captain opens by name, and again when the home's policy order comes, which the home sends each time its `disableBrowser` or any of the five keys changes (`watchHomeBrowserPolicy`, `src/core/browser/homeBrowsers.ts`), and saves that answer, which stands while the home is out of reach and across a restart (`homeRules`, `src/core/helper/browsers.ts`).
+It reads the home's five keys in the home's answer to `miko:work:browser-policy`, asked as each browser opens, before each address the crewmate or the captain opens by name, and again when the home's policy order comes, which the home sends each time its `disableBrowser` or any of the five keys changes (`watchHomeBrowserPolicy`, `src/core/browser/homeBrowsers.ts`), and saves that answer, which stands while the home is out of reach and across a restart (`homeRules`, `src/core/helper/browsers.ts`).
 While a home that has the keys never answered for this grant, every address is refused, downloads are off and Open over http is removed; a home without the `home-browser-rules` change has no such keys, so the computer's own policy alone holds (`home-browser-rules.md`).
 
 An address filter in `browserBlockedUrls`, `browserAllowedUrls` and a record's `urls` is written as Chrome's `URLBlocklist` writes one, so a list kept for Chrome is pasted as it is (`src/shared/urlFilters.ts`): `[scheme://][.]host[:port][/path]`.
@@ -272,7 +272,7 @@ A change is applied at once, whichever way it goes: turning a key off and turnin
 
 The owner is built once for every computer (`docs/helper.md`, "A new feature").
 The home's own adapter answers `Computer.policy()` with its owner's current policy.
-While remote access is allowed, a computer that runs work says its policy over `inf:work:policy` when it reaches the home and on every change, once both sides support the `managed-policy` contract change; the device adapter answers with what it last said, or null before it said anything.
+While remote access is allowed, a computer that runs work says its policy over `miko:work:policy` when it reaches the home and on every change, once both sides support the `managed-policy` contract change; the device adapter answers with what it last said, or null before it said anything.
 When remote access is disabled, the computer closes the connection without sending a final policy report.
 A report carries its policy addresses in `addresses`, beside `sources`, so a side that reads only the six kinds of `sources` still reads it, and `effective` counts them either way (`policy-address.md`); a report carries at most 16 addresses, with what they come to worked out from every one.
 To a home that does not list the `managed-policy-lists` change it says only its switches, in the shape that home reads (`policyForHome`, `src/core/policy/reportPolicy.ts`), so a list key there is applied by that computer alone; a home reads an older computer's report as no allow limit, nothing blocked and no unknown list items.
@@ -304,8 +304,8 @@ One owner keeps it on every computer, `LocalYes` (`src/core/policy/localYes.ts`)
 
 What waits for it:
 
-- a home's order to a computer that runs work, read in `startHelper`'s `onInvoke` before it reaches its owner (`gateHomeOrder`, `src/core/policy/localYesOrders.ts`): opening a crew conversation and giving it words (`inf:session:open`, `prompt`, `steer`), every file order but letting a copy go, and each of the four update orders;
-- a home's update over Remote Login (`update --from-home`, `docs/helper.md`, "Started by the home"), which asks through the running work's door with the version the home sent, on Ubuntu before the home saves the work there or installs the package, and refuses `local-yes-waiting` or `local-yes-refused` until its one update is allowed, or `local-yes-no-run` while no Infinitary runs there to ask; the home says the same words as for an order, or that Infinitary must be started there first (`remoteLoginWords.localYes`); the question is asked by the program the home brings - the copy it sends a Mac, the `--ask` a home of this version runs on Ubuntu - so a home from before this rule updates such a computer, or puts an older version on it, without asking;
+- a home's order to a computer that runs work, read in `startHelper`'s `onInvoke` before it reaches its owner (`gateHomeOrder`, `src/core/policy/localYesOrders.ts`): opening a crew conversation and giving it words (`miko:session:open`, `prompt`, `steer`), every file order but letting a copy go, and each of the four update orders;
+- a home's update over Remote Login (`update --from-home`, `docs/helper.md`, "Started by the home"), which asks through the running work's door with the version the home sent, on Ubuntu before the home saves the work there or installs the package, and refuses `local-yes-waiting` or `local-yes-refused` until its one update is allowed, or `local-yes-no-run` while no Miko Crew runs there to ask; the home says the same words as for an order, or that Miko Crew must be started there first (`remoteLoginWords.localYes`); the question is asked by the program the home brings - the copy it sends a Mac, the `--ask` a home of this version runs on Ubuntu - so a home from before this rule updates such a computer, or puts an older version on it, without asking;
 - a paired window or phone controlling this computer's first mate, read where Can control your first mate is read (`waitsForLocalYes` and `mayNoLongerControl`, `src/core/connection/controlOff.ts`): one that connects without a yes raises the ask and is cut as control-off, as is one whose yes ended or ran out.
 
 Every other order runs as it did.
@@ -327,7 +327,7 @@ The home reads it as `LocalYesRefusal`:
 
 Only the person at that computer answers:
 
-- a sheet in Infinitary's window there, over everything, naming the device, what it asks and for how long, with Not now focused first and Allow a Tab away (`LocalYesSheet`); the home's own asks come over `inf:local-yes` and `inf:local-yes:get`, answered with `inf:local-yes:answer` and ended with `inf:local-yes:end`, which only this computer's own window asks (`reach: "home"`), a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the crew started (`crewAtDoor`); a computer that runs work for another first mate shows that run's asks too, read from its file and answered through its door (`WorkLocalYes`, `src/main/localYesWork.ts`);
+- a sheet in Miko Crew's window there, over everything, naming the device, what it asks and for how long, with Not now focused first and Allow a Tab away (`LocalYesSheet`); the home's own asks come over `miko:local-yes` and `miko:local-yes:get`, answered with `miko:local-yes:answer` and ended with `miko:local-yes:end`, which only this computer's own window asks (`reach: "home"`), a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the crew started (`crewAtDoor`); a computer that runs work for another first mate shows that run's asks too, read from its file and answered through its door (`WorkLocalYes`, `src/main/localYesWork.ts`);
 - a system notification with Allow and Not now, posted by the process that keeps the yes and answered there (`localYesNotices`): Electron's on macOS and Windows, `notify-send --action` on a Linux desktop;
 - on a computer with no screen, `work allow [name]`, `work allow --update [name]` for an update, and `work end [name]`, which answer through the running work's loopback door (`LocalYesDoorServer`, `src/core/policy/localYesDoor.ts`), and `work status`, which names each ask waiting and each yes standing.
 
@@ -396,7 +396,7 @@ A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's wh
 A built-in connector's action that took part of an older one's work is denied under the older name too, so a policy that denies Outlook's `mark_read` or `read_mailbox_settings` still denies all they did (`docs/integrations.md`, "Splitting an action").
 Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
 The built-in Outlook connector is matched by its saved command, `serverCommand` `["infinitary-outlook-mcp", "--tenant", "<tenant>"]` or `["infinitary-outlook-mcp", "--personal"]`, never by a `serverUrl`, so a list of addresses alone leaves it out; a blocked Outlook row opens no Microsoft sign-in and sends Microsoft nothing.
-Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Infinitary's.
+Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Miko Crew's.
 
 - A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.
 - While any list holds, a program line that sets `PATH` or a variable that changes what the program loads (`NODE_OPTIONS`, `NODE_PATH`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP`, `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `CLASSPATH`, any `LD_`, `DYLD_`, `NPM_CONFIG_`, `PIP_` or `UV_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
@@ -449,7 +449,7 @@ The Kinds of connections allowed row names the remote access kinds every source 
 The Where runbooks and panels come from row names every entry any source lists, or says nothing can be added when an unreadable source or empty lists allow nothing.
 The Update channel row names the channel and what it means, and the Runbooks row names the runbooks kept on and off, and those not installed here by their ids.
 The MCP servers allowed row names each entry, saying when several sources each limit them that a server must be on every one, and Nothing is allowed when any list is empty; the MCP tools blocked row names each entry's server and tools.
-The window reads the policy over `inf:policy:get` and follows the `inf:policy` push.
+The window reads the policy over `miko:policy:get` and follows the `miko:policy` push.
 
 A setting a key locks also changes where it lives: its row shows its value, such as Off, in place of its control, with a line under it naming the sources that set it, as a value a repository's own settings file sets does (`docs/project-files.md`, "In Settings and on the phone").
 The pieces are `useManagedPolicy`, `PolicyLockedValue` and `PolicyLockedLine` (`src/renderer/src/settings/policyLock.tsx`), so every locked row reads alike.
@@ -459,7 +459,7 @@ Settings > General's Crew actions row offers the three modes in a select, with a
 
 ## Samples
 
-The docs site serves an administrator's samples from `docs-site/public/policy/`, laid out as a policy folder, and its page "Manage Infinitary in your organization" (`manage-in-your-organization.md`) explains them:
+The docs site serves an administrator's samples from `docs-site/public/policy/`, laid out as a policy folder, and its page "Manage Miko Crew in your organization" (`manage-in-your-organization.md`) explains them:
 
 - `infinitary.mobileconfig`, a Mac configuration profile whose settings payload has the type `com.getinfinitary.infinitary`, with the remote access list, the organization's hooks, the MCP server lists, the install sources and the policy address keys each in a note an administrator deletes to use them;
 - `Infinitary.admx` and `en-US/Infinitary.adml`, Group Policy templates for `Software\Policies\Infinitary`, each policy for the computer and for each account: `allowRemoteAccess` and `allowedApprovalModes` each as a list of numbered values in its own subkey, `autoReview` as a subkey of one `REG_MULTI_SZ` per list, `allowedMcpServers` and `deniedMcpTools` each as a list of numbered values holding one entry's JSON text, `allowedInstallSources` as a list of numbered values, and `hooks` as a text field Group Policy writes as one `REG_SZ` of JSON text, whose explanation gives the example hook as that text;

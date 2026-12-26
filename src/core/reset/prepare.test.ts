@@ -50,9 +50,9 @@ describe("the first mate's side of a reset", () => {
   it("is asked only by the window's own program, so no agent can start a reset", () => {
     // Program-only channels are refused to the command and never forwarded
     // to the page (captainCommands.test.ts owns that refusal).
-    expect(PROGRAM_ONLY_CHANNELS.has("inf:app:reset-prepare")).toBe(true);
+    expect(PROGRAM_ONLY_CHANNELS.has("miko:app:reset-prepare")).toBe(true);
     // The reset itself is a host channel, which the first mate never serves.
-    expect(CORE_INVOKE_CHANNELS).not.toContain("inf:app:reset");
+    expect(CORE_INVOKE_CHANNELS).not.toContain("miko:app:reset");
   });
 
   it("counts the open tasks the reset stops", () => {

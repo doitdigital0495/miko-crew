@@ -18,7 +18,7 @@ import { openSize, openWindow } from "./window";
 
 /** What this computer reads of itself, as `freshHome` gives a Mac on a private network. */
 function hereOf(answers: Answers): SetUpHere {
-  return answers["inf:devices:set-up-here"] as SetUpHere;
+  return answers["miko:devices:set-up-here"] as SetUpHere;
 }
 
 test("a Mac leads with set up from the first mate's computer, its private address first", async () => {
@@ -43,11 +43,11 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     ]);
     expect(group.querySelector("[data-join-chips-alone]")).not.toBeNull();
     // The chip came from the quick read alone: no account, address or key is read while closed.
-    const reads = bridge.requests("inf:devices:set-up-here");
+    const reads = bridge.requests("miko:devices:set-up-here");
     expect(reads.length).toBeGreaterThan(0);
     expect(reads.every(([what]) => what === "offered")).toBe(true);
     // The window asks to follow along while its first launch is up.
-    await expect.poll(() => bridge.requests("inf:devices:follow-added").length).toBeGreaterThan(0);
+    await expect.poll(() => bridge.requests("miko:devices:follow-added").length).toBeGreaterThan(0);
   }
 
   // Section: the aside shows the private network address first, then the local name, each with Copy.
@@ -56,7 +56,10 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     const aside = await shown("[data-join-set-up]");
     expect(aside.textContent).toContain(m.devicesJoinSetUpHead());
     // The addresses are read at once and the keys beside them, not after them.
-    expect(bridge.requests("inf:devices:set-up-here").slice(-2)).toEqual([["addresses"], ["keys"]]);
+    expect(bridge.requests("miko:devices:set-up-here").slice(-2)).toEqual([
+      ["addresses"],
+      ["keys"],
+    ]);
     const addresses = [...aside.querySelectorAll<HTMLElement>("[data-join-set-up-address]")];
     expect(addresses.map((line) => line.querySelector("code")?.textContent)).toEqual([
       `${here.user}@${here.privateAddress}`,
@@ -89,7 +92,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
 
   // Section: Remote Login off says so, with Open Sharing settings, and no line to compare.
   {
-    bridge.answer("inf:devices:set-up-here", {
+    bridge.answer("miko:devices:set-up-here", {
       ...here,
       remoteLogin: "off",
       line: null,
@@ -100,7 +103,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     expect(state.textContent).toContain(m.devicesJoinSetUpOff());
     expect(document.querySelector("[data-join-set-up-line]")).toBeNull();
     await userEvent.click(button(state, m.devicesJoinSetUpOpenSharing()));
-    await expect.poll(() => bridge.requests("inf:devices:open-sharing")).toEqual([[]]);
+    await expect.poll(() => bridge.requests("miko:devices:open-sharing")).toEqual([[]]);
     await userEvent.click(button(await shown("[data-join-set-up]"), m.devicesJoinCancel()));
     await gone("[data-join-set-up]");
   }
@@ -109,7 +112,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
   {
     const keys = held<SetUpHere>();
     const addressesOnly = { ...here, remoteLogin: "unknown" as const, line: null, lineAt: null };
-    bridge.answer("inf:devices:set-up-here", (what: string) =>
+    bridge.answer("miko:devices:set-up-here", (what: string) =>
       what === "keys" ? keys.promise : what === "addresses" ? addressesOnly : here,
     );
     await userEvent.click(await shown("[data-join-set-up-chip]"));
@@ -127,7 +130,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
   // Section: addresses that cannot be read say so, and a later read shows them.
   {
     let fails = true;
-    bridge.answer("inf:devices:set-up-here", (what: string) => {
+    bridge.answer("miko:devices:set-up-here", (what: string) => {
       if (what !== "offered" && fails) throw new Error("this computer could not be read");
       return here;
     });

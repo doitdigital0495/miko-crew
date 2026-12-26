@@ -119,7 +119,7 @@ const typed = (words: string): TypedWake => ({ facts: { kind: "crewmate-tab-line
  * the real `TaskProtocol` and session reader.
  */
 function crewmate(random: () => number) {
-  const root = scratchDir("infinitary-crew-tails-");
+  const root = scratchDir("miko-crew-crew-tails-");
   const dir = join(root, "t1", "sessions");
   mkdirSync(dir, { recursive: true });
   const db = freshDatabase();

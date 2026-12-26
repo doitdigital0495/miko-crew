@@ -22,7 +22,7 @@ const BUSY_TITLE = "Write the help page";
 
 async function addFolder(page: import("@playwright/test").Page, folder: string) {
   const { repo } = await page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+    (path) => window.mikocrew.repos.setup({ kind: "adopt", path }),
     folder,
   );
   return repo;
@@ -37,7 +37,7 @@ test("removes a project from its page after one question, leaves its folder, and
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { page } = launched;
-    const folder = scratchDir("infinitary-remove-project-");
+    const folder = scratchDir("miko-crew-remove-project-");
     writeFileSync(join(folder, "keep.txt"), "mine\n");
     const repo = await addFolder(page, folder);
     await openProjects(page);
@@ -55,7 +55,7 @@ test("removes a project from its page after one question, leaves its folder, and
     // Enter lands on Cancel: it takes the question back and removes nothing.
     await page.keyboard.press("Enter");
     await expect(line).toContainText(REPO_REMOVAL_LINE);
-    expect((await page.evaluate(() => window.infinitary.repos.list())).map((r) => r.id)).toContain(
+    expect((await page.evaluate(() => window.mikocrew.repos.list())).map((r) => r.id)).toContain(
       repo.id,
     );
     await line.getByRole("button", { name: `Remove ${repo.name}` }).click();
@@ -63,10 +63,10 @@ test("removes a project from its page after one question, leaves its folder, and
     await expect(row).toHaveCount(0);
     await expect(projectLine(page, repo.id)).toHaveCount(0);
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).map((r) => r.id),
+      (await page.evaluate(() => window.mikocrew.repos.list())).map((r) => r.id),
     ).not.toContain(repo.id);
     expect(existsSync(join(folder, "keep.txt"))).toBe(true);
-    const feed = await page.evaluate(() => window.infinitary.feed.recent());
+    const feed = await page.evaluate(() => window.mikocrew.feed.recent());
     expect(feed.map((entry) => entry.text)).toContain(
       feedLineFrom({
         type: "repo_unregistered",
@@ -75,7 +75,7 @@ test("removes a project from its page after one question, leaves its folder, and
         name: repo.name,
       })?.text,
     );
-    const personal = (await page.evaluate(() => window.infinitary.repos.list())).find(
+    const personal = (await page.evaluate(() => window.mikocrew.repos.list())).find(
       (r) => r.kind === "personal",
     );
     if (personal) {
@@ -89,7 +89,7 @@ test("removes a project from its page after one question, leaves its folder, and
 
 test("names the tasks still on a project up front and writes nothing", async () => {
   const first = await launchApp({ withMockProvider: true });
-  const folder = scratchDir("infinitary-remove-busy-");
+  const folder = scratchDir("miko-crew-remove-busy-");
   const repo = await addFolder(first.page, folder);
   await first.close();
   const db = openDatabase(first.userDataDir);
@@ -119,10 +119,10 @@ test("names the tasks still on a project up front and writes nothing", async () 
     );
     await expect(line.getByRole("button", { name: "Cancel" })).toHaveCount(0);
     if (evidence) await row.screenshot({ path: join(evidence, "remove-line-busy.png") });
-    expect((await page.evaluate(() => window.infinitary.repos.list())).map((r) => r.id)).toContain(
+    expect((await page.evaluate(() => window.mikocrew.repos.list())).map((r) => r.id)).toContain(
       repo.id,
     );
-    const feed = await page.evaluate(() => window.infinitary.feed.recent());
+    const feed = await page.evaluate(() => window.mikocrew.feed.recent());
     expect(feed.some((entry) => entry.text.includes("removed"))).toBe(false);
   } finally {
     await launched.close();
@@ -130,9 +130,9 @@ test("names the tasks still on a project up front and writes nothing", async () 
 });
 
 test("adds a removed project back from its address by linking the folder it left, files and all", async () => {
-  const home = scratchDir("infinitary-add-back-home-");
-  const userDataDir = scratchDir("infinitary-add-back-data-");
-  const source = realpathSync(scratchDir("infinitary-add-back-source-"));
+  const home = scratchDir("miko-crew-add-back-home-");
+  const userDataDir = scratchDir("miko-crew-add-back-data-");
+  const source = realpathSync(scratchDir("miko-crew-add-back-source-"));
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", source, ...args], { encoding: "utf8" });
   git("init", "-q", "-b", "main");
@@ -167,7 +167,7 @@ test("adds a removed project back from its address by linking the folder it left
       await add.getByRole("button", { name: "Add", exact: true }).first().click();
     };
     const projects = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).filter(
+      (await page.evaluate(() => window.mikocrew.repos.list())).filter(
         (repo) => repo.kind !== "personal",
       );
     await openProjects(page);

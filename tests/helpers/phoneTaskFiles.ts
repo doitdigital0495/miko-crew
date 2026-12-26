@@ -58,7 +58,7 @@ const figure = (picture: { path: string; alt: string }) =>
   `<figure><img src="${picture.path}" alt="${picture.alt}"><figcaption>${picture.alt}</figcaption></figure>`;
 
 /**
- * INF-9315's plan, part files-place-phone (ios/Infinitary/InfinitaryUITests/PhoneJourney+TaskFiles.swift): one task
+ * INF-9315's plan, part files-place-phone (ios/MikoCrew/MikoCrewUITests/PhoneJourney+TaskFiles.swift): one task
  * whose two cards hold what a task's Files tab gathers, kept and verified as the host keeps a crewmate's card. The
  * older card, a past card, holds the letter, the gauge note and two pictures; the newer, open one holds the same
  * letter, the repair form, the gauge picture again, a picture of its own, a demo recording and a sound clip. Answers
@@ -127,8 +127,8 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
       "<p>The letter and the repair form, with the pictures, the boiler starting and the knock it made.</p>",
       figure(PICTURES.gauge),
       figure(PICTURES.label),
-      `<figure data-inf-demo="shots/start.mp4"><img src="shots/start.png" alt="The boiler starting"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
-      `<figure data-inf-sound="shots/knock.m4a"><figcaption>${SOUND_CAPTION}</figcaption></figure>`,
+      `<figure data-miko-demo="shots/start.mp4"><img src="shots/start.png" alt="The boiler starting"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
+      `<figure data-miko-sound="shots/knock.m4a"><figcaption>${SOUND_CAPTION}</figcaption></figure>`,
     ].join(""),
     root,
   );

@@ -44,20 +44,20 @@ class PhoneSceneFactsTest {
         computer.welcome(seq = 1, catchUp = "replay", changes = listOf(PhoneContract.sceneObservations)); runCurrent()
         computer.answer(); runCurrent()
         // The replay's own push, read once the phone is in reach: its effect is not played.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-old"))
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:computers:presence", "payload" to listOf(
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-old"))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "miko:computers:presence", "payload" to listOf(
             mapOf("id" to "mac-1", "name" to "Studio", "inReach" to true),
             mapOf("id" to "mac-2", "name" to "Laptop", "inReach" to false),
             mapOf("name" to "No id"),
         ))
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-1"))
-        computer.frame("t" to "push", "seq" to 4, "channel" to "inf:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2", "reached" to true))
-        computer.frame("t" to "push", "seq" to 5, "channel" to "inf:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2"))
-        computer.frame("t" to "push", "seq" to 6, "channel" to "inf:event", "payload" to mapOf("type" to "turn_failed", "taskId" to "t-3", "crewmate" to true))
-        computer.frame("t" to "push", "seq" to 7, "channel" to "inf:event", "payload" to mapOf(
+        computer.frame("t" to "push", "seq" to 3, "channel" to "miko:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-1"))
+        computer.frame("t" to "push", "seq" to 4, "channel" to "miko:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2", "reached" to true))
+        computer.frame("t" to "push", "seq" to 5, "channel" to "miko:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2"))
+        computer.frame("t" to "push", "seq" to 6, "channel" to "miko:event", "payload" to mapOf("type" to "turn_failed", "taskId" to "t-3", "crewmate" to true))
+        computer.frame("t" to "push", "seq" to 7, "channel" to "miko:event", "payload" to mapOf(
             "type" to "turn_end", "taskId" to "t-4", "usage" to mapOf("input" to 1200, "output" to 300, "cacheRead" to 50, "cacheWrite" to 0),
         ))
-        computer.frame("t" to "push", "seq" to 8, "channel" to "inf:event", "payload" to mapOf("type" to "turn_end", "taskId" to "t-5", "usage" to mapOf("input" to 0)))
+        computer.frame("t" to "push", "seq" to 8, "channel" to "miko:event", "payload" to mapOf("type" to "turn_end", "taskId" to "t-5", "usage" to mapOf("input" to 0)))
         runCurrent()
 
         assertEquals(
@@ -84,9 +84,9 @@ class PhoneSceneFactsTest {
         session.start(); runCurrent()
         computer.welcome(seq = 1, catchUp = "replay"); runCurrent()
         computer.answer(); runCurrent()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "wave"))
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "cheer"))
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote"))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "wave"))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "miko:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "cheer"))
+        computer.frame("t" to "push", "seq" to 3, "channel" to "miko:event", "payload" to mapOf("type" to "firstmate_emote"))
         runCurrent()
         assertEquals(listOf("cheer"), heard)
     }
@@ -99,7 +99,7 @@ class PhoneSceneFactsTest {
         older.welcome(seq = 0, catchUp = "reload"); runCurrent()
         older.answer(); runCurrent()
         assertFalse(session.firstmateObserved.value)
-        older.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_state", "busy" to true))
+        older.frame("t" to "push", "seq" to 1, "channel" to "miko:event", "payload" to mapOf("type" to "firstmate_state", "busy" to true))
         runCurrent()
         assertTrue(session.firstmateBusy.value)
         assertTrue(session.firstmateObserved.value)
@@ -133,21 +133,21 @@ class PhoneSceneFactsTest {
         assertTrue(session.homeGroupsCrew.value)
         assertEquals("project", session.crewGrouping.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "computer")))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "computer")))
         runCurrent()
         assertEquals("computer", session.crewGrouping.value)
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "miko:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
         runCurrent()
         assertEquals("project", session.crewGrouping.value)
         // A look without the grouping groups by computer, as the computer's own default.
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("theme" to "dark")))
+        computer.frame("t" to "push", "seq" to 3, "channel" to "miko:shell:preferences", "payload" to mapOf("appearance" to mapOf("theme" to "dark")))
         runCurrent()
         assertEquals("computer", session.crewGrouping.value)
 
         backgroundScope.launch { session.setCrewGrouping("project") }
         runCurrent()
         val set = computer.invokes.last()
-        assertEquals("inf:settings:crew-grouping:set", set["channel"].text)
+        assertEquals("miko:settings:crew-grouping:set", set["channel"].text)
         assertEquals("project", set["args"].list.single()["grouping"].text)
         computer.answer(); runCurrent()
         assertEquals("The computer's answer is the grouping it saved", "computer", session.crewGrouping.value)
@@ -159,7 +159,7 @@ class PhoneSceneFactsTest {
         session.start(); runCurrent()
         computer.welcome(seq = 0, catchUp = "reload"); runCurrent()
         computer.answer(); runCurrent()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
         runCurrent()
         assertFalse(session.homeGroupsCrew.value)
         assertEquals("computer", session.crewGrouping.value)

@@ -41,7 +41,7 @@ test("the person's reporting connection sends over OTLP/gRPC with its kept heade
   test.setTimeout(4 * 60_000);
   const collector = await grpcCollectorStandIn();
   const host = new URL(collector.origin).host;
-  const userDataDir = scratchDir("infinitary-usage-connection-grpc-");
+  const userDataDir = scratchDir("miko-crew-usage-connection-grpc-");
   let launched: Awaited<ReturnType<typeof launchSecrets>> | undefined = await launchSecrets({
     userDataDir,
   });
@@ -107,7 +107,7 @@ test("the person's reporting connection sends over OTLP/gRPC with its kept heade
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).some(
+            (await page.evaluate(() => window.mikocrew.cards.list())).some(
               (card) => card.title === MOCK_ANSWER_TITLE,
             ),
           { timeout: 30_000 },

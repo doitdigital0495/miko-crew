@@ -1,5 +1,5 @@
-import type { PanelProps, PanelTaskBoard } from "@infinitary/contracts";
-import { Empty, MicroLabel, Row, focusWithRing } from "@infinitary/ui";
+import type { PanelProps, PanelTaskBoard } from "@mikocrew/contracts";
+import { Empty, MicroLabel, Row, focusWithRing } from "@mikocrew/ui";
 import { useEffect, useRef, useState } from "react";
 import type { LessonSnapshot } from "./record";
 import styles from "./panel.css";

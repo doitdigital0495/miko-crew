@@ -32,12 +32,12 @@ const AWAY_HOME: ThisMac = {
 
 test("while the first mate's computer cannot list its devices, this computer's row stands alone with its own Tailscale", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", AWAY_HOME);
+  bridge.answer("miko:devices:this-mac", AWAY_HOME);
   // HomeLink refuses every read it sends the first mate's computer while it is out of reach.
-  bridge.answer("inf:devices:list", () => {
-    throw refusedAs("inf:devices:list", "MacBook Pro is out of reach.");
+  bridge.answer("miko:devices:list", () => {
+    throw refusedAs("miko:devices:list", "MacBook Pro is out of reach.");
   });
-  bridge.answer("inf:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
+  bridge.answer("miko:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -61,7 +61,7 @@ test("while the first mate's computer cannot list its devices, this computer's r
   // Once the first mate's computer answers again, its list carries this computer's own row,
   // and the lone row goes so the switch never shows twice.
   const listed: DeviceView[] = [AIR];
-  bridge.answer("inf:devices:list", listed);
-  bridge.push("inf:devices", listed);
+  bridge.answer("miko:devices:list", listed);
+  bridge.push("miko:devices", listed);
   await gone("[data-this-computer-alone]");
 });

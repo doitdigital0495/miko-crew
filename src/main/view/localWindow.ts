@@ -111,7 +111,7 @@ export class LocalWindow {
       onPush: (channel, payload, replayed) =>
         options.broadcast(channel as PushChannel, payload, replayed),
       onLive: (channel, payload) => {
-        if (channel === "inf:browser:frame") this.browsers.show(payload);
+        if (channel === "miko:browser:frame") this.browsers.show(payload);
         // The key reminder the first mate asked to switch: the rest of this
         // computer's look the first mate changes itself.
         if (channel === WINDOW_ASK_LIVE)
@@ -122,15 +122,15 @@ export class LocalWindow {
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
               return answerKeyReminders(options.keyReminders?.(), asked, args);
             },
-            (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
+            (id, answer) => this.link.invoke("miko:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
-        if (channel === "inf:event") options.broadcast("inf:event", payload, false);
+        if (channel === "miko:event") options.broadcast("miko:event", payload, false);
         // The computers' live readings, outside the numbering.
-        if (channel === "inf:computers:resources")
-          options.broadcast("inf:computers:resources", payload, false);
+        if (channel === "miko:computers:resources")
+          options.broadcast("miko:computers:resources", payload, false);
         // An open card's draft another window changed, outside the numbering.
-        if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload, false);
+        if (channel === "miko:cards:draft") options.broadcast("miko:cards:draft", payload, false);
       },
       onCaughtUp: (catchUp) => {
         // A new connection: the first mate forgot every watch with the last one.
@@ -200,7 +200,7 @@ export class LocalWindow {
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
     // The window's preload reads the answer against the contract, as before.
     const args =
-      (channel === "inf:cards:minimize" || channel === "inf:cards:close") &&
+      (channel === "miko:cards:minimize" || channel === "miko:cards:close") &&
       !this.link.state().homeChanges?.includes("card-stack-sync")
         ? rawArgs.slice(0, 2)
         : rawArgs;

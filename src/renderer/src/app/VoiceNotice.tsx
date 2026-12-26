@@ -124,7 +124,7 @@ export function VoiceNotice({
               <Button
                 variant="primary"
                 size="sm"
-                onClick={() => void window.infinitary.voice.openMicSettings().catch(() => {})}
+                onClick={() => void window.mikocrew.voice.openMicSettings().catch(() => {})}
               >
                 {mac ? m.shellVoiceOpenSettings() : m.shellVoiceOpenWindowsSettings()}
               </Button>

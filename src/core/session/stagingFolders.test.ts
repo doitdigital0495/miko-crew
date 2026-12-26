@@ -19,7 +19,7 @@ import {
  */
 describe("stagingFolders release and close-time cleanup", () => {
   it("removes staged/<uuid> and empty staged/ on session release while keeping .jsonl transcripts and sibling live sessions", async () => {
-    const recordDir = join(scratchDir("infinitary-staging-release-"), "sessions");
+    const recordDir = join(scratchDir("miko-crew-staging-release-"), "sessions");
     mkdirSync(recordDir, { recursive: true });
     const transcript = join(recordDir, "session-1.jsonl");
     writeFileSync(transcript, '{"type":"session"}\n');
@@ -43,7 +43,7 @@ describe("stagingFolders release and close-time cleanup", () => {
   });
 
   it("unlinks symbolic links inside staged/<uuid> on release without following them or touching their targets", async () => {
-    const root = scratchDir("infinitary-staging-symlink-");
+    const root = scratchDir("miko-crew-staging-symlink-");
     const recordDir = join(root, "sessions");
     const externalDir = join(root, "external-skill");
     mkdirSync(recordDir, { recursive: true });
@@ -62,7 +62,7 @@ describe("stagingFolders release and close-time cleanup", () => {
   });
 
   it("removes closed task staged, legacy shared staging, and Antigravity folders without touching .jsonl or symlink targets", async () => {
-    const root = scratchDir("infinitary-close-sessions-");
+    const root = scratchDir("miko-crew-close-sessions-");
     const taskFolder = join(root, "task-1");
     const sessionsDir = join(taskFolder, "sessions");
     const trashDir = join(root, "trash");
@@ -99,7 +99,7 @@ describe("stagingFolders release and close-time cleanup", () => {
   });
 
   it("never removes a staged or Antigravity folder currently held by a live session, and never follows a symlinked folder", async () => {
-    const root = scratchDir("infinitary-close-held-");
+    const root = scratchDir("miko-crew-close-held-");
     const taskFolder = join(root, "task-held");
     const sessionsDir = join(taskFolder, "sessions");
     const trashDir = join(root, "trash");

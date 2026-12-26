@@ -15,7 +15,7 @@ const joined = dump(
   node('text="Your phone is reading your Mac" resource-id="" bounds="[40,300][1040,380]"'),
 );
 const firstScreen = dump(
-  node('text="Welcome aboard Infinitary" resource-id="" bounds="[40,300][1040,380]"'),
+  node('text="Welcome aboard Miko Crew" resource-id="" bounds="[40,300][1040,380]"'),
   node('text="" resource-id="join-paste" bounds="[40,900][1040,1000]"'),
 );
 
@@ -53,7 +53,7 @@ describe("reading the updated app from outside", () => {
 
   it("reads a card's title from an element's text", () => {
     expect(showsText(joined, "Your phone is reading your Mac")).toBe(true);
-    expect(showsText(joined, "Welcome aboard Infinitary")).toBe(false);
+    expect(showsText(joined, "Welcome aboard Miko Crew")).toBe(false);
   });
 
   it("accepts a phone that opens on its Home tab and refuses one that asks to join again", () => {
@@ -64,8 +64,7 @@ describe("reading the updated app from outside", () => {
     ]);
   });
 
-  // A release built under the name setting shows the setting's name on the first screen.
-  it("refuses a phone that asks to join again under the fork's name too", () => {
+  it("refuses a phone that asks to join again under the name the app shows", () => {
     const branded = dump(
       node(`text="Welcome aboard ${BRAND_NAME}" resource-id="" bounds="[40,300][1040,380]"`),
     );

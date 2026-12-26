@@ -44,7 +44,7 @@ export function followUnsentWords(): () => void {
     if (holds === told) return;
     told = holds;
     // A refused tell misses nothing: the app goes on as nobody wrote anything.
-    void window.infinitary.update.unsent(holds).catch(() => undefined);
+    void window.mikocrew.update.unsent(holds).catch(() => undefined);
   };
   tell(useShellStore.getState());
   return useShellStore.subscribe((state) => tell(state));

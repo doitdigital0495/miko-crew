@@ -212,7 +212,7 @@ it("Claude carries the catalog value intact to the strict action validator", asy
     evidence: "off",
   });
   await change.run(accepted);
-  expect(calls).toContainEqual(["inf:settings:notifications:set", [false]]);
+  expect(calls).toContainEqual(["miko:settings:notifications:set", [false]]);
   calls.length = 0;
   const rejected = schema.parse({
     action: "notifications",
@@ -249,7 +249,7 @@ it("Claude carries a named read's nested args intact to its request", async () =
     read: "automation.preview",
     value: { dates: [] },
   });
-  expect(calls).toEqual([["inf:automation:preview", [spec]]]);
+  expect(calls).toEqual([["miko:automation:preview", [spec]]]);
 });
 
 // INF-799 piece 1: a step's result shape is a whole JSON Schema, served as a
@@ -414,7 +414,7 @@ describe("what the Claude client serves equals the source", () => {
   it("sends every crewmate tool's description verbatim, with its top-level parameter descriptions", {
     timeout: 180_000,
   }, async () => {
-    const cwd = scratchDir("infinitary-tool-surface-");
+    const cwd = scratchDir("miko-crew-tool-surface-");
     const tools = censusTools(cwd);
     const served = await captureServedTools(cwd, claudeToolServer(tools));
     const ours = served.filter((tool) => tool.name.startsWith(CLAUDE_SEAT_TOOL_PREFIX));
@@ -600,7 +600,7 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
   it("carries every rule the source declares, so a Claude seat reads what a Pi seat reads", {
     timeout: 180_000,
   }, async () => {
-    const cwd = scratchDir("infinitary-firstmate-surface-");
+    const cwd = scratchDir("miko-crew-firstmate-surface-");
     const tools: BoundTool[] = await firstmateTools();
     // The Firstmate's tools on the one in-process server every Claude
     // session serves its tools on, a crewmate's included.
@@ -1055,7 +1055,7 @@ describe("which client skills a Claude crewmate is sent", () => {
       JSON.stringify(body.system ?? "").includes(instruction),
     );
     try {
-      const home = scratchDir("infinitary-client-skills-");
+      const home = scratchDir("miko-crew-client-skills-");
       const stub = writeMockClaudeClient(home, {
         turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
       });
@@ -1151,7 +1151,7 @@ describe("which client tools a Claude crewmate is sent", () => {
       JSON.stringify(body.system ?? "").includes(instruction),
     );
     try {
-      const home = scratchDir("infinitary-client-tools-");
+      const home = scratchDir("miko-crew-client-tools-");
       const stub = writeMockClaudeClient(home, {
         turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
       });

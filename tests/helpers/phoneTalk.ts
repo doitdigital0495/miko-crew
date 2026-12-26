@@ -7,16 +7,16 @@ import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "../e2e/mockProvider";
 
 /** The captain's requests the talk parts read back from the test home as its writes. */
 export const TALK_WRITES: readonly string[] = [
-  "inf:converse",
-  "inf:conversation:take-back",
-  "inf:task:run",
-  "inf:task:steer",
-  "inf:task:interrupt",
+  "miko:converse",
+  "miko:conversation:take-back",
+  "miko:task:run",
+  "miko:task:steer",
+  "miko:task:interrupt",
 ];
 
 /**
  * The computer's side of the talk-compose part's messages
- * (ios/Infinitary/InfinitaryUITests/PhoneJourney+TalkCompose.swift): each waits, on the core's own events, for the
+ * (ios/MikoCrew/MikoCrewUITests/PhoneJourney+TalkCompose.swift): each waits, on the core's own events, for the
  * message the phone sent to reach its saved state, then answers with the last turn the phone reads.
  */
 export function phoneTalkControls(
@@ -26,7 +26,7 @@ export function phoneTalkControls(
   observe: (observation: unknown) => void,
 ) {
   const asks = () => core.services.tasks.capture.listAsks();
-  const lastTurn = () => core.dispatch("inf:conversation:last-turn", []);
+  const lastTurn = () => core.dispatch("miko:conversation:last-turn", []);
   return {
     async contextSent() {
       await until(

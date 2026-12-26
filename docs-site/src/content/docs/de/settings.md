@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "fbd0ab74252b686a"
+    "263c1719cb054507"
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "29a5c99d0d2bd918"
+    "0997720a0131ae42"
   "#appearance":
-    "501de18110f14488"
+    "dfe85cf181108dda"
   "#fonts":
-    "1aabbfb466bd221d"
+    "9033b58a957d2e52"
   "#language":
-    "525df963d359e5a4"
+    "42ee41ca4cb76cb6"
   "#sound":
-    "ce8c318fad843683"
+    "b2dbaeeb69e4b37c"
   "#runbooks":
-    "c087bb55ce4698c1"
+    "e6168f7a70e02fdf"
 title: Einstellungen
 description: Was jeder Bereich der Einstellungen enthält – Allgemein und Erscheinungsbild hier erklärt, für den Rest ein Link.
 ---
@@ -26,17 +26,17 @@ Die Pfeiltasten nach oben und unten wechseln zwischen ihnen, und Escape oder **Z
 
 Du kannst deinen ersten Offizier auch bitten, eine Einstellung für dich zu ändern, etwa „Wechsle zum hellen Design“ oder „Schalte Ambient-Musik ein“.
 
-Wenn eine Karte dich bittet, eine Einstellung zu ändern, nennt ihre Schaltfläche, wo diese Einstellung liegt, etwa **Einstellungen › Integrationen › Infinitary-Befehl**, sobald du darauf zeigst oder sie mit Tab erreichst.
+Wenn eine Karte dich bittet, eine Einstellung zu ändern, nennt ihre Schaltfläche, wo diese Einstellung liegt, etwa **Einstellungen › Integrationen › Miko-Crew-Befehl**, sobald du darauf zeigst oder sie mit Tab erreichst.
 Ein Klick öffnet diesen Bereich mit der Einstellung im Blick und ihrem Bedienelement bereit; ändern tust du sie weiterhin selbst.
 
 Um eine Einstellung über ihre Wörter zu finden, tippe in **Eine Einstellung finden** oben über der Bereichsliste oder drücke ⌘K (Strg+K unter Linux und Windows) und tippe dort.
 Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn ihr Name sie nicht enthält; wähle eine mit den Pfeiltasten und drücke Enter, um sie zu öffnen wie die Schaltfläche einer Karte.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Infinitary-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Infinitary-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Miko-Crew-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Die Befehlssuche nach der Eingabe von inbox: Eine Gruppe Einstellungen nennt den Miko-Crew-Befehl, darunter seinen Bereich Integrationen. Darüber steht ein Befehl des Fensters, dessen Wörter inbox enthalten." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche von „Allgemein“ bis „Geräte“, darunter „Beobachten“, daneben die Zeilen „Bei Anmeldung starten“, „Im Dock anzeigen“, Benachrichtigung, „Diktat“, „Deine Panels“, „Arbeitsdateien abgeschlossener Aufgaben behalten“, „Aufgabendaten endgültig löschen“ und „Infinitary zurücksetzen“. Über den Bereichen steht das Feld „Eine Einstellung finden“, und unter der Zeile für Benachrichtigungen steht die Zeile für die Aktionen der Crew." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche von „Allgemein“ bis „Geräte“, darunter „Beobachten“, daneben die Zeilen „Bei Anmeldung starten“, „Im Dock anzeigen“, Benachrichtigung, „Diktat“, „Deine Panels“, „Arbeitsdateien abgeschlossener Aufgaben behalten“, „Aufgabendaten endgültig löschen“ und „Infinitary zurücksetzen“. Über den Bereichen steht das Feld „Eine Einstellung finden“, und unter der Zeile für Benachrichtigungen steht die Zeile für die Aktionen der Crew." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche von „Allgemein“ bis „Geräte“, darunter „Beobachten“, daneben die Zeilen „Bei Anmeldung starten“, „Im Dock anzeigen“, Benachrichtigung, „Diktat“, „Deine Panels“, „Arbeitsdateien abgeschlossener Aufgaben behalten“, „Aufgabendaten endgültig löschen“ und „Miko Crew zurücksetzen“. Über den Bereichen steht das Feld „Eine Einstellung finden“, und unter der Zeile für Benachrichtigungen steht die Zeile für die Aktionen der Crew." width="1280" height="866" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Die Einstellungen sind auf „Allgemein“ geöffnet: links die Bereiche von „Allgemein“ bis „Geräte“, darunter „Beobachten“, daneben die Zeilen „Bei Anmeldung starten“, „Im Dock anzeigen“, Benachrichtigung, „Diktat“, „Deine Panels“, „Arbeitsdateien abgeschlossener Aufgaben behalten“, „Aufgabendaten endgültig löschen“ und „Miko Crew zurücksetzen“. Über den Bereichen steht das Feld „Eine Einstellung finden“, und unter der Zeile für Benachrichtigungen steht die Zeile für die Aktionen der Crew." width="1280" height="866" />
 
 ## Die Bereiche {#the-sections}
 
@@ -60,7 +60,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 ## Allgemein {#general}
 
-- **Bei Anmeldung starten** öffnet Infinitary, wenn du dich an deinem Computer anmeldest.
+- **Bei Anmeldung starten** öffnet Miko Crew, wenn du dich an deinem Computer anmeldest.
 - **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
 - **Hooks** führt deine eigenen Claude-Code-Hooks vor und nach jedem Aufruf eines Crewmitglieds aus, auf Claude-, Pi- und Antigravity-Modellen gleichermaßen.
@@ -80,24 +80,24 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   **Ordner öffnen** zeigt sie, und **Entfernen** löscht sie nach einer Rückfrage alle; eine kürzere Zeit sagt, von wie vielen Aufgaben sie Dateien löscht, und fragt vorher.
   Auf einem Computer, der Arbeit ausführt, kommen sie in einen Ordner für behaltene Arbeitsdateien auf diesem Computer, und die Zeile zeigt, wie viel jeder Computer behält.
   Ein Computer mit einer älteren Version löscht den temporären Ordner einer Aufgabe weiterhin beim Abschluss und lässt ihre übrigen Dateien an ihrem Platz, bis die Zeit endet.
-  Manche Dateien gehen nach ihrer eigenen Regel, egal was du wählst: Dateien von Google nach 30 Tagen, die Arbeitskopie einer Aufgabe beim Abschluss und Dateien, die Infinitary für sich selbst erzeugt.
-  Andere liegen außerhalb der Reichweite von Infinitary: die eigenen Dateien der KI-Programme, Entwürfe, die sie im temporären Ordner deines Computers lassen, was KI-Anbieter aufbewahren, Protokolle beim Host deines Projekts und deine Backups.
+  Manche Dateien gehen nach ihrer eigenen Regel, egal was du wählst: Dateien von Google nach 30 Tagen, die Arbeitskopie einer Aufgabe beim Abschluss und Dateien, die Miko Crew für sich selbst erzeugt.
+  Andere liegen außerhalb der Reichweite von Miko Crew: die eigenen Dateien der KI-Programme, Entwürfe, die sie im temporären Ordner deines Computers lassen, was KI-Anbieter aufbewahren, Protokolle beim Host deines Projekts und deine Backups.
 - **Aufgabendaten endgültig löschen** entfernt jede Aufgabe mit ihrer Arbeitskopie, ihren Notizen, ihren Karten und ihren behaltenen Arbeitsdateien sowie das Wissen, das deine Crew festgehalten hat.
   Deine Projekte, Anmeldungen und Einstellungen bleiben.
   Drück auf **Endgültig löschen** und dann auf **Löschen bestätigen**.
-- **Infinitary zurücksetzen** setzt Infinitary auf diesem Computer in den Zustand direkt nach der Installation zurück.
-  Es löscht alles, was Infinitary hier aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
-  Drück auf **Zurücksetzen**, dann auf **Infinitary zurücksetzen**, und bestätige, dass du es bist, so wie dein Computer es verlangt.
-  Siehe [Infinitary zurücksetzen](/de/update-and-remove/#reset-infinitary).
+- **Miko Crew zurücksetzen** setzt Miko Crew auf diesem Computer in den Zustand direkt nach der Installation zurück.
+  Es löscht alles, was Miko Crew hier aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte, während Projekte in deinen eigenen Ordnern jede Datei und jeden Commit behalten.
+  Drück auf **Zurücksetzen**, dann auf **Miko Crew zurücksetzen**, und bestätige, dass du es bist, so wie dein Computer es verlangt.
+  Siehe [Miko Crew zurücksetzen](/de/update-and-remove/#reset-miko-crew).
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Allgemein** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
-  Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
-  Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
+  Darunter sagt Miko Crew, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
+  Siehe [Miko Crew aktualisieren und entfernen](/de/update-and-remove/).
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.
-Dort lässt sich in der App nichts ändern; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).
+Dort lässt sich in der App nichts ändern; siehe [Miko Crew in deiner Organisation verwalten](/de/manage-in-your-organization/).
 
 Auf einem Computer, der deinen ersten Offizier von anderswo steuert, listet Allgemein außerdem **Website-Anmeldungen**: die Websites, bei denen du dich dort im [Browser einer Aufgabe](/de/the-crews-browser/#signed-in-sites) angemeldet hast.
 Auf dem Computer, auf dem dein erster Offizier lebt, stehen sie unter **Angemeldete Websites** in **Geheimnisse**.
@@ -121,27 +121,27 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
   40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
   Deine Wahl färbt das Fenster, seine Karten und seine Panels sofort um, und die Pfeiltasten wechseln zwischen den Möglichkeiten.
-  Für ein eigenes Design beschreibst du es deinem ersten Offizier, etwa „ein altes grünes Terminal“: Er speichert es unter **Deine** und wendet es sofort an, und Infinitary hält jede Farbe gut lesbar.
+  Für ein eigenes Design beschreibst du es deinem ersten Offizier, etwa „ein altes grünes Terminal“: Er speichert es unter **Deine** und wendet es sofort an, und Miko Crew hält jede Farbe gut lesbar.
   **Eigenes beschreiben** beginnt diese Nachricht, und **Entfernen** löscht das eigene Design, das du gerade trägst.
   Deine Designs gibt es auf jedem Computer, deshalb nimmt **Entfernen** eines von allen, und ein Computer, der es trug, kehrt zu **Dunkel** oder **Hell** zurück.
 
 ### Schriften {#fonts}
 
-Infinitary hat drei Schriften, die du wählen kannst:
+Miko Crew hat drei Schriften, die du wählen kannst:
 
 - **App-Schrift**: die Worte des Fensters, seiner Panels, Schaltflächen und der Einstellungen.
 - **Leseschrift**: was die Crew auf Karten schreibt.
   Sie bleibt **Wie die App-Schrift**, bis du eine andere wählst.
 - **Code-Schrift**: Code, Tasten und Aufgabenkürzel.
 
-Jede bietet die eigene Schrift von Infinitary, **Schrift dieses Computers** oder eine deiner **Installierte Schriften**.
+Jede bietet die eigene Schrift von Miko Crew, **Schrift dieses Computers** oder eine deiner **Installierte Schriften**.
 
 ### Sprache {#language}
 
-**Sprache** legt fest, in welchen Worten Infinitary erscheint und in welcher Sprache dein erster Offizier und deine Crew dir schreiben.
+**Sprache** legt fest, in welchen Worten Miko Crew erscheint und in welcher Sprache dein erster Offizier und deine Crew dir schreiben.
 Englisch ist die Standardsprache.
 Die anderen sind Vereinfachtes Chinesisch, Traditionelles Chinesisch, Japanisch, Koreanisch, Spanisch, Französisch, Deutsch, Portugiesisch, wie es in Brasilien geschrieben wird, Vietnamesisch, Arabisch und Russisch, jeweils in der eigenen Sprache benannt.
-Einige Teile von Infinitary zeigen noch Englisch.
+Einige Teile von Miko Crew zeigen noch Englisch.
 
 ### Ton {#sound}
 
@@ -150,11 +150,11 @@ Sie folgt der Crew und läutet, wenn etwas auf dich wartet.
 Sie ist aus, bis du sie einschaltest.
 
 - **Stil** wählt die Musik aus zehn Stilen in vier Arten: **Weltraum**, **Piraten**, **Seefahrt** und **Insel**.
-  Am Anfang steht er auf **Infinitary**.
+  Am Anfang steht er auf **Miko Crew**.
 - **Deine eigene Musik** hat **Eigene beschreiben**, das eine Nachricht an deinen ersten Offizier beginnt.
   Beschreib die Musik, die du möchtest, und dein erster Offizier schreibt sie als Stil, aufgeführt unter **Deine** in **Stil**.
   **Entfernen** erscheint, solange einer deiner eigenen Stile gewählt ist, und nimmt ihn von der Liste.
-  Deine Stile gibt es ebenfalls auf jedem Computer, deshalb nimmt **Entfernen** einen von allen, und ein Computer, der ihn spielte, spielt **Infinitary**.
+  Deine Stile gibt es ebenfalls auf jedem Computer, deshalb nimmt **Entfernen** einen von allen, und ein Computer, der ihn spielte, spielt **Miko Crew**.
 - **Lautstärke** legt fest, wie laut die Musik spielt.
 - **Pausieren, wenn du weg bist** pausiert auf einem Mac oder einem Windows-PC die Musik, solange dein Bildschirm aus oder gesperrt ist, damit sie deinen Computer nicht wach hält.
   Sie spielt weiter, sobald du zurück bist, und der Schalter ist an, bis du ihn ausschaltest.
@@ -168,7 +168,7 @@ Auch die Befehlssuche hat **Ambient-Musik abspielen oder stoppen** und **Ambient
 
 Ein Leitfaden ist eine geschriebene Anleitung, der dein erster Offizier und deine Crew bei einer bestimmten Art von Arbeit folgen.
 
-- **Mitgeliefert** listet die, die mit Infinitary kommen.
+- **Mitgeliefert** listet die, die mit Miko Crew kommen.
   **Ansehen** liest einen, und sein Schalter schaltet ihn ein oder aus.
 - **Deine** listet die Leitfäden, die du hinzugefügt oder mit deinem ersten Offizier erstellt hast.
 - **Eigenen erstellen** enthält **Dein Leitfäden-Ordner**, in dem sie liegen, mit **Ordner öffnen**.

@@ -8,7 +8,7 @@
  * A card body's KEYBOARD is the bridge's to complete (FI3-800 piece 6;
  * docs/keyboard.md, "Cards and frames"). Once the host says which of its
  * keys it hears - a `keys` message - the bridge makes each picture a click
- * would open a Tab stop (`data-inf-picture`; it stays an image, named by its
+ * would open a Tab stop (`data-miko-picture`; it stays an image, named by its
  * alt) that Enter or Space opens as the click does, and an Escape nothing in the body used (no open
  * dialog or popover, no search field it clears, not a held key, not the Esc
  * that let a task key go) posts the one-way `escape`, which the host takes
@@ -169,7 +169,7 @@ export const FRAME_KEYBOARD_SCRIPT = `  // The keyboard rests on a key as the po
   document.addEventListener("keydown", function (event) {
     if (event.defaultPrevented || event.isComposing) return;
     var target = event.target;
-    if ((event.key === "Enter" || event.key === " ") && target && target.nodeType === 1 && target.hasAttribute("data-inf-picture")) {
+    if ((event.key === "Enter" || event.key === " ") && target && target.nodeType === 1 && target.hasAttribute("data-miko-picture")) {
       event.preventDefault();
       if (!event.repeat) {
         if (target.localName === "svg") openDrawing(target);

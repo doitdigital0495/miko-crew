@@ -50,7 +50,7 @@ it("strips action.tool for views without mollie-connector while keeping the Moll
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return listed;
+      if (channel === "miko:integrations:list") return listed;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -77,13 +77,13 @@ it("strips action.tool for views without mollie-connector while keeping the Moll
     })),
   };
 
-  expect(olderView.parse(await older.invoke("inf:integrations:list", []))).toEqual(asOlder);
-  expect(await current.invoke("inf:integrations:list", [])).toEqual(listed);
+  expect(olderView.parse(await older.invoke("miko:integrations:list", []))).toEqual(asOlder);
+  expect(await current.invoke("miko:integrations:list", [])).toEqual(listed);
 
-  at.events.emit("inf:integrations", listed);
-  const pushedOlder = await older.push((push) => push.channel === "inf:integrations");
+  at.events.emit("miko:integrations", listed);
+  const pushedOlder = await older.push((push) => push.channel === "miko:integrations");
   expect(olderView.parse(pushedOlder.payload)).toEqual(asOlder);
-  const pushedCurrent = await current.push((push) => push.channel === "inf:integrations");
+  const pushedCurrent = await current.push((push) => push.channel === "miko:integrations");
   expect(pushedCurrent.payload).toEqual(listed);
 
   await older.close();

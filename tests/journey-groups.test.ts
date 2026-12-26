@@ -200,7 +200,7 @@ describe("fileArgument", () => {
 
 describe("the journey groups command", () => {
   const run = (group: string) => {
-    const dir = scratchDir("infinitary-journey-groups-");
+    const dir = scratchDir("miko-crew-journey-groups-");
     const bin = join(dir, "bin");
     mkdirSync(bin);
     const log = join(dir, "pnpm.log");

@@ -40,7 +40,7 @@ done
 EXECUTABLE="$APP_DIR/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Contents/Info.plist")"
 # A first launch into a throwaway profile. The release runner is a Mac a
 # person uses, so the gate must never boot into that account's real
-# Infinitary data (leaving launch markers and queued events behind), nor
+# Miko Crew data (leaving launch markers and queued events behind), nor
 # lose to the single-instance lock of a copy already running there.
 # Chromium's --user-data-dir is the packaged app's userData; the debugging
 # port (any free one, named in the profile) is how the version is asked.
@@ -49,7 +49,7 @@ EXECUTABLE="$APP_DIR/Contents/MacOS/$(/usr/libexec/PlistBuddy -c "Print :CFBundl
 # be found and stopped with it.
 LAUNCH_PROFILE="$(mktemp -d "${TMPDIR:-/tmp}/infinitary-launch-check.XXXXXX")"
 # A fresh profile has not checked for updates today, so its first check would
-# carry the active mark and count this gate as a computer using Infinitary
+# carry the active mark and count this gate as a computer using Miko Crew
 # (docs/sharing.md, "The update check's active mark"): mark today already.
 printf '{"schemaVersion":1,"day":"%s","month":"%s"}' \
   "$(TZ=America/Los_Angeles date +%Y-%m-%d)" "$(TZ=America/Los_Angeles date +%Y-%m)" \

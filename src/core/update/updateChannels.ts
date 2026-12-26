@@ -43,9 +43,9 @@ export type TapNames = {
   targetsFile: string;
   buildsFile: string;
   /**
-   * Set on the tap of Firstmate 3000's casks, which install Infinitary for
+   * Set on the tap of Firstmate 3000's casks, which install Miko Crew for
    * the people who installed Firstmate 3000 (the old-cask switch, the
-   * Infinitary rename's steps 13 and 14): what they install says it came
+   * Miko Crew rename's steps 13 and 14): what they install says it came
    * through the old cask, so its update notice keeps naming that cask.
    */
   throughOldCask?: true;
@@ -65,7 +65,7 @@ export const INFINITARY_TAP: TapNames = {
  * Firstmate 3000's tap, shared with the captain's other products. An
  * installed Firstmate 3000 reads only its schema-1 files and accepts only
  * its `firstmate-3000-v` and `firstmate-3000-alpha-v` releases, so the
- * old-cask switch publishes Infinitary there under those names.
+ * old-cask switch publishes Miko Crew there under those names.
  */
 export const FIRSTMATE_TAP: TapNames = {
   repo: "kunchenguid/homebrew-tap",

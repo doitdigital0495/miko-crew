@@ -30,7 +30,7 @@ import { MAC_ONLY_TAG } from "./tags";
  * Claude seat, first-class"). The mock client hands the session to the
  * SDK's own co-released client (tests/e2e/mockClaudeClient.ts, turn mode),
  * so the turn crosses the real stream-json protocol and the real in-process
- * tool server: the model's `mcp__infinitary__emit_card` call becomes a card
+ * tool server: the model's `mcp__mikocrew__emit_card` call becomes a card
  * on the record - on the stage once the crewmate reports - and a steer from
  * the captain rides into the running turn at its next step (the way the
  * seat's does, tests/e2e/claude-seat.spec.ts).
@@ -93,7 +93,7 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.cards.list()))
+          (await page.evaluate(() => window.mikocrew.cards.list()))
             .filter((card) => card.title === MOCK_CLAUDE_CARD_TITLE)
             .map((card) => card.awaiting),
         { timeout: 30_000 },
@@ -147,8 +147,8 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     await test.info().attach("steered-crew-state", {
       body: JSON.stringify(
         {
-          cards: await page.evaluate(() => window.infinitary.cards.list()),
-          board: await page.evaluate(() => window.infinitary.tasks.board()),
+          cards: await page.evaluate(() => window.mikocrew.cards.list()),
+          board: await page.evaluate(() => window.mikocrew.tasks.board()),
           heldRequests: mockProvider?.heldRequests(),
           carryingRequests: carrying.length,
           steerSharesHeldToolResult: carrying.every((body) => body.includes("_held")),

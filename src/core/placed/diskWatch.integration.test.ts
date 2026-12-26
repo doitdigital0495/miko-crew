@@ -38,7 +38,7 @@ async function realMounts(paths: readonly string[]): Promise<DiskDiscovery> {
 
 it("samples real work volumes without CPU or memory on an idle disk read", async () => {
   // The disk-watch review enables checks while idle without requiring a resource window.
-  const root = scratchDir("infinitary-idle-disk-");
+  const root = scratchDir("miko-crew-idle-disk-");
   const { blocks, bsize } = await statfs(root, { bigint: true });
   const discovery = await realMounts([root]);
   let resourceReads = 0;
@@ -65,7 +65,7 @@ it.skipIf(process.platform !== "darwin")(
   "collects native process identities only when idle Mac disk diagnosis needs them",
   async () => {
     // The approved idle check keeps outside-writer attribution but does not poll processes at rest.
-    const root = scratchDir("infinitary-idle-writer-");
+    const root = scratchDir("miko-crew-idle-writer-");
     const roots = [{ path: root, location: { kind: "app-data" as const } }];
     const space = await new DiskVolumeReader(await realMounts([root])).read(roots);
     expect(space.incomplete).toBe(false);
@@ -109,7 +109,7 @@ it.skipIf(process.platform !== "darwin")(
 
 it("reports work locations on the same real filesystem once, in bytes", async () => {
   // INF-7973: paths on the same device are one observation, regardless of the folder's role.
-  const root = scratchDir("infinitary-disk-volumes-");
+  const root = scratchDir("miko-crew-disk-volumes-");
   const work = join(root, "work");
   await mkdir(work);
   const metadata = await stat(root, { bigint: true });
@@ -151,7 +151,7 @@ it("reports work locations on the same real filesystem once, in bytes", async ()
 it("delivers a real mount reading from the reader's own worker when its first answer misses the round", async () => {
   // INF-8438: the reader's worker can answer after its round's 150 ms deadline on a busy runner;
   // the next round still delivers that late answer.
-  const root = scratchDir("infinitary-disk-late-answer-");
+  const root = scratchDir("miko-crew-disk-late-answer-");
   const roots = [{ path: root, location: { kind: "app-data" as const } }];
   const metadata = await stat(root, { bigint: true });
   const identity = createHash("sha256")
@@ -189,7 +189,7 @@ it("delivers a real mount reading from the reader's own worker when its first an
 // tens of milliseconds of processor time, so a known volume is read again on a kept thread; an idle
 // thread holds about ten megabytes, so every reader in the process shares that one thread.
 it("reads known volumes again on one thread every reader shares, starting none", async () => {
-  const root = scratchDir("infinitary-disk-kept-thread-");
+  const root = scratchDir("miko-crew-disk-kept-thread-");
   const roots = [{ path: root, location: { kind: "app-data" as const } }];
   const device = (await stat(root, { bigint: true })).dev;
   const mounts = await realMounts([root]);
@@ -232,7 +232,7 @@ it("reads known volumes again on one thread every reader shares, starting none",
 
 it("delivers a steady-low warning after the only work root disappears", async () => {
   // INF-7973: a steady-low disk warns even if the helper’s first answer never reaches the home.
-  const root = scratchDir("infinitary-disk-disconnected-");
+  const root = scratchDir("miko-crew-disk-disconnected-");
   const roots = [{ path: root, location: { kind: "app-data" as const } }];
   const watch = new DiskWatch({ roots, tasks: () => [], discovery: await realMounts([root]) });
   const native = await watch.space([]);
@@ -262,7 +262,7 @@ it("delivers a steady-low warning after the only work root disappears", async ()
 
 it("retains five minutes of rates and its cleanup selector across two roots on one filesystem", async () => {
   // INF-7973: history belongs to the filesystem; cleanup approval belongs to the original root.
-  const root = scratchDir("infinitary-disk-root-switch-");
+  const root = scratchDir("miko-crew-disk-root-switch-");
   const work = join(root, "work");
   await mkdir(work);
   const original = { path: root, location: { kind: "app-data" as const } };
@@ -311,7 +311,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   "keeps an undelivered warning separate when a different mounted filesystem reuses a device number",
   async () => {
     // INF-7973: replay a device-number collision with identities read from two real mounts.
-    const root = scratchDir("infinitary-disk-replacement-");
+    const root = scratchDir("miko-crew-disk-replacement-");
     const original = { path: root, location: { kind: "app-data" as const } };
     const next = { path: "/dev", location: { kind: "work-area" as const } };
     const reader = new DiskVolumeReader(await realMounts([root, next.path]));
@@ -371,7 +371,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   "attributes a bounded self-feeding file via real OS descriptors without sending process numbers or absolute paths",
   async () => {
     // INF-7973: a follower reads and writes the same log. The parent grants exactly one append.
-    const root = scratchDir("infinitary-disk-follower-");
+    const root = scratchDir("miko-crew-disk-follower-");
     const temp = join(root, "temp");
     await mkdir(temp);
     const path = join(temp, "output.log");
@@ -410,7 +410,10 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
       const processes = await readProcesses();
       if (!processes || !child.pid)
         throw new Error("Native process table did not include the fixture");
-      const raw = (await readDiskOpenFiles(processes)).filter((file) => file.pid === child.pid);
+      // Only the fixture's files are read: a busy computer's whole table takes over a second a
+      // frame. The filter stays for the Mac, whose listing covers every program of the user.
+      const fixture = processes.filter(({ pid }) => pid === child.pid);
+      const raw = (await readDiskOpenFiles(fixture)).filter((file) => file.pid === child.pid);
       const working = await readWorkingFolders([child.pid]);
       const owners =
         owned && working
@@ -471,7 +474,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   async () => {
     // INF-9163: the shell that redirected the output holds the log as well; the row names
     // the program below it, the one that relays the log into itself.
-    const root = scratchDir("infinitary-disk-shared-");
+    const root = scratchDir("miko-crew-disk-shared-");
     const temp = join(root, "temp");
     await mkdir(temp);
     const path = join(temp, "run.log");
@@ -503,11 +506,15 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
     const attribution = new ProcessAttribution();
     const frame = async (at: number) => {
       const processes = await readProcesses();
-      if (!processes || !shell.pid)
-        throw new Error("Native process table did not include the shell");
+      const root = shell.pid;
+      if (!processes || !root) throw new Error("Native process table did not include the shell");
       const { ino } = await stat(path, { bigint: true });
-      const raw = (await readDiskOpenFiles(processes)).filter((file) => file.inode === ino);
-      const owners = attribution.owners(processes, new Map([[shell.pid, taskId]]));
+      // Only the fixture's files are read: the reader stops at 3 seconds, which a busy
+      // computer's whole table can spend before it reaches the shell or its direct child,
+      // the follower.
+      const fixture = processes.filter(({ pid, parent }) => pid === root || parent === root);
+      const raw = (await readDiskOpenFiles(fixture)).filter((file) => file.inode === ino);
+      const owners = attribution.owners(processes, new Map([[root, taskId]]));
       return { at, processes, entries: ownedDiskFiles(raw, processes, owners, folders) };
     };
     try {
@@ -546,7 +553,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
 
 it("names a task folder that grew after a writer closed its output", async () => {
   // INF-7973: Windows and otherwise unexplained growth use two actual folder measurements.
-  const root = scratchDir("infinitary-disk-folder-");
+  const root = scratchDir("miko-crew-disk-folder-");
   const temp = join(root, "temp");
   const evidence = join(root, "evidence");
   await Promise.all([mkdir(temp), mkdir(evidence)]);

@@ -12,7 +12,7 @@ const CARD_ID = "card-intake-round";
 const TASK_ID = "task-intake-round";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** What the card-body-room test's story reads back. */
 type Input = {

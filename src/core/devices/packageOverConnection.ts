@@ -30,7 +30,7 @@ import type { WorkSave } from "./computerWorkSaves";
 /**
  * Updating a package over the connection (docs/devices.md, "Updating a
  * package over the connection"): a Linux computer that runs work from
- * Infinitary's Ubuntu package, and takes the package install order, is
+ * Miko Crew's Ubuntu package, and takes the package install order, is
  * asked its account's password on this Mac before anything there is saved,
  * then sent the order with the password and the deb's size and SHA-256. It
  * gets the deb from this Mac with its own key and installs it under sudo,
@@ -235,7 +235,7 @@ export async function installPackageOverConnection(
 }
 
 /**
- * The line that updates Infinitary's system package by hand for each chip
+ * The line that updates Miko Crew's system package by hand for each chip
  * and kind, once looked up: the first read starts the lookup, and the list
  * is pushed again when it answers. A lookup that did not answer is tried
  * again after ten minutes.
@@ -275,7 +275,7 @@ export class PackageLines {
   /**
    * The line for a computer that may run a system package, by one rule for
    * its row, its card and the address question: the kind its hello names;
-   * for a hello older than the package kind, which names none, Infinitary's
+   * for a hello older than the package kind, which names none, Miko Crew's
    * Ubuntu package, marked `ubuntu` as the guess it is. None for a hello
    * that lists the order's change and still names no kind, or for a
    * computer that names no chip.

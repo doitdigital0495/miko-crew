@@ -53,7 +53,7 @@ function showCard(card: string): void {
 function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, boolean] {
   const [view, setView] = useState<SecretsView | null>(null);
   const read = useCallback(async () => {
-    const secrets = window.infinitary.secrets;
+    const secrets = window.mikocrew.secrets;
     if (!(await secrets.shown().catch(() => ({ shown: false }))).shown) return setView(null);
     const next = await secrets.view().catch(() => null);
     setView(next?.availability === "available" ? next : null);
@@ -65,12 +65,12 @@ function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, 
   }, [linkReturns, read]);
   useEffect(() => {
     void read();
-    return window.infinitary.secrets.onChange(() => void read());
+    return window.mikocrew.secrets.onChange(() => void read());
   }, [read]);
   const [busy, setBusy] = useState(false);
   const act = useCallback((action: SecretAction) => {
     setBusy(true);
-    void window.infinitary.secrets
+    void window.mikocrew.secrets
       .action(action)
       .then(
         (next) => setView(next.availability === "available" ? next : null),
@@ -110,7 +110,7 @@ export function PhoneApprovals({ paired, name }: { paired: string; name: string 
   useEffect(
     () => () => {
       if (open.current)
-        void window.infinitary.secrets
+        void window.mikocrew.secrets
           .action({ kind: "answer", pass: open.current.keep.pass })
           .catch(() => undefined);
     },

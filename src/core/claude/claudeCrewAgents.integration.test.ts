@@ -69,9 +69,9 @@ function plantAgent(dir: string, name: string): string {
  * would be.
  */
 function boxedCrewmate() {
-  const home = scratchDir("infinitary-claude-agents-home-");
+  const home = scratchDir("miko-crew-claude-agents-home-");
   const stub = writeMockClaudeClient(home, { turns: { baseUrl: api.url, maxRetries: 0 } });
-  const above = join(scratchDir("infinitary-claude-agents-projects-"), "projects");
+  const above = join(scratchDir("miko-crew-claude-agents-projects-"), "projects");
   const cwd = join(above, "repo");
   mkdirSync(cwd, { recursive: true });
   const planted = [
@@ -80,7 +80,7 @@ function boxedCrewmate() {
     plantAgent(join(cwd, ".claude", "agents"), "planted-in-working-copy"),
   ];
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-agents-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-agents-app-")),
     { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
     { backend: "claude", accountId: "acct_claude_crew" },
   );

@@ -58,7 +58,7 @@ const SECRETS_NOT_OPENED = "secrets not opened";
 
 /**
  * Counts the links this first mate's computer makes from here on: each one is
- * the window's own request for it (`inf:devices:invite`), answered as before.
+ * the window's own request for it (`miko:devices:invite`), answered as before.
  */
 async function countLinksMade(app: ElectronApplication): Promise<() => Promise<number>> {
   await app.evaluate(({ ipcMain }) => {
@@ -68,11 +68,11 @@ async function countLinksMade(app: ElectronApplication): Promise<() => Promise<n
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
       }
     )._invokeHandlers;
-    const original = handlers.get("inf:devices:invite");
-    if (!original) throw new Error("Missing handler: inf:devices:invite");
+    const original = handlers.get("miko:devices:invite");
+    if (!original) throw new Error("Missing handler: miko:devices:invite");
     counted.linksMade = 0;
-    ipcMain.removeHandler("inf:devices:invite");
-    ipcMain.handle("inf:devices:invite", (event, ...args) => {
+    ipcMain.removeHandler("miko:devices:invite");
+    ipcMain.handle("miko:devices:invite", (event, ...args) => {
       counted.linksMade = (counted.linksMade ?? 0) + 1;
       return original(event, ...args);
     });
@@ -97,11 +97,11 @@ async function pointAt(page: Page, section: string, item: string, opens = true):
   return body.locator("[data-pointer-said]");
 }
 
-/** The crewmate's card of outside request #385, which asked its author for the Infinitary command's switch. */
+/** The crewmate's card of outside request #385, which asked its author for the Miko Crew command's switch. */
 const INBOX_ASK = {
-  title: "Turn on the Infinitary Inbox",
+  title: "Turn on the Miko Crew Inbox",
   label: "Open Settings",
-  place: "Settings › Integrations › Infinitary command",
+  place: "Settings › Integrations › Miko Crew command",
 };
 
 function seedInboxAsk(userDataDir: string): void {
@@ -143,7 +143,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
     const { page } = launched;
     const inbox = () => settingsSection(page, "integrations").locator('[data-setting="inbox"]');
 
-    await test.step("#385: a crewmate's card names the Infinitary command's place, then lands on its switch, marked and still off", async () => {
+    await test.step("#385: a crewmate's card names the Miko Crew command's place, then lands on its switch, marked and still off", async () => {
       const card = shownCard(page, INBOX_ASK.title);
       const open = card.getByRole("button", { name: INBOX_ASK.label, exact: true });
       await focusOn(open);
@@ -157,7 +157,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
       await leaveSettings(page);
     });
 
-    await test.step("INF-5348: the Inbox card focuses the Infinitary command's switch, with no key form or sign-in", async () => {
+    await test.step("INF-5348: the Inbox card focuses the Miko Crew command's switch, with no key form or sign-in", async () => {
       await ask(page, "integration-add", { kind: "inbox" });
       const offer = offeredCard(
         "integration-add",
@@ -193,7 +193,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
         ).not.toHaveAttribute("open", "");
     };
 
-    await test.step("show-settings lands on the Infinitary command's switch by its row", async () => {
+    await test.step("show-settings lands on the Miko Crew command's switch by its row", async () => {
       await ask(page, "show-settings", { section: "integrations", item: "inbox" });
       await expect(inbox().getByRole("switch", { name: INBOX_WORDS.toggle })).toBeFocused();
       await expect(inbox()).toHaveAttribute("data-setting-landed", "on");
@@ -304,7 +304,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
 
     await test.step("the kept-job card opens Automation at its row, where only Forget takes it off", async () => {
       const id = "task-9-s1";
-      const current = await page.evaluate(() => window.infinitary.automation.kept());
+      const current = await page.evaluate(() => window.mikocrew.automation.kept());
       const offer = offeredCard("kept-job-forget", { id }, current);
       await ask(page, "kept-job-forget", { id });
       const card = await handoverCard(page, offer);
@@ -321,7 +321,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     });
 
     const { repo } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
     );
 
     await test.step("a panel's point.openSettings opens a project by key, a computer by id, and a section with an unknown item as it is", async () => {
@@ -398,7 +398,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       // takeover, and tells this one, as a window does (docs/devices.md, "Two homes with one number").
       const client = await connectClient(phone, { as: "view" });
       try {
-        const told = await client.invoke("inf:standby:other-home", [
+        const told = await client.invoke("miko:standby:other-home", [
           {
             name: "Mac Studio",
             homeNumber: readHomeNumber(join(userDataDir, "devices")),
@@ -410,7 +410,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       } finally {
         await client.close();
       }
-      const current = await page.evaluate(() => window.infinitary.devices.standby.list());
+      const current = await page.evaluate(() => window.mikocrew.devices.standby.list());
       const offer = offeredCard("keep-home", {}, current);
       await ask(page, "keep-home", {});
       const card = await handoverCard(page, offer);
@@ -418,9 +418,9 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       const question = settingsSection(page, "devices").locator("[data-keep-home]");
       await expect(question).toBeVisible();
       // Keeping one stays the captain's own button: both still answer.
-      expect(
-        (await page.evaluate(() => window.infinitary.devices.standby.list())).twoHomes,
-      ).toEqual(current.twoHomes);
+      expect((await page.evaluate(() => window.mikocrew.devices.standby.list())).twoHomes).toEqual(
+        current.twoHomes,
+      );
       await leaveSettings(page);
     });
   } finally {

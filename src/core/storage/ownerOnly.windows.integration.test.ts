@@ -48,7 +48,7 @@ function accessList(folder: string): string {
 
 /** A data folder every account in the PC's Users group (`BU`) can read. */
 function sharedFolder(): string {
-  const folder = join(scratchDir("infinitary-owner-only-"), "data");
+  const folder = join(scratchDir("miko-crew-owner-only-"), "data");
   mkdirSync(folder);
   icacls(folder, "/grant", "*S-1-5-32-545:(OI)(CI)R");
   expect(accessList(folder)).toContain(";;;BU)");
@@ -61,7 +61,7 @@ function sharedFolder(): string {
  * backup privilege, so an administrator, as a hosted runner is, reads every list.
  */
 function halfReadFolder(): string {
-  const folder = join(scratchDir("infinitary-owner-only-"), "data");
+  const folder = join(scratchDir("miko-crew-owner-only-"), "data");
   mkdirSync(folder);
   onFolder(
     folder,
@@ -85,7 +85,7 @@ function check(dataDir: string): Promise<DataFolderPrivacy> {
     platform: process.platform,
     dataDir,
     env: {},
-    tempDir: scratchDir("infinitary-owner-only-temp-"),
+    tempDir: scratchDir("miko-crew-owner-only-temp-"),
   });
 }
 

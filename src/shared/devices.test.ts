@@ -63,7 +63,7 @@ describe("the pairing link", () => {
     expect(parsePairingLink(buildPairingLink(link))).not.toHaveProperty("via");
   });
 
-  it("reads a link in the Firstmate 3000 scheme the same as one in Infinitary's", () => {
+  it("reads a link in the Firstmate 3000 scheme the same as one in Miko Crew's", () => {
     const renamed = buildPairingLink(link);
     const old = renamed.replace("infinitary://", "firstmate3000://");
     expect(parsePairingLink(old)).toEqual(link);
@@ -94,7 +94,7 @@ describe("the pairing link", () => {
         reason = (error as Error).message;
       }
       expect(reason, text).toMatch(
-        /^This (is not a link|link to join Infinitary on another computer is damaged)/,
+        /^This (is not a link|link to join Miko Crew on another computer is damaged)/,
       );
       expect(reason).not.toContain("c".repeat(43));
     }
@@ -169,9 +169,9 @@ describe("the words for a device", () => {
 
   it("saves the label in a line as a fact, worded where the line is read", () => {
     const line = said("devicesRestarted", { device: deviceLabelSaid(builder) });
-    expect(englishOf(line)).toBe("Infinitary on Running as Builder started again.");
+    expect(englishOf(line)).toBe("Miko Crew on Running as Builder started again.");
     expect(inLanguage("de", () => wordSaid(line))).toBe(
-      "Infinitary auf Läuft als Builder wurde neu gestartet.",
+      "Miko Crew auf Läuft als Builder wurde neu gestartet.",
     );
     expect(deviceLabelSaid(mini)).toBe("Mac mini");
   });
@@ -228,7 +228,7 @@ describe("the words for a device", () => {
 });
 
 // The captain's choice B on the updating plan: for the first minute after
-// Infinitary starts on the home, a work computer not back yet reads
+// Miko Crew starts on the home, a work computer not back yet reads
 // connecting, so an update round never flashes out of reach.
 describe("a computer's reach in the first minute after the home starts", () => {
   const startedAt = 1_000_000;

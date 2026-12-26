@@ -72,7 +72,7 @@ function BrowserAttachment({
       onOpen={() => {
         useShellStore.getState().openBrowserView(taskId, { cardId, session, generation });
         if (pressReopens(detail, changesAreOff)) {
-          void window.infinitary.browser.reopen(taskId).catch(() => undefined);
+          void window.mikocrew.browser.reopen(taskId).catch(() => undefined);
         }
       }}
     />
@@ -199,7 +199,7 @@ function PageAttachment({
   const [opening, setOpening] = useState(false);
   const open = () => {
     setOpening(true);
-    window.infinitary.cards
+    window.mikocrew.cards
       .openPage(cardId)
       .then(
         (answer) => {

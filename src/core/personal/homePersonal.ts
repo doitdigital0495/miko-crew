@@ -132,7 +132,7 @@ export async function startHomePersonal(options: {
     // (INF-2344) before the window hears of them, so the window and the
     // first mate read one place for each.
     emit: (channel, payload) => {
-      if (channel === "inf:plugins:personal")
+      if (channel === "miko:plugins:personal")
         preferences.reconcile(knownPanels(payload as PersonalSnapshot));
       options.emit(channel, payload);
     },

@@ -114,7 +114,7 @@ function run(
  */
 describe("the declared heavy-run line through its native command", () => {
   it("starts a lone group on a busy CPU, queues another, and keeps running through pressure", async () => {
-    const dir = scratchDir("infinitary-load-command-");
+    const dir = scratchDir("miko-crew-load-command-");
     // A still wall clock: these answers are compared whole, and a run's age is not their subject.
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -200,7 +200,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-1978: a transient unreadable process table must not end a queued check.
   // Keep the real wrapper and its live identity; fault only the OS reader's null result.
   it("keeps a queued command waiting through an unreadable identity check, then starts it once", async () => {
-    const dir = scratchDir("infinitary-load-unreadable-");
+    const dir = scratchDir("miko-crew-load-unreadable-");
     let unavailable = false;
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -256,7 +256,7 @@ describe("the declared heavy-run line through its native command", () => {
   // A claim starts no command process since INF-8835, so a process that cannot
   // start or exits early no longer interrupts one; the deadline still can.
   it("keeps the same queued group after a claim deadline interruption and starts only on a fresh answer", async () => {
-    const dir = scratchDir("infinitary-load-claim-timeout-");
+    const dir = scratchDir("miko-crew-load-claim-timeout-");
     const delayed = deferred<void>();
     const entered = deferred<void>();
     const again = deferred<void>();
@@ -362,7 +362,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("holds a surviving group after its leader exits and restores that hold after app restart", async () => {
-    const dir = scratchDir("infinitary-load-descendant-");
+    const dir = scratchDir("miko-crew-load-descendant-");
     const stateFile = join(dir, "load.json");
     let port: number | undefined;
     let line = new LoadLine({ stateFile, now: stillClock });
@@ -443,7 +443,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("keeps unknown and stale readings and a memory warning closed, and removes a revoked waiting command", async () => {
-    const dir = scratchDir("infinitary-load-waiting-");
+    const dir = scratchDir("miko-crew-load-waiting-");
     let now = 0;
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: () => now });
     lines.push(line);
@@ -500,7 +500,7 @@ describe("the declared heavy-run line through its native command", () => {
   // run still waiting in the line it leaves, before its program starts, and a cancel
   // lets the task's runs in again.
   it("ends a moving task's waiting command with the run-it-again words and starts nothing", async () => {
-    const dir = scratchDir("infinitary-load-moving-");
+    const dir = scratchDir("miko-crew-load-moving-");
     const moving = new Set<string>();
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -547,7 +547,7 @@ describe("the declared heavy-run line through its native command", () => {
   // the move arrives, while its wrapper has not yet heard it may start. Its program
   // still never starts, and the refusal comes within the wrapper's claim cadence.
   it("refuses a moving task's run the moment room frees, before its program starts", async () => {
-    const dir = scratchDir("infinitary-load-moving-room-");
+    const dir = scratchDir("miko-crew-load-moving-room-");
     const marker = join(dir, "payload-started");
     const moving = new Set<string>();
     const small = { processors: "2", memoryMiB: "64" };
@@ -662,7 +662,7 @@ describe("the declared heavy-run line through its native command", () => {
   // run that fits the measured room starts during that run's first 5 minutes there,
   // and after them a fitting run waits until the first in line starts.
   it("lets a fitting run pass a blocked first in line only during its 5-minute window", async () => {
-    const dir = scratchDir("infinitary-load-passing-");
+    const dir = scratchDir("miko-crew-load-passing-");
     let now = 0;
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: () => now });
     lines.push(line);
@@ -764,7 +764,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-10591, the captain's plan and passing answer: waiting runs start by their task's
   // priority, then join time; only runs of the first run's own priority pass it.
   it("starts a more urgent waiting run first, names its priority to its crewmate, and lets no less urgent run pass", async () => {
-    const dir = scratchDir("infinitary-load-priority-");
+    const dir = scratchDir("miko-crew-load-priority-");
     const priorities = new Map([
       ["C", 0],
       ["D", 3],
@@ -853,7 +853,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-7916 part 1: the waiting wrapper says how long its run has waited, counted on
   // the line's own clock, again at each five minutes, without repeating the whole answer.
   it("tells a waiting crewmate how many minutes its run has waited, every five minutes", async () => {
-    const dir = scratchDir("infinitary-load-waited-");
+    const dir = scratchDir("miko-crew-load-waited-");
     const wall = { now: Date.parse("2026-11-30T05:59:00Z") };
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -933,7 +933,7 @@ describe("the declared heavy-run line through its native command", () => {
   // empty computer, so its crewmate can ask less". On the recorded 10-processor reading an
   // empty computer gives one run 8 processors, so an ask of 6 is warned and one of 4 is not.
   it("prints a warning to a waiting run whose ask only a nearly empty computer gives", async () => {
-    const dir = scratchDir("infinitary-load-large-");
+    const dir = scratchDir("miko-crew-load-large-");
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
     lines.push(line);
     line.observe(reading, null);
@@ -986,7 +986,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-6381: a run asking more memory than the computer can ever give could never
   // start and held every run behind it; its wrapper now ends at once, naming the most.
   it("refuses at once a run too big for its computer, and the run behind it starts", async () => {
-    const dir = scratchDir("infinitary-load-too-big-");
+    const dir = scratchDir("miko-crew-load-too-big-");
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
     lines.push(line);
     line.observe(reading, null);
@@ -1028,7 +1028,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("refuses admission after a failed state write without hiding held runs or failing measured Use", async () => {
-    const dir = scratchDir("infinitary-load-store-");
+    const dir = scratchDir("miko-crew-load-store-");
     const stateFile = join(dir, "load.json");
     const line = new LoadLine({ stateFile });
     lines.push(line);
@@ -1084,7 +1084,7 @@ describe("the declared heavy-run line through its native command", () => {
   // INF-2228 approved plan: a lost receipt acknowledgment never re-enters
   // admission/launch. Real native children and event barriers own the ordering.
   it("retries only a saved receipt, starts once, and admits later work after a covering interval", async () => {
-    const dir = scratchDir("infinitary-load-receipt-");
+    const dir = scratchDir("miko-crew-load-receipt-");
     const stateFile = join(dir, "load.json");
     const saved = deferred<void>();
     const repeated = deferred<void>();
@@ -1220,7 +1220,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   it("ends receipt pursuit with a short-lived payload, without retaining its streams or reviving an ended group", async () => {
-    const dir = scratchDir("infinitary-load-short-receipt-");
+    const dir = scratchDir("miko-crew-load-short-receipt-");
     const entered = deferred<LoadReceipt>();
     const release = deferred<void>();
     const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
@@ -1278,7 +1278,7 @@ describe("the declared heavy-run line through its native command", () => {
   it.each(["SIGINT", "SIGTERM"] as const)(
     "preserves a payload's %s handling through the native supervisor",
     async (signal) => {
-      const dir = scratchDir("infinitary-load-signal-");
+      const dir = scratchDir("miko-crew-load-signal-");
       // The packaged layout has no source-tree fallback. This exercises the
       // compiled helper that a person receives, without packaging or signing.
       const packaged = join(dir, "resources");
@@ -1337,7 +1337,7 @@ describe("the declared heavy-run line through its native command", () => {
   );
 
   it("reuses a nested hold, refuses a larger nested demand, and obeys only a recorded override", async () => {
-    const dir = scratchDir("infinitary-load-nested-");
+    const dir = scratchDir("miko-crew-load-nested-");
     const overrides = new Set<string>();
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -1394,7 +1394,7 @@ describe("the declared heavy-run line through its native command", () => {
    * local Mac journey launcher's setup was after its build.
    */
   it("keeps an outer hold through a reading older than its admission, so its nested run rides it", async () => {
-    const dir = scratchDir("infinitary-load-late-reading-");
+    const dir = scratchDir("miko-crew-load-late-reading-");
     const line = new LoadLine({ stateFile: join(dir, "load.json") });
     lines.push(line);
     const channel = await AxiChannel.open({
@@ -1473,7 +1473,7 @@ function standInWrapper(dir: string, claim: string): string {
  */
 describe("the load wrapper's fork into a group of its own", () => {
   it("leaves the caller's error output and descriptors to the program, run after run", async () => {
-    const dir = scratchDir("infinitary-load-fork-");
+    const dir = scratchDir("miko-crew-load-fork-");
     const wrapper = standInWrapper(dir, "printf 'state: running\\nhold: stand-in\\n'");
     const program = "echo said >&2; echo three >&3; if (: >&4) 2>/dev/null; then echo four >&3; fi";
     const runOnce = () =>
@@ -1547,7 +1547,7 @@ describe("the load wrapper's fork into a group of its own", () => {
  */
 describe("the load wrapper's started signal", () => {
   it("starts the program only once the outer wrapper has taken the signal", async () => {
-    const dir = scratchDir("infinitary-load-started-");
+    const dir = scratchDir("miko-crew-load-started-");
     const marks = {
       STAND_IN_ASKED: join(dir, "asked"),
       STAND_IN_GO: join(dir, "go"),

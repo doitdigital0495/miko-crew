@@ -102,7 +102,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-feedback-");
+    userDataDir = scratchDir("miko-crew-core-feedback-");
     mock = await startMockProvider({
       scenarios: [answersInCutWords, startsWorkLate, answersWithANote],
     });
@@ -145,13 +145,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   it("serves an ordinary message without the feedback note, and a /feedback one with it", async () => {
     const plain = mock.requestBodies().length;
-    await core.dispatch("inf:converse", ["the build looks slow today"]);
+    await core.dispatch("miko:converse", ["the build looks slow today"]);
     const ordinary = await servedAfter(plain, "the build looks slow today");
     expect(ordinary.some((body) => body.includes(note))).toBe(false);
 
     const typed = "/Feedback the merge card never showed its checks";
     const before = mock.requestBodies().length;
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("miko:converse", [typed]);
     const served = await servedAfter(before, typed);
     expect(served.some((body) => body.includes(note))).toBe(true);
     // A healthy first mate keeps /feedback: the app starts nothing itself.
@@ -166,13 +166,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
       title: "Speed up the build",
       status: "completed",
     });
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     try {
       // An ordinary line to a closed task is refused: it would be the crewmate's.
-      const refused = await phone.invoke("inf:task:steer", [
+      const refused = await phone.invoke("miko:task:steer", [
         "feedback-intake-task",
         "please try again",
       ]);
@@ -180,13 +180,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
       const typed = "/feedback the crewmate tab lost my words";
       const before = mock.requestBodies().length;
-      expect(await phone.invoke("inf:task:steer", ["feedback-intake-task", typed])).toEqual({
+      expect(await phone.invoke("miko:task:steer", ["feedback-intake-task", typed])).toEqual({
         ok: true,
       });
       const served = await servedAfter(before, typed);
       expect(served.some((body) => body.includes(note))).toBe(true);
     } finally {
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("miko:devices:remove", [grant.deviceId]);
       await phone.closed;
     }
   }, 120_000);
@@ -223,7 +223,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   it("starts the task once the newest message's answer went missing and its notice is up", async () => {
     const before = core.services.tasks.capture.latestAskId();
-    await core.dispatch("inf:converse", [CUT_MARKER]);
+    await core.dispatch("miko:converse", [CUT_MARKER]);
     let askId: string | undefined;
     await waitFor(() => {
       askId = core.services.tasks.capture.latestAskId();
@@ -235,7 +235,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     }, 90_000);
 
     const typed = "/feedback my first mate keeps cutting its answers after the first line";
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("miko:converse", [typed]);
     const task = await startedFor(typed);
     expectStartedByApp(task, typed, "in the main message box");
     expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
@@ -246,7 +246,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     // A reply under the notice itself takes the same path.
     const notice = noticeCardId(askId ?? "");
     const replied = "/feedback the missed-message card came back for every message";
-    core.dispatch("inf:cards:reply", [notice, { text: replied }, undefined]);
+    core.dispatch("miko:cards:reply", [notice, { text: replied }, undefined]);
     expectStartedByApp(
       await startedFor(replied),
       replied,
@@ -257,14 +257,14 @@ describe("a /feedback message reaches the first mate from every message box", ()
   it("starts the task while the first mate's latest turn failed, from a phone's crewmate tab too", async () => {
     mock.failFirstmate(true);
     try {
-      await core.dispatch("inf:converse", ["are you there"]);
+      await core.dispatch("miko:converse", ["are you there"]);
       await waitFor(
         () => core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
         60_000,
       );
 
       const typed = "/Feedback every message I send fails";
-      await core.dispatch("inf:converse", [typed]);
+      await core.dispatch("miko:converse", [typed]);
       const task = await startedFor(typed);
       expectStartedByApp(task, typed, "in the main message box");
       expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
@@ -276,13 +276,13 @@ describe("a /feedback message reaches the first mate from every message box", ()
         title: "Tidy the release notes",
         status: "completed",
       });
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
       const phone = await connectClient(grant, { system: { system: "ios" } });
       try {
         const fromPhone = "/feedback the crewmate tab cannot reach anyone";
-        expect(await phone.invoke("inf:task:steer", ["feedback-stuck-task", fromPhone])).toEqual({
+        expect(await phone.invoke("miko:task:steer", ["feedback-stuck-task", fromPhone])).toEqual({
           ok: true,
         });
         const key = core.services.tasks.get("feedback-stuck-task")?.key;
@@ -292,7 +292,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
           "from a phone or iPad (iPhone)",
         );
       } finally {
-        await core.dispatch("inf:devices:remove", [grant.deviceId]);
+        await core.dispatch("miko:devices:remove", [grant.deviceId]);
         await phone.closed;
       }
     } finally {
@@ -304,7 +304,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
   it("leaves a running turn's work on that turn's message when the app takes a /feedback", async () => {
     mock.failFirstmate(true);
     try {
-      await core.dispatch("inf:converse", ["anyone on deck"]);
+      await core.dispatch("miko:converse", ["anyone on deck"]);
       await waitFor(
         () => core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
         60_000,
@@ -313,7 +313,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
       mock.failFirstmate(false);
     }
     const from = mock.requestBodies().length;
-    await core.dispatch("inf:converse", [SLOW_MARKER]);
+    await core.dispatch("miko:converse", [SLOW_MARKER]);
     await waitFor(
       () =>
         mock
@@ -326,7 +326,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     expect(slow?.text).toBe(SLOW_MARKER);
 
     const typed = "/feedback a turn was still running";
-    await core.dispatch("inf:converse", [typed]);
+    await core.dispatch("miko:converse", [typed]);
     await startedFor(typed);
     let spawned: TaskRecord | undefined;
     await waitFor(() => {
@@ -338,24 +338,24 @@ describe("a /feedback message reaches the first mate from every message box", ()
 
   // docs/feedback.md: turning the Feedback runbook off stops feedback tasks, the command stays.
   it("starts nothing while the Feedback runbook is off, and hands the words to the first mate", async () => {
-    await core.dispatch("inf:settings:runbooks:set", ["feedback", false]);
+    await core.dispatch("miko:settings:runbooks:set", ["feedback", false]);
     mock.failFirstmate(true);
     try {
-      await core.dispatch("inf:converse", ["are you still there"]);
+      await core.dispatch("miko:converse", ["are you still there"]);
       await waitFor(
         () => core.services.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID) !== undefined,
         60_000,
       );
       const typed = "/feedback with the runbook off";
       const from = mock.requestBodies().length;
-      await core.dispatch("inf:converse", [typed]);
+      await core.dispatch("miko:converse", [typed]);
       expect(await servedAfter(from, typed)).not.toEqual([]);
       expect(core.services.tasks.list().filter((task) => task.intent?.userWords === typed)).toEqual(
         [],
       );
     } finally {
       mock.failFirstmate(false);
-      await core.dispatch("inf:settings:runbooks:set", ["feedback", true]);
+      await core.dispatch("miko:settings:runbooks:set", ["feedback", true]);
     }
   }, 180_000);
 });

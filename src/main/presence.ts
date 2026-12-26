@@ -106,7 +106,7 @@ export function followPresence(win: BrowserWindow): void {
   const watched = presenceWatch();
   const stop = watched.listen((presence) => {
     if (!win.isDestroyed() && !win.webContents.isDestroyed())
-      win.webContents.send("inf:window:presence", presence);
+      win.webContents.send("miko:window:presence", presence);
   });
   const stopDisplay =
     watched.watched && hostPlatform() === "win32"

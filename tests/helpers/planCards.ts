@@ -58,7 +58,7 @@ export function stepsOf(started: StartedPlan | { refused: string }) {
 
 /** The English of each saved fact in a card body, in order. */
 export const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-miko-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
     (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
 
@@ -69,18 +69,18 @@ export const lines = (body: string) =>
  * list drawn without a chart; its careful ticks, which one test owns, left out.
  */
 export const strip = (body: string) => {
-  const start = body.indexOf('<section class="inf-plan-parts"');
+  const start = body.indexOf('<section class="miko-plan-parts"');
   if (start < 0) return "";
   const section = body.slice(start, body.indexOf("</section>", start));
-  const lead = section.match(/<div class="inf-plan-parts-k"[^>]*>[^<]*<\/div>/)?.[0] ?? "";
+  const lead = section.match(/<div class="miko-plan-parts-k"[^>]*>[^<]*<\/div>/)?.[0] ?? "";
   const rows = [
     ...section.matchAll(
-      /<li data-inf-plan-part="[^"]*"[^>]*><span class="inf-plan-part-n">(.*?)<\/span>(<div>.*?<\/div>)(?:<span class="inf-gantt"|<\/li>)/g,
+      /<li data-miko-plan-part="[^"]*"[^>]*><span class="miko-plan-part-n">(.*?)<\/span>(<div>.*?<\/div>)(?:<span class="miko-gantt"|<\/li>)/g,
     ),
   ].map((row) => ({
     number: Number(row[1]) || Number.POSITIVE_INFINITY,
     words: (row[2] ?? "").replace(
-      /<label class="inf-plan-careful">[\s\S]*?<\/label>(<p class="inf-plan-careful-why">[^<]*<\/p>)?/g,
+      /<label class="miko-plan-careful">[\s\S]*?<\/label>(<p class="miko-plan-careful-why">[^<]*<\/p>)?/g,
       "",
     ),
   }));

@@ -48,7 +48,7 @@ import { policyForHome } from "./reportPolicy";
 
 let tls: CollectorTls;
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-policy-address-tls-"));
+  tls = collectorTlsFixture(scratchDir("miko-crew-policy-address-tls-"));
 }, 15_000);
 beforeEach(() => {
   useSystemRootsForTests(() => [tls.ca]);
@@ -63,7 +63,7 @@ afterEach(async () => {
   useSystemRootsForTests();
 });
 
-const VERSION = "Infinitary/0.8.17-alpha.148";
+const VERSION = "MikoCrew/0.8.17-alpha.148";
 
 async function address(): Promise<PolicyServer> {
   const server = await policyServer(tls);
@@ -87,7 +87,7 @@ function serves(server: PolicyServer, key: SigningKey, policy: Record<string, un
 type World = { policyDir: string; kept: string; now?: () => number };
 
 function world(): World {
-  return { policyDir: scratchDir("infinitary-policy-dir-"), kept: scratchDir("policy-kept-") };
+  return { policyDir: scratchDir("miko-crew-policy-dir-"), kept: scratchDir("policy-kept-") };
 }
 
 async function start(at: World): Promise<ManagedPolicyOwner> {
@@ -350,7 +350,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     text += chunk;
   });
   const code = await runCli(args, {
-    version: VERSION.slice("Infinitary/".length),
+    version: VERSION.slice("MikoCrew/".length),
     place: {
       packaged: false,
       flavor: "dev",
@@ -385,7 +385,7 @@ it.each([
     const server = await address();
     const key = signingKey();
     serves(server, key, { serial: 1, disableRemoteAccess: true });
-    const dataDir = scratchDir("infinitary-command-policy-work-");
+    const dataDir = scratchDir("miko-crew-command-policy-work-");
     const { policyDir } = world();
     namePolicyAddress(policyDir, server.url, [key.publicKey]);
     const { code, text } = await workCommand([command, arg], dataDir, policyDir);
@@ -402,7 +402,7 @@ it.each([
 it("does not write a signed copy when the work folder is already held", async () => {
   const server = await address();
   const key = signingKey();
-  const dataDir = scratchDir("infinitary-busy-policy-work-");
+  const dataDir = scratchDir("miko-crew-busy-policy-work-");
   const { policyDir } = world();
   const kept = join(dataDir, POLICY_ADDRESS_FOLDER);
   namePolicyAddress(policyDir, server.url, [key.publicKey]);

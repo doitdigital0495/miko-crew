@@ -97,7 +97,7 @@ function startSampler(line: LoadLine) {
 // while keeping placeholder holds unnamed.
 describe("learned heavy-run asks end-to-end", () => {
   it("trains from 5 real native runs via ComputerLoads and TaskService, then runs 6th without --memory-mib", async () => {
-    const dir = scratchDir("infinitary-learned-e2e-");
+    const dir = scratchDir("miko-crew-learned-e2e-");
     const db = openInMemoryDatabase();
     stops.push(() => db.close());
     const tasks = new TaskService({ db, strict: true });
@@ -268,7 +268,7 @@ describe("learned heavy-run asks end-to-end", () => {
   });
 
   it("delivers suggestions to a work computer via ComputerLoads and uses cached suggestions offline after restart", async () => {
-    const dir = scratchDir("infinitary-learned-offline-");
+    const dir = scratchDir("miko-crew-learned-offline-");
     const stateFile = join(dir, "holds.json");
     const suggestionsFile = join(dir, "suggestions.json");
     const book = new LoadSuggestionBook();
@@ -392,7 +392,7 @@ describe("learned heavy-run asks end-to-end", () => {
   });
 
   it("scripts/heavy-run-place.ts uses the granted learned ask on rerun, keeps placeholder holds unnamed, and falls back on older launchers", async () => {
-    const dir = scratchDir("infinitary-heavy-place-suggest-");
+    const dir = scratchDir("miko-crew-heavy-place-suggest-");
     const line = new LoadLine({
       stateFile: join(dir, "holds.json"),
       suggest: (_taskId, kind) =>

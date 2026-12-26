@@ -84,7 +84,7 @@ function seedClaude(userDataDir: string) {
 
 test("an Antigravity chip shows Google's terms first, and Sign in with Google adds the account", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaude(userDataDir);
   const agy = standInAgy({
     // The program answers the sign-in check as a signed-out program does.
@@ -103,7 +103,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       ...ANTIGRAVITY_ON,
       // Dummy credentials never reach the provider's allowance endpoint.
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   try {
@@ -164,13 +164,13 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.accounts.list())).filter(
+            (await page.evaluate(() => window.mikocrew.accounts.list())).filter(
               (account) => account.providerId === "google-antigravity",
             ).length,
           { timeout: 20_000 },
         )
         .toBe(1);
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
       const account = accounts.find((each) => each.providerId === ANTIGRAVITY_PROVIDER_ID);
       const row = list.locator(`[data-account-row="${account?.id}"]`);
       await expect(row).toBeVisible();
@@ -199,7 +199,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       // The report's Gemini weekly limit, 98% left, is the account's allowance.
       await expect
         .poll(async () => {
-          const snapshot = await page.evaluate(() => window.infinitary.quota.snapshot());
+          const snapshot = await page.evaluate(() => window.mikocrew.quota.snapshot());
           const mine = snapshot?.providers.find((each) => each.accountId === account?.id);
           return mine?.windows.map((window) => [
             window.id,
@@ -218,7 +218,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
           .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
       const available = () =>
         page.evaluate(async () =>
-          (await window.infinitary.models.available()).map(
+          (await window.mikocrew.models.available()).map(
             (model) => `${model.provider}/${model.id}`,
           ),
         );
@@ -248,7 +248,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
 
 test("a folder Antigravity account checks offers with no Google page, and its row signs in with another account", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaude(userDataDir);
   const agy = standInAgy({
     acp: { tier: TIER, turns: [] },
@@ -264,7 +264,7 @@ test("a folder Antigravity account checks offers with no Google page, and its ro
     env: {
       ...ANTIGRAVITY_ON,
       INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
     },
   });
   try {
@@ -301,13 +301,13 @@ test("a folder Antigravity account checks offers with no Google page, and its ro
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.accounts.list())).find(
+            (await page.evaluate(() => window.mikocrew.accounts.list())).find(
               (account) => account.providerId === ANTIGRAVITY_PROVIDER_ID,
             )?.id,
           { timeout: 20_000 },
         )
         .toBeTruthy();
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
       accountId = accounts.find((each) => each.providerId === ANTIGRAVITY_PROVIDER_ID)?.id;
       const row = list.locator(`[data-account-row="${accountId}"]`);
       // Save keeps All projects so the account remains unrestricted for the rest of this journey.

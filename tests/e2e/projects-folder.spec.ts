@@ -44,13 +44,13 @@ import { assertReadableSettingsFeedback, assertSettingsFits, settingRow } from "
  * process and records where each call opened.
  */
 
-type PickerProbe = { infinitaryPickerOpenedAt?: (string | undefined)[] };
+type PickerProbe = { mikoCrewPickerOpenedAt?: (string | undefined)[] };
 
 async function answerFolderPicker(app: ElectronApplication, answer: string | null) {
   await app.evaluate(({ dialog }, answer) => {
     const probe = globalThis as PickerProbe;
-    probe.infinitaryPickerOpenedAt ??= [];
-    const opened = probe.infinitaryPickerOpenedAt;
+    probe.mikoCrewPickerOpenedAt ??= [];
+    const opened = probe.mikoCrewPickerOpenedAt;
     dialog.showOpenDialog = (async (...args: unknown[]) => {
       opened.push((args.at(-1) as OpenDialogOptions).defaultPath);
       return answer === null
@@ -61,7 +61,7 @@ async function answerFolderPicker(app: ElectronApplication, answer: string | nul
 }
 
 async function pickerOpenedAt(app: ElectronApplication): Promise<(string | undefined)[]> {
-  return app.evaluate(() => (globalThis as PickerProbe).infinitaryPickerOpenedAt ?? []);
+  return app.evaluate(() => (globalThis as PickerProbe).mikoCrewPickerOpenedAt ?? []);
 }
 
 async function openProjectsSettings(page: Page) {
@@ -78,7 +78,7 @@ async function ask(page: Page, text: string) {
 }
 
 function initGitRepo(): string {
-  const dir = scratchDir("infinitary-origin-");
+  const dir = scratchDir("miko-crew-origin-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git(
@@ -95,9 +95,9 @@ function initGitRepo(): string {
 }
 
 test("new projects go in the folder chosen in Settings, and the choice survives a restart", async () => {
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   const mockProvider: MockProviderServer = await startMockProvider({ scenarios: [projectSetup] });
-  const chosen = realpathSync(scratchDir("infinitary-projects-"));
+  const chosen = realpathSync(scratchDir("miko-crew-projects-"));
   let launched: LaunchedApp | undefined;
   try {
     launched = await launchApp({ homeDir, reuseMockProvider: mockProvider });
@@ -118,7 +118,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await expect(row.getByText("default", { exact: true })).toHaveCount(0);
     await expect(row.getByRole("button", { name: "Use default" })).toBeVisible();
     expect(await pickerOpenedAt(app)).toEqual([fleet]);
-    expect(await page.evaluate(() => window.infinitary.repos.folder())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.repos.folder())).toEqual({
       path: chosen,
       custom: true,
     });
@@ -195,7 +195,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
         timeout: 30_000,
       })
       .toHaveLength(3);
-    const after = await launched.page.evaluate(() => window.infinitary.repos.list());
+    const after = await launched.page.evaluate(() => window.mikocrew.repos.list());
     expect(after.find((repo) => repo.name === "comet")?.path).toBe(join(fleet, "comet"));
     expect(lstatSync(join(fleet, "comet")).isDirectory()).toBe(true);
     expect(after.find((repo) => repo.name === "nebula")?.path).toBe(join(chosen, "nebula"));
@@ -227,10 +227,10 @@ test("a cancelled pick changes nothing, and a folder the app cannot use is refus
     await row.getByRole("button", { name: "Choose folder" }).click();
     await assertReadableSettingsFeedback(
       row.getByRole("alert"),
-      "is inside Infinitary's own data. Choose a folder outside it.",
+      "is inside Miko Crew's own data. Choose a folder outside it.",
     );
     await expect(row.locator("[data-projects-folder-path]")).toHaveText(fleet);
-    expect(await page.evaluate(() => window.infinitary.repos.folder())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.repos.folder())).toEqual({
       path: fleet,
       custom: false,
     });
@@ -244,7 +244,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
   const github = await startGitHubStub();
   const mockProvider = await startMockProvider({ scenarios: [projectSetup] });
   const origin = "https://github.com/octo/private.git";
-  const missing = join(scratchDir("infinitary-clone-refusal-"), "missing.git");
+  const missing = join(scratchDir("miko-crew-clone-refusal-"), "missing.git");
   const launched = await launchApp({
     reuseMockProvider: mockProvider,
     env: github.env,
@@ -259,7 +259,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     await add.getByRole("button", { name: "Add", exact: true }).click();
     await expect(add.getByRole("status")).not.toBeEmpty();
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).some(
+      (await page.evaluate(() => window.mikocrew.repos.list())).some(
         (repo) => repo.origin === origin,
       ),
     ).toBe(false);
@@ -269,7 +269,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     await addFromSetupCard(page, "private");
     const signIn = page.getByRole("button", { name: "Sign in to GitHub", exact: true });
     await expect(signIn).toBeVisible();
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(
       cards.some((card) =>
         card.actions?.some(

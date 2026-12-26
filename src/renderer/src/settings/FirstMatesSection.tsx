@@ -34,7 +34,7 @@ export function FirstMatesSection({ addOnly = false }: { addOnly?: boolean }) {
   const refused = useShellStore((s) => s.firstMateRefused);
   // Opening the section reads the list fresh: each one's reach from its live link, and whether a join keeps the others.
   useEffect(() => {
-    void window.infinitary.devices
+    void window.mikocrew.devices
       .firstMates()
       .then((firstMates) => useShellStore.setState({ firstMates }))
       .catch(() => {});
@@ -47,7 +47,7 @@ export function FirstMatesSection({ addOnly = false }: { addOnly?: boolean }) {
       addOnly={addOnly}
       refused={refused}
       onShow={(id) => void showFirstMate(id, { menu: false })}
-      onLeave={(id) => window.infinitary.devices.leave(id)}
+      onLeave={(id) => window.mikocrew.devices.leave(id)}
     />
   );
 }

@@ -18,10 +18,10 @@ describe("whether a combined batch runs the Windows installer check", () => {
       "fix(ios): show a task's newest card from its Tasks row",
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
-        "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWork.swift",
-        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBoardTests.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMerge.swift",
+        "ios/MikoCrew/MikoCrewApp/PhoneTasks.swift",
+        "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneWork.swift",
+        "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/PhoneBoardTests.swift",
+        "ios/MikoCrew/MikoCrewUITests/PhoneJourney+CardsMerge.swift",
         "release-notes/changes/task-row-cards-phone.json",
       ],
     ],
@@ -48,10 +48,10 @@ describe("whether a combined batch runs the Windows installer check", () => {
   });
 
   it.each([
-    ["the shared font notice alone", ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"]],
+    ["the shared font notice alone", ["ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"]],
     // The app's code is in the installer.
     [
-      "fix(diagnostics): send diagnostics to an address on Infinitary's domain",
+      "fix(diagnostics): send diagnostics to an address on Miko Crew's domain",
       [
         "packaging/alpha-notice.txt",
         "release-notes/changes/company-diagnostics-address.json",

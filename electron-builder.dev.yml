@@ -9,7 +9,7 @@ productName: Infinitary Dev
 # never opens the installed release's <appData>/infinitary
 # (src/shared/userDataFolders.ts, src/main/userDataDir.ts).
 extraMetadata:
-  infinitaryBuildFlavor: dev
+  mikoCrewBuildFlavor: dev
 mac:
   # The electron fuses are flipped after Electron's own linker signature, so
   # the binary must be re-signed or Apple Silicon SIGKILLs it at exec. That

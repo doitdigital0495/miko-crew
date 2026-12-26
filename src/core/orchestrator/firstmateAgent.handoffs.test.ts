@@ -27,8 +27,8 @@ describe("FirstmateAgent", () => {
     const asked: string[] = [];
     agent.bindAppDispatch(async (channel) => {
       asked.push(channel);
-      if (channel === "inf:policy:get") return UNMANAGED as never;
-      return (channel === "inf:devices:list" ? devices : true) as never;
+      if (channel === "miko:policy:get") return UNMANAGED as never;
+      return (channel === "miko:devices:list" ? devices : true) as never;
     });
     await agent.converse("connect my MacBook Air");
     const tool = (name: string) => {
@@ -46,7 +46,7 @@ describe("FirstmateAgent", () => {
       .snapshot()
       .find((card) => card.title === "Connect your MacBook Air") as Card;
     expect(connect.body).toBe(
-      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
+      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Miko Crew on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
     );
     expect(connect.actions.find((action) => action.default)).toMatchObject({
       label: "Make a link",
@@ -54,7 +54,7 @@ describe("FirstmateAgent", () => {
     });
     expect(connect.actions.find((action) => !action.default)).toMatchObject({ label: "Not now" });
     expect(connect.actions.find((action) => !action.default)?.effect).toBeUndefined();
-    expect(asked).not.toContain("inf:devices:invite");
+    expect(asked).not.toContain("miko:devices:invite");
 
     expect((await change("device-remove", { deviceId: "mac-1" })).text).toMatch(/offered on/);
     const remove = supervisor.cards
@@ -65,7 +65,7 @@ describe("FirstmateAgent", () => {
       danger: true,
       effect: { kind: "open", target: "devices", remove: "mac-1" },
     });
-    expect(asked).not.toContain("inf:devices:remove");
+    expect(asked).not.toContain("miko:devices:remove");
 
     const open = connect.actions.find((action) => action.default);
     expect(supervisor.cardActions.act(connect.id, open?.id ?? "")).toEqual({
@@ -148,8 +148,8 @@ describe("FirstmateAgent", () => {
     const asked: string[] = [];
     agent.bindAppDispatch(async (channel) => {
       asked.push(channel);
-      if (channel === "inf:policy:get") return UNMANAGED as never;
-      return (channel === "inf:devices:list" ? devices : true) as never;
+      if (channel === "miko:policy:get") return UNMANAGED as never;
+      return (channel === "miko:devices:list" ? devices : true) as never;
     });
     await agent.converse("add my mini by a command");
     const app = specs[0]?.tools.find((entry) => entry.name === "app_change");
@@ -164,7 +164,7 @@ describe("FirstmateAgent", () => {
     );
     const command = card("Add your Mac mini by a command");
     expect(command.body).toBe(
-      "<p>Make the command here, then run it once in Terminal on your Mac mini.</p>\n<p>It works once, for ten minutes, or thirty when it downloads Infinitary there. Only your click can make it, so I never see it.</p>",
+      "<p>Make the command here, then run it once in Terminal on your Mac mini.</p>\n<p>It works once, for ten minutes, or thirty when it downloads Miko Crew there. Only your click can make it, so I never see it.</p>",
     );
     expect(command.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",
@@ -182,7 +182,7 @@ describe("FirstmateAgent", () => {
     });
     // One card at a time: asking again revises it.
     expect(card("Add your Mac mini by a command")).toBeUndefined();
-    expect(asked).not.toContain("inf:devices:invite");
+    expect(asked).not.toContain("miko:devices:invite");
 
     expect((await change("device-remove", { deviceId: "mini-1" })).text).toMatch(/offered on/);
     const remove = card("Remove Mac mini?");
@@ -194,7 +194,7 @@ describe("FirstmateAgent", () => {
       danger: true,
       effect: { kind: "open", target: "devices", remove: "mini-1" },
     });
-    expect(asked).not.toContain("inf:devices:remove");
+    expect(asked).not.toContain("miko:devices:remove");
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();
     await tick();
@@ -216,7 +216,7 @@ describe("FirstmateAgent", () => {
     const asked: string[] = [];
     agent.bindAppDispatch(async (channel) => {
       asked.push(channel);
-      return (channel === "inf:devices:list" ? devices : true) as never;
+      return (channel === "miko:devices:list" ? devices : true) as never;
     });
     await agent.converse("stop Studio controlling my first mate");
     const appChange = specs[0]?.tools.find((entry) => entry.name === "app_change");
@@ -232,8 +232,8 @@ describe("FirstmateAgent", () => {
     const open = offered.actions.find((action) => action.default);
     const answer = supervisor.cardActions.act(offered.id, open?.id ?? "");
     expect(answer).toEqual({ effect: { kind: "open", target: "devices", ability: value } });
-    expect(cardChannels["inf:cards:act"].response.parse(answer)).toEqual(answer);
-    expect(asked).not.toContain("inf:devices:set-ability");
+    expect(cardChannels["miko:cards:act"].response.parse(answer)).toEqual(answer);
+    expect(asked).not.toContain("miko:devices:set-ability");
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();
     await tick();
@@ -301,8 +301,8 @@ describe("FirstmateAgent", () => {
     const asked: string[] = [];
     agent.bindAppDispatch(async (channel) => {
       asked.push(channel);
-      if (channel === "inf:policy:get") return UNMANAGED as never;
-      return (channel === "inf:devices:list" ? devices : true) as never;
+      if (channel === "miko:policy:get") return UNMANAGED as never;
+      return (channel === "miko:devices:list" ? devices : true) as never;
     });
     await agent.converse("add my mini at sam@mini.local");
     const app = specs[0]?.tools.find((entry) => entry.name === "app_change");
@@ -336,7 +336,7 @@ describe("FirstmateAgent", () => {
       (await change("device-invite", { how: "address", address: "-oProxyCommand=evil" })).text,
     ).not.toMatch(/offered on/);
     expect((await change("device-update", { deviceId: "mini-1" })).text).toMatch(/offered on/);
-    const update = card("Update Infinitary on Mac mini");
+    const update = card("Update Miko Crew on Mac mini");
     expect(update.body).toBe(
       `<p>${remoteLoginWords.updateDownloadOffer()}</p>\n<p>Its running work stops for a moment and goes on after.</p>`,
     );
@@ -346,9 +346,9 @@ describe("FirstmateAgent", () => {
     });
     // Added any other way, it updates over the network while it is in reach.
     expect((await change("device-update", { deviceId: "studio-1" })).text).toMatch(/offered on/);
-    const overNetwork = card("Update Infinitary on Mac Studio");
+    const overNetwork = card("Update Miko Crew on Mac Studio");
     expect(overNetwork.body).toBe(
-      "<p>I send this computer's Infinitary to it over your network, and it starts again.</p>\n<p>Its running work stops for a moment and goes on after.</p>",
+      "<p>I send this computer's Miko Crew to it over your network, and it starts again.</p>\n<p>Its running work stops for a moment and goes on after.</p>",
     );
     expect(overNetwork.actions.find((action) => action.default)).toMatchObject({
       label: "Update it",
@@ -356,7 +356,7 @@ describe("FirstmateAgent", () => {
     });
     // Its package route is the app's own card's sentence, worded in each reader's language.
     expect((await change("device-update", { deviceId: "box-1" })).text).toMatch(/offered on/);
-    const packageRoute = card("Update Infinitary on Ubuntu box");
+    const packageRoute = card("Update Miko Crew on Ubuntu box");
     expect(words(packageRoute)).toEqual([
       m.devicesPackageOnlyCard(),
       "Its running work stops for a moment and goes on after.",
@@ -365,9 +365,9 @@ describe("FirstmateAgent", () => {
       expect(wordSaidMarks(packageRoute.body ?? "")).toContain(m.devicesPackageOnlyCard());
     });
     expect((await change("device-update", { deviceId: "builder-1" })).text).toMatch(/offered on/);
-    const byCommand = card("Update Infinitary on Running as Builder");
+    const byCommand = card("Update Miko Crew on Running as Builder");
     expect(byCommand.body).toBe(
-      "<p>Its version of Infinitary is too old to update from here, so it needs a new command.</p>\n<p>Make the command here, then run it once in Terminal as Builder.</p>",
+      "<p>Its version of Miko Crew is too old to update from here, so it needs a new command.</p>\n<p>Make the command here, then run it once in Terminal as Builder.</p>",
     );
     expect(byCommand.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",
@@ -380,8 +380,8 @@ describe("FirstmateAgent", () => {
     expect((await change("device-update", { deviceId: "same-1" })).text).toContain(
       "already runs this computer's version",
     );
-    expect(asked).not.toContain("inf:devices:add");
-    expect(asked).not.toContain("inf:devices:update");
+    expect(asked).not.toContain("miko:devices:add");
+    expect(asked).not.toContain("miko:devices:update");
 
     const open = add.actions.find((action) => action.default);
     expect(supervisor.cardActions.act(add.id, open?.id ?? "")).toEqual({
@@ -404,7 +404,7 @@ describe("FirstmateAgent", () => {
     const form = card(m.devicesAddressFormTitleNamed({ device: "Mac mini" }));
     // The card keeps its words' facts, so a view in another language words it there.
     expect(wordSaidMarks(form.body ?? "")).toContain(
-      `>${m.devicesAddressFormSetUp()}</p>\n<p data-inf-said=`,
+      `>${m.devicesAddressFormSetUp()}</p>\n<p data-miko-said=`,
     );
     expect(wordSaidMarks(form.body ?? "")).toContain(`>${m.devicesAddressFormOpen()}</p>`);
     expect(wordedCardText(form.title, form.body)).toBe(
@@ -427,7 +427,7 @@ describe("FirstmateAgent", () => {
     const formAnswer = supervisor.cardActions.act(form.id, openForm?.id ?? "");
     expect(formAnswer).toEqual({ effect: { kind: "open", target: "devices", addressForm: true } });
     // What reaches the view, through the channel's own answer shape.
-    expect(cardChannels["inf:cards:act"].response.parse(formAnswer)).toEqual(formAnswer);
+    expect(cardChannels["miko:cards:act"].response.parse(formAnswer)).toEqual(formAnswer);
     // INF-9920's spec, part 2: a computer asked to only take work opens the form with that
     // switch alone on, and the click carries it to Settings -> Devices.
     expect(
@@ -443,7 +443,7 @@ describe("FirstmateAgent", () => {
     expect(workOnlyAnswer).toEqual({
       effect: { kind: "open", target: "devices", addFormCan: "work" },
     });
-    expect(cardChannels["inf:cards:act"].response.parse(workOnlyAnswer)).toEqual(workOnlyAnswer);
+    expect(cardChannels["miko:cards:act"].response.parse(workOnlyAnswer)).toEqual(workOnlyAnswer);
 
     session.emitTurnEnd("Offered.");
     session.resolveNextPrompt();
@@ -455,8 +455,8 @@ describe("FirstmateAgent", () => {
   it("offers a new add card for the next computer once the captain answered the last one", async () => {
     const { agent, session, specs, supervisor } = setup();
     agent.bindAppDispatch(async (channel) => {
-      if (channel === "inf:policy:get") return UNMANAGED as never;
-      return (channel === "inf:devices:list" ? [] : true) as never;
+      if (channel === "miko:policy:get") return UNMANAGED as never;
+      return (channel === "miko:devices:list" ? [] : true) as never;
     });
     await agent.converse("add my mini at sam@mini.local");
     const app = specs[0]?.tools.find((entry) => entry.name === "app_change");
@@ -554,10 +554,10 @@ describe("FirstmateAgent", () => {
     const asked: string[] = [];
     agent.bindAppDispatch(async (channel) => {
       asked.push(channel);
-      if (channel === "inf:policy:get") return UNMANAGED as never;
-      if (channel === "inf:devices:sign-ins") return computers as never;
-      if (channel === "inf:accounts:list") return [] as never;
-      if (channel === "inf:settings:decisions") return { settings: {} } as never;
+      if (channel === "miko:policy:get") return UNMANAGED as never;
+      if (channel === "miko:devices:sign-ins") return computers as never;
+      if (channel === "miko:accounts:list") return [] as never;
+      if (channel === "miko:settings:decisions") return { settings: {} } as never;
       return true as never;
     });
     await agent.converse("sign in to codex on the mini");
@@ -607,7 +607,7 @@ describe("FirstmateAgent", () => {
     expect(supervisor.cards.snapshot().map((entry) => entry.title)).not.toContain(
       "Sign in to Codex on MacBook Air",
     );
-    expect(asked).not.toContain("inf:devices:sign-in");
+    expect(asked).not.toContain("miko:devices:sign-in");
     expect((await change({ deviceId: "gone", provider: "xai" })).text).toBe(
       "No computer that runs work has that deviceId. Look with app_state.",
     );

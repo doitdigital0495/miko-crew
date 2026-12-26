@@ -25,7 +25,7 @@ describe("a file sent to another computer's hand-over folder", () => {
       undefined,
       recorded,
     );
-    expect(ask).toHaveBeenCalledWith("mini", "inf:session:source-file", [
+    expect(ask).toHaveBeenCalledWith("mini", "miko:session:source-file", [
       expect.objectContaining({ sha256: recorded, into: "handover" }),
     ]);
   });

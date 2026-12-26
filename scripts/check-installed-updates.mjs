@@ -27,7 +27,7 @@ const home = join(work, "home");
 const data = join(home, "Library/Application Support", userDataFolderOf("inf", "release"));
 const legacy = join(home, "Library/Application Support", userDataFolderOf("fm", "release"));
 const installed = "/Applications/Infinitary.app";
-assert(!existsSync(installed), "The disposable Mac must have no Infinitary installation");
+assert(!existsSync(installed), "The disposable Mac must have no Miko Crew installation");
 mkdirSync(join(home, "Library", "Preferences"), { recursive: true, mode: 0o700 });
 mkdirSync(evidence, { recursive: true });
 const versions = JSON.parse(readFileSync(join(fixtures, "versions.json"), "utf8"));
@@ -110,16 +110,16 @@ async function launch(app = installed) {
   browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
   await expect.poll(() => browser.contexts()[0]?.pages().length ?? 0, { timeout: 30_000 }).toBeGreaterThan(0);
   const page = browser.contexts()[0].pages()[0];
-  await page.waitForFunction(() => typeof window.infinitary?.update?.status === "function");
+  await page.waitForFunction(() => typeof window.mikocrew?.update?.status === "function");
   return page;
 }
 const status = page => bounded("Reading the installed app's update offer", async () => {
-  const value = await page.evaluate(() => window.infinitary.update.status());
+  const value = await page.evaluate(() => window.mikocrew.update.status());
   writeFileSync(join(evidence, "update-status.json"), JSON.stringify(value, null, 2));
   return value;
 });
-const choose = (page, channel) => bounded(`Choosing ${channel}`, () => page.evaluate(channel => window.infinitary.update.setChannel(channel), channel));
-const install = page => bounded("Waiting for an installation or refusal", () => page.evaluate(() => window.infinitary.update.install()), 180_000);
+const choose = (page, channel) => bounded(`Choosing ${channel}`, () => page.evaluate(channel => window.mikocrew.update.setChannel(channel), channel));
+const install = page => bounded("Waiting for an installation or refusal", () => page.evaluate(() => window.mikocrew.update.install()), 180_000);
 async function fresh(version, channel, legacyData = false) {
   await stopApp();
   rmSync(installed, { recursive: true, force: true });
@@ -159,7 +159,7 @@ async function sampleInstall(page) {
   let phase = null, problem = null, timer;
   try {
     const value = await Promise.race([
-      page.evaluate(() => window.infinitary.update.status()),
+      page.evaluate(() => window.mikocrew.update.status()),
       new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("no answer")), 2_000); }),
     ]);
     phase = value?.phase ?? null;
@@ -172,7 +172,7 @@ async function sampleInstall(page) {
 }
 async function stalledInstall(page, label) {
   try {
-    const value = await bounded("Reading the update status after the stalled installation", () => page.evaluate(() => window.infinitary.update.status()), 10_000);
+    const value = await bounded("Reading the update status after the stalled installation", () => page.evaluate(() => window.mikocrew.update.status()), 10_000);
     writeFileSync(join(evidence, `${label}-update-status.json`), JSON.stringify(value, null, 2));
   } catch (error) { record("Stalled installation status", `The app gave no status: ${error.message}`); }
   if (bundleId) record("Stalled installation ShipIt logs", JSON.stringify(keepShipItLogs(home, bundleId, evidence, label)));
@@ -185,7 +185,7 @@ async function upgrade(page, version) {
   assert.equal(offered.latestVersion, version); assert.equal(offered.updateAvailable, true);
   assert(!existsSync(`${control}.download`), "Checking must not download before consent");
   // Native replacement closes the transport. A reply is not used as proof of installation.
-  void page.evaluate(() => window.infinitary.update.install()).catch(() => {});
+  void page.evaluate(() => window.mikocrew.update.install()).catch(() => {});
   const label = `upgrade-${version}`;
   const stage = installStageRecorder(evidence, label);
   let sampling = true;
@@ -230,7 +230,7 @@ try {
   }
   // A private local CA, trusted only on this disposable Mac. No production provider override
   // or weakened signature/checksum check enters the application build.
-  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Infinitary isolated installer verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,DNS:github.com,DNS:raw.githubusercontent.com,IP:127.0.0.1\n");
+  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Miko Crew isolated installer verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,DNS:github.com,DNS:raw.githubusercontent.com,IP:127.0.0.1\n");
   run("/usr/bin/openssl", ["req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1", "-config", join(work, "openssl.cnf"), "-keyout", key, "-out", certificate]);
   chmodSync(key, 0o600);
   // Empty password: disposable public trust material, no signing secret in this keychain.
@@ -242,7 +242,7 @@ try {
   fixtureSha1 = new X509Certificate(readFileSync(certificate)).fingerprint.replaceAll(":", "");
   run("/usr/bin/sudo", ["/usr/bin/security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", systemKeychain, certificate]);
   // security's successful dump, including certificate labels, is written to stdout.
-  assert(run("/usr/bin/security", ["dump-trust-settings", "-d"]).includes("Infinitary isolated installer verification"), "Chromium's admin trust listing must include the fixture root");
+  assert(run("/usr/bin/security", ["dump-trust-settings", "-d"]).includes("Miko Crew isolated installer verification"), "Chromium's admin trust listing must include the fixture root");
   const rerouted = ["downloads.getinfinitary.com", "github.com", "raw.githubusercontent.com"];
   routeHostsHere(rerouted, work, run, () => { hostsChanged = true; });
   await expect.poll(() => resolverAnswers(rerouted), { timeout: 60_000, message: "The system resolver must answer every rerouted address with this Mac before a feed is read" }).toEqual(answeredHere(rerouted));
@@ -314,7 +314,7 @@ try {
   page = await launch();
   feed({ mode: "pause" }); await choose(page, "alpha");
   rmSync(`${control}.download`, { force: true });
-  const attempt = page.evaluate(() => window.infinitary.update.install());
+  const attempt = page.evaluate(() => window.mikocrew.update.install());
   await expect.poll(() => existsSync(`${control}.download`), { timeout: 30_000 }).toBe(true);
   await choose(page, "stable");
   assert.equal((await bounded("Waiting for download cancellation", () => attempt)).ok, false); assert.equal(installedVersion(), versions.alphaBefore);

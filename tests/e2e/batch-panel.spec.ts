@@ -158,7 +158,7 @@ async function launchHeld({
       title: CHANGES[id],
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `miko/${id}`,
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -178,7 +178,7 @@ async function launchHeld({
             host: "github.com",
             owner: "o",
             name: "meterlab",
-            branch: `inf/${id}`,
+            branch: `miko/${id}`,
             delivery: "direct-pr",
             method: "squash",
           },
@@ -197,7 +197,7 @@ async function launchHeld({
       title: "Repair the held batch",
       repoId: REPO,
       repoDir,
-      branch: "inf/repair",
+      branch: "miko/repair",
       status: "idle",
       startPolicy: "on-request",
       outcome: REPAIR_REPORT,
@@ -218,7 +218,7 @@ async function launchHeld({
             host: "github.com",
             owner: "o",
             name: "meterlab",
-            branch: "inf/repair",
+            branch: "miko/repair",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -245,7 +245,7 @@ async function launchHeld({
     });
   const change = (id: Change) => ({
     taskId: `t-${id}`,
-    branch: `inf/${id}`,
+    branch: `miko/${id}`,
     head: HEADS[id],
     title: CHANGES[id],
     body: "",
@@ -267,7 +267,7 @@ async function launchHeld({
           ? [
               {
                 taskId: "t-repair",
-                branch: "inf/repair",
+                branch: "miko/repair",
                 head: FIX_HEAD,
                 title: "Repair the held batch",
                 body: "",
@@ -321,7 +321,7 @@ async function launchHeld({
                           { ...change("export"), commit: HEAD },
                           {
                             taskId: "t-repair",
-                            branch: "inf/repair",
+                            branch: "miko/repair",
                             head: FIX_HEAD,
                             title: "Repair the held batch",
                             body: "",
@@ -771,7 +771,7 @@ async function launchLeftOut() {
       title: LEFT_OUT[id].title,
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `miko/${id}`,
       status: "idle",
       startPolicy: "on-request",
       // A crewmate that still has its change keeps its working copy; without one the app puts
@@ -816,7 +816,7 @@ async function launchLeftOut() {
         host: "github.com",
         owner: "o",
         name: "meterlab",
-        branch: "inf/rejoins",
+        branch: "miko/rejoins",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -1028,11 +1028,11 @@ async function launchChecking({
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });
   const heads = {} as Record<"parser" | "export" | "legend", string>;
   for (const id of ["parser", "export", "legend"] as const) {
-    git("checkout", "--quiet", "-b", `inf/${id}`, "main");
+    git("checkout", "--quiet", "-b", `miko/${id}`, "main");
     writeFileSync(join(repoDir, `${id}.txt`), `${CHANGES[id]}\n`);
     git("add", `${id}.txt`);
     git("commit", "--quiet", "-m", CHANGES[id]);
-    heads[id] = branchHead(`inf/${id}`);
+    heads[id] = branchHead(`miko/${id}`);
     git("checkout", "--quiet", "main");
   }
   const github = await startGitHubStub();
@@ -1065,7 +1065,7 @@ async function launchChecking({
       title: CHANGES[id],
       repoId: REPO,
       repoDir,
-      branch: `inf/${id}`,
+      branch: `miko/${id}`,
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -1083,7 +1083,7 @@ async function launchChecking({
           host: "github.com",
           owner: "o",
           name: "meterlab",
-          branch: `inf/${id}`,
+          branch: `miko/${id}`,
           delivery: "direct-pr",
           method: "squash",
         },
@@ -1096,7 +1096,7 @@ async function launchChecking({
   }
   const change = (id: (typeof ids)[number]) => ({
     taskId: `t-${id}`,
-    branch: `inf/${id}`,
+    branch: `miko/${id}`,
     head: heads[id],
     title: CHANGES[id],
     body: "",
@@ -1104,7 +1104,7 @@ async function launchChecking({
   });
   const parts = [];
   if (part) {
-    git("checkout", "--quiet", "-b", "inf/axis", "main");
+    git("checkout", "--quiet", "-b", "miko/axis", "main");
     writeFileSync(join(repoDir, "axis.txt"), `${CHANGES.axis}\n`);
     git("add", "axis.txt");
     git("commit", "--quiet", "-m", CHANGES.axis);
@@ -1114,7 +1114,7 @@ async function launchChecking({
       title: "feat(chart): draw the time axis",
       repoId: REPO,
       repoDir,
-      branch: "inf/base",
+      branch: "miko/base",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -1123,7 +1123,7 @@ async function launchChecking({
       title: CHANGES.axis,
       repoId: REPO,
       repoDir,
-      branch: "inf/axis",
+      branch: "miko/axis",
       status: "idle",
       startPolicy: "on-request",
     }).key;
@@ -1141,11 +1141,11 @@ async function launchChecking({
           host: "github.com",
           owner: "o",
           name: "meterlab",
-          branch: "inf/axis",
+          branch: "miko/axis",
           delivery: "direct-pr",
           method: "squash",
         },
-        approvedHead: branchHead("inf/axis"),
+        approvedHead: branchHead("miko/axis"),
         lineage: [],
         proceedWithOpen: false,
         status: "standing",
@@ -1153,13 +1153,13 @@ async function launchChecking({
     });
     parts.push({
       taskId: "t-axis",
-      branch: "inf/axis",
-      head: branchHead("inf/axis"),
+      branch: "miko/axis",
+      head: branchHead("miko/axis"),
       title: CHANGES.axis,
       body: "",
       at: now - 2 * 60 * 60_000,
       after: "t-base",
-      base: "inf/base",
+      base: "miko/base",
     });
   }
   new RepoRegistry(db, userDataDir).recordBatch(

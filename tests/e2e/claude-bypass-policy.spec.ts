@@ -34,7 +34,7 @@ const BYPASS_AND_AUTO_OFF = {
 
 /** The SDK's own client started under `policy`, and the app handed the same policy. */
 function underPolicy(policy: object): { client: string; env: Record<string, string> } {
-  const dir = scratchDir("infinitary-claude-policy-client-");
+  const dir = scratchDir("miko-crew-claude-policy-client-");
   const client = join(dir, "claude");
   writeFileSync(
     client,
@@ -48,7 +48,7 @@ function underPolicy(policy: object): { client: string; env: Record<string, stri
 
 function openCount(page: Page, title: string): Promise<number> {
   return page
-    .evaluate(() => window.infinitary.cards.list())
+    .evaluate(() => window.mikocrew.cards.list())
     .then((cards) => cards.filter((card) => card.title === title).length);
 }
 

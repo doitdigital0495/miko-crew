@@ -19,7 +19,7 @@ const DELETING_FIELDS: Partial<Record<string, readonly string[]>> = {
   "ambient-own-style": ["remove"],
 };
 
-/** What a panel's settings change answers (`inf:plugins:settings:change`). */
+/** What a panel's settings change answers (`miko:plugins:settings:change`). */
 export type PanelChangeAnswer = { ok: true } | { ok: false; text: string };
 
 /**
@@ -40,7 +40,7 @@ export type WindowOfView = (view: string) => Promise<{ deviceId: string; name: s
 /** `WindowOfView` from this computer's list of devices, by id alone. */
 export function windowOfDevice(dispatch: CoreDispatch): WindowOfView {
   return async (view) => {
-    const device = (await dispatch("inf:devices:list", [])).find(
+    const device = (await dispatch("miko:devices:list", [])).find(
       (listed) => listed.id === view && isControllingComputer(listed),
     );
     return device ? { deviceId: device.id, name: device.name } : null;

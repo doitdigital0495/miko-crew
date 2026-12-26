@@ -21,7 +21,7 @@
 export const FRAME_LINK_HREF_MAX = 2_048;
 
 /**
- * The longest address `inf:app:open-external` accepts. A thread links an
+ * The longest address `miko:app:open-external` accepts. A thread links an
  * address only within this, so a press never meets a request the channel rejects.
  */
 export const OPEN_EXTERNAL_HREF_MAX = 4_096;

@@ -16,7 +16,7 @@ type Input = {
 };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** The first mate's own card, with the recommended picks already in its draft. */
 export default function seed(userDataDir: string, { title, body, actions, answers }: Input): void {

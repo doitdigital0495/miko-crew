@@ -2,7 +2,7 @@
  * The personal workspace's `AGENTS.md`. Force-copied and self-healed at every
  * boot (../workspace.ts). Common workspace rules stay here. Panel mechanics
  * have one copy, in the personal-panel skill. Types stay in the generated
- * `infinitary-env.d.ts`; a panel looks up the ones it uses and does not read
+ * `miko-crew-env.d.ts`; a panel looks up the ones it uses and does not read
  * the file from top to bottom.
  */
 export const PERSONAL_AGENTS_MD = `# Personal workspace
@@ -19,7 +19,7 @@ process walks outside.
 ## What to open
 
 Open the one skill your brief names. Do not read every skill under \`.claude/skills/\`.
-A panel task opens \`.claude/skills/personal-panel/SKILL.md\` before it writes or changes a panel. That skill is the one copy of a panel's shape, imports, store, actions, cards and checks. Look up a type you use in \`infinitary-env.d.ts\` next to this file (the \`@infinitary/contracts\` module). Do not read that file from top to bottom.
+A panel task opens \`.claude/skills/personal-panel/SKILL.md\` before it writes or changes a panel. That skill is the one copy of a panel's shape, imports, store, actions, cards and checks. Look up a type you use in \`miko-crew-env.d.ts\` next to this file (the \`@mikocrew/contracts\` module). Do not read that file from top to bottom.
 A runbook task opens \`.claude/skills/runbooks/SKILL.md\` before writing lasting guidance or a skill for every crewmate.
 The captain's panel instructions arrive as standing directions; follow them too.
 

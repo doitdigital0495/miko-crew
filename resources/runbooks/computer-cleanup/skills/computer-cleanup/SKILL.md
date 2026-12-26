@@ -71,8 +71,8 @@ Show open-task and CI owners separately as information, without controls.
 Use short plain labels and a compact table or still figure for the owners and memory; follow the app’s card and design rules, not a new screen.
 
 Give every candidate a stable checkbox value and an associated label, all under a fieldset whose legend asks what to stop.
-Leave every checkbox unchecked; mark eligible finished-task leftovers data-inf-recommended, but never mark unowned programs recommended.
-This is a closed list of measured candidates, so use data-inf-options-only: a new candidate needs another read, not a free-form stop command.
+Leave every checkbox unchecked; mark eligible finished-task leftovers data-miko-recommended, but never mark unowned programs recommended.
+This is a closed list of measured candidates, so use data-miko-options-only: a new candidate needs another read, not a free-form stop command.
 The footer offers Stop selected and Leave running; the body’s controls send nothing and stop nothing.
 Mark Stop selected with allows, naming the offered candidates, their stopping/deletion costs, and that the permission covers only the captain’s explicit picks for the rest of this task.
 An empty selection stops nothing.

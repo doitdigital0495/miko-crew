@@ -145,7 +145,7 @@ type Turn = {
 };
 
 /**
- * Infinitary's own usage report (docs/usage-report.md): every ledger row and
+ * Miko Crew's own usage report (docs/usage-report.md): every ledger row and
  * every heard turn, batched, projected per destination into its one format
  * and sent in each signal's protocol: OTLP/HTTP with JSON or protobuf, or
  * OTLP/gRPC. Reporting never blocks a turn: a refused or unreachable
@@ -343,8 +343,8 @@ export class UsageReporter {
       attributes: {
         "gen_ai.operation.name": "invoke_agent",
         "gen_ai.agent.name": role,
-        "infinitary.role": role,
-        ...(workKind ? { "infinitary.work_kind": workKind } : {}),
+        "mikocrew.role": role,
+        ...(workKind ? { "mikocrew.work_kind": workKind } : {}),
       },
     };
     this.spans.push(span);

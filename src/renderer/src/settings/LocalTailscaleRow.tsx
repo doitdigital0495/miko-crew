@@ -8,7 +8,7 @@ import { TailscaleWayRow } from "./DevicesLinks";
  * computer that controls another computer's first mate (docs/view.md,
  * "Settings on a view"; design skill `components/devices/DevicesTab`). It
  * reads and sets this computer's helper through the local
- * `inf:devices:local-tailscale:*` channels, never the first mate's computer:
+ * `miko:devices:local-tailscale:*` channels, never the first mate's computer:
  * one `userData/tailscale` state belongs to each computer, whichever first
  * mate it controls. It stands on this computer's row in the list that
  * computer answers, and on `ThisComputerAlone` while that list cannot be read.
@@ -27,13 +27,13 @@ export function LocalTailscaleRow({
   useEffect(() => {
     let active = true;
     const initial = pushes.current;
-    void window.infinitary.devices
+    void window.mikocrew.devices
       .localTailscale()
       .then((read) => {
         if (active && pushes.current === initial) setStatus(read);
       })
       .catch(() => {});
-    const off = window.infinitary.devices.onLocalTailscale((read) => {
+    const off = window.mikocrew.devices.onLocalTailscale((read) => {
       pushes.current += 1;
       setStatus(read);
     });
@@ -62,9 +62,9 @@ export function LocalTailscaleRow({
         busy={busy}
         title={m.settingsDevicesTailscaleThisComputerTitle()}
         switchLabel={m.settingsDevicesTailscaleThisComputerSwitch()}
-        onToggle={(enabled) => settle(() => window.infinitary.devices.setLocalTailscale(enabled))}
-        onLogout={() => settle(() => window.infinitary.devices.logoutLocalTailscale())}
-        onOpenExternal={(url) => void window.infinitary.app.openExternal(url)}
+        onToggle={(enabled) => settle(() => window.mikocrew.devices.setLocalTailscale(enabled))}
+        onLogout={() => settle(() => window.mikocrew.devices.logoutLocalTailscale())}
+        onOpenExternal={(url) => void window.mikocrew.app.openExternal(url)}
         standing={standing}
       />
     </div>

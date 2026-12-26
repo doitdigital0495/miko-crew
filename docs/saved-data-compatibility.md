@@ -42,7 +42,7 @@ So before a run from source first opens the record, and again before any run who
 A build changes how the record is saved when it has a database migration the record or the knowledge collection has not had, or the record has no format marker yet (`formatChangeDue`); a database it cannot read is not one, since the guard refuses it and nothing migrates it, so it never replaces a good copy; a newer copy replaces the older one, so the copy is the record as it stood just before the newest such change.
 A folder with no record yet keeps no copy.
 The copy is made beside its place and moved there whole, so a start that ends partway keeps the older copy and the next start copies again; while a build changes nothing in how the record is saved, no later run from source copies again.
-The run says in its terminal where the copy is and that going back means quitting Infinitary and copying those files back into the folder.
+The run says in its terminal where the copy is and that going back means quitting Miko Crew and copying those files back into the folder.
 A run that cannot keep the copy quits without opening the record.
 A window beside a command's run opens no record of its own and keeps no copy.
 
@@ -68,7 +68,7 @@ The installer-owned channel marker is a different file and contract (`update-cha
 ## Folders that moved or are moving
 
 `dataFolderRefusal` in `src/core/storage/dataFolderRefusal.ts` runs in the Electron host before the shell starts, and refuses the folder with its own standalone window (`showDataRefusal`, `src/main/savedDataRefusal.ts`).
-A folder that carries `retired-profile.json` moved to Infinitary and is refused for good; the marker's presence is the whole rule, and nothing reads its contents.
+A folder that carries `retired-profile.json` moved to Miko Crew and is refused for good; the marker's presence is the whole rule, and nothing reads its contents.
 A folder whose move lock is held is refused until the move finishes.
 The move lock is `<folder>.move-lock`, a sibling of the data folder in the application-data directory (`src/core/storage/moveLock.ts`), so a move can rename the folder it guards.
 A lock that names a process which no longer exists is stale and does not block.
@@ -78,7 +78,7 @@ The one-time move below writes both the marker and the lock.
 
 ## The reset mark
 
-Reset Infinitary (`docs/reset.md`) writes `<folder>.reset` beside the data folder, never in it, with its lock `<folder>.reset-lock` beside it.
+Reset Miko Crew (`docs/reset.md`) writes `<folder>.reset` beside the data folder, never in it, with its lock `<folder>.reset-lock` beside it.
 The mark is `{ "schemaVersion": 1, "stage", "askedAt", "outside", "asideTries"? }` (`resetMarkSchema`, `src/core/reset/mark.ts`) and names no path or command: the start that finishes it works out every place again.
 A mark that cannot be parsed is a reset asked from its first step with every outside kind, since only a reset writes that name; one that cannot be opened at all is left for a later start.
 A build without the reset ignores the mark and opens the folder.
@@ -86,13 +86,13 @@ A build without the reset ignores the mark and opens the folder.
 A reset that could not reach a paired computer also writes `<folder>.reset-removals.json` beside the folder (`docs/reset.md`, "Computers out of reach"), readable by this account alone: `{ "version": 1, "resets" }`, each reset `{ "at", "home", "computers" }` with the old first mate's key and certificate (`resetRemovalsFileSchema`, `src/core/reset/removals.ts`).
 A record that cannot be parsed is deleted, keys and all, and its computers wait for nothing; a build without it never reads the file, and a later build that has it answers for what is left of its 30 days.
 
-A window start also counts itself in `<folder>.start-attempts` beside the folder, a decimal count of earlier starts that never got as far as starting (`docs/reset.md`, "Infinitary could not start"); a file that cannot be read counts as none, and a build without the count ignores it.
+A window start also counts itself in `<folder>.start-attempts` beside the folder, a decimal count of earlier starts that never got as far as starting (`docs/reset.md`, "Miko Crew could not start"); a file that cannot be read counts as none, and a build without the count ignores it.
 
 ## The one-time move
 
-An app whose spelling has older spellings before it moves an older spelling's folder of its own flavor into its own once, before anything opens either (`src/core/folderMove/move.ts`; the Infinitary rename, FI3-1780 step 3).
-Infinitary's folders are `infinitary` and `infinitary-dev` (`USER_DATA_FOLDERS` in `src/shared/userDataFolders.ts`); release and development move apart, each into its own.
-This build is Infinitary (`OWN_IDENTITY` in `src/shared/codeNames.ts`, the rename's step 10), so the move is on: it wakes when this build finds Firstmate 3000's folder of its flavor holding saved work.
+An app whose spelling has older spellings before it moves an older spelling's folder of its own flavor into its own once, before anything opens either (`src/core/folderMove/move.ts`; the Miko Crew rename, FI3-1780 step 3).
+Miko Crew's folders are `infinitary` and `infinitary-dev` (`USER_DATA_FOLDERS` in `src/shared/userDataFolders.ts`); release and development move apart, each into its own.
+This build is Miko Crew (`OWN_IDENTITY` in `src/shared/codeNames.ts`, the rename's step 10), so the move is on: it wakes when this build finds Firstmate 3000's folder of its flavor holding saved work.
 Firstmate 3000's own folders have no older spelling, so a Firstmate 3000 build's move never wakes.
 It moves any older folder this build can read, so nobody has to pass through a particular Firstmate 3000 version first.
 
@@ -136,7 +136,7 @@ A full disk, the older app's window still open, an older copy that will not stop
 
 When both folders hold saved work, the hand-over asks which to open and never merges them.
 Bringing the older work moves the app's own folder aside first, to `<folder>-set-aside-<time>` beside it, and names that folder in the record.
-It never sets aside a folder Infinitary runs from: when this app's own program is inside it - the copy a computer that runs work keeps in `work/app` - or the background work holds its `work` folder, Bring stops with nothing changed, since a running app whose folder moves loses its helper programs and freezes (INF-5226).
+It never sets aside a folder Miko Crew runs from: when this app's own program is inside it - the copy a computer that runs work keeps in `work/app` - or the background work holds its `work` folder, Bring stops with nothing changed, since a running app whose folder moves loses its helper programs and freezes (INF-5226).
 A launch stopped hard before its copy was checked leaves that folder named nowhere, so the next launch puts the newest set-aside folder back in place before it asks again, when no move holds the lock, no checked copy waits and the app's own folder holds no saved work; an installer's channel marker or a word's profile written there since is kept, as when a checked copy goes in.
 Keeping the app's own work records `kept-own` in its folder, so the question is not asked again, and leaves the older folder as it is.
 
@@ -156,18 +156,18 @@ A window's saved work in that folder moves with it, as the window's own move wou
 An older copy may still hold the older folder with no window: its background work, by `work/running.lock`, or a run a command started, such as one left in a terminal, by Chromium's `SingletonLock` (INF-5468's plan, piece 3).
 The window's hand-over and a run's (`docs/run.md`, "Before it starts") take over from either before the move instead of refusing, and the work run from background work only, since nobody watches it stop a first mate the person runs (`src/core/folderMove/takeOver.ts`):
 
-1. It reads the process the lock names and confirms by its program that it is Infinitary or Firstmate 3000, on a Mac from `ps` and on Linux from `/proc/<pid>/cmdline`; `work run` among its arguments is background work, `run` a command's run, and neither a window.
+1. It reads the process the lock names and confirms by its program that it is Miko Crew or Firstmate 3000, on a Mac from `ps` and on Linux from `/proc/<pid>/cmdline`; `work run` among its arguments is background work, `run` a command's run, and neither a window.
 2. For background work it lets go of the agent the older folder's `installed.json` records, as an update's pause does (`pauseInBackground`), so the service manager does not start that run again while the move runs, unless this process is that agent's own run (`runsUnderAgent`).
    A run's own start entry, the run agent the window or `start-at-boot` sets up, stays: it starts the run again only after a failure, never after a clean stop (`docs/run.md`).
 3. It sends the ordinary stop, which saves and exits, and waits up to fifteen seconds for the lock to be let go (`STOPPED_RUN_WAIT_MS`), then makes the move.
 
 Once the holder is known to be one of ours with no window, the window, or the run's terminal, says "Stopping Firstmate 3000's background work" meanwhile.
-A copy that has not let go by then is not ended by Infinitary without the person, though the service manager ends background work that ignores its stop after its own wait: the window says it has not stopped and offers Stop it now beside Quit, a run asks for yes typed at its terminal and with no terminal ends, and the work run ends for its background to start it again.
+A copy that has not let go by then is not ended by Miko Crew without the person, though the service manager ends background work that ignores its stop after its own wait: the window says it has not stopped and offers Stop it now beside Quit, a run asks for yes typed at its terminal and with no terminal ends, and the work run ends for its background to start it again.
 Stop it now first lets go of a run's start entry (`olderRunAgent`), from whichever file launchd loaded it - the login one, or the older data folder's while Start at login is off - which would count the forced end as a failure and start the run again, then ends the run at once.
 Whenever the hand-over ends without moving before anything was committed - Quit, a closed window, a run's stop or any answer but yes, a later refusal or the question about both folders - the agents the take-over let go start again (`resumeInBackground`), so the older copy runs as it did.
 The work run starts them again only when it ends without the work, to be started again itself; when it carries the work on from the older folder instead, the older agent stays let go, so the two do not take turns at the folder.
 Once the move committed, the older folder is a frozen recovery copy, and nothing starts on it again.
-Once the work is in, the hand-over hands the background to Infinitary's label, set up anew from the moved folder, and the older agent and its file go, as the work run's move does (`handBackgroundOver`, `docs/helper.md`, "Under the other name"), so the older agent does not start its program again at the next login.
+Once the work is in, the hand-over hands the background to Miko Crew's label, set up anew from the moved folder, and the older agent and its file go, as the work run's move does (`handBackgroundOver`, `docs/helper.md`, "Under the other name"), so the older agent does not start its program again at the next login.
 An older copy with its window open keeps the person's own Quit and the refusal's words, and a process that is not ours, or whose program cannot be read (Windows), is never stopped, so the refusal stands.
 Once taken over, a copy that holds the folder again shows the refusal, and Try again takes over once more.
 
@@ -213,7 +213,7 @@ Saved work is protected from stable 0.1.25 onward (`docs/alpha.md`, "Activating 
   Screenshots go to the run's own results folder.
 - `older-profile.spec.ts`: a profile an older release saved opens in this build and works ("Profiles saved by an older release", below).
 - `src/core/folderMove/takeOver.integration.test.ts`: real processes holding a scratch older folder - background work whose recorded agent is let go first, a command's run, a window left alone, a process that is not ours, the agent this process runs under never let go, a copy that ignores the stop running on until Stop it now, and the work run bringing the work over instead of ending.
-- `src/core/folderMove/move.test.ts`: the one-time move on real git and SQLite - a whole move whose newest rows are only in the write-ahead log, with Claude's sessions of the home's and the work's working copies, both names of a folder, both folders holding work, an interrupted copy, a copy that does not match, a stop before the copy is checked, resuming after the check and after the commit, a full disk, the older app open, another move, newer saved work, and Bring refused while Infinitary runs from inside its own folder or its background work runs there.
+- `src/core/folderMove/move.test.ts`: the one-time move on real git and SQLite - a whole move whose newest rows are only in the write-ahead log, with Claude's sessions of the home's and the work's working copies, both names of a folder, both folders holding work, an interrupted copy, a copy that does not match, a stop before the copy is checked, resuming after the check and after the commit, a full disk, the older app open, another move, newer saved work, and Bring refused while Miko Crew runs from inside its own folder or its background work runs there.
 
 ## Profiles saved by an older release
 
@@ -767,9 +767,9 @@ A saved language this build's catalog lacks, such as one a newer build added, fa
 ## The font choice
 
 The fonts the captain chose in Settings → Appearance live in a settings row of their own, `fonts`, beside the `appearance` row (`SettingsStore.getAppearance` and `setAppearance`).
-An older build reads `appearance` strictly, so the choice never goes in it; that build ignores the new row and writes in Infinitary's own fonts.
-A look written without fonts removes the row, which means Infinitary's own fonts.
-A saved font this computer lacks stays saved, and the window draws Infinitary's own font in its place (`docs/fonts.md`).
+An older build reads `appearance` strictly, so the choice never goes in it; that build ignores the new row and writes in Miko Crew's own fonts.
+A look written without fonts removes the row, which means Miko Crew's own fonts.
+A saved font this computer lacks stays saved, and the window draws Miko Crew's own font in its place (`docs/fonts.md`).
 
 ## The color theme
 
@@ -848,7 +848,7 @@ On a downgrade to a build that predates per-account folders, the older build ign
 
 ## What the team queue left saved
 
-Infinitary no longer ships or reads a team queue in a project (`docs/forge.md`, "A project that still carries the team queue's files"), and what earlier builds saved for it stays where it is.
+Miko Crew no longer ships or reads a team queue in a project (`docs/forge.md`, "A project that still carries the team queue's files"), and what earlier builds saved for it stays where it is.
 No migration runs and no column is dropped: the project row's columns for the queue's workflows, answers, pause, waiting choice and key stay, and nothing reads them.
 One of them carries a new fact: `queue_offered` kept the queue version last offered, always 1 or more, and now holds 0 once the app has looked in the project for the queue's files (`RepoRegistry.teamQueueLooked`).
 The saved delivery `queue-pr`, a kept approval's wait on `queue`, and a task's `queueStatus` keep their names, since batches of the person's own write them.

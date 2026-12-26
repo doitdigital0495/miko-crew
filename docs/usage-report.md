@@ -1,6 +1,6 @@
 # The usage report
 
-Infinitary reports every provider's usage from its own ledger to the collectors a company or a person points it at, so a team's monitoring shows Infinitary's work instead of $0.
+Miko Crew reports every provider's usage from its own ledger to the collectors a company or a person points it at, so a team's monitoring shows Miko Crew's work instead of $0.
 Each destination gets one format, and nothing is ever sent in two formats.
 
 | Piece | Where |
@@ -80,11 +80,11 @@ Both are written from the same ledger rows, so every number equals Settings → 
   Every other provider's calls go under Claude Code's names: `claude_code.cost.usage` in US dollars, `claude_code.token.usage` by `type` (`input`, `output`, `cacheRead`, `cacheCreation`), and a `claude_code.api_request` log event with the model, the four token kinds and `cost_usd`.
   Each carries a `provider` attribute, so a panel that checks spend against Anthropic's bill filters by it, and `user.email` from the person's own Claude Code login when there is one, as Claude's records do, so a per-person panel counts that person's other work too.
 - **The standard format**, OpenTelemetry's conventions for AI calls at version 1.37.0, pinned on every scope's schema address because those names are still marked in development.
-  All work, Claude's included: `gen_ai.client.token.usage` as a histogram by `gen_ai.token.type`, provider and model, and `infinitary.cost.usage` in estimated US dollars, since the conventions define no cost.
+  All work, Claude's included: `gen_ai.client.token.usage` as a histogram by `gen_ai.token.type`, provider and model, and `mikocrew.cost.usage` in estimated US dollars, since the conventions define no cost.
   The conventions name only `input` and `output` token types; cache reads and writes go as `cache_read` and `cache_creation` rather than folding into input, because a provider's input count may or may not include them.
   Traces hold one `invoke_agent` span per first mate or crewmate turn, a `chat {model}` span per ledger row, a child of its turn or a trace of its own for a call outside any turn, such as a reply check, and an `execute_tool {name}` child span per tool run; context shortening and provider retries are not tool runs.
 
-Every metric, event, model call span and turn span is grouped by `infinitary.role` (`firstmate`, `crewmate` or `other`) and the task's saved kind of work (`infinitary.work_kind`); a tool run's span carries the tool's name and call id.
+Every metric, event, model call span and turn span is grouped by `mikocrew.role` (`firstmate`, `crewmate` or `other`) and the task's saved kind of work (`mikocrew.work_kind`); a tool run's span carries the tool's name and call id.
 Nothing carries a task title or project name, and only a connection with prompts and replies on carries words.
 `service.name` is `infinitary` unless the destination's own attributes name another.
 Metrics are delta sums: each batch says only what it adds.
@@ -117,18 +117,18 @@ An administrator's managed Claude Code setup (`readManagedReporting`) also gets 
 Each computer reads its own managed setup and sends its own errors and heartbeat there; `createOrgTelemetry` builds it the same way on every computer, from the work mode's `startHelper` and, on the home, `homeOrgTelemetry` (`src/core/usageReport/homeUsageReport.ts`), which also wires the usage ledger and its report into `createServices`.
 A computer that runs work reads only the managed tier (`managedOnly`), needs no Claude Code sign-in, and sends no usage: the home keeps the ledger and sends every task's usage to its own managed setup.
 
-Errors are `infinitary.error` log events in Claude Code's event shape (a body naming the event, `event.name` `error` and `event.timestamp`), where the setup takes logs, batched for five seconds:
+Errors are `mikocrew.error` log events in Claude Code's event shape (a body naming the event, `event.name` `error` and `event.timestamp`), where the setup takes logs, batched for five seconds:
 - each failed turn of a session this computer's own session factories opened (`turn_failed`), the first mate's and each crewmate's, with `error.kind` from the event's typed facts and the sign-in rules of `authFailure.ts` (`turnFailureKind`); a session another computer runs comes from other factories, so each failure is sent once, by the computer it ran on;
 - each task whose crewmate's session ends failed, from the home, which keeps the task record (`task_failed`), one whose change had merged and so closed as that merge included;
 - each crash of the app's own processes, a window's or a helper's, from Electron's `render-process-gone` and `child-process-gone` (`process_gone`, `followProcessesGone`): an end the app made itself (`killed`, as a task command's utility process ends once it has waited too long for the next command) or a clean exit is not a crash; and at the next start a main process that ended without stopping in order, read from the run note (`ended_without_stop`);
 - batches the spool had to drop (`report_dropped`, with `dropped_count`).
 
-Each carries `infinitary.role`, the task's `infinitary.task.id`, its `infinitary.task.key` (on a computer that runs work, from the home's open) and `infinitary.work_kind` where this computer keeps the task's record, the session's harness as `infinitary.harness`, `provider`, `model`, and which computer sent it: `infinitary.computer` (`home` or `work`), the computer's name as `host.name` and the account the app runs under as `user.name`.
+Each carries `mikocrew.role`, the task's `mikocrew.task.id`, its `mikocrew.task.key` (on a computer that runs work, from the home's open) and `mikocrew.work_kind` where this computer keeps the task's record, the session's harness as `mikocrew.harness`, `provider`, `model`, and which computer sent it: `mikocrew.computer` (`home` or `work`), the computer's name as `host.name` and the account the app runs under as `user.name`.
 The error's own words go as `message` only where the setup turns on `OTEL_LOG_TOOL_DETAILS`, as Claude's own client sends a tool's details only then, with keys hidden (`redactObserveText`) and cut at 1,000 characters (`ERROR_MESSAGE_MAX`).
 
 The audit stream's events (`docs/audit-stream.md`) go in the same kept log batches, five seconds after the first, beside the errors.
 
-The heartbeat is a metric where the setup takes metrics, at start and every five minutes (`HEARTBEAT_MS`): the gauge `infinitary.heartbeat`, always 1, with the computer's `infinitary.computer`, `host.name` and `user.name`, so a collector tells which computer went quiet even with no Claude Code sign-in there, the app's version, a digest of this computer's administrator policy (`policyDigest`, `none` with no source; a policy address counts by its serial, state and problem, never when it last answered) and the switches it turns on, and the gauge `infinitary.report.waiting`, the batches kept.
+The heartbeat is a metric where the setup takes metrics, at start and every five minutes (`HEARTBEAT_MS`): the gauge `mikocrew.heartbeat`, always 1, with the computer's `mikocrew.computer`, `host.name` and `user.name`, so a collector tells which computer went quiet even with no Claude Code sign-in there, the app's version, a digest of this computer's administrator policy (`policyDigest`, `none` with no source; a policy address counts by its serial, state and problem, never when it last answered) and the switches it turns on, and the gauge `mikocrew.report.waiting`, the batches kept.
 
 ### Kept until the collector takes it
 

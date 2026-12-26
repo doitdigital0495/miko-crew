@@ -26,18 +26,18 @@ const credentialJson = (accessToken: string, expiresAt?: number) =>
   JSON.stringify({ claudeAiOauth: { accessToken, ...(expiresAt ? { expiresAt } : {}) } });
 
 function storeDir(): string {
-  return scratchDir("infinitary-claude-quota-");
+  return scratchDir("miko-crew-claude-quota-");
 }
 
 /** The Terminal's own Claude folder in a scratch home, whose item carries the bare service name. */
 function terminalFolder(env: NodeJS.ProcessEnv): string {
-  const dir = join(env.HOME ?? scratchDir("infinitary-claude-home-"), ".claude");
+  const dir = join(env.HOME ?? scratchDir("miko-crew-claude-home-"), ".claude");
   mkdirSync(dir, { recursive: true });
   return dir;
 }
 
 function storeWithHomeIdentity(accountUuid: string): { home: string; dir: string } {
-  const home = scratchDir("infinitary-claude-home-");
+  const home = scratchDir("miko-crew-claude-home-");
   const dir = join(home, ".claude");
   mkdirSync(dir);
   writeFileSync(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid } }));
@@ -221,7 +221,7 @@ describe("readClaudeStore", () => {
   });
 
   it("the Keychain read routes through the host capability: presence first, value second", async () => {
-    const env = { USER: "kun", HOME: scratchDir("infinitary-claude-home-") };
+    const env = { USER: "kun", HOME: scratchDir("miko-crew-claude-home-") };
     const dir = terminalFolder(env);
     const keychain = fakeKeychain({
       read: { kind: "value", value: `${credentialJson("kc-token")}\n` },
@@ -582,7 +582,7 @@ describe("readClaudeStore", () => {
 /**
  * A locked store (fm3000-keychain-locked-retry-unlock-fix-r1). macOS settles,
  * at a process's first touch of a store, whether that process may ever show
- * the store's unlock dialog, and Infinitary's first touch is the silent startup
+ * the store's unlock dialog, and Miko Crew's first touch is the silent startup
  * tick - so an in-process read on Retry fails at once (-25293) and never
  * offers the dialog. The fake below models that: its VALUE read refuses
  * while the store is locked, whatever `interactive` says, and only the host's
@@ -595,7 +595,7 @@ describe("a locked store", () => {
   beforeEach(() => {
     clearKeychainLock();
     clearClaudeCredentialCache();
-    env = { USER: "kun", HOME: scratchDir("infinitary-claude-locked-home-") };
+    env = { USER: "kun", HOME: scratchDir("miko-crew-claude-locked-home-") };
   });
 
   const AUTH_FAILED: HostKeychainOutcome = {
@@ -668,7 +668,7 @@ describe("a locked store", () => {
     expect(keychain.unlocks).toEqual([
       { service: "Claude Code-credentials", account: "kun", interactive: true },
     ]);
-    // One VALUE read, after the unlock, from Infinitary itself: the grant stays Infinitary's.
+    // One VALUE read, after the unlock, from Miko Crew itself: the grant stays Miko Crew's.
     expect(keychain.reads).toEqual([
       { service: "Claude Code-credentials", account: "kun", interactive: true },
     ]);
@@ -809,7 +809,7 @@ describe("the remembered credential", () => {
   });
 
   it("answers later ticks from memory, so one grant covers a whole session", async () => {
-    const home = scratchDir("infinitary-claude-clean-home-");
+    const home = scratchDir("miko-crew-claude-clean-home-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     const keychain = fakeKeychain({
@@ -862,7 +862,7 @@ describe("the remembered credential", () => {
   });
 
   it("invalidates a Keychain-only cache when the item changes", async () => {
-    const home = scratchDir("infinitary-claude-clean-home-");
+    const home = scratchDir("miko-crew-claude-clean-home-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     let modifiedAt = "20260915183000Z";
@@ -977,7 +977,7 @@ describe("readClaudeStore", () => {
   });
 
   it("names the account from Claude Code's home-root config", async () => {
-    const home = scratchDir("infinitary-claude-home-");
+    const home = scratchDir("miko-crew-claude-home-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     writeFileSync(join(dir, ".credentials.json"), credentialJson("tok"));
@@ -1001,8 +1001,8 @@ describe("readClaudeStore", () => {
   it("uses CLAUDE_CONFIG_DIR for the non-legacy config location", async () => {
     // The Terminal's own folder, read while this process carries
     // CLAUDE_CONFIG_DIR, finds .claude.json where that variable says.
-    const home = scratchDir("infinitary-claude-home-");
-    const configuredHome = scratchDir("infinitary-claude-config-");
+    const home = scratchDir("miko-crew-claude-home-");
+    const configuredHome = scratchDir("miko-crew-claude-config-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     writeFileSync(join(dir, ".credentials.json"), credentialJson("tok"));
@@ -1028,7 +1028,7 @@ describe("readClaudeStore", () => {
   it("names an account's own folder from the config the client keeps inside it", async () => {
     // Pointed at a folder of its own, the client keeps .claude.json in that
     // folder, never in the home folder the Terminal's login uses.
-    const home = scratchDir("infinitary-claude-home-");
+    const home = scratchDir("miko-crew-claude-home-");
     const dir = join(home, ".claude-infinitary-one");
     mkdirSync(dir);
     writeFileSync(join(dir, ".credentials.json"), credentialJson("tok"));
@@ -1051,7 +1051,7 @@ describe("readClaudeStore", () => {
   });
 
   it("gives the legacy config inside the config home precedence", async () => {
-    const home = scratchDir("infinitary-claude-home-");
+    const home = scratchDir("miko-crew-claude-home-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     writeFileSync(join(dir, ".credentials.json"), credentialJson("tok"));
@@ -1166,7 +1166,7 @@ describe("readClaudeStore", () => {
   });
 
   it("reads a Keychain value once for health and allowance", async () => {
-    const env = { HOME: scratchDir("infinitary-claude-home-"), USER: "kun" };
+    const env = { HOME: scratchDir("miko-crew-claude-home-"), USER: "kun" };
     const dir = terminalFolder(env);
     const keychain = fakeKeychain({
       find: { kind: "found" },
@@ -1209,7 +1209,7 @@ describe("readClaudeStore", () => {
  */
 describe("claudeCredentialStamp", () => {
   function homeWith(oauthAccount: Record<string, string>): { home: string; dir: string } {
-    const home = scratchDir("infinitary-claude-stamp-");
+    const home = scratchDir("miko-crew-claude-stamp-");
     const dir = join(home, ".claude");
     mkdirSync(dir);
     writeFileSync(join(dir, ".credentials.json"), credentialJson("store-token"));
@@ -1277,7 +1277,7 @@ describe("claudeCredentialStamp", () => {
     expect(
       await readClaudeStore(dir, {
         keychain,
-        env: { HOME: scratchDir("infinitary-claude-nohome-") },
+        env: { HOME: scratchDir("miko-crew-claude-nohome-") },
       }).then(claudeCredentialStamp),
     ).toEqual({});
   });

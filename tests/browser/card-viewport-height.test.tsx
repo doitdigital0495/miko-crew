@@ -57,7 +57,7 @@ const setMinHeight = (height: string) =>
 
 test("min-height:100vh stops resizing in a static card, and still grows to be read and shrinks", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, body: BODY }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   await openWindow(bridge);
   const iframe = await bodyDrawn(TITLE);

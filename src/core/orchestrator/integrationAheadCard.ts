@@ -43,19 +43,19 @@ export function integrationAheadCard(
   const shared = reasons.length === 1 ? reasons[0] : undefined;
   const rows = listed.map((ask, index) =>
     [
-      `<li class="inf-ask${removes(ask) ? " inf-ask-removes" : ""}" data-inf-ask-row="${text(ask.id)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name inf-ask-call">${aheadLine(ask)}</span>`,
+      `<li class="miko-ask${removes(ask) ? " miko-ask-removes" : ""}" data-miko-ask-row="${text(ask.id)}">`,
+      '<div class="miko-ask-head">',
+      `<span class="miko-ask-n">${index + 1}</span>`,
+      `<span class="miko-ask-name miko-ask-call">${aheadLine(ask)}</span>`,
       options.joined?.has(ask.id)
-        ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>`
+        ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>`
         : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${text(AHEAD_CARD_WORDS.allow)}</label>`,
+      `<label class="miko-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${text(AHEAD_CARD_WORDS.allow)}</label>`,
       "</div>",
-      !shared && ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
-      `<details class="inf-grants-more" data-inf-ask-whole><summary>${text(AHEAD_CARD_WORDS.example)}</summary>`,
+      !shared && ask.reason ? `<p class="miko-ask-why">${text(ask.reason)}</p>` : "",
+      `<details class="miko-grants-more" data-miko-ask-whole><summary>${text(AHEAD_CARD_WORDS.example)}</summary>`,
       ask.description ? `<p>${text(ask.description)}</p>` : "",
-      `<div data-inf-call>${inputLines(ask.input)}</div>`,
+      `<div data-miko-call>${inputLines(ask.input)}</div>`,
       "</details>",
       "</li>",
     ].join(""),
@@ -69,12 +69,12 @@ export function integrationAheadCard(
     meta: task.title,
     answeredBy: "crewmate",
     body: [
-      '<dl class="inf-grants" data-inf-ask-facts>',
+      '<dl class="miko-grants" data-miko-ask-facts>',
       shared ? `<dt>${text(INTEGRATION_ASK_WORDS.reason)}</dt><dd>${text(shared)}</dd>` : "",
       `<dt>${text(AHEAD_CARD_WORDS.needs)}</dt>`,
-      `<dd><ol class="inf-asks" data-inf-ahead>${rows.join("")}</ol></dd>`,
+      `<dd><ol class="miko-asks" data-miko-ahead>${rows.join("")}</ol></dd>`,
       "</dl>",
-      `<p class="inf-grants-note" data-inf-ask-still>${text(
+      `<p class="miko-grants-note" data-miko-ask-still>${text(
         screenedWords(
           AHEAD_CARD_WORDS.note,
           listed.map((ask) => ask.scope),
@@ -107,7 +107,7 @@ function aheadLine(ask: IntegrationAsk): string {
   const scope = ask.scope;
   const forge = scope?.forge;
   const label = text(ask.label ?? ask.action);
-  const mono = (value: string) => `<span class="inf-mono">${text(value)}</span>`;
+  const mono = (value: string) => `<span class="miko-mono">${text(value)}</span>`;
   if (forge?.project && (forge.size === "changes" || forge.size === "removals"))
     return `${label}: ${withMono((project) => m.integrationsPlaceInProject({ project }), forge.project)}`;
   if (forge?.project && forge.size === "project")

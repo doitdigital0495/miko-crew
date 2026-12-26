@@ -28,8 +28,8 @@ export type WatchedBrowsers = {
 type Watch = { sink: BrowserFrameSink; unwatch: () => void };
 
 /**
- * The one path every view watches a task's browser by (`inf:browser:watch`,
- * `inf:browser:unwatch`, `inf:browser:size`): each viewer's watches, ended
+ * The one path every view watches a task's browser by (`miko:browser:watch`,
+ * `miko:browser:unwatch`, `miko:browser:size`): each viewer's watches, ended
  * when it unwatches or goes, so a page never sends pictures to nobody. The
  * browsers keep a watched page from its idle stop, and lay it out at the
  * room a watch asks for until that watch ends.

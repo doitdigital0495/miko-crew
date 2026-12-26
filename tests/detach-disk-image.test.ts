@@ -12,7 +12,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const BUSY = { stderr: 'hdiutil: couldn\'t unmount "disk15" - Resource busy\n', status: 16 };
 
 function detach(answers: { plain: number; force: number }) {
-  const root = scratchDir("inf-detach-disk-image-");
+  const root = scratchDir("miko-detach-disk-image-");
   const bin = join(root, "bin");
   const calls = join(root, "calls");
   mkdirSync(bin);

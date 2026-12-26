@@ -110,7 +110,7 @@ async function hangingGit(options: Partial<Parameters<typeof runGitProcess>[2]>)
  */
 async function leftBehind() {
   const { url, connected, closed } = await silentHost();
-  const report = join(scratchDir("infinitary-git-left-"), "pid");
+  const report = join(scratchDir("miko-crew-git-left-"), "pid");
   const alias = `alias.left=!GIT_TERMINAL_PROMPT=0 git ls-remote -- ${url} HEAD & echo $PPID > '${report}'`;
   const ended = async () => {
     await connected;
@@ -175,7 +175,7 @@ it("hands the program behind the gate the environment a direct start gives it", 
 it.skipIf(process.platform === "win32")(
   "starts git by the starter on a PATH holding git alone, and by the app with no gate",
   async () => {
-    const path = scratchDir("infinitary-only-git-");
+    const path = scratchDir("miko-crew-only-git-");
     symlinkSync(
       (await run(["-c", "alias.which=!command -v git", "which"])).trim(),
       join(path, "git"),
@@ -219,7 +219,7 @@ function ungating() {
 
 // INA-427: a run has one time limit, wherever it ends up starting.
 it("spends on a start from the app only what the wait for the starter left of the limit", async () => {
-  const marker = join(scratchDir("infinitary-git-late-"), "ran");
+  const marker = join(scratchDir("miko-crew-git-late-"), "ran");
   const late = ungating();
   const expired = failureOf(
     run(["-c", `alias.mark=!touch '${marker}'`, "mark"], { timeoutMs: 60_000 }),
@@ -261,7 +261,7 @@ function lateReady(ms: number): HostChildSpawner {
 // INA-427: the time limit runs from submission, so readiness heard past it starts nothing.
 it("starts no git for a run whose starter is ready only after the time limit", async () => {
   installGitStarter(lateReady(60_000), gate);
-  const marker = join(scratchDir("infinitary-git-late-"), "ran");
+  const marker = join(scratchDir("miko-crew-git-late-"), "ran");
   const failure = failureOf(
     run(["-c", `alias.mark=!touch '${marker}'`, "mark"], { timeoutMs: 60_000 }),
   );
@@ -281,7 +281,7 @@ it("starts no git for a run whose starter is ready only after the time limit", a
 it("starts nothing in the starter for a run it reads after the run's deadline", async () => {
   const child = spawner.spawn();
   const answer = new Promise((resolve) => child.onMessage(resolve));
-  const marker = join(scratchDir("infinitary-git-stale-"), "ran");
+  const marker = join(scratchDir("miko-crew-git-stale-"), "ran");
   child.postMessage({
     type: "run",
     id: 1,
@@ -308,7 +308,7 @@ it.skipIf(process.platform === "win32").each([
   ["go is read past the limit", 60_000, true],
   ["the limit passes before any go", 50, false],
 ])("calls a held git unsent where %s", async (_, timeoutMs, go) => {
-  const marker = join(scratchDir("infinitary-git-unsent-"), "ran");
+  const marker = join(scratchDir("miko-crew-git-unsent-"), "ran");
   const held = startGit("git", ["-c", `alias.mark=!touch '${marker}'`, "mark"], {
     env: hostEnv(),
     maxBuffer: 1024,
@@ -368,7 +368,7 @@ it.skipIf(process.platform === "win32")(
   "words a start that fails behind the gate as a direct start does",
   async () => {
     // Executable to every check, and refused only by the system's own start of it.
-    const broken = join(scratchDir("infinitary-git-broken-"), "git");
+    const broken = join(scratchDir("miko-crew-git-broken-"), "git");
     writeFileSync(broken, "#!/infinitary-no-such-interpreter\n", { mode: 0o755 });
     const behindGate = await failureOf(run(["status"], {}, broken));
     expect(starters).toHaveLength(1);
@@ -388,7 +388,7 @@ it("fails the run where the start from the app throws", async () => {
 
 it("starts every git from one process of its own, streamed ones included", async () => {
   const direct = await run(STARTED_BY);
-  const repo = scratchDir("infinitary-git-blob-");
+  const repo = scratchDir("miko-crew-git-blob-");
   await git(repo, ["init", "--quiet"]);
   // Far more than one chunk, so the blob crosses the port in many.
   const bytes = randomBytes(3 * 1024 * 1024);
@@ -413,7 +413,7 @@ it("starts every git from one process of its own, streamed ones included", async
 });
 
 it("fails a blob it cannot read with git's words, and an archive with its exit code", async () => {
-  const repo = scratchDir("infinitary-git-blob-");
+  const repo = scratchDir("miko-crew-git-blob-");
   await git(repo, ["init", "--quiet"]);
   await expect(writeGitBlob(repo, "0".repeat(40), join(repo, "out"))).rejects.toMatchObject({
     message: `git cat-file blob ${"0".repeat(40)} failed`,
@@ -523,7 +523,7 @@ it.skipIf(process.platform === "win32")(
       },
     };
     installGitStarter(unheard, gate);
-    const ran = join(scratchDir("infinitary-git-held-"), "ran");
+    const ran = join(scratchDir("miko-crew-git-held-"), "ran");
     const failure = failureOf(run(["-c", `alias.mark=!touch '${ran}'`, "mark"]));
     const pid = await reported;
     process.kill(starters[0] as number, "SIGKILL");

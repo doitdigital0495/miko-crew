@@ -55,7 +55,7 @@ async function say(page: Page, words: string): Promise<void> {
 }
 
 function snapshot(page: Page): Promise<Snapshot> {
-  return page.evaluate(() => window.infinitary.plugins.personal.list());
+  return page.evaluate(() => window.mikocrew.plugins.personal.list());
 }
 
 function panelsSwitch(page: Page) {
@@ -65,7 +65,7 @@ function panelsSwitch(page: Page) {
 test.describe
   .serial("adding a panel someone else made, by talking (Phase A)", () => {
     test.beforeAll(async () => {
-      source = join(scratchDir("infinitary-e2e-panel-source-"), "token-meter");
+      source = join(scratchDir("miko-crew-e2e-panel-source-"), "token-meter");
       cpSync(join(process.cwd(), "tests", "fixtures", "personal-skills", "token-watch"), source, {
         recursive: true,
       });
@@ -104,7 +104,7 @@ test.describe
         await page.screenshot({ path: test.info().outputPath("installed-panels-consent.png") });
 
         // The host's card is the only one about it: the Firstmate authored none.
-        const cards = await page.evaluate(() => window.infinitary.cards.list());
+        const cards = await page.evaluate(() => window.mikocrew.cards.list());
         expect(cards.filter((card) => card.author === "host").map((card) => card.title)).toEqual([
           CARD_TITLE,
         ]);

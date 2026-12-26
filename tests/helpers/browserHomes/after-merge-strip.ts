@@ -16,8 +16,8 @@ const TASK_ID = "task-triage-skill";
  * crew step's task key, which the body looks up to link it.
  */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [["DOT-41"]]],
+  ["miko:cards:thread", [CARD_ID]],
+  ["miko:tasks:keys", [["DOT-41"]]],
 ];
 
 /** What the after-merge strip test's card reads back. */

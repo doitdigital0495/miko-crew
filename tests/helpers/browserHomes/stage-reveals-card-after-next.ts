@@ -8,9 +8,9 @@ type Input = { notes: Note[] };
 
 /** Each card's thread, empty, read as the card shows. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["short"]],
-  ["inf:cards:thread", ["tall"]],
-  ["inf:cards:thread", ["later"]],
+  ["miko:cards:thread", ["short"]],
+  ["miko:cards:thread", ["tall"]],
+  ["miko:cards:thread", ["later"]],
 ];
 
 /** The first mate's notes on the stack, filed a moment apart in the order given. */

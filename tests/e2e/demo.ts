@@ -152,7 +152,7 @@ export async function startDemo(
 ): Promise<DemoRecorder> {
   const { size, ...launch } = options;
   needWindowRecorder();
-  const home = launch.homeDir ?? scratchDir("infinitary-demo-home-");
+  const home = launch.homeDir ?? scratchDir("miko-crew-demo-home-");
   const launched = await launchApp({
     ...launch,
     homeDir: home,
@@ -160,7 +160,7 @@ export async function startDemo(
     env: { ...launch.env, CFFIXED_USER_HOME: home },
   });
   await resizeWindow(launched.app, launched.page, size);
-  const frameDir = scratchDir("infinitary-demo-video-");
+  const frameDir = scratchDir("miko-crew-demo-video-");
   const frames: Frame[] = [];
   let firstFrame: number | undefined;
   try {
@@ -328,7 +328,7 @@ function frameList(capture: Capture, from: number, until: number): string {
 
 function frameInput(capture: Capture, mark: Mark): string[] {
   const { from, seconds } = span(mark);
-  const list = join(scratchDir("infinitary-demo-frames-"), "frames.ffconcat");
+  const list = join(scratchDir("miko-crew-demo-frames-"), "frames.ffconcat");
   writeFileSync(list, frameList(capture, from, from + seconds));
   return ["-f", "concat", "-safe", "0", "-i", list];
 }

@@ -222,7 +222,7 @@ export const TRACKED_FAMILIES: Readonly<
   // row stay reachable by name.
   "kimi-coding": { ids: ["k3", "kimi-for-coding"] },
   // Antigravity serves the Gemini models the person's plan offers, and
-  // Infinitary runs only those (INF-3776): each family's newest generation
+  // Miko Crew runs only those (INF-3776): each family's newest generation
   // is its row, so a person can place one.
   "google-antigravity": "every",
   // Copilot serves several makers' families, filtered to what the account
@@ -232,7 +232,7 @@ export const TRACKED_FAMILIES: Readonly<
   "opencode-go": "every",
   // OpenRouter lists 388 ids from 47 vendors. Its own `~…-latest` aliases
   // already follow each family's newest generation, so the rows are those
-  // aliases for the families Infinitary itself serves.
+  // aliases for the families Miko Crew itself serves.
   openrouter: {
     ids: [
       "~anthropic/claude-fable-latest",

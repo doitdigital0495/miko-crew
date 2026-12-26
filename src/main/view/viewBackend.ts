@@ -86,7 +86,7 @@ import {
   isLocalTailscaleWindowChannel,
   type WindowKeyReminders,
 } from "@shared/windowAnswer";
-import { WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS, windowAskSchema } from "@shared/windowAsks";
+import { readWindowAsk, WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import {
   type DeviceWorkSetup,
   deviceWorkSetupSchema,
@@ -138,19 +138,19 @@ const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-con
 const SHARED_OWN_LIST = contractChange("shared-own-list");
 /** Settings -> Secrets' requests, which a first mate there answers from here only with `secrets-from-a-view`. */
 const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:secrets:shown",
-  "inf:secrets:view",
-  "inf:secrets:entry",
-  "inf:secrets:link",
-  "inf:secrets:action",
-  "inf:secrets:history",
+  "miko:secrets:shown",
+  "miko:secrets:view",
+  "miko:secrets:entry",
+  "miko:secrets:link",
+  "miko:secrets:action",
+  "miko:secrets:history",
 ]);
 
 /** Whether a preview or save sends a schedule with further times of day. */
 function timesSent(channel: string, args: readonly unknown[]): boolean {
   const first = args[0] as { alsoAt?: unknown; spec?: { alsoAt?: unknown } } | undefined;
-  if (channel === "inf:automation:preview") return first?.alsoAt !== undefined;
-  if (channel === "inf:automation:save") return first?.spec?.alsoAt !== undefined;
+  if (channel === "miko:automation:preview") return first?.alsoAt !== undefined;
+  if (channel === "miko:automation:save") return first?.spec?.alsoAt !== undefined;
   return false;
 }
 
@@ -188,34 +188,34 @@ function timesSent(channel: string, args: readonly unknown[]): boolean {
  * rest are the other Mac's own: its look, voice and panels.
  */
 export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
-  "inf:event",
-  "inf:cards",
-  "inf:cards:thread",
-  "inf:quota",
-  "inf:models:changed",
-  "inf:tasks",
-  "inf:tasks:delta",
-  "inf:auth:prompt",
-  "inf:auth:notice",
-  "inf:forges",
-  "inf:integrations",
-  "inf:sharing",
-  "inf:devices",
-  "inf:devices:addresses",
-  "inf:devices:tailscale",
+  "miko:event",
+  "miko:cards",
+  "miko:cards:thread",
+  "miko:quota",
+  "miko:models:changed",
+  "miko:tasks",
+  "miko:tasks:delta",
+  "miko:auth:prompt",
+  "miko:auth:notice",
+  "miko:forges",
+  "miko:integrations",
+  "miko:sharing",
+  "miko:devices",
+  "miko:devices:addresses",
+  "miko:devices:tailscale",
   // The first mate's computer's administrator policy, for Settings' rows Set by your organization.
-  "inf:policy",
-  "inf:devices:tailscale:devices",
-  "inf:devices:nearby",
-  "inf:devices:sign-ins",
-  "inf:devices:sign-in",
-  "inf:computers:presence",
-  "inf:computers:resources",
+  "miko:policy",
+  "miko:devices:tailscale:devices",
+  "miko:devices:nearby",
+  "miko:devices:sign-ins",
+  "miko:devices:sign-in",
+  "miko:computers:presence",
+  "miko:computers:resources",
   // Settings -> Secrets follows the first mate's Secrets (`secrets-from-a-view`); the push carries no secret.
-  "inf:secrets:changed",
+  "miko:secrets:changed",
   // The captain's panels, drawn here from the first mate's own files.
-  "inf:plugins:personal",
-  "inf:plugins:db",
+  "miko:plugins:personal",
+  "miko:plugins:db",
 ]);
 
 /** A panel being built shows only in a window on the first mate's own computer. */
@@ -262,7 +262,7 @@ export type ViewBackendOptions = {
   updates: UpdateChecker;
   /**
    * Opens a page in this computer's browser: one the first mate would have
-   * opened there (`inf:app:open-page`). Absent, such a page is not opened.
+   * opened there (`miko:app:open-page`). Absent, such a page is not opened.
    */
   openPage?: (url: string) => Promise<void>;
   /**
@@ -310,12 +310,12 @@ export type ViewBackendOptions = {
   /** This Mac's own name, as it joined the other computer (`ownComputerName`); macOS's name for it by default. */
   name?: () => Promise<string>;
   /**
-   * The version of Infinitary this app is, which its hello tells the other
+   * The version of Miko Crew this app is, which its hello tells the other
    * computer (docs/devices.md, "Each copy's version"); unsaid when absent.
    */
   appVersion?: string;
   /**
-   * The addresses heard announcing Infinitary on the local network, the
+   * The addresses heard announcing Miko Crew on the local network, the
    * default dial's last way to that Mac (docs/devices.md, "Finding the home
    * again"); none when absent.
    */
@@ -324,7 +324,7 @@ export type ViewBackendOptions = {
   dialTailscale?: (target: string, timeoutMs: number, signal?: AbortSignal) => Promise<Socket>;
   /**
    * How this window dials directly for your devices' check before a move
-   * (`inf:devices:reach`); `pinnedReach` unless a test stands in a network
+   * (`miko:devices:reach`); `pinnedReach` unless a test stands in a network
    * that does not route there.
    */
   reachDial?: ReachDial;
@@ -374,7 +374,7 @@ export type ViewBackendOptions = {
    * Update app waits for too. Absent, some always may, so it never starts again.
    */
   wordsLeft?: () => boolean;
-  /** The first mate there said the captain acted on a phone (`inf:window:captain-on-phone`). */
+  /** The first mate there said the captain acted on a phone (`miko:window:captain-on-phone`). */
   phoneActed?: () => void;
   /**
    * A link kept to a first mate the window does not show (docs/view.md,
@@ -400,7 +400,7 @@ const CARD_STACK_SYNC = contractChange("card-stack-sync");
 
 /** Whether an add asks for what its form chose, which only a home with the change reads. */
 function formChoseAbilities(channel: string, rawArgs: readonly unknown[]): boolean {
-  const options = rawArgs[channel === "inf:devices:invite" ? 0 : 1];
+  const options = rawArgs[channel === "miko:devices:invite" ? 0 : 1];
   return typeof options === "object" && options !== null && "abilities" in options;
 }
 /** The captain's Open over http in a task's browser (`browser-open-over-http.md`). */
@@ -502,7 +502,7 @@ export class ViewBackend {
     this.background = options.background ?? false;
     this.look = new ViewLook(
       options.lookStore ?? options.joined,
-      (value) => options.broadcast("inf:shell:preferences", value),
+      (value) => options.broadcast("miko:shell:preferences", value),
       () => this.listShared(),
       options.joined,
     );
@@ -511,7 +511,7 @@ export class ViewBackend {
     );
     this.pairedClipboard = options.secretClipboard?.concealed
       ? new PairedClipboard(options.secretClipboard, () =>
-          options.broadcast("inf:secrets:changed", {}),
+          options.broadcast("miko:secrets:changed", {}),
         )
       : undefined;
     this.approver = new MacApprover({
@@ -524,8 +524,8 @@ export class ViewBackend {
       // The window's cards follow whether this Mac approves and which waiting brings hand kept keys.
       changed: () => {
         if (this.cardsHeard !== undefined)
-          options.broadcast("inf:cards", this.approver.shown(this.cardsHeard));
-        options.broadcast("inf:secrets:changed", {});
+          options.broadcast("miko:cards", this.approver.shown(this.cardsHeard));
+        options.broadcast("miko:secrets:changed", {});
       },
     });
     this.browsers = new BrowserWatches(
@@ -557,7 +557,7 @@ export class ViewBackend {
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
         if (this.disposed || !listsChange(this.link.state().homeChanges, APP_FOLLOWS)) return;
-        this.link.invoke("inf:devices:app-follow", [report]).catch((error: unknown) => {
+        this.link.invoke("miko:devices:app-follow", [report]).catch((error: unknown) => {
           console.warn(
             `[view] could not tell the other Mac how this app catches up: ${String(error)}`,
           );
@@ -617,31 +617,31 @@ export class ViewBackend {
       },
       onPush: (channel, pushed, replayed) => {
         // The first mate's own cards name its computer where they say this computer.
-        if (channel === "inf:cards") {
+        if (channel === "miko:cards") {
           this.cardsHeard = namedCards(pushed, () => this.homeName());
         }
-        const payload = channel === "inf:cards" ? this.approver.shown(this.cardsHeard) : pushed;
+        const payload = channel === "miko:cards" ? this.approver.shown(this.cardsHeard) : pushed;
         // A use or the captain's switch for this Mac changed there.
-        if (channel === "inf:secrets:changed") void this.approver.refresh();
-        if (channel === "inf:cards") this.notices.observe(payload);
-        if (channel === "inf:app:open-page") this.openPage(payload, replayed);
-        if (channel === "inf:window:captain-on-phone" && !replayed) options.phoneActed?.();
-        if (channel === "inf:app:sign-in-page") void this.openSignInPage(payload, replayed);
-        if (channel === "inf:app:sign-in-ended") this.signInEnded(payload);
+        if (channel === "miko:secrets:changed") void this.approver.refresh();
+        if (channel === "miko:cards") this.notices.observe(payload);
+        if (channel === "miko:app:open-page") this.openPage(payload, replayed);
+        if (channel === "miko:window:captain-on-phone" && !replayed) options.phoneActed?.();
+        if (channel === "miko:app:sign-in-page") void this.openSignInPage(payload, replayed);
+        if (channel === "miko:app:sign-in-ended") this.signInEnded(payload);
         // The first mate's look stays its own; only its panels switch is heard here.
-        if (channel === "inf:shell:preferences") {
+        if (channel === "miko:shell:preferences") {
           this.heardPanels(payload);
           this.heardOwnList(payload);
         }
-        if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "miko:devices") this.heardDevices(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
-            channel === "inf:plugins:personal" ? withoutDrafts(payload) : payload,
+            channel === "miko:plugins:personal" ? withoutDrafts(payload) : payload,
           );
       },
       onLive: (channel, payload) => {
-        if (channel === "inf:browser:frame") this.browsers.show(payload);
+        if (channel === "miko:browser:frame") this.browsers.show(payload);
         // The first mate's computer is going to sleep: Take over says so.
         if (channel === HOME_GOODBYE_LIVE) this.taking?.heardGoodbye();
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
@@ -666,7 +666,7 @@ export class ViewBackend {
             (asked, args) =>
               isLocalTailscaleWindowChannel(asked)
                 ? answerLocalTailscale(options.localTailscale, asked, args)
-                : asked === "inf:devices:reach"
+                : asked === "miko:devices:reach"
                   ? answerReachAsk(
                       args,
                       options.reachDial ?? pinnedReach,
@@ -676,15 +676,15 @@ export class ViewBackend {
                   : WINDOW_ONLY_CHANNELS.has(asked)
                     ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
                     : this.dispatch(asked as CoreInvokeChannel, [...args]),
-            (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
+            (id, answer) => this.link.invoke("miko:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
-        if (channel === "inf:event") options.broadcast("inf:event", payload);
+        if (channel === "miko:event") options.broadcast("miko:event", payload);
         // The computers' live readings, outside the numbering.
-        if (channel === "inf:computers:resources")
-          options.broadcast("inf:computers:resources", payload);
+        if (channel === "miko:computers:resources")
+          options.broadcast("miko:computers:resources", payload);
         // An open card's draft another window changed, outside the numbering.
-        if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload);
+        if (channel === "miko:cards:draft") options.broadcast("miko:cards:draft", payload);
       },
       // Counted before the state turns in reach, and said with it, so the
       // window goes from out of reach to catching up with no moment of live
@@ -753,7 +753,7 @@ export class ViewBackend {
   private sayTailscale(status: TailscaleStatus): void {
     void this.link
       .invoke(
-        "inf:view:tailscale",
+        "miko:view:tailscale",
         tailscaleReport(status, this.link.state().homeChanges, this.privateNetwork),
       )
       .catch(() => undefined);
@@ -782,7 +782,7 @@ export class ViewBackend {
     this.giving = null;
     if (this.link.reachedAddress?.() !== at) return;
     if (!listsChange(this.link.state().homeChanges, HOME_ADDED_ADDRESSES)) return;
-    void this.link.invoke("inf:devices:added-address:add", [at]).catch((error: unknown) => {
+    void this.link.invoke("miko:devices:added-address:add", [at]).catch((error: unknown) => {
       console.warn(`[view] the first mate did not keep the address it was given: ${String(error)}`);
     });
   }
@@ -899,15 +899,15 @@ export class ViewBackend {
     viewer?: BrowserViewer,
   ): Promise<InvokeResponse<C>> {
     if (OWN_LOOK.has(channel)) return (await this.ownLook(channel, rawArgs)) as InvokeResponse<C>;
-    if (channel === "inf:settings:own-list:get") return this.look.ownList() as InvokeResponse<C>;
-    if (channel === "inf:settings:own-list:remove")
+    if (channel === "miko:settings:own-list:get") return this.look.ownList() as InvokeResponse<C>;
+    if (channel === "miko:settings:own-list:remove")
       return (await this.removeOwn(rawArgs)) as InvokeResponse<C>;
-    if (channel === "inf:settings:current")
+    if (channel === "miko:settings:current")
       return (await this.settingsNow(rawArgs)) as InvokeResponse<C>;
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
-    if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
+    if (channel === "miko:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
       const input = secretActionSchema.safeParse(rawArgs[0]);
       if (input.success && input.data.kind === "clear-copy") {
         await this.pairedClipboard.clear();
@@ -924,14 +924,14 @@ export class ViewBackend {
       SECRETS_PAGE.has(channel) &&
       !listsChange(this.link.state().homeChanges, SECRETS_FROM_A_VIEW)
     ) {
-      if (channel === "inf:secrets:shown") return { shown: true } as InvokeResponse<C>;
+      if (channel === "miko:secrets:shown") return { shown: true } as InvokeResponse<C>;
       throw new Error(m.viewSecretsUpdateThere({ mac: this.homeName() }));
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.
     if (
-      channel === "inf:cards:act" &&
+      channel === "miko:cards:act" &&
       typeof rawArgs[0] === "string" &&
       typeof rawArgs[1] === "string"
     ) {
@@ -940,16 +940,16 @@ export class ViewBackend {
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.
     let forwarded = rawArgs;
-    if (channel === "inf:secrets:bring" && rawArgs[0] && typeof rawArgs[0] === "object") {
+    if (channel === "miko:secrets:bring" && rawArgs[0] && typeof rawArgs[0] === "object") {
       const signed = await this.approver.bring(rawArgs[0] as SecretBringInput);
       if ("answer" in signed) return signed.answer as InvokeResponse<C>;
       forwarded = [signed.input];
     }
     // An older home strips unknown command settings, potentially preserving an old key.
     const commandInput =
-      channel === "inf:accounts:custom:connect"
+      channel === "miko:accounts:custom:connect"
         ? rawArgs[0]
-        : channel === "inf:devices:custom:connect"
+        : channel === "miko:devices:custom:connect"
           ? rawArgs[1]
           : undefined;
     if (
@@ -958,20 +958,20 @@ export class ViewBackend {
       "tokenCommand" in commandInput &&
       !this.homeHas("custom-token-command")
     )
-      throw new Error(`Update Infinitary on ${HOME.the} before saving a token command.`);
+      throw new Error(`Update Miko Crew on ${HOME.the} before saving a token command.`);
     if (
       commandInput &&
       typeof commandInput === "object" &&
       "allowanceReader" in commandInput &&
       !listsChange(this.link.state().homeChanges, CUSTOM_ALLOWANCE_READER)
     )
-      throw new Error(`Update Infinitary on ${HOME.the} before saving an allowance reader.`);
+      throw new Error(`Update Miko Crew on ${HOME.the} before saving an allowance reader.`);
     if (
-      (channel === "inf:projects:rename" || channel === "inf:projects:tags") &&
+      (channel === "miko:projects:rename" || channel === "miko:projects:tags") &&
       !listsChange(this.link.state().homeChanges, PAIRED_PROJECT_EDITS)
     )
       throw new Error(
-        `Update Infinitary on ${HOME.the} before changing a project's name or tags here.`,
+        `Update Miko Crew on ${HOME.the} before changing a project's name or tags here.`,
       );
     // An older home reads a schedule strictly, and would refuse further times in its own words.
     if (
@@ -981,7 +981,7 @@ export class ViewBackend {
       throw new Error(m.settingsAutomationUpdateHomeForTimes());
     // An older home's request schema has no typed address, and would refuse it as malformed.
     if (
-      channel === "inf:browser:input" &&
+      channel === "miko:browser:input" &&
       (rawArgs[1] as { kind?: unknown } | undefined)?.kind === "open" &&
       !listsChange(this.link.state().homeChanges, TYPED_ADDRESS)
     )
@@ -990,7 +990,7 @@ export class ViewBackend {
         text: m.viewBrowserAddressUpdateThere({ mac: this.homeName() }),
       } as InvokeResponse<C>;
     if (
-      channel === "inf:browser:input" &&
+      channel === "miko:browser:input" &&
       (rawArgs[1] as { kind?: unknown } | undefined)?.kind === "http" &&
       !listsChange(this.link.state().homeChanges, OVER_HTTP)
     )
@@ -1000,17 +1000,17 @@ export class ViewBackend {
       } as InvokeResponse<C>;
     // An older home reads an add strictly, and would refuse what its form chose unnamed.
     if (
-      (channel === "inf:devices:invite" || channel === "inf:devices:add") &&
+      (channel === "miko:devices:invite" || channel === "miko:devices:add") &&
       formChoseAbilities(channel, rawArgs) &&
       !listsChange(this.link.state().homeChanges, ADD_ABILITIES)
     )
       throw new Error(m.viewDevicesAddAbilitiesUpdateThere({ mac: this.homeName() }));
     // An older home has no such request, and would refuse it unnamed.
-    if (channel === "inf:models:check" && !listsChange(this.link.state().homeChanges, MODEL_CHECK))
+    if (channel === "miko:models:check" && !listsChange(this.link.state().homeChanges, MODEL_CHECK))
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.homeName() }));
     // An older home drops `another` for a work computer's account, which would use the sign-in already there.
     if (
-      channel === "inf:accounts:sign-in" &&
+      channel === "miko:accounts:sign-in" &&
       (rawArgs[1] as { another?: unknown; deviceId?: unknown } | undefined)?.another === true &&
       typeof (rawArgs[1] as { deviceId?: unknown }).deviceId === "string" &&
       !listsChange(this.link.state().homeChanges, COMPUTER_SIGN_IN_ANOTHER)
@@ -1018,11 +1018,11 @@ export class ViewBackend {
       throw new Error(m.viewSignInAnotherUpdateThere({ mac: this.homeName() }));
     if (noteWordsUnheard(channel, rawArgs, this.link.state().homeChanges))
       throw new Error(
-        `Update Infinitary on ${HOME.the} before words go with this button. Send them with Chat first.`,
+        `Update Miko Crew on ${HOME.the} before words go with this button. Send them with Chat first.`,
       );
     if (crewmateFilesUnheard(channel, rawArgs, this.link.state().homeChanges))
       throw new Error(
-        `Update Infinitary on ${HOME.the} before pictures or files go from the Crewmate tab.`,
+        `Update Miko Crew on ${HOME.the} before pictures or files go from the Crewmate tab.`,
       );
     if (crewmateLineTooLong(channel, rawArgs, this.link.state().homeChanges))
       throw new Error(
@@ -1033,23 +1033,23 @@ export class ViewBackend {
     const name = () => this.homeName();
     try {
       const homeChanges = this.link.state().homeChanges;
-      if (channel === "inf:forges:projects-listed")
+      if (channel === "miko:forges:projects-listed")
         return namedHere(
           channel,
           await projectsListedFrom(homeChanges, rawArgs[0], {
             listed: (args) =>
               this.link.invoke(channel, args) as Promise<
-                InvokeResponse<"inf:forges:projects-listed">
+                InvokeResponse<"miko:forges:projects-listed">
               >,
             projects: (args) =>
-              this.link.invoke("inf:forges:projects", args) as Promise<
-                InvokeResponse<"inf:forges:projects">
+              this.link.invoke("miko:forges:projects", args) as Promise<
+                InvokeResponse<"miko:forges:projects">
               >,
           }),
           name,
         ) as InvokeResponse<C>;
       const compatibleArgs =
-        (channel === "inf:cards:minimize" || channel === "inf:cards:close") &&
+        (channel === "miko:cards:minimize" || channel === "miko:cards:close") &&
         !listsChange(homeChanges, CARD_STACK_SYNC)
           ? forwarded.slice(0, 2)
           : forwarded;
@@ -1077,12 +1077,12 @@ export class ViewBackend {
       const setUp = listsChange(homeChanges, SECRET_APPROVER_FROM_CONTROLLER);
       const paired = this.record.grant.deviceId;
       let answer: unknown;
-      if ((signedRemovals || pairedCopy) && channel === "inf:secrets:action") {
+      if ((signedRemovals || pairedCopy) && channel === "miko:secrets:action") {
         const input = secretActionSchema.parse(args[0]);
         if (signedRemovals && input.kind === "answer" && !input.proof)
           answer = await this.approver.answerRemoval(input);
         if (pairedCopy && input.kind === "copy") {
-          const read = async () => (await this.link.invoke("inf:secrets:view", [])) as SecretsView;
+          const read = async () => (await this.link.invoke("miko:secrets:view", [])) as SecretsView;
           const view = await read();
           if (await this.approver.canCopy(view, paired)) {
             const message = await this.approver.copy(input, view, paired, (value) =>
@@ -1099,17 +1099,17 @@ export class ViewBackend {
           args,
           homeChanges,
           () =>
-            this.link.invoke("inf:devices:sign-ins", []) as Promise<
-              InvokeResponse<"inf:devices:sign-ins">
+            this.link.invoke("miko:devices:sign-ins", []) as Promise<
+              InvokeResponse<"miko:devices:sign-ins">
             >,
         );
         answer = await this.link.invoke(sent.channel, sent.args);
       }
       if (
         (signedRemovals || pairedCopy || setUp) &&
-        (channel === "inf:secrets:action" ||
-          channel === "inf:secrets:view" ||
-          channel === "inf:secrets:entry")
+        (channel === "miko:secrets:action" ||
+          channel === "miko:secrets:view" ||
+          channel === "miko:secrets:entry")
       ) {
         const view = answer as SecretsView;
         const here = pairedCopy && (await this.approver.canCopy(view, paired));
@@ -1128,7 +1128,7 @@ export class ViewBackend {
         };
         if (copied) this.pairedCopyView = answer as SecretsView;
       }
-      if (channel === "inf:cards:list") {
+      if (channel === "miko:cards:list") {
         this.cardsHeard = namedHere(channel, answer, name);
         return this.approver.shown(this.cardsHeard) as InvokeResponse<C>;
       }
@@ -1142,24 +1142,24 @@ export class ViewBackend {
   async picture(fileName: string): Promise<Uint8Array> {
     const kept = this.pictures.get(fileName);
     if (kept) return kept;
-    const answer = (await this.link.invoke("inf:cards:picture", [
+    const answer = (await this.link.invoke("miko:cards:picture", [
       fileName,
-    ])) as InvokeResponse<"inf:cards:picture">;
+    ])) as InvokeResponse<"miko:cards:picture">;
     const bytes = new Uint8Array(Buffer.from(answer.data, "base64"));
     this.keepPicture(fileName, bytes);
     return bytes;
   }
 
   /**
-   * A project font by its name, from the other Mac (`inf:cards:typeface`),
+   * A project font by its name, from the other Mac (`miko:cards:typeface`),
    * kept for this run with the pictures.
    */
   async typeface(fileName: string): Promise<Uint8Array> {
     const kept = this.pictures.get(fileName);
     if (kept) return kept;
-    const answer = (await this.link.invoke("inf:cards:typeface", [
+    const answer = (await this.link.invoke("miko:cards:typeface", [
       fileName,
-    ])) as InvokeResponse<"inf:cards:typeface">;
+    ])) as InvokeResponse<"miko:cards:typeface">;
     const bytes = new Uint8Array(Buffer.from(answer.data, "base64"));
     this.keepPicture(fileName, bytes);
     return bytes;
@@ -1167,18 +1167,18 @@ export class ViewBackend {
 
   /**
    * A piece of a card's demo recording by its name, from the other Mac
-   * (`inf:cards:media`): never kept, since a player asks for what it needs.
+   * (`miko:cards:media`): never kept, since a player asks for what it needs.
    */
   async recordingPiece(
     fileName: string,
     offset: number,
     length: number,
   ): Promise<{ data: Uint8Array; size: number }> {
-    const answer = (await this.link.invoke("inf:cards:media", [
+    const answer = (await this.link.invoke("miko:cards:media", [
       fileName,
       offset,
       length,
-    ])) as InvokeResponse<"inf:cards:media">;
+    ])) as InvokeResponse<"miko:cards:media">;
     return { data: new Uint8Array(Buffer.from(answer.data, "base64")), size: answer.size };
   }
 
@@ -1219,7 +1219,7 @@ export class ViewBackend {
 
   /**
    * This Mac's window came to the front or left it: a first mate there from
-   * before `inf:window:someone-here` holds a card's push to a phone while it
+   * before `miko:window:someone-here` holds a card's push to a phone while it
    * is in front (docs/phone-push.md); a newer one goes by `here`. Said again
    * at each welcome, since the first mate forgets it as the connection drops.
    */
@@ -1274,8 +1274,8 @@ export class ViewBackend {
   }
 
   /**
-   * The version of Infinitary the other Mac runs, as its own update status
-   * says it (`inf:home-update:status`, asked on every major); null from a
+   * The version of Miko Crew the other Mac runs, as its own update status
+   * says it (`miko:home-update:status`, asked on every major); null from a
    * home too old to answer it.
    */
   private async homeAppVersion(): Promise<string | null> {
@@ -1299,7 +1299,7 @@ export class ViewBackend {
   /** A first mate from before the request is not told, and holds its phone only on the front. */
   private sayHere(someoneHere: boolean): void {
     if (this.disposed || !listsChange(this.link.state().homeChanges, SOMEONE_HERE)) return;
-    this.link.invoke("inf:window:someone-here", [someoneHere]).catch(() => {
+    this.link.invoke("miko:window:someone-here", [someoneHere]).catch(() => {
       // Out of reach: the first mate forgot it, and the next welcome says it again.
     });
   }
@@ -1307,7 +1307,7 @@ export class ViewBackend {
   /** A first mate from before the request is not told, and its phone pushes as it did. */
   private sayFront(inFront: boolean): void {
     if (this.disposed || !listsChange(this.link.state().homeChanges, WINDOW_FRONT)) return;
-    this.link.invoke("inf:window:front", [inFront]).catch(() => {
+    this.link.invoke("miko:window:front", [inFront]).catch(() => {
       // Out of reach: the first mate forgot it, and the next welcome says it again.
     });
   }
@@ -1323,7 +1323,7 @@ export class ViewBackend {
     const changes = this.link.state().homeChanges;
     if (!report || !listsChange(changes, WORK_SETUP)) return;
     this.link
-      .invoke("inf:devices:work-setup", [toldHome(report, changes)])
+      .invoke("miko:devices:work-setup", [toldHome(report, changes)])
       .catch((error: unknown) => {
         console.warn(`[view] could not say what this Mac found of its work: ${String(error)}`);
       });
@@ -1367,12 +1367,14 @@ export class ViewBackend {
    * is asked of the other Mac.
    */
   private async settingsNow(rawArgs: unknown[]): Promise<unknown> {
-    const [names] = parseInvokeRequest("inf:settings:current", rawArgs);
+    const [names] = parseInvokeRequest("miko:settings:current", rawArgs);
     const ownLine = (name: PanelSettingName) =>
       OWN_LOOK.has(ACTIONS[name].current as CoreInvokeChannel);
     const there = names.filter((name) => !ownLine(name));
     const fromHome =
-      there.length > 0 ? ((await this.link.invoke("inf:settings:current", [there])) as object) : {};
+      there.length > 0
+        ? ((await this.link.invoke("miko:settings:current", [there])) as object)
+        : {};
     const here = await panelSettingsNow(names.filter(ownLine), (name) =>
       this.ownLook(ACTIONS[name].current as CoreInvokeChannel, []),
     );
@@ -1453,9 +1455,9 @@ export class ViewBackend {
     address: string,
   ): Promise<{ status: number; page: string }> {
     try {
-      const answer = (await this.link.invoke("inf:integrations:sign-in-return", [
+      const answer = (await this.link.invoke("miko:integrations:sign-in-return", [
         { id: waiting.id, address },
-      ])) as InvokeResponse<"inf:integrations:sign-in-return">;
+      ])) as InvokeResponse<"miko:integrations:sign-in-return">;
       // Taken once: nothing else reaches the other computer through here.
       if (answer.status === 200) {
         waiting.server?.close();
@@ -1506,7 +1508,7 @@ export class ViewBackend {
       return;
     }
     try {
-      this.heardPanels(await this.link.invoke("inf:shell:preferences", []));
+      this.heardPanels(await this.link.invoke("miko:shell:preferences", []));
     } catch {
       // Out of reach: the next welcome reads it.
     }
@@ -1573,12 +1575,12 @@ export class ViewBackend {
       if (!this.look.seeded()) await this.seedLook();
       if (this.joined.ownListJoined()) {
         this.look.keepList(
-          ownListSchema.parse(await this.link.invoke("inf:settings:own-list:get", [])),
+          ownListSchema.parse(await this.link.invoke("miko:settings:own-list:get", [])),
         );
         return;
       }
       const joined = ownListJoinedSchema.parse(
-        await this.link.invoke("inf:settings:own-list:join", [this.look.ownList()]),
+        await this.link.invoke("miko:settings:own-list:join", [this.look.ownList()]),
       );
       this.joined.markOwnListJoined();
       this.look.joinedList(joined.list, joined.renamed);
@@ -1597,14 +1599,14 @@ export class ViewBackend {
    * facing a first mate from before the list, from this Mac's own alone.
    */
   private async removeOwn(rawArgs: unknown[]): Promise<OwnList> {
-    const [removal] = parseInvokeRequest("inf:settings:own-list:remove", rawArgs);
+    const [removal] = parseInvokeRequest("miko:settings:own-list:remove", rawArgs);
     if (this.homeLacksList()) return this.look.removeOwn(removal);
     if (!this.joined.ownListJoined()) await this.followOwnList();
     // Unjoined, the list there lacks this Mac's own, which taking its answer would drop.
     if (!this.joined.ownListJoined())
       throw new Error(m.viewOwnListOutOfReach({ mac: this.homeName() }));
     const list = ownListSchema.parse(
-      await this.link.invoke("inf:settings:own-list:remove", [removal]),
+      await this.link.invoke("miko:settings:own-list:remove", [removal]),
     );
     this.look.keepList(list);
     return list;
@@ -1613,7 +1615,7 @@ export class ViewBackend {
   /** Takes the other Mac's look once, when this Mac has none of its own yet. */
   private seedLook(): Promise<void> {
     this.seeding ??= this.link
-      .invoke("inf:shell:preferences", [])
+      .invoke("miko:shell:preferences", [])
       .then((value) => {
         const parsed: ShellPreferences = shellPreferencesSchema.parse(value);
         this.look.seed({ appearance: parsed.appearance, layout: parsed.layout });
@@ -1650,7 +1652,7 @@ export class ViewBackend {
     const fold = this.options.fold;
     if (!fold || this.folded || !listsChange(state.homeChanges, DEVICES_FOLD)) return;
     this.folded = true;
-    this.link.invoke("inf:devices:fold", [fold]).catch(() => {
+    this.link.invoke("miko:devices:fold", [fold]).catch(() => {
       // Refused or out of reach: the next launch asks again.
     });
   }
@@ -1677,9 +1679,9 @@ export class ViewBackend {
  * mate's computer: what happened, and the way through Settings.
  */
 function returnLostPage(why: string): string {
-  const words = `${why} If Infinitary is still waiting, copy this page's address and paste it in Settings, Integrations.`;
+  const words = `${why} If Miko Crew is still waiting, copy this page's address and paste it in Settings, Integrations.`;
   const escaped = words.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  return `<!doctype html><meta charset="utf-8"><title>Infinitary</title><body style="font:15px system-ui;margin:3em">${escaped}</body>`;
+  return `<!doctype html><meta charset="utf-8"><title>Miko Crew</title><body style="font:15px system-ui;margin:3em">${escaped}</body>`;
 }
 
 /** Whether the two Firstmates are too far apart for this Mac to make changes, and which is newer. */
@@ -1690,6 +1692,6 @@ function readOnly(state: HomeLinkState): "newer-there" | "older-there" | null {
 }
 
 function asksLocalTailscale(payload: unknown): boolean {
-  const asked = windowAskSchema.safeParse(payload);
+  const asked = readWindowAsk(payload);
   return asked.success && isLocalTailscaleWindowChannel(asked.data.channel);
 }

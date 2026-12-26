@@ -6,7 +6,7 @@ import { lintClaudeStore } from "./lint/e2eClaudeStore";
 
 /** INF-2394 measure 1: refuse the hand-composed seeds that made Claude journeys stale. */
 function lint(source: string) {
-  const dir = join(scratchDir("infinitary-claude-store-lint-"), "tests/e2e");
+  const dir = join(scratchDir("miko-crew-claude-store-lint-"), "tests/e2e");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, "journey.spec.ts");
   writeFileSync(file, source);

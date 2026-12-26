@@ -18,7 +18,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 describe("instruction-only names (issue #755)", () => {
   it("keeps the chosen name in each project's Git refs, without cross-project collisions", async () => {
     const make = async (subject: string) => {
-      const workspace = new WorkspaceService(appPathsFor(scratchDir("inf-project-names-")), {
+      const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-project-names-")), {
         pool: false,
       });
       const repo = await workspace.ensureDefaultRepo();
@@ -43,7 +43,7 @@ describe("instruction-only names (issue #755)", () => {
   });
 
   it("preserves a plain incoming subject and historical subjects when the local branch diverged", async () => {
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("inf-diverged-names-")), {
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-diverged-names-")), {
       pool: false,
     });
     const dir = await workspace.ensureDefaultRepo();
@@ -63,7 +63,7 @@ describe("instruction-only names (issue #755)", () => {
     expect(await git(dir, ["log", "-1", "--format=%s", "HEAD^2^"])).toBe("old plain subject");
   });
   it("still lets the project's commit hook reject the author's name", async () => {
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("inf-hook-names-")), {
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-hook-names-")), {
       pool: false,
     });
     const repo = await workspace.ensureDefaultRepo();

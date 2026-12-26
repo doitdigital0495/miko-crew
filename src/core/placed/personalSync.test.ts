@@ -14,7 +14,7 @@ import { PERSONAL_PLUGINS, PERSONAL_SYNC, PersonalSync } from "./personalSync";
  */
 describe("the personal set sent to a computer that keeps no plugins", () => {
   it("leaves the plugin files out, is kept whole there, and is not sent again", async () => {
-    const home = scratchDir("infinitary-personal-sync-home-");
+    const home = scratchDir("miko-crew-personal-sync-home-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     let saved: { version: string; since: number } | undefined;
     const personal = new HomePersonalSet({
@@ -25,8 +25,8 @@ describe("the personal set sent to a computer that keeps no plugins", () => {
       plugins: () => readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true })),
     });
     const copies = {
-      older: scratchDir("infinitary-sync-older-"),
-      newer: scratchDir("infinitary-sync-newer-"),
+      older: scratchDir("miko-crew-sync-older-"),
+      newer: scratchDir("miko-crew-sync-newer-"),
     };
     const sent: { older: string[][]; newer: string[][] } = { older: [], newer: [] };
     const sync = new PersonalSync({
@@ -64,7 +64,7 @@ describe("the personal set sent to a computer that keeps no plugins", () => {
 // The personal resources switch is the person's opt-in: once it is off, nothing more is sent.
 describe("the personal set when the switch turns off while it is read", () => {
   it("sends nothing to the computer", async () => {
-    const home = scratchDir("infinitary-personal-sync-off-");
+    const home = scratchDir("miko-crew-personal-sync-off-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     let on = true;
     const personal = new HomePersonalSet({
@@ -109,7 +109,7 @@ describe("the personal set when the switch turns off while it is read", () => {
 // plugin files (docs/managed-policy.md).
 describe("the personal set under an administrator's policy", () => {
   it("sends nothing under disablePersonalResources, and no plugin files under disableClaudePluginSkills", async () => {
-    const home = scratchDir("infinitary-personal-sync-policy-");
+    const home = scratchDir("miko-crew-personal-sync-policy-");
     const plugin = installClaudePlugin(home, { name: "claude-security" });
     const personal = new HomePersonalSet({
       enabled: () => true,
@@ -134,7 +134,7 @@ describe("the personal set under an administrator's policy", () => {
         }),
         ask: (async (id: string, _channel: string, [set]: [PersonalKeep]) => {
           sent[id]?.push(set.files.map((file) => file.path));
-          return { personal: new PersonalCopy(scratchDir("infinitary-sync-policy-")).keep(set) };
+          return { personal: new PersonalCopy(scratchDir("miko-crew-sync-policy-")).keep(set) };
         }) as never,
       },
       personal,

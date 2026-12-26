@@ -1,7 +1,7 @@
 # Alpha, stable and public downloads
 
 Stable and Alpha support both Homebrew Casks and signed, notarized drag-to-Applications disk images.
-Homebrew copies update through Homebrew; direct copies update inside Infinitary without Homebrew.
+Homebrew copies update through Homebrew; direct copies update inside Miko Crew without Homebrew.
 Both channels keep one app, one bundle identity and the same saved work.
 User instructions and migration precautions are in `docs/mac-installation.md`.
 
@@ -18,12 +18,12 @@ Without those settings, the approved fallback keeps a stable's Homebrew and Linu
 
 Each release carries the finalized universal ZIP, a signed and notarized disk image, the Linux files, the unsigned Windows installer and the zip of that same Windows app, with checksum sidecars.
 The ZIP remains the native updater's payload and the download paired computers use.
-The disk image places Infinitary on the left, an instruction to drag it across, and the Applications shortcut on the right; its artwork and dimensions are owned by the design skill and `electron-builder.yml`.
+The disk image places Miko Crew on the left, an instruction to drag it across, and the Applications shortcut on the right; its artwork and dimensions are owned by the design skill and `electron-builder.yml`.
 The release publishes the verified ZIP to the Homebrew tap as well as the configured direct-download destination, then advances each path after its own credential-free fetch-back.
 Cask publication keeps its style, compatibility, immutability and channel-isolation gates; direct installation and native updates do not require Homebrew.
 Historical download URLs stay available; the readers retain their exact-version fallback for older paired computers.
 
-- Contribution stays hidden until approved terms are published; [Infinitary’s privacy policy](https://getinfinitary.com/privacy) covers Diagnostics and phone notifications.
+- Contribution stays hidden until approved terms are published; [Miko Crew’s privacy policy](https://getinfinitary.com/privacy) covers Diagnostics and phone notifications.
   The alpha notice ships with the build, and outside code merges in the project itself only once its author accepted the Contributor License Agreement; a fork asks for none (`CLA.md`; `docs/public-ci.md`, "Outside contributors").
   The amendment is the EONA alpha-before-incorporating decision (captain, 2026-09-22: "on from the first cask: an anonymous daily count, opt-out, disclosed in the notice"), widened by the captain the same day for funnel and retention accounting: the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening, a first mate turn ending or failing, the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on, never anything typed; it is disclosed in the alpha notice and on the first launch, and turned off by the switch (`docs/sharing.md` is the one home).
 
@@ -40,14 +40,14 @@ Those desktop checks (the install check, the card overlay's check and the update
 A fork that registers a fresh Windows 11 machine as a self-hosted runner sets `WINDOWS_CLEAN_RUNNER`, the variable `windows.yml` already reads for the label its desktop checks run on (`shell-pc-win11`, say), to that label: `windows` then runs without `hosted`, `windows-update` (`update_check: true`) starts, and `assemble` waits for both.
 `assemble` accepts a skipped `windows-update`, which is how it stands while the variable is empty; every other job it needs must succeed.
 The `linux` call builds and checks every package `linux-packages.yml` makes (x64 and arm64 Ubuntu `.deb`, Fedora `.rpm`, AppImage, Arch and Nix), so any failing leg holds the release; `assemble` takes only the x64 `.deb` and the x64 AppImage from its verified `linux-packages` artifact.
-The home gets a paired Linux computer that keeps an AppImage, such as one on Debian, its update from that AppImage (`docs/devices.md`, "Infinitary for another system"); a release without it leaves that computer on its version.
+The home gets a paired Linux computer that keeps an AppImage, such as one on Debian, its update from that AppImage (`docs/devices.md`, "Miko Crew for another system"); a release without it leaves that computer on its version.
 The fork's download address is on its own tailnet, which GitHub's machines never join, so the `linux` call also passes `release_source_unreachable: true`: each Ubuntu and Fedora check then runs the package's updater against a stand-in answering under that address in its container, which relays upstream's published releases (`docs/linux-packages.md`, "The checks"), and the fork's own feed stays outside these checks.
 `fork-release.yml` queues runs under one `fork-release` concurrency group (`cancel-in-progress: false`) so a second dispatch at the same commit cannot cancel an in-flight build's Linux packages.
 `resolve` refuses the upstream repository, non-SemVer or non-fork versions (versions must match strict SemVer `X.Y.Z-alpha.N` with `N >= 9001`), duplicate fork or upstream tags/releases, commits not reachable from `main`, commits predating `scripts/fork-release.ts`, upstream `packaging/release-source.json`, and fork-only changes to saved-data schema or format-revision files (`src/core/storage/migrations.ts`, `db.ts`, `knowledgeStore.ts`, `savedDataCompatibility.ts`, and `*migrat*.ts`) relative to the newest upstream ancestor tag.
 A fork feature therefore adds no migration of its own and keeps what it saves where an older build ignores it, such as a settings row (`docs/saved-data-compatibility.md`, "A rule's labels"): a profile then opens on the rollback target, and upstream's next migration, numbered by its place in the list, never lands on a place a fork-only one took.
 Its `android` job builds the Android app's release type on `ubuntu-24.04` beside them, and its `android-checks` job calls `android.yml` with every emulator journey, and its `android-update` job installs the first file on an emulator, joins a test home, then updates it to the release build, so each fork release carries an app that passed the Android check and keeps a phone joined (`docs/android.md`, "Fork releases"); `assemble` waits for all three.
 `dry-run` assembles `infinitary-builds.json`, `infinitary-<version>-downloads.tar.gz` (`feeds/` and `releases/v<version>/` with `.sha256` sidecars), `infinitary-<version>-android.apk` (a file of its own, never inside the archive), `fork-release-manifest.json` (which names the run and attempt that built it), and `SHA256SUMS`, and uploads the `fork-release-bundle` artifact, keeping that `SHA256SUMS` alone as the `fork-release-sums` artifact for 90 days, without creating a release.
-The bundle's installer and zip carry the fork's name setting, `Miko-Crew-<version>-windows-x64-setup.exe` and `Miko-Crew-<version>-windows-x64.zip`, and the `.deb` keeps `infinitary-<version>-linux-amd64.deb` because the Linux updater builds that name, as the AppImage keeps `infinitary-<version>-linux-x86_64.AppImage`, the name an installed home asks for; a release made before the rename keeps its `Infinitary-` Windows names, and verifying and mirroring accept both sets (`docs/fork-brand.md`).
+The bundle's installer and zip carry the app's name, `Miko-Crew-<version>-windows-x64-setup.exe` and `Miko-Crew-<version>-windows-x64.zip`, and the `.deb` keeps `infinitary-<version>-linux-amd64.deb` because the Linux updater builds that name, as the AppImage keeps `infinitary-<version>-linux-x86_64.AppImage`, the name an installed home asks for; a release made before the rename keeps its `Miko Crew-` Windows names, and verifying and mirroring accept both sets (`docs/fork-brand.md`).
 `build` does the same and saves a draft prerelease on the fork after checking under `contents: write` that no draft or published release already uses the tag.
 `publish` builds nothing: `resolve` and every job behind it skip, and its own `publish` job runs only from the default branch, since it writes a public release and a branch's copy of the workflow is not reviewed code.
 It publishes the version's draft only once each gate in `scripts/fork-release.ts` passes, refusing before anything changes otherwise.
@@ -124,7 +124,7 @@ The host enables native replacement only for an installed release Mac, not a dev
   The Version row and the top-right update notice draw one update part (`src/renderer/src/app/UpdateStepView.tsx`) from one ladder (`updateStep`, `src/renderer/src/app/updateStep.ts`): for every state a line that says where the update stands and, beside it, a button that takes the next step, with at most one more control.
   Up to date, a copy ahead of its channel, or no release yet: the line says so and when the release source last answered (`checkedAt`; "Up to date on Stable.
   Checked just now."), with Check for updates.
-  Check for updates reads the release source now on every copy whose installation the app knows, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `inf:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.
+  Check for updates reads the release source now on every copy whose installation the app knows, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `miko:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.
   A failed check with nothing found says so beside Try again and Open the releases page; it never says the copy is up to date.
   A version available offers Update and restart (Install on Linux) or, where a package manager installs it (Homebrew, Arch, NixOS), shows its command with Copy command, each beside Check for updates, since a newer version may be out; the line says when it last checked ("Version 0.6.5 is available.
   Checked 3h ago."), and the version in it opens that version's release page.
@@ -164,7 +164,7 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   Arch, Omarchy and NixOS copies offer no choice, since the channel is the recipe's.
 - **Which package it is.**
   The deb and the rpm carry `resources/package-type` (`electron-builder.linux.yml`), the Arch recipe and the Nix package write their own, and an AppImage is told by its runtime's `APPIMAGE` and `APPDIR` (`src/core/update/linuxInstall.ts`).
-  An installation whose package Infinitary cannot name is offered the version and its release page, and installs nothing.
+  An installation whose package Miko Crew cannot name is offered the version and its release page, and installs nothing.
 - **A deb or an rpm.**
   The panel offers Install.
   The app downloads the build into its own data folder, refuses bytes whose SHA-256 is not the published one, saves the crew's work ("Saving work before an update" below), and asks the system for the person's password (`pkexec`).
@@ -249,19 +249,19 @@ The Mac updater asks once the download is done and before native installation; t
 - **What it records.**
   Each turn it stops gets one `turn-resumed` lane row, `stopped: "update"` with no computer, written before the stop (`docs/inbox.md`, "A turn a quit or crash cut").
   A turn a crewmate carries on by itself after its earlier turn stopped stops too, the same row carries both on, and the save waits for it.
-  The feed says once that the task paused while Infinitary is updated and carries on after the update, naming no computer (`updatePauseLine`).
+  The feed says once that the task paused while Miko Crew is updated and carries on after the update, naming no computer (`updatePauseLine`).
   Nothing else is copied: the conversation, the task, its files, its approvals and its pause stay with their owners, and an idle or separately paused task gets no row.
 - **Closing.**
   Once every turn has stopped, the shutdown waits, with no bound, until every conversation's client is gone (`disposeAll`), so each transcript is written before the new copy reads it.
 - **After the restart.**
   The sweep carries each stopped turn on once from its row, before the words that waited; Settings' Version row says Resuming work until every such row is served (`resumingAfterUpdate`).
 - **Update later.**
-  While the update saves, Update later in the update panel or in command search (`updates.later`, `inf:update:later`) lets the update go: nothing is replaced, a turn still waiting for its calls goes on as if never asked, a turn already stopped carries on from its row, and the words that waited go now, in order.
+  While the update saves, Update later in the update panel or in command search (`updates.later`, `miko:update:later`) lets the update go: nothing is replaced, a turn still waiting for its calls goes on as if never asked, a turn already stopped carries on from its row, and the words that waited go now, in order.
   An installation that fails after the save, such as a closed password prompt or a refused signature, lets the work carry on the same way.
 - **A first mate started by a command.**
   Its own updater is the only updater where it can be: on Linux the command replaces the program after the same save and ends with 75, for whatever started it to start the new copy (`docs/run.md`, "After an update").
   On Windows the command hands the installer over after the same save and ends with 75; the installer opens the new copy's window, which starts the command again.
-  On a Mac only a program in the person's own session can install the update, so the window opened beside the command installs it for that first mate, while the first mate holds the crew's work saved (`createUpdateHold`, `src/core/update/updateHold.ts`; `inf:update:hold`, asked only by this computer's window).
+  On a Mac only a program in the person's own session can install the update, so the window opened beside the command installs it for that first mate, while the first mate holds the crew's work saved (`createUpdateHold`, `src/core/update/updateHold.ts`; `miko:update:hold`, asked only by this computer's window).
   The window asks `save` where a window with its own first mate asks the crew's work, `later` for Update later, `release` when nothing replaced the copy, and `replaced` once it did, which ends the first mate with its work still saved for the new copy to resume (`crewWorkHeldThere`).
   The first mate counts the save's limit, and the window's panel names the deadline that first mate gives with each `status`, and none while it gives none, as a first mate without the `update-save-limit` change does.
   The hold belongs to the window's connection: a window that closes or drops mid-save lets the save go and the work carries on, so a closed window never leaves the crew waiting.
@@ -300,7 +300,7 @@ Every other run from source, journeys among them, keeps the simulated update; `I
 
 The cask generator and strict tap readers remain active release prerequisites for Homebrew installations.
 The new feed writer reuses their typed forward-only target rules with the configured release names; it never renders a cask.
-Every cask's homepage is Infinitary's website, `https://getinfinitary.com/` (`HOMEPAGE`), on both supported taps; the release contract checks it.
+Every cask's homepage is the project's repository page (`HOMEPAGE`, from `packaging/brand.json`), on both supported taps; the release contract checks it.
 The app's offered Homebrew command runs `brew update` and upgrades the installed channel's fully qualified cask (`upgradeCommandFor`), including the old Firstmate tap.
 Naming the tap and cask lets Homebrew 6 and later trust that cask when the installation predates tap trust, without trusting the whole tap, and works on older Homebrew too.
 
@@ -314,7 +314,7 @@ Historical releases, tags and checksum sidecars stay intact, and unrelated produ
 
 ## The old-cask switch
 
-Existing Firstmate 3000 users install an Infinitary disk image directly, without a final Homebrew upgrade.
+Existing Firstmate 3000 users install a Miko Crew disk image directly, without a final Homebrew upgrade.
 The existing saved-folder handover preserves their work and explicit channel choice; the new updater replaces the marker's legacy routing fields with its persistent subscription.
 Optional Homebrew ownership cleanup happens before copying the new app and never uses `--zap` (`docs/mac-installation.md`).
 For channels activated in `packaging/old-cask-switch.json`, the release also mirrors the finalized ZIP and Linux assets to the old tap, verifies their public downloads, and advances its casks and frozen-schema metadata.
@@ -694,7 +694,7 @@ A phone build keeps changing things on a release when the release's view floor r
   The change that moves the major or the view floor is flagged earlier, by its branch check's phone contract flag, and its story carries that phone build as an after-merge step (`docs/testing.md`, "What a pull request runs").
 - **Stable.**
   The phone job asks Apple which phone build is live in the App Store and waits for one that keeps changing things on the stable.
-  Until Apple shows that a version of Infinitary was ever released in the App Store, a stable waits for no phone.
+  Until Apple shows that a version of Miko Crew was ever released in the App Store, a stable waits for no phone.
   Once one was, a stable always waits for such a build, also while a withdrawn version leaves none live.
 - **Android.**
   The same job waits for the Android app too, from `android-release.yml`'s runs alone, so the release holds no Play credential (`docs/android.md`, "Releases on Google Play").
@@ -925,7 +925,7 @@ Only acceptance followed by ticket attachment and validation passes, and signatu
 Failed requests capture the guest's network interfaces, default route and power assertions beside the submission journal, which the workflow retains even on failure.
 The status wait has a thirty-minute budget per artifact; transport retries wait fifteen seconds, thirty seconds, then one minute three times, within the workflow's existing limit.
 Before redirecting GitHub, the probe prepares Homebrew's Ruby runtime and real `homebrew/core` tap, retaining the tap's commit in its observations.
-The API-disabled cask upgrade needs that core metadata even though Infinitary has no formula dependency; a missing tap is fetched while public GitHub is still reachable, never replaced with an empty tap, and its one-time clone has fifteen minutes.
+The API-disabled cask upgrade needs that core metadata even though Miko Crew has no formula dependency; a missing tap is fetched while public GitHub is still reachable, never replaced with an empty tap, and its one-time clone has fifteen minutes.
 That clone takes only the tap's newest commit, every formula and metadata file in about 13 MB, from the address Homebrew itself uses (`HOMEBREW_CORE_GIT_REMOTE`, GitHub by default), so Homebrew trusts it as its own official tap.
 `brew tap` clones the whole 1.4 GB history, which can take longer than fifteen minutes on the Mac mini's virtual Mac; only `brew update` refuses a shallow core tap, and the check never runs it.
 A temporary local HTTPS server supplies the normal production addresses inside those disposable machines; no production feed override or disabled signature check enters the app.
@@ -946,11 +946,11 @@ It leaves the shared `Library/Caches` directory and other cache owners intact; s
 The fixture certificate is registered in the disposable System keychain and must appear in the admin trust listing; cleanup deletes that certificate by SHA-1 rather than removing the last admin trust record.
 Independent cleanup continues after an error and never replaces the original proof failure.
 While a native replacement is awaited, the probe samples from outside the signed app every two seconds and appends each change to `install-stages.jsonl`: whether the app and ShipIt are running, the installed version, and the app's update phase and problem while its page answers.
-A replacement that never arrives keeps the app's last status reading, ShipIt's `ShipIt_stderr.log`, `ShipIt_stdout.log` and `ShipItState.plist` from the scratch home, and ten minutes of the system log for ShipIt, Infinitary and Squirrel; cleanup also keeps ShipIt's files before removing the scratch home.
+A replacement that never arrives keeps the app's last status reading, ShipIt's `ShipIt_stderr.log`, `ShipIt_stdout.log` and `ShipItState.plist` from the scratch home, and ten minutes of the system log for ShipIt, Miko Crew and Squirrel; cleanup also keeps ShipIt's files before removing the scratch home.
 The app itself is unchanged, so this tracing never voids reused signed copies.
 The installed-version reader pins the archive with a temporary hard link on the same volume, so replacement cannot mix one archive's header with another's contents; a missing archive remains unobserved and malformed contents still fail.
 The saved-work handover must finish with both copies intact, the original retired and refused, and the new folder openable; the recovery copy is never expected to disappear.
-The proof exercises fresh copies, alpha-to-alpha with unchanged numeric bundle versions, alpha-to-promoted-stable-to-next-alpha, stable-to-stable, no-downgrade switching, cancellation, corrupt bytes, invalid signatures, permissions, read-only images and the saved-work handover from Firstmate 3000 to Infinitary.
+The proof exercises fresh copies, alpha-to-alpha with unchanged numeric bundle versions, alpha-to-promoted-stable-to-next-alpha, stable-to-stable, no-downgrade switching, cancellation, corrupt bytes, invalid signatures, permissions, read-only images and the saved-work handover from Firstmate 3000 to Miko Crew.
 An unwritable copy's refusal withdraws Update and restart for the rest of that run, so the probe starts the restored copy again before it checks cancellation.
 It temporarily removes Homebrew's standard entrypoints on each disposable machine for the native-update checks, then restores them for signed Homebrew installation and upgrade checks.
 `scripts/check-installed-homebrew.mjs` runs generated Stable and Alpha casks from both supported taps against the signed ZIPs, using disposable local taps and cached artifacts.

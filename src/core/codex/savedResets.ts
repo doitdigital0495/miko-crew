@@ -144,7 +144,7 @@ export async function signOutCodexHome(
 
 /**
  * The feed line a clear outcome says, naming the account; `auto` says
- * Infinitary used it on its own so waiting work could continue.
+ * Miko Crew used it on its own so waiting work could continue.
  */
 export function savedResetLine(account: string, result: SavedResetResult, auto?: boolean): Said {
   if (auto && result.outcome === "used")
@@ -245,7 +245,7 @@ export class SavedResets {
 export function lateSavedResetCalls(current: () => SavedResets | undefined) {
   const started = (): SavedResets => {
     const resets = current();
-    if (!resets) throw new Error("Infinitary is still starting.");
+    if (!resets) throw new Error("Miko Crew is still starting.");
     return resets;
   };
   return {

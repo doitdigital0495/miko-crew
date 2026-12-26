@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "devices",
       "title": "The crew on your phone no longer freeze every couple of seconds",
-      "body": "With a long task list, the crew around the first mate on iPhone and iPad paused for a split second each time a task changed. Infinitary on your phone now takes in only what changed, so the crew keep moving smoothly.",
+      "body": "With a long task list, the crew around the first mate on iPhone and iPad paused for a split second each time a task changed. Miko Crew on your phone now takes in only what changed, so the crew keep moving smoothly.",
       "noPicture": "The fix is smooth motion, which a still picture cannot show.",
       "provenance": { "origin": "change" }
     },

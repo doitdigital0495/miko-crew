@@ -44,7 +44,7 @@ class PhoneCardReadsTest {
     )
 
     /** Channels a body's script might name that the computer's list does not hold. */
-    private val unlisted = listOf("inf:converse", "inf:cards:answer", "inf:cards:data", "inf:plugins", "", "INF:TASKS:BOARD")
+    private val unlisted = listOf("miko:converse", "miko:cards:answer", "miko:cards:data", "miko:plugins", "", "INF:TASKS:BOARD")
 
     private fun ended() = JsonObject(mapOf(
         "by" to JsonPrimitive("crewmate"), "reason" to JsonPrimitive("Superseded by a newer count"),
@@ -100,15 +100,15 @@ class PhoneCardReadsTest {
      */
     @Test fun aReadsChannelNeverChangesOrReachesAPanelsOwnThings() {
         val panelsOwn = setOf(
-            "inf:plugins:db", "inf:plugins:files", "inf:plugins:invoke", "inf:plugins:integrations", "inf:plugins:fetch",
-            "inf:plugins:kept-file", "inf:plugins:settings:change", "inf:task:run", "inf:task:pin",
+            "miko:plugins:db", "miko:plugins:files", "miko:plugins:invoke", "miko:plugins:integrations", "miko:plugins:fetch",
+            "miko:plugins:kept-file", "miko:plugins:settings:change", "miko:task:run", "miko:task:pin",
         )
         for (channel in PhonePanelRequest.cardReads) {
             assertFalse("${channel.raw} changes", channel.changes)
             assertFalse("${channel.raw} is a panel's own", channel.raw in panelsOwn)
         }
         val both = PhoneCardReads.granted(card("open", "both"), cover = false)
-        assertEquals(PhonePanelRequest.`tasksBoard`, PhoneCardReads.allows("inf:tasks:board", both))
-        assertEquals(PhonePanelRequest.`sqlQuery`, PhoneCardReads.allows("inf:sql:query", both))
+        assertEquals(PhonePanelRequest.`tasksBoard`, PhoneCardReads.allows("miko:tasks:board", both))
+        assertEquals(PhonePanelRequest.`sqlQuery`, PhoneCardReads.allows("miko:sql:query", both))
     }
 }

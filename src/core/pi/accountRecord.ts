@@ -39,7 +39,7 @@ export type AccountRecord = {
   /**
    * Use saved resets on their own (docs/quota.md "Saved resets on their
    * own"): with work waiting on the account's spent Codex allowance,
-   * Infinitary may use one of its saved resets without a click. Absent is
+   * Miko Crew may use one of its saved resets without a click. Absent is
    * off, as on a row written before it existed.
    */
   useSavedResets?: boolean;
@@ -64,7 +64,7 @@ export type AccountRecord = {
    */
   savedResetAttempt?: { key: string; creditId?: string };
   /**
-   * The provider's usage service asked Infinitary to wait until `until`
+   * The provider's usage service asked Miko Crew to wait until `until`
    * (epoch ms) before reading this account's allowance again, under the
    * login named then: Claude's answer 429 (docs/quota.md, "Claude's wait").
    * Kept on the row so an app restart does not ask inside the wait; a

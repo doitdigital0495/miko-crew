@@ -40,7 +40,7 @@ export function ReadyAddress({
     setChecking(true);
     setProblem(null);
     try {
-      const ready = await window.infinitary.devices.homeMove.ready(deviceId, leave, address);
+      const ready = await window.mikocrew.devices.homeMove.ready(deviceId, leave, address);
       if (ready.addressCheck === "reached") accept(address, ready);
       else if (ready.addressCheck === "other-key")
         setProblem(m.settingsControllingReachOtherKey({ name, address }));

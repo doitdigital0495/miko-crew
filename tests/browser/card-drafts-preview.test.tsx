@@ -34,43 +34,43 @@ test("a preview that cannot apply another window's settings sends what it holds,
   const home = subscribed(
     await seededHome({ title: TITLE, body: BODY, actions: ACTIONS, answers: [], words: "" }),
   );
-  const saved = home["inf:cards:drafts"];
-  const listed = home["inf:cards:list"];
+  const saved = home["miko:cards:drafts"];
+  const listed = home["miko:cards:list"];
   if (!Array.isArray(listed) || !listed[0]) throw new Error("The seeded home read no card");
   const drafts = draftStandIn(Array.isArray(saved) ? saved : []);
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:draft", drafts.change);
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:draft", drafts.change);
   // The press is refused, so the card stays to be pressed again.
-  bridge.answer("inf:cards:act", { refusal: "Not this time." });
+  bridge.answer("miko:cards:act", { refusal: "Not this time." });
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
   await stageAtRest();
   const press = async () => {
-    const before = bridge.requests("inf:cards:act").length;
+    const before = bridge.requests("miko:cards:act").length;
     await userEvent.click(
       page
         .getByRole("region", { name: TITLE, exact: true })
         .getByRole("button", { name: START, exact: true }),
     );
-    await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(before + 1);
-    const [, , , sent] = bridge.requests("inf:cards:act")[before] ?? [];
+    await expect.poll(() => bridge.requests("miko:cards:act").length).toBe(before + 1);
+    const [, , , sent] = bridge.requests("miko:cards:act")[before] ?? [];
     const answers = (sent as { answers?: FrameAnswer[] } | undefined)?.answers ?? [];
     return answers.find((answer) => answer.name === FASTER.name)?.values ?? null;
   };
 
   // Section: another window's settings arrive while the preview is on screen,
   // and a press sends what the preview on screen holds, which is none of them.
-  bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [FASTER] }));
+  bridge.push("miko:cards:draft", drafts.elsewhere(CARD_ID, { answers: [FASTER] }));
   expect(await press()).toBeNull();
 
   // Section: the body's next birth cannot show them either, so it sends none of them.
-  bridge.push("inf:cards", [{ ...listed[0], body: REVISED }]);
+  bridge.push("miko:cards", [{ ...listed[0], body: REVISED }]);
   await expect
     .poll(() => inCardBody(TITLE, () => document.body.textContent?.includes("revised")))
     .toBe(true);
   expect(await press()).toBeNull();
   // The settings came from the other window, so this window sent nothing back.
-  expect(bridge.requests("inf:cards:draft")).toEqual([]);
+  expect(bridge.requests("miko:cards:draft")).toEqual([]);
 });

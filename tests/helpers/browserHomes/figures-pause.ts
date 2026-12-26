@@ -5,7 +5,7 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { title: string };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["figures-pause-1"]]];
+export const asked: HomeRead[] = [["miko:cards:thread", ["figures-pause-1"]]];
 
 /** One ordinary note from the first mate, which the test brings onto the stage. */
 export default function seed(userDataDir: string, { title }: Input): void {

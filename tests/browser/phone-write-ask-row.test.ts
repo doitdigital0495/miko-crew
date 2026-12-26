@@ -4,7 +4,7 @@ import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import type { WriteAsk } from "@shared/writeAsk";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
-import { phoneTextRule } from "../../ios/Infinitary/CardRuntime/textSize";
+import { phoneTextRule } from "../../ios/MikoCrew/CardRuntime/textSize";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
@@ -48,7 +48,7 @@ function requestWidths(): Promise<{ plain: number; joined: number }> {
     (() => {
       const width = (row: string) =>
         (
-          document.querySelector(`[data-inf-ask-row="${row}"] .inf-ask-call`) as Element
+          document.querySelector(`[data-miko-ask-row="${row}"] .miko-ask-call`) as Element
         ).getBoundingClientRect().width;
       return { plain: width("write-1"), joined: width("write-2") };
     }).toString(),

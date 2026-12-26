@@ -176,7 +176,7 @@ describe("ClaudeAuthBackend", () => {
     for (const platform of ["darwin", "win32", "linux"] as const) {
       expect(claudeLoginUnreadableText(platform)).not.toMatch(/harness|keychain|cli|claude code/i);
     }
-    // Only the Mac has a Dock to reopen Infinitary from.
+    // Only the Mac has a Dock to reopen Miko Crew from.
     expect(claudeLoginUnreadableText("darwin")).toMatch(/Dock/);
     expect(claudeLoginUnreadableText("win32")).not.toMatch(/dock/i);
     expect(claudeLoginUnreadableText("linux")).not.toMatch(/dock/i);
@@ -225,7 +225,7 @@ describe("ClaudeAuthBackend", () => {
     const said = relay.notices.map((notice) => notice.message).join(" ");
     expect(said).toMatch(/browser/i);
     // The standing product rule: the user connects a Claude subscription and
-    // never learns which client Infinitary ran to do it.
+    // never learns which client Miko Crew ran to do it.
     expect(said).not.toMatch(/harness|agent-sdk|claude-code|CLAUDE_CONFIG_DIR|cli/i);
     expect(relay.notices.every((notice) => notice.accountId === "acct_a")).toBe(true);
   });
@@ -1194,7 +1194,7 @@ describe("ClaudeAuthBackend on access set up for Claude Code", () => {
 
   /** The person's own settings file, where Claude Code keeps it. */
   function ownSettings(settings: Record<string, unknown>): void {
-    const dir = scratchDir("infinitary-claude-access-settings-");
+    const dir = scratchDir("miko-crew-claude-access-settings-");
     writeFileSync(join(dir, "settings.json"), JSON.stringify(settings));
     vi.stubEnv("CLAUDE_CONFIG_DIR", dir);
   }
@@ -1258,7 +1258,7 @@ describe("ClaudeAuthBackend on access set up for Claude Code", () => {
   });
 
   it("serves the organization's access ahead of a subscription in the store", async () => {
-    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-none-"));
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("miko-crew-claude-access-none-"));
     const client = fakeClient({ identity: { email: "kun@example.com", plan: "max" } });
     const store = accountDir("access-org");
     const backend = backendOver(store, client, { apiKeyHelper: "/opt/corp/bin/claude-token" });

@@ -336,7 +336,7 @@ export const DEFAULT_DECISIONS: DecisionsSettings = {
  * plain words. A decision model is treated like the person's other models:
  * it may be asked about anything a listed use sends, so the screen names
  * the kinds of content rather than promising less, and approving it covers
- * every use in the list. It states what Infinitary sends and to whom, and
+ * every use in the list. It states what Miko Crew sends and to whom, and
  * makes no claim on the vendor's behalf about what happens next.
  */
 export function decisionConsent(row: DecisionModelCatalogRow): DecisionConsentText {
@@ -351,7 +351,7 @@ export function decisionConsent(row: DecisionModelCatalogRow): DecisionConsentTe
     ];
   }
   return [
-    `${row.name} (${row.vendor}) answers Infinitary's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code.`,
+    `${row.name} (${row.vendor}) answers Miko Crew's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code.`,
     `Turn off any use in the Decisions list, or remove ${row.name}.`,
     `${row.vendor} charges your key per token. If ${row.name} cannot answer, your own models answer instead.`,
   ];

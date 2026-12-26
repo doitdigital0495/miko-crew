@@ -234,8 +234,8 @@ class GoogleJourney : Journey() {
         tap(By.res("home-update-later"))
         requireVisible(update(), "Update later keeps the version, and Update is offered again", 20_000)
         val asks = home("home-update-state", method = "GET").getJSONArray("asks")
-        val sent = (0 until asks.length()).map { asks.getString(it) }.filter { it != "inf:home-update:status" }
-        assertEquals("The older home took Update, then Update later", listOf("inf:home-update:install", "inf:home-update:later"), sent)
+        val sent = (0 until asks.length()).map { asks.getString(it) }.filter { it != "miko:home-update:status" }
+        assertEquals("The older home took Update, then Update later", listOf("miko:home-update:install", "miko:home-update:later"), sent)
         home("home-update", body = "")
         // Back on the computer's own updater, nothing is offered from afar; the phone reads it on its next poll.
         updateLineSays("This copy is updated at the computer itself, not from afar.")

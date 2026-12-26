@@ -184,15 +184,15 @@ export function renderMessage(
   const lines = highlights.map(
     (entry) => `**${plain(entry.title)}**\n${plain(firstSentence(entry.body ?? ""))}`.trimEnd(),
   );
-  lines.push(`[What's new in ${version}](${whatsNew}) · [Download Infinitary](${DOWNLOAD_URL})`);
+  lines.push(`[What's new in ${version}](${whatsNew}) · [Download Miko Crew](${DOWNLOAD_URL})`);
   const lead = highlights[0]?.picture?.dark;
   return {
-    username: "Infinitary",
+    username: "Miko Crew",
     avatar_url: rawFile(repository, version, "packaging/build/icon.png"),
     allowed_mentions: { parse: [] },
     embeds: [
       {
-        title: `Infinitary ${version} is out`,
+        title: `Miko Crew ${version} is out`,
         url: whatsNew,
         description: lines.join("\n\n"),
         ...(lead ? { image: { url: rawFile(repository, version, `release-notes/pictures/${lead}`) } } : {}),

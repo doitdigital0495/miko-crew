@@ -11,7 +11,7 @@ export function FirstmateChoice({ view, onDone }: { view: CustomApiView; onDone:
   const [error, setError] = useState("");
   const [choosing, setChoosing] = useState(false);
   useEffect(() => {
-    void window.infinitary.accounts
+    void window.mikocrew.accounts
       .list()
       .then((accounts) =>
         setProvider(accounts.find((account) => account.id === view.accountId)?.providerId ?? ""),
@@ -33,7 +33,7 @@ export function FirstmateChoice({ view, onDone }: { view: CustomApiView; onDone:
               disabled={!provider || choosing}
               onClick={() => {
                 setChoosing(true);
-                void window.infinitary.settings
+                void window.mikocrew.settings
                   .setFirstmateModel({ provider, id: model.id })
                   .then(() => {
                     void useShellStore.getState().loadFirstRun();

@@ -53,7 +53,7 @@ function clock() {
 
 describe("the route to a home over its SSH connection", () => {
   it("answers the published socket for its home and device until its lease runs out", async () => {
-    const dataDir = scratchDir("infinitary-route-");
+    const dataDir = scratchDir("miko-crew-route-");
     const time = clock();
     const route = new HomeRoute(dataDir, time.now);
     const socket = await privateSocket();
@@ -100,7 +100,7 @@ describe("the route to a home over its SSH connection", () => {
   });
 
   it("lets no earlier connection write over or withdraw a later one's route", async () => {
-    const dataDir = scratchDir("infinitary-route-");
+    const dataDir = scratchDir("miko-crew-route-");
     const route = new HomeRoute(dataDir);
     const [first, second] = [await privateSocket(), await privateSocket()];
     const old = route.begin();
@@ -124,7 +124,7 @@ describe("the route to a home over its SSH connection", () => {
   });
 
   it("is removed for good, so no earlier connection's renewal or withdrawal brings it back", async () => {
-    const dataDir = scratchDir("infinitary-route-");
+    const dataDir = scratchDir("miko-crew-route-");
     const route = new HomeRoute(dataDir);
     const socket = await privateSocket();
     const generation = route.begin();
@@ -138,7 +138,7 @@ describe("the route to a home over its SSH connection", () => {
   });
 
   it("is out of reach, never anything else, when it is unreadable or its socket is not private", async () => {
-    const dataDir = scratchDir("infinitary-route-");
+    const dataDir = scratchDir("miko-crew-route-");
     const route = new HomeRoute(dataDir);
     const socket = await privateSocket();
     const generation = route.begin();
@@ -177,7 +177,7 @@ describe("the route to a home over its SSH connection", () => {
   });
 
   it("takes over a write lock left by a writer that died holding it", () => {
-    const dataDir = scratchDir("infinitary-route-");
+    const dataDir = scratchDir("miko-crew-route-");
     mkdirSync(dataDir, { recursive: true });
     const lock = join(dataDir, "route.lock");
     writeFileSync(lock, "");

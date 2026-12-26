@@ -441,7 +441,7 @@ describe("the built-in browser engine switch", () => {
  * modes are the intersection of every source; an empty intersection or an
  * unreadable source allows only ask, following the fail-closed answer on
  * INF-10427; review lists are the union of every source", and "the crew's
- * mode is the person's pick within what Infinitary's policy allows". A
+ * mode is the person's pick within what Miko Crew's policy allows". A
  * bounded check on the shipped keys: every list of up to three sources, each
  * unreadable or naming `allowedApprovalModes` as any subset of the three
  * modes or not at all, with or without review rules, in every order, and

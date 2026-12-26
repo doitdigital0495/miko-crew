@@ -3,7 +3,7 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-cursor-blank-gap";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [ID]]];
 
 export const CURSOR_BLANK_GAP_TITLE = "Repair merges on its own";
 

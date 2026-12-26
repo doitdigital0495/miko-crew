@@ -1,5 +1,6 @@
 import { isAbsolute, resolve } from "node:path";
 import type { GateRuntime } from "@shared/actionGate";
+import { appToolNamesFor } from "@shared/codeNames";
 import type { HookEvent } from "@shared/hooks";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 
@@ -151,12 +152,13 @@ export function wireCall(
 }
 
 /**
- * Whether a hook's matcher covers a tool, as Claude Code reads one: empty
- * or `*` covers every call, a list of plain names joined by `|` covers
- * those names exactly, and anything else is a regular expression; one that
- * does not compile covers nothing, and the list says so (`matcherReads`).
+ * Whether a hook's matcher covers a tool by this one name, as Claude Code
+ * reads one: empty or `*` covers every call, a list of plain names joined by
+ * `|` covers those names exactly, and anything else is a regular expression;
+ * one that does not compile covers nothing, and the list says so
+ * (`matcherReads`).
  */
-export function matches(matcher: string, tool: string): boolean {
+export function coversName(matcher: string, tool: string): boolean {
   if (matcher === "" || matcher === "*") return true;
   if (/^[A-Za-z0-9_|]+$/.test(matcher)) return matcher.split("|").includes(tool);
   try {
@@ -164,6 +166,19 @@ export function matches(matcher: string, tool: string): boolean {
   } catch {
     return false;
   }
+}
+
+const coveredName = (matcher: string, called: string) =>
+  appToolNamesFor(matcher, called).find((name) => coversName(matcher, name));
+
+/** Whether a hook's matcher covers a call, an app tool also by the older names the matcher writes. */
+export function matches(matcher: string, called: string): boolean {
+  return coveredName(matcher, called) !== undefined;
+}
+
+/** A call as the hook reads it: an app tool by the name its matcher covers, so a script checks the name it was written for. */
+export function callFor(matcher: string, call: WireCall): WireCall {
+  return { ...call, tool: coveredName(matcher, call.tool) ?? call.tool };
 }
 
 export function matcherReads(matcher: string): boolean {

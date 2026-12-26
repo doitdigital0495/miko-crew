@@ -64,7 +64,7 @@ export function readerItem(accountId: string, off?: string): RowMenuItem {
   };
 }
 
-/** Whether a row offers a reader: Claude Code access, the allowance Infinitary cannot read itself. */
+/** Whether a row offers a reader: Claude Code access, the allowance Miko Crew cannot read itself. */
 export function offersReader(account: Pick<AccountView, "access">): boolean {
   return account.access !== undefined;
 }
@@ -175,9 +175,7 @@ export function AllowanceReaderSheet({
           variant="secondary"
           size="sm"
           data-reader-format=""
-          onClick={() =>
-            void window.infinitary.app.openExternal(readerFormatPage()).catch(() => {})
-          }
+          onClick={() => void window.mikocrew.app.openExternal(readerFormatPage()).catch(() => {})}
         >
           {m.settingsReaderFormat()}
         </Button>

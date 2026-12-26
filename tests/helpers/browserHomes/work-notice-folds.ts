@@ -7,7 +7,7 @@ const CARD_ID = "work-notice-note";
 type Input = { title: string };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * One of the first mate's notes, as its turn writes it: the captain

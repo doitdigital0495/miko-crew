@@ -41,7 +41,7 @@ function sha256Of(file: string): string {
 
 describe("the files command beside the app's own record", () => {
   it("keeps the app's connection through copies of its record, log and shared memory and a fresh opener after them", () => {
-    const folder = scratchDir("infinitary-record-holder-");
+    const folder = scratchDir("miko-crew-record-holder-");
     const held = spawnSync(
       process.execPath,
       [entries.recordHolder, folder, String(ROWS), entries.setAsideProcess],
@@ -79,7 +79,7 @@ describe("the files command beside the app's own record", () => {
   });
 
   it("brings a refusal from the copying process back in its own words, and a file whole", async () => {
-    const folder = scratchDir("infinitary-set-aside-apart-");
+    const folder = scratchDir("miko-crew-set-aside-apart-");
     const reach = new FileReach({
       home: folder,
       protectedPlaces: [],

@@ -180,22 +180,22 @@ export function carryPlace(
   const at = `${JSON.stringify(chain)}, ${JSON.stringify(inside)}`;
   if (commonJs) {
     const head =
-      `var __infLocated = require(${JSON.stringify(LOCATED_VIRTUAL_ID)});` +
-      `var __infFilename = __infLocated.path(${at}), __infDirname = __infLocated.dir(${at});`;
+      `var __mikoLocated = require(${JSON.stringify(LOCATED_VIRTUAL_ID)});` +
+      `var __mikoFilename = __mikoLocated.path(${at}), __mikoDirname = __mikoLocated.dir(${at});`;
     return (
       head +
       code
-        .replace(FREE_DIRNAME, "__infDirname")
-        .replace(FREE_FILENAME, "__infFilename")
-        .replace(/import\.meta\.url\b/g, `__infLocated.url(${at})`)
+        .replace(FREE_DIRNAME, "__mikoDirname")
+        .replace(FREE_FILENAME, "__mikoFilename")
+        .replace(/import\.meta\.url\b/g, `__mikoLocated.url(${at})`)
     );
   }
   return (
-    `import * as __infLocated from ${JSON.stringify(LOCATED_VIRTUAL_ID)};` +
+    `import * as __mikoLocated from ${JSON.stringify(LOCATED_VIRTUAL_ID)};` +
     code
-      .replace(/import\.meta\.url\b/g, `__infLocated.url(${at})`)
-      .replace(/import\.meta\.dirname\b/g, `__infLocated.dir(${at})`)
-      .replace(/import\.meta\.filename\b/g, `__infLocated.path(${at})`)
+      .replace(/import\.meta\.url\b/g, `__mikoLocated.url(${at})`)
+      .replace(/import\.meta\.dirname\b/g, `__mikoLocated.dir(${at})`)
+      .replace(/import\.meta\.filename\b/g, `__mikoLocated.path(${at})`)
   );
 }
 
@@ -217,7 +217,7 @@ export function bundledPackagesPlugin(appRoot: string): Plugin {
   const appJson = readJson(join(appRoot, "package.json"));
   const shared = new Set(Object.keys(appJson.dependencies ?? {}));
   return {
-    name: "inf-bundled-packages",
+    name: "miko-bundled-packages",
     enforce: "pre",
     resolveId(source, importer) {
       if (source === LOCATED_VIRTUAL_ID) return source;

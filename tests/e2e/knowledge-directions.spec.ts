@@ -61,7 +61,7 @@ const PERSONAL = {
 
 /** The captain requested a journey of both record types and how Firstmate receives them. */
 test("directions stay distinct from personal facts in the browser and in Firstmate's served context", async () => {
-  const userDataDir = scratchDir("infinitary-knowledge-directions-");
+  const userDataDir = scratchDir("miko-crew-knowledge-directions-");
   await seedKnowledge(userDataDir);
   const knowledge = new KnowledgeService({
     dir: join(userDataDir, "knowledge"),
@@ -161,7 +161,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
         panelWords.knowledgePanelNotHeard(),
       );
       const direction = await app.page.evaluate(
-        (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+        (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
         DIRECTION.id,
       );
       expect(direction).toMatchObject({
@@ -238,7 +238,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
         );
     });
     const afterRead = await app.page.evaluate(
-      (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+      (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
       DIRECTION.id,
     );
     expect(afterRead.state === "ready" && afterRead.direction.history).toEqual(beforeHistory);
@@ -258,7 +258,7 @@ test("directions stay distinct from personal facts in the browser and in Firstma
  * catalog as every setting: one Activity line, and its reason kept.
  */
 test("a direction the captain chose on a crewmate's card is saved without him typing it", async () => {
-  const userDataDir = scratchDir("infinitary-relayed-direction-");
+  const userDataDir = scratchDir("miko-crew-relayed-direction-");
   const seen: RelayedDirectionSeen = { results: [] };
   const app = await launchApp({
     userDataDir,
@@ -272,7 +272,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.cards.list())).some(
+          (await app.page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.title === RELAYED_DIRECTION_CARD && !card.awaiting,
           ),
         { timeout: 45_000 },
@@ -292,7 +292,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
     // One Activity line, the trail every catalog change writes.
     const kept = ACTIONS.direction.done({ op: "add", text: RELAYED_DIRECTION, heard: false });
     expect(
-      (await app.page.evaluate(() => window.infinitary.feed.recent())).filter((line) =>
+      (await app.page.evaluate(() => window.mikocrew.feed.recent())).filter((line) =>
         line.text.endsWith(kept),
       ),
     ).toHaveLength(1);
@@ -301,7 +301,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
       await app.page.screenshot({ path: join(evidence, "relayed-direction-window.png") });
     }
     const listed = await app.page.evaluate(() =>
-      window.infinitary.plugins.read("knowledge.directions", { scope: "captain" }),
+      window.mikocrew.plugins.read("knowledge.directions", { scope: "captain" }),
     );
     expect(listed.state === "ready" && listed.rows.map(({ text }) => text)).toEqual([
       RELAYED_DIRECTION,
@@ -309,7 +309,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
     const saved = listed.state === "ready" ? listed.rows[0] : undefined;
     expect(saved).toMatchObject({ authority: "instruction", origin: "captain-turn" });
     const direction = await app.page.evaluate(
-      (id) => window.infinitary.plugins.read("knowledge.direction", { id }),
+      (id) => window.mikocrew.plugins.read("knowledge.direction", { id }),
       saved?.id ?? "",
     );
     const history = direction.state === "ready" ? direction.direction.history : [];
@@ -338,7 +338,7 @@ test("a direction the captain chose on a crewmate's card is saved without him ty
 
 /** The captain has eight current directions, five for this project; no archive is needed. */
 test("eight active directions survive carryover, stable restart, forget and purge without an old writer", async () => {
-  const userDataDir = scratchDir("infinitary-active-directions-");
+  const userDataDir = scratchDir("miko-crew-active-directions-");
   const seeded = await seedKnowledge(userDataDir);
   // Reconstitute the stopped pre-retirement schema. The reference family was
   // project-owned then; one captain-owned reference must remain unchanged.
@@ -371,7 +371,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
   db.close();
   const read = (app: Awaited<ReturnType<typeof launchApp>>, scope: string) =>
     app.page.evaluate(
-      (scope) => window.infinitary.plugins.read("knowledge.directions", { scope }),
+      (scope) => window.mikocrew.plugins.read("knowledge.directions", { scope }),
       scope,
     );
   const app = await launchApp({
@@ -391,12 +391,12 @@ test("eight active directions survive carryover, stable restart, forget and purg
     }
     await test.step("old project knowledge is removed, while captain-owned knowledge stays", async () => {
       const oldEntry = await app.page.evaluate(
-        (id) => window.infinitary.plugins.read("knowledge.entry", { id }),
+        (id) => window.mikocrew.plugins.read("knowledge.entry", { id }),
         seeded.pins,
       );
       expect(oldEntry.state).toBe("missing");
       const ownEntry = await app.page.evaluate(
-        (id) => window.infinitary.plugins.read("knowledge.entry", { id }),
+        (id) => window.mikocrew.plugins.read("knowledge.entry", { id }),
         seeded.website,
       );
       expect(ownEntry.state).toBe("ready");
@@ -440,7 +440,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
     const project = await read(again, HARBOR.id);
     expect(project.state === "ready" && project.total).toBe(5);
     const original = await again.page.evaluate(() =>
-      window.infinitary.plugins.read("knowledge.direction", { id: "current-direction-0" }),
+      window.mikocrew.plugins.read("knowledge.direction", { id: "current-direction-0" }),
     );
     expect(original.state === "ready" && original.direction.history).toHaveLength(1);
     if (!again.mockProvider) throw new Error("The scripted provider is required");
@@ -470,7 +470,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
     expect(left.state === "ready" && left.rows.map((row) => row.id)).not.toContain(
       "current-direction-0",
     );
-    await again.page.evaluate(() => window.infinitary.retention.purge());
+    await again.page.evaluate(() => window.mikocrew.retention.purge());
   } finally {
     await again.close();
   }
@@ -484,7 +484,7 @@ test("eight active directions survive carryover, stable restart, forget and purg
     const kept = await read(purged, "captain");
     expect(kept.state === "ready" && kept.rows).toEqual([]);
     const gone = await purged.page.evaluate(() =>
-      window.infinitary.plugins.read("knowledge.direction", { id: "current-direction-0" }),
+      window.mikocrew.plugins.read("knowledge.direction", { id: "current-direction-0" }),
     );
     expect(gone.state).toBe("missing");
   } finally {

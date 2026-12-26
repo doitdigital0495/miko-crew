@@ -8,7 +8,7 @@ import type { ResetOutsideKind } from "@core/reset/mark";
 import { withinMs } from "@core/reset/prepare";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { readStandIns } from "@core/standIns";
-import type { Spelling } from "@shared/codeNames";
+import type { IdentitySpelling } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BuildFlavor } from "@shared/userDataFolders";
@@ -36,7 +36,7 @@ import { leaveWorkHome } from "./workHome";
 /**
  * Where a reset runs and what it reaches outside the folder: shared by the
  * window's own reset and by a reset with no first mate running (the screens
- * shown when Infinitary cannot open, and the command; ./withoutFirstMate.ts).
+ * shown when Miko Crew cannot open, and the command; ./withoutFirstMate.ts).
  */
 export type ResetPlace = {
   dataDir: string;
@@ -47,7 +47,7 @@ export type ResetPlace = {
   work: {
     dataDir: string;
     flavor: BuildFlavor;
-    spelling: Spelling;
+    spelling: IdentitySpelling;
     serviceManager: ServiceManager | null;
   };
   /**
@@ -93,7 +93,7 @@ export function restartForReset(input: {
 }
 
 /**
- * Reset Infinitary as this app composes it (./running.ts). A run on the
+ * Reset Miko Crew as this app composes it (./running.ts). A run on the
  * person's own folder of a flavor also clears the password store and its
  * start entries now, and leaves the app's own files outside the folder to
  * the next start; an isolated or chosen folder reaches nothing outside it.
@@ -115,11 +115,11 @@ export function resetInApp(
       prepare: () =>
         ask.kind === "of-home"
           ? Promise.resolve()
-          : input.shell.dispatch("inf:app:reset-prepare", []),
+          : input.shell.dispatch("miko:app:reset-prepare", []),
       ...(ask.kind === "of-home"
         ? {
             askHome: async () => {
-              await input.shell.dispatch("inf:home-reset:start", []);
+              await input.shell.dispatch("miko:home-reset:start", []);
               return true;
             },
           }
@@ -210,7 +210,7 @@ export async function confirmPerson(
   home: string | null,
 ): Promise<boolean> {
   if (!authentication || !(await authentication.available().catch(() => false))) return true;
-  // macOS puts its own "Infinitary is trying to" before the reason.
+  // macOS puts its own "Miko Crew is trying to" before the reason.
   const reason = home
     ? platform === "darwin"
       ? m.resetConfirmReasonBothMac({ home })

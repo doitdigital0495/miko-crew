@@ -13,9 +13,9 @@ const TASK = "task-handing";
 
 describe("toolCallbacks", () => {
   // docs/helper.md, "Handed files": a computer that runs work sends each handed
-  // file to its home over inf:work:handover-file in pieces, before the report.
+  // file to its home over miko:work:handover-file in pieces, before the report.
   it("sends a report's handed file home in pieces before the report that names it", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("miko-crew-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const rows = ["date,description,amount,balance"];
     for (let day = 0; rows.length < 120_000; day++)
@@ -34,7 +34,7 @@ describe("toolCallbacks", () => {
       task: TASK,
       call: async (channel, fields) => {
         asked.push({ channel, fields: fields as Record<string, unknown> });
-        return channel === "inf:work:report" ? { text: "Report kept." } : { ok: true };
+        return channel === "miko:work:report" ? { text: "Report kept." } : { ok: true };
       },
       withDeadline: (_channel, run, toolSignal) => run(toolSignal ?? new AbortController().signal),
       log: () => {},
@@ -46,14 +46,14 @@ describe("toolCallbacks", () => {
     });
 
     expect(answer).toBe("Report kept.");
-    expect(asked.at(-1)?.channel).toBe("inf:work:report");
-    const report = workRequests["inf:work:report"].request.parse([
+    expect(asked.at(-1)?.channel).toBe("miko:work:report");
+    const report = workRequests["miko:work:report"].request.parse([
       { task: TASK, ...asked.at(-1)?.fields },
     ])[0];
     expect(report.declared?.files).toEqual([handed]);
     const pieces = asked.slice(0, -1).map(({ channel, fields }) => {
-      expect(channel).toBe("inf:work:handover-file");
-      return workRequests["inf:work:handover-file"].request.parse([{ task: TASK, ...fields }])[0];
+      expect(channel).toBe("miko:work:handover-file");
+      return workRequests["miko:work:handover-file"].request.parse([{ task: TASK, ...fields }])[0];
     });
     expect(pieces).toHaveLength(Math.ceil(statement.length / PLACED_COPY_CHUNK_BYTES));
     let offset = 0;
@@ -71,7 +71,7 @@ describe("toolCallbacks", () => {
   // refuses the whole story, so a story carrying sections goes only to a
   // home that lists the change, and the crewmate hears how to say it instead.
   it("sends a story's sections only to a home that draws them", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("miko-crew-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: Record<string, unknown>[] = [];
     const asks: TaskAsks = {
@@ -92,7 +92,7 @@ describe("toolCallbacks", () => {
     } as unknown as Parameters<NonNullable<ReturnType<typeof toolCallbacks>["onPrepareChange"]>>[0];
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["merge-card-files"] });
     expect(await older.onPrepareChange?.(story)).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
+      "Refused: the computer where your first mate lives runs an older Miko Crew whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
     );
     expect(asked).toEqual([]);
 
@@ -106,13 +106,13 @@ describe("toolCallbacks", () => {
 
   // Issue #755: an older home must not silently publish a story or accept a reconciliation without its commit words.
   it("forwards the author's squash text and reconciliation only to a home that can keep them", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("miko-crew-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const sent: unknown[] = [];
     const asks: TaskAsks = {
       task: TASK,
       call: async (channel, fields) => {
-        if (channel === "inf:work:prepare-change" || channel === "inf:work:open-change")
+        if (channel === "miko:work:prepare-change" || channel === "miko:work:open-change")
           sent.push(workRequests[channel].request.parse([{ task: TASK, ...fields }])[0].input);
         else throw new Error(`Unexpected request: ${channel}`);
         return { text: "kept" };
@@ -150,7 +150,7 @@ describe("toolCallbacks", () => {
   // answers whole, so a read that keeps only some fields goes only to a home
   // that lists the change.
   it("sends a read's fields only to a home that keeps them, and refuses it to an older one", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("miko-crew-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; fields: Record<string, unknown> }[] = [];
     const asks: TaskAsks = {
@@ -165,7 +165,7 @@ describe("toolCallbacks", () => {
     const input = { path: "/repos/octo/meter/issues/11", fields: ["state", "user.login"] };
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["card-sound-clips"] });
     expect(await older.onGithubRead?.(input)).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary that would send the whole answer, not only fields. Nothing was read.",
+      "Refused: the computer where your first mate lives runs an older Miko Crew that would send the whole answer, not only fields. Nothing was read.",
     );
     expect(await older.onGithubRead?.({ path: input.path })).toBe("read");
     expect(asked.map(({ fields }) => fields.input)).toEqual([{ path: input.path }]);
@@ -175,7 +175,7 @@ describe("toolCallbacks", () => {
       homeChanges: () => ["github-read-fields"],
     });
     expect(await newer.onGithubRead?.(input)).toBe("read");
-    const sent = workRequests["inf:work:github-read"].request.parse([
+    const sent = workRequests["miko:work:github-read"].request.parse([
       { task: TASK, ...asked.at(-1)?.fields },
     ])[0];
     expect(sent.input).toEqual(input);
@@ -184,7 +184,7 @@ describe("toolCallbacks", () => {
   // A reword sent to a home that cannot read it would be kept there as a
   // second write beside the one it rewords.
   it("sends a reword's replaces home only to a home that lists the change, and refuses it otherwise", async () => {
-    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const tasks = new PlacedTasks(scratchDir("miko-crew-tool-callbacks-"));
     const folders = tasks.ensure(TASK);
     const asked: { channel: string; fields: Record<string, unknown> }[] = [];
     const asks: TaskAsks = {
@@ -212,8 +212,8 @@ describe("toolCallbacks", () => {
       homeChanges: () => ["github-write-replaces"],
     });
     expect(await newer.onGithubWrite?.(reword)).toBe("Kept.");
-    expect(asked.map(({ channel }) => channel)).toEqual(["inf:work:github-write"]);
-    const [request] = workRequests["inf:work:github-write"].request.parse([
+    expect(asked.map(({ channel }) => channel)).toEqual(["miko:work:github-write"]);
+    const [request] = workRequests["miko:work:github-write"].request.parse([
       { task: TASK, ...asked[0]?.fields },
     ]);
     expect(request.input).toEqual(reword);
@@ -248,7 +248,7 @@ describe("asking ahead from a computer that runs work", () => {
       data: { rows: [] },
     });
     expect(asked.map((one) => [one.channel, (one.fields.input as { rows: unknown }).rows])).toEqual(
-      [["inf:work:ask-integrations-ahead", rows]],
+      [["miko:work:ask-integrations-ahead", rows]],
     );
   });
 

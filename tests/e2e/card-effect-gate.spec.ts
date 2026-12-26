@@ -27,8 +27,8 @@ import { shownCard } from "./stack";
 const SETTLE_MERGE = { kind: "merge", after: "close" } as const;
 const CARD_TITLE = "The work is ready";
 
-test("a card script calling inf.action for a settle at mount does not settle the task", async () => {
-  const userDataDir = scratchDir("infinitary-effect-gate-");
+test("a card script calling miko.action for a settle at mount does not settle the task", async () => {
+  const userDataDir = scratchDir("miko-crew-effect-gate-");
   const taskId = "gatetask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
@@ -62,7 +62,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
     meta: "crewmate 1",
     body:
       "<p>The work is ready to settle.</p><p role='status'>pending</p>" +
-      "<script>inf.action('land-it').then(function () {" +
+      "<script>miko.action('land-it').then(function () {" +
       "document.querySelector('[role=status]').textContent = 'settled';" +
       "}, function (error) {" +
       "document.querySelector('[role=status]').textContent = error.code;" +
@@ -95,13 +95,13 @@ test("a card script calling inf.action for a settle at mount does not settle the
     expect(existsSync(join(worktreeDir, "feature.txt"))).toBe(true);
     await expect(shownCard(page, CARD_TITLE)).toBeVisible();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", closedReason: null });
 
     // The captain's own click, on the host's chrome, still settles it.
     await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done", closedReason: "landed" });

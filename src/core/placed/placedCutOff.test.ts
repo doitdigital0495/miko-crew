@@ -392,7 +392,7 @@ function startHome(options: {
     toolsNow: (taskId) => supervisor.toolsNow(taskId),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -403,10 +403,10 @@ function startHome(options: {
     if (actor?.kind !== "device" || !isWorkInvokeChannel(channel))
       throw new Error(`Rejected ${channel}`);
     const [request] = parseInvokeRequest(channel, rawArgs);
-    if (channel === "inf:work:sign-in")
-      return signIns.step(actor.deviceId, request as InvokeRequest<"inf:work:sign-in">[0]);
-    if (channel === "inf:work:sign-ins")
-      return signIns.changed(actor.deviceId, request as InvokeRequest<"inf:work:sign-ins">[0]);
+    if (channel === "miko:work:sign-in")
+      return signIns.step(actor.deviceId, request as InvokeRequest<"miko:work:sign-in">[0]);
+    if (channel === "miko:work:sign-ins")
+      return signIns.changed(actor.deviceId, request as InvokeRequest<"miko:work:sign-ins">[0]);
     return placed.answer(actor.deviceId, channel, request as InvokeRequest<typeof channel>[0]);
   }) as CoreDispatch;
   let connection: HomeConnection | undefined;
@@ -460,7 +460,7 @@ async function world(options: { api?: boolean } = {}) {
   const api = await startStubApi(() => true);
   stops.push(() => api.close());
   const piRuntime = await piStubRuntime(api.url, { provider: "fm-placed", id: "stub-1" });
-  const userData = scratchDir("infinitary-placed-cutoff-home-");
+  const userData = scratchDir("miko-crew-placed-cutoff-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -482,7 +482,7 @@ async function world(options: { api?: boolean } = {}) {
     { locality: "elsewhere" },
   );
   await home.settled();
-  const dataDir = scratchDir("infinitary-placed-cutoff-computer-");
+  const dataDir = scratchDir("miko-crew-placed-cutoff-computer-");
   const joined = await joinHome({
     text: link,
     dataDir,
@@ -611,7 +611,7 @@ async function world(options: { api?: boolean } = {}) {
       startSignIns({
         ...start,
         tell: async (channel, args) => {
-          if (channel === "inf:work:sign-ins") await late;
+          if (channel === "miko:work:sign-ins") await late;
           return start.tell(channel, args);
         },
         accounts: async () => computerAccounts,

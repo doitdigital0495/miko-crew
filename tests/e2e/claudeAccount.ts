@@ -46,8 +46,8 @@ export async function launchSignedInClaude(
 /** INF-2384: connected-Claude journeys must reach the real account health path. */
 export async function expectClaudeConnected(page: Page, accountId: string): Promise<void> {
   const reading = await page.evaluate(async (id) => {
-    const account = (await window.infinitary.accounts.list()).find((each) => each.id === id);
-    const slots = await window.infinitary.models.slots();
+    const account = (await window.mikocrew.accounts.list()).find((each) => each.id === id);
+    const slots = await window.mikocrew.models.slots();
     return {
       accountId: id,
       connected: account?.connected,

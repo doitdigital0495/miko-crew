@@ -12,7 +12,7 @@ object EnglishWords : PhoneWords.Source {
     private class Message(val other: String, val one: String?)
 
     private val messages: Map<String, Message> by lazy {
-        val folder = File(System.getProperty("infinitary.catalog") ?: error("The build names the English catalog folder"))
+        val folder = File(System.getProperty("mikocrew.catalog") ?: error("The build names the English catalog folder"))
         folder.listFiles { file -> file.extension == "json" }.orEmpty().flatMap { file ->
             (PhoneJson.parse(file.readText()) as JsonObject).mapNotNull { (key, value) ->
                 value.text?.let { return@mapNotNull key to Message(it, null) }

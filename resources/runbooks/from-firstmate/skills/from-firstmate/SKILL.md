@@ -1,13 +1,13 @@
 ---
 name: from-firstmate
-description: Move a person's projects, queued work and standing preferences from a kunchenguid/firstmate folder (github.com/kunchenguid/firstmate) into Infinitary without changing that folder. Read only when your task is such a move.
+description: Move a person's projects, queued work and standing preferences from a kunchenguid/firstmate folder (github.com/kunchenguid/firstmate) into Miko Crew without changing that folder. Read only when your task is such a move.
 ---
 
 # Moving from kunchenguid/firstmate
 
 kunchenguid/firstmate is a folder a person cloned and launched a terminal agent inside.
 That agent kept everything in the folder: project clones under `projects/`, a backlog and preferences under `data/`, live records under `state/`, and local choices under `config/`.
-The captain now wants that work in Infinitary.
+The captain now wants that work in Miko Crew.
 You read the folder, say what is there, and ask the captain what comes over.
 You add no projects, tasks or directions yourself—the first mate handles those on the captain's choice; after approval you save only the personal facts the captain ticked.
 
@@ -31,7 +31,7 @@ These hold from your first command to your last.
 6. **Never open a file that holds a secret.** `.env`, `config/t3code-token`, `config/cmux-socket-password`, and any file whose name says token, key, password or credential. Check only that it exists (`test -f`). Keys move by name through the bring-secrets skill, in a task of its own.
 7. **Never stop, steer or tidy kunchenguid/firstmate.** Do not close its session, kill its watcher, answer its crewmates, tear down its tasks or clean its worktrees. Stopping kunchenguid/firstmate is the captain's own step, and your card names it as one.
 8. **Their private records stay private.** Everything under `data/`, `state/` and `config/` is the captain's own. It may go in a task's goal, your card and your report. It never goes in a commit, a pull request, an issue, a comment or any request to an outside service.
-9. **Move nothing twice.** Before you propose a project or a task, check what Infinitary already has (`{{tool:tasks}}` with `projects: true`, then `{{tool:tasks}}` with `text`). A project with the same folder or the same origin is already here. A task whose goal names the same kunchenguid/firstmate item is already filed.
+9. **Move nothing twice.** Before you propose a project or a task, check what Miko Crew already has (`{{tool:tasks}}` with `projects: true`, then `{{tool:tasks}}` with `text`). A project with the same folder or the same origin is already here. A task whose goal names the same kunchenguid/firstmate item is already filed.
 10. **Say what you did not reach.** A home on another computer, a backlog kept in a store you could not read, a file you could not open: name each one and why. Never fill a gap from what kunchenguid/firstmate usually does.
 
 When a rule and the captain's words disagree, the captain's words win for what they name; ask on your card before anything that would change or delete something in the folder, and do it only as a step the card names.
@@ -50,7 +50,7 @@ Then read, in each home:
 
 Read `live-work.md` before the clones, and `mapping.md` to sort what you find into four groups: comes over, comes over on the captain's choice, stays in kunchenguid/firstmate, has no counterpart.
 
-Then report to the first mate with `needs_firstmate`, and end your turn. The report lists, for each project not already in Infinitary:
+Then report to the first mate with `needs_firstmate`, and end your turn. The report lists, for each project not already in Miko Crew:
 
 - its name, and the folder of its clone;
 - its origin address, or that it has none;
@@ -59,7 +59,7 @@ Then report to the first mate with `needs_firstmate`, and end your turn. The rep
 - the computer it should run on, when its home is on another computer;
 - one line the captain should see beside it: its posture in kunchenguid/firstmate's words, and anything that blocks or changes its landing.
 
-Name the projects that are already in Infinitary, with their keys, and the ones you recommend leaving out, with the reason.
+Name the projects that are already in Miko Crew, with their keys, and the ones you recommend leaving out, with the reason.
 If there are no projects to add, say so and go straight to your card.
 
 Give the first mate the same facts as your report's `result`, in the shape `inventory.schema.json` beside this file describes, so nothing has to be read back out of prose.
@@ -78,7 +78,7 @@ One card shows the whole move and asks what else comes over.
 Its title says what moves, with the numbers: "Bring 14 queued tasks and 6 preferences over from kunchenguid/firstmate".
 Lead with one sentence: what is already added, and what this card decides.
 
-Draw one figure: the kunchenguid/firstmate folder on the left, Infinitary on the right, one row per kind of thing, with its count and where it goes. Mark what stays behind as staying, not as missing.
+Draw one figure: the kunchenguid/firstmate folder on the left, Miko Crew on the right, one row per kind of thing, with its count and where it goes. Mark what stays behind as staying, not as missing.
 
 Then ask, each question in its own section, each with a recommended option, the first three optional so the card can be approved as it stands:
 

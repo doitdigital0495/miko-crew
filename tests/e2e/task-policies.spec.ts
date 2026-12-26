@@ -115,7 +115,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
   try {
     await resizeWindow(app.app, app.page, { width: 1440, height: 1000 });
     await openRecord(app, task.key, true);
-    const detail = () => app.page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+    const detail = () => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
     await expect(recordFact(app.page, "merging")).toContainText(POLICY_MERGING_WORDS.off);
     const changed = await edit(
       app,
@@ -244,11 +244,11 @@ for (const checks of ["success", "failure"] as const)
         timeout: 30_000,
       });
       const key = await taskKey(app.page, title);
-      const row = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      const row = (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (task) => task.key === key,
       );
       if (!row) throw new Error("Ready task missing");
-      const detail = () => app.page.evaluate((id) => window.infinitary.tasks.detail(id), row.id);
+      const detail = () => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), row.id);
       github.setChecks([{ name: "linux-checks", status: "completed", conclusion: checks }]);
       const result = await edit(
         app,

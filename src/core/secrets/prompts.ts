@@ -16,7 +16,7 @@ export type SecretPrompting = <T>(
  * The system prompts open for a use card's answers (docs/secrets.md, "Trusted
  * approvals"). A press takes its card down before the system asks, so a card
  * says where the password is awaited, and the prompt is ended once none of its
- * uses still waits or Infinitary stops.
+ * uses still waits or Miko Crew stops.
  */
 export class SecretPrompts {
   private readonly open = new Map<AbortController, { card: string; requests: readonly string[] }>();

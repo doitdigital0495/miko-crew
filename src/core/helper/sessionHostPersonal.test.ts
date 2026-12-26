@@ -45,7 +45,7 @@ function plantSkill(home: string, name: string, description: string): void {
 
 /** The computer's own home folder, which the home's crew must never read once the home sends its set. */
 function computerHome(): void {
-  const own = scratchDir("infinitary-personal-computer-");
+  const own = scratchDir("miko-crew-personal-computer-");
   put(join(own, "AGENTS.md"), "The computer's own rule.\n");
   plantSkill(own, "computer-rivets", "The computer's own skill.");
   vi.stubEnv("HOME", own);
@@ -53,7 +53,7 @@ function computerHome(): void {
 
 async function servedOn(at: Awaited<ReturnType<typeof placed>>, turn: number): Promise<string> {
   model([{ text: "Done." }]);
-  await at.order("inf:session:prompt", [{ orderId: `rows:${turn}`, task: TASK, text: "Go." }]);
+  await at.order("miko:session:prompt", [{ orderId: `rows:${turn}`, task: TASK, text: "Go." }]);
   await at.ended(turn);
   return JSON.stringify(api.requests.at(-1)?.body?.system ?? "");
 }
@@ -61,7 +61,7 @@ async function servedOn(at: Awaited<ReturnType<typeof placed>>, turn: number): P
 describe("the home's personal instructions on a computer that runs work", () => {
   it("keeps one fingerprint on both computers after an edit on the home, and its crew never reads the computer's own files", async () => {
     computerHome();
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("miko-crew-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     plantSkill(home, "home-rivets", "The home's skill.");
     put(join(home, ".agents", "skills", "home-rivets", "scripts", "count.sh"), "echo 2\n");
@@ -80,7 +80,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
       devices: {
         ask: async (_device, channel, args) => {
           sent.push(channel);
-          return at.order(channel as "inf:session:personal", args);
+          return at.order(channel as "miko:session:personal", args);
         },
         inReach: () => true,
         version: () => ({
@@ -95,12 +95,12 @@ describe("the home's personal instructions on a computer that runs work", () => 
     const kept = join(at.dataDir, "personal", "current");
 
     // Before the home sends anything the computer keeps no version.
-    const first = await at.order("inf:session:roster", []);
+    const first = await at.order("miko:session:roster", []);
     expect(first.personal).toBeUndefined();
     sync.heard(at.deviceId, first.personal);
     await sync.bring(at.deviceId);
     const before = (await set.current()).version;
-    expect((await at.order("inf:session:roster", [])).personal).toEqual(before);
+    expect((await at.order("miko:session:roster", [])).personal).toEqual(before);
     expect(personalFingerprintOf(kept)).toBe(before.version);
 
     // An edit on the home is a new version, sent once and kept with the same fingerprint.
@@ -109,13 +109,13 @@ describe("the home's personal instructions on a computer that runs work", () => 
     await sync.bring(at.deviceId);
     const after = (await set.current()).version;
     expect(after.version).not.toBe(before.version);
-    expect(sent).toEqual(["inf:session:personal", "inf:session:personal"]);
-    const roster = await at.order("inf:session:roster", []);
+    expect(sent).toEqual(["miko:session:personal", "miko:session:personal"]);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.personal).toEqual(after);
     expect(personalFingerprintOf(kept)).toBe(after.version);
 
     // A crewmate opened there reads that version, and nothing of the computer's own.
-    const { state } = await at.order("inf:session:open", [
+    const { state } = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, personalResources: true } },
     ]);
     expect(state?.personal).toEqual(after);
@@ -135,7 +135,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
   // open conversation's skill scripts were reading, mid-run.
   it("keeps the version an open conversation read until that conversation ends", async () => {
     computerHome();
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("miko-crew-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     plantSkill(home, "report-builder", "Builds a report from its own templates.");
     put(
@@ -152,7 +152,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     });
     const keep = async () => {
       const { version, files } = await set.read();
-      await at.order("inf:session:personal", [
+      await at.order("miko:session:personal", [
         {
           version: version.version,
           since: version.since,
@@ -167,7 +167,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     };
     const personal = join(at.dataDir, "personal");
     const first = await keep();
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, personalResources: true } },
     ]);
     const system = await servedOn(at, 1);
@@ -200,7 +200,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     expect(existsSync(join(personal, `v-${first}`))).toBe(true);
 
     // Once it ends, only the version kept now stays.
-    await at.order("inf:session:close", [{ orderId: "close:1", task: TASK }]);
+    await at.order("miko:session:close", [{ orderId: "close:1", task: TASK }]);
     expect(readdirSync(personal).sort()).toEqual(
       ["current", `v-${second}`, `v-${second}.json`].sort(),
     );
@@ -208,7 +208,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
 
   it("lets a version go once no conversation opened from it, even when the commit name could not be read", async () => {
     computerHome();
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("miko-crew-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     const commitName = vi.fn(async () => {
       throw new Error("The saved commit identity could not be read.");
@@ -223,7 +223,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     });
     const keep = async () => {
       const { version, files } = await set.read();
-      await at.order("inf:session:personal", [
+      await at.order("miko:session:personal", [
         {
           version: version.version,
           since: version.since,
@@ -238,7 +238,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
     const personal = join(at.dataDir, "personal");
     const first = await keep();
     await expect(
-      at.order("inf:session:open", [
+      at.order("miko:session:open", [
         { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, personalResources: true } },
       ]),
     ).rejects.toThrow("The saved commit identity could not be read.");
@@ -255,7 +255,7 @@ describe("the home's personal instructions on a computer that runs work", () => 
   it("reads the computer's own files for a home that sends no set", async () => {
     computerHome();
     const at = await placed({ personal: true });
-    const { state } = await at.order("inf:session:open", [
+    const { state } = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, personalResources: true } },
     ]);
     expect(state?.personal).toBeUndefined();

@@ -114,7 +114,7 @@ async function unchanged(bound: BoundSource): Promise<boolean> {
 /**
  * Runs or reads the bound source once and answers its output in one buffer
  * inside this process. A program starts with the short list of base
- * variables a recipient keeps and none of Infinitary's secrets; its error
+ * variables a recipient keeps and none of Miko Crew's secrets; its error
  * output goes nowhere, and its output reaches only a pipe, never a file. It
  * is stopped when it runs past `limitMs` or prints more than
  * `BRING_OUTPUT_MAX_BYTES`. A file is read where it is, and a file whose

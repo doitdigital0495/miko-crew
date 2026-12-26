@@ -23,14 +23,14 @@ describe("a conversation held on a computer that runs work", () => {
     const controller = new AbortController();
     const at = await placed({ toolSignal: controller.signal });
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Wait for this report." } }] },
       { text: "Checking what happened before asking again." },
     ]);
     const from = api.requests.length;
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "provider-abort", task: TASK, text: "Report." },
       ]);
       await report.reached;
@@ -45,9 +45,9 @@ describe("a conversation held on a computer that runs work", () => {
       await at.inReach();
       report.open();
       await at.ended(1);
-      expect(at.home.asked.filter((request) => request.channel === "inf:work:report")).toHaveLength(
-        1,
-      );
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
       console.info(
         "Claude give-up: callback withdrawn without advancing the 24-day timer; no resend on return.",
       );
@@ -76,10 +76,10 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed({ toolSignal: controller.signal });
     await at.open();
     // The card asks after the events before it, so held here it never goes out.
-    const events = at.home.hold("inf:work:events");
+    const events = at.home.hold("miko:work:events");
     model([completionCard, { text: "The completion was refused." }]);
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "refusal-cancel", task: TASK, text: "Show the review." },
       ]);
       await events.reached;
@@ -95,13 +95,13 @@ describe("a conversation held on a computer that runs work", () => {
       await expect
         .poll(
           () =>
-            at.home.effects.filter((effect) => effect.channel === "inf:work:card-refused").length,
+            at.home.effects.filter((effect) => effect.channel === "miko:work:card-refused").length,
         )
         .toBe(1);
       await at.ended(1);
-      expect(at.home.asked.filter((request) => request.channel === "inf:work:card")).toEqual([]);
+      expect(at.home.asked.filter((request) => request.channel === "miko:work:card")).toEqual([]);
       expect(
-        at.home.effects.find((effect) => effect.channel === "inf:work:card-refused")?.request
+        at.home.effects.find((effect) => effect.channel === "miko:work:card-refused")?.request
           .refusal,
       ).toMatchObject({ title: "Review this change", why: expect.stringContaining("not sent") });
     } finally {
@@ -116,12 +116,12 @@ describe("a conversation held on a computer that runs work", () => {
       const controller = new AbortController();
       const at = await placed({ toolSignal: controller.signal });
       await at.open();
-      const card = at.home.hold("inf:work:card");
+      const card = at.home.hold("miko:work:card");
       model([completionCard, { text: "Checking whether the card is up." }]);
       const from = api.requests.length;
       try {
         if (cause === "Claude gives up") {
-          await at.order("inf:session:prompt", [
+          await at.order("miko:session:prompt", [
             { orderId: "unknown-card", task: TASK, text: "Show the review." },
           ]);
           await card.reached;
@@ -129,7 +129,7 @@ describe("a conversation held on a computer that runs work", () => {
         } else {
           vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
           try {
-            await at.order("inf:session:prompt", [
+            await at.order("miko:session:prompt", [
               { orderId: "unknown-card", task: TASK, text: "Show the review." },
             ]);
             await card.reached;
@@ -146,11 +146,11 @@ describe("a conversation held on a computer that runs work", () => {
         // The home shows it after the conversation stopped waiting.
         card.open();
         await at.ended(1);
-        expect(at.home.effects.filter((effect) => effect.channel === "inf:work:card")).toHaveLength(
-          1,
-        );
         expect(
-          at.home.asked.filter((request) => request.channel === "inf:work:card-refused"),
+          at.home.effects.filter((effect) => effect.channel === "miko:work:card"),
+        ).toHaveLength(1);
+        expect(
+          at.home.asked.filter((request) => request.channel === "miko:work:card-refused"),
         ).toEqual([]);
       } finally {
         card.open();
@@ -161,18 +161,18 @@ describe("a conversation held on a computer that runs work", () => {
   // Intent: review d0c421b2 F1/F5: name a reachable check for changes and call a read a request.
   it.each([
     {
-      channel: "inf:work:github-write",
+      channel: "miko:work:github-write",
       name: "github_write",
       args: { method: "POST", path: "/repos/fixture/site/issues", body: "{}" },
       words: "Read the affected item where your project lives",
     },
     {
-      channel: "inf:work:tasks",
+      channel: "miko:work:tasks",
       name: "tasks",
       args: {},
       words: "the request was sent, but its answer did not arrive",
     },
-    { channel: "inf:work:events", name: "tasks", args: {}, words: "the request was not sent" },
+    { channel: "miko:work:events", name: "tasks", args: {}, words: "the request was not sent" },
   ])(
     "explains an unanswered $channel accurately (INF-312 review)",
     async ({ channel, name, args, words }) => {
@@ -183,7 +183,7 @@ describe("a conversation held on a computer that runs work", () => {
       const from = api.requests.length;
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
       try {
-        await at.order("inf:session:prompt", [
+        await at.order("miko:session:prompt", [
           { orderId: `words:${name}`, task: TASK, text: "Check it." },
         ]);
         await held.reached;
@@ -216,7 +216,7 @@ describe("a conversation held on a computer that runs work", () => {
     const folders = placedTaskFolders(join(at.dataDir, "tasks"), TASK);
     writeFileSync(join(folders.evidence, "first.png"), png());
     writeFileSync(join(folders.evidence, "second.png"), png(5));
-    const first = at.home.hold("inf:work:picture");
+    const first = at.home.hold("miko:work:picture");
     model([
       {
         tools: [
@@ -236,7 +236,7 @@ describe("a conversation held on a computer that runs work", () => {
     const from = api.requests.length;
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"], shouldAdvanceTime: true });
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "multipart-deadline", task: TASK, text: "Show it." },
       ]);
       await first.reached;
@@ -263,10 +263,10 @@ describe("a conversation held on a computer that runs work", () => {
       await returnHome();
       await advanceToDay(10);
       first.open();
-      const second = at.home.hold("inf:work:picture");
+      const second = at.home.hold("miko:work:picture");
       await second.reached;
       expect(
-        at.home.effects.filter((effect) => effect.channel === "inf:work:picture"),
+        at.home.effects.filter((effect) => effect.channel === "miko:work:picture"),
       ).toHaveLength(1);
       await at.stopHome();
       await advanceToDay(24);
@@ -284,7 +284,7 @@ describe("a conversation held on a computer that runs work", () => {
       await advanceToDay(30);
       second.open();
       await at.ended(1);
-      expect(at.home.effects.filter((effect) => effect.channel === "inf:work:card")).toHaveLength(
+      expect(at.home.effects.filter((effect) => effect.channel === "miko:work:card")).toHaveLength(
         0,
       );
       console.info(
@@ -301,18 +301,18 @@ describe("a conversation held on a computer that runs work", () => {
   it("ends a request the home never answers at the interrupt, and drops the late answer (INF-7527)", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Wait for this report." } }] },
       { text: "Checking whether the report arrived before repeating it." },
     ]);
     const from = api.requests.length;
     try {
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "interrupt:1", task: TASK, text: "Report." },
       ]);
       await report.reached;
-      await at.order("inf:session:abort", [{ orderId: "stop:interrupt", task: TASK }]);
+      await at.order("miko:session:abort", [{ orderId: "stop:interrupt", task: TASK }]);
       await at.ended(1);
       // The model was asked once in that turn: the interrupt's answer did not carry it on.
       expect(api.requests.length - from).toBe(1);
@@ -320,7 +320,7 @@ describe("a conversation held on a computer that runs work", () => {
       await at.dropAndReturn();
       // The home answers only now; the next turn hears the interrupt's answer, never this one.
       report.open();
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "interrupt:2", task: TASK, text: "Did the report arrive?" },
       ]);
       await at.ended(2);
@@ -329,10 +329,10 @@ describe("a conversation held on a computer that runs work", () => {
       );
       expect(transcript).toContain("conversation stopped waiting");
       expect(transcript).toContain("the change may already be done");
-      expect(transcript).not.toContain("inf:work:report done");
-      expect(at.home.asked.filter((request) => request.channel === "inf:work:report")).toHaveLength(
-        1,
-      );
+      expect(transcript).not.toContain("miko:work:report done");
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
     } finally {
       report.open();
     }
@@ -343,26 +343,26 @@ describe("a conversation held on a computer that runs work", () => {
     const claude = await scriptedClaudeWorld();
     const at = await placed({ claude });
     const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     try {
-      await at.order("inf:session:open", [{ orderId: "open:claude", task: TASK, spec }]);
+      await at.order("miko:session:open", [{ orderId: "open:claude", task: TASK, spec }]);
       claude.answer({ tool: "report", args: { text: "Wait for this report." }, answer: "Sent." });
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "interrupt:claude:1", task: TASK, text: "Report." },
       ]);
       await report.reached;
-      await at.order("inf:session:abort", [{ orderId: "stop:claude", task: TASK }]);
+      await at.order("miko:session:abort", [{ orderId: "stop:claude", task: TASK }]);
       await at.ended(1);
       // A request still waiting would be asked again on the new connection.
       await at.dropAndReturn();
       claude.answer({ text: "Checking whether the report arrived before repeating it." });
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "interrupt:claude:2", task: TASK, text: "Did the report arrive?" },
       ]);
       await at.ended(2);
-      expect(at.home.asked.filter((request) => request.channel === "inf:work:report")).toHaveLength(
-        1,
-      );
+      expect(
+        at.home.asked.filter((request) => request.channel === "miko:work:report"),
+      ).toHaveLength(1);
     } finally {
       report.open();
       claude.endClient();

@@ -1,6 +1,6 @@
 # Home feed
 
-Fork infrastructure for the home computer: a systemd user timer that mirrors the fork's published GitHub releases into the folder the home serves as its update source (`docs/alpha.md`, "Fork releases"). It changes nothing in the app and nothing for other Infinitary users.
+Fork infrastructure for the home computer: a systemd user timer that mirrors the fork's published GitHub releases into the folder the home serves as its update source (`docs/alpha.md`, "Fork releases"). It changes nothing in the app and nothing for other Miko Crew users.
 
 ## What it does
 

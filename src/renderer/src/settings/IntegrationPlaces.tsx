@@ -118,7 +118,7 @@ export function TaskYeses({
         {shown.map((task) => (
           <li key={task.task} data-integration-task-yes={task.key ?? task.task}>
             <span className="fm-integrations-task-yes-title">
-              {task.key ? <span className="inf-mono">{task.key}</span> : null} {task.title}
+              {task.key ? <span className="miko-mono">{task.key}</span> : null} {task.title}
             </span>
             {task.yeses.map((yes) => (
               <span

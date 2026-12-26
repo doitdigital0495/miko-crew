@@ -48,7 +48,7 @@ export type LateTaskFacts = Partial<
 /**
  * The task protocol's emitter (P3): every committed TaskService write
  * becomes task_changed / task_event FmEvents through the event seam and
- * one coalesced inf:tasks board push, rebuilt from SQLite after the commit.
+ * one coalesced miko:tasks board push, rebuilt from SQLite after the commit.
  */
 export function startHomeTaskProtocol({
   tasks,

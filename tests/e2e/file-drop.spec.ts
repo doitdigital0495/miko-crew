@@ -37,11 +37,11 @@ let launched: LaunchedApp;
 let files: string;
 
 test.beforeAll(async () => {
-  files = scratchDir("infinitary-file-drop-files-");
+  files = scratchDir("miko-crew-file-drop-files-");
   launched = await launchApp({
     scenarios: [firstmateThread],
     withMockProvider: true,
-    userDataDir: scratchDir("infinitary-file-drop-"),
+    userDataDir: scratchDir("miko-crew-file-drop-"),
   });
 });
 
@@ -287,7 +287,7 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
   const deliveredPath = match?.[1] ?? "";
   const taskId = await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     title,
   );
   expect(taskId).toBeDefined();

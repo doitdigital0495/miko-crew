@@ -443,7 +443,7 @@ async function runCommand(
   switch (command) {
     case "--version":
     case "version":
-      io.say([`Infinitary ${context.version} · contract ${PROTOCOL_VERSION}`]);
+      io.say([`Miko Crew ${context.version} · contract ${PROTOCOL_VERSION}`]);
       return 0;
     case "status":
       if (rest.length > 0) break;
@@ -765,7 +765,7 @@ async function runCommand(
       if (!started.ok) {
         // Task Scheduler starts this run every minute, joined or not.
         if (started.reason === "not-joined" && inBackground) await stopUnjoinedTask(inBackground);
-        // Work a newer Infinitary saved is not started on again and again.
+        // Work a newer Miko Crew saved is not started on again and again.
         if (started.reason === "newer" && inBackground) await pauseNewerWork(inBackground);
         return 1;
       }

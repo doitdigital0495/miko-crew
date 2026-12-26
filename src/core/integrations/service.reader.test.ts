@@ -17,7 +17,7 @@ import type { IntegrationBinding } from "./binding";
  */
 describe("an unsafe data reader's integrations", () => {
   function fixture() {
-    const store = new IntegrationSettingsStore(scratchDir("infinitary-reader-integrations-"));
+    const store = new IntegrationSettingsStore(scratchDir("miko-crew-reader-integrations-"));
     const notes = ["Call the dentist to move Thursday's cleaning"];
     const mcp: IntegrationBinding = {
       kind: "mcp",

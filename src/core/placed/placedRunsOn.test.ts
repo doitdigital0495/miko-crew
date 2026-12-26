@@ -142,7 +142,7 @@ describe("a project that runs on a computer that runs work", () => {
     await home.supervisor.starts.dispatchQueuedTask("t-next");
     // The home names its branch from the title and the task's code, and the
     // computer makes that branch (INF-4195's plan, piece 2).
-    await expect.poll(() => home.tasks.get("t-next")?.branch).toBe("inf/footer-t-ne");
+    await expect.poll(() => home.tasks.get("t-next")?.branch).toBe("miko/footer-t-ne");
     expect(home.tasks.get("t-next")).toMatchObject({
       status: "active",
       deviceId: at.deviceId,
@@ -155,7 +155,7 @@ describe("a project that runs on a computer that runs work", () => {
       .poll(() => home.cards().find((card) => card.title === "Footer started"))
       .toMatchObject({ meta: "footer", place: "as Builder" });
     expect(await git(at.folders("t-next").work, ["symbolic-ref", "--short", "HEAD"])).toBe(
-      "inf/footer-t-ne",
+      "miko/footer-t-ne",
     );
 
     home.repos.setRunsOn(repo.id, null);
@@ -275,7 +275,7 @@ describe("a task's own Runs on", () => {
       shape: { runs_on_ask: "Mac mini" },
     });
     expect(crewmate).not.toBe("queued");
-    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^inf\//);
+    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^miko\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
       deviceId: at.deviceId,
@@ -312,7 +312,7 @@ describe("a task's own Runs on", () => {
       shape: { runs_on_ask: at.deviceId },
     });
     expect(crewmate).not.toBe("queued");
-    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^inf\//);
+    await expect.poll(() => home.tasks.get(taskId)?.branch).toMatch(/^miko\//);
     expect(home.tasks.get(taskId)).toMatchObject({
       status: "active",
       deviceId: at.deviceId,
@@ -661,7 +661,7 @@ describe("a task's own Runs on", () => {
     const home = at.home();
     const { repo } = await adoptHere(home.repos, project.home);
     const { repo: notes } = await home.repos.setup({ kind: "init", name: "notes" });
-    const personal = home.repos.ensurePersonal(scratchDir("infinitary-placed-personal-"));
+    const personal = home.repos.ensurePersonal(scratchDir("miko-crew-placed-personal-"));
     const refusal = (id: string, ask: string | null = at.deviceId) =>
       home.supervisor.placement.runsOnRefusal(id, ask)?.replace(recordOf(home, id).key, "KEY");
 

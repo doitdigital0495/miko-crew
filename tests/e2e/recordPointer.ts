@@ -11,7 +11,7 @@ import { expandDock, expectRecordBody, openGroup, pressRow, recordFrame } from "
 export const POINTER_TASK = "record-pointer";
 
 export function pointerRecordHome(options: { revisedBrief?: boolean } = {}): string {
-  const userDataDir = scratchDir("infinitary-record-pointer-");
+  const userDataDir = scratchDir("miko-crew-record-pointer-");
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });
@@ -47,7 +47,7 @@ type PointerWindow = typeof window & {
  * no synthetic click, manual toggle, or product hook substitutes for a press.
  */
 export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), POINTER_TASK);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), POINTER_TASK);
   await expandDock(page, "now");
   await openGroup(page, "landed");
   await pressRow(page, detail.key);
@@ -66,7 +66,7 @@ export async function mountPointerRecord(page: Page): Promise<TaskDetail> {
     Object.assign(window, {
       pushRecord: (value: unknown) => subscriptions["tasks.detail"]?.(value),
       pushRecordBoard: () => subscriptions["tasks.board"]?.({ tasks: [] }),
-      inf: {
+      miko: {
         // Activity is its own tab (INF-2261); the window names the view.
         state: { openSections: [], view: "activity" },
         onState: () => () => {},

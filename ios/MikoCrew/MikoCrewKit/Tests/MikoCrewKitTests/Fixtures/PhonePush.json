@@ -1,0 +1,213 @@
+{
+  "source": "Sealed by sealCardPush and sealWithdrawal in src/core/phonePush.ts, the computer's own sealing: card, reply, otherKey, withdrawal and otherKeyWithdrawal under `key`'s computer or another, second and secondWithdrawal under `secondKey`, a second computer's key, and glanced and glancedWithdrawal under `key`, each carrying the widget's facts `glanceOf` (src/core/phoneGlance.ts) reads from the board and cards of PhoneProjectFocus.generated.json.",
+  "key": "oNs7mZhA3wzAypQhUqwm_RMYpEqs-gI0LeIgqHMlzdA",
+  "card": {
+    "sealed": "Ur-bq-Ez82sRol4-ANSAKW1HxgOsDM_b2qqD7mTHmBe7-t_3Tl1XbuArTorTP6ectrR3WjjkbcaiZIE_1-LTobuNWJpdaUZGqKhwohpMAJB6EaeWUAG3k4KzrPeh5_JR1oUA4o7pQzylBQ4StP1xRGB8RfXPyzbFhZ_FnSPBXXSFStYT3YbT6Io17kTxaNDg-kV5Bq0VWYmx9MCoVDA",
+    "opens": {
+      "v": 1,
+      "kind": "card",
+      "cardId": "card-7f3a9c1e-plan-launch-week",
+      "title": "Plan the launch week",
+      "body": "Three dates fit; pick one."
+    }
+  },
+  "reply": {
+    "sealed": "GKxncEYn359E6Km6ID_KwXx_pNHL06qJ3Dp1i5ZP1jVfD7hUSRMCghrhActJUXjdLtTIHFqwBfd_QnxweNGz9ipO6BMlAzq_OzUTp0UtrdsCrgjQ23ay1PYeVu4OllNzX01cF8HDVzWd8pS1Jom7hMKoc2SMnVoynWCLaEOBFEc5t1iq1uFNzrVo4qu1I68gR8UkJKOo-vvu8Weu3BqAPs1jdMsotmqoQJK70DTdl9nFEox3uDinLVJXkowUxnQf0mSoI_ZkNb93o7BK3eVPSAuqljp-Fmi7WiUKZP6FU-_N0H8LuhrULeA_pQWkBcsPuXd9wrYGu5s",
+    "opens": {
+      "v": 1,
+      "kind": "reply",
+      "cardId": "card-2b81d0aa-review-onboarding",
+      "title": "Überarbeitung des Onboardings – 初回起動の見直し",
+      "body": "I moved the welcome step after sign-in, as you asked.",
+      "push": "q3Vn8yLk0TfA"
+    }
+  },
+  "otherKey": {
+    "sealed": "wyRPDjr4fj78J9BNdqRqMsvNGk898SxID1izdpAclgCSJOSffZn99a4oiRdNsraWA0MyXasKXHOE8_Kyr6sY-seXTu3onFt3dS6DdtbmEu3I55YFB_uHfFrk53qfjOmRpNwohmhngAdPW23YbVgNiPQj1nygKeZsTClAYOGWV06s7x7mxp20hJ-yJ029RpOu7ioK60zJB8Ar0L_kfvI"
+  },
+  "withdrawal": {
+    "sealed": "HPnFTNcLar6HOazA6WkGyyhk9vf3RVS5qPUbDpd4T-X08JUKPDhlISxrtZx9Tdp2eX8PlE_fJ79p1BB0G8K66afLvWvxWy-tQt1WMbUDcbIdG-XKHnFPib4dtoklSMGbG2bFJe--Pv4Qi59ZURuTFF-UxVonwPag8tHsmbcM-wNYNHUEGOe-S9Om34-sm2ljZo6KYTxgGPSo8AKiA02YYamsGUxsErHGJH5iNSzyG0RY03LAZeqNAtuzlSIR_LfAvp0zD04-HQTLMB1fU_lx0ICEpqiypO9h1VTy",
+    "opens": {
+      "v": 1,
+      "kind": "withdraw",
+      "cards": [
+        {
+          "cardId": "card-2b81d0aa-review-onboarding",
+          "pushes": [
+            "q3Vn8yLk0TfA"
+          ]
+        },
+        {
+          "cardId": "card-7f3a9c1e-plan-launch-week",
+          "pushes": [
+            "Hs2pW9cXe4Rm",
+            "b7JtQ0uZa1Nd"
+          ]
+        }
+      ]
+    }
+  },
+  "otherKeyWithdrawal": {
+    "sealed": "BBc4OugOzwLuiyqQJXmC5oDHqPLvk_x0ph9wk88ckIaO43MoLdftS2sq0B24opDX5wqc58OhVzfsOHEKlEd9exrx3CazJU8kYHhNkSSTin4DUyvGWQVdLJWMWHocDSS1TC3gCxCdTLcq0-B1HNjINqCyKPMZO6Wgv-UVyXEbHkUvKbNzBBCShcvFABaeHa6T2MFE-fX4ukm1P9hILu9TpXmq76mN2OOPBrp8rVKC5PighSQMxwoxVwpVeQTiiyOWIhtMNiGQvARRo4YJaFH7DJ5hxG-6EGFDRdmn"
+  },
+  "secondKey": "8CKlNdRKsHTorqUuVlUD-3wZg-dkEsZ-Tzn5pwhL3sE",
+  "second": {
+    "sealed": "PLR2fANuD1PdN60qwrHg-0zKlJheo8elqcklR79gePkuirAsx2b8LdIkGDIrnv0ah1p-jVBFhBncdOoh1LE_jgziqZztkAaD2WURzogoT8JsdP_aGfMmVkHp0a_fobNRto1FDXMEyWICL-DzR_EovFDPAyrX5mdODCLIbhtWYTDUWuziPvMZCagfaHqmdqyH1D1csznUVitDGmDP5qzLv8U2",
+    "opens": {
+      "v": 1,
+      "kind": "card",
+      "cardId": "card-41d6e0b2-export-retries",
+      "title": "Decision · billing",
+      "body": "Pick the export job's retry limit"
+    }
+  },
+  "secondWithdrawal": {
+    "sealed": "-zR2OftXoUR93wk_GujF7KDgem6pkdNjgM2iQyEhIntieqEb58WKmAjwy8m4jOjnuYPcQVCuvAHodXEdaINRAYhAihRl33NE9fspss0RcizvloKwODsjJlIA8uQWp-EYWvKa3C7OfkgIRBrM3RGUSl9h-WUp4J8jDzeyDJaLl92lJZQ",
+    "opens": {
+      "v": 1,
+      "kind": "withdraw",
+      "cards": [
+        {
+          "cardId": "card-41d6e0b2-export-retries",
+          "pushes": [
+            "Zr5dK2mWq8Tc"
+          ]
+        }
+      ]
+    }
+  },
+  "glanced": {
+    "sealed": "SKHSvcfPxDji-teXprfN2XimNatk3zNzcQdjxuj5A3OD_geq018BQIoSHmmvFLhLkxC1YNq5tQ5JhhX7qHXcLkNi5F9XyynZ0cDUkcCcHkWoJ5OTKLmQXeVGVSw2QiLlWYqpKcZ3IpA0-_wd25BuatrGitGOprDaVw9CcOu5k0YyfKGroKU-vSUekDGqVa20DixYIj4zns-evy83IwuNjcue5nTPvxYtGIh_EJhVYi1RWAB6WaC0Ylt_IhiPBjZnloF2Y053KYONrWE0FM6N-C3fCzUyin8QqRsm9oeJRIRRWWC7WJaJWVHXXCD6DqFTBTK5K3DzMiSPj-G2ay78l83b5T-zatdWgFf9Gx0dZKMvpLmOpgwcI3pVAPsbvP-NX1B2Iiw4t7IL1I6TF5kIwVZfTgQjpybeOP0-kre8GCwbhoBKp6yWolqErKqphR4I-p8jUrZQBT037GtMd-r2S6ZMbbINpMOQe4Zm90IdLHdulPFESQs9QRQi86d9T9ttW3GcGVouliO_MwnhKOG3NhCraaB7ctKO_4_BNFzGp7uXTntgh8M5yeWxMJKoRjDyUcYefClal_blCTJgGF9wahalHAysD0LarSC92yxDhnhNoo4apIDsq2gcLZHsqUOhsqKn50YOnis9WwnkZb9PGVf8ARZNGT8eUkXBzI0ShiHUD-xLPc6Lo0g_yyfjfR-OmlOSU5hVJxQEwU5DWxZKG9qJGar4RTLXu7wGAHrgV70dtJny0JG2nOx9mIp3KQRdEh-eEzbR9C24JSbnQ8zc6ZkKLnJMgywtcWEbBQAfauibBsT9N0qdFzIS-0bcfEouNNnrdh1i5ZOh7j09JXMayFsY7TWypL-tCufJp1CEgI0lmEMfNLMpFUQ5MI4X9UTJtOoP9pueFR5gQDjb-kvEfK1j8S8SkgM084GTmsxHXHWxqSj0YjbmuyoNYh0Y6bez1-QgtLvARgV0aCAPl0xhf1wigaDMeLRBY_SYpH6YFkPV4jou6W-SmBc8syl50lnJfkyib2K1HoRDYwnO",
+    "opens": {
+      "v": 1,
+      "kind": "card",
+      "cardId": "card-5",
+      "title": "Note · Harbour",
+      "body": "Relight the lamp\nRead it.",
+      "push": "Hb4mZq1sT0cE",
+      "glance": {
+        "at": 1793984400000,
+        "waiting": 4,
+        "working": 6,
+        "open": 7,
+        "cards": [
+          {
+            "id": "card-1",
+            "task": "t-1",
+            "key": "INF-1",
+            "title": "Answer the harbour master",
+            "ask": "note",
+            "project": "Miko Crew"
+          },
+          {
+            "id": "card-5",
+            "task": "t-5",
+            "key": "HAR-5",
+            "title": "Relight the lamp",
+            "ask": "note",
+            "project": "Harbour"
+          },
+          {
+            "id": "card-fm",
+            "title": "First mate's note",
+            "ask": "note"
+          },
+          {
+            "id": "card-6",
+            "task": "t-6",
+            "key": "HAR-6",
+            "title": "Ring the bell",
+            "ask": "note",
+            "project": "Harbour"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "t-2",
+            "key": "INF-2",
+            "title": "Port the row's word"
+          },
+          {
+            "id": "t-4",
+            "key": "INF-4",
+            "title": "Sink the piles"
+          },
+          {
+            "id": "t-7",
+            "key": "WEB-7",
+            "title": "Compress the hero images"
+          }
+        ]
+      }
+    }
+  },
+  "glancedWithdrawal": {
+    "sealed": "Sp_rIm4iI1tHz6AXyylFQZA0ieoiDU98wNITRdI7MuQXDgyv_wsTxHWLMJbWi2k0ECMdRJDKoDNeWV3gnOou7UuVwwSXwZ3CzQLlyoD5_ujFlQNo0FoIlDb5RW3nyjgWE2IVWKoRmh8m_17PNqwmxKBrUeYh_QshAbmS2R6KxOlv-_b-2hYVwb0K4IX4fQ7Yd_tM4LGMpY87lPTyBs9uzijzFY7IDp8P1Isng0e3c3H4gu1IZm86oiOQfpTY4pnh_1XZ-ZIQxNbQzP-fGMdBrTjSKJaw0WQSiSyjP8wgzSkhfOvkXzlOWT-JvNCmY_ZezjGW8oPcmvGdb-DG_nAMzOB40K9MLMR89yg25nQnUmx_BknYuOTNujdGomCy8fuCAd-Gy4QVZiPx-KwIRPKaBR_pudHsBjpE5AI54X0eJrNQlny1rAWaQv9vnIYVPkFjA2PKlWKWCJVwaz0ozheN_TtWcG8uZZvq2Xha4Yl9zcZDBY8XEW7ihEbqElUeywM_HvRAeP1J0JKg-DULn6wFw6pY5-h-K81EmmGGak7-ZX1IKBwhPqurmmD0TqTSyNBLUsn_2W_ZLwH-cQVvO8EvbnXOuOp0vn0-l6OaBP_dsv1ZdGVnYbKBgEz6WRGJcw3uggOtE1OYaZJ9_u9sV8Hpw4w2YhPnRemKAByK8xOAA94YlyzYu-CTbtlqU7P2YxVG_B54gPRol_ui21q_YseFtbkcPpMw0hjR6DQ4XBewFM0wgX_Ro9KHClvE-hL8Xh09Kn0JaHHr0a_IBPcdG5UgWU-EzYjYR_kiUkTiJE6N6Er_8hxM588Jy4Y74Nn4FSn2o-1yt8SdVASVcUHMT2BSY9WoTt-2l8f1kwh1ZNIslp4ugCAJxh4xIxTjY7K75nGq3LKAuwn92GGuVucYcsrDyszcz-oyQ00GN8RGyBkS1Q6XavnmAHLFRTOdPmS8cDNcTXD541hzPyPe5yl7ccHV42XsbA",
+    "opens": {
+      "v": 1,
+      "kind": "withdraw",
+      "cards": [
+        {
+          "cardId": "card-99",
+          "pushes": [
+            "Lr7aWk2dN9xP"
+          ]
+        }
+      ],
+      "glance": {
+        "at": 1793984460000,
+        "waiting": 4,
+        "working": 6,
+        "open": 7,
+        "cards": [
+          {
+            "id": "card-1",
+            "task": "t-1",
+            "key": "INF-1",
+            "title": "Answer the harbour master",
+            "ask": "note",
+            "project": "Miko Crew"
+          },
+          {
+            "id": "card-5",
+            "task": "t-5",
+            "key": "HAR-5",
+            "title": "Relight the lamp",
+            "ask": "note",
+            "project": "Harbour"
+          },
+          {
+            "id": "card-fm",
+            "title": "First mate's note",
+            "ask": "note"
+          },
+          {
+            "id": "card-6",
+            "task": "t-6",
+            "key": "HAR-6",
+            "title": "Ring the bell",
+            "ask": "note",
+            "project": "Harbour"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "t-2",
+            "key": "INF-2",
+            "title": "Port the row's word"
+          },
+          {
+            "id": "t-4",
+            "key": "INF-4",
+            "title": "Sink the piles"
+          },
+          {
+            "id": "t-7",
+            "key": "WEB-7",
+            "title": "Compress the hero images"
+          }
+        ]
+      }
+    }
+  }
+}

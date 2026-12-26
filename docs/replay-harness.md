@@ -305,9 +305,9 @@ A labelled choice the recording never answered is unknown and out of the denomin
 
 ### Unpicked questions
 
-Authors leave a decision's radio, checkbox and select questions unpicked and mark the recommended option `data-inf-recommended`.
+Authors leave a decision's radio, checkbox and select questions unpicked and mark the recommended option `data-miko-recommended`.
 The card lint refuses a required question that arrives answered.
-`recordedQuestions` turns each `checked` or `selected` proposal the lint names into the `data-inf-recommended` mark, and opens a select on an empty Choose option.
+`recordedQuestions` turns each `checked` or `selected` proposal the lint names into the `data-miko-recommended` mark, and opens a select on an empty Choose option.
 A card the lint passes, a note and a preview replay as recorded.
 
 An effect-free closing choice on a first mate card is the captain's own words, not an operational wake.

@@ -102,7 +102,7 @@ export const CARD_MEASURE_STYLE = `
   /* A group's caption is its own line under the strip (flex-basis 100%): a
      narrower box would let it rise beside the thumbnails, so the line keeps
      the group's width and its text keeps the measure. */
-  .inf-pictures > figcaption { max-width: none; padding-inline-end: max(0px, calc(100% - 66ch)); }
+  .miko-pictures > figcaption { max-width: none; padding-inline-end: max(0px, calc(100% - 66ch)); }
 `;
 
 /**
@@ -122,7 +122,7 @@ export const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
 /**
  * A maximized card in a wide window (INF-10197's approved plan, question 4,
  * Widen; docs/renderer.md, "Maximized cards"). The document carries
- * `data-inf-maximized` while its card is maximized: `reading`, or `preview`
+ * `data-miko-maximized` while its card is maximized: `reading`, or `preview`
  * where the host reads the body as a preview (`isPreviewBody`, the body as
  * written, before the app adds its change bars' style block). Nothing scales,
  * so type keeps the size the display setting and the app's Size give it.
@@ -155,48 +155,48 @@ export const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
  * width, the other way where lines run right to left. The risk chart's spacer
  * takes only the part of the chart's box that reaches over the column.
  */
-const READING = 'html[data-inf-maximized="reading"] body';
-const FLOW = `html[data-inf-maximized="reading"] :is(body, body > :is(section, article):not([class], [style]))`;
+const READING = 'html[data-miko-maximized="reading"] body';
+const FLOW = `html[data-miko-maximized="reading"] :is(body, body > :is(section, article):not([class], [style]))`;
 const BREAKOUT =
-  "position: relative; inset-inline-start: 50%; translate: var(--inf-breakout-back) 0;";
+  "position: relative; inset-inline-start: 50%; translate: var(--miko-breakout-back) 0;";
 export const CARD_MAXIMIZED_STYLE = `
-  html[data-inf-maximized] body {
+  html[data-miko-maximized] body {
     position: relative; max-width: ${CARD_SIZES.full}px; margin-inline: auto;
   }
   ${READING} {
     max-width: calc(66ch + 2 * var(--space-1));
-    --inf-breakout: min(${MAXIMIZED_WIDEST_PX}px, 100vw - 2 * var(--space-3));
-    --inf-breakout-back: -50%;
+    --miko-breakout: min(${MAXIMIZED_WIDEST_PX}px, 100vw - 2 * var(--space-3));
+    --miko-breakout-back: -50%;
   }
-  ${READING}:dir(rtl) { --inf-breakout-back: 50%; }
-  ${READING}:has([data-inf-bars]) {
+  ${READING}:dir(rtl) { --miko-breakout-back: 50%; }
+  ${READING}:has([data-miko-bars]) {
     max-width: calc(66ch + 2 * var(--space-1) + ${CHANGE_GUTTER_PX}px);
     translate: -${CHANGE_GUTTER_PX / 2}px 0;
   }
-  ${READING}:has([data-inf-bars]):dir(rtl) { translate: ${CHANGE_GUTTER_PX / 2}px 0; }
+  ${READING}:has([data-miko-bars]):dir(rtl) { translate: ${CHANGE_GUTTER_PX / 2}px 0; }
   ${FLOW} > :is(table, pre) {
-    width: max-content; min-width: 100%; max-width: var(--inf-breakout); ${BREAKOUT}
+    width: max-content; min-width: 100%; max-width: var(--miko-breakout); ${BREAKOUT}
   }
-  ${FLOW} > table { min-width: min(${CARD_SIZES.full}px, var(--inf-breakout)); }
+  ${FLOW} > table { min-width: min(${CARD_SIZES.full}px, var(--miko-breakout)); }
   ${FLOW} > table:is([style*="table-layout:fixed"], [style*="table-layout: fixed"]) {
-    width: var(--inf-breakout);
+    width: var(--miko-breakout);
   }
-  ${FLOW} > .inf-pictures { width: var(--inf-breakout); justify-content: center; ${BREAKOUT} }
-  ${READING} .inf-pictures > figcaption { max-width: 66ch; margin-inline: auto; padding-inline-end: 0; }
-  ${READING} :is(.inf-pictures > img:first-of-type, td img, th img) {
+  ${FLOW} > .miko-pictures { width: var(--miko-breakout); justify-content: center; ${BREAKOUT} }
+  ${READING} .miko-pictures > figcaption { max-width: 66ch; margin-inline: auto; padding-inline-end: 0; }
+  ${READING} :is(.miko-pictures > img:first-of-type, td img, th img) {
     max-height: ${MAXIMIZED_PICTURE_HEIGHT_PX}px;
   }
-  :is(${FLOW}, ${FLOW} > figure:not(.inf-pictures)) > img {
-    max-width: var(--inf-breakout); max-height: ${MAXIMIZED_PICTURE_HEIGHT_PX}px; ${BREAKOUT}
+  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures)) > img {
+    max-width: var(--miko-breakout); max-height: ${MAXIMIZED_PICTURE_HEIGHT_PX}px; ${BREAKOUT}
   }
-  :is(${FLOW}, ${FLOW} > figure:not(.inf-pictures)) > svg[width="100%"] {
+  :is(${FLOW}, ${FLOW} > figure:not(.miko-pictures)) > svg[width="100%"] {
     width: calc(100vw - 2 * var(--space-3)); ${BREAKOUT}
   }
-  ${READING} [data-inf-bar] {
+  ${READING} [data-miko-bar] {
     inset-inline-start: min(calc(var(--space-1) - 2px), calc(anchor(start) - ${CHANGE_GUTTER_PX + 2}px));
   }
-  ${READING} [data-inf-inset] {
-    width: max(0px, calc(var(--inf-inset-width, 0px) - var(--space-1) - (100vw - 100%) / 2));
+  ${READING} [data-miko-inset] {
+    width: max(0px, calc(var(--miko-inset-width, 0px) - var(--space-1) - (100vw - 100%) / 2));
   }
 `;
 
@@ -209,8 +209,8 @@ export const CARD_MAXIMIZED_STYLE = `
  * A bar whose part is not drawn - inside a closed `<details>` - is hidden.
  */
 export const CARD_CHANGES_STYLE = `
-  body:has([data-inf-bars]) { padding-inline-start: calc(var(--space-1) + ${CHANGE_GUTTER_PX}px); }
-  [data-inf-bar] {
+  body:has([data-miko-bars]) { padding-inline-start: calc(var(--space-1) + ${CHANGE_GUTTER_PX}px); }
+  [data-miko-bar] {
     position: absolute; inset-inline-start: calc(var(--space-1) - 2px); width: 2px;
     top: anchor(top); bottom: anchor(bottom);
     position-visibility: anchors-visible;
@@ -223,13 +223,13 @@ export const CARD_CHANGES_STYLE = `
  * box over its top right - a merge card's risk chart (docs/card-authoring.md
  * "The risk chart"). It is the app's, never the author's, and empty.
  */
-export const INSET_SPACER = '<div data-inf-inset="" aria-hidden="true"></div>';
+export const INSET_SPACER = '<div data-miko-inset="" aria-hidden="true"></div>';
 
 /**
  * The spacer's box (design skill ResponseCard, "The risk chart"): floated
  * right, as wide and tall as the chrome's box the bridge sets
- * (`--inf-inset-width` from the frame's right edge, less the body's own
- * padding, and `--inf-inset-height` from its top), so the first lines flow
+ * (`--miko-inset-width` from the frame's right edge, less the body's own
+ * padding, and `--miko-inset-height` from its top), so the first lines flow
  * around the chrome. From the body's third heading on - Before, After and
  * every section below - a heading clears it, so those take the body's whole
  * width whatever the chrome's height. A section the author wrapped counts
@@ -238,14 +238,14 @@ export const INSET_SPACER = '<div data-inf-inset="" aria-hidden="true"></div>';
  * task's note, INF-1219).
  */
 export const CARD_INSET_STYLE = `
-  [data-inf-inset] {
+  [data-miko-inset] {
     /* physical: it keeps clear of the box useChromeInset measures from the frame's right edge */
     float: right; clear: right; margin: 0;
-    width: max(0px, calc(var(--inf-inset-width, 0px) - var(--space-1)));
-    height: var(--inf-inset-height, 0px);
+    width: max(0px, calc(var(--miko-inset-width, 0px) - var(--space-1)));
+    height: var(--miko-inset-height, 0px);
   }
-  [data-inf-inset] ~ .inf-panel { display: flow-root; }
-  [data-inf-inset] ~ :nth-child(n + 3 of :is(h1, h2, h3, h4, h5, h6, :has(:is(h1, h2, h3, h4, h5, h6)))) {
+  [data-miko-inset] ~ .miko-panel { display: flow-root; }
+  [data-miko-inset] ~ :nth-child(n + 3 of :is(h1, h2, h3, h4, h5, h6, :has(:is(h1, h2, h3, h4, h5, h6)))) {
     /* physical: it clears the spacer, floated right */
     clear: right;
   }
@@ -259,15 +259,15 @@ export const CARD_INSET_STYLE = `
  * its lines beneath in the body's own.
  */
 export const AFTER_MERGE_STYLE = `
-  [data-inf-after-merge] { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); color: var(--fg-2); }
-  [data-inf-after-merge="end"] { margin: var(--space-3) 0 0; }
-  [data-inf-after-merge] p { margin: 0; }
-  [data-inf-after-merge] section + section { margin-top: var(--space-2); }
-  [data-inf-after-merge-lead] { color: var(--fg-1); }
-  [data-inf-after-merge-lead="captain"] { color: var(--warn); }
-  [data-inf-after-merge] ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); }
-  [data-inf-after-merge] li + li { margin-top: var(--space-2); }
-  [data-inf-after-merge] li > span { color: var(--fg-1); }
+  [data-miko-after-merge] { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); color: var(--fg-2); }
+  [data-miko-after-merge="end"] { margin: var(--space-3) 0 0; }
+  [data-miko-after-merge] p { margin: 0; }
+  [data-miko-after-merge] section + section { margin-top: var(--space-2); }
+  [data-miko-after-merge-lead] { color: var(--fg-1); }
+  [data-miko-after-merge-lead="captain"] { color: var(--warn); }
+  [data-miko-after-merge] ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); }
+  [data-miko-after-merge] li + li { margin-top: var(--space-2); }
+  [data-miko-after-merge] li > span { color: var(--fg-1); }
 `;
 
 let cardStyle: string | undefined;
@@ -279,12 +279,12 @@ export function cardStylesheet(): string {
 }
 
 export const REVISION_HIGHLIGHT_STYLE = `
-  [data-inf-revision-highlight] { background-color: var(--accent-dim); box-shadow: var(--focus-ring-inset); }
+  [data-miko-revision-highlight] { background-color: var(--accent-dim); box-shadow: var(--focus-ring-inset); }
 `;
 
 /**
  * The stamp a part's full-screen copy opens with, before the body so the
- * part's own script reads it as it starts (`inf.expanded`). A state the copy
+ * part's own script reads it as it starts (`miko.expanded`). A state the copy
  * cannot read opens the part as the body has it.
  */
 export function expandedStamp(index: number, state: string): string {
@@ -295,5 +295,5 @@ export function expandedStamp(index: number, state: string): string {
     opened = null;
   }
   // i18n-exempt: not shown (markup)
-  return `<i hidden data-inf-expanded="${escapeHtml(JSON.stringify({ index, state: opened }))}"></i>`;
+  return `<i hidden data-miko-expanded="${escapeHtml(JSON.stringify({ index, state: opened }))}"></i>`;
 }

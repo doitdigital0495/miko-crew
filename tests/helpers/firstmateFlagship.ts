@@ -100,7 +100,7 @@ export function setupWithFlagship(options: {
   /** The automations the first mate's seat reads at a move. */
   scheduler?: Parameters<typeof createTrackedAgent>[0]["scheduler"];
 }) {
-  const paths = appPathsFor(scratchDir("infinitary-agent-"));
+  const paths = appPathsFor(scratchDir("miko-crew-agent-"));
   const db: HarnessDatabase = options.db ?? openInMemoryDatabase();
   const settings = new SettingsStore(db);
   const repos = new RepoRegistry(db, paths.fleetDir);
@@ -313,7 +313,7 @@ export function claudeSeat(
   onInput: (message: SDKUserMessage, emit: (message: unknown) => void, attachment: number) => void,
   clientReady: Promise<void> = Promise.resolve(),
 ) {
-  const dir = scratchDir("infinitary-agent-claude-seat-");
+  const dir = scratchDir("miko-crew-agent-claude-seat-");
   const scripted = scriptedClaudeQuery({
     onInput: (message, emit) => onInput(message, emit, scripted.attachments.length),
   });

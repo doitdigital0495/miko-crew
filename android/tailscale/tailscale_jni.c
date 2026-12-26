@@ -8,27 +8,27 @@
 static jstring take(JNIEnv *env, char *text) {
 	if (text == NULL) return NULL;
 	jstring out = (*env)->NewStringUTF(env, text);
-	infTailscaleFree(text);
+	mikoTailscaleFree(text);
 	return out;
 }
 
 JNIEXPORT jstring JNICALL Java_com_getinfinitary_app_TailscaleLibrary_start(JNIEnv *env, jobject self, jstring dir, jstring hostname) {
 	const char *d = (*env)->GetStringUTFChars(env, dir, NULL);
 	const char *h = (*env)->GetStringUTFChars(env, hostname, NULL);
-	char *error = infTailscaleStart((char *)d, (char *)h);
+	char *error = mikoTailscaleStart((char *)d, (char *)h);
 	(*env)->ReleaseStringUTFChars(env, dir, d);
 	(*env)->ReleaseStringUTFChars(env, hostname, h);
 	return take(env, error);
 }
 
 JNIEXPORT jstring JNICALL Java_com_getinfinitary_app_TailscaleLibrary_status(JNIEnv *env, jobject self) {
-	return take(env, infTailscaleStatus());
+	return take(env, mikoTailscaleStatus());
 }
 
 JNIEXPORT jstring JNICALL Java_com_getinfinitary_app_TailscaleLibrary_proxy(JNIEnv *env, jobject self) {
-	return take(env, infTailscaleProxy());
+	return take(env, mikoTailscaleProxy());
 }
 
 JNIEXPORT void JNICALL Java_com_getinfinitary_app_TailscaleLibrary_stop(JNIEnv *env, jobject self) {
-	infTailscaleStop();
+	mikoTailscaleStop();
 }

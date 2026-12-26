@@ -33,12 +33,12 @@ describe("the window that starts the command as it opens", () => {
       readyMs: 60_000,
     });
     await at.shell.start();
-    const sent = at.shell.dispatch("inf:converse", ["Fix the login page"]);
+    const sent = at.shell.dispatch("miko:converse", ["Fix the login page"]);
     start.answer(true);
     at.command.records = { running: true, run: JOINED, lastStop: null };
     await command.open().settled();
-    expect(await sent).toEqual({ run: "inf:converse" });
-    expect(command.asked("inf:converse")).toEqual([["Fix the login page"]]);
+    expect(await sent).toEqual({ run: "miko:converse" });
+    expect(command.asked("miko:converse")).toEqual([["Fix the login page"]]);
     expect(at.starter.stop).not.toHaveBeenCalled();
     expect(at.relaunch).not.toHaveBeenCalled();
     expect(at.startCore).not.toHaveBeenCalled();

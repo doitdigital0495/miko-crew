@@ -192,7 +192,7 @@ export function tieredPresentationCardBody(
     if (entry.poster && !asset.durationMs)
       throw new Error("The recording's measured duration is missing.");
     const demo = entry.poster
-      ? ` data-inf-demo="${assetUrl(entry.asset)}" data-inf-demo-duration="${asset.durationMs}"`
+      ? ` data-miko-demo="${assetUrl(entry.asset)}" data-miko-demo-duration="${asset.durationMs}"`
       : "";
     return `<figure${demo} style="margin:0"><img src="${assetUrl(entry.poster ?? entry.asset)}" alt="${html(entry.alt)}" width="${poster.width}" height="${poster.height}"></figure>`;
   };
@@ -256,7 +256,7 @@ export function tieredPresentationCardBody(
         `<p><strong>Before:</strong> ${story.before.map(html).join(" ")}</p>`,
         `<p><strong>After:</strong> ${story.after.map(html).join(" ")}</p>`,
         views,
-        story.noPicture ? `<p data-inf-no-picture>${html(story.noPicture)}</p>` : "",
+        story.noPicture ? `<p data-miko-no-picture>${html(story.noPicture)}</p>` : "",
       ]
         .filter(Boolean)
         .join("\n"),

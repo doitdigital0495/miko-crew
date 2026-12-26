@@ -58,7 +58,7 @@ export type WebSearchServiceOptions = {
   /**
    * The home's saved choice, read at the start of each search and again
    * before each row is asked (`SettingsStore.getWebSearch`, or
-   * `inf:work:web-search-choice` from a computer that runs work).
+   * `miko:work:web-search-choice` from a computer that runs work).
    */
   choice(): WebSearchChoice | Promise<WebSearchChoice>;
   /** Whether a plan row has an account connected on this computer. */
@@ -207,7 +207,7 @@ export class HomeWebSearch extends WebSearchService {
 
   /**
    * A search a computer that runs work asks the home to send with an added
-   * service (`inf:work:web-search-service`), since only the home keeps its
+   * service (`miko:work:web-search-service`), since only the home keeps its
    * key: sent only while the service is added and its switch is on now.
    */
   async searchService(
@@ -231,7 +231,7 @@ export class HomeWebSearch extends WebSearchService {
 
   /**
    * What a computer that runs work is answered before each search and each
-   * row (`inf:work:web-search-choice`) for a task there: the list as it
+   * row (`miko:work:web-search-choice`) for a task there: the list as it
    * stands, and each plan row's model as that computer's sign-ins serve it.
    */
   async answer(

@@ -1,7 +1,7 @@
 # Files on another computer
 
 A crewmate reads a file on another of the captain's computers by copying it into its own task's hand-over folder with `infinitary-files-axi` (INF-2468).
-It is a plain file transport between the computers Infinitary already connects, in every direction: from the computer where the first mate lives to a computer that runs work, back, and from one computer that runs work to another through the first.
+It is a plain file transport between the computers Miko Crew already connects, in every direction: from the computer where the first mate lives to a computer that runs work, back, and from one computer that runs work to another through the first.
 It only reads: nothing writes onto another computer.
 
 The captain chose its reach and its consent on INF-2468.
@@ -47,10 +47,10 @@ A refusal from that process reaches the crewmate in the same words, and a proces
 The home keeps the one `FileRouter` (`src/core/files/fileRouter.ts`), composed by `startHomeFiles` (`src/core/files/homeFiles.ts`), which answers every task's list and copy, wherever the task runs and wherever the file is.
 
 - A file on the home is set aside there.
-- A file on a computer that runs work is set aside there by the order `inf:files:snapshot`, read piece by piece with `inf:files:read` into the home's `file-reach/fetched/`, checked against its sha256, and let go with `inf:files:release`.
-- `CrewSessions.deliverHandover` calls `CrewHandover` to deliver the checked copy into the task's hand-over folder on the computer it runs on: a copy on the home, or the `inf:session:source-file` order with `into: handover` on a computer that runs work.
+- A file on a computer that runs work is set aside there by the order `miko:files:snapshot`, read piece by piece with `miko:files:read` into the home's `file-reach/fetched/`, checked against its sha256, and let go with `miko:files:release`.
+- `CrewSessions.deliverHandover` calls `CrewHandover` to deliver the checked copy into the task's hand-over folder on the computer it runs on: a copy on the home, or the `miko:session:source-file` order with `into: handover` on a computer that runs work.
 
-A task on a computer that runs work asks the home through its task channel there, with the work requests `inf:work:files` (the computers and a listing) and `inf:work:copy-file` (a copy).
+A task on a computer that runs work asks the home through its task channel there, with the work requests `miko:work:files` (the computers and a listing) and `miko:work:copy-file` (a copy).
 A copy between two computers that run work goes through the home: read from one and delivered to the other.
 A copy that does not arrive whole is refused and delivers nothing.
 
@@ -63,7 +63,7 @@ A copy left in `file-reach/` when the app stopped goes before the next one, and 
 ## Files on a card
 
 A crewmate's file for the captain is kept with its task's card copies on the computer it runs on, and the card carries only its reference (`docs/card-authoring.md`, "Files for the captain").
-The captain's Save on a computer, or Open on the iPhone or iPad (`docs/ios.md`, "Files on a card"), reads it then, and only then: the home reads its own copy in pieces, and a copy on a computer that runs work is set aside there with `inf:files:snapshot`, checked against the card's size and sha256, read with `inf:files:read` and let go with `inf:files:release` once the last piece is served or after two minutes with no piece asked (`CardFileReads`, `src/core/files/cardFileReads.ts`).
+The captain's Save on a computer, or Open on the iPhone or iPad (`docs/ios.md`, "Files on a card"), reads it then, and only then: the home reads its own copy in pieces, and a copy on a computer that runs work is set aside there with `miko:files:snapshot`, checked against the card's size and sha256, read with `miko:files:read` and let go with `miko:files:release` once the last piece is served or after two minutes with no piece asked (`CardFileReads`, `src/core/files/cardFileReads.ts`).
 The home keeps nothing of it: each piece goes on to the window that asked, which saves it into Downloads on its own computer, or to the phone that asked, which shows it while its viewer is open.
 The home asks only for a copy whose name is that file's kept name.
 The copy there goes with that task's folder (`docs/task-retention.md`), so a Save or Open after that answers that the app no longer keeps the file.
@@ -88,7 +88,7 @@ A hard link to a refused file, such as `home.json`, is refused the same way, but
 
 On a Mac, names compare without case, as its own disk does.
 The record and the crewmates' folders stay readable.
-A task that is not running has no hand-over folder and is refused, as is a computer out of reach and one whose Infinitary must be updated first.
+A task that is not running has no hand-over folder and is refused, as is a computer out of reach and one whose Miko Crew must be updated first.
 Every refusal says what to do, never an error code, and nothing is set aside for it.
 
 ## Another user on this Mac

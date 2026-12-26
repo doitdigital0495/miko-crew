@@ -5,7 +5,7 @@ import type { AccountSpend } from "./quota";
 /**
  * A spending budget (docs/quota.md, "A spending budget"; INF-9941's plan,
  * part 2): US dollars per calendar day, week or month, in the home's local
- * time, weeks from Monday, set on an account Infinitary reads no allowance
+ * time, weeks from Monday, set on an account Miko Crew reads no allowance
  * for. The home turns the period's estimated spend in its usage ledger into
  * a reading in an allowance reader's shape, so routing weighs the account
  * as measured and the spent-allowance hold pauses it at the budget.

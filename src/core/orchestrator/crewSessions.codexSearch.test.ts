@@ -29,7 +29,7 @@ async function reopenedElsewhere(listsSearch: boolean) {
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
-    path: scratchDir("inf-codex-search-elsewhere-"),
+    path: scratchDir("miko-codex-search-elsewhere-"),
     origin: "https://github.com/octo/meterlab.git",
     delivery: "queue-pr",
   });

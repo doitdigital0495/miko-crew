@@ -8,7 +8,7 @@ import { panelCardViewModule } from "./panelCards";
  * run in the app's own window - one the captain added from elsewhere, and
  * the app's own Tasks and Activity panels - runs in a sandboxed frame, and
  * the frame needs what the app's window gives a panel in-process: React,
- * the JSX runtime, the design library (`@infinitary/ui`), and a runtime that
+ * the JSX runtime, the design library (`@mikocrew/ui`), and a runtime that
  * turns the bridge into `PanelProps`.
  *
  * The shell serves this build's lib as ES modules from ONE host,

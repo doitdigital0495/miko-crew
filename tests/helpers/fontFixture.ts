@@ -5,7 +5,7 @@ import { deflateSync } from "node:zlib";
 /**
  * Font files for the project-font checks (docs/card-authoring.md, "Fonts by
  * reference"). The real one is a project's own typeface, a WOFF2 as a
- * project keeps it, and one that looks nothing like Infinitary's own type;
+ * project keeps it, and one that looks nothing like Miko Crew's own type;
  * the damaged ones are what a broken download or a careless copy leaves of
  * it. The SFNT, WOFF and collection builders lay out a table directory
  * around the tables they are given, as a font tool would: they test what

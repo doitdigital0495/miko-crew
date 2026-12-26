@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "58f760ea0cb8cda0"
+    "25a20a967f0d187d"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "c2a6395f89174026"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "5d19fe92259778fc"
   "#set-it-up-on-another-computer":
-    "7d5b8745b4e7e204"
+    "01f2326d98870f62"
   "#with-commands":
-    "786a954212f936e8"
+    "1d8d6c49a8eda479"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "8f61f732308e86d2"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -21,18 +21,18 @@ source:
   "#add-your-first-project":
     "c9e6ee30d7a4c9d6"
   "#later-launches":
-    "929dc9f5544022f1"
+    "2844c591f535d33a"
 title: Primer inicio
-description: Lo que Infinitary muestra la primera vez que lo abres, cómo elegir dónde vive tu primer oficial, cómo conectar una suscripción y cómo agregar tu primer proyecto.
+description: Lo que Miko Crew muestra la primera vez que lo abres, cómo elegir dónde vive tu primer oficial, cómo conectar una suscripción y cómo agregar tu primer proyecto.
 ---
 
 Antes de empezar, revisa [lo que necesitas](/es/install/).
-Esta página recorre la primera vez que abres Infinitary y lo que cambia después.
+Esta página recorre la primera vez que abres Miko Crew y lo que cambia después.
 
 ## Lo que muestra la ventana {#what-the-window-shows}
 
-La primera vez que abres Infinitary, tu primer oficial te saluda en el centro de la ventana.
-Debajo dice **Te damos la bienvenida a bordo de Infinitary, capitán**, con una frase de tu primer oficial:
+La primera vez que abres Miko Crew, tu primer oficial te saluda en el centro de la ventana.
+Debajo dice **Te damos la bienvenida a bordo de Miko Crew, capitán**, con una frase de tu primer oficial:
 
 > Soy tu primer oficial.
 > Te ayudaré a dirigir al resto de la tripulación.
@@ -75,7 +75,7 @@ Aparece un botón para cada proveedor que tu primer oficial puede usar: Codex, G
 3. Espera mientras la ventana dice que se está conectando.
    Cuando la suscripción puede responder, la pantalla de bienvenida se desvanece y se abre el cuadro de mensaje.
 
-Si usas Claude, Infinitary usa el Claude Code que instalaste en esta computadora.
+Si usas Claude, Miko Crew usa el Claude Code que instalaste en esta computadora.
 Sin él, el botón de Claude dice que primero instales Claude Code.
 
 Si una suscripción está conectada pero aún no puede responder, la ventana dice **Configura tu primer oficial en esta computadora**, se abre en Esta computadora y explica lo que todavía falta.
@@ -90,21 +90,21 @@ La ventana muestra **Configúrame en otra computadora**.
    Las computadoras de la misma red aparecen en **En esta red**, para que puedas elegir una.
 2. Presiona **Continuar**.
 
-Luego Infinitary configura ahí a tu primer oficial, paso a paso, bajo «Configurando tu primer oficial en» y el nombre de esa computadora:
+Luego Miko Crew configura ahí a tu primer oficial, paso a paso, bajo «Configurando tu primer oficial en» y el nombre de esa computadora:
 
 1. **Leer su clave SSH**: muestra la línea de la clave de la computadora y te pide que la confirmes antes de iniciar sesión.
 2. **Iniciar sesión con tu clave SSH**: si la computadora no acepta tu clave, pide una vez la contraseña de esa cuenta.
 3. **Revisar su sistema**.
-4. **Enviar Infinitary**.
+4. **Enviar Miko Crew**.
 5. **Iniciar tu primer oficial allí**, para que vuelva a iniciarse después de cada reinicio.
 6. **Conectar desde aquí**.
 7. **Conectar una suscripción para él**.
 
 Cada paso terminado dice lo que encontró.
 Si un paso se detiene, dice qué lo detuvo y qué probar, con **Volver a pedirlo**, **Configurarlo con comandos** y **Atrás**.
-Si Infinitary ya funciona ahí, ofrece **Conectarte a ella**.
-Si una computadora Linux te inicia sesión como root, Infinitary ofrece una cuenta normal llamada `infinitary` para tu primer oficial, ya que Infinitary no se ejecuta como root.
-**Cancelar** se detiene en el paso siguiente; si tu primer oficial todavía no se ha iniciado ahí, se elimina la copia de Infinitary que envió.
+Si Miko Crew ya funciona ahí, ofrece **Conectarte a ella**.
+Si una computadora Linux te inicia sesión como root, Miko Crew ofrece una cuenta normal llamada `infinitary` para tu primer oficial, ya que Miko Crew no se ejecuta como root.
+**Cancelar** se detiene en el paso siguiente; si tu primer oficial todavía no se ha iniciado ahí, se elimina la copia de Miko Crew que envió.
 
 Una vez que se conecta, esta ventana muestra el primer oficial de esa computadora.
 Dice **Conecta una suscripción para empezar**: elige un proveedor e inicia sesión desde aquí, como en [Conectar una suscripción](#connect-a-subscription).
@@ -113,7 +113,7 @@ Dice **Conecta una suscripción para empezar**: elige un proveedor e inicia sesi
 
 **Configurarlo con comandos** muestra la misma configuración como comandos para ejecutar en la otra computadora:
 
-1. Instala Infinitary allí.
+1. Instala Miko Crew allí.
 2. Inicia tu primer oficial allí:
 
    ```sh
@@ -142,13 +142,13 @@ Un grupo dice «Tu primer oficial está en otra computadora» y ofrece estas for
   Cuando esa computadora agrega esta, esta ventana abre a tu primer oficial por sí sola, siempre que todavía no se haya configurado nada en ella, como un inicio de sesión o un proyecto.
 - **Pegar su enlace**: pega un enlace creado en la computadora donde vive tu primer oficial, en Configuración → Dispositivos o pidiéndoselo a tu primer oficial, y luego presiona **Continuar**.
 - **Unirse por su dirección**: escribe la dirección con la que inicias sesión en esa computadora por SSH.
-  Si Infinitary no está abierto ahí, **Configurarlo desde aquí** configura en su lugar a tu primer oficial en ella, como en [Configurarlo en otra computadora](#set-it-up-on-another-computer).
+  Si Miko Crew no está abierto ahí, **Configurarlo desde aquí** configura en su lugar a tu primer oficial en ella, como en [Configurarlo en otra computadora](#set-it-up-on-another-computer).
 
-Infinitary pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
+Miko Crew pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
 
 Una ventana en la que ya configuraste algo conserva su propio primer oficial: en ese caso, usa **Pegar su enlace** o **Unirse por su dirección** para controlar ese primer oficial desde aquí.
-Si Infinitary estaba cerrado cuando esa computadora agregó esta, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
-Una ventana junto a un Infinitary que iniciaste tú mismo desde Terminal conserva el primer oficial de ese Infinitary y no ofrece ninguna de las dos formas; detén primero ese Infinitary para usarlas.
+Si Miko Crew estaba cerrado cuando esa computadora agregó esta, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
+Una ventana junto a un Miko Crew que iniciaste tú mismo desde Terminal conserva el primer oficial de ese Miko Crew y no ofrece ninguna de las dos formas; detén primero ese Miko Crew para usarlas.
 Una PC con Windows muestra solo **Pegar su enlace** y **Unirse por su dirección**.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
@@ -212,15 +212,15 @@ Consulta [Proyectos](/es/projects/) para ver las opciones que hay ahí.
 
 ## Inicios posteriores {#later-launches}
 
-Cuando una suscripción puede responder, Infinitary se abre directamente en el cuadro de mensaje.
+Cuando una suscripción puede responder, Miko Crew se abre directamente en el cuadro de mensaje.
 Tus tarjetas, tareas y tripulación están donde las dejaste.
 
-Después de que Infinitary se actualiza, una tarjeta nombra la nueva versión y lo que cambió.
+Después de que Miko Crew se actualiza, una tarjeta nombra la nueva versión y lo que cambió.
 Puedes volver a leerla más adelante desde [Configuración → General](/es/settings/#general), en Versión.
-En una Mac, **Novedades de Infinitary** en el menú Ayuda también la abre.
+En una Mac, **Novedades de Miko Crew** en el menú Ayuda también la abre.
 
 Si tu última suscripción deja de funcionar, por ejemplo porque cerraste sesión, la pantalla de bienvenida vuelve hasta que una pueda responder de nuevo.
 Si se agota la asignación de tu plan, tu primer oficial muestra en cambio una tarjeta que lo dice, y guarda tus mensajes hasta que pueda responder.
 Consulta [Suscripciones y asignación](/es/subscriptions-and-quota/).
 
-Para abrir Infinitary cuando inicias sesión en tu computadora, activa **Abrir al iniciar sesión** en Configuración → General.
+Para abrir Miko Crew cuando inicias sesión en tu computadora, activa **Abrir al iniciar sesión** en Configuración → General.

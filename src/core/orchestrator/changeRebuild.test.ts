@@ -33,8 +33,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const ID = "d71dc48d";
-const OLD = "inf/managed-switch-stop-every-remote-connection-d71d";
-const NEW = "inf/managed-remote-access-narrow-d71d";
+const OLD = "miko/managed-switch-stop-every-remote-connection-d71d";
+const NEW = "miko/managed-remote-access-narrow-d71d";
 const OLD_HEAD = "6cc2fd6a1b2c3d4e5f60718293a4b5c6d7e8f901";
 const ORIGIN = "https://github.com/acme/meter.git";
 /** The twelve checks that failed on the old branch's last push, as INF-10458's card read them. */
@@ -339,7 +339,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       insertTask(at.tasks, {
         id: "ee99ff00",
         repoId: REPO,
-        branch: "inf/release-notes-ee99",
+        branch: "miko/release-notes-ee99",
         shape: { kind: "fix", into: "release" },
       });
       await refusedWith(at, "release", REBUILD_WORDS.workGoesInto("release"));

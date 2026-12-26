@@ -13,8 +13,8 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
 
 /** The card's thread, read when it shows, and the body's task key, which the window looks up to link it. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
+  ["miko:cards:thread", [CARD_ID]],
+  ["miko:tasks:keys", [[KEY]]],
 ];
 
 /** What the card-visual-key-note test reads back: the card's title. */

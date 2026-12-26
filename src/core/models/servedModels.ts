@@ -1,7 +1,7 @@
 /**
  * The runtime catalog reads (lean model lists, captain 2026-09-23;
  * docs/model-lists.md): what each signed-in account can actually serve,
- * read from the provider's own answer rather than a list Infinitary shipped.
+ * read from the provider's own answer rather than a list Miko Crew shipped.
  *
  * Two rules carry the whole module, both the captain's:
  *

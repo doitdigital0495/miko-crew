@@ -39,8 +39,8 @@ async function setup() {
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:secrets:view") return view;
-      if (channel === "inf:settings:web-search:get") return list;
+      if (channel === "miko:secrets:view") return view;
+      if (channel === "miko:settings:web-search:get") return list;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -54,14 +54,14 @@ it("shows an older view a search service's key as a kept sign-in, and a current 
   const current = await connectClient(grant, {
     changes: ["secrets-from-a-view", "web-search-services"],
   });
-  const read = await older.invoke("inf:secrets:view", []);
+  const read = await older.invoke("miko:secrets:view", []);
   expect(olderSecrets.safeParse(read).success).toBe(true);
   const entry = (ref: string | undefined, entries: { ref: string; consumer?: string }[]) =>
     entries.find((each) => each.ref === ref);
   expect(entry(search, read.entries)).toMatchObject({ kept: true });
   expect(entry(search, read.entries)?.consumer).toBeUndefined();
   expect(entry(report, read.entries)?.consumer).toBe("usage-report");
-  const now = secretsViewSchema.parse(await current.invoke("inf:secrets:view", []));
+  const now = secretsViewSchema.parse(await current.invoke("miko:secrets:view", []));
   expect(entry(search, now.entries)?.consumer).toBe("web-search");
   await older.close();
   await current.close();
@@ -71,7 +71,7 @@ it("lists an older view the Web search list without the added services, and a cu
   const { grant, list } = await setup();
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["web-search-services"] });
-  const read = await older.invoke("inf:settings:web-search:get", []);
+  const read = await older.invoke("miko:settings:web-search:get", []);
   expect(olderWebSearch.safeParse(read).success).toBe(true);
   expect(read).toEqual({
     rows: [
@@ -80,7 +80,7 @@ it("lists an older view the Web search list without the added services, and a cu
     ],
   });
   expect(
-    webSearchViewSchema.parse(await current.invoke("inf:settings:web-search:get", [])),
+    webSearchViewSchema.parse(await current.invoke("miko:settings:web-search:get", [])),
   ).toEqual(list);
   await older.close();
   await current.close();

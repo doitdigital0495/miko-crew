@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: Tâches et équipiers
@@ -69,7 +69,7 @@ Sa forme dit où en est la tâche, et sa couleur le confirme.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Réserve** : elle attend que vous appuyiez sur **Démarrer**.
   Une tâche qu’un membre d’équipage a créée en travaillant sur une autre vous indique, quand vous vous arrêtez dessus ou sur sa tuile du tableau des tâches, si votre second l’a déjà examinée, puis pourquoi elle vous attend.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **En attente** : elle démarre d’elle-même dès qu’elle le peut.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Démarrage** : Infinitary prépare son équipier.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Démarrage** : Miko Crew prépare son équipier.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **En cours** : un équipier y travaille maintenant.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **En cours, sur un travail de fond** : quelque chose que son équipier a lancé, comme une longue compilation ou une série de tests, tourne encore.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **En cours, en attente des vérifications** : son équipier attend la fin des vérifications sur son changement.
@@ -288,9 +288,9 @@ Elle attend chaque tâche qui fait le travail, y compris les parties ajoutées p
 - Elle ne démarre qu’une fois que chacune de ces tâches a fusionné son changement, ou s’est terminée sans rien à fusionner.
 - Si l’une d’elles est abandonnée, l’étape ne fait rien et votre second vous prévient.
 - Si vous avez demandé l’étape pour quand le travail sera dans une version publiée, elle attend qu’un des tags de votre projet contienne le travail ; voir [Automatisation](/fr/automation/#when-it-runs).
-  Infinitary lit lui-même les tags de votre projet toutes les 5 minutes, donc l’étape démarre peu après qu’un tag contient le travail ; un projet qui ne pose jamais de tag sur ses versions n’a rien à attendre.
+  Miko Crew lit lui-même les tags de votre projet toutes les 5 minutes, donc l’étape démarre peu après qu’un tag contient le travail ; un projet qui ne pose jamais de tag sur ses versions n’a rien à attendre.
 
-Infinitary n’ajoute à un changement fusionné aucun mot qui ferme un ticket, donc un ticket se ferme par la tâche propre à cette étape.
+Miko Crew n’ajoute à un changement fusionné aucun mot qui ferme un ticket, donc un ticket se ferme par la tâche propre à cette étape.
 
 ## Fermer une tâche {#closing-a-task}
 

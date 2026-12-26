@@ -49,14 +49,14 @@ export async function workingCopyOrder<H extends CopyingConversation>(
   const copies = host.copies;
   if (!copies) throw new Error("This computer keeps no working copies.");
   switch (channel) {
-    case "inf:working-copy:source-ref": {
-      const [source] = request as WorkOrderRequest<"inf:working-copy:source-ref">;
+    case "miko:working-copy:source-ref": {
+      const [source] = request as WorkOrderRequest<"miko:working-copy:source-ref">;
       const file = `${host.tasks.folders(source.task).sourceCards}/${source.name}`;
       return copies.sourceRef(source, file);
     }
-    case "inf:working-copy:revision": {
+    case "miko:working-copy:revision": {
       const [{ task, headSha, builtOn, batchBases, freshReading, workingBranch, since }] =
-        request as WorkOrderRequest<"inf:working-copy:revision">;
+        request as WorkOrderRequest<"miko:working-copy:revision">;
       return copies.revision(
         task,
         headSha,
@@ -67,29 +67,29 @@ export async function workingCopyOrder<H extends CopyingConversation>(
         since,
       );
     }
-    case "inf:working-copy:status": {
+    case "miko:working-copy:status": {
       const [{ task, pushed, includeMarkedBranches, expectedHead }] =
-        request as WorkOrderRequest<"inf:working-copy:status">;
+        request as WorkOrderRequest<"miko:working-copy:status">;
       return copies.status(task, pushed, { includeMarkedBranches, expectedHead });
     }
-    case "inf:working-copy:check-files": {
-      const [{ task, files }] = request as WorkOrderRequest<"inf:working-copy:check-files">;
+    case "miko:working-copy:check-files": {
+      const [{ task, files }] = request as WorkOrderRequest<"miko:working-copy:check-files">;
       return { checks: copies.checkFiles(task, files) };
     }
-    case "inf:working-copy:read": {
-      const [{ task, ref, offset }] = request as WorkOrderRequest<"inf:working-copy:read">;
+    case "miko:working-copy:read": {
+      const [{ task, ref, offset }] = request as WorkOrderRequest<"miko:working-copy:read">;
       return copies.read(task, ref, offset);
     }
-    case "inf:working-copy:bundle": {
-      const [{ task, ref, have, branch }] = request as WorkOrderRequest<"inf:working-copy:bundle">;
+    case "miko:working-copy:bundle": {
+      const [{ task, ref, have, branch }] = request as WorkOrderRequest<"miko:working-copy:bundle">;
       return copies.bundle(task, ref, have, branch);
     }
-    case "inf:working-copy:seed": {
-      const [seed] = request as WorkOrderRequest<"inf:working-copy:seed">;
+    case "miko:working-copy:seed": {
+      const [seed] = request as WorkOrderRequest<"miko:working-copy:seed">;
       return copies.seed(seed);
     }
-    case "inf:working-copy:artifact": {
-      const [piece] = request as WorkOrderRequest<"inf:working-copy:artifact">;
+    case "miko:working-copy:artifact": {
+      const [piece] = request as WorkOrderRequest<"miko:working-copy:artifact">;
       return copies.artifact(piece);
     }
     default:
@@ -98,19 +98,19 @@ export async function workingCopyOrder<H extends CopyingConversation>(
   const [fields] = request as [{ task: string; orderId: string }];
   const held = host.hold(fields.task);
   const saved = held.orders.get(fields.orderId);
-  const retryingPreparation = channel === "inf:working-copy:prepare" && preparationUnknown(saved);
+  const retryingPreparation = channel === "miko:working-copy:prepare" && preparationUnknown(saved);
   // A keep answers what the working copy holds now, which an earlier
   // version may have read short of its branch; keeping again what is
   // already kept answers the same commit.
-  const keeping = channel === "inf:working-copy:keep";
+  const keeping = channel === "miko:working-copy:keep";
   if (held.orders.has(fields.orderId) && !retryingPreparation && !keeping) return saved;
   const running = held.copying.get(fields.orderId);
   if (running) return running;
   const run = (async () => {
     let answer: unknown;
     switch (channel) {
-      case "inf:working-copy:prepare": {
-        const [prepare] = request as WorkOrderRequest<"inf:working-copy:prepare">;
+      case "miko:working-copy:prepare": {
+        const [prepare] = request as WorkOrderRequest<"miko:working-copy:prepare">;
         if (held.state.closed)
           throw new Error("This task's conversation was closed here, so it takes no working copy.");
         if (prepare.base && held.state.running)
@@ -142,7 +142,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
             };
             break;
           }
-          const refused: WorkOrderResponse<"inf:working-copy:prepare"> = {
+          const refused: WorkOrderResponse<"miko:working-copy:prepare"> = {
             refused: "forge-sign-in",
             host: caught.host,
             // A long server address fits the order's word; the home names the host itself.
@@ -152,20 +152,20 @@ export async function workingCopyOrder<H extends CopyingConversation>(
         }
         break;
       }
-      case "inf:working-copy:install":
+      case "miko:working-copy:install":
         answer = await copies.install(held.task);
         break;
-      case "inf:working-copy:keep":
+      case "miko:working-copy:keep":
         // Its conversation is closed for good first, so nothing changes the copy after.
         if (held.session || held.opening || held.state.running)
           throw new Error("This task's conversation is still open here.");
         answer = await copies.keep(
           held.task,
-          (request as WorkOrderRequest<"inf:working-copy:keep">)[0].always === true,
+          (request as WorkOrderRequest<"miko:working-copy:keep">)[0].always === true,
         );
         break;
-      case "inf:working-copy:adopt-branch": {
-        const [adopt] = request as WorkOrderRequest<"inf:working-copy:adopt-branch">;
+      case "miko:working-copy:adopt-branch": {
+        const [adopt] = request as WorkOrderRequest<"miko:working-copy:adopt-branch">;
         await copies.adoptBranch(
           held.task,
           adopt.from,
@@ -176,8 +176,8 @@ export async function workingCopyOrder<H extends CopyingConversation>(
         answer = { ok: true };
         break;
       }
-      case "inf:working-copy:retire": {
-        const [retire] = request as WorkOrderRequest<"inf:working-copy:retire">;
+      case "miko:working-copy:retire": {
+        const [retire] = request as WorkOrderRequest<"miko:working-copy:retire">;
         if (retire.discard) {
           // As a keep's: nothing may change the copy while it goes.
           if (held.session || held.opening || held.state.running)
@@ -187,7 +187,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
         answer = { ok: true };
         break;
       }
-      case "inf:working-copy:move-out": {
+      case "miko:working-copy:move-out": {
         // Moving to another computer (docs/helper.md, "Moving a started
         // task"): only between turns, with nothing it started still
         // running, and the conversation let go, never closed, so the task
@@ -196,12 +196,12 @@ export async function workingCopyOrder<H extends CopyingConversation>(
         if (host.tasks.jobs(held.task).some((job) => !job.exit && !job.stoppedAt))
           throw new Error("A command this task started is still running here.");
         await host.releaseConversation(held);
-        const [out] = request as WorkOrderRequest<"inf:working-copy:move-out">;
+        const [out] = request as WorkOrderRequest<"miko:working-copy:move-out">;
         answer = await copies.moveOut(held.task, movedFolders(host.tasks, held.task), out?.keep);
         break;
       }
-      case "inf:working-copy:move-in": {
-        const [move] = request as WorkOrderRequest<"inf:working-copy:move-in">;
+      case "miko:working-copy:move-in": {
+        const [move] = request as WorkOrderRequest<"miko:working-copy:move-in">;
         if (held.state.closed)
           throw new Error(
             "This task's earlier conversation here was closed and is not removed yet, so it takes no moved work.",
@@ -220,7 +220,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
       default:
         throw new Error(`${channel} is not a request this computer answers.`);
     }
-    if ((channel === "inf:working-copy:prepare" && !preparationUnknown(answer)) || keeping)
+    if ((channel === "miko:working-copy:prepare" && !preparationUnknown(answer)) || keeping)
       held.orders.delete(fields.orderId);
     host.remember(held, fields.orderId, answer);
     return answer;

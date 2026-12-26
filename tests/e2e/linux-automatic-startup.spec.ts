@@ -25,10 +25,10 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await page.getByRole("tab", { name: "Devices", exact: true }).click();
     await page.locator('[data-device-add="mac"]').click();
     await page
-      .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
+      .getByRole("button", { name: "Paste a link into Miko Crew there", exact: true })
       .click();
     const link = await page.locator('[data-panel-state="open"] [data-device-link]').textContent();
-    const dataDir = scratchDir("infinitary-unsupported-startup-");
+    const dataDir = scratchDir("miko-crew-unsupported-startup-");
     const said: string[] = [];
     const outcome = await joinHome({
       text: link ?? "",
@@ -54,7 +54,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.name === "ubuntu-box",
           )?.inReach,
       )
@@ -67,7 +67,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.id === joined.grant.deviceId,
           )?.inReach,
       )
@@ -78,7 +78,7 @@ test("unsupported startup keeps the join while explicit work starts and stops in
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.devices.list())).find(
+          (await page.evaluate(() => window.mikocrew.devices.list())).find(
             (device) => device.id === joined.grant.deviceId,
           )?.inReach,
       )

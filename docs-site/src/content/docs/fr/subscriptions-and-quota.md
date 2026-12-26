@@ -5,45 +5,45 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "2ce803ba0a3e4a56"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "f63a971f47f15c9a"
   "#read-your-plans-allowance":
-    "1ec09ec4907e7315"
+    "1ee503473071a554"
   "#claude-code-access-through-a-hub":
-    "d07234a332419e52"
+    "5a1b4514abd1dc77"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "43aa0725f97f8a46"
   "#choose-which-account-does-what":
-    "6a1e6a723f6a7bfc"
+    "a889ab541eab7d90"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "ca920570105900df"
   "#when-an-allowance-runs-out":
-    "16dffff33b0481de"
+    "3b0986e5eaffc1f5"
   "#saved-codex-resets":
-    "3df18a1eafaf612a"
+    "550ee9c3a54512c4"
   "#sign-in-again":
     "8db1c0aa66b73938"
   "#custom-api":
-    "2e1518e1d11daa32"
+    "5b31a295dba74483"
   "#your-organizations-certificates":
-    "59b035e615342af2"
+    "789db5f41795b07a"
   "#reasoning-on-your-own-server":
-    "84555c2cd7666ab4"
+    "dade345930c67e87"
   "#a-custom-apis-allowance":
-    "cb66cde74bd78cbc"
+    "759be070121af234"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "a627fde9c083c81f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "f273c5c5d16fc9b2"
   "#on-your-other-computers":
     "4687a2d45ad0cb59"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
-    "10c7499e6c2c21a0"
+    "198b9d50cca3a882"
   "#image-generation":
     "c71828a1d99f3fb1"
   "#long-conversations":
@@ -77,7 +77,7 @@ Pour le changer plus tard, ouvrez le menu du compte et choisissez **Renommer**.
 Un compte Claude est différent.
 Chacun se connecte avec la connexion de Claude Code dans votre navigateur, dans un dossier Claude Code à lui dans votre dossier de départ, à côté de celui de Claude Code, vous pouvez donc en ajouter plusieurs.
 Sa ligne affiche la personne connectée et son forfait, et il n’a pas de **Renommer**.
-Sa ligne indique aussi quelle connexion il utilise : une connexion pour Infinitary uniquement, ou la connexion Claude de votre terminal.
+Sa ligne indique aussi quelle connexion il utilise : une connexion pour Miko Crew uniquement, ou la connexion Claude de votre terminal.
 Les limites d’un abonnement supposent un usage ordinaire par une seule personne.
 Chacun doit être votre propre abonnement Claude, et le même compte Claude ne peut pas être ajouté deux fois.
 Un compte Claude ajouté avant cela continue d’utiliser la connexion Claude de votre Terminal jusqu’à ce qu’il se reconnecte ; une carte vous le demande, et la connexion de votre Terminal reste telle quelle.
@@ -114,26 +114,26 @@ Les conditions d’Anthropic n’autorisent pas le partage d’une connexion, et
 ## Votre forfait Google AI via Antigravity {#your-google-ai-plan-through-antigravity}
 
 Antigravity ne fait tourner que vos équipiers, jamais votre second.
-Infinitary exécute Antigravity CLI tel que Google le distribue et confie à chaque équipier une tâche entière, l’usage que permettent les conditions de Google et [la réponse de Google dans le suivi des tickets d’Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065).
+Miko Crew exécute Antigravity CLI tel que Google le distribue et confie à chaque équipier une tâche entière, l’usage que permettent les conditions de Google et [la réponse de Google dans le suivi des tickets d’Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065).
 Sa puce figure parmi les abonnements marqués **équipage seulement**, et votre second tourne sur un autre abonnement.
-Si votre second était sur un modèle Antigravity, Infinitary le passe à son prochain démarrage au choix automatique parmi vos autres abonnements, et une carte nomme le nouveau modèle ; sans autre abonnement connecté, le premier écran vous demande d’en connecter un.
+Si votre second était sur un modèle Antigravity, Miko Crew le passe à son prochain démarrage au choix automatique parmi vos autres abonnements, et une carte nomme le nouveau modèle ; sans autre abonnement connecté, le premier écran vous demande d’en connecter un.
 
 Si Antigravity CLI (`agy`) de Google est installé sur votre ordinateur, **Ajouter un compte** propose aussi **Antigravity**, pour que vos équipiers travaillent avec les modèles Gemini de votre forfait Google AI.
-Infinitary lance Antigravity CLI, que Google installe à part de son app et de son IDE Antigravity.
+Miko Crew lance Antigravity CLI, que Google installe à part de son app et de son IDE Antigravity.
 Sans lui, la puce **Antigravity** est grisée avec **installez d’abord Antigravity CLI**, et le lien **Installer Antigravity CLI** à côté ouvre [la page d’installation de Google](https://antigravity.google/docs/getting-started/?tab=cli).
 Sur un Mac doté de l’app ou de l’IDE Antigravity sans Antigravity CLI, la puce le dit quand vous vous y arrêtez.
 
 Un ordinateur de travail jumelé peut aussi utiliser sa propre installation d’Antigravity et sa propre connexion Google.
 Mettez les deux ordinateurs à jour, puis choisissez **Antigravity** dans les commandes d’ajout de compte de cet ordinateur.
-Avant la connexion, Infinitary affiche ce que disent les conditions de Google : elles permettent à une autre app d’exécuter Antigravity sans modification, seuls vos équipiers tournent dessus, et si Google estime qu’un usage enfreint ses conditions, il peut suspendre votre accès à Antigravity, ce dont vous pouvez faire appel.
+Avant la connexion, Miko Crew affiche ce que disent les conditions de Google : elles permettent à une autre app d’exécuter Antigravity sans modification, seuls vos équipiers tournent dessus, et si Google estime qu’un usage enfreint ses conditions, il peut suspendre votre accès à Antigravity, ce dont vous pouvez faire appel.
 Quand le travail d’un équipier revient avec le refus d’un fournisseur, comme cette suspension, votre second déplace la tâche vers un autre fournisseur et retient ce compte, si bien qu’aucun nouveau travail de l’équipage n’y démarre et que celui qui y tourne déjà attend ; une carte cite les mots du fournisseur, et **Reprendre le travail de l’équipage là-bas** sur cette carte lève cette retenue. Le compte sur lequel tourne votre second lui-même n’est jamais retenu ainsi.
-Infinitary utilise le compte Google auquel Antigravity CLI est connecté sur chaque ordinateur et n'enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.
+Miko Crew utilise le compte Google auquel Antigravity CLI est connecté sur chaque ordinateur et n'enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.
 Si Antigravity CLI n'est pas encore connecté, **Se connecter avec Google** lance sa propre connexion : ouvrez le lien Google et collez le code dans les Réglages, sur l'ordinateur principal pour un ordinateur de travail.
 Chaque ordinateur connecte un seul compte Antigravity, qui doit être votre propre forfait Google AI, et sa ligne affiche le niveau de votre forfait et le nom que vous lui donnez, jamais votre adresse Google.
-Pour utiliser un autre compte Google, connectez Antigravity CLI à ce compte sur l'ordinateur ; Infinitary le suit.
+Pour utiliser un autre compte Google, connectez Antigravity CLI à ce compte sur l'ordinateur ; Miko Crew le suit.
 Arrêtez d’abord tout travail Antigravity sur cet ordinateur, car un Antigravity CLI en cours peut réécrire le compte précédent.
-Si vous aviez connecté plus d'un compte Antigravity sur un ordinateur, Infinitary garde le compte actif, retire les autres, supprime les connexions Antigravity qu'il avait enregistrées, et une carte vous le dit.
-Infinitary demande à Antigravity quels modèles Gemini votre forfait propose juste après votre connexion, au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
+Si vous aviez connecté plus d'un compte Antigravity sur un ordinateur, Miko Crew garde le compte actif, retire les autres, supprime les connexions Antigravity qu'il avait enregistrées, et une carte vous le dit.
+Miko Crew demande à Antigravity quels modèles Gemini votre forfait propose juste après votre connexion, au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
 Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
 Son quota est lu toutes les cinq minutes pendant que votre équipage travaille dessus, et quand vous ouvrez **Intelligence** ou appuyez sur **Actualiser**.
 
@@ -150,16 +150,16 @@ Laissez le pointeur sur une jauge pour voir quand elle se réinitialise.
 - Le nombre devient orange sous la moitié, et rouge sous un cinquième.
 - À côté des jauges, un mot résume le compte : **dans le rythme**, **épuisée dans** suivi d’une durée, ou **épuisée**.
 - **il y a 3 h** signifie que la dernière lecture est ancienne, donc ses nombres sont estompés.
-  Une lecture de Claude reste ancienne tant que Claude refuse la connexion enregistrée ou demande à Infinitary d’attendre, car Infinitary cesse alors de la lire.
+  Une lecture de Claude reste ancienne tant que Claude refuse la connexion enregistrée ou demande à Miko Crew d’attendre, car Miko Crew cesse alors de la lire.
   Elle est relue dès que la connexion change ou qu’un travail s’exécute sur ce compte, après l’attente de Claude, ou quand vous appuyez sur **Actualiser**.
-  Tant que Claude refuse la connexion, Infinitary demande aussi à Claude Code de la renouveler toutes les 30 minutes, et relit dès que c’est fait.
+  Tant que Claude refuse la connexion, Miko Crew demande aussi à Claude Code de la renouveler toutes les 30 minutes, et relit dès que c’est fait.
 - Un tiret signifie que cette allocation n’a pas été lue.
 - Un compte Codex qui détient des [réinitialisations enregistrées](#saved-codex-resets) en indique le nombre sous ses jauges.
 
 **Actualiser**, en haut de la liste, relit chaque allocation.
-Infinitary ne lit pas d’allocation pour OpenRouter ni pour une API personnalisée sans lecteur d’allocation, et la ligne le dit.
+Miko Crew ne lit pas d’allocation pour OpenRouter ni pour une API personnalisée sans lecteur d’allocation, et la ligne le dit.
 Amazon Bedrock est facturé à l’usage sur votre compte AWS.
-OpenRouter, Amazon Bedrock et chaque API personnalisée sans lecteur de quota affichent ce qu’ils ont dépensé ce mois civil, tel qu’Infinitary l’estime d’après le travail enregistré sur chacun de vos ordinateurs.
+OpenRouter, Amazon Bedrock et chaque API personnalisée sans lecteur de quota affichent ce qu’ils ont dépensé ce mois civil, tel que Miko Crew l’estime d’après le travail enregistré sur chacun de vos ordinateurs.
 La ligne compte les réponses sans prix ou sans jetons indiqués, et ne les considère jamais comme gratuites.
 Quand un modèle d’une API personnalisée n’a pas de prix, la ligne le nomme, et **Ajouter des prix** ouvre **Nom et prix** de ce modèle dans **Modifier**.
 L’estimation est un repère, pas une facture : la facture de votre fournisseur fait foi.
@@ -170,9 +170,9 @@ Quand les réglages Claude Code de votre entreprise vous donnent accès via son 
 Choisissez **Lecteur d’allocation** dans le menu de la ligne, ou cherchez **Définir un lecteur d’allocation**, et tapez une commande qui demande à votre hub ce qu’il reste.
 **Vérifier maintenant** l’exécute une fois et affiche ce qu’elle a lu.
 **Enregistrer** affiche d’abord la commande entière, et seul **L’exécuter et enregistrer** la définit.
-Infinitary l’exécute ensuite toutes les cinq minutes et quand vous appuyez sur **Actualiser**, depuis votre dossier personnel sur l’ordinateur qui garde le compte, et l’arrête au bout d’une minute.
+Miko Crew l’exécute ensuite toutes les cinq minutes et quand vous appuyez sur **Actualiser**, depuis votre dossier personnel sur l’ordinateur qui garde le compte, et l’arrête au bout d’une minute.
 La ligne affiche ce qu’elle a lu, l’âge de cette lecture et une étiquette **Lecteur**.
-Quand le hub refuse du travail, Infinitary exécute le lecteur aussitôt, et une allocation qu’il lit à 0 % met le compte en pause jusqu’à ce que cette allocation soit réinitialisée.
+Quand le hub refuse du travail, Miko Crew exécute le lecteur aussitôt, et une allocation qu’il lit à 0 % met le compte en pause jusqu’à ce que cette allocation soit réinitialisée.
 
 La commande affiche une lecture en JSON :
 
@@ -186,8 +186,8 @@ Quand la commande échoue ou affiche autre chose, la ligne garde sa dernière le
 
 ## Amazon Bedrock via votre organisation {#amazon-bedrock-through-your-organization}
 
-Quand vous ajoutez Amazon Bedrock, Infinitary demande où ses requêtes doivent aller : **Directement à AWS** ou **L’adresse de mon organisation**.
-Saisissez l’adresse de votre organisation, et Infinitary affiche son hôte et le réseau où elle se trouve : cet ordinateur, le réseau de votre organisation ou l’internet public.
+Quand vous ajoutez Amazon Bedrock, Miko Crew demande où ses requêtes doivent aller : **Directement à AWS** ou **L’adresse de mon organisation**.
+Saisissez l’adresse de votre organisation, et Miko Crew affiche son hôte et le réseau où elle se trouve : cet ordinateur, le réseau de votre organisation ou l’internet public.
 Appuyez sur **Envoyer les requêtes là-bas** pour l’approuver.
 Les requêtes vont alors uniquement à cette adresse, seulement tant que son nom pointe vers ce réseau, et seulement si votre ordinateur fait confiance à son certificat.
 Les requêtes Amazon Bedrock, y compris celles envoyées directement à AWS, ne passent plus par un proxy défini dans l'environnement de votre ordinateur.
@@ -206,7 +206,7 @@ Ses réglages viennent en premier, chacun avec un interrupteur qui montre s’il
 - **Utiliser pour** fixe les projets qui peuvent utiliser ce compte : **Tous les projets**, par défaut, ou **Projets choisis**, que vous cochez dans une liste qui s’ouvre sous la ligne.
   Un compte limité indique combien, par exemple **2 projets**.
   Cherchez par le nom ou la clé d’un projet, ou utilisez **Choisir tous ceux affichés**.
-- **Déconnecter** retire le compte d’Infinitary.
+- **Déconnecter** retire le compte de Miko Crew.
 
 Le travail d’un projet n’utilise que les comptes réglés sur **Tous les projets** ou qui le nomment, sur cet ordinateur et sur vos autres ordinateurs.
 Le travail lié à aucun projet, comme la conversation de votre second, n’utilise que les comptes réglés sur **Tous les projets**, et votre second reste sur le compte que vous choisissez pour lui.
@@ -218,7 +218,7 @@ Une étiquette **second** signale ce compte.
 ## Nouveaux modèles {#new-models}
 
 Quand un fournisseur propose un nouveau modèle à l’un de vos comptes, il apparaît sous **Inutilisés** dans **Modèles**, et une ligne de votre fil vous le signale.
-Infinitary vérifie les modèles de chaque compte au démarrage, environ toutes les quatre heures, peu après un changement de votre forfait, et quand vous ouvrez **Intelligence**.
+Miko Crew vérifie les modèles de chaque compte au démarrage, environ toutes les quatre heures, peu après un changement de votre forfait, et quand vous ouvrez **Intelligence**.
 Une vérification n’envoie aucun prompt, elle ne consomme donc rien de votre allocation.
 Les connexions Amazon Bedrock et d’API personnalisée ne sont pas vérifiées ainsi.
 Pour vérifier un compte tout de suite, ouvrez son menu **⋯** et choisissez **Rechercher de nouveaux modèles**.
@@ -239,7 +239,7 @@ Si la revérification ne trouve aucun changement, la carte propose aussi de rée
 Certains fournisseurs peuvent continuer à répondre avec des crédits que vous avez configurés chez eux.
 Pour un compte Claude ou Codex, le menu propose **Continuer avec les crédits**.
 Votre équipage ne dépense alors des crédits qu’après toutes les allocations incluses.
-Infinitary n’achète jamais de crédits et ne fixe pas leur limite ; c’est le site du fournisseur qui le fait.
+Miko Crew n’achète jamais de crédits et ne fixe pas leur limite ; c’est le site du fournisseur qui le fait.
 
 ### Réinitialisations enregistrées de Codex {#saved-codex-resets}
 
@@ -249,14 +249,14 @@ La ligne du compte indique combien il en détient et où en utiliser une, comme 
 
 Tant que l’une d’elles peut être utilisée maintenant, le menu du compte propose **Utiliser une réinitialisation enregistrée**.
 La carte qui indique qu’une allocation est épuisée le dit aussi, avec le même bouton et un lien vers la page d’utilisation sur chatgpt.com.
-Infinitary fait alors utiliser par Codex, sur votre ordinateur, la réinitialisation qui expire en premier.
+Miko Crew fait alors utiliser par Codex, sur votre ordinateur, la réinitialisation qui expire en premier.
 Il faut pour cela Codex 0.143 ou plus récent, et la première fois, Codex vous demande de vous connecter à ce compte ChatGPT.
 Une réinitialisation utilisée ne peut pas être rendue.
 Activité indique ce qui s’est passé, et combien il en reste.
 
-Infinitary peut aussi les utiliser sans que vous cliquiez.
+Miko Crew peut aussi les utiliser sans que vous cliquiez.
 Activez **Utiliser les réinitialisations enregistrées d’office** dans le menu du compte, ou sur cette carte ; ce réglage est désactivé jusqu’à ce que vous l’activiez.
-Infinitary en utilise alors une seulement quand du travail attend et qu’aucun compte n’a d’allocation, et seulement si attendre le renouvellement de l’allocation prendrait longtemps.
+Miko Crew en utilise alors une seulement quand du travail attend et qu’aucun compte n’a d’allocation, et seulement si attendre le renouvellement de l’allocation prendrait longtemps.
 Les comptes qui ont encore de l’allocation passent toujours en premier.
 Activité le signale chaque fois qu’il en utilise une.
 
@@ -273,7 +273,7 @@ Votre second vous le demande aussi sur une carte, qui nomme l’ordinateur quand
 Si votre organisation fait tourner son propre serveur d’IA, choisissez **API personnalisée** sous **Ajouter un compte**.
 Donnez-lui un nom, l’adresse du serveur, une clé si elle en demande une, et les modèles à utiliser.
 **Récupérer depuis le serveur** liste les modèles du serveur : tapez dans **Filtrer les modèles** pour réduire la liste, appuyez sur un modèle pour l’ajouter ou appuyez de nouveau pour le retirer, ou appuyez sur **Ajouter les N affichés** pour ajouter chaque modèle de chat que la liste affiche.
-Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sortie que le serveur indique. Quand sa liste de modèles n’en indique aucune, comme celle d’un serveur LiteLLM, Infinitary lit aussi une fois les informations de modèles de LiteLLM pour obtenir les tailles ; une taille que vous tapez l’emporte toujours.
+Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sortie que le serveur indique. Quand sa liste de modèles n’en indique aucune, comme celle d’un serveur LiteLLM, Miko Crew lit aussi une fois les informations de modèles de LiteLLM pour obtenir les tailles ; une taille que vous tapez l’emporte toujours.
 Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonnement en indique dans le catalogue propose **Utiliser ces tailles**, qui remplit les deux pour que vous les modifiiez ; les limites de votre serveur peuvent être plus basses que celles du catalogue.
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.
@@ -282,7 +282,7 @@ Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise c
 
 Si le serveur de votre organisation utilise un certificat de sa propre autorité de certification, **Enregistrer** indique que le certificat du serveur n’a pas pu être vérifié et affiche **Certificats de l’organisation**.
 Choisissez-y le fichier du certificat CA de votre organisation : un fichier `.pem`, `.crt` ou `.cer`, y compris sous la forme binaire qu’exporte Windows.
-Infinitary liste chaque certificat CA du fichier et nomme chaque certificat qu’il écarte : le certificat propre d’un serveur, un certificat expiré ou une seconde copie.
+Miko Crew liste chaque certificat CA du fichier et nomme chaque certificat qu’il écarte : le certificat propre d’un serveur, un certificat expiré ou une seconde copie.
 Cochez **J’approuve ces certificats uniquement pour cette connexion privée** et appuyez sur **Enregistrer** : seuls les certificats CA listés sont enregistrés, et seule cette connexion leur fait confiance.
 Si le fichier est refusé, la ligne sous le champ dit pourquoi, par exemple une clé privée dans le fichier ou un lot PKCS #7.
 
@@ -293,7 +293,7 @@ L’enregistrement garde un réglage après avoir observé un changement dans le
 S’il trouve un réglage, la ligne indique **Suit votre niveau de raisonnement** ou **Raisonnement actif à tous les niveaux** si le serveur n’a qu’un interrupteur.
 Si la liste des modèles de votre serveur indique les niveaux de raisonnement d’un modèle, sa ligne affiche **Le serveur liste** et ces niveaux, et l’enregistrement essaie exactement ceux-là, **Très élevé** et **Max.** compris, avec deux courtes requêtes chacun. Le modèle ne propose ensuite que les niveaux listés que le serveur a acceptés ; un niveau refusé est nommé sur la ligne après **Non proposé : le serveur a refusé**.
 Si aucune réponse ne montre que le réglage change le raisonnement du modèle, comme sur un serveur qui le masque, le modèle propose quand même les niveaux listés que le serveur a acceptés, et sa ligne affiche **Niveau envoyé · raisonnement non visible**.
-Choisissez **Celui du modèle · rien n’est envoyé** pour ignorer la détection. Avec ce choix ou si rien n’est trouvé, Infinitary n’envoie aucun réglage.
+Choisissez **Celui du modèle · rien n’est envoyé** pour ignorer la détection. Avec ce choix ou si rien n’est trouvé, Miko Crew n’envoie aucun réglage.
 Le tableau **Modèles** affiche alors son raisonnement comme **Celui du modèle** : le modèle raisonne, ou non, selon son serveur.
 Si **Enregistrer** voit le modèle raisonner malgré tout, sa ligne affiche **Raisonne de lui-même**.
 Si votre serveur refuse les réglages qu’envoie le **Profil de raisonnement** d’un modèle mais répond sans eux, **Enregistrer** l’indique sous le raisonnement de ce modèle et garde le profil choisi.
@@ -307,9 +307,9 @@ Sur Chat Completions ou Responses, **Courte** et **Longue** demandent un profil 
 Quand une API personnalisée se connecte avec **Se connecter avec → Commande de jeton**, elle peut aussi avoir un **Lecteur d’allocation** : une commande qui demande au serveur combien d’allocation il reste et l’affiche dans le même JSON qu’[un lecteur pour l’accès Claude Code](#claude-code-access-through-a-hub).
 Le champ se trouve sous la commande de jeton, et **Voir le format JSON** ouvre ce JSON.
 **Enregistrer** affiche le lecteur entier à côté de la commande de jeton et approuve les deux ; modifier seulement le lecteur ne revérifie aucun modèle.
-Infinitary l’exécute ensuite toutes les cinq minutes, et la connexion affiche ce qu’il a lu, l’âge de cette lecture et une étiquette **Lecteur**.
+Miko Crew l’exécute ensuite toutes les cinq minutes, et la connexion affiche ce qu’il a lu, l’âge de cette lecture et une étiquette **Lecteur**.
 Votre équipage pèse alors les modèles de cette connexion selon l’allocation restante, comme pour un abonnement.
-Quand le serveur refuse du travail pour cause de trop de requêtes, Infinitary exécute le lecteur aussitôt, et une allocation qu’il lit à 0 % met la connexion en pause jusqu’à ce que cette allocation se renouvelle.
+Quand le serveur refuse du travail pour cause de trop de requêtes, Miko Crew exécute le lecteur aussitôt, et une allocation qu’il lit à 0 % met la connexion en pause jusqu’à ce que cette allocation se renouvelle.
 Sans lecteur, l’allocation de la connexion reste inconnue.
 
 ### Un budget de dépenses {#a-spending-budget}
@@ -317,7 +317,7 @@ Sans lecteur, l’allocation de la connexion reste inconnue.
 OpenRouter, Amazon Bedrock et une API personnalisée sans lecteur d’allocation peuvent avoir à la place un budget de dépenses : un montant en dollars américains par jour, par semaine ou par mois.
 Définissez-le depuis le menu du compte avec **Budget de dépenses**, depuis le bouton **Budget** ou **Modifier** d’une API personnalisée, ou avec **Définir un budget de dépenses** dans la recherche de commandes.
 Un jour commence à minuit, une semaine le lundi et un mois le 1er, à l’heure de cet ordinateur.
-Infinitary compte ce que le compte a dépensé sur cette période à partir du prix de chaque modèle, sur n’importe lequel de vos ordinateurs, et votre équipage pèse le compte comme il pèse l’allocation d’un abonnement.
+Miko Crew compte ce que le compte a dépensé sur cette période à partir du prix de chaque modèle, sur n’importe lequel de vos ordinateurs, et votre équipage pèse le compte comme il pèse l’allocation d’un abonnement.
 Tant que les dépenses sont en retard sur un rythme régulier jusqu’à la fin de la période, l’équipage utilise davantage le compte ; dès qu’elles sont en avance, l’équipage utilise d’abord d’autres comptes.
 Quand le budget est dépensé, le compte est mis en pause jusqu’au début du jour, de la semaine ou du mois suivant.
 Avec deux comptes OpenRouter ou Amazon Bedrock ou plus, donnez un budget à chacun : tant qu’ils n’en ont pas tous un, tous sont pondérés comme sans budget.
@@ -328,14 +328,14 @@ Un lecteur d’allocation, s’il est défini, l’emporte sur un budget.
 
 ### Connexions depuis un fichier {#connections-from-a-file}
 
-Si vous gardez déjà vos connexions dans un fichier au format `models.json` de Pi, Infinitary peut les lire depuis ce fichier.
+Si vous gardez déjà vos connexions dans un fichier au format `models.json` de Pi, Miko Crew peut les lire depuis ce fichier.
 Sur la ligne **Fichier de connexions** sous **Abonnements d’IA**, appuyez sur **Choisir un fichier** et sélectionnez le fichier.
-Infinitary ne fait que lire le fichier : il ne le modifie jamais, et il n’utilise jamais une clé qui y est écrite.
+Miko Crew ne fait que lire le fichier : il ne le modifie jamais, et il n’utilise jamais une clé qui y est écrite.
 
 Chaque connexion que définit le fichier apparaît avec les mentions **Depuis votre fichier** et **Pas encore approuvée**.
 Appuyez sur **Approuver**, saisissez la clé propre à cet ordinateur et toute taille de modèle que le fichier omet, puis appuyez sur **Enregistrer**, qui vérifie chaque modèle.
 
-Infinitary suit ensuite le fichier.
+Miko Crew suit ensuite le fichier.
 Un nouveau nom ou un nouveau prix s’applique aussitôt, et un changement de limite fait revérifier ce modèle.
 Un changement d’adresse, de protocole ou d’en-tête met la connexion en pause jusqu’à ce que vous appuyiez sur **Approuver à nouveau**.
 Une connexion qui disparaît du fichier est mise en pause, jamais supprimée.
@@ -394,10 +394,10 @@ Tab atteint chaque interrupteur, et Espace l’active ou le désactive.
 
 Sous la liste, **Ajouter un service de recherche** propose **Brave Search** et **Exa avec votre clé**, pour un service de recherche que vous payez avec votre propre clé d’API.
 Choisissez-en un, collez sa clé d’API et choisissez **Ajouter** ; le champ n’affiche jamais la clé, et Échap annule.
-Infinitary garde la clé dans [Secrets](/fr/secrets/) et ne l’envoie qu’à ce service, avec chaque recherche.
+Miko Crew garde la clé dans [Secrets](/fr/secrets/) et ne l’envoie qu’à ce service, avec chaque recherche.
 Le service apparaît alors dans la liste après vos forfaits et avant Exa Free, avec son propre interrupteur.
 Si le service refuse votre clé, sa ligne le dit : retirez le service, puis ajoutez-le de nouveau avec une clé qui fonctionne.
-Pour retirer un service, choisissez **Retirer** sur sa ligne, puis **Retirer le service** ; Infinitary oublie sa clé.
+Pour retirer un service, choisissez **Retirer** sur sa ligne, puis **Retirer le service** ; Miko Crew oublie sa clé.
 
 ## Génération d’images {#image-generation}
 

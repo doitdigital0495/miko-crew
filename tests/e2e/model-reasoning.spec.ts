@@ -109,25 +109,25 @@ async function catalogedOpus(app: LaunchedApp): Promise<SlotModelView> {
   await expect
     .poll(
       async () =>
-        (await app.page.evaluate(() => window.infinitary.quota.models()))?.models.some(
+        (await app.page.evaluate(() => window.mikocrew.quota.models()))?.models.some(
           (row) => servedModelKey(row) === key,
         ) ?? false,
       { message: "This launch's model catalog names Opus", timeout: 0 },
     )
     .toBe(true);
-  const view = await app.page.evaluate(() => window.infinitary.models.slots());
+  const view = await app.page.evaluate(() => window.mikocrew.models.slots());
   const opus = view.models.find((model) => offeringKey(model) === key);
   if (!opus) throw new Error("The isolated Claude account did not serve Opus");
   return opus;
 }
 
 test("independent model reasoning persists, restores inherited defaults and recovers a refused save by keyboard", async () => {
-  const userDataDir = scratchDir("infinitary-reasoning-");
+  const userDataDir = scratchDir("miko-crew-reasoning-");
   seedAccounts(userDataDir);
   const env = {
     // Dummy credentials never reach the provider's allowance endpoint.
     INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/usage",
-    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-stub-")),
+    INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-stub-")),
   };
   const launch = () =>
     launchSignedInClaude(CLAUDE_PERSONAL, {
@@ -154,14 +154,14 @@ test("independent model reasoning persists, restores inherited defaults and reco
     await expect(high).toHaveValue("high");
     await medium.selectOption("low");
     await expect(medium).toHaveValue("low");
-    const snapshot = await app.page.evaluate(() => window.infinitary.models.slots());
+    const snapshot = await app.page.evaluate(() => window.mikocrew.models.slots());
     expect(
       snapshot.models.find((model) => `${model.provider}/${model.id}` === key)?.reasoning,
     ).toMatchObject({
       high: { chosen: "high", effective: { level: "high" } },
       medium: { chosen: "low", effective: { level: "low" } },
     });
-    await refuseNext(app.app, "inf:models:reasoning:set");
+    await refuseNext(app.app, "miko:models:reasoning:set");
     await high.selectOption("low");
     await expect(modelPill(board, "high", key).locator("..").getByRole("alert")).toBeVisible();
     await expect(high).toHaveValue("high");
@@ -181,7 +181,7 @@ test("independent model reasoning persists, restores inherited defaults and reco
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.models.slots())).models.find(
+          (await app.page.evaluate(() => window.mikocrew.models.slots())).models.find(
             (model) => `${model.provider}/${model.id}` === key,
           )?.reasoning?.high?.chosen,
       )
@@ -205,7 +205,7 @@ test("independent model reasoning persists, restores inherited defaults and reco
       reopened.getByRole("combobox", { name: reasoningLabel(relaunched, "high"), exact: true }),
     ).toHaveValue("");
     expect(
-      (await app.page.evaluate(() => window.infinitary.models.slots())).models.find(
+      (await app.page.evaluate(() => window.mikocrew.models.slots())).models.find(
         (model) => `${model.provider}/${model.id}` === key,
       )?.reasoning?.medium?.chosen,
     ).toBe("low");
@@ -219,7 +219,7 @@ test("new Quick crew conversations use the saved level while running conversatio
   try {
     const board = await open(app);
     const starter = claudeStarter("low");
-    const view = await app.page.evaluate(() => window.infinitary.models.slots());
+    const view = await app.page.evaluate(() => window.mikocrew.models.slots());
     const model = view.models.find(
       (row) => row.provider === "anthropic-claude" && row.id === starter.id,
     );
@@ -236,14 +236,14 @@ test("new Quick crew conversations use the saved level while running conversatio
     await input.fill(`${SPAWN_PROMPT_MARKER} ${firstTitle}`);
     await pressKey(input, "Enter");
     const findTask = async (title: string) =>
-      (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (row) => row.title === title,
       );
     await expect.poll(async () => (await findTask(firstTitle))?.id).toBeTruthy();
     const first = await findTask(firstTitle);
     if (!first) throw new Error("The first crew did not start");
     const detail = (id: string) =>
-      app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+      app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     await expect.poll(async () => (await detail(first.id)).reasoning).toEqual({ level: "high" });
     await expect.poll(() => app.mockProvider?.heldRequests()).toBe(1);
     const reopened = await open(app);

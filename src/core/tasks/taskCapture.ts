@@ -617,7 +617,7 @@ export class TaskCapture {
     return readConversation(this.writer.db, request);
   }
 
-  /** One picture the captain sent, by the record that sent it (`inf:pictures:sent`). */
+  /** One picture the captain sent, by the record that sent it (`miko:pictures:sent`). */
   sentPicture(owner: SentPictureOwner, number: number): SentPictureRead {
     return readSentPicture(this.writer.db, owner, number);
   }

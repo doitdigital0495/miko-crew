@@ -67,7 +67,7 @@ const sent: string[] = [];
 const pressedWith: unknown[][] = [];
 /**
  * The app's own process as the door sees it: every program it runs stands
- * for one Infinitary started, as a crewmate's shell is. The core runs in
+ * for one Miko Crew started, as a crewmate's shell is. The core runs in
  * this test's own process, which also starts the person's shells below, so
  * a stand-in keeps the two apart.
  */
@@ -120,7 +120,7 @@ beforeAll(async () => {
       ...core,
       dispatch: (channel, args, actor, viewer) => {
         sent.push(channel);
-        if (channel === "inf:cards:act") pressedWith.push(args as unknown[]);
+        if (channel === "miko:cards:act") pressedWith.push(args as unknown[]);
         return booting.dispatch(channel, args, actor, viewer);
       },
     },
@@ -336,19 +336,19 @@ describe("infinitary-axi", () => {
     const task = answer((await run(["task", "show", key])).stdout);
     expect(task).toMatchObject({ key, title: "Tidy axi-read" });
 
-    const detail = answer((await run(["api", "show", "inf:tasks:detail"])).stdout);
-    expect(detail).toMatchObject({ channel: "inf:tasks:detail", effect: "read", required: 1 });
+    const detail = answer((await run(["api", "show", "miko:tasks:detail"])).stdout);
+    expect(detail).toMatchObject({ channel: "miko:tasks:detail", effect: "read", required: 1 });
     // Its one argument is an account's id, or null for none.
     const account = answer(
-      (await run(["api", "show", "inf:settings:firstmate-account:set"])).stdout,
+      (await run(["api", "show", "miko:settings:firstmate-account:set"])).stdout,
     );
     expect(account).toMatchObject({ args: [{ position: 1, type: "string or null" }] });
-    const read = await run(["api", "inf:tasks:detail", "axi-read"]);
+    const read = await run(["api", "miko:tasks:detail", "axi-read"]);
     expect(read.exitCode).toBe(0);
     expect(answer(read.stdout)).toMatchObject({ value: { key, title: "Tidy axi-read" } });
-    const malformed = await run(["api", "inf:tasks:detail"]);
+    const malformed = await run(["api", "miko:tasks:detail"]);
     expect(malformed.exitCode).toBe(2);
-    expect(malformed.stdout).toContain("inf:tasks:detail takes 1 to 2 arguments, 0 given");
+    expect(malformed.stdout).toContain("miko:tasks:detail takes 1 to 2 arguments, 0 given");
     // Nothing that stays the window's, such as Secrets, is listed.
     const listed = answer((await run(["api", "list"])).stdout) as {
       channels: { channel: string }[];
@@ -381,7 +381,7 @@ describe("infinitary-axi", () => {
       .timeline("axi-act")
       .filter((event) => event.kind === "card_resolved");
     expect(resolved.at(-1)).toMatchObject({ actor: "captain", data: { through: "command" } });
-    const detail = await core.dispatch("inf:tasks:detail", ["axi-act"]);
+    const detail = await core.dispatch("miko:tasks:detail", ["axi-act"]);
     expect(JSON.stringify(detail)).toContain(`From ${INFINITARY_COMMAND}.`);
 
     // Closing it again is nothing to do: an answer, exit 0.
@@ -389,8 +389,8 @@ describe("infinitary-axi", () => {
     expect(again.exitCode).toBe(0);
     expect(answer(again.stdout)).toMatchObject({ card: cardId, closed: "already" });
 
-    expect(invokeContract["inf:cards:act"].effect).toBe("change");
-    const viaApi = await run(["api", "inf:cards:act", "card-stall-axi-api", button.id, "chrome"]);
+    expect(invokeContract["miko:cards:act"].effect).toBe("change");
+    const viaApi = await run(["api", "miko:cards:act", "card-stall-axi-api", button.id, "chrome"]);
     expect(viaApi.exitCode).toBe(0);
     expect(
       core.services.tasks
@@ -412,13 +412,13 @@ describe("infinitary-axi", () => {
     const button = live?.actions[0];
     if (!button) throw new Error("the stall card has no button");
     const captainLines = async () => {
-      const thread = (await core.dispatch("inf:cards:thread", [cardId])) as {
+      const thread = (await core.dispatch("miko:cards:thread", [cardId])) as {
         messages: { who: string; text: string; through?: string }[];
       };
       return thread.messages.filter((message) => message.who === "captain");
     };
 
-    await core.dispatch("inf:cards:reply", [cardId, { text: "From the window" }], {
+    await core.dispatch("miko:cards:reply", [cardId, { text: "From the window" }], {
       kind: "captain",
     });
     const replied = await run(["card", "reply", cardId, "From my terminal"]);
@@ -434,7 +434,9 @@ describe("infinitary-axi", () => {
       .find((one) => one.card.id === cardId);
     expect(resolution).toMatchObject({ action: button.id, through: "command" });
 
-    await core.dispatch("inf:converse", [{ text: "From the window's input" }], { kind: "captain" });
+    await core.dispatch("miko:converse", [{ text: "From the window's input" }], {
+      kind: "captain",
+    });
     expect(core.services.tasks.capture.lastTurn()?.through).toBeUndefined();
     expect((await run(["say", "From my terminal too"])).exitCode).toBe(0);
     const turn = core.services.tasks.capture.lastTurn();
@@ -448,7 +450,7 @@ describe("infinitary-axi", () => {
     expect(now.cursor).toMatch(/^[0-9a-f-]{36}-\d+$/);
 
     const watching = run(["watch", "--after", now.cursor, "--only", "cards", "--for", "20"]);
-    await core.dispatch("inf:cards:act", [cardId, "discard", "chrome"], { kind: "captain" });
+    await core.dispatch("miko:cards:act", [cardId, "discard", "chrome"], { kind: "captain" });
     const seen = await watching;
     expect(seen.exitCode).toBe(0);
     // A click in the window is the window's, never the command's.
@@ -459,7 +461,7 @@ describe("infinitary-axi", () => {
         .at(-1)?.data?.through,
     ).toBeUndefined();
     const changes = answer(seen.stdout) as { changes: { channel: string }[]; cursor: string };
-    expect(changes.changes.map((change) => change.channel)).toContain("inf:cards");
+    expect(changes.changes.map((change) => change.channel)).toContain("miko:cards");
     expect(changes.cursor).not.toBe(now.cursor);
 
     const old = answer((await run(["watch", "--after", "00000000-1", "--for", "0"])).stdout);
@@ -514,7 +516,7 @@ describe("infinitary-axi", () => {
       expect(off.stdout).toContain(`${INFINITARY_COMMAND} is off in Settings → Integrations`);
       // Turned on before, its notes are kept, and the refusal says so (the captain's answer on F17).
       expect(off.stdout).toContain("your saved notes stay");
-      await core.dispatch("inf:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
+      await core.dispatch("miko:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
         kind: "captain",
       });
     } finally {

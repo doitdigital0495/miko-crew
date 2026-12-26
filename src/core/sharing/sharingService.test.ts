@@ -108,12 +108,12 @@ function setup(overrides: Partial<SharingServiceOptions> = {}) {
   });
   const settings = new SettingsStore(db);
   const raw = new RecordingClient();
-  const pushes: PushPayload<"inf:sharing">[] = [];
+  const pushes: PushPayload<"miko:sharing">[] = [];
   let minted = 0;
   const service = new SharingService({
     settings,
     emit: (channel, payload) => {
-      if (channel === "inf:sharing") pushes.push(payload as PushPayload<"inf:sharing">);
+      if (channel === "miko:sharing") pushes.push(payload as PushPayload<"miko:sharing">);
     },
     raw,
     telemetryConfig: { websiteID: "site-1", app: "firstmate-3000", version: "1.2.3" },
@@ -421,7 +421,7 @@ describe("SharingService - diagnostics", () => {
 /**
  * INF-2631, the captain's "Approve and build" on a phone's usage events
  * going through its computer, gated on the computer's own switch: hostname
- * ios, title Infinitary, the phone's own install ID, kept on the computer.
+ * ios, title Miko Crew, the phone's own install ID, kept on the computer.
  */
 describe("SharingService - a phone's events", () => {
   const PHONE = "device-iphone";
@@ -445,7 +445,7 @@ describe("SharingService - a phone's events", () => {
         payload: {
           website: "site-1",
           hostname: "ios",
-          title: "Infinitary",
+          title: "Miko Crew",
           url: "app://infinitary-ios/ios_launch",
           name: "ios_launch",
           data: { device: "iphone", version: "0.1.0" },

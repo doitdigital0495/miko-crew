@@ -186,7 +186,7 @@ export function recordedWorkflowCall(
   command: string,
   environment: Record<string, string>,
 ): string[] {
-  const folder = scratchDir("infinitary-workflow-call-");
+  const folder = scratchDir("miko-crew-workflow-call-");
   const home = join(folder, "home");
   const bin = join(folder, "bin");
   const log = join(folder, "command");
@@ -655,7 +655,7 @@ export function journeysRun(
     jobs: Record<string, { steps?: { id?: string; run?: string }[] }>;
   };
   const run = verify.jobs.lane?.steps?.find((step) => step.id === "e2e")?.run ?? "";
-  const dir = scratchDir("infinitary-job-cores-");
+  const dir = scratchDir("miko-crew-job-cores-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
   const log = join(dir, "pnpm.log");

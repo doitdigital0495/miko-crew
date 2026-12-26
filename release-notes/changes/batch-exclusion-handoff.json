@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "projects",
       "title": "Changes no longer wait on an obsolete rebuild when a batch changes",
-      "body": "When an open batch changes, Infinitary rechecks the approved work it left out. If the work now fits, it returns to the line under the same approval. If it still needs a rebuild, its crewmate gets a current target.",
+      "body": "When an open batch changes, Miko Crew rechecks the approved work it left out. If the work now fits, it returns to the line under the same approval. If it still needs a rebuild, its crewmate gets a current target.",
       "noPicture": "The result uses the existing batch line and rebuild instructions without changing the interface.",
       "provenance": { "origin": "change" }
     }

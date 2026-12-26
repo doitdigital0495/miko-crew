@@ -55,7 +55,7 @@ const SUMMARY =
 
 /** The app's label over a returning card's summary, as its English; undefined when the card draws none. */
 function labelOf(body: string): string | undefined {
-  const label = /^<section class="inf-since-seen" data-since-seen><h6 [^>]*>([^<]*)<\/h6>/.exec(
+  const label = /^<section class="miko-since-seen" data-since-seen><h6 [^>]*>([^<]*)<\/h6>/.exec(
     body,
   )?.[1];
   return label
@@ -289,7 +289,7 @@ describe("a merge card shown again after the captain saw one", () => {
     const drawn = await h.emit(SUMMARY);
     expect(drawn).toContain("Your since_seen summary is drawn first on this card.");
     const body = h.card().body;
-    expect(body.startsWith('<section class="inf-since-seen" data-since-seen>')).toBe(true);
+    expect(body.startsWith('<section class="miko-since-seen" data-since-seen>')).toBe(true);
     expect(labelOf(body)).toBe(englishOf(said("cardSinceSeenSaw", { when: seenAtWords(SEEN_AT) })));
     expect(body).toContain(
       "<p>Review repairs grew this from 1,366 to 4,562 added lines.</p><p>Most of the growth is tests and fixtures.</p>",

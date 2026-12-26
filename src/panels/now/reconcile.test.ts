@@ -1,4 +1,4 @@
-import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@mikocrew/contracts";
 import { describe, expect, it } from "vitest";
 import { reconcileBoard, reconcileRows, sameValue } from "./reconcile";
 import { rowsOf } from "./rows";

@@ -3,8 +3,8 @@
     {
       "id": "google-retire-shared-client",
       "kind": "removal",
-      "title": "Google connections made with Infinitary's shared client end",
-      "body": "Infinitary no longer carries a Google client of its own, so a Google connection made earlier with it asks you to sign in again, and the Google row in Settings → Integrations sets up your own client first. Connections made with your own client are unchanged.",
+      "title": "Google connections made with Miko Crew's shared client end",
+      "body": "Miko Crew no longer carries a Google client of its own, so a Google connection made earlier with it asks you to sign in again, and the Google row in Settings → Integrations sets up your own client first. Connections made with your own client are unchanged.",
       "area": "settings",
       "docsSite": ["integrations"],
       "picture": {

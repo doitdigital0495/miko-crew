@@ -239,7 +239,7 @@ export function UsageWrapped({
     if (!drawn || !shownRead) return;
     try {
       const png = await base64Of(await pictureBlob(drawn));
-      const saved = await window.infinitary.app.savePicture(wrappedFileName(shownRead), png);
+      const saved = await window.mikocrew.app.savePicture(wrappedFileName(shownRead), png);
       setStatus(saved ? { words: m.settingsUsageWrappedSaved({ name: saved.savedAs }) } : null);
     } catch {
       setStatus({ words: m.settingsUsageWrappedSaveFailed(), tone: "warn" });

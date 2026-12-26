@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "android-card-media",
-      "reason": "Loads a card's pictures, fonts, recordings, sound clips and proof logs in the Android app and opens them in its viewers; no Android build is released to anyone until the Play release workflow lands, so nobody using Infinitary can see it yet."
+      "reason": "Loads a card's pictures, fonts, recordings, sound clips and proof logs in the Android app and opens them in its viewers; no Android build is released to anyone until the Play release workflow lands, so nobody using Miko Crew can see it yet."
     }
   ]
 }

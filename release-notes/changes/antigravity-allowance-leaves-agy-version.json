@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "subscriptions",
       "title": "Reading your Antigravity allowance no longer updates the installed Antigravity program",
-      "body": "Infinitary reads your Antigravity allowance every five minutes while work runs on Antigravity. Before, a read could start Antigravity's own updater, which replaced the version installed on your computer. Each read now switches that update off in the form Antigravity expects, so the installed version changes only when you update it yourself.",
+      "body": "Miko Crew reads your Antigravity allowance every five minutes while work runs on Antigravity. Before, a read could start Antigravity's own updater, which replaced the version installed on your computer. Each read now switches that update off in the form Antigravity expects, so the installed version changes only when you update it yourself.",
       "noPicture": "This changes whether the installed Antigravity program is replaced in the background, not how any view looks.",
       "provenance": { "origin": "change" }
     }

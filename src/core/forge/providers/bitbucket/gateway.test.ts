@@ -50,7 +50,7 @@ function pullRequest(id: number) {
     title: `fix(notes): keep field note ${id} beside its photo`,
     description: "## Why\nThe field notes lost their photo after a sync.\n\n".repeat(60),
     state: "OPEN",
-    source: { branch: { name: `inf/note-${id}` }, commit: { hash: "a1b2c3d4e5f6" } },
+    source: { branch: { name: `miko/note-${id}` }, commit: { hash: "a1b2c3d4e5f6" } },
     destination: { branch: { name: "main" }, commit: { hash: "0f9e8d7c6b5a" } },
     updated_on: "2026-11-18T09:14:12.000000+00:00",
     links: { html: { href: `https://bitbucket.org/field-team/field-notes/pull-requests/${id}` } },
@@ -149,7 +149,7 @@ async function fixture(options: { watchRun?: (taskId: string, runId: number) => 
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "inf/fix-notes",
+    branch: "miko/fix-notes",
   });
   const service = new GithubGatewayService({
     tasks,
@@ -231,11 +231,11 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
   it.each([
     ["POST", `${OWN}/pullrequests/1/merge`, '{"merge_strategy":"squash"}'],
     ["DELETE", `${OWN}/refs/branches/main`, undefined],
-    ["PUT", OWN, '{"mainbranch":{"name":"inf/fix-notes"}}'],
+    ["PUT", OWN, '{"mainbranch":{"name":"miko/fix-notes"}}'],
     ["POST", `${OWN}/src`, '{"message":"edit"}'],
     // Neither the format ending nor a second place for the branch gets past it.
     ["POST", `${OWN}/pullrequests/1/merge.json`, undefined],
-    ["POST", `${OWN}/src?branch=main`, '{"message":"edit","branch":"inf/fix-notes"}'],
+    ["POST", `${OWN}/src?branch=main`, '{"message":"edit","branch":"miko/fix-notes"}'],
   ] as const)("refuses a raw merge or main branch move: %s %s", async (method, path, body) => {
     const { write, seen } = await fixture();
     const answer = (await write.run({ method, path, ...(body ? { body } : {}) })).text;
@@ -246,7 +246,7 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
   it.each([
     ["PUT", "pullrequests/36", '{"description":"Raw replacement"}'],
     ["PUT", "pullrequests/036", '{"summary":{"raw":"Raw replacement"}}'],
-    ["POST", "pullrequests", '{"title":"fix","source":{"branch":{"name":"inf/fix-notes"}}}'],
+    ["POST", "pullrequests", '{"title":"fix","source":{"branch":{"name":"miko/fix-notes"}}}'],
   ] as const)(
     "refuses the task's own pull request story through %s %s",
     async (method, rest, body) => {

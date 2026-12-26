@@ -1,33 +1,33 @@
 ---
 source:
   start:
-    "ffd055e0083c7e6c"
+    "ba060fbf26c5c5e2"
   "#add-a-project":
-    "090669ea089c0625"
+    "198eef1a38f8d6f0"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "5c140a85648aaeff"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
     "c8f36ce7b626de8d"
   "#tags":
-    "6943174dfe3fb49d"
+    "50fea095550700cf"
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "e479415018e298c6"
   "#how-changes-reach-your-project":
-    "5d43118fa2735990"
+    "37346017f2c96aca"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
-    "075fb61057ceb150"
+    "2a56a94b79b87a0a"
   "#next":
     "064e29330dd32907"
 title: Proyectos
-description: Cómo agregar un proyecto a Infinitary, reunir varios repositorios en uno, darle etiquetas, centrar la ventana en uno, elegir cómo se fusionan sus cambios y quitarlo.
+description: Cómo agregar un proyecto a Miko Crew, reunir varios repositorios en uno, darle etiquetas, centrar la ventana en uno, elegir cómo se fusionan sus cambios y quitarlo.
 ---
 
 Un proyecto es aquello en lo que trabaja tu tripulación: un repositorio, o varios que van juntos, como una app y su servicio.
@@ -49,7 +49,7 @@ Puedes agregar un proyecto de dos formas.
 La fila **Agregar proyecto** tiene cuatro botones:
 
 1. **Carpeta en esta computadora** agrega una carpeta que ya tienes.
-   Si la carpeta todavía no usa git, Infinitary inicia git ahí con una primera confirmación vacía.
+   Si la carpeta todavía no usa git, Miko Crew inicia git ahí con una primera confirmación vacía.
 2. **Repositorio de GitHub**, **Repositorio de GitLab** o **Repositorio de Bitbucket** clona un proyecto desde donde se aloja.
    Elígelo en **Tus repositorios de GitHub**, usa **Buscar un repositorio** para buscar, o pega su enlace.
    Con muchos repositorios, puede que algunos no se hayan revisado, y la lista lo dice; pega un enlace para agregar uno que falte.
@@ -62,7 +62,7 @@ Los proyectos que ya agregaste nunca se mueven cuando la cambias.
 
 **Clave de tareas** es opcional.
 Escribe hasta cuatro letras o dígitos, y las tareas del siguiente proyecto se numeran con ella.
-Déjala vacía, e Infinitary crea una clave a partir del nombre del proyecto.
+Déjala vacía, e Miko Crew crea una clave a partir del nombre del proyecto.
 
 Para un proyecto alojado en otro sitio, pídeselo a tu primer oficial.
 
@@ -70,7 +70,7 @@ Si hay cuentas limitadas a proyectos seleccionados, **Añadir proyecto** las mue
 
 ## Tu inicio de sesión de GitHub, GitLab o Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Para clonar un proyecto y ofrecer sus cambios, Infinitary usa tu inicio de sesión de GitHub, GitLab o Bitbucket.
+Para clonar un proyecto y ofrecer sus cambios, Miko Crew usa tu inicio de sesión de GitHub, GitLab o Bitbucket.
 
 Si no has iniciado sesión cuando presionas **Repositorio de GitHub**, **Repositorio de GitLab** o **Repositorio de Bitbucket**, la fila muestra **Iniciar sesión en GitHub**, **Iniciar sesión en GitLab** o **Iniciar sesión en Bitbucket** en lugar de tus proyectos.
 Ese botón abre **Configuración → Integraciones**, donde viven tus inicios de sesión; consulta [Integraciones](/es/integrations/).
@@ -133,7 +133,7 @@ Para combinar dos proyectos, mueve los repositorios de uno al otro.
 
 Cada proyecto tiene su propia lista de etiquetas, como error, función o idea.
 Una etiqueta tiene un nombre y una descripción que dice qué tareas entran.
-Las etiquetas te ayudan a encontrar y agrupar tareas, y nada más en Infinitary depende de una etiqueta.
+Las etiquetas te ayudan a encontrar y agrupar tareas, y nada más en Miko Crew depende de una etiqueta.
 
 La página de un proyecto enumera sus etiquetas en **Etiquetas**, cada una con el número de tareas que la llevan.
 
@@ -178,7 +178,7 @@ Cierra el resumen y la luz vuelve.
 Cada clave de tarea en la cabecera de una tarjeta, sus palabras, su título y su hilo, en la página de una tarea, en el panel Actividad y en Ajustes tiene una parte de proyecto, como `WEB` en `WEB-12`: señálala para ver los recuentos y repositorios de ese proyecto.
 
 Presiona la **×** junto a la píldora (**Mostrar todos los proyectos**), o elige **Todos los proyectos** en la fila, para volver a ver todo.
-Infinitary recuerda tu centro cuando lo reinicias.
+Miko Crew recuerda tu centro cuando lo reinicias.
 
 En tu iPhone o iPad, toca **Filtro** a la derecha de la barra superior para centrar el teléfono en un proyecto.
 El teléfono guarda su propio enfoque para cada computadora, aparte del de tu computadora.
@@ -208,12 +208,12 @@ Un proyecto que solo se aloja en esta computadora ofrece solo **fusión local**.
 
 Cuando un cambio está listo, su tripulante te trae una tarjeta de fusión.
 El botón de la tarjeta dice lo que hace, como **Fusionar la solicitud de incorporación de cambios**, **Fusionar la rama** o **Fusionar en el próximo lote**.
-Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**, e Infinitary fusiona cuando se superen.
+Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**, e Miko Crew fusiona cuando se superen.
 
 En un proyecto con solicitudes de incorporación de cambios por lotes, el panel **Lotes** te deja llevar sus lotes a mano, y tu primer oficial hace lo mismo cuando se lo pides.
 **Empezar ahora** empieza el lote en espera antes de que termine la espera entre lotes.
 **Pausar** retiene los lotes nuevos, incluso pasada esa espera y tras un reinicio, hasta que pulses **Reanudar**.
-Estos botones funcionan igual en la ventana de Infinitary en otra computadora que controla a tu primer oficial.
+Estos botones funcionan igual en la ventana de Miko Crew en otra computadora que controla a tu primer oficial.
 **Detener** cierra el lote que se está comprobando después de preguntarte: sus cambios vuelven al principio de la fila, conservan su aprobación y esperan en pausa hasta que los empieces.
 Sus comprobaciones que siguen en marcha donde vive el proyecto se cancelan, salvo en Bitbucket Data Center, cuyas comprobaciones ejecuta otro servicio.
 **Volver a intentar** aparece al frente en un lote retenido cuando un ajuste bloquea la fusión, no hay ninguna reparación trabajando en él o nada lo está moviendo (su reparación se detuvo, no hay comprobaciones en curso y no viene ninguna corrección); vuelve a combinar el lote y ejecuta de nuevo todas las comprobaciones.
@@ -249,7 +249,7 @@ La descripción de una solicitud de incorporación de cambios contiene la histor
 En GitHub, un cambio **Cuidadoso** la termina con un registro de revisión, oculto en la página, solo cuando las comprobaciones del proyecto leen uno.
 
 **Indicar la ayuda de IA** está activado en un proyecto cuyos cambios pasan por solicitudes de incorporación de cambios.
-Cuando un tripulante revisa la solicitud de incorporación de cambios de otra persona, el comentario que publica empieza con una línea que dice que lo escribió un tripulante de Infinitary.
+Cuando un tripulante revisa la solicitud de incorporación de cambios de otra persona, el comentario que publica empieza con una línea que dice que lo escribió un tripulante de Miko Crew.
 Cambia la línea y pulsa **Guardar**, o desactiva el interruptor para no incluirla.
 
 ## Ajustes desde los archivos de un proyecto {#settings-from-a-projects-files}
@@ -292,7 +292,7 @@ Si ninguna cuenta puede ejecutar el proyecto, su trabajo espera hasta que alguna
 Quitarlo saca el proyecto de la lista.
 Su carpeta y sus tareas terminadas se quedan.
 Si lo vuelves a agregar, se usa la carpeta que dejó en tu carpeta de proyectos en lugar de clonar una segunda copia, y el proyecto empieza de nuevo con la configuración predeterminada.
-Si el proyecto todavía tiene tareas, Infinitary las nombra, y primero las terminas o las abandonas.
+Si el proyecto todavía tiene tareas, Miko Crew las nombra, y primero las terminas o las abandonas.
 
 En un proyecto de varios repositorios, **Quitar** saca el repositorio cuya pestaña está elegida, y el proyecto conserva los demás.
 

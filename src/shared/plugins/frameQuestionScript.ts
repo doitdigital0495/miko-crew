@@ -30,7 +30,7 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
   }
   function questionAt(element) {
     if (!element || element.nodeType !== 1 || !element.hasAttribute) return null;
-    if (element.hasAttribute("data-inf-write-in-field")) {
+    if (element.hasAttribute("data-miko-write-in-field")) {
       var owned = rowOfField(element);
       return owned ? owned.group.name : null;
     }
@@ -46,7 +46,7 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
       var kind = kindOf(control);
       return (kind === "radio" || kind === "checkbox") && control.checked;
     });
-    return picked || reach.find(function (control) { return control.hasAttribute("data-inf-recommended"); }) || reach[0];
+    return picked || reach.find(function (control) { return control.hasAttribute("data-miko-recommended"); }) || reach[0];
   }
   function stepQuestion(step, unpicked, wrap, restart, keyboard, seq) {
     var list = askable();
@@ -78,15 +78,15 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
     // A plan's careful ticks are one group that holds every part's row, so a
     // step there shows the row it lands in (docs/task-graph.md).
     var box = holderOf(control) || control;
-    var row = control.closest("[data-inf-plan-part]");
+    var row = control.closest("[data-miko-plan-part]");
     if (row && box.contains(row)) box = row;
     for (var ancestor = control.parentElement; ancestor; ancestor = ancestor.parentElement) if (ancestor.tagName === "DETAILS") ancestor.open = true;
     if (keyboard) control.focus({ preventScroll: true });
     resize();
     requestAnimationFrame(function () {
-      document.querySelectorAll("[data-inf-revision-highlight]").forEach(function (el) { el.removeAttribute("data-inf-revision-highlight"); });
-      box.setAttribute("data-inf-revision-highlight", "");
-      setTimeout(function () { box.removeAttribute("data-inf-revision-highlight"); }, 1000);
+      document.querySelectorAll("[data-miko-revision-highlight]").forEach(function (el) { el.removeAttribute("data-miko-revision-highlight"); });
+      box.setAttribute("data-miko-revision-highlight", "");
+      setTimeout(function () { box.removeAttribute("data-miko-revision-highlight"); }, 1000);
       var rect = box.getBoundingClientRect();
       answer.top = Math.max(0, rect.top + window.scrollY);
       answer.height = rect.height;
@@ -98,7 +98,7 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
   function pressQuestionKey(key, shift) {
     if (typeof key !== "string" || !/^([1-9]|Enter)$/.test(key) || !document.hasFocus()) return;
     var target = document.activeElement;
-    if (!questionAt(target) || target.hasAttribute("data-inf-write-in-field")) return;
+    if (!questionAt(target) || target.hasAttribute("data-miko-write-in-field")) return;
     var init = { key: key, code: key === "Enter" ? "Enter" : "Digit" + key, shiftKey: shift, bubbles: true, cancelable: true, composed: true };
     target.dispatchEvent(new KeyboardEvent("keydown", init));
     target.dispatchEvent(new KeyboardEvent("keyup", init));
@@ -160,7 +160,7 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
     if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || form.locked) return;
     var target = event.target;
     if (!target || target.nodeType !== 1 || !target.hasAttribute) return;
-    if (target.hasAttribute("data-inf-write-in-field")) {
+    if (target.hasAttribute("data-miko-write-in-field")) {
       if (event.key !== "ArrowUp" || event.shiftKey || target.selectionStart !== 0 || target.selectionEnd !== 0) return;
       var owned = rowOfField(target);
       if (owned && owned.row.tagName !== "OPTION" && reachable(owned.row)) { event.preventDefault(); owned.row.focus(); }

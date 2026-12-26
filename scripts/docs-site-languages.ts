@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +18,7 @@ import {
 } from "../docs-site/languages.ts";
 import { errorLine } from "./github-errors.ts";
 import { REPO_ROOT } from "./moduleRunner.ts";
+import { pageParts, partFingerprint } from "./page-parts.ts";
 
 /**
  * The docs site's languages check (docs/docs-site.md, "Languages"). It holds
@@ -48,10 +48,6 @@ export function isWhatsNew(name: string): boolean {
   return name === "whats-new.md" || name.startsWith("whats-new/");
 }
 
-function fingerprint(english: string): string {
-  return createHash("sha256").update(english).digest("hex").slice(0, 16);
-}
-
 /** The part of a page before its first heading: its frontmatter and opening lines. */
 const PAGE_START = "start";
 
@@ -60,23 +56,13 @@ const PAGE_START = "start";
  * section, from its heading to the next heading of any level, keyed `#id`.
  */
 function sectionsOf(text: string): Map<string, string> {
-  const sections = new Map<string, string>();
   const seen = new Map<string, number>();
-  let key = PAGE_START;
-  let lines: string[] = [];
-  let fenced = false;
-  for (const line of text.split("\n")) {
-    if (line.startsWith("```")) fenced = !fenced;
-    const heading = fenced ? null : /^#{1,6} (.*)$/.exec(line);
-    if (heading) {
-      sections.set(key, lines.join("\n"));
-      key = `#${headingId(headingWords(heading[1] ?? ""), seen)}`;
-      lines = [];
-    }
-    lines.push(line);
-  }
-  sections.set(key, lines.join("\n"));
-  return sections;
+  return new Map(
+    pageParts(text).map((part) => [
+      part.heading === null ? PAGE_START : `#${headingId(headingWords(part.heading), seen)}`,
+      part.text,
+    ]),
+  );
 }
 
 /**
@@ -87,7 +73,7 @@ function sectionsOf(text: string): Map<string, string> {
  * fingerprint of the whole page would be rewritten by both.
  */
 function sourceOf(english: string): Map<string, string> {
-  return new Map([...sectionsOf(english)].map(([key, part]) => [key, fingerprint(part)]));
+  return new Map([...sectionsOf(english)].map(([key, part]) => [key, partFingerprint(part)]));
 }
 
 function sourceLines(source: ReadonlyMap<string, string>): string[] {

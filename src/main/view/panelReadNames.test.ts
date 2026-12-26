@@ -11,17 +11,17 @@ const RECORD = ["task-1", { panel: true }];
 
 describe("a view asks for named lines only from a home that lists the change", () => {
   it("keeps the panel argument for a home with the change", () => {
-    expect(panelReadArgsFor("inf:feed:recent", FEED, [PANEL_READ_NAMES])).toBe(FEED);
-    expect(panelReadArgsFor("inf:tasks:detail", RECORD, [PANEL_READ_NAMES])).toBe(RECORD);
+    expect(panelReadArgsFor("miko:feed:recent", FEED, [PANEL_READ_NAMES])).toBe(FEED);
+    expect(panelReadArgsFor("miko:tasks:detail", RECORD, [PANEL_READ_NAMES])).toBe(RECORD);
   });
 
   it("reads without it from an older home", () => {
-    expect(panelReadArgsFor("inf:feed:recent", FEED, [])).toEqual([]);
-    expect(panelReadArgsFor("inf:tasks:detail", RECORD, null)).toEqual(["task-1"]);
+    expect(panelReadArgsFor("miko:feed:recent", FEED, [])).toEqual([]);
+    expect(panelReadArgsFor("miko:tasks:detail", RECORD, null)).toEqual(["task-1"]);
   });
 
   it("leaves every other request as it is", () => {
     const transcript = ["task-1", "session.jsonl:4|s0:0|r0|i0|open"];
-    expect(panelReadArgsFor("inf:tasks:crewmate", transcript, [])).toBe(transcript);
+    expect(panelReadArgsFor("miko:tasks:crewmate", transcript, [])).toBe(transcript);
   });
 });

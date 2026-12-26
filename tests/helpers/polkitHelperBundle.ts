@@ -9,7 +9,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundlePolkitHelper(): Promise<{ system: string; standIns: string }> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-polkit-helper-");
+  const outDir = scratchDir("miko-crew-polkit-helper-");
   await build({
     configFile: false,
     logLevel: "silent",

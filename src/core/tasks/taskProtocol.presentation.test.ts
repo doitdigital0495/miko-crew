@@ -568,7 +568,7 @@ describe("the task protocol (task-system P3)", () => {
           let board: TaskBoard | null | undefined;
           for (const push of f.carried())
             board =
-              push.channel === "inf:tasks"
+              push.channel === "miko:tasks"
                 ? (push.payload as TaskBoard)
                 : board && applyTaskBoardDelta(board, push.payload as TaskBoardDelta);
           for (const id of ["a", "b"]) {

@@ -50,7 +50,7 @@ function onThisComputer(
   options: { signIns?: WebSignIns; keptPages?: KeptPages; session?: string } = {},
 ) {
   const signIns =
-    options.signIns ?? new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    options.signIns ?? new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
   return {
     ...harness({
       signIns,
@@ -234,7 +234,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
   });
 
   it("opens the site signed in again after the app restarts", async () => {
-    const folders = scratchDir("infinitary-task-folders-");
+    const folders = scratchDir("miko-crew-task-folders-");
     const keptPages = keptPagesIn((taskId) => join(folders, taskId));
     const before = onThisComputer({ keptPages, session: "run-1" });
     await allowedOnT2(before);
@@ -257,7 +257,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
   });
 
   it("keeps it across a quit while the captain's page from the project is open", async () => {
-    const folders = scratchDir("infinitary-task-folders-");
+    const folders = scratchDir("miko-crew-task-folders-");
     const keptPages = keptPagesIn((taskId) => join(folders, taskId));
     const before = onThisComputer({ keptPages, session: "run-1" });
     const browser = await allowedOnT2(before);

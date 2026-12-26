@@ -20,7 +20,7 @@ import * as m from "@shared/i18n/messages.generated";
  * ends one that did not stop.
  */
 
-/** The two apps by the names a person knows them: `from` Firstmate 3000, `to` Infinitary. */
+/** The two apps by the names a person knows them: `from` Firstmate 3000, `to` Miko Crew. */
 export type HandOverNames = { from: string; to: string };
 
 export type MoveClock = { elapsedMs: number; stepElapsedMs: number };

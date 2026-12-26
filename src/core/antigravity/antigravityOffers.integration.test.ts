@@ -35,7 +35,7 @@ const TIER = "Google AI Pro";
 type Entry = Record<string, unknown>;
 
 function standIn(acp: AgyScenario) {
-  const dir = scratchDir("infinitary-agy-offers-");
+  const dir = scratchDir("miko-crew-agy-offers-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   const play = (next: AgyScenario) =>
@@ -68,7 +68,7 @@ async function setUp(
   options: { enabled?: boolean; program?: "missing"; checkTimeoutMs?: number } = {},
 ) {
   const agy = standIn(acp);
-  const accountsDir = join(scratchDir("infinitary-agy-offers-vault-"), "accounts");
+  const accountsDir = join(scratchDir("miko-crew-agy-offers-vault-"), "accounts");
   mkdirSync(accountsDir, { recursive: true });
   writeFileSync(
     join(accountsDir, "registry.json"),
@@ -382,7 +382,7 @@ describe("An Antigravity sign-in", () => {
    */
   async function signedOutAtStart(path: "agy's own sign-in" | "the account's folder") {
     runAntigravityMultiAccount(path === "the account's folder");
-    const home = scratchDir("infinitary-agy-offers-home-");
+    const home = scratchDir("miko-crew-agy-offers-home-");
     vi.stubEnv("HOME", home);
     vi.stubEnv("USERPROFILE", home);
     const app = await setUp({ auth: "required", turns: [] });
@@ -523,7 +523,7 @@ describe("Check for new models on an Antigravity account", () => {
   // account only; inactive rows check only on their own Check for new models.
   it("runs background offer checks for the active account only, while Check for new models checks an inactive row", async () => {
     const agy = standIn({ models: [A], turns: [] });
-    const accountsDir = join(scratchDir("infinitary-agy-offers-two-"), "accounts");
+    const accountsDir = join(scratchDir("miko-crew-agy-offers-two-"), "accounts");
     mkdirSync(accountsDir, { recursive: true });
     writeFileSync(
       join(accountsDir, "registry.json"),

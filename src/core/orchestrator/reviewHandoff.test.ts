@@ -181,7 +181,7 @@ const record = (overrides: Partial<LiveValidation> = {}): LiveValidation =>
 
 const facts = (overrides: Partial<ReviewBriefFacts> = {}): ReviewBriefFacts => ({
   builderTitle: "Add a switch that stops every remote connection",
-  branch: "inf/remote-off-switch",
+  branch: "miko/remote-off-switch",
   headSha: HEAD,
   changedFiles: checklist,
   builderReport:

@@ -108,7 +108,7 @@ it("names every process but ShipIt as one that must end before the next launch",
 
 // The call graph `sample` writes, trimmed: the main thread spent all 2,450 samples under
 // a window's creation, then split between two frames below it.
-const report = `Analysis of sampling Infinitary (pid 1514) every 1 millisecond
+const report = `Analysis of sampling Miko Crew (pid 1514) every 1 millisecond
 Call graph:
     2450 Thread_9610   DispatchQueue_1: com.apple.main-thread  (serial)
     + 2450 start  (in dyld) + 6652  [0x18f5a4d7c]
@@ -128,7 +128,7 @@ it("names the deepest frame a sampled main thread stayed in for every sample", (
     "CA::Context::commit_transaction(CA::Transaction*, double, double*) (in QuartzCore)",
   );
   expect(
-    mainThreadFrame("Analysis of sampling Infinitary (pid 1514)\nCall graph:\n"),
+    mainThreadFrame("Analysis of sampling Miko Crew (pid 1514)\nCall graph:\n"),
   ).toBeUndefined();
 });
 

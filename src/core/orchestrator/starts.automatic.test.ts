@@ -49,7 +49,7 @@ fakeCrewTimersEachTest();
 
 describe("the task graph (R1)", () => {
   it("starts an Automatic task on a model the captain named while its computers were compared (INF-83)", async () => {
-    const dir = scratchDir("infinitary-automatic-named-");
+    const dir = scratchDir("miko-crew-automatic-named-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     let compared!: () => void;
@@ -109,7 +109,7 @@ describe("the task graph (R1)", () => {
   // Intent: INF-409's goal - a task whose Runs on changes while its start
   // waits on a computer starts where it now runs, routed there.
   it("starts an Automatic task here, routed here, when the captain runs it on this computer while its computers were compared (INF-409)", async () => {
-    const dir = scratchDir("infinitary-automatic-moved-");
+    const dir = scratchDir("miko-crew-automatic-moved-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     let compared!: () => void;
@@ -189,7 +189,7 @@ describe("an Automatic wait in Activity", () => {
     placementWait([{ name: "This Mac", rejections: [], capacity: null, ...row }], STANDARD);
 
   it("says a wait again only when its kind changes, while Details read its latest words", async () => {
-    const dir = scratchDir("infinitary-automatic-wait-");
+    const dir = scratchDir("miko-crew-automatic-wait-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const waits = [
@@ -270,7 +270,7 @@ describe("an Automatic wait in Activity", () => {
   // on the task" - a spawn answered before its start finds no room on any
   // computer, and its tile, not a wake, says so.
   it("shows a room wait on the tile of a spawn whose start ran behind the answer", async () => {
-    const dir = scratchDir("infinitary-automatic-behind-");
+    const dir = scratchDir("miko-crew-automatic-behind-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const room = compared({
@@ -302,7 +302,7 @@ describe("an Automatic wait in Activity", () => {
   // timeline and in Details, whatever language the person chose; so did
   // the line for a task that waits for the computer Automatic chose.
   it("reads a wait in the person's chosen language on the tile, in Activity, on the timeline and in Details", async () => {
-    const dir = scratchDir("infinitary-automatic-language-");
+    const dir = scratchDir("miko-crew-automatic-language-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const room = compared({
@@ -379,7 +379,7 @@ describe("an Automatic wait in Activity", () => {
   // INF-67's R1: under load the quarter-second processor reading flickers,
   // so one sweep reads processing capacity short and the next only memory.
   it("says a wait for room once while memory stays short and the processor reading flickers", async () => {
-    const dir = scratchDir("infinitary-automatic-room-");
+    const dir = scratchDir("miko-crew-automatic-room-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const GIB = 1024 ** 3;
@@ -425,7 +425,7 @@ describe("an Automatic wait in Activity", () => {
   // INF-416 piece F (T5): the words lived in supervisor memory, so a restart
   // forgot them and said the line again. They are not the could-not-start notice.
   it("keeps one line and its words across a restart", async () => {
-    const dir = scratchDir("infinitary-automatic-restart-");
+    const dir = scratchDir("miko-crew-automatic-restart-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const wait = compared({
@@ -488,7 +488,7 @@ describe("an Automatic wait in Activity", () => {
   // Linux, until the first mate happened to look. It hears that at once, and
   // once, though every sweep compares the same computers again.
   it("tells the first mate at once, and once, that no computer runs the system a task requires", async () => {
-    const dir = scratchDir("infinitary-automatic-system-");
+    const dir = scratchDir("miko-crew-automatic-system-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const wait = placementWait(
@@ -556,7 +556,7 @@ describe("an Automatic wait in Activity", () => {
   // reply saying so. When no computer serves the model named, the task waits
   // and the first mate hears it at once, and once, to ask the captain.
   it("tells the first mate once that no computer serves the model the captain named", async () => {
-    const dir = scratchDir("infinitary-automatic-named-wait-");
+    const dir = scratchDir("miko-crew-automatic-named-wait-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const fable = "claude-fable-5-2";
@@ -606,7 +606,7 @@ describe("an Automatic wait in Activity", () => {
   });
 
   it("names the captain's model, not preparation, when the computer it chose stops serving it", async () => {
-    const dir = scratchDir("infinitary-automatic-named-recheck-");
+    const dir = scratchDir("miko-crew-automatic-named-recheck-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
     const fable = "claude-fable-5-2";
@@ -655,7 +655,7 @@ describe("an Automatic wait in Activity", () => {
   // computer, though this computer took the task and the next task of the
   // same project leaves the mini out again.
   it("tells the first mate once that Automatic left the Intel Mac mini out of a project, with the change that lets it in", async () => {
-    const dir = scratchDir("infinitary-automatic-left-out-");
+    const dir = scratchDir("miko-crew-automatic-left-out-");
     execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
     execFileSync("git", [
       "-C",

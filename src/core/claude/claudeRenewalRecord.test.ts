@@ -32,7 +32,7 @@ describe("the renewal record file", () => {
   it("keeps exactly the newest 200 records in written order, for every count up to 260", async () => {
     // Bounded check: after each of 260 appends the file is compared with the
     // records appended so far, cut to the newest 200 by hand.
-    const record = new ClaudeRenewalRecord(join(scratchDir("infinitary-renewals-cap-"), "r.jsonl"));
+    const record = new ClaudeRenewalRecord(join(scratchDir("miko-crew-renewals-cap-"), "r.jsonl"));
     const written: ClaudeRenewalLine[] = [];
     for (let n = 1; n <= 260; n += 1) {
       await record.append(line(n));
@@ -44,7 +44,7 @@ describe("the renewal record file", () => {
   });
 
   it("writes the file 0600 in a new 0700 folder, as the helper's data folder keeps its files", async () => {
-    const folder = join(scratchDir("infinitary-renewals-mode-"), "logs");
+    const folder = join(scratchDir("miko-crew-renewals-mode-"), "logs");
     const record = new ClaudeRenewalRecord(join(folder, "claude-renewals.jsonl"));
     await record.append(line(1));
     await record.append(line(2));
@@ -53,9 +53,7 @@ describe("the renewal record file", () => {
   });
 
   it("serializes appends that arrive together", async () => {
-    const record = new ClaudeRenewalRecord(
-      join(scratchDir("infinitary-renewals-race-"), "r.jsonl"),
-    );
+    const record = new ClaudeRenewalRecord(join(scratchDir("miko-crew-renewals-race-"), "r.jsonl"));
     await Promise.all([1, 2, 3, 4, 5].map((n) => record.append(line(n))));
     expect((await record.read()).map((each) => each.ms)).toEqual([1, 2, 3, 4, 5]);
   });
@@ -162,8 +160,8 @@ describe("a renewal's record", () => {
     usageRead: () => Promise<{ planWindows: boolean }>,
     read: () => ClaudeStoreRead = () => saved,
   ) {
-    const dir = scratchDir("infinitary-renewal-account-");
-    const path = join(scratchDir("infinitary-renewal-logs-"), "claude-renewals.jsonl");
+    const dir = scratchDir("miko-crew-renewal-account-");
+    const path = join(scratchDir("miko-crew-renewal-logs-"), "claude-renewals.jsonl");
     const claude = new ClaudeAuthBackend({
       available: () => true,
       client: async () => ({ state: "ready", executable: "stand-in", version: "2.1.335" }),

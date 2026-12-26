@@ -48,7 +48,7 @@ function teamRunbooks(): Runbooks {
     BUNDLE,
     new SettingsStore(openInMemoryDatabase()),
     () => [],
-    join(scratchDir("inf-team-naming-"), "runbooks"),
+    join(scratchDir("miko-team-naming-"), "runbooks"),
   );
   books.copy("naming", "team-naming", "Team naming");
   const dir = books.list().find((book) => book.id === "team-naming")?.path;
@@ -123,13 +123,13 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
   it("keeps authored subjects while bookkeeping uses plain descriptions", async () => {
     const repos = new RepoRegistry(
       freshDatabase(),
-      join(scratchDir("inf-team-fleet-"), "fleet"),
+      join(scratchDir("miko-team-fleet-"), "fleet"),
       {},
     );
     const { repo } = await repos.setup({ kind: "init", name: "meter" });
     expect(await subject(repo.path)).toBe("initialize fleet project");
 
-    const paths = appPathsFor(scratchDir("inf-team-workspace-"));
+    const paths = appPathsFor(scratchDir("miko-team-workspace-"));
     const workspace = new WorkspaceService(paths, { pool: false });
     const home = await workspace.ensureDefaultRepo();
     expect(await subject(home)).toBe("initialize default workspace");
@@ -152,7 +152,7 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
     await git(plain.cwd, ["commit", "--allow-empty", "-m", "feat: add the export"]);
     expect((await workspace.landTaskWork(plain)).mode).toBe("fast-forward");
 
-    const personal = join(scratchDir("inf-team-personal-"), "personal");
+    const personal = join(scratchDir("miko-team-personal-"), "personal");
     await seedPersonalWorkspace({ dir: personal });
     expect(await subject(personal)).toBe("seed the personal workspace");
     writeFileSync(join(personal, "clock.md"), "Tokyo\n");
@@ -176,7 +176,7 @@ describe("a legacy naming manifest loads but only the written guide is used", ()
     const books = teamRunbooks();
     books.set("team-naming", false);
     expect(books.crew(CODE).text).not.toContain(TEAM_GUIDE);
-    const workspace = new WorkspaceService(appPathsFor(scratchDir("inf-no-naming-")), {
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-no-naming-")), {
       pool: false,
     });
     const home = await workspace.ensureDefaultRepo();

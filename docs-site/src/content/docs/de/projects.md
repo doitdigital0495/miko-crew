@@ -1,33 +1,33 @@
 ---
 source:
   start:
-    "ffd055e0083c7e6c"
+    "ba060fbf26c5c5e2"
   "#add-a-project":
-    "090669ea089c0625"
+    "198eef1a38f8d6f0"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "5c140a85648aaeff"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
     "c8f36ce7b626de8d"
   "#tags":
-    "6943174dfe3fb49d"
+    "50fea095550700cf"
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "e479415018e298c6"
   "#how-changes-reach-your-project":
-    "5d43118fa2735990"
+    "37346017f2c96aca"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
-    "075fb61057ceb150"
+    "2a56a94b79b87a0a"
   "#next":
     "064e29330dd32907"
 title: Projekte
-description: Wie du ein Projekt zu Infinitary hinzufügst, mehrere Repositorys in einem zusammenfasst, ihm Tags gibst, das Fenster auf eines konzentrierst, wählst, wie seine Änderungen zusammengeführt werden, und es entfernst.
+description: Wie du ein Projekt zu Miko Crew hinzufügst, mehrere Repositorys in einem zusammenfasst, ihm Tags gibst, das Fenster auf eines konzentrierst, wählst, wie seine Änderungen zusammengeführt werden, und es entfernst.
 ---
 
 Ein Projekt ist das, woran deine Crew arbeitet: ein Repository oder mehrere, die zusammengehören, etwa eine App und ihr Dienst.
@@ -49,7 +49,7 @@ Du kannst ein Projekt auf zwei Wegen hinzufügen.
 Die Zeile **Projekt hinzufügen** hat vier Schaltflächen:
 
 1. **Ordner auf diesem Computer** fügt einen Ordner hinzu, den du schon hast.
-   Wenn der Ordner noch kein git nutzt, startet Infinitary dort git mit einem leeren ersten Commit.
+   Wenn der Ordner noch kein git nutzt, startet Miko Crew dort git mit einem leeren ersten Commit.
 2. **Projekt auf GitHub**, **Projekt auf GitLab** oder **Projekt auf Bitbucket** klont ein Projekt von dort, wo es liegt.
    Wähl es unter **Deine Projekte auf GitHub**, such es mit **Projekt suchen** oder füg seinen Link ein.
    Bei vielen Projekten sind vielleicht nicht alle geprüft, und die Liste sagt das; füg den Link ein, um ein fehlendes Projekt hinzuzufügen.
@@ -62,7 +62,7 @@ Projekte, die du schon hinzugefügt hast, wandern dabei nie um.
 
 Das **Aufgabenkürzel** ist optional.
 Gib bis zu vier Buchstaben oder Ziffern ein, und die Aufgaben des nächsten Projekts werden damit nummeriert.
-Lass es leer, und Infinitary bildet ein Kürzel aus dem Namen des Projekts.
+Lass es leer, und Miko Crew bildet ein Kürzel aus dem Namen des Projekts.
 
 Für ein Projekt bei einem anderen Host frag deinen ersten Offizier.
 
@@ -70,7 +70,7 @@ Wenn Konten auf ausgewählte Projekte beschränkt sind, listet **Projekt hinzuf�
 
 ## Deine Anmeldung bei GitHub, GitLab oder Bitbucket {#your-github-gitlab-or-bitbucket-sign-in}
 
-Um ein Projekt zu klonen und seine Änderungen anzubieten, nutzt Infinitary deine Anmeldung bei GitHub, GitLab oder Bitbucket.
+Um ein Projekt zu klonen und seine Änderungen anzubieten, nutzt Miko Crew deine Anmeldung bei GitHub, GitLab oder Bitbucket.
 
 Bist du nicht angemeldet, wenn du auf **Projekt auf GitHub**, **Projekt auf GitLab** oder **Projekt auf Bitbucket** drückst, zeigt die Zeile statt deiner Projekte **Bei GitHub anmelden**, **Bei GitLab anmelden** oder **Bei Bitbucket anmelden**.
 Diese Schaltfläche öffnet **Einstellungen → Integrationen**, wo deine Anmeldungen liegen; siehe [Integrationen](/de/integrations/).
@@ -133,7 +133,7 @@ Um zwei Projekte zusammenzulegen, verschieb die Repositorys des einen in das and
 
 Jedes Projekt führt seine eigene Liste von Tags, etwa Fehler, Funktion oder Idee.
 Ein Tag hat einen Namen und eine Beschreibung, die sagt, welche Aufgaben dazugehören.
-Tags helfen dir, Aufgaben zu finden und zu gruppieren, und sonst bewirkt ein Tag in Infinitary nichts.
+Tags helfen dir, Aufgaben zu finden und zu gruppieren, und sonst bewirkt ein Tag in Miko Crew nichts.
 
 Die Seite eines Projekts listet seine Tags unter **Tags** auf, jedes mit der Zahl der Aufgaben, die es tragen.
 
@@ -178,7 +178,7 @@ Schließ die Übersicht, und das Licht kehrt zurück.
 Jeder Aufgabenschlüssel im Kopf einer Karte, in ihren Worten, in ihrem Titel und Verlauf, auf der Seite einer Aufgabe, im Bereich Aktivität und in den Einstellungen hat einen Projektteil, etwa `WEB` in `WEB-12`: Zeig darauf, um die Zahlen und Repositorys dieses Projekts zu sehen.
 
 Drück auf das **×** neben der Auswahl (**Alle Projekte anzeigen**) oder wähl **Alle Projekte** in der Reihe, um wieder alles zu sehen.
-Infinitary merkt sich deinen Fokus, wenn du es neu startest.
+Miko Crew merkt sich deinen Fokus, wenn du es neu startest.
 
 Auf deinem iPhone oder iPad tippst du rechts in der oberen Leiste auf **Filter**, um das Telefon auf ein Projekt zu konzentrieren.
 Das Telefon behält für jeden Computer seinen eigenen Fokus, getrennt von dem auf deinem Computer.
@@ -208,12 +208,12 @@ Ein Projekt, das nur auf diesem Computer liegt, bietet allein **Lokal zusammenf�
 
 Wenn eine Änderung bereit ist, bringt dir ihr Crewmitglied eine Karte zum Zusammenführen.
 Die Schaltfläche der Karte sagt, was sie tut, etwa **Pull Request zusammenführen**, **Branch zusammenführen** oder **Im nächsten Bündel zusammenführen**.
-Laufen die Überprüfungen noch, steht auf der Schaltfläche **Zusammenführen, sobald die Überprüfungen erfolgreich sind**, und Infinitary führt zusammen, sobald sie erfolgreich waren.
+Laufen die Überprüfungen noch, steht auf der Schaltfläche **Zusammenführen, sobald die Überprüfungen erfolgreich sind**, und Miko Crew führt zusammen, sobald sie erfolgreich waren.
 
 Bei einem Projekt mit gebündelten Pull Requests lässt dich das Panel **Bündel** seine Bündel von Hand steuern, und dein erster Offizier tut dasselbe, wenn du ihn darum bittest.
 **Jetzt starten** startet das wartende Bündel, bevor die Wartezeit zwischen Bündeln endet.
 **Pausieren** hält neue Bündel zurück, auch über diese Wartezeit hinaus und nach einem Neustart, bis du **Fortsetzen** drückst.
-Diese Knöpfe funktionieren genauso im Infinitary-Fenster auf einem anderen Computer, der deinen ersten Offizier steuert.
+Diese Knöpfe funktionieren genauso im Miko-Crew-Fenster auf einem anderen Computer, der deinen ersten Offizier steuert.
 **Stoppen** schließt nach einer Rückfrage das Bündel, das gerade überprüft wird: Seine Änderungen kommen zurück an den Anfang der Reihe, behalten ihre Genehmigung und warten pausiert, bis du sie startest.
 Seine noch laufenden Überprüfungen werden dort, wo das Projekt liegt, abgebrochen, außer bei Bitbucket Data Center, dessen Überprüfungen ein anderer Dienst ausführt.
 **Erneut versuchen** steht bei einem angehaltenen Bündel an erster Stelle, wenn eine Einstellung das Zusammenführen blockiert, keine Reparatur daran arbeitet oder nichts es voranbringt (seine Reparatur hat angehalten, keine Überprüfung läuft und keine Korrektur ist unterwegs); es setzt das Bündel neu zusammen und führt alle Überprüfungen noch einmal aus.
@@ -249,7 +249,7 @@ Die Beschreibung eines Pull Requests enthält die Geschichte der Änderung ohne 
 Auf GitHub endet sie bei einer **Sorgfältig** geprüften Änderung nur dann mit einem Prüfnachweis, der auf der Seite nicht zu sehen ist, wenn die Überprüfungen des Projekts einen lesen.
 
 **KI-Unterstützung offenlegen** ist bei einem Projekt an, dessen Änderungen über Pull Requests laufen.
-Wenn ein Crewmitglied den Pull Request einer anderen Person prüft, beginnt sein Kommentar mit einer Zeile, die sagt, dass ein Infinitary-Crewmitglied ihn geschrieben hat.
+Wenn ein Crewmitglied den Pull Request einer anderen Person prüft, beginnt sein Kommentar mit einer Zeile, die sagt, dass ein Miko-Crew-Crewmitglied ihn geschrieben hat.
 Ändere die Zeile und drücke **Speichern**, oder schalte den Schalter aus, um sie wegzulassen.
 
 ## Einstellungen aus den Dateien eines Projekts {#settings-from-a-projects-files}
@@ -291,8 +291,8 @@ Darf kein Konto das Projekt ausführen, wartet seine Arbeit, bis eines es darf.
 
 Beim Entfernen verschwindet das Projekt aus der Liste.
 Sein Ordner und seine fertigen Aufgaben bleiben.
-Fügst du es wieder hinzu, nutzt Infinitary den Ordner, den es in deinem Projektordner gelassen hat, statt eine zweite Kopie zu klonen, und das Projekt beginnt neu mit den Standardeinstellungen.
-Hat das Projekt noch Aufgaben, nennt Infinitary sie, und du schließt sie zuerst ab oder gibst sie auf.
+Fügst du es wieder hinzu, nutzt Miko Crew den Ordner, den es in deinem Projektordner gelassen hat, statt eine zweite Kopie zu klonen, und das Projekt beginnt neu mit den Standardeinstellungen.
+Hat das Projekt noch Aufgaben, nennt Miko Crew sie, und du schließt sie zuerst ab oder gibst sie auf.
 
 Bei einem Projekt mit mehreren Repositorys nimmt **Entfernen** das Repository weg, dessen Tab gewählt ist, und das Projekt behält die anderen.
 

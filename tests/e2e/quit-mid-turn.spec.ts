@@ -57,7 +57,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
   /** The tasks on the board, by title: the work never starts over as another task. */
   const boardTitles = () =>
     app.page.evaluate(async () =>
-      (await window.infinitary.tasks.board()).tasks.map((task) => task.title),
+      (await window.mikocrew.tasks.board()).tasks.map((task) => task.title),
     );
   try {
     await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
@@ -72,7 +72,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
         await expect.poll(() => mockProvider.heldRequests()).toBe(1);
         expect(latestWords()).not.toContain(RESTART_REPLAY_NOTE);
         return app.page.evaluate(async (title) => {
-          const board = await window.infinitary.tasks.board();
+          const board = await window.mikocrew.tasks.board();
           return board.tasks.find((task) => task.title === title)?.id ?? "";
         }, TITLE);
       });
@@ -113,7 +113,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
       const outcome = async () =>
         (
           (await app.page.evaluate(
-            (id) => window.infinitary.tasks.detail(id),
+            (id) => window.mikocrew.tasks.detail(id),
             taskId,
           )) as TaskDetail | null
         )?.outcome ?? "";

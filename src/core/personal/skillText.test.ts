@@ -65,7 +65,7 @@ describe("the authoring skills have one home", () => {
       CARD_MECHANICS,
       buildCrewmateSystemPrompt("pi"),
     ]) {
-      expect(prompt).not.toContain("@infinitary/ui");
+      expect(prompt).not.toContain("@mikocrew/ui");
       expect(prompt).not.toContain("@firstmate/ui");
       expect(prompt).not.toContain("panel.tsx");
       expect(prompt).not.toContain("lint_panel");

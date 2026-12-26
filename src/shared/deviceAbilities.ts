@@ -22,7 +22,7 @@ export type DeviceAbility = z.infer<typeof deviceAbilitySchema>;
  * lacks (no switch waits on another):
  *
  * - `phone`: a phone only controls, so it never takes work.
- * - `another-user`: another user on the first mate's computer; Infinitary
+ * - `another-user`: another user on the first mate's computer; Miko Crew
  *   opened as that user is its own, so it never controls.
  * - `own-first-mate`: it runs a first mate of its own, or takes work for
  *   another, so it joined to control this one only; the join does not say
@@ -230,7 +230,7 @@ export function abilitiesOf(
 
 /**
  * Turning one switch, as the first mate's computer answers it
- * (`inf:devices:set-ability`): `last` when it would leave the device with
+ * (`miko:devices:set-ability`): `last` when it would leave the device with
  * nothing to do, which Settings asks to remove it instead; `fixed` when the
  * device lacks the part; `unknown` for a device not on the list; `unreadable`
  * while the list or its sibling file cannot be read, which nothing writes

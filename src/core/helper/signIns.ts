@@ -46,7 +46,10 @@ import { type ComputerForgesOptions, type HeldForges, startComputerForges } from
  * the sign-in itself.
  */
 
-type Tell = (channel: "inf:work:sign-in" | "inf:work:sign-ins", args: unknown) => Promise<unknown>;
+type Tell = (
+  channel: "miko:work:sign-in" | "miko:work:sign-ins",
+  args: unknown,
+) => Promise<unknown>;
 
 type Running = {
   readonly abort: AbortController;
@@ -171,7 +174,7 @@ export class SignInHost {
   async report(): Promise<void> {
     if (this.stopped) return;
     try {
-      await this.options.tell("inf:work:sign-ins", [await this.list()]);
+      await this.options.tell("miko:work:sign-ins", [await this.list()]);
     } catch (error) {
       this.options.log(`the home did not hear this computer's sign-ins: ${messageOf(error)}`);
     }
@@ -191,16 +194,16 @@ export class SignInHost {
     request: SignInOrderRequest<C>,
   ): Promise<unknown> {
     switch (channel) {
-      case "inf:sign-ins:list":
+      case "miko:sign-ins:list":
         return this.list();
-      case "inf:sign-ins:start": {
-        const [start] = request as SignInOrderRequest<"inf:sign-ins:start">;
+      case "miko:sign-ins:start": {
+        const [start] = request as SignInOrderRequest<"miko:sign-ins:start">;
         // Asked again: it is already running.
         if (!this.running.has(start.signInId)) this.start(start);
         return { ok: true };
       }
-      case "inf:sign-ins:answer": {
-        const [answer] = request as SignInOrderRequest<"inf:sign-ins:answer">;
+      case "miko:sign-ins:answer": {
+        const [answer] = request as SignInOrderRequest<"miko:sign-ins:answer">;
         const waiting = this.running.get(answer.signInId)?.prompts.get(answer.promptId);
         if (!waiting) throw new Error("That sign-in is no longer waiting for an answer.");
         this.running.get(answer.signInId)?.prompts.delete(answer.promptId);
@@ -208,14 +211,14 @@ export class SignInHost {
         else waiting.resolve(answer.value);
         return { ok: true };
       }
-      case "inf:sign-ins:cancel": {
-        const [cancel] = request as SignInOrderRequest<"inf:sign-ins:cancel">;
+      case "miko:sign-ins:cancel": {
+        const [cancel] = request as SignInOrderRequest<"miko:sign-ins:cancel">;
         this.running.get(cancel.signInId)?.abort.abort();
         if (this.forging === cancel.signInId) this.options.forges.cancel();
         return { ok: true };
       }
-      case "inf:sign-ins:remove": {
-        const [remove] = request as SignInOrderRequest<"inf:sign-ins:remove">;
+      case "miko:sign-ins:remove": {
+        const [remove] = request as SignInOrderRequest<"miko:sign-ins:remove">;
         if (!this.options.accounts.vault.get(remove.accountId))
           throw new Error("This computer has no account with that id.");
         // Claude's own login goes too when Firstmate made it here; the home says which.
@@ -223,72 +226,72 @@ export class SignInHost {
         void this.report();
         return { ok: true, ...(signedOut ? { login: signedOut.login } : {}) };
       }
-      case "inf:sign-ins:forge": {
-        const [forge] = request as SignInOrderRequest<"inf:sign-ins:forge">;
+      case "miko:sign-ins:forge": {
+        const [forge] = request as SignInOrderRequest<"miko:sign-ins:forge">;
         // Asked again: it is already running.
         if (this.forging !== forge.signInId)
           this.forge(forge.signInId, (step) => this.options.forges.start(forge.host, step));
         return { ok: true };
       }
-      case "inf:sign-ins:forge-cli": {
-        const [cli] = request as SignInOrderRequest<"inf:sign-ins:forge-cli">;
+      case "miko:sign-ins:forge-cli": {
+        const [cli] = request as SignInOrderRequest<"miko:sign-ins:forge-cli">;
         // The rows it changed reach the home as its sign-ins, whole; the answer carries no token.
         return this.options.forges.signInWithCli(cli.host);
       }
-      case "inf:sign-ins:forge-key": {
-        const [input] = request as SignInOrderRequest<"inf:sign-ins:forge-key">;
+      case "miko:sign-ins:forge-key": {
+        const [input] = request as SignInOrderRequest<"miko:sign-ins:forge-key">;
         // The key is kept only in this computer's store; the answer names the host, never the key.
         return this.options.forges.signInWithKey(input);
       }
-      case "inf:sign-ins:forge-browser": {
+      case "miko:sign-ins:forge-browser": {
         const [{ signInId, ...input }] =
-          request as SignInOrderRequest<"inf:sign-ins:forge-browser">;
+          request as SignInOrderRequest<"miko:sign-ins:forge-browser">;
         if (this.forging !== signInId)
           this.forge(signInId, (step) => this.options.forges.startBrowser(input, step));
         return { ok: true };
       }
-      case "inf:sign-ins:commit-identity": {
+      case "miko:sign-ins:commit-identity": {
         const [host, identity, revision] =
-          request as SignInOrderRequest<"inf:sign-ins:commit-identity">;
+          request as SignInOrderRequest<"miko:sign-ins:commit-identity">;
         this.options.forges.setCommitIdentity(host, identity, revision);
         return { ok: true };
       }
-      case "inf:sign-ins:forge-out": {
-        const [out] = request as SignInOrderRequest<"inf:sign-ins:forge-out">;
+      case "miko:sign-ins:forge-out": {
+        const [out] = request as SignInOrderRequest<"miko:sign-ins:forge-out">;
         // The rows it changed reach the home as its sign-ins, whole.
         this.options.forges.signOut(out.host);
         return { ok: true };
       }
-      case "inf:sign-ins:custom-address": {
-        const [baseUrl] = request as SignInOrderRequest<"inf:sign-ins:custom-address">;
+      case "miko:sign-ins:custom-address": {
+        const [baseUrl] = request as SignInOrderRequest<"miko:sign-ins:custom-address">;
         return this.options.accounts.vault.customAddress(baseUrl);
       }
-      case "inf:sign-ins:custom-profiles":
+      case "miko:sign-ins:custom-profiles":
         return this.options.accounts.vault.customProfiles();
-      case "inf:sign-ins:custom-review": {
-        const [baseUrl, mode, pem] = request as SignInOrderRequest<"inf:sign-ins:custom-review">;
+      case "miko:sign-ins:custom-review": {
+        const [baseUrl, mode, pem] = request as SignInOrderRequest<"miko:sign-ins:custom-review">;
         return this.options.accounts.vault.customReview(baseUrl, mode, pem);
       }
-      case "inf:sign-ins:custom-connect": {
-        const [input] = request as SignInOrderRequest<"inf:sign-ins:custom-connect">;
+      case "miko:sign-ins:custom-connect": {
+        const [input] = request as SignInOrderRequest<"miko:sign-ins:custom-connect">;
         // The key stays in the draft on this computer. The answer is a view, never the key.
         return this.options.accounts.vault.customConnect(input);
       }
-      case "inf:sign-ins:custom-check": {
-        const [draftId, modelId] = request as SignInOrderRequest<"inf:sign-ins:custom-check">;
+      case "miko:sign-ins:custom-check": {
+        const [draftId, modelId] = request as SignInOrderRequest<"miko:sign-ins:custom-check">;
         return this.options.accounts.vault.customCheck(draftId, modelId);
       }
-      case "inf:sign-ins:custom-discover": {
-        const [draftId] = request as SignInOrderRequest<"inf:sign-ins:custom-discover">;
+      case "miko:sign-ins:custom-discover": {
+        const [draftId] = request as SignInOrderRequest<"miko:sign-ins:custom-discover">;
         return this.options.accounts.vault.customDiscover(draftId);
       }
-      case "inf:sign-ins:custom-cancel": {
-        const [draftId] = request as SignInOrderRequest<"inf:sign-ins:custom-cancel">;
+      case "miko:sign-ins:custom-cancel": {
+        const [draftId] = request as SignInOrderRequest<"miko:sign-ins:custom-cancel">;
         this.options.accounts.vault.customCancel(draftId);
         return { ok: true };
       }
-      case "inf:sign-ins:custom-save": {
-        const [draftId, paused] = request as SignInOrderRequest<"inf:sign-ins:custom-save">;
+      case "miko:sign-ins:custom-save": {
+        const [draftId, paused] = request as SignInOrderRequest<"miko:sign-ins:custom-save">;
         const record = await this.options.accounts.vault.customSave(draftId, paused);
         // A connection approved from the home's starts following what the home last sent at once.
         this.settled(this.options.accounts.vault.reapplyCustomHome());
@@ -299,20 +302,20 @@ export class SignInHost {
         void this.report();
         return view;
       }
-      case "inf:sign-ins:custom-recheck": {
-        const [accountId] = request as SignInOrderRequest<"inf:sign-ins:custom-recheck">;
+      case "miko:sign-ins:custom-recheck": {
+        const [accountId] = request as SignInOrderRequest<"miko:sign-ins:custom-recheck">;
         const view = await this.options.accounts.vault.customRecheck(accountId);
         void this.report();
         return view;
       }
-      case "inf:sign-ins:custom-definitions": {
-        const [definitions] = request as SignInOrderRequest<"inf:sign-ins:custom-definitions">;
+      case "miko:sign-ins:custom-definitions": {
+        const [definitions] = request as SignInOrderRequest<"miko:sign-ins:custom-definitions">;
         this.settled(this.options.accounts.vault.applyCustomHome(definitions));
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:keep-going": {
-        const [keep] = request as SignInOrderRequest<"inf:sign-ins:keep-going">;
+      case "miko:sign-ins:keep-going": {
+        const [keep] = request as SignInOrderRequest<"miko:sign-ins:keep-going">;
         if (!this.options.accounts.vault.get(keep.accountId))
           throw new Error("This computer has no account with that id.");
         // Saved only here; the vault refuses a provider that sells no credits.
@@ -320,8 +323,8 @@ export class SignInHost {
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:allowance-reader": {
-        const [set] = request as SignInOrderRequest<"inf:sign-ins:allowance-reader">;
+      case "miko:sign-ins:allowance-reader": {
+        const [set] = request as SignInOrderRequest<"miko:sign-ins:allowance-reader">;
         this.ownAccount(set.accountId);
         // Saved only here; the vault refuses an account that is not Claude.
         const save = this.options.accounts.setAllowanceReader;
@@ -330,67 +333,67 @@ export class SignInHost {
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:allowance-reader-check": {
-        const [check] = request as SignInOrderRequest<"inf:sign-ins:allowance-reader-check">;
+      case "miko:sign-ins:allowance-reader-check": {
+        const [check] = request as SignInOrderRequest<"miko:sign-ins:allowance-reader-check">;
         const run = this.options.accounts.checkReader;
         if (!run) throw new Error("This computer reads no allowance with a reader.");
         return run(check.command);
       }
-      case "inf:sign-ins:use-on": {
-        const [use] = request as SignInOrderRequest<"inf:sign-ins:use-on">;
+      case "miko:sign-ins:use-on": {
+        const [use] = request as SignInOrderRequest<"miko:sign-ins:use-on">;
         this.ownAccount(use.accountId);
         // Saved only here; the home reads it from this computer's rows.
         this.options.accounts.vault.setUseOn(use.accountId, use.projects);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:allow-new-project": {
-        const [choice] = request as SignInOrderRequest<"inf:sign-ins:allow-new-project">;
+      case "miko:sign-ins:allow-new-project": {
+        const [choice] = request as SignInOrderRequest<"miko:sign-ins:allow-new-project">;
         this.ownAccount(choice.accountId);
         this.options.accounts.vault.allowNewProject(choice.accountId, choice.projectId);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:rename": {
-        const [rename] = request as SignInOrderRequest<"inf:sign-ins:rename">;
+      case "miko:sign-ins:rename": {
+        const [rename] = request as SignInOrderRequest<"miko:sign-ins:rename">;
         this.ownAccount(rename.accountId);
         this.options.accounts.vault.rename(rename.accountId, rename.label);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:set-enabled": {
-        const [set] = request as SignInOrderRequest<"inf:sign-ins:set-enabled">;
+      case "miko:sign-ins:set-enabled": {
+        const [set] = request as SignInOrderRequest<"miko:sign-ins:set-enabled">;
         this.ownAccount(set.accountId);
         // A paused account keeps its sign-in; the home's routing skips it.
         this.options.accounts.vault.setEnabled(set.accountId, set.enabled);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:hold-refused": {
-        const [hold] = request as SignInOrderRequest<"inf:sign-ins:hold-refused">;
+      case "miko:sign-ins:hold-refused": {
+        const [hold] = request as SignInOrderRequest<"miko:sign-ins:hold-refused">;
         this.ownAccount(hold.accountId);
         // The home's routing reads the refusal from this computer's rows.
         this.options.accounts.vault.noteCutOff(hold.accountId, { class: "refused" });
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:try-again": {
-        const [attempt] = request as SignInOrderRequest<"inf:sign-ins:try-again">;
+      case "miko:sign-ins:try-again": {
+        const [attempt] = request as SignInOrderRequest<"miko:sign-ins:try-again">;
         this.ownAccount(attempt.accountId);
         this.options.accounts.vault.tryAgain(attempt.accountId);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:pin": {
-        const [pin] = request as SignInOrderRequest<"inf:sign-ins:pin">;
+      case "miko:sign-ins:pin": {
+        const [pin] = request as SignInOrderRequest<"miko:sign-ins:pin">;
         if (pin.accountId !== null) this.ownAccount(pin.accountId);
         // The vault refuses an account of another provider.
         this.options.accounts.vault.setPin(pin.providerId, pin.accountId);
         void this.report();
         return { ok: true };
       }
-      case "inf:sign-ins:use-saved-reset": {
-        const [use] = request as SignInOrderRequest<"inf:sign-ins:use-saved-reset">;
+      case "miko:sign-ins:use-saved-reset": {
+        const [use] = request as SignInOrderRequest<"miko:sign-ins:use-saved-reset">;
         this.ownAccount(use.accountId);
         const reach = this.options.savedResets;
         if (!reach) throw new Error("This computer cannot use a saved reset.");
@@ -417,8 +420,8 @@ export class SignInHost {
         );
         return { ok: true };
       }
-      case "inf:sign-ins:use-saved-resets": {
-        const [turn] = request as SignInOrderRequest<"inf:sign-ins:use-saved-resets">;
+      case "miko:sign-ins:use-saved-resets": {
+        const [turn] = request as SignInOrderRequest<"miko:sign-ins:use-saved-resets">;
         this.ownAccount(turn.accountId);
         const reach = this.options.savedResets;
         if (!reach) throw new Error("This computer cannot use a saved reset.");
@@ -450,7 +453,7 @@ export class SignInHost {
         );
         return { ok: true };
       }
-      case "inf:sign-ins:read-allowance":
+      case "miko:sign-ins:read-allowance":
         // The reading reaches the home as this computer's sign-ins, whole.
         await this.options.accounts.readAllowance("demand");
         return { ok: true };
@@ -464,7 +467,7 @@ export class SignInHost {
       throw new Error("This computer has no account with that id.");
   }
 
-  private start(start: SignInOrderRequest<"inf:sign-ins:start">[0]): void {
+  private start(start: SignInOrderRequest<"miko:sign-ins:start">[0]): void {
     const { vault } = this.options.accounts;
     this.run(
       start.signInId,
@@ -582,7 +585,7 @@ export class SignInHost {
 
   private async step(signInId: string, step: SignInStep): Promise<void> {
     try {
-      await this.options.tell("inf:work:sign-in", [{ signInId, step }]);
+      await this.options.tell("miko:work:sign-in", [{ signInId, step }]);
     } catch (error) {
       // The home is out of reach: nobody can answer, so the sign-in stops.
       this.running.get(signInId)?.abort.abort();
@@ -617,7 +620,7 @@ export async function startSignIns(options: {
   log: (line: string) => void;
   /** This Mac's saved passwords, read only without asking (`ComputerAccountsOptions.keychain`). */
   keychain?: HostKeychain;
-  /** The version of Infinitary it runs, as it greets the Codex CLI. */
+  /** The version of Miko Crew it runs, as it greets the Codex CLI. */
   appVersion?: string;
   /** The Codex CLI it finds and starts (`savedResetReach`); a test hands in a stand-in. */
   codex?: Parameters<typeof savedResetReach>[2];

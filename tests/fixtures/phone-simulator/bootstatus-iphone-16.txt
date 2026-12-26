@@ -1,4 +1,4 @@
-Monitoring boot status for Infinitary isolated test (1F86D4FF-97B8-4AED-A421-BCE53D1CA3D6).
+Monitoring boot status for Miko Crew isolated test (1F86D4FF-97B8-4AED-A421-BCE53D1CA3D6).
 Booting device...
 [2026-11-11 10:46:36 +0000] Status=0, isTerminal=NO, Elapsed=00:00.
 	Booting

@@ -31,7 +31,7 @@ const home = join(work, "home");
 const data = join(home, "Library/Application Support", userDataFolderOf("inf", "release"));
 const installed = "/Applications/Infinitary.app";
 const draft = { path: join(data, "personal-workspace", "installation-guide.md"), text: "Keep the introduction and the annotated installation notes.\n" };
-assert(!existsSync(installed), "The disposable Mac must have no Infinitary installation");
+assert(!existsSync(installed), "The disposable Mac must have no Miko Crew installation");
 mkdirSync(join(home, "Library", "Preferences"), { recursive: true, mode: 0o700 });
 mkdirSync(fixtures, { recursive: true });
 mkdirSync(evidence, { recursive: true });
@@ -118,7 +118,8 @@ async function launch() {
     browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
     await expect.poll(() => browser.contexts()[0]?.pages().length ?? 0, { timeout: 30_000 }).toBeGreaterThan(0);
     const page = browser.contexts()[0].pages()[0];
-    await page.waitForFunction(() => typeof window.infinitary?.update?.status === "function");
+    // The published copy may be from before the app was named Miko Crew; every version offers window.firstmate.
+    await page.waitForFunction(() => typeof (window.mikocrew ?? window.firstmate)?.update?.status === "function");
     return page;
   } catch (error) {
     // What the app was doing, kept before cleanup stops it and removes its scratch home.
@@ -131,7 +132,7 @@ async function noPage(check, { label, port }) {
   catch (error) { record(check, `Its evidence could not be kept: ${error.stack ?? String(error)}`); }
 }
 const status = page => bounded("Reading the installed app's update offer", async () => {
-  const value = await page.evaluate(() => window.infinitary.update.status());
+  const value = await page.evaluate(() => (window.mikocrew ?? window.firstmate).update.status());
   writeFileSync(join(evidence, "update-status.json"), JSON.stringify(value, null, 2));
   return value;
 });
@@ -166,7 +167,7 @@ try {
 
   // A private local CA, trusted only on this disposable Mac. No production provider override
   // or weakened signature or checksum check enters either app.
-  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Infinitary isolated update verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,IP:127.0.0.1\n");
+  writeFileSync(join(work, "openssl.cnf"), "[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Miko Crew isolated update verification\n[ext]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,digitalSignature\nsubjectAltName=DNS:downloads.getinfinitary.com,IP:127.0.0.1\n");
   run("/usr/bin/openssl", ["req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1", "-config", join(work, "openssl.cnf"), "-keyout", key, "-out", certificate]);
   chmodSync(key, 0o600);
   // Empty password: disposable public trust material, no signing secret in this keychain.
@@ -205,7 +206,7 @@ try {
   assert.equal(offer.currentVersion, from);
   // A promoted stable installs on Stable; alpha subscribers on it keep Alpha.
   if (offer.channel !== "alpha") {
-    await bounded("Choosing alpha", () => page.evaluate(() => window.infinitary.update.setChannel("alpha")));
+    await bounded("Choosing alpha", () => page.evaluate(() => (window.mikocrew ?? window.firstmate).update.setChannel("alpha")));
     offer = await status(page);
   }
   rmSync(`${control}.download`, { force: true });
@@ -219,7 +220,7 @@ try {
   await bounded("Preparing active work", () => runningWork.start(page));
   await expect.poll(() => runningWork.started, { timeout: 60_000 }).toBe(true);
   // Native replacement closes the transport. A reply is not used as proof of installation.
-  void page.evaluate(() => window.infinitary.update.install()).catch(() => {});
+  void page.evaluate(() => (window.mikocrew ?? window.firstmate).update.install()).catch(() => {});
   const stage = installStageRecorder(evidence, `upgrade-${target}`);
   let sampling = true;
   const sampler = (async () => {

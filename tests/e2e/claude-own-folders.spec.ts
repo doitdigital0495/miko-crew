@@ -122,7 +122,7 @@ async function expectOwnRows(page: Page): Promise<void> {
 
 test("two Claude accounts each read who, which plan and how much is left from their own folder", async () => {
   const usage = await startUsage();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedLogins(userDataDir);
   try {
     const app = await launchApp({
@@ -158,7 +158,7 @@ test("two Claude accounts each read who, which plan and how much is left from th
 
 test("signing the Terminal's Claude Code in to another account changes no account's own row", async () => {
   const usage = await startUsage();
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedLogins(userDataDir);
   const [before, after] = TERMINAL;
   const [personal] = LOGINS;

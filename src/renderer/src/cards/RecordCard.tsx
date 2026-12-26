@@ -209,7 +209,7 @@ export function RecordCard({
 
   useEffect(() => {
     if (!active || !detail?.filing || !detail.filingNew) return;
-    void window.infinitary.tasks.opened(taskId).catch(() => {});
+    void window.mikocrew.tasks.opened(taskId).catch(() => {});
   }, [active, taskId, detail?.filing, detail?.filingNew]);
 
   // The task keys its body writes link to their tasks, its own key aside (FI3-1271).
@@ -249,8 +249,8 @@ export function RecordCard({
   const showCard = async () => {
     const current = detailRef.current;
     if (!current) return;
-    if (current.requiredAction) await window.infinitary.task.run(current.id, "show-card");
-    const fresh = await window.infinitary.tasks.detail(current.id);
+    if (current.requiredAction) await window.mikocrew.task.run(current.id, "show-card");
+    const fresh = await window.mikocrew.tasks.detail(current.id);
     const shell = useShellStore.getState();
     const { waitingCardId } = presentTask(fresh, shell.cards);
     if (waitingCardId) shell.focusCard(waitingCardId);
@@ -289,12 +289,12 @@ export function RecordCard({
     const listed = detailRef.current?.cards.find((card) => card.id === cardId);
     if (!listed) return;
     if (listed.state === "open") useShellStore.getState().focusCard(cardId);
-    else await window.infinitary.cards.showPast(cardId).catch(() => {});
+    else await window.mikocrew.cards.showPast(cardId).catch(() => {});
   };
   const [optimisticStart, setOptimisticStart] = useState(false);
   const runOp = async (op: TaskLifecycleOp, review?: DropTaskReview) => {
     if (op === "start-task") setOptimisticStart(true);
-    const result = await window.infinitary.task.run(taskId, op, review);
+    const result = await window.mikocrew.task.run(taskId, op, review);
     if (!result.ok) {
       if (op === "start-task") setOptimisticStart(false);
       throw new Error(result.text);
@@ -353,7 +353,7 @@ export function RecordCard({
       setRefusedState({ taskId, href });
       return;
     }
-    void window.infinitary.app
+    void window.mikocrew.app
       .openExternal(href)
       .then((result) => {
         if (!result.ok && result.refused) setRefusedState({ taskId, href });
@@ -411,7 +411,7 @@ export function RecordCard({
               ? {
                   pinned: shown.pinnedAt !== undefined,
                   onToggle: () =>
-                    void window.infinitary.task
+                    void window.mikocrew.task
                       .pin(taskId, shown.pinnedAt === undefined)
                       .catch(() => {}),
                 }
@@ -444,22 +444,22 @@ export function RecordCard({
             move={{
               ...(shown.movable ? { movable: shown.movable } : {}),
               ...(shown.computerMove ? { computerMove: shown.computerMove } : {}),
-              options: () => window.infinitary.task.moveOptions(taskId),
+              options: () => window.mikocrew.task.moveOptions(taskId),
               move: (to, leaveBehind) =>
                 leaveBehind
-                  ? window.infinitary.task.move(taskId, to, { leaveBehind: true })
-                  : window.infinitary.task.move(taskId, to),
+                  ? window.mikocrew.task.move(taskId, to, { leaveBehind: true })
+                  : window.mikocrew.task.move(taskId, to),
             }}
             closeDone={{
               offered: recordOffersCloseDone(shown),
-              close: () => window.infinitary.task.closeDone(taskId),
+              close: () => window.mikocrew.task.closeDone(taskId),
             }}
             {...(shown.modelSwitch
               ? {
                   modelSwitch: {
                     view: shown.modelSwitch,
-                    keep: () => window.infinitary.task.switchModel(taskId, null),
-                    switchNow: () => window.infinitary.task.switchModel(taskId, "now"),
+                    keep: () => window.mikocrew.task.switchModel(taskId, null),
+                    switchNow: () => window.mikocrew.task.switchModel(taskId, "now"),
                   },
                 }
               : {})}

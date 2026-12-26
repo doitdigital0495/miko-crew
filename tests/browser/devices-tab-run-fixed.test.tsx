@@ -40,11 +40,11 @@ function ability(id: string, role: string): HTMLElement | null {
 test("a phone or a computer that only controls keeps Can run and Runs fixed with its reason, and the home with nowhere to move keeps its own fixed", async () => {
   const bridge = fakeBridge(freshHome());
   // Neither listed device could run the first mate, so the home has nowhere to move it.
-  bridge.answer("inf:devices:list", [VIEWER, PHONE]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:standby:list", { standbys: [] });
+  bridge.answer("miko:devices:list", [VIEWER, PHONE]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:standby:list", { standbys: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();

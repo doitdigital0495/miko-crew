@@ -220,7 +220,7 @@ export function setup(
 ): PrCiHarness {
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
-  const paths = scratchDir("infinitary-prci-");
+  const paths = scratchDir("miko-crew-prci-");
   const repos = new RepoRegistry(db, join(paths, "fleet"), {
     knownHosts: options.knownHosts,
   });

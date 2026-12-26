@@ -9,9 +9,9 @@ const matched = new WeakMap<
 
 /** A delayed reply cannot replace a newer snapshot already drawn in this window. */
 export async function syncCardStack(get: ShellGet): Promise<void> {
-  const sync = window.infinitary.cards.sync;
+  const sync = window.mikocrew.cards.sync;
   if (!sync || !get().cardsSnapshotLoaded) return;
-  const home = await window.infinitary.app.healthcheck();
+  const home = await window.mikocrew.app.healthcheck();
   if (!home.changes?.includes("card-stack-sync")) return;
   const snapshot = get().ownedCards;
   const last = matched.get(get);
@@ -23,7 +23,7 @@ export async function syncCardStack(get: ShellGet): Promise<void> {
     matched.set(get, { snapshot, version: answer.version });
     return;
   }
-  const cards = await window.infinitary.cards.list();
+  const cards = await window.mikocrew.cards.list();
   if (get().ownedCards === snapshot) {
     get().applyCards(cards);
     matched.set(get, { snapshot: get().ownedCards, version: answer.version });

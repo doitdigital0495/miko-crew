@@ -39,7 +39,7 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-validation-checklist-");
+  const userDataDir = scratchDir("miko-crew-validation-checklist-");
   const repo = seedRepo(userDataDir);
   github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -123,14 +123,14 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
 
   // The record accepts exactly those two gaps; the other two stay held.
   // The accepted validation-table plan renames the results, not this consent behavior.
-  const taskId = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const taskId = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (item: TaskView) => item.title.includes(GAP_CHECKLIST_MARKER),
   )?.id;
   expect(taskId).toBeDefined();
   await expect
     .poll(async () =>
       (
-        await page.evaluate((id) => window.infinitary.tasks.detail(id), String(taskId))
+        await page.evaluate((id) => window.mikocrew.tasks.detail(id), String(taskId))
       ).liveValidation?.rows.map((row) => [row.id, row.result]),
     )
     .toEqual(

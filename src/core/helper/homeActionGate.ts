@@ -35,7 +35,7 @@ export function homeActionGate(
     actionGate: async (action: GateAction, signal?: AbortSignal, approval?: CrewApproval) =>
       gateVerdictSchema.parse(
         await call(
-          "inf:work:action-gate",
+          "miko:work:action-gate",
           { callId: randomUUID(), action, ...(approval ? { approval } : {}) },
           AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(ACTION_GATE_ASK_MS)]),
         ),

@@ -194,13 +194,13 @@ function mac(
   answers: { bootstrap?: boolean; session?: boolean; stop?: StopAnswer; job?: number } = {},
 ) {
   const asked: string[][] = [];
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const dataDir = scratchDir("miko-crew-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     processes: programs.processes,
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("miko-crew-run-agent-home-"),
     uid: 502,
     unitsDir: "/nowhere",
     launcher: LAUNCHER,
@@ -233,14 +233,14 @@ function mac(
 
 function linux(answers: { session?: boolean; stop?: StopAnswer; job?: number } = {}) {
   const asked: string[][] = [];
-  const unitsDir = join(scratchDir("infinitary-run-agent-config-"), "systemd", "user");
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const unitsDir = join(scratchDir("miko-crew-run-agent-config-"), "systemd", "user");
+  const dataDir = scratchDir("miko-crew-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     processes: programs.processes,
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("miko-crew-run-agent-home-"),
     uid: 1000,
     unitsDir,
     launcher: { executable: "/usr/bin/infinitary", args: [] },
@@ -670,7 +670,7 @@ describe("the command the window starts, on Linux", () => {
     );
   });
 
-  // A user's report on Infinitary 0.8.0 under niri, reproduced on a real niri session by INF-4321:
+  // A user's report on Miko Crew 0.8.0 under niri, reproduced on a real niri session by INF-4321:
   // niri puts XDG_SESSION_TYPE=wayland into the user's systemd, Electron picks Wayland from it,
   // finds no display and ends, and systemd starts it again every ten seconds. Chromium chooses
   // before the app's code runs, so the unit's command names X11, the run's own display, and the
@@ -681,9 +681,9 @@ describe("the command the window starts, on Linux", () => {
     writeFileSync(
       unit,
       [
-        '# Infinitary started at boot for this user (docs/run.md, "Starting at boot").',
+        '# Miko Crew started at boot for this user (docs/run.md, "Starting at boot").',
         "[Unit]",
-        "Description=Infinitary",
+        "Description=Miko Crew",
         "StartLimitIntervalSec=0",
         "",
         "[Service]",
@@ -821,12 +821,12 @@ describe("the command the window starts, on Linux", () => {
 
 function windows(answers: { create?: boolean; remove?: boolean } = {}) {
   const asked: string[][] = [];
-  const dataDir = scratchDir("infinitary-run-agent-data-");
+  const dataDir = scratchDir("miko-crew-run-agent-data-");
   const programs = programTable(asked, () => dataDir);
   const context: RunAgentContext = {
     label: LABEL,
     dataDir,
-    homeDir: scratchDir("infinitary-run-agent-home-"),
+    homeDir: scratchDir("miko-crew-run-agent-home-"),
     uid: -1,
     unitsDir: "/nowhere",
     launcher: { executable: "C:\\Program Files\\Infinitary\\Infinitary.exe", args: [] },

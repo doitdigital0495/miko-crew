@@ -33,7 +33,7 @@ describe("Pi rebind contract (broker phase 6 gate)", () => {
     timeout: 60_000,
   }, async () => {
     const provider = await startMockProvider();
-    const root = scratchDir("infinitary-rebind-");
+    const root = scratchDir("miko-crew-rebind-");
     const home = join(root, "home");
     const sessionsDir = join(root, "sessions");
     const agentDir = join(root, "pi-agent");

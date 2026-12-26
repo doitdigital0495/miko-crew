@@ -50,7 +50,7 @@ function automationPanel(page: Page) {
 }
 
 test("kept jobs are listed, checked and removed by keys, and a failed remove keeps its job", async () => {
-  const userDataDir = scratchDir("infinitary-kept-running-");
+  const userDataDir = scratchDir("miko-crew-kept-running-");
   const kept = join(userDataDir, "kept");
   const backup = join(kept, "task-1-s1");
   const stuck = join(kept, "task-2-s1");

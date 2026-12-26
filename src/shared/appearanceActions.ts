@@ -42,8 +42,8 @@ export const appearanceLines = {
     fields: ["washStrength"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ strength: washStrengthSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Window wash opacity, 0–100 percent, when asked.",
@@ -56,8 +56,8 @@ export const appearanceLines = {
     fields: ["size"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ size: uiSizeSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Whole-window size, 80, 90, 100, 110, 125 or 150 percent, when asked: larger makes text and everything around it bigger, and smaller fits more on a small screen. The size keys and the View menu step through the same sizes.",
@@ -70,8 +70,8 @@ export const appearanceLines = {
     fields: ["crewLabels", "showCrewModelNames"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ label: crewLabelsSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "What each crewmate's label in the crew animation shows, when asked: model (the default) names its model, key its task's key, short its task's short title, and off shows none. Labels show only while one orbit holds the crew, 12 or fewer.",
@@ -93,8 +93,8 @@ export const appearanceLines = {
     saidBy: "crew-labels",
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ visible: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Show or hide the crew labels, kept for panels; use crew-labels to choose what they show.",
@@ -111,8 +111,8 @@ export const appearanceLines = {
     fields: ["sideBySideViews"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Show views side by side on wide windows, when asked: on (the default) shows the card list, the card and the conversation as columns once the window is wide enough; off keeps one view at a time. It changes only how this window lays them out, never any card.",
@@ -124,10 +124,10 @@ export const appearanceLines = {
     fields: ["crewGrouping"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     // The phone's switch saves through this action's own write.
-    channels: ["inf:settings:crew-grouping:set"],
+    channels: ["miko:settings:crew-grouping:set"],
     value: z.strictObject({ grouping: crewGroupingSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them. It changes only where crew sit in the animation, never tasks, focus or where work runs.",
@@ -142,8 +142,8 @@ export const appearanceLines = {
     fields: ["ambientPlaysWhenAway"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ pause: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Pause when you're away, when asked: with pause true the ambient music pauses while nobody is at the computer and plays again once someone is back (the default); pause false keeps it playing. Only a Mac or a Windows PC notices nobody is there: on Linux the music never pauses for this, whatever the switch says, so never tell a Linux user it does.",
@@ -160,8 +160,8 @@ export const appearanceLines = {
     ],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z
       .strictObject({
         size: defaultCardSizeSchema.optional(),
@@ -193,8 +193,8 @@ export const appearanceLines = {
     fields: ["language"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({
       language: z
         .string()
@@ -218,8 +218,8 @@ export const appearanceLines = {
     fields: ["usageUnit"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: z.strictObject({ unit: usageUnitSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Whether Settings → Usage shows amounts in tokens or estimated dollars (usd), when asked.",
@@ -230,8 +230,8 @@ export const appearanceLines = {
   "key-reminders": {
     area: "appearance",
     tier: "asked",
-    change: "inf:keyboard:reminders:set",
-    current: "inf:keyboard:reminders",
+    change: "miko:keyboard:reminders:set",
+    current: "miko:keyboard:reminders",
     value: z.union([
       z.strictObject({ on: z.boolean() }),
       z.strictObject({ typingMark: z.boolean() }),

@@ -79,7 +79,7 @@ interface Bundle {
 function generateBundle(random: () => number): Bundle {
   const between = (low: number, high: number) => low + Math.floor(random() * (high - low + 1));
   const pick = <T>(items: T[]) => items[Math.floor(random() * items.length)] as T;
-  const contents = join(scratchDir("infinitary-osx-sign-walk-"), "Test.app", "Contents");
+  const contents = join(scratchDir("miko-crew-osx-sign-walk-"), "Test.app", "Contents");
   const machO: string[] = [];
   let files = 0;
   const place = (from: string, to: string) => {

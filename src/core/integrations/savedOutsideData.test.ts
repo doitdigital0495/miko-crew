@@ -45,7 +45,7 @@ import type { OutsideDue, OutsideLater, PlacedOutsideVisit } from "./savedOutsid
 const CALL_REASON = "Find the invoice the captain asked about.";
 
 /**
- * INF-952: "A person can delete the Gmail and Calendar content Infinitary
+ * INF-952: "A person can delete the Gmail and Calendar content Miko Crew
  * saved without purging every task ... and Google-derived content is not
  * kept indefinitely." The captain's answers: a due passage is replaced
  * with a note and the conversation stays ("Yes, replace the passage and
@@ -509,7 +509,7 @@ describe("words from outside in saved conversations", () => {
       deviceId: mini,
       repoDir: "",
       worktreeDir: "",
-      branch: "inf/task-1",
+      branch: "miko/task-1",
       move: {
         from: RUNS_ON_THIS_MAC,
         to: mini,
@@ -562,7 +562,7 @@ describe("words from outside in saved conversations", () => {
       deviceId: null,
       repoDir: "",
       worktreeDir: "",
-      branch: "inf/task-3",
+      branch: "miko/task-3",
       move: {
         from: mini,
         to: RUNS_ON_THIS_MAC,
@@ -636,7 +636,7 @@ describe("words from outside in saved conversations", () => {
           deviceId: air,
           repoDir: "",
           worktreeDir: "",
-          branch: "inf/task-3",
+          branch: "miko/task-3",
           move: {
             from: mini,
             to: air,

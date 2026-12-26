@@ -1,6 +1,8 @@
 appId: com.getinfinitary.infinitary
 productName: Infinitary
-copyright: Copyright (c) 2026 Infinitary Labs, Inc.
+# Windows shows this line in the program's details. The copyright holder of
+# the project this one is based on is named in the license files it packs.
+copyright: MIT License, see LICENSE and NOTICE
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 
 directories:
@@ -75,7 +77,7 @@ extraResources:
     to: licenses/Infinitary-LICENSE.txt
   - from: NOTICE
     to: licenses/Infinitary-NOTICE.txt
-  - from: ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt
+  - from: ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt
     to: licenses/Font-licenses.txt
   - from: tailscale-helper/THIRD_PARTY_LICENSES.txt
     to: licenses/Tailscale-helper-LICENSES.txt
@@ -205,15 +207,15 @@ mac:
   # merges over this one, so the local app carries it too, as it does the
   # local network's below.
   extendInfo:
-    NSMicrophoneUsageDescription: Infinitary hears you only while you talk to it. What you say becomes text on this computer and is never stored.
+    NSMicrophoneUsageDescription: Miko Crew hears you only while you talk to it. What you say becomes text on this computer and is never stored.
     # The sentence macOS shows if it asks about the local network
     # (docs/devices.md, "Macs nearby"). It adds no permission: listing Macs
     # nearby needs no entitlement and no Bonjour service list on macOS.
-    NSLocalNetworkUsageDescription: Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.
+    NSLocalNetworkUsageDescription: Miko Crew lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.
     # The sentence macOS shows when a crewmate's search reaches another
     # app's data (docs/macos-privacy.md). macOS shows one sentence for every
     # such question, so it cannot name the task; the task's own record does.
-    NSAppDataUsageDescription: A crewmate's search reached files that another app keeps. Infinitary's work rarely needs them, so Don't Allow is usually fine.
+    NSAppDataUsageDescription: A crewmate's search reached files that another app keeps. Miko Crew's work rarely needs them, so Don't Allow is usually fine.
   # Per-arch native trees the universal merge must take as-is instead of
   # lipo-ing. @electron/universal lipo-s Mach-O files that differ across
   # slices; identical copies of a single-arch binary (same path, same SHA
@@ -234,7 +236,7 @@ dmg:
   writeUpdateInfo: false
   # The installer window's title and volume name; without it the universal
   # build appends "-universal" to the version.
-  title: Infinitary
+  title: Miko Crew
   # dmg-builder joins dmg-background@2x.png beside it into one Retina picture
   # (scripts/render-dmg-background.mjs renders both from the svg).
   background: packaging/build/dmg-background.png

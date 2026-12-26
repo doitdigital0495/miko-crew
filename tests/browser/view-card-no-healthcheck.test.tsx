@@ -55,12 +55,12 @@ test("a card shown, seen and answered with a note on a view asks its home no hea
   const home = subscribed(
     await seededHome({ title: TITLE, body: `<p>${BODY_WORDS}</p>`, actions: [SOUTH] }),
   );
-  const card = (home["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
+  const card = (home["miko:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:this-mac", VIEW);
-  bridge.answer("inf:app:healthcheck", () => new Promise(() => {}));
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:act", {});
+  bridge.answer("miko:devices:this-mac", VIEW);
+  bridge.answer("miko:app:healthcheck", () => new Promise(() => {}));
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:act", {});
   await openSize();
   await openWindow(bridge);
   // Its key hint joins the name once a note waits in the field.
@@ -70,19 +70,19 @@ test("a card shown, seen and answered with a note on a view asks its home no hea
   await stageAtRest();
 
   // Seen: the sighting goes as one request, with no healthcheck before it.
-  await expect.poll(() => bridge.requests("inf:cards:seen-update").length).toBeGreaterThan(0);
-  expect(bridge.requests("inf:cards:seen-update")[0]?.[0]).toBe(card.id);
+  await expect.poll(() => bridge.requests("miko:cards:seen-update").length).toBeGreaterThan(0);
+  expect(bridge.requests("miko:cards:seen-update")[0]?.[0]).toBe(card.id);
 
   // Answered: a note waiting in the card's field goes with the press.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.setState((s) => ({ replyNotes: { ...s.replyNotes, [card.id]: [NOTE] } }));
   await userEvent.click(button);
-  await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(1);
-  const [cardId, actionId, , value] = bridge.requests("inf:cards:act")[0] ?? [];
+  await expect.poll(() => bridge.requests("miko:cards:act").length).toBe(1);
+  const [cardId, actionId, , value] = bridge.requests("miko:cards:act")[0] ?? [];
   expect([cardId, actionId]).toEqual([card.id, SOUTH.id]);
   expect((value as { notes?: CardNote[] } | undefined)?.notes?.map((n) => n.comment)).toEqual([
     NOTE.comment,
   ]);
 
-  expect(bridge.requests("inf:app:healthcheck")).toEqual([]);
+  expect(bridge.requests("miko:app:healthcheck")).toEqual([]);
 });

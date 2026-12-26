@@ -27,7 +27,7 @@ const REQUEST_TIMEOUT_MS = 30_000;
 /** A session is renewed this long before the hour e-Boekhouden gives it ends. */
 const RENEW_BEFORE_MS = 5 * 60_000;
 // i18n-exempt: the source name e-Boekhouden's API logs beside each session
-const SESSION_SOURCE = "Infinitary";
+const SESSION_SOURCE = "Miko Crew";
 
 const ID = "-?\\d{1,10}";
 

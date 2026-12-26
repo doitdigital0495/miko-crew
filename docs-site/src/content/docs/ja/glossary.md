@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9049a0f0cef107e9"
+    "b99df468e9ce2766"
   "#a":
     "b26f416c8da4462a"
   "#activity":
@@ -27,13 +27,13 @@ source:
   "#checks":
     "e542e50d6aa8029f"
   "#command-search":
-    "001dfbc63854a9cf"
+    "afa507efb72ae8e7"
   "#computer-that-runs-work":
     "82b7a5cbc6db7522"
   "#computer-where-your-first-mate-lives":
-    "83a7f690d4e71aa8"
+    "467090044c19a51e"
   "#controlling":
-    "25ff0e7c86001454"
+    "61c517baefc8252e"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "c8a187bd9911f62d"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -79,7 +79,7 @@ source:
   "#o":
     "3a90b48b16f0c6f5"
   "#out-of-reach":
-    "bc6e8109702271f6"
+    "cee580ffd46b8b40"
   "#p":
     "6c66242a52eda500"
   "#panel":
@@ -113,7 +113,7 @@ source:
   "#s":
     "d29b2c95197d1c92"
   "#secret":
-    "ed678cca56a51457"
+    "6feecf28ccbf1429"
   "#signed-in-sites":
     "2351c3627608cfc8"
   "#standing-direction":
@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: 用語集
-description: Infinitary が独自の意味で使う言葉を、それぞれ 1〜2 文で説明し、詳しく解説するページへのリンクを添えています。
+description: Miko Crew が独自の意味で使う言葉を、それぞれ 1〜2 文で説明し、詳しく解説するページへのリンクを添えています。
 ---
 
-Infinitary が独自の意味で使う言葉を、英語のアルファベット順に並べています。
+Miko Crew が独自の意味で使う言葉を、英語のアルファベット順に並べています。
 それぞれ、詳しく解説するページにリンクしています。
 
 ## A {#a}
@@ -205,7 +205,7 @@ git で管理されているプロジェクト内の、独立した変更の流�
 
 ### コマンド検索 {#command-search}
 
-Infinitary のあらゆるコマンドを見つけ、そのキーを表示する検索欄です。
+Miko Crew のあらゆるコマンドを見つけ、そのキーを表示する検索欄です。
 Mac では ⌘K、Linux と Windows では Ctrl+K を押します。
 [キーボード](/ja/keyboard/#command-search)を参照してください。
 
@@ -218,12 +218,12 @@ Mac では ⌘K、Linux と Windows では Ctrl+K を押します。
 ### 一等航海士がいるコンピューター {#computer-where-your-first-mate-lives}
 
 一等航海士を、そのタスク、カード、会話とともに保持する 1 台のコンピューターです。
-ほかのコンピューターやスマートフォンはそこにいる一等航海士にアクセスするので、このコンピューターはスリープせず、Infinitary を開いたままにしておく必要があります。
+ほかのコンピューターやスマートフォンはそこにいる一等航海士にアクセスするので、このコンピューターはスリープせず、Miko Crew を開いたままにしておく必要があります。
 [ほかのコンピューター](/ja/your-other-computers/#the-computer-where-your-first-mate-lives)を参照してください。
 
 ### 操作中 {#controlling}
 
-追加したほかのコンピューターで Infinitary を開いている間の状態です。一等航海士がいるコンピューターから一等航海士を表示します。
+追加したほかのコンピューターで Miko Crew を開いている間の状態です。一等航海士がいるコンピューターから一等航海士を表示します。
 ウインドウの上部には、点の後にそのコンピューターの名前が表示されます。点にポインタを置くか、Tab で点に移動すると、そのコンピューターを操作中であることが表示されます。
 [ほかのコンピューター](/ja/your-other-computers/#control-your-first-mate-from-another-computer)を参照してください。
 
@@ -262,7 +262,7 @@ Mac では ⌘K、Linux と Windows では Ctrl+K を押します。
 
 ### 一等航海士 {#first-mate}
 
-Infinitary で話しかける相手で、ウインドウの中央に描かれています。
+Miko Crew で話しかける相手で、ウインドウの中央に描かれています。
 あなたに答え、作業をタスクにし、それぞれに乗組員を割り当てて開始し、カードを届けます。あなたのファイルを自分で編集することはありません。
 [一等航海士](/ja/the-first-mate/)を参照してください。
 
@@ -326,7 +326,7 @@ GitHub、Gmail、MCP サーバーなど、プロジェクトの外にあるも�
 
 ### 連絡がつきません {#out-of-reach}
 
-Infinitary が今アクセスできないコンピューターやスマートフォンの状態です。たとえば、スリープ中のもの、Infinitary が閉じているもの、別のネットワークにあるものです。
+Miko Crew が今アクセスできないコンピューターやスマートフォンの状態です。たとえば、スリープ中のもの、Miko Crew が閉じているもの、別のネットワークにあるものです。
 それを必要とする作業は、戻ってくるまで待ちます。
 [トラブルシューティング](/ja/troubleshooting/#another-computer-is-out-of-reach)を参照してください。
 
@@ -410,7 +410,7 @@ git で管理されたあなた自身のフォルダで、プロジェクトに�
 ### シークレット {#secret}
 
 乗組員が名前で使うパスワードやキーで、あなたがその使用を許可したときだけ使われます。
-Infinitary がその値を再び表示することはなく、一等航海士も乗組員も値を受け取りません。
+Miko Crew がその値を再び表示することはなく、一等航海士も乗組員も値を受け取りません。
 [シークレット](/ja/secrets/)を参照してください。
 
 ### サインイン済みのサイト {#signed-in-sites}

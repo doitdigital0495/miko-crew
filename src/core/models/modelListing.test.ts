@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { checkCatalog } from "./catalogChecks";
 
 /**
- * The lean-list rule against the catalogs Infinitary actually meets
+ * The lean-list rule against the catalogs Miko Crew actually meets
  * (docs/model-lists.md): Claude's Sonnet 5.5 catalog, and each
  * Pi provider's catalog shape.
  */
@@ -193,7 +193,7 @@ describe("what a live check fails on", () => {
     ]);
   });
 
-  // The Gemini models Infinitary serves from a Google AI plan's Antigravity
+  // The Gemini models Miko Crew serves from a Google AI plan's Antigravity
   // offer (INF-8670, with Orchestrators hidden per INF-9508); the three
   // Gemini 4 starters follow the captain's words on INF-9032.
   it("passes Antigravity's offer with its three Gemini 4 starters", () => {

@@ -79,8 +79,8 @@ test("pending card actions acknowledge at the first frame without shifting the r
   const bridge = fakeBridge(
     subscribed(await seededHome({ title: CHOOSE_TITLE, body: BODY, actions: ACTIONS })),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const act = hold(bridge, "inf:cards:act", {});
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  const act = hold(bridge, "miko:cards:act", {});
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => document.body.dataset.theme).toBe("dark");

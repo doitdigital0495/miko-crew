@@ -143,11 +143,9 @@ test("keeps its own first mate beside another computer's, switches by the top li
     await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0);
 
     await test.step("joins another first mate and keeps its own running", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.mikocrew.devices.join(link);
       }, invite.link);
       await expect(page.locator("[data-first-mate-switcher]")).toBeVisible({ timeout: 60_000 });
       await expect(page.locator("[data-remote-control]")).toHaveAttribute(
@@ -158,7 +156,7 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect(shownCard(page, "Chart the harbour")).toBeVisible();
       // MacBook Pro lists it as a computer that only controls.
       expect(
-        (await pro.page.evaluate(() => window.infinitary.devices.list())).map(({ name, kind }) => ({
+        (await pro.page.evaluate(() => window.mikocrew.devices.list())).map(({ name, kind }) => ({
           name,
           kind,
         })),
@@ -216,24 +214,20 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, { timeout: 30_000 });
       await page.keyboard.press("Escape");
       await expect(shownCard(page, "Paint the boathouse")).toBeVisible({ timeout: 30_000 });
-      await expect
-        .poll(() => pro.page.evaluate(() => window.infinitary.devices.list()))
-        .toEqual([]);
+      await expect.poll(() => pro.page.evaluate(() => window.mikocrew.devices.list())).toEqual([]);
     });
 
     await test.step("forgets the first mate not shown when it removes this computer", async () => {
-      const invite = await pro.page.evaluate(() =>
-        window.infinitary.devices.invite({ kind: "mac" }),
-      );
+      const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
+        void window.mikocrew.devices.join(link);
       }, invite.link);
       await expect(page.locator("[data-first-mate-switcher]")).toBeVisible({ timeout: 60_000 });
       await pick(mini.app, page, "Mac mini");
       await expect(page.locator("[data-first-mate-own]")).toBeVisible({ timeout: 30_000 });
-      const [device] = await pro.page.evaluate(() => window.infinitary.devices.list());
+      const [device] = await pro.page.evaluate(() => window.mikocrew.devices.list());
       expect(device?.name).toBe("Mac mini");
-      await pro.page.evaluate((id) => window.infinitary.devices.remove(id), device?.id ?? "");
+      await pro.page.evaluate((id) => window.mikocrew.devices.remove(id), device?.id ?? "");
       // Mac mini forgets MacBook Pro alone and keeps showing its own first mate.
       await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, { timeout: 30_000 });
       await expect(shownCard(page, "Paint the boathouse")).toBeVisible();
@@ -269,10 +263,10 @@ test("beside the first mate its window started, keeps the other first mate, swit
       try {
         await expect(shownCard(first.page, "Paint the boathouse")).toBeVisible({ timeout: 30_000 });
         const invite = await pro.page.evaluate(() =>
-          window.infinitary.devices.invite({ kind: "mac" }),
+          window.mikocrew.devices.invite({ kind: "mac" }),
         );
         await first.page.evaluate((link) => {
-          void window.infinitary.devices.join(link);
+          void window.mikocrew.devices.join(link);
         }, invite.link);
         await expect(first.page.locator("[data-first-mate-switcher]")).toBeVisible({
           timeout: 60_000,
@@ -298,7 +292,7 @@ test("beside the first mate its window started, keeps the other first mate, swit
     try {
       const { page } = mini;
       await test.step("opens beside the command and reads the other first mate as answering", async () => {
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
           role: "home",
           byCommand: true,
         });
@@ -340,10 +334,10 @@ test("beside the first mate its window started, keeps the other first mate, swit
           timeout: 30_000,
         });
         await expect
-          .poll(() => pro.page.evaluate(() => window.infinitary.devices.list()))
+          .poll(() => pro.page.evaluate(() => window.mikocrew.devices.list()))
           .toEqual([]);
         // The command's first mate kept running throughout.
-        expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+        expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
           byCommand: true,
         });
       });

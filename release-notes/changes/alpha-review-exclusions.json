@@ -2,7 +2,7 @@
   "exclusions": [
     {
       "id": "phone-springboard-wait-test-only",
-      "reason": "This change adjusts phone-test timing and coverage; it does not change Infinitary's behavior for a person.",
+      "reason": "This change adjusts phone-test timing and coverage; it does not change Miko Crew's behavior for a person.",
       "covers": ["703a9f8720b5f3542e990a445139056c416e4047"]
     },
     {

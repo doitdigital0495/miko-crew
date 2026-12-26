@@ -3,7 +3,7 @@
  * subscription sign-in: a token command Claude Code runs, named in the
  * settings an organization installed for Claude Code on this computer, or in
  * the person's own Claude Code settings (docs/claude-client.md, "Access a
- * company set up"). Infinitary never runs that command and never sees what
+ * company set up"). Miko Crew never runs that command and never sees what
  * it prints: the client does both. Shared so the account row, the core and
  * every card that names the access say it in the same words.
  */
@@ -42,12 +42,12 @@ export const CLAUDE_ACCESS_IN_USE_TEXT: Record<ClaudeAccessSource, string> = {
 
 /**
  * The allowance line: the organization or the person's gateway sets the
- * limits, and Infinitary reads none of them. Never a zero.
+ * limits, and Miko Crew reads none of them. Never a zero.
  */
 export const CLAUDE_ACCESS_ALLOWANCE_TEXT: Record<ClaudeAccessSource, string> = {
-  organization: "Your organization sets this allowance, so Infinitary doesn't measure it.",
+  organization: "Your organization sets this allowance, so Miko Crew doesn't measure it.",
   "claude-settings":
-    "The address in your Claude Code settings sets this allowance, so Infinitary doesn't measure it.",
+    "The address in your Claude Code settings sets this allowance, so Miko Crew doesn't measure it.",
 };
 
 /** Why a Claude account on such access is not measured, as its allowance row's reason. */

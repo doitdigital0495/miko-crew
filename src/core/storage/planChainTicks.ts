@@ -1,3 +1,4 @@
+import { mentionsHook } from "@shared/codeNames";
 import type { AppDatabase } from "./db";
 
 /** The answer name of the app's careful review ticks, frozen as this migration wrote it. */
@@ -202,7 +203,7 @@ function carefulList(body: string, ids: Set<string>, gating: Set<string>): strin
   for (const [tag] of body.matchAll(INPUT)) {
     const name = attribute(tag, "name");
     if (attribute(tag, "type")?.toLowerCase() !== "checkbox" || !name) continue;
-    if (/\sdata-inf-write-in\b/i.test(tag)) continue;
+    if (mentionsHook(tag, "write-in")) continue;
     groups.set(name, [...(groups.get(name) ?? []), attribute(tag, "value") ?? "on"]);
   }
   return [...groups].find(

@@ -16,7 +16,7 @@ name: republish-casks
 #
 #   gh workflow run republish-casks.yml --ref main -f dry_run=true
 #
-# Only Infinitary's own repository writes Infinitary's tap: a push to main
+# Only Miko Crew's own repository writes Miko Crew's tap: a push to main
 # anywhere else - the Firstmate 3000 repository before it is archived - may
 # only rehearse. Firstmate 3000's casks move only with a release, through the
 # old-cask switch (docs/alpha.md "The old-cask switch").
@@ -65,7 +65,7 @@ jobs:
   republish:
     environment: desktop-release
     name: ${{ format('{0} · Republish Homebrew entries', github.event_name == 'push' && 'Main push' || 'Manual request') }}
-    # Only main's generator in Infinitary's own repository writes the tap;
+    # Only main's generator in Miko Crew's own repository writes the tap;
     # any other ref or repository may only rehearse.
     if: ${{ github.ref == 'refs/heads/main' && github.repository == 'infinitary-labs/infinitary-apps' && inputs.dry_run != true }}
     runs-on: ${{ fromJSON(vars.MAC_QUEUES || '{}').light || vars.MAC_RUNNER || 'macos-15' }}

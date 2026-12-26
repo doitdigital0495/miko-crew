@@ -45,7 +45,7 @@ export { CLAUDE_ACCESS_REASON };
 
 /**
  * A Claude account on access an organization or the person set up for
- * Claude Code: the limits are the gateway's, and Infinitary reads none of
+ * Claude Code: the limits are the gateway's, and Miko Crew reads none of
  * them. Not measured, never a zero, and never a sign-in to redo.
  */
 export function claudeAccessOutcome(source: ClaudeAccessSource): ProviderOutcome {

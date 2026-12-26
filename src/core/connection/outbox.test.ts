@@ -73,7 +73,7 @@ function framesRead(socket: Recorded, parts: boolean, pieces = socket.pieces.len
 
 const push = (seq: number, channel: string, bytes: number) => ({
   text: JSON.stringify({ t: "push", seq, channel, payload: "p".repeat(bytes) }),
-  about: { seq, channel, spelling: "inf" } as FrameAbout,
+  about: { seq, channel, spelling: "miko" } as FrameAbout,
 });
 const result = (id: number, bytes: number) => ({
   text: JSON.stringify({ t: "result", id, ok: true, value: "r".repeat(bytes) }),
@@ -347,7 +347,7 @@ describe("the order the outbox writes frames in", () => {
     for (const parts of [true, false]) {
       const { socket, out } = outbox({ pieceBytes: 4 * 1024, aheadTrips: 2 });
       out.parts = parts;
-      const board = push(1, "inf:tasks", 10 * 1024);
+      const board = push(1, "miko:tasks", 10 * 1024);
       const read = result(1, 121 * 1024);
       const click = JSON.stringify({ t: "result", id: 123, ok: true, value: [] });
       out.send(board.text, undefined, board.about);
@@ -375,9 +375,9 @@ describe("the order the outbox writes frames in", () => {
     out.parts = true;
     const welcome = JSON.stringify({ t: "welcome", seq: 0, padding: "w".repeat(200) });
     const read = result(1, 400);
-    const first = push(1, "inf:event", 300);
+    const first = push(1, "miko:event", 300);
     const order = JSON.stringify({ t: "invoke", id: 9, padding: "o".repeat(200) });
-    const second = push(2, "inf:event", 10);
+    const second = push(2, "miko:event", 10);
     out.send(welcome);
     out.send(read.text, undefined, read.about);
     out.send(first.text, undefined, first.about);
@@ -396,13 +396,13 @@ describe("the order the outbox writes frames in", () => {
     out.send(begun.text, undefined, begun.about);
     out.send(read.text, undefined, read.about);
     const lives = [1, 2, 3, 4, 5].map((n) =>
-      JSON.stringify({ t: "live", channel: "inf:event", payload: `${n}`.repeat(40) }),
+      JSON.stringify({ t: "live", channel: "miko:event", payload: `${n}`.repeat(40) }),
     );
     for (const live of lives) out.send(live, undefined, "live");
     socket.answerAll();
     expect(Buffer.byteLength(read.text)).toBe(342);
-    expect(Buffer.byteLength(lives[0] as string)).toBe(87);
-    // 342 B lets three 87 B frames by, and not a fourth.
+    expect(Buffer.byteLength(lives[0] as string)).toBe(88);
+    // 342 B lets three 88 B frames by, and not a fourth.
     const passing = 3;
     expect(framesRead(socket, true)).toEqual([
       begun.text,
@@ -416,20 +416,20 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 256, aheadTrips: 2 });
     out.parts = true;
     const pushes = [
-      push(1, "inf:cards", 2_000),
-      push(2, "inf:cards", 500),
-      push(3, "inf:tasks:delta", 300),
-      push(4, "inf:event", 300),
-      push(5, "inf:cards", 600),
-      push(6, "inf:tasks", 700),
+      push(1, "miko:cards", 2_000),
+      push(2, "miko:cards", 500),
+      push(3, "miko:tasks:delta", 300),
+      push(4, "miko:event", 300),
+      push(5, "miko:cards", 600),
+      push(6, "miko:tasks", 700),
     ];
     for (const { text, about } of pushes) out.send(text, undefined, about);
     socket.answerAll();
     expect(framesRead(socket, true)).toEqual([
       // Begun before the newer lists came, so it ends whole.
       pushes[0]?.text,
-      replacedFrame(2, "inf:replaced"),
-      replacedFrame(3, "inf:replaced"),
+      replacedFrame(2, "miko:replaced"),
+      replacedFrame(3, "miko:replaced"),
       pushes[3]?.text,
       pushes[4]?.text,
       pushes[5]?.text,
@@ -441,16 +441,16 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
     const busy = result(1, 400);
     out.send(busy.text, undefined, busy.about);
-    // A device from before the Infinitary rename reads the old spelling (docs/connection.md, "Two spellings").
-    const older = { seq: 1, channel: "inf:cards", spelling: "fm" } as const;
+    // A device from before the Miko Crew rename reads the old spelling (docs/connection.md, "Three spellings").
+    const older = { seq: 1, channel: "miko:cards", spelling: "fm" } as const;
     const newer = { ...older, seq: 2 };
-    const cards = channelIn("inf:cards", "fm");
+    const cards = channelIn("miko:cards", "fm");
     const pushed = (seq: number) => JSON.stringify({ t: "push", seq, channel: cards, payload: [] });
     out.send(pushed(1), undefined, older);
     out.send(pushed(2), undefined, newer);
     socket.answerAll();
     expect(framesRead(socket, false).slice(1)).toEqual([
-      replacedFrame(1, channelIn("inf:replaced", "fm")),
+      replacedFrame(1, channelIn("miko:replaced", "fm")),
       pushed(2),
     ]);
   });
@@ -479,8 +479,8 @@ describe("waiting for the device to answer for what was sent", () => {
   it("hears the answer when a whole list it waits behind is replaced", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 0 });
     const busy = result(1, 400);
-    const older = push(1, "inf:cards", 1_000);
-    const newer = push(2, "inf:cards", 10);
+    const older = push(1, "miko:cards", 1_000);
+    const newer = push(2, "miko:cards", 10);
     out.send(busy.text, undefined, busy.about);
     out.send(older.text, undefined, older.about);
     const heard: boolean[] = [];
@@ -641,10 +641,10 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     | { kind: "frame"; about?: FrameAbout; bytes: number; order?: true }
     | { kind: "answer" | "answer-oldest" | "wait" | "last" };
   const STEP_KINDS: Step[] = [
-    { kind: "push", channel: "inf:cards", bytes: 150 },
-    { kind: "push", channel: "inf:tasks", bytes: 10 },
-    { kind: "push", channel: "inf:tasks:delta", bytes: 150 },
-    { kind: "push", channel: "inf:event", bytes: 10 },
+    { kind: "push", channel: "miko:cards", bytes: 150 },
+    { kind: "push", channel: "miko:tasks", bytes: 10 },
+    { kind: "push", channel: "miko:tasks:delta", bytes: 150 },
+    { kind: "push", channel: "miko:event", bytes: 10 },
     { kind: "frame", about: "result", bytes: 10 },
     { kind: "frame", about: "result", bytes: 150 },
     { kind: "frame", about: "live", bytes: 10 },
@@ -655,8 +655,8 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     { kind: "last" },
   ];
   const WHOLE: Record<string, string[]> = {
-    "inf:cards": ["inf:cards"],
-    "inf:tasks": ["inf:tasks", "inf:tasks:delta"],
+    "miko:cards": ["miko:cards"],
+    "miko:tasks": ["miko:tasks", "miko:tasks:delta"],
   };
 
   function check(steps: Step[], parts: boolean) {
@@ -705,7 +705,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
           payload: tag.padEnd(step.bytes, "."),
         });
         sent.push({ text, seq, channel: step.channel });
-        out.send(text, undefined, { seq, channel: step.channel, spelling: "inf" });
+        out.send(text, undefined, { seq, channel: step.channel, spelling: "miko" });
         continue;
       }
       if (step.kind !== "frame") continue;
@@ -728,7 +728,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
       const replaced = sent.find(
         (one) =>
           one.seq !== undefined &&
-          frame === replacedFrame(one.seq, "inf:replaced") &&
+          frame === replacedFrame(one.seq, "miko:replaced") &&
           sent.some(
             (later) =>
               later.seq !== undefined &&
@@ -757,7 +757,7 @@ describe("the outbox's order over every sequence of sends and answers", () => {
     // What a device read of each frame sent: itself, the empty push in its place, or nothing once the connection closes.
     const readAs = (frame: { text: string; seq?: number }) => {
       if (read.includes(frame.text)) return frame.text;
-      const stub = frame.seq === undefined ? undefined : replacedFrame(frame.seq, "inf:replaced");
+      const stub = frame.seq === undefined ? undefined : replacedFrame(frame.seq, "miko:replaced");
       return stub !== undefined && read.includes(stub) ? stub : undefined;
     };
     for (const wait of waits) {

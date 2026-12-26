@@ -329,7 +329,7 @@ describe("saved change publication", () => {
     const requirement = {
       id: "update-computer",
       target: "The work computer",
-      title: "Update Infinitary",
+      title: "Update Miko Crew",
       consequence: "The new story needs the matching app version.",
       whyOnlyYou: "The work computer is disconnected and the crew cannot reach its updater.",
       instructions: ["Install the matching app."],
@@ -699,7 +699,7 @@ describe("saved change publication", () => {
     );
     expect(card.body).toContain('<svg role="application"');
     expect(card.body.indexOf(caption)).toBeLessThan(card.body.indexOf("data-map"));
-    expect(card.body).toContain("data-inf-no-picture");
+    expect(card.body).toContain("data-miko-no-picture");
 
     // A single map file is the likely wrong file: the part needs the whole block.
     writeFileSync(join(at.worktree, "one-map.json"), JSON.stringify(MAP_DATA.maps["src/core"]));
@@ -729,7 +729,7 @@ describe("saved change publication", () => {
     await at.service.prepare(TASK, noPicture, at.forge);
     await at.publish();
     expect(at.upload).not.toHaveBeenCalled();
-    expect((await at.service.completion(TASK, 1, HEAD)).body).toContain("data-inf-no-picture");
+    expect((await at.service.completion(TASK, 1, HEAD)).body).toContain("data-miko-no-picture");
   });
 });
 
@@ -1742,7 +1742,7 @@ describe("a story too large for its merge card to open", () => {
     );
     const revision = await at.service.prepare(TASK, staged, at.forge);
     await at.publish(revision);
-    expect((await at.service.completion(TASK, revision, HEAD)).body).toContain("data-inf-log=");
+    expect((await at.service.completion(TASK, revision, HEAD)).body).toContain("data-miko-log=");
     seedDelivery(at.tasks, TASK, { liveValidation: crowdedProof() });
     await expect(at.service.completion(TASK, revision, HEAD)).rejects.toThrow(refused);
   });

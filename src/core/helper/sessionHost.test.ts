@@ -46,7 +46,7 @@ describe("a conversation held on a computer that runs work", () => {
       { tools: [{ name: "tasks", args: { status: "open", limit: 1 } }] },
       { text: "Listed the open tasks." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "completed-operation:1", task: TASK, text: "List the open tasks." },
     ]);
     await at.ended(1);
@@ -109,11 +109,11 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Response submitted." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "path:1", task: TASK, text: "Answer path-request." },
     ]);
     await at.ended(1);
-    const reports = at.home.effects.filter((effect) => effect.channel === "inf:work:report");
+    const reports = at.home.effects.filter((effect) => effect.channel === "miko:work:report");
     expect(reports[0]?.request).toMatchObject({
       declared: {
         responses: [{ requestId: "path-request", responseId: "path-answer", status: "answered" }],
@@ -151,12 +151,12 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Corrected." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "fix:1", task: TASK, text: "Correct the remover path." },
       ]);
       await at.ended(1);
       const sent = at.home.effects.filter(
-        (effect) => effect.channel === "inf:work:revise-required-action",
+        (effect) => effect.channel === "miko:work:revise-required-action",
       );
       const ended = at.home.events.find(
         (record) =>
@@ -186,7 +186,7 @@ describe("a conversation held on a computer that runs work", () => {
     );
     const at = await placed();
     at.spec.tools.push("github_read");
-    at.home.answer("inf:work:github-read", { text: answer });
+    at.home.answer("miko:work:github-read", { text: answer });
     await at.open();
     model([
       {
@@ -196,7 +196,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Read the runs." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "runs:1", task: TASK, text: "List the latest runs." },
     ]);
     await at.ended(1);
@@ -236,8 +236,8 @@ describe("a conversation held on a computer that runs work", () => {
       });
       const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
       claude.answer({ text: "Counted every press." });
-      await at.order("inf:session:open", [{ orderId: "open:fold", task: TASK, spec }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:open", [{ orderId: "open:fold", task: TASK, spec }]);
+      await at.order("miko:session:prompt", [
         { orderId: "rows:fold", task: TASK, text: "Count every press." },
       ]);
       await at.ended(1);
@@ -245,7 +245,7 @@ describe("a conversation held on a computer that runs work", () => {
       // The home hears what the conversation did in order: a model it named
       // after the fold is heard after the fold too, with or without it.
       claude.answer({ text: "Counted the long presses." });
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "rows:after-fold", task: TASK, text: "Count the long presses." },
       ]);
       await at.ended(2);
@@ -276,14 +276,14 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Reported the release verification." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "release:1", task: TASK, text: "Record the verified release." },
       ]);
       await at.ended(1);
-      const queries = at.home.effects.filter((effect) => effect.channel === "inf:work:tasks");
+      const queries = at.home.effects.filter((effect) => effect.channel === "miko:work:tasks");
       expect(queries).toHaveLength(1);
       expect(queries[0]?.request).toMatchObject({ input: { status: "done", skip: 100 } });
-      const reports = at.home.effects.filter((effect) => effect.channel === "inf:work:report");
+      const reports = at.home.effects.filter((effect) => effect.channel === "miko:work:report");
       expect(reports).toHaveLength(1);
       expect(reports[0]?.request).toMatchObject({
         text: "Verified the first published release of the merged fix.",
@@ -306,11 +306,11 @@ describe("a conversation held on a computer that runs work", () => {
         { tools: [{ name: "tasks", args: { status: "open", limit: 1 } }] },
         { text: "Listed." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "list:1", task: TASK, text: "List the open work." },
       ]);
       await at.ended(1);
-      const [query] = at.home.effects.filter((effect) => effect.channel === "inf:work:tasks");
+      const [query] = at.home.effects.filter((effect) => effect.channel === "miko:work:tasks");
       const input = (query?.request as { input?: Record<string, unknown> } | undefined)?.input;
       expect(input).toMatchObject({ status: "open", limit: 1 });
       expect(input?.snapshot).toBe(true);
@@ -337,7 +337,7 @@ describe("a conversation held on a computer that runs work", () => {
       { text: "Reported." },
     ]);
     expect(
-      await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Do it." }]),
+      await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Do it." }]),
     ).toEqual({ turn: 1 });
     await at.ended(1);
 
@@ -349,8 +349,8 @@ describe("a conversation held on a computer that runs work", () => {
 
     // Each callback once, as the computer itself, after every event before it.
     expect(at.home.effects.map((effect) => effect.channel)).toEqual([
-      "inf:work:progress",
-      "inf:work:report",
+      "miko:work:progress",
+      "miko:work:report",
     ]);
     expect(at.home.effects[1]?.request).toMatchObject({
       task: TASK,
@@ -392,18 +392,18 @@ describe("a conversation held on a computer that runs work", () => {
     const opened = await at.open();
     model([{ text: "Once." }]);
     const prompt = [{ orderId: "rows:7", task: TASK, text: "Say it once." }];
-    expect(await at.order("inf:session:prompt", prompt)).toEqual({ turn: 1 });
+    expect(await at.order("miko:session:prompt", prompt)).toEqual({ turn: 1 });
     await at.ended(1);
     const requests = api.requests.length;
 
-    expect(await at.order("inf:session:prompt", prompt)).toEqual({ turn: 1 });
+    expect(await at.order("miko:session:prompt", prompt)).toEqual({ turn: 1 });
     expect((await at.open()).state.sessionId).toBe(opened.state.sessionId);
     expect(api.requests.length).toBe(requests);
     expect(at.home.types().filter((type) => type === "turn_started")).toHaveLength(1);
 
     // A steer after the turn ended reached nothing, so the home puts its words back.
     expect(
-      await at.order("inf:session:steer", [{ orderId: "rows:8", task: TASK, text: "Late." }]),
+      await at.order("miko:session:steer", [{ orderId: "rows:8", task: TASK, text: "Late." }]),
     ).toEqual({ delivered: false });
   });
 
@@ -411,7 +411,7 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed();
     const opened = await at.open();
     model([{ text: "Started." }, { text: "Has the tool." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
     await at.ended(1);
     expect(api.requests.at(-1)?.body.tools?.map((tool) => tool.name)).not.toContain(
       "prepare_change",
@@ -420,7 +420,7 @@ describe("a conversation held on a computer that runs work", () => {
     expect(held.state.sessionId).toBe(opened.state.sessionId);
     expect(held.state.resume).toBeTruthy();
 
-    const again = await at.order("inf:session:open", [
+    const again = await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:2`,
         task: TASK,
@@ -432,7 +432,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
     ]);
     expect(again.state?.resume).toBe(held.state.resume);
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
     await at.ended(2);
     expect(api.requests.at(-1)?.body.tools?.map((tool) => tool.name)).toContain("prepare_change");
   });
@@ -443,12 +443,12 @@ describe("a conversation held on a computer that runs work", () => {
   it("keeps the task's key the home's open names, and the newest one a later open names", async () => {
     const at = await placed();
     expect(at.host().taskKeyOf(TASK)).toBeNull();
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, taskKey: "ACME-12" } },
     ]);
     expect(at.host().taskKeyOf(TASK)).toBe("ACME-12");
     expect(at.host().taskKeyOf("another-task")).toBeNull();
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:2`,
         task: TASK,
@@ -464,10 +464,10 @@ describe("a conversation held on a computer that runs work", () => {
     const opened = await at.open();
     expect(opened.state.model).toEqual({ provider: PROVIDER, id: MODEL });
     model([{ text: "Started." }, { text: "On the other model." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
     await at.ended(1);
 
-    const again = await at.order("inf:session:open", [
+    const again = await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:2`,
         task: TASK,
@@ -475,7 +475,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
     ]);
     expect(again.state?.model).toEqual({ provider: PROVIDER, id: OTHER_MODEL });
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
     await at.ended(2);
     expect(api.requests.at(-1)?.body.model).toBe(OTHER_MODEL);
   });
@@ -502,11 +502,11 @@ describe("a conversation held on a computer that runs work", () => {
       return session;
     });
     const other = { ...at.spec, model: { provider: PROVIDER, id: OTHER_MODEL } };
-    const drifted = await at.order("inf:session:open", [
+    const drifted = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:2`, task: TASK, spec: other },
     ]);
     expect(drifted.state?.model).toEqual({ provider: PROVIDER, id: MODEL });
-    const again = await at.order("inf:session:open", [
+    const again = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:3`, task: TASK, spec: other },
     ]);
     expect(again.state?.model).toEqual({ provider: PROVIDER, id: OTHER_MODEL });
@@ -531,11 +531,11 @@ describe("a conversation held on a computer that runs work", () => {
       }
       return session;
     });
-    const first = await at.order("inf:session:open", [
+    const first = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: at.spec },
     ]);
     expect(first.state?.model).toBeUndefined();
-    const again = await at.order("inf:session:open", [
+    const again = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:2`, task: TASK, spec: at.spec },
     ]);
     expect(again.state?.model).toEqual(at.spec.model);
@@ -549,10 +549,10 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed();
     const first = await at.open();
     model([{ text: "Started." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
     await at.ended(1);
     // The same open with no resume, not asked fresh, keeps what is held.
-    const same = await at.order("inf:session:open", [
+    const same = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:2`, task: TASK, spec: at.spec },
     ]);
     expect(same.state?.resume).toBe(first.state.resume);
@@ -561,16 +561,16 @@ describe("a conversation held on a computer that runs work", () => {
       .spyOn(host, "facts")
       .mockReturnValue({ opening: false, turn: true, streaming: false, clientTasks: 0 });
     await expect(
-      at.order("inf:session:open", [
+      at.order("miko:session:open", [
         { orderId: `open:${TASK}:3`, task: TASK, spec: { ...at.spec, fresh: true } },
       ]),
     ).rejects.toThrow("still in a turn");
     busy.mockRestore();
-    const kept = await at.order("inf:session:open", [
+    const kept = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:4`, task: TASK, spec: at.spec },
     ]);
     expect(kept.state?.resume).toBe(first.state.resume);
-    const restarted = await at.order("inf:session:open", [
+    const restarted = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:5`, task: TASK, spec: { ...at.spec, fresh: true } },
     ]);
     expect(restarted.state?.resume).toBeTruthy();
@@ -597,14 +597,14 @@ describe("a conversation held on a computer that runs work", () => {
       };
       return session;
     });
-    const answer = await at.order("inf:session:open", [
+    const answer = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, notOpened: true } },
     ]);
     expect(answer).toEqual({ notOpened: "The renewal could not be read." });
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks.find((entry) => entry.task === TASK)?.open).not.toBe(true);
     await expect(
-      at.order("inf:session:open", [{ orderId: `open:${TASK}:2`, task: TASK, spec: at.spec }]),
+      at.order("miko:session:open", [{ orderId: `open:${TASK}:2`, task: TASK, spec: at.spec }]),
     ).rejects.toThrow("The renewal could not be read.");
   });
 
@@ -613,11 +613,11 @@ describe("a conversation held on a computer that runs work", () => {
   // the home routes first (`reattach-only-open.md`).
   it("answers that a new conversation is needed when asked only to reattach and nothing is held", async () => {
     const at = await placed();
-    const answer = await at.order("inf:session:open", [
+    const answer = await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, reattach: true } },
     ]);
     expect(answer).toEqual({ needsOpen: true });
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks.find((entry) => entry.task === TASK)?.open).not.toBe(true);
   });
 
@@ -627,10 +627,10 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed();
     await at.open();
     model([{ text: "Started." }, { text: "Still on the first model." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Start." }]);
     await at.ended(1);
 
-    const asked = await at.order("inf:session:open", [
+    const asked = await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:2`,
         task: TASK,
@@ -638,7 +638,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
     ]);
     expect(asked).toMatchObject({ state: { model: { provider: PROVIDER, id: MODEL } } });
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Continue." }]);
     await at.ended(2);
     expect(api.requests.at(-1)?.body.model).toBe(MODEL);
   });
@@ -650,7 +650,7 @@ describe("a conversation held on a computer that runs work", () => {
     const at = await placed();
     await at.open();
     model([{ text: "Read the mail." }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Read it." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Read it." }]);
     await at.ended(1);
     const read = Date.parse("2026-11-01T00:00:00.000Z");
     const sessions = placedTaskFolders(join(at.dataDir, "tasks"), TASK).sessions;
@@ -662,7 +662,7 @@ describe("a conversation held on a computer that runs work", () => {
       `${readFileSync(join(sessions, file), "utf8")}${JSON.stringify({ type: "note", text: `${fenceOpening(fence)} a message ${fenceClosing(fence.label, fence.value)}` })}\n`,
     );
 
-    const answer = await at.order("inf:session:delete-outside", [
+    const answer = await at.order("miko:session:delete-outside", [
       {
         orderId: "outside:1",
         task: TASK,
@@ -673,12 +673,12 @@ describe("a conversation held on a computer that runs work", () => {
     ]);
     expect(answer).toMatchObject({ status: "changed", reopen: true });
     expect(answer).not.toHaveProperty("state");
-    const roster = await at.order("inf:session:roster", []);
+    const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks.find((entry) => entry.task === TASK)?.open).not.toBe(true);
   });
 
   // Intent: INF-311's accepted whole-call deadline includes waiting for prior events.
-  it.each(["inf:work:report", "inf:work:events"])(
+  it.each(["miko:work:report", "miko:work:events"])(
     "ends the whole tool call after 24 days while waiting on %s (INF-312)",
     async (channel) => {
       const at = await placed();
@@ -690,7 +690,7 @@ describe("a conversation held on a computer that runs work", () => {
       ]);
       const first = api.requests.length;
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldAdvanceTime: true });
-      await at.order("inf:session:prompt", [{ orderId: "deadline", task: TASK, text: "Report." }]);
+      await at.order("miko:session:prompt", [{ orderId: "deadline", task: TASK, text: "Report." }]);
       await held.reached;
       // Wait for the model's tool-start event before moving only the deadline clock.
       await expect
@@ -710,11 +710,11 @@ describe("a conversation held on a computer that runs work", () => {
         api.requests.slice(first).map((request) => request.body.messages),
       );
       expect(transcript).toContain(
-        channel === "inf:work:report" ? "may already be done" : "was not sent",
+        channel === "miko:work:report" ? "may already be done" : "was not sent",
       );
-      if (channel === "inf:work:events")
+      if (channel === "miko:work:events")
         expect(
-          at.home.effects.filter((effect) => effect.channel === "inf:work:report"),
+          at.home.effects.filter((effect) => effect.channel === "miko:work:report"),
         ).toHaveLength(0);
       console.info("Whole-call deadline:", channel, transcript.slice(-1200));
     },
@@ -723,25 +723,25 @@ describe("a conversation held on a computer that runs work", () => {
   it("keeps the turn running through a drop: a waiting callback is asked again under its id, done once, and the home catches up exactly", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([
       { tools: [{ name: "report", args: { text: "Across the drop." } }] },
       { text: "Carried on." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Report." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Report." }]);
     await report.reached;
 
     await at.dropAndReturn();
     // The same call, asked again on the new connection, while the first still waits.
     await expect
-      .poll(() => at.home.asked.filter((ask) => ask.channel === "inf:work:report").length)
+      .poll(() => at.home.asked.filter((ask) => ask.channel === "miko:work:report").length)
       .toBe(2);
-    const [first, second] = at.home.asked.filter((ask) => ask.channel === "inf:work:report");
+    const [first, second] = at.home.asked.filter((ask) => ask.channel === "miko:work:report");
     expect(second?.callId).toBe(first?.callId);
     report.open();
     await at.ended(1);
 
-    expect(at.home.effects.filter((effect) => effect.channel === "inf:work:report")).toHaveLength(
+    expect(at.home.effects.filter((effect) => effect.channel === "miko:work:report")).toHaveLength(
       1,
     );
     expect(at.home.events.map((record) => record.seq)).toEqual(
@@ -754,8 +754,8 @@ describe("a conversation held on a computer that runs work", () => {
   it("holds several callbacks waiting at once, and answers each once after a drop", async () => {
     const at = await placed();
     await at.open();
-    const progress = at.home.hold("inf:work:progress");
-    const followup = at.home.hold("inf:work:followup");
+    const progress = at.home.hold("miko:work:progress");
+    const followup = at.home.hold("miko:work:followup");
     model([
       {
         tools: [
@@ -768,7 +768,7 @@ describe("a conversation held on a computer that runs work", () => {
       },
       { text: "Both answered." },
     ]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:3", task: TASK, text: "Both." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:3", task: TASK, text: "Both." }]);
     await Promise.all([progress.reached, followup.reached]);
 
     await at.dropAndReturn();
@@ -777,8 +777,8 @@ describe("a conversation held on a computer that runs work", () => {
     followup.open();
     await at.ended(1);
     expect(at.home.effects.map((effect) => effect.channel).sort()).toEqual([
-      "inf:work:followup",
-      "inf:work:progress",
+      "miko:work:followup",
+      "miko:work:progress",
     ]);
   });
 
@@ -801,12 +801,12 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Recorded." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "proof:observe", task: TASK, text: "Record one observation." },
       ]);
       await at.ended(1);
       const transcript = JSON.stringify(
-        at.home.effects.filter((item) => item.channel === "inf:work:progress"),
+        at.home.effects.filter((item) => item.channel === "miko:work:progress"),
       );
       expect(JSON.parse(transcript)).toHaveLength(1);
       const folders = placedTaskFolders(join(at.dataDir, "tasks"), TASK);
@@ -855,20 +855,20 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Reported." },
       ]);
-      const media = cancelled ? at.home.hold("inf:work:media") : undefined;
+      const media = cancelled ? at.home.hold("miko:work:media") : undefined;
       try {
-        await at.order("inf:session:prompt", [
+        await at.order("miko:session:prompt", [
           { orderId: "proof:report", task: TASK, text: "Keep that observed call with its report." },
         ]);
         if (media) {
           await media.reached;
           controller.abort(new Error("The provider stopped waiting for the proof transfer"));
           await at.ended(2);
-          expect(at.home.asked.filter((request) => request.channel === "inf:work:report")).toEqual(
+          expect(at.home.asked.filter((request) => request.channel === "miko:work:report")).toEqual(
             [],
           );
           expect(
-            at.home.effects.slice(start).filter((effect) => effect.channel === "inf:work:report"),
+            at.home.effects.slice(start).filter((effect) => effect.channel === "miko:work:report"),
           ).toEqual([]);
           console.info(
             "INF-125 cancelled proof: the held transfer ended without sending a report.",
@@ -880,9 +880,9 @@ describe("a conversation held on a computer that runs work", () => {
         media?.open();
       }
       const effects = at.home.effects.slice(start);
-      expect(effects.map((item) => item.channel)).toEqual(["inf:work:media", "inf:work:report"]);
-      const proof = workRequests["inf:work:report"].request.parse([effects[1]?.request])[0].declared
-        ?.validation;
+      expect(effects.map((item) => item.channel)).toEqual(["miko:work:media", "miko:work:report"]);
+      const proof = workRequests["miko:work:report"].request.parse([effects[1]?.request])[0]
+        .declared?.validation;
       if (!proof || proof.kind !== "run")
         throw new Error("The paired report lost its validation run.");
       expect(proof).toMatchObject({
@@ -918,7 +918,7 @@ describe("a conversation held on a computer that runs work", () => {
     "forwards check declarations after work admission ($homeVersion, $homeChanges)",
     async ({ homeVersion, homeChanges }) => {
       const at = await placed({ ...(homeVersion ? { homeVersion } : {}), homeChanges });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         {
           orderId: `open:${TASK}:1`,
           task: TASK,
@@ -934,12 +934,12 @@ describe("a conversation held on a computer that runs work", () => {
         },
       };
       model([{ tools: [{ name: "check_change", args: input }] }, { text: "Recorded the result." }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "check-judgment", task: TASK, text: "Record the check judgment." },
       ]);
       await at.ended(1);
       const effects = at.home.effects.filter(
-        (effect) => effect.channel === "inf:work:check-change",
+        (effect) => effect.channel === "miko:work:check-change",
       );
       expect(effects.map((effect) => effect.request.input)).toEqual([input]);
     },
@@ -961,7 +961,7 @@ describe("a conversation held on a computer that runs work", () => {
           ? [...CONTRACT_CHANGES.names, "artifact-parts"]
           : CONTRACT_CHANGES.names,
       });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         {
           orderId: `open:${TASK}:1`,
           task: TASK,
@@ -979,12 +979,12 @@ describe("a conversation held on a computer that runs work", () => {
         },
         { text: "Read the log." },
       ]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "artifact-parts", task: TASK, text: "Read the iPad join log." },
       ]);
       await at.ended(1);
       const asked = at.home.effects
-        .filter((effect) => effect.channel === "inf:work:download-artifact")
+        .filter((effect) => effect.channel === "miko:work:download-artifact")
         .map((effect) => effect.request.input);
       expect(asked).toEqual([whole, selected]);
     },
@@ -993,7 +993,7 @@ describe("a conversation held on a computer that runs work", () => {
   // INF-2330: the home saves one exact workflow file into task evidence.
   it("sends an exact workflow file to the home", async () => {
     const at = await placed();
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:1`,
         task: TASK,
@@ -1009,12 +1009,12 @@ describe("a conversation held on a computer that runs work", () => {
       { tools: [{ name: "download_artifact", args: input }] },
       { text: "Read the recording." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "evidence-file", task: TASK, text: "Read the recording." },
     ]);
     await at.ended(1);
     const asked = at.home.effects
-      .filter((effect) => effect.channel === "inf:work:download-artifact")
+      .filter((effect) => effect.channel === "miko:work:download-artifact")
       .map((effect) => effect.request.input);
     expect(asked).toEqual([input]);
   });
@@ -1025,7 +1025,7 @@ describe("a conversation held on a computer that runs work", () => {
     "sends start_program after work admission ($changes)",
     async ({ changes }) => {
       const at = await placed({ homeChanges: changes });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         {
           orderId: `open:${TASK}:1`,
           task: TASK,
@@ -1039,11 +1039,13 @@ describe("a conversation held on a computer that runs work", () => {
         bound: 1,
       };
       model([{ tools: [{ name: "start_program", args: input }] }, { text: "Done." }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "rows:program", task: TASK, text: "Use start_program to do this." },
       ]);
       await at.ended(1);
-      const asked = at.home.effects.filter((effect) => effect.channel === "inf:work:start-program");
+      const asked = at.home.effects.filter(
+        (effect) => effect.channel === "miko:work:start-program",
+      );
       expect(asked.map((effect) => effect.request.input)).toEqual([input]);
     },
   );
@@ -1056,7 +1058,7 @@ describe("a conversation held on a computer that runs work", () => {
     "sends a saved-story card's copied facts after work admission ($changes)",
     async ({ changes }) => {
       const at = await placed({ homeChanges: changes });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         { orderId: `open:${TASK}:1`, task: TASK, spec: at.spec },
       ]);
       const input = {
@@ -1066,11 +1068,11 @@ describe("a conversation held on a computer that runs work", () => {
         required_actions: [],
       };
       model([{ tools: [{ name: "emit_card", args: input }] }, { text: "Done." }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "story-copy", task: TASK, text: "Show the merge card." },
       ]);
       await at.ended(1);
-      const shown = at.home.effects.filter((effect) => effect.channel === "inf:work:card");
+      const shown = at.home.effects.filter((effect) => effect.channel === "miko:work:card");
       expect(
         shown.map(
           (effect) => (effect.request.card as { requiredActions?: unknown }).requiredActions,
@@ -1083,7 +1085,7 @@ describe("a conversation held on a computer that runs work", () => {
   // would answer as if the words had been changed; the computer refuses first.
   it("refuses to change the words around a story through a home too old to keep the story, sending nothing", async () => {
     const at = await placed({ homeVersion: "10.0.0" });
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:1`,
         task: TASK,
@@ -1110,12 +1112,12 @@ describe("a conversation held on a computer that runs work", () => {
       { tools: [{ name: "open_change", args: { title, presentation: 2 } }] },
       { text: "Reported." },
     ]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:around", task: TASK, text: "Correct the summary above the story." },
     ]);
     await at.ended(1);
 
-    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["inf:work:open-change"]);
+    expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:open-change"]);
     expect(at.home.effects[0]?.request).toMatchObject({ input: { title, presentation: 2 } });
     expect(at.home.effects[0]?.request).not.toHaveProperty("input.around");
     const ends = at.home.events.filter(
@@ -1123,7 +1125,7 @@ describe("a conversation held on a computer that runs work", () => {
     );
     expect(ends.map((record) => record.event)).toMatchObject([{ isError: true }, {}]);
     expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
-      "runs an older Infinitary that cannot change the words around a story; nothing was sent",
+      "runs an older Miko Crew that cannot change the words around a story; nothing was sent",
     );
   });
 
@@ -1135,7 +1137,7 @@ describe("a conversation held on a computer that runs work", () => {
         ...(supported ? { homeVersion: PROTOCOL_VERSION } : {}),
         homeChanges: [],
       });
-      await at.order("inf:session:open", [
+      await at.order("miko:session:open", [
         {
           orderId: `open:${TASK}:1`,
           task: TASK,
@@ -1148,12 +1150,12 @@ describe("a conversation held on a computer that runs work", () => {
         branch: "release-please--branches--main",
       };
       model([{ tools: [{ name: "open_change", args: input }] }, { text: "Reported." }]);
-      await at.order("inf:session:prompt", [
+      await at.order("miko:session:prompt", [
         { orderId: "open-branch", task: TASK, text: "Open the release pull request." },
       ]);
       await at.ended(1);
       const asked = at.home.effects
-        .filter((effect) => effect.channel === "inf:work:open-change")
+        .filter((effect) => effect.channel === "miko:work:open-change")
         .map((effect) => effect.request.input);
       expect(asked).toEqual([input]);
     },
@@ -1194,7 +1196,7 @@ describe("a conversation held on a computer that runs work", () => {
       }
     ).options.factories.pi;
     const open = vi.spyOn(factory, "open");
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       {
         orderId: `open:${TASK}:1`,
         task: TASK,
@@ -1204,12 +1206,12 @@ describe("a conversation held on a computer that runs work", () => {
     const rule = () => compactionNow(open.mock.calls[0]?.[0].compaction);
     expect(rule()).toEqual({ maxContextTokens: 500_000 });
     model([{ text: "Hello." }, { text: "Again." }]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:1", task: TASK, text: "Hi.", compaction: { maxContextTokens: 150_000 } },
     ]);
     expect(rule()).toEqual({ maxContextTokens: 150_000 });
     await at.ended(1);
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Again." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Again." }]);
     expect(rule()).toEqual({ maxContextTokens: 150_000 });
     await at.ended(2);
   });
@@ -1225,43 +1227,43 @@ describe("a conversation held on a computer that runs work", () => {
     ).options.factories.pi;
     const open = vi.spyOn(factory, "open");
     const ask = { mode: "ask" as const };
-    await at.order("inf:session:open", [
+    await at.order("miko:session:open", [
       { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, approval: ask } },
     ]);
     const approval = () => open.mock.calls[0]?.[0].approval?.();
     expect(approval()).toEqual({ mode: "ask" });
     model([{ text: "Hello." }, { text: "Again." }]);
-    await at.order("inf:session:prompt", [
+    await at.order("miko:session:prompt", [
       { orderId: "rows:1", task: TASK, text: "Hi.", approval: ask },
     ]);
     expect(approval()).toEqual({ mode: "ask" });
     await at.ended(1);
-    await at.order("inf:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Again." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:2", task: TASK, text: "Again." }]);
     expect(approval()).toEqual({ mode: "full" });
     await at.ended(2);
   });
 
   it("refuses an order it does not know, a malformed one, and one for a task it never opened", async () => {
     const at = await placed();
-    await expect(at.order("inf:session:launch" as WorkOrderChannel, [])).rejects.toThrow(
+    await expect(at.order("miko:session:launch" as WorkOrderChannel, [])).rejects.toThrow(
       "not a request this computer answers",
     );
-    await expect(at.order("inf:session:prompt", [{ task: TASK }])).rejects.toThrow("malformed");
+    await expect(at.order("miko:session:prompt", [{ task: TASK }])).rejects.toThrow("malformed");
     await expect(
-      at.order("inf:session:prompt", [{ orderId: "rows:9", task: TASK, text: "Hi." }]),
+      at.order("miko:session:prompt", [{ orderId: "rows:9", task: TASK, text: "Hi." }]),
     ).rejects.toThrow("No conversation is open");
     // Nothing open to stop: nothing done, and nothing kept for a task it never held.
-    expect(await at.order("inf:session:abort", [{ orderId: "stop:1", task: TASK }])).toEqual({
+    expect(await at.order("miko:session:abort", [{ orderId: "stop:1", task: TASK }])).toEqual({
       ok: true,
     });
-    expect((await at.order("inf:session:roster", [])).tasks).toEqual([]);
+    expect((await at.order("miko:session:roster", [])).tasks).toEqual([]);
     // A computer that keeps no working copies holds a task's work in its
     // folder, so it never removes one.
     await expect(
-      at.order("inf:session:remove", [{ orderId: "remove:1", task: TASK }]),
+      at.order("miko:session:remove", [{ orderId: "remove:1", task: TASK }]),
     ).rejects.toThrow("keeps a task's work in its folder");
     await expect(
-      at.order("inf:session:open", [{ orderId: "open:x", task: "../escape", spec: at.spec }]),
+      at.order("miko:session:open", [{ orderId: "open:x", task: "../escape", spec: at.spec }]),
     ).rejects.toThrow("malformed");
     expect(existsSync(join(at.dataDir, "escape"))).toBe(false);
   });

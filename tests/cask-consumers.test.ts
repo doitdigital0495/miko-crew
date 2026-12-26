@@ -92,7 +92,7 @@ type Run = { status: number | null; stdout: string; stderr: string };
 
 /** The scratch world: an isolated Homebrew, its tap, and the stand-in artifacts. */
 function scratchWorld(installed: string, version: string) {
-  const dir = realpathSync(scratchDir("infinitary-cask-consumers-"));
+  const dir = realpathSync(scratchDir("miko-crew-cask-consumers-"));
   const prefix = join(dir, "homebrew");
   const home = join(dir, "home");
   const applications = join(dir, "Applications");
@@ -962,10 +962,10 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
   // Homebrew upgrade loads the installed cask's own file, quits and removes
   // Firstmate 3000.app, then installs whatever app the new version names"):
   // someone on Firstmate 3000's alpha cask runs the command they always ran
-  // and lands on Infinitary, its marker in Infinitary's folder saying so, and
-  // Infinitary's own reader keeps naming that command.
+  // and lands on Miko Crew, its marker in Miko Crew's folder saying so, and
+  // Miko Crew's own reader keeps naming that command.
   it.each(versions)(
-    "Homebrew %s moves a Firstmate 3000 alpha installation to Infinitary through its usual command",
+    "Homebrew %s moves a Firstmate 3000 alpha installation to Miko Crew through its usual command",
     async (version) => {
       const world = scratchWorld(homebrew as string, version);
       const { brewOk } = world;
@@ -1052,7 +1052,7 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
         channel: "alpha",
         cameThroughOldCask: true,
       });
-      // Firstmate 3000's saved work waits, untouched, for Infinitary's first launch to move it.
+      // Firstmate 3000's saved work waits, untouched, for Miko Crew's first launch to move it.
       expect(world.savedWork(oldRoot)).toEqual(seeded);
 
       const tapped = brewOk("--repository", OLD).trim();

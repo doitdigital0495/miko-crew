@@ -68,10 +68,10 @@ test("the card list keeps within the stage's room and sizes its key column to th
   const seeded = subscribed(
     await seededHome({ waiting: WAITING, aside: ASIDE, firstmate: FIRSTMATE }),
   );
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const },
     },

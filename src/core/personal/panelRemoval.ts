@@ -13,7 +13,7 @@ import type { PersonalRemoval } from "./personalExtensions";
 /**
  * Removing one of the captain's panels: the one owner behind every door -
  * the first mate's `personalize remove`, a Settings row and the main
- * window's remove zone (`inf:plugins:remove`) - so each takes away the
+ * window's remove zone (`miko:plugins:remove`) - so each takes away the
  * same things and leaves the same feed line (docs/personal-panels.md, "Fix
  * forward, remove").
  *

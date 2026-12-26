@@ -206,7 +206,7 @@ describe("the freeze recorder", () => {
   // INF-3896's piece 4, the captain's pick: "Record whether the window was
   // hidden and how fast the main thread ran, at each pause."
   it("notes whether the window was shown and how fast the main thread ran at a pause", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-context-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-context-"), "freezes.jsonl");
     const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS * 4), {
       windowState: () => "hidden",
     });
@@ -227,7 +227,7 @@ describe("the freeze recorder", () => {
   // The hold brings 128 MB into the process, as paging memory back in does; a
   // computer that stayed awake through it notes no sleep.
   it("notes the memory brought in during a stall and no sleep when the computer stayed awake", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-paging-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-paging-"), "freezes.jsonl");
     const bytes = 128 * 1024 * 1024;
     let held: Buffer | undefined;
     const seen = await recordStall(recordPath, () => {
@@ -255,7 +255,7 @@ describe("the freeze recorder", () => {
   // The child opens the pipe first, which waits for this reader, and sleeps
   // only then, so a slow start cannot have the byte waiting before the read.
   it("notes the process's file system reads and the times it waited off the processor during a stall", async () => {
-    const dir = scratchDir("infinitary-freeze-waits-");
+    const dir = scratchDir("miko-crew-freeze-waits-");
     const recordPath = join(dir, "freezes.jsonl");
     const rowsPath = join(dir, "rows.bin");
     const pipePath = join(dir, "rows.pipe");
@@ -284,7 +284,7 @@ describe("the freeze recorder", () => {
   // but could not say whether the main thread spent it collecting garbage,
   // so each completed stall notes the collections the main thread ran in it.
   it("notes the garbage collections the main thread ran during a stall", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-gc-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-gc-"), "freezes.jsonl");
     setFlagsFromString("--expose-gc");
     const collect = runInNewContext("gc") as () => void;
     let live: { at: number }[] = [];
@@ -307,7 +307,7 @@ describe("the freeze recorder", () => {
   // The captain's pick on INF-4076: "Start timing each minute-pass step",
   // tagging each stall with the step that was running.
   it("tags a stall with the minute pass's step running and the work still unsettled, and keeps each pass's timing", async () => {
-    const dir = scratchDir("infinitary-freeze-steps-");
+    const dir = scratchDir("miko-crew-freeze-steps-");
     const recordPath = join(dir, "freezes.jsonl");
     const passPath = join(dir, "minute-passes.jsonl");
     const steps = new PassSteps();
@@ -357,7 +357,7 @@ describe("the freeze recorder", () => {
   // pieces run back to back, so each stall says which steps ran in it and
   // their own time, a nested step counted once.
   it("lists the steps that ran in a stall with their own time, a nested step counted once", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-ran-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-ran-"), "freezes.jsonl");
     const steps = new PassSteps();
     const seen = await recordStall(
       recordPath,
@@ -372,7 +372,7 @@ describe("the freeze recorder", () => {
       {
         steps: {
           source: steps,
-          recordPath: join(scratchDir("infinitary-freeze-ran-passes-"), "minute-passes.jsonl"),
+          recordPath: join(scratchDir("miko-crew-freeze-ran-passes-"), "minute-passes.jsonl"),
         },
       },
     );
@@ -393,16 +393,16 @@ describe("the freeze recorder", () => {
   // (message:*, handler:*) and step triggers, while freezes.jsonl records step triggers,
   // taskWrites per stall, and scheduling facts (loadAvg, priority, nice, QoS, cpuShare).
   it("persists tallied steps and triggers in minute-passes.jsonl, and triggers, taskWrites and scheduling beside each stall", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-measure-"), "freezes.jsonl");
-    const passPath = join(scratchDir("infinitary-freeze-measure-passes-"), "minute-passes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-measure-"), "freezes.jsonl");
+    const passPath = join(scratchDir("miko-crew-freeze-measure-passes-"), "minute-passes.jsonl");
     const steps = new PassSteps();
     let writes = 10;
     const seen = await recordStall(
       recordPath,
       () => {
         steps.passStarted();
-        steps.run("message:inf:tasks:list", () => walkEveryRow(5), { tally: true });
-        steps.run("handler:inf:tasks:list", () => walkEveryRow(4), { tally: true });
+        steps.run("message:miko:tasks:list", () => walkEveryRow(5), { tally: true });
+        steps.run("handler:miko:tasks:list", () => walkEveryRow(4), { tally: true });
         writes += 7;
         steps.run("presentation-refresh", () => walkEveryRow(FREEZE_THRESHOLD_MS * 6), {
           triggers: ["task:progress@turn-end", "inbox"],
@@ -440,8 +440,8 @@ describe("the freeze recorder", () => {
     });
     const [pass] = passes;
     expect(pass?.tallied?.map((entry) => entry.name)).toEqual([
-      "message:inf:tasks:list",
-      "handler:inf:tasks:list",
+      "message:miko:tasks:list",
+      "handler:miko:tasks:list",
     ]);
     expect(pass?.tallied?.[0]?.runs).toBe(1);
     expect(pass?.steps.find((entry) => entry.name === "presentation-refresh")?.triggers).toEqual([
@@ -458,7 +458,7 @@ describe("the freeze recorder", () => {
   it.runIf(process.platform === "darwin" || process.platform === "linux")(
     "notes the system's memory pressure and swap with a stall",
     async () => {
-      const recordPath = join(scratchDir("infinitary-freeze-system-"), "freezes.jsonl");
+      const recordPath = join(scratchDir("miko-crew-freeze-system-"), "freezes.jsonl");
       const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS * 4));
 
       const system = seen.system;
@@ -477,7 +477,7 @@ describe("the freeze recorder", () => {
   );
 
   it("records a main thread stall with the function that held it, innermost first", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-busy-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-busy-"), "freezes.jsonl");
     const seen = await recordStall(recordPath, () => renderOpenMessages(FREEZE_THRESHOLD_MS * 8));
 
     const names = seen.frames.map((frame) => frame.name);
@@ -507,7 +507,7 @@ describe("the freeze recorder", () => {
   // whatever stack limit and format the app set for its own errors, leaves
   // its own frames out, and leaves both settings as they were.
   it("names a deep call path whole and leaves the app's own stack settings as they were", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-deep-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-deep-"), "freezes.jsonl");
     const appFormat = (error: Error) => `app format: ${error.message}`;
     const limit = Error.stackTraceLimit;
     const format = Error.prepareStackTrace;
@@ -547,7 +547,7 @@ describe("the freeze recorder", () => {
   // any stack read there as plain text, whatever formatter is set. The read
   // asks for the frames alone, so it names that stall as it names any other.
   it("names a stall held inside the app's own error formatting", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-formatting-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-formatting-"), "freezes.jsonl");
     const format = Error.prepareStackTrace;
     let formatted: unknown;
     const seen = await recordStall(recordPath, () => {
@@ -578,7 +578,7 @@ describe("the freeze recorder", () => {
     // between.
     armWatchdog();
     loadAppSizedCode();
-    const recordPath = join(scratchDir("infinitary-freeze-armed-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-armed-"), "freezes.jsonl");
     const seen = await recordStall(recordPath, () => renderOpenMessages(FREEZE_THRESHOLD_MS * 8), {
       arm: false,
     });
@@ -592,7 +592,7 @@ describe("the freeze recorder", () => {
   // INF-2262: native CPU work can defer the inspector to subsequent short JS.
   // The observed location is retained without claiming where V8 must pause.
   it("retains capture timing through high-CPU native work followed by short JavaScript", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-native-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-native-"), "freezes.jsonl");
     let result = 0;
     const seen = await recordStall(recordPath, () => {
       const derived = pbkdf2Sync("disposable input", "disposable salt", 2_000_000, 32, "sha256");
@@ -622,7 +622,7 @@ describe("the freeze recorder", () => {
   it.runIf(process.platform !== "win32")(
     "asks for the call path before the record's rewrite, so a rewrite outlasting the stall still names it",
     async () => {
-      const dir = scratchDir("infinitary-freeze-slow-rewrite-");
+      const dir = scratchDir("miko-crew-freeze-slow-rewrite-");
       const recordPath = join(dir, "freezes.jsonl");
       execFileSync("mkfifo", [`${recordPath}.next`]);
       const seen = await recordStall(recordPath, () => {
@@ -641,7 +641,7 @@ describe("the freeze recorder", () => {
   );
 
   it("marks a wait's names as uncertain by its low processor time", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-wait-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-wait-"), "freezes.jsonl");
     // A synchronous wait outside JavaScript, as on another program.
     const seen = await recordStall(recordPath, () => {
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, FREEZE_THRESHOLD_MS * 8);
@@ -653,7 +653,7 @@ describe("the freeze recorder", () => {
   });
 
   it("completes the same incident whose start was visible before recovery (INF-2205)", async () => {
-    const dir = scratchDir("infinitary-freeze-start-");
+    const dir = scratchDir("miko-crew-freeze-start-");
     const recordPath = join(dir, "freezes.jsonl");
     const release = new Int32Array(new SharedArrayBuffer(4));
     const observer = new Worker(
@@ -719,7 +719,7 @@ describe("the freeze recorder", () => {
     // a busy runner makes it, and that stall could be the started line the
     // case reads, end before the kill and leave nothing to interrupt
     // (INF-2974).
-    const dir = scratchDir("infinitary-freeze-interrupted-");
+    const dir = scratchDir("miko-crew-freeze-interrupted-");
     const ENDED = "0.0.1-alpha.1";
     const recordPath = join(dir, "freezes.jsonl");
     const root = resolve(__dirname, "../../..");
@@ -830,7 +830,7 @@ describe("the freeze recorder", () => {
     for (const ms of [FREEZE_THRESHOLD_MS + 3, FREEZE_THRESHOLD_MS + 6, FREEZE_THRESHOLD_MS + 9]) {
       recorder?.stop();
       stamps.length = 0;
-      const recordPath = join(scratchDir("infinitary-freeze-length-"), "freezes.jsonl");
+      const recordPath = join(scratchDir("miko-crew-freeze-length-"), "freezes.jsonl");
       fillRecord(recordPath);
       const seen = await recordStall(recordPath, () => walkEveryRow(ms));
 
@@ -849,7 +849,7 @@ describe("the freeze recorder", () => {
   // five times the hold.
   it("records a gap the watchdog was too busy to see while it lasted", async () => {
     const stamps = watchHeartbeatStamps();
-    const recordPath = join(scratchDir("infinitary-freeze-unseen-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-unseen-"), "freezes.jsonl");
     fillRecord(recordPath, RECORD_MAX_LINES / 2);
     const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS + 5));
 
@@ -863,7 +863,7 @@ describe("the freeze recorder", () => {
   });
 
   it("keeps the newest lines and drops the oldest once the record is full", async () => {
-    const recordPath = join(scratchDir("infinitary-freeze-full-"), "freezes.jsonl");
+    const recordPath = join(scratchDir("miko-crew-freeze-full-"), "freezes.jsonl");
     const old: FreezeLine[] = Array.from({ length: RECORD_MAX_LINES }, (_, index) => ({
       at: new Date(Date.UTC(2026, 9, 31, 0, 0, index)).toISOString(),
       wallMs: 1_020,
@@ -885,10 +885,10 @@ describe("the freeze recorder", () => {
 // memory, split between native and JavaScript, from the moment it starts.
 describe("the recorder's memory reading", () => {
   it("starts with the recorder and takes a reading at once", async () => {
-    const recordPath = join(scratchDir("infinitary-memory-start-"), "memory.jsonl");
+    const recordPath = join(scratchDir("miko-crew-memory-start-"), "memory.jsonl");
     const footprint = vi.fn(async () => 1024 * 1024 * 1024);
     recorder = new FreezeRecorder({
-      recordPath: join(scratchDir("infinitary-memory-freeze-"), "freezes.jsonl"),
+      recordPath: join(scratchDir("miko-crew-memory-freeze-"), "freezes.jsonl"),
       onFreeze: () => {},
       memory: { recordPath, footprint },
     });
@@ -906,12 +906,12 @@ describe("the recorder's memory reading", () => {
   it.runIf(process.platform === "darwin" || process.platform === "linux")(
     "carries the system's newest memory reading in each later reading",
     async () => {
-      const recordPath = join(scratchDir("infinitary-memory-system-"), "memory.jsonl");
+      const recordPath = join(scratchDir("miko-crew-memory-system-"), "memory.jsonl");
       vi.useFakeTimers({ toFake: ["setInterval"] });
       try {
         armWatchdog();
         recorder = new FreezeRecorder({
-          recordPath: join(scratchDir("infinitary-memory-system-freeze-"), "freezes.jsonl"),
+          recordPath: join(scratchDir("miko-crew-memory-system-freeze-"), "freezes.jsonl"),
           onFreeze: () => {},
           memory: { recordPath },
         });

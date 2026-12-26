@@ -99,7 +99,7 @@ it("retains stdout, status and signal when a verification command fails", () => 
 // installed ticket matched. Installed checks now require the exact ticket the
 // build validated, offline, and must fail on a missing, changed or unreadable one.
 it("requires the installed stapled ticket to match the build-validated ticket without a live lookup", () => {
-  const root = scratchDir("inf-installed-ticket-");
+  const root = scratchDir("miko-installed-ticket-");
   const app = join(root, "Infinitary.app");
   const ticket = join(app, "Contents/CodeResources");
   const archive = join(root, "fixture.zip");
@@ -163,7 +163,7 @@ with zipfile.ZipFile(sys.argv[1], "w") as archive:
 // cache writer: another owner's open file and directory must survive reset,
 // while the actual updater can no longer reuse its previous download.
 it("resets the configured download cache without deleting another cache owner's files", async () => {
-  const home = scratchDir("inf-installed-cache-");
+  const home = scratchDir("miko-installed-cache-");
   const cacheRoot = join(home, "Library/Caches");
   const otherCache = join(cacheRoot, "another-owner", "active-cache");
   mkdirSync(dirname(otherCache), { recursive: true });
@@ -240,7 +240,7 @@ it("resets the configured download cache without deleting another cache owner's 
 // The scoped reset must refuse a configuration that would regain ownership
 // of the shared directory (or its parent), even in a disposable home.
 it.each([".", ".."])('refuses the shared cache identity "%s" before removing files', (name) => {
-  const home = scratchDir("inf-installed-cache-boundary-");
+  const home = scratchDir("miko-installed-cache-boundary-");
   const config = join(home, "app-update.yml");
   const otherCache = join(home, "Library/Caches/another-owner/active-cache");
   mkdirSync(dirname(otherCache), { recursive: true });
@@ -303,7 +303,7 @@ describe("installed-update observations", () => {
   });
 
   it("reads one archive when replacement occurs between the ASAR reader's opens", async () => {
-    const root = scratchDir("inf-installed-version-");
+    const root = scratchDir("miko-installed-version-");
     const app = join(root, "Infinitary.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
@@ -333,7 +333,7 @@ describe("installed-update observations", () => {
   });
 
   it("reports a missing replacement as unobserved and still rejects malformed content", async () => {
-    const root = scratchDir("inf-installed-version-refusal-");
+    const root = scratchDir("miko-installed-version-refusal-");
     const app = join(root, "Infinitary.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
@@ -347,7 +347,7 @@ describe("installed-update observations", () => {
   // INF-643's preservation promise follows the existing migration contract:
   // the retired original is the recovery copy, never a folder to delete.
   it("checks the real handover and refuses a missing or reopened recovery copy", async () => {
-    const root = realpathSync(scratchDir("inf-installed-handover-"));
+    const root = realpathSync(scratchDir("miko-installed-handover-"));
     const from = join(root, "firstmate-3000");
     const to = join(root, "infinitary");
     seedSavedWork(from);

@@ -70,9 +70,9 @@ async function openBankRows() {
     ],
     addable: [{ kind: "bank", name: "Bank", client: { kept: true } }],
   };
-  bridge.answer("inf:integrations:list", () => view);
-  bridge.answer("inf:retention:scope", { knowledge: false, kept: [] });
-  bridge.answer("inf:integrations:configure", (id, patch) => {
+  bridge.answer("miko:integrations:list", () => view);
+  bridge.answer("miko:retention:scope", { knowledge: false, kept: [] });
+  bridge.answer("miko:integrations:configure", (id, patch) => {
     if (!("name" in patch)) throw new Error("A bank row's Rename sends only a name");
     const name = patch.name === null ? DEFAULT_NAMES[id] : patch.name;
     const holder = view.integrations.find((row) => row.id !== id && row.name === name);
@@ -120,7 +120,7 @@ test("a bank row's Rename gives the second PayPal a name of its own by keys, kee
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("form", { name: "Rename PayPal 2" })).not.toBeInTheDocument();
   await expect.element(menuButton).toHaveFocus();
-  expect(bridge.requests("inf:integrations:configure")).toEqual([]);
+  expect(bridge.requests("miko:integrations:configure")).toEqual([]);
 
   await renameByKeys(menuButton.element() as HTMLElement);
   await expect.element(field).toHaveFocus();
@@ -128,7 +128,7 @@ test("a bank row's Rename gives the second PayPal a name of its own by keys, kee
   await userEvent.keyboard("PayPal business{Enter}");
 
   await expect.element(connections.getByText("PayPal business", { exact: true })).toBeVisible();
-  expect(bridge.requests("inf:integrations:configure")).toEqual([
+  expect(bridge.requests("miko:integrations:configure")).toEqual([
     ["bank-paypal-2", { name: "PayPal business" }],
   ]);
   await expect.element(connections.getByText("PayPal 2", { exact: true })).not.toBeInTheDocument();
@@ -154,7 +154,7 @@ test("a bank row's Rename gives the second PayPal a name of its own by keys, kee
   await expect.element(connections.getByText("PayPal 2", { exact: true })).toBeVisible();
   await expect.element(form).not.toBeInTheDocument();
 
-  expect(bridge.requests("inf:integrations:configure")).toEqual([
+  expect(bridge.requests("miko:integrations:configure")).toEqual([
     ["bank-paypal-2", { name: "PayPal business" }],
     ["bank-paypal-2", { name: "Rabobank" }],
     ["bank-paypal-2", { name: null }],

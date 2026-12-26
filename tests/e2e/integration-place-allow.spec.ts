@@ -27,7 +27,7 @@ test.afterEach(async () => {
 });
 
 const titles = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 
 async function approval(page: Page, title: string) {
   await expect.poll(() => titles(page), { timeout: 60_000 }).toContain(title);
@@ -41,7 +41,7 @@ async function approval(page: Page, title: string) {
 // without a card, and a removal there, another action, still asks.
 test("a crewmate's task yes on GitHub covers that action anywhere in the project, and a removal still asks", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-place-allow-");
+  const userDataDir = scratchDir("miko-crew-place-allow-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
@@ -53,7 +53,7 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
   const { app, page } = launched;
   // A removal starts off, and only the captain turns it on.
   await page.evaluate(() =>
-    window.infinitary.integrations.configure("github", { actions: { delete_comment: true } }),
+    window.mikocrew.integrations.configure("github", { actions: { delete_comment: true } }),
   );
   const input = promptInput(page);
   await input.click();
@@ -63,19 +63,19 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
   const changeTitle = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
   const card = await approval(page, changeTitle);
   const body = cardBody(page, changeTitle);
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText("octo/meterlab");
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText(
+  await expect(body.locator("[data-miko-ask-facts]")).toContainText("octo/meterlab");
+  await expect(body.locator("[data-miko-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.addOrChange("issues"),
   );
-  await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_PLACE_REASON);
-  await expect(body.locator("[data-inf-ask-reach]")).toContainText(
+  await expect(body.locator("[data-miko-ask-facts]")).toContainText(GITHUB_PLACE_REASON);
+  await expect(body.locator("[data-miko-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.taskInProject,
   );
-  await expect(body.locator("[data-inf-ask-still]")).toHaveText(
+  await expect(body.locator("[data-miko-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillElse} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   // The exact request waits in its fold until the captain opens it.
-  const call = body.locator("[data-inf-ask-whole] [data-inf-call]");
+  const call = body.locator("[data-miko-ask-whole] [data-miko-call]");
   await expect(call).toBeHidden();
   const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidenceDir) {
@@ -85,7 +85,7 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
     await regionShot(card, join(evidenceDir, "change-card-after.png"));
     await heroShot(app, page, { region: card, name: "integration-task-yes-covers-project" });
   }
-  await pressKey(body.locator("[data-inf-ask-whole] summary"), "Enter");
+  await pressKey(body.locator("[data-miko-ask-whole] summary"), "Enter");
   await expect(call).toBeVisible();
   await expect(call).toContainText(GITHUB_PLACE_CALLS[0].path);
   if (evidenceDir) await regionShot(card, join(evidenceDir, "change-card-fold-after.png"));
@@ -102,10 +102,10 @@ test("a crewmate's task yes on GitHub covers that action anywhere in the project
   );
   expect(await titles(page)).not.toContain(changeTitle);
   const removalBody = cardBody(page, removalTitle);
-  await expect(removalBody.locator("[data-inf-ask-facts]")).toContainText(
+  await expect(removalBody.locator("[data-miko-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.remove("issues/comments/1"),
   );
-  await expect(removalBody.locator("[data-inf-ask-still]")).toHaveText(
+  await expect(removalBody.locator("[data-miko-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillElse} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   if (evidenceDir) await regionShot(removal, join(evidenceDir, "removal-card-after.png"));

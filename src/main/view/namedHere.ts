@@ -41,16 +41,16 @@ export function namedHere(
   answer: unknown,
   name: () => string,
 ): unknown {
-  if (channel === "inf:feed:recent" && Array.isArray(answer))
+  if (channel === "miko:feed:recent" && Array.isArray(answer))
     return answer.map((line: FeedLine) => namedLine(line, name));
-  if (channel === "inf:cards:list") return namedCards(answer, name);
+  if (channel === "miko:cards:list") return namedCards(answer, name);
   if (
-    channel === "inf:cards:show" ||
-    channel === "inf:cards:past" ||
-    channel === "inf:cards:show-past"
+    channel === "miko:cards:show" ||
+    channel === "miko:cards:past" ||
+    channel === "miko:cards:show-past"
   )
     return namedCard(answer, name);
-  if (channel === "inf:tasks:detail") return namedDetail(answer, name);
+  if (channel === "miko:tasks:detail") return namedDetail(answer, name);
   if (!answer || typeof answer !== "object" || Array.isArray(answer)) return answer;
   const fields = answer as Record<string, unknown>;
   const field =
@@ -68,7 +68,7 @@ export function namedHereError(caught: unknown, name: () => string): unknown {
   return caught instanceof HomeRefusalError ? new Error(hereAs(caught.message, name())) : caught;
 }
 
-/** The cards a snapshot holds (`inf:cards:list`, the `inf:cards` push), each named as `namedCard`. */
+/** The cards a snapshot holds (`miko:cards:list`, the `miko:cards` push), each named as `namedCard`. */
 export function namedCards(cards: unknown, name: () => string): unknown {
   return Array.isArray(cards) ? cards.map((card) => namedCard(card, name)) : cards;
 }

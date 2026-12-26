@@ -57,7 +57,7 @@ async function closedWithoutChoices(
 ): Promise<void> {
   const { page } = app;
   await expect
-    .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
+    .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId), {
       timeout: 30_000,
     })
     .toMatchObject({
@@ -66,7 +66,7 @@ async function closedWithoutChoices(
       waitingCardId: null,
       flags: { needsYou: false },
     });
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   // The decision is retired. A cancel the first mate made leaves only its
   // own note with its closing sentence (INF-547). A failure leaves nothing:
   // the captain's message its work ended without answering goes to the
@@ -93,7 +93,7 @@ async function closedWithoutChoices(
       actions: card.actions.map((action) => action.id),
     }));
   await expect
-    .poll(async () => left(await page.evaluate(() => window.infinitary.cards.list())), {
+    .poll(async () => left(await page.evaluate(() => window.mikocrew.cards.list())), {
       timeout: 30_000,
     })
     .toEqual(
@@ -105,7 +105,7 @@ async function closedWithoutChoices(
   writeFileSync(
     test.info().outputPath(`${reason}-state.json`),
     JSON.stringify(
-      { detail, cards: await page.evaluate(() => window.infinitary.cards.list()) },
+      { detail, cards: await page.evaluate(() => window.mikocrew.cards.list()) },
       null,
       2,
     ),
@@ -116,14 +116,14 @@ async function closedWithoutChoices(
 
 for (const reason of ["cancelled", "failed"] as const) {
   test(`a ${reason} running crewmate retires its shown decision and keeps it retired after restart`, async () => {
-    const wrapper = recordedClient(scratchDir("infinitary-ended-client-"));
+    const wrapper = recordedClient(scratchDir("miko-crew-ended-client-"));
     let app = await launchClaudeCrew({ claudeTurns: { client: wrapper.client } });
     const title = `inspect hatches ${CLAUDE_CREW_PROMPT_MARKER} ${CLAUDE_CARD_RETIRE_MARKER}`;
     try {
       await send(app, `${SPAWN_PROMPT_MARKER} ${title}`);
       await expect(shownCard(app.page, MOCK_CLAUDE_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
       await expect.poll(() => app.mockProvider?.heldRequests()).toBe(1);
-      const [card] = await app.page.evaluate(() => window.infinitary.cards.list());
+      const [card] = await app.page.evaluate(() => window.mikocrew.cards.list());
       const taskId = card?.taskId as string;
       // The crewmate's two choices, and the app's Decline beside them (INF-3108).
       expect(card?.actions.map((action) => action.id)).toEqual([
@@ -133,7 +133,7 @@ for (const reason of ["cancelled", "failed"] as const) {
       ]);
       expect(card?.awaiting).toBeUndefined();
       await expect
-        .poll(() => app.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+        .poll(() => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
         .toMatchObject({ status: "active", activity: "running", waitingCardId: card?.id });
       await app.page.screenshot({ path: test.info().outputPath(`${reason}-before.png`) });
       if (reason === "cancelled") {
@@ -164,10 +164,10 @@ test("cancelling a saved idle task retires its restored decision without reopeni
   try {
     await send(app, `${SPAWN_PROMPT_MARKER} ${THREAD_PROMPT_MARKER}`);
     await expect(shownCard(app.page, THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const [card] = await app.page.evaluate(() => window.infinitary.cards.list());
+    const [card] = await app.page.evaluate(() => window.mikocrew.cards.list());
     const taskId = card?.taskId as string;
     await expect
-      .poll(() => app.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active", activity: "idle", waitingCardId: card?.id });
     const { userDataDir, homeDir } = app;
     await app.close();
@@ -176,7 +176,7 @@ test("cancelling a saved idle task retires its restored decision without reopeni
     await send(app, `${CANCEL_PROMPT_MARKER}${THREAD_PROMPT_MARKER}`);
     await closedWithoutChoices(app, taskId, "cancelled");
     await app.page.screenshot({ path: test.info().outputPath("saved-idle-cancelled.png") });
-    expect(await app.page.evaluate(() => window.infinitary.crew.counts())).toEqual({
+    expect(await app.page.evaluate(() => window.mikocrew.crew.counts())).toEqual({
       working: 0,
       idle: 0,
       queued: 0,

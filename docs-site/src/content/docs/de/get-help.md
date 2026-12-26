@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "b6bc5f5a6c9284e0"
+    "5a177f6b3206d320"
   "#ask-a-question-or-report-a-problem":
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
-    "58ebcfa3f4b193ef"
+    "340e6b454c89e34b"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
     "6adb789ec362dad8"
 title: Hilfe bekommen
-description: Wo du eine Frage zu Infinitary stellst, ein Problem meldest oder eine Sicherheitslücke meldest.
+description: Wo du eine Frage zu Miko Crew stellst, ein Problem meldest oder eine Sicherheitslücke meldest.
 ---
 
 ## Eine Frage stellen oder ein Problem melden {#ask-a-question-or-report-a-problem}
@@ -24,17 +24,17 @@ Ein Bild vom Fenster hilft.
 
 ## Feedback aus der App senden {#send-feedback-from-the-app}
 
-Du kannst dem Macher von Infinitary ein Problem oder eine Idee mitteilen, ohne die App zu verlassen.
+Du kannst dem Macher von Miko Crew ein Problem oder eine Idee mitteilen, ohne die App zu verlassen.
 
 1. Schreib `/feedback` und ein paar Worte in irgendein Nachrichtenfeld und sende es ab.
    Auch **Feedback senden …** im Menü „Hilfe“ und **Feedback senden** in der Befehlssuche starten es.
-2. Ein Crewmitglied entwirft ein Issue für das öffentliche Projekt von Infinitary auf GitHub und bringt dir eine Karte.
+2. Ein Crewmitglied entwirft ein Issue für das öffentliche Projekt von Miko Crew auf GitHub und bringt dir eine Karte.
    Die Karte zeigt das genaue Issue.
 3. Lies es, dann drück **Feedback absenden**.
 
 Dein Klick veröffentlicht das Issue einmal, öffentlich, unter deinem eigenen GitHub-Konto.
 Vor diesem Klick wird nichts veröffentlicht.
-Hat Infinitary keine GitHub-Anmeldung, gibt dir die Karte stattdessen einen Link.
+Hat Miko Crew keine GitHub-Anmeldung, gibt dir die Karte stattdessen einen Link.
 Er öffnet das Issue-Formular von GitHub mit dem ausgefüllten Bericht, damit du ihn dort veröffentlichst.
 
 Der Bericht lässt deine Namen, Ordner, Projekte und Anmeldungen weg.

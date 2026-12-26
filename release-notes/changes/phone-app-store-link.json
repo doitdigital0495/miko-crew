@@ -4,8 +4,8 @@
       "id": "phone-app-store-link",
       "kind": "feature",
       "area": "devices",
-      "title": "Get Infinitary for iPhone and iPad on the App Store",
-      "body": "Infinitary for iPhone and iPad is now on the App Store. When you add a phone in Settings → Devices, the panel first shows a code your phone's camera opens the App Store listing with, then the code your phone joins with. On the phone, Settings → General links the listing too. New versions still reach TestFlight testers first.",
+      "title": "Get Miko Crew for iPhone and iPad on the App Store",
+      "body": "Miko Crew for iPhone and iPad is now on the App Store. When you add a phone in Settings → Devices, the panel first shows a code your phone's camera opens the App Store listing with, then the code your phone joins with. On the phone, Settings → General links the listing too. New versions still reach TestFlight testers first.",
       "picture": {
         "dark": "phone-app-store-link-dark.webp",
         "light": "phone-app-store-link-light.webp",

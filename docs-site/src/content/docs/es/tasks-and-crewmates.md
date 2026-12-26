@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: Tareas y tripulantes
@@ -69,7 +69,7 @@ Su forma dice en qué punto está la tarea, y su color lo respalda.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Pendientes**: espera a que presiones **Iniciar**.
   Una tarea que un tripulante creó mientras trabajaba en otra te dice, cuando te detienes sobre ella o sobre su ficha en el tablero de tareas, si tu primer oficial ya la ha revisado y, una vez revisada, por qué te espera.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **En cola**: empieza sola cuando puede.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Iniciando**: Infinitary está preparando a su tripulante.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Iniciando**: Miko Crew está preparando a su tripulante.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Trabajando**: un tripulante está trabajando en ella ahora.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Trabajando, en trabajo de fondo**: algo que empezó su tripulante, como una compilación o una ejecución de pruebas larga, sigue en marcha.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Trabajando, esperando las comprobaciones**: su tripulante espera a que terminen las comprobaciones de su cambio.
@@ -288,9 +288,9 @@ Espera a cada tarea que hace el trabajo, incluidas las partes que se añadan des
 - Empieza solo cuando cada una de esas tareas ha fusionado su cambio, o ha terminado sin nada que fusionar.
 - Si una de ellas se abandona, el paso no hace nada y tu primer oficial te avisa.
 - Si pediste el paso para cuando el trabajo esté en una versión publicada, espera hasta que uno de los tags de tu proyecto contenga el trabajo; consulta [Automatización](/es/automation/#when-it-runs).
-  Infinitary lee por sí mismo los tags de tu proyecto cada 5 minutos, así que el paso empieza poco después de que un tag contenga el trabajo; un proyecto que nunca pone tags a sus versiones no tiene nada que esperar.
+  Miko Crew lee por sí mismo los tags de tu proyecto cada 5 minutos, así que el paso empieza poco después de que un tag contenga el trabajo; un proyecto que nunca pone tags a sus versiones no tiene nada que esperar.
 
-Infinitary no añade a un cambio fusionado palabras que cierren una incidencia, así que una incidencia se cierra mediante la tarea propia de ese paso.
+Miko Crew no añade a un cambio fusionado palabras que cierren una incidencia, así que una incidencia se cierra mediante la tarea propia de ese paso.
 
 ## Cerrar una tarea {#closing-a-task}
 

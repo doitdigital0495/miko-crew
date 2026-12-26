@@ -30,7 +30,7 @@ Directions are instructions to weigh with the work, not data to search: they nev
 - Render for a turn: `renderDirections` and `renderDirection` in [`../src/core/knowledge/directions.ts`](../src/core/knowledge/directions.ts).
 - Delivery: the first mate's context (`../src/core/orchestrator/firstmateContext.ts`) and a crewmate's turns (`../src/core/orchestrator/crewTurns.ts`) call `renderDirections` over `StandingDirections.standing`.
 - What a crewmate's conversation holds: `../src/core/orchestrator/crewDirections.ts`, which says whether a turn carries the set and keeps it held once the conversation reads it.
-- The agent's door: the app action catalog's `direction` line (`../src/shared/actions.ts`), whose change channel `inf:knowledge:direction:set` (`../src/shared/channels/knowledge.ts`) runs `StandingDirections.change` through the dispatcher.
+- The agent's door: the app action catalog's `direction` line (`../src/shared/actions.ts`), whose change channel `miko:knowledge:direction:set` (`../src/shared/channels/knowledge.ts`) runs `StandingDirections.change` through the dispatcher.
 - Window reads: `knowledge.directions` and `knowledge.direction` (`../src/shared/reads.ts`, shapes in `../src/shared/knowledge.ts`), answered by `StandingDirections.page` and `StandingDirections.read`.
 - Change hook: every change runs `KnowledgeService.onChange` listeners after the window's own refresh, and `StandingDirections.revisions` reads each known direction's current revision and whether it is retired, for an owner outside the collection that keeps something resting on a direction.
 

@@ -31,7 +31,7 @@ test("an Allow card adds a private site, and Settings adds, refuses and removes 
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { page } = launched;
-    const saved = () => page.evaluate(() => window.infinitary.browser.privateSites());
+    const saved = () => page.evaluate(() => window.mikocrew.browser.privateSites());
 
     await test.step("the Allow card's key adds the site and lands on Integrations", async () => {
       await askFirstmate(
@@ -58,7 +58,7 @@ test("an Allow card adds a private site, and Settings adds, refuses and removes 
       await expect
         .poll(() =>
           page.evaluate(async () =>
-            (await window.infinitary.tasks.board()).tasks.map((task) => task.title),
+            (await window.mikocrew.tasks.board()).tasks.map((task) => task.title),
           ),
         )
         .toContain(done);

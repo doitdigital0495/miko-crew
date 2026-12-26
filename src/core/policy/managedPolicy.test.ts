@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 async function managed(): Promise<string> {
-  const folder = scratchDir("infinitary-policy-watch-");
+  const folder = scratchDir("miko-crew-policy-watch-");
   // The last folder a pass visits, so its watch marks the end of the first pass.
   mkdirSync(join(folder, POLICY_DROP_IN));
   owner = await createManagedPolicy({

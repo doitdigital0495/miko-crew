@@ -52,7 +52,7 @@ function bodyScroller(): HTMLElement {
 /** The found words' box in the window, from the card's page. */
 async function matchBox(): Promise<{ top: number; bottom: number }> {
   const box = await inCardBody(TITLE, () => {
-    const range = CSS.highlights.get("inf-find-current")?.values().next().value as
+    const range = CSS.highlights.get("miko-find-current")?.values().next().value as
       | Range
       | undefined;
     const rect = range?.getBoundingClientRect();

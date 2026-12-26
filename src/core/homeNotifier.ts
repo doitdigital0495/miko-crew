@@ -11,7 +11,7 @@ import type { RepoRegistry } from "./workspace/repoRegistry";
 
 /**
  * Home wiring for the card notifiers: Notification Center while the window is
- * not front (P2), and each paired phone that asked through Infinitary's relay
+ * not front (P2), and each paired phone that asked through Miko Crew's relay
  * once nobody is at a computer showing this first mate (docs/phone-push.md).
  * The card/feed split is the noise filter, so feed lines never notify, and
  * e2e windows stay hidden and unfocused.
@@ -30,7 +30,7 @@ export function startHomeNotifier({
   host: Pick<HostCapabilities, "notifications">;
   settings: Pick<SettingsStore, "getNotificationsEnabled">;
   devices: Parameters<typeof cardNotifiers>[0]["phones"];
-  /** A stand-in relay for development and end-to-end runs; absent, Infinitary's own. */
+  /** A stand-in relay for development and end-to-end runs; absent, Miko Crew's own. */
   relayUrl: string | undefined;
   remoteAccessSignal?: () => AbortSignal;
   tasks: Pick<TaskService, "get">;

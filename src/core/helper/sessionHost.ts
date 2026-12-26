@@ -187,7 +187,7 @@ type Held = OutboxTask & {
   /** The app's own reads the open conversation has open, which the home's quiet check may answer (INF-2603). */
   readonly openReads: OpenReads;
   /**
-   * Aborted by the home's stop order (`inf:session:abort`), then replaced: it
+   * Aborted by the home's stop order (`miko:session:abort`), then replaced: it
    * ends every request of this task's tool callbacks and commands still
    * waiting on the home, so an answer that never comes cannot hold an
    * interrupt (INF-7527).
@@ -392,7 +392,7 @@ export class SessionHost {
     if (!held || held.removed || held.state.closed) return "refused";
     // A job's end is its own request: it carries no tool's cancellation,
     // so a tool that started the job cannot withdraw the end.
-    return this.call(held, "inf:work:job-exit", {
+    return this.call(held, "miko:work:job-exit", {
       callId: `job:${end.jobId}`,
       exit: jobEndForHome(end, this.options.homeVersion?.() ?? null, this.options.homeChanges?.()),
     }).then(
@@ -462,38 +462,38 @@ export class SessionHost {
     channel: C,
     request: WorkOrderRequest<C>,
   ): Promise<WorkOrderResponse<C>> {
-    if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
+    if (channel === "miko:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }
     if (channel === WORK_RELEASE_ORDER)
       return this.updates.releaseUpdate() as Promise<WorkOrderResponse<C>>;
-    if (channel === "inf:session:personal")
+    if (channel === "miko:session:personal")
       return keepOrdered(this.options.personal, request as never) as WorkOrderResponse<C>;
     // Outside the task's order of orders: an order waiting on the stuck turn never holds it.
-    if (channel === "inf:session:answer-reads") {
-      const [ask] = request as WorkOrderRequest<"inf:session:answer-reads">;
+    if (channel === "miko:session:answer-reads") {
+      const [ask] = request as WorkOrderRequest<"miko:session:answer-reads">;
       const answered = (this.held.get(ask.task)?.openReads.answer(ask.through) ?? []).map(
         (read) => ({ tool: read.tool, waitedMs: Math.max(0, this.now() - read.since) }),
       );
       return { answered: answered.slice(0, 100) } as WorkOrderResponse<C>;
     }
     const [fields] = request as [{ task: string; orderId?: string }];
-    if (channel === "inf:session:copy") {
-      const [copy] = request as WorkOrderRequest<"inf:session:copy">;
+    if (channel === "miko:session:copy") {
+      const [copy] = request as WorkOrderRequest<"miko:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
       return this.options.tasks.copy(copy.task, copy.from) as WorkOrderResponse<C>;
     }
-    if (channel === "inf:session:source-file") {
-      const [piece] = request as WorkOrderRequest<"inf:session:source-file">;
+    if (channel === "miko:session:source-file") {
+      const [piece] = request as WorkOrderRequest<"miko:session:source-file">;
       return this.options.tasks.sourceFile(piece) as Promise<WorkOrderResponse<C>>;
     }
-    if (channel === "inf:working-copy:revision")
+    if (channel === "miko:working-copy:revision")
       return workingCopyOrder(this.copyHost, channel, request).then((answer) =>
         revisionFor(answer, this.options.homeChanges?.()),
       ) as Promise<WorkOrderResponse<C>>;
-    if (channel.startsWith("inf:working-copy:"))
+    if (channel.startsWith("miko:working-copy:"))
       return workingCopyOrder(this.copyHost, channel, request) as Promise<WorkOrderResponse<C>>;
     const held = this.hold(fields.task);
     // A new order is news from the home: what it refused before goes again.
@@ -525,17 +525,17 @@ export class SessionHost {
     const [fields] = request as [{ orderId: string }];
     // Applied before: answered as it was, and nothing is done again.
     // A pending temporary-folder removal is not final, so it is tried again.
-    if (channel !== "inf:session:open" && held.orders.has(fields.orderId)) {
+    if (channel !== "miko:session:open" && held.orders.has(fields.orderId)) {
       const remembered = held.orders.get(fields.orderId) as { status?: string } | undefined;
-      if (!(channel === "inf:session:clean-temp" && remembered?.status === "pending")) {
+      if (!(channel === "miko:session:clean-temp" && remembered?.status === "pending")) {
         return remembered;
       }
       held.orders.delete(fields.orderId);
     }
     let answer: unknown;
     switch (channel) {
-      case "inf:session:open": {
-        const [open] = request as WorkOrderRequest<"inf:session:open">;
+      case "miko:session:open": {
+        const [open] = request as WorkOrderRequest<"miko:session:open">;
         try {
           const state = await this.open(held, open.spec);
           return state ? { state } : { needsOpen: true };
@@ -549,8 +549,8 @@ export class SessionHost {
           throw caught instanceof NothingOpened ? caught.cause : caught;
         }
       }
-      case "inf:session:prompt": {
-        const [prompt] = request as WorkOrderRequest<"inf:session:prompt">;
+      case "miko:session:prompt": {
+        const [prompt] = request as WorkOrderRequest<"miko:session:prompt">;
         if (prompt.compaction) held.compaction = prompt.compaction;
         // Every prompt carries the approval as it is now; none means Full
         // access with no review rules, as from a home before the change.
@@ -562,8 +562,8 @@ export class SessionHost {
         answer = this.prompt(held, prompt.orderId, prompt.text, prompt.images, leftOut);
         break;
       }
-      case "inf:session:steer": {
-        const [steer] = request as WorkOrderRequest<"inf:session:steer">;
+      case "miko:session:steer": {
+        const [steer] = request as WorkOrderRequest<"miko:session:steer">;
         const session = this.conversation(held);
         // A turn that ended took nothing: the home puts the words back on its
         // lane. Whether one runs is the live session's answer, so a turn the
@@ -578,8 +578,8 @@ export class SessionHost {
         }
         break;
       }
-      case "inf:session:abort": {
-        const [abort] = request as WorkOrderRequest<"inf:session:abort">;
+      case "miko:session:abort": {
+        const [abort] = request as WorkOrderRequest<"miko:session:abort">;
         // Nothing open: nothing to do, now or when asked again.
         if (!held.session) return { ok: true };
         // The turn is told to stop before its waiting tools answer, so the
@@ -599,8 +599,8 @@ export class SessionHost {
         answer = { ok: true, ...(promptUnread !== undefined ? { promptUnread } : {}) };
         break;
       }
-      case "inf:session:detach": {
-        const [detach] = request as WorkOrderRequest<"inf:session:detach">;
+      case "miko:session:detach": {
+        const [detach] = request as WorkOrderRequest<"miko:session:detach">;
         if (!held.session) return { ok: true, letGo: true };
         // A conversation in a turn, or carrying on by itself, keeps its client;
         // the idle form also keeps one whose client runs background work.
@@ -612,8 +612,8 @@ export class SessionHost {
         answer = { ok: true, letGo: true };
         break;
       }
-      case "inf:session:close": {
-        const [close] = request as WorkOrderRequest<"inf:session:close">;
+      case "miko:session:close": {
+        const [close] = request as WorkOrderRequest<"miko:session:close">;
         const wasClosed = held.state.closed;
         const closeAndSweep = async () => {
           await this.closeTask(held);
@@ -636,25 +636,25 @@ export class SessionHost {
         answer = { ok: true, ...(leftovers ? { leftovers } : {}) };
         break;
       }
-      case "inf:session:clean-files":
-      case "inf:session:clean-temp": {
+      case "miko:session:clean-files":
+      case "miko:session:clean-temp": {
         if (held.session || held.opening || held.state.running || !held.state.closed)
           throw new Error("This task's conversation is not closed here yet.");
         // With a keep, the files move into this computer's kept-files folder instead (`kept-files-there.md`).
-        const [{ keep }] = request as WorkOrderRequest<"inf:session:clean-files">;
-        answer = await (channel === "inf:session:clean-files"
+        const [{ keep }] = request as WorkOrderRequest<"miko:session:clean-files">;
+        answer = await (channel === "miko:session:clean-files"
           ? this.options.tasks.removeLeftovers(held.task, keep)
           : this.options.tasks.removeOwnedTemp(held.task, keep));
         break;
       }
-      case "inf:session:remove":
+      case "miko:session:remove":
         // Nothing is remembered: its orders go with its folder, and asked
         // again it finds nothing left to remove.
         await this.removeTask(held);
         return { ok: true };
-      case "inf:session:delete-outside": {
+      case "miko:session:delete-outside": {
         // Nothing is remembered: asked again, it finds nothing left to replace.
-        const [asked] = request as WorkOrderRequest<"inf:session:delete-outside">;
+        const [asked] = request as WorkOrderRequest<"miko:session:delete-outside">;
         return this.deleteOutside(held, asked);
       }
       default:
@@ -675,7 +675,7 @@ export class SessionHost {
     return listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS);
   }
 
-  private roster(): WorkOrderResponse<"inf:session:roster"> {
+  private roster(): WorkOrderResponse<"miko:session:roster"> {
     const open = [...this.held.values()].filter((held) => held.session).map((held) => held.task);
     const copies = this.options.copies;
     const tasks = new Set([
@@ -903,7 +903,7 @@ export class SessionHost {
           requested: async (model) =>
             held.speed
               ? crewSpeedSchema.parse(
-                  await this.call(held, "inf:work:speed", {
+                  await this.call(held, "miko:work:speed", {
                     callId: randomUUID(),
                     model: { provider: model.provider, id: model.id },
                   }),
@@ -911,7 +911,7 @@ export class SessionHost {
               : "standard",
           record: (model, selection) => {
             if (!held.speed) return;
-            void this.call(held, "inf:work:speed-note", {
+            void this.call(held, "miko:work:speed-note", {
               callId: randomUUID(),
               model: { provider: model.provider, id: model.id },
               selection,
@@ -1102,7 +1102,7 @@ export class SessionHost {
 
   /**
    * Replaces the words from outside this conversation holds, once due
-   * (`inf:session:delete-outside`; docs/helper.md, "Words from outside"):
+   * (`miko:session:delete-outside`; docs/helper.md, "Words from outside"):
    * its record and the Claude client's own files for it, only between its
    * turns and with nothing of its client's own still running. One open here
    * is let go of first, so no writer holds its files and nothing of them
@@ -1111,8 +1111,8 @@ export class SessionHost {
    */
   private async deleteOutside(
     held: Held,
-    asked: WorkOrderRequest<"inf:session:delete-outside">[0],
-  ): Promise<WorkOrderResponse<"inf:session:delete-outside">> {
+    asked: WorkOrderRequest<"miko:session:delete-outside">[0],
+  ): Promise<WorkOrderResponse<"miko:session:delete-outside">> {
     if (held.removed) return { status: "unchanged", files: [] };
     const folders = this.options.tasks.folders(held.task);
     // Files from outside in its hand-over folder go first, whatever its conversation is doing,
@@ -1211,7 +1211,7 @@ export class SessionHost {
     held: Held,
     orderId: string,
     text: string,
-    images: WorkOrderRequest<"inf:session:prompt">[0]["images"],
+    images: WorkOrderRequest<"miko:session:prompt">[0]["images"],
     leftOut = false,
   ): { turn: number } {
     const session = this.conversation(held);
@@ -1297,7 +1297,7 @@ export class SessionHost {
     try {
       const answer = (await this.call(
         held,
-        "inf:work:task-command-facts",
+        "miko:work:task-command-facts",
         { callId: randomUUID(), command },
         AbortSignal.timeout(TASK_COMMAND_FACTS_MS),
       )) as { facts: Record<string, unknown> };
@@ -1434,11 +1434,11 @@ export class SessionHost {
           list: () => catalog.list(),
           use: async (input) =>
             placedSecretUseAnswerSchema.parse(
-              await this.call(held, "inf:work:secret-use", { callId: randomUUID(), input }),
+              await this.call(held, "miko:work:secret-use", { callId: randomUUID(), input }),
             ),
           take: async (request) =>
             placedSecretTakeAnswerSchema.parse(
-              await this.call(held, "inf:work:secret-take", { callId: randomUUID(), request }),
+              await this.call(held, "miko:work:secret-take", { callId: randomUUID(), request }),
             ),
         },
       });
@@ -1448,7 +1448,7 @@ export class SessionHost {
       spec.secretAsks
         ? async (input) =>
             placedSecretAskAnswerSchema.parse(
-              await this.call(held, "inf:work:secret-ask", { callId: randomUUID(), input }),
+              await this.call(held, "miko:work:secret-ask", { callId: randomUUID(), input }),
             )
         : undefined,
       listsChange(this.options.homeChanges?.() ?? null, SECRET_ASK_HOW),
@@ -1459,7 +1459,7 @@ export class SessionHost {
       spec.secretBrings
         ? async (input) =>
             placedSecretBringAnswerSchema.parse(
-              await this.call(held, "inf:work:secret-bring", { callId: randomUUID(), input }),
+              await this.call(held, "miko:work:secret-bring", { callId: randomUUID(), input }),
             )
         : undefined,
       listsChange(this.options.homeChanges?.() ?? null, SECRET_BRING_USES_ELSEWHERE),

@@ -33,8 +33,8 @@ test("an Outlook row changes its ticked areas and shared mailboxes in place of a
     runsRevision: REVISION,
   };
   const view: IntegrationsView = { integrations: [row], addable: [] };
-  bridge.answer("inf:integrations:list", () => view);
-  bridge.answer("inf:integrations:configure", () => view);
+  bridge.answer("miko:integrations:list", () => view);
+  bridge.answer("miko:integrations:configure", () => view);
 
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -72,8 +72,8 @@ test("an Outlook row changes its ticked areas and shared mailboxes in place of a
   await expect.element(save).toBeEnabled();
   await userEvent.click(save);
 
-  await expect.poll(() => bridge.requests("inf:integrations:configure").length).toBe(1);
-  const [id, patch] = bridge.requests("inf:integrations:configure")[0] as [
+  await expect.poll(() => bridge.requests("miko:integrations:configure").length).toBe(1);
+  const [id, patch] = bridge.requests("miko:integrations:configure")[0] as [
     string,
     { runs: string; expected: string },
   ];

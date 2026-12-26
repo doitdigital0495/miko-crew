@@ -77,7 +77,7 @@ const REFUSED_LOOK_SECONDS = 2;
 /**
  * Whether macOS keeps this app off the local network (TN3179), read as Macs
  * nearby reads it: a short browse that macOS answers with `POLICY_DENIED`
- * while nobody allowed Infinitary under Privacy & Security, Local Network.
+ * while nobody allowed Miko Crew under Privacy & Security, Local Network.
  * It is the same allowance that holds this app's dials there through nc
  * (docs/devices.md, "Through macOS's own nc"). Any other end reads as not
  * refused, since only that answer names the allowance.

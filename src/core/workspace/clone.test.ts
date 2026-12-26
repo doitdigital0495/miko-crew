@@ -20,7 +20,7 @@ const TIMEOUT_MS = 60_000;
 
 /** A project where it lives: `main` and `docs` branches and a `v1` tag. */
 async function origin() {
-  const root = scratchDir("infinitary-clone-");
+  const root = scratchDir("miko-crew-clone-");
   const bare = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", bare]);
   const seed = join(root, "seed");
@@ -71,7 +71,7 @@ describe("the one clone of a project", () => {
   it.each([false, true])(
     "answers an empty remote as empty, bare %s, with nothing fetched",
     async (bareClone) => {
-      const root = scratchDir("infinitary-clone-empty-");
+      const root = scratchDir("miko-crew-clone-empty-");
       const empty = join(root, "empty.git");
       await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", empty]);
       const dir = join(root, "copy");
@@ -84,7 +84,7 @@ describe("the one clone of a project", () => {
   );
 
   it("names the home's unborn branch as the empty remote does, tracking origin", async () => {
-    const root = scratchDir("infinitary-clone-empty-");
+    const root = scratchDir("miko-crew-clone-empty-");
     const empty = join(root, "empty.git");
     await git(root, ["init", "--quiet", "--bare", "--initial-branch=trunk", empty]);
     const dir = join(root, "home");

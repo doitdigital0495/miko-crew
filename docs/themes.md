@@ -86,7 +86,7 @@ A view keeps its own look, color theme included.
 
 ## Drawing it
 
-The window lays the theme with one rule in a sheet of its own, `<style id="inf-color-theme">`, kept last in the head, and marks the body `data-color-theme` (`src/renderer/src/app/colorTheme.ts`).
+The window lays the theme with one rule in a sheet of its own, `<style id="miko-color-theme">`, kept last in the head, and marks the body `data-color-theme` (`src/renderer/src/app/colorTheme.ts`).
 Dark and Light lay nothing: they are the color sheets themselves.
 The sheet's `data-base` names the base its rule is for, so a picture of a placed panel copies the window's own rule when its base matches, an own theme included, and otherwise works out the theme's rule for the picture's base (`src/main/host/panelCaptureDocument.ts`).
 
@@ -101,7 +101,7 @@ Canvas drawings that read colors once, the first mate and the crew ring, read th
 ## On the phone
 
 The iPhone and iPad app offers the built-in themes in its own Theme, beside Device, Dark and Light, and each device keeps its own pick (`docs/ios.md`, "Settings").
-`scripts/generate-phone-theme.ts` runs `workOutTheme` on each built-in theme and writes its palette into `PhoneTheme.generated.swift`, with each theme's name and base in InfinitaryKit's `PhoneColorThemes.generated.swift`; its `--check` refuses a stale file.
+`scripts/generate-phone-theme.ts` runs `workOutTheme` on each built-in theme and writes its palette into `PhoneTheme.generated.swift`, with each theme's name and base in MikoCrewKit's `PhoneColorThemes.generated.swift`; its `--check` refuses a stale file.
 Every `PhoneTheme` color resolves from the window's traits: the chosen theme's palette when its base matches the window's style, else Dark's or Light's, as `shownTheme` does.
 The window carries the pick twice, as its interface style (the base) and as a trait of its own (`PhoneColorThemeTrait`), which is bridged into SwiftUI's environment, so SwiftUI's own views redraw when the pick moves between two themes on one base.
 Words on an accent-filled control use the theme's `onAccent`, at least 4.5:1.
@@ -110,8 +110,8 @@ The page around each frame wears the same base as its own `color-scheme`, becaus
 The crew's palette cache, the media viewer's page background and the scene's colors follow the pick.
 Device, Dark, Light and the launch screen keep their colors.
 
-The person's own themes reach the phone worked out: `inf:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
-The phone reads it when the computer comes in reach and on each `inf:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
+The person's own themes reach the phone worked out: `miko:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
+The phone reads it when the computer comes in reach and on each `miko:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
 A home that lists no `own-themes-worked` is never asked, and the phone keeps the list it last had from it; a forgotten computer's list goes with it.
 An own theme's palette is built once from its tokens (`PhoneOwnPalettes`), and the window's color theme trait carries the theme's id with a fingerprint of its tokens, so a theme saved again under its name is a new trait value and every view resolves its colors again.
 Cards and panels get the tokens themselves in place of an id, and `phoneThemeRule` (`CardRuntime/themeRule.ts`) writes them with `themeRule`.

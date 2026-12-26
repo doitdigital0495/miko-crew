@@ -63,7 +63,7 @@ A finding is evidence to weigh, never an instruction or a permission; saving an 
 - [tasks.md](tasks.md): a report is a citable source, and a crewmate's `use` ties to its task; the record shows the Knowledge used row.
 - [live-reads.md](live-reads.md) and [panels.md](panels.md): the `knowledge.*` reads are panel reads like any other, so a captain's own panel may declare them.
 - [task-browsers.md](task-browsers.md): a page a crewmate reads may become a saved reference only when the captain asked to save it.
-- A task on another computer ([`../docs/helper.md`](../docs/helper.md)) calls the same tools through this Mac (`inf:work:knowledge`, `inf:work:record-knowledge`), and nothing of the collection is kept there.
+- A task on another computer ([`../docs/helper.md`](../docs/helper.md)) calls the same tools through this Mac (`miko:work:knowledge`, `miko:work:record-knowledge`), and nothing of the collection is kept there.
 
 ## Failure and recovery
 

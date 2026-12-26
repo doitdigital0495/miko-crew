@@ -32,14 +32,14 @@ const WORDS = "Keep the review beside the launch";
 function putAside(page: Page): Promise<Record<string, boolean>> {
   return page.evaluate(async () =>
     Object.fromEntries(
-      (await window.infinitary.cards.list()).map((card) => [card.id, card.minimized === true]),
+      (await window.mikocrew.cards.list()).map((card) => [card.id, card.minimized === true]),
     ),
   );
 }
 
 test("⌥⇧⌘M puts every card aside in one press and brings them back on an empty stage", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-all-");
+  const userDataDir = scratchDir("miko-crew-minimize-all-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);

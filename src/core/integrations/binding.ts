@@ -407,7 +407,7 @@ export type IntegrationBinding = {
    * rules"): `name` is the place as Settings names it, and its actions whose
    * effect `effects` lists start at Always allowed, drawn as that place
    * asking, until the person sets one to Asks you. Absent where nobody would
-   * ask but Infinitary, as on an MCP server, whose questions nothing relays.
+   * ask but Miko Crew, as on an MCP server, whose questions nothing relays.
    */
   asksItself?: { name: string; effects: readonly IntegrationEffect[] };
   /** A kind the person adds again and again, one row each (an MCP server): always addable. */

@@ -26,7 +26,7 @@ test.afterEach(async () => {
  * app's own GitHub sign-in.
  */
 test("an unsafe data reader with no project runs in an empty folder of its own and reads no project", async () => {
-  const userDataDir = scratchDir("infinitary-reader-alone-");
+  const userDataDir = scratchDir("miko-crew-reader-alone-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub();
   launched = await launchApp({
@@ -41,10 +41,10 @@ test("an unsafe data reader with no project runs in an empty folder of its own a
   await input.fill(`${SPAWN_PROMPT_MARKER} ${UNSAFE_DATA_READER_ALONE_MARKER}`);
   await input.press("Enter");
   const report = async () => {
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const row = board.tasks.find((one) => one.title.includes(UNSAFE_DATA_READER_ALONE_MARKER));
     if (!row) return "";
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id);
     return detail?.outcome ?? "";
   };
   await expect.poll(report, { timeout: 45_000 }).toContain("Nothing was read");

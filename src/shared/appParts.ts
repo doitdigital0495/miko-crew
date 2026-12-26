@@ -1,10 +1,11 @@
 import sources from "./appParts.generated.json" with { type: "json" };
+import { ANY_SPELLING, mentionsHook } from "./codeNames";
 
 /**
  * The app's own card parts (docs/card-authoring.md, "Parts by reference"):
  * code a runbook's part needs on every card that draws it, such as the
  * architecture map's, which the app ships rather than each card carrying a
- * copy. A body names one with an empty `<script data-inf-part="map"></script>`,
+ * copy. A body names one with an empty `<script data-miko-part="map"></script>`,
  * and every reader - the window, a view of another computer and the phone -
  * puts this build's own style and script in its place before the body's
  * scripts are hashed, so the part's code never counts toward the card's
@@ -24,17 +25,20 @@ const APP_PART_SOURCES: Readonly<Record<string, { style: string; script: string 
  */
 export const APP_ONLY_PARTS: readonly string[] = ["stage"];
 
-/** The names a written card's body may give `data-inf-part`. */
+/** The names a written card's body may give `data-miko-part`. */
 export const APP_PART_NAMES: readonly string[] = Object.keys(APP_PART_SOURCES).filter(
   (name) => !APP_ONLY_PARTS.includes(name),
 );
 
 /** The one form a reference takes: an empty script naming the part, nothing else on it. */
-const REFERENCE = /<script data-inf-part="([a-z][a-z0-9-]*)"><\/script>/g;
+const REFERENCE = new RegExp(
+  `<script data-${ANY_SPELLING}-part="([a-z][a-z0-9-]*)"></script>`,
+  "g",
+);
 /** The same form, read only where a naming tag starts. */
 const REFERENCE_AT = new RegExp(REFERENCE.source, "y");
 /** Any script tag that carries the attribute, written in the one form or not. */
-const NAMING = /<script\b[^>]*\bdata-inf-part\b[^>]*>/gi;
+const NAMING = new RegExp(`<script\\b[^>]*\\bdata-${ANY_SPELLING}-part\\b[^>]*>`, "gi");
 
 /**
  * What is wrong with a body's part references, for the card checks to refuse:
@@ -47,14 +51,14 @@ export function appPartProblem(body: string): string | undefined {
     REFERENCE_AT.lastIndex = at;
     const reference = REFERENCE_AT.exec(body);
     if (!reference) {
-      return `${match[0]} is not a part reference the app fills: write it exactly as <script data-inf-part="<name>"></script>, empty and with nothing else on it.`;
+      return `${match[0]} is not a part reference the app fills: write it exactly as <script data-miko-part="<name>"></script>, empty and with nothing else on it.`;
     }
     const name = reference[1] ?? "";
     if (APP_ONLY_PARTS.includes(name)) {
-      return `<script data-inf-part="${name}"> is the app's own part, which only the app's own cards name; its parts for a card are ${APP_PART_NAMES.join(", ")}.`;
+      return `<script data-miko-part="${name}"> is the app's own part, which only the app's own cards name; its parts for a card are ${APP_PART_NAMES.join(", ")}.`;
     }
     if (!Object.hasOwn(APP_PART_SOURCES, name)) {
-      return `<script data-inf-part="${name}"> names no part the app ships; its parts are ${APP_PART_NAMES.join(", ")}.`;
+      return `<script data-miko-part="${name}"> names no part the app ships; its parts are ${APP_PART_NAMES.join(", ")}.`;
     }
   }
   return undefined;
@@ -66,7 +70,7 @@ export function appPartProblem(body: string): string | undefined {
  * as written: an empty script, which runs nothing.
  */
 export function withAppParts(html: string): string {
-  if (!html.includes("data-inf-part")) return html;
+  if (!mentionsHook(html, "part")) return html;
   return html.replace(REFERENCE, (reference, name: string) => {
     const part = Object.hasOwn(APP_PART_SOURCES, name) ? APP_PART_SOURCES[name] : undefined;
     return part ? `<style>${part.style}</style><script>${part.script}</script>` : reference;

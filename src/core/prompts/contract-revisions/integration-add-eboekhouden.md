@@ -13,5 +13,5 @@ No other sentence changes; the line grows by about 14 tokens.
 
 The two altered served sentences, marked:
 
-- Kept, meaning unchanged and widened: "… clickup for ClickUp, inbox for the Infinitary command, …" now reads "… clickup for ClickUp, eboekhouden for an e-Boekhouden administration, inbox for the Infinitary command, …".
+- Kept, meaning unchanged and widened: "… clickup for ClickUp, inbox for the Miko Crew command, …" now reads "… clickup for ClickUp, eboekhouden for an e-Boekhouden administration, inbox for the Miko Crew command, …".
 - Kept, meaning unchanged and widened: "… at the Bank setup, at the ClickUp setup, or at the MCP form filled in." now reads "… at the Bank, ClickUp or e-Boekhouden setup, or at the MCP form filled in."

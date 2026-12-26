@@ -401,7 +401,7 @@ describe("release.yml stops the cut at its first failed job", () => {
       notice: () => {},
       warning: () => {},
     };
-    const temp = scratchDir("infinitary-cut-watch-");
+    const temp = scratchDir("miko-crew-cut-watch-");
     const context = {
       repo: { owner: "infinitary-labs", repo: "infinitary-apps" },
       runId: 44899938191,

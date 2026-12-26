@@ -11,7 +11,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 it("counts only the net edits above the batch version the offered change rebuilt on (INF-8062 finding 3)", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-lines-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-crew-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {
     await git(repo, ["add", "--all"]);
@@ -23,7 +23,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
   const earlierBatch = await commit("feat(export): add month totals");
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: point\n");
   const batch = await commit("feat(export): describe the export format");
-  await git(repo, ["switch", "-c", "inf/dates-export"]);
+  await git(repo, ["switch", "-c", "miko/dates-export"]);
   writeFileSync(join(repo, "dates.csv"), "month,total\nNovember,47\nDecember,51\n");
   const approvedPart = await commit("feat(export): add December totals");
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: comma\n");
@@ -49,7 +49,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
 });
 
 it("counts lines in files .gitattributes marks generated apart from the written ones (INF-10718 finding 5)", async () => {
-  const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-change-lines-")));
+  const workspace = new WorkspaceService(appPathsFor(scratchDir("miko-crew-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {
     await git(repo, ["add", "--all"]);
@@ -62,7 +62,7 @@ it("counts lines in files .gitattributes marks generated apart from the written 
   await commit("feat(words): greet in English");
   const base = await git(repo, ["rev-parse", "HEAD"]);
 
-  await git(repo, ["switch", "-c", "inf/greet-in-french"]);
+  await git(repo, ["switch", "-c", "miko/greet-in-french"]);
   writeFileSync(
     join(repo, "greeting.ts"),
     'export const hello = "Hello";\nexport const bonjour = "Bonjour";\n',

@@ -10,7 +10,7 @@ import { ANDROID_ASSETS, ANDROID_WEBVIEW_TARGET } from "./phone-android.ts";
  * INF-64 piece 4: bundle the actual desktop bridge/styles, not a second form implementation.
  * The bundle stays unminified (INF-3066): a readable file lets parallel changes to the card code merge line by line instead of conflicting on one long line.
  */
-const directory = join(REPO_ROOT, "ios/Infinitary/InfinitaryApp/CardAssets");
+const directory = join(REPO_ROOT, "ios/MikoCrew/MikoCrewApp/CardAssets");
 /** The Android app's copy, built for the Android System WebView's Chromium (docs/android-build.md, "Generated files"). */
 const androidDirectory = join(REPO_ROOT, ANDROID_ASSETS, "cards");
 const check = process.argv.includes("--check");
@@ -29,7 +29,7 @@ async function bundle(entry: string, name: string, file: string, target = "safar
     plugins: [inlineCatalogPlugin(REPO_ROOT)],
     resolve: { alias: { "@shared": join(REPO_ROOT, "src/shared") } },
     build: { write: false, minify: false, target, lib: {
-      entry: join(REPO_ROOT, "ios/Infinitary/CardRuntime", entry), name, formats: ["iife"],
+      entry: join(REPO_ROOT, "ios/MikoCrew/CardRuntime", entry), name, formats: ["iife"],
     } },
   });
   if (Array.isArray(result) && result[0]?.output[0]?.type === "chunk") keep(file, result[0].output[0].code, into);

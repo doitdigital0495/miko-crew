@@ -80,7 +80,7 @@ async function ready(checks: "green" | "pending" | "red" = "green", onGitHub = f
     ? seedProject(at.db, {
         id: "meter",
         name: "meter",
-        path: scratchDir("infinitary-meter-"),
+        path: scratchDir("miko-crew-meter-"),
         origin: "https://github.com/octo/meter.git",
         delivery: "direct-pr",
       }).id
@@ -1062,12 +1062,12 @@ describe("a merge card behind its change (INF-4031)", () => {
     await tick();
     const held = at.cards().find((entry) => entry.id === cardId);
     expect(merges(held)).toEqual([]);
-    expect(held?.body).toContain("An earlier version of Infinitary showed this card.");
+    expect(held?.body).toContain("An earlier version of Miko Crew showed this card.");
     expect(held?.body).not.toContain("Another pull request");
     const said = wakes.map((wake) => renderWake(wake as never));
     expect(said).toHaveLength(1);
     expect(said[0]).toContain(
-      `Your merge card ${cardId} was put up by an earlier version of Infinitary`,
+      `Your merge card ${cardId} was put up by an earlier version of Miko Crew`,
     );
     expect(said[0]).not.toContain("another pull request");
   });

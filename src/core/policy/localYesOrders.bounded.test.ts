@@ -20,7 +20,7 @@ import { gateHomeOrder } from "./localYesOrders";
  * The rule (INF-10846's approved plan; docs/managed-policy.md, "A yes on
  * this computer"): on a computer whose own policy sets
  * `requireLocalApproval`, no order from its home that opens a crew
- * conversation or gives one words, reaches a file, or replaces Infinitary
+ * conversation or gives one words, reaches a file, or replaces Miko Crew
  * there runs until the person at that computer said yes to that home; an
  * update runs only on a yes to that very update, naming its two versions,
  * and that yes is spent by it; while the policy does not ask, and for every
@@ -37,13 +37,13 @@ import { gateHomeOrder } from "./localYesOrders";
  */
 
 /** The orders the rule names, typed from its words. */
-const SESSION = ["inf:session:open", "inf:session:prompt", "inf:session:steer"];
-const FILES = ["inf:files:list", "inf:files:snapshot", "inf:files:read"];
+const SESSION = ["miko:session:open", "miko:session:prompt", "miko:session:steer"];
+const FILES = ["miko:files:list", "miko:files:snapshot", "miko:files:read"];
 const UPDATES = [
   "fm:firstmate:update",
   "fm:firstmate:update-download",
-  "inf:source:build",
-  "inf:package:install",
+  "miko:source:build",
+  "miko:package:install",
 ];
 
 /** Every order a home sends a computer that runs work. */
@@ -59,7 +59,7 @@ const EVERY_ORDER = [
     WORK_PACKAGE_ORDER,
     LOAD_ORDER,
     LEFT_BEHIND_ORDER,
-    "inf:app:healthcheck",
+    "miko:app:healthcheck",
   ]),
 ];
 
@@ -97,7 +97,7 @@ function reach(state: YesState, required: boolean): LocalYes {
   let now = Date.UTC(2026, 11, 10, 9);
   let asking = true;
   const yes = createLocalYes({
-    folder: scratchDir("infinitary-local-yes-bounded-"),
+    folder: scratchDir("miko-crew-local-yes-bounded-"),
     required: () => asking,
     computer: () => "Build Mac",
     now: () => now,
@@ -198,6 +198,6 @@ describe("no order that drives a computer runs there without its person's yes", 
 
   it("knows every file order a home can send", () => {
     // A new file order is a new kind of reach into this computer: the rule above names it, or says why it runs.
-    expect([...FILE_ORDER_CHANNELS].sort()).toEqual([...FILES, "inf:files:release"].sort());
+    expect([...FILE_ORDER_CHANNELS].sort()).toEqual([...FILES, "miko:files:release"].sort());
   });
 });

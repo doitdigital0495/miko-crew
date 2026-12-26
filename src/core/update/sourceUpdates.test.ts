@@ -58,7 +58,7 @@ function checker(
   copy: string,
   options: { work?: CrewWorkForUpdate; last?: StarterSession["last"] } = {},
 ) {
-  const starterDir = scratchDir("infinitary-starter-");
+  const starterDir = scratchDir("miko-crew-starter-");
   const session: StarterSession = {
     root: copy,
     commit: run(copy, "rev-parse", "HEAD"),
@@ -162,7 +162,7 @@ describe("a copy run from source", () => {
     let hold: Promise<void> | undefined;
     let held = false;
     const updates = createSourceUpdateChecker({
-      starterDir: scratchDir("infinitary-starter-"),
+      starterDir: scratchDir("miko-crew-starter-"),
       session: {
         root: copy,
         commit: run(copy, "rev-parse", "HEAD"),

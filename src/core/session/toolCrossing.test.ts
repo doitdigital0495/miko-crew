@@ -36,7 +36,7 @@ function crossing(home: Partial<CrewmateToolDelegate>, homeChanges: readonly str
     withDeadline: (_channel, run, toolSignal) => run(toolSignal ?? new AbortController().signal),
     log: () => {},
   };
-  const tasks = new PlacedTasks(scratchDir("infinitary-tool-crossing-"));
+  const tasks = new PlacedTasks(scratchDir("miko-crew-tool-crossing-"));
   return {
     asked,
     computer: toolCallbacks(asks, tasks.ensure(TASK), { tasks, homeChanges: () => homeChanges }),
@@ -196,7 +196,7 @@ describe("a crewmate tool on a computer that runs work", () => {
       "c-17 Release cadence: an alpha every weekday.",
     );
     expect(await computer.knowledge?.record(finding)).toBe("Published f-204.");
-    expect(asked).toEqual(["inf:work:knowledge", "inf:work:record-knowledge"]);
+    expect(asked).toEqual(["miko:work:knowledge", "miko:work:record-knowledge"]);
     expect(knowledge.heard).toEqual([
       ["read", search],
       ["record", finding],
@@ -263,9 +263,9 @@ describe("a crewmate tool on a computer that runs work", () => {
       "Part 2 of 3: Safari 18 blocks third-party cookies by default.",
     );
     expect(asked).toEqual([
-      "inf:work:reader-integrations",
-      "inf:work:reader-use-integration",
-      "inf:work:web-read",
+      "miko:work:reader-integrations",
+      "miko:work:reader-use-integration",
+      "miko:work:web-read",
     ]);
     expect(heard).toEqual([
       ["integrations", { name: "linear" }],
@@ -289,31 +289,31 @@ describe("a crewmate tool on a computer that runs work", () => {
     expect(
       await computer.onFollowup?.({ title: "Reproduce", goal: "Done", why: "Issue", issue: 412 }),
     ).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary that does not take this follow-up's issue or offer. Nothing was filed.",
+      "Refused: the computer where your first mate lives runs an older Miko Crew that does not take this follow-up's issue or offer. Nothing was filed.",
     );
     expect(
       await computer.onFollowup?.({ title: "Plan", goal: "Done", why: "Issue", offer: "plan" }),
     ).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary that does not take this follow-up's issue or offer. Nothing was filed.",
+      "Refused: the computer where your first mate lives runs an older Miko Crew that does not take this follow-up's issue or offer. Nothing was filed.",
     );
     expect(await computer.onReport?.("Blocked.", undefined, { waitsOn: ["INF-8802"] })).toBe(
-      "Refused: the computer where your first mate lives runs an older Infinitary that cannot keep a report's waits_on. Nothing was reported; report again without waits_on and name the tasks in your text.",
+      "Refused: the computer where your first mate lives runs an older Miko Crew that cannot keep a report's waits_on. Nothing was reported; report again without waits_on and name the tasks in your text.",
     );
     await expect(
       Promise.resolve().then(() => computer.onQueryTasks?.({ key: "INF-8730", tag: "^desktop-v" })),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older Infinitary that cannot filter first_tag by tag.",
+      "the computer where your first mate lives runs an older Miko Crew that cannot filter first_tag by tag.",
     );
     await expect(
       Promise.resolve().then(() => computer.onQueryTasks?.({ status: "open", side_effect: true })),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older Infinitary that cannot list tasks by side_effect.",
+      "the computer where your first mate lives runs an older Miko Crew that cannot list tasks by side_effect.",
     );
     expect(asked).toEqual([]);
 
     expect(await computer.onFollowup?.({ title: "Reproduce", goal: "Done", why: "Issue" })).toBe(
       "Filed.",
     );
-    expect(asked).toEqual(["inf:work:followup"]);
+    expect(asked).toEqual(["miko:work:followup"]);
   });
 });

@@ -8,7 +8,7 @@ import type { SpawnIntent } from "./intentBrief";
 /**
  * /feedback while the first mate cannot answer (docs/feedback.md, "When the
  * first mate cannot answer"; the captain's Approve and build on INF-11615's
- * plan, part feedback-when-stuck). /feedback reaches Infinitary's maker only
+ * plan, part feedback-when-stuck). /feedback reaches the Miko Crew project only
  * through the first mate, so a first mate that cannot answer stalls the one
  * way to report that it cannot. The app reads two typed facts it holds and
  * then starts the feedback task itself, the way the Feedback runbook's
@@ -85,7 +85,7 @@ const STUCK_WORDS: Record<FirstmateStuck, string> = {
 /** The goal of the feedback task the app starts, served to its crewmate. */
 // i18n-exempt: served to the crewmate's model, never shown to a person
 export const FEEDBACK_TASK_GOAL =
-  "Turn the captain's /feedback message into one report for Infinitary's maker with the feedback-report skill, and ask on your card before anything is published.";
+  "Turn the captain's /feedback message into one report for the Miko Crew project with the feedback-report skill, and ask on your card before anything is published.";
 
 /**
  * The feedback task as the guide has the first mate start it: on this

@@ -27,9 +27,9 @@ import type { SettingsStore } from "../storage/settingsStore";
 /**
  * The one writer of the captain's presentation preferences (talk-to-
  * personalize Step 1; `src/shared/preferences.ts`). Two callers share it -
- * the window's own controls over `inf:settings:appearance|layout:set`, and
+ * the window's own controls over `miko:settings:appearance|layout:set`, and
  * the Firstmate's `personalize` tool - and every write ends the same way:
- * the row is stored and the WHOLE value is pushed as `inf:shell:preferences`,
+ * the row is stored and the WHOLE value is pushed as `miko:shell:preferences`,
  * the `shell.preferences` read's value, so the host applies a change the
  * moment it lands whoever made it. Nothing else writes the two rows.
  *
@@ -219,7 +219,7 @@ export class ShellPreferencesService {
 
   private push(): void {
     const value = this.get();
-    this.emit("inf:shell:preferences", value);
+    this.emit("miko:shell:preferences", value);
     for (const listener of this.listeners) listener(value);
   }
 }

@@ -7,15 +7,15 @@ source:
   "#make-an-automation":
     "84dbb4621596ed55"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "5001ce5c4ec0117f"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
-    "6d32cdeb12e0cfbb"
-  "#when-infinitary-is-closed":
-    "75c517d6a88b9a2d"
+    "48993142a00d0393"
+  "#when-miko-crew-is-closed":
+    "bbb82cdda11cd6d3"
   "#history":
     "2bf386bd4c89b88d"
   "#what-its-tasks-bring-you":
@@ -74,7 +74,7 @@ Nada é enviado.
 - **Uma vez** roda em uma data e um horário.
 - **Quando algo acontece** roda sempre que algo novo acontece, como **Uma tarefa é fechada**, **O trabalho chega a uma tag**, ou um evento de algo que você conectou em Ajustes.
 
-**O trabalho chega a uma tag** acontece quando uma das tags do seu projeto contém todo o trabalho mesclado das tarefas que você nomeia, e diz qual tag é. Você pode dar um padrão de nome de tag, como `^v[0-9]`, para que só contem as tags cujo nome combina. O Infinitary olha a cada 5 minutos, e uma tag criada enquanto o app estava fechado conta na próxima olhada.
+**O trabalho chega a uma tag** acontece quando uma das tags do seu projeto contém todo o trabalho mesclado das tarefas que você nomeia, e diz qual tag é. Você pode dar um padrão de nome de tag, como `^v[0-9]`, para que só contem as tags cujo nome combina. O Miko Crew olha a cada 5 minutos, e uma tag criada enquanto o app estava fechado conta na próxima olhada.
 
 Uma automação diária ou semanal mantém o **Fuso horário** que você escolher, então ela roda no mesmo horário onde quer que o seu computador esteja.
 
@@ -115,19 +115,19 @@ Uma automação que se repete e que o seu imediato cria por conta própria esper
 
 Um projeto pode guardar automações ao lado do código, numa pasta `.infinitary` na raiz do repositório.
 Cada automação são dois arquivos em `.infinitary/rules`: um arquivo `.json` com o nome e quando ela roda, e um arquivo `.md` com a mensagem.
-O Infinitary os lê do branch padrão do projeto e os mostra em **Ajustes → Automação**, com o arquivo e a versão de onde vieram.
+O Miko Crew os lê do branch padrão do projeto e os mostra em **Ajustes → Automação**, com o arquivo e a versão de onde vieram.
 
 - Uma automação nova dos arquivos de um projeto começa como rascunho e só roda depois que você a ativa.
 - Para mudar o nome, os horários ou a mensagem, mude os arquivos no branch padrão.
   **Configuração** mostra os arquivos, mas não os edita.
 - Uma mudança que você mesmo mesclou vale na hora.
   Qualquer outra mudança espera: a automação mostra **Antes**, **Depois** e **Aplicar**, e continua rodando o que você aprovou até você escolher **Aplicar**.
-- Um arquivo que o Infinitary não consegue usar aparece na página do projeto em **Ajustes → Projetos**, e a automação que ele declara mantém a última versão aplicada.
+- Um arquivo que o Miko Crew não consegue usar aparece na página do projeto em **Ajustes → Projetos**, e a automação que ele declara mantém a última versão aplicada.
 
-## Quando o Infinitary está fechado {#when-infinitary-is-closed}
+## Quando o Miko Crew está fechado {#when-miko-crew-is-closed}
 
-As automações só rodam enquanto o Infinitary está aberto e o computador está acordado.
-Se um horário passar enquanto ele está fechado, a automação roda uma vez quando o Infinitary abrir de novo, e o pedido diz quantas vezes ela perdeu.
+As automações só rodam enquanto o Miko Crew está aberto e o computador está acordado.
+Se um horário passar enquanto ele está fechado, a automação roda uma vez quando o Miko Crew abrir de novo, e o pedido diz quantas vezes ela perdeu.
 
 ## Histórico {#history}
 

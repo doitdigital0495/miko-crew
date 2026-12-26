@@ -42,7 +42,7 @@ export type ResetPrepareDeps = {
   removeKeptJob: (id: string) => Promise<{ removed: boolean }>;
   /** Projects that live outside the data folder, by their folder. */
   projects: () => readonly string[];
-  /** Undoes the settings Infinitary wrote into one (`undoProjectSettings`). */
+  /** Undoes the settings Miko Crew wrote into one (`undoProjectSettings`). */
   undoProject: (folder: string) => Promise<unknown>;
   /** Waits up to `ms` for `work`, then goes on; a step never holds the reset longer. */
   within?: <T>(work: Promise<T>, ms: number) => Promise<T | "timed-out">;

@@ -32,7 +32,7 @@ import type { TaskService } from "./taskService";
  */
 const DERIVED_HERE: ReadonlySet<string> = new Set(["jobs.json", "secret-receipts.json"]);
 
-/** The kept-files order's request (`inf:computer:kept-files`). */
+/** The kept-files order's request (`miko:computer:kept-files`). */
 export type KeptFilesRequest = { closedBy: number | null; keptBy?: number };
 
 /**
@@ -44,7 +44,7 @@ export type KeptFilesRequest = { closedBy: number | null; keptBy?: number };
  * and they move into `kept-files/<task key>/`, outside the task's folder,
  * beside a note saying they are not the task's record. They leave only on a
  * pass the home orders with its own clock (`pass`): the home runs it here
- * for its own files and sends it as `inf:computer:kept-files` to the others,
+ * for its own files and sends it as `miko:computer:kept-files` to the others,
  * so one rule ends kept files everywhere.
  *
  * The folder may have two writers in one process - a computer's own orders
@@ -59,7 +59,7 @@ export class KeptFilesStore {
     private readonly deleteInBackground: (dir: string) => void,
   ) {}
 
-  /** Moves a closed task's leftovers apart instead of deleting them (`inf:session:clean-files`). */
+  /** Moves a closed task's leftovers apart instead of deleting them (`miko:session:clean-files`). */
   async keepLeftovers(
     task: string,
     folder: string,
@@ -84,7 +84,7 @@ export class KeptFilesStore {
     };
   }
 
-  /** Moves a closed task's provisioned temporary folder apart (`inf:session:clean-temp`). */
+  /** Moves a closed task's provisioned temporary folder apart (`miko:session:clean-temp`). */
   async keepTemp(task: string, temp: string, keep: KeptFilesKeep): Promise<boolean> {
     await this.dropRemoved(keep);
     const kept = await keepTempFolder({
@@ -98,7 +98,7 @@ export class KeptFilesStore {
   }
 
   /**
-   * The home's pass (`inf:computer:kept-files`): each task's kept files
+   * The home's pass (`miko:computer:kept-files`): each task's kept files
    * whose close is at or before `closedBy`, or that were kept at or before
    * `keptBy`, go to the trash and are deleted; answers what stays and what went.
    */

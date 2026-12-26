@@ -80,7 +80,7 @@ test.afterAll(async () => {
 test("the host refuses a GIF that loops and keeps the one that plays once, shown as its poster and a Play button", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, GIF_DEMO_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === GIF_DEMO_CARD_TITLE);
   // One card: the first offer, whose GIF loops, never went up.
   expect(shown).toHaveLength(1);
@@ -102,8 +102,8 @@ test("the host refuses a GIF that loops and keeps the one that plays once, shown
   expect(await readFile(join(dir, kept[0] ?? ""))).toEqual(GIF_DEMO_RECORDING.bytes);
 
   const frame = body(page);
-  const figure = frame.locator("figure[data-inf-demo]");
-  await expect(figure).toHaveAttribute("data-inf-demo", SERVED);
+  const figure = frame.locator("figure[data-miko-demo]");
+  await expect(figure).toHaveAttribute("data-miko-demo", SERVED);
   await expect(figure.getByRole("img", { name: DEMO_POSTER.alt })).toBeVisible();
   await expect(figure.getByRole("button", { name: "Play the demo, 3 seconds" })).toBeVisible();
   await expect(figure.locator("figcaption")).toHaveText(DEMO_CAPTION);
@@ -154,7 +154,7 @@ test("Play draws the GIF once in the viewer, Stop takes it away, its end returns
   // Back on the Play button inside the card that opened it.
   await expect
     .poll(() =>
-      cardBody(page, GIF_DEMO_CARD_TITLE).locator(":focus").getAttribute("data-inf-demo-play"),
+      cardBody(page, GIF_DEMO_CARD_TITLE).locator(":focus").getAttribute("data-miko-demo-play"),
     )
     .toBe("");
 });

@@ -101,7 +101,7 @@ async function renewalUnderWay(dataDir: string) {
 }
 
 async function project(): Promise<string> {
-  const root = scratchDir("infinitary-cleanup-project-");
+  const root = scratchDir("miko-crew-cleanup-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -130,12 +130,12 @@ async function commitAll(dir: string, message: string): Promise<void> {
 
 /** A computer's data folder holding what Firstmate set up there, with its agent and a fetched app. */
 async function computer() {
-  const dataDir = scratchDir("infinitary-cleanup-");
+  const dataDir = scratchDir("miko-crew-cleanup-");
   const asked: string[][] = [];
   const background: BackgroundContext = {
     flavor: "dev",
     dataDir,
-    homeDir: scratchDir("infinitary-cleanup-home-"),
+    homeDir: scratchDir("miko-crew-cleanup-home-"),
     uid: 502,
     launchctl: async (args) => {
       asked.push([...args]);

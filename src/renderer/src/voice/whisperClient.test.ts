@@ -21,7 +21,7 @@ function stubVoiceApi(where: Promise<{ where: "helper" | "window" }>) {
     warmUp: vi.fn(async () => ({ ok: true as const })),
     transcribe: vi.fn(async (_audio: Float32Array) => ({ text: "from the helper" })),
   };
-  vi.stubGlobal("window", { infinitary: { voice } });
+  vi.stubGlobal("window", { mikocrew: { voice } });
   return voice;
 }
 

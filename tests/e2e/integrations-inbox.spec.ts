@@ -25,7 +25,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * into the inbox and the first mate wakes on it as evidence from outside.
  *
  * INF-1894 (INF-1893's agreed design): the box is now the captain's own
- * command's, `infinitary-axi`, titled "Infinitary command", and a note is
+ * command's, `infinitary-axi`, titled "Miko Crew command", and a note is
  * its `note` verb; the line to copy is the bare command.
  *
  * - Promised result: the inbox's own section, off at first, says what it
@@ -75,7 +75,7 @@ function sh(line: string, path: string): Promise<{ stdout: string; exitCode: num
 }
 
 test("a program's drop wakes the first mate through the inbox turned on by keys", async () => {
-  const linkDir = scratchDir("infinitary-inbox-link-");
+  const linkDir = scratchDir("miko-crew-inbox-link-");
   const seen: AutomationEventsSeen = { turns: [] };
   launched = await launchApp({
     withMockProvider: true,
@@ -117,7 +117,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await expect(ruleLine).toContainText(`${INBOX_WORDS.told} ${INBOX_WORDS.offKeeps}`);
   await expect
     .poll(async () =>
-      (await page.evaluate(async () => (await window.infinitary.automation.list()).rules)).map(
+      (await page.evaluate(async () => (await window.mikocrew.automation.list()).rules)).map(
         (rule) => [rule.name, rule.state],
       ),
     )
@@ -139,7 +139,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   expect(seen.turns[0]).toContain(INBOX_FENCE);
   // The wake the first mate's notices word for the inbox rule's one event,
   // up to the rule's prompt, which carries the event fenced (above).
-  const [told] = await page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+  const [told] = await page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
   if (!told) throw new Error("turning the inbox on added no rule");
   expect(seen.turns[0]).toContain(
     NOTICE_WORDS.scheduled(
@@ -179,7 +179,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
 
   // The old name still answers, with its notice, and the box says when and from where it last ran
   // (INF-3898, the captain's answers: the old name lives until they retire it, with one line in the box).
-  const scriptDir = scratchDir("infinitary-inbox-script-");
+  const scriptDir = scratchDir("miko-crew-inbox-script-");
   const oldLine = line.replace(/infinitary-axi'$/, `${INBOX_COMMAND}'`);
   const old = await sh(`cd '${scriptDir}' && ${oldLine} receipts`, process.env.PATH ?? "");
   expect(old.exitCode).toBe(0);
@@ -190,7 +190,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   // A run that worked raises the warning card once for its folder (INF-3904, the captain's direction A:
   // warn the people the removal would disrupt one version before it); the same folder again raises none.
   const warnings = async () =>
-    ((await page.evaluate(() => window.infinitary.cards.list())) as Card[]).filter(
+    ((await page.evaluate(() => window.mikocrew.cards.list())) as Card[]).filter(
       (card) => card.title === INBOX_WORDS.oldNameWarning.title,
     );
   await expect.poll(async () => (await warnings()).length).toBe(1);
@@ -204,15 +204,15 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await expect(oldNameLine).toContainText(scriptDir);
   expect(await warnings()).toHaveLength(1);
 
-  const rules = () => page.evaluate(async () => (await window.infinitary.automation.list()).rules);
+  const rules = () => page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
 
   const [rule] = await rules();
   if (!rule) throw new Error("turning the inbox on added no rule");
-  await page.evaluate((id) => window.infinitary.automation.setState(id, "pause"), rule.id);
+  await page.evaluate((id) => window.mikocrew.automation.setState(id, "pause"), rule.id);
   await expect(ruleLine).toHaveAttribute("data-inbox-rule", "paused");
   await expect(ruleLine).toContainText(INBOX_WORDS.rulePaused(INBOX_WORDS.ruleName));
   await expect(ruleLine).not.toContainText(INBOX_WORDS.told);
-  await page.evaluate((id) => window.infinitary.automation.setState(id, "resume"), rule.id);
+  await page.evaluate((id) => window.mikocrew.automation.setState(id, "resume"), rule.id);
   await expect(ruleLine).toHaveAttribute("data-inbox-rule", "told");
 
   await focusOn(toggle);
@@ -236,7 +236,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   const kept = await sh(receiptsLine, `${linkDir}:${process.env.PATH ?? ""}`);
   expect(kept.stdout).toContain(receipt.event);
 
-  await page.evaluate((id) => window.infinitary.automation.delete(id), rule.id);
+  await page.evaluate((id) => window.mikocrew.automation.delete(id), rule.id);
   await expect(ruleLine).toHaveAttribute("data-inbox-rule", "none");
   await expect(ruleLine).toContainText(INBOX_WORDS.noRule);
 

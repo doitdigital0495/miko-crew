@@ -10,9 +10,9 @@ import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // INF-6302 builds piece 1 of INF-6297's approved plan (the captain: "for
 // infinitary-apps' repo, i want to enforce outside PRs must be raised with
-// infinitary's careful review"; picks "(a) contributor" and "Only Infinitary's
+// infinitary's careful review"; picks "(a) contributor" and "Only Miko Crew's
 // Careful record"): an outside pull request passes only when its description
-// carries the record Infinitary writes for its newest version
+// carries the record Miko Crew writes for its newest version
 // (docs/public-ci.md, "The Careful review check").
 
 const project = { owner: "infinitary-labs", repo: "infinitary-apps" };
@@ -23,7 +23,7 @@ const older = "be0528a626a9949f61156fdf4c74262eb8a9daff";
 const newer = "bed13ef93a8a685b38c9fff6000ecd4a2806f07f";
 
 /**
- * A description as a contributor's Infinitary publishes it: the project's
+ * A description as a contributor's Miko Crew publishes it: the project's
  * template words above the saved story's region, and the record at its end
  * once the review and live proof cover `head` (changePresentations.ts).
  */
@@ -180,7 +180,7 @@ const byHand = {
 };
 
 describe("the Careful review check on an outside pull request", () => {
-  it("passes the record Infinitary writes for the newest version, naming its live validation", async () => {
+  it("passes the record Miko Crew writes for the newest version, naming its live validation", async () => {
     const pull = pullRequest();
     const api = gitHub(pull);
     expect(await check({ ...api, core: makeCore(), context: event(pull) })).toBe("passed");
@@ -204,14 +204,14 @@ describe("the Careful review check on an outside pull request", () => {
     expect(api.comments()[0]?.body).toContain(`\`${newer.slice(0, 12)}\``);
   });
 
-  it("fails no-mistakes' own record, since only Infinitary's Careful record counts", async () => {
+  it("fails no-mistakes' own record, since only Miko Crew's Careful record counts", async () => {
     const pull = pullRequest({ body: `Fixes the typo.\n\n${noMistakes(newer)}` });
     const api = gitHub(pull);
     expect(await check({ ...api, core: makeCore(), context: event(pull) })).toBe(
       "failed: not careful",
     );
     expect(api.lastStatus()?.state).toBe("failure");
-    expect(api.comments()[0]?.body).toContain("only the record Infinitary writes");
+    expect(api.comments()[0]?.body).toContain("only the record Miko Crew writes");
   });
 
   it("keeps one comment through repeated failures, then says the newest version passes", async () => {
@@ -223,7 +223,7 @@ describe("the Careful review check on an outside pull request", () => {
     api.push({ body: story(null, "Fixes the typo in the keyboard page, and its heading.") });
     expect(await check({ ...api, core, context: event(pull, "edited") })).toBe("failed: no record");
     expect(api.writes).toEqual(["create"]);
-    // Infinitary's review and live proof cover the version, and it republishes the story.
+    // Miko Crew's review and live proof cover the version, and it republishes the story.
     api.push({ body: story(newer) });
     expect(await check({ ...api, core, context: event(pull, "edited") })).toBe("passed");
     expect(api.writes).toEqual(["create", "update"]);
@@ -254,8 +254,8 @@ describe("the Careful review check on an outside pull request", () => {
     );
   });
 
-  it("reads Infinitary's record past a quoted one the app made inert", async () => {
-    // A template that quotes another pull request's record, as Infinitary publishes it.
+  it("reads Miko Crew's record past a quoted one the app made inert", async () => {
+    // A template that quotes another pull request's record, as Miko Crew publishes it.
     const quoted = neutralizePipelineAttestation(noMistakes(older));
     const pull = pullRequest({ body: story(newer, quoted) });
     expect(readRecord(pull.body, newer)).toMatchObject({ ok: true });
@@ -304,7 +304,7 @@ describe("the Careful review check after the maintainer's crew brings the branch
   const updated = "4d3824347c0b2f8e1a6d9c5b7e3f2a1d0c9b8a76";
   const crewLine = (from: string, to: string) =>
     [
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._",
       "",
       "The maintainer's crew brought this branch up to date with the main branch, keeping both imports at the top of one file.",
       "",

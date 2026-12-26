@@ -32,7 +32,7 @@ const fixture = () => {
   const options = {
     device: "owned-simulator",
     testing,
-    appPredicate: 'process == "Infinitary"',
+    appPredicate: 'process == "MikoCrew"',
     systemPredicate: 'process == "SpringBoard"',
     evidence,
     webContent: phoneWebContentStartup(),

@@ -73,7 +73,7 @@ export async function home(
 ) {
   let port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-run-work-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-run-work-home-"), "devices"),
     onProblem: () => {},
     interfaces: network,
     port,
@@ -225,7 +225,7 @@ function backgroundOf(homeDir: string) {
  * (`agentPid`), as launchd and systemd stop an agent's process.
  */
 export function user(model?: MockProviderServer) {
-  const homeDir = scratchDir("infinitary-run-work-user-");
+  const homeDir = scratchDir("miko-crew-run-work-user-");
   const dataDir = join(homeDir, "work");
   if (model) signedInClaudeHome(homeDir);
   const { manager, asked, agentPid } = writeWorkServiceManager(homeDir, SYSTEMD);
@@ -261,7 +261,7 @@ export function user(model?: MockProviderServer) {
 
 /** `<app> work <args>` from Terminal, typing `input` when it asks. */
 export function work(args: string[], env: NodeJS.ProcessEnv, input = "", packaged = false) {
-  const cwd = scratchDir("infinitary-run-work-cwd-");
+  const cwd = scratchDir("miko-crew-run-work-cwd-");
   const child = spawn(
     electronPath as unknown as string,
     [packaged ? packagedEntry() : builtAppDir(), "work", ...args],
@@ -287,7 +287,7 @@ export function work(args: string[], env: NodeJS.ProcessEnv, input = "", package
  * Linux notes a session bus it cannot reach.
  */
 export function terminal(command: string, env: NodeJS.ProcessEnv, input: string) {
-  const cwd = scratchDir("infinitary-run-work-cwd-");
+  const cwd = scratchDir("miko-crew-run-work-cwd-");
   const child = spawn("/bin/sh", ["-c", command], {
     env,
     cwd,
@@ -323,10 +323,10 @@ export function terminal(command: string, env: NodeJS.ProcessEnv, input: string)
  */
 export function onLinuxThatRunsIt(
   env: NodeJS.ProcessEnv,
-  record = scratchDir("infinitary-run-work-linux-record-"),
+  record = scratchDir("miko-crew-run-work-linux-record-"),
 ): NodeJS.ProcessEnv {
   if (process.platform !== "linux") return env;
-  const bin = scratchDir("infinitary-run-work-linux-bin-");
+  const bin = scratchDir("miko-crew-run-work-linux-bin-");
   const tool = (name: string, lines: readonly string[]) =>
     writeFileSync(join(bin, name), ["#!/bin/sh", ...lines, ""].join("\n"), { mode: 0o755 });
   tool("unshare", ["exit 0"]);
@@ -351,9 +351,9 @@ export function onLinuxThatRunsIt(
 /**
  * Where a Linux computer the command runs on says its release and keeps the
  * Ubuntu package's program: neither there, so a hosted Ubuntu runner is
- * read as Linux with no Infinitary installed, which gets the AppImage.
+ * read as Linux with no Miko Crew installed, which gets the AppImage.
  */
 export function noUbuntuPackage() {
-  const dir = scratchDir("infinitary-run-work-linux-files-");
+  const dir = scratchDir("miko-crew-run-work-linux-files-");
   return { osRelease: join(dir, "os-release"), packageBin: join(dir, "infinitary") };
 }

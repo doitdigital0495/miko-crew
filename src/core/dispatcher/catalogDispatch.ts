@@ -71,7 +71,7 @@ export function heardFromActor<A extends readonly unknown[]>(
   args: A,
   actor: ActionActor,
 ): A {
-  if (channel !== "inf:knowledge:direction:set") return args;
+  if (channel !== "miko:knowledge:direction:set") return args;
   const { heard: _claimed, ...change } = args[0] as KnowledgeDirectionChange;
   const heard: KnowledgeDirectionHeard | undefined =
     actor.kind === "captain" ? { from: "window" } : actor.heard;
@@ -230,7 +230,7 @@ export function createCatalogDispatch({
       const old = before.get(actor.action);
       const next = args[0];
       if (
-        channel === "inf:accounts:remove" &&
+        channel === "miko:accounts:remove" &&
         !there &&
         args[0] === (services.firstmate.boundAccount() ?? services.settings.getFirstmateAccount())
       )
@@ -243,11 +243,11 @@ export function createCatalogDispatch({
       if (
         fields &&
         !window &&
-        (channel === "inf:settings:decisions:set" ||
+        (channel === "miko:settings:decisions:set" ||
           ACTION_NAMES.filter((name) => ACTIONS[name].change === channel).length > 1)
       ) {
         const previous =
-          channel === "inf:settings:decisions:set" ? (old as { settings: unknown }).settings : old;
+          channel === "miko:settings:decisions:set" ? (old as { settings: unknown }).settings : old;
         const omit = (value: unknown) =>
           Object.fromEntries(
             Object.entries(value as Record<string, unknown>).filter(
@@ -255,21 +255,21 @@ export function createCatalogDispatch({
             ),
           );
         if (!isDeepStrictEqual(omit(previous), omit(next))) {
-          if (channel === "inf:settings:decisions:set")
+          if (channel === "miko:settings:decisions:set")
             throw new Error("Decision model changes cannot change outbound consent.");
           const group =
-            channel === "inf:presence:set"
+            channel === "miko:presence:set"
               ? "presence"
-              : channel === "inf:settings:routing:set"
+              : channel === "miko:settings:routing:set"
                 ? "routing"
-                : channel === "inf:settings:layout:set"
+                : channel === "miko:settings:layout:set"
                   ? "panel"
                   : "appearance";
           throw new Error(`Only the named ${group} action may change.`);
         }
       }
     }
-    if (channel === "inf:settings:layout:set") {
+    if (channel === "miko:settings:layout:set") {
       // A window's own layout is the one it read before.
       const oldLayout = (
         window ? before.get(names[0] as ActionName) : services.preferences.get().layout
@@ -389,7 +389,7 @@ export function createCatalogDispatch({
       } else if (name === "integration-add-mcp") {
         // An addition names its parsed input, not the whole list read back.
         // Each server is a separate act, never part of a settled settings run.
-        const [server] = args as InvokeRequest<"inf:integrations:add">;
+        const [server] = args as InvokeRequest<"miko:integrations:add">;
         trail(name, { name: server.name }, actor);
       } else if (name === "device-remove") {
         trail(name, { device: result }, actor);
@@ -421,7 +421,7 @@ export function createCatalogDispatch({
         trail(name, result as Record<string, unknown>, actor);
       } else if (name === "project-batch-answer") {
         // An answer names what was asked, which the held batches read back no longer show.
-        const [repoId, answer] = args as InvokeRequest<"inf:repos:batch-answer">;
+        const [repoId, answer] = args as InvokeRequest<"miko:repos:batch-answer">;
         trail(name, { repoId, answer }, actor);
       } else if (name === "project-runs-on") {
         const repo = result as RepoView;
@@ -444,7 +444,7 @@ export function createCatalogDispatch({
         const target =
           actor.kind === "firstmate"
             ? actor.target
-            : (args as InvokeRequest<"inf:settings:layout:set">)[1]?.moved;
+            : (args as InvokeRequest<"miko:settings:layout:set">)[1]?.moved;
         const named =
           target === undefined
             ? undefined
@@ -546,7 +546,7 @@ export function createCatalogDispatch({
       } else if (name === "show-task") {
         // As show-card: the first mate's pointing is one feed line.
         if (actor.kind === "firstmate") {
-          const shown = result as InvokeResponse<"inf:tasks:show">;
+          const shown = result as InvokeResponse<"miko:tasks:show">;
           trail(name, { key: shown.key, title: shown.title }, actor);
         }
       } else if (name === "show-settings") {
@@ -563,7 +563,7 @@ export function createCatalogDispatch({
           to: args[2],
         });
       } else if (name === "crew-speed") {
-        const old = before.get(name) as InvokeResponse<"inf:models:slots">;
+        const old = before.get(name) as InvokeResponse<"miko:models:slots">;
         const prior = [...old.models, ...old.byName].find(
           (model) => `${model.provider}/${model.id}` === args[0],
         );
@@ -580,7 +580,8 @@ export function createCatalogDispatch({
       } else if (name === "private-site-allow") {
         trail(name, { site: addedPrivateSite(before.get(name), after) }, actor);
       } else if (name === "direction") {
-        const { op, direction, wasHeard } = result as InvokeResponse<"inf:knowledge:direction:set">;
+        const { op, direction, wasHeard } =
+          result as InvokeResponse<"miko:knowledge:direction:set">;
         trail(
           name,
           {

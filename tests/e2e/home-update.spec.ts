@@ -42,11 +42,11 @@ const OFFERED = "99.0.0";
 
 /** A Mac on this build, joined as a view of the computer whose window makes the link. */
 async function viewJoining(home: LaunchedApp): Promise<LaunchedApp> {
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const view = await launchApp({ env: { INFINITARY_DEVICE_NAME: VIEW } });
   // Joining starts the window over, so its answer may never return to this page.
   await view.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.mikocrew.devices.join(link);
   }, invite.link);
   await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -91,7 +91,7 @@ async function homeSaysWhoAsked(home: LaunchedApp, shot: string): Promise<void> 
   await expect(home.page.locator("[data-update-asked-from]")).toHaveText(
     m.viewHomeUpdateAskedFrom({ name: VIEW }),
   );
-  const status = await home.page.evaluate(() => window.infinitary.update.status());
+  const status = await home.page.evaluate(() => window.mikocrew.update.status());
   expect(status).toMatchObject({ phase: "installing", askedFrom: VIEW, latestVersion: OFFERED });
   await regionShot(home.page.locator("[data-update-channel]"), test.info().outputPath(shot));
 }
@@ -99,10 +99,10 @@ async function homeSaysWhoAsked(home: LaunchedApp, shot: string): Promise<void> 
 test("a Mac reading only starts the first mate's computer's own update, puts it off while work runs there, and that computer says who asked", async () => {
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
-  const pipe = heldCallPipe(scratchDir("infinitary-home-update-held-"));
+  const pipe = heldCallPipe(scratchDir("miko-crew-home-update-held-"));
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-home-update-"),
+      userDataDir: scratchDir("miko-crew-home-update-"),
       withMockProvider: true,
       scenarios: [heldCall(pipe)],
       env: {
@@ -121,7 +121,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     await expect
       .poll(
         async () =>
-          (await view.page.evaluate(() => window.infinitary.update.home.status())).stops.tasks,
+          (await view.page.evaluate(() => window.mikocrew.update.home.status())).stops.tasks,
         { timeout: 60_000 },
       )
       .toEqual([HELD_CALL_MARKER]);
@@ -141,11 +141,11 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     await expect(row).toHaveAttribute("data-home-update", "offered");
     await regionShot(row, test.info().outputPath("view-later.png"));
     // Nothing was installed, and the crewmate's call was never cut off.
-    expect(await home.page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+    expect(await home.page.evaluate(() => window.mikocrew.update.status())).toMatchObject({
       updateAvailable: true,
       latestVersion: OFFERED,
     });
-    expect((await home.page.evaluate(() => window.infinitary.update.status())).phase).not.toBe(
+    expect((await home.page.evaluate(() => window.mikocrew.update.status())).phase).not.toBe(
       "installing",
     );
 
@@ -154,7 +154,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     await expect
       .poll(
         async () =>
-          (await view.page.evaluate(() => window.infinitary.update.home.status())).stops.tasks,
+          (await view.page.evaluate(() => window.mikocrew.update.home.status())).stops.tasks,
         { timeout: 60_000 },
       )
       .toEqual([]);
@@ -169,14 +169,14 @@ test("a first mate a command started installs a view's update through the window
   test.setTimeout(180_000);
   const opened: LaunchedApp[] = [];
   try {
-    const userDataDir = scratchDir("infinitary-home-update-command-");
+    const userDataDir = scratchDir("miko-crew-home-update-command-");
     const standIn = { INFINITARY_DEVICE_NAME: HOME, INFINITARY_MAC_UPDATE_STAND_IN: OFFERED };
     const ran = run(await runEnv(userDataDir, standIn));
     await ran.started();
     // The window beside the command installs this computer's copy (docs/run.md).
     const beside = await launchApp({ userDataDir, env: standIn });
     opened.push(beside);
-    expect(await beside.page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+    expect(await beside.page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
       role: "home",
       byCommand: true,
     });
@@ -195,8 +195,8 @@ test("a first mate a command started opens its closed window to install a view's
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   try {
-    const userDataDir = scratchDir("infinitary-home-update-closed-");
-    const asks = join(scratchDir("infinitary-home-update-opens-"), "opened");
+    const userDataDir = scratchDir("miko-crew-home-update-closed-");
+    const asks = join(scratchDir("miko-crew-home-update-opens-"), "opened");
     const standIn = { INFINITARY_DEVICE_NAME: HOME, INFINITARY_MAC_UPDATE_STAND_IN: OFFERED };
     // Where a Mac's run asks macOS to open the app, the stand-in notes the ask (openWindowStandIn.ts).
     const ran = run(

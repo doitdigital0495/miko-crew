@@ -94,7 +94,7 @@ function closeStub(stub: StubEndpoint): Promise<void> {
 // Made per launch, never at module load: Playwright's runner loads this file
 // too, and a directory made there outlives every worker's cleanup.
 const clients = () => ({
-  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-claude-stub-")),
+  INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-claude-stub-")),
 });
 
 function launchWithStub(stub: StubEndpoint, options: LaunchOptions = {}): Promise<LaunchedApp> {
@@ -198,16 +198,16 @@ function notice(page: Page) {
 }
 
 async function sharingView(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getSharing());
+  return page.evaluate(() => window.mikocrew.settings.getSharing());
 }
 
 /** The version this install reports: every body it sends carries it. */
 async function appVersionOf(page: Page): Promise<string> {
-  return (await page.evaluate(() => window.infinitary.app.healthcheck())).version;
+  return (await page.evaluate(() => window.mikocrew.app.healthcheck())).version;
 }
 
 async function send(page: Page, text: string): Promise<void> {
-  await page.evaluate((turn) => window.infinitary.conversation.send(turn), text);
+  await page.evaluate((turn) => window.mikocrew.conversation.send(turn), text);
 }
 
 /**
@@ -217,7 +217,7 @@ async function send(page: Page, text: string): Promise<void> {
  * read here comes after every event the app recorded before it.
  */
 async function sharingPreview(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.sharingPreview());
+  return page.evaluate(() => window.mikocrew.settings.sharingPreview());
 }
 const TURN_MS = 45_000;
 
@@ -260,7 +260,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await expect(strip).toBeVisible();
         const before = (await sharingView(page)).diagnostics;
         const channel =
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set";
+          action === "OK" ? "miko:settings:sharing:viewed" : "miko:settings:sharing:set";
         await refuseNext(app, channel, false, REFUSAL, true);
         for (
           let i = 0;
@@ -291,7 +291,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         // An unavailable recovery read must not erase the last confirmed state
         // or the refusal, and a later write still works without leaving home.
         await refuseNext(app, channel);
-        await refuseNext(app, "inf:settings:sharing:get");
+        await refuseNext(app, "miko:settings:sharing:get");
         await choice.press("Enter");
         await assertReadableSettingsFeedback(strip.getByRole("alert"), REFUSAL);
         await expect(strip.getByRole("alert")).not.toHaveText(refusal);
@@ -376,7 +376,7 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await expect(strip).toBeVisible();
         await refuseNext(
           app,
-          action === "OK" ? "inf:settings:sharing:viewed" : "inf:settings:sharing:set",
+          action === "OK" ? "miko:settings:sharing:viewed" : "miko:settings:sharing:set",
           true,
         );
         await strip.getByRole("button", { name: action, exact: true }).click();

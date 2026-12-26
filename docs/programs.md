@@ -18,7 +18,7 @@ The Programs runbook's crew skill (`resources/runbooks/programs/skills/programs/
 A start files the program in the crewmate's project, or with no project, when-ready with no parent, with the crewmate's task's captain words and premium ask; a `discovered-from` link finds it on the crewmate's task, and the crewmate's task always waits on it with a `blocks` link, which holds its start and merge until the program closes (`linkWaits`).
 The program, both links and its found-on note commit together (`plan`'s `alongside`, `src/core/orchestrator/intake.ts`), so no reader ever sees the program without its origin or the origin not yet waiting on it.
 Nesting is refused: a program's part starts no program and says the need in its result.
-A work computer asks its home through the `inf:work:start-program` order (`src/shared/work.ts`), included in major 15; the connection refuses work across incompatible majors before starting a session.
+A work computer asks its home through the `miko:work:start-program` order (`src/shared/work.ts`), included in major 15; the connection refuses work across incompatible majors before starting a session.
 
 ## Filing a program
 
@@ -36,7 +36,7 @@ A program task stays open, on the graph like any task, and starts at once when i
 
 ## The dialect
 
-The script's host functions use Infinitary's own names; a Claude workflow script is not promised to run unchanged.
+The script's host functions use Miko Crew's own names; a Claude workflow script is not promised to run unchanged.
 
 - `task(prompt, {label, schema, from, after, intelligence, model})` files one part and resolves to its answer: its checked result when `schema` declared a result shape, its report text when not, or `null` when the part was dropped.
   `label` names the part (default `part N`) and supplies its task title, which ends on its last whole word that fits a task title's 64 characters (`docs/task-record.md`, "A task's title"); the full label still names the part, and the full prompt stays its goal.

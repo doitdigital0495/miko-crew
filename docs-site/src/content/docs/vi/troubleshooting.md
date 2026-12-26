@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "d3d868fc33767f98"
+    "3e937ee46fc171ed"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -13,26 +13,26 @@ source:
   "#the-checks-failed-on-a-pull-request":
     "d463089ee3437801"
   "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
+    "c873fd7b7573a83b"
   "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
+    "59d00f3046ccf9ee"
   "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "1f652a70d4a4d9f8"
+  "#miko-crew-could-not-start":
+    "f93fe6c72869d7f8"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "17690e33df906919"
   "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
+    "e76fca2752e19584"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "4687a4165fafbc28"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Khắc phục sự cố
-description: Các sự cố thường gặp trong Infinitary, những chữ ứng dụng hiển thị cho từng sự cố, và việc cần làm.
+description: Các sự cố thường gặp trong Miko Crew, những chữ ứng dụng hiển thị cho từng sự cố, và việc cần làm.
 ---
 
-Mỗi sự cố dưới đây bắt đầu bằng những chữ Infinitary hiển thị cho bạn.
+Mỗi sự cố dưới đây bắt đầu bằng những chữ Miko Crew hiển thị cho bạn.
 
 ## Một gói đăng ký cần bạn đăng nhập lại {#a-subscription-needs-you-to-sign-in-again}
 
@@ -94,21 +94,21 @@ Trên một tác vụ tự động gộp, một bản sửa đã thay đổi cô
 ## Một máy tính khác ngoài tầm với {#another-computer-is-out-of-reach}
 
 Một cửa sổ trên máy tính khác cho biết “Thay đổi tạm tắt cho đến khi” máy tính kia “quay lại. Có thể máy đang ngủ, hoặc ở mạng khác.”
-Hoặc: “Infinitary đang đóng trên” máy tính đó.
+Hoặc: “Miko Crew đang đóng trên” máy tính đó.
 
-1. Đánh thức máy tính nơi thuyền phó của bạn ở, và mở Infinitary tại đó.
+1. Đánh thức máy tính nơi thuyền phó của bạn ở, và mở Miko Crew tại đó.
 2. Đưa cả hai máy tính vào cùng một mạng, hoặc cùng một mạng riêng.
 3. Trong Cài đặt → **Thiết bị**, nhấn **Thử lại** trên hàng của máy đó.
 
 Nếu một máy tính bạn đã thêm bằng địa chỉ có địa chỉ mới, hãy mở menu của máy, ba dấu chấm trên hàng của nó, và chọn **Đổi địa chỉ**.
-Trên Mac, macOS có thể chặn Infinitary khỏi mạng cục bộ cho đến khi có người tại máy Mac đó cho phép.
+Trên Mac, macOS có thể chặn Miko Crew khỏi mạng cục bộ cho đến khi có người tại máy Mac đó cho phép.
 Khi đó hàng của máy sẽ đề nghị **Thêm bằng địa chỉ** thay thế.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Một máy tính xuất hiện hai lần {#a-computer-is-listed-twice}
 
 Cài đặt → **Thiết bị** hiển thị cùng một tên hai lần: một hàng trong tầm với, và một hàng ngoài tầm với vẫn còn tác vụ trên đó.
-Việc này xảy ra khi một máy tính chạy công việc tham gia lại sau khi công việc đã lưu của nó bị xóa, hoặc sau khi Infinitary được cài mới tại đó.
+Việc này xảy ra khi một máy tính chạy công việc tham gia lại sau khi công việc đã lưu của nó bị xóa, hoặc sau khi Miko Crew được cài mới tại đó.
 Hàng trong tầm với hiển thị “Một mục cũ cùng tên và người dùng này đang ngoài tầm với”.
 
 1. Trên hàng trong tầm với, nhấn **Chuyển tiếp các tác vụ về đây**.
@@ -123,48 +123,48 @@ Xem [Những gì xóa công việc đã lưu của bạn](/vi/update-and-remove/
 ## Cửa sổ ngừng phản hồi {#the-window-stops-answering}
 
 Trước hết hãy chờ một lát.
-Nếu cửa sổ vẫn bị treo, hãy thoát Infinitary và mở lại.
+Nếu cửa sổ vẫn bị treo, hãy thoát Miko Crew và mở lại.
 Những tin nhắn mà thuyền phó hoặc thủy thủ của bạn chưa xử lý xong sẽ được tiếp tục khi ứng dụng mở.
 
-## Infinitary không thể khởi chạy {#infinitary-could-not-start}
+## Miko Crew không thể khởi chạy {#miko-crew-could-not-start}
 
-Sau hai lần khởi chạy bị dừng trước khi Infinitary khởi động xong, ứng dụng hiển thị một màn hình có tiêu đề “Infinitary không thể khởi chạy”.
+Sau hai lần khởi chạy bị dừng trước khi Miko Crew khởi động xong, ứng dụng hiển thị một màn hình có tiêu đề “Miko Crew không thể khởi chạy”.
 Màn hình cho biết “Ứng dụng đã dừng hai lần trước khi khởi động xong. Công việc đã lưu của bạn không bị thay đổi.”
 
-- **Thử lại** khởi chạy Infinitary thêm một lần.
-- **Đặt lại Infinitary** bắt đầu lại như vừa cài đặt.
+- **Thử lại** khởi chạy Miko Crew thêm một lần.
+- **Đặt lại Miko Crew** bắt đầu lại như vừa cài đặt.
   Ứng dụng hỏi trước, kèm **Giữ lại mọi thứ** để quay lại, rồi máy tính của bạn xác nhận đó là bạn.
-  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính này, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
-- **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Infinitary khởi chạy.
+  Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính này, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
+- **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Miko Crew khởi chạy.
 
-Các màn hình Infinitary hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Infinitary**.
-Xem [Đặt lại Infinitary](/vi/update-and-remove/#reset-infinitary) để biết việc đặt lại xóa những gì.
+Các màn hình Miko Crew hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Miko Crew**.
+Xem [Đặt lại Miko Crew](/vi/update-and-remove/#reset-miko-crew) để biết việc đặt lại xóa những gì.
 
 ### Đặt lại từ cửa sổ dòng lệnh {#reset-from-a-terminal}
 
-Khi không có cửa sổ nào mở được, hãy thoát Infinitary và chạy lệnh này trong một cửa sổ dòng lệnh:
+Khi không có cửa sổ nào mở được, hãy thoát Miko Crew và chạy lệnh này trong một cửa sổ dòng lệnh:
 
 ```sh
 infinitary reset
 ```
 
 Trên Mac, hãy gõ `/Applications/Infinitary.app/Contents/MacOS/Infinitary` thay cho `infinitary`, và với AppImage, hãy gõ đường dẫn của tệp.
-Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
-Trong khi Infinitary đang mở trên máy tính này, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
+Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Miko Crew. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
+Trong khi Miko Crew đang mở trên máy tính này, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
 
 ## macOS hỏi về dữ liệu của ứng dụng khác {#macos-asks-about-other-apps-data}
 
-macOS có thể hỏi “Infinitary muốn truy cập dữ liệu từ các ứng dụng khác.”
+macOS có thể hỏi “Miko Crew muốn truy cập dữ liệu từ các ứng dụng khác.”
 Việc này xảy ra khi một lần tìm kiếm của thủy thủ chạm tới các tệp do ứng dụng khác giữ.
-Công việc của Infinitary hiếm khi cần đến chúng, nên **Không cho phép** thường không sao.
+Công việc của Miko Crew hiếm khi cần đến chúng, nên **Không cho phép** thường không sao.
 Hồ sơ của tác vụ hiển thị “Đang chờ macOS” cho đến khi bạn trả lời, rồi lần tìm kiếm tiếp tục.
 
 ## Thiếu Claude Code {#claude-code-is-missing}
 
 Để dùng gói đăng ký Claude, trước hết hãy cài Claude Code trên máy tính đó.
-Nếu chưa có, Infinitary sẽ báo “Claude Code chưa được cài trên máy tính này. Hãy cài đặt để dùng Claude tại đây.”
+Nếu chưa có, Miko Crew sẽ báo “Claude Code chưa được cài trên máy tính này. Hãy cài đặt để dùng Claude tại đây.”
 Nếu bản của bạn quá cũ, ứng dụng nêu phiên bản cần có và bảo bạn chạy `claude update`.
-Trên máy tính khác, Claude Code tự đăng nhập tại máy đó: hãy đăng nhập vào Claude Code tại đó một lần, và Infinitary sẽ dùng thông tin đăng nhập đó.
+Trên máy tính khác, Claude Code tự đăng nhập tại máy đó: hãy đăng nhập vào Claude Code tại đó một lần, và Miko Crew sẽ dùng thông tin đăng nhập đó.
 
 ## Vẫn chưa giải quyết được {#still-stuck}
 

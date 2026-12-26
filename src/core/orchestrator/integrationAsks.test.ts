@@ -223,21 +223,21 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     expect(card.title).toBe("Allow a change on GitHub?");
     const body = card.body ?? "";
     expect(body).toContain(
-      '<dt>Project</dt><dd><span class="inf-mono">octo/queue-proof-4ca5</span></dd>',
+      '<dt>Project</dt><dd><span class="miko-mono">octo/queue-proof-4ca5</span></dd>',
     );
     expect(body).toContain(
-      '<dt>Request</dt><dd>Commit a file<br><span class="inf-muted">Add or change <span class="inf-mono">contents/total.txt</span></span>',
+      '<dt>Request</dt><dd>Commit a file<br><span class="miko-muted">Add or change <span class="miko-mono">contents/total.txt</span></span>',
     );
     expect(body).toContain("<dt>Crewmate’s reason</dt><dd>Write the total the task asks for.</dd>");
     expect(body).toContain(
-      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>This action anywhere in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd></dl>',
+      '<dl class="miko-asks-buttons" data-miko-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>This action anywhere in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd></dl>',
     );
     expect(body).toContain(
-      '<p class="inf-grants-note" data-inf-ask-still>Anything else still asks. ',
+      '<p class="miko-grants-note" data-miko-ask-still>Anything else still asks. ',
     );
     // The method and the exact call show only once the fold opens.
     expect(body).toMatch(
-      /<details class="inf-grants-more" data-inf-ask-whole><summary>The whole request<\/summary>[\s\S]*PUT/,
+      /<details class="miko-grants-more" data-miko-ask-whole><summary>The whole request<\/summary>[\s\S]*PUT/,
     );
     expect(open(body)).not.toContain("PUT");
     expect(open(body)).not.toContain("/repos/");
@@ -262,7 +262,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
       task,
     );
     expect(card.title).toBe("Allow a removal on GitHub?");
-    expect(card.body).toContain('Remove <span class="inf-mono">contents/total.txt</span>');
+    expect(card.body).toContain('Remove <span class="miko-mono">contents/total.txt</span>');
     expect(card.body).toContain(
       "<dt>Allow for this task</dt><dd>This action anywhere in this project</dd>",
     );
@@ -285,7 +285,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
       task,
     );
     expect(card.body).toContain(
-      '<dt>Request</dt><dd>Change repository settings<br><span class="inf-muted">Change the project’s own settings</span>',
+      '<dt>Request</dt><dd>Change repository settings<br><span class="miko-muted">Change the project’s own settings</span>',
     );
     expect(card.body).toContain(
       "<dt>Allow for this task</dt><dd>The same kind of request to the project itself</dd>",
@@ -302,7 +302,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
         { ...ask, scope: { ...scope, forge: { ...scope.forge, path } } },
         task,
       );
-      expect(card.body).toContain(`Add or change <span class="inf-mono">${shown}</span>`);
+      expect(card.body).toContain(`Add or change <span class="miko-mono">${shown}</span>`);
     }
   });
 
@@ -387,7 +387,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
   const labels = (card: ReturnType<typeof integrationApprovalCard>) =>
     (card.actions ?? []).map((action) => `${action.id}: ${action.label}`);
   const reach = (card: ReturnType<typeof integrationApprovalCard>) =>
-    /<dl class="inf-asks-buttons" data-inf-ask-reach>(.*?)<\/dl>/.exec(card.body ?? "")?.[1];
+    /<dl class="miko-asks-buttons" data-miko-ask-reach>(.*?)<\/dl>/.exec(card.body ?? "")?.[1];
 
   it("labels a change's Always allow for its place, beside the task's yes", () => {
     const card = integrationApprovalCard(ask, task);
@@ -515,7 +515,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     const task = { id: "task-1", title: "Prove the queue" };
     // Its first sentence; the next, on what a decision model may run, is owned below.
     const still = (listed: IntegrationAsk[]) =>
-      /<p class="inf-grants-note" data-inf-ask-still>([^.<]*\.)/.exec(
+      /<p class="miko-grants-note" data-miko-ask-still>([^.<]*\.)/.exec(
         integrationApprovalCard(listed, task).body ?? "",
       )?.[1];
     expect(still([ask(1), ask(2)])).toBe("Anything else still asks.");
@@ -548,7 +548,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
   it("qualifies what still asks on every forge card, naming the switch it depends on", () => {
     const task = { id: "task-1", title: "Prove the queue" };
     const still = (card: { body?: string }) =>
-      /<p class="inf-grants-note" data-inf-ask-still>([^<]*)<\/p>/.exec(card.body ?? "")?.[1];
+      /<p class="miko-grants-note" data-miko-ask-still>([^<]*)<\/p>/.exec(card.body ?? "")?.[1];
     const screened =
       "With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.";
     expect(still(integrationApprovalCard(ask(1), task))).toBe(
@@ -607,7 +607,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     const prompts = crewmate.promptCalls.length;
     const card = () => h.supervisor.cards.get("integration-ask-pr-1");
     const rows = (id: string) =>
-      [...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-inf-ask-row="([^"]+)"/g)].map(
+      [...(h.supervisor.cards.get(id)?.body ?? "").matchAll(/data-miko-ask-row="([^"]+)"/g)].map(
         (match) => match[1],
       );
     const firstPage = Array.from({ length: WRITE_ASK_CAP }, (_, n) => `pr-${n + 1}`);
@@ -620,7 +620,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
 
     expect(card()?.title).toBe(integrationApprovalsTitle(WRITE_ASK_CAP, "GitHub"));
     expect(rows("integration-ask-pr-1")).toEqual(firstPage);
-    expect(card()?.body).toContain('data-inf-asks-more="1"');
+    expect(card()?.body).toContain('data-miko-asks-more="1"');
     // The ninth names its own card, so no click on the first card covers it.
     expect(keptCard(ninth)).toBe(`integration-ask-${ninth}`);
     expect(h.supervisor.cards.get(`integration-ask-${ninth}`)).toBeUndefined();
@@ -683,7 +683,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     for (let n = 1; n <= WRITE_ASK_CAP + 1; n++) arrive(n);
     await tick();
     const rows = (cards: { get: (id: string) => { body: string } | undefined }, id: string) =>
-      [...(cards.get(id)?.body ?? "").matchAll(/data-inf-ask-row="([^"]+)"/g)].map(
+      [...(cards.get(id)?.body ?? "").matchAll(/data-miko-ask-row="([^"]+)"/g)].map(
         (match) => match[1],
       );
     return { h, crewmate, sent, taskId, arrive, rows, ninth: `pr-${WRITE_ASK_CAP + 1}` };
@@ -712,7 +712,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
 
     const card = restarted.cards.get(`integration-ask-${ninth}`);
     expect(card?.body).toContain(`throwaway pull request ${WRITE_ASK_CAP + 1} for`);
-    expect(card?.body).not.toContain("data-inf-asks-more");
+    expect(card?.body).not.toContain("data-miko-asks-more");
     expect(restarted.cards.get("integration-ask-pr-1")).toBeUndefined();
     expect(sent).toEqual([]);
     expect(replayed).toEqual([]);
@@ -757,7 +757,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     await tick();
 
     const body = restarted.cards.get(`integration-ask-${ninth}`)?.body ?? "";
-    expect([...body.matchAll(/data-inf-ask-row="([^"]+)"/g)].map((m) => m[1])).toEqual([
+    expect([...body.matchAll(/data-miko-ask-row="([^"]+)"/g)].map((m) => m[1])).toEqual([
       ninth,
       `pr-${WRITE_ASK_CAP + 2}`,
     ]);
@@ -772,7 +772,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
 
     const alone = h.supervisor.cards.get(`integration-ask-${ninth}`)?.body;
     expect(alone).toContain(`throwaway pull request ${WRITE_ASK_CAP + 1} for`);
-    expect(alone).not.toContain("data-inf-asks-more");
+    expect(alone).not.toContain("data-miko-asks-more");
     expect(arrive(WRITE_ASK_CAP + 2)).toBe(true);
     await tick();
     expect(rows(h.supervisor.cards, `integration-ask-${ninth}`)).toEqual([
@@ -825,7 +825,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     expect(
       [
         ...(h.supervisor.cards.get("integration-ask-pr-1")?.body ?? "").matchAll(
-          /data-inf-ask-row="([^"]+)"/g,
+          /data-miko-ask-row="([^"]+)"/g,
         ),
       ].map((match) => match[1]),
     ).toEqual(["pr-1", "pr-2", "pr-3"]);
@@ -925,7 +925,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
         more: 2,
       },
     );
-    expect(card.body).toContain('data-inf-asks-more="2"');
+    expect(card.body).toContain('data-miko-asks-more="2"');
   });
 });
 
@@ -1046,7 +1046,7 @@ describe("a reader's web pages on its approval card", () => {
     expect(card?.title).toBe(cardReaderAsksTitle({ place: "GitHub" }));
     const rows = [
       ...(card?.body ?? "").matchAll(
-        /data-inf-ask-row="([^"]+)"[\s\S]*?inf-ask-call inf-mono">([^<]+)</g,
+        /data-miko-ask-row="([^"]+)"[\s\S]*?miko-ask-call miko-mono">([^<]+)</g,
       ),
     ].map((match) => [match[1], match[2]]);
     expect(rows).toEqual([
@@ -1099,7 +1099,7 @@ describe("a place's own question on its confirmation card", () => {
   // message, its question line and its four choices in Google's order.
   const question = {
     message: "**Send an email** to lena@ortiz-studio.com?\n\nSubject: Paid <invoice 2214>",
-    question: "Allow Infinitary to use send_message for these recipients?",
+    question: "Allow Miko Crew to use send_message for these recipients?",
     options: [
       { value: "ALLOW_ONCE", label: "Allow once" },
       { value: "ALLOW_AUDIENCE_ALWAYS", label: "Always allow for these recipients" },
@@ -1143,9 +1143,9 @@ describe("a place's own question on its confirmation card", () => {
     const cardId = `integration-ask-${confirm.id}`;
     const card = h.supervisor.cards.get(cardId);
     expect(h.supervisor.cards.get(`integration-ask-${waiting.id}`)?.body).toContain(
-      `data-inf-ask-row="${later.id}"`,
+      `data-miko-ask-row="${later.id}"`,
     );
-    expect(card?.body).not.toContain("data-inf-ask-row");
+    expect(card?.body).not.toContain("data-miko-ask-row");
     expect(card?.title).toBe(integrationsConfirmTitle({ asker: "Gmail", action: "Send an email" }));
     // Google's Markdown bold shows as bold, and its other words as text, never markup.
     expect(card?.body).toContain(
@@ -1188,7 +1188,7 @@ describe("a place's own question on its confirmation card", () => {
 
   // INF-9048, the captain's answer "Always allow this tool: one question per send after one
   // click": on Gmail's question about the send itself, Always allow this tool is the default
-  // while Infinitary asks before each send, and Allow once while the action is Always allowed;
+  // while Miko Crew asks before each send, and Allow once while the action is Always allowed;
   // the card is drawn again when the captain changes that rule.
   it("makes Always allow this tool the default on a send's own question while the action asks, and follows the rule", async () => {
     let rule: "ask" | "allow" = "ask";
@@ -1245,7 +1245,7 @@ describe("a place's own question on its confirmation card", () => {
       "Always allow this tool ghost",
       "Don't allow secondary",
     ]);
-    // INF-10361: at Always allowed nothing of Infinitary's asks, so the Always line says
+    // INF-10361: at Always allowed nothing of Miko Crew's asks, so the Always line says
     // that after an Always choice nothing asks before the send.
     expect(drawn().body).toContain(escapeCardText(integrationsConfirmNothingAsks(words)));
     // INF-10361: Google's question is the only one before the call, so it shows the crewmate's reason.
@@ -1261,7 +1261,7 @@ describe("a place's own question on its confirmation card", () => {
 
   // INF-9048: "Reads and step questions keep Allow once", and so does a question kept before
   // the app named the call it asks about, whatever the action's rule. The captain's answer on
-  // its review: "Keep Allow once when Infinitary did not ask about that send".
+  // its review: "Keep Allow once when Miko Crew did not ask about that send".
   it("keeps Allow once the default on a read step's question, a read's, one kept before it named its call, and a send the app ran with no card of its own", async () => {
     const h = setup(fakeCrewmate(), {
       integrations: {
@@ -1444,7 +1444,7 @@ describe("a place's own question on its confirmation card", () => {
     const step = {
       ...question,
       message: "**Read** this email?",
-      question: "Allow Infinitary to use get_message for this email?",
+      question: "Allow Miko Crew to use get_message for this email?",
       step: "get_message",
     };
     const card = integrationApprovalCard(

@@ -1,18 +1,18 @@
 ---
 source:
   start:
-    "dd5e4d499e16b2ff"
+    "108ff08e617910a7"
   "#how-a-task-goes":
     "d7909d8012fdfc1e"
   "#your-own":
-    "f3732e6db15a8581"
+    "f11ba510fa4740db"
   "#next":
-    "f5989e32022b6bee"
-title: Infinitary là gì
-description: Infinitary là studio AI của riêng bạn, một ứng dụng máy tính nơi một thuyền phó và một thủy thủ đoàn gồm các thủy thủ AI làm việc ngay trên máy tính của bạn.
+    "a3c8a6199586efae"
+title: Miko Crew là gì
+description: Miko Crew là studio AI của riêng bạn, một ứng dụng máy tính nơi một thuyền phó và một thủy thủ đoàn gồm các thủy thủ AI làm việc ngay trên máy tính của bạn.
 ---
 
-Infinitary là studio AI của riêng bạn.
+Miko Crew là studio AI của riêng bạn.
 Đây là một ứng dụng máy tính cho macOS, Linux và Windows.
 Bạn trò chuyện với một thuyền phó, và một thủy thủ đoàn gồm các thủy thủ AI làm việc.
 
@@ -29,20 +29,20 @@ Thủy thủ đoàn chỉ mang về đúng những gì bạn cần biết, để
 
 ## Của riêng bạn {#your-own}
 
-Infinitary chạy trên máy tính của bạn, thông qua các gói đăng ký AI bạn đã có.
+Miko Crew chạy trên máy tính của bạn, thông qua các gói đăng ký AI bạn đã có.
 
 - **Máy tính của bạn.**
   Thuyền phó, thủy thủ đoàn và các dự án của bạn đều ở trên máy tính của bạn.
   Công việc diễn ra trong các bản sao làm việc của chính các dự án của bạn.
 - **Gói đăng ký của bạn.**
-  Infinitary hoạt động thông qua các gói đăng ký bạn đã có.
+  Miko Crew hoạt động thông qua các gói đăng ký bạn đã có.
   Không có tín dụng và không tính phí theo lượng dùng: hóa đơn của nhà cung cấp chính là hóa đơn mô hình của bạn.
 - **Hồ sơ của bạn.**
   Mỗi tác vụ để lại một hồ sơ: bạn đã yêu cầu gì, điều gì đã thay đổi, bằng chứng và bạn đã quyết định ra sao.
 
 ## Tiếp theo {#next}
 
-- [Cài đặt Infinitary](/vi/install/)
+- [Cài đặt Miko Crew](/vi/install/)
 - [Lần khởi chạy đầu tiên](/vi/first-launch/)
 - [Tác vụ đầu tiên của bạn](/vi/your-first-task/)
 - [Những gì bạn có thể yêu cầu](/vi/what-you-can-ask-for/)

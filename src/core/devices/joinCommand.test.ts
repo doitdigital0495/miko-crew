@@ -92,7 +92,7 @@ function recordWords(record: string, background: string): string {
 
 /** A stand-in Firstmate bundle: its program writes down its words and its bundle's marker, then answers `exit`. */
 function standInBundle(record: string, exit = 0): string {
-  const bundle = join(scratchDir("infinitary-command-app-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("miko-crew-command-app-"), "Firstmate 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
   writeFileSync(join(bundle, "Contents", "Resources", "marker"), "the home's own copy\n");
@@ -125,7 +125,7 @@ async function home(
   } = {},
 ) {
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-command-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-command-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     ...(options.now ? { now: options.now } : {}),
@@ -187,7 +187,7 @@ const MAC = {
 
 function macUname(): string {
   if (process.platform === "darwin") return "";
-  const bin = scratchDir("infinitary-command-mac-bin-");
+  const bin = scratchDir("miko-crew-command-mac-bin-");
   writeFileSync(join(bin, "uname"), "#!/bin/sh\necho Darwin\n", { mode: 0o755 });
   return `${bin}:`;
 }
@@ -230,7 +230,7 @@ type LinuxStandIns = {
  * it was asked. Its sudo runs what it is given as this user, as root would.
  */
 function linuxTools(has: LinuxStandIns): string {
-  const bin = scratchDir("infinitary-command-linux-bin-");
+  const bin = scratchDir("miko-crew-command-linux-bin-");
   const tool = (name: string, lines: readonly string[]) =>
     writeFileSync(join(bin, name), ["#!/bin/sh", ...lines, ""].join("\n"), { mode: 0o755 });
   const lacks = new Set(has.lacks ?? []);
@@ -260,11 +260,11 @@ function linuxTools(has: LinuxStandIns): string {
       ...(has.installs ? [`cp ${record("program")} ${shellWord(has.installs.program)}`] : []),
       // dpkg's own rows: a package half configured, or only one the package needs.
       ...(has.apt.fails === "part"
-        ? [`echo "iF  infinitary 1.0 amd64 Infinitary" >> ${record("dpkg")}`, "exit 100"]
+        ? [`echo "iF  infinitary 1.0 amd64 Miko Crew" >> ${record("dpkg")}`, "exit 100"]
         : []),
       ...(has.apt.fails === "needs"
         ? [
-            `echo "ii  libneeds 1.0 amd64 A package Infinitary needs" >> ${record("dpkg")}`,
+            `echo "ii  libneeds 1.0 amd64 A package Miko Crew needs" >> ${record("dpkg")}`,
             "exit 100",
           ]
         : []),
@@ -331,13 +331,13 @@ function linuxTools(has: LinuxStandIns): string {
 }
 
 /**
- * A stand-in for the program an installed Infinitary runs from: it answers
+ * A stand-in for the program an installed Miko Crew runs from: it answers
  * its version, and writes down how it was started to join.
  */
 function packageProgram(version: string, record: string, background = "running", exit = 0): string {
   return [
     "#!/bin/sh",
-    `if [ "$1 $2" = "work version" ]; then echo "Infinitary ${version} · contract 11.0.0"; exit 0; fi`,
+    `if [ "$1 $2" = "work version" ]; then echo "Miko Crew ${version} · contract 11.0.0"; exit 0; fi`,
     recordWords(record, background),
     exit === 0 ? 'echo "Joined (stand-in)."' : `echo "Did not join (stand-in)."; exit ${exit}`,
     "",
@@ -363,11 +363,11 @@ function run(
         // no-package cases never run `/usr/bin/infinitary`; scratch package
         // cases still pass an explicit `linux.packageBin`.
         PATH: `${tools}${pathWithout("/usr/bin:/bin:/usr/sbin:/sbin")}`,
-        HOME: scratchDir("infinitary-command-user-"),
+        HOME: scratchDir("miko-crew-command-user-"),
         LANG: "en_US.UTF-8",
         ...env,
       },
-      cwd: scratchDir("infinitary-command-cwd-"),
+      cwd: scratchDir("miko-crew-command-cwd-"),
     });
     let out = "";
     child.stdout.on("data", (chunk) => {
@@ -405,7 +405,7 @@ const longestAddress = (n: number) =>
 
 describe("the command that adds another Mac", () => {
   it("asks first, then gets Firstmate from this Mac with the link, starts it to join, and leaves nothing behind", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const command = joinCommand({
@@ -424,7 +424,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk("MacBook Pro", ME),
-        "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+        "Type yes to agree: Getting Miko Crew from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -448,7 +448,7 @@ describe("the command that adds another Mac", () => {
   // Terminal before it agrees (docs/devices.md, "Choosing what it can do").
   it("asks with what the computer will do when its link grants only one part", async () => {
     const at = await home({
-      bundle: standInBundle(join(scratchDir("infinitary-command-record-"), "started")),
+      bundle: standInBundle(join(scratchDir("miko-crew-command-record-"), "started")),
     });
     const link = parsePairingLink((await at.invite()).link);
     for (const can of ["work", "control"] as const) {
@@ -527,7 +527,7 @@ describe("the command that adds another Mac", () => {
   });
 
   it("tries every address a link carries until one answers, and joins there with the longest name in its words", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const link = parsePairingLink(invite.link);
@@ -542,7 +542,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk(LONGEST_NAME, ME),
-        `Type yes to agree: Getting Infinitary from ${LONGEST_NAME}… done.`,
+        `Type yes to agree: Getting Miko Crew from ${LONGEST_NAME}… done.`,
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -551,7 +551,7 @@ describe("the command that adds another Mac", () => {
   });
 
   it("changes nothing on a no, and asks nothing of a Mac that is out of reach or is not that Mac", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const command = (link: string) => joinCommand({ ...MAC, link });
@@ -586,12 +586,12 @@ describe("the command that adds another Mac", () => {
 
   it("says a command was used, expired or stopped, and gets nothing", async () => {
     let now = 1_000_000;
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ now: () => now, bundle: standInBundle(record) });
     const command = (link: string) => joinCommand({ ...MAC, link });
     const tail = (lines: readonly string[]) => [
       ...macAsk("MacBook Pro", ME),
-      "Type yes to agree: Getting Infinitary from MacBook Pro… ",
+      "Type yes to agree: Getting Miko Crew from MacBook Pro… ",
       ...lines,
       "",
     ];
@@ -621,7 +621,7 @@ describe("the command that adds another Mac", () => {
   });
 
   it("reads every value as words, so a Mac's name cannot change what runs", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const name = `Sam's "$(touch /tmp/x)" \`id\` Mac`;
@@ -691,9 +691,9 @@ describe.runIf(process.platform === "darwin")(
         .join("\n");
 
     it("asks first, downloads it there with its count, checks it, and joins with it, getting nothing from this Mac", async () => {
-      const record = join(scratchDir("infinitary-command-record-"), "started");
+      const record = join(scratchDir("miko-crew-command-record-"), "started");
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-home-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-home-"), "x")),
       });
       const release = await published(record, 100);
       const invite = await at.invite();
@@ -740,9 +740,9 @@ describe.runIf(process.platform === "darwin")(
       ["did not match", "corrupt", true],
       ["could not be got", "fail", false],
     ] as const)("gets this Mac's copy at once when the download %s", async (_, mode, mismatch) => {
-      const record = join(scratchDir("infinitary-command-record-"), "started");
+      const record = join(scratchDir("miko-crew-command-record-"), "started");
       const at = await home({ bundle: standInBundle(record) });
-      const release = await published(join(scratchDir("infinitary-command-release-"), "x"));
+      const release = await published(join(scratchDir("miko-crew-command-release-"), "x"));
       release.mode(mode);
       const invite = await at.invite();
       const { out, code } = await run(
@@ -755,7 +755,7 @@ describe.runIf(process.platform === "darwin")(
       const lines = shown(out).split("\n");
       expect(lines.slice(-4)).toEqual([
         commandDownloadFallback("MacBook Pro", mismatch),
-        "Getting Infinitary from MacBook Pro… done.",
+        "Getting Miko Crew from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ]);
@@ -770,10 +770,10 @@ describe.runIf(process.platform === "darwin")(
       const RESERVE_MS = (60 + SIZE / (1024 * 1024)) * 1000;
 
       it("stops downloading once only that is left of its link, and gets this Mac's copy in time", async () => {
-        const record = join(scratchDir("infinitary-command-record-"), "started");
+        const record = join(scratchDir("miko-crew-command-record-"), "started");
         const at = await home({ bundle: standInBundle(record) });
         const release = await published(
-          join(scratchDir("infinitary-command-release-"), "x"),
+          join(scratchDir("miko-crew-command-release-"), "x"),
           0,
           SIZE,
         );
@@ -790,7 +790,7 @@ describe.runIf(process.platform === "darwin")(
         expect(shown(out)).toContain(
           [
             commandDownloadFallback("MacBook Pro", false),
-            "Getting Infinitary from MacBook Pro… done.",
+            "Getting Miko Crew from MacBook Pro… done.",
           ].join("\n"),
         );
         // The stalled transfer went with the command's downloader.
@@ -798,9 +798,9 @@ describe.runIf(process.platform === "darwin")(
       });
 
       it("downloads while more is left than a copy of its size needs, though under two minutes", async () => {
-        const record = join(scratchDir("infinitary-command-record-"), "started");
+        const record = join(scratchDir("miko-crew-command-record-"), "started");
         const at = await home({
-          bundle: standInBundle(join(scratchDir("infinitary-command-home-"), "x")),
+          bundle: standInBundle(join(scratchDir("miko-crew-command-home-"), "x")),
         });
         const release = await published(record, 0, SIZE);
         const invite = await at.invite();
@@ -821,15 +821,15 @@ describe.runIf(process.platform === "darwin")(
 
     // INF-369 N1, the captain's choice: links for commands that download last longer from the start.
     it("downloads today's 401 MB app where a ten-minute link would already have fallen back", async () => {
-      /** Infinitary 0.4.2-alpha.3's universal zip, as its release states it (INF-322). */
+      /** Miko Crew 0.4.2-alpha.3's universal zip, as its release states it (INF-322). */
       const TODAYS_APP_BYTES = 420_615_960;
       // Made 140 seconds ago: a ten-minute link would keep too little of what
       // is left for a copy of this size from this Mac, so it would stop at once.
       const at = await home({
         now: () => Date.now() - 140_000,
-        bundle: standInBundle(join(scratchDir("infinitary-command-home-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-home-"), "x")),
       });
-      const release = await published(join(scratchDir("infinitary-command-release-"), "x"));
+      const release = await published(join(scratchDir("miko-crew-command-release-"), "x"));
       release.mode("hang");
       release.stateSize(TODAYS_APP_BYTES);
       const invite = await at.invite(DOWNLOAD_COMMAND_LINK_TTL_MS);
@@ -859,9 +859,9 @@ describe.runIf(process.platform === "darwin")(
 
     it("says a command was used or expired before it downloads anything", async () => {
       let now = 1_000_000;
-      const record = join(scratchDir("infinitary-command-record-"), "started");
+      const record = join(scratchDir("miko-crew-command-record-"), "started");
       const at = await home({ now: () => now, bundle: standInBundle(record) });
-      const release = await published(join(scratchDir("infinitary-command-release-"), "x"));
+      const release = await published(join(scratchDir("miko-crew-command-release-"), "x"));
       const said = (lines: readonly string[]) =>
         [
           ...macAsk("MacBook Pro", ME),
@@ -896,9 +896,9 @@ describe.runIf(process.platform === "darwin")(
 describe("the command run on a Linux computer", () => {
   /** A Linux computer's own files the command reads, none of them there unless a test writes them. */
   function linuxFiles() {
-    const dir = scratchDir("infinitary-command-linux-files-");
+    const dir = scratchDir("miko-crew-command-linux-files-");
     return {
-      record: scratchDir("infinitary-command-linux-record-"),
+      record: scratchDir("miko-crew-command-linux-record-"),
       linux: { osRelease: join(dir, "os-release"), packageBin: join(dir, "infinitary") },
     };
   }
@@ -908,7 +908,7 @@ describe("the command run on a Linux computer", () => {
       : [];
 
   it("stops before anything where the AppImage would run without its sandbox, and asks as before where it would not", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const files = linuxFiles();
@@ -939,7 +939,7 @@ describe("the command run on a Linux computer", () => {
   // INF-1181's accepted plan: on other Linux, the command names what is missing before asking yes.
   it("names the libraries the AppImage lacks, with the one apt line that installs them, before it asks or gets anything", async () => {
     const at = await home({
-      bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+      bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
     });
     const invite = await at.invite();
     const files = linuxFiles();
@@ -958,16 +958,16 @@ describe("the command run on a Linux computer", () => {
     expect(at.fetched()).toBe(0);
   });
 
-  // INF-1181's accepted plan: an installed Infinitary joins with no download; after it joins,
+  // INF-1181's accepted plan: an installed Miko Crew joins with no download; after it joins,
   // the work keeps running after logout, or the join names the one sudo line (captain's "linger" pick).
   it.each([
     ["keeps its work on after logout where systemd lets it", "allowed", true],
     ["names the one sudo line where systemd does not let it", "refused", false],
   ] as const)(
-    "joins with an Infinitary installed there, gets nothing, and %s",
+    "joins with a Miko Crew installed there, gets nothing, and %s",
     async (_, linger, on) => {
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
@@ -993,7 +993,7 @@ describe("the command run on a Linux computer", () => {
     "says nothing about after logout where the join's work is not in the background (%s)",
     async (background) => {
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
@@ -1018,10 +1018,10 @@ describe("the command run on a Linux computer", () => {
     ["the line that updates its Ubuntu package", true],
     ["the version alone where no Ubuntu package installed it", false],
   ] as const)(
-    "stops when the Infinitary installed there is another version, naming %s",
+    "stops when the Miko Crew installed there is another version, naming %s",
     async (_, dpkg) => {
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
@@ -1045,7 +1045,7 @@ describe("the command run on a Linux computer", () => {
     },
   );
 
-  describe("on Ubuntu 24.04 with no Infinitary", () => {
+  describe("on Ubuntu 24.04 with no Miko Crew", () => {
     /** A home that sends the Ubuntu package it was asked for, and an Ubuntu computer that lacks it. */
     async function ubuntu(
       sudo: "free" | "password" | "no",
@@ -1058,11 +1058,11 @@ describe("the command run on a Linux computer", () => {
         sudoSays?: string;
       } = {},
     ) {
-      const deb = join(scratchDir("infinitary-command-deb-"), "infinitary.deb");
+      const deb = join(scratchDir("miko-crew-command-deb-"), "infinitary.deb");
       writeFileSync(deb, "the home's Ubuntu package\n");
       const asked: (string | undefined)[] = [];
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
         build: async (system, chip, kind) => {
           asked.push(`${system} ${chip} ${kind}`);
           if (kind !== "deb") return null;
@@ -1098,7 +1098,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Miko Crew from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           // The install turned linger on in the same sudo step.
@@ -1134,7 +1134,7 @@ describe("the command run on a Linux computer", () => {
 
     it("prints the chip-matched Ubuntu update line on version mismatch and refuses unsupported chips", async () => {
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
@@ -1193,7 +1193,7 @@ describe("the command run on a Linux computer", () => {
 
     it("checks AArch64 libraries with ldconfig on arm64 Linux", async () => {
       const at = await home({
-        bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
+        bundle: standInBundle(join(scratchDir("miko-crew-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
@@ -1222,7 +1222,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Miko Crew from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           ...afterLogout(ME, false),
@@ -1284,7 +1284,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Miko Crew from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Did not join (stand-in).",
           ...lingerStays(ME),
@@ -1339,7 +1339,7 @@ describe("the command run on a Linux computer", () => {
 
 describe("the command that runs work as another user on this Mac", () => {
   it("starts this Mac's own app in its work mode with the link", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const bundle = standInBundle(record);
     const at = await home();
     const invite = await at.invite();
@@ -1368,7 +1368,7 @@ describe("the command that runs work as another user on this Mac", () => {
 
 // INF-4260's plan, piece 10 (the captain: "Yes, as part of piece 10"): a
 // second Windows account on the home's PC runs its work. Windows installs
-// Infinitary for each account in its own folder, which no other account may
+// Miko Crew for each account in its own folder, which no other account may
 // read, so the line for PowerShell starts that account's own copy.
 describe("the command that runs work as another Windows account on this PC", () => {
   const link = "infinitary://pair?v=1&k=work&at=127.0.0.1%3A41744&key=abc&code=x'y";
@@ -1448,7 +1448,7 @@ describe("getting Firstmate from this Mac", () => {
   }
 
   it("sends the app only for an open link made for a computer that runs work, and never spends it", async () => {
-    const record = join(scratchDir("infinitary-command-record-"), "started");
+    const record = join(scratchDir("miko-crew-command-record-"), "started");
     const at = await home({ bundle: standInBundle(record) });
     const invite = await at.invite();
     const code = parsePairingLink(invite.link).code;

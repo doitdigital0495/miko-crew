@@ -71,7 +71,7 @@ test("the work notice stays aside under a maximized card, folds to a quiet line,
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:devices:this-mac", BLOCKED);
+  bridge.answer("miko:devices:this-mac", BLOCKED);
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -109,7 +109,7 @@ test("the work notice stays aside under a maximized card, folds to a quiet line,
   (noticeButton(m.viewWorkNotNow()) as HTMLElement).focus();
   await userEvent.keyboard("{Enter}");
   await expect.poll(notice).toBeNull();
-  bridge.push("inf:devices:this-mac", {
+  bridge.push("miko:devices:this-mac", {
     ...BLOCKED,
     workSetup: { state: "blocked", reason: "local-network" },
   });
@@ -120,9 +120,9 @@ test("the work notice stays aside under a maximized card, folds to a quiet line,
   (noticeButton(m.viewWorkNotNow()) as HTMLElement).focus();
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => draws(line())).toBe(true);
-  bridge.push("inf:devices:this-mac", { ...BLOCKED, workSetup: undefined });
+  bridge.push("miko:devices:this-mac", { ...BLOCKED, workSetup: undefined });
   await expect.poll(line).toBeNull();
-  bridge.push("inf:devices:this-mac", {
+  bridge.push("miko:devices:this-mac", {
     ...BLOCKED,
     workSetup: { state: "blocked", reason: "local-network" },
   });

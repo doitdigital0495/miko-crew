@@ -39,7 +39,7 @@ import { pressKey } from "./windowKeys";
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
 test("a continued pull request shows its checks and merges an unchanged conflict repair on the original click", async () => {
-  const userDataDir = scratchDir("infinitary-continued-merge-");
+  const userDataDir = scratchDir("miko-crew-continued-merge-");
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
   git("init", "--initial-branch=main", repoDir);
@@ -184,7 +184,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
 test("each pull request keeps its own saved story, and a kept approval republishes the second one's at its unchanged repair before merging it (INF-2546)", async () => {
-  const userDataDir = scratchDir("infinitary-storied-changes-");
+  const userDataDir = scratchDir("miko-crew-storied-changes-");
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
   git("init", "--initial-branch=main", repoDir);

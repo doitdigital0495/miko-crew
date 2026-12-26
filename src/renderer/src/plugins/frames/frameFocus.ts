@@ -282,7 +282,7 @@ export function whenFrameHoldsFocus(
  * main process. After the shell put focus on a frame element itself, the
  * page goes on naming that frame when the captain's click moves focus
  * straight into another one (`focusFrame`, `giveFocusBack`), so a page that never names
- * this frame asks where Chromium itself has focus (`inf:frames:focused`),
+ * this frame asks where Chromium itself has focus (`miko:frames:focused`),
  * which only his click or key moves into a frame (FRAME_ALLOW).
  */
 export function frameHoldsFocus(frame: () => HTMLIFrameElement | null): Promise<boolean> {
@@ -298,5 +298,5 @@ export function frameHoldsFocus(frame: () => HTMLIFrameElement | null): Promise<
 
 async function chromiumFocusIn(frame: HTMLIFrameElement | null): Promise<boolean> {
   if (!frame?.name) return false;
-  return (await window.infinitary.plugins.focusedFrame()) === frame.name;
+  return (await window.mikocrew.plugins.focusedFrame()) === frame.name;
 }

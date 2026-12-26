@@ -27,7 +27,7 @@ import { noteDone } from "./stack";
  */
 
 function initGitRepo(): string {
-  const dir = scratchDir("infinitary-repo-");
+  const dir = scratchDir("miko-crew-repo-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git("config", "user.name", "Test");
@@ -54,7 +54,7 @@ test("each formation becomes a galaxy past 48 crew on its own count, and home gl
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 800 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const computerOf = (id: string) =>
       board.tasks.find((task) => task.id === id)?.executionDeviceId ?? "";
     const large = computerOf("sample-1-0");
@@ -66,7 +66,7 @@ test("each formation becomes a galaxy past 48 crew on its own count, and home gl
     });
 
     const repo = initGitRepo();
-    await page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+    await page.evaluate((path) => window.mikocrew.repos.setup({ kind: "adopt", path }), repo);
     const title = `survey in ${basename(repo)}`;
     const input = promptInput(page);
 

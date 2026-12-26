@@ -26,7 +26,7 @@ vi.mock("node:crypto", async (load) => {
 });
 
 async function fixture() {
-  const dir = scratchDir("inf-validation-proof-");
+  const dir = scratchDir("miko-validation-proof-");
   const root = {
     taskId: "proof-task",
     worktree: join(dir, "worktree"),
@@ -170,7 +170,7 @@ describe("INF-125 selected proof custody", () => {
 
   it("refuses arbitrary files outside the evidence home and whole databases", async () => {
     const { root, input } = await fixture();
-    const outside = join(scratchDir("inf-other-proof-"), "record.json");
+    const outside = join(scratchDir("miko-other-proof-"), "record.json");
     await writeFile(outside, "{}");
     await expect(
       keepValidationEvidence(

@@ -49,7 +49,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-parity-");
+    userDataDir = scratchDir("miko-crew-parity-");
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-parity-quota-", []);
     core = await startCore({
@@ -101,17 +101,17 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .map((task) => task.title),
     };
   };
-  const appearance = () => core.dispatch("inf:settings:appearance:get", []);
+  const appearance = () => core.dispatch("miko:settings:appearance:get", []);
 
   it("plays and stops music, and sets card size, language and usage units, each alone", async () => {
     const off = await appearance();
     const played = await asked("ambient-music", { on: true });
     // INF-6406: on true and on false turn the same switch the sound button turns.
     expect(await appearance()).toEqual({ ...off, ambientMusic: true, ambientVolume: 40 });
-    // INF-10333: the default style is named Infinitary, as the captain renamed it (INF-8184).
-    expect(played.lines).toEqual(["ambient music on, volume 40%, style Infinitary"]);
+    // INF-10333: the default style is named Miko Crew, as the captain renamed it (INF-8184).
+    expect(played.lines).toEqual(["ambient music on, volume 40%, style Miko Crew"]);
     expect((await asked("ambient-music", { on: false })).lines).toEqual([
-      "ambient music off, volume 40%, style Infinitary",
+      "ambient music off, volume 40%, style Miko Crew",
     ]);
     expect((await appearance()).ambientMusic).toBe(false);
 
@@ -152,12 +152,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(grouped.lines).toEqual(["Crew animation grouped by project"]);
     const before = new Set(operations().map((task) => task.id));
     expect(
-      await core.dispatch("inf:settings:crew-grouping:set", [{ grouping: "computer" }]),
+      await core.dispatch("miko:settings:crew-grouping:set", [{ grouping: "computer" }]),
     ).toEqual({
       grouping: "computer",
     });
     expect((await appearance()).crewGrouping).toBeUndefined();
-    expect(await core.dispatch("inf:settings:crew-grouping:get", [])).toEqual({
+    expect(await core.dispatch("miko:settings:crew-grouping:get", [])).toEqual({
       grouping: "computer",
     });
     expect(
@@ -167,7 +167,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     ).toEqual(["Crew animation grouped by computer"]);
   });
 
-  // INF-10333, from the captain's rename of the default style to Infinitary
+  // INF-10333, from the captain's rename of the default style to Miko Crew
   // (INF-8184): the music's Activity line names a style as Settings names it,
   // a shipped one by its name in the reader's language and an own one by its
   // saved name, while the saved id stays cold-sleep.
@@ -178,7 +178,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const event = payload as FmEvent;
       // The own style saved below writes its own line, which is not the music's.
       const music = event.type === "personalized" && event.text.startsWith("ambient music");
-      const line = channel === "inf:event" && music ? feedLineFrom(event) : null;
+      const line = channel === "miko:event" && music ? feedLineFrom(event) : null;
       if (line) lines.push(inLanguage("de", () => wordedLine(line)));
     });
     try {
@@ -190,20 +190,20 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const own: OwnStyle = JSON.parse(
         readFileSync(join(process.cwd(), "src/renderer/src/ambient/own-samples/lofi.json"), "utf8"),
       );
-      await core.dispatch("inf:settings:own-list:set", [
+      await core.dispatch("miko:settings:own-list:set", [
         { styles: [{ ...own, id: ownStyleId(own.name) }] },
       ]);
       const late = await asked("ambient-music", { on: false, style: ownStyleId(own.name) });
       expect(late.lines).toEqual(["ambient music off, volume 40%, style Late shift"]);
       expect(lines).toEqual([
-        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Infinitary",
+        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Miko Crew",
         "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Sternenfahrt",
         "Erster Offizier · Ambient-Musik aus, Lautstärke 40 %, Stil Late shift",
       ]);
     } finally {
       detach();
-      await core.dispatch("inf:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("miko:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
+      await core.dispatch("miko:settings:appearance:set", [was]);
     }
   });
 
@@ -236,7 +236,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const said: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized") said.push(event.text);
+      if (channel === "miko:event" && event.type === "personalized") said.push(event.text);
     });
     try {
       let saved: Awaited<ReturnType<typeof asked>> | undefined;
@@ -277,7 +277,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(ownLines()).toBe(2);
     } finally {
       detach();
-      await core.dispatch("inf:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
+      await core.dispatch("miko:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
     }
   });
 
@@ -347,8 +347,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(after.colorTheme).toBeUndefined();
       expect(after.ownColorThemes).toBeUndefined();
     } finally {
-      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("miko:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("miko:settings:appearance:set", [was]);
     }
   });
 
@@ -368,9 +368,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       },
     };
     try {
-      expect(await core.dispatch("inf:settings:own-themes:get", [])).toEqual({ themes: [] });
+      expect(await core.dispatch("miko:settings:own-themes:get", [])).toEqual({ themes: [] });
       await asked("own-theme", { save: terminal });
-      const { themes } = await core.dispatch("inf:settings:own-themes:get", []);
+      const { themes } = await core.dispatch("miko:settings:own-themes:get", []);
       expect(themes).toEqual([
         {
           id: "own-old-terminal",
@@ -387,10 +387,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         },
       ]);
       await asked("own-theme", { remove: "Old terminal" });
-      expect(await core.dispatch("inf:settings:own-themes:get", [])).toEqual({ themes: [] });
+      expect(await core.dispatch("miko:settings:own-themes:get", [])).toEqual({ themes: [] });
     } finally {
-      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("miko:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("miko:settings:appearance:set", [was]);
     }
   });
 
@@ -407,21 +407,21 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("changes dictation in the captain's words, keeping what it leaves out", async () => {
-    const was = await core.dispatch("inf:settings:dictation:get", []);
+    const was = await core.dispatch("miko:settings:dictation:get", []);
     const turned = await asked("dictation", { enabled: !was.enabled }, "Turn dictation off.");
-    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
+    expect(await core.dispatch("miko:settings:dictation:get", [])).toEqual({
       ...was,
       enabled: !was.enabled,
     });
     expect(turned.lines).toHaveLength(1);
-    await core.dispatch("inf:settings:dictation:set", [was]);
+    await core.dispatch("miko:settings:dictation:set", [was]);
   });
 
   it("picks a panel to its slot's edge, then puts every panel back where it asks to be", async () => {
     const [first] = knownPanels(core.services.personal.snapshot());
     if (!first) throw new Error("The core knows no panel");
     const pick = await asked("panel", { surface: first.id, pick: true });
-    expect((await core.dispatch("inf:settings:layout:get", [])).morePick).toBe(first.id);
+    expect((await core.dispatch("miko:settings:layout:get", [])).morePick).toBe(first.id);
     // A More pick is one line, even for a panel already at its slot's edge.
     expect(pick.lines).toHaveLength(1);
     await asked("panel", {
@@ -429,26 +429,26 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       rail: first.preferred.x === "left" ? "right" : "left",
     });
     const reset = await asked("panel", { reset: true });
-    const layout = await core.dispatch("inf:settings:layout:get", []);
+    const layout = await core.dispatch("miko:settings:layout:get", []);
     expect(layout.morePick).toBeUndefined();
     expect(layout.placements).toEqual({});
     expect(reset.lines).toHaveLength(1);
   });
 
   it("turns a decision model use off, and never on", async () => {
-    const use = (await core.dispatch("inf:settings:decisions", [])).uses?.find(
+    const use = (await core.dispatch("miko:settings:decisions", [])).uses?.find(
       (each) => each.kind !== "always-on" && each.on,
     );
     if (!use) throw new Error("No decision model use is on to turn off");
     const off = await asked("decision-use-off", { use: use.id });
     expect(
-      (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
+      (await core.dispatch("miko:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
     ).toBe(false);
     expect(off.lines).toEqual([`decision model use ${use.name} off`]);
     // The line's own request, asked for the other act, is refused and changes nothing.
     await expect(
-      core.dispatch("inf:decisions:use:set", [{ id: use.id, on: true }], {
+      core.dispatch("miko:decisions:use:set", [{ id: use.id, on: true }], {
         kind: "firstmate",
         wake: "captain",
         action: "decision-use-off",
@@ -456,11 +456,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       }),
     ).rejects.toThrow("stays with the captain");
     expect(
-      (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
+      (await core.dispatch("miko:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
     ).toBe(false);
     // The captain's own switch turns it back on, as Settings does.
-    await core.dispatch("inf:decisions:use:set", [{ id: use.id, on: true }]);
+    await core.dispatch("miko:decisions:use:set", [{ id: use.id, on: true }]);
   });
 
   it("checks a kept job, as its Check does", async () => {
@@ -486,11 +486,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const checked = await asked("kept-job-check", { id: "task-7-s1" });
     expect(checked.reply.answer).toEqual({ checked: "running" });
     expect(checked.lines).toEqual([`checked ${label}: running`]);
-    await core.dispatch("inf:automation:kept-forget", ["task-7-s1"]);
+    await core.dispatch("miko:automation:kept-forget", ["task-7-s1"]);
   });
 
   it("checks for updates and changes the update channel through the update checker", async () => {
-    const status = await core.dispatch("inf:update:status", []);
+    const status = await core.dispatch("miko:update:status", []);
     const newer = { ...status, latestVersion: "10.0.0", updateAvailable: true };
     const check = vi.spyOn(core.services.updateChecker, "checkNow").mockResolvedValue(newer);
     const checked = await asked("update-check", {});
@@ -523,17 +523,17 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       openExternal: async () => {},
     });
     try {
-      await core.dispatch("inf:accounts:rename", [account.id, "Grok work"]);
+      await core.dispatch("miko:accounts:rename", [account.id, "Grok work"]);
       const checked = await asked("models-check", { accountId: account.id });
       expect(checked.reply.answer).toEqual({ outcome: "checked" });
       expect(checked.lines).toEqual(["checked Grok work for new models: checked"]);
 
-      await core.dispatch("inf:accounts:set-enabled", [account.id, false]);
+      await core.dispatch("miko:accounts:set-enabled", [account.id, false]);
       const paused = await asked("models-check", { accountId: account.id });
       expect(paused.reply.answer).toEqual({ outcome: "none" });
       expect(paused.lines).toEqual([]);
     } finally {
-      await core.dispatch("inf:accounts:remove", [account.id]);
+      await core.dispatch("miko:accounts:remove", [account.id]);
     }
   });
 
@@ -567,8 +567,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(answer.text, action).toContain("Give the captain's words");
     }
     for (const [channel, args, action] of [
-      ["inf:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
-      ["inf:standby:name", ["mini", true], "copy-stop"],
+      ["miko:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
+      ["miko:standby:name", ["mini", true], "copy-stop"],
     ] as const)
       await expect(
         core.dispatch(channel, args as never, {
@@ -582,8 +582,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
 
   it("leaves the captain's own clicks on newly claimed requests as they were", async () => {
     const before = operations().length;
-    const copy = await core.dispatch("inf:standby:name", ["mini", true]);
-    const secrets = await core.dispatch("inf:secrets:action", [{ kind: "delete-history" }]);
+    const copy = await core.dispatch("miko:standby:name", ["mini", true]);
+    const secrets = await core.dispatch("miko:secrets:action", [{ kind: "delete-history" }]);
     // This core keeps no copies and has no Secrets turned on: each answers as Settings sees it.
     expect(copy).toEqual({ ok: false, text: STANDBY_WORDS.noCopies });
     expect(secrets.availability).toBe("not-enabled");
@@ -592,8 +592,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("keeps the captain's private values out of app_state (INF-5350, INF-5339)", async () => {
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
-    const sharing = await core.dispatch("inf:settings:sharing:get", []);
+    await core.dispatch("miko:settings:sharing:set", ["diagnostics", true]);
+    const sharing = await core.dispatch("miko:settings:sharing:get", []);
     const installId = sharing.diagnostics.installId;
     expect(installId).toBeTruthy();
     // A sign-in under way, a computer reached by its Remote Login and an MCP
@@ -646,7 +646,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       forgesView.mockRestore();
       devices.mockRestore();
       integrationsView.mockRestore();
-      await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
+      await core.dispatch("miko:settings:sharing:set", ["diagnostics", false]);
     }
   });
 
@@ -655,7 +655,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     ({ id: "mini", kind: "mac", name: "Mac mini", inReach: true, ...extra }) as DeviceView;
 
   it("follows the alpha releases through the update checker's own channel", async () => {
-    const status = await core.dispatch("inf:update:status", []);
+    const status = await core.dispatch("miko:update:status", []);
     let channel = status.channel;
     const checker = core.services.updateChecker;
     const hadSetChannel = checker.setChannel;
@@ -670,7 +670,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const changed = await asked("update-channel", { channel: "alpha" });
       expect(setChannel).toHaveBeenCalledWith("alpha");
-      expect((await core.dispatch("inf:update:status", [])).channel).toBe("alpha");
+      expect((await core.dispatch("miko:update:status", [])).channel).toBe("alpha");
       expect(changed.lines).toEqual(["updates follow the alpha releases"]);
     } finally {
       read.mockRestore();
@@ -678,7 +678,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  it("makes the Infinitary command's link while it is offered", async () => {
+  it("makes the Miko Crew command's link while it is offered", async () => {
     let state: "offered" | "linked" = "offered";
     const real = core.services.integrations.view();
     const view = vi.spyOn(core.services.integrations, "view").mockImplementation(
@@ -711,7 +711,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const made = await asked("inbox-link", {});
       expect(link).toHaveBeenCalledTimes(1);
-      expect(made.lines).toEqual(["Infinitary command link linked"]);
+      expect(made.lines).toEqual(["Miko Crew command link linked"]);
     } finally {
       view.mockRestore();
       link.mockRestore();
@@ -741,7 +741,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("ends a permission to read secrets by its id, in the captain's words", async () => {
-    const real = await core.dispatch("inf:secrets:view", []);
+    const real = await core.dispatch("miko:secrets:view", []);
     const read = {
       id: "read-1",
       key: "k1",
@@ -774,7 +774,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   // that computer, and keeps the operation on the record; the same press on the first mate's own
   // window keeps the Activity line it has.
   it("writes no second feed line, but keeps the operation, for a read the captain ends in a window on another computer", async () => {
-    const real = await core.dispatch("inf:secrets:view", []);
+    const real = await core.dispatch("miko:secrets:view", []);
     const read = {
       id: "read-1",
       key: "k1",
@@ -801,7 +801,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
       if (
-        channel === "inf:event" &&
+        channel === "miko:event" &&
         event.type === "personalized" &&
         event.text.includes("the deploy token")
       )
@@ -809,14 +809,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     });
     try {
       const before = operations();
-      await core.dispatch("inf:secrets:action", [{ kind: "end-read", id: "read-1" }], {
+      await core.dispatch("miko:secrets:action", [{ kind: "end-read", id: "read-1" }], {
         kind: "captain",
         view: "air",
       });
       expect(operations()).toBe(before + 1);
       expect(lines).toEqual([]);
       reads = [read];
-      await core.dispatch("inf:secrets:action", [{ kind: "end-read", id: "read-1" }], {
+      await core.dispatch("miko:secrets:action", [{ kind: "end-read", id: "read-1" }], {
         kind: "captain",
       });
       expect(operations()).toBe(before + 2);
@@ -869,7 +869,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const lines: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized") lines.push(event.text);
+      if (channel === "miko:event" && event.type === "personalized") lines.push(event.text);
     });
     try {
       const named = await asked("device-rename", { deviceId: "mini", name: "Build box" });
@@ -878,7 +878,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const cleared = await asked("device-rename", { deviceId: "mini", name: null });
       expect(cleared.lines).toEqual(["Build box goes by its own name again"]);
       lines.length = 0;
-      await core.dispatch("inf:devices:rename", ["mini", "Rack mini"], { kind: "captain" });
+      await core.dispatch("miko:devices:rename", ["mini", "Rack mini"], { kind: "captain" });
       expect(lines).toEqual(["renamed Mac mini to Rack mini"]);
     } finally {
       detach();
@@ -887,8 +887,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // Restart Infinitary, run by the first mate as the captain asks (INF-7554).
-  it("restarts Infinitary on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
+  // Restart Miko Crew, run by the first mate as the captain asks (INF-7554).
+  it("restarts Miko Crew on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
     const list = vi
       .spyOn(core.services.computers, "list")
       .mockImplementation(() => [
@@ -904,7 +904,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(restart).toHaveBeenCalledWith("mini");
       expect(done.reply.answer).toEqual({ restarted: true, back: true });
       // The restart notes its own started-again line in Activity; the act's trail never repeats it.
-      expect(done.lines).toEqual(["restarted Infinitary on Mac mini"]);
+      expect(done.lines).toEqual(["restarted Miko Crew on Mac mini"]);
       expect(done.reply.current).toEqual({
         devices: [
           { id: "mini", name: "Mac mini", restartBy: "ssh" },
@@ -937,7 +937,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
 
   it("removes a private site on the list, and leaves no line for one it never held", async () => {
     const site = "wiki.corp.example";
-    expect(await core.dispatch("inf:browser:private-sites:add", [site])).toEqual({
+    expect(await core.dispatch("miko:browser:private-sites:add", [site])).toEqual({
       ok: true,
       sites: [site],
     });
@@ -946,7 +946,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       { site },
       "Take wiki.corp.example off the private sites.",
     );
-    expect(await core.dispatch("inf:browser:private-sites", [])).toEqual({
+    expect(await core.dispatch("miko:browser:private-sites", [])).toEqual({
       available: true,
       sites: [],
     });
@@ -985,7 +985,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const restored = await asked("model-pins", { restore: true });
       expect(set).toHaveBeenCalledWith(expect.objectContaining({ pins: [pin], dormantPins: [] }));
-      const after = await core.dispatch("inf:settings:routing:get", []);
+      const after = await core.dispatch("miko:settings:routing:get", []);
       expect(after.pins).toEqual([pin]);
       expect(after.dormantPins ?? []).toEqual([]);
       expect(restored.lines).toEqual(["model pins xai/grok-4"]);
@@ -997,7 +997,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("hands reconnect to the scheduler, leaving no line when nothing moved", async () => {
-    const created = await core.dispatch("inf:automation:save", [
+    const created = await core.dispatch("miko:automation:save", [
       { name: "Morning", spec: { kind: "every", minutes: 60 }, prompt: "Say good morning." },
     ]);
     const update = vi.spyOn(core.services.scheduler, "update");
@@ -1012,7 +1012,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(edited.lines).toEqual([]);
     } finally {
       update.mockRestore();
-      await core.dispatch("inf:automation:delete", [created.id]);
+      await core.dispatch("miko:automation:delete", [created.id]);
     }
   });
 
@@ -1023,14 +1023,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     let copies: StandbyViews = { standbys: [{ deviceId: "mini", state: "in-sync", copyAt: 1 }] };
     let moving = true;
     const held: Partial<CoreHandlers> = {
-      "inf:app:healthcheck": () => core.dispatch("inf:app:healthcheck", []),
-      "inf:home-move:cancel": () => {
+      "miko:app:healthcheck": () => core.dispatch("miko:app:healthcheck", []),
+      "miko:home-move:cancel": () => {
         if (!moving) return { ok: false, text: HOME_MOVE_WORDS.notMoving };
         moving = false;
         return { ok: true, text: HOME_MOVE_WORDS.cancelling };
       },
-      "inf:standby:list": () => copies,
-      "inf:standby:name": (deviceId, on) => {
+      "miko:standby:list": () => copies,
+      "miko:standby:name": (deviceId, on) => {
         if (on || !copies.standbys.some((copy) => copy.deviceId === deviceId))
           return { ok: false, text: STANDBY_WORDS.noCopies };
         copies = { standbys: copies.standbys.filter((copy) => copy.deviceId !== deviceId) };
@@ -1063,20 +1063,20 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .slice(before)
         .map((task) => task.title);
     };
-    expect(await act("home-move-cancel", "inf:home-move:cancel", [])).toEqual([
+    expect(await act("home-move-cancel", "miko:home-move:cancel", [])).toEqual([
       HOME_MOVE_WORDS.cancelling,
     ]);
     expect(moving).toBe(false);
     // Activity shows the words cut to its line's length.
-    const stopped = await act("copy-stop", "inf:standby:name", ["mini", false]);
+    const stopped = await act("copy-stop", "miko:standby:name", ["mini", false]);
     expect(stopped).toHaveLength(1);
     expect(STANDBY_WORDS.stopped("mini").startsWith(stopped[0]?.replace(/…$/, "") ?? "-")).toBe(
       true,
     );
     expect(copies.standbys).toEqual([]);
     // Asked again, neither has anything left to do, and neither leaves a line.
-    expect(await act("home-move-cancel", "inf:home-move:cancel", [])).toEqual([]);
-    expect(await act("copy-stop", "inf:standby:name", ["mini", false])).toEqual([]);
+    expect(await act("home-move-cancel", "miko:home-move:cancel", [])).toEqual([]);
+    expect(await act("copy-stop", "miko:standby:name", ["mini", false])).toEqual([]);
   });
 
   it("reconnects a stopped event rule to what its integration is connected to now, leaving one line", async () => {
@@ -1095,7 +1095,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       .spyOn(scheduler, "checkEvent")
       .mockImplementation((spec) => ({ spec, connection: connected }));
     const reading = vi.spyOn(scheduler, "eventsNow").mockReturnValue({ find: mail });
-    const created = await core.dispatch("inf:automation:save", [
+    const created = await core.dispatch("miko:automation:save", [
       {
         name: "Mail",
         spec: { kind: "event", integration: "mail", event: "new-mail" },
@@ -1108,7 +1108,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       // The connection was replaced, so the rule waits on the old one until it is reconnected.
       connected = "mail-2";
       const stoppedOf = async () =>
-        (await core.dispatch("inf:automation:list", [])).rules.find(
+        (await core.dispatch("miko:automation:list", [])).rules.find(
           (rule) => rule.id === created.id,
         )?.stopped;
       expect(await stoppedOf()).toBeDefined();
@@ -1123,7 +1123,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     } finally {
       check.mockRestore();
       reading.mockRestore();
-      await core.dispatch("inf:automation:delete", [created.id]);
+      await core.dispatch("miko:automation:delete", [created.id]);
     }
   });
 
@@ -1151,23 +1151,23 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     vi
       .spyOn(core.services.workDevices, "liveToView")
       .mockImplementation((to, channel, payload, change, one) => {
-        if (to !== deviceId || channel !== "inf:view:ask" || change !== "window-asks" || !one)
+        if (to !== deviceId || channel !== "miko:view:ask" || change !== "window-asks" || !one)
           return false;
         void answerWindowAsk(
           payload,
           deviceId,
           async (asked, args) => {
-            if (asked === "inf:settings:appearance:get") return own.appearance;
-            if (asked === "inf:settings:appearance:set") {
+            if (asked === "miko:settings:appearance:get") return own.appearance;
+            if (asked === "miko:settings:appearance:set") {
               own.appearance = args[0] as Appearance;
               return own.appearance;
             }
-            if (asked === "inf:settings:layout:get" && own.layout) return own.layout;
-            if (asked === "inf:settings:layout:set") {
+            if (asked === "miko:settings:layout:get" && own.layout) return own.layout;
+            if (asked === "miko:settings:layout:set") {
               own.layout = args[0] as Layout;
               return own.layout;
             }
-            if ((asked === "inf:update:check" || asked === "inf:update:status") && own.update)
+            if ((asked === "miko:update:check" || asked === "miko:update:status") && own.update)
               return own.update;
             return answerKeyReminders(
               {
@@ -1187,7 +1187,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
             );
           },
           (id, answer) =>
-            core.dispatch("inf:view:answer", [id, answer], { kind: "captain", view: deviceId }),
+            core.dispatch("miko:view:answer", [id, answer], { kind: "captain", view: deviceId }),
         ).then(() => {
           // The window's own Settings change something after its look was read.
           if (own.editsAfterRead) {
@@ -1217,7 +1217,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const window = playWindow("studio", theirs);
     const was = await appearance();
     try {
-      await core.dispatch("inf:settings:appearance:set", [{ ...was, usageUnit: "usd" }]);
+      await core.dispatch("miko:settings:appearance:set", [{ ...was, usageUnit: "usd" }]);
       const here = await appearance();
       const before = operations().length;
       const titles = () =>
@@ -1245,7 +1245,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(await press("usd", { view: "studio" })).toEqual({ ok: true });
       expect(titles()).toEqual(["usage shown in tokens", "usage shown in usd on Studio"]);
     } finally {
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("miko:settings:appearance:set", [was]);
       window.mockRestore();
       devices.mockRestore();
     }
@@ -1379,12 +1379,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       // the hidden panel stays hidden.
       const [moved, other] = knownPanels(core.services.personal.snapshot());
       if (!moved || !other) throw new Error("The core knows fewer than two panels");
-      theirs.layout = await core.dispatch("inf:settings:layout:get", []);
+      theirs.layout = await core.dispatch("miko:settings:layout:get", []);
       theirs.layoutEditsAfterRead = (layout) => ({
         ...layout,
         hiddenPanels: { ...layout.hiddenPanels, [other.id]: true },
       });
-      const homeLayout = await core.dispatch("inf:settings:layout:get", []);
+      const homeLayout = await core.dispatch("miko:settings:layout:get", []);
       const move = await tool("app_change").run({
         action: "panel",
         value: { surface: moved.id, rail: moved.preferred.x === "left" ? "right" : "left" },
@@ -1394,11 +1394,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(move.text).not.toContain("changed in this computer's own Settings");
       expect(theirs.layout?.hiddenPanels[other.id]).toBe(true);
       expect(theirs.layout?.arrangement).not.toEqual(homeLayout.arrangement);
-      expect(await core.dispatch("inf:settings:layout:get", [])).toEqual(homeLayout);
+      expect(await core.dispatch("miko:settings:layout:get", [])).toEqual(homeLayout);
 
       // Check for updates there checks that Mac's own app, and says where.
       theirs.update = {
-        ...(await core.dispatch("inf:update:status", [])),
+        ...(await core.dispatch("miko:update:status", [])),
         currentVersion: "1.0.0",
         latestVersion: "1.0.1",
         updateAvailable: true,
@@ -1559,7 +1559,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const converse = vi.spyOn(core.services.firstmate, "converse").mockResolvedValue(undefined);
     const fromStudio = { kind: "captain" as const, view: studio.id };
     try {
-      await core.dispatch("inf:converse", [{ text: "write me rain music" }], fromStudio);
+      await core.dispatch("miko:converse", [{ text: "write me rain music" }], fromStudio);
       expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
         captainPlace: { kind: "computer", id: "studio", name: "Studio" },
       });
@@ -1569,13 +1569,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         body: "<p>Adjust tempo.</p>",
         actions: [{ id: "ok", label: "OK", default: true }],
       });
-      await core.dispatch("inf:cards:reply", [cardId, "make it slower"], fromStudio);
+      await core.dispatch("miko:cards:reply", [cardId, "make it slower"], fromStudio);
       expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
         captainPlace: { kind: "computer", id: "studio", name: "Studio" },
       });
 
       await core.dispatch(
-        "inf:task:steer",
+        "miko:task:steer",
         ["task-feedback-1", "/feedback rain is too loud"],
         fromStudio,
       );
@@ -1595,7 +1595,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       });
       try {
         await core.dispatch(
-          "inf:projects:suggest-tags",
+          "miko:projects:suggest-tags",
           [{ projectId: project.id, words: "suggest tags" }],
           fromStudio,
         );
@@ -1608,7 +1608,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
 
       // With no paired devices, captainPlace is omitted.
       devices.mockReturnValue([]);
-      await core.dispatch("inf:converse", [{ text: "switch to light" }]);
+      await core.dispatch("miko:converse", [{ text: "switch to light" }]);
       expect((converse.mock.calls.at(-1)?.[0] as { captainPlace?: unknown })?.captainPlace).toBe(
         undefined,
       );

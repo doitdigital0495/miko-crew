@@ -1,7 +1,7 @@
 import type { OutlookToolName } from "@shared/outlook";
 
 /**
- * Private IPC protocol between the trusted Infinitary host process and the
+ * Private IPC protocol between the trusted Miko Crew host process and the
  * packaged Outlook MCP child process (`./outlookMcpProcess.ts`).
  *
  * The child speaks MCP JSON-RPC 2.0 on the `mcp` channel and forwards only

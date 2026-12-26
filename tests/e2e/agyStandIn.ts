@@ -29,7 +29,7 @@ export const ANTIGRAVITY_ONE_ACCOUNT = { INFINITARY_COMING_SOON_RUNS: "1" } as c
 
 /** A stand-in `agy` where the program installs itself, and the log of what it was asked. */
 export function standInAgy(scenario: AgyCommandScenario) {
-  const dir = scratchDir("infinitary-agy-stand-in-");
+  const dir = scratchDir("miko-crew-agy-stand-in-");
   const scenarioPath = join(dir, "scenario.json");
   const logPath = join(dir, "agy-log.jsonl");
   writeFileSync(scenarioPath, JSON.stringify(scenario));

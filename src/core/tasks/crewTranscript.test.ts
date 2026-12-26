@@ -100,7 +100,7 @@ function task(id = "t1"): TaskRecord {
 }
 
 function setup() {
-  const root = scratchDir("infinitary-crew-transcript-");
+  const root = scratchDir("miko-crew-crew-transcript-");
   const dir = join(root, "t1", "sessions");
   mkdirSync(dir, { recursive: true });
   const transcripts = new CrewTranscripts({
@@ -181,7 +181,7 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(7, "m3", {
           type: "tool_use",
           id: "plan1",
-          name: `mcp__infinitary__${NOTE_PROGRESS_TOOL_NAME}`,
+          name: `mcp__mikocrew__${NOTE_PROGRESS_TOOL_NAME}`,
           input: {
             text: "Tests run.",
             plan: [
@@ -193,19 +193,19 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(8, "m4", {
           type: "tool_use",
           id: "card1",
-          name: `mcp__infinitary__${EMIT_CARD_TOOL_NAME}`,
+          name: `mcp__mikocrew__${EMIT_CARD_TOOL_NAME}`,
           input: { id: "merge-it", title: "Merge the Theme toggle?" },
         }),
         claude.block(9, "m5", {
           type: "tool_use",
           id: "pr1",
-          name: `mcp__infinitary__${OPEN_CHANGE_TOOL_NAME}`,
+          name: `mcp__mikocrew__${OPEN_CHANGE_TOOL_NAME}`,
           input: { title: "feat(settings): a Theme toggle", body: "..." },
         }),
         claude.block(10, "m6", {
           type: "tool_use",
           id: "report1",
-          name: `mcp__infinitary__${REPORT_TOOL_NAME}`,
+          name: `mcp__mikocrew__${REPORT_TOOL_NAME}`,
           input: { text: "Added the toggle.\n\nTests pass.", summary: "The toggle is in." },
         }),
         {
@@ -1171,7 +1171,7 @@ describe("the Crewmate tab's transcript", () => {
     // Wired as the app wires it (services.ts): the resolver reads the
     // client's own file while it holds more than the app's copy, else the
     // copy, which the host's clock and each turn's end bring up to it.
-    const root = scratchDir("infinitary-crew-transcript-");
+    const root = scratchDir("miko-crew-crew-transcript-");
     const recordDirOf = (taskId: string) => join(root, taskId, "sessions");
     const configDir = join(root, "claude-store");
     const client = join(
@@ -1215,7 +1215,7 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(2, "m1", {
           type: "tool_use",
           id: "card1",
-          name: `mcp__infinitary__${EMIT_CARD_TOOL_NAME}`,
+          name: `mcp__mikocrew__${EMIT_CARD_TOOL_NAME}`,
           input: { id: "rivets", title: "Rivet count" },
         }),
         claude.result(3, "card1", "The card is up."),
@@ -1238,7 +1238,7 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(6, "m2", {
           type: "tool_use",
           id: "plan1",
-          name: `mcp__infinitary__${NOTE_PROGRESS_TOOL_NAME}`,
+          name: `mcp__mikocrew__${NOTE_PROGRESS_TOOL_NAME}`,
           input: { text: "Counted the port hatch." },
         }),
         queue(7, "remove", typed.text),
@@ -1253,7 +1253,7 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(8, "m3", {
           type: "tool_use",
           id: "report1",
-          name: `mcp__infinitary__${REPORT_TOOL_NAME}`,
+          name: `mcp__mikocrew__${REPORT_TOOL_NAME}`,
           input: { text: "Counted the starboard hatch too." },
         }),
         claude.result(9, "report1", "Reported."),
@@ -1396,7 +1396,7 @@ describe("the Crewmate tab's transcript", () => {
         claude.block(2, "m1", {
           type: "tool_use",
           id: "cap1",
-          name: "mcp__infinitary__browser_capture",
+          name: "mcp__mikocrew__browser_capture",
           input: { name: "settings-dark" },
         }),
         claude.result(3, "cap1", [

@@ -56,7 +56,7 @@ export const BEDROCK_BILLED = "Billed by use on your AWS account.";
 
 /**
  * Quota views (decision D-7): percent remaining, pace, and resets with
- * visible staleness and no live-accuracy guarantee. Filled from Infinitary's
+ * visible staleness and no live-accuracy guarantee. Filled from Miko Crew's
  * own provider fetches using managed keys.
  */
 
@@ -89,7 +89,7 @@ export type QuotaWindowView = z.infer<typeof quotaWindowViewSchema>;
  * piece 1, docs/quota.md "Credits past the allowance"): Claude's extra
  * usage, ChatGPT's Codex credits, Copilot's paid premium requests. A fact
  * beside the windows, never a window: it never bounds or raises a plan
- * window, and Infinitary neither buys credits nor sets their limit.
+ * window, and Miko Crew neither buys credits nor sets their limit.
  * - `available` the provider will answer past the allowance on credits,
  * - `spent` the credits ran out, or their spend limit was reached,
  * - `off` the account has credits switched off or has none,
@@ -117,7 +117,7 @@ export type QuotaCreditsView = z.infer<typeof quotaCreditsViewSchema>;
  * allowance the provider keeps on the account until they are used or
  * expire, read from ChatGPT's Codex usage reading
  * (`rate_limit_reset_credits`). A fact beside the windows, never a window:
- * Infinitary uses one only on the captain's Use a saved reset, through Codex
+ * Miko Crew uses one only on the captain's Use a saved reset, through Codex
  * (docs/codex-client.md), and routing reads nothing from it.
  * - `available` how many the account holds,
  * - `applicable` how many would take effect right now; absent is unknown.
@@ -221,7 +221,7 @@ export const quotaProviderViewSchema = z.object({
    * - `unavailable` we could not find out this time (network, timeout, a
    *   non-2xx, an unreadable store, a renewal that could not run). Transient
    *   by assumption; last-known-good survives it,
-   * - `not_measured` Infinitary does not read a usage window for this sign-in.
+   * - `not_measured` Miko Crew does not read a usage window for this sign-in.
    *   NOT a claim that the credential cannot expose one,
    * - `skipped` the account was not sensed on this pass.
    * `error` remains only so older persisted snapshots still parse.
@@ -261,7 +261,7 @@ export const quotaProviderViewSchema = z.object({
   /**
    * Disclosed uncertainty, in the user's words, for a row with no window.
    * The surface renders it instead of a silent blank, and it is never a
-   * substitute for a real window. It says what Infinitary did or did not do -
+   * substitute for a real window. It says what Miko Crew did or did not do -
    * never that a credential is incapable of exposing usage, which no test
    * here has established.
    */
@@ -321,15 +321,15 @@ export const KEYCHAIN_VALUE_FAILURE_DETAIL: Record<KeychainValueFailure, string>
   keychain_needs_grant:
     "macOS needs your permission to read your sign-in. Retry, then choose Always Allow so it only asks once.",
   keychain_no_interactive_session:
-    "Infinitary was started where macOS can't ask for your saved passwords. Relaunch it from the Dock, then Retry and allow the read.",
+    "Miko Crew was started where macOS can't ask for your saved passwords. Relaunch it from the Dock, then Retry and allow the read.",
   keychain_read_incomplete:
-    "Reading your sign-in didn't finish this time. Infinitary tries again on the next refresh.",
+    "Reading your sign-in didn't finish this time. Miko Crew tries again on the next refresh.",
 };
 
 const ASKS_THERE =
-  "Infinitary can't read this allowance there: macOS asks before it may read your sign-in, and nobody may be at that screen to answer.";
+  "Miko Crew can't read this allowance there: macOS asks before it may read your sign-in, and nobody may be at that screen to answer.";
 const UNREADABLE_THERE =
-  "Your sign-in there couldn't be read. Infinitary tries again in a few minutes.";
+  "Your sign-in there couldn't be read. Miko Crew tries again in a few minutes.";
 
 /**
  * The same failures on a computer that runs work, drawn at the home in that
@@ -340,9 +340,9 @@ const UNREADABLE_THERE =
  */
 export const KEYCHAIN_VALUE_FAILURE_THERE: Record<KeychainValueFailure, string> = {
   keychain_locked:
-    "macOS has locked the saved passwords there. Infinitary reads this allowance again once they are unlocked.",
+    "macOS has locked the saved passwords there. Miko Crew reads this allowance again once they are unlocked.",
   keychain_access_denied:
-    "macOS there didn't let Infinitary read your sign-in, so this allowance isn't read.",
+    "macOS there didn't let Miko Crew read your sign-in, so this allowance isn't read.",
   keychain_prompt_timeout: ASKS_THERE,
   keychain_unavailable: UNREADABLE_THERE,
   keychain_unreadable: UNREADABLE_THERE,
@@ -574,7 +574,7 @@ export function restoredPins(routing: RoutingSettings): RoutingSettings {
 }
 
 /**
- * Whether Infinitary reads an allowance for this provider id. Sensed providers
+ * Whether Miko Crew reads an allowance for this provider id. Sensed providers
  * (Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go) get a pending "reading…" row until the first
  * sensor pass lands; everyone else (OpenRouter today) keeps the no-reader
  * sentence. Matches the sensor's own catalog (`QUOTA_PROVIDERS` in core).

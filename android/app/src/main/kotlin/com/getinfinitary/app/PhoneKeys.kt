@@ -18,7 +18,7 @@ class PhoneKeys(context: Context) : PhoneIdentity {
     private val key = KeystoreKey(context, ALIAS) {
         // TLS 1.3 signs a hash Android's TLS stack has already taken, so the key also signs with no digest of its own.
         setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256)
-            .setCertificateSubject(X500Principal("CN=Infinitary phone"))
+            .setCertificateSubject(X500Principal("CN=Miko Crew phone"))
             .setCertificateSerialNumber(BigInteger.ONE)
             .setCertificateNotBefore(Date(0))
             .setCertificateNotAfter(Date(4_102_444_800_000))

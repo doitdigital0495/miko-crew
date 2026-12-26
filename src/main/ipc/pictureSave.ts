@@ -3,7 +3,7 @@ import { CARD_MEDIA_PIECE_BYTES } from "@shared/cardPictures";
 import type { CoreInvokeChannel, InvokeResponse } from "@shared/ipc";
 
 /** Reads one core request through the window's shell, here or on the other computer. */
-export type PictureRead = <C extends "inf:cards:picture" | "inf:cards:media">(
+export type PictureRead = <C extends "miko:cards:picture" | "miko:cards:media">(
   channel: C,
   args: unknown[],
 ) => Promise<InvokeResponse<C & CoreInvokeChannel>>;
@@ -36,14 +36,14 @@ export async function pictureFile(
     return { data, extension: "png" };
   }
   if ("picture" in source) {
-    const { contentType, data } = await read("inf:cards:picture", [source.picture]);
+    const { contentType, data } = await read("miko:cards:picture", [source.picture]);
     return { data: Buffer.from(data, "base64"), extension: EXTENSION[contentType] ?? "png" };
   }
   const pieces: Buffer[] = [];
   let offset = 0;
   let contentType = "";
   for (;;) {
-    const piece = await read("inf:cards:media", [source.demo, offset, CARD_MEDIA_PIECE_BYTES]);
+    const piece = await read("miko:cards:media", [source.demo, offset, CARD_MEDIA_PIECE_BYTES]);
     contentType = piece.contentType;
     const data = Buffer.from(piece.data, "base64");
     pieces.push(data);

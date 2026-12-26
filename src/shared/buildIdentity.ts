@@ -2,7 +2,7 @@ import { z } from "zod";
 import { compareSemver } from "./semver";
 
 /**
- * Which build of Infinitary a copy runs (docs/devices.md, "Matching the
+ * Which build of Miko Crew a copy runs (docs/devices.md, "Matching the
  * home's build"): an installed release by its version and the commit its
  * source index names, or a run from source by its commit. A computer that
  * runs work says it in its hello (`build`, `source-builds`), and the home
@@ -19,7 +19,7 @@ export const buildIdentitySchema = z.object({
 });
 export type BuildIdentity = z.infer<typeof buildIdentitySchema>;
 
-/** What one side said of itself: its contract, its version of Infinitary, and its build. */
+/** What one side said of itself: its contract, its version of Miko Crew, and its build. */
 export type BuildSide = {
   contract: string;
   app?: string | undefined;

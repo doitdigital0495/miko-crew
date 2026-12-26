@@ -144,7 +144,7 @@ export type PlacedSessionsOptions = {
   onThisMac?: (deviceId: string) => boolean;
   /**
    * Whether this Mac reaches a computer on the list with the captain's own
-   * SSH key: added by its address, and not one where Infinitary let only its
+   * SSH key: added by its address, and not one where Miko Crew let only its
    * own key in.
    */
   reachedByCaptainKey?: (deviceId: string) => boolean;
@@ -222,7 +222,7 @@ export type PlacedSessionsOptions = {
   policyOf?: (deviceId: string) => import("@shared/managedPolicy").EffectivePolicy;
 } & Pick<PlacedAccountsOptions, "signIns" | "saidSignIns" | "catalogModels" | "selectors">;
 
-const rosterSchema = workOrders["inf:session:roster"].response;
+const rosterSchema = workOrders["miko:session:roster"].response;
 
 /** How long a check of whether a computer answers waits for its roster (`answers`). */
 const ROSTER_ANSWER_WAIT = 10_000;
@@ -592,7 +592,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   ): Promise<string> {
     if (statSync(file).size === 0 && !this.options.devices.takesCurrentWork(machine))
       throw new Error(
-        "Update Infinitary on the work computer before it can receive an empty attached file.",
+        "Update Miko Crew on the work computer before it can receive an empty attached file.",
       );
     return sendSourceFile(
       this.options.devices,
@@ -638,7 +638,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     batchBases?: readonly string[],
     freshReading?: boolean,
     since?: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:revision">> {
     return this.copies.revision(machine, taskId, headSha, builtOn, batchBases, freshReading, since);
   }
 
@@ -1063,8 +1063,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!deviceId || !this.options.devices.inReach(deviceId)) return [];
     if (!this.options.devices.takesCurrentWork(deviceId)) return [];
     const through = this.load(taskId, deviceId).through;
-    const answer = workOrders["inf:session:answer-reads"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:session:answer-reads", [
+    const answer = workOrders["miko:session:answer-reads"].response.parse(
+      await this.options.devices.ask(deviceId, "miko:session:answer-reads", [
         { task: taskId, through },
       ]),
     );
@@ -1196,7 +1196,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   removeClosedTaskFiles(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-files">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-files">> {
     return this.closes.removeClosedTaskFiles(record, keep);
   }
 
@@ -1204,7 +1204,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   removeClosedTaskTemp(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-temp">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-temp">> {
     return this.closes.removeClosedTaskTemp(record, keep);
   }
 
@@ -1323,12 +1323,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   /** What the computer holds now, read whole. */
-  private async readRoster(deviceId: string): Promise<WorkOrderResponse<"inf:session:roster">> {
+  private async readRoster(deviceId: string): Promise<WorkOrderResponse<"miko:session:roster">> {
     const device = this.device(deviceId);
     const contact = device.contact;
     try {
       const roster = rosterSchema.parse(
-        await this.options.devices.ask(deviceId, "inf:session:roster", []),
+        await this.options.devices.ask(deviceId, "miko:session:roster", []),
       );
       if (device.contact === contact) device.refusedAt = undefined;
       return roster;

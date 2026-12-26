@@ -26,7 +26,7 @@ fakeCrewTimersEachTest();
 
 type Harness = ReturnType<typeof setup>;
 
-/** The moves the task's record and board offer now, as `inf:task:run` reads them. */
+/** The moves the task's record and board offer now, as `miko:task:run` reads them. */
 function movesOf(ctx: Harness, taskId: string) {
   const protocol = new TaskProtocol({
     tasks: ctx.tasks,

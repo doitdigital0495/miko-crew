@@ -44,7 +44,7 @@ export function HooksRow() {
   useEffect(() => {
     let live = true;
     const read = () =>
-      void window.infinitary.settings
+      void window.mikocrew.settings
         .getHooks()
         .then((next) => {
           if (live) setView(next);
@@ -52,7 +52,7 @@ export function HooksRow() {
         .catch(() => {});
     read();
     // The organization's hooks and its lock come from the policy, so a changed policy redraws the list.
-    const stop = window.infinitary.policy.onChange(read);
+    const stop = window.mikocrew.policy.onChange(read);
     return () => {
       live = false;
       stop();
@@ -62,13 +62,13 @@ export function HooksRow() {
   const change = useCallback((asked: HooksChange) => {
     setSaving(true);
     setError(null);
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .changeHooks(asked)
       .then(setView)
       .catch((caught: unknown) => {
         setError(caught instanceof Error ? caught.message : String(caught));
         // The list as it stands now, so a refusal over a changed hook shows the change.
-        void window.infinitary.settings
+        void window.mikocrew.settings
           .getHooks()
           .then(setView)
           .catch(() => {});
@@ -273,7 +273,7 @@ function HookFileLine({ id, file }: { id: string; file: FoundHook["files"][numbe
       return;
     }
     setRead("reading");
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .readHookFile(id, file.sha256)
       .then(setRead)
       .catch(() => setRead(null));

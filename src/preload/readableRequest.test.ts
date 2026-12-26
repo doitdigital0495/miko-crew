@@ -3,11 +3,11 @@ import { z } from "zod";
 import { readableRequest } from "./readableRequest";
 
 // A card's Save shows its refusal in the file's row, as act and reply show theirs (INF-3757).
-const channels = ["inf:cards:act", "inf:cards:reply", "inf:cards:save-file"] as const;
+const channels = ["miko:cards:act", "miko:cards:reply", "miko:cards:save-file"] as const;
 const FALLBACKS = {
-  "inf:cards:act": /^Could not use this choice\. Please try again\.$/,
-  "inf:cards:reply": /^Could not send this reply\. Please try again\.$/,
-  "inf:cards:save-file": /^Could not save this file\. Please try again\.$/,
+  "miko:cards:act": /^Could not use this choice\. Please try again\.$/,
+  "miko:cards:reply": /^Could not send this reply\. Please try again\.$/,
+  "miko:cards:save-file": /^Could not save this file\. Please try again\.$/,
 } as const;
 
 for (const channel of channels) {
@@ -68,34 +68,34 @@ for (const channel of channels) {
 }
 
 const settingsCases = [
-  ["inf:accounts:custom:review", "Could not review this server address"],
-  ["inf:quota:refresh", "Could not refresh your plan's allowance"],
-  ["inf:models:slots", "Could not load models"],
-  ["inf:accounts:add", "Could not add this account"],
-  ["inf:accounts:sign-in", "Could not sign in to this account"],
-  ["inf:settings:routing:set", "Could not save routing"],
-  ["inf:settings:firstmate-account:set", "Could not change Firstmate's account"],
-  ["inf:settings:dictation:set", "Could not save dictation"],
-  ["inf:settings:notifications:set", "Could not save notifications"],
-  ["inf:presence:set", "Could not save start-at-login and dock settings"],
-  ["inf:models:slots:set", "Could not save model slots"],
-  ["inf:models:slots:reset", "Could not reset model slots"],
-  ["inf:settings:decisions:set", "Could not save the decision model"],
-  ["inf:decisions:key:set", "Could not save the decision model key"],
-  ["inf:decisions:key:remove", "Could not remove the decision model key"],
-  ["inf:retention:purge", "Purge did not complete"],
-  ["inf:settings:firstmate-model:set", "Could not change Firstmate's model"],
-  ["inf:settings:appearance:set", "Could not save this setting"],
-  ["inf:settings:panels:set", "Could not change your panels"],
-  ["inf:settings:sharing:set", "Could not change sharing"],
-  ["inf:settings:sharing:ask", "Could not save your answer"],
-  ["inf:settings:sharing:viewed", "Could not save your answer"],
-  ["inf:accounts:list", "Could not read your accounts"],
-  ["inf:accounts:rename", "Could not rename this account"],
-  ["inf:accounts:pin", "Could not change which account crew work prefers"],
-  ["inf:accounts:set-enabled", "Could not pause or resume this account"],
-  ["inf:accounts:keep-going", "Could not change whether this account keeps going on credits"],
-  ["inf:accounts:remove", "Could not disconnect this account"],
+  ["miko:accounts:custom:review", "Could not review this server address"],
+  ["miko:quota:refresh", "Could not refresh your plan's allowance"],
+  ["miko:models:slots", "Could not load models"],
+  ["miko:accounts:add", "Could not add this account"],
+  ["miko:accounts:sign-in", "Could not sign in to this account"],
+  ["miko:settings:routing:set", "Could not save routing"],
+  ["miko:settings:firstmate-account:set", "Could not change Firstmate's account"],
+  ["miko:settings:dictation:set", "Could not save dictation"],
+  ["miko:settings:notifications:set", "Could not save notifications"],
+  ["miko:presence:set", "Could not save start-at-login and dock settings"],
+  ["miko:models:slots:set", "Could not save model slots"],
+  ["miko:models:slots:reset", "Could not reset model slots"],
+  ["miko:settings:decisions:set", "Could not save the decision model"],
+  ["miko:decisions:key:set", "Could not save the decision model key"],
+  ["miko:decisions:key:remove", "Could not remove the decision model key"],
+  ["miko:retention:purge", "Purge did not complete"],
+  ["miko:settings:firstmate-model:set", "Could not change Firstmate's model"],
+  ["miko:settings:appearance:set", "Could not save this setting"],
+  ["miko:settings:panels:set", "Could not change your panels"],
+  ["miko:settings:sharing:set", "Could not change sharing"],
+  ["miko:settings:sharing:ask", "Could not save your answer"],
+  ["miko:settings:sharing:viewed", "Could not save your answer"],
+  ["miko:accounts:list", "Could not read your accounts"],
+  ["miko:accounts:rename", "Could not rename this account"],
+  ["miko:accounts:pin", "Could not change which account crew work prefers"],
+  ["miko:accounts:set-enabled", "Could not pause or resume this account"],
+  ["miko:accounts:keep-going", "Could not change whether this account keeps going on credits"],
+  ["miko:accounts:remove", "Could not disconnect this account"],
 ] as const;
 
 for (const [channel, operation] of settingsCases) {

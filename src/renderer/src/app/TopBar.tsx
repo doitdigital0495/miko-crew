@@ -136,20 +136,20 @@ function WindowControls() {
   const [state, setState] = useState<WindowState>({ maximized: false });
   useEffect(() => {
     let live = true;
-    void window.infinitary.app
+    void window.mikocrew.app
       .windowState()
       .then((read) => {
         if (live) setState(read);
       })
       .catch(() => {});
-    const stop = window.infinitary.app.onWindowState(setState);
+    const stop = window.mikocrew.app.onWindowState(setState);
     return () => {
       live = false;
       stop();
     };
   }, []);
   const control = (which: WindowControl) => {
-    void window.infinitary.app
+    void window.mikocrew.app
       .controlWindow(which)
       .then(setState)
       .catch(() => {});

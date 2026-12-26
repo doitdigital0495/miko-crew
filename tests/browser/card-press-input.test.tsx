@@ -34,8 +34,8 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
   const bridge = fakeBridge(
     subscribed(await seededHome({ title: TITLE, body: BODY, actions: ACTIONS })),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:act", { refusal: HELD });
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:act", { refusal: HELD });
   await openSize();
   await openWindow(bridge);
   await expect.element(start()).toBeVisible();
@@ -44,9 +44,9 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
 
   /** The input the newest press sent, once the `count`th press went and its choices came back. */
   const pressed = async (count: number): Promise<CardPressInput | undefined> => {
-    await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(count);
+    await expect.poll(() => bridge.requests("miko:cards:act").length).toBe(count);
     await expect.element(start()).toBeEnabled();
-    const [, actionId, , , submission] = bridge.requests("inf:cards:act")[count - 1] ?? [];
+    const [, actionId, , , submission] = bridge.requests("miko:cards:act")[count - 1] ?? [];
     expect(actionId).toBe("start");
     return (submission as CardSubmission | undefined)?.input;
   };
@@ -64,7 +64,7 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
   expect(await pressed(3)).toEqual({ kind: "key", key: "Space" });
 
   // Section: ⌘1, heard by the main process, which names its command alone.
-  bridge.push("inf:keyboard:command", { command: "cards.choice-1" });
+  bridge.push("miko:keyboard:command", { command: "cards.choice-1" });
   const choiceKey = keyHint("cards.choice-1", DEFAULT_BINDINGS, thisDesktop().keys);
   expect(await pressed(4)).toEqual({
     kind: "key",
@@ -73,7 +73,7 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
   });
 
   // Section: the same command, chosen in command search.
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
+  bridge.push("miko:keyboard:command", { command: "commands.search" });
   const row = () => document.querySelector<HTMLElement>('[data-command="cards.choice-1"]');
   await expect.poll(row).not.toBeNull();
   await userEvent.click(page.elementLocator(row() as HTMLElement));

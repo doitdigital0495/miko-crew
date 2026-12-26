@@ -33,7 +33,7 @@ function offeredRead() {
   takeAntigravityStartersOut(slots);
   const tool = createAppTools({
     dispatch: ((channel: string) => {
-      if (channel !== "inf:models:slots") throw new Error(`Unexpected request ${channel}`);
+      if (channel !== "miko:models:slots") throw new Error(`Unexpected request ${channel}`);
       return Promise.resolve(slots.view());
     }) as never,
     actor: () => ({ kind: "firstmate", wake: "captain" }),

@@ -102,7 +102,7 @@ describe("opening a task whose required action was deferred", () => {
       .fn()
       .mockResolvedValueOnce(detailOf("deferred", null))
       .mockResolvedValueOnce(detailOf("ready", "card-fm-required-action-op1"));
-    vi.stubGlobal("window", { infinitary: { tasks: { detail }, task: { run } } });
+    vi.stubGlobal("window", { mikocrew: { tasks: { detail }, task: { run } } });
     useShellStore.setState({ cards: [], records: [], cardIndex: 0 });
     await openTask({ taskId: "op1" });
     expect(run).toHaveBeenCalledWith("op1", "show-card");
@@ -114,7 +114,7 @@ describe("opening a task whose required action was deferred", () => {
   it("opens the record when the operation refuses, and never asks for a blocked or closed one", async () => {
     const run = vi.fn(async () => ({ ok: false as const, text: "not yet" }));
     const detail = vi.fn().mockResolvedValue(detailOf("deferred", null));
-    vi.stubGlobal("window", { infinitary: { tasks: { detail }, task: { run } } });
+    vi.stubGlobal("window", { mikocrew: { tasks: { detail }, task: { run } } });
     await openTask({ taskId: "op1" });
     expect(run).toHaveBeenCalledTimes(1);
     expect(useShellStore.getState().records).toEqual([{ taskId: "op1" }]);
@@ -154,7 +154,7 @@ describe("row cards and task links", () => {
   });
   const prepare = (cards: Card[], task: TaskDetail = row) => {
     navigation.board = { seq: 1, at: 1, tasks: [task], projects: [], links: [] };
-    vi.stubGlobal("window", { infinitary: { tasks: { detail } } });
+    vi.stubGlobal("window", { mikocrew: { tasks: { detail } } });
     useShellStore.setState({ cards, records: [], cardIndex: 0 });
   };
   it("opens the newest note without a task lookup and keeps it on another row press", async () => {
@@ -199,7 +199,7 @@ describe("row cards and task links", () => {
     prepare(notes);
     const minimize = vi.fn(async () => {});
     const list = vi.fn(async () => notes.map((note) => ({ ...note, minimized: false })));
-    vi.stubGlobal("window", { infinitary: { tasks: { detail }, cards: { minimize, list } } });
+    vi.stubGlobal("window", { mikocrew: { tasks: { detail }, cards: { minimize, list } } });
     await openTask({ taskId: row.id });
     expect(minimize.mock.calls).toEqual([
       ["earlier", false],
@@ -223,7 +223,7 @@ describe("row cards and task links", () => {
       return { ok: true };
     });
     detail.mockResolvedValue({ ...row, waitingCardId: "action" });
-    vi.stubGlobal("window", { infinitary: { tasks: { detail }, task: { run } } });
+    vi.stubGlobal("window", { mikocrew: { tasks: { detail }, task: { run } } });
     await openTask({ taskId: row.id });
     expect(run).toHaveBeenCalledWith(row.id, "show-card");
     expect(useShellStore.getState().cardFocusTarget).toBe("action");

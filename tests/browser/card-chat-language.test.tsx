@@ -19,10 +19,10 @@ const WORDS = {
 
 test("a card's Chat button reads in the language the captain saved", async () => {
   const seeded = subscribed(await seededHome(WORDS));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
+    "miko:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
   };
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

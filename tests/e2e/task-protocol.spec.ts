@@ -44,7 +44,7 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
     .poll(
       () =>
         page.evaluate(async (key) => {
-          const board = await window.infinitary.tasks.board();
+          const board = await window.mikocrew.tasks.board();
           const task = board.tasks.find((task) => task.key === key);
           return task ? { status: task.status, activity: task.activity } : null;
         }, key),
@@ -52,9 +52,9 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
     )
     .toEqual({ status: "active", activity: "idle" });
   const detail = await page.evaluate(async (key) => {
-    const board = await window.infinitary.tasks.board();
+    const board = await window.mikocrew.tasks.board();
     const id = board.tasks.find((task) => task.key === key)?.id as string;
-    return window.infinitary.tasks.detail(id);
+    return window.mikocrew.tasks.detail(id);
   }, key);
   expect(detail.outcome).toBe(MOCK_COMPLETION_TEXT);
   // INF-1484 E2: the real supervisor records the same session at start and turn end.
@@ -73,7 +73,7 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
   await focusOn(composer);
   await typeInto(composer, SESSION_REPEAT_MARKER);
   await pressKey(composer, "Enter");
-  const reread = () => page.evaluate((id) => window.infinitary.tasks.detail(id), detail.id);
+  const reread = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), detail.id);
   await expect.poll(async () => (await reread()).outcome).toBe(SESSION_REPEAT_REPORT);
   await expect.poll(async () => (await reread()).activity).toBe("idle");
   const repeated = await reread();

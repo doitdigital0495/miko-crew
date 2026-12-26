@@ -105,10 +105,10 @@ async function recordedSession(home: string, executable: string) {
   const calls = [
     {
       id: "toolu_progress",
-      name: "mcp__infinitary__note_progress",
+      name: "mcp__mikocrew__note_progress",
       args: { text: "Reading the failed run" },
     },
-    { id: "toolu_read", name: "mcp__infinitary__github_read", args: { path: RUN } },
+    { id: "toolu_read", name: "mcp__mikocrew__github_read", args: { path: RUN } },
   ];
   api.answer((request, res) => {
     const call = calls[request.n - 1];
@@ -221,13 +221,13 @@ it("resumes each fork on its own arm's words", async () => {
     (block) => block.type === "tool_result" && block.tool_use_id === blocks[helpAt]!.id,
   );
   expect(resultWords(answered)).toBe(help.trim());
-  expect(asCommands.system).not.toContain("mcp__infinitary__");
+  expect(asCommands.system).not.toContain("mcp__mikocrew__");
   expect(asCommands.system).toContain("infinitary-forge-axi");
   expect(asCommands.system).toContain(
     withAppToolWords("commands", () => crewmateBackendNote("claude")),
   );
-  expect(asCommands.tools).not.toContain("mcp__infinitary__note_progress");
-  expect(asCommands.tools).not.toContain("mcp__infinitary__github_read");
+  expect(asCommands.tools).not.toContain("mcp__mikocrew__note_progress");
+  expect(asCommands.tools).not.toContain("mcp__mikocrew__github_read");
   expect(asCommands.tools).toContain("Bash");
   // INF-10405: the fork runs in a worktree of its own, which its history names where the recorded
   // one stood, so the client tells the model of no move (INF-9707's forks were told theirs moved).
@@ -245,9 +245,9 @@ it("resumes each fork on its own arm's words", async () => {
   });
   expect(tools.ended).toBe("answered");
   const asTools = served(toolsAt);
-  expect(asTools.system).toContain("mcp__infinitary__");
-  expect(asTools.tools).toContain("mcp__infinitary__github_read");
-  expect(asTools.tools).toContain("mcp__infinitary__note_progress");
+  expect(asTools.system).toContain("mcp__mikocrew__");
+  expect(asTools.tools).toContain("mcp__mikocrew__github_read");
+  expect(asTools.tools).toContain("mcp__mikocrew__note_progress");
   expect(asTools.told).not.toContain("Environment update");
   expect(asTools.told).not.toContain(cwd);
 });

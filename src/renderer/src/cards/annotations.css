@@ -1,15 +1,15 @@
-.inf-annotation-count {
+.miko-annotation-count {
   flex: 1 1 100%;
   min-width: 0;
   white-space: nowrap;
 }
-.inf-annotation-count,
-.inf-annotation-hint,
-.inf-annotation-actions > span {
+.miko-annotation-count,
+.miko-annotation-hint,
+.miko-annotation-actions > span {
   font: var(--text-xs) / 1.5 var(--font-mono);
   color: var(--fg-3);
 }
-.inf-queued-note {
+.miko-queued-note {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -18,23 +18,23 @@
   border-radius: var(--radius-s);
   font-size: var(--text-sm);
 }
-.inf-annotation-actions {
+.miko-annotation-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
 }
-.inf-annotation-actions > span {
+.miko-annotation-actions > span {
   margin-inline-end: auto;
 }
-.inf-note-anchor {
+.miko-note-anchor {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   max-width: 100%;
   font-size: var(--text-xs);
 }
-.inf-note-anchor button {
+.miko-note-anchor button {
   border: 0;
   background: transparent;
   padding: 0;
@@ -46,17 +46,17 @@
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
-.inf-note-anchor button:hover {
+.miko-note-anchor button:hover {
   color: var(--accent);
 }
-.inf-note-anchor button:focus-visible {
+.miko-note-anchor button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.inf-note-anchor span {
+.miko-note-anchor span {
   color: var(--fg-3);
 }
-.inf-annotation-popover {
+.miko-annotation-popover {
   position: fixed;
   z-index: 20;
   box-sizing: border-box;
@@ -73,14 +73,14 @@
   font: var(--text-sm) / var(--leading-body) var(--font-ui);
 }
 /* A note on a place is written over the picture viewer, which covers the window. */
-.inf-annotation-popover[data-note-place] {
+.miko-annotation-popover[data-note-place] {
   z-index: 31;
   -webkit-app-region: no-drag;
 }
-.inf-annotation-popover:focus {
+.miko-annotation-popover:focus {
   outline: none;
 }
-.inf-annotate-offer {
+.miko-annotate-offer {
   position: fixed;
   z-index: 20;
   display: flex;
@@ -88,10 +88,10 @@
   background: var(--bg-2);
   box-shadow: var(--shadow-card);
 }
-.inf-annotation-popover strong {
+.miko-annotation-popover strong {
   font-weight: 500;
 }
-.inf-annotation-popover blockquote {
+.miko-annotation-popover blockquote {
   margin: var(--space-2) 0;
   color: var(--fg-3);
   font-size: var(--text-xs);
@@ -99,7 +99,7 @@
   overflow: auto;
   overflow-wrap: anywhere;
 }
-.inf-annotation-popover textarea {
+.miko-annotation-popover textarea {
   box-sizing: border-box;
   width: 100%;
   resize: vertical;
@@ -111,14 +111,14 @@
   color: var(--fg-1);
   font: inherit;
 }
-.inf-annotation-popover textarea:focus {
+.miko-annotation-popover textarea:focus {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.inf-annotation-popover textarea::placeholder {
+.miko-annotation-popover textarea::placeholder {
   color: var(--fg-3);
 }
-.inf-annotation-hint {
+.miko-annotation-hint {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -126,21 +126,21 @@
   margin: var(--space-2) 0;
 }
 /* A page's note shows the exact picture that will be sent. */
-.inf-annotation-picture {
+.miko-annotation-picture {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   margin: var(--space-2) 0;
 }
-.inf-annotation-picture figcaption {
+.miko-annotation-picture figcaption {
   color: var(--fg-3);
   font-size: var(--text-xs);
 }
 /* What sending shows the crewmate is its own sentence, on its own line. */
-.inf-annotation-picture figcaption [data-note-page-shows] {
+.miko-annotation-picture figcaption [data-note-page-shows] {
   display: block;
 }
-.inf-sent-note {
+.miko-sent-note {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -148,10 +148,10 @@
   padding: var(--space-1) 0;
 }
 /* The comment while the dictation key records into it (VoiceInput.prompt.md). */
-.inf-annotation-popover textarea:read-only {
+.miko-annotation-popover textarea:read-only {
   opacity: 0.55;
 }
-.inf-marked-copy {
+.miko-marked-copy {
   position: relative;
   display: block;
   align-self: flex-start;
@@ -161,7 +161,7 @@
   border-radius: var(--radius-s);
   background: var(--bg-1);
 }
-.inf-marked-copy img {
+.miko-marked-copy img {
   position: absolute;
   inset: 0;
   display: block;

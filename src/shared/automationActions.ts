@@ -28,8 +28,8 @@ export const automationLines = {
     fields: ["id", "name", "spec", "prompt", "projectId", "standingStarts", "enable", "reconnect"],
     area: "automation",
     tier: "asked",
-    change: "inf:automation:save",
-    current: "inf:automation:list",
+    change: "miko:automation:save",
+    current: "miko:automation:list",
     value: z.strictObject({
       id: automationIdSchema,
       name: z.string().max(80).optional(),
@@ -66,8 +66,8 @@ export const automationLines = {
   "automation-labels": {
     area: "automation",
     tier: "asked",
-    change: "inf:automation:labels",
-    current: "inf:automation:list",
+    change: "miko:automation:labels",
+    current: "miko:automation:list",
     value: z.strictObject({
       id: automationIdSchema,
       labels: z
@@ -82,8 +82,8 @@ export const automationLines = {
   "automation-state": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:state",
-    current: "inf:automation:list",
+    change: "miko:automation:state",
+    current: "miko:automation:list",
     value: z.strictObject({ id: automationIdSchema, change: z.enum(["pause", "resume"]) }),
     line: "Pause or resume one automation by id on your own judgment: a paused one sends nothing, and its unsent prompts are taken back. A draft turns on only through automation-edit.",
     toRequest: (v, current) => {
@@ -100,8 +100,8 @@ export const automationLines = {
   "automation-pause-all": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:pause-all",
-    current: "inf:automation:list",
+    change: "miko:automation:pause-all",
+    current: "miko:automation:list",
     value: z.strictObject({}),
     line: "Pause every running automation at once on your own judgment; drafts and paused ones stay as they are.",
     toRequest: () => [],
@@ -116,8 +116,8 @@ export const automationLines = {
     tier: "yours",
     // A notes save changes nothing the list reads back, so it always trails.
     alwaysTrail: true,
-    change: "inf:automation:notes-save",
-    current: "inf:automation:list",
+    change: "miko:automation:notes-save",
+    current: "miko:automation:list",
     value: z.strictObject({ id: automationIdSchema, text: z.string() }),
     line: "An automation's notes change only in Settings or by its run's crewmate.",
     toRequest: (v, current) => [automationRule(current, v.id).id, v.text],
@@ -128,8 +128,8 @@ export const automationLines = {
   "automation-apply": {
     area: "automation",
     tier: "yours",
-    change: "inf:automation:apply",
-    current: "inf:automation:list",
+    change: "miko:automation:apply",
+    current: "miko:automation:list",
     value: z.strictObject({ id: automationIdSchema, commit: z.string().regex(/^[0-9a-f]{40}$/) }),
     line: "A change to a project file rule that the captain did not merge runs only after their Apply in Settings.",
     toRequest: (v, current) => [automationRule(current, v.id).id, v.commit],
@@ -139,8 +139,8 @@ export const automationLines = {
   "automation-delete": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:delete",
-    current: "inf:automation:list",
+    change: "miko:automation:delete",
+    current: "miko:automation:list",
     value: z.strictObject({ id: automationIdSchema }),
     line: "Delete one automation and its run history by id on your own judgment, as cancel_schedule does.",
     toRequest: (v, current) => [automationRule(current, v.id).id],

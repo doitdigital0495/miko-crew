@@ -39,7 +39,7 @@ const COMMANDS = {
  * leave a mark once one loads; answers whether one did.
  */
 function plantMarkedModules(): () => boolean {
-  const mark = join(scratchDir("infinitary-planted-mark-"), "loaded");
+  const mark = join(scratchDir("miko-crew-planted-mark-"), "loaded");
   vi.stubEnv(
     "PSModulePath",
     plantedModulePath(
@@ -99,7 +99,7 @@ describe.runIf(process.platform === "win32")("the app's own Windows PowerShell",
   it(
     "reads no signature on an unsigned file though a planted module calls it Git's own",
     async () => {
-      const file = join(scratchDir("infinitary-unsigned-"), "Git-setup.ps1");
+      const file = join(scratchDir("miko-crew-unsigned-"), "Git-setup.ps1");
       writeFileSync(file, "exit 0\r\n");
       vi.stubEnv(
         "PSModulePath",
@@ -117,7 +117,7 @@ describe.runIf(process.platform === "win32")("the app's own Windows PowerShell",
     "looks up a task with no planted module",
     async () => {
       const planted = plantMarkedModules();
-      expect(await powerShellTaskLookup(process.env, "Infinitary test no such task")).toBe("gone");
+      expect(await powerShellTaskLookup(process.env, "Miko Crew test no such task")).toBe("gone");
       expect(planted()).toBe(false);
     },
     POWERSHELL_WAIT_MS,
@@ -131,7 +131,7 @@ describe.runIf(process.platform === "win32")("the app's own Windows PowerShell",
       const planted = plantMarkedModules();
       const { lines } = await heardFrom(
         runWindowsAnnouncement(),
-        windowsAnnounceArgs("Infinitary test", 9),
+        windowsAnnounceArgs("Miko Crew test", 9),
         true,
       );
       expect(lines[0]).toMatch(/^(?:announced|refused): /);
@@ -173,7 +173,7 @@ describe.runIf(process.platform === "win32")("the app's own Windows PowerShell",
   it(
     "starts a program again after this one ends with no planted module",
     async () => {
-      const folder = scratchDir("infinitary-restart-");
+      const folder = scratchDir("miko-crew-restart-");
       const program = join(folder, "started.cjs");
       const started = join(folder, "started");
       writeFileSync(program, "require('node:fs').writeFileSync(process.argv[2], '')");

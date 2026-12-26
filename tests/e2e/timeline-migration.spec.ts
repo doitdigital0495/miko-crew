@@ -252,7 +252,7 @@ test("existing-user history stays exact, complete and effect-free through upgrad
   let app = await launch();
   try {
     const detail: TaskDetail = await app.page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
+      (id) => window.mikocrew.tasks.detail(id),
       ID,
     );
     expect(detail.timeline).toEqual(saved.readings);
@@ -329,7 +329,7 @@ test("existing-user history stays exact, complete and effect-free through upgrad
     expect(original?.text).not.toContain(REVISED);
     expect(effects(saved.userDataDir)).toEqual(beforeEffects);
     const read = await agentTimeline(app, detail.key);
-    const current = await app.page.evaluate((id) => window.infinitary.tasks.detail(id), ID);
+    const current = await app.page.evaluate((id) => window.mikocrew.tasks.detail(id), ID);
     const readIds = new Set(read.map(({ entry }) => entry.id));
     expect(read.map(({ entry }) => entry)).toEqual(
       current.timeline?.filter(({ entry }) => readIds.has(entry.id)).map(({ entry }) => entry),
@@ -350,7 +350,7 @@ test("existing-user history stays exact, complete and effect-free through upgrad
     expect(effects(saved.userDataDir)).toEqual(beforeEffects);
     await app.close();
     app = await launch();
-    const restarted = await app.page.evaluate((id) => window.infinitary.tasks.detail(id), ID);
+    const restarted = await app.page.evaluate((id) => window.mikocrew.tasks.detail(id), ID);
     expect(restarted.timeline).toEqual(current.timeline);
     expect(effects(saved.userDataDir)).toEqual(beforeEffects);
     await app.close();
@@ -379,7 +379,7 @@ test("existing-user history stays exact, complete and effect-free through upgrad
     expect(tasks.archive.sessions(ID).find((session) => session.current)?.model).toBe(LATER_MODEL);
     db.close();
     app = await launch();
-    const observedHistory = await app.page.evaluate((id) => window.infinitary.tasks.detail(id), ID);
+    const observedHistory = await app.page.evaluate((id) => window.mikocrew.tasks.detail(id), ID);
     const observations = observedHistory.timeline?.filter(
       ({ entry }) => entry.content.kind === "session-observation",
     );

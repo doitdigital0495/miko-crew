@@ -14,7 +14,7 @@ test("the window moves the end, V lights the part holding the moving end, and v 
   await expect.poll(selected).toBe("A");
   // The window's movement commands (Vim's G, gg and j) reach the body as main sends them, as a
   // move the bridge presses (docs/keyboard.md, "Moving by a key of your own"): they move the end.
-  const move = (key: MoveKey) => bridge.push("inf:keyboard:move", { key, frame: frame.name });
+  const move = (key: MoveKey) => bridge.push("miko:keyboard:move", { key, frame: frame.name });
   move("End");
   await expect.poll(selected).toMatch(/^A change[\s\S]*The check that failed only$/);
   move("Home");
@@ -27,7 +27,7 @@ test("the window moves the end, V lights the part holding the moving end, and v 
   const lit = () =>
     inCardBody(
       ANNOTATION_TITLE,
-      () => document.querySelector("[data-inf-point-lit]")?.textContent ?? "",
+      () => document.querySelector("[data-miko-point-lit]")?.textContent ?? "",
     );
   await expect.poll(lit).toBe("The card now names the batch and the check that failed.");
 

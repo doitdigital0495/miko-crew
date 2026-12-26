@@ -135,7 +135,7 @@ it("regenerates the phone's message files first, and the project marks every one
     expect.arrayContaining([
       "android/app/src/main/res/values/strings.xml",
       "android/app/src/test/resources/fixtures/PhoneWords.generated.json",
-      "ios/Infinitary/InfinitaryApp/de.lproj/InfoPlist.strings",
+      "ios/MikoCrew/MikoCrewApp/de.lproj/InfoPlist.strings",
     ]),
   );
   expect(notGenerated(process.cwd(), written)).toEqual([]);

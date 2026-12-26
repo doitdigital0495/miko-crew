@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "firstmate",
       "title": "The Connect card says reads ask you too",
-      "body": "When your first mate offers to connect GitHub, GitLab, Bitbucket or Google, its card now says that each action, reads included, asks you on a card until you choose Always allow. Before, it said reads ran without asking. The card also shows in the language you chose for Infinitary.",
+      "body": "When your first mate offers to connect GitHub, GitLab, Bitbucket or Google, its card now says that each action, reads included, asks you on a card until you choose Always allow. Before, it said reads ran without asking. The card also shows in the language you chose for Miko Crew.",
       "picture": {
         "dark": "connect-card-reads-ask-dark.webp",
         "light": "connect-card-reads-ask-light.webp",

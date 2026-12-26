@@ -20,7 +20,7 @@ describe("the window messages a change edits, on today's contract", () => {
     }
   };
   const channels = new Set<string>(Object.keys(invokeContract));
-  const entry = /^ {2}"((?:inf|fm):[^"]+)": \{/gm;
+  const entry = /^ {2}"(miko:[^"]+)": \{/gm;
   const modules = (readdirSync(new URL("src/shared/", root), { recursive: true }) as string[])
     .map((path) => `src/shared/${path.split("\\").join("/")}`)
     .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
@@ -41,7 +41,7 @@ describe("the window messages a change edits, on today's contract", () => {
     const messages = changedMessages(modules, (file) => edited.get(file) ?? read(file), read);
     const preload = ["src/preload/api.ts", "src/preload/index.ts"].map(read).join("\n");
     const asked = new Set(
-      [...preload.matchAll(/invoke\(\s*"((?:inf|fm):[^"]+)"/g)].map((match) => match[1]),
+      [...preload.matchAll(/invoke\(\s*"(miko:[^"]+)"/g)].map((match) => match[1]),
     );
     expect(asked.size).toBeGreaterThan(0);
     const found = new Set(messages.methods.values());

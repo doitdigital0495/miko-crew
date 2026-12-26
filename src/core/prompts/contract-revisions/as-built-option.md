@@ -4,7 +4,7 @@ INF-3598, planned from the captain's ask that review findings clearly label the 
 
 What the first mate is now told:
 
-- The review findings wake: every finding's question always includes an option for what the code does now, marked `data-inf-current`, which the app tags As built.
+- The review findings wake: every finding's question always includes an option for what the code does now, marked `data-miko-current`, which the app tags As built.
 
 Homes: the rule is the review findings wake's alone; the shared card rules do not name the mark.
 The reviewer's brief, which is not the first mate's contract, asks each ask-user finding's text to say what the code does now, so the first mate has the fact to mark.

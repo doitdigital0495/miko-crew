@@ -47,7 +47,7 @@ export type OutsideReach = {
 
 /**
  * The words from outside a task's conversation there holds, once due
- * (`inf:session:delete-outside`; docs/task-retention.md, "Words from
+ * (`miko:session:delete-outside`; docs/task-retention.md, "Words from
  * outside"): this Mac's copy of its callbacks' answers first, then that
  * computer's files, and this Mac's copy of each it changed, whole. `files`
  * are files from outside due in its hand-over folder there. A computer out
@@ -90,7 +90,7 @@ export async function deleteOutside(
   const before = placed.reopening;
   const held = gate.then(async (open) => open && (await before) !== false);
   placed.reopening = held;
-  let answer: WorkOrderResponse<"inf:session:delete-outside"> | undefined;
+  let answer: WorkOrderResponse<"miko:session:delete-outside"> | undefined;
   let lost: unknown;
   try {
     // The home opens it again after routing it (`reattach-only-open.md`).
@@ -164,9 +164,9 @@ async function askDelete(
   due: OutsideDue,
   files: readonly string[],
   holdReopen: boolean,
-): Promise<WorkOrderResponse<"inf:session:delete-outside">> {
-  return workOrders["inf:session:delete-outside"].response.parse(
-    await reach.devices.ask(deviceId, "inf:session:delete-outside", [
+): Promise<WorkOrderResponse<"miko:session:delete-outside">> {
+  return workOrders["miko:session:delete-outside"].response.parse(
+    await reach.devices.ask(deviceId, "miko:session:delete-outside", [
       {
         orderId: `delete-outside:${taskId}:${reach.now()}`,
         task: taskId,

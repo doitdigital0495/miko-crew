@@ -19,7 +19,7 @@ const LATER_CONSUMERS: readonly (readonly [SecretConsumer, ContractChangeName])[
   ["web-login", WEB_LOGINS],
 ];
 
-const SECRETS_VIEWS = new Set(["inf:secrets:view", "inf:secrets:entry", "inf:secrets:action"]);
+const SECRETS_VIEWS = new Set(["miko:secrets:view", "miko:secrets:entry", "miko:secrets:action"]);
 
 /**
  * A Secrets answer as a view reads it: each entry whose consumer came with a

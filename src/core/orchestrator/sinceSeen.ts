@@ -104,7 +104,7 @@ export function sinceSeenSection(
     .filter(Boolean)
     .map((paragraph) => `<p>${escapeCardText(paragraph)}</p>`)
     .join("");
-  return `<section class="inf-since-seen" data-since-seen>${saidMark(sinceSeenSaid(seen), "h6")}${paragraphs}</section>`;
+  return `<section class="miko-since-seen" data-since-seen>${saidMark(sinceSeenSaid(seen), "h6")}${paragraphs}</section>`;
 }
 
 function actWords(seen: SeenMerge): string {

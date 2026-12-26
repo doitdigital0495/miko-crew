@@ -20,7 +20,7 @@ it("leaves a renamed device's own name out of the list for a view without the ch
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "miko:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -29,12 +29,12 @@ it("leaves a renamed device's own name out of the list for a view without the ch
   const current = await connectClient(grant, { changes: ["device-saved-names"] });
   const olderList = z.array(deviceViewSchema.omit({ ownName: true }));
   const { ownName: _ownName, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
-  at.events.emit("inf:devices", [mini]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("miko:devices:list", [])).toEqual([mini]);
+  at.events.emit("miko:devices", [mini]);
+  const pushed = await older.push((push) => push.channel === "miko:devices");
   expect(olderList.parse(pushed.payload)).toEqual([without]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([mini]);
+  expect((await current.push((push) => push.channel === "miko:devices")).payload).toEqual([mini]);
   await older.close();
   await current.close();
 });

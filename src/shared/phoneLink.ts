@@ -32,9 +32,9 @@ export const PHONE_LINK_VERSION = "1";
  * `none <why>`. Each `why` is the home's own finding, which the phone words.
  */
 export const PHONE_LINK_NONE = {
-  /** No Infinitary is open for this account there. */
+  /** No Miko Crew is open for this account there. */
   notOpen: "not-open",
-  /** An Infinitary is open there that has no door: it is older than this phone. */
+  /** A Miko Crew is open there that has no door: it is older than this phone. */
   tooOld: "too-old",
   /** A Linux home with no curl, which the door is asked with. */
   noCurl: "no-curl",
@@ -79,7 +79,7 @@ export const PHONE_DOOR_FILES = { address: "address", key: "key" } as const;
 export const PHONE_DOOR_FOLDER = "phone-door";
 
 /**
- * Where an account's Infinitary keeps its data: the folder this app was told
+ * Where an account's Miko Crew keeps its data: the folder this app was told
  * to use, then the release's and a development run's, on a Mac and on Linux.
  * Firstmate 3000's are only looked at for a running app that is too old.
  */
@@ -99,7 +99,7 @@ const OLDER_FOLDERS = [
 const say = (words: string) => `echo "$h ${PHONE_LINK_VERSION} ${words}"`;
 
 /**
- * Asks the open Infinitary there for a one-use phone link through its door,
+ * Asks the open Miko Crew there for a one-use phone link through its door,
  * with the system's own curl, and prints one answer line. With no door it
  * reads the single-instance lock Chromium keeps in an app's data folder
  * (`SingletonLock`, a link to `<host>-<pid>`): a running app with no door is
@@ -141,7 +141,7 @@ const PLACE_SCRIPT = [
 /**
  * Joining a home from another computer's first launch by its address
  * (docs/view.md, "Joining by its address"): that computer signs in over SSH
- * and runs this script there, which asks the open Infinitary's door for a
+ * and runs this script there, which asks the open Miko Crew's door for a
  * one-use computer link, the request `infinitary link` makes. It finds the
  * door as the phone's does; with none, a running app that controls another
  * computer (its `joined/home.json`) says so, any other running app is too
@@ -152,7 +152,7 @@ export const COMPUTER_LINK_HEADER = "infinitary-computer-link";
 
 export const COMPUTER_LINK_NONE = {
   ...PHONE_LINK_NONE,
-  /** The Infinitary open there controls another computer, so it has no door. */
+  /** The Miko Crew open there controls another computer, so it has no door. */
   controls: "controls",
 } as const;
 

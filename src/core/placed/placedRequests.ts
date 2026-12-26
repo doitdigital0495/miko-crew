@@ -69,46 +69,46 @@ export class PlacedRequests {
     // A browser that stops as its task closes copies a saved sign-in back
     // after the close (docs/task-browser.md, "On another computer").
     const copyBack =
-      channel === "inf:work:browser-event" &&
-      (request as InvokeRequest<"inf:work:browser-event">[0]).event.kind === "sign-in";
+      channel === "miko:work:browser-event" &&
+      (request as InvokeRequest<"miko:work:browser-event">[0]).event.kind === "sign-in";
     // A Secrets program started there tells how it ended after the close too.
     const secretEnded =
-      channel === "inf:work:secret-use" &&
-      (request as InvokeRequest<"inf:work:secret-use">[0]).input.op === "ended";
+      channel === "miko:work:secret-use" &&
+      (request as InvokeRequest<"miko:work:secret-use">[0]).input.op === "ended";
     if (TaskService.isClosed(record) && !copyBack && !secretEnded)
       throw new Error(`That task is closed on ${HERE.this}.`);
     // A browser's fact and pictures are said once, and the next says it whole.
-    if (channel === "inf:work:browser") {
-      const { fact, unstarted } = request as InvokeRequest<"inf:work:browser">[0];
+    if (channel === "miko:work:browser") {
+      const { fact, unstarted } = request as InvokeRequest<"miko:work:browser">[0];
       this.options.browsers?.()?.heardFact(deviceId, asked.task, fact, unstarted);
       return { ok: true } as InvokeResponse<C>;
     }
-    if (channel === "inf:work:browser-frame") {
-      const { frame } = request as InvokeRequest<"inf:work:browser-frame">[0];
+    if (channel === "miko:work:browser-frame") {
+      const { frame } = request as InvokeRequest<"miko:work:browser-frame">[0];
       this.options.browsers?.()?.heardFrame(asked.task, frame);
       return { ok: true } as InvokeResponse<C>;
     }
     // An audit event is never kept in the call ledger: each one would cost
     // two synced appends and a lasting line. A repeat reaches the collector
-    // again under the same `infinitary.audit.id`, by which a collector can
+    // again under the same `mikocrew.audit.id`, by which a collector can
     // drop it (docs/audit-stream.md).
-    if (channel === "inf:work:browser-event") {
-      const { event } = request as InvokeRequest<"inf:work:browser-event">[0];
+    if (channel === "miko:work:browser-event") {
+      const { event } = request as InvokeRequest<"miko:work:browser-event">[0];
       const browsers = this.options.browsers?.();
       if (event.kind === "audit" && browsers) {
         browsers.heardEvent(deviceId, asked.task, event);
         return { ok: true } as InvokeResponse<C>;
       }
     }
-    if (channel === "inf:work:browser-sign-in") {
-      const { site } = request as InvokeRequest<"inf:work:browser-sign-in">[0];
+    if (channel === "miko:work:browser-sign-in") {
+      const { site } = request as InvokeRequest<"miko:work:browser-sign-in">[0];
       return {
         signIn: this.options.browsers?.()?.automaticSignIn?.(asked.task, site),
       } as InvokeResponse<C>;
     }
     // A Secrets use there is decided here; its values go once and are never kept
     // in the call ledger (docs/secrets.md, "On a computer that runs work").
-    if (channel === "inf:work:secret-use" || channel === "inf:work:secret-take") {
+    if (channel === "miko:work:secret-use" || channel === "miko:work:secret-take") {
       // Read before any wait: a computer that came back is in reach on a new
       // connection, while a call from the one before answers nobody.
       const device = this.reach.device(deviceId);
@@ -119,8 +119,8 @@ export class PlacedRequests {
       if (!uses) throw new Error("That tool is not this task's.");
       this.secretUses.set(asked.task, uses);
       const computer = { id: deviceId, label: this.reach.nameOf(deviceId) };
-      if (channel === "inf:work:secret-take") {
-        const { request: use } = request as InvokeRequest<"inf:work:secret-take">[0];
+      if (channel === "miko:work:secret-take") {
+        const { request: use } = request as InvokeRequest<"miko:work:secret-take">[0];
         return (await uses.take(
           computer,
           use,
@@ -128,15 +128,15 @@ export class PlacedRequests {
           () => device.contact === contact && this.options.devices.inReach(deviceId),
         )) as InvokeResponse<C>;
       }
-      const { input } = request as InvokeRequest<"inf:work:secret-use">[0];
+      const { input } = request as InvokeRequest<"miko:work:secret-use">[0];
       return (await uses.use(computer, input)) as InvokeResponse<C>;
     }
     // An ask to keep a secret there is raised on this Mac's own card; it carries no value.
-    if (channel === "inf:work:secret-ask") {
+    if (channel === "miko:work:secret-ask") {
       const uses = (await this.live(this.reach.load(asked.task, deviceId))).callbacks?.secretUses;
       if (!uses?.ask) throw new Error("That tool is not this task's.");
       this.secretUses.set(asked.task, uses);
-      const { input } = request as InvokeRequest<"inf:work:secret-ask">[0];
+      const { input } = request as InvokeRequest<"miko:work:secret-ask">[0];
       return (await uses.ask(
         { id: deviceId, label: this.reach.nameOf(deviceId) },
         input,
@@ -144,33 +144,33 @@ export class PlacedRequests {
     }
     // A bring there is raised on this Mac's own card; its delivery carries
     // values, so it is never kept in the call ledger.
-    if (channel === "inf:work:secret-bring") {
+    if (channel === "miko:work:secret-bring") {
       const uses = await this.usesStillAsked(asked.task, deviceId);
       if (!uses?.bring) throw new Error("That tool is not this task's.");
       // Kept so a restart or close there withdraws a waiting bring (`secretUsesGone`).
       this.secretUses.set(asked.task, uses);
-      const { input } = request as InvokeRequest<"inf:work:secret-bring">[0];
+      const { input } = request as InvokeRequest<"miko:work:secret-bring">[0];
       return (await uses.bring(
         { id: deviceId, label: this.reach.nameOf(deviceId) },
         input,
         asked.callId ?? "",
       )) as InvokeResponse<C>;
     }
-    if (channel === "inf:work:browser-policy") {
+    if (channel === "miko:work:browser-policy") {
       const browsers = this.options.browsers?.();
       return {
         installedOnly: browsers?.installedOnly?.() === true,
         rules: browsers?.browserRules?.() ?? browserRuleValues(NO_POLICY),
       } as InvokeResponse<C>;
     }
-    if (channel === "inf:work:private-sites") {
+    if (channel === "miko:work:private-sites") {
       return {
         sites: this.options.browsers?.()?.privateSiteList?.(asked.task) ?? [],
       } as InvokeResponse<C>;
     }
     const placed = this.reach.load(asked.task, deviceId);
-    if (channel === "inf:work:events") {
-      const { events } = request as InvokeRequest<"inf:work:events">[0];
+    if (channel === "miko:work:events") {
+      const { events } = request as InvokeRequest<"miko:work:events">[0];
       const run = placed.chain.then(() => this.events(placed, events));
       placed.chain = run.catch(() => undefined);
       return run as Promise<InvokeResponse<C>>;

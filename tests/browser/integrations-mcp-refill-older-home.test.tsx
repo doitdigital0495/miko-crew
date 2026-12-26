@@ -31,5 +31,5 @@ test("a card refilling the MCP form for an older home sends no cancel", async ()
   ];
   expect(fields.map((field) => field.value)).toEqual([US.name, US.runs]);
   expect(document.querySelector("[data-integration-mcp-signing-in]")).toBeNull();
-  expect(bridge.requests("inf:integrations:sign-in-cancel")).toEqual([]);
+  expect(bridge.requests("miko:integrations:sign-in-cancel")).toEqual([]);
 });

@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9049a0f0cef107e9"
+    "b99df468e9ce2766"
   "#a":
     "b26f416c8da4462a"
   "#activity":
@@ -27,13 +27,13 @@ source:
   "#checks":
     "e542e50d6aa8029f"
   "#command-search":
-    "001dfbc63854a9cf"
+    "afa507efb72ae8e7"
   "#computer-that-runs-work":
     "82b7a5cbc6db7522"
   "#computer-where-your-first-mate-lives":
-    "83a7f690d4e71aa8"
+    "467090044c19a51e"
   "#controlling":
-    "25ff0e7c86001454"
+    "61c517baefc8252e"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "c8a187bd9911f62d"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -79,7 +79,7 @@ source:
   "#o":
     "3a90b48b16f0c6f5"
   "#out-of-reach":
-    "bc6e8109702271f6"
+    "cee580ffd46b8b40"
   "#p":
     "6c66242a52eda500"
   "#panel":
@@ -113,7 +113,7 @@ source:
   "#s":
     "d29b2c95197d1c92"
   "#secret":
-    "ed678cca56a51457"
+    "6feecf28ccbf1429"
   "#signed-in-sites":
     "2351c3627608cfc8"
   "#standing-direction":
@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: 术语表
-description: Infinitary 中带有特定含义的词，每个词用一两句话说明，并附上解释它的页面链接。
+description: Miko Crew 中带有特定含义的词，每个词用一两句话说明，并附上解释它的页面链接。
 ---
 
-这些是 Infinitary 中带有特定含义的词，按英文字母顺序排列。
+这些是 Miko Crew 中带有特定含义的词，按英文字母顺序排列。
 每个词都链接到完整解释它的页面。
 
 ## A {#a}
@@ -205,7 +205,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 
 ### 命令搜索（Command search） {#command-search}
 
-一个搜索框，可以找到 Infinitary 中的任何命令并显示它的按键。
+一个搜索框，可以找到 Miko Crew 中的任何命令并显示它的按键。
 在 Mac 上按 ⌘K，在 Linux 和 Windows 上按 Ctrl+K。
 请参阅[键盘](/zh-hans/keyboard/#command-search)。
 
@@ -218,12 +218,12 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 ### 大副所在的电脑（Computer where your first mate lives） {#computer-where-your-first-mate-lives}
 
 保存你的大副及其任务、卡片和对话的那一台电脑。
-你的其他电脑和你的手机都到那里找你的大副，因此它需要保持唤醒并打开 Infinitary。
+你的其他电脑和你的手机都到那里找你的大副，因此它需要保持唤醒并打开 Miko Crew。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/#the-computer-where-your-first-mate-lives)。
 
 ### 控制中（Controlling） {#controlling}
 
-你添加的另一台电脑在那里打开 Infinitary 时所做的事：它显示大副所在电脑上的大副。
+你添加的另一台电脑在那里打开 Miko Crew 时所做的事：它显示大副所在电脑上的大副。
 它窗口顶部会在一个圆点后显示那台电脑的名称；把指针停在圆点上，或用 Tab 移到它上面，就能看到“正在控制”和那个名称。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/#control-your-first-mate-from-another-computer)。
 
@@ -262,7 +262,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 
 ### 大副（First mate） {#first-mate}
 
-你在 Infinitary 中与之交谈的那一位，显示在窗口中央。
+你在 Miko Crew 中与之交谈的那一位，显示在窗口中央。
 它回答你的问题，把工作变成任务，为每个任务安排一名船员，并给你送来卡片，而它自己从不编辑你的文件。
 请参阅[大副](/zh-hans/the-first-mate/)。
 
@@ -326,7 +326,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 
 ### 无法联系（Out of reach） {#out-of-reach}
 
-用来说 Infinitary 此刻联系不上的电脑或手机，例如处于睡眠状态的、Infinitary 已关闭的，或在另一个网络上的。
+用来说 Miko Crew 此刻联系不上的电脑或手机，例如处于睡眠状态的、Miko Crew 已关闭的，或在另一个网络上的。
 需要它的工作会等到它恢复。
 请参阅[故障排查](/zh-hans/troubleshooting/#another-computer-is-out-of-reach)。
 
@@ -410,7 +410,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 ### 机密（Secret） {#secret}
 
 你的船员按名称使用的密码或密钥，且只有在你允许这次使用之后才能用。
-Infinitary 不会再次显示它的值，你的大副和你的船员也都拿不到它。
+Miko Crew 不会再次显示它的值，你的大副和你的船员也都拿不到它。
 请参阅[机密](/zh-hans/secrets/)。
 
 ### 已登录的网站（Signed-in sites） {#signed-in-sites}

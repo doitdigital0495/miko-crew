@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Give each bank connection a name of your own",
-      "body": "Each bank row's menu in Settings → Integrations now has Rename, so two PayPal accounts can read PayPal personal and PayPal business instead of PayPal and PayPal 2. Your first mate and crew use the new name too, and it stays when you sign in to the bank again. Leave the name empty to go back to the name Infinitary gave it.",
+      "body": "Each bank row's menu in Settings → Integrations now has Rename, so two PayPal accounts can read PayPal personal and PayPal business instead of PayPal and PayPal 2. Your first mate and crew use the new name too, and it stays when you sign in to the bank again. Leave the name empty to go back to the name Miko Crew gave it.",
       "picture": {
         "dark": "bank-connection-rename-dark.webp",
         "light": "bank-connection-rename-light.webp",

@@ -27,16 +27,16 @@ test("a repository moves to another project from its Move line in Settings, by k
   try {
     const { app, page } = launched;
     await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "harbour", key: "HAR" }),
     );
     const { repo: charts } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "harbour-charts", project: "HAR" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "harbour-charts", project: "HAR" }),
     );
     await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
     );
     const projectOf = async (name: string) =>
-      (await page.evaluate(() => window.infinitary.projects.list())).find(
+      (await page.evaluate(() => window.mikocrew.projects.list())).find(
         (project) => !project.archived && project.repos?.some((repo) => repo.name === name),
       )?.key;
 
@@ -98,7 +98,7 @@ test("a repository moves to another project from its Move line in Settings, by k
       );
       expect(await projectOf(charts.name)).toBe("WAL");
       expect(await projectOf("harbour")).toBe("HAR");
-      const feed = await page.evaluate(() => window.infinitary.feed.recent());
+      const feed = await page.evaluate(() => window.mikocrew.feed.recent());
       expect(feed.map((entry) => entry.text)).toContain(
         feedLineFrom({
           type: "personalized",

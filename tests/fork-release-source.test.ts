@@ -72,7 +72,7 @@ describe("fork release source", () => {
     const version = "0.8.19-alpha.9001";
     const dir = scratchDir("fork-offline-build-");
     const folder = join(dir, version, "windows-x64");
-    const file = join(folder, "Infinitary.zip");
+    const file = join(folder, "Miko Crew.zip");
     const bytes = Buffer.from("previously checked fork build");
     mkdirSync(folder, { recursive: true });
     writeFileSync(file, bytes);

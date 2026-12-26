@@ -305,13 +305,13 @@ export class FseventsdCards {
     const automatic = before.automatic?.on
       ? `<p>${text(m.fseventsdAutomaticOn({ computer: name, size: limit }))}</p>${offLine(name)}`
       : offersAuto
-        ? `<section class="inf-panel" style="margin-block-start:var(--space-3)"><p><strong>${text(m.fseventsdAutomaticHeading())}</strong></p><p>${text(m.fseventsdAutomaticOffer({ computer: name, size: limit }))}</p></section>`
+        ? `<section class="miko-panel" style="margin-block-start:var(--space-3)"><p><strong>${text(m.fseventsdAutomaticHeading())}</strong></p><p>${text(m.fseventsdAutomaticOffer({ computer: name, size: limit }))}</p></section>`
         : "";
-    const body = `<section class="inf-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="inf-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="inf-muted">${facts.map(text).join(" · ")}</p></section><p>${text(m.fseventsdOffer())}</p>${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
+    const body = `<section class="miko-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="miko-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="miko-muted">${facts.map(text).join(" · ")}</p></section><p>${text(m.fseventsdOffer())}</p>${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
     this.options.raise(
       {
         id,
-        meta: "Infinitary",
+        meta: "Miko Crew",
         title,
         body,
         actions:
@@ -365,9 +365,9 @@ export class FseventsdCards {
     // Keep the incident ID so choices after recovery still belong to the affected Mac.
     const card: CardInput = {
       id,
-      meta: "Infinitary",
+      meta: "Miko Crew",
       title,
-      body: `<p class="inf-panel">${escapeHtml(result)}</p>${turnedOn}`,
+      body: `<p class="miko-panel">${escapeHtml(result)}</p>${turnedOn}`,
       actions: [],
     };
     this.options.raise(card, { note: card.actions.length === 0 });
@@ -397,9 +397,9 @@ export class FseventsdCards {
     this.options.raise(
       {
         id: `file-events-auto:${computerId ?? "home"}:${last.at}`,
-        meta: "Infinitary",
+        meta: "Miko Crew",
         title,
-        body: `<p class="inf-panel">${escapeHtml(result)}</p>${offLine(name)}`,
+        body: `<p class="miko-panel">${escapeHtml(result)}</p>${offLine(name)}`,
         actions: [],
       },
       { note: true },

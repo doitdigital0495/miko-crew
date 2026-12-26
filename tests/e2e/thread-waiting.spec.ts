@@ -42,7 +42,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
   // Three launches of one app: each keeps the minute it would have as a
   // test of its own.
   test.setTimeout(3 * 60_000);
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   const mockProvider: MockProviderServer = await startMockProvider();
   const taskPrompt = (page: Page) => page.getByRole("textbox", { name: "Task prompt" });
   let launched: LaunchedApp | undefined;
@@ -64,7 +64,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
         () =>
           launched?.page.evaluate(
             async (title) =>
-              (await window.infinitary.cards.list()).some((c) => c.title === title && !c.awaiting),
+              (await window.mikocrew.cards.list()).some((c) => c.title === title && !c.awaiting),
             MOCK_CLAUDE_HELD_CARD_TITLE,
           ),
         { timeout: 45_000 },

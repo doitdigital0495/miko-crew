@@ -20,11 +20,11 @@ const TITLE = "Choose where the survey starts";
 const ACTIONS: CardAction[] = [{ id: "go", label: "Start the survey", default: true }];
 const BODY = `
   <fieldset><legend>Which harbour?</legend>
-    <label><input type="radio" name="harbour" value="north" data-inf-recommended> North Basin</label>
+    <label><input type="radio" name="harbour" value="north" data-miko-recommended> North Basin</label>
     <label><input type="radio" name="harbour" value="south"> South Basin</label>
   </fieldset>
   <fieldset><legend>Which boat?</legend>
-    <label><input type="radio" name="boat" value="skiff" data-inf-recommended> Skiff</label>
+    <label><input type="radio" name="boat" value="skiff" data-miko-recommended> Skiff</label>
     <label><input type="radio" name="boat" value="launch"> Launch</label>
   </fieldset>
   <label><input id="tide" type="checkbox" name="tide" value="yes"> Keep the tide table</label>`;
@@ -60,19 +60,19 @@ test("a revised draft's answer the body on screen cannot show is never sent back
   const home = subscribed(
     await seededHome({ title: TITLE, body: BODY, actions: ACTIONS, answers: [NORTH, SKIFF] }),
   );
-  const saved = home["inf:cards:drafts"];
+  const saved = home["miko:cards:drafts"];
   if (!Array.isArray(saved) || !saved[0]) throw new Error("The seeded home read no draft");
   const drafts = draftStandIn(saved);
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:draft", drafts.change);
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:draft", drafts.change);
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
   await stageAtRest();
   await expect.poll(() => checked("harbour", "north")).toBe(true);
 
-  bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [EAST, LAUNCH] }));
+  bridge.push("miko:cards:draft", drafts.elsewhere(CARD_ID, { answers: [EAST, LAUNCH] }));
   await expect.poll(() => checked("boat", "launch")).toBe(true);
 
   // The captain's own pick afterwards goes once they pause; by then any
@@ -81,12 +81,12 @@ test("a revised draft's answer the body on screen cannot show is never sent back
   await expect
     .poll(() =>
       bridge
-        .requests("inf:cards:draft")
+        .requests("miko:cards:draft")
         .some(([, sent]) => sent.answers?.some((answer) => answer.name === "tide")),
     )
     .toBe(true);
   const sentNames = bridge
-    .requests("inf:cards:draft")
+    .requests("miko:cards:draft")
     .flatMap(([, sent]) => (sent.answers ?? []).map((answer) => answer.name));
   expect(sentNames).toEqual(["tide"]);
   expect(bridge.unanswered).toEqual([]);

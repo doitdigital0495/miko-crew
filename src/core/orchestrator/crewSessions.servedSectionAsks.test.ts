@@ -28,7 +28,7 @@ import { seedProject } from "../workspace/seedProject";
 fakeCrewTimersEachTest();
 
 // A person's own runbook, in their runbooks folder, whose crew section asks every story for its section.
-const PERSONAL = scratchDir("inf-served-section-asks-");
+const PERSONAL = scratchDir("miko-served-section-asks-");
 cpSync(writeScreenReaderRunbook(), join(PERSONAL, SCREEN_READER_MANIFEST.id), { recursive: true });
 const ASKED = [["screen-reader"]];
 
@@ -51,7 +51,7 @@ async function opened(on: boolean) {
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
-    path: scratchDir("inf-served-section-asks-"),
+    path: scratchDir("miko-served-section-asks-"),
     origin: "https://github.com/octo/meterlab.git",
     delivery: "queue-pr",
   });

@@ -45,7 +45,7 @@ const STARTS_OFF = ["delete_checklist_item", "delete_checklist", "delete_time_en
 
 const clickupRows = (page: Page) =>
   page.evaluate(async () =>
-    (await window.infinitary.integrations.list()).integrations
+    (await window.mikocrew.integrations.list()).integrations
       .filter((row) => row.kind === "clickup")
       .map((row) => ({
         id: row.id,
@@ -217,14 +217,14 @@ test("a crewmate reads a ClickUp task and archives it, never outside the List it
     await pressKey(tab.locator("[data-clickup-token]"), "Enter");
     await expect(tab.locator('[data-integration-row="clickup-42"]')).toContainText("Acme");
     await page.evaluate(async () => {
-      const { integrations } = window.infinitary;
+      const { integrations } = window.mikocrew;
       await integrations.rule("clickup-42", "get_task", true);
       await integrations.rule("clickup-42", "archive_task", true);
     });
     clickup.seen.length = 0;
     await leaveSettings(page);
 
-    const transcript = join(scratchDir("infinitary-clickup-tasks-"), "transcript.txt");
+    const transcript = join(scratchDir("miko-crew-clickup-tasks-"), "transcript.txt");
     const input = promptInput(page);
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${CLICKUP_TASKS_MARKER} ${transcript}`);

@@ -1,4 +1,4 @@
-import { Button } from "@infinitary/ui";
+import { Button } from "@mikocrew/ui";
 import { useState } from "react";
 
 export default function Panel({ invoke }: { invoke: (action: string, words: string) => void }) {

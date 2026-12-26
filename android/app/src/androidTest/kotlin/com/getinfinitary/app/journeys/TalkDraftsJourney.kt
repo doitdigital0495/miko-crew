@@ -121,7 +121,7 @@ class TalkDraftsJourney : Journey() {
         val withinWrites = writes()
         expect(withinWrites.length() == once.length() + 1, "A view within the floor changes things on a newer home")
         val within = withinWrites.optJSONObject(withinWrites.length() - 1)
-        expect(within?.optString("channel") == "inf:converse", "The message goes as a converse: $within")
+        expect(within?.optString("channel") == "miko:converse", "The message goes as a converse: $within")
         expect(within?.optJSONArray("args")?.optJSONObject(0)?.optString("text") == draft, "The kept draft is sent whole: $within")
 
         // A home older than this phone's floor: the line names the computer, and the words still go, as one plain string.
@@ -137,7 +137,7 @@ class TalkDraftsJourney : Journey() {
         val readingWrites = writes()
         expect(readingWrites.length() == withinWrites.length() + 1, "The older home takes the plain message")
         val reading = readingWrites.optJSONObject(readingWrites.length() - 1)
-        expect(reading?.optString("channel") == "inf:converse", "The message goes as a converse: $reading")
+        expect(reading?.optString("channel") == "miko:converse", "The message goes as a converse: $reading")
         expect(reading?.optJSONArray("args")?.opt(0) == older, "The older home takes one plain string: $reading")
         expect(!exists(By.res("change-notice")), "The home took the message, so nothing is taken back")
 
@@ -191,7 +191,7 @@ class TalkDraftsJourney : Journey() {
         val keyWrites = writes()
         expect(keyWrites.length() == newerWrites.length() + 1, "Ctrl-Enter sends once: ${keyWrites.length()} writes")
         val keyMessage = keyWrites.getJSONObject(keyWrites.length() - 1)
-        expect(keyMessage.optString("channel") == "inf:converse", "The keys send a converse: $keyMessage")
+        expect(keyMessage.optString("channel") == "miko:converse", "The keys send a converse: $keyMessage")
         expect(keyMessage.optJSONObject("actor")?.optString("kind") == "captain", "The keys send as the captain: $keyMessage")
         val payload = keyMessage.optJSONArray("args")?.optJSONObject(0)
         expect(payload?.optString("text") == keyboardWords, "The keys send the multiline words whole: $payload")

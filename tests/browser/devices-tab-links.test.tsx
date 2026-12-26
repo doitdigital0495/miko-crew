@@ -44,12 +44,12 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   const home = freshHome();
   const bridge = fakeBridge(home);
   const copies = clipboard();
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:stop", { ok: true });
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:stop", { ok: true });
   // + A computer opens the address form, which looks for computers nearby while it is open.
-  bridge.answer("inf:devices:nearby", (watching: boolean) => ({
+  bridge.answer("miko:devices:nearby", (watching: boolean) => ({
     state: watching ? "looking" : "off",
     user: watching ? "kun" : null,
     macs: [],
@@ -58,11 +58,11 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   /** How long the next link lives from when the home makes it; the home's own is thirty minutes. */
   let lives = THIRTY_MINUTES;
   let refuseNext: string | null = null;
-  bridge.answer("inf:devices:invite", (request: DeviceInviteRequest): DeviceInvite => {
+  bridge.answer("miko:devices:invite", (request: DeviceInviteRequest): DeviceInvite => {
     if (refuseNext) {
       const reason = refuseNext;
       refuseNext = null;
-      throw refusedAs("inf:devices:invite", reason);
+      throw refusedAs("miko:devices:invite", reason);
     }
     made += 1;
     const link = linkOf(made);
@@ -100,7 +100,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     await userEvent.click(button(ways, m.settingsDevicesAddByLink()));
     const panel = await shown('[data-panel-state="open"]');
     await gone("[data-device-address-question]");
-    expect(bridge.requests("inf:devices:invite")).toEqual([[{ kind: "mac" }]]);
+    expect(bridge.requests("miko:devices:invite")).toEqual([[{ kind: "mac" }]]);
     expect(panel.getAttribute("data-panel-holds")).toBe("link");
     expect(panel.querySelector("[data-device-link]")?.textContent).toBe(linkOf(1));
     expect(panel.textContent).toContain(PANEL_WORDS.link.label);
@@ -136,11 +136,11 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   // link it replaces and makes none of its own, and its code opens the App
   // Store listing; I have the app makes the phone's link.
   {
-    const made = bridge.requests("inf:devices:invite").length;
+    const made = bridge.requests("miko:devices:invite").length;
     await userEvent.click(devices.querySelector('[data-device-add="phone"]') as HTMLElement);
     const panel = await shown('[data-panel-state="app"]');
-    await expect.poll(() => bridge.requests("inf:devices:stop")).toEqual([["link-1"]]);
-    expect(bridge.requests("inf:devices:invite").length).toBe(made);
+    await expect.poll(() => bridge.requests("miko:devices:stop")).toEqual([["link-1"]]);
+    expect(bridge.requests("miko:devices:invite").length).toBe(made);
     expect(panel.querySelector("[data-device-link]")).toBeNull();
     expect(panel.querySelector("[data-phone-code]")?.getAttribute("aria-label")).toBe(
       m.settingsDevicesPhoneAppCodeLabel(),
@@ -151,7 +151,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
         () => document.querySelector('[data-panel-state="open"] [data-device-link]')?.textContent,
       )
       .toBe(linkOf(2));
-    expect(bridge.requests("inf:devices:invite").at(-1)).toEqual([{ kind: "mac", phone: true }]);
+    expect(bridge.requests("miko:devices:invite").at(-1)).toEqual([{ kind: "mac", phone: true }]);
     const open = document.querySelector('[data-panel-state="open"]') as HTMLElement;
     expect(open.textContent).toContain(PANEL_WORDS.phone.label);
     expect(open.querySelector("[data-phone-code]")?.getAttribute("aria-label")).toBe(
@@ -168,7 +168,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     join.focus();
     await userEvent.keyboard("{ArrowLeft}");
     await shown('[data-panel-state="app"]');
-    expect(bridge.requests("inf:devices:stop")).toEqual([["link-1"], ["link-2"]]);
+    expect(bridge.requests("miko:devices:stop")).toEqual([["link-1"], ["link-2"]]);
     expect(document.activeElement?.getAttribute("data-step")).toBe("app");
     await userEvent.keyboard("{ArrowRight}");
     await expect
@@ -184,7 +184,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     const panel = await shown('[data-panel-state="open"]');
     await userEvent.click(button(panel, "Stop it"));
     await gone("[data-panel-state]");
-    expect(bridge.requests("inf:devices:stop")).toEqual([["link-1"], ["link-2"], ["link-3"]]);
+    expect(bridge.requests("miko:devices:stop")).toEqual([["link-1"], ["link-2"], ["link-3"]]);
   }
 
   // Section: another user's command turns to the joined note when that user
@@ -192,7 +192,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   {
     await userEvent.click(devices.querySelector('[data-device-add="user"]') as HTMLElement);
     const panel = await shown('[data-panel-state="open"]');
-    expect(bridge.requests("inf:devices:invite").at(-1)).toEqual([
+    expect(bridge.requests("miko:devices:invite").at(-1)).toEqual([
       { kind: "work", command: "another-user" },
     ]);
     expect(panel.getAttribute("data-panel-holds")).toBe("command");
@@ -205,13 +205,13 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
       user: "builder",
       onThisMac: true,
     } as const;
-    bridge.push("inf:event", joined);
+    bridge.push("miko:event", joined);
     const note = await shown('[data-panel-state="joined"]');
     expect(note.textContent).toContain(deviceJoinedLine(joined));
     expect(note.textContent).toContain(
       "Give it a project in Projects when you want it to run work.",
     );
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "device_signed_in",
       deviceId: "mini",
       who: "Mac mini",
@@ -219,7 +219,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     });
     await afterNextFrame();
     expect(document.querySelector('[data-panel-state="joined"]')).not.toBeNull();
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "device_signed_in",
       deviceId: "builder",
       who: "builder",
@@ -235,7 +235,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
       button(await shown("[data-device-other-ways]"), m.settingsDevicesAddByCommand()),
     );
     await shown('[data-panel-state="open"]');
-    expect(bridge.requests("inf:devices:invite").at(-1)).toEqual([
+    expect(bridge.requests("miko:devices:invite").at(-1)).toEqual([
       { kind: "mac", command: "another-mac" },
     ]);
     const again = {
@@ -245,7 +245,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
       kind: "mac",
       again: true,
     } as const;
-    bridge.push("inf:event", again);
+    bridge.push("miko:event", again);
     const note = await shown('[data-panel-state="joined"]');
     expect(note.textContent).toContain(deviceJoinedLine(again));
     expect(note.textContent).not.toContain("Give it a project");
@@ -266,10 +266,10 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     const expired = await shown('[data-panel-state="expired"]');
     expect(expired.textContent).toContain("The link expired before any phone used it.");
     expect(expired.textContent).toContain("Make a new one when the phone is ready.");
-    const before = bridge.requests("inf:devices:invite").length;
+    const before = bridge.requests("miko:devices:invite").length;
     await userEvent.click(button(expired, "Make a new one"));
     await shown('[data-panel-state="open"]');
-    expect(bridge.requests("inf:devices:invite").slice(before)).toEqual([
+    expect(bridge.requests("miko:devices:invite").slice(before)).toEqual([
       [{ kind: "mac", phone: true }],
     ]);
   }
@@ -280,7 +280,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     const ways = await shown("[data-device-ways]");
     await userEvent.click(button(ways, WAYS_WORDS.copyCommand));
     await expect
-      .poll(() => bridge.requests("inf:devices:invite").at(-1))
+      .poll(() => bridge.requests("miko:devices:invite").at(-1))
       .toEqual([{ kind: "mac", command: "another-mac" }]);
     const panel = await shown('[data-panel-state="open"][data-panel-holds="command"]');
     expect(copies.written.at(-1)).toBe(panel.querySelector("[data-device-link]")?.textContent);

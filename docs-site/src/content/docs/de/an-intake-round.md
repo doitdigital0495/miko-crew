@@ -1,15 +1,15 @@
 ---
 source:
   start:
-    "0dc910d2444e7f37"
+    "5044e5a2239ed320"
   "#start-a-round-on-a-schedule":
     "007c29018e1e6e12"
   "#the-crewmate-that-reads":
     "9e770d9d9cdd5198"
   "#let-plain-replies-go-without-your-click":
-    "9e666e907a14bfe9"
+    "8dc1de0f7f15e6fa"
   "#answer-offers-to-start-work-once":
-    "6d6e59e7a39a33ac"
+    "b4bc1da4229d9b45"
   "#what-still-waits-for-you":
     "4bb662c9b91303be"
   "#see-what-went-out":
@@ -23,8 +23,8 @@ description: Lass deine Crew die neuen Issues und Pull Requests eines Projekts n
 ---
 
 Eine Eingangsrunde ist eine Aufgabe, die liest, was andere in deinem Projekt geschrieben haben, etwa neue Issues und Pull Requests, und für jeden Eintrag entwirft, was zu tun ist.
-Du baust sie aus Teilen, die Infinitary schon hat: einer Automatisierung, einem Crewmitglied, das nur liest, und einer Vorgabe in deinen eigenen Worten.
-Sie funktioniert für jedes Projekt, das Infinitary dort erreicht, wo es liegt, auf GitHub, GitLab oder Bitbucket.
+Du baust sie aus Teilen, die Miko Crew schon hat: einer Automatisierung, einem Crewmitglied, das nur liest, und einer Vorgabe in deinen eigenen Worten.
+Sie funktioniert für jedes Projekt, das Miko Crew dort erreicht, wo es liegt, auf GitHub, GitLab oder Bitbucket.
 
 ## Eine Runde nach Zeitplan starten {#start-a-round-on-a-schedule}
 
@@ -53,7 +53,7 @@ Eine Antwort kann ohne Karte hinausgehen, wenn du in deinen eigenen Worten gesag
 3. Ist eine Antwort eindeutig eine, die deine Vorgabe abdeckt, postet das Crewmitglied dieser Aufgabe sie einmal, ohne Karte, und nennt dabei deine Vorgabe.
    Eine Antwort, die es seltsam findet oder die deine Vorgabe nicht abdeckt, wartet auf einer Karte auf deinen Klick.
 
-Infinitary prüft nur, dass deine Vorgabe noch gilt: Ihr aktueller Wortlaut wurde von dir gehört, und sie ist nicht zurückgezogen.
+Miko Crew prüft nur, dass deine Vorgabe noch gilt: Ihr aktueller Wortlaut wurde von dir gehört, und sie ist nicht zurückgezogen.
 Ob eine Antwort eine ist, die deine Worte erlauben, beurteilt dein Crewmitglied.
 Ein Ja, das du schon auf einer Karte für dieselbe Arbeit gegeben hast, lässt eine Antwort auf dieselbe Weise gehen.
 Wenn du dieselbe Art von Antwort schon einmal genehmigt hast, kann ihre Karte auch **Ja, und dauerhaft erlauben** anbieten.
@@ -66,7 +66,7 @@ Wenn das Crewmitglied, das liest, Arbeit an einem Issue vorschlägt, etwa einen 
 Um einmal für jede Runde zu antworten, wähl in dieser Zeile **Jetzt starten** oder **Für später behalten** und hak **Ab jetzt** an, das die Automatisierung nennt.
 Die Zeile einer Idee bietet außerdem **Pull Request willkommen** an: Nichts wird abgelegt, und das Crewmitglied bittet auf einer eigenen Karte darum, mit einem Dank an die Verfasserin oder den Verfasser zu antworten und zu sagen, wie das Projekt einen Pull Request annimmt.
 Enthält die Zeile des Lesers auf der Karte der Automatisierung nur Angebote, Arbeit zu starten, lass ihre Antwort auf **Wie gewählt ablegen** und wähl **Meine Wahl senden**.
-Solange die Automatisierung eingeschaltet ist, legt Infinitary diese Arbeit dann ohne Karte an, bis zu 8 pro Runde.
+Solange die Automatisierung eingeschaltet ist, legt Miko Crew diese Arbeit dann ohne Karte an, bis zu 8 pro Runde.
 Um diese Antwort zu ändern oder zu löschen, bitte deinen ersten Offizier darum.
 
 ## Was weiter auf dich wartet {#what-still-waits-for-you}

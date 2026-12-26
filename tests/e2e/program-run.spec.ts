@@ -36,7 +36,7 @@ import {
  */
 
 function project(): string {
-  const dir = join(scratchDir("infinitary-e2e-program-"), "meterlab");
+  const dir = join(scratchDir("miko-crew-e2e-program-"), "meterlab");
   const git = (args: string[]) => execFileSync("git", args, { cwd: dir });
   execFileSync("git", ["init", "--quiet", "--initial-branch=main", dir]);
   writeFileSync(join(dir, "README.md"), "# meterlab\n");
@@ -46,7 +46,7 @@ function project(): string {
 }
 
 test("a crewmate's program files its parts as child tasks, hands each result on, closes done with its result and steers the crewmate", async () => {
-  const userDataDir = scratchDir("infinitary-program-run-");
+  const userDataDir = scratchDir("miko-crew-program-run-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it
   // only before launch. Reconstructing it in a poll writes over live turns.
@@ -63,7 +63,7 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
     // Section 1: the captain asks, the first mate spawns a crewmate, and it starts the program in the captain's project.
     const path = project();
     const { repo } = await page.evaluate(
-      (path) => window.infinitary.repos.setup({ kind: "adopt", path, name: "meterlab" }),
+      (path) => window.mikocrew.repos.setup({ kind: "adopt", path, name: "meterlab" }),
       path,
     );
     const input = promptInput(page);
@@ -143,7 +143,7 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
       .toContain(CREW_REPORT);
     // INF-1137 friction 8: live part updates occupy one program row,
     // while the parts and their full timelines still exist above.
-    const feed = await page.evaluate(() => window.infinitary.feed.recent());
+    const feed = await page.evaluate(() => window.mikocrew.feed.recent());
     const programKey = tasks.get(programId)?.key;
     const partKeys = new Set(parts.map((part) => part.key));
     expect(feed.filter((line) => line.taskKey === programKey)).toHaveLength(1);

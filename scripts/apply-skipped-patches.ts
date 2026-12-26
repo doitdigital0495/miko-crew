@@ -18,8 +18,9 @@
 // neither fails the install, as pnpm fails on a patch it cannot apply.
 
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** One `patchedDependencies` entry: the package, its exact version and the patch file's path. */
@@ -73,6 +74,18 @@ function linkedFolders(root: string, name: string): string[] {
   return [...folders];
 }
 
+/**
+ * Whether the folder was patched by an earlier wording of this patch. pnpm
+ * names a patched folder by the patch file's SHA-256, cut short in a long
+ * name, and keeps the folders of earlier installs for a week, still linked
+ * from each other. Nothing the project runs reaches one, and its old patch
+ * would neither come off nor go on.
+ */
+function isSuperseded(folder: string, hash: string): boolean {
+  const named = /_patch_hash=([0-9a-f]+)/.exec(folder.split(`${sep}.pnpm${sep}`).at(-1) ?? "")?.[1];
+  return named !== undefined && !hash.startsWith(named);
+}
+
 function gitApply(folder: string, patch: string, args: string[]) {
   return spawnSync("git", ["apply", "--whitespace=nowarn", ...args, patch], {
     cwd: folder,
@@ -93,7 +106,9 @@ export type PatchOutcome =
 export function applySkippedPatches(root: string): PatchOutcome[] {
   const outcomes: PatchOutcome[] = [];
   for (const dependency of patchedDependencies(root)) {
+    const hash = createHash("sha256").update(readFileSync(dependency.patch)).digest("hex");
     for (const folder of linkedFolders(root, dependency.name)) {
+      if (isSuperseded(folder, hash)) continue;
       const manifest = JSON.parse(readFileSync(join(folder, "package.json"), "utf8")) as {
         version?: string;
       };

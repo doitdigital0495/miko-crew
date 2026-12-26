@@ -17,7 +17,7 @@ const at = new Date("2026-11-06T08:57:00.000Z");
 
 describe("the panels' log", () => {
   it("keeps each line with its time, indents a message's later lines, and makes its own folder", () => {
-    const path = appPathsFor(scratchDir("infinitary-panel-log-")).panelLogPath;
+    const path = appPathsFor(scratchDir("miko-crew-panel-log-")).panelLogPath;
     const log = new PanelLog(path, () => at);
     log.write(REFUSED_SAVE);
     log.write(
@@ -31,14 +31,14 @@ describe("the panels' log", () => {
   });
 
   it("drops a line whose data folder is gone, without making it again", () => {
-    const userData = join(scratchDir("infinitary-panel-log-gone-"), "removed");
+    const userData = join(scratchDir("miko-crew-panel-log-gone-"), "removed");
     const log = new PanelLog(appPathsFor(userData).panelLogPath, () => at);
     expect(() => log.write(REFUSED_SAVE)).not.toThrow();
     expect(existsSync(userData)).toBe(false);
   });
 
   it("moves aside past its bound, counting what an earlier launch left, and keeps the newest lines", () => {
-    const path = appPathsFor(scratchDir("infinitary-panel-log-bound-")).panelLogPath;
+    const path = appPathsFor(scratchDir("miko-crew-panel-log-bound-")).panelLogPath;
     const line = `${at.toISOString()} ${REFUSED_SAVE}\n`;
     // An earlier launch left the file one line short of its bound.
     new PanelLog(path, () => at).write("personal: an earlier launch's first line");

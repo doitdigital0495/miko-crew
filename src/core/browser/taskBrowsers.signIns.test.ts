@@ -177,7 +177,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
   ];
 
   function onThisComputer() {
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
     return { ...harness({ signIns, now: () => 1_000 }), signIns };
   }
 
@@ -1026,7 +1026,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
 describe("a sign-in request from a computer that runs work, across its home", () => {
   it("keeps the captain's sign-in in the kept profile past the browser's stop", async () => {
     const site = "app.notion.example";
-    const [{ card }] = parseInvokeRequest("inf:work:card", [
+    const [{ card }] = parseInvokeRequest("miko:work:card", [
       {
         task: "t1",
         callId: "c1",
@@ -1045,10 +1045,10 @@ describe("a sign-in request from a computer that runs work, across its home", ()
     ]);
     const handoff = card.browserHandoff;
     if (!handoff) throw new Error("the home dropped the card's browser handoff");
-    const [{ request }] = browserOrders["inf:task-browser:request"].request.parse([
+    const [{ request }] = browserOrders["miko:task-browser:request"].request.parse([
       { task: "t1", request: handoff },
     ]);
-    const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const signIns = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
     const h = harness({ signIns, now: () => 1_000 });
     const browser = h.browsers.forTask("t1");
     await browser.navigate({ url: `https://${site}/login` });

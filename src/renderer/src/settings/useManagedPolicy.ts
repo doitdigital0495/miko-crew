@@ -14,7 +14,7 @@ export function useManagedPolicyRead() {
   useEffect(() => {
     let live = true;
     let pushed = false;
-    void window.infinitary.policy
+    void window.mikocrew.policy
       .get()
       .then((read) => {
         if (live && !pushed) setRead({ policy: read, failed: false });
@@ -22,7 +22,7 @@ export function useManagedPolicyRead() {
       .catch(() => {
         if (live && !pushed) setRead({ policy: null, failed: true });
       });
-    const stop = window.infinitary.policy.onChange((next) => {
+    const stop = window.mikocrew.policy.onChange((next) => {
       pushed = true;
       setRead({ policy: next, failed: false });
     });

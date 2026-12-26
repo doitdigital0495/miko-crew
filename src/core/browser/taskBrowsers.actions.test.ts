@@ -245,7 +245,7 @@ describe('a frame on the page (docs/task-browser.md, "Frames")', () => {
 describe("a page that asks for a file", () => {
   /** A working copy with a file to attach, and a file outside it a link leads to. */
   function workingCopy(): { root: string; outside: string } {
-    const dir = scratchDir("infinitary-browser-files-");
+    const dir = scratchDir("miko-crew-browser-files-");
     const root = join(dir, "work");
     mkdirSync(join(root, ".git"), { recursive: true });
     mkdirSync(join(root, "docs"));

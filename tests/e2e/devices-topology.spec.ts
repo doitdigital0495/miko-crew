@@ -31,8 +31,8 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
   try {
     await app.app.evaluate(
       ({ ipcMain }, peers) => {
-        ipcMain.removeHandler("inf:devices:list");
-        ipcMain.handle("inf:devices:list", () => peers);
+        ipcMain.removeHandler("miko:devices:list");
+        ipcMain.handle("miko:devices:list", () => peers);
       },
       [local, viewer],
     );
@@ -40,7 +40,7 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
       app.app.evaluate(
         ({ BrowserWindow }, peers) => {
           for (const window of BrowserWindow.getAllWindows()) {
-            window.webContents.send("inf:devices", peers);
+            window.webContents.send("miko:devices", peers);
           }
         },
         [peer, viewer],
@@ -116,14 +116,14 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
   try {
     const { page } = app;
     await app.app.evaluate(({ ipcMain }, devices) => {
-      ipcMain.removeHandler("inf:devices:list");
-      ipcMain.handle("inf:devices:list", () => devices);
+      ipcMain.removeHandler("miko:devices:list");
+      ipcMain.handle("miko:devices:list", () => devices);
     }, peers);
     await resizeWindow(app.app, page, { width: 1320, height: 1010 });
     await openDevices(page);
     await page.evaluate(async () => {
-      const appearance = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({ ...appearance, language: "de" });
+      const appearance = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({ ...appearance, language: "de" });
     });
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
     await page.locator('[data-settings-tab="devices"]').click();

@@ -100,10 +100,10 @@ describe("the Live validation section", () => {
   it("keeps a replacement that opens a kept transcript in the log reader, as the app's own does", () => {
     const root = writeShortValidationRunbook({
       "sections/validation.card.html":
-        '<section data-short-validation>{{#rows}}{{#evidence}}{{#log}}<button type="button" data-inf-log="{{url}}" data-inf-log-bytes="{{bytes}}">{{description}}</button>{{/log}}{{/evidence}}{{/rows}}</section>\n',
+        '<section data-short-validation>{{#rows}}{{#evidence}}{{#log}}<button type="button" data-miko-log="{{url}}" data-miko-log-bytes="{{bytes}}">{{description}}</button>{{/log}}{{/evidence}}{{/rows}}</section>\n',
     });
     expect(liveValidationSection(SUMMARY, lookupOf(root)).card).toBe(
-      `<section data-short-validation><button type="button" data-inf-log="app-frame://logs/ab12cd34-${"a".repeat(64)}.txt" data-inf-log-bytes="4812">Sign in transcript</button></section>`,
+      `<section data-short-validation><button type="button" data-miko-log="app-frame://logs/ab12cd34-${"a".repeat(64)}.txt" data-miko-log-bytes="4812">Sign in transcript</button></section>`,
     );
   });
 

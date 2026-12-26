@@ -129,11 +129,11 @@ function world() {
     asAView(
       () => {
         const [input] = args as [never];
-        if (channel === "inf:secrets:approvals")
+        if (channel === "miko:secrets:approvals")
           return settings.approvals((input as { device: string }).device);
-        if (channel === "inf:secrets:enroll") return settings.enroll(input);
-        if (channel === "inf:secrets:decide") return settings.decideRemotely(input);
-        if (channel === "inf:secrets:bring") return brings.bringInto(input);
+        if (channel === "miko:secrets:enroll") return settings.enroll(input);
+        if (channel === "miko:secrets:decide") return settings.decideRemotely(input);
+        if (channel === "miko:secrets:bring") return brings.bringInto(input);
         throw new Error(`Not a Secrets request: ${channel}`);
       },
       { view: PAIRED },
@@ -210,7 +210,7 @@ function world() {
   ): Promise<SecretBringAnswer> => {
     const signed = await mac.bring(input);
     if ("answer" in signed) return signed.answer;
-    return (await invoke("inf:secrets:bring", [signed.input])) as SecretBringAnswer;
+    return (await invoke("miko:secrets:bring", [signed.input])) as SecretBringAnswer;
   };
   return {
     settings,
@@ -392,7 +392,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     await w.settings.put(INPUT);
     const older = async (channel: string, args: unknown[]) => {
       const answer = await w.invoke(channel, args);
-      if (channel !== "inf:secrets:approvals") return answer;
+      if (channel !== "miko:secrets:approvals") return answer;
       const { formats: _, ...rest } = answer as SecretApprovals;
       return rest;
     };
@@ -465,7 +465,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     await w.settings.put(INPUT);
     const older = async (channel: string, args: unknown[]) => {
       const answer = await w.invoke(channel, args);
-      if (channel !== "inf:secrets:approvals") return answer;
+      if (channel !== "miko:secrets:approvals") return answer;
       const read = answer as SecretApprovals;
       return { ...read, formats: read.formats?.filter((one) => one !== ROWS_DECISION_TASK) };
     };
@@ -678,7 +678,7 @@ function windowsHello() {
 
 describe("a Windows PC that approves Secrets uses for another computer", () => {
   const PC = "Studio PC";
-  const NAME = "Infinitary Secret Approvals";
+  const NAME = "Miko Crew Secret Approvals";
   /** The PC's window, reaching the home as the view's link does, with signed removals listed. */
   const pcApprover = (w: ReturnType<typeof world>, hello: WindowsHelloApi) => {
     const custody = disposableCustody();
@@ -687,10 +687,10 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
       label: () => PC,
       home: () => "MacBook Pro",
       invoke: (channel, args) =>
-        channel === "inf:secrets:view" || channel === "inf:secrets:action"
+        channel === "miko:secrets:view" || channel === "miko:secrets:action"
           ? asAView(
               () =>
-                channel === "inf:secrets:view"
+                channel === "miko:secrets:view"
                   ? w.settings.view()
                   : w.settings.action(args[0] as never),
               { view: PAIRED, changes: [SIGNED_SECRET_REMOVALS] },
@@ -985,11 +985,11 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
     (w: ReturnType<typeof world>) =>
     async (channel: string, args: unknown[]): Promise<unknown> => {
       const [input] = args as [never];
-      if (channel === "inf:secrets:enroll-confirm")
+      if (channel === "miko:secrets:enroll-confirm")
         return asAView(() => w.settings.confirmEnrollment(input), LISTS);
-      if (channel === "inf:secrets:approvals")
+      if (channel === "miko:secrets:approvals")
         return asAView(() => w.settings.approvals((input as { device: string }).device), LISTS);
-      if (channel === "inf:secrets:enroll") return asAView(() => w.settings.enroll(input), LISTS);
+      if (channel === "miko:secrets:enroll") return asAView(() => w.settings.enroll(input), LISTS);
       return w.invoke(channel, args);
     };
   const own = (answer: { value: boolean; asked: number }) => ({

@@ -47,7 +47,7 @@ async function opened(backend: Backend, on: boolean, reader = false) {
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
-    path: scratchDir("inf-app-commands-"),
+    path: scratchDir("miko-app-commands-"),
     origin: "https://github.com/octo/meterlab.git",
     delivery: "queue-pr",
   });

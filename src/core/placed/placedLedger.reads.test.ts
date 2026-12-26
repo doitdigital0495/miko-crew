@@ -30,7 +30,7 @@ it("finds which calls were answered without taking the whole file in one read", 
   const calls = join(dir, "calls.jsonl");
   const line = (index: number): CallLine => ({
     callId: `read-${index}`,
-    channel: "inf:work:tasks",
+    channel: "miko:work:tasks",
     after: index,
     answer: "Naïve résumé — ✓ ".repeat(4_000),
   });

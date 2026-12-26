@@ -47,7 +47,7 @@ test.afterEach(async () => {
 });
 
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-task-move-");
+  const root = scratchDir("miko-crew-e2e-task-move-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -91,7 +91,7 @@ function grokModels(port: number): string {
 
 async function homeAndComputer() {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-task-move-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-task-move-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
 
@@ -122,8 +122,8 @@ async function homeAndComputer() {
     .poll(() => homeReading(app), { timeout: 90_000 })
     .toMatchObject({ status: "fresh", observation: { cpu: replayedCpu("available") } });
   restores.push(replayHelperCpuAvailable());
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedGrokKey(dataDir);
@@ -183,7 +183,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 }
 
 async function started(page: Page, title: string): Promise<{ key: string; id: string }> {
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);
   return { key: task.key, id: task.id };
@@ -203,14 +203,14 @@ test("Automatic continues beside its basis, while explicit choice and unavailabl
   // spare (INF-6336), so the project declares tasks of the smallest size, which every computer
   // the suite runs on has room for.
   const { repo } = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-    await window.infinitary.devices.runsOn(result.repo.id, "automatic");
-    await window.infinitary.repos.configure(result.repo.id, {
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+    await window.mikocrew.devices.runsOn(result.repo.id, "automatic");
+    await window.mikocrew.repos.configure(result.repo.id, {
       placementRequirements: { profile: "conversation" },
     });
     return result;
   }, projectWithOrigin());
-  const detail = (id: string) => page.evaluate((id) => window.infinitary.tasks.detail(id), id);
+  const detail = (id: string) => page.evaluate((id) => window.mikocrew.tasks.detail(id), id);
   const commission = async (
     title: string,
     basis?: string,
@@ -327,7 +327,7 @@ test("Automatic continues beside its basis, while explicit choice and unavailabl
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.devices.list())).find(
+        (await page.evaluate(() => window.mikocrew.devices.list())).find(
           (device) => device.id === deviceId,
         )?.inReach,
     )

@@ -6,11 +6,11 @@ import { type GoogleWorld, googleWorld } from "../../../../../tests/helpers/goog
 import { IntegrationSettingsStore } from "../../store";
 
 /**
- * INF-10361, the captain's answer "Reads and changes: Infinitary asks only
+ * INF-10361, the captain's answer "Reads and changes: Miko Crew asks only
  * before sends": Google asks the person itself before reading or changing
  * what others own or see, so its reads and changes start at Google asks
- * (Always allowed, with no card of Infinitary's) and only its send keeps
- * Infinitary's question. An action the person sets to Asks you stays there;
+ * (Always allowed, with no card of Miko Crew's) and only its send keeps
+ * Miko Crew's question. An action the person sets to Asks you stays there;
  * every call carries the agent's reason, which Google's question shows; an
  * unsafe data reader keeps its own card.
  *
@@ -45,7 +45,7 @@ const ruleOf = (world: GoogleWorld, name: string) =>
   google(world).actions.find((action) => action.name === name)?.rule;
 
 describe("Google asks alone before its reads and changes", () => {
-  it("runs a read and a change with the agent's reason and no card of Infinitary's, and keeps the card before a send", async () => {
+  it("runs a read and a change with the agent's reason and no card of Miko Crew's, and keeps the card before a send", async () => {
     const world = await signedIn();
     const id = world.google.deliver(ARRIVING);
     const task = world.integrations.forTask("task-1");

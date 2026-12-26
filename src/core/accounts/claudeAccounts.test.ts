@@ -93,7 +93,7 @@ const fileStore = async (configDir: string): Promise<ClaudeStoreRead> => {
  * goes beside it, lands inside the scratch directory and is removed with it.
  */
 function terminalFolder(): string {
-  const dir = join(scratchDir("infinitary-claude-default-"), ".claude");
+  const dir = join(scratchDir("miko-crew-claude-default-"), ".claude");
   mkdirSync(dir, { mode: 0o700 });
   return dir;
 }
@@ -104,7 +104,7 @@ function ownFolderOf(store: string, accountId: string): string {
 }
 
 function vault(access: () => Promise<ClaudeAccessRead> = async () => ({})) {
-  const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+  const paths = appPathsFor(scratchDir("miko-crew-claude-vault-"));
   const store = terminalFolder();
   return {
     paths,
@@ -194,7 +194,7 @@ describe("Claude accounts in the vault", () => {
   });
 
   it("refuses the same Claude login twice, and removes the folder it signed in to", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-vault-"));
     const store = terminalFolder();
     const subject = AccountVault.create(paths, {
       pi: new PiAccountBackend(),
@@ -232,7 +232,7 @@ describe("Claude accounts in the vault", () => {
     const account = await subject.add(CLAUDE_PROVIDER_ID, "oauth", bridge());
 
     // A default-login account has no in-process Pi runtime to hand out, and
-    // never resolves a credential for the HTTP sensor: Infinitary holds nothing.
+    // never resolves a credential for the HTTP sensor: Miko Crew holds nothing.
     expect(() => subject.runtimeFor(account.id)).toThrow(/does not run on Pi/);
     await expect(subject.resolveForQuota(account.id)).resolves.toBeUndefined();
   });
@@ -252,7 +252,7 @@ describe("Claude accounts in the vault", () => {
   });
 
   it("leaves nothing behind when a sign-in fails", async () => {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-vault-"));
     const store = terminalFolder();
     const failing = AccountVault.create(paths, {
       pi: new PiAccountBackend(),
@@ -336,9 +336,9 @@ describe("an existing Claude account when Claude Code's settings set up access",
  * shows only after Anthropic refused the saved sign-in, so it runs Claude's
  * own login in that folder whether or not its store reads now (INF-2319).
  */
-describe("signing in over a login Infinitary cannot read, on a computer that runs work", () => {
+describe("signing in over a login Miko Crew cannot read, on a computer that runs work", () => {
   function unreadableVault(options: { clientSignedIn?: boolean } = {}) {
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-vault-"));
     const store = terminalFolder();
     const calls: string[][] = [];
     const keychain: HostKeychain & { presence: HostKeychainOutcome } = {
@@ -422,7 +422,7 @@ describe("signing in over a login Infinitary cannot read, on a computer that run
 describe("status reads from the current store", () => {
   it("INF-2320: polling and explicit status refresh read the store without a refreshing client", async () => {
     let calls = 0;
-    const paths = appPathsFor(scratchDir("infinitary-claude-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-vault-"));
     const store = terminalFolder();
     const counting = AccountVault.create(paths, {
       pi: new PiAccountBackend(),

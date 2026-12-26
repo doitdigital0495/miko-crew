@@ -46,7 +46,7 @@ export type ArrivalReach = "in-reach" | "connecting" | "away" | "older";
  * A landed sign-in's request, kept by its group while Settings stays open:
  * `kept` until it starts, `started` once it did, `dropped` when the person
  * cancelled it. An older computer keeps it, so it starts once that computer
- * runs an Infinitary that can.
+ * runs a Miko Crew that can.
  */
 export type ArrivalPhase = "kept" | "started" | "dropped";
 

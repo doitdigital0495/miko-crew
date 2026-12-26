@@ -42,9 +42,9 @@ import { linesHolding, linesOf } from "./lineScan.ts";
  *   `commandMode` (`task-notification`) on that message, because nobody
  *   served it: the turn carried on by itself;
  * - an `assistant` line's `tool_use` blocks are `toolCall`s, their names
- *   without the app tool server's `mcp__infinitary__` prefix (or the older
- *   `mcp__firstmate__`), and the client's
- *   several lines of one message are one message;
+ *   without the app tool server's `mcp__mikocrew__` prefix (or one of its
+ *   older ones), and the client's several lines of one message are one
+ *   message;
  * - a `tool_result` block inside a `user` line is a `toolResult` message;
  * - the model rides each assistant message (the client writes no model
  *   entry of its own), labelled `anthropic-claude/<id>`; its usage keeps
@@ -80,16 +80,20 @@ export type SessionRead = {
 };
 
 /** The server the Claude seat serves the Firstmate's tools on. */
-export const CLAUDE_SEAT_TOOL_SERVER = "infinitary";
+export const CLAUDE_SEAT_TOOL_SERVER = "mikocrew";
 
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
 /**
- * Every prefix a Claude transcript names the app's tools by: Infinitary's,
- * and `mcp__firstmate__`, the server's name before the Infinitary rename,
- * which a conversation recorded or resumed from then still carries.
+ * Every prefix a Claude transcript names the app's tools by: this build's,
+ * and the server's names in earlier versions, which a conversation recorded
+ * or resumed from one still carries.
  */
-const CLAUDE_SEAT_TOOL_PREFIXES = [CLAUDE_SEAT_TOOL_PREFIX, "mcp__firstmate__"] as const;
+const CLAUDE_SEAT_TOOL_PREFIXES = [
+  CLAUDE_SEAT_TOOL_PREFIX,
+  "mcp__infinitary__",
+  "mcp__firstmate__",
+] as const;
 
 export function bareToolName(name: string): string {
   const prefix = CLAUDE_SEAT_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));

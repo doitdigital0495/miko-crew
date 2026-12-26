@@ -132,7 +132,7 @@ let launched: LaunchedApp;
 let userDataDir: string;
 
 test.beforeAll(async () => {
-  userDataDir = scratchDir("infinitary-sequences-");
+  userDataDir = scratchDir("miko-crew-sequences-");
   // Two bugs a reader's offer rows filed for later, as the captain's Keep for
   // later files them: a reproduce step on the open issue, waiting until
   // someone starts it.
@@ -171,7 +171,7 @@ async function ask(page: Page, words: string): Promise<void> {
 }
 
 async function board(page: Page): Promise<TaskView[]> {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
 }
 
 async function rowTitled(page: Page, title: string): Promise<TaskView> {
@@ -189,7 +189,7 @@ async function rowTitled(page: Page, title: string): Promise<TaskView> {
 }
 
 function detailOf(page: Page, id: string): () => Promise<TaskDetail> {
-  return () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  return () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 }
 
 async function servedBrief(needle: string): Promise<string> {
@@ -216,14 +216,14 @@ async function cardShown(page: Page, title: string): Promise<void> {
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (card) => card.title === title,
         ),
       { timeout: 30_000 },
     )
     .toBe(true);
   // A lone card has no pager; page only when the stack holds more than one.
-  if ((await page.evaluate(() => window.infinitary.cards.list())).length > 1) {
+  if ((await page.evaluate(() => window.mikocrew.cards.list())).length > 1) {
     await showCard(page, title);
   }
   await expect(shownCard(page, title)).toBeVisible({ timeout: 30_000 });
@@ -271,7 +271,7 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
   // Settings edited immediately before approval reach the closed answer's builder.
   const frame = cardBody(page, SEQ_PLAN_CARD_TITLE);
   await frame.locator("#sample-count").fill("4");
-  const offeredCardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const offeredCardId = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.title === SEQ_PLAN_CARD_TITLE,
   )?.id;
   if (!offeredCardId) throw new Error("plan offer disappeared");
@@ -295,7 +295,7 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
   expect(brief).toContain("many");
   // A repeated delivered click has no remaining card; no extra implementation starts.
   const closedCardId = offeredCardId;
-  await page.evaluate((id) => window.infinitary.cards.act(id, "group", "chrome"), closedCardId);
+  await page.evaluate((id) => window.mikocrew.cards.act(id, "group", "chrome"), closedCardId);
   expect((await board(page)).filter((task) => task.title === SEQ_FEATURE.implement)).toHaveLength(
     1,
   );
@@ -560,7 +560,7 @@ test("a bug that reproduces: the fix starts on the reproduction, and the reprodu
   });
   // Its line names the task its answer carries on in.
   await expect(statusLine(page, reproduce.key)).toContainText(fix.key, { timeout: 30_000 });
-  const feed = await page.evaluate(() => window.infinitary.feed.recent());
+  const feed = await page.evaluate(() => window.mikocrew.feed.recent());
   for (const line of feed.filter((entry) => entry.text.includes(SEQ_BUG_YES.reproduce))) {
     for (const words of DISCARD_WORDS)
       expect(line.text.toLowerCase()).not.toContain(words.toLowerCase());
@@ -597,7 +597,7 @@ test("a check the build waits on closes answered into the build, and the build i
     closedReason: "answered",
   });
   await expect(statusLine(page, check.key)).toContainText(build.key, { timeout: 30_000 });
-  const feed = await page.evaluate(() => window.infinitary.feed.recent());
+  const feed = await page.evaluate(() => window.mikocrew.feed.recent());
   for (const line of feed.filter((entry) => entry.text.includes(SEQ_CHECKED.check))) {
     for (const words of DISCARD_WORDS)
       expect(line.text.toLowerCase()).not.toContain(words.toLowerCase());
@@ -650,7 +650,7 @@ test("a bug that does not reproduce: the owner shows the decision and no fix sta
   for (const way of SEQ_NOT_REPRODUCED_WAYS) {
     await expect(page.getByRole("button", { name: way, exact: true })).toBeVisible();
   }
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.filter((card) => card.title === SEQ_NOT_REPRODUCED_TITLE)).toHaveLength(1);
   expect(cards.find((card) => card.title === SEQ_NOT_REPRODUCED_TITLE)).toMatchObject({
     taskId: reproduce.id,
@@ -712,7 +712,7 @@ test("a Build row's bug that does not reproduce: its crewmate's card offers aski
   await cardShown(page, SEQ_ROW_NOT_REPRODUCED_TITLE);
   for (const way of SEQ_ROW_NOT_REPRODUCED_WAYS)
     await expect(page.getByRole("button", { name: way, exact: true })).toBeVisible();
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards.find((card) => card.title === SEQ_ROW_NOT_REPRODUCED_TITLE)).toMatchObject({
     taskId: reproduce.id,
     author: "crewmate",

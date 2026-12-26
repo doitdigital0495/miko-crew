@@ -21,21 +21,21 @@ export const upkeepChannels = {
   // split between them is the point: the ROW travels on the first pair and
   // carries no secret, so it can be read, logged and pushed; the KEY has
   // its own write-only call and is never returned by any of them.
-  "inf:settings:decisions": {
+  "miko:settings:decisions": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: decisionsViewSchema,
   },
-  "inf:settings:decisions:set": {
+  "miko:settings:decisions:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([decisionsSettingsSchema]),
     response: decisionsViewSchema,
   },
-  "inf:decisions:key:set": {
+  "miko:decisions:key:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -43,7 +43,7 @@ export const upkeepChannels = {
     request: z.tuple([decisionModelIdSchema, z.string().min(1)]),
     response: decisionsViewSchema,
   },
-  "inf:decisions:key:remove": {
+  "miko:decisions:key:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -51,14 +51,14 @@ export const upkeepChannels = {
     response: decisionsViewSchema,
   },
   /** One decision model use switched in Settings (`src/shared/decisionUses.ts`). */
-  "inf:decisions:use:set": {
+  "miko:decisions:use:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([decisionUseRequestSchema]),
     response: decisionsViewSchema,
   },
-  "inf:update:status": {
+  "miko:update:status": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -68,21 +68,21 @@ export const upkeepChannels = {
   // Check for updates in Settings: reads the release source now, past the
   // saved answer, and says when it could not (docs/alpha.md "Update channels").
   // An app controlling another computer checks its own, never the other's.
-  "inf:update:check": {
+  "miko:update:check": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: updateStatusSchema,
   },
-  "inf:update:channel": {
+  "miko:update:channel": {
     effect: "change",
     surface: "core",
     reach: "home",
     request: z.tuple([updateChannelSchema]),
     response: updateStatusSchema,
   },
-  "inf:update:open-release": {
+  "miko:update:open-release": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -94,7 +94,7 @@ export const upkeepChannels = {
   // it could not (docs/alpha.md "Updates on Linux"). An app controlling
   // another computer installs its own, never the other's. `now` is Update
   // now, after a save let the update go: running work is cut, not waited for.
-  "inf:update:install": {
+  "miko:update:install": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -106,7 +106,7 @@ export const upkeepChannels = {
   // account's rule with no password, as the rule allows, and answers the
   // status, whose Install asks for the password again. An app controlling
   // another computer turns off its own, never the other's.
-  "inf:update:password-free-off": {
+  "miko:update:password-free-off": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -117,7 +117,7 @@ export const upkeepChannels = {
   // update go while it saves the crew's work, so nothing is replaced and
   // the work carries on. An app controlling another computer lets its own
   // update go, never the other's.
-  "inf:update:later": {
+  "miko:update:later": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -127,7 +127,7 @@ export const upkeepChannels = {
   // A window says whether it holds words not yet sent (docs/view.md,
   // "Following the home's version"): an app catching up with the computer it
   // controls starts again only while none of its windows holds any.
-  "inf:update:unsent": {
+  "miko:update:unsent": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.boolean()]),
@@ -140,7 +140,7 @@ export const upkeepChannels = {
   // Update later past its read-only gate (`READ_ONLY_ASKS`). The home offers
   // only what its own Version row offers, and its update saves the crew's
   // work as one started at the home does.
-  "inf:home-update:status": {
+  "miko:home-update:status": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -148,14 +148,14 @@ export const upkeepChannels = {
     response: homeUpdateSchema,
   },
   // `now`, an older view's Update now (`update-save-limit.md`), installs as without it.
-  "inf:home-update:install": {
+  "miko:home-update:install": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([updateInstallOptionsSchema.optional()]),
     response: homeUpdateSchema,
   },
-  "inf:home-update:later": {
+  "miko:home-update:later": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -166,7 +166,7 @@ export const upkeepChannels = {
   // now (docs/release-notes.md "Reading a note again"): what Settings lists
   // and what tells the window and the Help menu whether What's new can open one.
   // The home's own: a view runs a version of its own, so it asks neither.
-  "inf:release-notes:list": {
+  "miko:release-notes:list": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -178,21 +178,21 @@ export const upkeepChannels = {
   // front of the stack, a closed one comes back read-only as a past card; it
   // saves nothing and raises no card. No note yet is refused in words. The one
   // door the Help menu, command search, Settings and Firstmate share.
-  "inf:release-notes:show": {
+  "miko:release-notes:show": {
     effect: "change",
     surface: "core",
     reach: "home",
     request: z.tuple([z.string().min(1).max(64).nullable()]),
     response: shownReleaseNoteSchema.extend({ open: z.boolean() }),
   },
-  "inf:presence:get": {
+  "miko:presence:get": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: presenceSettingsSchema,
   },
-  "inf:presence:set": {
+  "miko:presence:set": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -200,11 +200,11 @@ export const upkeepChannels = {
     response: presenceSettingsSchema,
   },
   /**
-   * What Reset Infinitary's question counts before the person answers it
+   * What Reset Miko Crew's question counts before the person answers it
    * (docs/reset.md), asked by this computer's window or by a computer that
    * controls this first mate, whose own row resets both.
    */
-  "inf:app:reset-scope": {
+  "miko:app:reset-scope": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -217,7 +217,7 @@ export const upkeepChannels = {
    * integrations removed, before the window quits and the next start wipes
    * the folder. Only the window's own program asks it (docs/reset.md).
    */
-  "inf:app:reset-prepare": {
+  "miko:app:reset-prepare": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -225,21 +225,21 @@ export const upkeepChannels = {
     response: okSchema,
   },
   /**
-   * Reset Infinitary from a computer that controls this first mate, once the
+   * Reset Miko Crew from a computer that controls this first mate, once the
    * person there confirmed it with that computer's own system confirmation
    * (docs/reset.md, "From a computer that controls the first mate"). Only
    * that computer's window program asks it, over the connection; the home
    * answers no phone and no request of its own, then resets itself as its
    * own row would.
    */
-  "inf:home-reset:start": {
+  "miko:home-reset:start": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: okSchema,
   },
-  "inf:retention:purge": {
+  "miko:retention:purge": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -252,7 +252,7 @@ export const upkeepChannels = {
    * while, which Settings → General can delete on their own
    * (docs/task-retention.md, "Words from outside").
    */
-  "inf:retention:scope": {
+  "miko:retention:scope": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -268,7 +268,7 @@ export const upkeepChannels = {
    * still working follows once it pauses (docs/task-retention.md, "Words
    * from outside").
    */
-  "inf:retention:delete-outside": {
+  "miko:retention:delete-outside": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -281,7 +281,7 @@ export const upkeepChannels = {
    * folder holds, and how many tasks' kept files each length would delete
    * now. The folder is on the first mate's computer.
    */
-  "inf:retention:kept-files:get": {
+  "miko:retention:kept-files:get": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -289,7 +289,7 @@ export const upkeepChannels = {
     response: keptFilesViewSchema,
   },
   /** Saves the length; a shorter one deletes at once the kept files whose time it ends. */
-  "inf:retention:kept-files:set": {
+  "miko:retention:kept-files:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -297,7 +297,7 @@ export const upkeepChannels = {
     response: keptFilesViewSchema,
   },
   /** Deletes every kept working file for good. */
-  "inf:retention:kept-files:remove": {
+  "miko:retention:kept-files:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -309,7 +309,7 @@ export const upkeepChannels = {
    * first, then each computer that runs work keeping any, as its last
    * answer said (`kept-files-there.md`).
    */
-  "inf:retention:kept-files:computers": {
+  "miko:retention:kept-files:computers": {
     effect: "read",
     surface: "core",
     reach: "views",

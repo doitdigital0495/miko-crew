@@ -11,13 +11,13 @@ import { arrive, EMPTY, EU, EU_ROW, US, waitingOnEu } from "./mcpRefill";
 test("the replaced form's sign-in coming back leaves the new form open", async () => {
   const { bridge, form, settle, clear } = await waitingOnEu();
   // The first server's browser came back before the cancel reached it.
-  bridge.answer("inf:integrations:sign-in-cancel", () => clear());
+  bridge.answer("miko:integrations:sign-in-cancel", () => clear());
 
   arrive(US);
   await expect.element(form.getByRole("button", { name: "Connect", exact: true })).toBeVisible();
   const added = { ...EMPTY, integrations: [EU_ROW] };
   settle.add({ id: EU_ROW.id, view: added });
-  bridge.push("inf:integrations", added);
+  bridge.push("miko:integrations", added);
   // The first server's row is drawn once its add came back.
   await expect.element(page.getByText(EU.name, { exact: true })).toBeVisible();
   const fields = [

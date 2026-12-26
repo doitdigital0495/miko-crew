@@ -12,7 +12,7 @@ import { FIRSTMATE_PACKAGE_BIN, UBUNTU_PACKAGE_BIN } from "./ubuntuPackage";
  * The shell a home sends over SSH to find a computer's work (docs/devices.md,
  * "Adding a computer by its address"; docs/helper.md, "Under the other
  * name"), run by this system's own `/bin/sh` in a throwaway home folder laid
- * out as that system keeps its data. A computer's work may be in Infinitary's
+ * out as that system keeps its data. A computer's work may be in Miko Crew's
  * folder or in Firstmate 3000's: the look reads the grant of the first that
  * holds one, newest first, and the removal and the controller start the copy
  * kept in the first that keeps one, never in a folder that moved.
@@ -26,7 +26,7 @@ vi.setConfig({ testTimeout: 30_000 });
 const LINUX = process.platform === "linux";
 
 function home() {
-  const dir = scratchDir("infinitary-far-home-");
+  const dir = scratchDir("miko-crew-far-home-");
   const appData = LINUX ? join(dir, ".config") : join(dir, "Library", "Application Support");
   const env = {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
@@ -87,14 +87,14 @@ function look(env: NodeJS.ProcessEnv, flavor: BuildFlavor = "release"): Record<s
 }
 
 describe("the look a home sends to a computer", () => {
-  it("reads the grant in Firstmate 3000's folder, then in Infinitary's, and never in one that moved", () => {
+  it("reads the grant in Firstmate 3000's folder, then in Miko Crew's, and never in one that moved", () => {
     const { appData, env } = home();
     expect(look(env)).toMatchObject({ joined: "no" });
 
     joinedIn(appData, "firstmate-3000", "older-home", "device-1");
     expect(look(env)).toMatchObject({ joined: "yes", home: "older-home", device: "device-1" });
 
-    // Moved: Infinitary's folder holds the work, and the older one only its recovery copy.
+    // Moved: Miko Crew's folder holds the work, and the older one only its recovery copy.
     joinedIn(appData, "infinitary", "older-home", "device-2");
     writeRetiredMarker(join(appData, "firstmate-3000"), join(appData, "infinitary"), "x");
     expect(look(env)).toMatchObject({ joined: "yes", home: "older-home", device: "device-2" });
@@ -110,7 +110,7 @@ describe("the look a home sends to a computer", () => {
     expect(look(moved.env)).toMatchObject({ joined: "no" });
   });
 
-  it("reads a development stand-in's work folder under either of its names, Infinitary's first", () => {
+  it("reads a development stand-in's work folder under either of its names, Miko Crew's first", () => {
     const { appData, env } = home();
     joinedIn(appData, "older", "older-home", "device-1");
     joinedIn(appData, "newer", "newer-home", "device-2");
@@ -174,7 +174,7 @@ describe("the removal and the controller a home starts on a computer", () => {
       `ran: ${older} work connect --from-home --home home-pin --device device-1\n`,
     );
 
-    // Infinitary's folder keeps the copy after the move; the older one keeps its own, retired.
+    // Miko Crew's folder keeps the copy after the move; the older one keeps its own, retired.
     const own = keptIn(appData, "infinitary");
     writeRetiredMarker(join(appData, "firstmate-3000"), join(appData, "infinitary"), "x");
     expect(run(REMOVE, words, env).stdout).toBe(

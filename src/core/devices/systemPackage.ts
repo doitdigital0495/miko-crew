@@ -48,7 +48,7 @@ export function mayKeepNoCopy(device: DeviceView, version: WorkDeviceVersion | u
 
 /**
  * Whether a computer takes the package install order over its connection
- * (`package-install-order`): its work runs from Infinitary's Ubuntu package,
+ * (`package-install-order`): its work runs from Miko Crew's Ubuntu package,
  * says so, and lists the change.
  */
 export function takesPackageOrder(

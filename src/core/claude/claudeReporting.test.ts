@@ -213,7 +213,7 @@ describe("the setup's header command", () => {
 
   // The client does not resend a batch its collector refused for a missing token.
   it("runs again soon after a failed run, and keeps a good run for the refresh period", async () => {
-    const dir = scratchDir("infinitary-headers-helper-");
+    const dir = scratchDir("miko-crew-headers-helper-");
     const count = join(dir, "runs");
     writeFileSync(count, "0");
     const command = join(dir, "otel-headers");

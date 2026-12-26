@@ -42,7 +42,7 @@ const chips = () => document.querySelectorAll("[data-voice-input-attachment]");
 
 test("a picture over 5 MB, pasted then dropped, is refused with words saying it was not added", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
   const field = messageBox() as HTMLTextAreaElement;
@@ -77,5 +77,5 @@ test("a picture over 5 MB, pasted then dropped, is refused with words saying it 
   await expect.poll(() => notice()?.textContent ?? "").toContain(SAID);
   expect(chips()).toHaveLength(0);
   expect(field.value).toBe(DRAFT);
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
 });

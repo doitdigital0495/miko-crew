@@ -113,7 +113,7 @@ describe("the Windows app zip on every release", () => {
     };
     // The keys electron-builder.win.yml had before the zip: the installer's
     // name at the top level and the NSIS target alone.
-    const temp = scratchDir("infinitary-windows-older-source-");
+    const temp = scratchDir("miko-crew-windows-older-source-");
     const older = join(temp, "electron-builder.win.yml");
     const current = await getConfig(root, "electron-builder.win.yml", null);
     writeFileSync(
@@ -241,7 +241,7 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
       { [installerName]: installer, [zipName]: zip, SHA256SUMS: Buffer.from(`${sums}\n`) },
       sums,
     );
-    const temp = scratchDir("infinitary-windows-zip-rule-");
+    const temp = scratchDir("miko-crew-windows-zip-rule-");
     const from = join(temp, "windows-download");
     mkdirSync(from);
     for (const [name, body] of Object.entries(next.files)) writeFileSync(join(from, name), body);
@@ -295,7 +295,7 @@ describe("a Windows zip publishes only when its bytes match the Windows job's su
       .find((each) => each.includes('"$NAME" != "$WINDOWS_ZIP_NAME"'));
     expect(line).toBeTruthy();
     const names = [zipName, installerName, `Infinitary-${version}-universal.zip`, "SHA256SUMS"];
-    const temp = scratchDir("infinitary-windows-zip-tap-");
+    const temp = scratchDir("miko-crew-windows-zip-tap-");
     const expected = join(temp, "expected");
     writeFileSync(expected, names.map((name) => `aa  ${name}\n`).join(""));
     for (const image of ["with-image", "without-image"]) {

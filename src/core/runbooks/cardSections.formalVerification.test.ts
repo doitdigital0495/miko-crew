@@ -507,7 +507,7 @@ Ran the meter's unit tests three times\\.`);
   // template draws the edited block on the next story, with no app change.
   it("draw a person's copy with its own edited card template once the copy is on", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
-    const personal = scratchDir("inf-formal-verification-copy-");
+    const personal = scratchDir("miko-formal-verification-copy-");
     const books = new Runbooks(
       join(process.cwd(), "resources/runbooks"),
       settings,

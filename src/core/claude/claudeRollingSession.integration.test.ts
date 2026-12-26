@@ -23,7 +23,7 @@ import { createClaudeSessionFactory } from "./session";
 it("delivers a startup stop through the real client and records the next answer", async () => {
   const instruction = "You are checking startup stop delivery.";
   const api = await startStubApi((body) => JSON.stringify(body.system).includes(instruction));
-  const home = scratchDir("infinitary-startup-stop-");
+  const home = scratchDir("miko-crew-startup-stop-");
   const cwd = join(home, "project");
   mkdirSync(cwd);
   const executable = writeMockClaudeClient(home, {

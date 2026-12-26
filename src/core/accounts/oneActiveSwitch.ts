@@ -8,7 +8,7 @@ import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 export type ActivateOneActiveDeps = {
   /** Target account key (`id` on home, or `id@deviceId` on a work computer). */
   toAccountKey: string;
-  /** Optional provider id when known by the caller (`inf:accounts:pin`). */
+  /** Optional provider id when known by the caller (`miko:accounts:pin`). */
   providerId?: string;
   /** Optional old account key (e.g. a removed active account named on the switch card). */
   fromAccountKey?: string;
@@ -37,7 +37,7 @@ export type ActivateOneActiveDeps = {
 
 /**
  * The single implementation of switching a one-active provider's active
- * account, shared by the row menu's Make active (`inf:accounts:pin`) and the
+ * account, shared by the row menu's Make active (`miko:accounts:pin`) and the
  * switch card's Make B active (`switch-claude-account`):
  * 1. Snapshots every other account of the provider on that computer (plus
  *    `fromAccountKey`, which covers a removed active account).

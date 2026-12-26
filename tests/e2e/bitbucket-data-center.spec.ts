@@ -121,7 +121,7 @@ test("signs in to a Bitbucket Data Center server with an HTTP access token, and 
     await pressKey(key, "Enter");
     await expect(form).toHaveCount(0);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.forges.list()))
+      .poll(() => page.evaluate(() => window.mikocrew.forges.list()))
       .toMatchObject({
         signIns: [{ host: DATA_CENTER_HOST, login: DATA_CENTER_LOGIN, state: "ok" }],
       });
@@ -130,16 +130,16 @@ test("signs in to a Bitbucket Data Center server with an HTTP access token, and 
       readFileSync(join(userDataDir, "forges", DATA_CENTER_HOST, "sign-in.json"), "utf8"),
     ) as { gitUser?: string; kind?: string };
     expect(kept).toMatchObject({ gitUser: DATA_CENTER_LOGIN, kind: "bitbucket" });
-    expect(
-      JSON.stringify(await page.evaluate(() => window.infinitary.forges.list())),
-    ).not.toContain(DATA_CENTER_KEY);
+    expect(JSON.stringify(await page.evaluate(() => window.mikocrew.forges.list()))).not.toContain(
+      DATA_CENTER_KEY,
+    );
     expect(readFileSync(join(userDataDir, "forges", "health.log"), "utf8")).not.toContain(
       DATA_CENTER_KEY,
     );
     // The repositories the token may read are listed for Add project.
     expect(
       (
-        await page.evaluate((host) => window.infinitary.forges.projects(host), DATA_CENTER_HOST)
+        await page.evaluate((host) => window.mikocrew.forges.projects(host), DATA_CENTER_HOST)
       ).projects.map((project) => project.fullName),
     ).toEqual(["FLD/field-notes"]);
     if (evidence)
@@ -165,11 +165,11 @@ async function seededMerge(
   arrange: (stub: DataCenterStub, push: (subject: string) => void) => void,
   crewVerdict: "ready" | "red" = "ready",
 ) {
-  const userDataDir = scratchDir("infinitary-bitbucket-dc-merge-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-dc-merge-");
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `inf/sync-notes-${taskId}`;
+  const branch = `miko/sync-notes-${taskId}`;
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -254,7 +254,7 @@ async function seededMerge(
   await expandDock(page, "activity");
   await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
   const key = await taskKey(page, "Sync the notes");
-  const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return {
     page,
     key,
@@ -348,7 +348,7 @@ async function send(page: Page, text: string) {
 }
 
 test("a crewmate opens a pull request on a Data Center server, its build statuses read as the checks, and the captain's click merges that version", async () => {
-  const userDataDir = scratchDir("infinitary-bitbucket-dc-delivery-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-dc-delivery-");
   const bare = join(userDataDir, "field-notes-server.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const dir = join(userDataDir, "field-notes");
@@ -399,7 +399,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     const cardTitle = MOCK_GITHUB_CHANGE_CARD_TITLE;
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (row) => row.title === title,
     );
     if (!task) throw new Error("The crewmate's task is missing");
@@ -417,7 +417,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     await expect(facts.checks).toContainText(
       reading ? checkSnapshotState(reading) : "missing check reading",
     );
-    expect(await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).toMatchObject({
+    expect(await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id)).toMatchObject({
       delivery: { changeLabel: "#1", prNumber: 1, prUrl: webUrl, ci: "green", headSha: pushed },
     });
     if (evidence) await regionShot(card, join(evidence, "dc-completion-card-after.png"));
@@ -429,7 +429,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     ]);
     expect(stub.merges()[0]?.message.startsWith(MOCK_GITHUB_CHANGE.title)).toBe(true);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), task.id))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id))
       .toMatchObject({ status: "done", closedReason: "merged" });
   } finally {
     await launched.close();

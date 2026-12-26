@@ -56,7 +56,7 @@ function makeBinding(
 
 describe("IntegrationSettingsStore grant cache invalidation (INA-574)", () => {
   it("invalidates immediately on in-process Always allow revocation and never approves a revoked action", async () => {
-    const dir = scratchDir("infinitary-approvals-revoke-");
+    const dir = scratchDir("miko-crew-approvals-revoke-");
     const store = new IntegrationSettingsStore(dir);
     const listMail = makeAction("list_mail", "reads");
     const sendMail = makeAction("send_mail", "changes");
@@ -92,7 +92,7 @@ describe("IntegrationSettingsStore grant cache invalidation (INA-574)", () => {
   });
 
   it("invalidates immediately on external disk edits, deletions, and corruption of action-approvals.json", async () => {
-    const dir = scratchDir("infinitary-approvals-external-");
+    const dir = scratchDir("miko-crew-approvals-external-");
     const store = new IntegrationSettingsStore(dir);
     const listMail = makeAction("list_mail", "reads");
     const { binding, ran } = makeBinding([listMail]);
@@ -134,7 +134,7 @@ describe("IntegrationSettingsStore grant cache invalidation (INA-574)", () => {
   });
 
   it("preserves unreadable-file fallback behavior for chosenAsks, places, placeKeeps, and ruleMarks", () => {
-    const dir = scratchDir("infinitary-approvals-fallbacks-");
+    const dir = scratchDir("miko-crew-approvals-fallbacks-");
     const store = new IntegrationSettingsStore(dir);
 
     // Missing chosen-asks.json returns {} (no user-chosen asks).
@@ -202,7 +202,7 @@ describe("IntegrationSettingsStore grant cache invalidation (INA-574)", () => {
   });
 
   it("isolates the cache from caller mutations of returned objects", () => {
-    const dir = scratchDir("infinitary-approvals-clone-");
+    const dir = scratchDir("miko-crew-approvals-clone-");
     const store = new IntegrationSettingsStore(dir);
     store.writeApprovals({ "c-1": { list_mail: "sig-1" } });
     store.writeChosenAsks({ "c-1": ["send_mail"] });
@@ -219,7 +219,7 @@ describe("IntegrationSettingsStore grant cache invalidation (INA-574)", () => {
   });
 
   it("reads each grant file at most once across 450 actions in viewOf, roster, and show", () => {
-    const dir = scratchDir("infinitary-approvals-single-read-");
+    const dir = scratchDir("miko-crew-approvals-single-read-");
     const store = new IntegrationSettingsStore(dir);
     const actions = Array.from({ length: 450 }, (_, index) =>
       makeAction(`action_${index}`, index % 2 === 0 ? "reads" : "changes"),

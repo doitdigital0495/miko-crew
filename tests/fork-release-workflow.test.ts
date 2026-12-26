@@ -831,9 +831,11 @@ describe("the publish gate on a build run's checks", () => {
     ).toEqual([
       "Build run 50304474747 attempt 1 is a workflow_dispatch run of .github/workflows/release.yml, not a dispatched run of .github/workflows/fork-release.yml.",
     ]);
-    expect(check(realBuild.jobs, { run: { ...realBuild.run, head_branch: "inf/other" } })).toEqual([
-      "Build run 50304474747 attempt 1 ran the workflow from inf/other, not the default branch main.",
-    ]);
+    expect(check(realBuild.jobs, { run: { ...realBuild.run, head_branch: "miko/other" } })).toEqual(
+      [
+        "Build run 50304474747 attempt 1 ran the workflow from miko/other, not the default branch main.",
+      ],
+    );
     expect(check(realBuild.jobs, { keptSums: null })).toEqual([
       "Build run 50304474747 attempt 1 kept no SHA256SUMS (its fork-release-sums artifact is missing or expired), so the draft cannot be matched to it.",
     ]);
@@ -1368,7 +1370,7 @@ esac
     });
 
     it("refuses a run of the workflow from a branch before it calls GitHub", () => {
-      const run = publishRun({ branch: "inf/publish-from-branch" });
+      const run = publishRun({ branch: "miko/publish-from-branch" });
       expect(run.failedAt).toBe("Require the default branch");
       expect(run.calls).toEqual([]);
     });
@@ -1503,9 +1505,9 @@ describe("the Android release app in a fork release", () => {
   it("builds the release type, signed with the public debug key, named for the release and numbered by the workflow's own tooling", () => {
     const build = runs("assembleRelease");
     expect(build).toHaveLength(1);
-    expect(build[0]?.run).toContain('"-Pinfinitary.versionName=$VERSION"');
-    expect(build[0]?.run).toContain('"-Pinfinitary.versionCode=$VERSION_CODE"');
-    expect(build[0]?.run).toContain("-Pinfinitary.signWith=debug");
+    expect(build[0]?.run).toContain('"-Pmikocrew.versionName=$VERSION"');
+    expect(build[0]?.run).toContain('"-Pmikocrew.versionCode=$VERSION_CODE"');
+    expect(build[0]?.run).toContain("-Pmikocrew.signWith=debug");
     expect(build[0]?.run).not.toMatch(/assembleDebug|bundleRelease/);
     const code = steps.find((step) => step.run?.includes("android-version-code"));
     expect(code?.run).toContain(".release-tooling/scripts/fork-release.ts");

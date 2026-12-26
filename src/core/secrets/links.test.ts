@@ -49,7 +49,7 @@ const TARGET: LinkedSecretTarget = {
   source: "onepassword",
   connection: "c-op-conn-1",
   vaultId: "vault_abc123",
-  vaultName: "Infinitary Staging",
+  vaultName: "Miko Crew Staging",
   itemId: "item_def456",
   itemName: "Grafana Read-Only",
   fieldId: "field_ghi789",
@@ -104,7 +104,7 @@ describe("linked credentials in ProtectedSecrets", () => {
       discoverable: true,
     });
     expect(entry).toBeDefined();
-    expect(entry?.linked.vaultName).toBe("Infinitary Staging");
+    expect(entry?.linked.vaultName).toBe("Miko Crew Staging");
     expect(entry?.linked.itemName).toBe("Grafana Read-Only");
     expect(entry?.linked.fieldName).toBe("credential");
 

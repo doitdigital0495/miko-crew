@@ -473,7 +473,7 @@ describe("migration 68 (the reply line beside each captain message, FI3-1089)", 
 
 describe("release-tracking profile migration", () => {
   it("records a new profile as fresh, with no known baseline", () => {
-    const dir = scratchDir("infinitary-new-tracking-");
+    const dir = scratchDir("miko-crew-new-tracking-");
     const db = openDatabase(dir);
     expect(new SettingsStore(db).getReleaseTracking()).toEqual({
       schema: 1,
@@ -487,7 +487,7 @@ describe("release-tracking profile migration", () => {
   });
 
   it("records a profile that already had saved work as legacy and keeps its first-run record", () => {
-    const dir = scratchDir("infinitary-legacy-tracking-");
+    const dir = scratchDir("miko-crew-legacy-tracking-");
     const legacy = openDatabase(dir, 60);
     new SettingsStore(legacy).setFirstRun({
       welcomedAt: 123,
@@ -503,7 +503,7 @@ describe("release-tracking profile migration", () => {
   });
 
   it("never rewrites a recorded classification when reopened", () => {
-    const dir = scratchDir("infinitary-reopen-tracking-");
+    const dir = scratchDir("miko-crew-reopen-tracking-");
     const db = openDatabase(dir);
     const settings = new SettingsStore(db);
     settings.setReleaseTracking({
@@ -522,7 +522,7 @@ describe("release-tracking profile migration", () => {
 
 describe("immediate-welcome profile migration", () => {
   it("persists a new profile's uninitialized eligibility across reopen", () => {
-    const dir = scratchDir("infinitary-new-welcome-");
+    const dir = scratchDir("miko-crew-new-welcome-");
     const db = openDatabase(dir);
     const settings = new SettingsStore(db);
     expect(settings.getFirstRun()).toEqual({
@@ -540,7 +540,7 @@ describe("immediate-welcome profile migration", () => {
   it.each(["missing", "timestamps", "unreadable"] as const)(
     "skips a legacy profile with a %s record, preserving timestamps",
     (kind) => {
-      const dir = scratchDir("infinitary-legacy-welcome-");
+      const dir = scratchDir("miko-crew-legacy-welcome-");
       const legacy = openDatabase(dir, 57);
       if (kind === "timestamps")
         new SettingsStore(legacy).setFirstRun({ welcomedAt: 123, firstTurnAt: 456 });

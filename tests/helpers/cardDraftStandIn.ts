@@ -2,7 +2,7 @@ import { type CardDraft, type CardDraftChange, emptyDraft } from "@shared/cardDr
 
 /**
  * The first mate's computer's drafts as `CardDrafts` keeps them, for a test
- * of one window: `change` answers that window's `inf:cards:draft` request,
+ * of one window: `change` answers that window's `miko:cards:draft` request,
  * and `elsewhere` is another window's change, whose draft the test pushes.
  * A part changed after the request's `since` keeps the newer value, and
  * every part taken moves to one new revision.

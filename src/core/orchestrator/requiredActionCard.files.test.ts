@@ -93,7 +93,7 @@ describe("a merged change's required step", () => {
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
 
-    const work = scratchDir("infinitary-step-files-work-");
+    const work = scratchDir("miko-crew-step-files-work-");
     mkdirSync(join(work, "printer"));
     writeFileSync(join(work, "printer", "printer-profile.conf"), PROFILE);
     writeFileSync(join(work, "printer", "setup-guide.md"), GUIDE);

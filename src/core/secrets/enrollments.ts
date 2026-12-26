@@ -26,7 +26,7 @@ export type EnrollHost = {
     body: string,
     actions: { label: string; run: () => Promise<void> }[],
   ) => void;
-  /** Keeps a pass only the program of the window `window` spends (`inf:secrets:enroll-confirm`). */
+  /** Keeps a pass only the program of the window `window` spends (`miko:secrets:enroll-confirm`). */
   offerTo: (group: string, window: string, run: () => Promise<void>) => string;
   /** The passes kept for `window`'s program, by card group. */
   offeredTo: (window: string) => { group: string; pass: string }[];
@@ -102,7 +102,7 @@ export class SecretEnrollments {
   }
 
   /**
-   * A code card an earlier run of Infinitary left on the stack: the asking
+   * A code card an earlier run of Miko Crew left on the stack: the asking
    * and the passes behind it ended with that run, so its Confirm and allow
    * would save nothing. It comes down as Secrets starts, and turning the
    * switch on again asks the device to offer its key anew.
@@ -259,7 +259,7 @@ export class SecretEnrollments {
 
   /**
    * The asking computer's program confirmed the person and sends the pass of
-   * the card it was offered (`inf:secrets:enroll-confirm`). Only that
+   * the card it was offered (`miko:secrets:enroll-confirm`). Only that
    * computer's window, while it controls this one, and only while this
    * computer still cannot confirm the person.
    */

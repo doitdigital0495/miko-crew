@@ -87,7 +87,7 @@ const READER_CARD_ANSWERS = [
 describe("new work", () => {
   it("refuses a commission whose shape cannot be met before any row exists", async () => {
     const h = await withProject();
-    const personal = h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = h.repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     seedTask(h.tasks, { id: "builder1", title: "Correct the meter", status: "running" });
     const commission = (repoId: string | undefined, shape: Record<string, unknown>) =>
       h.supervisor.intake.commission({
@@ -145,7 +145,7 @@ describe("new work", () => {
     const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
     h.repos.configure(repo.id, { origin: "https://github.com/octo/meter.git" });
     h.repos.setRunsOn(repo.id, "mini-device");
-    const workspace = h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const workspace = h.repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     const readOnly = {
       ...intentOf("read the waiting issues and say which are real"),
       constraints: [{ kind: "read-only" as const }],
@@ -261,7 +261,7 @@ describe("new work", () => {
       version: () => ({ version: "a".repeat(64), since: 1, files: 1 }),
     };
     const h = setup(crewmate, { personal });
-    h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    h.repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     const { taskId } = await h.supervisor.intake.commission({
       title: "Read the stand-in notes",
       intent: {
@@ -705,7 +705,7 @@ describe("new work", () => {
     );
 
     const h = await withProject({ programProcess: NEVER_SPAWNED });
-    const personal = h.repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const personal = h.repos.ensurePersonal(scratchDir("miko-crew-personal-"));
     seedTask(h.tasks, {
       id: "source01",
       title: "Source",

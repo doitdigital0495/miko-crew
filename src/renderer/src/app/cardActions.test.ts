@@ -79,7 +79,7 @@ describe("a reply's project filter", () => {
   it("carries the project picked on the pill with the reply's words", async () => {
     const reply = vi.fn(async () => ({ cardId: "fm-plan", messages: [] }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { reply }, settings: { setLayout: async () => ({}) } },
+      mikocrew: { cards: { reply }, settings: { setLayout: async () => ({}) } },
     });
     showBoard([
       project("project-site", "SITE", "Website"),
@@ -113,7 +113,7 @@ describe("card action receipts", () => {
           replies.push({ resolve, reject });
         }),
     );
-    vi.stubGlobal("window", { infinitary: { cards: { act } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { act } } });
     useShellStore.setState({ cards: [ready], cardIndex: 0, records: [] });
     return {
       act,
@@ -262,7 +262,7 @@ describe("card action receipts", () => {
       return { effect: { kind: "open", target: "projects", folder: true } };
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { act }, app: { chooseFolder }, repos: { setup } },
+      mikocrew: { cards: { act }, app: { chooseFolder }, repos: { setup } },
     });
     useShellStore.setState({ cards: [choose], cardIndex: 0, records: [] });
 
@@ -401,7 +401,7 @@ describe("card action receipts", () => {
       cards: [paused, link],
       pendingCardActions: {},
       cardActionErrors: {
-        link: "Update Infinitary on MacBook Pro to do this from here.",
+        link: "Update Miko Crew on MacBook Pro to do this from here.",
       },
       view: "home",
       settingsSection: null,
@@ -485,7 +485,7 @@ describe("card action receipts", () => {
       cards: [asked],
       pendingCardActions: {},
       cardActionErrors: {
-        asked: "Update Infinitary on MacBook Pro to show this task's browser here.",
+        asked: "Update Miko Crew on MacBook Pro to show this task's browser here.",
       },
       records: [],
     });
@@ -623,7 +623,7 @@ describe("card action receipts", () => {
   it("refuses a choice and a note's press whose drawn marks take the pictures past 25 MB, keeping the field", async () => {
     const ipc = request();
     const noteDone = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { infinitary: { cards: { act: ipc.act, noteDone } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { act: ipc.act, noteDone } } });
     // Five pasted pictures of 4.5 MB (22.5 MB), and one marked picture drawn to 4.5 MB more.
     const large = Buffer.alloc(4.5 * 1024 * 1024).toString("base64");
     const pasted = Array.from({ length: 5 }, (_, i) => ({
@@ -669,7 +669,7 @@ describe("card action receipts", () => {
       throw new Error("A press asks its home no healthcheck");
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { act: ipc.act, noteDone, reply }, app: { healthcheck } },
+      mikocrew: { cards: { act: ipc.act, noteDone, reply }, app: { healthcheck } },
     });
     // Four pasted pictures and one marked: a set the newer home takes and an older one does not.
     const pasted = Array.from({ length: 4 }, (_, i) => ({
@@ -1027,7 +1027,7 @@ describe("an ended card's corner", () => {
   it("presses Close with the field's words, and closes plainly with an empty field", async () => {
     const noteDone = vi.fn(async () => undefined);
     const close = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { infinitary: { cards: { noteDone, close } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { noteDone, close } } });
     useShellStore.setState({ cards: [ended], cardIndex: 0, records: [] });
     useShellStore.getState().setReplyDraft("ended", "Start it after the release");
 
@@ -1057,7 +1057,7 @@ describe("an ended card's corner", () => {
     const noteDone = vi.fn(async () => undefined);
     const close = vi.fn(async () => undefined);
     const healthcheck = vi.fn(async () => ({ changes: [] as string[] }));
-    vi.stubGlobal("window", { infinitary: { cards: { noteDone, close }, app: { healthcheck } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { noteDone, close }, app: { healthcheck } } });
     useShellStore.setState({
       cards: [ended],
       cardIndex: 0,

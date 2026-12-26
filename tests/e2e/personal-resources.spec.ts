@@ -74,7 +74,7 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
     const restored = settingRow(launched.page, "personal-resources").getByRole("switch");
     await expect(restored).toBeChecked();
     await expect(restored).toBeEnabled();
-    await refuseNext(launched.app, "inf:settings:personal-resources:set");
+    await refuseNext(launched.app, "miko:settings:personal-resources:set");
     await focusOn(restored);
     await pressKey(restored, "Space");
     await assertReadableSettingsFeedback(

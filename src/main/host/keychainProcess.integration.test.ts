@@ -124,7 +124,7 @@ it.each(["status", "presence", "permission", "value", "unlock"])(
 
 // INF-2321: killing a reader must not leave Apple's command waiting behind it.
 it("terminating a reader also stops and reaps its unfinished external tool", async () => {
-  const dir = scratchDir("infinitary-keychain-tool-");
+  const dir = scratchDir("miko-crew-keychain-tool-");
   const pidFile = join(dir, "pid");
   let worker: ChildProcess | undefined;
   let notify!: (pid: number) => void;

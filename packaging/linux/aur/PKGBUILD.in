@@ -1,13 +1,13 @@
-# Infinitary for Arch Linux and Omarchy, from its Ubuntu package
+# Miko Crew for Arch Linux and Omarchy, from its Ubuntu package
 # (docs/linux-packages.md). scripts/linux-recipes.ts fills in the @ fields;
 # never edit a rendered copy by hand.
-# Maintainer: Infinitary Labs, Inc. <help@getinfinitary.com>
+# Maintainer: Miko Crew <doitdigital0495@users.noreply.github.com>
 pkgname=@PKGNAME@
 pkgver=@PKGVER@
 pkgrel=1
 pkgdesc="Your own AI studio: a first mate and crew that work for you"
 arch=('@ARCH@')
-url="https://getinfinitary.com/"
+url="https://github.com/doitdigital0495/miko-crew"
 license=('MIT')
 # git: Linux ships no git of its own; the app's crew works through the system's.
 # xorg-server-xvfb: running work for another computer, the app draws its

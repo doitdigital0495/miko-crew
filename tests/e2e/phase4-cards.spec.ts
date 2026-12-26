@@ -51,7 +51,9 @@ test("a click inside the preview rounds the declared action back, and resolving 
     // click - a fresh srcdoc commit can otherwise swallow the first event.
     await expect
       .poll(() =>
-        frame.locator("body").evaluate(() => typeof (window as { infAction?: unknown }).infAction),
+        frame
+          .locator("body")
+          .evaluate(() => typeof (window as { mikoAction?: unknown }).mikoAction),
       )
       .toBe("function");
     // The e2e window stays hidden (captain directive), and Chromium drops
@@ -83,7 +85,7 @@ test("an entity-escaped body is refused by name and the raw-tag retry renders as
   // repeats the mistake and re-emits with raw tags only once the tool
   // result names the escaping, so the card on screen is the proof.
   const { page } = launched;
-  const before = (await page.evaluate(() => window.infinitary.cards.list())).length;
+  const before = (await page.evaluate(() => window.mikocrew.cards.list())).length;
   const input = promptInput(page);
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${ESCAPED_CARD_PROMPT_MARKER}`);

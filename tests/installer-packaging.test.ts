@@ -19,7 +19,7 @@ const schema = require(join(builderRoot, "scheme.json"));
 it.each(["build-installer-fixtures.sh", "build-mac-dmg.sh"])(
   "%s disables the packager's duplicate notarization",
   (script) => {
-    const root = scratchDir("inf-installer-packaging-");
+    const root = scratchDir("miko-installer-packaging-");
     const scripts = join(root, "scripts");
     const bin = join(root, "bin");
     const fixtures = join(root, "tests/fixtures/installed-updates");
@@ -113,7 +113,7 @@ process.stdout.write(${JSON.stringify(received)});
 it.each(["complete", "journal-refused"] as const)(
   "streams upload output before process exit and handles %s without leaking the child",
   async (outcome) => {
-    const root = scratchDir("inf-notary-process-");
+    const root = scratchDir("miko-notary-process-");
     const script = uploadStandIn(root);
     let child: ReturnType<typeof spawn> | undefined;
     onTestFinished(() => {
@@ -153,7 +153,7 @@ it.each(["complete", "journal-refused"] as const)(
 // INF-2570: a stand-in left waiting for a finish that never came kept an
 // 8-processor, 7.8 GiB load reservation booked for six hours after its test ended.
 it("the upload stand-in exits once its scratch folder is removed", async () => {
-  const root = scratchDir("inf-notary-orphan-");
+  const root = scratchDir("miko-notary-orphan-");
   const child = spawn(process.execPath, [uploadStandIn(root), String(process.pid)], {
     stdio: ["ignore", "pipe", "inherit"],
   });
@@ -182,7 +182,7 @@ it("the upload stand-in exits once its scratch folder is removed", async () => {
 it.each(["right after starting it", "after its first output"] as const)(
   "the upload stand-in exits once the process that started it ends %s",
   async (when) => {
-    const root = scratchDir("inf-notary-starter-");
+    const root = scratchDir("miko-notary-starter-");
     const starter = spawn(
       process.execPath,
       [

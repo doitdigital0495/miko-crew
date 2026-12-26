@@ -3,7 +3,7 @@ import { resolveLanguage } from "./i18n/languages";
 
 /**
  * The fonts the captain chose in Settings → Appearance (docs/fonts.md): one
- * for each of three places the app writes in, each Infinitary's own font
+ * for each of three places the app writes in, each Miko Crew's own font
  * unless named. Pure and shared, so the window, its frames and the core read
  * one rule.
  */
@@ -27,7 +27,7 @@ export const fontFamilySchema = z
   .regex(/^[^"\\;{}<>\p{Cc}]+$/u);
 
 /**
- * The chosen fonts. A slot left out takes Infinitary's own font, except
+ * The chosen fonts. A slot left out takes Miko Crew's own font, except
  * reading, which then takes the app's font, chosen or not.
  */
 export const fontChoicesSchema = z.strictObject({
@@ -48,7 +48,7 @@ export const COMPUTER_FONTS: Readonly<Record<FontSlot, string>> = {
   code: "ui-monospace",
 };
 
-/** Infinitary's own font for each slot (the design skill's type tokens). */
+/** Miko Crew's own font for each slot (the design skill's type tokens). */
 export const OWN_FONTS: Readonly<Record<FontSlot, string>> = {
   app: "Space Grotesk",
   reading: "Space Grotesk",

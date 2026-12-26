@@ -23,7 +23,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Claim and check happen in the same tick, so a background request cannot race a live session over its single-use refresh token.
     A session waits for an occupied slot before attaching; a background request defers immediately while a session or slot is active, without a renewal queue or thirty-second wait.
     User-initiated login and logout still serialize through the slot, with the seat detached by their existing owner.
-    Infinitary owns its sessions, so this is a registry, never a process scan.
+    Miko Crew owns its sessions, so this is a registry, never a process scan.
   - **Not knowing is its own state, and so is recovering.**
     `quotaProviderViewSchema` carries `ok | auth_required | rate_limited | unavailable | not_measured` plus a sanitized `reason` code and `measuredAt`.
     `renewal_succeeded` on an `ok` row is the ONE positive trace a renewal leaves - without it an `ok` after a failure is indistinguishable from plain network recovery, so a snapshot could only ever prove recovery had NOT worked; never record it on an ordinary reading that needed no renewal.
@@ -37,7 +37,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     `tests/e2e/opencode-go.spec.ts` does the same for OpenCode Go's reading through `INFINITARY_OPENCODE_GO_USAGE_URL`.
     Two provider defects reached the captain twice because that layer had none.
     Codex's reading (`providers/codex.ts`, `chatgpt.com/backend-api/wham/usage`) has the dev/e2e override `INFINITARY_CODEX_USAGE_URL`, gated like the others, and `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded Codex sign-in to ChatGPT.
-    Grok is METERED since the 2026-09-05 dogfood fix: `providers/grok.ts` reads the consumer credits meter (`grok.com/grok_api_v2.GrokBuildBilling/GetGrokCreditsConfig`, an UNDOCUMENTED gRPC-web endpoint that can change without notice) with the account's own Pi OAuth token and no browser headers: the meter answers with the bearer, the gRPC-web content type and marker alone, so Infinitary sends nothing that claims to be a browser or another client.
+    Grok is METERED since the 2026-09-05 dogfood fix: `providers/grok.ts` reads the consumer credits meter (`grok.com/grok_api_v2.GrokBuildBilling/GetGrokCreditsConfig`, an UNDOCUMENTED gRPC-web endpoint that can change without notice) with the account's own Pi OAuth token and no browser headers: the meter answers with the bearer, the gRPC-web content type and marker alone, so Miko Crew sends nothing that claims to be a browser or another client.
     `src/core/quota/grpcWeb.ts` is the schema-less reader (framing, trailers, a bounded protobuf field scanner); the field map in grok.ts is reverse-engineered and confirmed against a live capture (`providers/grok.test.ts` carries the bytes).
     A body the reader does not recognize is `schema_unrecognized`, never a window.
     A meter refusal (401/403, gRPC 16/7) is NOT a sign-in verdict on its own - whether a Pi-minted xAI token reaches the consumer meter was never established on the captain's account - so the sign-in is probed once (`/v1/models`): alive means the honest disclosed line with `meter_*` as the reason, and only the vendor's own 401 is `auth_required`.
@@ -130,7 +130,7 @@ Each account keeps its own hold and wait, the home and every computer that runs 
 
 ## Allowances read while work runs, on a press and on a timer
 
-Antigravity's allowance has no sensor: the program's own usage report is read every five minutes for the active account alone while a turn runs on it, for every enabled signed-in Antigravity account sequentially when the person opens Settings → Intelligence (`inf:quota:opened`, which reads only such allowances) or presses Recheck allowance (`demand`) or finishes a sign-in, and once for other enabled signed-in accounts when the active account runs out (`no_headroom`) so the switch card can name one with room, and for every enabled signed-in account whose last good reading is fifteen minutes old, on each five-minute tick of the quota clock (a failed read is tried again on each following tick until the reading is a tick past stale), never while an account is signed out or paused (`AntigravityAllowance`, `docs/antigravity-client.md` "The allowance").
+Antigravity's allowance has no sensor: the program's own usage report is read every five minutes for the active account alone while a turn runs on it, for every enabled signed-in Antigravity account sequentially when the person opens Settings → Intelligence (`miko:quota:opened`, which reads only such allowances) or presses Recheck allowance (`demand`) or finishes a sign-in, and once for other enabled signed-in accounts when the active account runs out (`no_headroom`) so the switch card can name one with room, and for every enabled signed-in account whose last good reading is fifteen minutes old, on each five-minute tick of the quota clock (a failed read is tried again on each following tick until the reading is a tick past stale), never while an account is signed out or paused (`AntigravityAllowance`, `docs/antigravity-client.md` "The allowance").
 Its Gemini weekly limit is kept as a `seven_day` pushed reading and drawn like Claude's pushed windows (`pushedProviderViews`), marked stale with its age; an account with no reading shows no meter, since unknown is never zero.
 
 ## One active account per provider
@@ -203,7 +203,7 @@ The first mate offers, once per account, to have a crewmate write an account's a
   The same line says when to offer (`READER_OFFER_WHEN`): once, when it shows a refusal for the limit or the captain asks about limits, allowance or routing, and after that only when asked for a reader.
   It sits on the line because a refusal reaches the first mate as a bare report, in a turn that opens no `app_state`.
 - **The offer.**
-  The offer is the first mate's own record, kept at the home by account id as `offered`, `started` or `declined` (`SettingsStore.allowanceReaderOffers`, through `inf:accounts:allowance-reader-offer` and the catalog line `allowance-reader-offer` in `src/shared/allowanceReaderOfferActions.ts`).
+  The offer is the first mate's own record, kept at the home by account id as `offered`, `started` or `declined` (`SettingsStore.allowanceReaderOffers`, through `miko:accounts:allowance-reader-offer` and the catalog line `allowance-reader-offer` in `src/shared/allowanceReaderOfferActions.ts`).
   What the card says and what the crewmate is asked are that catalog line's words, and offering is the first mate's judgment; the host checks none of it and names no hub.
   The offer card names the account as its row does and has Start beside Not now; a Not now is kept, and the first mate offers again only when asked for a reader, and puts no button or draft on a card that invites the ask.
 - **The crewmate.**
@@ -221,13 +221,13 @@ The first mate offers, once per account, to have a crewmate write an account's a
 
 ## A spending budget
 
-An account Infinitary reads no allowance for and that bills by use can take a spending budget: OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`takesBudget` in `src/shared/budgetProviders.ts`; INF-9941's plan, part 2).
+An account Miko Crew reads no allowance for and that bills by use can take a spending budget: OpenRouter, Amazon Bedrock and each custom connection without an allowance reader (`takesBudget` in `src/shared/budgetProviders.ts`; INF-9941's plan, part 2).
 A budget is US dollars per calendar day, week or month in the first mate's computer's local time, a week starting on Monday (`AccountBudget`, `budgetPeriod` in `src/shared/budget.ts`).
 The home turns the period's estimated spend into a reading in an allowance reader's shape, so routing paces the account to the budget as it paces a measured subscription.
 
 - **Who may set it.**
   Only the person's Save in Settings, Intelligence sets it, on the first mate's computer's own accounts: an OpenRouter or Amazon Bedrock row's menu item Spending budget, a custom connection's Budget button or its Edit form, and command search's Set a spending budget all open the same sheet or field (`BudgetSheet`, `src/renderer/src/settings/BudgetSheet.tsx`).
-  It is saved on the account's registry row (`AccountRecord.budget`, additive) through `inf:accounts:budget` and `AccountVault.setBudget`, which takes only an account `takesBudget` names; Remove deletes it.
+  It is saved on the account's registry row (`AccountRecord.budget`, additive) through `miko:accounts:budget` and `AccountVault.setBudget`, which takes only an account `takesBudget` names; Remove deletes it.
   The first mate may ask for it with the asked action `account-budget`, which sets nothing until the captain's click.
   Saving or removing it reads the allowance at once with `account-changed`.
 - **A price on every model.**
@@ -403,7 +403,7 @@ A provider can keep answering after the plan allowance runs out, paid from credi
 Each reading carries what the provider says about them as `credits` on the account's row (`quotaCreditsViewSchema` in `src/shared/quota.ts`): `available`, `spent`, `off` or `unknown`, with a share of a monthly limit used, a balance, `unlimited` or `inUse` where the provider gives them.
 No `credits` is unknown too, never `off`.
 It is a fact beside the windows: it never bounds or raises a plan window, so a spent window still reads 0% and every reader of the windows is unchanged.
-Infinitary neither buys credits, switches them on nor sets their limit; the provider's own site does.
+Miko Crew neither buys credits, switches them on nor sets their limit; the provider's own site does.
 
 - Claude, from the usage reading's `extra_usage`: `is_enabled: false` is `off`; switched on, `spend_limit_reached` or `utilization` at 100 is `spent`, and below it `available` with that share (`claudeCreditsFromUsage`).
 - Claude, from the reading the client pushes mid-session (`readRateLimit` in `src/core/claude/claudeEvents.ts`): `overageStatus`, `overageDisabledReason` and `isUsingOverage` are saved beside the pushed window (`PushedQuotaStore`, three nullable columns).
@@ -431,8 +431,8 @@ A reset is an absolute date and time in the captain’s local zone, with a short
 INF-4104 piece 2.
 A Claude or Codex account carries a switch, off by default, that lets it keep serving on its provider's credits once its allowance is spent (`CREDITS_SWITCH_PROVIDERS` in `src/shared/quota.ts`; Copilot is left out, since GitHub does not say when a budget stops a request).
 The switch is saved on the account's registry row (`AccountRecord.keepGoingOnCredits`, additive: an older row has none, which is off) by `AccountVault.setKeepGoingOnCredits`, which refuses another provider's account.
-It is the `account-keep-going` catalog line (`inf:accounts:keep-going`), at the own-words tier: the first mate turns it on only on the captain's typed words, and the run-out card's button is the captain's own click.
-The row's menu offers it, and the provider's own limit is the only cap: Infinitary sets none.
+It is the `account-keep-going` catalog line (`miko:accounts:keep-going`), at the own-words tier: the first mate turns it on only on the captain's typed words, and the run-out card's button is the captain's own click.
+The row's menu offers it, and the provider's own limit is the only cap: Miko Crew sets none.
 
 - **One predicate.**
   `answersOnCredits` (`src/shared/quota.ts`) is true for a row whose switch is on, whose provider is one of the two, and whose credits are not `off` or `spent`; an unknown fact still answers, and the provider's refusal is what stops it.
@@ -451,7 +451,7 @@ The row's menu offers it, and the provider's own limit is the only cap: Infinita
   The card carries Keep waiting (`declines`, `decline-offer`), which keeps the no in `SettingsStore` (`OfferAnswers`) for that account and computer across restarts and resets while the card would offer the same choices; a new choice (such as a saved reset becoming available) or another account or computer asks again, and the account row keeps the switch and Use a saved reset.
   An unanswered card put aside stays remembered in memory for the current spent episode until the allowance answers again (`answeredOfferAccounts`).
   Turning the switch on takes the account's card down.
-  An account a computer that runs work signed in to on its own has the same switch, saved on that computer (`docs/helper.md`, "Its own sign-ins"): its row in Settings → Intelligence offers it, the `account-keep-going` line takes the computer's `deviceId`, and `inf:accounts:keep-going` takes it as a third argument.
+  An account a computer that runs work signed in to on its own has the same switch, saved on that computer (`docs/helper.md`, "Its own sign-ins"): its row in Settings → Intelligence offers it, the `account-keep-going` line takes the computer's `deviceId`, and `miko:accounts:keep-going` takes it as a third argument.
   A crew decision that waits on such an account names the computer (`RoutePreview.spentOn`), and its card says where (`card-credits-offer-<deviceId>-<accountId>`, whose button carries `<accountId>@<deviceId>`), as do its feed lines (`CreditsCards` in `src/core/quota/creditsCards.ts`).
   A home sends the Keep going on credits button only to a view on contract major 16 or later, to a view on major 15 that lists `keep-going-on-credits`, or to the phone, and leaves it off every card it pushes or answers to an older desktop view, whose card reader is strict (`readsKeepGoing`, `withoutUnreadActions` in `src/core/connection/taskAllow.ts`, as for Allow for this task); that view still has Recheck allowance and Settings.
 - **A real refusal still holds.**
@@ -472,7 +472,7 @@ It keeps the dates it can read from available resets as `savedResets.expiresAtMs
 A failed details read leaves the allowance windows and the count intact, with expiry unreported; zero and unknown counts need no details read.
 The applicable count says which resets would take effect now: a reading may hold one that does not apply yet.
 Saved resets are a fact beside the windows, like credits: they never raise a window, and routing, the account pick and the first mate's pause read nothing from them.
-Infinitary uses one only when the captain chooses Use a saved reset, or on its own for an account whose Use saved resets on their own is on ("Saved resets on their own" below), and then through the Codex CLI the person installed, never by calling ChatGPT itself (`docs/codex-client.md`); the provider's own page (`SAVED_RESETS_PAGE`, `https://chatgpt.com/settings/usage` for Codex) stays the other way.
+Miko Crew uses one only when the captain chooses Use a saved reset, or on its own for an account whose Use saved resets on their own is on ("Saved resets on their own" below), and then through the Codex CLI the person installed, never by calling ChatGPT itself (`docs/codex-client.md`); the provider's own page (`SAVED_RESETS_PAGE`, `https://chatgpt.com/settings/usage` for Codex) stays the other way.
 
 - The Subscriptions row says the held count in one line under its meters, with the site where one is used (`savedResetsLine` in `src/renderer/src/settings/subscriptionsWords.ts`); none held, or an unknown count, says nothing.
 - While a saved reset applies now (`savedResetsNow`), the row's menu offers Use a saved reset (`savedResetItem` in `src/renderer/src/settings/SubscriptionsTab.tsx`), on this computer's accounts and on each computer that runs work's own (`docs/helper.md`, "Its own sign-ins").
@@ -480,7 +480,7 @@ Infinitary uses one only when the captain chooses Use a saved reset, or on its o
 - The crew's run-out card rises for an account with credits or with a saved reset that applies now (`creditsOffers`): it says the same sentence and adds the same button, first when the account has no credits to offer.
 - The button is the `use-saved-reset` host operation, carrying the account's key (`<accountId>@<deviceId>` for a computer that runs work).
   For this computer's account that Codex is already signed in to, the click uses the reset at once; otherwise it opens Settings → Intelligence, whose row starts the use with Codex's sign-in (`pendingUseSavedReset`).
-- The catalog line `account-use-reset` (`inf:accounts:use-saved-reset`) is at the own-words tier: the first mate uses a reset only on the captain's typed words, and only for an account Codex is already signed in to; any other is refused with words that say to choose Use a saved reset on the account's row.
+- The catalog line `account-use-reset` (`miko:accounts:use-saved-reset`) is at the own-words tier: the first mate uses a reset only on the captain's typed words, and only for an account Codex is already signed in to; any other is refused with words that say to choose Use a saved reset on the account's row.
 - What the use came to is one feed line naming the account: used, with how many are left when Codex says; nothing to reset, since no allowance it covers was spent; or none left (`savedResetLine` in `src/core/codex/savedResets.ts`).
   After a use the allowance is read again at once (`demand`), and the account's crew run-out card is taken down.
 - A home sends the button only to a view that lists `use-saved-reset` among its contract changes, and leaves it off every card it pushes or answers to an older view (`readsSavedReset`, `withoutUnreadActions` in `src/core/connection/taskAllow.ts`); that view keeps the body's link to the provider's page.
@@ -489,7 +489,7 @@ Infinitary uses one only when the captain chooses Use a saved reset, or on its o
 
 INF-5478's plan, piece 2.
 Each Codex account carries a switch, Use saved resets on their own, off until the person turns it on (`AccountRecord.useSavedResets`, saved on the computer that holds the account; `AccountVault.setUseSavedResets` refuses any other provider's account).
-With it on, Infinitary may use one of the account's saved resets without a click, only when work waits on its spent allowance and no account at that level has room.
+With it on, Miko Crew may use one of the account's saved resets without a click, only when work waits on its spent allowance and no account at that level has room.
 Accounts with allowance left come first.
 A saved reset is weighed as work starts on credits, not before it: an account that keeps going on credits serves that work until the question ends, the reset is used and a new reading shows the allowance back.
 
@@ -499,13 +499,13 @@ A saved reset is weighed as work starts on credits, not before it: an account th
   Its facts are the account's plan, how much of each allowance is left and how many hours until it refills, how many saved resets it holds and how many apply now, and which work waits.
 - It is asked once per spent allowance of an account, like `creditsOffers`; a reading that shows the allowance back above zero lets it be asked again the next time the account is spent.
 - An abstention, a failed question, the use switched off, or the account's switch off all mean wait: nothing is used and the run-out card keeps its Use a saved reset button.
-- A use goes through the same path as Use a saved reset (`SavedResets.use`), and its feed line says Infinitary used a saved reset on the account so waiting work could continue, with how many are left when Codex says (`savedResetLine`).
+- A use goes through the same path as Use a saved reset (`SavedResets.use`), and its feed line says Miko Crew used a saved reset on the account so waiting work could continue, with how many are left when Codex says (`savedResetLine`).
   It never shows a sign-in: a use that needs Codex's sign-in fails, says why in the feed and leaves the card's button.
 - The switch sits in the account row's menu (`autoResetsItem`), and the run-out card offers it as a secondary action after Use a saved reset while it is off (`autoResetsAction`, the `use-saved-resets` host operation).
   Turning it on while Codex is not signed in to the account starts Codex's sign-in on the row first and uses nothing; the switch stays off if the sign-in does not finish.
   A card's click turns it on at once for this computer's account that Codex is already signed in to, and otherwise opens Settings → Intelligence, whose row starts it with the sign-in (`pendingUseSavedResets`).
-- The catalog line `account-use-saved-resets` (`inf:accounts:use-saved-resets`) is at the own-words tier and takes a `deviceId` for a computer that runs work's account; turning it on there with Codex not signed in is refused with words that say to turn it on from the account's row.
-- A computer that runs work is asked with the `inf:sign-ins:use-saved-resets` order, sent only to a computer that lists the `auto-saved-resets` change (`DeviceSignIns.setUseSavedResets`); a view that does not list it gets no switch action on the run-out card (`readsAutoSavedResets`).
+- The catalog line `account-use-saved-resets` (`miko:accounts:use-saved-resets`) is at the own-words tier and takes a `deviceId` for a computer that runs work's account; turning it on there with Codex not signed in is refused with words that say to turn it on from the account's row.
+- A computer that runs work is asked with the `miko:sign-ins:use-saved-resets` order, sent only to a computer that lists the `auto-saved-resets` change (`DeviceSignIns.setUseSavedResets`); a view that does not list it gets no switch action on the run-out card (`readsAutoSavedResets`).
 
 ## Amazon Bedrock refusals
 
@@ -515,7 +515,7 @@ Its built-in agent uses the named AWS response code, not a bare HTTP 403 or an e
 `AccessDeniedException` says this AWS account may not use the model, and `ThrottlingException` backs off without asking for sign-in.
 A profile renewal rejected by AWS with a terminal code also asks for sign-in: a changed password or expired console sign-in, or a refused IAM Identity Center refresh grant.
 Named AWS permission failures and throttling during profile resolution do not offer sign-in.
-An ambiguous local profile failure says that Infinitary could not use the AWS sign-in and offers Sign in without marking it expired or signed out.
+An ambiguous local profile failure says that Miko Crew could not use the AWS sign-in and offers Sign in without marking it expired or signed out.
 The sign-in action opens AWS's own sign-in for an existing AWS IAM Identity Center or console profile, or asks for a replacement Bedrock API key.
-Before work resumes after profile sign-in, Infinitary rechecks Claude model access in that account’s region and saves the new list.
+Before work resumes after profile sign-in, Miko Crew rechecks Claude model access in that account’s region and saves the new list.
 AWS may bill those checks.

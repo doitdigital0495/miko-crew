@@ -141,7 +141,7 @@ describe("leftovers on a computer that runs work", () => {
     const address = "git@forge.example.test:owner/origin.git";
     // That computer reaches the address through a rule for its whole host;
     // the checkout here through a rule of its own, which names it another way.
-    const config = join(scratchDir("infinitary-placed-rewrite-"), "gitconfig");
+    const config = join(scratchDir("miko-crew-placed-rewrite-"), "gitconfig");
     writeFileSync(config, `[url "${forge}/"]\n\tinsteadOf = git@forge.example.test:owner/\n`);
     vi.stubEnv("GIT_CONFIG_GLOBAL", config);
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -200,7 +200,7 @@ describe("leftovers on a computer that runs work", () => {
       .toEqual([
         `Mac mini keeps a leftover working copy, because its work could not be saved on this computer first: ${branch}.`,
       ]);
-    expect(branch).toMatch(/^inf\//);
+    expect(branch).toMatch(/^miko\//);
     expect(at.holds()).toEqual({ tasks: ["t-stays"], workingCopies: ["t-stays"] });
     expect(await git(work, ["rev-parse", "HEAD"])).toBe(tip);
 
@@ -468,7 +468,7 @@ describe("a closed task's files on a computer that runs work", () => {
     const channels = () => asked.mock.calls.map(([, channel]) => channel).sort();
     await expect
       .poll(channels)
-      .toEqual(["inf:session:close", "inf:working-copy:keep", "inf:working-copy:retire"]);
+      .toEqual(["miko:session:close", "miko:working-copy:keep", "miko:working-copy:retire"]);
     asked.mockClear();
     await expect(home.placed.removeClosedTaskTemp(closed)).resolves.toMatchObject({
       status: "removed",
@@ -485,14 +485,14 @@ describe("a closed task's files on a computer that runs work", () => {
     expect(
       asked.mock.calls.map(([, channel, request]) => [channel, (request as unknown[])[0]]),
     ).toEqual([
-      ["inf:session:close", closeOrder],
+      ["miko:session:close", closeOrder],
       [
-        "inf:session:clean-temp",
+        "miko:session:clean-temp",
         { orderId: `clean-temp:t-clean:${closed.closedAt}`, task: "t-clean" },
       ],
-      ["inf:session:close", closeOrder],
+      ["miko:session:close", closeOrder],
       [
-        "inf:session:clean-files",
+        "miko:session:clean-files",
         { orderId: `clean-files:t-clean:${closed.closedAt}`, task: "t-clean" },
       ],
     ]);
@@ -654,14 +654,14 @@ describe("a closed task's files on a computer that runs work", () => {
       .spyOn(home.devices, "ask")
       .mockImplementation(async (device, channel, args) => {
         const answer = await ask(device, channel, args);
-        return channel === "inf:session:close"
+        return channel === "miko:session:close"
           ? { ...(answer as object), leftovers: report }
           : answer;
       });
 
     await home.placed.retireMoved(at.deviceId, "t-moved");
     const closes = asked.mock.calls
-      .filter(([, channel]) => channel === "inf:session:close")
+      .filter(([, channel]) => channel === "miko:session:close")
       .map(([, , request]) => (request as unknown[])[0]);
     expect(closes).toEqual([
       { orderId: expect.stringMatching(/^move-close:t-moved:/), task: "t-moved", startedAt },

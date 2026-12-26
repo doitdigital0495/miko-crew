@@ -14,7 +14,7 @@ sessionHostHooks();
 
 /** The turn a run left running, as its saved state holds it, read by the next run's host. */
 async function nextRun(lastRunEndedUnexpectedly: boolean) {
-  const tasks = new PlacedTasks(scratchDir("infinitary-placed-unexpected-end-"));
+  const tasks = new PlacedTasks(scratchDir("miko-crew-placed-unexpected-end-"));
   tasks.writeState(TASK, {
     turn: 2,
     seq: 1,

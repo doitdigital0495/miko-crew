@@ -107,7 +107,7 @@ test("a copy run from source that is up to date refuses the update command, sayi
   const { app, page } = launched;
   try {
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.update.status()))
+      .poll(() => page.evaluate(() => window.mikocrew.update.status()))
       .toMatchObject({ updateAvailable: false, source: { branch: "main", behind: 0 } });
     const search = commandSearch(page);
     await pressWindowKey(app, "k", ["meta"]);
@@ -146,7 +146,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
     // The stand-in keeps the ask's start as the task's title.
     const taskId = await page.evaluate(
       async (marker) =>
-        (await window.infinitary.tasks.board()).tasks.find((task) => task.title.startsWith(marker))
+        (await window.mikocrew.tasks.board()).tasks.find((task) => task.title.startsWith(marker))
           ?.id ?? "",
       UPDATE_RESUME_MARKER,
     );

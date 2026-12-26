@@ -85,7 +85,7 @@ export function usageTab(page: Page): {
 /** The finished tasks Cost per task reads, asked of the core the same way. */
 export function usageTaskCosts(page: Page, query: UsageTaskCostsQuery): Promise<UsageTaskCosts> {
   return page.evaluate(
-    (args) => window.infinitary.plugins.read("usage.taskCosts", args),
+    (args) => window.mikocrew.plugins.read("usage.taskCosts", args),
     query,
   ) as Promise<UsageTaskCosts>;
 }
@@ -93,7 +93,7 @@ export function usageTaskCosts(page: Page, query: UsageTaskCostsQuery): Promise<
 /** The recent tasks the tab reads, asked of the core the same way. */
 export function usageTasks(page: Page, query: UsageTasksQuery): Promise<UsageTasks> {
   return page.evaluate(
-    (args) => window.infinitary.plugins.read("usage.tasks", args),
+    (args) => window.mikocrew.plugins.read("usage.tasks", args),
     query,
   ) as Promise<UsageTasks>;
 }
@@ -106,14 +106,14 @@ export function focusOnTask(page: Page): Promise<string | null> {
 /** The usage summary the tab reads, asked of the core the same way. */
 export function usageSummary(page: Page, query: UsageQuery): Promise<UsageSummary> {
   return page.evaluate(
-    (args) => window.infinitary.plugins.read("usage.summary", args),
+    (args) => window.mikocrew.plugins.read("usage.summary", args),
     query,
   ) as Promise<UsageSummary>;
 }
 
 export function usageWrapped(page: Page, query: UsageWrappedQuery): Promise<UsageWrapped> {
   return page.evaluate(
-    (args) => window.infinitary.plugins.read("usage.wrapped", args),
+    (args) => window.mikocrew.plugins.read("usage.wrapped", args),
     query,
   ) as Promise<UsageWrapped>;
 }

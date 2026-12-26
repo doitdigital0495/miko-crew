@@ -5,13 +5,13 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { clearStartAttempts, earlierStartAttempts, noteStartAttempt } from "./startAttempts";
 
 /**
- * Infinitary could not start (docs/reset.md): starts that never got through
- * are counted beside the folder, never in it, so a folder Infinitary refuses
+ * Miko Crew could not start (docs/reset.md): starts that never got through
+ * are counted beside the folder, never in it, so a folder Miko Crew refuses
  * to open is never written.
  */
 describe("counting starts that did not get through", () => {
   it("counts each start beside the folder and forgets them once one gets through", () => {
-    const dataDir = join(scratchDir("inf-start-attempts-"), "Infinitary");
+    const dataDir = join(scratchDir("miko-start-attempts-"), "Miko Crew");
     mkdirSync(dataDir);
     expect(earlierStartAttempts(dataDir)).toBe(0);
     noteStartAttempt(dataDir, earlierStartAttempts(dataDir));

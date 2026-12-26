@@ -219,7 +219,7 @@ export class MacApprover {
       if (!this.approver()) {
         // No approver here, but a key bring's card still says where to approve it.
         this.bringing(
-          (await this.options.invoke("inf:secrets:approvals", [
+          (await this.options.invoke("miko:secrets:approvals", [
             { device: "unenrolled" },
           ])) as SecretApprovals,
         );
@@ -227,7 +227,7 @@ export class MacApprover {
       }
       const existing = await this.key(false);
       const device = existing?.device ?? randomUUID();
-      const approvals = (await this.options.invoke("inf:secrets:approvals", [
+      const approvals = (await this.options.invoke("miko:secrets:approvals", [
         { device },
       ])) as SecretApprovals;
       this.bringing(approvals);
@@ -246,7 +246,7 @@ export class MacApprover {
       const label = (await this.options.label()).slice(0, 64);
       // A PC without Windows Hello keeps no key and never falls back to a password; its row says so.
       if (lacks) {
-        await this.options.invoke("inf:secrets:enroll", [{ device, label, cannot: lacks }]);
+        await this.options.invoke("miko:secrets:enroll", [{ device, label, cannot: lacks }]);
         return;
       }
       if (this.declined) return;
@@ -255,7 +255,7 @@ export class MacApprover {
         this.declined = this.held === null ? "declined" : false;
         return;
       }
-      await this.options.invoke("inf:secrets:enroll", [
+      await this.options.invoke("miko:secrets:enroll", [
         { device: held.device, label, key: held.publicKey },
       ]);
     } catch {
@@ -402,7 +402,7 @@ export class MacApprover {
         ? ""
         : this.notApproving(home);
     const note = words
-      ? `<p class="inf-muted secret-request-window">${escapeCardText(words)}</p>`
+      ? `<p class="miko-muted secret-request-window">${escapeCardText(words)}</p>`
       : "";
     return `<style>${hidden} .secret-request-window { max-width:44rem; }</style>${note}`;
   }
@@ -454,7 +454,7 @@ export class MacApprover {
     if (!this.approver()) return { refusal: this.notApproving(home) };
     const held = await this.key(false).catch(() => undefined);
     if (!held) return { refusal: this.notApproving(home) };
-    const approvals = (await this.options.invoke("inf:secrets:approvals", [
+    const approvals = (await this.options.invoke("miko:secrets:approvals", [
       { device: held.device },
     ])) as SecretApprovals;
     if (!approvals.device || approvals.device.key !== held.publicKey || !approvals.home)
@@ -515,7 +515,7 @@ export class MacApprover {
       SECRET_MAC_WORDS.confirm(home),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
-    const decision = (await this.options.invoke("inf:secrets:decide", [
+    const decision = (await this.options.invoke("miko:secrets:decide", [
       {
         kind: "allow",
         request,
@@ -583,7 +583,7 @@ export class MacApprover {
         : SECRET_MAC_WORDS.confirmRows(home, uses.length),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
-    const decision = (await this.options.invoke("inf:secrets:decide", [
+    const decision = (await this.options.invoke("miko:secrets:decide", [
       {
         kind: "allow-rows",
         card,
@@ -622,7 +622,7 @@ export class MacApprover {
       // A failed or cancelled confirmation sends nothing.
     }
     if (!confirmed) return { refusal: SECRET_DEVICE_WORDS.unchanged };
-    const answer = (await this.options.invoke("inf:secrets:enroll-confirm", [
+    const answer = (await this.options.invoke("miko:secrets:enroll-confirm", [
       { pass: offered.pass },
     ])) as SecretEnrollConfirm;
     return answer.saved ? {} : { refusal: SECRET_DEVICE_WORDS.unchanged };
@@ -647,7 +647,7 @@ export class MacApprover {
     const home = this.options.home();
     const refused = (words: string) => ({ answer: { brought: false, words } });
     const held = this.approver() ? await this.key(false).catch(() => undefined) : undefined;
-    const approvals = (await this.options.invoke("inf:secrets:approvals", [
+    const approvals = (await this.options.invoke("miko:secrets:approvals", [
       { device: held?.device ?? "unenrolled" },
     ])) as SecretApprovals;
     const waiting = approvals.brings?.find((bring) => bring.pass === input.pass);
@@ -703,7 +703,7 @@ export class MacApprover {
   async answerRemoval(
     input: Extract<SecretAction, { kind: "answer" }>,
   ): Promise<SecretsView | undefined> {
-    const view = (await this.options.invoke("inf:secrets:view", [])) as SecretsView;
+    const view = (await this.options.invoke("miko:secrets:view", [])) as SecretsView;
     const question = view.question;
     if (!question?.removal || question.confirm.pass !== input.pass) return undefined;
     const held = this.signer() ? await this.key(false).catch(() => undefined) : undefined;
@@ -720,7 +720,7 @@ export class MacApprover {
     // An unsigned answer closes this removal question without saving. The home
     // owns the resulting status so a simultaneous refresh cannot erase it.
     if (!signature) return undefined;
-    return (await this.options.invoke("inf:secrets:action", [
+    return (await this.options.invoke("miko:secrets:action", [
       {
         kind: "answer",
         pass: input.pass,
@@ -768,7 +768,9 @@ export class MacApprover {
       signature: string;
     }) =>
       pairedCopyAnswerSchema.parse(
-        await this.options.invoke("inf:secrets:paired-copy", [{ ...row, ...(proof && { proof }) }]),
+        await this.options.invoke("miko:secrets:paired-copy", [
+          { ...row, ...(proof && { proof }) },
+        ]),
       );
     const challenge = await ask();
     if (challenge.state !== "confirm")

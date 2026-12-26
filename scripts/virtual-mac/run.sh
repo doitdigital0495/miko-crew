@@ -25,7 +25,7 @@ source "$ROOT/scripts/virtual-mac/vm.sh"
 
 # shellcheck source=scripts/virtual-mac/borrow.sh
 source "$ROOT/scripts/virtual-mac/borrow.sh"
-borrow_virtual_mac "Infinitary journeys" "$@"
+borrow_virtual_mac "Miko Crew journeys" "$@"
 NAME="${BORROWED_VM:-$IMAGE-run-$$}"
 IN="$(mktemp -d "${TMPDIR:-/tmp}/virtual-mac-run.XXXXXX")"
 mkdir -p "$OUT"

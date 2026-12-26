@@ -13,7 +13,7 @@ export async function leaveProgram(home: string): Promise<void> {
   if (!pidFile) throw new Error("A program fixture needs its pid file");
   const folder =
     mode === "socket"
-      ? socketScratchDir("infinitary-fixture-socket-")
+      ? socketScratchDir("miko-crew-fixture-socket-")
       : mode === "browser"
         ? mkdtempSync(join(tmpdir(), "playwright_chromiumdev_profile-"))
         : home;

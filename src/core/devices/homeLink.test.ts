@@ -175,10 +175,10 @@ describe("the device's side of the connection", () => {
     await air.until(() => air.link.state().contact === "in-reach");
     expect(air.link.state()).toMatchObject({ name: "MacBook Pro", access: "full", removed: false });
     expect(air.catchUps).toEqual(["reload"]);
-    await expect(air.link.invoke("inf:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
-    at.events.emit("inf:models:changed", { ok: true });
+    await expect(air.link.invoke("miko:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
-    expect(air.pushes[0]).toEqual({ channel: "inf:models:changed", payload: { ok: true } });
+    expect(air.pushes[0]).toEqual({ channel: "miko:models:changed", payload: { ok: true } });
     // Its hello said what this computer is, and the home keeps it beside its kind.
     expect(at.pairing.list()[0]).toMatchObject({ kind: "view", ...thisDeviceSystem() });
   });
@@ -191,7 +191,7 @@ describe("the device's side of the connection", () => {
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
     await expect(
-      air.link.invoke("inf:accounts:add", ["claude", "oauth", undefined]),
+      air.link.invoke("miko:accounts:add", ["claude", "oauth", undefined]),
     ).resolves.toEqual({ added: ["claude", "oauth"] });
   });
 
@@ -203,7 +203,7 @@ describe("the device's side of the connection", () => {
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
     await expect(
-      air.link.invoke("inf:task:run", ["INF-1", "start-task", undefined, { panel: "Board" }]),
+      air.link.invoke("miko:task:run", ["INF-1", "start-task", undefined, { panel: "Board" }]),
     ).resolves.toEqual({ added: ["INF-1", "start-task", null, { panel: "Board" }] });
   });
 
@@ -229,19 +229,19 @@ describe("the device's side of the connection", () => {
     const air = follow(grant);
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("miko:cards", [card]);
     await air.until(() => air.pushes.length === 1);
-    expect(air.pushes[0]).toEqual({ channel: "inf:cards", payload: [card] });
-    expect(channelsOf(air.wire.heardInParts, "push")).toEqual(["inf:cards"]);
+    expect(air.pushes[0]).toEqual({ channel: "miko:cards", payload: [card] });
+    expect(channelsOf(air.wire.heardInParts, "push")).toEqual(["miko:cards"]);
     air.link.close();
 
     // Empty names alone do not make a current-major peer older.
     const older = follow(grant, { protocolVersion: "14.0.0", changes: [] });
     older.link.start();
     await older.until(() => older.link.state().contact === "in-reach");
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("miko:cards", [card]);
     await older.until(() => older.pushes.length === 1);
-    expect(older.pushes[0]).toEqual({ channel: "inf:cards", payload: [card] });
+    expect(older.pushes[0]).toEqual({ channel: "miko:cards", payload: [card] });
     expect(channelsOf(older.wire.heardInParts, "push")).toEqual([]);
   });
 
@@ -273,7 +273,7 @@ describe("the device's side of the connection", () => {
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    await expect(air.link.invoke("inf:converse", [message])).resolves.toEqual({
+    await expect(air.link.invoke("miko:converse", [message])).resolves.toEqual({
       files: files.map((file) => digest(file.text)),
       images: pictures.map((picture) => digest(picture.data)),
     });
@@ -286,11 +286,11 @@ describe("the device's side of the connection", () => {
     const view = follow(await older.join());
     view.link.start();
     await view.until(() => view.link.state().contact === "in-reach");
-    await expect(view.link.invoke("inf:converse", [message])).rejects.toThrow(
+    await expect(view.link.invoke("miko:converse", [message])).rejects.toThrow(
       "This message is too long to send to the other computer at once, so nothing was sent.",
     );
-    expect(older.asked.map((asked) => asked.channel)).not.toContain("inf:converse");
-    await expect(view.link.invoke("inf:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
+    expect(older.asked.map((asked) => asked.channel)).not.toContain("miko:converse");
+    await expect(view.link.invoke("miko:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
     expect(view.sockets).toHaveLength(1);
   }, 60_000);
 
@@ -309,7 +309,7 @@ describe("the device's side of the connection", () => {
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    await expect(air.link.invoke("inf:converse", [message])).resolves.toEqual({
+    await expect(air.link.invoke("miko:converse", [message])).resolves.toEqual({
       files: [],
       images: [],
       attachedFiles: [{ name: "quarterly-report.pdf", digest: digest(pdf25Mb) }],
@@ -337,7 +337,7 @@ describe("the device's side of the connection", () => {
       attachedFiles,
     };
     const stageBefore = air.wire.sent.filter((frame) => frame.t === "stage").length;
-    await expect(air.link.invoke("inf:converse", [full])).resolves.toEqual({
+    await expect(air.link.invoke("miko:converse", [full])).resolves.toEqual({
       files: textFiles.map((file) => digest(file.text)),
       images: pictures.map((picture) => digest(picture.data)),
       attachedFiles: [{ name: "quarterly-report.pdf", digest: digest(pdf25Mb) }],
@@ -351,7 +351,7 @@ describe("the device's side of the connection", () => {
     const sentBefore = air.wire.sent.length;
     const askedBefore = at.asked.length;
     await expect(
-      air.link.invoke("inf:converse", [
+      air.link.invoke("miko:converse", [
         {
           text: "Too many staged strings",
           attachedFiles: Array.from({ length: 33 }, (_, i) => ({
@@ -387,9 +387,9 @@ describe("the device's side of the connection", () => {
       await air.until(() => answer() !== undefined);
       return answer();
     };
-    const said = (id: number) => ({ t: "invoke", id, channel: "inf:converse" });
+    const said = (id: number) => ({ t: "invoke", id, channel: "miko:converse" });
     const placeholder = [{ text: { $staged: "0" } }];
-    const argsOf = () => at.asked.filter((asked) => asked.channel === "inf:converse").at(-1)?.args;
+    const argsOf = () => at.asked.filter((asked) => asked.channel === "miko:converse").at(-1)?.args;
     socket.send(JSON.stringify({ t: "stage", id: 9001, key: "0", text: "Every screen" }));
     // An unmarked request is read as it came, even under the id the string named, and the
     // string is gone with it.
@@ -412,9 +412,9 @@ describe("the device's side of the connection", () => {
     // A request that carries no message is never read in parts.
     socket.send(JSON.stringify({ t: "stage", id: 9004, key: "0", text: "card-1" }));
     await expect(
-      ask({ t: "invoke", id: 9004, channel: "inf:cards:close", args: placeholder, staged: true }),
+      ask({ t: "invoke", id: 9004, channel: "miko:cards:close", args: placeholder, staged: true }),
     ).resolves.toMatchObject({ ok: false, error: STAGED_MISSING });
-    expect(at.asked.map((asked) => asked.channel)).not.toContain("inf:cards:close");
+    expect(at.asked.map((asked) => asked.channel)).not.toContain("miko:cards:close");
 
     // A computer that runs work sends nothing in parts: its strings are never kept.
     const work = follow(await at.joinWork());
@@ -436,7 +436,7 @@ describe("the device's side of the connection", () => {
     run.link.start();
     await run.until(() => run.link.state().contact === "in-reach");
     await expect(
-      run.link.invoke("inf:accounts:add", ["claude", "oauth", undefined]),
+      run.link.invoke("miko:accounts:add", ["claude", "oauth", undefined]),
     ).resolves.toEqual({ added: ["claude", "oauth"] });
   });
 
@@ -444,7 +444,7 @@ describe("the device's side of the connection", () => {
     const at = await home();
     const air = follow(await at.join());
     air.link.start();
-    const answer = air.link.invoke("inf:app:healthcheck", []);
+    const answer = air.link.invoke("miko:app:healthcheck", []);
     await expect(answer).resolves.toMatchObject({ ok: true });
   });
 
@@ -457,18 +457,18 @@ describe("the device's side of the connection", () => {
     await air.until(() => air.link.state().contact === "closed");
     // As of the last moment it heard the home.
     expect(air.link.state().heardAt).not.toBeNull();
-    await expect(air.link.invoke("inf:cards:close", ["card-1"])).rejects.toBeInstanceOf(
+    await expect(air.link.invoke("miko:cards:close", ["card-1"])).rejects.toBeInstanceOf(
       HomeOutOfReachError,
     );
     // So is a read: nothing is on its way to the home.
-    await expect(air.link.invoke("inf:app:healthcheck", [])).rejects.toBeInstanceOf(
+    await expect(air.link.invoke("miko:app:healthcheck", [])).rejects.toBeInstanceOf(
       HomeOutOfReachError,
     );
     await at.listen();
     await air.until(() => air.link.state().contact === "in-reach");
     // A home that started listening again is a new run: the device reads everything again.
     expect(air.catchUps).toEqual(["reload", "reload"]);
-    expect(at.asked.filter((asked) => asked.channel === "inf:cards:close")).toEqual([]);
+    expect(at.asked.filter((asked) => asked.channel === "miko:cards:close")).toEqual([]);
   });
 
   it("catches up exactly what it missed after a drop, in order", async () => {
@@ -476,19 +476,19 @@ describe("the device's side of the connection", () => {
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     // The device's own socket goes; the home keeps numbering what it misses.
     air.sockets.at(-1)?.terminate();
-    at.events.emit("inf:cards", []);
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:cards", []);
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.catchUps.length === 2);
     await air.until(() => air.pushes.length === 3);
     expect(air.catchUps).toEqual(["reload", "replay"]);
     expect(air.pushes.map((push) => push.channel)).toEqual([
-      "inf:models:changed",
-      "inf:cards",
-      "inf:models:changed",
+      "miko:models:changed",
+      "miko:cards",
+      "miko:models:changed",
     ]);
     // INF-4207 piece 2: the welcome says how many it missed before the state turns in reach, and
     // the replay's end is said once its last push is handled, so a view says live only then.
@@ -497,7 +497,7 @@ describe("the device's side of the connection", () => {
     expect(air.replayed).toEqual([3]);
     // The two it missed came again with the welcome, and it can tell them
     // from a new push: a page to open is opened only as it arrives.
-    at.events.emit("inf:cards", []);
+    at.events.emit("miko:cards", []);
     await air.until(() => air.pushes.length === 4);
     expect(air.replays).toEqual([false, true, true, false]);
     // It never said the home was out of reach: the drop was mended at once.
@@ -514,7 +514,7 @@ describe("the device's side of the connection", () => {
     for (const view of [air, older]) view.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
     await older.until(() => older.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     air.sockets.at(-1)?.terminate();
     const piece = {
@@ -522,24 +522,24 @@ describe("the device's side of the connection", () => {
       taskId: "t1",
       text: "The harbour opens at six.",
     } as const;
-    at.events.emit("inf:event", piece);
-    at.events.emit("inf:cards", []);
+    at.events.emit("miko:event", piece);
+    at.events.emit("miko:cards", []);
     await air.until(() => air.catchUps.length === 2);
     await air.until(() => air.pushes.length === 2);
     // Missed while away, never replayed: the drop still catches up push by push.
     expect(air.catchUps).toEqual(["reload", "replay"]);
-    expect(air.pushes.map((push) => push.channel)).toEqual(["inf:models:changed", "inf:cards"]);
-    at.events.emit("inf:event", piece);
+    expect(air.pushes.map((push) => push.channel)).toEqual(["miko:models:changed", "miko:cards"]);
+    at.events.emit("miko:event", piece);
     await air.until(() => air.lives.length === 1);
-    expect(air.lives).toEqual([{ channel: "inf:event", payload: piece }]);
+    expect(air.lives).toEqual([{ channel: "miko:event", payload: piece }]);
     // A view from before the change hears both as pushes under the newest number, as before.
     await older.until(() => older.pushes.length === 4);
     expect(older.lives).toEqual([]);
     expect(older.pushes.map((push) => push.channel)).toEqual([
-      "inf:models:changed",
-      "inf:event",
-      "inf:cards",
-      "inf:event",
+      "miko:models:changed",
+      "miko:event",
+      "miko:cards",
+      "miko:event",
     ]);
     expect(older.link.state().contact).toBe("in-reach");
   });
@@ -551,22 +551,22 @@ describe("the device's side of the connection", () => {
     const at = await home();
     let lost = 0;
     const air = follow(await at.join(), {
-      lose: (frame) => frame.t === "push" && frame.channel === "inf:cards" && lost++ === 0,
+      lose: (frame) => frame.t === "push" && frame.channel === "miko:cards" && lost++ === 0,
     });
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     stops.push(() => warn.mockRestore());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     const cards = [harbourCard(1, "Secrets: keep the harbour key")];
-    at.events.emit("inf:cards", cards);
-    at.events.emit("inf:secrets:changed", {});
+    at.events.emit("miko:cards", cards);
+    at.events.emit("miko:secrets:changed", {});
     await air.until(() => air.pushes.length === 3);
     expect(air.pushes).toEqual([
-      { channel: "inf:models:changed", payload: { ok: true } },
-      { channel: "inf:cards", payload: cards },
-      { channel: "inf:secrets:changed", payload: {} },
+      { channel: "miko:models:changed", payload: { ok: true } },
+      { channel: "miko:cards", payload: cards },
+      { channel: "miko:secrets:changed", payload: {} },
     ]);
     // The push after the hole came again with the one the hole lost, and was not handed on before it.
     expect(air.numbered.filter((heard) => !heard.welcome).map((heard) => heard.seq)).toEqual([
@@ -586,15 +586,15 @@ describe("the device's side of the connection", () => {
     stops.push(() => warn.mockRestore());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     air.sockets.at(-1)?.terminate();
-    at.events.emit("inf:cards", [harbourCard(1, "Pilot boat at the outer mark")]);
-    at.events.emit("inf:secrets:changed", {});
+    at.events.emit("miko:cards", [harbourCard(1, "Pilot boat at the outer mark")]);
+    at.events.emit("miko:secrets:changed", {});
     await air.until(() => air.catchUps.length === 3);
     expect(air.catchUps).toEqual(["reload", "replay", "reload"]);
     // After the reload the window follows the numbers again from the welcome's.
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 2);
     expect(air.numbered).toEqual([
       { seq: 0, welcome: "reload" },
@@ -606,22 +606,22 @@ describe("the device's side of the connection", () => {
   });
 
   // VIEW_FLOOR: a window still follows a home on major 15, which left a
-  // replaced card list out of a replay instead of numbering it on `inf:replaced`.
+  // replaced card list out of a replay instead of numbering it on `miko:replaced`.
   it("follows a home from before major 16 whose replay leaves a replaced card list out", async () => {
     const at = await home({ protocolVersion: "15.0.0" });
     const air = follow(await at.join(), {
-      lose: (frame) => frame.t === "push" && frame.channel === "inf:replaced",
+      lose: (frame) => frame.t === "push" && frame.channel === "miko:replaced",
     });
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     air.sockets.at(-1)?.terminate();
     const newer = [harbourCard(1, "Tide turns at six"), harbourCard(2, "Moor at the north quay")];
-    at.events.emit("inf:cards", newer.slice(0, 1));
-    at.events.emit("inf:cards", newer);
+    at.events.emit("miko:cards", newer.slice(0, 1));
+    at.events.emit("miko:cards", newer);
     await air.until(() => air.pushes.length === 2);
-    at.events.emit("inf:secrets:changed", {});
+    at.events.emit("miko:secrets:changed", {});
     await air.until(() => air.pushes.length === 3);
     expect(air.pushes.map((push) => push.payload)).toEqual([{ ok: true }, newer, {}]);
     expect(air.catchUps).toEqual(["reload", "replay"]);
@@ -646,13 +646,13 @@ describe("the device's side of the connection", () => {
     });
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     air.sockets.at(-1)?.terminate();
     const cards = [harbourCard(1, "Moor at the north quay")];
-    at.events.emit("inf:secrets:changed", {});
-    at.events.emit("inf:models:changed", { ok: true });
-    at.events.emit("inf:cards", cards);
+    at.events.emit("miko:secrets:changed", {});
+    at.events.emit("miko:models:changed", { ok: true });
+    at.events.emit("miko:cards", cards);
     await air.until(() => air.pushes.length === 4);
     expect(air.pushes.map((push) => push.payload)).toEqual([{ ok: true }, {}, { ok: true }, cards]);
     expect(air.catchUps).toEqual(["reload", "replay", "replay"]);
@@ -703,9 +703,9 @@ describe("the device's side of the connection", () => {
         const pick = random();
         if (pick < 0.4) {
           cards = [...cards, harbourCard(seq, `Harbour notice ${seq}`, random() < 0.3)].slice(-4);
-          at.events.emit("inf:cards", cards);
-        } else if (pick < 0.7) at.events.emit("inf:models:changed", { ok: true });
-        else at.events.emit("inf:secrets:changed", {});
+          at.events.emit("miko:cards", cards);
+        } else if (pick < 0.7) at.events.emit("miko:models:changed", { ok: true });
+        else at.events.emit("miko:secrets:changed", {});
       }
       const roundEnd = sent.length;
       await air.until(() => placeOf() >= roundEnd);
@@ -728,7 +728,7 @@ describe("the device's side of the connection", () => {
         if (heard.seq <= place) outOfOrder.push(heard.seq);
         // Only a card list a later one replaced may be passed over.
         for (let seq = place + 1; seq < heard.seq; seq += 1)
-          if (sent[seq - 1]?.channel !== "inf:cards") missed.push(seq);
+          if (sent[seq - 1]?.channel !== "miko:cards") missed.push(seq);
         place = Math.max(place, heard.seq);
         if (push) held.set(push.channel, push.payload);
       }
@@ -746,12 +746,12 @@ describe("the device's side of the connection", () => {
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    const asked = air.link.invoke("inf:cards:list", []);
-    await air.until(() => at.asked.some((entry) => entry.channel === "inf:cards:list"));
+    const asked = air.link.invoke("miko:cards:list", []);
+    await air.until(() => at.asked.some((entry) => entry.channel === "miko:cards:list"));
     air.sockets.at(-1)?.terminate();
     await expect(asked).rejects.toBeInstanceOf(HomeOutOfReachError);
     await air.until(() => air.catchUps.length === 2);
-    expect(at.asked.filter((entry) => entry.channel === "inf:cards:list")).toHaveLength(1);
+    expect(at.asked.filter((entry) => entry.channel === "miko:cards:list")).toHaveLength(1);
   });
 
   it("is told when the home removes it, and stops dialing", async () => {
@@ -762,7 +762,7 @@ describe("the device's side of the connection", () => {
     await air.until(() => air.link.state().contact === "in-reach");
     at.pairing.remove(grant.deviceId);
     await air.until(() => air.link.state().removed);
-    await expect(air.link.invoke("inf:app:healthcheck", [])).rejects.toBeInstanceOf(
+    await expect(air.link.invoke("miko:app:healthcheck", [])).rejects.toBeInstanceOf(
       HomeOutOfReachError,
     );
   });
@@ -1013,7 +1013,7 @@ describe("a device when the first mate moves to another computer", () => {
     from: Awaited<ReturnType<typeof home>>,
     { takeOver, name = "Mac mini" }: { takeOver?: string; name?: string } = {},
   ) {
-    const dir = join(scratchDir("infinitary-home-link-moved-"), "devices");
+    const dir = join(scratchDir("miko-crew-home-link-moved-"), "devices");
     cpSync(from.dir, dir, { recursive: true });
     writeHomeNumber(dir, 2);
     // As the takeover writes it in the record it starts from (src/core/standby/takeOver.ts).
@@ -1096,7 +1096,7 @@ describe("a device when the first mate moves to another computer", () => {
     mini.pairing.offerCopies(() => [[studio.at]]);
     studio.pairing.offerCopies(() => [[mini.at]]);
     const told = (at: { asked: { channel: string; args: unknown }[] }) =>
-      at.asked.filter((each) => each.channel === "inf:standby:other-home");
+      at.asked.filter((each) => each.channel === "miko:standby:other-home");
 
     // The window followed Mac mini's home 2, and dials Mac Studio first after a restart.
     const window = follow(
@@ -1180,13 +1180,13 @@ describe("a device when the first mate moves to another computer", () => {
     await air.until(() => air.link.state().contact === "in-reach");
     const holding = "Your first mate is moving to Mac mini. Try again once it has.";
     pro.connection().hold(holding);
-    await expect(air.link.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(holding);
-    await expect(air.link.invoke("inf:home-move:start-here", [])).resolves.toEqual({
+    await expect(air.link.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(holding);
+    await expect(air.link.invoke("miko:home-move:start-here", [])).resolves.toEqual({
       ok: true,
       text: "Your first mate starts here again.",
     });
-    expect(pro.asked.map((asked) => asked.channel)).toContain("inf:home-move:start-here");
-    expect(pro.asked.map((asked) => asked.channel)).not.toContain("inf:cards:close");
+    expect(pro.asked.map((asked) => asked.channel)).toContain("miko:home-move:start-here");
+    expect(pro.asked.map((asked) => asked.channel)).not.toContain("miko:cards:close");
   });
 
   it("leaves a work request unanswered while the home moves, and the new home answers it once", async () => {
@@ -1199,14 +1199,14 @@ describe("a device when the first mate moves to another computer", () => {
 
     pro.connection().hold("Your first mate is moving to Mac mini. Try again once it has.");
     const request = [{ task: "t1", callId: "call-1", text: "While it moves." }];
-    const answered = link.ask("inf:work:progress", request);
+    const answered = link.ask("miko:work:progress", request);
     await pro.connection().moved({ homeNumber: 2, addresses: [mini.at], to: "mini" });
     await until(() => mini.asked.length === 1);
     mini.answerWork();
     expect(await answered).toEqual({ text: "Noted." });
     // The old home never ran it: the move's record carries nothing it did after the stop.
-    expect(pro.asked.filter((each) => each.channel === "inf:work:progress")).toEqual([]);
-    expect(mini.asked).toEqual([{ channel: "inf:work:progress", args: request }]);
+    expect(pro.asked.filter((each) => each.channel === "miko:work:progress")).toEqual([]);
+    expect(mini.asked).toEqual([{ channel: "miko:work:progress", args: request }]);
     expect(link.waiting()).toBe(0);
   });
 });
@@ -1228,7 +1228,7 @@ describe("a computer that runs work, on its side of the connection", () => {
         await until(() => states.at(-1)?.contact !== "in-reach");
       }
       const answer = link.ask(
-        "inf:work:progress",
+        "miko:work:progress",
         [{ task: "t1", callId: "expired", text: "Hi." }],
         controller.signal,
       );
@@ -1267,7 +1267,7 @@ describe("a computer that runs work, on its side of the connection", () => {
     link.start();
     await until(() => states.at(-1)?.contact === "in-reach");
     const request = [{ task: "t1", callId: "call-1", text: "Across a quit." }];
-    const answered = link.ask("inf:work:progress", request);
+    const answered = link.ask("miko:work:progress", request);
     await until(() => at.asked.length === 1);
 
     await at.quit();
@@ -1278,8 +1278,8 @@ describe("a computer that runs work, on its side of the connection", () => {
     at.answerWork();
     expect(await answered).toEqual({ text: "Noted." });
     expect(at.asked).toEqual([
-      { channel: "inf:work:progress", args: request },
-      { channel: "inf:work:progress", args: request },
+      { channel: "miko:work:progress", args: request },
+      { channel: "miko:work:progress", args: request },
     ]);
     expect(link.waiting()).toBe(0);
   });
@@ -1289,17 +1289,17 @@ describe("a computer that runs work, on its side of the connection", () => {
     const grant = await at.joinWork();
     const { link, states, until } = follow(grant, {
       onInvoke: async (channel) => {
-        if (channel === "inf:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
+        if (channel === "miko:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
         throw new Error(`${channel} is not a request this computer answers.`);
       },
     });
     link.start();
     await until(() => states.at(-1)?.contact === "in-reach");
-    expect(await at.connection().ask(grant.deviceId, "inf:session:roster", [])).toEqual({
+    expect(await at.connection().ask(grant.deviceId, "miko:session:roster", [])).toEqual({
       tasksDir: "/w/tasks",
       tasks: [],
     });
-    await expect(at.connection().ask(grant.deviceId, "inf:session:launch", [])).rejects.toThrow(
+    await expect(at.connection().ask(grant.deviceId, "miko:session:launch", [])).rejects.toThrow(
       "not a request this computer answers",
     );
     // A device that answers nothing refuses every request.
@@ -1307,7 +1307,7 @@ describe("a computer that runs work, on its side of the connection", () => {
     const silent = follow(plain);
     silent.link.start();
     await silent.until(() => silent.states.at(-1)?.contact === "in-reach");
-    await expect(at.connection().ask(plain.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection().ask(plain.deviceId, "miko:session:roster", [])).rejects.toThrow(
       "not a request this device answers",
     );
   });
@@ -1318,24 +1318,25 @@ describe("a computer that runs work, on its side of the connection", () => {
     link.start();
     await until(() => states.at(-1)?.contact === "in-reach");
     at.holdWork();
-    const asked = link.ask("inf:work:progress", [{ task: "t1", callId: "call-2", text: "Hi." }]);
+    const asked = link.ask("miko:work:progress", [{ task: "t1", callId: "call-2", text: "Hi." }]);
     await until(() => at.asked.length === 1);
     link.close();
     await expect(asked).rejects.toThrow(HomeOutOfReachError);
-    await expect(link.ask("inf:work:progress", [])).rejects.toThrow(HomeOutOfReachError);
+    await expect(link.ask("miko:work:progress", [])).rejects.toThrow(HomeOutOfReachError);
   });
 });
 
 /**
- * Two spellings of channel names (the Infinitary rename, FI3-1780 step 2;
- * docs/connection.md "Two spellings"): each side writes its own spelling to
- * a side that says it reads it, and Firstmate 3000's otherwise, and reads
- * either as its own. The update order keeps its one name. A home and a
- * device stand in Infinitary's side with `speaks`.
+ * The spellings of channel names (docs/connection.md, "Three spellings"):
+ * the captain asked that computers on older versions still connect, so each
+ * side writes its own spelling to a side that says it reads it, and
+ * otherwise the newest one that side does, and reads any as its own. The
+ * update order keeps its one name. A home and a device stand in an older
+ * version's side with `speaks`.
  */
-describe("a home and a device on two sides of the Infinitary rename", () => {
+describe("a home and a device on two sides of a rename", () => {
   it("reads a Firstmate 3000 home's pushes and orders as its own, and the update order keeps its one name", async () => {
-    // A home that writes Firstmate 3000's names and reads both, as the bridge does.
+    // A home that writes Firstmate 3000's names and reads the rest.
     const at = await home({ speaks: "fm" });
     const grant = await at.joinWork();
     const asked: string[] = [];
@@ -1347,40 +1348,66 @@ describe("a home and a device on two sides of the Infinitary rename", () => {
     });
     mini.link.start();
     await mini.until(() => mini.link.state().contact === "in-reach");
-    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["fm", "inf"] });
-    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["fm", "inf"] });
+    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["fm", "inf", "miko"] });
+    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["fm", "inf", "miko"] });
 
-    await at.connection().ask(grant.deviceId, "inf:session:open", []);
+    await at.connection().ask(grant.deviceId, "miko:session:open", []);
     await at.connection().ask(grant.deviceId, "fm:firstmate:update", [], { anyVersion: true });
     expect(channelsOf(mini.wire.heard, "invoke")).toEqual([
       "fm:session:open",
       "fm:firstmate:update",
     ]);
-    expect(asked).toEqual(["inf:session:open", "fm:firstmate:update"]);
+    expect(asked).toEqual(["miko:session:open", "fm:firstmate:update"]);
     // What it asks goes in its own spelling, which the home said it reads.
     at.answerWork();
-    await expect(mini.link.ask("inf:work:progress", { id: "a" })).resolves.toEqual({
+    await expect(mini.link.ask("miko:work:progress", { id: "a" })).resolves.toEqual({
       text: "Noted.",
     });
-    expect(channelsOf(mini.wire.sent, "invoke")).toEqual(["inf:work:progress"]);
+    expect(channelsOf(mini.wire.sent, "invoke")).toEqual(["miko:work:progress"]);
   });
 
-  it("writes its pushes in Infinitary's names, and Firstmate 3000's to a device from before the rename", async () => {
+  it("writes its pushes in Miko Crew's names, and Firstmate 3000's to a device from before the rename", async () => {
     const at = await home();
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
     // A device whose hello says nothing of spellings, as one from before the rename.
     const old = await connectClient(await at.join("Old Mac"), { spellings: null });
-    expect(old.welcome).toMatchObject({ spellings: ["fm", "inf"] });
+    expect(old.welcome).toMatchObject({ spellings: ["fm", "inf", "miko"] });
 
-    at.events.emit("inf:models:changed", { ok: true });
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
-    expect(air.pushes[0]).toEqual({ channel: "inf:models:changed", payload: { ok: true } });
-    expect(channelsOf(air.wire.heard, "push")).toEqual(["inf:models:changed"]);
+    expect(air.pushes[0]).toEqual({ channel: "miko:models:changed", payload: { ok: true } });
+    expect(channelsOf(air.wire.heard, "push")).toEqual(["miko:models:changed"]);
     const heard = await old.push((push) => (push.channel as string) === "fm:models:changed");
     expect(heard.seq).toBe(air.wire.heard.find((frame) => frame.t === "push")?.seq);
     await old.close();
+  });
+
+  it("writes an older window its channels and a card's hooks in the names it reads, and hears its answer", async () => {
+    const at = await home();
+    const older = await connectClient(await at.join("Old Mac"), { spellings: ["fm", "inf"] });
+    const body = '<button data-miko-action="go" class="miko-row">Go</button>';
+    const kept = cardSchema.parse({
+      id: "card-1",
+      title: "Send the letter",
+      author: "firstmate",
+      priority: 15,
+      meta: "First mate",
+      body,
+      actions: [],
+      status: "ready",
+      createdAt: 1000,
+      seen: true,
+    });
+    at.events.emit("miko:cards", [kept]);
+    const heard = await older.push((push) => (push.channel as string) === "inf:cards");
+    expect(heard.payload).toEqual([
+      expect.objectContaining({ body: '<button data-inf-action="go" class="inf-row">Go</button>' }),
+    ]);
+    await older.invoke("inf:cards:close" as "miko:cards:close", ["card-1"]);
+    expect(at.asked.map(({ channel }) => channel)).toEqual(["miko:cards:close"]);
+    await older.close();
   });
 
   it("answers a device that writes Firstmate 3000's names, as the bridge does", async () => {
@@ -1388,17 +1415,17 @@ describe("a home and a device on two sides of the Infinitary rename", () => {
     const air = follow(await at.join(), { speaks: "fm" });
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    await expect(air.link.invoke("inf:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
-    await expect(air.link.invoke("inf:cards:close", ["card-1"])).resolves.toEqual({ ok: true });
+    await expect(air.link.invoke("miko:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
+    await expect(air.link.invoke("miko:cards:close", ["card-1"])).resolves.toEqual({ ok: true });
     expect(channelsOf(air.wire.sent, "invoke")).toEqual(["fm:app:healthcheck", "fm:cards:close"]);
     expect(at.asked.map(({ channel }) => channel)).toEqual([
-      "inf:app:healthcheck",
-      "inf:cards:close",
+      "miko:app:healthcheck",
+      "miko:cards:close",
     ]);
-    // It said it reads both, so it is written Infinitary's.
-    at.events.emit("inf:models:changed", { ok: true });
+    // It said it reads both, so it is written Miko Crew's.
+    at.events.emit("miko:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
-    expect(channelsOf(air.wire.heard, "push")).toEqual(["inf:models:changed"]);
+    expect(channelsOf(air.wire.heard, "push")).toEqual(["miko:models:changed"]);
   });
 });
 

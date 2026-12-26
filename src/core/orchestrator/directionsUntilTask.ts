@@ -43,7 +43,7 @@ export function shipsNothing(task: Pick<TaskRecord, "shape">): boolean {
 /**
  * A direction change's `until`, resolved to the open task it names, as
  * `StandingDirections.change` keeps it: the dispatcher runs every
- * `inf:knowledge:direction:set` through this, so a key, a closed task or
+ * `miko:knowledge:direction:set` through this, so a key, a closed task or
  * none is refused before anything is saved, naming what passes.
  */
 export function resolveDirectionUntil(

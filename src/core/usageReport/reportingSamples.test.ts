@@ -163,7 +163,7 @@ describe("the collector sample", () => {
         },
       ),
     );
-    expect(errors).toEqual(["infinitary.error"]);
-    expect(kept).not.toContain("infinitary.error");
+    expect(errors).toEqual(["mikocrew.error"]);
+    expect(kept).not.toContain("mikocrew.error");
   });
 });

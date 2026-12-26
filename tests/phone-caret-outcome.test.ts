@@ -21,7 +21,7 @@ afterEach(() => {
 
 // Phone run 44991488174, attempt 2, the iPhone's talk-tasks part: Find a task opened the task search with the caret,
 // its keyboard took six seconds to come up, and the arbiter's connection failed and resigned the caret 16 seconds later.
-const app = "/private/var/containers/Bundle/Application/7C1D4B2E/Infinitary.app/Infinitary";
+const app = "/private/var/containers/Bundle/Application/7C1D4B2E/MikoCrew.app/MikoCrew";
 const pid = 5746;
 const field = {
   processImagePath: app,

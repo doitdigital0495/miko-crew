@@ -29,7 +29,7 @@ const INHERITED_AUTHOR = { GIT_AUTHOR_NAME: undefined, GIT_AUTHOR_EMAIL: undefin
  * The name git would commit under in `cwd` from saved settings alone: the
  * repository's, then the person's, then the system's. `useConfigOnly` stops
  * git guessing one from the account and computer names, so a computer with
- * none saved gets the Infinitary name instead of a made-up one.
+ * none saved gets the Miko Crew name instead of a made-up one.
  */
 export async function resolveCommitName(cwd: string, signal?: AbortSignal): Promise<CommitName> {
   const ident = await git(cwd, ["-c", "user.useConfigOnly=true", "var", "GIT_AUTHOR_IDENT"], {

@@ -52,7 +52,7 @@ const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }
  */
 test("a chain of parts starts each part at the approval of the part under it and merges in order", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-part-at-approval-");
+  const userDataDir = scratchDir("miko-crew-part-at-approval-");
   const { repoDir } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })
@@ -92,13 +92,13 @@ test("a chain of parts starts each part at the approval of the part under it and
   try {
     const { page } = launched;
     const meterlab = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.mikocrew.repos.list())).find(
         (repo) => repo.id === "repo-meterlab",
       );
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
     const idOfTitle = async (title: string) =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (task) => task.title === title,
       )?.id ?? "";
     const idOf = (part: Part) => idOfTitle(partTask("meterlab", part));

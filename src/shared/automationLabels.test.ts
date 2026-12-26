@@ -14,7 +14,7 @@ const REAL: { name: string; labels?: string[] }[] = [
   { name: "Finance: Quarterly VAT pre-check", labels: ["Finance"] },
   { name: "Fleet: Balance crew work across computers", labels: ["Fleet"] },
   { name: "Heartbeat", labels: ["Fleet"] },
-  { name: "Fleet: Infinitary Inbox events", labels: ["Fleet"] },
+  { name: "Fleet: Miko Crew Inbox events", labels: ["Fleet"] },
   { name: "Fleet: Morning review and Miko shipping speed", labels: ["Fleet"] },
   { name: "Fleet: Stuck and circling tasks check", labels: ["Fleet"] },
   { name: "Geris: Daily board", labels: ["Geris"] },

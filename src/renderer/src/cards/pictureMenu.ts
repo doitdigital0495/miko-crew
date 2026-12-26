@@ -60,7 +60,7 @@ async function saveSource(src: string): Promise<PictureSaveSource> {
 }
 
 async function save(src: string, name: string): Promise<string> {
-  const saved = await window.infinitary.cards.savePicture(name, await saveSource(src));
+  const saved = await window.mikocrew.cards.savePicture(name, await saveSource(src));
   return saved.savedAs;
 }
 

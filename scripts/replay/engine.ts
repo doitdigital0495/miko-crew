@@ -404,7 +404,7 @@ type PendingApproval = {
 
 class Replay {
   private readonly clock = new ReplayClock();
-  private readonly dir = mkdtempSync(join(tmpdir(), "infinitary-replay-"));
+  private readonly dir = mkdtempSync(join(tmpdir(), "miko-crew-replay-"));
   private readonly db = openInMemoryDatabase();
   private readonly tasks = new TaskService({ db: this.db, strict: true });
   private readonly paths = appPathsFor(this.dir);

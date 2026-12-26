@@ -62,7 +62,7 @@ function board(tasks: TaskView[]): TaskBoard {
 }
 
 describe("reading a newer home's open lists", () => {
-  const schema = pushContract["inf:tasks"].payload;
+  const schema = pushContract["miko:tasks"].payload;
 
   it("shows a task of a kind this view does not know as a task, and keeps every other row", () => {
     // A newer home's next kind, as `operation` was to a view on major 11.

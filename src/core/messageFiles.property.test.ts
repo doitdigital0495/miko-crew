@@ -107,7 +107,7 @@ describe("formal verification: message attached files", () => {
   });
 
   it("rule 2 (kept-copy integrity): keepFiles stores 0700/0600 copies matching sha256 and handOverFiles detects tampering or absence", async () => {
-    const dir = scratchDir("infinitary-fv-files-");
+    const dir = scratchDir("miko-crew-fv-files-");
     initAttachmentsDir(join(dir, "attachments"));
     const next = rng(SEED + 1);
     const CASES = 40;
@@ -171,7 +171,7 @@ describe("formal verification: message attached files", () => {
   });
 
   it("rule 3 (path privacy): prepareComposerTurn emits [attached file: name, size] and never leaks private copy or local paths", () => {
-    const dir = scratchDir("infinitary-fv-privacy-");
+    const dir = scratchDir("miko-crew-fv-privacy-");
     initAttachmentsDir(join(dir, "attachments"));
     const next = rng(SEED + 2);
     const names = [
@@ -202,7 +202,7 @@ describe("formal verification: message attached files", () => {
   });
 
   it("rule 4 (big-file references): reference files copy zero bytes at send, take zero kept-file budget, and emit unified home/work brief instructions", () => {
-    const dir = scratchDir("infinitary-fv-refs-");
+    const dir = scratchDir("miko-crew-fv-refs-");
     const attachDir = join(dir, "attachments");
     initAttachmentsDir(attachDir);
     const next = rng(SEED + 3);

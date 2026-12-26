@@ -35,7 +35,7 @@
     {
       "name": "reset",
       "path": "src/main/reset",
-      "about": "Runs Reset Infinitary from Settings, the screens shown when it cannot open and its command, and finishes it at the next start"
+      "about": "Runs Reset Miko Crew from Settings, the screens shown when it cannot open and its command, and finishes it at the next start"
     }
   ],
   "outside": [

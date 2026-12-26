@@ -9,7 +9,7 @@
       "picture": {
         "dark": "find-a-setting-by-its-words-dark.webp",
         "light": "find-a-setting-by-its-words-light.webp",
-        "alt": "Search settings after typing inbox, listing Infinitary command with Integrations, its section, below it"
+        "alt": "Search settings after typing inbox, listing Miko Crew command with Integrations, its section, below it"
       },
       "docsSite": ["settings"],
       "provenance": { "origin": "change" }

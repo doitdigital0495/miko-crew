@@ -50,8 +50,8 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // which of that part's pictures it is: a place marked in the viewer is a note
   // on that part.
   function withPart(element, picture) {
-    var holder = element.closest("[data-inf-target]");
-    var start = holder ? holder.getAttribute("data-inf-target") : null;
+    var holder = element.closest("[data-miko-target]");
+    var start = holder ? holder.getAttribute("data-miko-target") : null;
     if (start === null || !/^\\d+$/.test(start)) return picture;
     picture.part = Number(start);
     if (holder !== element) {
@@ -65,7 +65,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // story's Before and After, each alone in its cell, are neighbours. A
   // picture inside a control and a demo's poster are never in it: a press
   // there does something else. Nor is the other theme's copy of a picture,
-  // which the frame stylesheet hides (data-inf-theme). Past the most one
+  // which the frame stylesheet hides (data-miko-theme). Past the most one
   // message carries, the set is the window around the pressed picture.
   var MAX_PICTURES = ${FRAME_MAX_PICTURES};
   function bodyPictures() {
@@ -75,9 +75,9 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     for (var i = 0; i < found.length; i++) {
       var picture = found[i];
       if (picture.closest(PICTURE_CONTROL)) continue;
-      var themed = picture.closest("[data-inf-theme]");
-      if (themed && themed.getAttribute("data-inf-theme") !== shownTheme) continue;
-      var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+      var themed = picture.closest("[data-miko-theme]");
+      if (themed && themed.getAttribute("data-miko-theme") !== shownTheme) continue;
+      var demo = demoOf(picture.closest("figure[data-miko-demo]"));
       if (demo && demo.poster === picture) continue;
       pictures.push(picture);
     }
@@ -144,7 +144,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     var picture = of ? partPictures(holder)[of - 1] : holder;
     if (!picture) return null;
     if (picture.tagName === "IMG") {
-      var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+      var demo = demoOf(picture.closest("figure[data-miko-demo]"));
       return demo && demo.poster === picture ? null : pictureSet(picture);
     }
     if (picture.namespaceURI === SVG_SPACE && outermostDrawing(picture) === picture && isDiagram(picture)) {
@@ -153,7 +153,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     return null;
   }
   function openPicture(picture) {
-    var demo = demoOf(picture.closest("figure[data-inf-demo]"));
+    var demo = demoOf(picture.closest("figure[data-miko-demo]"));
     if (demo && demo.poster === picture) {
       showDemo(demo, false);
       return;
@@ -164,14 +164,14 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   var DEMO_SOURCE = ${JSON.stringify(FRAME_DEMO_SOURCE)};
   var DEMO_CAPTION_MAX = ${FRAME_DEMO_CAPTION_MAX};
   function demoOf(figure) {
-    if (!figure || !figure.hasAttribute("data-inf-demo")) return null;
-    var src = figure.getAttribute("data-inf-demo") || "";
+    if (!figure || !figure.hasAttribute("data-miko-demo")) return null;
+    var src = figure.getAttribute("data-miko-demo") || "";
     var poster = figure.querySelector("img");
     if (src.indexOf(DEMO_SOURCE) !== 0 || !poster) return null;
-    return { figure: figure, src: src, poster: poster, sound: figure.getAttribute("data-inf-demo-sound") === "true" };
+    return { figure: figure, src: src, poster: poster, sound: figure.getAttribute("data-miko-demo-sound") === "true" };
   }
   function demoMs(figure) {
-    var ms = Math.round(Number(figure.getAttribute("data-inf-demo-duration")));
+    var ms = Math.round(Number(figure.getAttribute("data-miko-demo-duration")));
     return ms > 0 && ms < 600000 ? ms : 0;
   }
   function showDemo(demo, play) {
@@ -198,16 +198,16 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   // the figure's start tag, before its poster, and the next change draws it.
   function decorateDemos() {
     if (!document.body) return false;
-    var figures = document.querySelectorAll("figure[data-inf-demo]:not([data-inf-demo-ready])");
+    var figures = document.querySelectorAll("figure[data-miko-demo]:not([data-miko-demo-ready])");
     var drawn = false;
     for (var i = 0; i < figures.length; i++) {
       var demo = demoOf(figures[i]);
       if (!demo) continue;
-      figures[i].setAttribute("data-inf-demo-ready", "");
+      figures[i].setAttribute("data-miko-demo-ready", "");
       var seconds = Math.max(1, Math.round(demoMs(demo.figure) / 1000));
       var button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("data-inf-demo-play", "");
+      button.setAttribute("data-miko-demo-play", "");
       button.setAttribute("aria-label", "Play the demo" + (demo.sound ? " with sound" : "") + ", " + seconds + (seconds === 1 ? " second" : " seconds"));
       button.textContent = "Play \u00b7 " + seconds + " s" + (demo.sound ? " \u00b7 sound" : "");
       demo.poster.insertAdjacentElement("afterend", button);
@@ -215,13 +215,13 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     }
     return drawn;
   }
-  var PICTURE_CONTROL = "a, button, summary, label, [data-inf-action]";
-  var UNSHOWN_PICTURE = ".inf-pictures > img:nth-of-type(n+7)";
+  var PICTURE_CONTROL = "a, button, summary, label, [data-miko-action]";
+  var UNSHOWN_PICTURE = ".miko-pictures > img:nth-of-type(n+7)";
   // A diagram (INF-3107): an inline drawing a press opens in the picture
   // viewer, as a picture does - the outermost drawing in a figure, or one
   // drawn the width of what holds it. A small mark beside words, a drawing
   // inside a control and one in a caption are not diagrams.
-  var DRAWING_CONTROL = PICTURE_CONTROL + ", input, select, textarea, figcaption, [data-inf-tradeoff-pick]";
+  var DRAWING_CONTROL = PICTURE_CONTROL + ", input, select, textarea, figcaption, [data-miko-tradeoff-pick]";
   // A diagram's words: its drawn text, or an HTML text box inside it.
   var DRAWING_WORDS = "text, foreignObject";
   function outermostDrawing(element) {
@@ -234,7 +234,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   function isDiagram(drawing) {
     if (!drawing || drawing.closest(DRAWING_CONTROL)) return false;
     var figure = drawing.closest("figure");
-    if (figure && !figure.hasAttribute("data-inf-demo")) return true;
+    if (figure && !figure.hasAttribute("data-miko-demo")) return true;
     var holder = drawing.parentElement;
     if (!holder) return false;
     var space = getComputedStyle(holder);
@@ -290,11 +290,11 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
         if (/^on/i.test(element.attributes[a].name)) element.removeAttribute(element.attributes[a].name);
       }
       element.removeAttribute("tabindex");
-      element.removeAttribute("data-inf-picture");
+      element.removeAttribute("data-miko-picture");
       element.setAttribute("style", lookOf(from[i], from[i].namespaceURI === SVG_SPACE ? DRAWING_LOOK : DRAWING_WORDS_LOOK, families));
       // A still the stage part drew over shows in the picture, since the live
       // drawing beside it does not travel (docs/card-authoring.md, "The app's own stage").
-      if (from[i].hasAttribute("data-inf-stage-still")) element.style.removeProperty("display");
+      if (from[i].hasAttribute("data-miko-stage-still")) element.style.removeProperty("display");
     }
     scripts.forEach(function (script) { script.remove(); });
     var box = drawing.viewBox && drawing.viewBox.baseVal;
@@ -351,20 +351,20 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   function tagPictures() {
     decorateSounds();
     if (!caps.pictures || !document.body) return;
-    var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
+    var pictures = document.querySelectorAll("img:not([data-miko-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {
       var picture = pictures[i];
       if (picture.closest(PICTURE_CONTROL) || picture.matches(UNSHOWN_PICTURE)) continue;
-      picture.setAttribute("data-inf-picture", "");
+      picture.setAttribute("data-miko-picture", "");
       picture.setAttribute("tabindex", "0");
       tagged = true;
     }
-    var drawings = document.querySelectorAll("svg:not([data-inf-picture]):not([tabindex])");
+    var drawings = document.querySelectorAll("svg:not([data-miko-picture]):not([tabindex])");
     for (var d = 0; d < drawings.length; d++) {
       var drawing = drawings[d];
       if (outermostDrawing(drawing) !== drawing || !isDiagram(drawing)) continue;
-      drawing.setAttribute("data-inf-picture", "");
+      drawing.setAttribute("data-miko-picture", "");
       drawing.setAttribute("tabindex", "0");
       tagged = true;
     }

@@ -20,7 +20,7 @@ let core: AppDatabase;
 let engine: SqlEngine;
 
 beforeEach(() => {
-  dir = scratchDir("infinitary-sql-engine-");
+  dir = scratchDir("miko-crew-sql-engine-");
   core = openDatabase(dir);
   const usage = core.prepare(
     "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES (?, 'openai-codex', 'gpt-6-sol', ?, ?, ?)",

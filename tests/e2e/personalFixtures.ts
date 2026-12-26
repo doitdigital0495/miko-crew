@@ -98,7 +98,7 @@ export function seedUnresponsivePanel(workspace: string): void {
   writeFileSync(
     join(spinner, "panel.tsx"),
     [
-      'import type { PanelProps } from "@infinitary/contracts";',
+      'import type { PanelProps } from "@mikocrew/contracts";',
       "export default function Panel({ id }: PanelProps) {",
       "  return <p data-fixture={id} style={{ margin: 0 }}>spinning up</p>;",
       "}",
@@ -137,7 +137,7 @@ export function seedFailingReadPanel(workspace: string): void {
   writeFileSync(
     join(growth, "panel.tsx"),
     [
-      'import type { PanelProps } from "@infinitary/contracts";',
+      'import type { PanelProps } from "@mikocrew/contracts";',
       "export default function Panel({ id }: PanelProps) {",
       "  return <p data-fixture={id} style={{ margin: 0 }}>Visitors, Nov 22: 1,284</p>;",
       "}",
@@ -182,7 +182,7 @@ export function seedOlderApiPanel(workspace: string): void {
   writeFileSync(
     join(counter, "panel.tsx"),
     [
-      'import type { PanelProps } from "@infinitary/contracts";',
+      'import type { PanelProps } from "@mikocrew/contracts";',
       "export default function Panel({ id }: PanelProps) {",
       "  return <p data-fixture={id} style={{ margin: 0 }}>Counted today</p>;",
       "}",
@@ -191,7 +191,7 @@ export function seedOlderApiPanel(workspace: string): void {
   writeFileSync(
     join(counter, "server.ts"),
     [
-      'import type { ServerContext } from "@infinitary/contracts";',
+      'import type { ServerContext } from "@mikocrew/contracts";',
       "export const actions = {",
       "  count: (_input: unknown, context: ServerContext) => {",
       '    const n = (context.db.get("n") as unknown as number | undefined) ?? 0;',
@@ -209,7 +209,7 @@ export function updateOlderApiPanel(workspace: string): void {
   writeFileSync(
     join(counter, "server.ts"),
     [
-      'import type { ServerContext } from "@infinitary/contracts";',
+      'import type { ServerContext } from "@mikocrew/contracts";',
       "export const actions = {",
       "  count: async (_input: unknown, context: ServerContext) => {",
       '    const n = ((await context.db.get("n")) as number | undefined) ?? 0;',
@@ -248,7 +248,7 @@ export function seedChattyPanel(workspace: string): void {
   writeFileSync(
     join(chatty, "panel.tsx"),
     [
-      'import type { PanelProps } from "@infinitary/contracts";',
+      'import type { PanelProps } from "@mikocrew/contracts";',
       "export default function Panel({ id }: PanelProps) {",
       "  return <p data-fixture={id} style={{ margin: 0 }}>Chatty</p>;",
       "}",
@@ -257,7 +257,7 @@ export function seedChattyPanel(workspace: string): void {
   writeFileSync(
     join(chatty, "server.ts"),
     [
-      'import type { ServerContext } from "@infinitary/contracts";',
+      'import type { ServerContext } from "@mikocrew/contracts";',
       "export const actions = {",
       "  talk: (_input: unknown, context: ServerContext) => {",
       `    context.log(${JSON.stringify(CHATTY_LINES.logged)});`,

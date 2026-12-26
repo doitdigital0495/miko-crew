@@ -29,7 +29,7 @@ import { inCommandWords, type ToolArm } from "./toolArm.ts";
  * and the prompt gains the command lines; nothing else differs.
  */
 
-export const APP_PREFIX = "mcp__infinitary__";
+export const APP_PREFIX = "mcp__mikocrew__";
 export const CLAUDE_SHELL = "Bash";
 /** Why the live fork refuses a call: it ends the case. */
 export const FORK_STOP = "This replay ends at your next step; no tool runs.";
@@ -541,7 +541,7 @@ const PREFIXED_BRIDGED = new RegExp(
 );
 
 /**
- * Text in commands words: every bridged tool's full `mcp__infinitary__` name, which names only
+ * Text in commands words: every bridged tool's full `mcp__mikocrew__` name, which names only
  * that tool, and each distinctive short name (`note_progress`, never `report`, which prose uses
  * too) as its command.
  */

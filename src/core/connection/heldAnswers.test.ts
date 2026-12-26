@@ -18,7 +18,7 @@ import { HELD_ANSWERS, HeldAnswers } from "./heldAnswers";
  * re-read a task's record on every board, card and turn push, and almost every
  * answer was the same 121 KiB it already held (INF-10274). Each test drives the
  * real link against the real home connection over loopback TLS, with the real
- * task record behind `inf:tasks:detail`.
+ * task record behind `miko:tasks:detail`.
  */
 
 const links: HomeLink[] = [];
@@ -102,15 +102,15 @@ describe("a read the view already holds", () => {
   it("crosses an unchanged record re-read as a result frame under 200 bytes, and hands back the record", async () => {
     const { detail } = records();
     const dispatch = (async (channel, args) => {
-      if (channel === "inf:tasks:detail") return detail((args as [string])[0]);
+      if (channel === "miko:tasks:detail") return detail((args as [string])[0]);
       throw new Error(`Rejected ${channel}`);
     }) as CoreDispatch;
     const at = await home({ dispatch });
     const view = viewLink(await at.join());
     await inReach(view.link);
 
-    const first = await view.link.invoke("inf:tasks:detail", ["harbour"]);
-    const again = await view.link.invoke("inf:tasks:detail", ["harbour"]);
+    const first = await view.link.invoke("miko:tasks:detail", ["harbour"]);
+    const again = await view.link.invoke("miko:tasks:detail", ["harbour"]);
 
     const [whole, held] = view.results();
     // The record is the size a real task's is, so the whole answer is far above the bound.
@@ -124,17 +124,17 @@ describe("a read the view already holds", () => {
   it("crosses a changed record whole, then holds the newer one", async () => {
     const { tasks, detail } = records();
     const dispatch = (async (channel, args) => {
-      if (channel === "inf:tasks:detail") return detail((args as [string])[0]);
+      if (channel === "miko:tasks:detail") return detail((args as [string])[0]);
       throw new Error(`Rejected ${channel}`);
     }) as CoreDispatch;
     const at = await home({ dispatch });
     const view = viewLink(await at.join());
     await inReach(view.link);
 
-    const first = await view.link.invoke("inf:tasks:detail", ["harbour"]);
+    const first = await view.link.invoke("miko:tasks:detail", ["harbour"]);
     tasks.noteProgress("harbour", "Checked the east channel against the newer sheet.");
-    const changed = await view.link.invoke("inf:tasks:detail", ["harbour"]);
-    const again = await view.link.invoke("inf:tasks:detail", ["harbour"]);
+    const changed = await view.link.invoke("miko:tasks:detail", ["harbour"]);
+    const again = await view.link.invoke("miko:tasks:detail", ["harbour"]);
 
     const [, second, third] = view.results();
     expect(second?.parsed.held).toBeUndefined();
@@ -148,7 +148,7 @@ describe("a read the view already holds", () => {
   it("names no digest to a home that does not list the change, which answers every read whole", async () => {
     const { detail } = records();
     const dispatch = (async (channel, args) => {
-      if (channel === "inf:tasks:detail") return detail((args as [string])[0]);
+      if (channel === "miko:tasks:detail") return detail((args as [string])[0]);
       throw new Error(`Rejected ${channel}`);
     }) as CoreDispatch;
     const at = await home({
@@ -158,8 +158,8 @@ describe("a read the view already holds", () => {
     const view = viewLink(await at.join());
     await inReach(view.link);
 
-    const first = await view.link.invoke("inf:tasks:detail", ["harbour"]);
-    const again = await view.link.invoke("inf:tasks:detail", ["harbour"]);
+    const first = await view.link.invoke("miko:tasks:detail", ["harbour"]);
+    const again = await view.link.invoke("miko:tasks:detail", ["harbour"]);
 
     const asked = view.sent.filter((frame) => frame.t === "invoke");
     expect(asked).toHaveLength(2);
@@ -220,11 +220,11 @@ describe("formal verification: a held answer gives the view exactly the value th
     const view = viewLink(await at.join(), limits);
     await inReach(view.link);
     const reads: [string, unknown[]][] = [
-      ["inf:tasks:detail", ["harbour"]],
-      ["inf:tasks:detail", ["lighthouse"]],
-      ["inf:tasks:crewmate", ["harbour"]],
-      ["inf:tasks:board", [{ closed: false }]],
-      ["inf:feed:recent", []],
+      ["miko:tasks:detail", ["harbour"]],
+      ["miko:tasks:detail", ["lighthouse"]],
+      ["miko:tasks:crewmate", ["harbour"]],
+      ["miko:tasks:board", [{ closed: false }]],
+      ["miko:feed:recent", []],
     ];
     for (let round = 0; round < HELD_CASES; round++) {
       const choices = Array.from({ length: 3 }, () => answerFrom(next));
@@ -258,7 +258,7 @@ describe("formal verification: a held answer gives the view exactly the value th
     const limits = { count: 3, bytes: 6_000 };
     const kept = new HeldAnswers(limits);
     for (let step = 0; step < HELD_CASES * READS_PER_CASE; step++) {
-      const read = kept.read("inf:tasks:detail", [String(Math.floor(next() * 6))]);
+      const read = kept.read("miko:tasks:detail", [String(Math.floor(next() * 6))]);
       read.answered({ value: answerFrom(next) });
       const texts = kept.texts();
       expect(texts.length).toBeLessThanOrEqual(limits.count);

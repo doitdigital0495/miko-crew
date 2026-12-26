@@ -37,7 +37,7 @@ export function controlWindow(win: BrowserWindow, control: WindowControl): Windo
 export function followWindowState(win: BrowserWindow): void {
   const tell = () => {
     if (!win.isDestroyed() && !win.webContents.isDestroyed())
-      win.webContents.send("inf:window:state", windowState(win));
+      win.webContents.send("miko:window:state", windowState(win));
   };
   win.on("maximize", tell);
   win.on("unmaximize", tell);

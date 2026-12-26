@@ -66,7 +66,7 @@ test.afterEach(async () => {
 });
 
 function githubProject(): string {
-  const root = scratchDir("infinitary-e2e-device-setup-");
+  const root = scratchDir("miko-crew-e2e-device-setup-");
   const website = join(root, "website");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--initial-branch=main", website]);
@@ -85,8 +85,8 @@ async function homeAndComputer() {
   const app = await launchApp({ withMockProvider: true, env: github.env });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -155,7 +155,7 @@ async function expectRows(page: Page, expected: readonly string[]): Promise<void
 
 async function setupCard(page: Page, deviceId: string) {
   const id = deviceSetupCardId(deviceId);
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (entry) => entry.id === id,
   );
   if (!card) throw new Error(`No setup card ${id} is up`);
@@ -170,7 +170,7 @@ async function setupAction(page: Page, deviceId: string, id: string) {
 
 async function runProjectThere(page: Page, deviceId: string): Promise<void> {
   const { repo } = await page.evaluate(
-    (path) => window.infinitary.repos.setup({ kind: "adopt", path }),
+    (path) => window.mikocrew.repos.setup({ kind: "adopt", path }),
     githubProject(),
   );
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -180,7 +180,7 @@ async function runProjectThere(page: Page, deviceId: string): Promise<void> {
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.repos.list())).find(
+        (await page.evaluate(() => window.mikocrew.repos.list())).find(
           (entry) => entry.name === "website",
         )?.runsOn,
     )
@@ -254,13 +254,13 @@ test("an answered setup card stays closed across reconnect until a setup need ch
   const signIns = () =>
     page.evaluate(
       async (id) =>
-        (await window.infinitary.devices.signIns()).find((device) => device.deviceId === id),
+        (await window.mikocrew.devices.signIns()).find((device) => device.deviceId === id),
       deviceId,
     );
   const cardId = deviceSetupCardId(deviceId);
   const cardIsUp = () =>
     page.evaluate(
-      async (id) => (await window.infinitary.cards.list()).some((card) => card.id === id),
+      async (id) => (await window.mikocrew.cards.list()).some((card) => card.id === id),
       cardId,
     );
 

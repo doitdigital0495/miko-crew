@@ -6,6 +6,9 @@
 # unsigned files that run checked (release.yml). Signing must sign
 # Infinitary.exe before either file is packed.
 extends: ./electron-builder.yml
+# The name Windows Settings lists the app under and its version details show.
+# The program keeps its file name (`executableName` below).
+productName: Miko Crew
 # No rebuild of native modules for Electron, as on Linux: better-sqlite3
 # carries a Node-API build for Windows x64 that Electron loads as it is
 # (electron-builder.linux.yml says why a rebuild only risks a download).
@@ -55,8 +58,8 @@ win:
     - "!node_modules/@earendil-works/pi-tui/native/win32/prebuilds/win32-arm64/**"
 
 # One click, for this person only: the installer asks no question and never
-# asks for administrator rights. It shows Infinitary's name, icon and
-# progress, puts Infinitary in the Start menu, registers its removal in
+# asks for administrator rights. It shows Miko Crew's name, icon and
+# progress, puts Miko Crew in the Start menu, registers its removal in
 # Windows Settings, then opens the app through that Start menu entry
 # (electron-builder's StartApp, a shell open of the shortcut), so the app
 # starts as the Start menu starts it and never as the installer's child.
@@ -68,8 +71,8 @@ nsis:
   # need it to match the one the app sets (src/main/windowsStartup.ts).
   createStartMenuShortcut: true
   createDesktopShortcut: false
-  shortcutName: Infinitary
+  shortcutName: Miko Crew
   runAfterFinish: true
-  # Removing Infinitary keeps the saved work: tasks, settings and sign-ins
+  # Removing Miko Crew keeps the saved work: tasks, settings and sign-ins
   # stay in the profile folder for a later install.
   deleteAppDataOnUninstall: false

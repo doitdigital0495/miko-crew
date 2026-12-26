@@ -98,7 +98,7 @@ function parseBrokerOpKind(input: BrokerInput): BrokerOpKind | undefined {
 /** Words a person reads in Settings when a picker call waited on 1Password's prompt for good. */
 function promptWaitedWords(where: string, minutes: number): string {
   // i18n-exempt: error text, in English like the other errors thrown here
-  return `1Password did not answer on ${where} within ${minutes} minutes. Open the 1Password app on ${where}, approve Infinitary's request, then try again.`;
+  return `1Password did not answer on ${where} within ${minutes} minutes. Open the 1Password app on ${where}, approve Miko Crew's request, then try again.`;
 }
 
 /** A desktop call whose prompt got no answer in time. */
@@ -166,7 +166,7 @@ function sameName(a: string, b: string): boolean {
 /**
  * 1Password as an Integrations kind with no agent actions.
  * The service account token is kept as a hidden Secrets entry and used only
- * through a `signIn` broker inside Infinitary's own process. Linked credentials
+ * through a `signIn` broker inside Miko Crew's own process. Linked credentials
  * are read live at use time via `linkedSource`, never cached.
  */
 export function onePasswordIntegration(options: {
@@ -458,7 +458,7 @@ export function onePasswordIntegration(options: {
       await options.keys.forgetHidden(keyRef).catch(() => {});
       throw new Error("1Password was connected from another window while this one waited.");
     }
-    // An own account reaches every vault in it; Infinitary narrows that to linked items, so no
+    // An own account reaches every vault in it; Miko Crew narrows that to linked items, so no
     // vault list or multi-vault warning is kept for it.
     const multiVault = mode === "service-account" && vaults.length > 1;
     store.write({
@@ -623,7 +623,7 @@ export function onePasswordIntegration(options: {
     const item = items.find((i) => i.id === parsed.item || sameName(i.title, parsed.item));
     if (!item) throw new Error(`No item matched "${parsed.item}" in vault "${vault.name}".`);
     if (currentRecord().mode === "desktop") {
-      // The SDK names an item's fields only together with their values, which Infinitary
+      // The SDK names an item's fields only together with their values, which Miko Crew
       // never loads before a use is allowed: the link keeps the field and section as pasted,
       // which 1Password resolves at each use, so a renamed field makes the use unavailable.
       return {

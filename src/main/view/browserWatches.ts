@@ -3,13 +3,16 @@ import { parseInvokeRequest } from "@shared/ipc";
 import { type TaskBrowserSize, taskBrowserFrameSchema } from "@shared/taskBrowser";
 
 /** The three requests a window's view of a task's browser makes. */
-export type BrowserWatchChannel = "inf:browser:watch" | "inf:browser:unwatch" | "inf:browser:size";
+export type BrowserWatchChannel =
+  | "miko:browser:watch"
+  | "miko:browser:unwatch"
+  | "miko:browser:size";
 
 export function isBrowserWatchChannel(channel: string): channel is BrowserWatchChannel {
   return (
-    channel === "inf:browser:watch" ||
-    channel === "inf:browser:unwatch" ||
-    channel === "inf:browser:size"
+    channel === "miko:browser:watch" ||
+    channel === "miko:browser:unwatch" ||
+    channel === "miko:browser:size"
   );
 }
 
@@ -37,17 +40,17 @@ export class BrowserWatches {
     rawArgs: unknown[],
     viewer: BrowserViewer,
   ): Promise<unknown> {
-    if (channel === "inf:browser:unwatch") {
+    if (channel === "miko:browser:unwatch") {
       const [taskId] = parseInvokeRequest(channel, rawArgs);
       this.unwatch(viewer, taskId);
       return { ok: true };
     }
-    if (channel === "inf:browser:size") {
+    if (channel === "miko:browser:size") {
       const [taskId, size] = parseInvokeRequest(channel, rawArgs);
       const viewers = this.watching.get(taskId);
       if (!viewers?.has(viewer)) return { ok: true };
       viewers.set(viewer, size);
-      return this.invoke("inf:browser:size", [taskId, size]);
+      return this.invoke("miko:browser:size", [taskId, size]);
     }
     const [taskId] = parseInvokeRequest(channel, rawArgs);
     if (this.waitsThere()) return { watching: false };
@@ -61,7 +64,7 @@ export class BrowserWatches {
     this.watching.set(taskId, viewers);
     // Kept while out of reach: the next welcome asks again.
     if (!first) return { watching: true };
-    return this.invoke("inf:browser:watch", [taskId]);
+    return this.invoke("miko:browser:watch", [taskId]);
   }
 
   /** One picture from the first mate, for the windows here that watch its task. */
@@ -76,8 +79,8 @@ export class BrowserWatches {
   again(): void {
     for (const [taskId, viewers] of this.watching) {
       const room = [...viewers.values()].findLast((size) => size !== null) ?? null;
-      void this.invoke("inf:browser:watch", [taskId])
-        .then(() => (room ? this.invoke("inf:browser:size", [taskId, room]) : undefined))
+      void this.invoke("miko:browser:watch", [taskId])
+        .then(() => (room ? this.invoke("miko:browser:size", [taskId, room]) : undefined))
         .catch(() => {
           // Asked again at the next welcome.
         });
@@ -100,7 +103,7 @@ export class BrowserWatches {
     if (!viewers?.delete(viewer)) return;
     if (viewers.size > 0) return;
     this.watching.delete(taskId);
-    this.invoke("inf:browser:unwatch", [taskId]).catch(() => {
+    this.invoke("miko:browser:unwatch", [taskId]).catch(() => {
       // Out of reach: the first mate forgot the watch with the connection.
     });
   }

@@ -553,19 +553,19 @@
     "changed_files": 517,
     "files": [
       {
-        "filename": ".claude/skills/infinitary-design/components/cards/CardStack.prompt.md"
+        "filename": ".claude/skills/miko-crew-design/components/cards/CardStack.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/projects/AddProject.prompt.md"
+        "filename": ".claude/skills/miko-crew-design/components/projects/AddProject.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/projects/SetupCard.prompt.md"
+        "filename": ".claude/skills/miko-crew-design/components/projects/SetupCard.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/components/usage/UsageTab.prompt.md"
+        "filename": ".claude/skills/miko-crew-design/components/usage/UsageTab.prompt.md"
       },
       {
-        "filename": ".claude/skills/infinitary-design/readme.md"
+        "filename": ".claude/skills/miko-crew-design/readme.md"
       },
       {
         "filename": ".gitattributes"
@@ -958,91 +958,91 @@
         "filename": "electron-builder.linux.yml"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js"
+        "filename": "ios/MikoCrew/MikoCrewApp/CardAssets/CardHost.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js"
+        "filename": "ios/MikoCrew/MikoCrewApp/CardAssets/PanelHost.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"
+        "filename": "ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/JetBrainsMono.ttf"
+        "filename": "ios/MikoCrew/MikoCrewApp/Fonts/JetBrainsMono.ttf"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/Fonts/SpaceGrotesk.ttf"
+        "filename": "ios/MikoCrew/MikoCrewApp/Fonts/SpaceGrotesk.ttf"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryApp/SettingsWords.generated.js"
+        "filename": "ios/MikoCrew/MikoCrewApp/SettingsWords.generated.js"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneMessages.generated.swift"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneMessages.generated.swift"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ar.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ar.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ar.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ar.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/de.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/de.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/de.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/de.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/en.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/en.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/es.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/es.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/es.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/es.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/fr.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/fr.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/fr.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/fr.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ja.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ja.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ja.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ja.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ko.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ko.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/ko.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/ko.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/pt-BR.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/pt-BR.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/pt-BR.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/pt-BR.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hans.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/zh-Hans.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hans.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/zh-Hans.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hant.lproj/Localizable.strings"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/zh-Hant.lproj/Localizable.strings"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/zh-Hant.lproj/Localizable.stringsdict"
+        "filename": "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/Resources/zh-Hant.lproj/Localizable.stringsdict"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json"
+        "filename": "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneWords.generated.json"
       },
       {
-        "filename": "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardQuestions.swift"
+        "filename": "ios/MikoCrew/MikoCrewUITests/PhoneJourney+CardQuestions.swift"
       },
       {
         "filename": "packaging/linux/aur/PKGBUILD.in"

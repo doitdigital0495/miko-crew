@@ -362,7 +362,11 @@ function regexWords(literal: string): string {
 }
 
 function wordCount(text: string): number {
-  return text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length;
+  // The app's name is one name, never two words.
+  return text
+    .replaceAll("Miko Crew", "MikoCrew")
+    .split(/\s+/)
+    .filter((word) => /\p{L}/u.test(word)).length;
 }
 
 function trimPhrase(text: string): string {

@@ -1,6 +1,6 @@
 # The first mate can set how long closed tasks' working files are kept
 
-INF-8658, the plan for explicit retention of closed-task files; the captain chose "Approve and build" with the temporary folder included, the folder inside Infinitary's own data, and Purge deleting kept files with the tasks. This is its part 1 (keep-apart-here).
+INF-8658, the plan for explicit retention of closed-task files; the captain chose "Approve and build" with the temporary folder included, the folder inside Miko Crew's own data, and Purge deleting kept files with the tasks. This is its part 1 (keep-apart-here).
 
 What the first mate is now told:
 

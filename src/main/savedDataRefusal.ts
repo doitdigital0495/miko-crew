@@ -33,7 +33,7 @@ export async function showSavedDataRefusal(
 
 /**
  * Shows why the folder is not opened. With `reset`, a refusal that
- * `offersReset` also offers Reset Infinitary, which asks in place first
+ * `offersReset` also offers Reset Miko Crew, which asks in place first
  * (./reset/screen.ts, docs/reset.md, "Where a reset can start").
  */
 export async function showDataRefusal(
@@ -43,7 +43,7 @@ export async function showDataRefusal(
 ): Promise<void> {
   const reset = refusal.offersReset ? resetAsked : undefined;
   const win = standaloneWindow({
-    title: "Infinitary",
+    title: "Miko Crew",
     width: 640,
     height: reset ? 420 : 360,
   });
@@ -57,7 +57,7 @@ export async function showDataRefusal(
   }
   win.webContents.on("will-navigate", (event) => event.preventDefault());
   const html = standaloneDocument({
-    title: "Infinitary",
+    title: "Miko Crew",
     body: `<main aria-label="Saved work protection">
     <h1>${refusal.title}</h1><p>${refusal.message}</p>
     <p>${refusal.next}</p></main>`,

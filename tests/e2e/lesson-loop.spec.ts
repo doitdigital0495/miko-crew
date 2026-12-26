@@ -80,7 +80,7 @@ const choose = (page: Page, name: string) =>
  */
 test("a lesson plays in one card, keeps its records and welcomes the learner back", async () => {
   test.setTimeout(300_000);
-  const userDataDir = scratchDir("infinitary-lessons-");
+  const userDataDir = scratchDir("miko-crew-lessons-");
   const workspace = join(userDataDir, "fleet", "personal");
   const evidence = process.env.INFINITARY_LESSON_EVIDENCE;
   if (evidence) mkdirSync(evidence, { recursive: true });
@@ -254,7 +254,7 @@ test("a lesson plays in one card, keeps its records and welcomes the learner bac
       const { page } = launched;
       await showCard(page, LESSON_WELCOME_TITLE);
       const titles = await page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title).sort(),
+        (await window.mikocrew.cards.list()).map((card) => card.title).sort(),
       );
       expect(titles).toEqual([LESSON_WELCOME_TITLE, OTHER].sort());
       const chess = tasksOf(userDataDir).find((task) => task.title === LESSON_CHESS_TITLE);

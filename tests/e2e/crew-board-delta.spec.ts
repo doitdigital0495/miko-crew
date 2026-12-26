@@ -87,7 +87,7 @@ async function firstmateLinks(
 }
 
 test("through board deltas, the stage's wait arrows and constellation follow every board change", async () => {
-  const userDataDir = scratchDir("infinitary-crew-board-delta-");
+  const userDataDir = scratchDir("miko-crew-crew-board-delta-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const worktree = (id: string) => {
@@ -176,8 +176,8 @@ test("through board deltas, the stage's wait arrows and constellation follow eve
     await page.evaluate(() => {
       const pushes: BoardPush[] = [];
       window.__boardPushes = pushes;
-      window.infinitary.tasks.onBoard((value) => pushes.push({ channel: "snapshot", value }));
-      window.infinitary.tasks.onBoardDelta((value) => pushes.push({ channel: "delta", value }));
+      window.mikocrew.tasks.onBoard((value) => pushes.push({ channel: "snapshot", value }));
+      window.mikocrew.tasks.onBoardDelta((value) => pushes.push({ channel: "delta", value }));
     });
 
     await firstmateLinks(app, "Have the importer wait for the parser fix.", false);

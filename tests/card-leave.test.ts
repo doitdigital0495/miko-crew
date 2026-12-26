@@ -32,7 +32,7 @@ it("rejects a second close caller and out-of-order documentation through the lin
   expect(
     cornerProblems({
       "src/renderer/src/app/cardActions.ts": store,
-      "src/renderer/src/cards/NewCard.tsx": 'window.infinitary.cards.close("plan");',
+      "src/renderer/src/cards/NewCard.tsx": 'window.mikocrew.cards.close("plan");',
       "docs/card-authoring.md": docs,
     }),
   ).toEqual([

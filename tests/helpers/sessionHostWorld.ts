@@ -145,26 +145,26 @@ export function standInHome() {
   const answerFor = (channel: string, request: Record<string, unknown>): unknown => {
     if (answers.has(channel)) return answers.get(channel);
     switch (channel) {
-      case "inf:work:card":
+      case "miko:work:card":
         cards += 1;
         return { shown: true, cardId: `card-${cards}` };
-      case "inf:work:picture":
+      case "miko:work:picture":
         pictures.set(String(request.id), Buffer.from(String(request.data), "base64"));
         return { ok: true };
-      case "inf:work:typeface":
+      case "miko:work:typeface":
         typefaces.set(String(request.id), Buffer.from(String(request.data), "base64"));
         return { ok: true };
-      case "inf:work:media": {
+      case "miko:work:media": {
         const id = String(request.id);
         const piece = Buffer.from(String(request.data), "base64");
         recordings.set(id, Buffer.concat([recordings.get(id) ?? Buffer.alloc(0), piece]));
         return { ok: true };
       }
-      case "inf:work:tasks":
+      case "miko:work:tasks":
         // More match than one page holds, so a list read is one that stops short.
         return { rows: [{ key: "FI3-1", title: "A task" }], total: 2 };
-      case "inf:work:card-refused":
-      case "inf:work:job-exit":
+      case "miko:work:card-refused":
+      case "miko:work:job-exit":
         return { ok: true };
       default:
         return { text: `${channel} done` };
@@ -172,7 +172,7 @@ export function standInHome() {
   };
 
   const dispatch = (async (channel: string, rawArgs: unknown, actor?: CoreActor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -185,8 +185,8 @@ export function standInHome() {
     // A computer's administrator policy is a standing report its helper says
     // on reaching the home and on each change (docs/managed-policy.md), not a
     // crewmate's work, so it is kept apart from the effects the tests order.
-    if (channel === "inf:work:policy") return { ok: true };
-    if (channel === "inf:work:events") {
+    if (channel === "miko:work:policy") return { ok: true };
+    if (channel === "miko:work:events") {
       const gate = gates.get(channel);
       if (gate) {
         gate.reached();
@@ -315,7 +315,7 @@ export async function placed(
     personal?: boolean;
     /** Claude's factory on the scripted client, for a conversation the home binds to Claude. */
     claude?: ContractWorld;
-    /** Its work starts in Firstmate 3000's folder, before its first update to Infinitary (`moveComputer`). */
+    /** Its work starts in Firstmate 3000's folder, before its first update to Miko Crew (`moveComputer`). */
     inOlderFolder?: boolean;
     retryMs?: readonly number[];
     /** How long the computer's stop waits for what it holds to let go (`HELPER_LET_GO_MS`). */
@@ -348,7 +348,7 @@ export async function placed(
 ) {
   const home = standInHome();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-placed-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-placed-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     ownUid: 501,
@@ -369,8 +369,8 @@ export async function placed(
   let connection = listen();
   const { link } = pairing.invite({ kind: "work", at: `127.0.0.1:${port}` });
   await connection.settled();
-  const appData = options.inOlderFolder ? scratchDir("infinitary-placed-app-data-") : undefined;
-  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("infinitary-placed-");
+  const appData = options.inOlderFolder ? scratchDir("miko-crew-placed-app-data-") : undefined;
+  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("miko-crew-placed-");
   if (appData) mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -486,7 +486,7 @@ export async function placed(
   const inReach = async () => {
     await expect
       .poll(() =>
-        connection.ask(deviceId, "inf:session:roster", []).then(
+        connection.ask(deviceId, "miko:session:roster", []).then(
           () => true,
           () => false,
         ),
@@ -514,7 +514,7 @@ export async function placed(
   return {
     home,
     deviceId,
-    /** The computer's work folder now: Infinitary's once `moveComputer` moved it. */
+    /** The computer's work folder now: Miko Crew's once `moveComputer` moved it. */
     get dataDir() {
       return dataDir;
     },
@@ -529,7 +529,7 @@ export async function placed(
     belowUi: () => belowUi,
     /** The home opens the conversation: one it holds, or a new one on `spec`. */
     open: async () => {
-      const answer = await order("inf:session:open", [
+      const answer = await order("miko:session:open", [
         { orderId: `open:${TASK}:1`, task: TASK, spec },
       ]);
       if (!answer.state) throw new Error("The computer opened no conversation.");
@@ -571,7 +571,7 @@ export async function placed(
       run = start();
       await inReach();
     },
-    /** Its first update to Infinitary: its work stops, the one-time move runs, and its work starts from the new folder. */
+    /** Its first update to Miko Crew: its work stops, the one-time move runs, and its work starts from the new folder. */
     moveComputer: async () => {
       if (!appData) throw new Error("This computer's work is in no older folder.");
       await run.stop();

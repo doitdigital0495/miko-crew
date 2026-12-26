@@ -585,7 +585,7 @@ private fun CardPage(
             addingPhotos = false
         }
     }
-    // Infinitary's own Secrets cards: a use this phone may allow, an ask's masked fields and a bring's tick rows.
+    // Miko Crew's own Secrets cards: a use this phone may allow, an ask's masked fields and a bring's tick rows.
     val secrets = LocalSecrets.current
     secrets?.approvals?.collectAsState()?.value
     secrets?.key?.collectAsState()?.value

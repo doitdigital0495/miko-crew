@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "363a59988a0fbe60"
+    "d535364b31c5f5ae"
   "#where-runbooks-live":
-    "aa84e75e33b67321"
+    "952e9f7fef58d811"
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "3b398b5f999ee04e"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
-    "e8f69a71c316a9d6"
+    "923fdd1008aa6061"
   "#make-a-built-in-runbook-yours":
     "33383ed4e56637b8"
   "#add-a-runbook-someone-shared":
-    "6959af2be494a9d1"
+    "c52fbf852ea9a6e7"
   "#from-another-computer":
     "3dcf50c7e7a414fe"
   "#use-the-keyboard":
@@ -26,7 +26,7 @@ description: Les consignes écrites que suivent votre second et votre équipage 
 
 Une procédure est une consigne écrite que suivent votre second et votre équipage pour un type de travail, comme planifier une modification, donner une leçon ou nommer les commits.
 Elle contient des mots, des exemples et des images, et n’exécute rien sur votre ordinateur.
-Infinitary est fourni avec ses propres procédures, et vous pouvez en créer ou en ajouter d’autres.
+Miko Crew est fourni avec ses propres procédures, et vous pouvez en créer ou en ajouter d’autres.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Réglages, section Procédures : la liste Intégrées avec Flux de travail courants, Jugement de livraison, Règles de test, Niveaux de soin, Nommage des commits et des demandes de tirage, Programmes et Projets de loisir, chacune avec une courte description, un bouton Voir et un interrupteur activé." width="1168" height="618" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Réglages, section Procédures : la liste Intégrées avec Flux de travail courants, Jugement de livraison, Règles de test, Niveaux de soin, Nommage des commits et des demandes de tirage, Programmes et Projets de loisir, chacune avec une courte description, un bouton Voir et un interrupteur activé." width="1168" height="618" />
@@ -38,7 +38,7 @@ Vous pouvez aussi chercher **Ouvrir Procédures** dans la recherche de commandes
 
 La section comporte trois groupes :
 
-- **Intégrées** liste les procédures fournies avec Infinitary.
+- **Intégrées** liste les procédures fournies avec Miko Crew.
 - **Les vôtres** liste les procédures que vous avez ajoutées ou créées avec votre second.
 - **Créer les vôtres** contient **Votre dossier de procédures** et des exemples de ce que vous pouvez demander.
 
@@ -58,7 +58,7 @@ Une procédure désactivée ne guide personne, mais elle reste dans la liste, po
 
 La plupart des procédures intégrées sont activées au départ.
 Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de tirage groupées**, **Commentaires de demande de tirage**, **Battement de cœur**, **Nettoyage de l’ordinateur**, **Architecture avancée** et **Vérification formelle**.
-**Nettoyage de l’ordinateur** n’est désactivée au départ que sur une nouvelle installation : si vous utilisiez déjà Infinitary, elle garde le réglage que vous aviez.
+**Nettoyage de l’ordinateur** n’est désactivée au départ que sur une nouvelle installation : si vous utilisiez déjà Miko Crew, elle garde le réglage que vous aviez.
 
 - **Flux de travail courants** : la façon dont votre second aborde la planification, la construction, les corrections et les recherches.
 - **Jugement de livraison** : la façon dont les équipiers jugent les vérifications, les réparations et le moment où une modification est prête à fusionner, pour le travail qui passe par une demande de tirage.
@@ -78,7 +78,7 @@ Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de t
   Voir [Projets](/fr/projects/#how-changes-reach-your-project).
 - **Commentaires de demande de tirage** : un équipier répond aux commentaires sur sa demande de tirage jusqu’à sa fusion.
   Il fait seul les corrections claires, et vous soumet les moins claires sous forme de choix.
-- **Éléments de travail externes** : quand un travail répond à un ticket, une issue ou une demande gardée hors d’Infinitary, une tâche dédiée répond à cet élément et le ferme une fois le travail livré.
+- **Éléments de travail externes** : quand un travail répond à un ticket, une issue ou une demande gardée hors de Miko Crew, une tâche dédiée répond à cet élément et le ferme une fois le travail livré.
   Chaque réponse ou fermeture attend votre clic, sauf si vous l’avez autorisée.
   Elle fixe aussi ce qu’un équipier qui lit un ticket peut proposer et les choix que vous donne sa carte, comme **Accueillir une demande de tirage** sur une idée : rien n’est classé, et l’équipier demande à répondre, à la manière du projet, qu’une demande de tirage est la bienvenue.
   Voir [Une étape qui attend du travail](/fr/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -86,14 +86,14 @@ Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de t
   Elle apporte une automatisation que vous pouvez mettre en pause dans Réglages → **Automatisation**, et désactiver la procédure la retire.
 - **Nettoyage de l’ordinateur** : un examen qui ne fait que lire, après votre accord, et une carte pour choisir quels restes arrêter.
   Voir [Ce que vous pouvez demander](/fr/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  Tant qu’il est activé, Infinitary surveille aussi le service de suivi des fichiers de macOS sur chaque Mac et affiche une carte quand il utilise trop de mémoire, qui propose **Redémarrer et garder sous contrôle** ; tant qu’il est désactivé, Infinitary ne vérifie pas du tout ce service.
+  Tant qu’il est activé, Miko Crew surveille aussi le service de suivi des fichiers de macOS sur chaque Mac et affiche une carte quand il utilise trop de mémoire, qui propose **Redémarrer et garder sous contrôle** ; tant qu’il est désactivé, Miko Crew ne vérifie pas du tout ce service.
   Le désactiver affiche une carte qui propose de retirer le redémarrage automatique de chaque Mac où il est activé.
 - **Importer des secrets** : la façon dont un équipier déplace des secrets d’un autre outil vers **Secrets** sans qu’aucun agent ne voie une valeur.
   Un équipier ne la lit que pendant un tel déplacement.
   Voir [Secrets](/fr/secrets/).
-- **Migrer depuis kunchenguid/firstmate** : comment votre second et un équipier migrent les projets, le travail en attente, les préférences permanentes et les fichiers de secrets depuis un dossier `kunchenguid/firstmate` vers Infinitary sans modifier ce dossier.
+- **Migrer depuis kunchenguid/firstmate** : comment votre second et un équipier migrent les projets, le travail en attente, les préférences permanentes et les fichiers de secrets depuis un dossier `kunchenguid/firstmate` vers Miko Crew sans modifier ce dossier.
   Voir [Migrer depuis kunchenguid/firstmate](/fr/from-firstmate/).
-- **Avis** : tapez `/feedback` et quelques mots dans n’importe quelle zone de message, et un équipier rédige un ticket pour le créateur d’Infinitary, que vous lisez et publiez vous-même.
+- **Avis** : tapez `/feedback` et quelques mots dans n’importe quelle zone de message, et un équipier rédige un ticket pour le créateur de Miko Crew, que vous lisez et publiez vous-même.
   Il contient des faits sur l’app et votre système, jamais vos noms, chemins ou projets.
 - **Architecture avancée** : cartographie les parties d’un projet et leurs liens, et montre ce qu’une modification déplace sur cette carte.
   C’est une expérimentation.
@@ -102,7 +102,7 @@ Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de t
   Une modification sans règle de ce genre ne coûte qu’une ligne dans son rapport.
   C’est une expérimentation.
 
-Infinitary ne vous laisse pas désactiver **Demandes de tirage groupées** tant qu’un projet utilise les demandes de tirage groupées, et nomme ce projet.
+Miko Crew ne vous laisse pas désactiver **Demandes de tirage groupées** tant qu’un projet utilise les demandes de tirage groupées, et nomme ce projet.
 
 ## Lire une procédure {#read-a-runbook}
 
@@ -127,11 +127,11 @@ Une modification d’une procédure dans ce dossier atteint votre second et votr
 Une procédure peut aussi ajouter sa propre section aux cartes de fusion.
 Elle garde dans son propre dossier un schéma de ce que donne le membre d’équipage, et un modèle pour la carte et un autre pour la pull request.
 Demandez-en une à votre second, par exemple : « Crée une procédure qui ajoute une section Lecteur d’écran aux cartes de fusion, listant chaque page lue à voix haute. »
-La carte de fusion suivante affiche la section, sans mise à jour d’Infinitary.
+La carte de fusion suivante affiche la section, sans mise à jour de Miko Crew.
 Une procédure peut redessiner de la même façon le tableau Live validation de la carte de fusion, par exemple : « Crée une procédure qui affiche Live validation en une ligne par scénario. »
-Infinitary le remplit à partir de son propre relevé de ce qui a été vérifié en direct, si bien que le membre d’équipage ne l’écrit jamais.
+Miko Crew le remplit à partir de son propre relevé de ce qui a été vérifié en direct, si bien que le membre d’équipage ne l’écrit jamais.
 Elle peut aussi redessiner la liste des vérifications sous Checked et le volet How it was checked, par exemple : « Crée une procédure qui affiche les vérifications sous forme de tableau. »
-L’équipier écrit toujours les vérifications qu’il a faites, et Infinitary les dessine avec les modèles de la procédure.
+L’équipier écrit toujours les vérifications qu’il a faites, et Miko Crew les dessine avec les modèles de la procédure.
 
 ## Faire d’une procédure intégrée la vôtre {#make-a-built-in-runbook-yours}
 
@@ -162,7 +162,7 @@ Une mise à jour d’une procédure ajoutée vous demande de nouveau sur le mêm
 Pour retirer une procédure ajoutée, demandez à votre second de la retirer en la nommant.
 Une procédure intégrée qu’elle a désactivée reste désactivée jusqu’à ce que vous la réactiviez.
 
-Une procédure de **Les vôtres** qu’Infinitary ne peut pas lire en indique la raison, sans interrupteur, et ne guide personne tant qu’elle n’est pas corrigée.
+Une procédure de **Les vôtres** que Miko Crew ne peut pas lire en indique la raison, sans interrupteur, et ne guide personne tant qu’elle n’est pas corrigée.
 
 ## Depuis un autre ordinateur {#from-another-computer}
 

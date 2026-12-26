@@ -242,8 +242,7 @@ function seedAutomaticProject(userDataDir: string, throughVersion?: number): voi
 /** The project's tasks declare `PROFILE`, as a person's Computer requirements setting saves it. */
 async function declareProfile(app: LaunchedApp): Promise<void> {
   const repo = await app.page.evaluate(
-    ([id, profile]) =>
-      window.infinitary.repos.configure(id, { placementRequirements: { profile } }),
+    ([id, profile]) => window.mikocrew.repos.configure(id, { placementRequirements: { profile } }),
     [PROJECT_ID, PROFILE] as const,
   );
   expect(repo.placementRequirements).toEqual({ profile: PROFILE });
@@ -256,7 +255,7 @@ async function askForTask(app: LaunchedApp): Promise<{ key: string; id: string |
   await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await input.press("Enter");
   const key = await taskKey(app.page, title);
-  const id = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  const id = (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (task) => task.key === key,
   )?.id;
   return { key, id };
@@ -274,7 +273,7 @@ function ranOnItsBranch(app: LaunchedApp, key: string) {
 
 test("a new task in an Automatic project waits for CPU room, then starts with this computer's memory and identity", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-placement-");
+  const userDataDir = scratchDir("miko-crew-automatic-placement-");
   seedAutomaticProject(userDataDir);
   const crew = seedGrokCrew(userDataDir);
   const app = await launchApp({
@@ -286,7 +285,7 @@ test("a new task in an Automatic project waits for CPU room, then starts with th
   });
   let id: string | undefined;
   const detail = () =>
-    app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id ?? "");
+    app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id ?? "");
   try {
     await declareProfile(app);
     const release = await holdCpuBusy(app);
@@ -323,7 +322,7 @@ test("a new task in an Automatic project waits for CPU room, then starts with th
 
 test("a new task in an Automatic project whose routing names no model starts on this computer's own default", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-default-");
+  const userDataDir = scratchDir("miko-crew-automatic-default-");
   seedAutomaticProject(userDataDir);
   // No allowance catalog: routing names no model and defers to the runtime
   // default, as it does for a person whose only model is a custom connection.
@@ -337,7 +336,7 @@ test("a new task in an Automatic project whose routing names no model starts on 
   });
   let id: string | undefined;
   const detail = () =>
-    app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id ?? "");
+    app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id ?? "");
   try {
     await declareProfile(app);
     const release = await holdCpuBusy(app);
@@ -361,7 +360,7 @@ test("a new task in an Automatic project whose routing names no model starts on 
 
 test("a premium ask in an Automatic project that no computer can serve waits on the premium reset, and Firstmate hears", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-premium-");
+  const userDataDir = scratchDir("miko-crew-automatic-premium-");
   seedAutomaticProject(userDataDir);
   // The only model is the crew's Grok, placed at medium: nothing here serves
   // premium. A project kept on This computer holds such an ask on the premium
@@ -381,7 +380,7 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
   const title = "Fix the ledger footer";
   let id: string | undefined;
   const detail = () =>
-    app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id ?? "");
+    app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id ?? "");
   try {
     // e2e-typed-words: the captain's own ask for a premium model
     const words = "Fix the ledger footer with a premium model.";
@@ -407,7 +406,7 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
     await typeInto(input, words);
     await input.press("Enter");
     await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
-    id = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    id = (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (task) => task.title === title,
     )?.id;
     if (!id) throw new Error("The premium ask filed no task");
@@ -451,7 +450,7 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
 
 test("a task in an Automatic project that requires a system no computer runs waits, and Firstmate hears at once", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-system-");
+  const userDataDir = scratchDir("miko-crew-automatic-system-");
   seedAutomaticProject(userDataDir);
   // INF-720, the captain's Fix 4: INF-653 and INF-665 required Linux, which
   // no computer paired with his runs, and each waited hours on "different
@@ -466,7 +465,7 @@ test("a task in an Automatic project that requires a system no computer runs wai
   const title = "Compare the test failures on main";
   let id: string | undefined;
   const detail = () =>
-    app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id ?? "");
+    app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id ?? "");
   try {
     // e2e-typed-words: the captain's own ask for a comparison on the other system
     const words = "Compare the two test failures on main on the other system.";
@@ -493,7 +492,7 @@ test("a task in an Automatic project that requires a system no computer runs wai
     await typeInto(input, words);
     await input.press("Enter");
     await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
-    const filed = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const filed = (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (task) => task.title === title,
     );
     id = filed?.id;
@@ -537,7 +536,7 @@ test("a task in an Automatic project that requires a system no computer runs wai
 // holds the task in a wait naming it, and Firstmate is told once to ask.
 test("a task in an Automatic project naming a model no computer serves waits, and Firstmate hears once", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-automatic-named-");
+  const userDataDir = scratchDir("miko-crew-automatic-named-");
   seedAutomaticProject(userDataDir);
   const app = await launchApp({ scenarios: [gitStatus], userDataDir, withMockProvider: true });
   const mock = app.mockProvider;
@@ -547,7 +546,7 @@ test("a task in an Automatic project naming a model no computer serves waits, an
   const named = `${MOCK_PROVIDER_ID}/mock-9`;
   let id: string | undefined;
   const detail = () =>
-    app.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id ?? "");
+    app.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id ?? "");
   try {
     // e2e-typed-words: the captain's own ask for the work on a model they name
     const words = "Find why the phone hides the crew, on mock-9.";
@@ -573,7 +572,7 @@ test("a task in an Automatic project naming a model no computer serves waits, an
     await typeInto(input, words);
     await input.press("Enter");
     await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
-    const filed = (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const filed = (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (task) => task.title === title,
     );
     id = filed?.id;
@@ -612,7 +611,7 @@ test("a task in an Automatic project naming a model no computer serves waits, an
 // Real services, account vault, routing and Pi must still reach a coding turn.
 // Only the provider endpoint and git-status response are disposable stand-ins.
 test("upgrading Dynamic routing off keeps work at home on its signed-in account and explicit model", async () => {
-  const userDataDir = scratchDir("infinitary-routing-off-");
+  const userDataDir = scratchDir("miko-crew-routing-off-");
   const beforeAlwaysRoute = MIGRATIONS.indexOf(migrateAlwaysRoute);
   seedAutomaticProject(userDataDir, beforeAlwaysRoute);
   const crew = seedGrokCrew(userDataDir);
@@ -643,7 +642,7 @@ test("upgrading Dynamic routing off keeps work at home on its signed-in account 
     await expect(report).toBeVisible({ timeout: 45_000 });
     const reportText = await report.innerText();
     const detail = await app.page.evaluate(
-      (taskId) => window.infinitary.tasks.detail(taskId),
+      (taskId) => window.mikocrew.tasks.detail(taskId),
       id ?? "",
     );
     expect(detail.model).toBe(`xai/${starterFor("xai", "medium")}`);
@@ -657,12 +656,12 @@ test("upgrading Dynamic routing off keeps work at home on its signed-in account 
     const savedPins = app.page.locator("[data-dormant-pins]");
     await expect(savedPins).toBeVisible();
     await expect(app.page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);
-    const prior = await app.page.evaluate(() => window.infinitary.settings.getRouting());
+    const prior = await app.page.evaluate(() => window.mikocrew.settings.getRouting());
     expect(prior.pins).toEqual([]);
     expect(prior.dormantPins).toEqual([{ provider: "xai", id: "alternate" }]);
     await pressKey(savedPins.getByRole("button", { name: m.settingsModelsRestorePins() }), "Enter");
     await expect(savedPins).toHaveCount(0);
-    expect((await app.page.evaluate(() => window.infinitary.settings.getRouting())).pins).toEqual(
+    expect((await app.page.evaluate(() => window.mikocrew.settings.getRouting())).pins).toEqual(
       prior.dormantPins,
     );
     await test.info().attach("routing-off-startup.json", {

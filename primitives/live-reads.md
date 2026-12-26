@@ -24,7 +24,7 @@ Do not use a read to change anything; a change goes through its owner, usually a
 - The catalog: `readCatalog`, `READ_NAMES`, `ReadEntry`, `ReadInvalidation` and `ReadGrant` in [`../src/shared/reads.ts`](../src/shared/reads.ts), beside the protocol and never in a plugin-only namespace.
 - The executor: `ReadExecutor` in [`../src/renderer/src/plugins/reads/executor.ts`](../src/renderer/src/plugins/reads/executor.ts), with the app's one instance from `appReadExecutor()` in [`../src/renderer/src/plugins/reads/appExecutor.ts`](../src/renderer/src/plugins/reads/appExecutor.ts) and `resyncReads()` in [`../src/renderer/src/plugins/reads/resync.ts`](../src/renderer/src/plugins/reads/resync.ts).
 - The published views: `PUBLISHED_VIEWS`, `registerViewFunctions`, `dropViews`, `createViews` and `migratePublishedViews` in [`../src/core/storage/views.ts`](../src/core/storage/views.ts); the version numbers `SQL_VIEWS_MAJOR` and `SQL_VIEWS_MINOR` in [`../src/shared/sql.ts`](../src/shared/sql.ts).
-- The query engine: `SqlService` in [`../src/core/sql/sqlService.ts`](../src/core/sql/sqlService.ts) over [`../src/core/sql/sqlEngine.ts`](../src/core/sql/sqlEngine.ts), behind the `sql` catalog entry over `inf:sql:query`.
+- The query engine: `SqlService` in [`../src/core/sql/sqlService.ts`](../src/core/sql/sqlService.ts) over [`../src/core/sql/sqlEngine.ts`](../src/core/sql/sqlEngine.ts), behind the `sql` catalog entry over `miko:sql:query`.
 - The panel allowlist: `PANEL_READ_NAMES` and `undeclaredReadMessage` in [`../src/shared/personal/manifest.ts`](../src/shared/personal/manifest.ts).
 
 One writer each: `src/core/storage/views.ts` over view SQL.
@@ -33,7 +33,7 @@ No other file writes a view's SQL, and a plugin's query reaches those names and 
 ## Operations and lifecycle
 
 Each catalog entry maps one name onto a `surface: "core"` channel of [`../src/shared/ipc.ts`](../src/shared/ipc.ts), a strict args schema (a subscriber chooses a parameter, never composes a query), a `toRequest`, and a declared invalidation.
-An invalidation is any of: an `inf:event` predicate (`events`), a push channel (`pushes`), a push whose payload is the value (`valueFromPush`), a push carrying a change folded onto the held value (`deltaFromPush`), a presentation overlay (`presentation`), or a poll (`pollMs`); `sameValue` keeps a re-run that says the same thing from being delivered twice.
+An invalidation is any of: an `miko:event` predicate (`events`), a push channel (`pushes`), a push whose payload is the value (`valueFromPush`), a push carrying a change folded onto the held value (`deltaFromPush`), a presentation overlay (`presentation`), or a poll (`pollMs`); `sameValue` keeps a re-run that says the same thing from being delivered twice.
 `ReadExecutor.subscribe(name, args, listener, grant)` validates the name and args synchronously, reads, and re-reads on each declared invalidation, coalescing bursts to one read per `COALESCE_MS` with exactly one follow-up for an invalidation that lands mid-read.
 A read that started before a pushed value landed is dropped as stale; a delta that cannot apply (a gap, no value yet) falls back to a full read.
 A pushed read (`valueFromPush` or `deltaFromPush`) runs once however many subscribe to the same request: they share one read and one held value, and a subscriber that arrives while it runs is handed that value with no read of its own.
@@ -60,7 +60,7 @@ The catalog deliberately has no card-content read (a plugin must not read other 
 ## Compositions
 
 - Panels declare reads and receive them as `PanelProps.reads` ([panels.md](panels.md)).
-- Frames (card bodies, Observe, framed panels) subscribe over the bridge's `inf.subscribe` ([cards-and-consent.md](cards-and-consent.md) for the card side).
+- Frames (card bodies, Observe, framed panels) subscribe over the bridge's `miko.subscribe` ([cards-and-consent.md](cards-and-consent.md) for the card side).
   A crewmate's card mounts with the reads and views it declared while it is open, through the same `frameReads` shaping a framed panel uses; an ended or past card mounts with none ([the UI plugin system](../docs/ui-plugins.md), "A card's reads").
 - Paired views and a home on another computer reach the same channels by their declared `reach` ([connection](../docs/connection.md)).
 - The task record's facts come from their one writer ([tasks.md](tasks.md)); a read only projects them.
@@ -83,7 +83,7 @@ Unknown values stay unknown in a read and in a view column (a count nobody recor
 - The Knowledge browser reads the `knowledge.*` entries ([knowledge](../docs/knowledge.md), "The reads").
 - Personal panels query `v_usage_v1` through `sql`, taught by the seeded `usage` skill with the `token-watch` fixture.
 - A crewmate's card reads what its `emit_card` declared while it is open ([`../tests/e2e/card-live-reads.spec.ts`](../tests/e2e/card-live-reads.spec.ts)).
-- Panels read the app's settings through `settings.current`: each action catalog line's panel value (`PANEL_SETTINGS` in [`../src/shared/panelSettings.ts`](../src/shared/panelSettings.ts)), answered in core over `inf:settings:current`; a line without one, such as anything naming a project, computer or account, is refused.
+- Panels read the app's settings through `settings.current`: each action catalog line's panel value (`PANEL_SETTINGS` in [`../src/shared/panelSettings.ts`](../src/shared/panelSettings.ts)), answered in core over `miko:settings:current`; a line without one, such as anything naming a project, computer or account, is refused.
   A window on another computer reads the settings its own look holds from that look, and asks the first mate only for the rest (docs/view.md, "The switch and the layout").
 
 ## Checks

@@ -135,7 +135,7 @@ async function goIn(map: Locator, body: FrameLocator, labels: string[]): Promise
 
 test("the map on a card goes in by keys, opens a state machine and turns on a comparison", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-architecture-map-");
+  const userDataDir = scratchDir("miko-crew-architecture-map-");
   await seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

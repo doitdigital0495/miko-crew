@@ -77,7 +77,7 @@ async function goBack(deps: DevStarterDeps, from: string, reinstall: boolean): P
   try {
     await deps.git(["reset", "--keep", from]);
   } catch (error) {
-    deps.say(`Infinitary could not move this copy back to ${short(from)}: ${String(error)}`);
+    deps.say(`Miko Crew could not move this copy back to ${short(from)}: ${String(error)}`);
     return false;
   }
   if (reinstall && (await deps.install()) !== 0) {
@@ -179,6 +179,6 @@ export async function runDevStarter(deps: DevStarterDeps): Promise<number> {
     last = moved.outcome;
     if (moved.outcome.outcome === "updated")
       unproven = { from: request.from, to: request.to, reinstall: moved.reinstall };
-    deps.say("Starting Infinitary again.");
+    deps.say("Starting Miko Crew again.");
   }
 }

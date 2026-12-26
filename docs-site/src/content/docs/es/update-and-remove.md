@@ -1,32 +1,32 @@
 ---
 source:
   start:
-    "78e6646d23bafc62"
+    "4467a90431a8b51d"
   "#when-a-new-version-is-out":
-    "d311cf916f598c83"
+    "60c47aa26b5e9584"
   "#a-mac-copy-from-the-downloads-page":
-    "fd5b2b314d8b1410"
+    "8bce4d8078600ce1"
   "#a-mac-copy-from-homebrew":
-    "c6ad36d0920072a7"
+    "01543bf8dff334d3"
   "#linux":
-    "e0ce30057f1435ea"
+    "75bb3bfdfc7007aa"
   "#windows":
-    "87eab9a58ad7fddf"
+    "98fb1f93516bb77f"
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "1405c36a95fea1a7"
-  "#remove-infinitary":
-    "6e29f8f528dc984c"
+    "77bb816f1c0af595"
+  "#remove-miko-crew":
+    "a9f6e33831a98126"
   "#what-deletes-your-saved-work":
-    "349e8a9a01aed78c"
-  "#reset-infinitary":
-    "a7ac295a17a2ec48"
-title: Actualizar y quitar Infinitary
-description: Cómo recibe cada tipo de instalación una nueva versión estable, y cómo quitar Infinitary conservando tu trabajo guardado.
+    "f88a164f3e32925d"
+  "#reset-miko-crew":
+    "80958896b036b1c1"
+title: Actualizar y quitar Miko Crew
+description: Cómo recibe cada tipo de instalación una nueva versión estable, y cómo quitar Miko Crew conservando tu trabajo guardado.
 ---
 
-Infinitary busca una nueva versión estable cada pocas horas.
+Miko Crew busca una nueva versión estable cada pocas horas.
 Buscar no descarga nada, y no se instala nada hasta que lo eliges.
 Una actualización conserva tu trabajo guardado.
 
@@ -40,28 +40,28 @@ Para buscar tú mismo, usa cualquiera de estas opciones:
 
 - **Buscar actualizaciones** en **Versión**, en Configuración → **General**.
 - **Buscar actualizaciones** en la búsqueda de comandos.
-- En una Mac, **Buscar actualizaciones…** en el menú Infinitary.
+- En una Mac, **Buscar actualizaciones…** en el menú Miko Crew.
 
-Lo que hay que hacer a continuación depende de cómo instalaste Infinitary.
+Lo que hay que hacer a continuación depende de cómo instalaste Miko Crew.
 
 ## Una copia para Mac de la página de descargas {#a-mac-copy-from-the-downloads-page}
 
 1. Presiona **Actualizar y reiniciar**.
-2. Infinitary descarga la nueva versión y comprueba su suma de comprobación y su firma de Apple.
+2. Miko Crew descarga la nueva versión y comprueba su suma de comprobación y su firma de Apple.
 3. Guarda el trabajo de tu tripulación.
    El trabajo en curso termina primero lo que está ejecutando, así que no se pierde nada.
-4. Infinitary se reinicia en la nueva versión y retoma el trabajo que la actualización pausó.
+4. Miko Crew se reinicia en la nueva versión y retoma el trabajo que la actualización pausó.
 
 Mientras espera al trabajo en curso, **Actualizar más tarde** deja la actualización para cuando vuelvas a elegirla.
 Tu trabajo sigue adelante.
 
-Si después de 2 minutos sigue habiendo trabajo en curso, Infinitary lo detiene donde está y actualiza.
+Si después de 2 minutos sigue habiendo trabajo en curso, Miko Crew lo detiene donde está y actualiza.
 Ese trabajo continúa después del reinicio.
 
-Si Infinitary no pudo terminar de reiniciarse, el botón dice **Reiniciar**.
+Si Miko Crew no pudo terminar de reiniciarse, el botón dice **Reiniciar**.
 Vuelve a presionarlo cuando se detenga tu trabajo en curso.
 
-Infinitary solo se actualiza a sí mismo desde Aplicaciones.
+Miko Crew solo se actualiza a sí mismo desde Aplicaciones.
 Si se ejecuta desde la imagen de disco, arrástralo a Aplicaciones, expulsa la imagen de disco y abre la copia de Aplicaciones.
 
 ## Una copia para Mac de Homebrew {#a-mac-copy-from-homebrew}
@@ -74,18 +74,18 @@ brew update && brew upgrade --cask infinitary-labs/tap/infinitary
 ```
 
 Ejecútalo en Terminal.
-Homebrew cierra Infinitary mientras lo reemplaza, así que vuelve a abrir Infinitary cuando termine.
+Homebrew cierra Miko Crew mientras lo reemplaza, así que vuelve a abrir Miko Crew cuando termine.
 
 ## Linux {#linux}
 
 - **Ubuntu, Debian, Fedora y openSUSE**, desde el paquete .deb o .rpm: presiona **Instalar**.
-  Infinitary descarga la nueva versión, la comprueba, guarda el trabajo de tu tripulación y te pide la contraseña, y luego vuelve a iniciarse.
+  Miko Crew descarga la nueva versión, la comprueba, guarda el trabajo de tu tripulación y te pide la contraseña, y luego vuelve a iniciarse.
   Para que deje de pedirte la contraseña, marca una vez **Desde ahora, instalar las actualizaciones sin contraseña** junto a **Instalar**.
   La contraseña se te pide esa única vez, y las actualizaciones siguientes se instalan sin contraseña, también desde otra computadora y en una computadora que agregaste.
   En una computadora sin pantalla, ejecuta una vez en una terminal ahí la línea que Configuración → **General** muestra en **Versión**, con **Copiar línea**.
-  **Desactivar** en **Versión** vuelve a pedir la contraseña desde la próxima actualización, y quitar Infinitary quita el permiso.
+  **Desactivar** en **Versión** vuelve a pedir la contraseña desde la próxima actualización, y quitar Miko Crew quita el permiso.
 - **Una AppImage**: presiona **Instalar**.
-  Infinitary reemplaza el archivo AppImage por la nueva versión y vuelve a iniciarse, sin contraseña.
+  Miko Crew reemplaza el archivo AppImage por la nueva versión y vuelve a iniciarse, sin contraseña.
   Necesita poder cambiar la carpeta en la que está la AppImage.
 - **Arch, Omarchy y NixOS** se actualizan a través de su propio gestor de paquetes.
   El aviso muestra el comando, con **Copiar comando**; ejecútalo en una terminal.
@@ -96,8 +96,8 @@ El aviso muestra entonces un comando que instala la misma versión a mano.
 ## Windows {#windows}
 
 1. Presiona **Actualizar y reiniciar**.
-2. Infinitary descarga el nuevo instalador, comprueba su suma de comprobación y guarda el trabajo de tu tripulación.
-3. Infinitary se cierra, el instalador lo reemplaza e Infinitary vuelve a abrirse en la nueva versión.
+2. Miko Crew descarga el nuevo instalador, comprueba su suma de comprobación y guarda el trabajo de tu tripulación.
+3. Miko Crew se cierra, el instalador lo reemplaza e Miko Crew vuelve a abrirse en la nueva versión.
 
 Si la instalación no puede terminar, no cambia nada y el trabajo de tu tripulación sigue adelante.
 
@@ -127,55 +127,55 @@ Una copia de Homebrew ejecuta su actualización de Homebrew en cuanto Homebrew o
 Cuando esa app no puede actualizarse por sí sola, como una copia de un paquete .deb o .rpm, que pide una contraseña, su fila y una tarjeta dicen qué hacer ahí.
 
 Desde una computadora que controla a tu primer oficial, también puedes actualizar la computadora donde vive tu primer oficial.
-Configuración → **General** tiene una fila para Infinitary en esa computadora.
+Configuración → **General** tiene una fila para Miko Crew en esa computadora.
 Cuando esa computadora tiene una actualización lista, presiona **Actualizar** seguido de su nombre.
-Infinitary pregunta primero: nombra el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
+Miko Crew pregunta primero: nombra el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
 Mientras se guarda ese trabajo, **Actualizar más tarde** deja la actualización para después.
 Tu teléfono también puede iniciar esa actualización, después de preguntarte primero.
 Consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).
 
-## Quitar Infinitary {#remove-infinitary}
+## Quitar Miko Crew {#remove-miko-crew}
 
-Quitar la app deja tu trabajo guardado en su lugar, así que al volver a instalar Infinitary sigues donde lo dejaste.
+Quitar la app deja tu trabajo guardado en su lugar, así que al volver a instalar Miko Crew sigues donde lo dejaste.
 Si esta computadora hace trabajo para otra, presiona primero **Salir** en Configuración → **Dispositivos**.
 
-- **Una copia para Mac de la página de descargas**: cierra Infinitary y muévelo de Aplicaciones a la Papelera.
+- **Una copia para Mac de la página de descargas**: cierra Miko Crew y muévelo de Aplicaciones a la Papelera.
 - **Una copia para Mac de Homebrew**: ejecuta `brew uninstall --cask infinitary` en Terminal.
   Nunca agregues `--zap`: borra tu trabajo guardado.
 - **Linux**: quita el paquete con el instalador de software o el gestor de paquetes con el que lo instalaste.
   Para una AppImage, borra el archivo.
-- **Windows**: en Configuración de Windows → **Aplicaciones** → **Aplicaciones instaladas**, elige **Desinstalar** en el menú de Infinitary.
+- **Windows**: en Configuración de Windows → **Aplicaciones** → **Aplicaciones instaladas**, elige **Desinstalar** en el menú de Miko Crew.
 
 Tu trabajo guardado se queda en `~/Library/Application Support/infinitary` en una Mac, en `~/.config/infinitary` en Linux, y en `%APPDATA%\infinitary` en Windows.
 
 ### Qué elimina tu trabajo guardado {#what-deletes-your-saved-work}
 
-Esto elimina esa carpeta, y lo que Infinitary guardaba ahí se va con ella:
+Esto elimina esa carpeta, y lo que Miko Crew guardaba ahí se va con ella:
 
 - `brew uninstall --zap`.
 - Una app desinstaladora que también quita los archivos de soporte de una app.
 - Mover la propia carpeta a la Papelera, o eliminarla.
-- **Restablecer Infinitary**, que está para empezar de nuevo: consulta [Restablecer Infinitary](#reset-infinitary).
+- **Restablecer Miko Crew**, que está para empezar de nuevo: consulta [Restablecer Miko Crew](#reset-miko-crew).
 
 En una computadora que hace trabajo para otra, esa carpeta contiene la clave propia de la computadora, sus copias de trabajo y los archivos de sus tareas.
 Sin ella, la computadora se vuelve a unir como una entrada nueva, y el trabajo que no había traído se pierde.
 Consulta [Una computadora aparece dos veces](/es/troubleshooting/#a-computer-is-listed-twice).
 
-## Restablecer Infinitary {#reset-infinitary}
+## Restablecer Miko Crew {#reset-miko-crew}
 
-**Restablecer Infinitary**, una fila de Configuración → **General**, devuelve Infinitary en esta computadora al estado en que quedó al instalarlo, y conserva la app.
-Elimina todo lo que Infinitary guarda en esta computadora, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados.
+**Restablecer Miko Crew**, una fila de Configuración → **General**, devuelve Miko Crew en esta computadora al estado en que quedó al instalarlo, y conserva la app.
+Elimina todo lo que Miko Crew guarda en esta computadora, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados.
 Los proyectos en tus propias carpetas conservan todos sus archivos y commits.
 Para borrar solo las tareas, usa **Eliminar los datos de las tareas**, la fila de arriba.
 
 1. Presiona **Restablecer**.
-   Infinitary dice qué elimina y cuántas tareas abiertas se detienen.
-2. Presiona **Restablecer Infinitary**, o **Conservar todo** para no cambiar nada.
+   Miko Crew dice qué elimina y cuántas tareas abiertas se detienen.
+2. Presiona **Restablecer Miko Crew**, o **Conservar todo** para no cambiar nada.
 3. Confirma que eres tú como te lo pida tu computadora, por ejemplo con Touch ID o tu contraseña.
-4. Infinitary se cierra y luego se abre en la pantalla de bienvenida, como recién instalado.
+4. Miko Crew se cierra y luego se abre en la pantalla de bienvenida, como recién instalado.
 
 Una computadora que hace trabajo para otra sale de esa computadora como parte de su restablecimiento.
-En una computadora que controla a tu primer oficial, la fila restablece Infinitary en las dos computadoras: esta y la computadora donde vive tu primer oficial.
+En una computadora que controla a tu primer oficial, la fila restablece Miko Crew en las dos computadoras: esta y la computadora donde vive tu primer oficial.
 Si aquella no responde, no se restablece nada en ninguna de las dos.
 
-Cuando Infinitary no puede abrirse, aún puedes restablecerlo: consulta [Infinitary no pudo iniciarse](/es/troubleshooting/#infinitary-could-not-start).
+Cuando Miko Crew no puede abrirse, aún puedes restablecerlo: consulta [Miko Crew no pudo iniciarse](/es/troubleshooting/#miko-crew-could-not-start).

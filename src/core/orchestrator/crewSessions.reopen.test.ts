@@ -650,9 +650,7 @@ describe("CrewSupervisor", () => {
         .timeline(taskId)
         .filter((event) => event.kind === "note" && event.text?.startsWith("paused while"))
         .map((event) => event.text);
-      expect(notes).toEqual([
-        expect.stringMatching(/^paused while Infinitary on .+ is restarted$/),
-      ]);
+      expect(notes).toEqual([expect.stringMatching(/^paused while Miko Crew on .+ is restarted$/)]);
       await h.supervisor.disposeAll();
     });
 
@@ -811,9 +809,9 @@ describe("CrewSupervisor", () => {
         // One turn carries it on, with why it stopped before the words that waited.
         expect(resumed.promptCalls).toHaveLength(1);
         const served = resumed.promptCalls[0] ?? "";
-        expect(served).toContain("while Infinitary was updated");
+        expect(served).toContain("while Miko Crew was updated");
         expect(served).toContain("Mention the new keys too");
-        expect(served.indexOf("while Infinitary was updated")).toBeLessThan(
+        expect(served.indexOf("while Miko Crew was updated")).toBeLessThan(
           served.indexOf("Mention the new keys too"),
         );
         await fresh.disposeAll();
@@ -1507,7 +1505,7 @@ describe("CrewSupervisor", () => {
 
   it("carries a crewmate whose conversation renewed under changed instructions into its new one", async () => {
     // The earlier conversation's saved transcript, which the crewmate is pointed at.
-    const earlier = join(scratchDir("infinitary-renewed-"), "earlier.jsonl");
+    const earlier = join(scratchDir("miko-crew-renewed-"), "earlier.jsonl");
     writeFileSync(earlier, "");
     const renewal = { from: earlier, changed: ["prompt"] as const };
     const crewmate = fakeCrewmate({
@@ -1578,7 +1576,7 @@ describe("CrewSupervisor", () => {
   it("serves a renewed conversation's reason once after a restart before a clean turn (INF-416 piece B)", async () => {
     // INF-416 piece B: the reason is a once-named lane wake, not memory, so a
     // quit before the turn ends clean still serves it, and only on that turn.
-    const earlier = join(scratchDir("infinitary-renewed-restart-"), "earlier.jsonl");
+    const earlier = join(scratchDir("miko-crew-renewed-restart-"), "earlier.jsonl");
     writeFileSync(earlier, "");
     const renewal = { from: earlier, changed: ["prompt"] as const };
     const crewmate = fakeCrewmate({

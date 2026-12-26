@@ -55,7 +55,7 @@ const EMULATORS = {
   needs: [],
 };
 const DEVICES_QUESTION =
-  '<fieldset data-inf-options-only><legend>Where should the journeys run?</legend><label><input type="radio" name="devices" value="lab" required> Real devices in a device lab</label><label><input type="radio" name="devices" value="emulators"> Emulators</label></fieldset>';
+  '<fieldset data-miko-options-only><legend>Where should the journeys run?</legend><label><input type="radio" name="devices" value="lab" required> Real devices in a device lab</label><label><input type="radio" name="devices" value="emulators"> Emulators</label></fieldset>';
 const ANDROID_PLAN = {
   body: `<p>Run the Android journeys.</p>${DEVICES_QUESTION}`,
   parts: [EMULATORS, DEVICE_LAB],
@@ -163,12 +163,12 @@ describe("a plan's step with a when", () => {
       body: `<p>Run the Android journeys.</p>${DEVICES_QUESTION}`,
       required_actions: [BILLING],
     });
-    const panel = h.plan.body.slice(h.plan.body.indexOf("data-inf-plan-steps"));
+    const panel = h.plan.body.slice(h.plan.body.indexOf("data-miko-plan-steps"));
     expect(panel).toContain(BILLING.title);
     expect(panel).toContain("Only if you choose “Real devices in a device lab”");
 
     const plain = await plannerWithPlanCard();
-    expect(plain.plan.body).not.toContain("data-inf-plan-steps");
+    expect(plain.plan.body).not.toContain("data-miko-plan-steps");
   });
 
   it("is refused on a card that is not a plan's", async () => {

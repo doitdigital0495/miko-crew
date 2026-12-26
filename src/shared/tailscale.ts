@@ -88,17 +88,17 @@ export const COMPUTER_TAILNET_CHANGE = "computer-tailnet";
 
 /** Orders the home asks a connected work computer for its own built-in Tailscale device. */
 export const tailscaleOrders = {
-  "inf:tailscale:status": {
+  "miko:tailscale:status": {
     effect: "read",
     request: z.tuple([]),
     response: tailscaleStatusSchema,
   },
-  "inf:tailscale:set": {
+  "miko:tailscale:set": {
     effect: "change",
     request: z.tuple([z.strictObject({ enabled: z.boolean() })]),
     response: tailscaleStatusSchema,
   },
-  "inf:tailscale:logout": {
+  "miko:tailscale:logout": {
     effect: "change",
     request: z.tuple([]),
     response: tailscaleStatusSchema,

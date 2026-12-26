@@ -48,7 +48,7 @@ export type JobExit = {
    * ended the Claude client it ran in (`CrewSupervisor`). `crash`: the run
    * ended without its stop, so the command may have run on, even to the
    * end. `client`: a Claude client's background task, which ended with its
-   * client while Infinitary ran on (`CrewSupervisor`, `SessionHost`).
+   * client while Miko Crew ran on (`CrewSupervisor`, `SessionHost`).
    */
   interrupted?: "quit" | "crash" | "client";
   /** Its owner stopped it by its id (`JobManager.stopOwned`): it exited, on that stop's signal. */
@@ -162,7 +162,7 @@ export type JobManagerOptions = {
    * Where each shell's own process group is kept for its owner, after the
    * shell ends, so a program it left running is still known as the crew's
    * (docs/axi-commands.md, "Never the crew's"). The home keeps them, where
-   * the Infinitary command's door reads them; absent keeps none.
+   * the Miko Crew command's door reads them; absent keeps none.
    */
   shellGroups?: Pick<ShellGroups, "add">;
   /** This computer's process table (tests); absent reads it (`readProcesses`). */

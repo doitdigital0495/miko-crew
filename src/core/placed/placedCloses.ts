@@ -42,21 +42,21 @@ export class PlacedCloses {
   async removeClosedTaskFiles(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-files">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-files">> {
     if (!record.deviceId || !TaskService.isClosed(record))
       throw new Error("This task is not closed on another computer.");
     const deviceId = record.deviceId;
     if (!this.options.devices.inReach(deviceId))
       throw new Error("This task's computer is out of reach.");
     await this.closeThere(deviceId, record.id);
-    const result = await this.options.devices.ask(deviceId, "inf:session:clean-files", [
+    const result = await this.options.devices.ask(deviceId, "miko:session:clean-files", [
       {
         orderId: `clean-files:${record.id}:${record.closedAt}`,
         task: record.id,
         ...(keep ? { keep } : {}),
       },
     ]);
-    return workOrders["inf:session:clean-files"].response.parse(result);
+    return workOrders["miko:session:clean-files"].response.parse(result);
   }
 
   /**
@@ -68,7 +68,7 @@ export class PlacedCloses {
   async removeClosedTaskTemp(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-temp">> {
+  ): Promise<WorkOrderResponse<"miko:session:clean-temp">> {
     if (!record.deviceId || !TaskService.isClosed(record))
       throw new Error("This task is not closed on another computer.");
     const deviceId = record.deviceId;
@@ -78,14 +78,14 @@ export class PlacedCloses {
     if (!speaksTempCleanup(version))
       throw new Error("This computer needs an update before temporary files can be removed.");
     await this.closeThere(deviceId, record.id);
-    const result = await this.options.devices.ask(deviceId, "inf:session:clean-temp", [
+    const result = await this.options.devices.ask(deviceId, "miko:session:clean-temp", [
       {
         orderId: `clean-temp:${record.id}:${record.closedAt}`,
         task: record.id,
         ...(keep ? { keep } : {}),
       },
     ]);
-    return workOrders["inf:session:clean-temp"].response.parse(result);
+    return workOrders["miko:session:clean-temp"].response.parse(result);
   }
 
   /**
@@ -108,7 +108,7 @@ export class PlacedCloses {
     const keeps =
       (record?.status === "done" || record?.status === "dropped") &&
       keepsAtClose(record.closedReason) === "keep";
-    const answer = await this.options.devices.ask(deviceId, "inf:session:close", [
+    const answer = await this.options.devices.ask(deviceId, "miko:session:close", [
       {
         orderId,
         task,
@@ -117,7 +117,7 @@ export class PlacedCloses {
         ...(keeps ? { keeps: "keep" as const } : {}),
       },
     ]);
-    const parsed = workOrders["inf:session:close"].response.safeParse(answer);
+    const parsed = workOrders["miko:session:close"].response.safeParse(answer);
     const report = parsed.success ? parsed.data.leftovers : undefined;
     // An order asked again is answered as it was: its report is noted once.
     const noted = `${deviceId}:${orderId}`;

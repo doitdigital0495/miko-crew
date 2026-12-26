@@ -4,7 +4,7 @@ import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 /**
  * The permission mode a Claude session asks its client for, chosen from the
  * three keys of the client's policy that decide which modes it accepts
- * (docs/harness-policies.md, "Claude Code's policy"). Infinitary is the
+ * (docs/harness-policies.md, "Claude Code's policy"). Miko Crew is the
  * harness and adopts no vendor's policy, but the Claude client enforces its
  * company's managed tier inside every session, so a session asks only for a
  * mode that tier allows and the crew keeps working inside it.
@@ -21,7 +21,7 @@ export type ClaudeModePolicy = {
   /**
    * The command hooks the managed tier itself runs in every session, by
    * `clientHookKey`; none when it sets `disableAllHooks`. An organization's
-   * hook Infinitary would run as well is left to the client, so it runs once.
+   * hook Miko Crew would run as well is left to the client, so it runs once.
    */
   clientHooks?: readonly string[];
 };
@@ -105,10 +105,10 @@ export function claudeModePolicy(effective: Settings | undefined): ClaudeModePol
 
 /**
  * Bypass when the policy allows it, whatever the crew's approval mode:
- * Infinitary's own action gate decides each crewmate call in every client
+ * Miko Crew's own action gate decides each crewmate call in every client
  * mode (docs/action-gate.md, "Claude"). Otherwise a crewmate asks for the
  * client's auto mode, where the client's own reviewer decides each action
- * under the company's rules and Infinitary's reviewer stands aside, and
+ * under the company's rules and Miko Crew's reviewer stands aside, and
  * ask-first mode only when auto mode is off too; there the gate answers
  * each of the client's prompts. A session that calls only the app's tools
  * stays in ask-first mode with the app's allow rule, unless the policy

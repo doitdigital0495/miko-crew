@@ -112,7 +112,7 @@ function project() {
     "docs/meter.md": "# Meter\n",
     [JOURNEY]: 'import { reading } from "../../src/meter";\n\ntest("reads", () => reading());\n',
   });
-  git("checkout", "-q", "-b", "inf/meter");
+  git("checkout", "-q", "-b", "miko/meter");
   const proved = write({
     [JOURNEY]:
       'import { reading } from "../../src/meter";\n\ntest("reads the meter", () => reading());\n',
@@ -162,7 +162,7 @@ async function step(
 /** Rebase the branch onto main, then run the code checks' step on it as ci.yml does. */
 async function stepAfterRebase(at: ReturnType<typeof project>) {
   at.git("update-ref", "refs/remotes/origin/main", "main");
-  at.git("checkout", "-q", "inf/meter");
+  at.git("checkout", "-q", "miko/meter");
   at.git("rebase", "-q", "main");
   const head = at.git("rev-parse", "HEAD");
   const ran = await step(
@@ -201,17 +201,17 @@ describe("an earlier journey proof across a rebase (scripts/journey-status.ts)",
     const remote = join(scratchDir("journey-status-remote-"), "origin.git");
     at.git("clone", "-q", "--bare", ".", remote);
     at.git("remote", "add", "origin", remote);
-    at.git("checkout", "-q", "inf/meter");
+    at.git("checkout", "-q", "miko/meter");
     at.git("rebase", "-q", "main");
     const head = at.git("rev-parse", "HEAD");
     const ran = await step(
       at,
       ["branch", "--base", at.git("merge-base", "main", "HEAD")],
       at.proved,
-      { GITHUB_REF_NAME: "1/merge", GITHUB_HEAD_REF: "inf/meter", CHANGE_HEAD: head },
+      { GITHUB_REF_NAME: "1/merge", GITHUB_HEAD_REF: "miko/meter", CHANGE_HEAD: head },
     );
     expect(ran.code).toBe(0);
-    expect(ran.asked.some((url) => url.includes("branch=inf%2Fmeter"))).toBe(true);
+    expect(ran.asked.some((url) => url.includes("branch=miko%2Fmeter"))).toBe(true);
     expect(ran.posted).toEqual([
       {
         sha: head,
@@ -232,12 +232,12 @@ describe("an earlier journey proof across a rebase (scripts/journey-status.ts)",
     at.git("checkout", "-q", "main");
     at.write({ "docs/other.md": "# Other\n" });
     const mainTip = at.write({ "docs/more.md": "# More\n" });
-    at.git("checkout", "-q", "inf/meter");
+    at.git("checkout", "-q", "miko/meter");
     const change = at.write({ "docs/meter.md": "# Meter\n\nHow to read it.\n" });
     // The pull request's merge commit lives on its own branch, so main stays
     // where it was and the proof's version is not yet reachable from main.
     at.git("checkout", "-q", "-b", "1-merge", mainTip);
-    at.git("merge", "-q", "--no-ff", "-m", "Merge the change", "inf/meter");
+    at.git("merge", "-q", "--no-ff", "-m", "Merge the change", "miko/meter");
     const remote = join(scratchDir("journey-status-remote-"), "origin.git");
     at.git("clone", "-q", "--bare", ".", remote);
     const checkout = join(scratchDir("journey-status-shallow-"), "checkout");
@@ -264,7 +264,7 @@ describe("an earlier journey proof across a rebase (scripts/journey-status.ts)",
     ).toBe("");
     const ran = await step({ ...at, dir: checkout }, ["branch", "--base", mainTip], at.proved, {
       GITHUB_REF_NAME: "1/merge",
-      GITHUB_HEAD_REF: "inf/meter",
+      GITHUB_HEAD_REF: "miko/meter",
       CHANGE_HEAD: change,
     });
     expect(ran.code).toBe(0);
@@ -312,11 +312,11 @@ describe("a branch built on a practice version (scripts/journey-status.ts)", () 
     at.git("update-ref", "refs/remotes/origin/main", "main");
     // Another change's approved version, carried by the practice version the
     // branch is built on, reaches the dial journey.
-    at.git("checkout", "-q", "-b", "inf/dial");
+    at.git("checkout", "-q", "-b", "miko/dial");
     const practice = at.write({
       "src/dial.ts": "export function turn(): number {\n  return 2;\n}\n",
     });
-    at.git("checkout", "-q", "-b", "inf/meter-on-dial");
+    at.git("checkout", "-q", "-b", "miko/meter-on-dial");
     at.write({ "src/meter.ts": "export function reading(): number {\n  return 3;\n}\n" });
 
     // ci.yml's code checks, with the base its change-base step found.

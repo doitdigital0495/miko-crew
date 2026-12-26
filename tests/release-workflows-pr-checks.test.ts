@@ -1053,7 +1053,7 @@ describe("public CI admission", () => {
   const hostedLabel = /^(ubuntu-2\d\.04|macos-\d+|windows-20\d\d)$/;
 
   it("starts an outside pull request's checks, never the batch, even on a batch-like branch", () => {
-    for (const branch of ["inf/ordinary", "infinitary-batch/reviewed"])
+    for (const branch of ["miko/ordinary", "infinitary-batch/reviewed"])
       expect(admitted(contributor, branch), branch).toEqual([
         STARTED,
         ["build-and-check"],
@@ -1063,7 +1063,7 @@ describe("public CI admission", () => {
   });
 
   it("runs every job an outside pull request reaches on GitHub's own machines", () => {
-    const github = pullRequest(contributor, "inf/ordinary");
+    const github = pullRequest(contributor, "miko/ordinary");
     const reached: string[] = [];
     const runner = (
       where: string,
@@ -1078,6 +1078,10 @@ describe("public CI admission", () => {
       reached.push(`${where} ${label}`);
       expect(label, where).toMatch(hostedLabel);
     };
+    // The Mac part a request of its own would send to the project's Mac.
+    const chosen = {
+      "choose-journeys": { outputs: { mac: JSON.stringify([{ projectMac: true }]) } },
+    };
     /** Each matrix a job's lanes take, from its declared values or its expression. */
     const lanes = (job: Job, inputs: Record<string, unknown>): Record<string, unknown>[] => {
       const matrix = job.strategy?.matrix;
@@ -1086,7 +1090,7 @@ describe("public CI admission", () => {
       for (const [key, declared] of Object.entries(matrix)) {
         const value =
           typeof declared === "string" && declared.includes("${{")
-            ? workflowValue(declared, { github, inputs, vars: ownMachines })
+            ? workflowValue(declared, { github, inputs, vars: ownMachines, needs: chosen })
             : declared;
         if (!Array.isArray(value)) continue;
         if (key === "include") rows.push(...value);
@@ -1173,7 +1177,7 @@ describe("public CI admission", () => {
     // The edited journeys' rounds reached hosted Ubuntu and GitHub's Mac, and
     // the request-replacing job, which only a request needs, took none.
     expect(reached).toContain(".github/workflows/journeys.yml:choose-journeys ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys macos-15");
+    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys true macos-15");
     expect(reached.some((line) => line.includes("replace-older-request"))).toBe(false);
     expect(reached).toContain(".github/workflows/linux-startup.yml:runtime-facts ubuntu-24.04");
     expect(reached).toContain(".github/workflows/windows.yml:build windows-2025");
@@ -1246,7 +1250,7 @@ describe("public CI admission", () => {
 
   it("keeps the ordinary and swept internal PR routes, and starts no contributor job", () => {
     // The journey list starts on an internal pull request, and on no batch or outside one.
-    expect(admitted(repository, "inf/ordinary")).toEqual([
+    expect(admitted(repository, "miko/ordinary")).toEqual([
       [...STARTED, "journeys-list"],
       ["build-and-check"],
       [],
@@ -1258,7 +1262,7 @@ describe("public CI admission", () => {
       ["checks"],
       [],
     ]);
-    expect(admitted("someone/infinitary", "inf/ordinary")[0]).not.toContain("journeys-list");
+    expect(admitted("someone/infinitary", "miko/ordinary")[0]).not.toContain("journeys-list");
   });
 });
 
@@ -1342,14 +1346,14 @@ if (refused.length > 0) {
 
   it("refuses a branch's note that main's newer rules refuse, reading main's notes beside the branch's", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "inf/left-early");
+    git("checkout", "-q", "-b", "miko/left-early");
     commit({ "release-notes/changes/branch.json": "no docs page named\n" });
     git("checkout", "-q", "main");
     commit({
       "scripts/release-notes.ts": MAIN_RULES,
       "release-notes/changes/later.json": "pages\n",
     });
-    git("checkout", "-q", "inf/left-early");
+    git("checkout", "-q", "miko/left-early");
     const main = git("rev-parse", "main");
     expect(step()).toEqual({
       status: 1,
@@ -1369,14 +1373,14 @@ if (refused.length > 0) {
 
   it("reads a branch that does not merge onto main with its own rules, and says why", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "inf/conflicting");
+    git("checkout", "-q", "-b", "miko/conflicting");
     commit({
       "shared.txt": "branch\n",
       "release-notes/changes/branch.json": "no docs page named\n",
     });
     git("checkout", "-q", "main");
     commit({ "scripts/release-notes.ts": MAIN_RULES, "shared.txt": "main\n" });
-    git("checkout", "-q", "inf/conflicting");
+    git("checkout", "-q", "miko/conflicting");
     const run = step();
     expect(run).toMatchObject({
       status: 0,
@@ -1425,7 +1429,7 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
   const PAGES_CHECK = `console.log("pages read " + process.argv.slice(2).join(" "));\n`;
 
   function scratch() {
-    const dir = scratchDir("infinitary-languages-step-");
+    const dir = scratchDir("miko-crew-languages-step-");
     const env = {
       PATH: process.env.PATH,
       HOME: dir,
@@ -1481,14 +1485,14 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
 
   it("refuses a branch's word that a language main gained after the branch left it lacks", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "inf/left-early");
+    git("checkout", "-q", "-b", "miko/left-early");
     commit({
       "words/en.txt": "Accounts\nProjects\n",
       "words/es.txt": "Accounts (es)\nProjects (es)\n",
     });
     git("checkout", "-q", "main");
     commit({ "languages.txt": "es\nvi\n", "words/vi.txt": "Accounts (vi)\n" });
-    git("checkout", "-q", "inf/left-early");
+    git("checkout", "-q", "miko/left-early");
     const failed = step();
     expect(failed).toMatchObject({ status: 1, stderr: "vi lacks Projects" });
     expect(failed.stdout.split("\n")).toEqual([
@@ -1508,7 +1512,7 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
 
   it("runs nothing more on a version that already holds main", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "inf/up-to-date");
+    git("checkout", "-q", "-b", "miko/up-to-date");
     commit({ "words/en.txt": "Accounts\nProjects\n" });
     expect(step()).toEqual({
       status: 0,
@@ -1519,11 +1523,11 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
 
   it("leaves a branch that does not merge onto main to its own check, and says why", () => {
     const { git, commit, step } = scratch();
-    git("checkout", "-q", "-b", "inf/conflicting");
+    git("checkout", "-q", "-b", "miko/conflicting");
     commit({ "shared.txt": "branch\n", "words/en.txt": "Accounts\nProjects\n" });
     git("checkout", "-q", "main");
     commit({ "shared.txt": "main\n", "languages.txt": "es\nvi\n" });
-    git("checkout", "-q", "inf/conflicting");
+    git("checkout", "-q", "miko/conflicting");
     const run = step();
     expect(run).toMatchObject({ status: 0, stderr: "" });
     expect(run.stdout).toBe(
@@ -1572,13 +1576,13 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
         steps: { base: { outputs: { batch } } },
       }) === true;
     // An internal pull request starts the list; a batch's and an outside contributor's pull request do not.
-    expect(starts(pull(repo, "inf/ordinary"), false)).toBe(true);
+    expect(starts(pull(repo, "miko/ordinary"), false)).toBe(true);
     expect(starts(pull(repo, "infinitary-batch/reviewed"), false)).toBe(false);
-    expect(starts(pull("someone/infinitary", "inf/ordinary"), false)).toBe(false);
+    expect(starts(pull("someone/infinitary", "miko/ordinary"), false)).toBe(false);
     // A request starts it only when it names the branch check, and a held batch's fix requests no journey.
     expect(starts({ event_name: "workflow_dispatch", repository: repo }, true)).toBe(true);
     expect(starts({ event_name: "workflow_dispatch", repository: repo }, false)).toBe(false);
-    expect(starts(pull(repo, "inf/ordinary"), false, "c".repeat(40))).toBe(false);
+    expect(starts(pull(repo, "miko/ordinary"), false, "c".repeat(40))).toBe(false);
   });
 
   it("requests the listed journeys once journeys-list reads the list, and cancels them when code-checks fails", () => {
@@ -1655,8 +1659,8 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(workflowValue(covers?.env?.BASE ?? "", { inputs: {} })).toBe("origin/main");
     const reads = (event_name: string, ref: string, hosted = false) =>
       workflowValue(covers?.if ?? "", { github: { event_name, ref }, inputs: { hosted } });
-    expect(reads("push", "refs/heads/inf/x")).toBe(true);
-    expect(reads("workflow_dispatch", "refs/heads/inf/x")).toBe(true);
+    expect(reads("push", "refs/heads/miko/x")).toBe(true);
+    expect(reads("workflow_dispatch", "refs/heads/miko/x")).toBe(true);
     expect(reads("push", "refs/heads/main")).toBe(false);
     // A task's pull request marks its own journeys; a contributor's hosted call marks nothing.
     expect(reads("pull_request", "refs/pull/1/merge")).toBe(true);

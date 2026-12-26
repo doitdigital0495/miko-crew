@@ -8,7 +8,7 @@ import { expandDock, nowFrame, nowRow, recordBarButton, recordCard } from "./rai
 import { focusOn, pressKey, untilFocused } from "./windowKeys";
 
 test("keyboard Start again replaces dropped work, moves its wait and leaves the old record closed", async () => {
-  const userDataDir = scratchDir("infinitary-start-again-");
+  const userDataDir = scratchDir("miko-crew-start-again-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const old = seedTask(tasks, {
@@ -51,21 +51,21 @@ test("keyboard Start again replaces dropped work, moves its wait and leaves the 
     await expect(next).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(recordCard(page)).toHaveCount(0);
-    const readOld = () => page.evaluate((id) => window.infinitary.tasks.detail(id), old.id);
+    const readOld = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), old.id);
     await expect.poll(async () => (await readOld()).replacedBy).toBeTruthy();
     const dropped = await readOld();
     expect(dropped.status).toBe("dropped");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const freshId = board.links.find(
       (link) => link.fromId === old.id && link.type === "replaced-by",
     )?.toId;
     if (!freshId) throw new Error("No replacement task");
-    const readFresh = () => page.evaluate((id) => window.infinitary.tasks.detail(id), freshId);
+    const readFresh = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), freshId);
     await expect.poll(async () => (await readFresh()).status).toBe("active");
     const fresh = await readFresh();
     expect(fresh.id).not.toBe(old.id);
     expect(fresh.goal).toBe(old.goal);
-    const waiting = await page.evaluate((id) => window.infinitary.tasks.detail(id), waiter.id);
+    const waiting = await page.evaluate((id) => window.mikocrew.tasks.detail(id), waiter.id);
     expect(waiting.blockedBy).toContain(fresh.key);
     expect(waiting.blockedBy).not.toContain(old.key);
     expect(dropped.events).toEqual(
@@ -78,7 +78,7 @@ test("keyboard Start again replaces dropped work, moves its wait and leaves the 
     );
     const before = dropped.events;
     const refused = await page.evaluate(
-      (id) => window.infinitary.task.run(id, "start-again"),
+      (id) => window.mikocrew.task.run(id, "start-again"),
       old.id,
     );
     expect(refused.ok).toBe(false);

@@ -487,7 +487,7 @@ export class SecretsSettings {
   }
 
   /**
-   * Allows Infinitary closed on before their uses started, confirmed or not:
+   * Allows Miko Crew closed on before their uses started, confirmed or not:
    * each card closed at the press, so one note says nothing ran and the uses
    * cannot start any more (docs/secrets.md, "An allowed use that never
    * started"). A device's Allow leaves no mark, only its approval in the
@@ -620,7 +620,7 @@ export class SecretsSettings {
   }
 
   /**
-   * Opens Secrets once as Infinitary starts, as Settings does, which shows no
+   * Opens Secrets once as Miko Crew starts, as Settings does, which shows no
    * dialog: a use a restart ended is told to its requester now. Nobody asked
    * for this open, so a store that reads locked or unavailable is not kept:
    * its next use reads custody again, and tells the ended uses then.
@@ -631,13 +631,13 @@ export class SecretsSettings {
       this.owner = undefined;
   }
 
-  /** As Infinitary stops: ends each open system prompt, leaving its press for the next start to tell. */
+  /** As Miko Crew stops: ends each open system prompt, leaving its press for the next start to tell. */
   dispose(): void {
     this.prompts.stop();
   }
 
   /**
-   * Takes down the use cards and code cards an earlier run of Infinitary
+   * Takes down the use cards and code cards an earlier run of Miko Crew
    * left on the stack (docs/secrets.md, "Saved decisions" and "Signed
    * removals"): their answers were passes only that run held, so a press
    * would close the card as chosen while nothing ran or saved. A waiting
@@ -1345,7 +1345,7 @@ export class SecretsSettings {
     return this.remoteDecisions.approvals(input.device);
   }
 
-  /** A computer that controls this one confirmed a setup there (`inf:secrets:enroll-confirm`). */
+  /** A computer that controls this one confirmed a setup there (`miko:secrets:enroll-confirm`). */
   confirmEnrollment(input: SecretEnrollConfirmInput): Promise<{ saved: boolean }> {
     return this.enrollments.confirm(input.pass);
   }
@@ -1523,7 +1523,7 @@ export class SecretsSettings {
     // A question asked in one window never answers from another.
     if (offer.window !== undefined && offer.window !== askingWindow()) return;
     // An Allow pressed in a window on another computer needs that computer's
-    // own key and confirmation (`inf:secrets:decide`), never this computer's:
+    // own key and confirmation (`miko:secrets:decide`), never this computer's:
     // the pass stays unspent and the use keeps waiting.
     if (offer.kind && offer.kind !== "deny" && askingView()) {
       // That window took the card down at its press. Drawing it anew would

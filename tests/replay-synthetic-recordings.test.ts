@@ -72,7 +72,7 @@ function recordings(
   sessions: { dir: string[]; lines: Line[] }[],
   tables: Record<string, unknown[]>,
 ): string {
-  const root = scratchDir("infinitary-replay-recording-");
+  const root = scratchDir("miko-crew-replay-recording-");
   for (const [n, session] of sessions.entries()) {
     const dir = join(root, ...session.dir);
     mkdirSync(dir, { recursive: true });
@@ -651,7 +651,7 @@ describe("the action catalog in a recording", () => {
   async function appChangeAnswer(change: typeof CHANGE): Promise<string> {
     let appearance: unknown = { theme: "dark" };
     const dispatch = async (channel: string, args: unknown) => {
-      if (channel === "inf:settings:appearance:set") appearance = (args as unknown[])[0];
+      if (channel === "miko:settings:appearance:set") appearance = (args as unknown[])[0];
       return appearance;
     };
     const tool = createAppTools({

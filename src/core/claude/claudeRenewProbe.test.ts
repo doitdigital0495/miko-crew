@@ -51,7 +51,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 /** One identity for the child's store and every assertion about that store. */
 function isolatedProbe(accountDir?: string, timeoutMs = PROBE_TIMEOUT_MS) {
-  const home = scratchDir("infinitary-claude-renew-home-");
+  const home = scratchDir("miko-crew-claude-renew-home-");
   const configDir = accountDir ?? join(home, ".claude");
   const temp = join(home, "tmp");
   mkdirSync(configDir, { recursive: true });
@@ -183,7 +183,7 @@ const PRINTED_EMAIL = "held.person@example.com";
  * `get_usage` per its effect. Every start and request goes to its log.
  */
 function recordingClient(effect: UsageEffect = "none") {
-  const root = scratchDir("infinitary-renew-recording-");
+  const root = scratchDir("miko-crew-renew-recording-");
   const log = join(root, "calls.jsonl");
   const executable = join(root, "claude-stand-in");
   writeFileSync(
@@ -271,14 +271,14 @@ function running(pid: number): boolean {
 }
 
 function syntheticAccount() {
-  const home = scratchDir("infinitary-renew-outer-home-");
+  const home = scratchDir("miko-crew-renew-outer-home-");
   const defaultDir = join(home, ".claude");
   mkdirSync(defaultDir);
   writeFileSync(join(defaultDir, ".credentials.json"), "do not read or change this login");
   vi.stubEnv("HOME", home);
   vi.stubEnv("CLAUDE_CONFIG_DIR", defaultDir);
   vi.stubEnv("ANTHROPIC_API_KEY", "synthetic-ambient-key");
-  const account = scratchDir("infinitary-renew-account-");
+  const account = scratchDir("miko-crew-renew-account-");
   writeFileSync(
     join(account, ".credentials.json"),
     JSON.stringify({ claudeAiOauth: { accessToken: "synthetic-expired", expiresAt: 1 } }),
@@ -376,8 +376,8 @@ describe("the renewal probe's store boundary (recording client only)", () => {
       resetStoreLeasesForTest();
       const { account } = syntheticAccount();
       const calls = recordingClient("refresh-fails");
-      const home = scratchDir("infinitary-renew-record-home-");
-      const path = join(scratchDir("infinitary-renew-record-logs-"), "claude-renewals.jsonl");
+      const home = scratchDir("miko-crew-renew-record-home-");
+      const path = join(scratchDir("miko-crew-renew-record-logs-"), "claude-renewals.jsonl");
       const backend = new ClaudeAuthBackend({
         available: () => true,
         client: async () => ({ state: "ready", executable: "stand-in", version: "2.1.335" }),
@@ -415,8 +415,8 @@ describe("the renewal probe's store boundary (recording client only)", () => {
     resetStoreLeasesForTest();
     const { account } = syntheticAccount();
     recordingClient("silent");
-    const home = scratchDir("infinitary-renew-record-silent-home-");
-    const path = join(scratchDir("infinitary-renew-record-silent-logs-"), "claude-renewals.jsonl");
+    const home = scratchDir("miko-crew-renew-record-silent-home-");
+    const path = join(scratchDir("miko-crew-renew-record-silent-logs-"), "claude-renewals.jsonl");
     const backend = new ClaudeAuthBackend({
       available: () => true,
       configDir: () => account,
@@ -437,7 +437,7 @@ describe("the renewal probe's store boundary (recording client only)", () => {
 
   it("refuses the default login, its aliases and relative paths before running a client", () => {
     const { defaultDir } = syntheticAccount();
-    const alias = join(scratchDir("infinitary-renew-alias-"), "config");
+    const alias = join(scratchDir("miko-crew-renew-alias-"), "config");
     symlinkSync(defaultDir, alias);
     expect(() => throwawayAccountDir(defaultDir)).toThrow("machine's default Claude login");
     expect(() => throwawayAccountDir(alias)).toThrow("machine's default Claude login");
@@ -446,7 +446,7 @@ describe("the renewal probe's store boundary (recording client only)", () => {
 
   it.each(["symbolic", "hard"])("refuses a %s link to another store's credential", (kind) => {
     const { defaultDir } = syntheticAccount();
-    const dir = scratchDir("infinitary-renew-linked-credential-");
+    const dir = scratchDir("miko-crew-renew-linked-credential-");
     const link = kind === "symbolic" ? symlinkSync : linkSync;
     link(join(defaultDir, ".credentials.json"), join(dir, ".credentials.json"));
     expect(() => throwawayAccountDir(dir)).toThrow("not a link");

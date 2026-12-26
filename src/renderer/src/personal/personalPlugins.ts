@@ -247,7 +247,7 @@ export class PersonalPlugins {
  */
 export function startPersonalPlugins(
   host: PluginHost,
-  api: PersonalPluginsApi = window.infinitary.plugins.personal,
+  api: PersonalPluginsApi = window.mikocrew.plugins.personal,
   booted: () => void = () => {},
 ): () => void {
   const plugins = new PersonalPlugins(host);

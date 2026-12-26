@@ -261,7 +261,7 @@ export class PageStarts {
     }
   }
 
-  /** Infinitary quits: every program the host started stops, at once, since the app is going. */
+  /** Miko Crew quits: every program the host started stops, at once, since the app is going. */
   stopAll(): void {
     for (const taskId of [...this.running.keys()]) this.stop(taskId, "SIGKILL");
   }

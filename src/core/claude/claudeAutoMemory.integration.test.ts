@@ -87,12 +87,12 @@ type Shape = "crewmate" | "seat" | "question";
  * notes planted where the client would look for that working copy.
  */
 function boxed(shape: Shape) {
-  const home = scratchDir("infinitary-claude-notes-home-");
+  const home = scratchDir("miko-crew-claude-notes-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
   });
-  const cwd = join(scratchDir("infinitary-claude-notes-work-"), "repo");
+  const cwd = join(scratchDir("miko-crew-claude-notes-work-"), "repo");
   mkdirSync(cwd, { recursive: true });
   // The boxed client's config folder (the stub's CLAUDE_CONFIG_DIR).
   const folders = notesFolders(join(home, ".claude"), cwd);
@@ -101,7 +101,7 @@ function boxed(shape: Shape) {
   const spec: SessionSpec =
     shape === "crewmate"
       ? crewmateSessionSpec(
-          appPathsFor(scratchDir("infinitary-claude-notes-app-")),
+          appPathsFor(scratchDir("miko-crew-claude-notes-app-")),
           { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
           binding,
         )

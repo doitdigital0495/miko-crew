@@ -268,7 +268,7 @@ export class PlacedSession implements ModelSession {
         reject,
       };
       this.prompts.set(orderId, asked);
-      this.send("inf:session:prompt", this.promptArgs(orderId, text, images)).then(
+      this.send("miko:session:prompt", this.promptArgs(orderId, text, images)).then(
         ({ turn }) => {
           if (this.prompts.get(orderId) !== asked) return;
           asked.turn = turn;
@@ -293,7 +293,7 @@ export class PlacedSession implements ModelSession {
   promptOverflow(text: string, images?: SessionImage[], order?: string): number {
     const args = this.promptArgs(order ?? `prompt:${randomUUID()}`, text, images);
     return (
-      orderFrameBytes("inf:session:prompt", args) + ORDER_ADDED_BYTES - CONNECTION_MAX_FRAME_BYTES
+      orderFrameBytes("miko:session:prompt", args) + ORDER_ADDED_BYTES - CONNECTION_MAX_FRAME_BYTES
     );
   }
 
@@ -335,7 +335,7 @@ export class PlacedSession implements ModelSession {
       images,
       undefined,
     );
-    const asked = this.send("inf:session:steer", [
+    const asked = this.send("miko:session:steer", [
       { ...args, ...(first ? { first: true as const } : {}) },
     ]).then(({ delivered }) => {
       // No turn ran there to take them: the words are left over, newest
@@ -377,7 +377,7 @@ export class PlacedSession implements ModelSession {
   async abort(failure?: string): Promise<void> {
     if (this.disposed) return;
     const promptOrderId = this.running?.orderId ?? this.prompts.keys().next().value;
-    const asked = this.send("inf:session:abort", [
+    const asked = this.send("miko:session:abort", [
       {
         orderId: `abort:${randomUUID()}`,
         task: this.link.task,
@@ -403,7 +403,7 @@ export class PlacedSession implements ModelSession {
   async detach(): Promise<void> {
     if (this.disposed || !this.link.inReach()) return;
     await this.link
-      .order("inf:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
+      .order("miko:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
       .catch(() => undefined);
   }
 
@@ -415,7 +415,7 @@ export class PlacedSession implements ModelSession {
   async letGoIdle(): Promise<boolean> {
     if (this.disposed || !this.link.inReach() || !this.link.takesIdleLetGo()) return false;
     const answer = await this.link
-      .order("inf:session:detach", [
+      .order("miko:session:detach", [
         { orderId: `detach:${randomUUID()}`, task: this.link.task, idle: true },
       ])
       .catch(() => undefined);
@@ -728,7 +728,7 @@ export class PlacedSession implements ModelSession {
   private detachThere(): Promise<void> {
     if (!this.link.inReach()) return Promise.resolve();
     return this.link
-      .order("inf:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
+      .order("miko:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
       .then(
         () => undefined,
         () => undefined,

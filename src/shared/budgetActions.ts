@@ -13,8 +13,8 @@ export const budgetLines = {
   "account-budget": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:budget",
-    current: "inf:accounts:list",
+    change: "miko:accounts:budget",
+    current: "miko:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       budget: accountBudgetSchema.nullable(),

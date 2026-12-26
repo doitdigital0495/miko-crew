@@ -128,7 +128,7 @@ async function opensReady(page: Page, taskId: string, open: () => Promise<void>)
 
 test("a tall task record shows once its facts are drawn, with its body out of sight", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-record-tall-");
+  const userDataDir = scratchDir("miko-crew-record-tall-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const a = seedTask(tasks, {

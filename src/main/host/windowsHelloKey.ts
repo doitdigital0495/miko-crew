@@ -173,25 +173,24 @@ function bindHelloKeys(): WindowsHelloApi {
   const taskFree = ole.func("CoTaskMemFree", "void", ["void *"]);
   // i18n-exempt: C signatures koffi reads, never shown
   const SIGNATURES = {
-    Release: "uint32 InfinitaryKeyRelease(void *self)",
-    QueryInterface: "int32 InfinitaryKeyQueryInterface(void *self, void *iid, _Out_ void **out)",
-    NoArgOperation: "int32 InfinitaryKeyNoArgOperation(void *self, _Out_ void **operation)",
+    Release: "uint32 MikoCrewKeyRelease(void *self)",
+    QueryInterface: "int32 MikoCrewKeyQueryInterface(void *self, void *iid, _Out_ void **out)",
+    NoArgOperation: "int32 MikoCrewKeyNoArgOperation(void *self, _Out_ void **operation)",
     NamedOperation:
-      "int32 InfinitaryKeyNamedOperation(void *self, void *name, _Out_ void **operation)",
+      "int32 MikoCrewKeyNamedOperation(void *self, void *name, _Out_ void **operation)",
     CreateOperation:
-      "int32 InfinitaryKeyCreateOperation(void *self, void *name, int32 option, _Out_ void **operation)",
-    SignOperation:
-      "int32 InfinitaryKeySignOperation(void *self, void *data, _Out_ void **operation)",
-    GetObject: "int32 InfinitaryKeyGetObject(void *self, _Out_ void **out)",
-    GetInt: "int32 InfinitaryKeyGetInt(void *self, _Out_ int32 *out)",
-    GetBool: "int32 InfinitaryKeyGetBool(void *self, _Out_ uint8 *out)",
-    PublicKey: "int32 InfinitaryKeyPublicKey(void *self, int32 blobType, _Out_ void **buffer)",
+      "int32 MikoCrewKeyCreateOperation(void *self, void *name, int32 option, _Out_ void **operation)",
+    SignOperation: "int32 MikoCrewKeySignOperation(void *self, void *data, _Out_ void **operation)",
+    GetObject: "int32 MikoCrewKeyGetObject(void *self, _Out_ void **out)",
+    GetInt: "int32 MikoCrewKeyGetInt(void *self, _Out_ int32 *out)",
+    GetBool: "int32 MikoCrewKeyGetBool(void *self, _Out_ uint8 *out)",
+    PublicKey: "int32 MikoCrewKeyPublicKey(void *self, int32 blobType, _Out_ void **buffer)",
     FromBytes:
-      "int32 InfinitaryKeyFromBytes(void *self, uint32 size, void *bytes, _Out_ void **buffer)",
+      "int32 MikoCrewKeyFromBytes(void *self, uint32 size, void *bytes, _Out_ void **buffer)",
     ToBytes:
-      "int32 InfinitaryKeyToBytes(void *self, void *buffer, _Out_ uint32 *size, _Out_ void **bytes)",
-    GetStatus: "int32 InfinitaryKeyGetStatus(void *self, _Out_ int32 *status)",
-    Close: "int32 InfinitaryKeyClose(void *self)",
+      "int32 MikoCrewKeyToBytes(void *self, void *buffer, _Out_ uint32 *size, _Out_ void **bytes)",
+    GetStatus: "int32 MikoCrewKeyGetStatus(void *self, _Out_ int32 *status)",
+    Close: "int32 MikoCrewKeyClose(void *self)",
   };
   const Release = koffi.proto(SIGNATURES.Release);
   const QueryInterface = koffi.proto(SIGNATURES.QueryInterface);

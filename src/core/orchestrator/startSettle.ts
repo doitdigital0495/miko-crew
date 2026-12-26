@@ -34,7 +34,7 @@ export class StartFailure extends Error {
  * program's own last error line, such as git's fatal line, never the
  * command, and names each folder it gives by its name alone; with no words
  * of its own it says only that the command failed. A sentence
- * Infinitary wrote itself keeps its first line whole, such as the missing
+ * Miko Crew wrote itself keeps its first line whole, such as the missing
  * folder it names for repair.
  */
 export function startFailureReason(caught: unknown): string {

@@ -18,7 +18,7 @@ subscribe to it through `PanelProps.reads`; there is no `server.ts` to write.
 ```
 
 ```tsx
-import type { PanelForgeChanges, PanelProps } from "@infinitary/contracts";
+import type { PanelForgeChanges, PanelProps } from "@mikocrew/contracts";
 
 export default function Panel({ reads }: PanelProps) {
   const [value, setValue] = useState<PanelForgeChanges | null>(null);

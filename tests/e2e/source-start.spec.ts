@@ -15,11 +15,11 @@ test("a source desktop opens with private state and a usable host bridge", async
   const launched = await launchApp();
   try {
     const { app, page, homeDir, userDataDir } = launched;
-    const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+    const health = await page.evaluate(() => window.mikocrew.app.healthcheck());
     expect(health.ok).toBe(true);
     expect(health.platform).toBe(process.platform);
     // Startup reads presence even on Linux, where Electron has no login-item API.
-    const presence = await page.evaluate(() => window.infinitary.presence.get());
+    const presence = await page.evaluate(() => window.mikocrew.presence.get());
     expect(typeof presence.startAtLogin).toBe("boolean");
     const state = await app.evaluate(({ app }) => ({
       home: process.env.HOME,
@@ -78,7 +78,7 @@ test("the isolated source work entry reports its version", async () => {
     },
   );
   const version = JSON.parse(readFileSync("package.json", "utf8")).version;
-  expect(result.stdout.trim()).toBe(`Infinitary ${version} · contract ${PROTOCOL_VERSION}`);
+  expect(result.stdout.trim()).toBe(`Miko Crew ${version} · contract ${PROTOCOL_VERSION}`);
   await test.info().attach("source-work-version", {
     body: result.stdout,
     contentType: "text/plain",

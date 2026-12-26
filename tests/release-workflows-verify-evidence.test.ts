@@ -109,7 +109,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   ) => {
     const stages = summarize?.env?.STAGES ?? "";
     const git = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
-    const workspace = scratchDir("infinitary-verify-summary-");
+    const workspace = scratchDir("miko-crew-verify-summary-");
     const identity = ["-c", "user.name=verify", "-c", "user.email=verify@localhost"];
     execFileSync("git", ["init", "-q", workspace], { env: git });
     execFileSync(
@@ -584,7 +584,17 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         step.uses?.startsWith("actions/upload-artifact@") &&
         step.with?.path === `Application Support/firstmate/${out}/`,
     );
-    expect(kept?.with?.name).toBe("e2e-alone-mac");
+    // Two parts of one request upload to the same run, where a second archive of one name is refused.
+    const name = (part: string, index: number) =>
+      workflowString(String(kept?.with?.name ?? ""), {
+        matrix: { part },
+        strategy: { "job-index": index },
+      });
+    expect([name("", 0), name("1/2", 0), name("2/2", 1)]).toEqual([
+      "e2e-alone-mac",
+      "e2e-alone-mac-0",
+      "e2e-alone-mac-1",
+    ]);
     expect(
       ["success", "failure", "skipped"].map((outcome) => stepRuns(kept, { e2e: outcome })),
     ).toEqual([true, true, false]);
@@ -657,7 +667,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // background; the shell then waits for that job, so the stand-in has
     // written its arguments by the time the shell exits - an order, not a
     // guess at how long a loaded runner takes to start it.
-    const workspace = scratchDir("infinitary-runner-awake-");
+    const workspace = scratchDir("miko-crew-runner-awake-");
     const bin = join(workspace, "bin");
     const args = join(workspace, "assertion-args");
     mkdirSync(bin);

@@ -33,7 +33,7 @@ Families are data, beside `STARTER_SLOTS` in `src/shared/modelSlots.ts`:
   - Claude, Codex, Grok, Copilot and OpenCode Go track `"every"` family.
     They serve a handful of families, and a new one there is news.
   - Kimi Code lists `k3` and `kimi-for-coding` only, its two starters (captain, 2026-10-19: "k3 high, kimi-for-coding medium only"); `k3-256k` and the highspeed row stay reachable by name.
-  - OpenRouter's rows are its own `~vendor/family-latest` aliases for Infinitary's families.
+  - OpenRouter's rows are its own `~vendor/family-latest` aliases for Miko Crew's families.
   - A provider outside the table - the person's own `models.json` providers - lists everything.
 - **"Newest"** is the version rule `newerId` routes by (the line is the id's prefix and suffix around the version).
   The probe digest shows every computed newest, so a misfire is visible.
@@ -89,7 +89,7 @@ An alias row whose model the shipped list does not name is named by that model's
 The Pi account's own list is a **filter, never a source**: Pi cannot run an id it has no definition for.
 It sits behind a **safety rail** (captain's decision A, 2026-09-23; `railVerdict` in `src/core/models/piAccountLists.ts`).
 An answer that omits any starter or kept id Pi can serve is treated as unrecognised: no filter, and a silent fallback.
-Neither endpoint can be verified from here without the credentials Infinitary never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
+Neither endpoint can be verified from here without the credentials Miko Crew never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
 **The accepted cost:** in-app dead-default detection comes only from the Claude read; the CI check still covers Pi defaults.
 `CODEX_MODELS_CLIENT_VERSION` is pinned beside the Pi SDK version - review the two together.
 Codex answers the list as a client of the version asked would see it, leaving out every model whose `minimal_client_version` is newer.
@@ -115,7 +115,7 @@ The captain's two rules:
     An account checked between passes, as at its sign-in, is still inside Pi's window at the next pass, so a model published just after can take up to two periods, about eight hours, to land.
     OpenRouter's catalog has no Pi window: Pi narrows it to the account's key, so every pass asks pi.dev and OpenRouter's own model list again.
   - Three more moments start reads on this Mac, none awaited and none sending a model turn:
-    - Opening Settings → Intelligence (`inf:quota:opened`) reads each enabled account whose last read that ran started `SETTINGS_READ_GAP_TICKS` periods ago or more, ten minutes in a packaged app (`AccountStore.readStale`), so a plan upgrade shows while the person looks.
+    - Opening Settings → Intelligence (`miko:quota:opened`) reads each enabled account whose last read that ran started `SETTINGS_READ_GAP_TICKS` periods ago or more, ten minutes in a packaged app (`AccountStore.readStale`), so a plan upgrade shows while the person looks.
       Opening it twice inside that gap reads once.
       A Pi account's catalog is asked for through Pi, whose own 4-hour window still decides whether pi.dev is asked, except OpenRouter's, which has none, so each such open asks pi.dev and OpenRouter again; Bedrock and custom connections are not asked at all.
     - A read deferred because a session held its store is no try: the one before it stands, and the next allowance reading starts it again (`ServedModels.retryDeferred`), not the next day.
@@ -140,7 +140,7 @@ The captain's two rules:
 ## Checking one account now
 
 Each of this Mac's account rows in Settings → Intelligence offers "Check for new models" beside Model slots, with the line "Uses no allowance" (INF-8664's approved plan, part 3; the captain's answer "Both: on its own, plus that menu item").
-It reads that one account's list now through `inf:models:check` (`AccountStore.checkAccount`), the same read the schedule above starts, except that a Pi account's press asks pi.dev at once even inside Pi's own 4-hour window (Pi's `force`, one catalog request with no key and no tokens) and answers failed when that catalog did not land; then its own list, a Claude account's client list, and for Antigravity the offer check (`AntigravityHome.checkAccount`, `docs/antigravity-client.md`, "The model list").
+It reads that one account's list now through `miko:models:check` (`AccountStore.checkAccount`), the same read the schedule above starts, except that a Pi account's press asks pi.dev at once even inside Pi's own 4-hour window (Pi's `force`, one catalog request with no key and no tokens) and answers failed when that catalog did not land; then its own list, a Claude account's client list, and for Antigravity the offer check (`AntigravityHome.checkAccount`, `docs/antigravity-client.md`, "The model list").
 No read sends a model turn, and a newly offered model lands as any read's does ("The news").
 The answer is one of a closed set (`ModelCheckOutcome`, `src/shared/modelCheck.ts`), and the row says it for a minute under its name (`modelChecks.ts`): "Checked just now", or why not - busy (a session holds the Claude store, or Antigravity's sign-in runs), signed out, too slow, the provider's program missing, or any other failure.
 Neither a busy nor a failed check needs a second press, and the row says it runs again on its own: a busy read is deferred and starts again at the next allowance reading (`ServedModels.retryDeferred`), and a failed or too slow one waits for the schedule above, the next catalog pass or an opening of Settings → Intelligence once its gap has passed.
@@ -232,7 +232,7 @@ Answering a failure is a one-line data edit:
 ## The live check (Codex and Grok)
 
 Codex and Grok lists ship behind the rail, so a wrong answer can only fail to hide a model.
-Verify them on a machine that has the accounts signed in, with Infinitary quit (vault metadata can change):
+Verify them on a machine that has the accounts signed in, with Miko Crew quit (vault metadata can change):
 
 ```
 pnpm check:account-models
@@ -246,7 +246,7 @@ pnpm check:account-models
 
 **Concurrent evaluation calls are different:** `tests/eval-auth-turn-taking.test.ts` proves Pi's installed resolver/file-store double-checked locking in two processes sharing a scratch auth file and an expired, single-use fake OAuth refresh, for both Codex and Grok provider ids.
 Exactly one refresh occurs; both processes resolve the new auth and resolve again.
-The developer [account evaluation runner](account-evaluation.md) therefore permits those runtime calls while Infinitary stays open, with an approved run sheet and only `list/get/runtimeFor` vault access plus before/after registry hashes.
+The developer [account evaluation runner](account-evaluation.md) therefore permits those runtime calls while Miko Crew stays open, with an approved run sheet and only `list/get/runtimeFor` vault access plus before/after registry hashes.
 This does not authorize account-management operations in two processes or prove the real providers' endpoints; keep quitting for the account-list command above, whose quota-resolution path has broader vault access.
 
 **Do not use `pnpm dev` for this.**

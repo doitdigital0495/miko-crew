@@ -1,6 +1,6 @@
 # The live Claude model-catalog probe
 
-`CLAUDE_MODELS` (`src/core/claude/claudeModels.ts`) is the hand-maintained list Infinitary routes Claude crewmate work to; the probe fails when it drifts from a current installed client's catalog.
+`CLAUDE_MODELS` (`src/core/claude/claudeModels.ts`) is the hand-maintained list Miko Crew routes Claude crewmate work to; the probe fails when it drifts from a current installed client's catalog.
 
 Pi providers get a live per-account catalog.
 This is the same gate for Claude, against **Claude's own current client, for the subscription connected on this machine**.
@@ -23,7 +23,7 @@ It runs under the same boundary a crewmate run does (`claudeEnvFor`, see `docs/c
 
 ## How the two catalogs are compared
 
-The client's rows are aliases as much as models, so they are normalized to the runnable id Infinitary would name.
+The client's rows are aliases as much as models, so they are normalized to the runnable id Miko Crew would name.
 These rows illustrate the current Fable and Sonnet families and earlier Opus/Fable catalog reads, not one historical snapshot:
 
 | Client row (`value` → `resolvedModel`) | Canonical id |

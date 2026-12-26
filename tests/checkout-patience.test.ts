@@ -63,7 +63,7 @@ describe("the wait after a refused checkout", () => {
   let bin: string;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-checkout-patience-");
+    folder = scratchDir("miko-crew-checkout-patience-");
     // curl as the step finds it on the PATH, recording the command line it
     // was given before it runs the real one.
     const real = spawnSync("bash", ["-c", "command -v curl"], {

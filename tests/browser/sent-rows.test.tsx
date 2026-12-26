@@ -31,7 +31,7 @@ const HOME = {
 
 async function shownThread() {
   const bridge = fakeBridge(await seededHome(HOME));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect

@@ -46,7 +46,7 @@ const REFUSED = inBody(
 
 test("a rule's run read beside the captain's parked words keeps its round when the start names the run", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-automation-run-source-");
+  const userDataDir = scratchDir("miko-crew-automation-run-source-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor: build it only before launch.
   const tasks = new TaskService({ db });

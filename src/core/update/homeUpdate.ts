@@ -95,7 +95,7 @@ export type HomeUpdatesOptions = {
   window?: UpdatingWindow;
   /** What an update would stop here now. */
   stops: () => HomeUpdateStops;
-  /** Tells this computer's own window that a view started the update (`inf:update:asked`). */
+  /** Tells this computer's own window that a view started the update (`miko:update:asked`). */
   asked?: (from: string) => void;
   /** How long a window that was opened has to say it is here. */
   windowWaitMs?: number;
@@ -109,7 +109,7 @@ const WINDOW_EVERY_MS = 500;
 
 /**
  * This computer's own update, as any paired view reads, starts and lets it
- * go (`inf:home-update:*`). It offers only what the Version row here offers:
+ * go (`miko:home-update:*`). It offers only what the Version row here offers:
  * a copy that updates through Homebrew, an unconfirmed one, or one whose
  * installer asks for a password says why and offers nothing from afar.
  */

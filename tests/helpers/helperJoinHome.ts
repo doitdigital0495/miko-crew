@@ -24,7 +24,7 @@ export const BUILDER = { name: "builder", uid: 502 };
 const OTHER_UID = 501;
 
 const standIn = (async (channel) => {
-  if (channel === "inf:app:healthcheck")
+  if (channel === "miko:app:healthcheck")
     return {
       ok: true,
       version: "9.9.9",
@@ -60,7 +60,7 @@ export async function home(
 ) {
   let port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-helper-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-helper-home-"), "devices"),
     onProblem: () => {},
     interfaces: options.network ?? (() => ({})),
     port,

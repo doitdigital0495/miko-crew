@@ -232,7 +232,7 @@ it("finds a task's first child activity after a request through the parent index
     // A child filed before the request and started after it counts from its start.
     clock.now = 4_000;
     tasks.starts.dispatch("before", {
-      workspace: { repoDir: "/work", worktreeDir: "/work", branch: "inf/part" },
+      workspace: { repoDir: "/work", worktreeDir: "/work", branch: "miko/part" },
       accountId: null,
       assignee: "crewmate",
     });

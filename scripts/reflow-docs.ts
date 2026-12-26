@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
-export const SENTENCE_LINE_ROOTS = ["docs", "primitives", ".claude/skills/infinitary-design"] as const;
+export const SENTENCE_LINE_ROOTS = ["docs", "primitives", ".claude/skills/miko-crew-design"] as const;
 
 const SKIPPED_FOLDERS = new Set(["vendor", "node_modules"]);
 

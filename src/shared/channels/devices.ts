@@ -90,14 +90,14 @@ import { type ChannelDeclaration, okSchema } from "./common";
 /** Your computers and phones: who is in reach, pairing, their sign-ins and joining another Mac. */
 export const deviceChannels = {
   // Shared live observations carry no sign-in or device-management authority.
-  "inf:computers:presence": {
+  "miko:computers:presence": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(computerPresenceSchema),
   },
-  "inf:computers:resources": {
+  "miko:computers:resources": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -107,14 +107,14 @@ export const deviceChannels = {
   // Devices and pairing (docs/devices.md). A paired view asks them too, as
   // the captain at another computer (`DEVICES_FROM_A_VIEW`): the invite's
   // answer carries the link to the window that asked.
-  "inf:devices:list": {
+  "miko:devices:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(deviceViewSchema),
   },
-  "inf:devices:invite": {
+  "miko:devices:invite": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -132,7 +132,7 @@ export const deviceChannels = {
   // yes to it ("Another first mate's Mac"). A Mac that did not let the captain's
   // key in answers the password question, and `password`, typed once, lets
   // Firstmate's own key in there; it is never kept ("The password, once").
-  "inf:devices:add": {
+  "miko:devices:add": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -145,14 +145,14 @@ export const deviceChannels = {
   // question before making an account, the offer to connect where it already
   // runs - until the first mate there started. `home-at-cancel` stops the
   // one under way at its next step.
-  "inf:devices:home-at": {
+  "miko:devices:home-at": {
     effect: "change",
     surface: "core",
     reach: "home",
     request: z.tuple([remoteLoginAddressSchema, homeAtOptionsSchema.optional()]),
     response: homeAtAnswerSchema,
   },
-  "inf:devices:home-at-cancel": {
+  "miko:devices:home-at-cancel": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -163,8 +163,8 @@ export const deviceChannels = {
   // is open, this Mac listens for Remote Login's Bonjour announcement and
   // lists each Mac that answers, never trying an address. `true` looks, or
   // keeps looking for another minute; `false` stops. The whole list comes
-  // again on `inf:devices:nearby` whenever it reads differently.
-  "inf:devices:nearby": {
+  // again on `miko:devices:nearby` whenever it reads differently.
+  "miko:devices:nearby": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -177,7 +177,7 @@ export const deviceChannels = {
   // otherwise its version, over Remote Login for one added by its address or
   // a joined Ubuntu package worker with an update address, else over the
   // connection. Each step is a feed line.
-  "inf:devices:update": {
+  "miko:devices:update": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -194,7 +194,7 @@ export const deviceChannels = {
   // "Moving the first mate"): the Ready list, the captain's click, which
   // answers at once while progress pushes say the rest, Cancel, and starting
   // the first mate here again when the computer it moves to never answers.
-  "inf:home-move:ready": {
+  "miko:home-move:ready": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -206,7 +206,7 @@ export const deviceChannels = {
     ]),
     response: homeMoveReadySchema,
   },
-  "inf:home-move:start": {
+  "miko:home-move:start": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -221,14 +221,14 @@ export const deviceChannels = {
   // Where the running move stands, as its last push said, so a Devices tab
   // opened mid-move shows it at once rather than at the next push; null with
   // no move running (`home-move-steps.md`).
-  "inf:home-move:now": {
+  "miko:home-move:now": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: homeMoveProgressSchema.nullable(),
   },
-  "inf:home-move:cancel": {
+  "miko:home-move:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -237,7 +237,7 @@ export const deviceChannels = {
   },
   // The captain's confirmed Start my first mate here again, once the computer
   // it moves to stayed out of reach (docs/devices.md, "A destination that never answers").
-  "inf:home-move:start-here": {
+  "miko:home-move:start-here": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -248,7 +248,7 @@ export const deviceChannels = {
   // space (docs/devices.md, "The Ready list"): the home reads the list again
   // and tells its first mate to start a read-only look on that computer, or
   // answers that there is room now (`home-move-look-for-space.md`).
-  "inf:home-move:look-for-space": {
+  "miko:home-move:look-for-space": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -259,14 +259,14 @@ export const deviceChannels = {
   // "Keeping a copy on another computer"): where each copy stands, the
   // captain turning a computer's Can run your first mate on or off, and each
   // one's Ready to take over list.
-  "inf:standby:list": {
+  "miko:standby:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: standbyViewsSchema,
   },
-  "inf:standby:saved-addresses": {
+  "miko:standby:saved-addresses": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -280,7 +280,7 @@ export const deviceChannels = {
       )
       .max(PAIRING_LINK_ALSO_MAX + 1),
   },
-  "inf:standby:name": {
+  "miko:standby:name": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -290,14 +290,14 @@ export const deviceChannels = {
   // Keep the first mate's secrets with a computer's copy: that computer asks
   // the person there to confirm (docs/devices.md, "Secrets on a computer
   // that keeps a copy").
-  "inf:standby:keep-secrets": {
+  "miko:standby:keep-secrets": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.strictObject({ ok: z.boolean(), text: z.string().min(1).max(600) }),
   },
-  "inf:standby:ready": {
+  "miko:standby:ready": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -306,7 +306,7 @@ export const deviceChannels = {
   },
   // Two homes answer with one number (docs/devices.md, "Two homes with one
   // number"): the captain keeps this one ("here") or the other, by its id.
-  "inf:standby:keep-home": {
+  "miko:standby:keep-home": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -315,7 +315,7 @@ export const deviceChannels = {
   },
   // A window that hears two homes with one number tells each of the other
   // (docs/devices.md, "Two homes with one number"): both hold their acts and ask.
-  "inf:standby:other-home": {
+  "miko:standby:other-home": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -326,7 +326,7 @@ export const deviceChannels = {
   // mate's own computer as "this" (docs/devices.md, "A name the person
   // chooses"); null or empty goes back to its own name. Refused with words
   // for a name another device shows or answers to.
-  "inf:devices:rename": {
+  "miko:devices:rename": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -336,7 +336,7 @@ export const deviceChannels = {
   // The captain turning one of a computer's switches, Can control your first
   // mate or Can take work (docs/devices.md, "What a computer can do"); the
   // last one left, or one the device lacks the part for, is refused.
-  "inf:devices:set-ability": {
+  "miko:devices:set-ability": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -345,7 +345,7 @@ export const deviceChannels = {
   },
   // This computer's own name and the one chosen for it, which its row in
   // Settings -> Devices renames (docs/devices.md, "A name the person chooses").
-  "inf:devices:own-name": {
+  "miko:devices:own-name": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -355,21 +355,21 @@ export const deviceChannels = {
   // Built-in Tailscale device (INF-9620 part 1): off by default, toggled from
   // Settings -> Devices (for the home or any connected computer) or via the
   // first mate's consent card.
-  "inf:devices:tailscale:get": {
+  "miko:devices:tailscale:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: tailscaleStatusSchema,
   },
-  "inf:devices:tailscale:devices": {
+  "miko:devices:tailscale:devices": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(deviceTailscaleSchema),
   },
-  "inf:devices:tailscale:set": {
+  "miko:devices:tailscale:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -381,14 +381,14 @@ export const deviceChannels = {
     ]),
     response: tailscaleStatusSchema,
   },
-  "inf:devices:tailscale:logout": {
+  "miko:devices:tailscale:logout": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.strictObject({ deviceId: z.string().min(1).max(64) }).optional()]),
     response: tailscaleStatusSchema,
   },
-  "inf:work:tailscale": {
+  "miko:work:tailscale": {
     effect: "read",
     surface: "core",
     reach: "work",
@@ -397,14 +397,14 @@ export const deviceChannels = {
   },
   // A computer that runs work says its administrator's policy whole as it
   // reaches the home and on each change (docs/managed-policy.md, "On every computer").
-  "inf:work:policy": {
+  "miko:work:policy": {
     effect: "change",
     surface: "core",
     reach: "work",
     request: z.tuple([managedPolicySchema]),
     response: z.strictObject({ ok: z.literal(true) }),
   },
-  "inf:view:tailscale": {
+  "miko:view:tailscale": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -414,7 +414,7 @@ export const deviceChannels = {
   // A paired phone says its own Tailscale (`phone-tailscale.md`): at each
   // welcome and whenever it reads differently. Answered only for the phone
   // that asks; kept beside its device entry until this computer restarts.
-  "inf:devices:phone-tailscale": {
+  "miko:devices:phone-tailscale": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -424,7 +424,7 @@ export const deviceChannels = {
   // A computer that runs work out of reach is removed when it is back, or
   // now, as the captain chose; with neither it is refused, so he is asked
   // (docs/devices.md, "Remove"). Keep it takes a wait for its return back.
-  "inf:devices:remove": {
+  "miko:devices:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -434,7 +434,7 @@ export const deviceChannels = {
   // A paired phone hands its computer where to push its cards, or null to
   // stop (docs/phone-push.md, `phone-push.md`). Answered only for the phone
   // that asks; kept beside its device entry and forgotten with it.
-  "inf:devices:push": {
+  "miko:devices:push": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -444,7 +444,7 @@ export const deviceChannels = {
   // One computer, one row (docs/devices.md, "One computer, one entry"): a
   // Mac's window folds the entry it holds into the one its work keeps, and
   // the home answers the entry it kept. Only a paired view asks it, as itself.
-  "inf:devices:fold": {
+  "miko:devices:fold": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -455,14 +455,14 @@ export const deviceChannels = {
   // on a computer out of reach moves to another computer without what only
   // the first holds, Runs on follows, and once every one has moved the first
   // is removed now. A task that cannot move stays, and so does the entry.
-  "inf:devices:carry-on": {
+  "miko:devices:carry-on": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(64)]),
     response: deviceCarryOnSchema,
   },
-  "inf:devices:keep": {
+  "miko:devices:keep": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -472,19 +472,19 @@ export const deviceChannels = {
   // Update later (docs/devices.md, "Saving work before an update"): lets a
   // computer's update go while its crew's work is being saved, so nothing
   // there is replaced; false when none is being saved.
-  "inf:devices:update-later": {
+  "miko:devices:update-later": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.boolean(),
   },
-  // Restart Infinitary (docs/devices.md, "Restarting") on a computer that
+  // Restart Miko Crew (docs/devices.md, "Restarting") on a computer that
   // runs work: its crew's work is saved first for at most a minute, then it
   // restarts over this Mac's SSH or by the order over its connection.
   // Answers once it is back or the wait ran out, as typed data
   // (`DeviceRestartResult`), and the feed says each step.
-  "inf:devices:restart": {
+  "miko:devices:restart": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -494,7 +494,7 @@ export const deviceChannels = {
   // Try again (docs/devices.md, "Through the home's SSH"): this Mac tries
   // its own SSH connection to a computer once now, or to every one it
   // stopped trying when none is named; answers how many it tried.
-  "inf:devices:try-again": {
+  "miko:devices:try-again": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -507,23 +507,23 @@ export const deviceChannels = {
   // view, which names the device; and the row's Fix it asks that window,
   // over its own connection, to set its work up again. Fix it answers
   // whether a window of that Mac was connected to ask.
-  // A window's answer to what the first mate asked of it (`inf:view:ask`,
+  // A window's answer to what the first mate asked of it (`miko:view:ask`,
   // docs/view.md, "What the first mate asks of a window"), by the ask's id.
-  "inf:view:answer": {
+  "miko:view:answer": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([windowAskSchema.shape.id, windowAnswerSchema]),
     response: okSchema,
   },
-  "inf:devices:work-setup": {
+  "miko:devices:work-setup": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([workSetupReportSchema]),
     response: okSchema,
   },
-  "inf:devices:fix-work": {
+  "miko:devices:fix-work": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -536,14 +536,14 @@ export const deviceChannels = {
   // and the row's Update asks that app, over its own connection, to catch up
   // now and start again once no words are left unsent there. Update answers whether an app of that computer was
   // connected to ask.
-  "inf:devices:app-follow": {
+  "miko:devices:app-follow": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([appFollowReportSchema]),
     response: okSchema,
   },
-  "inf:devices:update-app": {
+  "miko:devices:update-app": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -553,7 +553,7 @@ export const deviceChannels = {
   // Change address (docs/devices.md, "Changing its address"): the captain's
   // own click reaches a computer this Mac reaches over its own SSH at
   // another address, once a look there finds that same computer.
-  "inf:devices:change-address": {
+  "miko:devices:change-address": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -561,7 +561,7 @@ export const deviceChannels = {
     response: z.union([deviceViewSchema, remoteLoginRefusedAnswerSchema]),
   },
   // Every build offers Devices, including a phone, on the home computer and its views.
-  "inf:devices:shown": {
+  "miko:devices:shown": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -569,7 +569,7 @@ export const deviceChannels = {
     response: z.object({ shown: z.boolean() }),
   },
   // Stop it: closes an open link by its handle before it expires.
-  "inf:devices:stop": {
+  "miko:devices:stop": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -578,14 +578,14 @@ export const deviceChannels = {
   },
   // Where devices find this Mac: its own private addresses and the one a
   // link sends a device to. Choosing one is the captain's, in Settings.
-  "inf:devices:addresses": {
+  "miko:devices:addresses": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: deviceAddressesSchema,
   },
-  "inf:devices:address:set": {
+  "miko:devices:address:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -597,7 +597,7 @@ export const deviceChannels = {
   // "An address a window gave"). Only a paired window asks it, never the
   // home's own window or a computer that runs work; the home keeps at most
   // two and offers them after its own.
-  "inf:devices:added-address:add": {
+  "miko:devices:added-address:add": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -606,7 +606,7 @@ export const deviceChannels = {
   },
   // Remove on an address a window gave, in Settings -> Devices: links and
   // welcomes stop offering it.
-  "inf:devices:added-address:remove": {
+  "miko:devices:added-address:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -617,7 +617,7 @@ export const deviceChannels = {
   // computer that runs work by its id, or null for this Mac. Home only, and
   // refused where this build offers no devices (docs/devices.md); a task
   // already started finishes where it started.
-  "inf:devices:runs-on": {
+  "miko:devices:runs-on": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -629,14 +629,14 @@ export const deviceChannels = {
   // draws it here. Home only, like every sign-in. The answer to a prompt is
   // what the captain typed; it goes to that computer once and is kept
   // nowhere here.
-  "inf:devices:sign-ins": {
+  "miko:devices:sign-ins": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(deviceSignInsSchema),
   },
-  "inf:devices:sign-in": {
+  "miko:devices:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -648,7 +648,7 @@ export const deviceChannels = {
     ]),
     response: z.object({ signInId: signInIdSchema }),
   },
-  "inf:devices:sign-in:answer": {
+  "miko:devices:sign-in:answer": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -659,14 +659,14 @@ export const deviceChannels = {
     ]),
     response: okSchema,
   },
-  "inf:devices:sign-in:cancel": {
+  "miko:devices:sign-in:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([signInIdSchema]),
     response: okSchema,
   },
-  "inf:devices:sign-out": {
+  "miko:devices:sign-out": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -675,9 +675,9 @@ export const deviceChannels = {
   },
   // Its own sign-in where projects live, for its clones and pushes
   // (docs/forge.md, "A computer's own sign-in"): Settings -> Projects starts
-  // GitHub's device flow there, its code to read rides `inf:devices:sign-in`,
-  // and `inf:devices:sign-in:cancel` stops it. Nothing is typed.
-  "inf:devices:forge-sign-in": {
+  // GitHub's device flow there, its code to read rides `miko:devices:sign-in`,
+  // and `miko:devices:sign-in:cancel` stops it. Nothing is typed.
+  "miko:devices:forge-sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -686,7 +686,7 @@ export const deviceChannels = {
   },
   // The same sign-in through that computer's own GitHub CLI, asked there;
   // the answer says only whether it was kept, never a token.
-  "inf:devices:forge-sign-in-cli": {
+  "miko:devices:forge-sign-in-cli": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -695,22 +695,22 @@ export const deviceChannels = {
   },
   // GitLab or GitHub Enterprise there, from computer-forge-servers: the key
   // rides once to that computer and the answer never carries it; GitLab's
-  // browser code runs there and its code to read rides `inf:devices:sign-in`.
-  "inf:devices:forge-sign-in-key": {
+  // browser code runs there and its code to read rides `miko:devices:sign-in`.
+  "miko:devices:forge-sign-in-key": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), forgeKeySignInSchema]),
     response: forgeKeySignInResultSchema,
   },
-  "inf:devices:forge-sign-in-browser": {
+  "miko:devices:forge-sign-in-browser": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), forgeBrowserSignInSchema]),
     response: z.object({ signInId: signInIdSchema }),
   },
-  "inf:devices:forge-sign-out": {
+  "miko:devices:forge-sign-out": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -721,21 +721,21 @@ export const deviceChannels = {
   // here; that computer reads the address, checks each model and keeps the
   // key. The key and headers ride once inside connect and are kept nowhere
   // here. A computer older than CUSTOM_API_SIGN_INS_SINCE refuses them.
-  "inf:devices:custom:address": {
+  "miko:devices:custom:address": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().max(4096)]),
     response: customApiAddressSchema,
   },
-  "inf:devices:custom:profiles": {
+  "miko:devices:custom:profiles": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.array(customCapabilityProfileSchema),
   },
-  "inf:devices:custom:review": {
+  "miko:devices:custom:review": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -747,14 +747,14 @@ export const deviceChannels = {
     ]),
     response: customApiReviewSchema,
   },
-  "inf:devices:custom:connect": {
+  "miko:devices:custom:connect": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), customApiConnectInputSchema]),
     response: customApiConnectResultSchema,
   },
-  "inf:devices:custom:check": {
+  "miko:devices:custom:check": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -765,28 +765,28 @@ export const deviceChannels = {
     ]),
     response: customApiViewSchema,
   },
-  "inf:devices:custom:discover": {
+  "miko:devices:custom:discover": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(128)]),
     response: z.array(customListedModelSchema),
   },
-  "inf:devices:custom:cancel": {
+  "miko:devices:custom:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(128)]),
     response: okSchema,
   },
-  "inf:devices:custom:save": {
+  "miko:devices:custom:save": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(128), z.boolean()]),
     response: customApiViewSchema,
   },
-  "inf:devices:custom:recheck": {
+  "miko:devices:custom:recheck": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -796,7 +796,7 @@ export const deviceChannels = {
   // What this app is on its Mac (docs/view.md): the Mac that holds Firstmate,
   // or the app controlling Firstmate on another Mac and how well it hears
   // it. The shell answers it, and pushes it whole on every change.
-  "inf:devices:this-mac": {
+  "miko:devices:this-mac": {
     effect: "read",
     surface: "host",
     request: z.tuple([]),
@@ -805,7 +805,7 @@ export const deviceChannels = {
   // The first mates this computer keeps and which one its window shows
   // (docs/view.md, "Several first mates"), each with whether it answers
   // from here as its live link says, and whether a join keeps the others.
-  "inf:devices:first-mates": {
+  "miko:devices:first-mates": {
     effect: "read",
     surface: "host",
     request: z.tuple([]),
@@ -814,27 +814,27 @@ export const deviceChannels = {
   // Shows another kept first mate, or this computer's own: the window starts
   // over on it, and this computer's own first mate keeps running. A refusal
   // says why.
-  "inf:devices:show-first-mate": {
+  "miko:devices:show-first-mate": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64)]),
     response: showFirstMateAnswerSchema,
   },
   // Built-in Tailscale controls for THIS controlling computer's own device
-  // (separate from the home's switch in `inf:devices:tailscale:*`).
-  "inf:devices:local-tailscale:get": {
+  // (separate from the home's switch in `miko:devices:tailscale:*`).
+  "miko:devices:local-tailscale:get": {
     effect: "read",
     surface: "host",
     request: z.tuple([]),
     response: tailscaleStatusSchema,
   },
-  "inf:devices:local-tailscale:set": {
+  "miko:devices:local-tailscale:set": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.strictObject({ enabled: z.boolean() })]),
     response: tailscaleStatusSchema,
   },
-  "inf:devices:local-tailscale:logout": {
+  "miko:devices:local-tailscale:logout": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
@@ -843,8 +843,8 @@ export const deviceChannels = {
   // Dials the addresses a first mate's computer asks, pinned to the key it
   // names, for your devices' check before it moves its first mate there
   // (docs/devices.md, "The Ready list"): only a window answers it, asked by
-  // `inf:view:ask`, and only one whose hello lists `home-move-reach-devices`.
-  "inf:devices:reach": {
+  // `miko:view:ask`, and only one whose hello lists `home-move-reach-devices`.
+  "miko:devices:reach": {
     effect: "read",
     surface: "host",
     request: z.tuple([homeDialAskSchema]),
@@ -855,7 +855,7 @@ export const deviceChannels = {
   // Mac's own Firstmate and every kept first mate stay, except at a first
   // launch where nothing was done yet, where its own Firstmate stops
   // (docs/view.md, "Several first mates").
-  "inf:devices:join": {
+  "miko:devices:join": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(1024)]),
@@ -865,14 +865,14 @@ export const deviceChannels = {
   // of asking the computer at an address for a one-use link over the
   // person's own SSH - the key line, the password once, then the link,
   // which the shell holds in memory and answers only as the paste path's
-  // question. `inf:devices:join-held` joins with that link, or forgets it.
-  "inf:devices:join-at": {
+  // question. `miko:devices:join-held` joins with that link, or forgets it.
+  "miko:devices:join-at": {
     effect: "change",
     surface: "host",
     request: z.tuple([remoteLoginAddressSchema, joinAtOptionsSchema.optional()]),
     response: joinAtAnswerSchema,
   },
-  "inf:devices:join-held": {
+  "miko:devices:join-held": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.enum(["join", "forget"])]),
@@ -883,14 +883,14 @@ export const deviceChannels = {
   // state and its check line, read without an administrator; its Sharing
   // settings on a Mac; and following along once that computer added this
   // one, which the window asks while its first launch is up.
-  "inf:devices:set-up-here": {
+  "miko:devices:set-up-here": {
     effect: "read",
     surface: "host",
     // The account and addresses, then the keys, read only while the aside is open.
     request: z.tuple([setUpReadsSchema]),
     response: setUpHereSchema,
   },
-  "inf:devices:open-sharing": {
+  "miko:devices:open-sharing": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
@@ -899,13 +899,13 @@ export const deviceChannels = {
   // Control it from here, in a computer's own window once the first mate its
   // work runs for turned its Can control back on (docs/view.md, "A computer
   // that cannot control"): false when nothing waits to be followed.
-  "inf:devices:control-from-here": {
+  "miko:devices:control-from-here": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
     response: z.strictObject({ followed: z.boolean() }),
   },
-  "inf:devices:follow-added": {
+  "miko:devices:follow-added": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
@@ -922,11 +922,11 @@ export const deviceChannels = {
   },
   // One step of Join by its address asked of the first mate a command runs
   // (docs/run.md, "Joining another computer"): it keeps this computer's SSH
-  // trust and Infinitary's own key, so it signs in there and answers the
-  // link to the window's program, which holds it as `inf:devices:join-at`
+  // trust and Miko Crew's own key, so it signs in there and answers the
+  // link to the window's program, which holds it as `miko:devices:join-at`
   // does. Only that program asks it, never the window's page
   // (`PROGRAM_ONLY_CHANNELS`).
-  "inf:devices:link-at": {
+  "miko:devices:link-at": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -937,7 +937,7 @@ export const deviceChannels = {
   // one, or the one named - telling its computer first when it is in reach.
   // Leaving the shown one shows the one shown before it, else its own, else
   // its own first launch.
-  "inf:devices:leave": {
+  "miko:devices:leave": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64).optional()]),
@@ -947,7 +947,7 @@ export const deviceChannels = {
   // (docs/view.md, "Out of reach: another address"): this computer dials the
   // typed address pinned to the first mate's key, and keeps it only when the
   // first mate answered there.
-  "inf:devices:reach-at": {
+  "miko:devices:reach-at": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(260)]),
@@ -956,7 +956,7 @@ export const deviceChannels = {
   // Try again on the notice of a Mac whose work is not set up (docs/view.md,
   // "A Mac that runs work"): the window checks its work half and sets it up
   // again now, as it does at each welcomed connection.
-  "inf:devices:set-up-work": {
+  "miko:devices:set-up-work": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
@@ -966,7 +966,7 @@ export const deviceChannels = {
   // while it is out of reach, once the person confirms it with Touch ID or
   // the password (docs/devices.md, "Taking over"). A kept first mate's id
   // takes over from its row while the window shows another one.
-  "inf:devices:take-over": {
+  "miko:devices:take-over": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64).optional()]),

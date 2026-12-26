@@ -172,7 +172,7 @@ function fixture() {
 }
 
 describe("noninteractive Linux custody", () => {
-  // Intent: Reset Infinitary clears its Secrets items, or Secrets would open
+  // Intent: Reset Miko Crew clears its Secrets items, or Secrets would open
   // as tampered beside the fresh folder (docs/reset.md, "Outside the folder").
   it("removes only its own store's slot, and leaves a locked item for the person", async () => {
     const f = fixture();

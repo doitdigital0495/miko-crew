@@ -4,8 +4,8 @@ import { withoutSkipped } from "@shared/cardAnswerLines";
 
 /** Each request whose argument may hold `{ answers }`, by the place of that argument. */
 const ANSWERS_AT: Readonly<Record<string, number>> = {
-  "inf:cards:act": 3,
-  "inf:cards:reply": 1,
+  "miko:cards:act": 3,
+  "miko:cards:reply": 1,
 };
 
 /**

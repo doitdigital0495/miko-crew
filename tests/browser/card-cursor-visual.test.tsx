@@ -91,7 +91,7 @@ test("cursor transitions to visual via v and Shift+Arrow, returns on Esc/v/y, an
   expect(
     await inCardBody(
       ANNOTATION_TITLE,
-      () => document.querySelector("[data-inf-point-lit]")?.textContent ?? "",
+      () => document.querySelector("[data-miko-point-lit]")?.textContent ?? "",
     ),
   ).toContain("The card now names the batch");
   // Prevent unused warning on frame

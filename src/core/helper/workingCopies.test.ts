@@ -51,7 +51,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /** A project where it lives, with one commit on `main`, and the home's clone of it. */
 async function project() {
-  const root = scratchDir("infinitary-copies-project-");
+  const root = scratchDir("miko-crew-copies-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
@@ -80,7 +80,7 @@ async function commitAll(dir: string, message: string): Promise<string> {
 }
 
 function computer(pool = false) {
-  const dataDir = scratchDir("infinitary-copies-computer-");
+  const dataDir = scratchDir("miko-crew-copies-computer-");
   return { dataDir, copies: new WorkingCopies(dataDir, pool ? {} : { pool: false }) };
 }
 
@@ -198,7 +198,7 @@ describe("the working copies a computer that runs work keeps", () => {
   it("keeps a name one task saved in the shared clone off every other task's commits", async () => {
     const { origin } = await project();
     const { copies } = computer();
-    const owner = join(scratchDir("infinitary-copies-owner-"), "gitconfig");
+    const owner = join(scratchDir("miko-crew-copies-owner-"), "gitconfig");
     writeFileSync(owner, "[user]\n\tname = Captain\n\temail = captain@example.test\n");
     const as = { env: { GIT_CONFIG_GLOBAL: owner } };
     const nameOn = async (dir: string) => {
@@ -234,24 +234,24 @@ describe("the working copies a computer that runs work keeps", () => {
       { origin },
       undefined,
       undefined,
-      "inf/meter-unit",
+      "miko/meter-unit",
     );
-    expect(made.branch).toBe("inf/meter-unit");
+    expect(made.branch).toBe("miko/meter-unit");
     writeFileSync(join(made.dir, "meter.ts"), "export const unit = 'Wh';\n");
     const head = await commitAll(made.dir, "fix: meter unit");
     // A crewmate that left the branch still has it read as the task's.
     await git(made.dir, ["checkout", "--quiet", "--detach", main]);
     expect(await copies.revision("t-named")).toMatchObject({ headSha: head });
 
-    const moving = scratchDir("infinitary-copies-named-");
+    const moving = scratchDir("miko-crew-copies-named-");
     const packFile = join(moving, "move.pack");
-    await git(made.dir, ["checkout", "--quiet", "inf/meter-unit"]);
-    const { pack } = await packWork(made.dir, "inf/meter-unit", {}, packFile);
+    await git(made.dir, ["checkout", "--quiet", "miko/meter-unit"]);
+    const { pack } = await packWork(made.dir, "miko/meter-unit", {}, packFile);
     const bundleFile = join(moving, "move.bundle");
-    const bundled = await bundleRef(made.dir, "refs/heads/inf/meter-unit", [main], bundleFile);
+    const bundled = await bundleRef(made.dir, "refs/heads/miko/meter-unit", [main], bundleFile);
     if (!bundled.bundle) throw new Error("No bundle was made.");
     const out = await copies.moveOut("t-named", {});
-    expect(out).toMatchObject({ head, branch: "inf/meter-unit" });
+    expect(out).toMatchObject({ head, branch: "miko/meter-unit" });
 
     const other = computer();
     await other.copies.prepare("t-seed", { origin });
@@ -268,9 +268,9 @@ describe("the working copies a computer that runs work keeps", () => {
       { bundle: bundleFile, pack: packFile },
       {},
     );
-    expect(ready).toMatchObject({ outcome: "ready", branch: "inf/meter-unit" });
+    expect(ready).toMatchObject({ outcome: "ready", branch: "miko/meter-unit" });
     const movedDir = ready.outcome === "ready" ? ready.dir : "";
-    expect(await git(movedDir, ["symbolic-ref", "--short", "HEAD"])).toBe("inf/meter-unit");
+    expect(await git(movedDir, ["symbolic-ref", "--short", "HEAD"])).toBe("miko/meter-unit");
     expect(await git(movedDir, ["rev-parse", "HEAD"])).toBe(head);
   });
 
@@ -369,7 +369,7 @@ describe("the working copies a computer that runs work keeps", () => {
     const { origin } = await project();
     const forge = join(origin, "..");
     const address = "git@forge.example.test:owner/origin.git";
-    const config = join(scratchDir("infinitary-copies-rewrite-"), "gitconfig");
+    const config = join(scratchDir("miko-crew-copies-rewrite-"), "gitconfig");
     writeFileSync(config, `[url "${forge}/"]\n\tinsteadOf = git@forge.example.test:owner/\n`);
     vi.stubEnv("GIT_CONFIG_GLOBAL", config);
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -404,7 +404,7 @@ describe("the working copies a computer that runs work keeps", () => {
 
   it("refuses a project it cannot clone, and leaves nothing half made", async () => {
     const { copies, dataDir } = computer();
-    const missing = join(scratchDir("infinitary-copies-missing-"), "nowhere.git");
+    const missing = join(scratchDir("miko-crew-copies-missing-"), "nowhere.git");
     await expect(copies.prepare("t-nowhere", { origin: missing })).rejects.toThrow();
     expect(readdirSync(join(dataDir, "repos"))).toEqual([]);
     expect(copies.has("t-nowhere")).toBe(false);
@@ -509,13 +509,13 @@ describe("the working copies a computer that runs work keeps", () => {
     const { dir } = await copies.prepare("t-renamed", { origin });
     writeFileSync(join(dir, "footer.html"), "<footer></footer>\n");
     const tip = await commitAll(dir, "feat: add the footer");
-    await git(dir, ["branch", "-m", "inf/add-footer"]);
-    await git(dir, ["branch", "-m", "inf/footer"]);
+    await git(dir, ["branch", "-m", "miko/add-footer"]);
+    await git(dir, ["branch", "-m", "miko/footer"]);
     expect((await copies.status("t-renamed")).checkedOut).toEqual({
-      branch: "inf/footer",
+      branch: "miko/footer",
       head: tip,
       dirty: false,
-      renamedFrom: ["fm/task-t-renamed", "inf/add-footer"],
+      renamedFrom: ["fm/task-t-renamed", "miko/add-footer"],
     });
   });
 
@@ -634,7 +634,7 @@ describe("the working copies a computer that runs work keeps", () => {
     expect(copies.has(task)).toBe(false);
   });
 
-  // The Infinitary rename (step 8 of FI3-1780's plan): work this computer
+  // The Miko Crew rename (step 8 of FI3-1780's plan): work this computer
   // kept as Firstmate 3000, before it was updated, is still found.
   it("bundles work kept under Firstmate 3000's name before an update, and retires once the home holds it", async () => {
     const { origin, home, main } = await project();
@@ -756,7 +756,7 @@ describe("the working copies a computer that runs work keeps", () => {
   // An empty remote gets one stated answer, which on a computer that runs
   // work is a refusal in words (docs/helper.md, "One rule on every computer").
   it("refuses a working copy of a project whose origin holds no commits yet, and keeps no clone", async () => {
-    const root = scratchDir("infinitary-copies-empty-");
+    const root = scratchDir("miko-crew-copies-empty-");
     const origin = join(root, "origin.git");
     await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
     const { dataDir, copies } = computer();
@@ -824,7 +824,7 @@ describe("the working copies a computer that runs work keeps", () => {
   it("takes a moved task whose project is kept on the home only, from a bundle of its whole branch, and lets it go after", async () => {
     // Review INF-1772 R8, the captain: "we should try to support all projects, except for when
     // the project is on a forge that isn't signed in on the destination machine".
-    const root = scratchDir("infinitary-copies-local-");
+    const root = scratchDir("miko-crew-copies-local-");
     const home = join(root, "meter");
     mkdirSync(home);
     await git(home, ["init", "--quiet", "--initial-branch=main"]);
@@ -946,10 +946,10 @@ describe("the working copies a computer that runs work keeps", () => {
     const { origin, main } = await project();
     const { copies } = computer();
     const task = "t-expected-head";
-    const old = "inf/footer-expected";
-    const oldSaved = "inf/footer-expected-saved";
-    const rebuilt = "inf/footer-expected-rebuilt";
-    const extra = "inf/footer-expected-extra";
+    const old = "miko/footer-expected";
+    const oldSaved = "miko/footer-expected-saved";
+    const rebuilt = "miko/footer-expected-rebuilt";
+    const extra = "miko/footer-expected-extra";
     const { dir } = await copies.prepare(task, { origin }, undefined, undefined, old);
     const clone = await git(dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
     writeFileSync(join(dir, "footer.html"), "<footer>red</footer>\n");
@@ -1034,17 +1034,19 @@ describe("the working copies a computer that runs work keeps", () => {
 
     // A Git-valid nested branch longer than 255 characters carrying the task's mark must not break
     // ordinary status reads or response schema parsing while a short branch is checked out.
-    const longMarked = `inf/${Array.from({ length: 14 }, (_, i) => `seg${i}-${"a".repeat(16)}`).join("/")}`;
+    const longMarked = `miko/${Array.from({ length: 14 }, (_, i) => `seg${i}-${"a".repeat(16)}`).join("/")}`;
     expect(longMarked.length).toBeGreaterThan(255);
     await git(dir, ["branch", longMarked, main]);
     await git(clone, ["config", `branch.${longMarked}.infinitaryTask`, task]);
     const ordinary = await copies.status(task);
     expect(ordinary.markedBranches).toBeUndefined();
-    expect(workingCopyOrders["inf:working-copy:status"].response.parse(ordinary)).toEqual(ordinary);
+    expect(workingCopyOrders["miko:working-copy:status"].response.parse(ordinary)).toEqual(
+      ordinary,
+    );
   });
 
   // INA-532 (review finding move-pack-outlives-name): a failed move back home leaves
-  // bundles/<task>-move.pack on this computer; inf:session:delete-outside naming files removes
+  // bundles/<task>-move.pack on this computer; miko:session:delete-outside naming files removes
   // both the hand-over file and the leftover move pack before answering.
   it("removes a leftover move-out pack when delete-outside removes due hand-over files", async () => {
     const { origin } = await project();
@@ -1072,7 +1074,7 @@ describe("the working copies a computer that runs work keeps", () => {
       },
     });
     try {
-      const answer = await host.answer("inf:session:delete-outside", [
+      const answer = await host.answer("miko:session:delete-outside", [
         {
           orderId: "outside:pack:1",
           task: taskId,

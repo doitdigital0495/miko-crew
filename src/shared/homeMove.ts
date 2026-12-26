@@ -17,7 +17,7 @@ import { PLACED_COPY_CHUNK_BYTES } from "./work";
  *
  * The contract change that carries it is `home-move`
  * (`src/shared/contract-changes/home-move.md`): the welcome's `homeNumber`,
- * the `inf:home:moved` live frame, and the orders below.
+ * the `miko:home:moved` live frame, and the orders below.
  */
 
 /** The contract change's name (`src/shared/contract-changes/home-move.md`). */
@@ -29,14 +29,14 @@ export const HOME_MOVE_CHANGE = "home-move";
  * keeps the addresses and the number, then dials there; one that does not
  * know the frame ignores it and finds the new home by its announcement.
  */
-export const HOME_MOVED_LIVE = "inf:home:moved";
+export const HOME_MOVED_LIVE = "miko:home:moved";
 
 /**
  * The captain's Start my first mate here again, which the move's hold lets
  * through: the hold refuses every other change while the first mate moves
  * (docs/devices.md, "A destination that never answers").
  */
-export const HOME_MOVE_START_HERE = "inf:home-move:start-here";
+export const HOME_MOVE_START_HERE = "miko:home-move:start-here";
 
 export const homeMovedSchema = z.object({
   homeNumber: z.number().int().min(2),
@@ -131,9 +131,9 @@ export const HOME_MOVE_MANIFEST_LINES = "home-move-manifest.jsonl";
 export const homeMoveManifestHeadSchema = homeMoveManifestSchema.omit({ files: true });
 export type HomeMoveManifestHead = z.infer<typeof homeMoveManifestHeadSchema>;
 
-/** What the destination says of itself before a move (`inf:home:ready`). */
+/** What the destination says of itself before a move (`miko:home:ready`). */
 export const homeMoveFactsSchema = z.object({
-  /** The Infinitary version it runs, for the Ready list to compare. */
+  /** The Miko Crew version it runs, for the Ready list to compare. */
   appVersion: z.string().min(1).max(64).nullable(),
   /** Free space where its data folder is, in bytes; null when unread. */
   freeBytes: z.number().int().nonnegative().nullable(),
@@ -169,27 +169,27 @@ export const homeMoveFactsSchema = z.object({
 });
 export type HomeMoveFacts = z.infer<typeof homeMoveFactsSchema>;
 
-export const HOME_READY_ORDER = "inf:home:ready";
-export const HOME_RECEIVE_ORDER = "inf:home:receive";
-export const HOME_ARRIVE_ORDER = "inf:home:arrive";
-export const HOME_ABANDON_ORDER = "inf:home:abandon";
-export const HOME_LOCK_ORDER = "inf:home:lock";
-export const HOME_PACK_ORDER = "inf:home:pack";
-export const HOME_HOLDS_ORDER = "inf:home:holds";
-export const HOME_REACH_ORDER = "inf:home:reach";
-export const HOME_DIAL_ORDER = "inf:home:dial";
-export const HOME_ARRIVE_STEPS_ORDER = "inf:home:arrive-steps";
-export const HOME_PROGRAMS_ORDER = "inf:home:programs";
+export const HOME_READY_ORDER = "miko:home:ready";
+export const HOME_RECEIVE_ORDER = "miko:home:receive";
+export const HOME_ARRIVE_ORDER = "miko:home:arrive";
+export const HOME_ABANDON_ORDER = "miko:home:abandon";
+export const HOME_LOCK_ORDER = "miko:home:lock";
+export const HOME_PACK_ORDER = "miko:home:pack";
+export const HOME_HOLDS_ORDER = "miko:home:holds";
+export const HOME_REACH_ORDER = "miko:home:reach";
+export const HOME_DIAL_ORDER = "miko:home:dial";
+export const HOME_ARRIVE_STEPS_ORDER = "miko:home:arrive-steps";
+export const HOME_PROGRAMS_ORDER = "miko:home:programs";
 
 /**
  * The Ready list asking the destination whether each local server's
  * program is there (docs/devices.md, "The Ready list"): the contract
  * change's name (`src/shared/contract-changes/home-move-programs.md`). A
- * home asks `inf:home:programs` only of a computer whose hello lists it.
+ * home asks `miko:home:programs` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_PROGRAMS_CHANGE = "home-move-programs";
 
-/** How many local servers' programs one `inf:home:programs` names at most. */
+/** How many local servers' programs one `miko:home:programs` names at most. */
 export const HOME_PROGRAMS_MAX = 64;
 
 /**
@@ -215,7 +215,7 @@ export const HOME_MOVE_PACKS_CHANGE = "home-move-packs";
  * A move picking up what an earlier unfinished one left (docs/devices.md,
  * "Out of reach before the stop", "What an earlier move left"): the contract
  * change's name (`src/shared/contract-changes/home-move-resume.md`). A home
- * asks `inf:home:holds`, and sends `cancelled` with its abandon, only to a
+ * asks `miko:home:holds`, and sends `cancelled` with its abandon, only to a
  * computer whose hello lists it.
  */
 export const HOME_MOVE_RESUME_CHANGE = "home-move-resume";
@@ -233,7 +233,7 @@ export const HOME_MOVE_ADDED_ADDRESS_CHANGE = "home-move-added-address";
  * The destination saying how far its arrive went while it runs
  * (docs/devices.md, "Where a move stands"): the contract change's name
  * (`src/shared/contract-changes/home-move-arrive-steps.md`). A home asks
- * `inf:home:arrive-steps` only of a computer whose hello lists it.
+ * `miko:home:arrive-steps` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_ARRIVE_STEPS_CHANGE = "home-move-arrive-steps";
 
@@ -257,7 +257,7 @@ export const homeArriveStepSchema = z.object({
 });
 export type HomeArriveStep = z.infer<typeof homeArriveStepSchema>;
 
-/** How long the destination listens after `inf:home:reach`, in milliseconds. */
+/** How long the destination listens after `miko:home:reach`, in milliseconds. */
 export const HOME_REACH_LISTEN_MS = 60_000;
 
 /**
@@ -268,7 +268,7 @@ export const HOME_REACH_LISTEN_MS = 60_000;
 export const homeReachListenFailureSchema = z.enum(["not-here", "in-use", "failed"]);
 export type HomeReachListenFailure = z.infer<typeof homeReachListenFailureSchema>;
 
-/** What the destination answers to `inf:home:reach`. */
+/** What the destination answers to `miko:home:reach`. */
 export const homeReachAnswerSchema = z.object({
   /** Each address it would offer, and why it could not listen there, absent where it listens. */
   addresses: z
@@ -285,14 +285,14 @@ export type HomeReachAnswer = z.infer<typeof homeReachAnswerSchema>;
  * Your other devices checking the destination too (docs/devices.md, "The
  * Ready list"): the contract change's name
  * (`src/shared/contract-changes/home-move-reach-devices.md`). A home asks a
- * computer that runs work `inf:home:dial`, and a window `inf:devices:reach`,
+ * computer that runs work `miko:home:dial`, and a window `miko:devices:reach`,
  * only when its hello lists it.
  */
 export const HOME_MOVE_REACH_DEVICES_CHANGE = "home-move-reach-devices";
 
 /**
  * A phone answering the same check (`src/shared/contract-changes/home-move-reach-phone.md`):
- * the home asks a phone `inf:devices:reach`, as a window, only when its hello lists it.
+ * the home asks a phone `miko:devices:reach`, as a window, only when its hello lists it.
  */
 export const HOME_MOVE_REACH_PHONE_CHANGE = "home-move-reach-phone";
 
@@ -326,7 +326,7 @@ export const HOME_MOVE_ORDERS_IN_FLIGHT = 8;
 
 /**
  * How many files one order of a record's copy names at most, a move's
- * `inf:home:pack` and a copy's `inf:standby:lacks` and `inf:standby:full`
+ * `miko:home:pack` and a copy's `miko:standby:lacks` and `miko:standby:full`
  * alike (`STANDBY_FILES_PER_ORDER`).
  */
 export const FILES_PER_ORDER = 4096;
@@ -337,7 +337,7 @@ export const LOCK_HALF_KEY_CHARS = 1608;
 /**
  * The Secrets crossing in a move (docs/devices.md, "Secrets in a move"): the
  * contract change's name (`src/shared/contract-changes/home-move-secrets.md`).
- * A home asks `inf:home:lock` only of a computer whose hello lists it.
+ * A home asks `miko:home:lock` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_SECRETS_CHANGE = "home-move-secrets";
 
@@ -406,7 +406,7 @@ export const homeMoveOrders = {
   },
   /**
    * Which of these files the destination lacks for this move, by their place
-   * in the list, as a kept copy's `inf:standby:lacks` answers
+   * in the list, as a kept copy's `miko:standby:lacks` answers
    * (`home-move-resume`). A file this move already kept whole is not lacking;
    * one an earlier move that never reached the stop left there with the same
    * path, size and SHA-256 is taken into this move and is not lacking
@@ -665,7 +665,7 @@ export function moveShare(steps: readonly Pick<HomeMoveStep, "share" | "fill">[]
   return steps.reduce((sum, step) => sum + step.share * step.fill, 0) / 100;
 }
 
-/** Where a move stands, pushed whole at each change (`inf:home-move:progress`). */
+/** Where a move stands, pushed whole at each change (`miko:home-move:progress`). */
 export const homeMoveProgressSchema = z.object({
   deviceId: z.string().min(1).max(64),
   name: z.string().min(1).max(160),

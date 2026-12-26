@@ -47,7 +47,7 @@ type Computer = {
   confirms: number;
   confirmation: boolean;
   keeper: StandbyLockKeeper;
-  /** Each `inf:standby:lock` the home asked of it. */
+  /** Each `miko:standby:lock` the home asked of it. */
   asked: { request: string; ask: boolean; hybrid?: boolean; upgrade?: string }[];
 };
 
@@ -81,7 +81,7 @@ function computer(id: string): Computer {
 const LINKED = {
   source: "onepassword" as const,
   vaultId: "vault-staging",
-  vaultName: "Infinitary Staging",
+  vaultName: "Miko Crew Staging",
   itemId: "item-grafana",
   itemName: "Grafana Read-Only",
   fieldId: "field-token",

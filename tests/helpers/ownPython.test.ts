@@ -18,9 +18,9 @@ describe("pathWithOwnPython", () => {
         encoding: "utf8",
       }).trim(),
     );
-    const home = scratchDir("infinitary-own-python-home-");
+    const home = scratchDir("miko-crew-own-python-home-");
     writeFileSync(join(home, ".tool-versions"), "python 3\n");
-    const shims = scratchDir("infinitary-own-python-shims-");
+    const shims = scratchDir("miko-crew-own-python-shims-");
     writeFileSync(
       join(shims, "python3"),
       `#!/bin/sh\ntest -f "$HOME/.tool-versions" || exit 126\nexec '${installed}' "$@"\n`,
@@ -32,7 +32,7 @@ describe("pathWithOwnPython", () => {
       "python3",
       ["-I", "-c", "import os, sys; print(os.path.realpath(sys.executable))"],
       {
-        env: { PATH: pathWithOwnPython(own.PATH, own), HOME: scratchDir("infinitary-scratch-") },
+        env: { PATH: pathWithOwnPython(own.PATH, own), HOME: scratchDir("miko-crew-scratch-") },
         encoding: "utf8",
       },
     );

@@ -31,7 +31,7 @@ export function RecordTags({ detail }: { detail: TaskDetail }) {
       setPicked(null);
       setFailed(true);
     };
-    window.infinitary.task.tags(detail.id, [...next]).then((result) => {
+    window.mikocrew.task.tags(detail.id, [...next]).then((result) => {
       if (!result.ok) undo();
     }, undo);
   };

@@ -130,7 +130,7 @@ async function readAddress(
       {
         config,
         folder,
-        userAgent: "Infinitary/test",
+        userAgent: "MikoCrew/test",
         fetch: async () => answer,
         changed: () => {},
       },

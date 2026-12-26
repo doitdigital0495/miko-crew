@@ -69,7 +69,7 @@ function rebuiltStory(base: string, head: string): ChangePresentationDraft {
   };
 }
 
-const REBUILT = "inf/footer-rebuilt";
+const REBUILT = "miko/footer-rebuilt";
 
 describe("a placed task whose builder rebuilt its work on a new branch", () => {
   it("moves the computer's mark of the task's branch with it each time, brings the new branch home and keeps the old one there", async () => {
@@ -337,7 +337,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     let secondBringStarted = false;
     const realAsk = home.devices.ask.bind(home.devices);
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:bundle") {
+      if (args[1] === "miko:working-copy:bundle") {
         if (!heldBundle) {
           heldBundle = true;
           bundleEntered.open();
@@ -349,7 +349,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
         secondBringStarted = true;
         events.push("bundle2-start");
       }
-      if (args[1] === "inf:working-copy:adopt-branch") {
+      if (args[1] === "miko:working-copy:adopt-branch") {
         adoptOrderStarted = true;
         events.push("adopt-start");
         const result = await realAsk(...args);
@@ -434,7 +434,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
 
   // Intent: INA-191 review finding (ordinary-copy-uses-unmarked-ref) and simplified design:
   // ordinary copies always follow the worker's task mark (omitting branch on
-  // inf:working-copy:bundle and making zero status RPCs or timeline reads) so a renamed branch
+  // miko:working-copy:bundle and making zero status RPCs or timeline reads) so a renamed branch
   // whose former name is reused for an unmarked branch at main never overwrites refs/heads/<own>
   // or shape.home_copy, while explicit other-branch copies still pin their named branch.
   it("keeps mark-based ordinary copies with no extra status reads when a renamed branch's old name is reused, and pins only explicit other-branch copies", async () => {
@@ -460,7 +460,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await expect.poll(() => home.tasks.get("t-reused")?.shape?.home_copy?.sha).toBe(workTip);
 
     // Rename the marked branch and create an unmarked branch at project.main under the old name.
-    const renamed = "inf/footer-renamed";
+    const renamed = "miko/footer-renamed";
     await git(work, ["branch", "-m", old, renamed]);
     await git(work, ["branch", old, project.main]);
     expect(await git(clone, ["config", "--get", `branch.${renamed}.infinitaryTask`])).toBe(
@@ -471,8 +471,8 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     let statusCalls = 0;
     const realAsk = home.devices.ask.bind(home.devices);
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:status") statusCalls += 1;
-      if (args[1] === "inf:working-copy:bundle") {
+      if (args[1] === "miko:working-copy:status") statusCalls += 1;
+      if (args[1] === "miko:working-copy:bundle") {
         requestedBranches.push((args[2] as [{ branch?: string }])[0]?.branch);
       }
       return realAsk(...args);
@@ -512,7 +512,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       expect(await git(project.home, ["rev-parse", `refs/heads/${REBUILT}`])).toBe(tip);
       expect(home.tasks.get("t-reused")?.shape?.home_copy?.sha).toBe(tip);
 
-      const rebuiltRenamed = "inf/footer-rebuilt-renamed";
+      const rebuiltRenamed = "miko/footer-rebuilt-renamed";
       await git(work, ["branch", "-m", REBUILT, rebuiltRenamed]);
       await git(work, ["branch", REBUILT, project.main]);
       await expect(home.placed.bringBranchHome("t-reused", true)).resolves.toBe(project.home);
@@ -522,7 +522,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       expect(home.tasks.get("t-reused")?.shape?.home_copy?.sha).toBe(tip);
 
       // Explicit other-branch copies still pin their named branch onto checkedOutRefFor.
-      const other = "inf/footer-other";
+      const other = "miko/footer-other";
       await git(work, ["switch", "--quiet", "-c", other, project.main]);
       writeFileSync(join(work, "footer.html"), "<footer>green</footer>\n");
       const otherTip = await commit(work, "feat: a green footer");
@@ -565,10 +565,10 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await expect.poll(() => home.tasks.get("t-verify")?.activity).toBe("idle");
     await expect.poll(() => home.tasks.get("t-verify")?.shape?.home_copy?.sha).toBe(oldTip);
 
-    const rebuilt1 = "inf/footer-rebuilt-one";
-    const rebuilt1Renamed = "inf/footer-rebuilt-one-renamed";
-    const rebuilt2 = "inf/footer-rebuilt-two";
-    const extraMark = "inf/footer-extra-mark";
+    const rebuilt1 = "miko/footer-rebuilt-one";
+    const rebuilt1Renamed = "miko/footer-rebuilt-one-renamed";
+    const rebuilt2 = "miko/footer-rebuilt-two";
+    const extraMark = "miko/footer-extra-mark";
     await git(work, ["switch", "--quiet", "-c", rebuilt1, project.main]);
 
     const realAsk = home.devices.ask.bind(home.devices);
@@ -577,7 +577,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     const bundleCalls: Array<string | undefined> = [];
     const adoptRequests: Array<{ from: string; to: string; restore?: boolean }> = [];
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:adopt-branch") {
+      if (args[1] === "miko:working-copy:adopt-branch") {
         const req = (args[2] as [{ from: string; to: string; restore?: boolean }])[0];
         adoptRequests.push({
           from: req.from,
@@ -598,7 +598,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
         }
         if (adoptMode === "drop-before") throw new Error("Connection dropped.");
       }
-      if (args[1] === "inf:working-copy:bundle") {
+      if (args[1] === "miko:working-copy:bundle") {
         bundleCalls.push((args[2] as [{ branch?: string }])[0]?.branch);
       }
       return realAsk(...args);
@@ -754,7 +754,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       () => undefined,
     );
     expect(olderRefusal).toMatchObject({ outcome: "failed" });
-    expect(olderRefusal?.outcome === "failed" && olderRefusal.error).toMatch(/Infinitary update/i);
+    expect(olderRefusal?.outcome === "failed" && olderRefusal.error).toMatch(/Miko Crew update/i);
     expect(home.tasks.get("t-verify")?.shape?.branch_rebuild).toBeUndefined();
 
     // Put the worker's mark on rebuilt2 and arm branch_rebuild, then verify zero adopt-branch or
@@ -770,7 +770,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     const olderRealAsk = home.devices.ask.bind(home.devices);
     const olderOrders: string[] = [];
     const olderSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1].startsWith("inf:working-copy:")) olderOrders.push(args[1]);
+      if (args[1].startsWith("miko:working-copy:")) olderOrders.push(args[1]);
       return olderRealAsk(...args);
     });
     try {
@@ -845,14 +845,14 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       const missingRealAsk = home.devices.ask.bind(home.devices);
       const missingOrders: string[] = [];
       const missingSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-        if (args[1].startsWith("inf:working-copy:")) missingOrders.push(args[1]);
+        if (args[1].startsWith("miko:working-copy:")) missingOrders.push(args[1]);
         return missingRealAsk(...args);
       });
       try {
         home.tasks.placement.setBranchRebuild("t-guard", {
           deviceId: "other-device",
           from: old,
-          to: "inf/footer-guard-missing",
+          to: "miko/footer-guard-missing",
           fromHead: oldTip,
         });
         await expect(home.placed.bringBranchHome("t-guard", true)).rejects.toThrow(
@@ -880,9 +880,9 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await expect.poll(() => home.tasks.get("t-guard")?.activity).toBe("idle");
     await expect.poll(() => home.tasks.get("t-guard")?.shape?.home_copy?.sha).toBe(oldTip);
 
-    const oldSaved = "inf/footer-guard-old-saved";
-    const rebuilt = "inf/footer-guard-rebuilt";
-    const rebuiltOther = "inf/footer-guard-rebuilt-other";
+    const oldSaved = "miko/footer-guard-old-saved";
+    const rebuilt = "miko/footer-guard-rebuilt";
+    const rebuiltOther = "miko/footer-guard-rebuilt-other";
     await git(work, ["switch", "--quiet", "-c", rebuilt, project.main]);
 
     const realAsk = home.devices.ask.bind(home.devices);
@@ -891,7 +891,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     const adoptRequests: Array<{ from: string; to: string; restore?: boolean }> = [];
     const bundleCalls: Array<string | undefined> = [];
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:adopt-branch") {
+      if (args[1] === "miko:working-copy:adopt-branch") {
         const req = (args[2] as [{ from: string; to: string; restore?: boolean }])[0];
         adoptRequests.push({
           from: req.from,
@@ -908,7 +908,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
           throw new Error("Reply dropped.");
         }
       }
-      if (args[1] === "inf:working-copy:bundle") {
+      if (args[1] === "miko:working-copy:bundle") {
         bundleCalls.push((args[2] as [{ branch?: string }])[0]?.branch);
       }
       return realAsk(...args);
@@ -1003,7 +1003,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       await git(clone, ["config", "--unset-all", `branch.${old}.infinitaryTask`]);
       const invalidRecords: unknown[] = [
         { deviceId: at.deviceId },
-        { deviceId: at.deviceId, from: "inf/other-source", to: rebuilt, fromHead: oldTip },
+        { deviceId: at.deviceId, from: "miko/other-source", to: rebuilt, fromHead: oldTip },
         { deviceId: "other-device", from: old, to: rebuilt, fromHead: oldTip },
         { deviceId: at.deviceId, from: old, to: old, fromHead: oldTip },
       ];
@@ -1107,7 +1107,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       await git(project.home, ["update-ref", `refs/heads/${old}`, oldTip]);
       home.tasks.placement.setBranchRebuild("t-guard", null);
       await git(work, ["switch", "--quiet", old]);
-      const longMarked = `inf/${Array.from({ length: 14 }, (_, i) => `seg${i}-${"a".repeat(16)}`).join("/")}`;
+      const longMarked = `miko/${Array.from({ length: 14 }, (_, i) => `seg${i}-${"a".repeat(16)}`).join("/")}`;
       expect(longMarked.length).toBeGreaterThan(255);
       await git(work, ["branch", longMarked, project.main]);
       await git(clone, ["config", `branch.${longMarked}.infinitaryTask`, "t-guard"]);
@@ -1120,7 +1120,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       expect(await home.placed.unpushed("t-guard", project.main)).toMatchObject({
         head: oldTip,
       });
-      const ordinaryStatus = await home.devices.ask(at.deviceId, "inf:working-copy:status", [
+      const ordinaryStatus = await home.devices.ask(at.deviceId, "miko:working-copy:status", [
         { task: "t-guard" },
       ]);
       expect(ordinaryStatus).toMatchObject({ present: true });
@@ -1178,12 +1178,12 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await expect.poll(() => home.tasks.get("t-restart")?.shape?.home_copy?.sha).toBe(oldTip);
 
     // Part A: worker confirms adopt-branch, then home crashes before moveOwnBranch commits.
-    const rebuiltCrash = "inf/footer-rebuilt-crash";
+    const rebuiltCrash = "miko/footer-rebuilt-crash";
     await git(work, ["switch", "--quiet", "-c", rebuiltCrash, project.main]);
     const adoptConfirmed = gate();
     const realAsk = home.devices.ask.bind(home.devices);
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:adopt-branch") {
+      if (args[1] === "miko:working-copy:adopt-branch") {
         const req = (args[2] as [{ restore?: boolean }])[0];
         if (req.restore) throw new Error("Process stopping before restore.");
         const res = await realAsk(...args);
@@ -1223,14 +1223,14 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       fromHead: oldTip,
     });
     const restartedAsk = restarted.devices.ask.bind(restarted.devices);
-    const rebuiltReplyLost = "inf/footer-rebuilt-reply-lost";
+    const rebuiltReplyLost = "miko/footer-rebuilt-reply-lost";
     let dropRestore = true;
     const afterRestartBranches: Array<string | undefined> = [];
     const restartedSpy = vi.spyOn(restarted.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:adopt-branch" && dropRestore) {
+      if (args[1] === "miko:working-copy:adopt-branch" && dropRestore) {
         throw new Error("Connection dropped.");
       }
-      if (args[1] === "inf:working-copy:bundle") {
+      if (args[1] === "miko:working-copy:bundle") {
         afterRestartBranches.push((args[2] as [{ branch?: string }])[0]?.branch);
       }
       return restartedAsk(...args);
@@ -1259,7 +1259,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       expect(restarted.tasks.get("t-restart")?.shape?.home_copy?.sha).toBe(oldTip);
 
       // Confirm ordinary mark-based copy is not stuck pinned to old after restart reconciliation.
-      const renamedAfter = "inf/footer-after-restart-renamed";
+      const renamedAfter = "miko/footer-after-restart-renamed";
       await git(work, ["branch", "-m", old, renamedAfter]);
       await git(work, ["branch", old, project.main]);
       await expect(restarted.placed.bringBranchHome("t-restart", true)).resolves.toBe(project.home);
@@ -1273,7 +1273,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       await git(work, ["branch", "-m", renamedAfter, old]);
       await git(work, ["switch", "--quiet", "-c", rebuiltReplyLost, project.main]);
       restartedSpy.mockImplementation(async (...args) => {
-        if (args[1] === "inf:working-copy:adopt-branch") {
+        if (args[1] === "miko:working-copy:adopt-branch") {
           const req = (args[2] as [{ restore?: boolean }])[0];
           if (req.restore) throw new Error("Connection dropped.");
           await restartedAsk(...args);
@@ -1317,10 +1317,10 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     const restarted2Spy = vi
       .spyOn(restarted2.devices, "ask")
       .mockImplementation(async (...args) => {
-        if (args[1] === "inf:working-copy:adopt-branch" && dropRestore2) {
+        if (args[1] === "miko:working-copy:adopt-branch" && dropRestore2) {
           throw new Error("Connection dropped.");
         }
-        if (args[1] === "inf:working-copy:bundle") {
+        if (args[1] === "miko:working-copy:bundle") {
           afterRestart2Branches.push((args[2] as [{ branch?: string }])[0]?.branch);
         }
         return restarted2Ask(...args);
@@ -1382,7 +1382,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await expect.poll(() => home.tasks.get("t-move-pin")?.shape?.home_copy?.sha).toBe(oldTip);
 
     // Leave an unresolved branch_rebuild with the worker's mark on rebuiltAtMain.
-    const rebuiltAtMain = "inf/footer-move-rebuilt";
+    const rebuiltAtMain = "miko/footer-move-rebuilt";
     await git(work, ["switch", "--quiet", "-c", rebuiltAtMain, project.main]);
     await git(clone, ["config", `branch.${rebuiltAtMain}.infinitaryTask`, "t-move-pin"]);
     await git(clone, ["config", "--unset-all", `branch.${old}.infinitaryTask`]);
@@ -1397,7 +1397,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     let blockRestore = true;
     const adoptCalls: unknown[] = [];
     const askSpy = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:adopt-branch") {
+      if (args[1] === "miko:working-copy:adopt-branch") {
         adoptCalls.push(args[2]);
         if (blockRestore) throw new Error("Connection dropped.");
       }
@@ -1476,7 +1476,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
       home.tasks.placement.setBranchRebuild("t-move-pin", {
         deviceId: at.deviceId,
         from: old,
-        to: "inf/footer-never-adopted",
+        to: "miko/footer-never-adopted",
         fromHead: oldTip,
       });
       const adoptsBeforeCommit = adoptCalls.length;

@@ -65,11 +65,11 @@ test.describe("the personal extension host (Step 2)", () => {
   let workspace: string;
 
   function snapshot(): Promise<Snapshot> {
-    return launched.page.evaluate(() => window.infinitary.plugins.personal.list());
+    return launched.page.evaluate(() => window.mikocrew.plugins.personal.list());
   }
 
   test.beforeAll(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-personal-");
+    const userDataDir = scratchDir("miko-crew-e2e-personal-");
     workspace = join(userDataDir, "fleet", "personal");
     mkdirSync(workspace, { recursive: true });
     cpSync(join(process.cwd(), "tests", "fixtures", "personal"), workspace, { recursive: true });
@@ -100,7 +100,7 @@ test.describe("the personal extension host (Step 2)", () => {
     await expect(panel).toHaveCount(0);
 
     const filled = await page.evaluate(() =>
-      window.infinitary.plugins.invoke("open-items", "fill", ["alpha", "beta", "gamma"]),
+      window.mikocrew.plugins.invoke("open-items", "fill", ["alpha", "beta", "gamma"]),
     );
     expect(filled).toEqual({ ok: true, result: { filled: 3, host: "string" } });
 
@@ -131,7 +131,7 @@ test.describe("the personal extension host (Step 2)", () => {
     await expect(panel.locator("[data-side-panel-running]")).toHaveCount(0);
 
     await page.evaluate(() =>
-      window.infinitary.plugins.db.request({
+      window.mikocrew.plugins.db.request({
         op: "set",
         extensionId: "shaky",
         key: "explode",
@@ -246,7 +246,7 @@ async function awaitTurnCommit(
 async function acceptNote(page: Page, mockProvider: MockProviderServer): Promise<void> {
   const notes = () =>
     page.evaluate(() =>
-      window.infinitary.cards
+      window.mikocrew.cards
         .list()
         .then((cards) =>
           cards.map(({ id, title, actions, answering }) => ({ id, title, actions, answering })),
@@ -258,7 +258,7 @@ async function acceptNote(page: Page, mockProvider: MockProviderServer): Promise
       { id: expect.any(String), title: MOCK_PANEL_NOTE_TITLE, actions: [], answering: true },
     ]);
   const [note] = await notes();
-  await page.evaluate((id) => window.infinitary.cards.noteDone(id), note?.id ?? "");
+  await page.evaluate((id) => window.mikocrew.cards.noteDone(id), note?.id ?? "");
   await expect.poll(notes).toEqual([]);
   const answerRetrySent = mockProvider
     .requestBodies()
@@ -706,7 +706,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await expect
         .poll(async () =>
           live.page.evaluate(() =>
-            window.infinitary.plugins.personal
+            window.mikocrew.plugins.personal
               .list()
               .then((snapshot) => snapshot.extensions.map((e) => [e.id, e.present, e.running])),
           ),
@@ -773,7 +773,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await expect.poll(photoAt, { timeout: 45_000 }).toBeGreaterThan(draftPhotoAt);
       await shownEntry(page).getByRole("button", { name: RESTORE_LABEL, exact: true }).click();
       await expect(panel()).toBeVisible();
-      await page.evaluate((id) => window.infinitary.cards.noteDone(id), WIDE_CARD_ID);
+      await page.evaluate((id) => window.mikocrew.cards.noteDone(id), WIDE_CARD_ID);
       await expect(
         reportLine(page, key).filter({ hasText: reportSummary(MOCK_PANEL_REVISED_REPORT) }),
       ).toBeVisible({ timeout: 45_000 });
@@ -829,7 +829,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       // revert away; its words are personalExtensions.test.ts's.
       const removed = await oneNewSavePoint(workspace, before);
       expect(removed.paths).toContain(`${MOCK_PANEL_ID}/panel.tsx`);
-      expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+      expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
     });
   });
 });

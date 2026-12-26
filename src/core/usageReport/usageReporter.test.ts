@@ -28,7 +28,7 @@ import type { UsageReportDestination } from "./usageReporter";
 import type { OtlpSignal } from "./usageReportFormats";
 
 /**
- * INF-6587's approved plan, piece 2: Infinitary's own usage report, in one
+ * INF-6587's approved plan, piece 2: Miko Crew's own usage report, in one
  * format per destination, read from the ledger rows `UsageStore.record`
  * writes. The collector is a real local HTTP server reading what arrives.
  */
@@ -214,8 +214,8 @@ describe("UsageReporter", () => {
         {
           model: "gpt-5.5",
           provider: "openai-codex",
-          "infinitary.role": "crewmate",
-          "infinitary.work_kind": "fix",
+          "mikocrew.role": "crewmate",
+          "mikocrew.work_kind": "fix",
         },
         0.0123,
       ],
@@ -298,11 +298,11 @@ describe("UsageReporter", () => {
     await usage.usageReporter.flush();
 
     const metrics = metricsOf(received, "/tool/v1/metrics");
-    const cost = metrics.find((metric: any) => metric.name === "infinitary.cost.usage");
+    const cost = metrics.find((metric: any) => metric.name === "mikocrew.cost.usage");
     expect(
       cost.sum.dataPoints.map((point: any) => [
         attrs(point)["gen_ai.provider.name"],
-        attrs(point)["infinitary.role"],
+        attrs(point)["mikocrew.role"],
         point.asDouble,
       ]),
     ).toEqual([
@@ -337,8 +337,8 @@ describe("UsageReporter", () => {
     expect(attrs(turn)).toEqual({
       "gen_ai.operation.name": "invoke_agent",
       "gen_ai.agent.name": "crewmate",
-      "infinitary.role": "crewmate",
-      "infinitary.work_kind": "fix",
+      "mikocrew.role": "crewmate",
+      "mikocrew.work_kind": "fix",
     });
     for (const name of ["execute_tool read", "chat gpt-5.5", "execute_tool edit"]) {
       const child = spans.find((span: any) => span.name === name);
@@ -372,11 +372,11 @@ describe("UsageReporter", () => {
     expect(namesAt(received, "/tool/").sort()).toEqual([
       "chat gpt-5.5",
       "gen_ai.client.token.usage",
-      "infinitary.cost.usage",
+      "mikocrew.cost.usage",
     ]);
     for (const [path, name] of [
       ["/company/v1/metrics", "claude_code.cost.usage"],
-      ["/tool/v1/metrics", "infinitary.cost.usage"],
+      ["/tool/v1/metrics", "mikocrew.cost.usage"],
     ]) {
       const points = metricsOf(received, path ?? "").find((metric: any) => metric.name === name).sum
         .dataPoints;
@@ -399,7 +399,7 @@ describe("UsageReporter", () => {
     usage.recordUsage(CODEX_CALL);
     await usage.usageReporter.flush();
     expect(received.filter((entry) => entry.path.startsWith("/managed/"))).toEqual([]);
-    expect(namesAt(received, "/tool/")).toContain("infinitary.cost.usage");
+    expect(namesAt(received, "/tool/")).toContain("mikocrew.cost.usage");
     expect(kept.map((entry) => entry.signal).sort()).toEqual(["logs", "metrics"]);
     expect(JSON.stringify(kept)).toContain("claude_code.api_request");
   });
@@ -479,7 +479,7 @@ describe("UsageReporter", () => {
 
 /**
  * INF-6587's approved plan, piece 3: with the content switch on, a turn
- * carries its prompts, outputs and tool arguments from Infinitary's own
+ * carries its prompts, outputs and tool arguments from Miko Crew's own
  * session records, and only to the destination whose switch it is. The
  * record is a crewmate's Pi session file.
  */
@@ -538,7 +538,7 @@ describe("a turn's prompts and replies", () => {
     const { url, received } = await collector();
     vi.useFakeTimers({ toFake: ["Date"] });
     const start = Date.now();
-    const sessions = scratchDir("infinitary-usage-words-");
+    const sessions = scratchDir("miko-crew-usage-words-");
     const { usage, hear } = home(
       () => [
         destination(url, "claude-code", "company"),
@@ -589,8 +589,8 @@ describe("a turn's prompts and replies", () => {
       {
         "gen_ai.operation.name": "invoke_agent",
         "gen_ai.agent.name": "crewmate",
-        "infinitary.role": "crewmate",
-        "infinitary.work_kind": "fix",
+        "mikocrew.role": "crewmate",
+        "mikocrew.work_kind": "fix",
       },
     ]);
     // The session may still be writing the turn's last lines: its span waits for them.
@@ -636,7 +636,7 @@ describe("a turn's prompts and replies", () => {
     const { url, received } = await collector();
     vi.useFakeTimers({ toFake: ["Date"] });
     const start = Date.now();
-    const sessions = scratchDir("infinitary-usage-words-");
+    const sessions = scratchDir("miko-crew-usage-words-");
     const { usage, hear } = home(
       () => [{ ...destination(url, "claude-code", "mine"), words: true }],
       () => [crewTurn(sessions, start)],
@@ -681,7 +681,7 @@ describe("a turn's prompts and replies", () => {
       .filter((entry) => entry.path === "/mine/v1/logs")
       .flatMap((entry) => entry.body.resourceLogs[0].scopeLogs[0].logRecords)
       .map((record: any) => [record.body.stringValue, attrs(record)]);
-    const grouping = { "infinitary.role": "crewmate", "infinitary.work_kind": "fix" };
+    const grouping = { "mikocrew.role": "crewmate", "mikocrew.work_kind": "fix" };
     expect(events).toEqual([
       [
         "claude_code.user_prompt",

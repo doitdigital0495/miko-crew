@@ -87,10 +87,10 @@ The branch it names must be the one its working copy has checked out, read where
 
 The repository keeps its own record of which branch is the task's: the branch's mark and the task's own remote (docs/architecture.md, "A task's branch").
 So the move first moves those where the working copy lives (`adoptTaskBranch`, `src/core/workspace/adoptTaskBranch.ts`): the new branch takes the mark and the task's remote, with the old remote's addresses, and the old branch loses both.
-On this Mac that is the project's own folder; on a computer that runs work it is the order `inf:working-copy:adopt-branch`, which the home sends only to a computer that lists `working-copy-adopt-branch` and `working-copy-marked-branches` and refuses in words for one that does not or is out of reach.
+On this Mac that is the project's own folder; on a computer that runs work it is the order `miko:working-copy:adopt-branch`, which the home sends only to a computer that lists `working-copy-adopt-branch` and `working-copy-marked-branches` and refuses in words for one that does not or is out of reach.
 Every step that names the task's branch by its mark there then acts on the new one: branch copies home, a story's version, a move to another computer, a remade working copy and a close.
-On a computer that runs work, `PlacedCopies.rebuildBranchThere` (`src/core/placed/placedBranchRebuild.ts`) holds the task's copy queue across the entire declaration: it reconciles any earlier interrupted rebuild first, confirms the recorded branch is the sole marked branch there and records `WorkShape.branch_rebuild` (with its pre-move commit `fromHead`) on the task record before sending `inf:working-copy:adopt-branch`, and commits `moveOwnBranch` (which clears `branch_rebuild` and `home_copy` atomically) before releasing the queue so no `bringBranchHome` interleaves with the switch.
-On any failure, post-adopt refusal or interrupted home restart before `moveOwnBranch`, `reconcileBranchRebuild` checks `working-copy-marked-branches` before sending any restore, passes `expectedHead` on a consistent `inf:working-copy:adopt-branch` restore (refusing without moving any mark if the old branch name no longer points at `fromHead`), and checks `inf:working-copy:status` (`includeMarkedBranches` and `expectedHead`) for a sole marked branch matching the task's recorded branch and holding the expected commit before clearing `branch_rebuild`; inconsistent, self-move or malformed records issue no restore and require positive, uncontradicted `home_copy` commit evidence (staying closed when that evidence is missing or contradicted by the home ref), and until the binding is verified (or placement commits elsewhere, restarts or retires), `branch_rebuild` stays on the record, ordinary copies and `moveOut` leave the last good home ref and `home_copy` untouched, and no second rebuild starts.
+On a computer that runs work, `PlacedCopies.rebuildBranchThere` (`src/core/placed/placedBranchRebuild.ts`) holds the task's copy queue across the entire declaration: it reconciles any earlier interrupted rebuild first, confirms the recorded branch is the sole marked branch there and records `WorkShape.branch_rebuild` (with its pre-move commit `fromHead`) on the task record before sending `miko:working-copy:adopt-branch`, and commits `moveOwnBranch` (which clears `branch_rebuild` and `home_copy` atomically) before releasing the queue so no `bringBranchHome` interleaves with the switch.
+On any failure, post-adopt refusal or interrupted home restart before `moveOwnBranch`, `reconcileBranchRebuild` checks `working-copy-marked-branches` before sending any restore, passes `expectedHead` on a consistent `miko:working-copy:adopt-branch` restore (refusing without moving any mark if the old branch name no longer points at `fromHead`), and checks `miko:working-copy:status` (`includeMarkedBranches` and `expectedHead`) for a sole marked branch matching the task's recorded branch and holding the expected commit before clearing `branch_rebuild`; inconsistent, self-move or malformed records issue no restore and require positive, uncontradicted `home_copy` commit evidence (staying closed when that evidence is missing or contradicted by the home ref), and until the binding is verified (or placement commits elsewhere, restarts or retires), `branch_rebuild` stays on the record, ordinary copies and `moveOut` leave the last good home ref and `home_copy` untouched, and no second rebuild starts.
 `TaskDeliveries.moveOwnBranch` then makes it the task's `branch` in one write: every fact a reading took of the old branch goes (its head, checks, label, page and base), `home_copy` and `branch_rebuild` clear so the new branch starts afresh, a story saved for the old branch keeps that branch's name, and `formerBranches` keeps the old branch and its tip, as the project holds it or else as the last reading saw it.
 The answer and the task's timeline say so, and the answer carries a fresh reading of the new branch.
 A task whose work merges locally (local-only delivery) declares a rebuild the same way, read in the project's folder alone with no forge or sign-in: its answer carries no reading, since such work has no checks, and says to prepare its story for the new branch, which its merge card and local merge then follow.
@@ -188,7 +188,7 @@ Some shared code still tests whether a kind is GitHub for a GitHub-only behavior
 ## The app's own sign-in (PR 1.2)
 
 The owner's verdicts: an OAuth App with the device flow; ignore any GitHub sign-in already on the Mac; and nothing ever makes a host look required.
-The OAuth App is Infinitary, owned by the infinitary-labs organization, with `https://getinfinitary.com/` as its homepage; renaming it and moving it there kept its client id, which every released version sends (INF-875).
+The OAuth App is Miko Crew, owned by the infinitary-labs organization, with `https://getinfinitary.com/` as its homepage; renaming it and moving it there kept its client id, which every released version sends (INF-875).
 GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -> Integrations (`docs/integrations.md`); Projects keeps the pointer and other computers' own GitHub sign-ins.
 
 - **The flow** (`providers/github/oauth.ts`): `POST /login/device/code` with the registered client id `GITHUB_OAUTH_CLIENT_ID` (public; there is no secret) and the scopes `repo workflow read:org`, then `POST /login/oauth/access_token` every `interval` seconds - `authorization_pending` waits, `slow_down` adds five seconds (or takes GitHub's new interval), `expired_token` ends as "The code expired." with a fresh code on request, `access_denied` ends quietly.
@@ -209,7 +209,7 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   Every change of health, every completed sign-in and every sign-out is one dated line in `userData/forges/health.log` (0600, beside the hosts' folders so it outlives a sign-out, newest 64 KiB kept) and on the console: `<ISO time> github.com sign-in ok -> needs_reauth (answered 401)` - the states and GitHub's HTTP status, or why it could not be asked, never the sign-in.
   Once anyone has signed in here, the app's start and quit add one line each - `app start: signed in since <createdAt>` / `app quit: ..., last read ok` or `not signed in` - so a sign-in that dies while the app is closed is bracketed by the quit that last saw it and the start after.
   A packaged app's console reaches no file, and the owner's first real sign-in (revoked on GitHub while the app was closed, 2026-09-24/25) left no local trace of when GitHub began refusing it; the log is that trace, and the `signed in` lines count the sign-ins this install made.
-  The view rides `inf:forges` (read `inf:forges:list`; `inf:forges:sign-in|cancel|sign-out`).
+  The view rides `miko:forges` (read `miko:forges:list`; `miko:forges:sign-in|cancel|sign-out`).
 - **Short-lived sign-ins** (the owner's first real sign-in, 2026-09-24/25): GitHub gives every OAuth App registered since its 2026-08-14 change eight-hour sign-ins by default, in the device flow too (changelog "Multiple redirect URIs and token refresh for OAuth apps"; docs "Authorizing OAuth apps" -> expiring access tokens).
   The answer then carries `expires_in`, a `refresh_token` (six months without use) and `refresh_token_expires_in`.
   The app once kept only the access token, so the owner's sign-in died eight hours in, while the app was closed, with no revoke in the captain's security log.
@@ -244,7 +244,7 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   A base other than the default branch is a stacked change's; the app retargets nothing when that branch merges, and the host's own behavior decides where the change then points, which each reading records (`TaskDelivery.prBase`).
   Existing diagnosis, repair and rerun fields remain readable; conflictRepair and captainGuidance retain the captain's approval boundary.
   Handed to every crewmate whose task ships a change, never on the personal workspace or an answer task.
-- **The personal panels' read**: `forge.changes` (`inf:forges:changes`) - the captain's open pull requests on every GitHub, GitLab and Bitbucket host the captain signed in to, newest first across them, each with its checks and the host's own name for it (`label`: `#12`, `!4`).
+- **The personal panels' read**: `forge.changes` (`miko:forges:changes`) - the captain's open pull requests on every GitHub, GitLab and Bitbucket host the captain signed in to, newest first across them, each with its checks and the host's own name for it (`label`: `#12`, `!4`).
   GitHub's come from one GraphQL request per host with each one's check rollup (`providers/github/changes.ts`); GitLab's from `GET /merge_requests?scope=created_by_me&state=opened`, 20 at most, then each merge request's own read for its head pipeline, five at a time (`providers/gitlab/changes.ts`): a passed or skipped pipeline is passed, a failed or cancelled one failed, any other pending, and none is none.
   Bitbucket Data Center's come from the server's dashboard (`GET /rest/api/latest/dashboard/pull-requests?state=OPEN&role=AUTHOR`), 20 at most, then the build statuses on each one's head, five at a time (`providers/bitbucket/dataCenterChanges.ts`): any failed or cancelled status is failed, all successful is passed, any other pending, and none is none.
   A host that cannot be read makes the read unreachable this time, never a guessed row; a GitLab 401 counts as a sign-in only once GitLab no longer answers for the key.
@@ -268,7 +268,7 @@ The app's OAuth App lives on github.com alone and does not exist there, so such 
   Nothing is stamped back: after a sign-out the host stays GitHub, as a github.com project does, and asks for its sign-in the same way.
 - **The kinds of server** (`ForgeServer`, `forgeSignInServers` in `src/core/forge/index.ts`): what it is called ("GitHub Enterprise"), the user name git gives it (`x-access-token`), and one host's sign-in check (`createGitHubServer`, `providers/github/oauth.ts`: `GET /user` at the host's API).
   The view lists them as `servers`, one chip each.
-- **The key sign-in** (`ForgeSignIns.signInWithKey`, `inf:forges:sign-in-key`): Settings hands the kind, the address as typed (the host's name, a page on it, or a project's address there; `hostOfAddress`) and the key to the core once.
+- **The key sign-in** (`ForgeSignIns.signInWithKey`, `miko:forges:sign-in-key`): Settings hands the kind, the address as typed (the host's name, a page on it, or a project's address there; `hostOfAddress`) and the key to the core once.
   The core refuses what it can tell alone - no host, github.com (which signs in with its own button), another public host, a kind it does not offer, a key that is not letters, digits, `_`, `-` and `.` - then asks the host who the key is and keeps only a key it answers for.
   A 401 or 403 is `refused`, no answer or a 5xx is `unreachable`, anything else is `not-server`; the answer names the problem and the host, and Settings says it in `forgeKeyProblemText`'s words.
   The key is kept in the same 0600 file with `kind` and `gitUser`; the health log dates it (`signed in with a key, answered 200`) and never holds it, and nothing the window reads carries it.
@@ -307,14 +307,14 @@ A person with two GitHub accounts often reaches one through an alias in their SS
 
 ## GitHub CLI's sign-in
 
-Some organizations do not approve third-party OAuth apps such as Infinitary, and GitHub then hides their private repositories from the app's own sign-in.
+Some organizations do not approve third-party OAuth apps such as Miko Crew, and GitHub then hides their private repositories from the app's own sign-in.
 GitHub lists GitHub CLI among the GitHub-owned apps a person may authorize even where an organization owner restricted OAuth app access ("Privileged OAuth apps"), so a person who already set up GitHub CLI can let the app use its sign-in instead (INF-1774, the captain: "provide an alternative way for them to connect infinitary with their github, which is through gh cli").
 It is a third way inside the one sign-in store, so everything above `ForgeSignIns.token` - the forges, the gateway, the workflow tools, the panels, the crew's tools and the first mate's facts - is unchanged.
 
 - **Finding it** (`githubCli.ts`): GitHub CLI on the search path the app captured (`keptProgramLookup` over `hostEnv()`), never installed or updated by the app.
   The answer is kept, since the sign-in list asks on every build: looked up again at once when the search path changes, and otherwise checked again off the main thread once it is a minute old.
   `INFINITARY_GITHUB_CLI` stands in for it in dev and e2e only - a program's path, or `none` - and the e2e launcher sets `none`, so no test finds the one installed on the Mac it runs on.
-- **Choosing it** (`ForgeSignIns.signInWithCli`, `inf:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, shown only while GitHub CLI is found (`ForgesView.githubCli`); nothing asks GitHub CLI until the click.
+- **Choosing it** (`ForgeSignIns.signInWithCli`, `miko:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, shown only while GitHub CLI is found (`ForgesView.githubCli`); nothing asks GitHub CLI until the click.
   The core asks `gh auth token --hostname <host>` and the host who that is (`GET /user`), and keeps only a sign-in the host answers for.
   GitHub CLI holding no sign-in is `none`, a missing program `missing`, a 401 or 403 `refused`, no answer `unreachable`; Settings says each in `forgeCliProblemText`'s words.
 - **The file**: `{ scopes, login, createdAt, way: "cli", program }`, with `kind` and `gitUser` for a GitHub Enterprise host - never GitHub CLI's token.
@@ -341,14 +341,14 @@ Older servers keep key sign-in.
 
 An application belongs to one GitLab host, never every server.
 The project carries no shared gitlab.com application, so the app guides a personal registration there as well as on self-hosted servers.
-Settings opens `https://<host>/-/user_settings/applications` and explains the host's fields: name Infinitary, Confidential off, scopes `api` and `write_repository`, Device authorization grant on, and Redirect URI `https://<host>/oauth/device` (required by registration, unused by the device grant).
+Settings opens `https://<host>/-/user_settings/applications` and explains the host's fields: name Miko Crew, Confidential off, scopes `api` and `write_repository`, Device authorization grant on, and Redirect URI `https://<host>/oauth/device` (required by registration, unused by the device grant).
 GitLab leaves Device authorization grant off on a new application and refuses its code sign-in as `access_denied` until the person turns it on.
 The person supplies the Application ID, never the Secret; if server policy prevents registration, its administrator can supply an ID or the person can use a key.
 The Application ID survives a successful sign-in in the same host's file and prefills a later browser setup; signing out forgets it with the sign-in.
 
 ### Browser sign-in and renewal
 
-`inf:forges:sign-in-browser` hands the host, kind and public Application ID to `ForgeSignIns.signInWithBrowser`.
+`miko:forges:sign-in-browser` hands the host, kind and public Application ID to `ForgeSignIns.signInWithBrowser`.
 `providers/gitlab/oauth.ts` sends `POST /oauth/authorize_device` with `client_id` and `scope=api write_repository`, then polls `POST /oauth/token` at the server's interval with the device grant, device code and client ID.
 Pending waits, slow-down adds five seconds, expiry offers a fresh code, denial closes quietly, and Cancel or a replacement ends the attempt, including a delayed start or identity read.
 Only the user code and same-origin verification page reach the view; the device code, access token and refresh token never do.
@@ -407,7 +407,7 @@ Observe and a signed-in task browser hide the `ATATT` token shape (`src/core/key
 `BitbucketProjects` (`providers/bitbucket/projects.ts`) reads `/user/workspaces`, then each workspace's `/repositories/<workspace>?role=member&sort=-updated_on`, 100 per page under one budget of ten pages, newest first across workspaces.
 It reads every workspace's first page before any workspace's second, so the budget reaches as many workspaces as it can before any workspace's older projects; with more workspaces than the budget, a cut listing leaves whole workspaces unchecked, newer projects among them.
 Each page asks only for the fields the listing reads (`fields=`), which keeps a full page well inside the 256 KiB bound.
-A listing cut at the budget says so: Add project shows that not every project was checked and a pasted link adds one that is missing (`inf:forges:projects-listed`'s `complete`), and the first mate's listing says the others were not read and an exact `workspace/name` is still looked up.
+A listing cut at the budget says so: Add project shows that not every project was checked and a pasted link adds one that is missing (`miko:forges:projects-listed`'s `complete`), and the first mate's listing says the others were not read and an exact `workspace/name` is still looked up.
 Exact lookup reads `/repositories/<workspace>/<name>`; nothing nests.
 A project's clone address is `https://bitbucket.org/<workspace>/<name>.git`, since Bitbucket's own clone link names an account.
 Settings' Add project offers Bitbucket repo beside GitHub's and GitLab's, and `BitbucketForge` lists through `BitbucketProjects` the way the other kinds list through their own forge (`forgeOnHost`).
@@ -556,27 +556,27 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
   The computer keeps a `ForgeSignIns` of its own over `work/forges/` (`startComputerForges`, `src/core/helper/forges.ts`), from the same providers as this Mac (`forgeSignInProviders`, `src/core/forge/index.ts`): the same 0700/0600 files, health log, five health rules and renewal of a short-lived sign-in, on that computer's own minute tick.
   This Mac holds no store for it, so it can neither read nor renew it.
 - **The device flow runs there, and is drawn here.**
-  Settings -> Integrations asks `inf:forges:sign-in` with that computer's `deviceId` (with `inf:devices:forge-sign-in` kept as an alias until the next major), which asks the computer `inf:sign-ins:forge` (`DeviceSignIns`, `src/core/devices/deviceSignIns.ts`).
-  The computer asks GitHub for the code and sends it here as a step of the sign-in (`inf:work:sign-in`, a `device_code` notice); the captain enters it on GitHub's page here, and the computer asks GitHub until it says yes and keeps the sign-in.
+  Settings -> Integrations asks `miko:forges:sign-in` with that computer's `deviceId` (with `miko:devices:forge-sign-in` kept as an alias until the next major), which asks the computer `miko:sign-ins:forge` (`DeviceSignIns`, `src/core/devices/deviceSignIns.ts`).
+  The computer asks GitHub for the code and sends it here as a step of the sign-in (`miko:work:sign-in`, a `device_code` notice); the captain enters it on GitHub's page here, and the computer asks GitHub until it says yes and keeps the sign-in.
   Each flow's end reaches whoever started it once (`signIn(host, { onEnd })`), so the computer says signed in, "The code expired.", "Could not reach GitHub - try again." or, for a no on GitHub's page or a Cancel, nothing.
-  `inf:forges:sign-out` with that computer's `deviceId` (and its `inf:devices:forge-sign-out` alias) deletes the sign-in there.
-  The first mate signs a computer out the same way, with `forge-sign-out` and that computer's `deviceId` (`inf:forges:sign-out`'s last element, `DeviceSignIns.signOutForge`), which refuses a host the computer holds no sign-in to and names the hosts it does.
+  `miko:forges:sign-out` with that computer's `deviceId` (and its `miko:devices:forge-sign-out` alias) deletes the sign-in there.
+  The first mate signs a computer out the same way, with `forge-sign-out` and that computer's `deviceId` (`miko:forges:sign-out`'s last element, `DeviceSignIns.signOutForge`), which refuses a host the computer holds no sign-in to and names the hosts it does.
 - **Or GitHub CLI's sign-in there.**
   A computer with GitHub CLI on its own search path says so with its forges (`githubCli`), and its GitHub aside in Integrations then closes with the line "Use GitHub CLI", as this Mac's does ("GitHub CLI's sign-in" below), naming that computer.
-  The click asks `inf:forges:sign-in-cli` with that computer's `deviceId` (with `inf:devices:forge-sign-in-cli` as an alias), which asks the computer `inf:sign-ins:forge-cli` (`DeviceSignIns.forgeWithCli`); the computer asks its own GitHub CLI and GitHub who that is (`ForgeSignIns.signInWithCli`), keeps only the way and the program's path, and answers whether it kept it, so no token crosses or reaches a log.
+  The click asks `miko:forges:sign-in-cli` with that computer's `deviceId` (with `miko:devices:forge-sign-in-cli` as an alias), which asks the computer `miko:sign-ins:forge-cli` (`DeviceSignIns.forgeWithCli`); the computer asks its own GitHub CLI and GitHub who that is (`ForgeSignIns.signInWithCli`), keeps only the way and the program's path, and answers whether it kept it, so no token crosses or reaches a log.
   Its row then reads "clones and pushes · through GitHub CLI" (`way`), and its git's helper asks that computer's GitHub CLI at each push.
   An older computer that sends no `githubCli` is offered the code alone.
 - **Hosts on the person's own server, there.**
   The computer's `ForgeSignIns` also holds the same servers as this Mac (`forgeSignInServers`): GitHub Enterprise and GitLab, on gitlab.com or the person's own server, and Bitbucket, at bitbucket.org or on a Bitbucket Data Center server ("Hosts on your own server", "GitLab sign-in", "Bitbucket sign-in" and "Bitbucket Data Center" above).
   Its forges list them (`servers`), and Settings -> Integrations draws a chip for each in that computer's group's foot, "+ GitHub Enterprise" and "+ GitLab", whose spoken name says "on Mac mini", which opens the same key form, or GitLab's browser setup, naming that computer.
-  A key is typed here and sent once with `inf:forges:sign-in-key` and that computer's `deviceId` (with `inf:devices:forge-sign-in-key` as an alias), which asks the computer `inf:sign-ins:forge-key` (`DeviceSignIns.forgeWithKey`); the computer asks the server who the key is and keeps it, and answers only whether it kept it, so this Mac keeps nothing of it.
-  GitLab's browser code runs there like GitHub's (`inf:forges:sign-in-browser` with `deviceId` and its `inf:devices:forge-sign-in-browser` alias, `inf:sign-ins:forge-browser`): the computer asks the server for the code with the Application ID the captain entered here, the code shows under the chips, and the computer keeps the sign-in.
+  A key is typed here and sent once with `miko:forges:sign-in-key` and that computer's `deviceId` (with `miko:devices:forge-sign-in-key` as an alias), which asks the computer `miko:sign-ins:forge-key` (`DeviceSignIns.forgeWithKey`); the computer asks the server who the key is and keeps it, and answers only whether it kept it, so this Mac keeps nothing of it.
+  GitLab's browser code runs there like GitHub's (`miko:forges:sign-in-browser` with `deviceId` and its `miko:devices:forge-sign-in-browser` alias, `miko:sign-ins:forge-browser`): the computer asks the server for the code with the Application ID the captain entered here, the code shows under the chips, and the computer keeps the sign-in.
   A host it lists before it is signed in is only one of its own public hosts' kinds; a server host joins its rows once it holds that host's sign-in, so an older home never offers a code it cannot draw.
   GitHub CLI's line also names a GitHub Enterprise host there.
   Its git's credential helpers are emptied for github.com and for each other host only once it holds a sign-in for it, read at each spawn (`forgeFiledHosts`), so a GitLab host it has no sign-in for keeps the computer's own git login, even under a home too old to offer GitLab's sign-in; its refused clone of a GitLab or filed server host reads as that host's sign-in being needed (`forgeKnownHosts`), and the home holds the task behind that host's own gate.
   A computer without the `computer-forge-servers` change lists no servers, so it gets no chips and is never sent these orders.
 - **What crosses.**
-  The computer's sign-ins whole (`inf:work:sign-ins`) carry its `forges`: each host it is signed in to, who GitHub says it is, its health and since when, and each host it offers - never the sign-in.
+  The computer's sign-ins whole (`miko:work:sign-ins`) carry its `forges`: each host it is signed in to, who GitHub says it is, its health and since when, and each host it offers - never the sign-in.
   The feed says "Mac mini is signed in to GitHub."
   (`device_signed_in`).
 - **Its git.**
@@ -592,7 +592,7 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
   A project that lives on GitHub, GitHub Enterprise, GitLab or Bitbucket set to run on a computer that offers that host's sign-in from here and holds none raises the host's own card for that computer (`computerForgeHost`, named by `computerForgeName`), "Sign in to GitHub on Mac mini" (`HostCardStack.addForgeSignInCard` with its `there` option, the same builder as this computer's own card, `forgeSignInCard`; its title `forgeSignInTitle` in `src/shared/forges.ts`, its body `deviceForgeSignInBody` in `src/shared/deviceSetup.ts`): "website runs on Mac mini now.
   Mac mini needs its own GitHub sign-in to clone it and push." and "Its next task waits for it.
   This computer's GitHub sign-in is not sent there.", with one button that opens Settings -> Integrations with that computer's sign-in started under its row (`forgeSignInOn` on an effect naming `projects`, which `openedSection` routes to Integrations); the feed says "website's next task waits for Mac mini's own GitHub sign-in." once per project and computer.
-  It is raised when Runs on names such a computer (`DeviceSetup.runsOnChanged`), when a task is about to start there (`TaskPlacement.placedWaitFor`, before anything is tried), and when that computer's clone is refused: the computer answers `inf:working-copy:prepare` with `{ refused: "forge-sign-in", host, name }` rather than a failure's words (`workingCopyOrder`, `src/core/helper/workingCopyOrders.ts`, from `forgeAuthRequired`), the home reads it as `ForgeAuthRequiredError` (`PlacedCopies.prepare`), and the task waits behind `forge-sign-in:<host>@<device>`, never this Mac's own card for that host.
+  It is raised when Runs on names such a computer (`DeviceSetup.runsOnChanged`), when a task is about to start there (`TaskPlacement.placedWaitFor`, before anything is tried), and when that computer's clone is refused: the computer answers `miko:working-copy:prepare` with `{ refused: "forge-sign-in", host, name }` rather than a failure's words (`workingCopyOrder`, `src/core/helper/workingCopyOrders.ts`, from `forgeAuthRequired`), the home reads it as `ForgeAuthRequiredError` (`PlacedCopies.prepare`), and the task waits behind `forge-sign-in:<host>@<device>`, never this Mac's own card for that host.
   It is raised too when an Automatic task no computer took waits on that computer's sign-in, its read of the project refused for want of it (`signInHold`, `StartSettle.holdForSignIn`).
   While that computer's setup card is on the stack (`docs/devices.md`, "Finishing its setup"), its own GitHub row asks for github.com instead and no second card goes up; another host's card goes up beside it, since the setup card does not ask for that host.
   The moment the computer reports that host's sign-in, the card comes down and every task held for it starts (`TaskPlacement.resumeDeviceForgeSignInTasks`).
@@ -819,7 +819,7 @@ A `/feedback` draft is kept the same way by its own command, never by `github_wr
 The answer names the ask's id and tells the crewmate to put it on a card.
 `emit_card` takes an action whose effect is `{ kind: "request_write", ask }`, beside the crewmate's own Not now and its words on why.
 The emit refuses an ask that is not the task's or was already taken, two asks on one card, and an ask beside a merge or discard; only a crewmate's card on its own task may carry one.
-The host names the button "Send it to GitHub", after the host's own name ("Send it to GitLab", or a server's address), or "Submit feedback" for a `/feedback` draft (`submitFeedbackWords`), and draws the exact call at the end of the body (`.inf-call`, `writeAskStrip`): the method and path, the JSON body as kept, and whether it goes through the github.com sign-in.
+The host names the button "Send it to GitHub", after the host's own name ("Send it to GitLab", or a server's address), or "Submit feedback" for a `/feedback` draft (`submitFeedbackWords`), and draws the exact call at the end of the body (`.miko-call`, `writeAskStrip`): the method and path, the JSON body as kept, and whether it goes through the github.com sign-in.
 A card that asks is never a task's answer: the captain's click on it leaves an answer task open.
 Only the captain's click from the card's own controls sends it (`GithubGatewayService.sendAsk`); a script on the card, a reply, the who-merges setting and the first mate never do.
 `TaskService.delivery.takeWriteAsk` marks the ask taken in one transaction before anything is sent, so a second click, a restart or a revised card naming it sends nothing again, and the emit refuses it.
@@ -934,7 +934,7 @@ GitLab's are `src/core/forge/providers/gitlab/api.test.ts` (its policy: encoded 
 
 ## The app's own git (phase 2)
 
-The owner's verdict: git is bundled with the app, the GitHub Desktop model, because most people who use Infinitary have never installed developer tools, and a Mac without them has no git a Dock-launched app can run.
+The owner's verdict: git is bundled with the app, the GitHub Desktop model, because most people who use Miko Crew have never installed developer tools, and a Mac without them has no git a Dock-launched app can run.
 
 - **What ships**: dugite-native's macOS git, pinned by the `dugite` dependency's own manifest (`script/embedded-git.json`, its archive and checksum per platform).
   `scripts/ensure-bundled-git.ts` (postinstall, macOS only) fetches BOTH architectures, verifies each against that checksum, caches the archive under `~/Library/Caches/infinitary/bundled-git/`, unpacks it once into `trees/` beside it, and clones that tree into `vendor/git/darwin-<arch>/` (gitignored); dugite's own postinstall is off (`pnpm-workspace.yaml`), since it fetches only the machine's architecture.
@@ -943,7 +943,7 @@ The owner's verdict: git is bundled with the app, the GitHub Desktop model, beca
   Git Credential Manager and its .NET runtime are left out - another sign-in that could answer or prompt for a host, which the owner ruled out - and so is git-lfs, which nothing under the app configures.
   The same postinstall builds the launcher a crewmate's shell runs that git through: `scripts/git-launcher.c`, compiled by `scripts/build-git-launcher.ts` with Apple's developer tools for both chips in one file, into gitignored `vendor/git-bin/git`, and rebuilt only when its source changes.
   It is a compiled program, not a `#!` script, because macOS 26 keeps a 1 KB kernel buffer for each script started from inside a script-started tool, and none for a compiled one.
-  Only a Mac that builds Infinitary needs those tools; a person who installs the app gets the launcher built, and a checkout on a Mac without them skips it with a note and runs the system git.
+  Only a Mac that builds Miko Crew needs those tools; a person who installs the app gets the launcher built, and a checkout on a Mac without them skips it with a note and runs the system git.
   `electron-builder.yml` ships the two trees outside the archive (`extraResources` to `Contents/Resources/git/`), names them in `mac.x64ArchFiles`, and ships `vendor/git-bin/` beside them as `git-bin/`; the launcher already holds both chips, so the universal merge takes it as it is and it needs no line in `mac.x64ArchFiles`.
   `scripts/check-bundled-git.sh` (run by `scripts/verify-app.sh` at every release gate and by `verify.yml`'s package smoke) fails a bundle without either tree, with the wrong architecture in one, or whose launcher is not a program for both chips, and runs the tree for its own architecture through `git-bin` with an empty environment.
 - **Who runs it** (`src/core/workspace/bundledGit.ts`, taken once by each composition with `adoptBundledGit`: the app's own and the work mode's, `docs/helper.md` "Running"): every host git (`git.ts`) runs the tree for `process.arch` by path, with the environment dugite's `setupEnvironment` gives it (`GIT_EXEC_PATH`, `GIT_TEMPLATE_DIR`, `GIT_CONFIG_SYSTEM`, which includes the Mac's `/etc/gitconfig`); the person's own `~/.gitconfig` still applies.
@@ -1027,7 +1027,7 @@ Where the file does not set it, three ways start the record, and the same three 
 - The crewmate's own absence declaration with `project: true` (`check_change`'s `absentChecks`, for its own change only, never beside `pull`).
   It is kept only once that version's own declaration is stored and no check ran at that version, and it names the task, the version and the evidence (`CheckChangeTool.declareProjectAbsence`).
   A record already there is kept as it was.
-- The captain's switch in Settings → Projects (`inf:repos:configure` with `requireChecks`).
+- The captain's switch in Settings → Projects (`miko:repos:configure` with `requireChecks`).
 - The first mate's `app_change project-settings` with `requireChecks`, on the captain's words, as any project setting; without them, the app's exact-change card shows the switch's state now and after the click.
 
 While the record stands, `ChangeChecks.absenceDeclared` answers true for every change in the project, its own or one a crewmate reviews there, so everything that already reads a declaration follows with no path of its own.
@@ -1188,7 +1188,7 @@ Evidence: `codeOwners.test.ts` holds the matching rules; each forge test maps a 
 ### Disclosing AI assistance
 
 What the crew posts to an outside contributor opens with a line saying a crewmate wrote it: today, a fork review's story comment.
-The default line is "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._"
+The default line is "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._"
 (`DEFAULT_CONTRIBUTOR_DISCLOSURE`, `src/shared/contributorDisclosure.ts`).
 Each project keeps its own choice (`RepoView.contributorDisclosure`), set in Settings → Projects' Disclose AI assistance, on any project whose changes go through pull or merge requests, or by the first mate's `project-settings`.
 Its switch turns the line off, saved as an empty string, or back on with the default line; its field replaces the line with the project's own, at most 300 characters.
@@ -1262,7 +1262,7 @@ It is stored only at that version, when a rule or a failed check holds the pull 
 GitHub must also say this sign-in may skip every rule set holding a merge to the default branch: `GET .../rules/branches/{branch}`, then each rule set's `current_user_can_bypass` (always, pull requests only or exempt; `GitHubForge.branchRules`).
 A conflict, a draft, GitHub still working it out, or a hold outside the rule sets, such as classic branch protection, is refused.
 The review names each rule that can hold a merge, in plain words with its rule set (`mergeRuleWords`), and each failed check; rules that only guard creating, deleting or force-pushing the branch, or the repository itself (creating, deleting, renaming, transferring, visibility), are not named and need no permission to skip.
-The host draws them at the end of the card (`.inf-call`, `src/core/orchestrator/requestStrips.ts`) and names the button "Merge, skipping the rules".
+The host draws them at the end of the card (`.miko-call`, `src/core/orchestrator/requestStrips.ts`) and names the button "Merge, skipping the rules".
 Before the card goes up and again on the click, the host reads it fresh: a moved version, a closed pull request, or a rule or failed check the review did not name sends nothing.
 Only the captain's click sends it; who merges, `settle_task` and a kept merge approval never do, and an ordinary review never sets `bypass_rules`.
 The review is marked sent first, then GitHub's asynchronous merge goes once (`PUT .../merge-async` with `sha`, `squash`, `direct_merge` and `bypass_rules: true`, at API version 2026-03-10), and its result is read by its id as every asynchronous merge's is ("The host's merge queue").
@@ -1429,8 +1429,8 @@ A change reaches the line only once its merge run has read its branch where the 
 So with no batch open, a change approved a few seconds after another can reach the line first, form a batch alone and merge ahead of it, and where the two clash the earlier-approved one is then the one left out.
 The combine fetches the default branch and each change's pushed branch into the project's folder and writes one commit per change on top with git's plumbing alone (`merge-tree --write-tree`, `commit-tree`), so no file and no branch of the folder moves.
 Each commit carries its author's squash subject and body, under the change's first author with a `Co-authored-by` line for everyone else who wrote its commits ("Credit on a batch's commit").
-A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings and then Infinitary when none is configured (see the connection settings above).
-The scratch commits the combine writes only to compute a change's own difference, which never reach the batch branch, carry the app's own identity (`APP_GIT_IDENTITY`, docs/infinitary-rename.md).
+A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings and then Miko Crew when none is configured (see the connection settings above).
+The scratch commits the combine writes only to compute a change's own difference, which never reach the batch branch, carry the app's own identity (`APP_GIT_IDENTITY`, docs/miko-crew-rename.md).
 A change built on another task's approved version that has not merged (docs/task-graph.md, "A part that starts at approval") names that task as `after` and its branch as `base` when its approval puts it in line (`ChangeMerge.mergeInBatch`).
 It waits in line, with no left-out note, until that task's change is carried ahead of it, then goes right behind it in the same batch or in a later one, whatever order the approvals came in (`carried`, `inTurn`).
 While that task has no change in the line or the open batch and has not closed, as when its own kept merge stopped on its checks, no batch can carry this change, so its place names that task (`LineBehind`, `lineBehind`): the batch check, the task's status and the merge answer say "Waiting for INF-11625, which is not in line: its checks have not all passed", with that task's own kept merge wait where one stands (`BatchesOptions.mergeWait`).
@@ -1466,6 +1466,7 @@ Returning to a former address does not restore a retired offer.
 Preparing, confirming or merging a plain Git story requires the checkout and story to agree with its approved address.
 For a managed origin, the range check compares the home project folder’s cached default branch to the tip advertised by the approved address, fetching when the cached ref is missing or differs.
 It never follows a different checkout address.
+Another fetch of the same folder, such as the project's own refresh after a merge, can move that ref first, and git then fails this one, so the ref's version answers and never the fetch's exit.
 A task pinned to an unchanged publication address reads that address’s default branch and keeps its fetched ref apart from the moved project’s tracking refs.
 Plain Git writes also refuse a separate push address that differs from the approved read route.
 A declared repair is reset with the former batch: its declaration, the versions that held and its verified base are dropped, so its whole branch goes as an ordinary change once approved again at the new address.
@@ -1586,7 +1587,7 @@ A change's own commits are those its approved version holds and the default bran
 So another change's work, a commit someone already put on the default branch with the same patch, and a merge of the default branch into the branch credit nobody.
 Each counted commit gives its author and the people its `Co-authored-by` lines name.
 Names and addresses go through the `.mailmap` the default branch holds, never one checked out in the project's folder, so a project that folds an old address into a current one credits the current one.
-An address that names no person who could be credited is passed over: the app's own (`infinitary@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
+An address that names no person who could be credited is passed over: the app's own (`miko-crew@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
 The first person met, oldest commit first and each commit's author before its `Co-authored-by` people, is the commit's author, and everyone else gets one `Co-authored-by` line in the order met, each person once by address; so where the oldest commit's author is passed over, a person that commit names or a later commit's author comes first.
 The lines are the message's last paragraph, after any `BREAKING CHANGE:` footer, since git reads trailers only from there; the release check finds that footer anywhere in the body.
 A change with no one to credit keeps the name its own last commit carries.
@@ -1900,7 +1901,7 @@ If the same work combines to the branch's current or a held version, the combine
 A batch waiting on a merge its host still reads as running shows in the same place (`BatchWaitPanel`): since when, a button that opens its pull request, and Try again, which closes that pull request and combines its changes on a new one, with nothing to send back since nothing failed.
 The first mate sends the same answers through `app_change`'s `project-batch-answer`: Try again on its own judgment, and a send-back only on the captain's own words; it reads held batches only, so a merge still running is answered in Settings.
 Its line on the feed names the answer that was asked (`ACTIONS["project-batch-answer"].done`).
-Every answer names the held or waiting version it answers (`BatchAnswer`, `inf:repos:batch-answer`), so one for a hold or a wait that already ended is refused in words and changes nothing.
+Every answer names the held or waiting version it answers (`BatchAnswer`, `miko:repos:batch-answer`), so one for a hold or a wait that already ended is refused in words and changes nothing.
 A merge the host refused is never sent again at that version: Try again makes a new one.
 A batch GitHub removed from its own merge queue holds the same way, with GitHub's removal as its reason ("The host's merge queue").
 
@@ -1928,7 +1929,7 @@ The change's merge card says in its Batch check state how many times it was sent
 ### The batch gap
 
 A project can wait between batches, so more approved changes go up together and the batch's checks run less often.
-Settings → Projects shows When a batch starts on every batched project's page, in its Changes group under Where changes go and its notes, and the first mate sets it through its project settings (`batchGap` on `app_change project-settings` and `inf:repos:configure`).
+Settings → Projects shows When a batch starts on every batched project's page, in its Changes group under Where changes go and its notes, and the first mate sets it through its project settings (`batchGap` on `app_change project-settings` and `miko:repos:configure`).
 Everyone's default is As soon as a change is approved, which forms a batch as soon as the line holds a change and none is open.
 Settings offers at most every 1, 2, 3, 4 or 6 hours (`BATCH_GAP_CHOICES`); the first mate may set any whole number of minutes, and Settings then offers that too (`BATCH_GAP_WORDS`).
 The gap is the project's `batchGap` in minutes (`RepoView`, the `batch_gap_minutes` column), and `RepoRegistry` is its only writer.
@@ -1987,14 +1988,14 @@ A refused control says why in the panel, under the row it belongs to.
 The controls join the rows' Tab stop, and the commands Start the next batch now, Pause new batches, Resume new batches and Stop the open batch reach them with no default keys.
 A control pressed in the panel hands the keyboard to what replaces it once that draws: Pause to Resume, Resume to Pause (or the open batch when none waits), Stop to the waiting row and Start now to the batch it formed (`focusAfter`).
 After Pause or Resume it stays on the control until the panel draws the pause set or cleared (`showsResult`), since a `batches.list` answer read before the control took can still arrive after it; a refused control keeps it, and a person who moves it meanwhile keeps it where they put it.
-A window on another computer and Infinitary on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
+A window on another computer and Miko Crew on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
 While new batches are paused the waiting row trails "paused" and how long in the captain's color, the line says when the captain paused them, the collapsed header is bright, the panel stays on the rail, and the details card says so; a stopped batch shows in Last day as "stopped by you".
 
 Evidence: `src/core/batches/view.test.ts`, `line.test.ts` ("a batch that ended"), `batches.test.ts` ("the open batch's checks reading"), `src/shared/batches.test.ts` ("what happens next to a change left out of its batch"), the browser test `tests/browser/batches-panel-focus-handoff.test.tsx`, which draws a stale answer between each control and its result, the browser test `tests/browser/batches-details-focus.test.tsx`, which presses a batch's row and reads where the card opens, and the journey `tests/e2e/batch-panel.spec.ts`, which walks the panel and its details card by keys on a disposable GitHub.
 
 ### Batch controls
 
-The captain controls a batched project's batches by hand from the Batches panel or by asking the first mate, which both call one asked-tier action, `project-batch-control` (`inf:repos:batch-control`, `Batches.control`).
+The captain controls a batched project's batches by hand from the Batches panel or by asking the first mate, which both call one asked-tier action, `project-batch-control` (`miko:repos:batch-control`, `Batches.control`).
 An app panel may call the actions its manifest names (`appPanelChangeGrant`), and the Batches panel names `project-batch-control` and `project-batch-answer`, so its controls work from a window on another computer as well (`docs/ui-plugins.md`, "Changing settings").
 Each control's feed line names who did it.
 
@@ -2020,7 +2021,7 @@ Evidence: `src/core/batches/batches.controls.test.ts`, the seeded property test 
 
 ## A project that still carries the team queue's files
 
-Earlier versions of Infinitary shipped a team queue: a workflow the project carried, which tested approved pull requests together and answered a commit status named `infinitary/queue`.
+Earlier versions of Miko Crew shipped a team queue: a workflow the project carried, which tested approved pull requests together and answered a commit status named `infinitary/queue`.
 The app ships and reads no such queue now, and nothing in it writes that status where a project lives.
 A batched project that still carries those files gets batches of the person's own like any other, from the first start of this version.
 A status of that name a host still carries on a version is left out of every reading of the change's checks, since it says nothing about the change now (`hostChecks`, `src/core/orchestrator/changeChecks.ts`).
@@ -2510,7 +2511,7 @@ Before uploading, the complete rendered description must fit the host's limit - 
 Sizing uses an address of each native receipt's own length without treating it as a receipt or publishing it.
 The publication barrier rereads the committed and pushed head, destination and retained hashes after uploading, and rechecks the final body size in case a person added text during the uploads.
 Raw JSON gateway writes cannot create an own-project PR or replace this task's saved description around that barrier, including percent-encoded paths, trailing slashes and the issues alias.
-No setting, repeated publication approval, evidence commit, public-storage fallback or Infinitary-hosted fallback exists.
+No setting, repeated publication approval, evidence commit, public-storage fallback or Miko Crew-hosted fallback exists.
 An access or validation failure before sending is a failed upload, not an uncertain write.
 An upload's 401 is a sign-in only when the host also refuses the key itself (GitHub's `GET /user`, GitLab's own 401 check); a key it still answers for makes the refusal a permission.
 A refused or uncertain upload reaches the crewmate in its own words, never as a reminder to push the branch; a permission refusal keeps the write-access note and its blocker words.

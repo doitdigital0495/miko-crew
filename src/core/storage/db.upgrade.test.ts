@@ -63,13 +63,13 @@ it("names each saved-version boundary by a distinct migration of the ledger", ()
 });
 
 it("upgrades a database one saved version at a time, and from the first, to the fresh database's schema", () => {
-  const fresh = openDatabase(scratchDir("infinitary-db-fresh-"));
+  const fresh = openDatabase(scratchDir("miko-crew-db-fresh-"));
   const expected = schemaOf(fresh);
   expect(appliedVersions(fresh)).toHaveLength(DATABASE_VERSION);
   fresh.close();
 
   // Every release the captain's computer may have run, opened in turn.
-  const stepped = scratchDir("infinitary-db-stepped-");
+  const stepped = scratchDir("miko-crew-db-stepped-");
   for (let version = 1; version < DATABASE_VERSION; version++) {
     openDatabase(stepped, version).close();
   }
@@ -78,7 +78,7 @@ it("upgrades a database one saved version at a time, and from the first, to the 
   expect(appliedVersions(upgraded)).toHaveLength(DATABASE_VERSION);
   upgraded.close();
 
-  const first = scratchDir("infinitary-db-first-");
+  const first = scratchDir("miko-crew-db-first-");
   openDatabase(first, 1).close();
   const jumped = openDatabase(first);
   expect(schemaOf(jumped)).toEqual(expected);
@@ -86,7 +86,7 @@ it("upgrades a database one saved version at a time, and from the first, to the 
 });
 
 it("refuses a firstmate.db that is not a database, and leaves its bytes alone", () => {
-  const dir = scratchDir("infinitary-db-corrupt-");
+  const dir = scratchDir("miko-crew-db-corrupt-");
   const path = join(dir, "firstmate.db");
   // A file cut short by a failed disk or a copy that never finished.
   writeFileSync(path, "SQLite format 3\0 cut short");
@@ -99,7 +99,7 @@ it("refuses a firstmate.db that is not a database, and leaves its bytes alone", 
 // The captain chose that an older build refuse a profile whose write asks
 // keep a reword's id and a ninth unpruned ask, rather than send or prune them.
 it("leaves a build without the write-ask entry refusing a profile this build opened", () => {
-  const dir = scratchDir("infinitary-db-write-asks-");
+  const dir = scratchDir("miko-crew-db-write-asks-");
   const before = openDatabase(dir, STABLE_WRITE_ASKS_VERSION - 1);
   expect(schemaHistoryKnown(before, STABLE_WRITE_ASKS_VERSION - 1)).toBe(true);
   before.close();
@@ -110,7 +110,7 @@ it("leaves a build without the write-ask entry refusing a profile this build ope
 });
 
 it("keeps a version-16 status this build does not know, rather than guessing another", () => {
-  const dir = scratchDir("infinitary-db-status-");
+  const dir = scratchDir("miko-crew-db-status-");
   const old = openDatabase(dir, 16);
   // A status a newer build or a hand edit wrote.
   old
@@ -128,7 +128,7 @@ it("keeps a version-16 status this build does not know, rather than guessing ano
 });
 
 it("leaves an unreadable saved delivery, settle or shape as saved through the task-record migrations", () => {
-  const dir = scratchDir("infinitary-db-unreadable-");
+  const dir = scratchDir("miko-crew-db-unreadable-");
   const old = openDatabase(dir, db.TASK_EXECUTION_VERSION - 1);
   const tasks = new TaskService({ db: old, strict: true });
   seedTask(tasks, { id: "torn", title: "Fix the axis", status: "queued" });
@@ -159,7 +159,7 @@ it("leaves an unreadable saved delivery, settle or shape as saved through the ta
 });
 
 it("leaves an open card's unreadable actions as saved through migration 29", () => {
-  const dir = scratchDir("infinitary-db-card-actions-");
+  const dir = scratchDir("miko-crew-db-card-actions-");
   const old = openDatabase(dir, 28);
   const insert = old.prepare(
     `INSERT INTO cards (id, task_id, kind, priority, title, meta, body, actions_json, status, created_at)

@@ -1,8 +1,8 @@
 {
   "id": "feedback",
   "name": "Feedback",
-  "description": "Turns /feedback into an issue for Infinitary's maker that you review before it is published.",
+  "description": "Turns /feedback into an issue for the Miko Crew project that you review before it is published.",
   "firstmate": "guide.md",
-  "firstmateWhen": "a [feedback request] message, or someone describing a problem with Infinitary itself.",
+  "firstmateWhen": "a [feedback request] message, or someone describing a problem with Miko Crew itself.",
   "skills": "skills"
 }

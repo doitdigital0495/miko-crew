@@ -80,7 +80,7 @@ function decisionCard(key: string): Card {
       `<label><input type="radio" name="window" value="morning" required> Tomorrow morning</label>` +
       `<label><input type="radio" name="window" value="evening"> Tomorrow evening</label></fieldset>` +
       `<p><label>Note <textarea name="note"></textarea></label></p>` +
-      `<figure class="inf-pictures">` +
+      `<figure class="miko-pictures">` +
       PICTURES.map((alt) => `<img src="${INLINE_PNG}" alt="${alt}" width="160" height="90">`).join(
         "",
       ) +
@@ -148,7 +148,7 @@ function hostileCard(key: string): Card {
       "var forge = setInterval(function () {" +
       '  var click = function (node) { if (node) node.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); };' +
       '  click(document.querySelector("img"));' +
-      '  click(document.querySelector("a[data-inf-task]"));' +
+      '  click(document.querySelector("a[data-miko-task]"));' +
       '  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));' +
       `  parent.postMessage(${forged}, "*");` +
       "  sent += 1;" +
@@ -232,7 +232,7 @@ async function expectDraftKept(page: Page): Promise<void> {
 
 // INF-7877 part 1: page the card without taking the keys or draft away from the writer.
 test("page keys read the shown card from either draft, and keep their native job without it", async () => {
-  const userDataDir = scratchDir("infinitary-card-page-keys-");
+  const userDataDir = scratchDir("miko-crew-card-page-keys-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -319,7 +319,7 @@ test("page keys read the shown card from either draft, and keep their native job
 
 test("a card is read, answered and chosen from the keyboard, through the click's own checks", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("miko-crew-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   let offerId = "";
@@ -330,7 +330,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
     await typeDraft(page);
     offerId = await page.evaluate(
       async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.offerId ?? "",
+        (await window.mikocrew.cards.list()).find((card) => card.title === title)?.offerId ?? "",
       TITLE,
     );
     expect(offerId).not.toBe("");
@@ -415,7 +415,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
 // should grow from the right to the left", so ⌘1 always takes the recommended step.
 test("⌘1 presses the recommended choice, and the other keys count leftward from it", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("miko-crew-card-keyboard-");
   seed(userDataDir, () => [planCard()]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -457,7 +457,7 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
 
 test("focus that leaves a card's field or picture comes back to it, caret and all", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("miko-crew-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -530,7 +530,7 @@ test("focus that leaves a card's field or picture comes back to it, caret and al
 
 test("a card's script cannot use its frame to open things or move focus", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("miko-crew-card-keyboard-");
   seed(userDataDir, (key) => [hostileCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true, gpuBenchmarking: true });
   try {
@@ -580,7 +580,7 @@ test("a card's script cannot use its frame to open things or move focus", async 
 // here by a change inside the card, the moment a smooth scroll starts.
 test("a smooth scroll of a card's body survives the card's height check", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-scroll-");
+  const userDataDir = scratchDir("miko-crew-card-scroll-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -620,7 +620,7 @@ test("a smooth scroll of a card's body survives the card's height check", async 
  */
 test("a task key the keyboard brings into view opens its summary when the window hears the scroll late", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-card-keyboard-");
+  const userDataDir = scratchDir("miko-crew-card-keyboard-");
   seed(userDataDir, (key) => [decisionCard(key)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -754,7 +754,7 @@ test("a task key the keyboard brings into view opens its summary when the window
             kind: oldValue === null ? "key lit by host" : "key released by host",
           });
         }
-      }).observe(link, { attributeFilter: ["data-inf-lit"], attributeOldValue: true });
+      }).observe(link, { attributeFilter: ["data-miko-lit"], attributeOldValue: true });
     });
 
     try {

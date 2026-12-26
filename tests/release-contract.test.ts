@@ -569,7 +569,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("asks for the microphone in our own words, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "Infinitary hears you only while you talk to it. What you say becomes text on this computer and is never stored.",
+      "Miko Crew hears you only while you talk to it. What you say becomes text on this computer and is never stored.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -586,7 +586,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSLocalNetworkUsageDescription).toBe(
-      "Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
+      "Miko Crew lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
     );
     expect(info).not.toHaveProperty("NSBonjourServices");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -598,13 +598,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * macOS shows this sentence when a crewmate's search reaches another
    * app's data (INF-1217: the captain chose "Build A: fewer searches,
    * explain and record"; docs/macos-privacy.md). Without it macOS shows
-   * only its own words, which never say why Infinitary asks.
+   * only its own words, which never say why Miko Crew asks.
    */
   it("says in our own words why a search reaches other apps' data, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSAppDataUsageDescription).toBe(
-      "A crewmate's search reached files that another app keeps. Infinitary's work rarely needs them, so Don't Allow is usually fine.",
+      "A crewmate's search reached files that another app keeps. Miko Crew's work rarely needs them, so Don't Allow is usually fine.",
     );
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
       "NSAppDataUsageDescription",
@@ -685,7 +685,7 @@ function plantAppGit(contents: string): void {
 
 // Synthetic single-arch Mach-O stubs + license file for the bundled Tailscale helper.
 function plantAppTailscale(contents: string): void {
-  const srcFile = join(scratchDir("infinitary-ts-stub-"), "stub.c");
+  const srcFile = join(scratchDir("miko-crew-ts-stub-"), "stub.c");
   writeFileSync(
     srcFile,
     '#include <stdio.h>\nint main(void) { puts("infinitary-tailscale 1.106.4"); return 0; }\n',
@@ -758,7 +758,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
    * koffi's two single-arch addons exactly where electron-builder unpacks them.
    */
   function fixtureApp(): string {
-    const app = join(scratchDir("infinitary-verify-app-"), "Infinitary.app");
+    const app = join(scratchDir("miko-crew-verify-app-"), "Infinitary.app");
     const contents = join(app, "Contents");
     mkdirSync(join(contents, "MacOS"), { recursive: true });
     mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -957,7 +957,7 @@ describe("verify-app and the git helper", () => {
   it.skipIf(process.platform !== "darwin")(
     "fails a bundle whose git helper is missing or not executable",
     () => {
-      const app = join(scratchDir("infinitary-verify-askpass-"), "Infinitary.app");
+      const app = join(scratchDir("miko-crew-verify-askpass-"), "Infinitary.app");
       const contents = join(app, "Contents");
       mkdirSync(join(contents, "MacOS"), { recursive: true });
       mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -1011,7 +1011,7 @@ describe("the signed channel workflow", () => {
     "refuses a bundle whose version fields are not the release's numeric core, before launching it",
     () => {
       const standIn = (short: string, build: string) => {
-        const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+        const app = join(scratchDir("miko-crew-launch-gate-"), "Infinitary.app");
         mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
         const entries = { CFBundleShortVersionString: short, CFBundleVersion: build };
         writeFileSync(
@@ -1057,9 +1057,9 @@ describe("the signed channel workflow", () => {
       // The stand-in is Electron's own process tree with the app's quit
       // shape and a child that outlives it (tests/fixtures/launch-gate-app).
       const { app, version } = launchGateApp();
-      const profiles = scratchDir("infinitary-launch-gate-profiles-");
-      const home = scratchDir("infinitary-launch-gate-home-");
-      const witness = scratchDir("infinitary-launch-gate-witness-");
+      const profiles = scratchDir("miko-crew-launch-gate-profiles-");
+      const home = scratchDir("miko-crew-launch-gate-home-");
+      const witness = scratchDir("miko-crew-launch-gate-witness-");
       const gate = await runGate(join(root, "scripts", "check-app-launch.sh"), [app, version], {
         ...process.env,
         TMPDIR: profiles,
@@ -1087,8 +1087,8 @@ describe("the signed channel workflow", () => {
       // stand-in starts one in a session of its own that names the home only
       // in its environment, as the core starts the login shell.
       const { app } = launchGateApp();
-      const homes = scratchDir("infinitary-data-folder-homes-");
-      const witness = scratchDir("infinitary-data-folder-witness-");
+      const homes = scratchDir("miko-crew-data-folder-homes-");
+      const witness = scratchDir("miko-crew-data-folder-witness-");
       const check = await runGate(
         join(root, "scripts", "check-user-data-dir.sh"),
         [app, "launch-gate-app"],
@@ -1117,7 +1117,7 @@ describe("the signed channel workflow", () => {
 function launchGateApp(): { app: string; version: string } {
   const fixture = join(root, "tests", "fixtures", "launch-gate-app");
   const version: string = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8")).version;
-  const app = join(scratchDir("infinitary-launch-gate-"), "Infinitary.app");
+  const app = join(scratchDir("miko-crew-launch-gate-"), "Infinitary.app");
   cpSync(join(dirname(electronBinary()), "..", ".."), app, {
     recursive: true,
     verbatimSymlinks: true,
@@ -1298,10 +1298,10 @@ describe("the alpha (roadmap 1.2)", () => {
     ).toThrow(/sha256/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every cask,
-  // on Infinitary's tap and Firstmate 3000's, links to Infinitary's website,
-  // never a repository.
-  it("points the cask's homepage at Infinitary's website, never a repository", () => {
+  // The captain's ask that nothing leads to the project this one is based on:
+  // every cask, on either tap, links to Miko Crew's own page, its repository,
+  // since it has no website.
+  it("points the cask's homepage at Miko Crew's own repository page", () => {
     const oldCask = renderCask(
       "stable",
       {
@@ -1315,7 +1315,7 @@ describe("the alpha (roadmap 1.2)", () => {
     for (const cask of [stableCask, alphaCask, oldCask]) {
       expect(/^ {2}homepage "([^"]*)"$/m.exec(cask)?.[1]).toBe(HOMEPAGE);
     }
-    expect(HOMEPAGE).toMatch(/^https:\/\/getinfinitary\.com\/$/);
+    expect(HOMEPAGE).toBe("https://github.com/doitdigital0495/miko-crew");
   });
 
   it("carries the one-paragraph alpha notice as the cask's caveats, before the channel paragraph", () => {
@@ -1325,19 +1325,21 @@ describe("the alpha (roadmap 1.2)", () => {
       // Folded for the terminal, but the same words in the same order.
       expect((first ?? "").replace(/\s+/g, " ").trim()).toBe(notice.replace(/\s+/g, " "));
       expect(channel.join(" ")).toMatch(/This is the (stable|alpha) channel/);
-      // Approved company-operator wording: people reading either cask see
-      // the company, not its founder, and the product's feedback channel.
+      // People reading either cask see who gets the diagnostics, and this project's own feedback page.
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
-      expect(disclosure).toContain("so Infinitary Labs, Inc. can see");
+      expect(disclosure).toContain("so whoever runs the destination can see");
       expect(disclosure).toMatch(
-        /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
+        /Feedback goes to https:\/\/github\.com\/doitdigital0495\/miko-crew\/issues\.$/,
       );
     }
-    expect(notice).toMatch(/^Infinitary is in alpha: a pre-release build/);
+    expect(notice).toMatch(/^Miko Crew is in alpha: a pre-release build/);
     expect(notice).toContain(
-      "The public home for Infinitary’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
+      "The public home for Miko Crew’s source code and releases is https://github.com/doitdigital0495/miko-crew.",
     );
-    expect(notice).toContain("https://getinfinitary.com/privacy");
+    expect(notice).toContain("https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md");
+    // Only a site ID set with no host still reaches the other project's diagnostics host, and the notice says so.
+    expect(notice).toContain("a site ID set without a host sends them to Infinitary Labs");
+    expect(notice).not.toMatch(/getinfinitary\.com|discord|infinitary-labs/);
     expect(notice).toContain("no warranty");
     // Diagnostics is disclosed - the events, the install ID and its reset -
     // with its opt-out (docs/sharing.md).
@@ -1355,8 +1357,6 @@ describe("the alpha (roadmap 1.2)", () => {
     expect(notice).toContain("never anything you typed");
     expect(notice).toContain("the Diagnostics switch in Settings turns it off");
     expect(notice).toContain("MIT-licensed builds include their license in the app bundle.");
-    // The rendered disclosure above keeps the feedback invite at the end,
-    // with no trailing punctuation riding into the link.
   });
 
   const brew = (() => {
@@ -1372,7 +1372,7 @@ describe("the alpha (roadmap 1.2)", () => {
     "passes Homebrew's own style cops (the real consumer's read of both casks)",
     () => {
       // Homebrew reads a file as a cask by its place under Casks/, as in the tap.
-      const dir = join(scratchDir("infinitary-cask-"), "Casks");
+      const dir = join(scratchDir("miko-crew-cask-"), "Casks");
       mkdirSync(dir);
       const stable = join(dir, "infinitary.rb");
       const alpha = join(dir, "infinitary@alpha.rb");

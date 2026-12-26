@@ -3,7 +3,7 @@ import type { InvokeResponse } from "@shared/ipc";
 import type { StandbyViews } from "@shared/standby";
 import { useEffect, useState } from "react";
 
-type SavedAddresses = InvokeResponse<"inf:standby:saved-addresses">;
+type SavedAddresses = InvokeResponse<"miko:standby:saved-addresses">;
 
 /** Reads the selected copy's kept record at home, never its listener or its current network. */
 export function TakeoverAddresses({
@@ -15,7 +15,7 @@ export function TakeoverAddresses({
 }) {
   const [saved, setSaved] = useState<SavedAddresses>([]);
   useEffect(() => {
-    const standby = window.infinitary?.devices?.standby;
+    const standby = window.mikocrew?.devices?.standby;
     if (!standby?.savedAddresses || !observed.standbys.some((copy) => copy.deviceId === deviceId))
       return;
     let current = true;

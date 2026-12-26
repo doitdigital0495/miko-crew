@@ -7,7 +7,7 @@ import { keyPin, loadOrCreateHomeIdentity } from "./identity";
 
 describe("the home's key", () => {
   it("is a P-256 key in a self-signed certificate that carries it and verifies with it", () => {
-    const dir = join(scratchDir("infinitary-identity-"), "devices");
+    const dir = join(scratchDir("miko-crew-identity-"), "devices");
     const identity = loadOrCreateHomeIdentity(dir);
     const certificate = new X509Certificate(identity.cert);
     const key = createPrivateKey(identity.key);
@@ -21,7 +21,7 @@ describe("the home's key", () => {
   });
 
   it("stays the same key across restarts, in files only this macOS user can read", () => {
-    const dir = join(scratchDir("infinitary-identity-"), "devices");
+    const dir = join(scratchDir("miko-crew-identity-"), "devices");
     const first = loadOrCreateHomeIdentity(dir);
     expect(loadOrCreateHomeIdentity(dir)).toEqual(first);
     expect(statSync(dir).mode & 0o777).toBe(0o700);
@@ -30,7 +30,7 @@ describe("the home's key", () => {
   });
 
   it("builds a lost certificate again from the saved key, keeping its pin", () => {
-    const dir = join(scratchDir("infinitary-identity-"), "devices");
+    const dir = join(scratchDir("miko-crew-identity-"), "devices");
     const first = loadOrCreateHomeIdentity(dir);
     rmSync(join(dir, "home-cert.pem"));
     const again = loadOrCreateHomeIdentity(dir);
@@ -42,9 +42,9 @@ describe("the home's key", () => {
   });
 
   it("refuses a key that does not match its certificate instead of replacing it", () => {
-    const dir = join(scratchDir("infinitary-identity-"), "devices");
+    const dir = join(scratchDir("miko-crew-identity-"), "devices");
     loadOrCreateHomeIdentity(dir);
-    const other = join(scratchDir("infinitary-identity-other-"), "devices");
+    const other = join(scratchDir("miko-crew-identity-other-"), "devices");
     mkdirSync(other, { recursive: true });
     writeFileSync(join(dir, "home-key.pem"), loadOrCreateHomeIdentity(other).key);
     expect(() => loadOrCreateHomeIdentity(dir)).toThrow("does not match");

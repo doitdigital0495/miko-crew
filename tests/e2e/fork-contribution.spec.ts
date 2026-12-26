@@ -35,7 +35,7 @@ test("a contribution asks once for its fork, publishes text upstream and waits w
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).find(
+          (await page.evaluate(() => window.mikocrew.repos.list())).find(
             (repo) => repo.id === world.repo.id,
           )?.contribution?.fork?.id,
       )
@@ -89,7 +89,7 @@ test("an imported owned fork asks its destination and the target setting works f
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).find(
+          (await page.evaluate(() => window.mikocrew.repos.list())).find(
             (repo) => repo.id === world.repo.id,
           )?.contribution?.destination,
       )
@@ -106,7 +106,7 @@ test("an imported owned fork asks its destination and the target setting works f
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.repos.list())).find(
+          (await page.evaluate(() => window.mikocrew.repos.list())).find(
             (repo) => repo.id === world.repo.id,
           )?.origin,
       )

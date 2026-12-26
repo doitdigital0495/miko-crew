@@ -13,9 +13,9 @@ import { openWindow } from "./window";
 test("on a Windows PC on Arm the overlay's row says why and its switch stays off", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:overlay:settings", { ...DEFAULT_CARD_OVERLAY, problem: "arm" });
+  bridge.answer("miko:overlay:settings", { ...DEFAULT_CARD_OVERLAY, problem: "arm" });
   // A Windows window draws its own title bar buttons, which ask whether it is maximized.
-  bridge.answer("inf:window:state", { maximized: false });
+  bridge.answer("miko:window:state", { maximized: false });
   document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "win32");
   await page.viewport(1280, 900);
   await openWindow(bridge);
@@ -36,6 +36,6 @@ test("on a Windows PC on Arm the overlay's row says why and its switch stays off
       }),
     )
     .toBeDisabled();
-  expect(bridge.requests("inf:overlay:settings:set")).toEqual([]);
+  expect(bridge.requests("miko:overlay:settings:set")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -2,13 +2,13 @@ import { createClient, DesktopAuth } from "@1password/sdk";
 import type { OnePasswordClient } from "./client";
 
 /**
- * Live 1Password client backed by `@1password/sdk` in Infinitary's own process.
+ * Live 1Password client backed by `@1password/sdk` in Miko Crew's own process.
  * Creates a fresh SDK client per brokered operation from the credential buffer
  * and never caches clients or credential values across uses.
  *
  * `desktop` reads the buffer as the account name of the person's own 1Password
  * app: the SDK loads that app's library (`process.dlopen`, which Electron's main
- * process allows) and 1Password itself asks the person to approve Infinitary,
+ * process allows) and 1Password itself asks the person to approve Miko Crew,
  * so no password or Secret Key ever reaches this code. A call waits on that
  * prompt with no limit of its own; the caller bounds it.
  */
@@ -25,7 +25,7 @@ export function sdkOnePasswordClient(
     const text = credential.toString("utf8");
     const client = await createClient({
       auth: mode === "desktop" ? new DesktopAuth(text) : text,
-      integrationName: "Infinitary",
+      integrationName: "Miko Crew",
       integrationVersion: version,
     });
     live(signal);

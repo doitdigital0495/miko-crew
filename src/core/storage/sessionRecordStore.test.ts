@@ -9,7 +9,7 @@ import { SessionRecordStore } from "./sessionRecordStore";
 const SESSION = "11111111-2222-4333-8444-555555555555";
 
 function setup(): { transcripts: SessionRecordStore; source: string } {
-  const dir = scratchDir("infinitary-session-record-");
+  const dir = scratchDir("miko-crew-session-record-");
   const clientDir = join(dir, "client", "projects", "-firstmate-home");
   mkdirSync(clientDir, { recursive: true });
   return {

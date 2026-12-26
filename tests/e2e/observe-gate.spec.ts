@@ -17,7 +17,7 @@ const ALPHA = "0.1.31-alpha.4";
 /** The session list read asked directly, past every surface: the ids it lists, or the refusal's words. */
 function readSessions(page: Page) {
   return page.evaluate(() =>
-    window.infinitary.plugins.read("observe.sessions", {}).then(
+    window.mikocrew.plugins.read("observe.sessions", {}).then(
       (sessions) => ({ listed: sessions.map((session) => session.id) }),
       (error: unknown) => ({ refused: error instanceof Error ? error.message : String(error) }),
     ),
@@ -32,7 +32,7 @@ test("an installed alpha offers Observe in Settings with the Firstmate's session
   const launched = await launchApp({ withMockProvider: true, packaged: true, version: ALPHA });
   const { page } = launched;
   try {
-    expect(await page.evaluate(() => window.infinitary.observe.enabled())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.observe.enabled())).toEqual({
       enabled: true,
     });
     expect(await readSessions(page)).toEqual({ listed: expect.arrayContaining(["firstmate"]) });
@@ -53,7 +53,7 @@ test("an installed stable build offers no Observe tab and refuses its reads", as
   const launched = await launchApp({ withMockProvider: true, packaged: true, version: STABLE });
   const { page } = launched;
   try {
-    expect(await page.evaluate(() => window.infinitary.observe.enabled())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.observe.enabled())).toEqual({
       enabled: false,
     });
     expect(await readSessions(page)).toEqual({

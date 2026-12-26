@@ -55,7 +55,7 @@ export async function startLoopbackSshd(options: {
   const sshd = join(options.serverDir, "sshd.exe");
   if (!existsSync(sshd)) throw new Error(`no sshd.exe in ${options.serverDir}`);
   const keygen = systemSshTool("ssh-keygen");
-  const folder = scratchDir("infinitary-windows-sshd-");
+  const folder = scratchDir("miko-crew-windows-sshd-");
   // Every path the server and Git Bash read, written with forward slashes, which both take.
   const slashes = (path: string) => path.replace(/\\/g, "/");
   const hostKey = join(folder, "host_ed25519");

@@ -21,13 +21,13 @@ const ANSWER = "Yes: each step now names its owner on the same line.";
 test("a crewmate card's height never goes down from the waiting line to working to the answer to the turn's end", async () => {
   const home = await seededHome({ title: TITLE });
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  const [card] = home["inf:cards:list"] as Card[];
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  const [card] = home["miko:cards:list"] as Card[];
   const taskId = card?.taskId;
   if (!card || !taskId) throw new Error("The seeded home lists no crewmate card");
   // The board the core pushes as the task's turn moves: its posture is what
   // the waiting line reads, its activity what `working` reads.
-  let board = home["inf:tasks:board"] as TaskBoard;
+  let board = home["miko:tasks:board"] as TaskBoard;
   const moveTask = (activity: "running" | "idle", posture: TaskView["workPosture"]) => {
     board = {
       ...board,
@@ -36,9 +36,9 @@ test("a crewmate card's height never goes down from the waiting line to working 
         task.id === taskId ? { ...task, activity, workPosture: posture } : task,
       ),
     };
-    bridge.push("inf:tasks", board);
+    bridge.push("miko:tasks", board);
     const row = board.tasks.find((task) => task.id === taskId);
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "task_changed",
       taskId,
       key: row?.key ?? "",
@@ -51,7 +51,7 @@ test("a crewmate card's height never goes down from the waiting line to working 
       seq: board.seq,
     });
   };
-  const seeded = home["inf:cards:thread"];
+  const seeded = home["miko:cards:thread"];
   const messages: CardMessage[] = [
     ...((typeof seeded === "function" ? await seeded(card.id) : seeded) as CardThread).messages,
   ];
@@ -65,10 +65,10 @@ test("a crewmate card's height never goes down from the waiting line to working 
       at: Date.now(),
     });
   // The core keeps the reply and holds the card for the crewmate's answer.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("miko:cards:reply", (_cardId, reply) => {
     say("captain", typeof reply === "string" ? reply : (reply.text ?? ""));
     setTimeout(() => {
-      bridge.push("inf:cards", [{ ...card, awaiting: "answer", sentBackAt: Date.now() }]);
+      bridge.push("miko:cards", [{ ...card, awaiting: "answer", sentBackAt: Date.now() }]);
       moveTask("idle", { state: "idle", reason: "guidance" });
     });
     return thread();
@@ -98,8 +98,8 @@ test("a crewmate card's height never goes down from the waiting line to working 
   await read("working");
 
   say("crewmate", ANSWER);
-  bridge.push("inf:cards:thread", thread());
-  bridge.push("inf:cards", [card]);
+  bridge.push("miko:cards:thread", thread());
+  bridge.push("miko:cards", [card]);
   await expect
     .poll(() => list().querySelectorAll('[data-thread-message="crewmate"]').length)
     .toBe(2);

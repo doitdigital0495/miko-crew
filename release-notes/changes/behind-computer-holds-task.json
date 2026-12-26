@@ -27,7 +27,7 @@
       "kind": "fix",
       "area": "cards",
       "title": "Merge cards from before an update say why Merge is held",
-      "body": "A merge card put up by an earlier version of Infinitary now says that an earlier version showed it, and its crewmate shows it again, instead of claiming another pull request became the task's change.",
+      "body": "A merge card put up by an earlier version of Miko Crew now says that an earlier version showed it, and its crewmate shows it again, instead of claiming another pull request became the task's change.",
       "noPicture": "The held merge card looks as before, with one changed sentence in its existing held line.",
       "provenance": {
         "origin": "change"

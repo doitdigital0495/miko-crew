@@ -79,10 +79,10 @@ const question = (
   options: { value: string; label: string; recommended?: boolean }[],
 ) =>
   [
-    `<fieldset data-inf-options-only><legend>${legend}</legend>`,
+    `<fieldset data-miko-options-only><legend>${legend}</legend>`,
     ...options.map(
       (o) =>
-        `<label><input type="radio" name="${name}" value="${o.value}" required${o.recommended ? " data-inf-recommended" : ""}> ${o.label}</label>`,
+        `<label><input type="radio" name="${name}" value="${o.value}" required${o.recommended ? " data-miko-recommended" : ""}> ${o.label}</label>`,
     ),
     "</fieldset>",
   ].join("");
@@ -223,8 +223,8 @@ const SALES_BODY = [
 ].join("");
 
 /** The running club's panel, the launch video's panels part. */
-const RUNS_PANEL = `import type { PanelProps } from "@infinitary/contracts";
-import { MicroLabel, Row } from "@infinitary/ui";
+const RUNS_PANEL = `import type { PanelProps } from "@mikocrew/contracts";
+import { MicroLabel, Row } from "@mikocrew/ui";
 
 const RUNS = [
   { title: "Easy · 4 mi", tone: "ok", trailing: "Mon 6 AM" },
@@ -310,10 +310,10 @@ export function phoneLaunchWorld(
   const showOnly = async (shown: string[]) => {
     // Joining leaves its own note, which no picture shows: only the launch's cards stay.
     const launchCards = new Set(Object.values(card));
-    for (const other of await core.dispatch("inf:cards:list", []))
-      if (!launchCards.has(other.id)) await core.dispatch("inf:cards:close", [other.id]);
+    for (const other of await core.dispatch("miko:cards:list", []))
+      if (!launchCards.has(other.id)) await core.dispatch("miko:cards:close", [other.id]);
     for (const [name, id] of Object.entries(card))
-      await core.dispatch("inf:cards:minimize", [id, !shown.includes(name)]);
+      await core.dispatch("miko:cards:minimize", [id, !shown.includes(name)]);
     cards.flushBroadcast();
   };
   return {
@@ -325,7 +325,7 @@ export function phoneLaunchWorld(
     async seed() {
       // Withdrawn by its author: a Got it would put the test home's own note in the conversation above the ask, and a
       // note only put aside still waits on the captain in Tasks.
-      for (const open of await core.dispatch("inf:cards:list", []))
+      for (const open of await core.dispatch("miko:cards:list", []))
         cards.close(
           open.id,
           { kind: "firstmate" },
@@ -335,7 +335,7 @@ export function phoneLaunchWorld(
         if (open.status !== "done" && open.status !== "dropped")
           tasks.close(open.id, { status: "dropped", reason: "cancelled", actor: "host" });
       const repo = async (project: { name: string; key: string }) =>
-        (await core.dispatch("inf:repos:setup", [{ kind: "init", ...project }])).repo.id;
+        (await core.dispatch("miko:repos:setup", [{ kind: "init", ...project }])).repo.id;
       const repos = {
         launch: await repo(PROJECTS.launch),
         game: await repo(PROJECTS.game),
@@ -462,7 +462,7 @@ export function phoneLaunchWorld(
         core,
         async () =>
           (
-            (await core.dispatch("inf:plugins:personal:list", [])) as PersonalSnapshot
+            (await core.dispatch("miko:plugins:personal:list", [])) as PersonalSnapshot
           ).extensions.some(
             (extension) => extension.id === RUNS_PANEL_ID && Boolean(extension.frame),
           ),
@@ -487,10 +487,10 @@ export function phoneLaunchWorld(
       if (stage === "vendor") {
         for (const name of LAUNCH_COMPUTERS) {
           if (computers[name]) continue;
-          const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+          const invitation = await core.dispatch("miko:devices:invite", [{ kind: "mac" }]);
           await ready();
-          // A real computer's run of Infinitary, joined by the link and kept running, so the home has it in reach.
-          const dataDir = scratchDir("infinitary-launch-computer-");
+          // A real computer's run of Miko Crew, joined by the link and kept running, so the home has it in reach.
+          const dataDir = scratchDir("miko-crew-launch-computer-");
           const joined = await joinHome({
             text: invitation.link,
             platform: name === "Linux VPS" ? "linux" : "win32",
@@ -509,7 +509,7 @@ export function phoneLaunchWorld(
         await heard(
           core,
           async () => {
-            const reach = await core.dispatch("inf:computers:presence", []);
+            const reach = await core.dispatch("miko:computers:presence", []);
             return LAUNCH_COMPUTERS.every((name) =>
               reach.some((computer) => computer.name === name && computer.inReach),
             );
@@ -527,7 +527,7 @@ export function phoneLaunchWorld(
           "The other computers never raised their setup cards",
         );
         for (const name of LAUNCH_COMPUTERS) {
-          const deferred = await core.dispatch("inf:cards:act", [
+          const deferred = await core.dispatch("miko:cards:act", [
             deviceSetupCardId(computers[name] as string),
             DEVICE_SETUP_ACTIONS.notNow,
             "chrome",

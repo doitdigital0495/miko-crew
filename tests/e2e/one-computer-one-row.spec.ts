@@ -37,7 +37,7 @@ const topLine = (page: Page) => page.locator("[data-remote-control]");
 
 test("a Mac joined twice keeps one row, and a Mac on the list twice folds into the row that runs its work while its window stays", async () => {
   test.setTimeout(240_000);
-  const proData = scratchDir("infinitary-one-row-pro-");
+  const proData = scratchDir("miko-crew-one-row-pro-");
   const { repoDir } = seedRepo(proData);
   const db = openDatabase(proData);
   seedProject(db, {
@@ -58,11 +58,11 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
     env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const rows = async (): Promise<DeviceView[]> =>
-    (await pro.page.evaluate(() => window.infinitary.devices.list())).filter(
+    (await pro.page.evaluate(() => window.mikocrew.devices.list())).filter(
       (device) => device.name === AIR,
     );
   const invite = async () =>
-    (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))).link;
+    (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }))).link;
   const runs: HelperRun[] = [];
   const runWork = (dataDir: string) => {
     const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
@@ -111,7 +111,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       // Its work kept a row of its own: a join with a fresh link into another
       // folder, which then becomes this Mac's work folder.
       await Promise.all(runs.splice(0).map((run) => run.stop()));
-      const elsewhere = join(scratchDir("infinitary-one-row-work-"), "work");
+      const elsewhere = join(scratchDir("miko-crew-one-row-work-"), "work");
       const joined = await joinHome({
         text: await invite(),
         dataDir: elsewhere,
@@ -133,7 +133,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
         .poll(async () => (await rows()).map((row) => row.id).sort())
         .toEqual([windowId, workId].sort());
       await pro.page.evaluate(
-        ([repoId, deviceId]) => window.infinitary.devices.runsOn(repoId, deviceId),
+        ([repoId, deviceId]) => window.mikocrew.devices.runsOn(repoId, deviceId),
         ["repo-ledger", windowId] as const,
       );
 
@@ -143,7 +143,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       await expect
         .poll(
           async () =>
-            (await pro.page.evaluate(() => window.infinitary.repos.list())).find(
+            (await pro.page.evaluate(() => window.mikocrew.repos.list())).find(
               (repo) => repo.id === "repo-ledger",
             )?.runsOn,
         )
@@ -155,7 +155,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
           async () =>
             (
               await pro.page.evaluate(async () =>
-                (await window.infinitary.feed.recent()).map((line) => line.text),
+                (await window.mikocrew.feed.recent()).map((line) => line.text),
               )
             ).filter((text) => text === deviceFoldedLine(kept)).length,
         )

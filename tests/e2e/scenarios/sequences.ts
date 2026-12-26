@@ -112,7 +112,7 @@ export const SEQ_PLAN_CARD_TITLE = "Two ways to declutter settings";
 export const SEQ_PLAN_CHOICE = APPROVE_AND_BUILD;
 /** The plan card's second record answer, the one the captain picks. */
 export const SEQ_PLAN_MANY_LABEL = "One per task";
-export const SEQ_PLAN_CARD_BODY = `<p>Two directions for the settings page.</p><ul><li>Hide the rarely used rows behind one disclosure.</li><li>Group every row into three labelled sections.</li></ul><fieldset><legend>How many records?</legend><label><input type="radio" name="q2_count" value="one" checked>One record</label><label><input type="radio" name="q2_count" value="many">${SEQ_PLAN_MANY_LABEL}</label><label><input type="radio" name="q2_count" value="other" data-inf-write-in>Something else</label></fieldset><label for="sample-count">Demo sample count</label><input id="sample-count" name="sample-count" type="number" value="3">`;
+export const SEQ_PLAN_CARD_BODY = `<p>Two directions for the settings page.</p><ul><li>Hide the rarely used rows behind one disclosure.</li><li>Group every row into three labelled sections.</li></ul><fieldset><legend>How many records?</legend><label><input type="radio" name="q2_count" value="one" checked>One record</label><label><input type="radio" name="q2_count" value="many">${SEQ_PLAN_MANY_LABEL}</label><label><input type="radio" name="q2_count" value="other" data-miko-write-in>Something else</label></fieldset><label for="sample-count">Demo sample count</label><input id="sample-count" name="sample-count" type="number" value="3">`;
 export const SEQ_PLAN_REPORT =
   "Two directions for the settings page; grouping the rows into sections is the one I would take.";
 export const SEQ_THREAD_REPLY = "B, but keep the gear icon where it is";
@@ -144,7 +144,7 @@ export const SEQ_SAVED_BUILD_GOAL = "Build the calmer about page the saved plan 
 export const SEQ_SAVED_CARD_TITLE = "A calmer about page";
 export const SEQ_SAVED_CHOICE = SAVE_AND_DEFER;
 export const SEQ_SAVED_BOTTOM_LABEL = "At the bottom";
-export const SEQ_SAVED_CARD_BODY = `<p>The about page keeps one paragraph and the version line, and the credits list goes.</p><ul><li>One paragraph says what the app is.</li><li>The credits list moves to the project page.</li></ul><fieldset><legend>Where does the version line sit?</legend><label><input type="radio" name="version_line" value="top">At the top</label><label><input type="radio" name="version_line" value="bottom" data-inf-recommended>${SEQ_SAVED_BOTTOM_LABEL}</label><label><input type="radio" name="version_line" value="other" data-inf-write-in>Something else</label></fieldset>`;
+export const SEQ_SAVED_CARD_BODY = `<p>The about page keeps one paragraph and the version line, and the credits list goes.</p><ul><li>One paragraph says what the app is.</li><li>The credits list moves to the project page.</li></ul><fieldset><legend>Where does the version line sit?</legend><label><input type="radio" name="version_line" value="top">At the top</label><label><input type="radio" name="version_line" value="bottom" data-miko-recommended>${SEQ_SAVED_BOTTOM_LABEL}</label><label><input type="radio" name="version_line" value="other" data-miko-write-in>Something else</label></fieldset>`;
 export const SEQ_SAVED_SPEC =
   "Agreed spec: the about page keeps one paragraph and the version line, and drops the credits list.";
 
@@ -195,7 +195,7 @@ export const SEQ_PROTOTYPE_CARD_BODY =
   "<p>A glass dial tilted 16 degrees; drag the tilt to try another angle.</p>" +
   '<label>Tilt in degrees <input id="tilt" type="range" min="0" max="90" value="16"></label>' +
   '<output id="reading">16°</output>' +
-  "<script>const tilt = document.getElementById('tilt'); tilt.oninput = () => { document.getElementById('reading').textContent = tilt.value + '°'; inf.stage('look', { tiltDeg: Number(tilt.value) }); }; tilt.oninput();</script>";
+  "<script>const tilt = document.getElementById('tilt'); tilt.oninput = () => { document.getElementById('reading').textContent = tilt.value + '°'; miko.stage('look', { tiltDeg: Number(tilt.value) }); }; tilt.oninput();</script>";
 export const SEQ_PROTOTYPE_SPEC =
   "Agreed spec: a glass dial tilted 16 degrees by default, adjustable from 0 to 90 degrees.";
 

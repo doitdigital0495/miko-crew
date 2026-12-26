@@ -14,7 +14,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  * project: a branch's own module and test, and a batch merged to main meanwhile.
  */
 function repository() {
-  const dir = scratchDir("infinitary-rebase-recheck-");
+  const dir = scratchDir("miko-crew-rebase-recheck-");
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,

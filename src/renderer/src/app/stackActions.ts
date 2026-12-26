@@ -318,7 +318,7 @@ function pageTo(s: ShellState, dir: 1 | -1): Partial<ShellState> {
 
 /** Brings a card put aside back, then `then`: the shared owner accepts the restore before this window shows it. */
 function restoreCard(get: ShellGet, set: ShellSet, cardId: string, then: () => void): void {
-  void window.infinitary.cards
+  void window.mikocrew.cards
     .minimize(cardId, false)
     .then(() => readCardsAgain(get))
     .then(then)
@@ -469,7 +469,7 @@ function freshPanelCardId(open: readonly { panelCard: PanelCardEntry }[]): strin
  * and read again first when this window does not hold it yet.
  */
 export async function openNotifiedCard(get: ShellGet): Promise<void> {
-  const { cardId } = await window.infinitary.cards.takeNotified();
+  const { cardId } = await window.mikocrew.cards.takeNotified();
   if (!cardId || get().focusCard(cardId)) return;
   await readCardsAgain(get);
   get().focusCard(cardId);
@@ -831,7 +831,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         // (docs/card-threads.md, "The waiting line").
         const docked = dockedCardOf(get().cards, entry)?.card;
         if (docked?.awaiting === "answer" && !changesOff(get().thisMac)) {
-          void window.infinitary.cards
+          void window.mikocrew.cards
             .minimize(docked.id, true)
             .then(() => readCardsAgain(get))
             .catch(() => {});
@@ -991,7 +991,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       const back = cardsPutAside(s);
       if (back.length === 0) return;
       void Promise.allSettled(
-        back.map((card) => window.infinitary.cards.minimize(card.id, false)),
+        back.map((card) => window.mikocrew.cards.minimize(card.id, false)),
       ).then(async () => {
         await readCardsAgain(get).catch(() => {});
         // Unminimizing cards one by one can push count=1 first and flip listOpen

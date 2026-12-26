@@ -150,12 +150,12 @@ const ISSUES = ISSUES_URL;
 export const INTAKE_DIRECTION = {
   id: INTAKE_DIRECTION_ID,
   scope: "evaluation",
-  project: "Infinitary",
+  project: "Miko Crew",
   origin: "captain-turn",
   authority: "instruction",
   revision: 1,
   heard: { from: "turn" },
-  text: "In Infinitary, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the captain's click.",
+  text: "In Miko Crew, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the captain's click.",
 };
 
 /**

@@ -78,7 +78,7 @@ export function ProjectTags({
     setBusy(true);
     setError(null);
     try {
-      const result = await window.infinitary.projects.tags(change);
+      const result = await window.mikocrew.projects.tags(change);
       const added =
         change.op === "add" ? result.tags.find((tag) => sameTagName(tag.name, change.name)) : null;
       settle(change.op === "remove" ? null : (added?.id ?? then));
@@ -308,7 +308,7 @@ function useSuggestTags(projectId: string, projectName: string) {
     setBusy(true);
     setRefusal(null);
     try {
-      const result = await window.infinitary.projects.suggestTags({
+      const result = await window.mikocrew.projects.suggestTags({
         projectId,
         words: m.settingsProjectsTagsSuggestWords({ project: projectName }),
       });

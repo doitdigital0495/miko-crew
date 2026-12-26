@@ -29,7 +29,7 @@ import type {
  * contracts.ts is the type-only public surface): the `manifest.json` schema,
  * the snapshot the core pushes to the renderer, the store's wire shapes, and
  * the constants both sides agree on. `contracts.test.ts` pins the zod
- * schemas to the public types so the generated `infinitary-env.d.ts` cannot
+ * schemas to the public types so the generated `miko-crew-env.d.ts` cannot
  * drift from what the host actually accepts.
  */
 
@@ -88,7 +88,7 @@ export const PERSONAL_HOST_MODULES = {
   react: "react",
   "react/jsx-runtime": "jsxRuntime",
   "react/jsx-dev-runtime": "jsxDevRuntime",
-  "@infinitary/ui": "ui",
+  "@mikocrew/ui": "ui",
 } as const;
 export type HostModuleSpecifier = keyof typeof PERSONAL_HOST_MODULES;
 export type HostModuleKey = (typeof PERSONAL_HOST_MODULES)[HostModuleSpecifier];
@@ -194,10 +194,10 @@ export function undeclaredViewsMessage(): string {
 
 /**
  * The type-only module; a value import of it is refused at compile. A panel
- * written before the Infinitary rename names it `@firstmate/contracts`, which
+ * written before the Miko Crew rename names it `@firstmate/contracts`, which
  * the compiler reads as this one (`ownHostModule`).
  */
-export const PERSONAL_CONTRACTS_MODULE = "@infinitary/contracts";
+export const PERSONAL_CONTRACTS_MODULE = "@mikocrew/contracts";
 
 export const storeValueSchema: z.ZodType<StoreValue> = z.lazy(() =>
   z.union([

@@ -26,7 +26,7 @@ const OTHER = "Another question";
 const request = `${FM_THREAD_PROMPT_MARKER} holds-place-example`;
 
 test("a declared continuity card keeps replies, closes choices, returns forward and survives restart", async () => {
-  const userDataDir = scratchDir("infinitary-continuity-");
+  const userDataDir = scratchDir("miko-crew-continuity-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "another-card",
@@ -48,7 +48,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
     // The author declared continuity: this arrival takes the stage without paging.
     await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible();
     const marked = await page.evaluate(async () =>
-      (await window.infinitary.cards.list()).find((card) => card.holdsPlace),
+      (await window.mikocrew.cards.list()).find((card) => card.holdsPlace),
     );
     expect(marked).toBeDefined();
     const id = marked?.id as string;
@@ -69,7 +69,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
     expect(
       await page.evaluate(
         async (wanted) =>
-          (await window.infinitary.cards.list()).some(
+          (await window.mikocrew.cards.list()).some(
             (card) => card.id === wanted && card.holdsPlace,
           ),
         id,
@@ -78,7 +78,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
     await app.close();
     app = await launchApp({ scenarios: [firstmateThread], userDataDir, withMockProvider: true });
     const restored = await app.page.evaluate(
-      async (wanted) => (await window.infinitary.cards.list()).find((card) => card.id === wanted),
+      async (wanted) => (await window.mikocrew.cards.list()).find((card) => card.id === wanted),
       id,
     );
     expect(restored?.holdsPlace).toBe(true);
@@ -103,7 +103,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
 // arrival that takes the stage, so it waits as new while the captain types.
 test("a declared continuity card waits as new while the captain types in the shown card", async () => {
   const typing = "Where should the crew meet";
-  const userDataDir = scratchDir("infinitary-continuity-typing-");
+  const userDataDir = scratchDir("miko-crew-continuity-typing-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "typing-card",

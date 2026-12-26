@@ -19,7 +19,7 @@ describe("a batch join measured from the working branch", () => {
   async function joined(input: { workingBranch?: string; base?: string; defaultBranch?: string }) {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
-    const root = scratchDir("infinitary-working-branch-merge-");
+    const root = scratchDir("miko-crew-working-branch-merge-");
     const repos = new RepoRegistry(db, join(root, "fleet"));
     seedProject(db, {
       id: "repo-meter",

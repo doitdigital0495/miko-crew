@@ -134,15 +134,15 @@ export function whatsNewPage(
   const lines = [
     "---",
     "title: What's new",
-    "description: What changed for you in each recent stable release of Infinitary.",
+    "description: What changed for you in each recent stable release of Miko Crew.",
     "---",
     "",
     "<!-- Written by node scripts/docs-site-whats-new.ts from release-notes/ when the site is built. -->",
     "",
-    "Each recent stable release of Infinitary, newest first, and what it changed for you.",
+    "Each recent stable release of Miko Crew, newest first, and what it changed for you.",
     "Select a change to read more about it.",
     "Every release also has a page of its own, listed under [Every release](#every-release).",
-    "When Infinitary updates, its first card says what is new since the version you used before.",
+    "When Miko Crew updates, its first card says what is new since the version you used before.",
     "To read that card again, open command search and run **Show what's new**, or on a Mac choose **What's New** in the **Help** menu.",
   ];
   const listed: { release: ListedRelease; count: number }[] = [];
@@ -178,7 +178,7 @@ export function releasePage(
   const lines = [
     "---",
     `title: What's new in ${release.version}`,
-    `description: What changed for you in Infinitary ${release.version}, released ${release.date}.`,
+    `description: What changed for you in Miko Crew ${release.version}, released ${release.date}.`,
     "---",
     "",
     "<!-- Written by node scripts/docs-site-whats-new.ts from release-notes/ when the site is built. -->",

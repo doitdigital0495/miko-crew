@@ -137,13 +137,13 @@ export function agyFieldGuide(tools: readonly BoundTool[]): string {
   }
   if (sections.length === 0) return "";
   // i18n-exempt: served to the model, never shown
-  return `What each field of Infinitary's tools means. Antigravity counts every tool's schema against a budget it shares with skills and cuts tools past it, so the tools reach you with bare schemas and their field notes are here. A path names a field inside a field with a dot, an array's items with [] and the nth shape a field may take with |n.\n<tool_fields>\n${sections.join("\n\n")}\n</tool_fields>`;
+  return `What each field of Miko Crew's tools means. Antigravity counts every tool's schema against a budget it shares with skills and cuts tools past it, so the tools reach you with bare schemas and their field notes are here. A path names a field inside a field with a dot, an array's items with [] and the nth shape a field may take with |n.\n<tool_fields>\n${sections.join("\n\n")}\n</tool_fields>`;
 }
 
 /**
  * The tool a program answer names as cut, when it is one of `own`: the
  * program names the tool with or without its server's prefix
- * (`mcp_infinitary_emit_card`) in "tool X is not enabled for server Y".
+ * (`mcp_mikocrew_emit_card`) in "tool X is not enabled for server Y".
  */
 export function agyNotEnabled(
   text: string,

@@ -12,7 +12,7 @@ import { wordedCardText } from "./i18n/said";
  *
  * Its words are catalog messages, worded in the language of whoever shows
  * them (docs/i18n.md, "Saved facts"): the record keeps the English body,
- * marked `data-inf-app-body="welcome"`, and a window draws `welcomeBody()`
+ * marked `data-miko-app-body="welcome"`, and a window draws `welcomeBody()`
  * in its own language in its place (`appBodyOf`).
  */
 /** Words in English, as the record keeps them. */
@@ -195,10 +195,10 @@ const over = (place: { x: number; y: number; size: number }) => {
  * The stage part (`APP_ONLY_PARTS`, ./appParts): the home stage's own first
  * mate and crewmate, drawn by the center's painters, calm, in the marks
  * beside the picture. A reader without the part keeps the stills marked
- * `data-inf-stage-still`. Its reference sits inside the figure, so the
+ * `data-miko-stage-still`. Its reference sits inside the figure, so the
  * welcome stays prose (`isPreviewBody`, ./cards).
  */
-const STAGE_PART = '<script data-inf-part="stage"></script>';
+const STAGE_PART = '<script data-miko-part="stage"></script>';
 
 /**
  * The picture at rest is the whole explanation: every part with its words,
@@ -216,20 +216,20 @@ const picture = (
 ) => `<div style="position:relative;max-width:${PICTURE.width}px;background:var(--bg-1);border-radius:8px">
 <svg viewBox="0 0 ${PICTURE.width} ${PICTURE.height}" width="${PICTURE.width}" style="display:block;position:relative;z-index:1;width:100%;height:auto;font-size:var(--text-sm)">
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
-<g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 50)}</g>
+<g data-part="firstmate" data-miko-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 50)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
 ${words(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
 <g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
 ${words(12, 88, 112, 98, said.activity)}
-<path data-look="crew" data-inf-stage-still d="M374 12l9 16h-18zM374 12v16" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
+<path data-look="crew" data-miko-stage-still d="M374 12l9 16h-18zM374 12v16" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
 ${words(402, 88, 112, 98, said.tasks)}</g>
 </svg>
-<div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
-<div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
+<div data-part="firstmate" data-miko-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
+<div data-part="crewmate" data-miko-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
 </div>`;
 
 /**
@@ -343,21 +343,21 @@ const PRESENTATION_SCRIPT = `<script>
 })();
 </script>`;
 
-/** Each starter is a button the frame bridge carries to the message box (`data-inf-draft`). */
+/** Each starter is a button the frame bridge carries to the message box (`data-miko-draft`). */
 const startersHtml = () => {
   const firstmate = firstmateStarter();
   return `<p>${m.welcomeStartersLead()}</p>
 <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">${starters()
     .map(
       (starter) =>
-        `<button type="button" data-inf-draft="${starter.words}">${starter.label}</button>`,
+        `<button type="button" data-miko-draft="${starter.words}">${starter.label}</button>`,
     )
     .join("")}</div>
-<div data-welcome-firstmate style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3);padding-top:var(--space-2);border-top:1px solid var(--line-1);color:var(--fg-3);font-size:var(--text-sm)"><span>${firstmate.lead}</span><button type="button" data-inf-draft="${firstmate.words}" style="color:var(--fg-2);border-color:var(--line-1)">${firstmate.label}</button></div>`;
+<div data-welcome-firstmate style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3);padding-top:var(--space-2);border-top:1px solid var(--line-1);color:var(--fg-3);font-size:var(--text-sm)"><span>${firstmate.lead}</span><button type="button" data-miko-draft="${firstmate.words}" style="color:var(--fg-2);border-color:var(--line-1)">${firstmate.label}</button></div>`;
 };
 
 /** The mark a saved welcome body carries, so a window draws it again in its own language. */
-export const WELCOME_BODY_MARK = 'data-inf-app-body="welcome"';
+export const WELCOME_BODY_MARK = 'data-miko-app-body="welcome"';
 
 /** The welcome's body in the process's language. */
 export function welcomeBody(): string {

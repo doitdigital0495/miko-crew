@@ -420,7 +420,7 @@ describe("which computers check writers at the disk floor", () => {
   ): Promise<string[]> {
     vi.spyOn(platform, "hostPlatform").mockReturnValue(on);
     vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
-    dataDir = mkdtempSync(join(tmpdir(), "inf-sampler-brake-"));
+    dataDir = mkdtempSync(join(tmpdir(), "miko-sampler-brake-"));
     const read: string[] = [];
     sampler = new ResourceSampler({
       disk: {

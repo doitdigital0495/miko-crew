@@ -81,7 +81,7 @@ export function startHomeBrowsers({
     browserData && startTaskBrowsers({ ...browserOptions, stores: browserData });
   const refreshBrowserPolicy = (deviceId?: string) => {
     browserData?.policyChanged(deviceId);
-    emit("inf:policy:worker", null);
+    emit("miko:policy:worker", null);
     taskFacts.cardStack?.cards.scheduleBroadcast();
   };
   watchHomeBrowserPolicy(policy, () => refreshBrowserPolicy());

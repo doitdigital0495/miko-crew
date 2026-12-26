@@ -8,7 +8,7 @@ import type {
 } from "./outlookProtocol";
 
 /**
- * `@modelcontextprotocol/client` Transport over Infinitary's private bound
+ * `@modelcontextprotocol/client` Transport over Miko Crew's private bound
  * `HostChildProcess` channel (`utilityProcess.fork` in Electron, `fork` in
  * Node tests). Demultiplexes MCP JSON-RPC messages and private Graph bridge
  * requests over the same kernel-bound IPC channel with zero TCP ports,

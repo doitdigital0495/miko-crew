@@ -34,7 +34,7 @@ const CHANGE_RENDER_BUDGET_MS = 4;
 type Paint = { duration: number; rows: number };
 
 test("a board change paints and measures only the rows it touched", { tag: PERF_TAG }, async () => {
-  const userDataDir = scratchDir("infinitary-now-changes-");
+  const userDataDir = scratchDir("miko-crew-now-changes-");
   const db = openDatabase(userDataDir);
   try {
     let writtenAt = Date.now();
@@ -112,7 +112,7 @@ test("a board change paints and measures only the rows it touched", { tag: PERF_
       ["queue-task", "queued"],
       ["unqueue-task", "backlog"],
     ] as const) {
-      await page.evaluate(({ id, op }) => window.infinitary.task.run(id, op), {
+      await page.evaluate(({ id, op }) => window.mikocrew.task.run(id, op), {
         id: moved.id,
         op,
       } as const);

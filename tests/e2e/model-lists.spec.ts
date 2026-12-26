@@ -140,7 +140,7 @@ function claudeLaunch(
 }
 
 test("a catalog read that never answers holds nothing up: the shipped list serves", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   writeClaudeModelListing(listing, CLAUDE_CURRENT);
@@ -153,7 +153,7 @@ test("a catalog read that never answers holds nothing up: the shipped list serve
     // The pool answers from the shipped catalog while the read is out: the
     // read hangs for ten minutes, far past this test's own time, so an
     // answer at all is an answer that did not wait for it.
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(available).toContainEqual({ provider: CLAUDE_PROVIDER_ID, id: MEDIUM_STARTER.id });
     expect(available).not.toContainEqual({ provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5" });
 
@@ -174,7 +174,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
   // it left in the account's catalog and slots. Each launch keeps the minute
   // it had as a test of its own.
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const listing = join(userDataDir, "claude-listing.json");
   seedClaudeAccount(userDataDir);
 
@@ -259,7 +259,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
         })
         .toContain(`[models] ${CLAUDE_PROVIDER_ID} model list unavailable`);
       await app.page.evaluate(async () => {
-        await window.infinitary.models.available();
+        await window.mikocrew.models.available();
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       });
       await expect(
@@ -287,7 +287,7 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
 });
 
 test("an older successful catalog cannot remove the runnable Haiku low starter", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir, false);
   const listing = join(userDataDir, "claude-listing.json");
   writeClaudeModelListing(
@@ -301,12 +301,9 @@ test("an older successful catalog cannot remove the runnable Haiku low starter",
     // The fallback remains available for routing.
     const log: string[] = [];
     app.app.process().stderr?.on("data", (chunk) => log.push(String(chunk)));
-    await app.page.evaluate(
-      (id) => window.infinitary.accounts.setEnabled(id, true),
-      CLAUDE_ACCOUNT,
-    );
+    await app.page.evaluate((id) => window.mikocrew.accounts.setEnabled(id, true), CLAUDE_ACCOUNT);
     await expect.poll(() => log.join("")).toContain("client catalog predates Haiku 5.5");
-    expect(await app.page.evaluate(() => window.infinitary.models.available())).toContainEqual({
+    expect(await app.page.evaluate(() => window.mikocrew.models.available())).toContainEqual({
       provider: "anthropic-claude",
       id: "claude-haiku-5-5",
     });
@@ -319,7 +316,7 @@ test("an older successful catalog cannot remove the runnable Haiku low starter",
 // again once its last read is ten periods old, and no read runs a turn.
 test("opening Settings reads a list again: a model the account gained since shows in Add model", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   const reads = join(userDataDir, "claude-list-reads.log");
@@ -374,7 +371,7 @@ test("opening Settings reads a list again: a model the account gained since show
 // search, and no read runs a turn.
 test("Check for new models reads an account's list now, from its row's menu or command search", async () => {
   test.setTimeout(2 * 60_000);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const listing = join(userDataDir, "claude-listing.json");
   const reads = join(userDataDir, "claude-list-reads.log");

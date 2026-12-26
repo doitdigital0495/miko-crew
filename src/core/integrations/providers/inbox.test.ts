@@ -28,7 +28,7 @@ import { INBOX_ID, Inbox, type OldNameWarning } from "./inbox";
 const BIN_DIR = resolve(__dirname, "../../../../resources/axi-bin");
 
 async function setup() {
-  const root = scratchDir("infinitary-inbox-");
+  const root = scratchDir("miko-crew-inbox-");
   const dir = join(root, "integrations", INBOX_ID);
   const linkDir = join(root, "bin");
   const inbox = new Inbox({

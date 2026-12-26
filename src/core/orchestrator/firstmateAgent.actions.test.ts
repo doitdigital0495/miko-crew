@@ -1103,10 +1103,10 @@ describe("FirstmateAgent", () => {
       evidence: 'The captain chose "Try a premium model".',
     });
     expect(
-      calls.filter((call) => (call as unknown[])[0] === "inf:settings:notifications:set"),
+      calls.filter((call) => (call as unknown[])[0] === "miko:settings:notifications:set"),
     ).toEqual([
       [
-        "inf:settings:notifications:set",
+        "miko:settings:notifications:set",
         [false],
         expect.objectContaining({ kind: "firstmate", wake: "captain-choice" }),
       ],
@@ -1422,7 +1422,7 @@ describe("FirstmateAgent", () => {
     const appearance = { theme: "dark", size: 100, washStrength: 0, showCrewModelNames: true };
     agent.bindAppDispatch(async (channel, args, actor) => {
       calls.push([channel, args, actor]);
-      return (channel === "inf:settings:appearance:get" ? appearance : true) as never;
+      return (channel === "miko:settings:appearance:get" ? appearance : true) as never;
     });
     notifyProse(
       db,
@@ -1445,9 +1445,9 @@ describe("FirstmateAgent", () => {
       ask_id: asked?.id,
     });
     expect(JSON.parse(outcome.text).action).toBe("theme");
-    expect(calls.filter(([channel]) => channel === "inf:settings:appearance:set")).toEqual([
+    expect(calls.filter(([channel]) => channel === "miko:settings:appearance:set")).toEqual([
       [
-        "inf:settings:appearance:set",
+        "miko:settings:appearance:set",
         [{ ...appearance, theme: "light" }],
         expect.objectContaining({
           kind: "firstmate",

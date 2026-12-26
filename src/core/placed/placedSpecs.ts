@@ -1,5 +1,6 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
 import type { CrewApproval } from "@shared/approvalMode";
+import { appToolsNamedIn, writesOwnName } from "@shared/codeNames";
 import type { HookRun } from "@shared/hooks";
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider } from "@shared/providers";
@@ -20,6 +21,8 @@ import {
   REATTACH_ONLY_OPEN,
 } from "./crewMachines";
 
+/** A computer without it serves the app's tools under their older name (`miko-crew-names.md`). */
+const MIKO_CREW_NAMES = contractChange("miko-crew-names");
 /** A computer that applies the skill switches of a task's policy (`policy-skill-switches.md`). */
 export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
 
@@ -53,8 +56,11 @@ export function hooksNow(spec: Pick<SessionSpec, "hooks">): HookRun[] | undefine
  * a hook to run, or without `organization-hooks.md` while one is the
  * organization's: it would run the crewmate's calls with no hook, or run a
  * hook the policy wrote wrong instead of stopping its calls, so no message
- * is sent there until it updates. It holds only while such a hook is
- * there, read again each time.
+ * is sent there until it updates. A hook whose matcher writes the app's
+ * tools by today's name holds it for `miko-crew-names.md` too: the computer
+ * would match it against the older name and let the call through. The matcher
+ * is never rewritten for it, since the hook's own script may check that name
+ * as well. It holds only while such a hook is there, read again each time.
  */
 export function hooksRefusal(
   spec: Pick<SessionSpec, "hooks">,
@@ -65,6 +71,8 @@ export function hooksRefusal(
   const organization = () =>
     (hooksNow(spec) ?? []).some((hook) => hook.organization) && !lists(ORGANIZATION_HOOKS);
   const personal = () => hooksNow(spec) !== undefined && !lists(PERSONAL_HOOKS);
+  const named = () =>
+    (hooksNow(spec) ?? []).some((hook) => writesOwnName(hook.matcher)) && !lists(MIKO_CREW_NAMES);
   if (organization())
     return new ComputerBehindError(
       // i18n-exempt: served to the first mate, which words it for the captain.
@@ -80,6 +88,14 @@ export function hooksRefusal(
       deviceId,
       PERSONAL_HOOKS,
       personal,
+    );
+  if (named())
+    return new ComputerBehindError(
+      // i18n-exempt: served to the first mate, which words it for the captain.
+      "This computer must be updated before a crewmate can work on it while a hook names Miko Crew's own tools.",
+      deviceId,
+      MIKO_CREW_NAMES,
+      named,
     );
   return undefined;
 }
@@ -166,7 +182,7 @@ export type OpenThere = {
 /**
  * A session's own provider search as a computer that runs work takes it: a
  * gate the home holds becomes "ask", so that computer asks the home before
- * each search (`inf:work:web-search-choice`).
+ * each search (`miko:work:web-search-choice`).
  */
 export function placedProviderSearch(
   providerSearch: NonNullable<SessionSpec["providerSearch"]>,
@@ -183,7 +199,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
   const { deviceId, resume, speed: supportsSpeed, roster, takes, project, taskKey } = there;
   const compaction = compactionNow(spec.compaction);
   // An older computer opens with no approval and is refused every message
-  // until it may run one (`placedOpens`' order for inf:session:prompt): a
+  // until it may run one (`placedOpens`' order for miko:session:prompt): a
   // refusal here would fail the task's start, which waits only for a turn.
   const approval = takes.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined;
   // Sent without its fence, a reader would get the whole coding set there.
@@ -210,7 +226,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
           : spec.thinking.level,
       ...(spec.thinking.quick ? { quick: true } : {}),
     },
-    instructions: spec.instructions.base,
+    instructions: takes.listsChange(deviceId, MIKO_CREW_NAMES)
+      ? spec.instructions.base
+      : appToolsNamedIn(spec.instructions.base, "inf"),
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
     ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
     ...(spec.runbooks ? { runbooks: spec.runbooks } : {}),
@@ -374,7 +392,7 @@ export async function openWithBrowserPolicy(
     const token = browser?.revocationToken?.(device, task);
     let result: OpenOutcome<PlacedState>;
     try {
-      result = openOutcome(workOrders["inf:session:open"].response.parse(await dispatch()), spec);
+      result = openOutcome(workOrders["miko:session:open"].response.parse(await dispatch()), spec);
     } catch (error) {
       await browser?.afterOpen?.(device, task);
       throw error;

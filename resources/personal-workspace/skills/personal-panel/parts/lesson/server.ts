@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import type { ServerContext, StoreValue } from "@infinitary/contracts";
+import type { ServerContext, StoreValue } from "@mikocrew/contracts";
 import { localDay, practiceOf, readRecord } from "./record";
 
 // The teacher fills this ONE line with the absolute subject record path.

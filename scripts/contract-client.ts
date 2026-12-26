@@ -264,7 +264,7 @@ export async function main(argv: string[]): Promise<number> {
 
   const [epoch, seq] = values.cursor?.split(":") ?? [];
   // It reads the channels in the one spelling the published file names them
-  // in (docs/connection.md, "Two spellings"), and says so.
+  // in (docs/connection.md, "Three spellings"), and says so.
   const spelling = Object.keys(contract.requests)[0]?.split(":")[0];
   send({
     t: "hello",

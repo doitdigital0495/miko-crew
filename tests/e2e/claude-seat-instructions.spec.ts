@@ -51,7 +51,7 @@ test.beforeAll(async () => {
   mockProvider = await startMockProvider();
   launched = await launchClaudeSeat({
     mockProvider,
-    homeDir: scratchDir("infinitary-home-"),
+    homeDir: scratchDir("miko-crew-home-"),
     client: resolveClaudeExecutable() ?? sdkBundledClaudeClient(),
   });
 });

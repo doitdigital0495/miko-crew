@@ -32,7 +32,7 @@ async function observeBrowser(evidence: string) {
     <img src="https://private-probe.invalid/image" alt="Refused private-address request">
     <script>
       document.getElementById('boundary').textContent =
-        typeof process === 'undefined' && typeof window.infinitary === 'undefined' && typeof window.firstmate === 'undefined'
+        typeof process === 'undefined' && typeof window.mikocrew === 'undefined' && typeof window.firstmate === 'undefined'
         ? 'No Node or app bridge' : 'Unexpected app access';
       document.querySelector('button').onclick = event => {
         if(event.isTrusted) {

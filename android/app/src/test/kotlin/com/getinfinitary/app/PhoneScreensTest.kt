@@ -186,7 +186,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /**
      * The iPhone's footer (INF-2794): a live note has no choices, only its one button, Done or Got it, which sends
-     * `inf:cards:note-done` with the card and its submission. The live proof found Android drawing no button on a note.
+     * `miko:cards:note-done` with the card and its submission. The live proof found Android drawing no button on a note.
      */
     @Test fun aNoteShowsItsOneButtonAndPressingItSendsNoteDone() {
         val note = PhoneJson.obj(
@@ -746,7 +746,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * A crewmate's session on `task` as the computer's transcript read answers it (`inf:tasks:crewmate`, in the lines of
+     * A crewmate's session on `task` as the computer's transcript read answers it (`miko:tasks:crewmate`, in the lines of
      * `src/shared/crewTranscript.ts`): its brief, words and tool calls, longer than a phone's record shows at once, then
      * the captain's `steers`.
      */
@@ -838,7 +838,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("phone-notice").assertDoesNotExist()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(read + held))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(read + held))
         until { computer.answer(); compose.onAllNodesWithTag("phone-notice").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("phone-notice").assertTextContains("NEW CARD").assertTextContains("Relight the lamp")
         val pill = compose.onNodeWithTag("phone-notice").fetchSemanticsNode().boundsInRoot
@@ -876,7 +876,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val (chart, buoys, tide) = StandInComputer.home.list
         measures = false
         compose.waitForIdle()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
         until { computer.answer(); session.cards.value.map { it.id to it.minimized } == listOf("c-chart" to false, "c-tide" to false, "c-buoys" to false) }
         session.show("c-tide")
         compose.waitForIdle()
@@ -1081,7 +1081,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val window = StateRestorationTester(compose)
         inReach(computer, cards = JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }), restoration = window)
         compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
         until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("card-c-buoys").assertDoesNotExist()
         compose.onNodeWithTag("card-kind").assertTextEquals("Past")
@@ -1270,7 +1270,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("last-turn-you", useUnmergedTree = true).assertTextEquals(conversation["lastTurn"]["you"].text!!)
         compose.onNodeWithTag("last-turn-older").assertDoesNotExist()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(emptyList()))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(emptyList()))
         until {
             computer.answer(JsonArray(emptyList()))
             compose.onAllNodesWithTag("last-turn-older-card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -1375,7 +1375,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("conversation-round-$press").assertDoesNotExist()
 
         // The captain presses Got it on the computer: the note leaves the cards, and the message area reads its page.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to after["cards"])
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to after["cards"])
         until { answerReads(after); compose.onAllNodesWithTag("conversation-round-$press").fetchSemanticsNodes().isNotEmpty() }
         val inRound = hasAnyAncestor(hasTestTag("conversation-round-$press"))
         compose.onNode(hasText("Usage this week") and inRound).assertIsDisplayed()
@@ -1546,7 +1546,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         until { computer.answer(); session.stripRounds.value.getOrNull(1)?.card != null }
         compose.onNodeWithText(conversation["lastTurn"]["you"].text!!).assertIsDisplayed()
         picture("home-message-box-$look")
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(emptyList()))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(emptyList()))
         until {
             computer.answer(JsonArray(emptyList()))
             compose.onAllNodesWithTag("last-turn-older-card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()

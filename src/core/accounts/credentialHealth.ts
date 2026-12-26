@@ -33,7 +33,7 @@ import { isClientIssueReason } from "@shared/claudeClient";
  * 5. The terminal state is first-class, visible, and one-step recoverable.
  *
  * `status()` is a projection of this value so the vault's connected badge
- * keeps working. Infinitary never reads a token through this type: `expiresAt`
+ * keeps working. Miko Crew never reads a token through this type: `expiresAt`
  * is an instant, not a secret.
  */
 

@@ -7,7 +7,7 @@ const CARD_ID = "thread-fold";
 type Input = { title: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /**
  * The first mate's decision with a short thread under it, as the captain's

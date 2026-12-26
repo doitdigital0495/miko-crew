@@ -18,7 +18,7 @@ import { openSize, openWindow } from "./window";
 test("Settings -> Projects button and command draft the kunchenguid/firstmate migration ask", async () => {
   let picked: string | null = "/Users/captain/firstmate";
   const bridge = fakeBridge(subscribed(await freshHome()));
-  bridge.answer("inf:app:choose-folder", () => picked);
+  bridge.answer("miko:app:choose-folder", () => picked);
 
   await openSize();
   await openWindow(bridge);
@@ -35,25 +35,25 @@ test("Settings -> Projects button and command draft the kunchenguid/firstmate mi
   // Cancel changes nothing and stays in Settings.
   picked = null;
   await userEvent.click(migrateBtn);
-  await expect.poll(() => bridge.requests("inf:app:choose-folder").length).toBe(1);
+  await expect.poll(() => bridge.requests("miko:app:choose-folder").length).toBe(1);
   expect(document.querySelector("[data-add-project]")).not.toBeNull();
 
   // Picking a folder goes home, drafts with the path, focuses the box, and sends nothing.
   picked = "/Users/captain/firstmate";
   await userEvent.click(migrateBtn);
-  await expect.poll(() => bridge.requests("inf:app:choose-folder").length).toBe(2);
+  await expect.poll(() => bridge.requests("miko:app:choose-folder").length).toBe(2);
   await expect
     .element(messageBoxLocator())
     .toHaveValue(
       "Move my projects over from the kunchenguid/firstmate folder at /Users/captain/firstmate",
     );
   await expect.element(messageBoxLocator()).toHaveFocus();
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
 
   // Command search lists it with no default key and runs the same flow.
   await userEvent.clear(messageBoxLocator());
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
+  bridge.push("miko:keyboard:command", { command: "commands.search" });
   const search = page.getByRole("combobox", { name: m.shellCommandSearchLabel() });
   await expect.element(search).toBeVisible();
   await userEvent.fill(search, "kunchenguid/firstmate");
@@ -61,17 +61,17 @@ test("Settings -> Projects button and command draft the kunchenguid/firstmate mi
   await expect.element(option).toBeVisible();
   picked = "/Users/captain/other-fm";
   await userEvent.click(option);
-  await expect.poll(() => bridge.requests("inf:app:choose-folder").length).toBe(3);
+  await expect.poll(() => bridge.requests("miko:app:choose-folder").length).toBe(3);
   await expect
     .element(messageBoxLocator())
     .toHaveValue(
       "Move my projects over from the kunchenguid/firstmate folder at /Users/captain/other-fm",
     );
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
 
   // On a view, pressing the button goes home and drafts the words alone without opening the picker.
   await userEvent.clear(messageBoxLocator());
-  bridge.push("inf:devices:this-mac", {
+  bridge.push("miko:devices:this-mac", {
     role: "view",
     name: "Mac mini",
     address: "192.168.1.30",
@@ -91,5 +91,5 @@ test("Settings -> Projects button and command draft the kunchenguid/firstmate mi
   await expect
     .element(messageBoxLocator())
     .toHaveValue("Move my projects over from the kunchenguid/firstmate folder at ");
-  expect(bridge.requests("inf:app:choose-folder")).toHaveLength(3);
+  expect(bridge.requests("miko:app:choose-folder")).toHaveLength(3);
 });

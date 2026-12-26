@@ -80,20 +80,20 @@ function makeDeviceSignIns(changes: string[], inReach = true, reportsVersion = t
     work: {
       ask: async (deviceId, channel, args) => {
         asked.push({ deviceId, channel, args: args as unknown[] });
-        if (channel === "inf:sign-ins:list") return MINI_SIGN_INS;
-        if (channel === "inf:sign-ins:forge-cli") return { ok: true, host: "github.com" };
-        if (channel === "inf:sign-ins:forge-key") return { ok: true, host: "gitlab.com" };
-        if (channel === "inf:sign-ins:custom-profiles") return [];
-        if (channel === "inf:sign-ins:custom-address")
+        if (channel === "miko:sign-ins:list") return MINI_SIGN_INS;
+        if (channel === "miko:sign-ins:forge-cli") return { ok: true, host: "github.com" };
+        if (channel === "miko:sign-ins:forge-key") return { ok: true, host: "gitlab.com" };
+        if (channel === "miko:sign-ins:custom-profiles") return [];
+        if (channel === "miko:sign-ins:custom-address")
           return { destination: "https://api.acme.example/v1", network: "public" };
-        if (channel === "inf:sign-ins:custom-review")
+        if (channel === "miko:sign-ins:custom-review")
           return { destination: "https://api.acme.example/v1", certificates: [] };
-        if (channel === "inf:sign-ins:custom-connect") return { view: CUSTOM_VIEW, listed: [] };
-        if (channel === "inf:sign-ins:custom-check") return CUSTOM_VIEW;
-        if (channel === "inf:sign-ins:custom-discover") return [];
-        if (channel === "inf:sign-ins:custom-cancel") return { ok: true };
-        if (channel === "inf:sign-ins:custom-save") return CUSTOM_VIEW;
-        if (channel === "inf:sign-ins:custom-recheck") return CUSTOM_VIEW;
+        if (channel === "miko:sign-ins:custom-connect") return { view: CUSTOM_VIEW, listed: [] };
+        if (channel === "miko:sign-ins:custom-check") return CUSTOM_VIEW;
+        if (channel === "miko:sign-ins:custom-discover") return [];
+        if (channel === "miko:sign-ins:custom-cancel") return { ok: true };
+        if (channel === "miko:sign-ins:custom-save") return CUSTOM_VIEW;
+        if (channel === "miko:sign-ins:custom-recheck") return CUSTOM_VIEW;
         return { ok: true };
       },
       onWorkDevice: () => () => {},
@@ -103,7 +103,7 @@ function makeDeviceSignIns(changes: string[], inReach = true, reportsVersion = t
         reportsVersion ? { contract: PROTOCOL_VERSION, takesWork: true, changes } : undefined,
     },
     emit: (channel, payload) => {
-      if (channel === "inf:devices:sign-in") events.push(payload as DeviceSignInEvent);
+      if (channel === "miko:devices:sign-in") events.push(payload as DeviceSignInEvent);
     },
     broadcastEvent: () => {},
   });
@@ -265,7 +265,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
 }
 
 describe("unified sign-in channels", () => {
-  it("routes inf:accounts:*, inf:forges:* and custom actions to the home or target computer", async () => {
+  it("routes miko:accounts:*, miko:forges:* and custom actions to the home or target computer", async () => {
     const { signIns, asked } = makeDeviceSignIns([
       "computer-forge-servers",
       "computer-sign-in-enterprise-host",
@@ -288,13 +288,13 @@ describe("unified sign-in channels", () => {
 
     try {
       // Home path (no deviceId)
-      await handlers["inf:accounts:custom:profiles"]();
-      await handlers["inf:accounts:custom:address"]("https://home.example/v1");
-      await handlers["inf:accounts:custom:review"]("https://home.example/v1", "public");
-      await handlers["inf:accounts:custom:cancel"]("d1");
-      await handlers["inf:forges:sign-in"]("github.com");
-      await handlers["inf:forges:cancel"]();
-      await handlers["inf:forges:commit-identity"]("github.com", null, "a".repeat(64));
+      await handlers["miko:accounts:custom:profiles"]();
+      await handlers["miko:accounts:custom:address"]("https://home.example/v1");
+      await handlers["miko:accounts:custom:review"]("https://home.example/v1", "public");
+      await handlers["miko:accounts:custom:cancel"]("d1");
+      await handlers["miko:forges:sign-in"]("github.com");
+      await handlers["miko:forges:cancel"]();
+      await handlers["miko:forges:commit-identity"]("github.com", null, "a".repeat(64));
       expect(homeCalls).toEqual([
         "home:custom:profiles",
         "home:custom:address",
@@ -307,86 +307,86 @@ describe("unified sign-in channels", () => {
       homeCalls.length = 0;
 
       // Work computer path (deviceId supplied)
-      await handlers["inf:accounts:custom:profiles"]("mini");
-      await handlers["inf:accounts:custom:address"]("https://api.acme.example/v1", "mini");
-      await handlers["inf:accounts:custom:review"](
+      await handlers["miko:accounts:custom:profiles"]("mini");
+      await handlers["miko:accounts:custom:address"]("https://api.acme.example/v1", "mini");
+      await handlers["miko:accounts:custom:review"](
         "https://api.acme.example/v1",
         "public",
         null,
         "mini",
       );
-      await handlers["inf:accounts:custom:check"]("d1", "m1", "mini");
-      await handlers["inf:accounts:custom:discover"]("d1", "mini");
-      await handlers["inf:accounts:custom:cancel"]("d1", "mini");
-      await handlers["inf:accounts:custom:save"]("d1", false, "mini");
-      await handlers["inf:accounts:custom:recheck"]("custom-1", "mini");
+      await handlers["miko:accounts:custom:check"]("d1", "m1", "mini");
+      await handlers["miko:accounts:custom:discover"]("d1", "mini");
+      await handlers["miko:accounts:custom:cancel"]("d1", "mini");
+      await handlers["miko:accounts:custom:save"]("d1", false, "mini");
+      await handlers["miko:accounts:custom:recheck"]("custom-1", "mini");
 
-      const added = await handlers["inf:accounts:add"]("openai-codex", "oauth", {
+      const added = await handlers["miko:accounts:add"]("openai-codex", "oauth", {
         deviceId: "mini",
       });
       expect("signInId" in added).toBe(true);
 
-      const reauthed = await handlers["inf:accounts:sign-in"]("acct-mini-1", { deviceId: "mini" });
+      const reauthed = await handlers["miko:accounts:sign-in"]("acct-mini-1", { deviceId: "mini" });
       expect("signInId" in reauthed).toBe(true);
 
-      const forgeStarted = await handlers["inf:forges:sign-in"]("github.com", "mini");
+      const forgeStarted = await handlers["miko:forges:sign-in"]("github.com", "mini");
       expect("signInId" in forgeStarted).toBe(true);
 
-      const forgeBrowser = await handlers["inf:forges:sign-in-browser"](
+      const forgeBrowser = await handlers["miko:forges:sign-in-browser"](
         { kind: "gitlab", address: "gitlab.com", applicationId: "app-1" },
         "mini",
       );
       expect("signInId" in forgeBrowser).toBe(true);
 
-      await handlers["inf:forges:sign-in-key"](
+      await handlers["miko:forges:sign-in-key"](
         { kind: "gitlab", address: "gitlab.com", key: "tok-1" },
         "mini",
       );
-      await handlers["inf:forges:sign-in-cli"]("github.com", "mini");
-      await handlers["inf:forges:cancel"]("mini");
-      await handlers["inf:forges:commit-identity"](
+      await handlers["miko:forges:sign-in-cli"]("github.com", "mini");
+      await handlers["miko:forges:cancel"]("mini");
+      await handlers["miko:forges:commit-identity"](
         "github.com",
         { name: "Mini Example", email: "mini@example.invalid" },
         "b".repeat(64),
         "mini",
       );
-      await handlers["inf:forges:sign-out"]("github.com", "mini");
+      await handlers["miko:forges:sign-out"]("github.com", "mini");
 
       const channels = asked.map((call) => call.channel);
-      expect(channels).toContain("inf:sign-ins:custom-profiles");
-      expect(channels).toContain("inf:sign-ins:custom-address");
-      expect(channels).toContain("inf:sign-ins:custom-review");
-      expect(channels).toContain("inf:sign-ins:custom-check");
-      expect(channels).toContain("inf:sign-ins:custom-discover");
-      expect(channels).toContain("inf:sign-ins:custom-cancel");
-      expect(channels).toContain("inf:sign-ins:custom-save");
-      expect(channels).toContain("inf:sign-ins:custom-recheck");
-      expect(channels).toContain("inf:sign-ins:start");
-      expect(channels).toContain("inf:sign-ins:forge");
-      expect(channels).toContain("inf:sign-ins:forge-browser");
-      expect(channels).toContain("inf:sign-ins:forge-key");
-      expect(channels).toContain("inf:sign-ins:forge-cli");
-      expect(channels).toContain("inf:sign-ins:cancel");
+      expect(channels).toContain("miko:sign-ins:custom-profiles");
+      expect(channels).toContain("miko:sign-ins:custom-address");
+      expect(channels).toContain("miko:sign-ins:custom-review");
+      expect(channels).toContain("miko:sign-ins:custom-check");
+      expect(channels).toContain("miko:sign-ins:custom-discover");
+      expect(channels).toContain("miko:sign-ins:custom-cancel");
+      expect(channels).toContain("miko:sign-ins:custom-save");
+      expect(channels).toContain("miko:sign-ins:custom-recheck");
+      expect(channels).toContain("miko:sign-ins:start");
+      expect(channels).toContain("miko:sign-ins:forge");
+      expect(channels).toContain("miko:sign-ins:forge-browser");
+      expect(channels).toContain("miko:sign-ins:forge-key");
+      expect(channels).toContain("miko:sign-ins:forge-cli");
+      expect(channels).toContain("miko:sign-ins:cancel");
       expect(asked).toContainEqual({
         deviceId: "mini",
-        channel: "inf:sign-ins:commit-identity",
+        channel: "miko:sign-ins:commit-identity",
         args: [
           "github.com",
           { name: "Mini Example", email: "mini@example.invalid" },
           "b".repeat(64),
         ],
       });
-      expect(channels).toContain("inf:sign-ins:forge-out");
+      expect(channels).toContain("miko:sign-ins:forge-out");
       expect(homeCalls).toEqual([]);
 
-      const enterpriseAdd = await handlers["inf:accounts:add"]("github-copilot", "oauth", {
+      const enterpriseAdd = await handlers["miko:accounts:add"]("github-copilot", "oauth", {
         deviceId: "mini",
         enterpriseHost: "acme.ghe.com",
       });
       expect("signInId" in enterpriseAdd).toBe(true);
       const enterpriseOrder = asked.find(
         (call) =>
-          call.channel === "inf:sign-ins:start" &&
+          call.channel === "miko:sign-ins:start" &&
           (call.args[0] as { enterpriseHost?: string } | undefined)?.enterpriseHost ===
             "acme.ghe.com",
       );
@@ -394,7 +394,7 @@ describe("unified sign-in channels", () => {
       expect(homeCalls).toEqual([]);
 
       await expect(
-        handlers["inf:accounts:sign-in"]("unknown-account", { deviceId: "mini" }),
+        handlers["miko:accounts:sign-in"]("unknown-account", { deviceId: "mini" }),
       ).rejects.toThrow("Mac mini has no account with that id");
       expect(homeCalls).toEqual([]);
     } finally {
@@ -417,7 +417,7 @@ describe("unified sign-in channels", () => {
       });
       try {
         signIns.changed(MINI.id, { ...MINI_SIGN_INS, accounts: [] });
-        const started = await handlers["inf:accounts:add"]("openai-codex", "oauth", {
+        const started = await handlers["miko:accounts:add"]("openai-codex", "oauth", {
           deviceId: MINI.id,
         });
         if (!("signInId" in started)) throw new Error("Expected a paired sign-in");
@@ -448,9 +448,9 @@ describe("unified sign-in channels", () => {
     });
     try {
       await expect(
-        handlers["inf:accounts:add"]("openai-codex", "oauth", { deviceId: "mini" }),
+        handlers["miko:accounts:add"]("openai-codex", "oauth", { deviceId: "mini" }),
       ).rejects.toThrow("Mac mini is out of reach");
-      await expect(handlers["inf:accounts:custom:profiles"]("mini")).rejects.toThrow(
+      await expect(handlers["miko:accounts:custom:profiles"]("mini")).rejects.toThrow(
         "Mac mini is out of reach",
       );
       expect(homeCalls).toEqual([]);
@@ -459,13 +459,13 @@ describe("unified sign-in channels", () => {
     }
   });
 
-  it("carries Copilot Enterprise host on inf:sign-ins:start when supported and refuses in words without the change", async () => {
+  it("carries Copilot Enterprise host on miko:sign-ins:start when supported and refuses in words without the change", async () => {
     const older = makeDeviceSignIns([]);
     const newer = makeDeviceSignIns(["computer-sign-in-enterprise-host"]);
     try {
       await expect(
         older.signIns.start("mini", "github-copilot", "oauth", undefined, "acme.ghe.com"),
-      ).rejects.toThrow("Update Infinitary on Mac mini to sign in with GitHub Enterprise there.");
+      ).rejects.toThrow("Update Miko Crew on Mac mini to sign in with GitHub Enterprise there.");
       expect(older.asked).toHaveLength(0);
 
       const started = await newer.signIns.start(
@@ -477,7 +477,7 @@ describe("unified sign-in channels", () => {
       );
       expect(started.signInId).toBeTruthy();
       expect(newer.asked).toHaveLength(1);
-      expect(newer.asked[0]?.channel).toBe("inf:sign-ins:start");
+      expect(newer.asked[0]?.channel).toBe("miko:sign-ins:start");
       expect(newer.asked[0]?.args[0]).toMatchObject({
         providerId: "github-copilot",
         type: "oauth",
@@ -489,7 +489,7 @@ describe("unified sign-in channels", () => {
     }
   });
 
-  it("passes enterpriseHost from inf:sign-ins:start into AccountVault.add on the work computer", async () => {
+  it("passes enterpriseHost from miko:sign-ins:start into AccountVault.add on the work computer", async () => {
     const add = vi.fn(async () => ({ id: "acct-ghe" }));
     const tell = vi.fn(async () => {});
     const host = new SignInHost({
@@ -515,7 +515,7 @@ describe("unified sign-in channels", () => {
       log: () => {},
     });
 
-    await host.answer("inf:sign-ins:start", [
+    await host.answer("miko:sign-ins:start", [
       {
         signInId: "si-ghe-1",
         providerId: "github-copilot",
@@ -531,7 +531,7 @@ describe("unified sign-in channels", () => {
 
   // Approved work-computer plan, part 2: a work computer's row signs in with
   // another Google account there, refused in words by a computer without the change.
-  it("carries Sign in with another account to that computer's inf:sign-ins:start only when it lists the change", async () => {
+  it("carries Sign in with another account to that computer's miko:sign-ins:start only when it lists the change", async () => {
     const stoppable = {
       stoppable: <T>(run: (bridge: never) => Promise<T>) => run({} as never),
       reapplyCustomFile: () => {},
@@ -547,23 +547,23 @@ describe("unified sign-in channels", () => {
       const newerHandlers = signInActionHandlers(makeServices(newer.signIns).services, stoppable);
 
       await expect(
-        olderHandlers["inf:accounts:sign-in"]("acct-mini-1", { another: true, deviceId: "mini" }),
+        olderHandlers["miko:accounts:sign-in"]("acct-mini-1", { another: true, deviceId: "mini" }),
       ).rejects.toThrow(
-        "Update Infinitary on Mac mini to sign in with another Google account there.",
+        "Update Miko Crew on Mac mini to sign in with another Google account there.",
       );
       expect(older.asked).toHaveLength(0);
 
-      const again = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {
+      const again = await newerHandlers["miko:accounts:sign-in"]("acct-mini-1", {
         deviceId: "mini",
       });
       expect("signInId" in again).toBe(true);
       expect(newer.asked[0]?.args[0]).not.toHaveProperty("another");
-      const another = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {
+      const another = await newerHandlers["miko:accounts:sign-in"]("acct-mini-1", {
         another: true,
         deviceId: "mini",
       });
       expect("signInId" in another).toBe(true);
-      const starts = newer.asked.filter((call) => call.channel === "inf:sign-ins:start");
+      const starts = newer.asked.filter((call) => call.channel === "miko:sign-ins:start");
       expect(starts).toHaveLength(2);
       expect(starts[1]?.args[0]).toMatchObject({
         providerId: "openai-codex",
@@ -601,7 +601,7 @@ describe("unified sign-in channels", () => {
     }
   });
 
-  it("signs a work computer's own Antigravity account in with another account when inf:sign-ins:start says so", async () => {
+  it("signs a work computer's own Antigravity account in with another account when miko:sign-ins:start says so", async () => {
     const signIn = vi.fn(async (_accountId: string, _bridge: unknown, _another?: boolean) => {});
     const host = new SignInHost({
       accounts: {
@@ -622,7 +622,7 @@ describe("unified sign-in channels", () => {
       log: () => {},
     });
 
-    await host.answer("inf:sign-ins:start", [
+    await host.answer("miko:sign-ins:start", [
       {
         signInId: "si-agy-1",
         providerId: "google-antigravity",
@@ -630,7 +630,7 @@ describe("unified sign-in channels", () => {
         accountId: "acct-agy",
       },
     ]);
-    await host.answer("inf:sign-ins:start", [
+    await host.answer("miko:sign-ins:start", [
       {
         signInId: "si-agy-2",
         providerId: "google-antigravity",
@@ -646,7 +646,7 @@ describe("unified sign-in channels", () => {
     ]);
   });
 
-  it("routes all 18 inf:devices:* aliases through CoreDispatcher to the unified handlers", async () => {
+  it("routes all 18 miko:devices:* aliases through CoreDispatcher to the unified handlers", async () => {
     const { signIns, asked } = makeDeviceSignIns(["computer-forge-servers"]);
     await signIns.refresh("mini");
     asked.length = 0;
@@ -662,7 +662,7 @@ describe("unified sign-in channels", () => {
     });
 
     try {
-      const started = await dispatch("inf:devices:sign-in", ["mini", "openai-codex", "oauth"]);
+      const started = await dispatch("miko:devices:sign-in", ["mini", "openai-codex", "oauth"]);
       expect(started.signInId).toBeTruthy();
       signIns.step("mini", {
         signInId: started.signInId,
@@ -672,49 +672,49 @@ describe("unified sign-in channels", () => {
         },
       });
       await expect(
-        dispatch("inf:devices:sign-in:answer", [started.signInId, "p1", "1234"]),
+        dispatch("miko:devices:sign-in:answer", [started.signInId, "p1", "1234"]),
       ).resolves.toEqual({ ok: true });
-      await expect(dispatch("inf:devices:sign-in:cancel", [started.signInId])).resolves.toEqual({
+      await expect(dispatch("miko:devices:sign-in:cancel", [started.signInId])).resolves.toEqual({
         ok: true,
       });
-      await expect(dispatch("inf:devices:sign-out", ["mini", "acct-mini-1"])).resolves.toEqual({
+      await expect(dispatch("miko:devices:sign-out", ["mini", "acct-mini-1"])).resolves.toEqual({
         ok: true,
       });
 
-      const forgeStarted = await dispatch("inf:devices:forge-sign-in", ["mini", "github.com"]);
+      const forgeStarted = await dispatch("miko:devices:forge-sign-in", ["mini", "github.com"]);
       expect(forgeStarted.signInId).toBeTruthy();
       await expect(
-        dispatch("inf:devices:forge-sign-in-cli", ["mini", "github.com"]),
+        dispatch("miko:devices:forge-sign-in-cli", ["mini", "github.com"]),
       ).resolves.toEqual({
         ok: true,
         host: "github.com",
       });
       await expect(
-        dispatch("inf:devices:forge-sign-in-key", [
+        dispatch("miko:devices:forge-sign-in-key", [
           "mini",
           { kind: "gitlab", address: "gitlab.com", key: "tok-1" },
         ]),
       ).resolves.toEqual({ ok: true, host: "gitlab.com" });
-      const browserStarted = await dispatch("inf:devices:forge-sign-in-browser", [
+      const browserStarted = await dispatch("miko:devices:forge-sign-in-browser", [
         "mini",
         { kind: "gitlab", address: "gitlab.com", applicationId: "gitlab_app_1234567890" },
       ]);
       expect(browserStarted.signInId).toBeTruthy();
-      await expect(dispatch("inf:devices:forge-sign-out", ["mini", "github.com"])).resolves.toEqual(
-        {
-          ok: true,
-        },
-      );
+      await expect(
+        dispatch("miko:devices:forge-sign-out", ["mini", "github.com"]),
+      ).resolves.toEqual({
+        ok: true,
+      });
 
       await expect(
-        dispatch("inf:devices:custom:address", ["mini", "https://api.acme.example/v1"]),
+        dispatch("miko:devices:custom:address", ["mini", "https://api.acme.example/v1"]),
       ).resolves.toMatchObject({ destination: "https://api.acme.example/v1" });
-      await expect(dispatch("inf:devices:custom:profiles", ["mini"])).resolves.toEqual([]);
+      await expect(dispatch("miko:devices:custom:profiles", ["mini"])).resolves.toEqual([]);
       await expect(
-        dispatch("inf:devices:custom:review", ["mini", "https://api.acme.example/v1", "public"]),
+        dispatch("miko:devices:custom:review", ["mini", "https://api.acme.example/v1", "public"]),
       ).resolves.toMatchObject({ destination: "https://api.acme.example/v1" });
       await expect(
-        dispatch("inf:devices:custom:connect", [
+        dispatch("miko:devices:custom:connect", [
           "mini",
           {
             label: "Acme",
@@ -731,40 +731,40 @@ describe("unified sign-in channels", () => {
           },
         ]),
       ).resolves.toMatchObject({ view: CUSTOM_VIEW });
-      await expect(dispatch("inf:devices:custom:check", ["mini", "d1", "m1"])).resolves.toEqual(
+      await expect(dispatch("miko:devices:custom:check", ["mini", "d1", "m1"])).resolves.toEqual(
         CUSTOM_VIEW,
       );
-      await expect(dispatch("inf:devices:custom:discover", ["mini", "d1"])).resolves.toEqual([]);
-      await expect(dispatch("inf:devices:custom:cancel", ["mini", "d1"])).resolves.toEqual({
+      await expect(dispatch("miko:devices:custom:discover", ["mini", "d1"])).resolves.toEqual([]);
+      await expect(dispatch("miko:devices:custom:cancel", ["mini", "d1"])).resolves.toEqual({
         ok: true,
       });
-      await expect(dispatch("inf:devices:custom:save", ["mini", "d1", false])).resolves.toEqual(
+      await expect(dispatch("miko:devices:custom:save", ["mini", "d1", false])).resolves.toEqual(
         CUSTOM_VIEW,
       );
-      await expect(dispatch("inf:devices:custom:recheck", ["mini", "custom-1"])).resolves.toEqual(
+      await expect(dispatch("miko:devices:custom:recheck", ["mini", "custom-1"])).resolves.toEqual(
         CUSTOM_VIEW,
       );
 
       const channels = asked.map((call) => call.channel);
       for (const expected of [
-        "inf:sign-ins:start",
-        "inf:sign-ins:answer",
-        "inf:sign-ins:cancel",
-        "inf:sign-ins:remove",
-        "inf:sign-ins:forge",
-        "inf:sign-ins:forge-cli",
-        "inf:sign-ins:forge-key",
-        "inf:sign-ins:forge-browser",
-        "inf:sign-ins:forge-out",
-        "inf:sign-ins:custom-address",
-        "inf:sign-ins:custom-profiles",
-        "inf:sign-ins:custom-review",
-        "inf:sign-ins:custom-connect",
-        "inf:sign-ins:custom-check",
-        "inf:sign-ins:custom-discover",
-        "inf:sign-ins:custom-cancel",
-        "inf:sign-ins:custom-save",
-        "inf:sign-ins:custom-recheck",
+        "miko:sign-ins:start",
+        "miko:sign-ins:answer",
+        "miko:sign-ins:cancel",
+        "miko:sign-ins:remove",
+        "miko:sign-ins:forge",
+        "miko:sign-ins:forge-cli",
+        "miko:sign-ins:forge-key",
+        "miko:sign-ins:forge-browser",
+        "miko:sign-ins:forge-out",
+        "miko:sign-ins:custom-address",
+        "miko:sign-ins:custom-profiles",
+        "miko:sign-ins:custom-review",
+        "miko:sign-ins:custom-connect",
+        "miko:sign-ins:custom-check",
+        "miko:sign-ins:custom-discover",
+        "miko:sign-ins:custom-cancel",
+        "miko:sign-ins:custom-save",
+        "miko:sign-ins:custom-recheck",
       ]) {
         expect(channels).toContain(expected);
       }

@@ -33,7 +33,7 @@ let launched: LaunchedApp;
 test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
-    userDataDir: scratchDir("infinitary-card-thread-place-"),
+    userDataDir: scratchDir("miko-crew-card-thread-place-"),
   });
 });
 

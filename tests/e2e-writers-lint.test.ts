@@ -11,7 +11,7 @@ import { lintWriters } from "./lint/e2eWriters";
  */
 
 function lint(source: string): number[] {
-  const dir = join(scratchDir("infinitary-e2e-writers-lint-"), "tests/e2e");
+  const dir = join(scratchDir("miko-crew-e2e-writers-lint-"), "tests/e2e");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, "journey.spec.ts");
   writeFileSync(file, source);

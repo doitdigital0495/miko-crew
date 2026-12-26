@@ -1,6 +1,6 @@
 # The docs site
 
-The docs site is the public help for people who use Infinitary, published at `docs.getinfinitary.com`.
+The docs site is the public help for people who use Miko Crew, published at `docs.getinfinitary.com`.
 Its pages live in this repository, in `docs-site/`, so a change to the app updates its page in the same pull request: a feature, improvement or removal's release note names the pages it edited or says why none needs to, and the release-note check holds it to that (`docs/release-notes.md`, "The docs site declaration").
 `docs/` and `primitives/` stay the project's own pages and are never published there.
 
@@ -13,7 +13,7 @@ It is Starlight on Astro, pinned exactly.
 Each page is a Markdown file under `docs-site/src/content/docs/`; its address is its file name (`install.md` is `/install/`, `index.md` is the home page).
 The sidebar in `docs-site/astro.config.mjs` lists each page by hand, so it shows only pages that exist.
 A new page adds its file and its sidebar entry together.
-The sidebar has three groups: Start, Using Infinitary and Reference.
+The sidebar has three groups: Start, Using Miko Crew and Reference.
 
 ### Link previews and crawlers
 
@@ -92,7 +92,7 @@ A translated page has the English page's file name in its language's folder.
 Its headings end with the English heading's id (`## المتطلبات {#requirements}`), so a link to a heading works the same in every language, and its links to the site's pages carry its language's segment (`/ar/install/`).
 Its frontmatter's `source` records the English page it was written from, part by part: a fingerprint of the page's start (its frontmatter and the lines before its first heading) and one of each heading's section, keyed by the heading's id, each on a line of its own beneath its key.
 Two changes that edit different parts of one English page then rewrite different lines of `source` and combine in a batch without a clash, where one fingerprint of the whole page would be rewritten by both.
-Write a translation from the language's glossary (`.claude/skills/infinitary-design/copy/glossary/<tag>.md`), one sentence per line, keeping "Infinitary", key names and code as written, and the app's own words for what it shows on screen; add a term the glossary lacks to it.
+Write a translation from the language's glossary (`.claude/skills/miko-crew-design/copy/glossary/<tag>.md`), one sentence per line, keeping "Miko Crew", key names and code as written, and the app's own words for what it shows on screen; add a term the glossary lacks to it.
 A browser draws a line break inside a paragraph as a space, which Chinese and Japanese never put between sentences or after full-width punctuation, so the site's Markdown step (`docs-site/sentence-lines.mjs`) drops a line break between two Chinese or Japanese characters, or beside full-width punctuation such as 。 or 」, leaving nothing in its place.
 A quotation mark that closes a Chinese or Japanese sentence, as in 看不到。”, counts as full-width punctuation; Korean, which puts spaces between words, and every other language keep their space.
 In a right-to-left language, a key written in prose sits in `<bdi dir="ltr">⇧⌘]</bdi>`, so it keeps its order and its brackets; `<kbd>` is isolated the same way by the site's stylesheet.
@@ -152,12 +152,12 @@ Biome reads `src/`, `tests/` and the top folder's files, so it leaves `docs-site
 
 ## The look
 
-The site follows the design skill (`.claude/skills/infinitary-design/`).
+The site follows the design skill (`.claude/skills/miko-crew-design/`).
 `docs-site/src/styles/infinitary.css` imports the skill's `tokens/colors.css` and `tokens/fonts.css` by path and only says which token each of Starlight's own color names takes, so it copies no value a token defines.
 Space Grotesk and JetBrains Mono are served by the site itself from the skill's font files.
 Dark is the default; light follows the visitor's system or their choice in the theme menu, through the same `data-theme="light"` the tokens answer to.
 
-The header draws the wordmark as `getinfinitary.com` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Space Grotesk 500 in the text color (`--fg-1`), never the accent, beside Infinitary's two hexagons, without a tile.
+The header draws the wordmark as `getinfinitary.com` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Space Grotesk 500 in the text color (`--fg-1`), never the accent, beside Miko Crew's two hexagons, without a tile.
 The wordmark leads to `getinfinitary.com`'s landing page, never to the site's own home, in the page's language: the landing page serves each language under the same segment the site does, so a French page's wordmark leads to `https://getinfinitary.com/fr/` and an English page's to `https://getinfinitary.com/`.
 The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at build time.
 
@@ -166,7 +166,7 @@ The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at b
 - Write for someone who has never opened a terminal, in the project's vocabulary (`docs/vocabulary.md` and the design skill's `copy/Vocabulary.prompt.md`), one sentence per line.
 - Check every claim against the app and the project page that owns the subject.
 - Link to the [public downloads page](https://getinfinitary.com/downloads/) for stable desktop releases, not directly to versioned files or to the private alpha page.
-- Link to the App Store listing for Infinitary on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), offer TestFlight's early versions only by email to `help@getinfinitary.com`, and keep Discord for support, not installation.
+- Link to the App Store listing for Miko Crew on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), offer TestFlight's early versions only by email to `help@getinfinitary.com`, and keep Discord for support, not installation.
 - Link to [infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) when referring to the source; it is the development and release repository.
 - Make no promise the privacy policy and terms do not make.
 - The site loads nothing from another host: no analytics, no web fonts from a service, no embeds.

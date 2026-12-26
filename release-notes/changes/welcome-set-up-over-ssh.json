@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "devices",
       "title": "Set your first mate up on another computer from the welcome screen",
-      "body": "At the first launch, Another computer now asks for that computer's address and sets your first mate up there over SSH: it checks the key line, signs in, checks its system, sends Infinitary, starts your first mate to run at every restart, and connects to it. Each step shows what it found, and a stop says what to try, with Ask again, Set it up with commands and Back. Where Infinitary already runs there, it offers to connect to it instead.",
+      "body": "At the first launch, Another computer now asks for that computer's address and sets your first mate up there over SSH: it checks the key line, signs in, checks its system, sends Miko Crew, starts your first mate to run at every restart, and connects to it. Each step shows what it found, and a stop says what to try, with Ask again, Set it up with commands and Back. Where Miko Crew already runs there, it offers to connect to it instead.",
       "picture": {
         "dark": "welcome-set-up-over-ssh-dark.webp",
         "light": "welcome-set-up-over-ssh-light.webp",

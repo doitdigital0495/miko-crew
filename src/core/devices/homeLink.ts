@@ -61,7 +61,7 @@ import { FIRST_HOME_NUMBER, type HeardTakeOver } from "./homeNumber";
 import { keptRoutes } from "./reachAnother";
 
 /** A window tells each of two homes with one number of the other (`tellTwoHomes`). */
-const STANDBY_OTHER_HOME = "inf:standby:other-home";
+const STANDBY_OTHER_HOME = "miko:standby:other-home";
 
 /**
  * A device's side of the connection (docs/connection.md, docs/view.md): it
@@ -201,8 +201,8 @@ export type HomeLinkOptions = {
   changes?: readonly string[];
   /**
    * The spelling of channel names it writes to a home that reads it
-   * (docs/connection.md, "Two spellings"). Defaults to this build's own; a
-   * test stands in Infinitary's with it.
+   * (docs/connection.md, "Three spellings"). Defaults to this build's own; a
+   * test stands in Miko Crew's with it.
    */
   speaks?: Spelling;
   /**
@@ -238,7 +238,7 @@ export type HomeLinkOptions = {
    */
   packageKind?: () => SystemPackageKind | null;
   /**
-   * Which build of Infinitary the device runs (docs/devices.md, "Matching
+   * Which build of Miko Crew the device runs (docs/devices.md, "Matching
    * the home's build"), said in its hello beside its version. Unsaid when absent.
    */
   build?: BuildIdentity;
@@ -321,7 +321,7 @@ export type HomeLinkOptions = {
   /** A welcome said the takeover that made its home, which the device keeps. */
   onTakeOver?: (heard: HeardTakeOver) => void;
   /**
-   * The home moved to another computer (`inf:home:moved`): told after its
+   * The home moved to another computer (`miko:home:moved`): told after its
    * new addresses and number were taken, before the device dials there.
    */
   onMoved?: (moved: HomeMoved) => void;
@@ -1105,7 +1105,7 @@ export class HomeLink {
   }
 
   /**
-   * The home moved to another computer (`inf:home:moved`): its number and
+   * The home moved to another computer (`miko:home:moved`): its number and
    * addresses are kept, and true says to close and dial there. A frame that
    * names no higher number than this device heard changes nothing.
    */

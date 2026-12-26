@@ -6,13 +6,13 @@ import { phoneWebContentStartup } from "./helpers/phoneWebContent";
 // WebKit's own launch duration exceeded the failed body wait's 200-second cap.
 // Keep only the startup records needed by this reader, not the run's private paths.
 const request =
-  '2026-10-29 23:21:25.922 I  Infinitary[6999:83b1] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):6999)>[uuid:8329BFBE-882D-40B5-9D62-52CD90954252]; "(null)">';
+  '2026-10-29 23:21:25.922 I  MikoCrew[6999:83b1] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):6999)>[uuid:8329BFBE-882D-40B5-9D62-52CD90954252]; "(null)">';
 const launched =
-  "2026-10-29 23:24:48.649 F  Infinitary[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
+  "2026-10-29 23:24:48.649 F  MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
 const child =
   "2026-10-29 23:24:48.585 Df com.apple.WebKit.WebContent[7049:9387] [com.apple.extensionkit:default] Extension `com.apple.WebKit.WebContent` of type: `libXPCService` launched.";
 const forwarded =
-  "2026-10-29 23:24:50.131 Df Infinitary[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess";
+  "2026-10-29 23:24:50.131 Df MikoCrew[6999:81f3] [com.apple.WebKit:Process] WebContent[7049] WebProcess::platformInitializeWebProcess";
 
 const report = (...lines: string[]) => {
   const startup = phoneWebContentStartup();
@@ -28,10 +28,10 @@ describe("phone failures name the simulator's WebContent startup evidence (INF-1
   it("reports Apple's measured delay and request beside the original witnesses", () => {
     const output = report(request, child, launched, forwarded);
     expect(output).toContain(
-      "Simulator WebContent startup: WebKit reported 202.786854 seconds to launch at 2026-10-29 23:24:48.649 for Infinitary PID 6999.",
+      "Simulator WebContent startup: WebKit reported 202.786854 seconds to launch at 2026-10-29 23:24:48.649 for Miko Crew PID 6999.",
     );
     expect(output).toContain(
-      "Simulator WebContent launch requested at 2026-10-29 23:21:25.922 by Infinitary PID 6999",
+      "Simulator WebContent launch requested at 2026-10-29 23:21:25.922 by Miko Crew PID 6999",
     );
     expect(output).toContain(request);
     expect(output).toContain(launched);
@@ -73,7 +73,7 @@ describe("phone failures name the simulator's WebContent startup evidence (INF-1
 
   it("keeps absent or changed log formats unknown rather than guessing a cause", () => {
     expect(report()).toContain("startup is unknown");
-    expect(report(launched.replace("Infinitary[", "Photos["))).toContain("startup is unknown");
+    expect(report(launched.replace("MikoCrew[", "Photos["))).toContain("startup is unknown");
     expect(report(request.replace("((null):6999)", "((null):7049)"))).toContain(
       "startup is unknown",
     );

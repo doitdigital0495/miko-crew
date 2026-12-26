@@ -2,7 +2,7 @@
 
 Automic Vault keeps secrets in the macOS Keychain and never prints one.
 It hands secrets only to a program it starts (`av inject +NAME ... -- <program>`), after its own approval window names the asking and receiving programs.
-A bring makes Infinitary start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the captain presses twice: once on Infinitary's card and once in Automic Vault's window.
+A bring makes Miko Crew start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the captain presses twice: once on Miko Crew's card and once in Automic Vault's window.
 One name can hold a value used everywhere (Automic Vault's Global Value) and a value for each project folder (a Project Value); Automic Vault picks the nearest project folder at or above the folder the command runs in, and the global value when none matches.
 
 This recipe follows Automic Vault's published documents; it has not been tried against the app yet, so say in your report what happened at each step.
@@ -15,7 +15,7 @@ This recipe follows Automic Vault's published documents; it has not been tried a
 3. Names with the value used everywhere: that same `av list --project-directory=/ --json`.
    It prints an array of `name`, `source` (`global`, `project` or `missing`) and, for a project value, `projectDirectory`; never a value.
    Keep the names whose `source` is `global`.
-4. For each Infinitary project, by its folder from the `{{tool:tasks}}` tool: `av list --project-directory='<project folder>' --json`.
+4. For each Miko Crew project, by its folder from the `{{tool:tasks}}` tool: `av list --project-directory='<project folder>' --json`.
    Keep the names whose `source` is `project`: they are that project's values.
    A `projectDirectory` above the project's folder is a value several folders share; it is still the value this project uses, so bring it with this project's place.
 
@@ -43,7 +43,7 @@ Bring the projects one at a time: wait for each result before the next card.
 
 ## Names the receiving program keeps, and large values
 
-The program Infinitary starts keeps a few of its own variables (`PATH`, `HOME`, `USER`, `LOGNAME`, `LANG`, `LC_ALL`, `LC_CTYPE`, `LC_MESSAGES`, `TZ`, `TMPDIR`, `TERM`).
+The program Miko Crew starts keeps a few of its own variables (`PATH`, `HOME`, `USER`, `LOGNAME`, `LANG`, `LC_ALL`, `LC_CTYPE`, `LC_MESSAGES`, `TZ`, `TMPDIR`, `TERM`).
 A secret with one of those names goes on its own through Automic Vault's descriptor mode, read as one exact value:
 
 ```sh

@@ -69,9 +69,9 @@ function grabbingCard(): Card {
       "<script>(function () {" +
       'var field = document.querySelector("input[name=scratch]");' +
       'var grow = document.querySelector("[data-focus-tries]");' +
-      "var start = inf.theme;" +
+      "var start = miko.theme;" +
       "var timer = null;" +
-      "inf.onTheme(function (theme) {" +
+      "miko.onTheme(function (theme) {" +
       "  if (timer !== null || theme === start) return;" +
       "  var count = 0;" +
       "  timer = setInterval(function () {" +
@@ -208,7 +208,7 @@ const untilResting = (frame: Locator, resting: number) =>
 /** Changes the theme to the other one, which starts the script's tries. */
 async function changeTheme(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.infinitary.settings.setAppearance({
+    window.mikocrew.settings.setAppearance({
       theme: document.body.dataset.theme === "light" ? "dark" : "light",
     }),
   );
@@ -263,7 +263,7 @@ async function typeThroughThemeTries(page: Page, frame: Locator): Promise<void> 
 
 test("a card's script that calls focus() leaves the caret and the next keys in the main message", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-frame-focus-");
+  const userDataDir = scratchDir("miko-crew-frame-focus-");
   seed(userDataDir, grabbingCard());
   const launched = await launchApp({
     scenarios: [installPanel],
@@ -318,7 +318,7 @@ test("a card's script that calls focus() leaves the caret and the next keys in t
 
 test("an added panel's script that calls focus() leaves the caret and the next keys in the main message", async () => {
   test.setTimeout(120_000);
-  const source = join(scratchDir("infinitary-frame-focus-panel-"), "focus-taker");
+  const source = join(scratchDir("miko-crew-frame-focus-panel-"), "focus-taker");
   cpSync(join(process.cwd(), "tests/fixtures/frame-realm/focus-taker"), source, {
     recursive: true,
   });
@@ -343,7 +343,7 @@ test("an added panel's script that calls focus() leaves the caret and the next k
 
 test("a card's script cannot take focus back from the main message right after the captain's own click or key in it", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-frame-focus-retake-");
+  const userDataDir = scratchDir("miko-crew-frame-focus-retake-");
   seed(userDataDir, retakingCard());
   const launched = await launchApp({
     scenarios: [installPanel],
@@ -393,9 +393,9 @@ test("a card's script cannot take focus back from the main message right after t
 
 test("a card's script cannot take focus back from a panel's field right after the captain's own click in the card", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-frame-focus-frames-");
+  const userDataDir = scratchDir("miko-crew-frame-focus-frames-");
   seed(userDataDir, retakingCard({ soon: true }));
-  const source = join(scratchDir("infinitary-frame-focus-frames-panel-"), "focus-taker");
+  const source = join(scratchDir("miko-crew-frame-focus-frames-panel-"), "focus-taker");
   cpSync(join(process.cwd(), "tests/fixtures/frame-realm/focus-taker"), source, {
     recursive: true,
   });
@@ -449,7 +449,7 @@ test("a card's script cannot take focus back from a panel's field right after th
 });
 
 test("the waiting default choice still takes the captain to the card's unanswered question", async () => {
-  const userDataDir = scratchDir("infinitary-frame-focus-asking-");
+  const userDataDir = scratchDir("miko-crew-frame-focus-asking-");
   seed(userDataDir, askingCard());
   const launched = await launchApp({
     scenarios: [installPanel],
@@ -479,7 +479,7 @@ test("the waiting default choice still takes the captain to the card's unanswere
 // card's body as it sent, and the send then replaced that body, so the
 // key's release went into a frame that was gone and was never answered.
 test("a default with nothing left to answer sends without putting focus in the card's body", async () => {
-  const userDataDir = scratchDir("infinitary-frame-focus-sending-");
+  const userDataDir = scratchDir("miko-crew-frame-focus-sending-");
   seed(userDataDir, sendingCard());
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {

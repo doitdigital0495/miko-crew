@@ -167,7 +167,7 @@ describe("renderIntentBrief", () => {
       "Your session carries the workspace's AGENTS.md and lists its skills under .claude/skills/.",
     );
     expect(brief).toContain("Open personal-panel before you write or change a panel");
-    expect(brief).not.toContain("infinitary-design");
+    expect(brief).not.toContain("miko-crew-design");
     expect(brief).not.toContain("github-prs");
     // Every report follows a look at the version on the captain's own rail
     // (INF-607): the checks name place_panel before the report.

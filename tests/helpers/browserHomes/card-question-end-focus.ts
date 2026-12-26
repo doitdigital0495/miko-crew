@@ -5,7 +5,7 @@ import type { HomeRead } from "../browserFreshHome";
 
 type Input = { cardId: string; title: string; body: string; actions: CardAction[] };
 
-export const asked: HomeRead[] = [["inf:cards:thread", ["card-question-end"]]];
+export const asked: HomeRead[] = [["miko:cards:thread", ["card-question-end"]]];
 
 /** One first mate card that takes replies, its body asking one question. */
 export default function seed(userDataDir: string, { cardId, title, body, actions }: Input): void {

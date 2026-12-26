@@ -22,7 +22,7 @@ import java.util.Base64
 /**
  * INF-9687's plan, part panel-files-phone, as the captain approved it for the iPhone and INF-10380's plan carries to
  * Android as part android-panels: on the phone a panel's `files.show` reads the file its background work kept a piece of
- * 1 MB at a time through `inf:plugins:kept-file`, checked against the size and sha256 the computer's first piece names, and
+ * 1 MB at a time through `miko:plugins:kept-file`, checked against the size and sha256 the computer's first piece names, and
  * keeps the copy only while the viewer shows it. The iPhone's `PhonePanelKeptFileTests`.
  */
 class PhonePanelKeptFileTest {
@@ -39,7 +39,7 @@ class PhonePanelKeptFileTest {
 
     private fun leftovers(): List<String> = store.root.list()?.toList() ?: emptyList()
 
-    /** The computer's answer to `inf:plugins:kept-file` (`PanelKeptFiles.piece`): name, size, sha256, offset and at most 1 MB, base64. */
+    /** The computer's answer to `miko:plugins:kept-file` (`PanelKeptFiles.piece`): name, size, sha256, offset and at most 1 MB, base64. */
     private fun piece(data: ByteArray, offset: Int, sha256: String = sha256(data)): JsonElement {
         val end = minOf(data.size, offset + 1024 * 1024)
         return json(mapOf(

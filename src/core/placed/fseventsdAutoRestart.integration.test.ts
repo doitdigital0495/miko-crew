@@ -275,7 +275,7 @@ describe("the automatic restart's log as the app reads it", () => {
   );
 });
 
-// The captain's answer on the Login Items question: the job runs a signed Infinitary program, and
+// The captain's answer on the Login Items question: the job runs a signed Miko Crew program, and
 // the goal's "takes no input": it runs only the script its root-owned definition names, with no
 // environment value of whoever started it.
 describe.skipIf(process.platform !== "darwin")("the automatic restart's program", () => {

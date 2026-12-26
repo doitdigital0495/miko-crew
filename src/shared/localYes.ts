@@ -14,7 +14,7 @@ import * as m from "./i18n/messages.generated";
  * What another device asks to do here:
  * - `session`: open a crew conversation here, or give one words (a prompt or a steer);
  * - `files`: list a folder here or set a file aside to copy it off;
- * - `update`: replace Infinitary here, by the home's copy, a download, a build or a package;
+ * - `update`: replace Miko Crew here, by the home's copy, a download, a build or a package;
  * - `control`: a window or a phone controlling this computer's first mate.
  */
 export const localYesKindSchema = z.enum(["session", "files", "update", "control"]);

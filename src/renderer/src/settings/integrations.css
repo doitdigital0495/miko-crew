@@ -407,7 +407,7 @@
   color: var(--fg-3);
 }
 
-/* The Infinitary Inbox's own box, under the connections. */
+/* The Miko Crew Inbox's own box, under the connections. */
 .fm-integrations-inbox {
   padding: var(--space-4);
   display: flex;
@@ -539,7 +539,7 @@
   margin-block-start: var(--space-2);
 }
 
-/* Where the place asks itself (Google), one line over the actions says Infinitary does not ask. */
+/* Where the place asks itself (Google), one line over the actions says Miko Crew does not ask. */
 .fm-integrations-asker-line {
   margin: 0;
   padding: 4px var(--space-4) 0 calc(var(--space-4) + 20px);

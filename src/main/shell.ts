@@ -42,9 +42,9 @@ export type { ShellOptions } from "./shellOptions";
  */
 const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   ...VIEW_PUSHES,
-  "inf:cards:draft",
-  "inf:standby:views",
-  "inf:home-move:progress",
+  "miko:cards:draft",
+  "miko:standby:views",
+  "miko:home-move:progress",
 ]);
 
 /**
@@ -391,14 +391,14 @@ export class Shell {
   /**
    * Stop, in Settings → General, beside a command (docs/run.md, "Quit and
    * Stop"): its first mate and crew stop cleanly until the person starts
-   * Infinitary again. False where the window runs no first mate beside one.
+   * Miko Crew again. False where the window runs no first mate beside one.
    */
   stopCommand(): boolean {
     return this.mode?.kind === "beside" ? this.mode.beside.stop() : false;
   }
 
   /**
-   * Whether this window's own Reset Infinitary runs here (docs/reset.md): as
+   * Whether this window's own Reset Miko Crew runs here (docs/reset.md): as
    * this computer's own first mate or beside its command. A view of another
    * computer's first mate asks that computer first (`ResetAsk` "of-home").
    */
@@ -409,7 +409,7 @@ export class Shell {
 
   /**
    * Whether this window controls another computer's first mate, whose own
-   * reset its Reset Infinitary row asks before this computer resets itself
+   * reset its Reset Miko Crew row asks before this computer resets itself
    * (docs/reset.md, "From a computer that controls the first mate").
    */
   controlsAnother(): boolean {
@@ -417,7 +417,7 @@ export class Shell {
   }
 
   /**
-   * Reset Infinitary's last step before the app starts again: this
+   * Reset Miko Crew's last step before the app starts again: this
    * computer's first mate stops - beside a command, whichever run holds
    * the folder, with its starter let go for good - so nothing writes the
    * folder the next start wipes.
@@ -463,12 +463,12 @@ export class Shell {
     viewer?: BrowserViewer,
   ): Promise<InvokeResponse<C>> {
     const mode = this.mode;
-    if (!mode) throw new Error("Infinitary is still starting.");
+    if (!mode) throw new Error("Miko Crew is still starting.");
     // Another first mate shown: its requests go over its link, but for this
     // computer's one look and the own list it shows, which its own first mate keeps.
     const shown = mode.kind === "view" ? null : mode.shown;
     if (shown && !WINDOW_LOOK.has(channel)) return shown.view.dispatch(channel, rawArgs, viewer);
-    if (shown && channel === "inf:shell:preferences")
+    if (shown && channel === "miko:shell:preferences")
       return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
       return mode.window
@@ -744,7 +744,7 @@ export class Shell {
   }
 
   private tellFirstMates(): void {
-    this.options.broadcast("inf:devices:first-mates", this.firstMatesView());
+    this.options.broadcast("miko:devices:first-mates", this.firstMatesView());
   }
 
   private async readOwnName(): Promise<void> {
@@ -837,7 +837,7 @@ export class Shell {
   windowFront(inFront: boolean): void {
     this.inFront = inFront;
     // What the work last heard of this computer's Can control is read again as the window comes forward.
-    if (inFront && this.ownShown()) this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    if (inFront && this.ownShown()) this.options.broadcast("miko:devices:this-mac", this.thisMac());
     this.besideFront();
     this.attendance?.front(inFront);
     // Only the shown first mate's window is this one: every other kept one's stays out of the front.
@@ -917,7 +917,7 @@ export class Shell {
    * (docs/view.md, "Panels in every window").
    */
   panelFiles(request: PanelFilesRequest): Promise<PanelFiles> {
-    return this.dispatch("inf:plugins:files", [request]);
+    return this.dispatch("miko:plugins:files", [request]);
   }
 
   /**
@@ -927,7 +927,7 @@ export class Shell {
    * not on that version.
    */
   panelLibrary(version: string): Promise<PanelLibrary> {
-    return this.dispatch("inf:plugins:library", [{ version }]);
+    return this.dispatch("miko:plugins:library", [{ version }]);
   }
 
   /**
@@ -990,7 +990,7 @@ export class Shell {
       linkBack: () => this.linkBackHere(),
       restartWindows: this.options.restartWindows,
       changed: () => {
-        if (!this.showsAnother()) this.options.broadcast("inf:devices:this-mac", this.thisMac());
+        if (!this.showsAnother()) this.options.broadcast("miko:devices:this-mac", this.thisMac());
       },
       ...(this.options.localWindow ? { localWindow: this.options.localWindow } : {}),
       phoneActed: () => this.attendance?.phoneActed(),
@@ -1022,7 +1022,7 @@ export class Shell {
    * the window never wears (docs/view.md, "Several first mates").
    */
   private windowPush(channel: PushChannel, payload: unknown): unknown {
-    const ours = channel === "inf:shell:preferences" && this.showsAnother();
+    const ours = channel === "miko:shell:preferences" && this.showsAnother();
     return ours ? this.preferences.get() : payload;
   }
 
@@ -1031,14 +1031,14 @@ export class Shell {
     this.homeCaughtUp += 1;
     // The shown first mate's window reads from its own link, which says when it reads again.
     if (this.showsAnother()) return;
-    this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    this.options.broadcast("miko:devices:this-mac", this.thisMac());
   }
 
   /** The window's link came back after a drop: it asks what it read only once again. */
   private linkBackHere(): void {
     this.homeLinkBack += 1;
     if (this.showsAnother()) return;
-    this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    this.options.broadcast("miko:devices:this-mac", this.thisMac());
   }
 
   /**
@@ -1091,7 +1091,7 @@ export class Shell {
       ...(background ? { background } : {}),
       onThisMac: (thisMac) => {
         if (this.shownView()?.view === view)
-          this.options.broadcast("inf:devices:this-mac", this.keptMac(id, thisMac));
+          this.options.broadcast("miko:devices:this-mac", this.keptMac(id, thisMac));
         else this.reachChanged(id);
       },
       onRemoved: () => void this.removedThere(id, view),

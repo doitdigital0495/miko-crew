@@ -68,12 +68,12 @@ async function frozenRun(
   freeze: Freeze,
   { graded = false, config = "vitest.config.ts", diskStalled = false } = {},
 ): Promise<Outcome> {
-  const signals = scratchDir("infinitary-frozen-work-");
+  const signals = scratchDir("miko-crew-frozen-work-");
   const report = join(signals, "report.json");
   // Its own temp folder: a graded run ends with the frozen work's folder still there.
   const env: NodeJS.ProcessEnv = {
     ...process.env,
-    TMPDIR: scratchDir("infinitary-frozen-tmp-"),
+    TMPDIR: scratchDir("miko-crew-frozen-tmp-"),
     INFINITARY_FROZEN_WORK_SIGNALS: signals,
     INFINITARY_FROZEN_WORK_BUDGET: String(budget),
   };
@@ -174,7 +174,7 @@ const slowdown = () => Math.max(1, (loadavg()[0] ?? 0) / availableParallelism())
 
 describe("a wait for a state, on a Mac that freezes the work", () => {
   it("lasts until the state arrives: expect.poll and vi.waitFor", async () => {
-    const dir = scratchDir("infinitary-wait-window-");
+    const dir = scratchDir("miko-crew-wait-window-");
     const polled = join(dir, "polled");
     const waited = join(dir, "waited");
     const polling = expect.poll(() => existsSync(polled)).toBe(true);

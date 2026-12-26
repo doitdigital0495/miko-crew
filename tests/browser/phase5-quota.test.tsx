@@ -197,11 +197,11 @@ function answerModels(bridge: FakeBridge): void {
     byName: [],
     usingDefaults: true,
   };
-  bridge.answer("inf:models:slots", () => view);
-  bridge.answer("inf:models:available", () =>
+  bridge.answer("miko:models:slots", () => view);
+  bridge.answer("miko:models:available", () =>
     view.models.map(({ provider, id }) => ({ provider, id })),
   );
-  bridge.answer("inf:models:slots:set", (key, slot, on) => {
+  bridge.answer("miko:models:slots:set", (key, slot, on) => {
     view = {
       ...view,
       usingDefaults: false,
@@ -225,12 +225,12 @@ const panelOf = (label: string) =>
 
 test("a model at the bottom of the shortest window can still be taken out of use and put back", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", ACCOUNTS);
+  bridge.answer("miko:accounts:list", ACCOUNTS);
   const shown = snapshotAt(Date.now());
-  bridge.answer("inf:quota:snapshot", shown);
+  bridge.answer("miko:quota:snapshot", shown);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", shown);
-  bridge.answer("inf:settings:firstmate-account:get", CODEX_PERSONAL);
+  bridge.answer("miko:quota:opened", shown);
+  bridge.answer("miko:settings:firstmate-account:get", CODEX_PERSONAL);
   answerModels(bridge);
   await openSize();
   await openWindow(bridge);
@@ -278,7 +278,7 @@ test("a model at the bottom of the shortest window can still be taken out of use
   } finally {
     await openSize();
   }
-  expect(bridge.requests("inf:models:slots:set")).toEqual([
+  expect(bridge.requests("miko:models:slots:set")).toEqual([
     [key, "low", false],
     [key, "low", true],
   ]);

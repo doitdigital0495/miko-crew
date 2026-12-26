@@ -35,7 +35,7 @@ function transcriptAt(folder: string, id: string): string {
 }
 
 function moveBox() {
-  const home = scratchDir("infinitary-claude-folder-move-");
+  const home = scratchDir("miko-crew-claude-folder-move-");
   const terminal = join(home, ".claude");
   const own = join(home, ".claude-infinitary-acct");
   mkdirSync(terminal, { recursive: true });

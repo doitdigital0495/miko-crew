@@ -62,7 +62,7 @@ class PhoneDraftDeps(
     val local: (String) -> PhoneDraftLocal,
     val opening: (String) -> PhoneDraftOpening,
     val apply: (String, PhoneDraftParts) -> Unit,
-    /** Sends one change (`inf:cards:draft`) and returns the computer's answer; throws when it did not go or was lost. */
+    /** Sends one change (`miko:cards:draft`) and returns the computer's answer; throws when it did not go or was lost. */
     val send: suspend (String, JsonElement) -> JsonElement,
     val canSend: () -> Boolean,
     /** Runs the closure once the person has paused for `PhoneContract.draftQuietMs`. */
@@ -74,7 +74,7 @@ class PhoneDraftDeps(
  * The phone's side of each open card's draft, ported from the iPhone's `PhoneDraftSync`, which follows the Mac's
  * `DraftSync` without its saved revisions. The phone reads every draft at each welcome, sends what changed here once the
  * person pauses, one request per card at a time with the newest change waiting behind it, and takes what another screen
- * changed from the `inf:cards:draft` live frame. A part changed here and not yet sent is never overwritten by another
+ * changed from the `miko:cards:draft` live frame. A part changed here and not yet sent is never overwritten by another
  * screen's change. A part changed out of reach keeps the revision the phone had then, so it goes on return unless another
  * screen changed the same part meanwhile.
  */

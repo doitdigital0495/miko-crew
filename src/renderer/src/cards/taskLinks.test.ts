@@ -35,7 +35,7 @@ const earlier: Record<string, TaskView> = {
 const read = vi.fn(async (_read: string, args: { keys: string[] }) =>
   args.keys.flatMap((key) => earlier[key] ?? []),
 );
-vi.stubGlobal("window", { infinitary: { plugins: { read } } });
+vi.stubGlobal("window", { mikocrew: { plugins: { read } } });
 
 const { linkedKeys, taskKeyGesture, taskKeyIndex } = await import("./taskLinks");
 const { taskPeek } = await import("../plugins/point/taskPeek");

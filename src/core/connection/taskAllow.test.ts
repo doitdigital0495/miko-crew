@@ -46,7 +46,7 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
       id: "task-1",
       title: "Open the proof pull request",
     });
-    const frame = JSON.stringify({ channel: "inf:cards:changed", payload: { cards: [card] } });
+    const frame = JSON.stringify({ channel: "miko:cards:changed", payload: { cards: [card] } });
     const sent = JSON.parse(frameWithoutTaskAllow(frame));
     expect(
       sent.payload.cards[0].actions.map(
@@ -56,7 +56,7 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
     expect(sent.payload.cards[0].title).toBe(card.title);
     const { scope: _none, ...unscoped } = ask;
     const other = JSON.stringify({
-      channel: "inf:cards:changed",
+      channel: "miko:cards:changed",
       payload: { cards: [integrationApprovalCard(unscoped, { id: "task-1", title: "t" })] },
     });
     expect(frameWithoutTaskAllow(other)).toBe(other);
@@ -90,8 +90,8 @@ it("sends the Keep going on credits button only to views that read it", async ()
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
-      if (channel === "inf:cards:show") return card;
+      if (channel === "miko:cards:list") return [card];
+      if (channel === "miko:cards:show") return card;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -111,19 +111,19 @@ it("sends the Keep going on credits button only to views that read it", async ()
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   const without = ["recheck-allowance", "open-settings"];
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect(ids(await old.invoke("inf:cards:show", [card.id]))).toEqual(without);
-  expect((await named.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect(await named.invoke("inf:cards:show", [card.id])).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect(await current.invoke("inf:cards:show", [card.id])).toEqual(card);
-  expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect(ids((await old.invoke("miko:cards:list", []))[0])).toEqual(without);
+  expect(ids(await old.invoke("miko:cards:show", [card.id]))).toEqual(without);
+  expect((await named.invoke("miko:cards:list", []))[0]).toEqual(card);
+  expect(await named.invoke("miko:cards:show", [card.id])).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+  expect(await current.invoke("miko:cards:show", [card.id])).toEqual(card);
+  expect((await phone.invoke("miko:cards:list", []))[0]).toEqual(card);
+  at.events.emit("miko:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "miko:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(without);
-  expect((await named.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-  expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await named.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
+  expect((await phone.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
   await old.close();
   await named.close();
   await current.close();
@@ -141,7 +141,7 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
     title: "Keep Stripe test key for “Wire up the checkout”?",
     body: "<p>Asked by the crewmate on this task.</p>",
     author: "host",
-    meta: "Infinitary",
+    meta: "Miko Crew",
     priority: 1,
     status: "ready",
     createdAt: 1000,
@@ -165,8 +165,8 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
-      if (channel === "inf:cards:show") return card;
+      if (channel === "miko:cards:list") return [card];
+      if (channel === "miko:cards:show") return card;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -184,17 +184,17 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   for (const view of [old, oldPhone]) {
-    expect(ids((await view.invoke("inf:cards:list", []))[0])).toEqual(["pass-dont"]);
-    expect(ids(await view.invoke("inf:cards:show", [card.id]))).toEqual(["pass-dont"]);
+    expect(ids((await view.invoke("miko:cards:list", []))[0])).toEqual(["pass-dont"]);
+    expect(ids(await view.invoke("miko:cards:show", [card.id]))).toEqual(["pass-dont"]);
   }
   for (const view of [current, phone]) {
-    expect((await view.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect(await view.invoke("inf:cards:show", [card.id])).toEqual(card);
+    expect((await view.invoke("miko:cards:list", []))[0]).toEqual(card);
+    expect(await view.invoke("miko:cards:show", [card.id])).toEqual(card);
   }
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  at.events.emit("miko:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "miko:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["pass-dont"]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
   for (const view of [old, oldPhone, current, phone]) await view.close();
 });
 
@@ -217,7 +217,7 @@ it("sends the event screen's Turn on only to views that read it", async () => {
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -230,12 +230,12 @@ it("sends the event screen's Turn on only to views that read it", async () => {
   });
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect(ids((await old.invoke("miko:cards:list", []))[0])).toEqual(["not-now"]);
+  expect((await oldPhone.invoke("miko:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
   expect(card.body).toContain("Settings → Intelligence → Decisions");
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  at.events.emit("miko:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "miko:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["not-now"]);
   for (const view of [old, oldPhone, current]) await view.close();
 });
@@ -267,7 +267,7 @@ it("sends Bring into Secrets only to views that list the bring, and shows the ot
     title: SECRET_BRING_CARD_WORDS.title(1, "Automic Vault"),
     body,
     author: "host",
-    meta: "Infinitary",
+    meta: "Miko Crew",
     priority: 1,
     status: "ready",
     createdAt: 1000,
@@ -287,7 +287,7 @@ it("sends Bring into Secrets only to views that list the bring, and shows the ot
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -306,11 +306,11 @@ it("sends Bring into Secrets only to views that list the bring, and shows the ot
     return !/\bhidden\b/.test(line);
   };
   expect(shows(card.body)).toBe(false);
-  const [toPhone] = (await phone.invoke("inf:cards:list", [])) as (typeof card)[];
+  const [toPhone] = (await phone.invoke("miko:cards:list", [])) as (typeof card)[];
   expect(toPhone?.actions.map((action) => action.id)).toEqual(["pass-dont"]);
   expect(shows(toPhone?.body ?? "")).toBe(true);
   expect(toPhone?.body).toContain(SECRET_BRING_CARD_WORDS.elsewhere);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
   for (const view of [phone, current]) await view.close();
 });
 
@@ -334,7 +334,7 @@ it("sends a card's Use a saved reset only to views that list its change", async 
   expect(ids(card)).toContain("use-saved-reset");
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -346,14 +346,14 @@ it("sends a card's Use a saved reset only to views that list its change", async 
     changes: ["use-saved-reset"],
   });
   const without = ids(card).filter((id) => id !== "use-saved-reset");
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
+  expect(ids((await old.invoke("miko:cards:list", []))[0])).toEqual(without);
+  expect(ids((await phone.invoke("miko:cards:list", []))[0])).toEqual(without);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+  at.events.emit("miko:cards", [card]);
   expect(
-    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+    ids(((await old.push((push) => push.channel === "miko:cards")).payload as unknown[])[0]),
   ).toEqual(without);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
   for (const view of [old, phone, current]) await view.close();
 });
 
@@ -378,7 +378,7 @@ it("sends a run-out card's Use saved resets on their own only to views that list
   expect(ids(card)).toEqual(["use-saved-reset", "use-saved-resets", "keep-waiting"]);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -391,12 +391,12 @@ it("sends a run-out card's Use saved resets on their own only to views that list
     protocolVersion: PROTOCOL_VERSION,
     changes: ["use-saved-reset", "auto-saved-resets", "offer-answers"],
   });
-  const oldCard = (await old.invoke("inf:cards:list", []))[0] as {
+  const oldCard = (await old.invoke("miko:cards:list", []))[0] as {
     actions: { id: string; effect?: unknown }[];
   };
   expect(ids(oldCard)).toEqual(["use-saved-reset", "keep-waiting"]);
   expect(oldCard.actions.find((action) => action.id === "keep-waiting")?.effect).toBeUndefined();
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
   for (const view of [old, current]) await view.close();
 });
 
@@ -427,7 +427,7 @@ it("sends a card's Open Wrapped only to views that list its change", async () =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -438,14 +438,14 @@ it("sends a card's Open Wrapped only to views that list its change", async () =>
     protocolVersion: PROTOCOL_VERSION,
     changes: ["card-open-wrapped"],
   });
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
+  expect(ids((await old.invoke("miko:cards:list", []))[0])).toEqual(["not-now"]);
+  expect(ids((await phone.invoke("miko:cards:list", []))[0])).toEqual(["not-now"]);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+  at.events.emit("miko:cards", [card]);
   expect(
-    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+    ids(((await old.push((push) => push.channel === "miko:cards")).payload as unknown[])[0]),
   ).toEqual(["not-now"]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "miko:cards")).payload).toEqual([card]);
   for (const view of [old, phone, current]) await view.close();
 });
 
@@ -467,7 +467,7 @@ it("sends the move-back card's Stay button only to views that read it", async ()
   expect(ids(card)).toEqual(["move-flagship", "decline-move-back"]);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -478,11 +478,11 @@ it("sends the move-back card's Stay button only to views that read it", async ()
     protocolVersion: PROTOCOL_VERSION,
     changes: ["move-back-stay"],
   });
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["move-flagship"]);
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect(ids((await old.invoke("miko:cards:list", []))[0])).toEqual(["move-flagship"]);
+  expect((await oldPhone.invoke("miko:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+  at.events.emit("miko:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "miko:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["move-flagship"]);
   for (const view of [old, oldPhone, current]) await view.close();
 });
@@ -505,7 +505,7 @@ it("strips decline-offer effects for desktop views without offer-answers while k
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "miko:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -516,7 +516,7 @@ it("strips decline-offer effects for desktop views without offer-answers while k
     protocolVersion: PROTOCOL_VERSION,
     changes: ["offer-answers"],
   });
-  const oldCard = (await old.invoke("inf:cards:list", []))[0] as {
+  const oldCard = (await old.invoke("miko:cards:list", []))[0] as {
     actions: { id: string; declines?: boolean; effect?: unknown }[];
   };
   expect(oldCard.actions.map((action) => action.id)).toEqual([
@@ -525,10 +525,10 @@ it("strips decline-offer effects for desktop views without offer-answers while k
   ]);
   expect(oldCard.actions[1]?.declines).toBe(true);
   expect(oldCard.actions[1]?.effect).toBeUndefined();
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect((await oldPhone.invoke("miko:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("miko:cards:list", []))[0]).toEqual(card);
+  at.events.emit("miko:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "miko:cards");
   expect(
     ((oldPush.payload as { actions: { id: string; effect?: unknown }[] }[])[0]?.actions ?? [])[1]
       ?.effect,

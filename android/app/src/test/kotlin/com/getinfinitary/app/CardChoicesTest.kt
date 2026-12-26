@@ -65,10 +65,10 @@ class CardChoicesTest {
         "id" to JsonPrimitive("card-fm-phone-draft-card"), "title" to JsonPrimitive("Book the harbour survey"),
         "author" to JsonPrimitive("firstmate"),
         "body" to JsonPrimitive("""<p>The harbour survey needs two answers before the crew books the boat.</p>
-            <fieldset data-inf-options-only><legend>Which day should the survey run?</legend>
+            <fieldset data-miko-options-only><legend>Which day should the survey run?</legend>
             <label><input type="radio" name="day" required value="tuesday"> Tuesday</label>
             <label><input type="radio" name="day" required value="thursday"> Thursday</label></fieldset>
-            <fieldset data-inf-options-only><legend>Which boat goes out?</legend>
+            <fieldset data-miko-options-only><legend>Which boat goes out?</legend>
             <label><input type="radio" name="boat" required value="pilot"> The pilot boat</label>
             <label><input type="radio" name="boat" required value="launch"> The survey launch</label></fieldset>"""),
         "actions" to JsonArray(listOf(

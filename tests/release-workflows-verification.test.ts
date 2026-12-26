@@ -151,7 +151,7 @@ describe("the signed channel workflow", () => {
     );
     expect(guard?.run).toBeTruthy();
     for (const repository of ["infinitary-labs/infinitary", "infinitary-labs/infinitary-apps"]) {
-      for (const ref of ["refs/heads/main", "refs/heads/inf/rehearsal"]) {
+      for (const ref of ["refs/heads/main", "refs/heads/miko/rehearsal"]) {
         const allowed = workflowString(guard?.env?.ALLOWED ?? "", { github: { repository, ref } });
         const result = spawnSync("bash", ["-c", guard?.run ?? ""], {
           env: { ALLOWED: allowed },

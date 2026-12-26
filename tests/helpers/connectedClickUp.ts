@@ -23,7 +23,7 @@ export type Asked = {
 /** A ClickUp row on a stand-in with every action always allowed, and `ask`, which calls one as a crewmate does. */
 export async function connectedClickUp(options: Pick<ClickUpIntegrationOptions, "localFile"> = {}) {
   const standIn = await clickUpStandIn();
-  const root = mkdtempSync(join(tmpdir(), "inf-clickup-actions-"));
+  const root = mkdtempSync(join(tmpdir(), "miko-clickup-actions-"));
   /** Each file an action saved for the task that called it. */
   const saved: { taskId: string; name: string; text: string }[] = [];
   const service = new IntegrationsService({

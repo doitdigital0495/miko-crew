@@ -147,7 +147,7 @@ describe("a refused launch's word to the person", () => {
       }),
     ).toEqual({ execPath: "/electron", args: [appPath] });
     // An AppImage the runtime mounted this program from.
-    const appImage = join(scratchDir("person-word-appimage-"), "Infinitary.AppImage");
+    const appImage = join(scratchDir("person-word-appimage-"), "Miko Crew.AppImage");
     writeFileSync(appImage, "");
     const mounted = "/tmp/.mount_Infini";
     expect(
@@ -160,7 +160,7 @@ describe("a refused launch's word to the person", () => {
     ).toEqual({ execPath: appImage, args: [] });
     // An APPIMAGE this launch only inherited, from another AppImage that started it, or on a Mac.
     for (const [platform, execPath] of [
-      ["linux", "/opt/Infinitary/infinitary"],
+      ["linux", "/opt/MikoCrew/infinitary"],
       ["darwin", "/Applications/Infinitary.app/Contents/MacOS/Infinitary"],
     ] as const)
       expect(

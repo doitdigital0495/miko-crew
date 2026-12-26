@@ -119,7 +119,7 @@ function mountGroup(actions: AccountActions) {
 
 test("a card's Sign in lands on this computer's row: marked, focused, started once, and unmarked when focus leaves", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const { actions, signIns } = recorded();
   const { mount, close } = mountGroup(actions);
   try {
@@ -157,7 +157,7 @@ test("a card's Sign in lands on this computer's row: marked, focused, started on
 
 test("a card's Sign in for a new account lands on the Add account foot and starts it there", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const { actions, adds, signIns } = recorded();
   const { mount, close } = mountGroup(actions);
   try {
@@ -177,7 +177,7 @@ test("a card's Sign in for a new account lands on the Add account foot and start
 
 test("once the started sign-in's step shows, focus moves to its first control, and a new account's lands on its own chip", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const { actions, signIns, adds } = recorded();
   const { mount, draw, close } = mountGroup(actions);
   try {
@@ -205,7 +205,7 @@ test("once the started sign-in's step shows, focus moves to its first control, a
 
 test("focus the landing fell back to while Sign in is pending moves to the step when it shows a round trip later", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const { actions, signIns } = recorded();
   const { mount, draw, close } = mountGroup(actions);
   try {

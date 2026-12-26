@@ -317,7 +317,7 @@ export const secretQuestionSchema = z.strictObject({
 });
 /**
  * How this app was installed, as the reason a computer cannot confirm the
- * person names it: a Linux AppImage or an install Infinitary cannot name, a
+ * person names it: a Linux AppImage or an install Miko Crew cannot name, a
  * NixOS user profile, a deb, rpm or Arch package, or any other run.
  */
 export const SECRETS_INSTALLS = ["appimage", "nix", "package", "other"] as const;
@@ -411,7 +411,7 @@ export const secretsViewSchema = z.strictObject({
    */
   keyringPassword: z.boolean().optional(),
   /**
-   * The value Copy value last put on the clipboard, while Infinitary still
+   * The value Copy value last put on the clipboard, while Miko Crew still
    * means to clear it: its secret and when it clears. `concealed` is false
    * where the platform's one write could not tell clipboard history tools to
    * skip it.
@@ -653,7 +653,7 @@ const secretApprovalsShape = {
   /**
    * While the home cannot confirm the person, each waiting enrollment card
    * this asking computer's window confirms with its own system confirmation,
-   * and the one-time pass its program sends with `inf:secrets:enroll-confirm`
+   * and the one-time pass its program sends with `miko:secrets:enroll-confirm`
    * (`secret-approver-from-controller.md`); absent otherwise, and from an
    * older home.
    */
@@ -766,7 +766,7 @@ export type SecretDecision = z.infer<typeof secretDecisionSchema>;
 
 /**
  * How long a value Copy value put on the clipboard stays there before
- * Infinitary clears it: the captain's choice of 90 seconds on the plan.
+ * Miko Crew clears it: the captain's choice of 90 seconds on the plan.
  */
 export const SECRET_COPY_SECONDS = 90;
 
@@ -1069,7 +1069,7 @@ export const SECRETS_RECOVERY_WORDS = {
   needed: (there?: string | null) =>
     there
       ? m.settingsSecretsRecoveryNeededThere({ mac: there })
-      : "Infinitary can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restore them from a backup, or start over with an empty list.",
+      : "Miko Crew can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restore them from a backup, or start over with an empty list.",
   /**
    * The notice where storage needs recovery that the computer cannot confirm
    * (`secretsRecoveryCannotConfirm`); Settings follows it with the way out.
@@ -1146,7 +1146,7 @@ export const SECRET_DEVICE_WORDS = {
   approves: "Approves secret uses",
   on: (code: string) =>
     `Each Allow there asks for its own Windows Hello, Face ID, Touch ID, passcode or password. Code ${code}.`,
-  waiting: (name: string) => `Waiting for ${name}. Open Infinitary there to show its code.`,
+  waiting: (name: string) => `Waiting for ${name}. Open Miko Crew there to show its code.`,
   /** A Windows PC asked to approve whose Windows Hello is not set up, so it keeps no key. */
   needsWindowsHello: (name: string) => m.secretsDevicesNeedsWindowsHello({ name }),
   comparing: (name: string) =>
@@ -1157,10 +1157,10 @@ export const SECRET_DEVICE_WORDS = {
     `${label} stays paired. The system will ask you to confirm.`,
   ],
   cancelled: "The switch was turned off before this device was confirmed.",
-  /** Why a code card an earlier run of Infinitary raised comes down as Secrets starts. */
+  /** Why a code card an earlier run of Miko Crew raised comes down as Secrets starts. */
   restarted:
     // i18n-exempt: the card's withdrawal record, which the first mate reads and no window shows
-    "Infinitary restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
+    "Miko Crew restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
 } as const;
 
 /** What a Mac that approves Secrets uses for another computer says in its own window. */
@@ -1230,7 +1230,7 @@ export function secretsListed(names: readonly string[]): string {
  * answers include the two decisions a person can save.
  */
 export const SECRET_APPROVAL_CARD_WORDS = {
-  /** A service's use: who asks, the task's title in quotes, or Infinitary itself when no task asked. */
+  /** A service's use: who asks, the task's title in quotes, or Miko Crew itself when no task asked. */
   title: (secrets: string, task: string | null) =>
     task ? m.secretsApprovalTitleTask({ secrets, task }) : m.secretsApprovalTitleApp({ secrets }),
   /**
@@ -1354,7 +1354,7 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   },
   waitingTitle: (computer: string) => m.secretsWaitingTitle({ computer }),
   waitingBody: (computer: string) => m.secretsWaitingBody({ computer }),
-  /** The note on Allows that Infinitary closed on before their programs started (`secretNotStartedBody`). */
+  /** The note on Allows that Miko Crew closed on before their programs started (`secretNotStartedBody`). */
   get cutOffTitle() {
     return m.secretsCutOffTitle();
   },
@@ -1563,7 +1563,7 @@ export const SECRET_CHECKED_WORDS = {
   /** A program a service starts and keeps talking to (docs/secrets.md, "Programs that keep running"). */
   startsInPlace: "runs where it is, checked again right before it starts",
   readInPlace: "read where it is; what it holds is not checked",
-  keepsRunningOutput: "Goes to Infinitary, which keeps talking to the program until it stops.",
+  keepsRunningOutput: "Goes to Miko Crew, which keeps talking to the program until it stops.",
   keepsRunningLimit:
     "The rest of the program's environment, what the files it names hold, other files it reads while it runs, programs it starts, and what it does with the secrets.",
 } as const;
@@ -1575,7 +1575,7 @@ export const SECRET_QUESTION_WORDS = {
   forgetLines: (home?: string) => [
     home
       ? m.settingsSecretsForgetRemovesThere({ mac: home })
-      : "Infinitary removes it from this computer, and no task can use it after this.",
+      : "Miko Crew removes it from this computer, and no task can use it after this.",
     "This does not turn it off where it was made, and it cannot take back a copy a program already received.",
   ],
   forget: "Forget secret",
@@ -1585,7 +1585,7 @@ export const SECRET_QUESTION_WORDS = {
   notForgotten: "This secret changed or storage is locked. Nothing was forgotten.",
   historyTitle: "Delete Secrets history?",
   historyLines: [
-    "Infinitary forgets which tasks asked for your secrets, and when. It never kept the secrets themselves there.",
+    "Miko Crew forgets which tasks asked for your secrets, and when. It never kept the secrets themselves there.",
     "Uses still waiting or running keep their record until they end. Export the history first if you want a copy; backups and copies you exported stay as they are.",
   ],
   deleteHistory: "Delete history",
@@ -1675,7 +1675,7 @@ export function secretKeepFields(card: {
 }
 
 /**
- * The window's Keep on an ask card (`inf:secrets:keep`): its pass and one
+ * The window's Keep on an ask card (`miko:secrets:keep`): its pass and one
  * value per field. The values go straight to the protected owner and are
  * zero-filled there; nothing records them.
  */

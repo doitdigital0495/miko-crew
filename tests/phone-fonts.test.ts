@@ -4,9 +4,9 @@ import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const FONTS_CSS = resolve(ROOT, ".claude/skills/infinitary-design/tokens/fonts.css");
-const DESIGN_FONTS_DIR = resolve(ROOT, ".claude/skills/infinitary-design/assets/fonts");
-const PHONE_FONTS_DIR = resolve(ROOT, "ios/Infinitary/InfinitaryApp/Fonts");
+const FONTS_CSS = resolve(ROOT, ".claude/skills/miko-crew-design/tokens/fonts.css");
+const DESIGN_FONTS_DIR = resolve(ROOT, ".claude/skills/miko-crew-design/assets/fonts");
+const PHONE_FONTS_DIR = resolve(ROOT, "ios/MikoCrew/MikoCrewApp/Fonts");
 
 // WOFF2 known table tags indexed by the 6-bit flag in the table directory (W3C WOFF2 §5.1).
 const WOFF2_KNOWN_TAGS = [

@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
 type Kind = "desktop" | "phone" | "package" | "placed-phone" | "virtual-phone" | "release-phone";
 function fixture() {
-  const root = scratchDir("infinitary-mac-check-");
+  const root = scratchDir("miko-crew-mac-check-");
   const home = join(root, "home");
   const bin = join(root, "bin");
   mkdirSync(home);

@@ -21,7 +21,7 @@ import { extensionSources } from "./liveWorkspace";
  * app's own panels are ordinary folders"): each `src/panels/<id>/` passes
  * what a panel added from elsewhere passes - its manifest is one the app
  * reads, the panel compiler builds it for the frame realm on React,
- * `@infinitary/ui` and its own files alone, every card, button and command
+ * `@mikocrew/ui` and its own files alone, every card, button and command
  * it names is one it has, and the panel lint finds nothing - and the app
  * registers exactly these folders, with the card views the compiler found.
  * A built-in runbook's panel folders (docs/runbooks.md, "Panels") are held
@@ -64,7 +64,7 @@ describe("the app's own panel folders", () => {
   });
 
   it("each build for the frame realm on the panel library alone, their card views as the app lists them", async () => {
-    const cacheRoot = scratchDir("infinitary-app-panels-");
+    const cacheRoot = scratchDir("miko-crew-app-panels-");
     for (const folder of APP_PANEL_FOLDERS) {
       const compiled = await compilePersonalModule({
         extensionId: folder.id,

@@ -514,8 +514,8 @@ test("saved decisions are made on the approval card and removed from Settings", 
 
     // The window cannot add a decision: a save that adds one changes nothing.
     const added = await page.evaluate(async () => {
-      const view = await window.infinitary.secrets.view();
-      return window.infinitary.secrets.action({
+      const view = await window.mikocrew.secrets.view();
+      return window.mikocrew.secrets.action({
         kind: "save-rules",
         rules: [...view.rules, { id: "added", effect: "never", secret: "website-staging" }],
       });
@@ -843,7 +843,7 @@ test("items a removed data folder left in custody start Secrets over by keys aft
 // carries the switch; turning it on asks that phone for its key, whose card the
 // captain compares and confirms here, and turning it off asks once more on the
 // card that stops it. The phone is a stand-in on the real connection, asking
-// `inf:secrets:approvals` and `inf:secrets:enroll` with a real P-256 key as the
+// `miko:secrets:approvals` and `miko:secrets:enroll` with a real P-256 key as the
 // phone does; the phone's screens are the phone check's (PhoneJourney's
 // testSecretsApprovals). Completion: the switch reads off again and the Secrets
 // list empties. Prerequisites: Electron and the built renderer. No phone, native
@@ -869,11 +869,11 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
         environment: "Personal",
       });
     });
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const grant = await claimLink(link, { ...PAIRED_FROM_HERE, name: PHONE.label });
     phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
     const asked = async () =>
-      (await phone?.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked;
+      (await phone?.invoke("miko:secrets:approvals", [{ device: PHONE.device }]))?.asked;
     const toDevices = async () => {
       await runFromSearch(app, page, "settings.secrets");
       await page.getByRole("tab", { name: "Devices", exact: true }).click();
@@ -896,7 +896,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
     await expect.poll(asked).toBe(true);
 
     // The phone offers its key, as it does once it reads that it was asked.
-    await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+    await phone.invoke("miko:secrets:enroll", [{ ...PHONE, key }]);
     await expect(row).toContainText(SECRET_DEVICE_WORDS.comparing(PHONE.label));
     const compare = row.getByRole("button", { name: SECRET_DEVICE_WORDS.compare, exact: true });
     await focusOn(compare);
@@ -998,7 +998,7 @@ test("Forget asks on the secret's own row and the window stays on Settings", asy
       async () =>
         (
           await (globalThis as SecretsJourneyGlobal).secretsJourney.core.dispatch(
-            "inf:cards:list",
+            "miko:cards:list",
             [],
           )
         ).filter((card) => card.id.startsWith("card-secrets-")).length,
@@ -1367,7 +1367,7 @@ test("a build without protected storage offers no Secrets tab or command", async
   const launched = await launchApp({ withMockProvider: true });
   const { app, page } = launched;
   try {
-    expect(await page.evaluate(() => window.infinitary.secrets.shown())).toEqual({ shown: false });
+    expect(await page.evaluate(() => window.mikocrew.secrets.shown())).toEqual({ shown: false });
     await runFromSearch(app, page, "settings.open");
     const tabs = page.getByRole("tablist", { name: "Settings sections" });
     // Devices is gated by an answer from the core too; once it shows, Secrets' has come back.

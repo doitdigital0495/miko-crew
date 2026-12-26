@@ -10,7 +10,7 @@ import { ACTIVE_MARK_FILE, createActiveMarks, pacificDay } from "./activeMark";
 // server answered.
 
 /** A copy's marks with a clock the test moves. */
-function copy(dataRoot = scratchDir("inf-active-mark-")) {
+function copy(dataRoot = scratchDir("miko-active-mark-")) {
   const clock = { at: 0 };
   return { marks: createActiveMarks(dataRoot, () => clock.at), clock, dataRoot };
 }

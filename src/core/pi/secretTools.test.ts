@@ -8,7 +8,7 @@ import { SecretsSettings } from "../secrets/settings";
 import { createSecretTools } from "./secretTools";
 
 // Intent: INF-4239, direction A, for the first mate: it asks by name, place
-// and reason through its own tool; the ask raises Infinitary's card, which the
+// and reason through its own tool; the ask raises Miko Crew's card, which the
 // turn counts as its answer, and an ask that names no secret is refused in
 // words it can act on. INF-5516 with the captain's write-in: the first mate
 // may lay out how to get it, and a how-to the card cannot take is refused in
@@ -47,7 +47,7 @@ function tool() {
 }
 
 describe("the first mate's ask_secret", () => {
-  it("raises Infinitary's card for the first mate and counts it as the turn's answer", async () => {
+  it("raises Miko Crew's card for the first mate and counts it as the turn's answer", async () => {
     const t = tool();
     const out = await t.ask.run({
       id: "stripe",

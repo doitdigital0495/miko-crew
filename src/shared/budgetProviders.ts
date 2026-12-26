@@ -7,7 +7,7 @@ import { BEDROCK_PROVIDER_ID } from "./providers";
  */
 export const OPENROUTER_PROVIDER_ID = "openrouter";
 
-/** The accounts that take a budget: billed by use, with no allowance Infinitary reads. */
+/** The accounts that take a budget: billed by use, with no allowance Miko Crew reads. */
 export function takesBudget(providerId: string): boolean {
   return (
     isCustomApiProvider(providerId) ||

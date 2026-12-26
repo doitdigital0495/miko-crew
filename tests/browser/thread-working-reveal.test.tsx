@@ -38,21 +38,21 @@ test("a thread past its height scrolls to show working once the first mate takes
   // first mate's turn then starts, its busy flag a push of its own. A reply
   // to fill the thread gets a long answer and the turn ends; a reply to take
   // its time keeps the turn open.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("miko:cards:reply", (_cardId, reply) => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
     say("captain", text);
     void (async () => {
       await later();
-      bridge.push("inf:event", { type: "firstmate_state", busy: true });
+      bridge.push("miko:event", { type: "firstmate_state", busy: true });
       if (text.startsWith(HOLD_REPLY)) return;
       await later();
       say("firstmate", LONG_ANSWER);
-      bridge.push("inf:cards:thread", thread());
-      bridge.push("inf:event", { type: "firstmate_state", busy: false });
+      bridge.push("miko:cards:thread", thread());
+      bridge.push("miko:event", { type: "firstmate_state", busy: false });
     })();
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

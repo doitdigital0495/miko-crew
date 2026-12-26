@@ -28,7 +28,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [firstmateSignOff],
-    userDataDir: scratchDir("infinitary-firstmate-sign-off-"),
+    userDataDir: scratchDir("miko-crew-firstmate-sign-off-"),
   });
   const { page } = launched;
   const say = async (text: string) => {
@@ -38,7 +38,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
   try {
     await say(`${FM_SIGN_OFF_PROMPT_MARKER}?`);
     await expect(shownCard(page, FM_SIGN_OFF_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (entry) => entry.title === FM_SIGN_OFF_CARD_TITLE,
     );
     if (!card) throw new Error("the answering card never reached the stack");
@@ -61,7 +61,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
 
     // The mark on a line naming another message was refused and wrote
     // nothing; only the signed-off answer stands under the captain's line.
-    const thread = await page.evaluate((id) => window.infinitary.cards.thread(id), card.id);
+    const thread = await page.evaluate((id) => window.mikocrew.cards.thread(id), card.id);
     expect(thread.messages.map((line) => [line.who, line.text])).toEqual([
       ["captain", FM_SIGN_OFF_CAPTAIN_LINE],
       ["firstmate", FM_SIGN_OFF_ANSWER],
@@ -71,7 +71,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
     // any retry or notice their endings raise, has finished first.
     await say(`${REACT_PROMPT_MARKER}: thanks`);
     await waitForFirstmateIdle(page);
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     expect(cards.filter((entry) => entry.id.startsWith("card-ask-"))).toEqual([]);
     const retries = (launched.mockProvider?.requestBodies() ?? []).filter((body) =>
       latestServedTurn(body)?.segments.some((segment) =>

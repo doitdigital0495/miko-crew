@@ -1,15 +1,15 @@
 ---
 source:
   start:
-    "0dc910d2444e7f37"
+    "5044e5a2239ed320"
   "#start-a-round-on-a-schedule":
     "007c29018e1e6e12"
   "#the-crewmate-that-reads":
     "9e770d9d9cdd5198"
   "#let-plain-replies-go-without-your-click":
-    "9e666e907a14bfe9"
+    "8dc1de0f7f15e6fa"
   "#answer-offers-to-start-work-once":
-    "6d6e59e7a39a33ac"
+    "b4bc1da4229d9b45"
   "#what-still-waits-for-you":
     "4bb662c9b91303be"
   "#see-what-went-out":
@@ -23,8 +23,8 @@ description: Cho thủy thủ đoàn đọc các issue và pull request mới c�
 ---
 
 Lượt tiếp nhận là một tác vụ đọc những gì người khác viết trên dự án của bạn, chẳng hạn các issue và pull request mới, và soạn sẵn việc cần làm với từng mục.
-Bạn tạo một lượt từ những phần Infinitary đã có: một tự động hóa, một thủy thủ chỉ đọc, và một chỉ dẫn bằng chính lời của bạn.
-Lượt tiếp nhận dùng được cho mọi dự án mà Infinitary truy cập được tại nơi lưu trữ dự án, trên GitHub, GitLab hoặc Bitbucket.
+Bạn tạo một lượt từ những phần Miko Crew đã có: một tự động hóa, một thủy thủ chỉ đọc, và một chỉ dẫn bằng chính lời của bạn.
+Lượt tiếp nhận dùng được cho mọi dự án mà Miko Crew truy cập được tại nơi lưu trữ dự án, trên GitHub, GitLab hoặc Bitbucket.
 
 ## Bắt đầu một lượt theo lịch {#start-a-round-on-a-schedule}
 
@@ -53,7 +53,7 @@ Một phản hồi có thể được gửi đi mà không cần thẻ khi bạn
 3. Khi một phản hồi rõ ràng thuộc phạm vi chỉ dẫn của bạn, thủy thủ của tác vụ đó đăng nó một lần, không cần thẻ, có nêu tên chỉ dẫn của bạn.
    Một phản hồi mà thủy thủ thấy lạ, hoặc không thuộc phạm vi chỉ dẫn của bạn, sẽ chờ trên một thẻ để bạn nhấn.
 
-Infinitary chỉ kiểm tra rằng chỉ dẫn của bạn vẫn còn hiệu lực: cách diễn đạt hiện tại của nó là nghe từ bạn, và nó chưa bị ngừng dùng.
+Miko Crew chỉ kiểm tra rằng chỉ dẫn của bạn vẫn còn hiệu lực: cách diễn đạt hiện tại của nó là nghe từ bạn, và nó chưa bị ngừng dùng.
 Một phản hồi có nằm trong những gì lời của bạn cho phép hay không là do thủy thủ của bạn phán đoán.
 Một lần đồng ý bạn đã đưa ra trên thẻ cho cùng công việc cũng cho phép một phản hồi đi theo cùng cách.
 Khi trước đây bạn đã phê duyệt cùng loại phản hồi, thẻ của nó còn có thể đề xuất **Có, và đặt làm chỉ dẫn cố định**.
@@ -66,7 +66,7 @@ Khi thủy thủ chỉ đọc đề xuất công việc cho một issue, chẳng
 Để trả lời một lần cho mọi lượt, hãy chọn **Bắt đầu ngay** hoặc **Giữ lại để sau** trên hàng đó và đánh dấu **Từ giờ trở đi**, mục này có nêu tên tự động hóa.
 Hàng của một ý tưởng còn có **Hoan nghênh pull request**: không gì được đưa vào kho chờ, và thủy thủ sẽ hỏi, trên một thẻ riêng, để trả lời cảm ơn tác giả và cho biết dự án nhận pull request như thế nào.
 Khi hàng của thủy thủ chỉ đọc trên thẻ của tự động hóa chỉ chứa các đề xuất bắt đầu công việc, hãy để câu trả lời của nó là **Đưa vào kho chờ theo lựa chọn** và chọn **Gửi các lựa chọn của tôi**.
-Khi đó, trong lúc tự động hóa còn bật, Infinitary đưa công việc đó vào kho chờ mà không cần thẻ, tối đa 8 mục mỗi lượt.
+Khi đó, trong lúc tự động hóa còn bật, Miko Crew đưa công việc đó vào kho chờ mà không cần thẻ, tối đa 8 mục mỗi lượt.
 Để thay đổi hoặc xóa câu trả lời đó, hãy nhờ thuyền phó.
 
 ## Những gì vẫn chờ bạn {#what-still-waits-for-you}

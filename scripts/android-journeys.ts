@@ -158,7 +158,7 @@ async function main() {
       // forwards it for every journey that later asks for that link.
       const stalled = (await (await fetch(`${control}/link-with-unreachable`, { method: "POST" })).json()) as { link: string };
       const ports = [...portsOf(link, control), ...portsOf(stalled.link, control)];
-      // The push journey's app posts to the home's stand-in relay as it would to Infinitary's.
+      // The push journey's app posts to the home's stand-in relay as it would to Miko Crew's.
       const { relay } = (await (await fetch(`${control}/push-state`)).json()) as { relay: string };
       ports.push(Number(new URL(relay).port));
       const row: AndroidPartRow | undefined = ANDROID_PARTS.find((part) => part.test === testClass);

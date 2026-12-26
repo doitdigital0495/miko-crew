@@ -32,7 +32,7 @@ describe.runIf(process.platform !== "win32" && process.geteuid?.() !== 0)(
     });
 
     function holdingStorage(mounted: boolean) {
-      const root = scratchDir("infinitary-task-temp-containers-");
+      const root = scratchDir("miko-crew-task-temp-containers-");
       const folder = join(root, "task");
       provisionTaskTemp(folder);
       const data = join(folder, TEMP_DIR_NAME, "volumes", "db");
@@ -84,7 +84,7 @@ describe.runIf(process.platform !== "win32" && process.geteuid?.() !== 0)(
      * so nothing a walk sees tells it from the task's own files.
      */
     it("is left as it was while a folder of the same disk is mounted in it", async () => {
-      const root = scratchDir("infinitary-task-temp-same-disk-");
+      const root = scratchDir("miko-crew-task-temp-same-disk-");
       const folder = join(root, "task");
       provisionTaskTemp(folder);
       const volume = join(folder, TEMP_DIR_NAME, "volume");

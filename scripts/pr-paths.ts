@@ -29,7 +29,7 @@ export function lightPath(path: string): boolean {
     path.endsWith(".md") ||
     path.startsWith("release-notes/") ||
     // The desktop packages also ship the phone app’s font notice.
-    (path.startsWith("ios/") && path !== "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt") ||
+    (path.startsWith("ios/") && path !== "ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt") ||
     // The Android app is its own Gradle project, built and checked by android.yml.
     path.startsWith("android/") ||
     // The docs site is its own package, built and checked by docs-site.yml.

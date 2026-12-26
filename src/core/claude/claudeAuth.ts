@@ -61,7 +61,7 @@ import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
  * signs in through Claude Code's own browser sign-in into a Claude Code
  * config folder of its own in the person's home folder, beside the
  * terminal's `~/.claude` (`ownFolderFor`), and its client runs there through
- * CLAUDE_CONFIG_DIR. Infinitary never mints or refreshes Anthropic OAuth and
+ * CLAUDE_CONFIG_DIR. Miko Crew never mints or refreshes Anthropic OAuth and
  * never copies the terminal's login. The vault keeps a bookkeeping directory
  * per account row, which records the account's folder (`CLAUDE_FOLDER_FILE`)
  * and is not itself a credential store. An account connected before
@@ -71,7 +71,7 @@ import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
  * (`refuseRepeatedLogin`).
  *
  * The client those runs spawn is the one installed on the machine (F14):
- * Infinitary ships none. A missing or too-old client is a fact about the
+ * Miko Crew ships none. A missing or too-old client is a fact about the
  * account, not about its credential - the health carries it as
  * `client_missing` / `client_outdated` with the one sentence to show, the
  * credential is still never a sign-out, and the account serves no model
@@ -164,9 +164,9 @@ export function readMadeLogin(file: string): MadeLogin | null {
 }
 
 /**
- * Sign in over a store that could not be read: Infinitary starts no new sign-in
+ * Sign in over a store that could not be read: Miko Crew starts no new sign-in
  * that could replace a login it cannot see. Only a desktop with a Dock is told
- * to reopen Infinitary from it, since a Mac launched another way can be refused
+ * to reopen Miko Crew from it, since a Mac launched another way can be refused
  * its Keychain item; every other desktop is told to open it again.
  */
 export function claudeLoginUnreadableText(platform: string = hostPlatform()): string {
@@ -182,7 +182,7 @@ export function claudeLoginUnreadableText(platform: string = hostPlatform()): st
  * the captain reads it on.
  */
 export const CLAUDE_LOGIN_UNREADABLE_THERE_TEXT =
-  "Infinitary couldn't read the Claude login there, so it didn't start a new sign-in over it. Try again.";
+  "Miko Crew couldn't read the Claude login there, so it didn't start a new sign-in over it. Try again.";
 
 /**
  * A sign-in that ended without Claude saying why, as its client's bare
@@ -219,7 +219,7 @@ export type ClaudeAuthBackendOptions = {
   readStore?: (configDir: string, options?: ReadClaudeStoreOptions) => Promise<ClaudeStoreRead>;
   /**
    * Host Keychain seam. Production passes `host.keychain` so the grant is
-   * Infinitary's. Tests that inject `readStore` can omit this.
+   * Miko Crew's. Tests that inject `readStore` can omit this.
    */
   keychain?: HostKeychain;
   /**
@@ -350,7 +350,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    *
    * Sign in on an account that exists (`again`) never uses the login the
    * store holds once more: that is the login Anthropic refused, so the
-   * vendor's own login runs over it, whether or not Infinitary can read it
+   * vendor's own login runs over it, whether or not Miko Crew can read it
    * now (INF-2319). The sign-in counts only when the store then holds a
    * different login (`newLogin`).
    */
@@ -763,7 +763,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    * this account from a pasted code, before accounts had folders on a
    * computer that runs work (`signOutMadeLogin`), whether or not the account
    * has moved into a folder since. Any other login there is the user's own
-   * Claude Code login, which Infinitary does not own: running
+   * Claude Code login, which Miko Crew does not own: running
    * `claude auth logout` over it would sign them out of Claude Code.
    */
   async logout(account: AccountRef): Promise<LogoutOutcome> {

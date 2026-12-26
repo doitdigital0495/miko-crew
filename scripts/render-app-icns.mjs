@@ -18,7 +18,7 @@ const pngPath = join(root, "packaging", "build", "icon.png");
 const icnsPath = join(root, "packaging", "build", "icon.icns");
 
 export function renderAppIcns() {
-  const work = mkdtempSync(join(tmpdir(), "infinitary-iconset-"));
+  const work = mkdtempSync(join(tmpdir(), "miko-crew-iconset-"));
   try {
     const iconset = join(work, "icon.iconset");
     mkdirSync(iconset);

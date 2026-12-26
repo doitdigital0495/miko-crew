@@ -8,16 +8,16 @@ import { scratchDir } from "./helpers/scratchDirs";
 // INF-1936: original PR #735 attempt 1 readings, including the delayed launch's
 // actual RunningBoard reply, and PR #719's separate post-launch rendering fault.
 const request =
-  '2026-10-30 04:36:02.556 I  Infinitary[7000:a48e] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7000)>[uuid:59C03712-C46D-44D5-B58C-B5C6C1E14E27]; "(null)">';
+  '2026-10-30 04:36:02.556 I  MikoCrew[7000:a48e] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7000)>[uuid:59C03712-C46D-44D5-B58C-B5C6C1E14E27]; "(null)">';
 const reply =
   "2026-10-30 04:40:07.108 I  runningboardd[5883:b7c0] [com.apple.runningboard:process] Process: [extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7000)>[uuid:59C03712-C46D-44D5-B58C-B5C6C1E14E27]:7859] with pid: 7859; launch assertion: 5883-7000-1410";
 const render =
-  "2026-10-30 08:25:02.998 Df Infinitary[6999:81bc] [com.apple.WebKit:RemoteLayerBuffers] WebContent[7047] [renderingBackend=19] RemoteRenderingBackendProxy::didBecomeUnresponsive";
+  "2026-10-30 08:25:02.998 Df MikoCrew[6999:81bc] [com.apple.WebKit:RemoteLayerBuffers] WebContent[7047] [renderingBackend=19] RemoteRenderingBackendProxy::didBecomeUnresponsive";
 
 // Run 41091833322: both running-state forms were present even when the exact
 // PID reply was not. Keep the actual readings, including the PID-less calculation.
 const runningRequest =
-  '2026-10-30 16:50:14.451 I  Infinitary[7109:99a0] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7109)>[uuid:AE810B58-C290-4A72-8B2D-C7620AF83789]; "(null)">';
+  '2026-10-30 16:50:14.451 I  MikoCrew[7109:99a0] [com.apple.runningboard:general] Sending launch request: <RBSLaunchRequest| extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7109)>[uuid:AE810B58-C290-4A72-8B2D-C7620AF83789]; "(null)">';
 const receivedState =
   "2026-10-30 16:50:14.571 Df SpringBoard[5881:939c] [com.apple.runningboard:monitor] Received state update for 7441 (extension<com.apple.WebKit.WebContent[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):7109)>[uuid:AE810B58-C290-4A72-8B2D-C7620AF83789], running-active-NotVisible";
 const calculatedState =
@@ -28,7 +28,7 @@ const gpu =
 const otherGpu =
   "2026-10-30 16:41:31.293 Df SpringBoard[5870:76e9] [com.apple.runningboard:monitor] Received state update for 7068 (extension<com.apple.WebKit.GPU[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):6941)>[uuid:3D483338-70B0-436D-B52D-2BB09A2AC773], running-active-NotVisible";
 const gpuFault =
-  "2026-10-30 16:41:49.681 Df Infinitary[6940:7ca2] [com.apple.WebKit:RemoteLayerBuffers] WebContent[7061] [renderingBackend=19] RemoteRenderingBackendProxy::didBecomeUnresponsive";
+  "2026-10-30 16:41:49.681 Df MikoCrew[6940:7ca2] [com.apple.WebKit:RemoteLayerBuffers] WebContent[7061] [renderingBackend=19] RemoteRenderingBackendProxy::didBecomeUnresponsive";
 
 const fixture = (
   capture = vi.fn(async (_app: number, _destination: string, _extensions: PhoneWebProcess[]) => {}),

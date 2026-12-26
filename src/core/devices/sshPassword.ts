@@ -141,7 +141,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "host-unknown" };
   }
   const nonce = randomBytes(16).toString("hex");
-  const folder = mkdtempSync(join(tmpdir(), "infinitary-p-"));
+  const folder = mkdtempSync(join(tmpdir(), "miko-crew-p-"));
   try {
     chmodSync(folder, 0o700);
     const askpass = join(folder, "askpass");

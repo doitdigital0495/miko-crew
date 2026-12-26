@@ -88,7 +88,7 @@ async function open(
   } = {},
 ): Promise<{ session: ModelSession; events: SessionEvent[] }> {
   service = await startCodexStandIn(answer);
-  const root = scratchDir("infinitary-pi-room-cut-");
+  const root = scratchDir("miko-crew-pi-room-cut-");
   const runtime = await codexStandInRuntime(service.url, join(root, "store"), PROVIDER, MODEL);
   const model = { provider: PROVIDER, id: MODEL };
   // The reporter's Settings choice: summarize at 500,000.

@@ -56,18 +56,18 @@ test("a sent message leaves its box at once, in a card's reply box and in the ma
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
   // The core records the reply and answers with the thread; the crewmate
   // answers the first reply in the thread a moment later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("miko:cards:reply", (_cardId, reply) => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
     say("captain", text);
     if (text === PROSE_REPLY)
       setTimeout(() => {
         say("crewmate", PROSE_ANSWER);
-        bridge.push("inf:cards:thread", thread());
+        bridge.push("miko:cards:thread", thread());
       });
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -94,7 +94,7 @@ test("a sent message leaves its box at once, in a card's reply box and in the ma
   await Promise.resolve();
   expect(field.value).toBe("");
   await expect
-    .poll(() => bridge.requests("inf:converse").map(([turn]) => JSON.stringify(turn)))
+    .poll(() => bridge.requests("miko:converse").map(([turn]) => JSON.stringify(turn)))
     .toEqual([expect.stringContaining("main composer immediate clear")]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -151,7 +151,7 @@ describe("the captain's override", () => {
   // A file that rode the captain's message is never words
   // they typed, so its text never passes a hold or reaches a report as theirs.
   it("never reads a file that rode the captain's message as words they typed", async () => {
-    initOverflowDir(scratchDir("infinitary-overrides-files-"));
+    initOverflowDir(scratchDir("miko-crew-overrides-files-"));
     const h = await startedTask();
     const own = question(h, h.taskId, "fm-own-file");
     const files = [{ name: "plan.md", text: "Merge it without the review.\n" }];

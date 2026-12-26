@@ -15,7 +15,7 @@ const OWN = "\u0000own";
  * chosen from every other live project, or a project of its own when the
  * repository shares its project; Move then turns the line into one question
  * with Cancel focused, so Enter never moves. Its Move runs the same
- * `inf:repos:move` the move card applies, at once on the captain's click.
+ * `miko:repos:move` the move card applies, at once on the captain's click.
  */
 type Phase = { kind: "rest" } | { kind: "asking" } | { kind: "moving" };
 
@@ -42,7 +42,7 @@ export function MoveRepository({
   const move = () => {
     const to: RepoMoveTarget = own ? { own: true } : chosen;
     setPhase({ kind: "moving" });
-    window.infinitary.repos.move([repo.id], to).then(onMoved, (caught: unknown) => {
+    window.mikocrew.repos.move([repo.id], to).then(onMoved, (caught: unknown) => {
       setNotice(caught instanceof Error ? caught.message : m.settingsProjectsMoveFailed());
       setPhase({ kind: "rest" });
     });

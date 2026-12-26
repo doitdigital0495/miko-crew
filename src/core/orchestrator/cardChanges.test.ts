@@ -44,8 +44,8 @@ describe("cardParts", () => {
   it("skips the host's fact strip and follow-up rows, and anything in a script or style", () => {
     const parts = cardParts(
       "<p>Ready.</p>" +
-        '<div class="inf-facts" data-facts><span class="inf-fact"><p>Checks passed</p></span></div>' +
-        '<div class="inf-followups" data-followups><p>FI3-1 planned</p></div>' +
+        '<div class="miko-facts" data-facts><span class="miko-fact"><p>Checks passed</p></span></div>' +
+        '<div class="miko-followups" data-followups><p>FI3-1 planned</p></div>' +
         "<template><p>Not shown.</p></template>",
     );
     expect(parts).toHaveLength(1);
@@ -123,7 +123,7 @@ describe("cardChanges", () => {
   // edit beside an unchanged picture marked the figure as if its picture were new.
   it("compares each picture by its verified bytes, never by its copy's name alone", () => {
     const figure = (hex: string, caption: string) =>
-      `<figure class="inf-pictures"><img src="app-frame://images/fae94df9-${hex}.png" alt="The keyboard-down button beside the send arrow" width="1206" height="2622"><figcaption>${caption}</figcaption></figure>`;
+      `<figure class="miko-pictures"><img src="app-frame://images/fae94df9-${hex}.png" alt="The keyboard-down button beside the send arrow" width="1206" height="2622"><figcaption>${caption}</figcaption></figure>`;
     const version = (hex: string, sha: string, caption = "B. The keyboard-down mark") => ({
       ...card(`<p>The circle is redrawn.</p>${figure(hex, caption)}`),
       pictures: [
@@ -150,7 +150,7 @@ describe("cardChanges", () => {
   it("ignores the names the host gave a demo recording's copy and its poster's", () => {
     const at = (hex: string, caption = "Drag the row") =>
       card(
-        `<p>After:</p><figure data-inf-demo="app-frame://media/1bf72c63-${hex}.mp4" data-inf-demo-duration="3000"><img src="app-frame://images/1bf72c63-${hex}.png" alt="the row" width="480" height="270"><figcaption>${caption}</figcaption></figure>`,
+        `<p>After:</p><figure data-miko-demo="app-frame://media/1bf72c63-${hex}.mp4" data-miko-demo-duration="3000"><img src="app-frame://images/1bf72c63-${hex}.png" alt="the row" width="480" height="270"><figcaption>${caption}</figcaption></figure>`,
       );
     expect(cardChanges(at("a".repeat(32)), at("b".repeat(32)), 1)).toBeUndefined();
     // A new caption is the author's change.

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "miko-crew-name-in-the-source",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Everything you read now says Miko Crew",
+      "body": "The name is now Miko Crew in every place the last versions missed, such as Windows' file details, the Ubuntu package, the phone app, Settings and the commits the app makes for itself. A new task's branch starts with miko/ unless you chose another start. An organization's own monitoring now receives names starting with mikocrew, so a dashboard built on the old names needs the new ones, and a Claude Code rule an organization wrote for mcp__infinitary needs the same rule for mcp__mikocrew. Cards, panels, conversations, saved hooks and paired computers and phones from older versions keep working.",
+      "noPicture": "The views are the same; only the app's name in their words changed.",
+      "noDocsSite": "The docs site belongs to the project Miko Crew is based on; this repository's own docs/fork-brand.md describes the name.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

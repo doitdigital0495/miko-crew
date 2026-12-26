@@ -3,7 +3,7 @@ import { quotaWindowViewSchema } from "./quota";
 
 /**
  * An allowance reader (docs/quota.md, "An allowance reader"): a command the
- * person approves in Settings for an account Infinitary cannot measure on
+ * person approves in Settings for an account Miko Crew cannot measure on
  * its own - today Claude Code access a hub or gateway sets - which asks
  * that hub how much allowance is left and prints one reading as JSON:
  *

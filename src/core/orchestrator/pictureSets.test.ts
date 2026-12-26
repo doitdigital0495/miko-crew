@@ -223,7 +223,7 @@ const KEPT_MERGE: MergeAuthorization = {
     owner: "example",
     name: "settings",
     prNumber: 41,
-    branch: "inf/settings-page",
+    branch: "miko/settings-page",
     delivery: "direct-pr",
     method: "squash",
   },
@@ -242,7 +242,7 @@ const FINDING = {
   ],
 };
 const refusal =
-  "Update Infinitary on the work computer before it can receive this message’s attachments.";
+  "Update Miko Crew on the work computer before it can receive this message’s attachments.";
 
 describe("a card send on a computer that cannot take the extra pictures", () => {
   it("is refused before the reply, the choice or the note's press is recorded", async () => {
@@ -366,7 +366,7 @@ describe("a line sent while its other pictures are still crossing", () => {
     const { taskId, crewmate } = h;
     h.tasks.delivery.recordPermissionRecords(taskId, { mergeAuthorization: KEPT_MERGE });
     seedTask(h.tasks, { id: "t-finder", title: "Find the logo", status: "idle" });
-    const logo = join(scratchDir("infinitary-handed-"), "logo.svg");
+    const logo = join(scratchDir("miko-crew-handed-"), "logo.svg");
     writeFileSync(logo, "<svg/>");
     await keepHandoverFiles([logo], crewmateHandoverDir(h.paths, "t-finder"));
     const heard = () => [
@@ -881,7 +881,7 @@ describe("a message's pictures over the budget", () => {
   it("is refused whole, naming 25 MB", () => {
     // Six pictures of 4.5 MB: each under the 5 MB a picture takes, 27 MB together.
     const large = Buffer.alloc(4.5 * 1024 * 1024).toString("base64");
-    const parsed = talkChannels["inf:task:steer"].request.safeParse([
+    const parsed = talkChannels["miko:task:steer"].request.safeParse([
       "task-1",
       "all of these",
       { images: Array.from({ length: 6 }, () => ({ mimeType: "image/png", data: large })) },

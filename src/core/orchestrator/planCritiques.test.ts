@@ -109,7 +109,7 @@ async function planned(
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("miko-crew-meter-"),
     origin: "https://github.com/meter-co/meter.git",
     delivery: "direct-pr",
   });
@@ -182,7 +182,7 @@ describe("Critique on a ready plan card", () => {
     expect(critique?.prompt ?? "").toContain("Look hard at part two");
     // While it runs, the card offers no Critique and says it runs.
     expect(h.shown()?.actions.some((action) => action.critique)).toBe(false);
-    expect(h.shown()?.body).toContain("data-inf-plan-critique");
+    expect(h.shown()?.body).toContain("data-miko-plan-critique");
   });
 
   it("keeps the planner's report in the critic's basis, with no review assignment named", async () => {

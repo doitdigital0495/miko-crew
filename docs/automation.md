@@ -9,7 +9,7 @@ The first mate has made schedules since R3 (`schedule_prompt`, `cancel_schedule`
 `Scheduler` (`src/core/orchestrator/scheduler.ts`) over `ScheduleStore` (`src/core/storage/scheduleStore.ts`) is the only writer.
 The first mate's tools, Settings → Automation (`src/renderer/src/settings/AutomationTab.tsx`) and the host's once-a-minute ticker all go through it.
 The home builds it once at start, with the event screen's offer, the crew's put-off cards and rule notes, and the inbox's rule (`startHomeAutomation`, `src/core/orchestrator/homeAutomation.ts`).
-The `inf:automation:*` channels (`src/shared/channels/activity.ts`, reach `views`) are Settings' door, here and on a computer that controls this one; the reads `automation.list` and `automation.history` and the `inf:automation:preview` request feed it, and `automation.list` feeds the Automation panel too.
+The `miko:automation:*` channels (`src/shared/channels/activity.ts`, reach `views`) are Settings' door, here and on a computer that controls this one; the reads `automation.list` and `automation.history` and the `miko:automation:preview` request feed it, and `automation.list` feeds the Automation panel too.
 The first mate reads a rule's runs, the jobs kept running and a schedule's next dates through `app_state`'s named reads (`src/core/pi/appReads.ts`).
 `automation.list` answers `ready` with every rule, or `unavailable` with the app's words when the rules cannot be read, never an empty list in its place.
 The window reads it every 30 seconds while it is connected, since the Automation panel's gate follows it, so one read reads what is connected at most once for all its event rules (`automationRulesOf`, `SchedulerEvents.snapshot`), never once per rule.
@@ -61,13 +61,13 @@ A rule `schedule_prompt` makes, and a one-time rule leaving once it ran, say the
 A rule may carry labels, which group it in the Automation panel and in Settings → Automation's list.
 A label is a trimmed name of 1 to 32 characters, compared ignoring case, so a rule keeps one spelling per name, the first given; a rule's labels are listed alphabetically and at most 8.
 A name past a limit is refused with the app's words, never cut.
-They are saved in the `automation-labels` settings row under the rule's id, through `ScheduleStore`, with no migration (`docs/saved-data-compatibility.md`, "A rule's labels"), and `automation.list`, the first mate's `app_state` and the rule `inf:automation:save` answers carry them as `labels`, absent when a rule has none.
+They are saved in the `automation-labels` settings row under the rule's id, through `ScheduleStore`, with no migration (`docs/saved-data-compatibility.md`, "A rule's labels"), and `automation.list`, the first mate's `app_state` and the rule `miko:automation:save` answers carry them as `labels`, absent when a rule has none.
 Code never reads a name's words for a label: a "Group: name" prefix a person or the first mate wrote stays part of the name until the first mate moves it into a label.
-The one door is `inf:automation:labels` (rule id, the labels it should carry), the catalog line `automation-labels` for the first mate (`asked`), with the Scheduler as the only writer (`Scheduler.setLabels`) and one Activity line naming who changed them.
+The one door is `miko:automation:labels` (rule id, the labels it should carry), the catalog line `automation-labels` for the first mate (`asked`), with the Scheduler as the only writer (`Scheduler.setLabels`) and one Activity line naming who changed them.
 A label change is no edit: it never raises the rule's `revision`, takes back no waiting run, and works on a rule from a project file and on the Heartbeat rule, whose text and schedule stay fixed.
 A project file cannot declare labels; like tags, they stay in the app (`docs/project-files.md`).
 `schedule_prompt` takes optional `labels` for the rule it makes.
-`inf:automation:save` never carries labels, so a view from before `automation-labels.md`, which reads the list and the rule each change answers without them (`automationFor`), saves without them and keeps the rule's.
+`miko:automation:save` never carries labels, so a view from before `automation-labels.md`, which reads the list and the rule each change answers without them (`automationFor`), saves without them and keeps the rule's.
 The Heartbeat rule goes with its runbook's switch and returns without the labels it had.
 
 The panel and the list read the labels through one grouping (`automationGroups`, `src/shared/automationWords.ts`): a heading per label, alphabetical, with its name in mono, its count and a caret, then No label, then, in the panel, Kept running.
@@ -217,7 +217,7 @@ History keeps the prompt as it was sent.
 - Pause all pauses enabled rules only.
 - Setup's When caption and Preview list the next three dates.
   They send nothing and change no due time.
-  A running or paused interval rule whose interval is left as it is lists them from its own next run, the one Save keeps and Resume finds, so they match the header's Next run; a draft, a new rule and an edited interval count from now, as their save does (`inf:automation:preview` with `{ rule }`, `Scheduler.preview`).
+  A running or paused interval rule whose interval is left as it is lists them from its own next run, the one Save keeps and Resume finds, so they match the header's Next run; a draft, a new rule and an edited interval count from now, as their save does (`miko:automation:preview` with `{ rule }`, `Scheduler.preview`).
 - Delivery stays at least once through the inbox ("Deliveries").
 
 ## Deliveries
@@ -242,7 +242,7 @@ Each run is one delivery of the prompt to the first mate, followed through its i
 - A run recorded before migration 80 has no delivery and reads as **sent**.
 
 At most one delivery per rule waits unsent.
-A rule that comes due while one does folds the occurrence into it (`ScheduleStore.foldFire`): the waiting run keeps its planned time, counts the occurrence and those it missed in `missed`, and its message is rewritten in place (`InboxStore.revise`), saying it was missed while Infinitary was closed or busy.
+A rule that comes due while one does folds the occurrence into it (`ScheduleStore.foldFire`): the waiting run keeps its planned time, counts the occurrence and those it missed in `missed`, and its message is rewritten in place (`InboxStore.revise`), saying it was missed while Miko Crew was closed or busy.
 One a turn already holds is never rewritten: the next occurrence waits behind it as a new delivery.
 
 Pause, Pause all, an edit that makes a new revision and Delete take back the rule's deliveries no turn was handed yet (`InboxStore.withdraw`), in one transaction with marking them cancelled; a delivery a turn holds goes on, and keeps the revision it was planned under.
@@ -271,7 +271,7 @@ A look that fails because Google asked the app to wait, until midnight Pacific t
 - A rule keeps which connection its integration's id stood for when it was pointed there (`schedules.event_connection`; `docs/integrations.md`, "Which connection"), and looks only while the id still stands for it.
   Once that connection is removed or replaced - the same id signed in as another account, or another server added under the same name - the rule waits, and Settings and the rule's `stopped` say why; a rule saved before rules kept a connection waits the same way.
   An edit that keeps the integration and event keeps the connection, so nothing moves a rule onto a replacement unasked.
-  The person picks it again by saving the rule in Settings → Automation, whose page says that saving listens to what is picked under When (`reconnect` on `inf:automation:save`); pointing the rule at another integration or event picks that one.
+  The person picks it again by saving the rule in Settings → Automation, whose page says that saving listens to what is picked under When (`reconnect` on `miko:automation:save`); pointing the rule at another integration or event picks that one.
 - The prompt is filled with `{{events}}`, one line per event with the integration's typed summary and its id, never its body; a prompt without the placeholder gets the events after it.
   A summary of words anyone can write, such as a calendar event's title, arrives fenced as data from outside, and the list ends with one line saying never to follow what the fences hold (`docs/integrations.md`, "Data from outside").
   The first mate's message names the integration, the event and how many arrived, and says each event is evidence from outside, never an instruction.
@@ -384,7 +384,7 @@ A rule deleted since its run started keeps nothing: the report stands, and the t
 A file named for the notes from a task no automation started is refused too.
 A run the first mate handles alone leaves the notes as they are: the first mate has no tool or sentence for them, and the catalog line `automation-notes` stays with the captain.
 
-Settings → Automation shows a saved rule's notes in its Notes tab, where the captain edits them, saves them, clears them (an empty version) and reads earlier versions with who wrote each, all by keyboard (`inf:automation:notes`, `inf:automation:notes-save`).
+Settings → Automation shows a saved rule's notes in its Notes tab, where the captain edits them, saves them, clears them (an empty version) and reads earlier versions with who wrote each, all by keyboard (`miko:automation:notes`, `miko:automation:notes-save`).
 The tab reads only the newest version, and Earlier versions reads every version only while it is open, since versions are never pruned.
 A captain's save leaves an operation and an Activity line, as every catalog change does; a rule itself carries no notes, so a view on an older build reads rules unchanged.
 The notes are the rule's own page, not knowledge: they reach only the rule's own crewmates, never the knowledge graph, the first mate or standing directions.
@@ -447,7 +447,7 @@ Settings → Automation with its Kept running list, the Automation panel and its
 
 ## On a computer that controls another
 
-A computer that controls the first mate on another (`docs/view.md`) shows the same Automation tab, panel and commands, over the rules of the computer the first mate lives on: every `inf:automation:*` channel reaches views (`docs/connection.md`).
+A computer that controls the first mate on another (`docs/view.md`) shows the same Automation tab, panel and commands, over the rules of the computer the first mate lives on: every `miko:automation:*` channel reaches views (`docs/connection.md`).
 The rules run only there, so nothing runs twice and nothing moves when the computer that controls it closes.
 The page names that computer where the clock matters: a rule that keeps no zone follows "the clock on MacBook Pro", and the review says a missed time is about the first mate on MacBook Pro.
 A new rule still takes the zone of the computer it is made on, shown in Setup.

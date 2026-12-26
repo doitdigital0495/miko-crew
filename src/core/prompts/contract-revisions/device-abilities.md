@@ -1,6 +1,6 @@
 # A computer's two switches
 
-Someone added a computer to run their projects' work and found that Infinitary opened there also controlled their first mate; they asked for a way to add a computer that only runs work.
+Someone added a computer to run their projects' work and found that Miko Crew opened there also controlled their first mate; they asked for a way to add a computer that only runs work.
 Every computer on the list now has two switches, Can control your first mate and Can take work, which the captain sets on its row in Settings -> Devices.
 
 What the first mate is now told, in the new `device-ability` action's own description in the catalog `app_state` serves:

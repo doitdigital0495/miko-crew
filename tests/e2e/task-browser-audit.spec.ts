@@ -28,7 +28,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
 }, info) => {
   void browserName;
   test.setTimeout(120_000);
-  const dir = scratchDir("infinitary-browser-audit-");
+  const dir = scratchDir("miko-crew-browser-audit-");
   const evidence = join(dir, "evidence");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
@@ -158,7 +158,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
         (globalThis as typeof globalThis & { __auditProbe: Probe }).__auditProbe.telemetry.flush(),
       );
     const audits = () =>
-      records(org.arrived).filter((r) => String(r.name).startsWith("infinitary.browser."));
+      records(org.arrived).filter((r) => String(r.name).startsWith("mikocrew.browser."));
 
     await run("navigate", { url });
     await run("navigate", { url: `${url}hop` });
@@ -191,7 +191,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
       .toBe(true);
 
     const pages = audits()
-      .filter((r) => r.name === "infinitary.browser.page")
+      .filter((r) => r.name === "mikocrew.browser.page")
       .map((r) => [r["url.full"], r["browser.outcome"]]);
     expect(pages).toEqual([
       [url, "opened"],
@@ -206,15 +206,15 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
     ]);
     expect(
       audits()
-        .filter((r) => r.name === "infinitary.browser.download")
+        .filter((r) => r.name === "mikocrew.browser.download")
         .map((r) => [r["download.phase"], r["file.name"], r["file.size"], r["file.hash.sha256"]]),
     ).toEqual([
       ["start", "letter.pdf", expect.any(String), undefined],
       ["end", "letter.pdf", String(Buffer.byteLength(LETTER)), sha256],
     ]);
     expect(audits()[0]).toMatchObject({
-      "infinitary.task.key": "ACME-12",
-      "infinitary.computer": "home",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.computer": "home",
       "host.name": "design-mac",
     });
     const sent = JSON.stringify(org.arrived);

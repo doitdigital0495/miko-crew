@@ -58,11 +58,11 @@ function seedFixtures(userDataDir: string): string {
 
 const mountedIds = (app: LaunchedApp) =>
   app.page.evaluate(() =>
-    window.infinitary.plugins.personal.list().then((s) => s.extensions.map((e) => e.id)),
+    window.mikocrew.plugins.personal.list().then((s) => s.extensions.map((e) => e.id)),
   );
 
 const panelsPreference = (app: LaunchedApp) =>
-  app.page.evaluate(() => window.infinitary.settings.getPreferences().then((p) => p.panels));
+  app.page.evaluate(() => window.mikocrew.settings.getPreferences().then((p) => p.panels));
 
 /** The Settings switch, which carries no visible label of its own. */
 function panelsSwitch(page: Page) {
@@ -75,7 +75,7 @@ test.describe
     let userDataDir: string;
 
     test.beforeAll(async () => {
-      userDataDir = scratchDir("infinitary-e2e-panels-off-");
+      userDataDir = scratchDir("miko-crew-e2e-panels-off-");
       seedFixtures(userDataDir);
       launched = await launchApp({ userDataDir, withMockProvider: true });
       await expect
@@ -115,14 +115,14 @@ test.describe
       await expect(page.locator('[data-rail="left"] [data-side-panel="activity"]')).toHaveCount(1);
       // And the server module is gone with them, not merely hidden.
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("open-items", "fill", ["a"])),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("open-items", "fill", ["a"])),
       ).toEqual({ ok: false, error: '"open-items" is not in the personal workspace' });
     });
 
     test("on again brings every one of them back", async () => {
       const { page } = launched;
       // Its own start: the panels off, through the channel the switch drives.
-      await page.evaluate(() => window.infinitary.settings.setPanels(false));
+      await page.evaluate(() => window.mikocrew.settings.setPanels(false));
       await expect.poll(() => mountedIds(launched)).toEqual([]);
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await expect(panelsSwitch(page)).toHaveAttribute("aria-checked", "false");
@@ -141,7 +141,7 @@ test.describe
     let userDataDir: string;
 
     test.beforeAll(() => {
-      userDataDir = scratchDir("infinitary-e2e-safe-mode-");
+      userDataDir = scratchDir("miko-crew-e2e-safe-mode-");
       seedFixtures(userDataDir);
     });
 
@@ -294,7 +294,7 @@ test.describe
     let launched: LaunchedApp;
 
     test.beforeAll(async () => {
-      const userDataDir = scratchDir("infinitary-e2e-panels-stopped-");
+      const userDataDir = scratchDir("miko-crew-e2e-panels-stopped-");
       const workspace = seedFixtures(userDataDir);
       seedUnresponsivePanel(workspace);
       launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -312,25 +312,25 @@ test.describe
       const { page } = launched;
       const stoppedOf = () =>
         page.evaluate(() =>
-          window.infinitary.plugins.personal
+          window.mikocrew.plugins.personal
             .list()
             .then((s) => s.extensions.find((e) => e.id === "spinner")?.stopped?.reason ?? null),
         );
       await expect(panelBody(page, "spinner").locator('[data-fixture="spinner"]')).toBeVisible();
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("spinner", "ping", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("spinner", "ping", null)),
       ).toEqual({ ok: true, result: "pong" });
 
       // The spin is left running in the window while the sibling is asked.
       await page.evaluate(() => {
-        (window as unknown as { spun: Promise<unknown> }).spun = window.infinitary.plugins.invoke(
+        (window as unknown as { spun: Promise<unknown> }).spun = window.mikocrew.plugins.invoke(
           "spinner",
           "spin",
           null,
         );
       });
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("open-items", "fill", ["a"])),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("open-items", "fill", ["a"])),
       ).toMatchObject({ ok: true, result: { filled: 1 } });
 
       await expect.poll(stoppedOf, { timeout: PANEL_SILENCE_MS * 3 }).toBe("unresponsive");
@@ -351,10 +351,10 @@ test.describe
       // The panel's own drawing stays, and so does every other panel's work.
       await expect(panelBody(page, "spinner").locator('[data-fixture="spinner"]')).toBeVisible();
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("open-items", "clear", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("open-items", "clear", null)),
       ).toMatchObject({ ok: true, result: { filled: 0 } });
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("spinner", "ping", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("spinner", "ping", null)),
       ).toMatchObject({ ok: false });
 
       await pressKey(row.getByRole("button", { name: BACKGROUND_RETRY }), "Enter");
@@ -362,7 +362,7 @@ test.describe
       await expect(mark).toHaveCount(0);
       await expect(panelStatusDetails(page, "spinner")).toHaveCount(0);
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("spinner", "ping", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("spinner", "ping", null)),
       ).toEqual({ ok: true, result: "pong" });
     });
   });
@@ -384,7 +384,7 @@ test.describe
     let workspace: string;
 
     test.beforeAll(async () => {
-      const userDataDir = scratchDir("infinitary-e2e-panels-paused-");
+      const userDataDir = scratchDir("miko-crew-e2e-panels-paused-");
       workspace = appPathsFor(userDataDir).personalWorkspaceDir;
       mkdirSync(workspace, { recursive: true });
       seedOlderApiPanel(workspace);
@@ -400,7 +400,7 @@ test.describe
       const { page } = launched;
       const pausedOf = () =>
         page.evaluate(() =>
-          window.infinitary.plugins.personal
+          window.mikocrew.plugins.personal
             .list()
             .then((s) => s.extensions.find((e) => e.id === "counter")?.paused ?? null),
         );
@@ -412,7 +412,7 @@ test.describe
       );
       await expect(row).toContainText(BACKGROUND_PAUSED_LINE);
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("counter", "count", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("counter", "count", null)),
       ).toMatchObject({ ok: false });
 
       const update = row.getByRole("button", { name: BACKGROUND_UPDATE });
@@ -425,7 +425,7 @@ test.describe
         ).length;
       await expect.poll(told, { timeout: 30_000 }).toBeGreaterThan(0);
       // A second ask while the first stands tells no one.
-      expect(await page.evaluate(() => window.infinitary.plugins.personal.update("counter"))).toBe(
+      expect(await page.evaluate(() => window.mikocrew.plugins.personal.update("counter"))).toBe(
         false,
       );
 
@@ -434,7 +434,7 @@ test.describe
       await expect(mark).toHaveCount(0);
       await expect(panelStatusDetails(page, "counter")).toHaveCount(0);
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("counter", "count", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("counter", "count", null)),
       ).toEqual({ ok: true, result: 1 });
     });
   });

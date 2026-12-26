@@ -188,7 +188,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
 
     private fun heardList(channel: String, payload: JsonElement) {
         when (channel) {
-            "inf:plugins:personal" -> {
+            "miko:plugins:personal" -> {
                 val next = PhonePanelList.decode(payload)
                 apply(next, app.filter { panel -> next.none { it.id == panel.id } }, layout)
                 // A panel of the captain's that leaves gives an app panel of its id back: the computer's list says it.
@@ -196,8 +196,8 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
                     ask(PhonePanelRequest.`pluginsAppPanels`)?.let { apply(personal, PhoneAppPanelList.decode(it, personal), layout) }
                 }
             }
-            "inf:plugins:app-panels" -> apply(personal, PhoneAppPanelList.decode(payload, personal), layout)
-            "inf:shell:preferences" -> apply(personal, app, PhonePanelLayout.of(payload))
+            "miko:plugins:app-panels" -> apply(personal, PhoneAppPanelList.decode(payload, personal), layout)
+            "miko:shell:preferences" -> apply(personal, app, PhonePanelLayout.of(payload))
         }
     }
 

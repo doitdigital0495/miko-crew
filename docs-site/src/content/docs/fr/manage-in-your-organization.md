@@ -1,41 +1,41 @@
 ---
 source:
   start:
-    "996347c04e756ac3"
+    "1d6f0ce589e3c883"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "c3cc2222332dcdb9"
   "#allow-only-some-kinds-of-remote-connection":
     "7fd06f337df30086"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "c59de2616818d099"
   "#approval-modes-and-automatic-review":
     "66c1a478bc69b9e8"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "f5f489c91234926a"
   "#allow-only-some-mcp-servers":
-    "f4eca0dd4a180786"
-  "#the-addresses-of-infinitarys-own-mcp-connections":
-    "4c5abda72eb12768"
+    "39591e9727aa6f41"
+  "#the-addresses-of-miko-crews-own-mcp-connections":
+    "b17270c1c624fc47"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "0257b4e18a2e4e5c"
   "#turn-off-skills-and-the-persons-own-resources":
-    "5fe18e9916fc6466"
+    "dbbbbe90fcbffbe4"
   "#limit-what-the-crews-browser-opens":
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "b9786bafc9b58378"
+    "a0aaea66f52a6074"
   "#download-the-samples":
     "08f91a2323145966"
   "#where-the-policy-lives":
-    "02e77818291fbab3"
+    "8a49d09f80b59470"
   "#on-a-mac":
     "645ff194b2de3ae1"
   "#on-windows":
-    "c23dbab501f94316"
+    "a46e9f8ca7b2fde6"
   "#on-linux-or-as-a-file-on-any-computer":
     "eaa7155044bb5e4b"
   "#the-strictest-value-wins":
@@ -45,40 +45,40 @@ source:
   "#what-the-address-answers":
     "4d92d93e26ab946a"
   "#how-each-computer-reads-it":
-    "191d5d4a4676b70b"
+    "db14075d1d9f97cd"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "c2d41335ce563c33"
   "#what-the-keys-leave-out":
-    "cd605f70e0780c4b"
+    "7b93e2dbb48e464c"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
-    "f8a79c67f5187092"
+    "49739d0076834062"
   "#the-managed-settings-file":
-    "79c91f2078ffd095"
+    "295633f80b4121ad"
   "#keep-the-collectors-token-out-of-the-file":
-    "3e2e6bce455f7caa"
+    "93e8f3e6a9ef470d"
   "#what-arrives":
-    "89c997088b75a360"
+    "929ea7fc3de68921"
   "#the-audit-events":
-    "4fdab5b94a3bacad"
+    "8abcad66d68bd04a"
   "#forward-audit-events-to-your-siem":
-    "abc321695ed3b305"
+    "89c48ccf46b0e4fb"
   "#notice-a-computer-that-stops-reporting":
-    "bab1f76afa9a90de"
+    "75b1c3455d39dc60"
   "#what-the-audit-log-leaves-out":
     "b8c39dcd133b423f"
-  "#infinitary-is-its-own-harness":
-    "d9d106eb6360d399"
+  "#miko-crew-is-its-own-harness":
+    "c06cfa972243a2f0"
   "#carry-over-a-claude-code-or-codex-policy":
-    "574e2da20251fd52"
+    "f7f0e8d2b3d20afd"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
-title: Gérer Infinitary dans votre organisation
+    "dba99cbbaee5bf9e"
+title: Gérer Miko Crew dans votre organisation
 description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, limitez les sites qu’ouvre le navigateur de l’équipage et les comptes auxquels il se connecte, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, limitez les serveurs MCP qu’il joint, les compétences qu’il lit et la provenance de ses procédures et panneaux, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
 ---
 
-Cette page s’adresse à l’administrateur des ordinateurs sur lesquels tourne Infinitary.
-Une stratégie que vous fixez désactive des parties d’Infinitary sur un ordinateur que vous gérez, et ni la personne qui l’utilise ni les projets sur lesquels il travaille ne peuvent les réactiver.
-Infinitary n’a besoin pour cela d’aucun compte ni d’aucun serveur de notre part : chaque ordinateur lit la stratégie à des endroits où seul un administrateur peut écrire.
+Cette page s’adresse à l’administrateur des ordinateurs sur lesquels tourne Miko Crew.
+Une stratégie que vous fixez désactive des parties de Miko Crew sur un ordinateur que vous gérez, et ni la personne qui l’utilise ni les projets sur lesquels il travaille ne peuvent les réactiver.
+Miko Crew n’a besoin pour cela d’aucun compte ni d’aucun serveur de notre part : chaque ordinateur lit la stratégie à des endroits où seul un administrateur peut écrire.
 
 ## Ce que vous pouvez désactiver {#what-you-can-turn-off}
 
@@ -88,14 +88,14 @@ Chaque réglage est un interrupteur : `true` désactive sa partie, et `false`, o
 | --- | --- |
 | `disableBrowser` | Le navigateur de l’équipage. Aucune tâche n’ouvre de page web dans un navigateur à elle, et une tâche n’a pas d’onglet **Navigateur**. Un navigateur déjà ouvert se ferme. |
 | `disableRemoteAccess` | Toute connexion depuis ou vers un autre appareil. Téléphones, tablettes et autres ordinateurs ne peuvent ni se jumeler ni se connecter, et Tailscale intégré, les connexions par SSH, les copies du second gardées sur un autre ordinateur et les notifications sur le téléphone s’arrêtent. Seules la fenêtre et la ligne de commande de cet ordinateur atteignent son second. |
-| `disableDiagnostics` | Les Diagnostics. Infinitary ne garde et n’envoie aucun diagnostic depuis cet ordinateur ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
+| `disableDiagnostics` | Les Diagnostics. Miko Crew ne garde et n’envoie aucun diagnostic depuis cet ordinateur ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
 | `disableUsageConnection` | Les rapports d’utilisation propres à la personne. Aucune connexion de rapports ne peut être ajoutée ou modifiée dans les Réglages, et celle déjà enregistrée n’envoie rien, tandis que **Retirer** reste proposé. Une configuration de rapports d’entreprise dans les réglages gérés de Claude Code n’est pas cette connexion et continue d’envoyer ses rapports. |
 
 Chaque ordinateur lit sa propre stratégie.
 Quand une tâche tourne sur un autre ordinateur de la personne, elle suit la plus stricte des stratégies des deux ordinateurs, si bien qu’une stratégie sur l’ordinateur où vit le second vaut aussi pour le travail qu’il envoie ailleurs.
 Les Diagnostics et la connexion de rapports d’utilisation n’envoient que depuis l’ordinateur où vit le second, donc `disableDiagnostics` et `disableUsageConnection` s’appliquent là.
 
-Une version d’Infinitary qui ne connaît pas une clé la liste dans les Réglages et ne désactive rien pour elle.
+Une version de Miko Crew qui ne connaît pas une clé la liste dans les Réglages et ne désactive rien pour elle.
 
 ## N’autoriser que certains types de connexion à distance {#allow-only-some-kinds-of-remote-connection}
 
@@ -123,18 +123,18 @@ Sous Windows, régler cette stratégie sur **Désactivé**, ou l’activer sans 
 ## Demander à la personne avant qu’un autre appareil pilote un ordinateur {#ask-the-person-before-another-device-drives-a-computer}
 
 Un interrupteur de plus, `requireLocalApproval`, laisse l’accès à distance actif mais demande d’abord.
-Sur un ordinateur dont la propre stratégie le met à `true`, aucun autre appareil ne pilote Infinitary sur place tant que la personne devant cet ordinateur n’a pas donné son accord :
+Sur un ordinateur dont la propre stratégie le met à `true`, aucun autre appareil ne pilote Miko Crew sur place tant que la personne devant cet ordinateur n’a pas donné son accord :
 
-- le second d’un autre ordinateur qui y ouvre une conversation de l’équipage, lui envoie des messages, en copie un fichier ou y met à jour Infinitary ;
+- le second d’un autre ordinateur qui y ouvre une conversation de l’équipage, lui envoie des messages, en copie un fichier ou y met à jour Miko Crew ;
 - une fenêtre sur un autre ordinateur, ou un téléphone ou une tablette, qui pilote le second qui y vit.
 
-La personne répond dans la fenêtre d’Infinitary sur cet ordinateur, dans une notification du système avec **Autoriser** et **Pas maintenant**, ou, sur un ordinateur sans écran, avec `work allow` et `work end` dans un terminal.
+La personne répond dans la fenêtre de Miko Crew sur cet ordinateur, dans une notification du système avec **Autoriser** et **Pas maintenant**, ou, sur un ordinateur sans écran, avec `work allow` et `work end` dans un terminal.
 Un programme lancé par l’équipage ne peut pas répondre.
 Un accord nomme l’appareil qui l’a demandé et dure 8 heures, sauf si la personne y met fin plus tôt dans les Réglages ou avec `work end`.
 Une mise à jour demande à chaque fois, en nommant la version présente et celle qu’elle deviendrait.
 Dans un terminal, `work allow --update` autorise cette seule mise à jour.
 Pendant qu’un ordinateur attend, la tâche de l’autre appareil affiche **En attente d’un accord sur** cet ordinateur.
-Après **Pas maintenant**, une tâche qu’Infinitary a placée de lui-même passe sur un autre ordinateur, et une tâche que tu as mise sur cet ordinateur attend dans la Réserve jusqu’à ce que tu la démarres.
+Après **Pas maintenant**, une tâche que Miko Crew a placée de lui-même passe sur un autre ordinateur, et une tâche que tu as mise sur cet ordinateur attend dans la Réserve jusqu’à ce que tu la démarres.
 
 ## Modes d’approbation et revue automatique {#approval-modes-and-automatic-review}
 
@@ -204,13 +204,13 @@ Ils s’exécutent avant les hooks propres à chaque personne, à chaque action 
 ```
 
 Chaque événement contient des groupes de hooks, et le `matcher` de chaque groupe nomme les actions qu’il couvre sur chaque modèle, comme `Bash` pour les commandes shell ou `Edit|Write` pour les modifications et les nouveaux fichiers.
-Infinitary exécute les hooks `command` à `PreToolUse`, avant une action, et à `PostToolUse`, après elle ; Réglages indique qu’un hook de tout autre événement ou type ne s’exécute pas.
+Miko Crew exécute les hooks `command` à `PreToolUse`, avant une action, et à `PostToolUse`, après elle ; Réglages indique qu’un hook de tout autre événement ou type ne s’exécute pas.
 Un hook répond comme dans Claude Code : avant une action, le code de sortie 2 ou `deny` l’arrête, et `ask` la retient jusqu’à l’accord de la personne ; après une action, le code de sortie 2 ou `block` fait échouer son résultat.
 Un hook qui ne peut pas démarrer, ou qui dépasse son `timeout` en secondes (60 s’il est absent), arrête l’action, ou fait échouer son résultat après elle.
 
 Installez chaque programme qu’exécute un hook à un chemin absolu, dans un dossier où seuls les administrateurs peuvent écrire, car quiconque peut modifier le programme décide de ce que fait le hook.
-Un hook qu’Infinitary ne peut pas exécuter tel qu’il est écrit arrête chaque action qu’il couvre, pour qu’une erreur ne laisse jamais passer une action : un programme ou un script nommé sans son chemin absolu, un fichier du dossier du projet, un `matcher` qui n’est pas une expression régulière, ou un `timeout` qui n’est pas entre 1 et 600 secondes.
-Infinitary ne lit pas le filtre `if` de Claude Code, donc un hook qui en a un s’exécute à chaque action que couvre son `matcher`.
+Un hook que Miko Crew ne peut pas exécuter tel qu’il est écrit arrête chaque action qu’il couvre, pour qu’une erreur ne laisse jamais passer une action : un programme ou un script nommé sans son chemin absolu, un fichier du dossier du projet, un `matcher` qui n’est pas une expression régulière, ou un `timeout` qui n’est pas entre 1 et 600 secondes.
+Miko Crew ne lit pas le filtre `if` de Claude Code, donc un hook qui en a un s’exécute à chaque action que couvre son `matcher`.
 
 Les hooks de chaque endroit sont réunis, et chaque hook s’exécute une seule fois, quel que soit le nombre d’endroits qui le nomment.
 Un endroit qui ne peut pas être lu n’ajoute aucun hook et active `allowManagedHooksOnly`.
@@ -249,11 +249,11 @@ Tant que `allowedMcpServers` est défini, une commande qui définit `PATH` ou un
 Un serveur que la liste omet ne peut pas être ajouté, et un serveur ajouté plus tôt s’arrête et affiche **Bloqué par votre organisation**, en gardant ses clés et sa connexion, jusqu’à ce que la personne le retire ou que vous l’autorisiez.
 La ligne de Google affiche **Bloqué par votre organisation** quand la liste n’autorise aucun des services de Google, et sa connexion est conservée ; tant que la liste en autorise certains, les actions de l’équipage sur les autres sont refusées.
 Sous Windows, écrivez chaque entrée sous forme de texte JSON sur une ligne à part, comme `{"serverUrl":"https://mcp.notion.com/*"}`.
-Infinitary ne lit que ces clés : `allowedMcpServers` et `deniedMcpServers` dans les réglages gérés de Claude Code limitent Claude Code, pas Infinitary.
+Miko Crew ne lit que ces clés : `allowedMcpServers` et `deniedMcpServers` dans les réglages gérés de Claude Code limitent Claude Code, pas Miko Crew.
 Chaque exemple contient les deux listes : dans le profil Mac, supprimez les deux lignes du commentaire qui les entoure, où chaque entrée est un `<dict>` dans un `<array>` ; sous Windows, activez **Allow only some MCP servers** et **Block some MCP tools** ; avec des fichiers, ajoutez `mcp-servers.json` à `managed-policy.d`.
 Remplacez les entrées de l’exemple par les vôtres, car tant que vous ne l’avez pas fait, la liste n’autorise que les serveurs qu’elle nomme.
 
-### Les adresses des connexions MCP propres à Infinitary {#the-addresses-of-infinitarys-own-mcp-connections}
+### Les adresses des connexions MCP propres à Miko Crew {#the-addresses-of-miko-crews-own-mcp-connections}
 
 Slack, les services de Google et les choix Notion, Linear et Atlassian des Réglages se connectent à ces adresses, si bien qu’une liste n’autorise chacun d’eux que si une entrée correspond à son adresse :
 
@@ -278,8 +278,8 @@ Une connexion Google sans Drive ne joint que Gmail et Calendar, et sa ligne rest
 Toute autre façon d’écrire une adresse sur cet ordinateur est refusée avant toute connexion : `[::1]`, une autre adresse `127.`, `0.0.0.0`, un autre nom pour cet ordinateur, une adresse sans port et un port inférieur à 1024.
 Un serveur ajouté plus tôt à une telle adresse reste listé avec **Retirer** mais ne démarre pas, et un serveur déjà en cours s’arrête, jusqu’à ce que la personne le retire ou que la clé disparaisse.
 Une page de connexion sur cet ordinateur qu’un serveur indique est soumise à la même règle.
-Un serveur qu’Infinitary démarre comme programme n’est pas joint à une adresse, donc cette clé ne le touche pas ; `allowedMcpServers` le limite.
-Les écouteurs propres à Infinitary sur cet ordinateur, comme celui auquel revient une connexion, ne sont pas des serveurs MCP et restent tels quels.
+Un serveur que Miko Crew démarre comme programme n’est pas joint à une adresse, donc cette clé ne le touche pas ; `allowedMcpServers` le limite.
+Les écouteurs propres à Miko Crew sur cet ordinateur, comme celui auquel revient une connexion, ne sont pas des serveurs MCP et restent tels quels.
 
 ## Désactiver les compétences et les ressources propres à la personne {#turn-off-skills-and-the-persons-own-resources}
 
@@ -289,7 +289,7 @@ Trois autres interrupteurs décident de ce qu’un équipier lit en plus de sa t
 | --- | --- |
 | `disablePersonalResources` | Les instructions et compétences globales propres à la personne, et ses propres procédures, copies de procédures intégrées comprises. Une procédure intégrée qu’une copie remplaçait est de nouveau servie à sa place, et la copie d’une procédure intégrée est refusée. |
 | `disableClaudePluginSkills` | Les compétences des plugins Claude Code que la personne a activés. |
-| `disableRepositorySkills` | Les compétences des dossiers propres à un projet, sur chaque modèle. Le `AGENTS.md` du projet, ou son `CLAUDE.md` s’il n’en a pas, se charge toujours, tout comme les procédures que sert Infinitary. |
+| `disableRepositorySkills` | Les compétences des dossiers propres à un projet, sur chaque modèle. Le `AGENTS.md` du projet, ou son `CLAUDE.md` s’il n’en a pas, se charge toujours, tout comme les procédures que sert Miko Crew. |
 
 Une conversation de l’équipage lit ces clés à son ouverture, donc un changement s’applique au prochain démarrage d’une tâche, et une conversation déjà ouverte garde ce qu’elle a lu.
 Une tâche les suit sur chaque ordinateur où elle tourne, et un ordinateur qui exécute du travail sous `disablePersonalResources` ne lit aucune des ressources de la personne, ni la copie envoyée depuis l’ordinateur du second ni les siennes.
@@ -387,7 +387,7 @@ Chaque entrée est une ligne de texte :
 
 Une liste vide n’autorise aucun endroit, et un endroit illisible n’en autorise aucun non plus.
 Quand plusieurs endroits fixent la liste, une source doit correspondre à une entrée dans chacun.
-Infinitary vérifie la source avant de récupérer quoi que ce soit, puis de nouveau quand la personne appuie sur **L’ajouter**.
+Miko Crew vérifie la source avant de récupérer quoi que ce soit, puis de nouveau quand la personne appuie sur **L’ajouter**.
 Une procédure ou un panneau ajouté plus tôt depuis un endroit que la liste exclut cesse de fonctionner, et les Réglages l’affichent comme **Bloqué par votre organisation** avec **Retirer**.
 Les procédures intégrées continuent de fonctionner, tout comme les procédures et panneaux que la personne crée.
 Chaque exemple contient la liste : dans le profil Mac, supprimez les deux lignes du commentaire qui l’entoure ; sous Windows, activez **Allow runbooks and panels only from some places** (n’autoriser les procédures et les panneaux que depuis certains endroits) et mettez une entrée par ligne ; avec les fichiers, ajoutez `install-sources.json` à `managed-policy.d`.
@@ -405,8 +405,8 @@ Chacun contient aussi des exemples des hooks de votre organisation, d’une list
 
 ## Où se trouve la stratégie {#where-the-policy-lives}
 
-Infinitary lit chacun des endroits ci-dessous qui contient une stratégie, à chaque démarrage et de nouveau dans les 30 secondes suivant un changement, sans redémarrage.
-Rien dans le dossier personnel de la personne ni dans les données propres à Infinitary n’est jamais lu comme une stratégie.
+Miko Crew lit chacun des endroits ci-dessous qui contient une stratégie, à chaque démarrage et de nouveau dans les 30 secondes suivant un changement, sans redémarrage.
+Rien dans le dossier personnel de la personne ni dans les données propres à Miko Crew n’est jamais lu comme une stratégie.
 
 | Ordinateur | Endroit | Qui l’écrit |
 | --- | --- | --- |
@@ -428,7 +428,7 @@ Un profil installé pour un seul compte ne s’applique qu’à ce compte.
 ### Sous Windows {#on-windows}
 
 Copiez `Infinitary.admx` dans `C:\Windows\PolicyDefinitions` et `Infinitary.adml` dans `C:\Windows\PolicyDefinitions\en-US`, ou dans le magasin central de votre domaine.
-Les stratégies apparaissent alors sous **Modèles d’administration** → **Infinitary**, à la fois sous Configuration ordinateur et sous Configuration utilisateur.
+Les stratégies apparaissent alors sous **Modèles d’administration** → **Miko Crew**, à la fois sous Configuration ordinateur et sous Configuration utilisateur.
 **Activé** écrit la valeur `1`, qui désactive sa partie, et **Désactivé** écrit `0`, qui ne désactive rien.
 **Limit the crew's approval modes** (limiter les modes d’approbation de l’équipage) prend les modes autorisés à raison d’un par ligne, **Automatic review rules** (règles de revue automatique) prend les règles de chaque liste à raison d’une par ligne, et **Run your organization's hooks** (exécuter les hooks de votre organisation) prend les hooks en texte JSON sur une seule ligne, comme le montre son explication.
 Sans les modèles, fixez vous-même chaque interrupteur comme `REG_DWORD` valant `1` sous l’une ou l’autre clé de stratégie, `allowedApprovalModes` comme `REG_MULTI_SZ` de modes, `autoReview` comme une sous-clé qui contient, pour chaque liste, un `REG_MULTI_SZ` de règles nommé d’après la liste, et `hooks` comme `REG_SZ` qui contient le texte JSON des hooks.
@@ -495,7 +495,7 @@ Fixez une deuxième clé pour passer à une nouvelle sans interruption.
 
 ### Comment chaque ordinateur la lit {#how-each-computer-reads-it}
 
-Chaque ordinateur lit l’adresse au démarrage d’Infinitary, puis toutes les `policyRefreshMinutes`, sans rien dans la requête qui nomme l’ordinateur ou la personne.
+Chaque ordinateur lit l’adresse au démarrage de Miko Crew, puis toutes les `policyRefreshMinutes`, sans rien dans la requête qui nomme l’ordinateur ou la personne.
 Il se connecte directement, sans proxy, et ne suit pas de redirection.
 Il n’applique une copie que si une clé fixée vérifie sa signature, que son numéro de série n’est pas inférieur au dernier appliqué et qu’elle n’a pas expiré, et il garde la dernière copie valide, qui s’applique encore tant que l’adresse est injoignable, jusqu’à son `expires`.
 Avant la première copie valide, et quand une réponse est mal signée, plus ancienne ou expirée, l’adresse compte comme illisible, ce qui désactive chaque partie.
@@ -508,8 +508,8 @@ Réglages → **Général** affiche **Défini par votre organisation**, uniqueme
 Rien n’y peut être modifié dans l’app.
 Un endroit illisible, ainsi que les clés ou valeurs que cette version ne connaît pas, ont chacun leur propre ligne.
 
-<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Infinitary et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
-<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Infinitary et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
+<img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Miko Crew et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
+<img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Miko Crew et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
 
 - Avec le navigateur de l’équipage désactivé, une tâche n’a pas d’onglet **Navigateur**, et un équipier qui demande un navigateur apprend que votre organisation l’a désactivé.
   Les connexions aux sites web gardées d’avant restent listées dans les Réglages, avec **Retirer** toujours proposé.
@@ -540,13 +540,13 @@ Voir [Réglages](/fr/settings/#general) pour le reste de Général, et [Ce qui q
 - L’app iPhone et iPad ne lit aucune stratégie qui lui soit propre : elle affiche un ordinateur dont l’accès à distance est désactivé comme hors de portée, sans nommer la stratégie.
 - Avec l’accès à distance désactivé, l’ordinateur joint toujours les fournisseurs d’IA que vous utilisez et les hébergeurs des projets, et recherche toujours les mises à jour.
 - Avec `disableRepositorySkills` activé, le `AGENTS.md` ou le `CLAUDE.md` d’un projet parvient toujours en entier à chaque équipier, et le shell d’un équipier peut toujours lire n’importe quel fichier du projet, y compris le fichier d’une compétence.
-- `allowedMcpServers` et `deniedMcpTools` ne limitent que les connexions MCP : GitHub, GitLab, GitHub Enterprise, Bitbucket et la commande Infinitary ne sont pas des connexions MCP et restent tels quels.
+- `allowedMcpServers` et `deniedMcpTools` ne limitent que les connexions MCP : GitHub, GitLab, GitHub Enterprise, Bitbucket et la commande Miko Crew ne sont pas des connexions MCP et restent tels quels.
 - Le shell d’un équipier peut lancer tout programme que son mode d’approbation lui permet, y compris un client MCP ou le programme propre d’un serveur, et aucune clé MCP ne le voit ; `allowedApprovalModes`, `autoReview` et `hooks` limitent ce que lance le shell.
 - Les équipiers Claude ne chargent jamais le `.mcp.json` d’un projet, les connecteurs claude.ai de la personne ni les serveurs MCP de ses plugins Claude Code, quoi que dise la stratégie.
 
 ## Envoyer l’utilisation, les erreurs et un journal d’audit à votre collecteur {#send-usage-errors-and-an-audit-log-to-your-collector}
 
-Infinitary envoie au collecteur OpenTelemetry de votre organisation ce qu’il vous faut pour le faire tourner sur de nombreux ordinateurs : l’utilisation de chaque fournisseur d’IA, les erreurs, un signal de vie, et un journal d’audit de ce que l’équipage a fait en dehors des projets de la personne.
+Miko Crew envoie au collecteur OpenTelemetry de votre organisation ce qu’il vous faut pour le faire tourner sur de nombreux ordinateurs : l’utilisation de chaque fournisseur d’IA, les erreurs, un signal de vie, et un journal d’audit de ce que l’équipage a fait en dehors des projets de la personne.
 Il n’a pour cela aucun réglage qui lui soit propre : il lit la configuration des rapports dans les réglages gérés de Claude Code, le fichier qu’un administrateur utilise déjà pour recueillir les rapports de Claude Code lui-même.
 Il lit ce fichier lui-même, si bien qu’un ordinateur sur lequel personne n’utilise Claude Code ni ne s’y connecte envoie aussi ses rapports.
 Rien dans les réglages propres à la personne ne passe outre, et elle ne peut pas le retirer dans l’app.
@@ -565,7 +565,7 @@ Placez le fichier là où Claude Code lit ses réglages gérés sur chaque syst�
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
 | Linux | `/etc/claude-code/managed-settings.json` |
 
-Infinitary lit les mêmes réglages quand votre service de gestion des appareils les livre d’une autre façon que Claude Code lit, comme un profil Mac pour `com.anthropic.claudecode` ou le registre Windows.
+Miko Crew lit les mêmes réglages quand votre service de gestion des appareils les livre d’une autre façon que Claude Code lit, comme un profil Mac pour `com.anthropic.claudecode` ou le registre Windows.
 Téléchargez un exemple pour commencer :
 
 - [Réglages gérés pour un Mac ou Linux](/policy/claude-code/managed-settings.json) (`claude-code/managed-settings.json`)
@@ -598,24 +598,24 @@ Téléchargez un exemple pour commencer :
 | `otelHeadersHelper` | Une commande qui affiche les en-têtes que demande votre collecteur, comme un jeton. |
 
 Le client de Claude Code lui-même lit le même fichier et envoie ses propres rapports, si bien que le travail de chaque fournisseur arrive sous les mêmes noms.
-Un fichier de réglages gérés qui utilise `policyHelper` n’envoie rien depuis Infinitary, puisque ce que décide cet assistant ne lui est jamais connu.
+Un fichier de réglages gérés qui utilise `policyHelper` n’envoie rien depuis Miko Crew, puisque ce que décide cet assistant ne lui est jamais connu.
 
 ### Garder le jeton du collecteur hors du fichier {#keep-the-collectors-token-out-of-the-file}
 
 Le fichier de réglages gérés doit être lisible par chaque compte qui utilise l’ordinateur, si bien qu’un jeton qui y est écrit, par exemple dans `OTEL_EXPORTER_OTLP_HEADERS`, peut être lu par chaque compte local.
 Utilisez plutôt `otelHeadersHelper` : une commande qui affiche un objet JSON d’en-têtes, comme `{"Authorization": "Bearer …"}`.
-Infinitary la lance comme le fait Claude Code, au premier envoi puis toutes les 29 minutes, si bien qu’elle peut fournir un jeton de courte durée.
+Miko Crew la lance comme le fait Claude Code, au premier envoi puis toutes les 29 minutes, si bien qu’elle peut fournir un jeton de courte durée.
 Faites-lui prendre son jeton à un endroit que seuls les bons comptes peuvent lire, comme votre service de gestion des appareils ou le propre certificat de l’ordinateur, plutôt que dans un fichier que chaque compte peut lire.
 Claude Code n’utilise les en-têtes de la commande qu’avec `http/protobuf` et `http/json` ; gardez donc le protocole des exemples si vous en utilisez une.
 
 ### Ce qui arrive {#what-arrives}
 
-Chaque enregistrement porte `infinitary.computer` (`home` pour l’ordinateur où vit le second, `work` pour un ordinateur qui fait tourner ses tâches), le nom de l’ordinateur dans `host.name`, le compte sous lequel tourne Infinitary dans `user.name`, et l’adresse e-mail de connexion à Claude Code de la personne dans `user.email` quand il y en a une.
+Chaque enregistrement porte `mikocrew.computer` (`home` pour l’ordinateur où vit le second, `work` pour un ordinateur qui fait tourner ses tâches), le nom de l’ordinateur dans `host.name`, le compte sous lequel tourne Miko Crew dans `user.name`, et l’adresse e-mail de connexion à Claude Code de la personne dans `user.email` quand il y en a une.
 
 - **Utilisation** : les métriques `claude_code.cost.usage` et `claude_code.token.usage` et un enregistrement de journal `claude_code.api_request` pour chaque appel d’IA, chacun avec son `provider`, comme Claude Code nomme les siens.
-- **Erreurs** : un enregistrement de journal `infinitary.error` pour chaque étape échouée du second ou d’un équipier, chaque tâche qui se termine en échec, et chaque plantage des processus propres à Infinitary, avec `error.source`, `error.kind`, le rôle, le fournisseur et le modèle.
+- **Erreurs** : un enregistrement de journal `mikocrew.error` pour chaque étape échouée du second ou d’un équipier, chaque tâche qui se termine en échec, et chaque plantage des processus propres à Miko Crew, avec `error.source`, `error.kind`, le rôle, le fournisseur et le modèle.
   Avec `OTEL_LOG_TOOL_DETAILS` activée, il ajoute le `message` de l’erreur, avec les clés masquées et coupé à 1 000 caractères.
-- **Signal de vie** : la métrique `infinitary.heartbeat` toutes les 5 minutes, et `infinitary.report.waiting` (« Repérer un ordinateur qui cesse d’envoyer ses rapports » ci-dessous).
+- **Signal de vie** : la métrique `mikocrew.heartbeat` toutes les 5 minutes, et `mikocrew.report.waiting` (« Repérer un ordinateur qui cesse d’envoyer ses rapports » ci-dessous).
 - **Événements d’audit** : des enregistrements de journal nommés ci-dessous.
 
 ### Les événements d’audit {#the-audit-events}
@@ -625,30 +625,30 @@ Chacun porte aussi :
 
 | Champ | Contient |
 | --- | --- |
-| `infinitary.audit.id` | Un identifiant par événement, le même sur chaque collecteur qu’il atteint, pour qu’un doublon puisse être écarté. |
-| `infinitary.task.id`, `infinitary.task.key` | La tâche à laquelle il appartient. |
-| `infinitary.role` | `firstmate` ou `crewmate`. |
-| `infinitary.harness` | `pi`, `claude` ou `antigravity`. |
+| `mikocrew.audit.id` | Un identifiant par événement, le même sur chaque collecteur qu’il atteint, pour qu’un doublon puisse être écarté. |
+| `mikocrew.task.id`, `mikocrew.task.key` | La tâche à laquelle il appartient. |
+| `mikocrew.role` | `firstmate` ou `crewmate`. |
+| `mikocrew.harness` | `pi`, `claude` ou `antigravity`. |
 
 Les événements et leurs propres champs, et ce que `OTEL_LOG_TOOL_DETAILS` ajoute à chacun :
 
-- `infinitary.browser.page` : chaque page que le navigateur de l’équipage a ouverte ou s’est vu refuser.
+- `mikocrew.browser.page` : chaque page que le navigateur de l’équipage a ouverte ou s’est vu refuser.
   Il porte le site dans `url.domain`, `browser.outcome` (`opened` ou `refused`) et, pour un refus, la raison dans `browser.refusal`.
   Le réglage ajoute l’adresse complète dans `url.full`.
-- `infinitary.browser.download` : chaque téléchargement, une fois à son début et une fois à sa fin (`download.phase`).
+- `mikocrew.browser.download` : chaque téléchargement, une fois à son début et une fois à sa fin (`download.phase`).
   Il porte `url.domain`, `file.size`, `download.outcome` (`completed`, `cancelled`, `interrupted` ou `not-saved`) et, à la fin d’un téléchargement terminé, le SHA-256 du fichier dans `file.hash.sha256`.
   Le réglage ajoute `url.full` et le nom du fichier dans `file.name`.
-- `infinitary.integration.call` : chaque appel d’intégration.
+- `mikocrew.integration.call` : chaque appel d’intégration.
   Il porte `integration.kind`, `integration.connection`, `integration.action`, `integration.effect` (`reads`, `changes` ou `sends`), `integration.caller`, le oui qui l’a laissé s’exécuter dans `integration.approval`, et `integration.outcome` (`ran`, `refused`, `unknown` ou `asked`).
   Le réglage ajoute l’entrée de l’appel dans `integration.input`, coupée à 2 000 caractères.
 - `claude_code.tool_result` avec `tool_name` `Bash` : chaque commande shell que le second ou un équipier a demandée, comme Claude Code envoie les siennes.
-  Il porte `tool_use_id`, `success`, `duration_ms`, `tool_parameters` avec le nom du programme dans `bash_command`, et le code de sortie dans `infinitary.shell.exit_code` quand il est connu.
-  Le réglage ajoute la commande complète et sa description à `tool_parameters` dans `full_command` et `description`, de même qu’à `tool_input`, et le dossier relatif au projet dans `infinitary.shell.folder` ; la commande est coupée à 2 000 caractères.
-- `infinitary.shell.job_end` : une commande qui a continué de tourner en arrière-plan, quand elle se termine.
-  Il porte `tool_use_id`, `infinitary.shell.job_id`, `infinitary.shell.exit_code`, `success` et `duration_ms`.
+  Il porte `tool_use_id`, `success`, `duration_ms`, `tool_parameters` avec le nom du programme dans `bash_command`, et le code de sortie dans `mikocrew.shell.exit_code` quand il est connu.
+  Le réglage ajoute la commande complète et sa description à `tool_parameters` dans `full_command` et `description`, de même qu’à `tool_input`, et le dossier relatif au projet dans `mikocrew.shell.folder` ; la commande est coupée à 2 000 caractères.
+- `mikocrew.shell.job_end` : une commande qui a continué de tourner en arrière-plan, quand elle se termine.
+  Il porte `tool_use_id`, `mikocrew.shell.job_id`, `mikocrew.shell.exit_code`, `success` et `duration_ms`.
 
-Les clés, jetons et mots de passe qu’Infinitary reconnaît sont masqués avant toute coupe, et le nom d’utilisateur et le mot de passe d’une adresse sont retirés.
-Une tâche qui tourne sur Claude n’envoie aucun `claude_code.tool_result` d’Infinitary : le client de Claude Code lui-même en envoie un pour chacune de ses commandes, selon le même `OTEL_LOG_TOOL_DETAILS`.
+Les clés, jetons et mots de passe que Miko Crew reconnaît sont masqués avant toute coupe, et le nom d’utilisateur et le mot de passe d’une adresse sont retirés.
+Une tâche qui tourne sur Claude n’envoie aucun `claude_code.tool_result` de Miko Crew : le client de Claude Code lui-même en envoie un pour chacune de ses commandes, selon le même `OTEL_LOG_TOOL_DETAILS`.
 
 ### Transmettre les événements d’audit à votre SIEM {#forward-audit-events-to-your-siem}
 
@@ -662,11 +662,11 @@ processors:
     logs:
       log_record:
         - >-
-          not (body == "infinitary.browser.page"
-          or body == "infinitary.browser.download"
-          or body == "infinitary.integration.call"
+          not (body == "mikocrew.browser.page"
+          or body == "mikocrew.browser.download"
+          or body == "mikocrew.integration.call"
           or body == "claude_code.tool_result"
-          or body == "infinitary.shell.job_end")
+          or body == "mikocrew.shell.job_end")
 
 service:
   pipelines:
@@ -682,11 +682,11 @@ Remplacez les adresses de l’exemple par les vôtres, et définissez `SIEM_TOKE
 
 ### Repérer un ordinateur qui cesse d’envoyer ses rapports {#notice-a-computer-that-stops-reporting}
 
-Chaque ordinateur envoie `infinitary.heartbeat` au démarrage d’Infinitary puis toutes les 5 minutes, avec `host.name`, `user.name`, la version dans `infinitary.version`, une empreinte de la stratégie qu’il lit dans `infinitary.policy.digest` et les parties que la stratégie désactive dans `infinitary.policy.on`.
+Chaque ordinateur envoie `mikocrew.heartbeat` au démarrage de Miko Crew puis toutes les 5 minutes, avec `host.name`, `user.name`, la version dans `mikocrew.version`, une empreinte de la stratégie qu’il lit dans `mikocrew.policy.digest` et les parties que la stratégie désactive dans `mikocrew.policy.on`.
 Déclenchez une alerte pour un ordinateur dont le signal de vie s’arrête plus longtemps que vous ne vous attendez à ce qu’un ordinateur soit en veille ou éteint, et pour une empreinte qui diffère du reste de son groupe, signe d’une stratégie que quelqu’un a modifiée ou retirée.
 
-Quand votre collecteur est injoignable, Infinitary garde sur l’ordinateur ce qu’il enverrait, jusqu’à 7 jours ou 100 Mo, l’envoie dès que le collecteur répond, puis envoie un `infinitary.error` avec `error.kind` `report_dropped` qui compte ce qu’il a dû laisser tomber.
-`infinitary.report.waiting` compte les lots en attente, si bien qu’un trou suivi d’une rafale signale une panne, et non un ordinateur devenu silencieux.
+Quand votre collecteur est injoignable, Miko Crew garde sur l’ordinateur ce qu’il enverrait, jusqu’à 7 jours ou 100 Mo, l’envoie dès que le collecteur répond, puis envoie un `mikocrew.error` avec `error.kind` `report_dropped` qui compte ce qu’il a dû laisser tomber.
+`mikocrew.report.waiting` compte les lots en attente, si bien qu’un trou suivi d’une rafale signale une panne, et non un ordinateur devenu silencieux.
 Après une minute d’envois échoués, Réglages → **Utilisation** indique à la personne que les rapports n’atteignent pas votre collecteur.
 
 ### Ce que le journal d’audit laisse de côté {#what-the-audit-log-leaves-out}
@@ -700,10 +700,10 @@ Après une minute d’envois échoués, Réglages → **Utilisation** indique à
 - La fin d’une commande en arrière-plan arrêtée quand sa tâche se termine.
 - Les utilisations des Secrets et les fusions : Secrets garde son propre historique des utilisations.
 
-## Infinitary est son propre environnement d’exécution {#infinitary-is-its-own-harness}
+## Miko Crew est son propre environnement d’exécution {#miko-crew-is-its-own-harness}
 
-Infinitary est l’environnement d’exécution dans lequel travaillent son second et son équipage.
-Il fait tourner des modèles par d’autres programmes — Pi à l’intérieur d’Infinitary, et les programmes Claude Code et Antigravity que la personne a installés — mais il ne confie pas l’équipage à la stratégie propre de chaque programme.
+Miko Crew est l’environnement d’exécution dans lequel travaillent son second et son équipage.
+Il fait tourner des modèles par d’autres programmes — Pi à l’intérieur de Miko Crew, et les programmes Claude Code et Antigravity que la personne a installés — mais il ne confie pas l’équipage à la stratégie propre de chaque programme.
 Vous fixez les règles de l’équipage à un seul endroit, la stratégie de cette page, et les mêmes règles valent quel que soit le modèle ou le fournisseur sur lequel une tâche tourne.
 
 ### Reprendre une stratégie Claude Code ou Codex {#carry-over-a-claude-code-or-codex-policy}
@@ -711,69 +711,69 @@ Vous fixez les règles de l’équipage à un seul endroit, la stratégie de cet
 Chaque contrôle ci-dessous correspond au réglage Claude Code ou Codex placé à côté, pour qu’une stratégie existante puisse être réécrite ici.
 
 - **Où vous fixez les règles**
-  - Infinitary : la stratégie de cette page, sous forme de profil de configuration Mac, de stratégie de groupe Windows, de fichier de stratégie ou d’adresse de stratégie.
+  - Miko Crew : la stratégie de cette page, sous forme de profil de configuration Mac, de stratégie de groupe Windows, de fichier de stratégie ou d’adresse de stratégie.
   - Claude Code : les réglages gérés, sous forme de `managed-settings.json`, de profil de gestion des appareils, de registre Windows ou de réglages gérés par serveur.
   - Codex : `requirements.toml` et la configuration gérée.
 - **Comment les endroits se combinent**
-  - Infinitary : la valeur la plus stricte de tous les endroits l’emporte, et un endroit illisible compte comme le plus strict.
+  - Miko Crew : la valeur la plus stricte de tous les endroits l’emporte, et un endroit illisible compte comme le plus strict.
   - Claude Code : le niveau géré passe avant tous les autres niveaux de réglages.
   - Codex : les exigences limitent ce que la configuration peut choisir.
 - **Quels modes d’approbation sont autorisés**
-  - Infinitary : `allowedApprovalModes`.
+  - Miko Crew : `allowedApprovalModes`.
   - Claude Code : `permissions.disableBypassPermissionsMode` et `permissions.disableAutoMode`.
   - Codex : `allowed_approval_policies` et `allowed_approvals_reviewers`.
 - **Quand l’équipage demande à une personne**
-  - Infinitary : **Actions de l’équipage**, avec **Accès complet**, **Revue automatique** ou **Demander d’abord**, une carte pour tout ce qui est sensible ou coûteux, et le clic d’une personne pour chaque fusion.
+  - Miko Crew : **Actions de l’équipage**, avec **Accès complet**, **Revue automatique** ou **Demander d’abord**, une carte pour tout ce qui est sensible ou coûteux, et le clic d’une personne pour chaque fusion.
   - Claude Code : les modes de permission (`defaultMode`) et les règles `ask`.
   - Codex : `approval_policy`.
 - **Les règles du relecteur automatique**
-  - Infinitary : `autoReview`.
+  - Miko Crew : `autoReview`.
   - Claude Code : `autoMode`, avec les mêmes quatre listes.
   - Codex : `guardian_policy_config` d’Auto-review.
 - **Chaque action d’un équipier**
-  - Infinitary : une vérification avant chaque action sur chaque modèle, où les lectures et les modifications dans la copie du projet propre à l’équipier s’exécutent, et où le mode d’approbation décide du reste.
+  - Miko Crew : une vérification avant chaque action sur chaque modèle, où les lectures et les modifications dans la copie du projet propre à l’équipier s’exécutent, et où le mode d’approbation décide du reste.
   - Claude Code : les hooks `PreToolUse` et les règles de permission (`permissions.allow`, `ask` et `deny`).
   - Codex : la politique d’approbation et le bac à sable.
 - **Les hooks qui vérifient chaque action**
-  - Infinitary : `hooks`, sous la forme de Claude Code, et `allowManagedHooksOnly`, sur chaque modèle.
+  - Miko Crew : `hooks`, sous la forme de Claude Code, et `allowManagedHooksOnly`, sur chaque modèle.
   - Claude Code : `hooks` et `allowManagedHooksOnly` dans les réglages gérés.
   - Codex : pas d’équivalent.
 - **Ce que l’équipage peut toucher**
-  - Infinitary : chaque équipier travaille dans sa propre copie du projet, et Infinitary n’a pas de bac à sable à lui.
+  - Miko Crew : chaque équipier travaille dans sa propre copie du projet, et Miko Crew n’a pas de bac à sable à lui.
   - Claude Code : `sandbox` et les règles de permission.
   - Codex : `allowed_permission_profiles` ou `allowed_sandbox_modes`.
 - **Quels outils extérieurs sont atteints**
-  - Infinitary : les intégrations, chaque action autorisée toujours, pour une tâche, une fois, ou demandée à chaque fois.
+  - Miko Crew : les intégrations, chaque action autorisée toujours, pour une tâche, une fois, ou demandée à chaque fois.
   - Claude Code : `allowedMcpServers` et `deniedMcpServers`.
   - Codex : `mcp_servers`.
 - **Le navigateur de l’équipage et les connexions depuis d’autres appareils**
-  - Infinitary : `disableBrowser` et `disableRemoteAccess`.
+  - Miko Crew : `disableBrowser` et `disableRemoteAccess`.
   - Claude Code et Codex : pas d’équivalent.
 - **Quel modèle tourne**
-  - Infinitary : les comptes que la personne connecte, et les modèles qu’Infinitary choisit parmi eux.
+  - Miko Crew : les comptes que la personne connecte, et les modèles que Miko Crew choisit parmi eux.
   - Claude Code : `model` et `availableModels`.
   - Codex : `model`.
 - **Les relevés d’utilisation pour votre entreprise**
-  - Infinitary : une configuration de rapports Claude Code dans les réglages gérés continue d’envoyer ses rapports, et `disableUsageConnection` désactive ceux propres à la personne.
+  - Miko Crew : une configuration de rapports Claude Code dans les réglages gérés continue d’envoyer ses rapports, et `disableUsageConnection` désactive ceux propres à la personne.
   - Claude Code : les clés de rapport de `env` et `otelHeadersHelper`.
   - Codex : `otel`.
 
-Les exigences de Codex ne sont pas lues : un modèle Codex tourne dans Infinitary, par Pi, où la stratégie de cette page est la seule.
+Les exigences de Codex ne sont pas lues : un modèle Codex tourne dans Miko Crew, par Pi, où la stratégie de cette page est la seule.
 Réécrivez ici une stratégie Codex existante ; tant que vous ne l’avez pas fait, un modèle Codex ne suit que la stratégie de cette page.
 
 ### Ce que Claude Code et Antigravity appliquent encore {#what-claude-code-and-antigravity-still-enforce}
 
-Deux des programmes par lesquels Infinitary fait tourner des modèles sont des programmes complets avec leur propre stratégie d’entreprise, qu’ils appliquent dans chaque session quoi que demande Infinitary.
+Deux des programmes par lesquels Miko Crew fait tourner des modèles sont des programmes complets avec leur propre stratégie d’entreprise, qu’ils appliquent dans chaque session quoi que demande Miko Crew.
 Un modèle sur l’un d’eux répond à deux stratégies, celle de cette page et celle de son programme ; un modèle par Pi ne répond qu’à celle de cette page.
 
 - **Claude Code** lit ses réglages gérés dans chaque session : ses règles `deny` et `ask`, ses hooks, son bac à sable, ses listes de serveurs MCP, les règles `autoMode` de son mode auto et les modes de permission qu’il accepte.
-  Infinitary ne lui demande qu’un mode que ces réglages autorisent : le contournement des permissions quand il est autorisé, sinon le mode auto, sinon le mode qui demande d’abord, où chaque action autre qu’une lecture ou une modification dans la copie du projet propre à l’équipier attend le oui de la personne sur une carte.
+  Miko Crew ne lui demande qu’un mode que ces réglages autorisent : le contournement des permissions quand il est autorisé, sinon le mode auto, sinon le mode qui demande d’abord, où chaque action autre qu’une lecture ou une modification dans la copie du projet propre à l’équipier attend le oui de la personne sur une carte.
   Les réglages gérés par serveur peuvent n’atteindre Claude Code qu’après son démarrage : quand ils désactivent le contournement des permissions, le Claude Code d’un équipier passe au mode qu’ils autorisent et l’équipier continue de travailler.
   Une action que Claude Code retient pour une personne ne s’exécute qu’après le oui de la personne sur une carte.
-  Quand votre stratégie Claude Code impose le mode auto, le propre relecteur de Claude décide de chaque action, avec vos règles `autoReview` qui lui sont passées comme son réglage `autoMode`, et le relecteur d’Infinitary n’est pas sollicité en plus, si bien que deux revues ne s’empilent jamais.
+  Quand votre stratégie Claude Code impose le mode auto, le propre relecteur de Claude décide de chaque action, avec vos règles `autoReview` qui lui sont passées comme son réglage `autoMode`, et le relecteur de Miko Crew n’est pas sollicité en plus, si bien que deux revues ne s’empilent jamais.
   Réglages → **Général** nomme une stratégie Claude Code qui désactive le contournement des permissions, et indique dans quel mode travaillent les équipiers Claude.
 - **Antigravity** fait tourner sa propre boucle d’agent sous le compte Google de la personne et les conditions de Google.
-  Il demande à Infinitary avant chaque action, et Infinitary répond à chacune par la même vérification que pour tout autre modèle, avec son propre relecteur en **Revue automatique**.
+  Il demande à Miko Crew avant chaque action, et Miko Crew répond à chacune par la même vérification que pour tout autre modèle, avec son propre relecteur en **Revue automatique**.
   Une action qu’Antigravity refuse de lui-même reste refusée.
 
-Infinitary n’assouplit jamais la stratégie de l’un ou l’autre programme : il ne passe aucun réglage qui l’affaiblisse, et n’exécute jamais une action refusée par un autre chemin.
+Miko Crew n’assouplit jamais la stratégie de l’un ou l’autre programme : il ne passe aucun réglage qui l’affaiblisse, et n’exécute jamais une action refusée par un autre chemin.

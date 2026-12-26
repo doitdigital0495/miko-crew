@@ -80,7 +80,7 @@ import com.google.zxing.common.HybridBinarizer
 import java.util.concurrent.Executors
 
 /**
- * The first screen: the greeting, that the app needs Infinitary on a computer with a link to get it, the ways in, scanning
+ * The first screen: the greeting, that the app needs Miko Crew on a computer with a link to get it, the ways in, scanning
  * the computer's code, pasting its link or joining by its address, the sample to look around first, and Nearby. Every control is a Tab stop
  * that Enter or Space presses.
  */
@@ -140,16 +140,16 @@ fun JoinScreen(home: PhoneHome) {
                 Spacer(Modifier.size(PhoneTheme.space2))
                 Text(PhoneMessages.`phoneJoinWelcomeLine`(), style = PhoneFonts.callout, color = palette.secondary, textAlign = TextAlign.Center)
                 Spacer(Modifier.size(PhoneTheme.space3))
-                // Without Infinitary on a computer there is nothing to join, so the screen says so, and where to get it, first.
+                // Without Miko Crew on a computer there is nothing to join, so the screen says so, and where to get it, first.
                 Text(PhoneMessages.`phoneJoinNeedsComputer`(), style = PhoneFonts.caption, color = palette.secondary, textAlign = TextAlign.Center)
                 // A phone with no app for https links makes openUri throw, as a card link would; the press then does nothing.
                 val links = LocalUriHandler.current
                 Text(
-                    PhoneMessages.`phoneJoinGetInfinitary`(), style = PhoneFonts.caption, color = palette.accent, textAlign = TextAlign.Center,
+                    PhoneMessages.`phoneJoinGetMikoCrew`(), style = PhoneFonts.caption, color = palette.accent, textAlign = TextAlign.Center,
                     modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
                         .clickable(role = Role.Button) { runCatching { links.openUri(PhoneContract.downloadsPage) } }
                         .padding(horizontal = PhoneTheme.space2, vertical = PhoneTheme.space3)
-                        .wrapContentHeight(Alignment.CenterVertically).testTag("get-infinitary"),
+                        .wrapContentHeight(Alignment.CenterVertically).testTag("get-miko-crew"),
                 )
             }
             Spacer(Modifier.size(PhoneTheme.space3))
@@ -221,7 +221,7 @@ private fun WayIn(icon: ImageVector, title: String, line: String, tag: String, e
     }
 }
 
-/** Nearby is one plain line under the list: the way to find a computer, or each computer announcing Infinitary. */
+/** Nearby is one plain line under the list: the way to find a computer, or each computer announcing Miko Crew. */
 @Composable
 private fun NearbyLine(found: List<NearbyComputer>, refused: Boolean, onScan: () -> Unit) {
     val palette = LocalPalette.current

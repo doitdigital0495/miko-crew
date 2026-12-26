@@ -1,32 +1,32 @@
 ---
 source:
   start:
-    "78e6646d23bafc62"
+    "4467a90431a8b51d"
   "#when-a-new-version-is-out":
-    "d311cf916f598c83"
+    "60c47aa26b5e9584"
   "#a-mac-copy-from-the-downloads-page":
-    "fd5b2b314d8b1410"
+    "8bce4d8078600ce1"
   "#a-mac-copy-from-homebrew":
-    "c6ad36d0920072a7"
+    "01543bf8dff334d3"
   "#linux":
-    "e0ce30057f1435ea"
+    "75bb3bfdfc7007aa"
   "#windows":
-    "87eab9a58ad7fddf"
+    "98fb1f93516bb77f"
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "1405c36a95fea1a7"
-  "#remove-infinitary":
-    "6e29f8f528dc984c"
+    "77bb816f1c0af595"
+  "#remove-miko-crew":
+    "a9f6e33831a98126"
   "#what-deletes-your-saved-work":
-    "349e8a9a01aed78c"
-  "#reset-infinitary":
-    "a7ac295a17a2ec48"
-title: 更新和移除 Infinitary
-description: 每种安装方式如何获得新的稳定版，以及如何移除 Infinitary 并保留你已保存的工作。
+    "f88a164f3e32925d"
+  "#reset-miko-crew":
+    "80958896b036b1c1"
+title: 更新和移除 Miko Crew
+description: 每种安装方式如何获得新的稳定版，以及如何移除 Miko Crew 并保留你已保存的工作。
 ---
 
-Infinitary 每隔几个小时检查一次是否有新的稳定版。
+Miko Crew 每隔几个小时检查一次是否有新的稳定版。
 检查不会下载任何东西，在你选择之前也不会安装任何东西。
 更新会保留你已保存的工作。
 
@@ -40,28 +40,28 @@ Infinitary 每隔几个小时检查一次是否有新的稳定版。
 
 - 设置 → **通用** 中 **版本** 下的 **检查更新**。
 - 命令搜索中的 **检查更新**。
-- 在 Mac 上，Infinitary 菜单中的 **检查更新…**。
+- 在 Mac 上，Miko Crew 菜单中的 **检查更新…**。
 
-接下来该做什么，取决于你是怎么安装 Infinitary 的。
+接下来该做什么，取决于你是怎么安装 Miko Crew 的。
 
 ## 从下载页面获得的 Mac 版本 {#a-mac-copy-from-the-downloads-page}
 
 1. 点击 **更新并重启**。
-2. Infinitary 下载新版本，并检查它的校验和与 Apple 签名。
+2. Miko Crew 下载新版本，并检查它的校验和与 Apple 签名。
 3. 它会保存你的船员的工作。
    正在运行的工作会先完成手头在做的事，所以不会丢失任何东西。
-4. Infinitary 以新版本重新启动，并恢复更新期间暂停的工作。
+4. Miko Crew 以新版本重新启动，并恢复更新期间暂停的工作。
 
 在它等待正在运行的工作期间，**稍后更新** 会先搁置这次更新，直到你再次选择它。
 你的工作继续进行。
 
-如果 2 分钟后仍有工作在运行，Infinitary 会让它在原处停下并进行更新。
+如果 2 分钟后仍有工作在运行，Miko Crew 会让它在原处停下并进行更新。
 这些工作会在重启后继续。
 
-如果 Infinitary 没能完成重启，按钮会显示 **重启**。
+如果 Miko Crew 没能完成重启，按钮会显示 **重启**。
 等你正在运行的工作停下后，再点击一次。
 
-Infinitary 只会在“应用程序”文件夹中自行更新。
+Miko Crew 只会在“应用程序”文件夹中自行更新。
 如果它是从磁盘映像运行的，请把它拖进“应用程序”，推出磁盘映像，然后打开“应用程序”中的那一份。
 
 ## 从 Homebrew 获得的 Mac 版本 {#a-mac-copy-from-homebrew}
@@ -74,18 +74,18 @@ brew update && brew upgrade --cask infinitary-labs/tap/infinitary
 ```
 
 在“终端”中运行它。
-Homebrew 在替换 Infinitary 时会退出它，所以完成后请再次打开 Infinitary。
+Homebrew 在替换 Miko Crew 时会退出它，所以完成后请再次打开 Miko Crew。
 
 ## Linux {#linux}
 
 - **Ubuntu、Debian、Fedora 和 openSUSE**，使用 .deb 或 .rpm 软件包：点击 **安装**。
-  Infinitary 会下载新版本，检查它，保存你的船员的工作并请求你的密码，然后重新启动。
+  Miko Crew 会下载新版本，检查它，保存你的船员的工作并请求你的密码，然后重新启动。
   要让它不再请求你的密码，请在 **安装** 旁勾选一次 **从现在起，安装更新时不再需要密码**。
   只有这一次会请求你的密码，之后的更新都无需密码即可安装，从另一台电脑更新或在你添加的电脑上也是如此。
   在没有屏幕的电脑上，用 **拷贝这一行** 拷贝设置 → **通用** 在 **版本** 下显示的那行命令，在那台电脑的终端中运行一次。
-  **版本** 下的 **关闭** 会从下一次更新起重新请求密码，移除 Infinitary 也会移除这项权限。
+  **版本** 下的 **关闭** 会从下一次更新起重新请求密码，移除 Miko Crew 也会移除这项权限。
 - **AppImage**：点击 **安装**。
-  Infinitary 会用新版本替换 AppImage 文件并重新启动，不需要密码。
+  Miko Crew 会用新版本替换 AppImage 文件并重新启动，不需要密码。
   它需要能够修改 AppImage 所在的文件夹。
 - **Arch、Omarchy 和 NixOS** 通过各自的软件包管理器更新。
   通知中会显示命令，并带有 **复制命令**；请在终端中运行它。
@@ -96,8 +96,8 @@ Homebrew 在替换 Infinitary 时会退出它，所以完成后请再次打开 I
 ## Windows {#windows}
 
 1. 点击 **更新并重启**。
-2. Infinitary 下载新的安装程序，检查它的校验和，并保存船员的工作。
-3. Infinitary 关闭，安装程序替换它，然后新版本的 Infinitary 再次打开。
+2. Miko Crew 下载新的安装程序，检查它的校验和，并保存船员的工作。
+3. Miko Crew 关闭，安装程序替换它，然后新版本的 Miko Crew 再次打开。
 
 如果安装无法完成，什么都不会改变，船员的工作会继续进行。
 
@@ -127,55 +127,55 @@ Homebrew 在替换 Infinitary 时会退出它，所以完成后请再次打开 I
 当那个应用无法自己更新时，例如来自 .deb 或 .rpm 软件包、需要输入密码的副本，它的那一行和一张卡片会说明要在那里做什么。
 
 在控制你的大副的电脑上，你也可以更新大副所在的电脑。
-设置 → **通用** 有一行对应那台电脑上的 Infinitary。
+设置 → **通用** 有一行对应那台电脑上的 Miko Crew。
 当那台电脑有更新准备好时，点击 **更新** 加上它的名称。
-Infinitary 会先询问：它会列出重新启动前要完成的正在运行的工作，并说明如果新版本无法启动，需要有人在那台电脑旁。
+Miko Crew 会先询问：它会列出重新启动前要完成的正在运行的工作，并说明如果新版本无法启动，需要有人在那台电脑旁。
 在保存这些工作期间，**稍后更新** 会搁置这次更新。
 你的手机也可以开始那次更新，在它先询问你之后。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)和 [iPhone 和 iPad](/zh-hans/iphone-and-ipad/)。
 
-## 移除 Infinitary {#remove-infinitary}
+## 移除 Miko Crew {#remove-miko-crew}
 
-移除应用不会动你已保存的工作，所以再次安装 Infinitary 后，会从你离开的地方继续。
+移除应用不会动你已保存的工作，所以再次安装 Miko Crew 后，会从你离开的地方继续。
 如果这台电脑为另一台电脑运行工作，请先在设置 → **设备** 中点击 **离开**。
 
-- **从下载页面获得的 Mac 版本**：退出 Infinitary，把它从“应用程序”移到废纸篓。
+- **从下载页面获得的 Mac 版本**：退出 Miko Crew，把它从“应用程序”移到废纸篓。
 - **从 Homebrew 获得的 Mac 版本**：在“终端”中运行 `brew uninstall --cask infinitary`。
   千万不要加 `--zap`：它会删除你已保存的工作。
 - **Linux**：用你安装它时所用的软件安装器或软件包管理器移除软件包。
   如果是 AppImage，删除这个文件即可。
-- **Windows**：在 Windows 设置 → **应用** → **已安装的应用** 中，从 Infinitary 的菜单里选择 **卸载**。
+- **Windows**：在 Windows 设置 → **应用** → **已安装的应用** 中，从 Miko Crew 的菜单里选择 **卸载**。
 
 你已保存的工作留在 Mac 上的 `~/Library/Application Support/infinitary` 中，Linux 上的 `~/.config/infinitary` 中，以及 Windows 上的 `%APPDATA%\infinitary` 中。
 
 ### 什么会删除你已保存的工作 {#what-deletes-your-saved-work}
 
-这些操作会删除那个文件夹，Infinitary 保存在其中的内容也会随之消失：
+这些操作会删除那个文件夹，Miko Crew 保存在其中的内容也会随之消失：
 
 - `brew uninstall --zap`。
 - 同时移除应用支持文件的卸载工具。
 - 把这个文件夹本身移到废纸篓，或者删除它。
-- **重置 Infinitary**，它就是用来重新开始的：请参阅[重置 Infinitary](#reset-infinitary)。
+- **重置 Miko Crew**，它就是用来重新开始的：请参阅[重置 Miko Crew](#reset-miko-crew)。
 
 在一台为另一台电脑运行工作的电脑上，那个文件夹存放着这台电脑自己的密钥、它的工作副本和它的任务文件。
 没有了它，这台电脑会作为一个新条目重新加入，它还没带回的工作就此丢失。
 请参阅[一台电脑出现了两次](/zh-hans/troubleshooting/#a-computer-is-listed-twice)。
 
-## 重置 Infinitary {#reset-infinitary}
+## 重置 Miko Crew {#reset-miko-crew}
 
-**重置 Infinitary** 是设置 → **通用** 中的一行，它让这台电脑上的 Infinitary 回到刚安装时的样子，并保留应用本身。
-它会删除 Infinitary 在这台电脑上保存的一切，包括任务、登录、机密、设置和已配对的设备。
+**重置 Miko Crew** 是设置 → **通用** 中的一行，它让这台电脑上的 Miko Crew 回到刚安装时的样子，并保留应用本身。
+它会删除 Miko Crew 在这台电脑上保存的一切，包括任务、登录、机密、设置和已配对的设备。
 你自己文件夹中的项目会保留所有文件和提交。
 如果只想清除任务，请使用它上面那一行的 **清除任务数据**。
 
 1. 点击 **重置**。
-   Infinitary 会说明它要删除什么，以及有多少个进行中的任务会停止。
-2. 点击 **重置 Infinitary**，或点击 **全部保留** 以不做任何更改。
+   Miko Crew 会说明它要删除什么，以及有多少个进行中的任务会停止。
+2. 点击 **重置 Miko Crew**，或点击 **全部保留** 以不做任何更改。
 3. 按电脑要求的方式确认是你本人，例如用触控 ID 或密码。
-4. Infinitary 退出，然后像刚安装时一样在欢迎界面打开。
+4. Miko Crew 退出，然后像刚安装时一样在欢迎界面打开。
 
 为另一台电脑运行工作的电脑，会在重置时离开那台电脑。
-在控制你的大副的电脑上，这一行会重置两台电脑上的 Infinitary：这台电脑，以及大副所在的电脑。
+在控制你的大副的电脑上，这一行会重置两台电脑上的 Miko Crew：这台电脑，以及大副所在的电脑。
 如果大副所在的电脑没有回应，两台电脑都不会重置。
 
-Infinitary 无法打开时，你仍然可以重置它：请参阅 [Infinitary 无法启动](/zh-hans/troubleshooting/#infinitary-could-not-start)。
+Miko Crew 无法打开时，你仍然可以重置它：请参阅 [Miko Crew 无法启动](/zh-hans/troubleshooting/#miko-crew-could-not-start)。

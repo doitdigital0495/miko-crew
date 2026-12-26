@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "crewmates",
       "title": "Finished Claude conversations no longer stay in memory",
-      "body": "Infinitary now lets go of a Claude conversation's history once that conversation ends, so its memory use no longer grows with every Claude conversation it has run since it started.",
+      "body": "Miko Crew now lets go of a Claude conversation's history once that conversation ends, so its memory use no longer grows with every Claude conversation it has run since it started.",
       "noPicture": "This lowers the app's memory use without changing anything on screen.",
       "provenance": { "origin": "change" }
     }

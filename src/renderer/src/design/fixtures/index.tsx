@@ -9,7 +9,7 @@ import { UiKitGallery } from "./UiKitGallery";
  * The design fixture seam: it mounts the library gallery as a real side
  * panel AND, outside any panel, at the same width, so the promise personal
  * panels rest on can be seen component by component: a component renders
- * the same wherever it is used, so a panel built from `@infinitary/ui` cannot
+ * the same wherever it is used, so a panel built from `@mikocrew/ui` cannot
  * drift from the app.
  *
  * The panel is registered through the ordinary `registerPlugin` door with a
@@ -20,8 +20,8 @@ import { UiKitGallery } from "./UiKitGallery";
  * product path ever writes - nothing here reaches a captain's app.
  */
 
-export const DESIGN_FIXTURES_KEY = "infinitary.designFixtures";
-/** The same switch under Firstmate 3000's name, from before the Infinitary rename. */
+export const DESIGN_FIXTURES_KEY = "mikocrew.designFixtures";
+/** The same switch under Firstmate 3000's name, from before the Miko Crew rename. */
 const OLDER_DESIGN_FIXTURES_KEY = "fm3000.designFixtures";
 
 export function designFixturesEnabled(): boolean {

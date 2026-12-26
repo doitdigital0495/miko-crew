@@ -17,9 +17,9 @@ import { ANDROID_APP_FIXTURES, ANDROID_ASSETS, ANDROID_KIT_FIXTURES, keepGenerat
  */
 function androidCopy(file: string): string {
   const name = file.slice(file.lastIndexOf("/") + 1);
-  if (file.startsWith("ios/Infinitary/InfinitaryApp/")) return `${ANDROID_ASSETS}/${name}`;
-  if (file.startsWith("ios/Infinitary/InfinitaryTests/")) return `${ANDROID_APP_FIXTURES}/${name}`;
-  if (file.startsWith("ios/Infinitary/InfinitaryKit/Tests/")) return `${ANDROID_KIT_FIXTURES}/${name}`;
+  if (file.startsWith("ios/MikoCrew/MikoCrewApp/")) return `${ANDROID_ASSETS}/${name}`;
+  if (file.startsWith("ios/MikoCrew/MikoCrewTests/")) return `${ANDROID_APP_FIXTURES}/${name}`;
+  if (file.startsWith("ios/MikoCrew/MikoCrewKit/Tests/")) return `${ANDROID_KIT_FIXTURES}/${name}`;
   throw new Error(`No Android place for ${file}`);
 }
 
@@ -128,7 +128,7 @@ try {
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
   const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const outputs = {
-    "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
+    "ios/MikoCrew/MikoCrewApp/PhoneSceneData.generated.json": {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
       firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
       targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
@@ -144,25 +144,25 @@ try {
       largeFleet: LARGE_FLEET,
       fixedStars: { ...FIXED_STARS, corners: CORNERS, rho: RHO, jitter: JITTER, stepDeg: STEP_DEG, narrowStepDeg: NARROW_STEP_DEG, roomPx: ROOM_PX, reachDeg: REACH_DEG },
     },
-    "ios/Infinitary/InfinitaryTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
+    "ios/MikoCrew/MikoCrewTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
       [0, 0.05, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1].map((progress) => ({ emote, progress, frame: replyFrame(emote, progress) }))),
-    "ios/Infinitary/InfinitaryTests/PhoneCinchTraces.generated.json": cinchTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneFocusLight.generated.json": focusLightTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
-    "ios/Infinitary/InfinitaryTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
-    "ios/Infinitary/InfinitaryTests/PhoneOrbitSeats.generated.json": orbitSeats(),
-    "ios/Infinitary/InfinitaryTests/PhoneFixedStars.generated.json": fixedStarReadings(),
-    "ios/Infinitary/InfinitaryTests/PhoneLargeFleet.generated.json": largeFleetReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskFacts.generated.json": taskFactReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskList.generated.json": taskListReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneTaskRecord.generated.json": taskRecordReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneRowMoves.generated.json": taskMoveReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneCardDeparture.generated.json": departureReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelOrder.generated.json": panelOrderReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelProjects.generated.json": panelProjectsReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneLinkedWords.generated.json": addressReadings(),
-    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneProjectFocus.generated.json": projectFocusReadings(),
+    "ios/MikoCrew/MikoCrewTests/PhoneCinchTraces.generated.json": cinchTraces(),
+    "ios/MikoCrew/MikoCrewTests/PhoneFocusLight.generated.json": focusLightTraces(),
+    "ios/MikoCrew/MikoCrewTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
+    "ios/MikoCrew/MikoCrewTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
+    "ios/MikoCrew/MikoCrewTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
+    "ios/MikoCrew/MikoCrewTests/PhoneOrbitSeats.generated.json": orbitSeats(),
+    "ios/MikoCrew/MikoCrewTests/PhoneFixedStars.generated.json": fixedStarReadings(),
+    "ios/MikoCrew/MikoCrewTests/PhoneLargeFleet.generated.json": largeFleetReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneTaskFacts.generated.json": taskFactReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneTaskList.generated.json": taskListReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneTaskRecord.generated.json": taskRecordReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneRowMoves.generated.json": taskMoveReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneCardDeparture.generated.json": departureReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhonePanelOrder.generated.json": panelOrderReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhonePanelProjects.generated.json": panelProjectsReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneLinkedWords.generated.json": addressReadings(),
+    "ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhoneProjectFocus.generated.json": projectFocusReadings(),
   };
   /**
    * INF-7045's plan, part 2: thread replies as the computer splits them at the addresses the opener takes
@@ -640,7 +640,7 @@ try {
     const { now, min, project, row, started, idle, running, done } = boardRows();
     const keyed = (n: number, key: string, projectId: string, title: string, patch: Record<string, unknown> = {}) =>
       row(n, title, { key: `${key}-${n}`, projectId, ...patch });
-    const projects = [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", "harbour"),
+    const projects = [project("p-inf", "INF", "Miko Crew", "infinitary"), project("p-har", "HAR", "Harbour", "harbour"),
       project("p-web", "WEB", "Website", "website"), { ...project("p-old", "OLD", "Old site", "old-site"), archived: true },
       project("p-scr", "SCR", "Scratch", null), project("p-ws", "WS", "Workspace", "workspace", "personal"),
       project("p-own", "OWN", "Your notes", "notes", "personal")];
@@ -758,9 +758,9 @@ try {
       row(2911, "Survey the harbour floor", { ...done(60), pinnedAt: now - 25 * min }),
     ];
     // The board's read time, which the week's rule (`closedPastWeek`) reads.
-    const several = { at: now, tasks, projects: [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", "harbour")] };
-    const single = { at: now, tasks, projects: [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", null)] };
-    // INF-6620 piece 5: the tag row and a pressed tag, read where Infinitary is the only project with tags, and where
+    const several = { at: now, tasks, projects: [project("p-inf", "INF", "Miko Crew", "infinitary"), project("p-har", "HAR", "Harbour", "harbour")] };
+    const single = { at: now, tasks, projects: [project("p-inf", "INF", "Miko Crew", "infinitary"), project("p-har", "HAR", "Harbour", null)] };
+    // INF-6620 piece 5: the tag row and a pressed tag, read where Miko Crew is the only project with tags, and where
     // both have tags, so no row shows and a tag asked for is let go, as the Mac's panel lets go of it.
     const tag = (id: string, name: string) => ({ id: `tag-${id}`, name, description: `Tasks about ${name}.`, revision: 1, tasks: 0 });
     const projectTags = [tag("bug", "bug"), tag("feature", "feature"), tag("idea", "idea")];
@@ -774,9 +774,9 @@ try {
     };
     const taggedTasks = tasks.map(tagged);
     const taggedEarlier = earlier.map(tagged);
-    const oneTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Infinitary", "infinitary"), tags: projectTags },
+    const oneTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Miko Crew", "infinitary"), tags: projectTags },
       project("p-har", "HAR", "Harbour", "harbour")] };
-    const bothTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Infinitary", "infinitary"), tags: projectTags },
+    const bothTagged = { at: now, tasks: taggedTasks, projects: [{ ...project("p-inf", "INF", "Miko Crew", "infinitary"), tags: projectTags },
       { ...project("p-har", "HAR", "Harbour", "harbour"), tags: [tag("lamp", "lamp")] }] };
     type Board = NowBoard;
     const read = (name: string, board: typeof several, query: string, found: TaskView[], asked: string | null = null,
@@ -825,7 +825,7 @@ try {
         ...posture({ state: "idle", reason: "inactive", outside: "@alice", review: { state: "required", who: "@alice" } }) }),
       row(2961, "Merge the search fix", { ...started(30),
         ...posture({ state: "idle", reason: "inactive", outside: "@bob", review: { state: "changes", who: "@bob" } }) }),
-    ], projects: [project("p-inf", "INF", "Infinitary", "infinitary")] };
+    ], projects: [project("p-inf", "INF", "Miko Crew", "infinitary")] };
     return { readings: [read("several projects", several, "", []), read("one project", single, "", []),
       read("tasks resting at Working's end", resting, "", []),
       read("a search", several, "HARBOUR", earlier),

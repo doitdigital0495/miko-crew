@@ -48,13 +48,13 @@ test("crew labels default to model names, change at once and survive restart ind
     await expect(crewModelNames(page)).toHaveCount(6);
     await expect(crewModelName(page, "label-crew-0")).toHaveText(expected[0]);
     await expect(crewModelName(page, "label-crew-1")).toHaveText(expected[1]);
-    const view = await page.evaluate(() => window.infinitary.models.slots());
+    const view = await page.evaluate(() => window.mikocrew.models.slots());
     const rows = [...view.models, ...view.byName];
     for (const model of fixture.models)
       expect(
         rows.find((row) => row.provider === model.provider && row.id === model.id)?.label,
       ).toBe(model.label);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((task) => task.id === "label-crew-0")?.model).toBe(
       `${fixture.models[0].provider}/${fixture.models[0].id}`,
     );
@@ -111,7 +111,7 @@ test("crew labels default to model names, change at once and survive restart ind
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .crewLabels,
       )
       .toBe("key");
@@ -149,7 +149,7 @@ test("crew labels default to model names, change at once and survive restart ind
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .showCrewModelNames,
       )
       .toBe(false);
@@ -165,7 +165,7 @@ test("crew labels default to model names, change at once and survive restart ind
     });
     await setThemeViaSettings(page, "light");
     expect(
-      (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .showCrewModelNames,
     ).toBe(false);
     await app.close();
@@ -187,11 +187,11 @@ test("crew labels default to model names, change at once and survive restart ind
       .toBe(6);
     await expect(crewModelNames(app.page)).toHaveCount(0);
     expect(
-      (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .showCrewModelNames,
     ).toBe(false);
     evidence.hiddenAfterRestart =
-      (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .showCrewModelNames === false;
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
     await app.page.getByRole("tab", { name: "Appearance", exact: true }).click();
@@ -203,14 +203,14 @@ test("crew labels default to model names, change at once and survive restart ind
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .showCrewModelNames,
       )
       .toBe(true);
     await app.page.keyboard.press("Escape");
     await expect(crewModelNames(app.page)).toHaveCount(6);
     evidence.shownAgain =
-      (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .showCrewModelNames === true;
     writeFileSync(
       test.info().outputPath("crew-model-labels/behavior.json"),
@@ -250,7 +250,7 @@ test("labels switched off stay off while the crew grows past twelve and back", a
     await app.page.keyboard.press("Escape");
   };
   const showNames = async () =>
-    (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+    (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
       .showCrewModelNames;
   try {
     const { page } = app;
@@ -264,12 +264,12 @@ test("labels switched off stay off while the crew grows past twelve and back", a
     await send(`${CANCEL_PROMPT_MARKER}${title}`);
     // The closing note hides the stage (INF-547), so its painted crew
     // count may still be thirteen. Dismiss the note before reading the stage.
-    const notes = () => app.page.evaluate(() => window.infinitary.cards.list());
+    const notes = () => app.page.evaluate(() => window.mikocrew.cards.list());
     await expect
       .poll(async () => (await notes()).map((card) => card.author))
       .toEqual(["firstmate"]);
     const [note] = await notes();
-    await app.page.evaluate((id) => window.infinitary.cards.noteDone(id), note?.id ?? "");
+    await app.page.evaluate((id) => window.mikocrew.cards.noteDone(id), note?.id ?? "");
     await expect.poll(notes).toEqual([]);
     await expect.poll(onStage, { timeout: 30_000 }).toBe(count);
     // The captain's off survived both changes.

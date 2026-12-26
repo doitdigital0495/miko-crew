@@ -21,7 +21,7 @@ function field(): HTMLTextAreaElement {
 
 test("clicking submit leaves the prompt ready for the next typed turn", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
@@ -39,7 +39,7 @@ test("clicking submit leaves the prompt ready for the next typed turn", async ()
   await expect.poll(() => field().value).toBe("");
   await expect.element(field()).toHaveFocus();
   expect(
-    bridge.requests("inf:converse").map(([turn]) => (typeof turn === "string" ? turn : turn.text)),
+    bridge.requests("miko:converse").map(([turn]) => (typeof turn === "string" ? turn : turn.text)),
   ).toEqual(["First question", "Follow-up question"]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

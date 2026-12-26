@@ -360,7 +360,7 @@ function SoundRows() {
   const setAmbientMusic = useShellStore((s) => s.setAmbientMusic);
   const ambientVolume = useShellStore((s) => s.ambientVolume);
   const setAmbientVolume = useShellStore((s) => s.setAmbientVolume);
-  // A style a newer Infinitary saved shows, and plays, as the default.
+  // A style a newer Miko Crew saved shows, and plays, as the default.
   const own = useShellStore((s) => s.ambientOwnStyles);
   const style = ambientStyleIn(
     useShellStore((s) => s.ambientStyle),

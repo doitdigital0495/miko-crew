@@ -19,11 +19,11 @@ import { openSize, openWindow } from "./window";
 test("a slow answer shows the other ways alone, then the address form in their place", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", []);
+  bridge.answer("miko:devices:list", []);
   const read = held<DeviceAddresses>();
-  bridge.answer("inf:devices:addresses", () => read.promise);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:addresses", () => read.promise);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
@@ -35,14 +35,14 @@ test("a slow answer shows the other ways alone, then the address form in their p
     .poll(() => document.activeElement)
     .toBe(button(pending, m.settingsDevicesAddByLink()));
   expect(document.querySelector("#device-remote-login")).toBeNull();
-  expect(bridge.requests("inf:devices:nearby").filter(([watching]) => watching)).toEqual([]);
+  expect(bridge.requests("miko:devices:nearby").filter(([watching]) => watching)).toEqual([]);
   read.resolve(ADDRESSES);
   const field = await shown("#device-remote-login");
   await expect.poll(() => document.activeElement).toBe(field);
   const form = await shown("[data-device-address-question]");
   const ways = form.querySelector("[data-device-other-ways]") as HTMLElement;
   expect(ways.textContent).toContain(m.settingsDevicesAddOtherWays());
-  await expect.poll(() => bridge.requests("inf:devices:nearby")).toContainEqual([true]);
+  await expect.poll(() => bridge.requests("miko:devices:nearby")).toContainEqual([true]);
   await userEvent.click(button(form, m.settingsDevicesCancel()));
   await gone("[data-device-address-question]");
   expect(unansweredOf(bridge)).toEqual([]);

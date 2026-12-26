@@ -105,7 +105,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
   ) => Promise<DeviceView | RemoteLoginPasswordQuestion | RemoteLoginConfirmQuestion>;
   /**
    * Whether this computer has a Firstmate for that computer's system: its own,
-   * or the one published for it (docs/devices.md, "Infinitary for another system").
+   * or the one published for it (docs/devices.md, "Miko Crew for another system").
    */
   canSend?: (device: DeviceView) => boolean;
   /**
@@ -122,7 +122,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    */
   download?: (device: DeviceView) => Promise<UpdateDownload | null>;
   /**
-   * This Mac's version of Infinitary's Ubuntu package, got and checked
+   * This Mac's version of Miko Crew's Ubuntu package, got and checked
    * (`FarBuilds.for`), as the package install order names it: its size and
    * SHA-256, or why it could not be had (docs/devices.md, "Updating a
    * package over the connection").
@@ -131,7 +131,7 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
     chip: DeviceChip,
   ) => Promise<{ size: number; sha256: string } | { refusal: RemoteLoginRefusal }>;
   /**
-   * The line that updates Infinitary's system package of `kind` there by
+   * The line that updates Miko Crew's system package of `kind` there by
    * hand to this Mac's version, from where that package is published; null
    * for an unpublished version, or a lookup that did not answer.
    */

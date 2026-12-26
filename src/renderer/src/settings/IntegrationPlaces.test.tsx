@@ -13,7 +13,7 @@ import { ActionPlaceKept } from "./IntegrationPlaces";
 /**
  * INF-9048: Settings -> Integrations shows under an action that Gmail stopped
  * asking, and once the action is Always allowed it says sends go with no
- * question, since Gmail keeps the choice and Infinitary no longer asks.
+ * question, since Gmail keeps the choice and Miko Crew no longer asks.
  */
 
 const SEND: IntegrationActionView = {
@@ -34,7 +34,7 @@ function text(action: IntegrationActionView, asker?: string): string {
 }
 
 describe("the Always choice a place keeps, under its action in Settings", () => {
-  it("says Gmail stopped asking and Infinitary still asks while the action is Asks you, and that sends go unasked once it is Always allowed", () => {
+  it("says Gmail stopped asking and Miko Crew still asks while the action is Asks you, and that sends go unasked once it is Always allowed", () => {
     const date = formatDate(KEPT.at, { dateStyle: "medium" });
     const asks = text({ ...SEND, placeKept: KEPT });
     expect(asks).toContain(settingsIntegrationsPlaceKept({ asker: "Gmail" }));

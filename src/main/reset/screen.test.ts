@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SCREEN_ADDRESS, screenActionOf, screenBody } from "./screen";
 
 /**
- * The reset on the screens shown when Infinitary cannot open (docs/reset.md,
+ * The reset on the screens shown when Miko Crew cannot open (docs/reset.md,
  * "Where a reset can start"): its question starts on Keep everything, so a
  * stray Return keeps everything, as the Settings row's question does.
  */

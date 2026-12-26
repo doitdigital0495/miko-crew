@@ -1,4 +1,4 @@
-import type { PanelFeedLine, PanelPoint, PanelProject, PanelProps } from "@infinitary/contracts";
+import type { PanelFeedLine, PanelPoint, PanelProject, PanelProps } from "@mikocrew/contracts";
 import {
   feedRelativeAge,
   focusWithRing,
@@ -6,7 +6,7 @@ import {
   type PanelTaskKeys,
   PanelTaskKeyText,
   usePanelTaskKeys,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { feedKeysOf, focusedKeyOf, leadingDrop, linesInFocus, semanticKind } from "./feedRows";
 import * as m from "./messages.generated";

@@ -14,7 +14,7 @@ import type { FrameAnswer, FrameAnswers } from "@shared/plugins/bridge";
  * window that shows the card. The window reads every draft at each welcome,
  * sends what the captain changed here - the body's answers by question, the
  * card field's words and its queued notes - and takes what another window
- * changed from the `inf:cards:draft` live frame.
+ * changed from the `miko:cards:draft` live frame.
  *
  * A change goes up once the captain pauses (`DRAFT_QUIET_MS`), so words
  * typed into a field never go up keystroke by keystroke, and one request per

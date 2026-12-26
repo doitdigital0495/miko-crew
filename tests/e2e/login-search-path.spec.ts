@@ -33,7 +33,7 @@ const PLANTED_VERSION = "v99.0.0-login-path";
 let launched: LaunchedApp;
 
 test.beforeAll(async () => {
-  const shellDir = scratchDir("infinitary-login-shell-");
+  const shellDir = scratchDir("miko-crew-login-shell-");
   // The stand-in reads the person's interactive startup file the way zsh
   // reads ~/.zshrc for `-ilc`, and nothing for a plain login shell.
   const { shell } = writeLoginShellStub(shellDir, {

@@ -1,0 +1,27 @@
+<!-- @dsCard group="Miko Crew App" viewport="1200x760" name="Miko Crew" subtitle="Null state → listening → working (card stack) → settings" -->
+<!-- @startingPoint section="App" subtitle="The full Electron app: voice input, card stack, crew, settings" viewport="1200x760" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Miko Crew</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>html,body{margin:0;height:100%;overflow:hidden}#root{position:relative;width:100%;height:100%}</style>
+</head><body>
+<div id="root"></div>
+<!-- Babel’s UMD transform resolves the React import as lowercase react, and RowMenu's ./IconButton.jsx and VoiceInput's ../core imports as the bundle's. -->
+<script>window.react = window.React; window.IconButton = { IconButton: window.MikoCrewDesignSystem_94f559.IconButton }; window.KeyCap = { KeyCap: window.MikoCrewDesignSystem_94f559.KeyCap };</script>
+<!-- Components the bundle lacks or carries stale, loaded from their sources. -->
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/core/GroupedPills.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/core/StatusDot.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/core/RowMenu.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/core/ConnectChips.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/quota/QuotaMicroMeter.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/quota/SlotBadge.jsx"></script>
+<script type="text/babel" data-plugins="transform-modules-umd" src="../../components/voice/VoiceInput.jsx"></script>
+<script type="text/babel" src="./ProjectsTab.jsx"></script>
+<script type="text/babel" src="./IntelligenceTab.jsx"></script>
+<script type="text/babel" src="./SettingsScreen.jsx"></script>
+<script type="text/babel" src="./AppShell.jsx"></script>
+<script type="text/babel">ReactDOM.createRoot(document.getElementById("root")).render(<window.FM_App/>);</script>
+</body></html>

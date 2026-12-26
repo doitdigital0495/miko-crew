@@ -36,7 +36,7 @@ const releaseEnv = {
 const app = {
   type: "apps",
   id: "1234567890",
-  attributes: { name: "Infinitary", bundleId: PHONE.bundle },
+  attributes: { name: "Miko Crew", bundleId: PHONE.bundle },
 };
 const bundle = { type: "bundleIds", id: "AB123CDE45", attributes: { identifier: PHONE.bundle } };
 const group = {
@@ -96,7 +96,7 @@ function buildPage(
 
 describe("the accepted flat phone icon", () => {
   it("packages a 1024px RGB image with no alpha channel, rather than the padded desktop icon", () => {
-    const folder = "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset";
+    const folder = "ios/MikoCrew/MikoCrewApp/Assets.xcassets/AppIcon.appiconset";
     const catalog = JSON.parse(readFileSync(`${folder}/Contents.json`, "utf8"));
     const icon = readFileSync(`${folder}/${catalog.images[0].filename}`);
     expect(icon.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
@@ -165,9 +165,9 @@ describe("versioned phone delivery", () => {
 });
 
 describe("Apple readiness and receipt readings", () => {
-  it("requires the exact Infinitary record and a populated, automatic internal group", async () => {
+  it("requires the exact Miko Crew record and a populated, automatic internal group", async () => {
     expect(await checkReady(readiness())).toEqual({ app: app.id, readyGroups: 1 });
-    await expect(findPhoneApp(readiness({ apps: [] }))).rejects.toThrow("Create the Infinitary");
+    await expect(findPhoneApp(readiness({ apps: [] }))).rejects.toThrow("Create the Miko Crew");
     await expect(
       findPhoneApp(
         readiness({ apps: [{ ...app, attributes: { ...app.attributes, name: "Other app" } }] }),
@@ -191,7 +191,7 @@ describe("Apple readiness and receipt readings", () => {
     const otherApp = {
       ...app,
       id: "1234567891",
-      attributes: { name: "Infinitary Development", bundleId: `${PHONE.bundle}.dev` },
+      attributes: { name: "Miko Crew Development", bundleId: `${PHONE.bundle}.dev` },
     };
     const otherBundle = {
       ...bundle,
@@ -202,12 +202,12 @@ describe("Apple readiness and receipt readings", () => {
       await checkReady(readiness({ apps: [otherApp, app], bundleIds: [otherBundle, bundle] })),
     ).toEqual({ app: app.id, readyGroups: 1 });
     await expect(findPhoneApp(readiness({ apps: [otherApp] }))).rejects.toThrow(
-      "Create the Infinitary",
+      "Create the Miko Crew",
     );
     await expect(checkReady(readiness({ bundleIds: [otherBundle] }))).rejects.toThrow("Register");
     await expect(
       findPhoneApp(readiness({ apps: [app, { ...app, id: otherApp.id }] })),
-    ).rejects.toThrow("Create the Infinitary");
+    ).rejects.toThrow("Create the Miko Crew");
     await expect(
       checkReady(readiness({ bundleIds: [bundle, { ...bundle, id: otherBundle.id }] })),
     ).rejects.toThrow("Register");
@@ -455,7 +455,7 @@ describe("external TestFlight testing", () => {
   it("writes nothing when the app has no external group", async () => {
     const apple = externalApple(["NOT_APPLICABLE"], undefined, [group]);
     expect(await share(apple)).toEqual([
-      "Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      "Miko Crew has no external TestFlight group, so this build went to internal testers only.",
     ]);
     expect(apple.writes).toEqual([]);
   });

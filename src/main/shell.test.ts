@@ -52,7 +52,7 @@ stopEachTest();
  */
 const settingsAsks = (asked: readonly string[]) =>
   asked.filter(
-    (channel) => channel.startsWith("inf:settings:") && channel !== "inf:settings:own-list:join",
+    (channel) => channel.startsWith("miko:settings:") && channel !== "miko:settings:own-list:join",
   );
 
 describe("the app as a view of another Mac", () => {
@@ -61,8 +61,8 @@ describe("the app as a view of another Mac", () => {
     const air = shell();
     await air.shell.start();
     expect(air.shell.thisMac()).toEqual({ role: "home", left: null });
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      ownCore: "inf:app:healthcheck",
+    expect(await air.shell.dispatch("miko:app:healthcheck", [])).toEqual({
+      ownCore: "miko:app:healthcheck",
     });
     // The core reaches the computers that run work through the connection,
     // and keeps its own SSH connection to each it added by its address, paused in sleep.
@@ -81,12 +81,12 @@ describe("the app as a view of another Mac", () => {
     // so the catalog leaves the step's trail.
     air.shell.size["size.larger"]();
     await air.until(() =>
-      air.own.dispatch.mock.calls.some(([channel]) => channel === "inf:settings:appearance:set"),
+      air.own.dispatch.mock.calls.some(([channel]) => channel === "miko:settings:appearance:set"),
     );
     expect(
-      air.own.dispatch.mock.calls.find(([channel]) => channel === "inf:settings:appearance:set"),
+      air.own.dispatch.mock.calls.find(([channel]) => channel === "miko:settings:appearance:set"),
     ).toEqual([
-      "inf:settings:appearance:set",
+      "miko:settings:appearance:set",
       [{ ...DEFAULT_SHELL_PREFERENCES.appearance, size: 110 }],
       { kind: "captain" },
       undefined,
@@ -115,22 +115,22 @@ describe("the app as a view of another Mac", () => {
     expect(pro.pairing.list().map((device) => device.name)).toEqual(["MacBook Air"]);
 
     // What a view may ask goes to the other Mac.
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toMatchObject({
+    expect(await air.shell.dispatch("miko:app:healthcheck", [])).toMatchObject({
       platform: "other-os",
     });
-    await expect(air.shell.dispatch("inf:voice:status", [])).rejects.toThrow(
+    await expect(air.shell.dispatch("miko:voice:status", [])).rejects.toThrow(
       "answered only on the computer where your first mate lives",
     );
-    expect(pro.asked).not.toContain("inf:voice:status");
+    expect(pro.asked).not.toContain("miko:voice:status");
     // Its computers and phones are asked there (INF-1352's plan, piece 2).
-    await expect(air.shell.dispatch("inf:devices:list", [])).rejects.toThrow("malformed request");
-    expect(pro.asked).toContain("inf:devices:list");
+    await expect(air.shell.dispatch("miko:devices:list", [])).rejects.toThrow("malformed request");
+    expect(pro.asked).toContain("miko:devices:list");
     // Its look starts from the other Mac's, then is its own.
-    expect((await air.shell.dispatch("inf:shell:preferences", [])).appearance).toMatchObject({
+    expect((await air.shell.dispatch("miko:shell:preferences", [])).appearance).toMatchObject({
       theme: "light",
       size: 125,
     });
-    await air.shell.dispatch("inf:settings:appearance:set", [{ theme: "dark", size: 110 }]);
+    await air.shell.dispatch("miko:settings:appearance:set", [{ theme: "dark", size: 110 }]);
     expect(air.shell.preferences.get().appearance).toEqual({ theme: "dark", size: 110 });
     expect(settingsAsks(pro.asked)).toEqual([]);
     // INF-3660's plan, "Your panels, in every window": "the first mate would
@@ -140,7 +140,7 @@ describe("the app as a view of another Mac", () => {
     pro.stage.panel = { builtFor: "9.9.9", files: [{ path: "panel.mjs", data: "ZXhwb3J0IHt9" }] };
     const notes = { source: "yours" as const, id: "notes", version: "0".repeat(16) };
     expect(await air.shell.panelFiles(notes)).toEqual(pro.stage.panel);
-    expect(pro.asked).toContain("inf:plugins:files");
+    expect(pro.asked).toContain("miko:plugins:files");
     await air.until(() => air.shell.preferences.get().panels.enabled);
     // Its keys are this Mac's own here too: a new profile's preset to start, kept in its own look.
     expect(air.shell.keymap.current().saved).toEqual(presetKeymap("vim"));
@@ -151,19 +151,19 @@ describe("the app as a view of another Mac", () => {
     expect(pro.asked.filter((channel) => channel.includes("keyboard"))).toEqual([]);
 
     // A push the stage shows reaches the window; the other Mac's look never does.
-    pro.events.emit("inf:models:changed", { ok: true });
-    pro.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
-    pro.events.emit("inf:voice:progress", {
+    pro.events.emit("miko:models:changed", { ok: true });
+    pro.events.emit("miko:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    pro.events.emit("miko:voice:progress", {
       file: "model.onnx",
       fileIndex: 0,
       fileCount: 1,
       fraction: 0.5,
     });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:models:changed"));
     // The look told here is this Mac's own; the one the other Mac just sent
     // (the catalog's size) never is, though its panels switch is followed.
     const looks = air.pushes
-      .filter((push) => push.channel === "inf:shell:preferences")
+      .filter((push) => push.channel === "miko:shell:preferences")
       .map((push) => (push.payload as ShellPreferences).appearance);
     expect(looks.at(-1)).toEqual({ theme: "dark", size: 110 });
     expect(looks.filter((look) => look.size === DEFAULT_SHELL_PREFERENCES.appearance.size)).toEqual(
@@ -195,12 +195,12 @@ describe("the app as a view of another Mac", () => {
       commands: [],
       error: null,
     };
-    pro.events.emit("inf:plugins:personal", {
+    pro.events.emit("miko:plugins:personal", {
       extensions: [panel],
       drafts: [{ ...panel, id: "notes-being-built", running: true }],
     });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:plugins:personal"));
-    expect(air.pushes.find((push) => push.channel === "inf:plugins:personal")?.payload).toEqual({
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:plugins:personal"));
+    expect(air.pushes.find((push) => push.channel === "miko:plugins:personal")?.payload).toEqual({
       extensions: [panel],
     });
 
@@ -212,7 +212,7 @@ describe("the app as a view of another Mac", () => {
 
   it("starts as a view after joining, with no core, and Leave brings its own Firstmate back in place", async () => {
     const pro = await otherMac();
-    const dir = join(scratchDir("infinitary-shell-"), "joined");
+    const dir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(dir).join(
       await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" }),
       Date.UTC(2026, 9, 3, 14, 6),
@@ -269,7 +269,7 @@ describe("the app as a view of another Mac", () => {
 
   it("returns to its own first launch, saying so, when the other Mac removes it", async () => {
     const pro = await otherMac();
-    const dir = join(scratchDir("infinitary-shell-"), "joined");
+    const dir = join(scratchDir("miko-crew-shell-"), "joined");
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
     new JoinedHome(dir).join(grant, Date.now());
     const air = shell(dir);
@@ -286,7 +286,7 @@ describe("the app as a view of another Mac", () => {
   it("steps down for a takeover it hears as its first mate starts only once it holds it: the record goes aside and the first mate stops", async () => {
     const pro = await otherMac();
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
-    const userData = scratchDir("infinitary-shell-home-");
+    const userData = scratchDir("miko-crew-shell-home-");
     writeFileSync(join(userData, "firstmate.db"), "the record");
     const air = shell();
     (air.own.core.paths as { userData?: string }).userData = userData;
@@ -317,12 +317,14 @@ describe("the app as a view of another Mac", () => {
     await pro.quit();
     await air.until(() => air.view().contact === "closed");
     expect(air.view().heardAt).not.toBeNull();
-    await expect(air.shell.dispatch("inf:cards:close", ["card-1"])).rejects.toThrow("out of reach");
-    expect(pro.asked).not.toContain("inf:cards:close");
+    await expect(air.shell.dispatch("miko:cards:close", ["card-1"])).rejects.toThrow(
+      "out of reach",
+    );
+    expect(pro.asked).not.toContain("miko:cards:close");
     expect(
       air.pushes.some(
         (push) =>
-          push.channel === "inf:devices:this-mac" &&
+          push.channel === "miko:devices:this-mac" &&
           (push.payload as ThisMac).role === "view" &&
           (push.payload as { contact: string }).contact === "closed",
       ),
@@ -339,36 +341,36 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
 
     // Its Settings are asked there; the stand-in core's refusal is its answer.
-    await expect(air.shell.dispatch("inf:settings:routing:get", [])).rejects.toThrow(
+    await expect(air.shell.dispatch("miko:settings:routing:get", [])).rejects.toThrow(
       "malformed request",
     );
-    expect(mini.asked).toContain("inf:settings:routing:get");
-    await air.shell.dispatch("inf:settings:appearance:set", [{ theme: "dark", size: 110 }]);
+    expect(mini.asked).toContain("miko:settings:routing:get");
+    await air.shell.dispatch("miko:settings:appearance:set", [{ theme: "dark", size: 110 }]);
     expect(air.shell.preferences.get().appearance).toEqual({ theme: "dark", size: 110 });
     await expect(
-      air.shell.dispatch("inf:devices:invite", [{ kind: "view", at: "127.0.0.1:1" }]),
+      air.shell.dispatch("miko:devices:invite", [{ kind: "view", at: "127.0.0.1:1" }]),
     ).rejects.toThrow("malformed request");
     expect(mini.asked.filter((channel) => /appearance/.test(channel))).toEqual([]);
-    expect(mini.asked).toContain("inf:devices:invite");
+    expect(mini.asked).toContain("miko:devices:invite");
 
     const page = "https://auth.openai.com/oauth/authorize?client_id=app";
-    mini.events.emit("inf:auth:notice", {
+    mini.events.emit("miko:auth:notice", {
       providerId: "openai-codex",
       kind: "auth_url",
       message: "Finish signing in with your browser.",
       url: page,
     });
-    mini.events.emit("inf:app:open-page", { url: page });
+    mini.events.emit("miko:app:open-page", { url: page });
     await air.until(() => air.opened.length === 1);
     expect(air.opened).toEqual([page]);
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:auth:notice");
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:app:open-page");
+    expect(air.pushes.map((push) => push.channel)).toContain("miko:auth:notice");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("miko:app:open-page");
 
     // One sent while this Mac was away is old news when the welcome replays it.
     air.sockets.at(-1)?.terminate();
-    mini.events.emit("inf:app:open-page", { url: `${page}&again` });
-    mini.events.emit("inf:models:changed", { ok: true });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
+    mini.events.emit("miko:app:open-page", { url: `${page}&again` });
+    mini.events.emit("miko:models:changed", { ok: true });
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:models:changed"));
     expect(air.opened).toEqual([page]);
   });
 
@@ -382,18 +384,18 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
     const named = ownWords("MacBook Pro");
 
-    expect(await air.shell.dispatch("inf:feed:recent", [])).toEqual([
+    expect(await air.shell.dispatch("miko:feed:recent", [])).toEqual([
       { kind: "info", text: named.note, at: 1, taskKey: "HAR-1", event: "note", saidHere: true },
       { ...CAPTAIN, at: 2 },
     ]);
-    expect(await air.shell.dispatch("inf:cards:open-page", ["page-card"])).toEqual({
+    expect(await air.shell.dispatch("miko:cards:open-page", ["page-card"])).toEqual({
       refusal: named.openPage,
     });
-    expect(await air.shell.dispatch("inf:browser:reopen", ["sign-up"])).toEqual({
+    expect(await air.shell.dispatch("miko:browser:reopen", ["sign-up"])).toEqual({
       ok: false,
       text: named.reopen,
     });
-    const refused = await air.shell.dispatch("inf:browser:stop", ["sign-up"]).catch((e) => e);
+    const refused = await air.shell.dispatch("miko:browser:stop", ["sign-up"]).catch((e) => e);
     expect(refused).toBeInstanceOf(Error);
     expect(refused.message).toContain(named.stop);
     expect(refused.message).not.toContain(HERE.This);
@@ -401,14 +403,14 @@ describe("the app as a view of another Mac", () => {
     // INF-3676: a task's record and the cards it wrote itself, read or pushed, are named too
     // (`namedHere.test.ts` owns what each names); a crewmate's card stays as it was.
     mini.show(ownCards());
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:cards"));
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:cards"));
     for (const [channel, args] of OWN_READS) {
       const answer = await air.shell.dispatch(channel, [...args]);
       expect(answer).toEqual(namedHere(channel, answerInOwnWords(channel), () => "MacBook Pro"));
       expect(answer).not.toEqual(answerInOwnWords(channel));
     }
-    expect(air.pushes.find((push) => push.channel === "inf:cards")?.payload).toEqual(
-      namedHere("inf:cards:list", ownCards(), () => "MacBook Pro"),
+    expect(air.pushes.find((push) => push.channel === "miko:cards")?.payload).toEqual(
+      namedHere("miko:cards:list", ownCards(), () => "MacBook Pro"),
     );
   });
 
@@ -440,7 +442,7 @@ describe("the app as a view of another Mac", () => {
     expect(mini.shell.thisMac()).not.toHaveProperty("needsUpdateThere");
     // A first mate that sends no panel's files yet leaves the captain's
     // panels off here, as before (INF-3660's plan, "Your panels, in every window").
-    await mini.until(() => before.asked.includes("inf:cards:list"));
+    await mini.until(() => before.asked.includes("miko:cards:list"));
     expect(mini.shell.preferences.get().panels.enabled).toBe(false);
 
     const current = await otherMac();
@@ -465,10 +467,10 @@ describe("the app as a view of another Mac", () => {
 
     const port = await claimedPort();
     const page = "https://accounts.google.com/o/oauth2/v2/auth?client_id=app";
-    pro.events.emit("inf:app:sign-in-page", { url: page, id: "return-1", port });
+    pro.events.emit("miko:app:sign-in-page", { url: page, id: "return-1", port });
     await air.until(() => air.opened.includes(page));
     expect(air.view().signInReturn).toEqual({ id: "return-1", caught: true });
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:app:sign-in-page");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("miko:app:sign-in-page");
 
     const back = await fetch(`http://127.0.0.1:${port}/?state=s1&code=4%2F0Aan&scope=gmail`);
     expect(back.status).toBe(200);
@@ -479,7 +481,7 @@ describe("the app as a view of another Mac", () => {
     await expect(fetch(`http://127.0.0.1:${port}/?state=s1&code=again`)).rejects.toThrow();
     expect(pro.returns).toHaveLength(1);
 
-    pro.events.emit("inf:app:sign-in-ended", { id: "return-1" });
+    pro.events.emit("miko:app:sign-in-ended", { id: "return-1" });
     await air.until(() => air.view().signInReturn === undefined);
   });
 
@@ -495,13 +497,13 @@ describe("the app as a view of another Mac", () => {
     await new Promise<void>((resolve) => holder.listen(port, "127.0.0.1", resolve));
     stops.push(() => new Promise<void>((resolve) => holder.close(() => resolve())));
     const page = "https://accounts.google.com/o/oauth2/v2/auth?client_id=app&taken";
-    pro.events.emit("inf:app:sign-in-page", { url: page, id: "return-2", port });
+    pro.events.emit("miko:app:sign-in-page", { url: page, id: "return-2", port });
     await air.until(() => air.opened.includes(page));
     expect(air.view().signInReturn).toEqual({ id: "return-2", caught: false });
     expect(await (await fetch(`http://127.0.0.1:${port}/`)).text()).toBe("someone else");
     expect(pro.returns).toEqual([]);
 
-    pro.events.emit("inf:app:sign-in-ended", { id: "return-2" });
+    pro.events.emit("miko:app:sign-in-ended", { id: "return-2" });
     await air.until(() => air.view().signInReturn === undefined);
   });
 
@@ -529,13 +531,13 @@ describe("the app as a view of another Mac", () => {
     };
     const first = window();
     const second = window();
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], first)).toEqual({
+    expect(await air.shell.dispatch("miko:browser:watch", ["t1"], first)).toEqual({
       watching: true,
     });
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], second)).toEqual({
+    expect(await air.shell.dispatch("miko:browser:watch", ["t1"], second)).toEqual({
       watching: true,
     });
-    expect(mini.asked.filter((channel) => channel === "inf:browser:watch")).toHaveLength(1);
+    expect(mini.asked.filter((channel) => channel === "miko:browser:watch")).toHaveLength(1);
     expect(mini.pages.watchers("t1")).toBe(1);
     mini.pages.paint("t1", "page-1");
     await air.until(() => first.seen.length === 1 && second.seen.length === 1);
@@ -543,8 +545,8 @@ describe("the app as a view of another Mac", () => {
 
     // Only a window that watches gives the page its room.
     const room = { width: 1200, height: 760 };
-    await air.shell.dispatch("inf:browser:size", ["t2", room], first);
-    await air.shell.dispatch("inf:browser:size", ["t1", room], first);
+    await air.shell.dispatch("miko:browser:size", ["t2", room], first);
+    await air.shell.dispatch("miko:browser:size", ["t1", room], first);
     await air.until(() => mini.pages.rooms.length === 1);
     expect(mini.pages.rooms).toEqual([{ taskId: "t1", size: room }]);
 
@@ -561,7 +563,7 @@ describe("the app as a view of another Mac", () => {
     mini.pages.paint("t1", "page-3");
     await air.until(() => second.seen.length === 3);
     expect(first.seen).toEqual(["t1:page-1", "t1:page-2"]);
-    await air.shell.dispatch("inf:browser:unwatch", ["t1"], second);
+    await air.shell.dispatch("miko:browser:unwatch", ["t1"], second);
     await air.until(() => mini.pages.watchers("t1") === 0);
   });
 
@@ -573,10 +575,10 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
     expect(air.shell.thisMac()).toMatchObject({ role: "view", browserNeedsUpdateThere: true });
     const viewer: BrowserViewer = { show: () => {}, onGone: () => {} };
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], viewer)).toEqual({
+    expect(await air.shell.dispatch("miko:browser:watch", ["t1"], viewer)).toEqual({
       watching: false,
     });
-    expect(older.asked).not.toContain("inf:browser:watch");
+    expect(older.asked).not.toContain("miko:browser:watch");
   });
 
   // The other computer's look and voice are its own: they never reach this window.
@@ -586,31 +588,31 @@ describe("the app as a view of another Mac", () => {
     await air.shell.start();
     await air.shell.join(await pro.link());
     await air.until(() => air.view().contact === "in-reach");
-    pro.events.emit("inf:auth:notice", {
+    pro.events.emit("miko:auth:notice", {
       providerId: "openai-codex",
       kind: "info",
       message: "Signing in.",
     });
-    pro.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
-    pro.events.emit("inf:voice:progress", {
+    pro.events.emit("miko:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    pro.events.emit("miko:voice:progress", {
       file: "model.onnx",
       fileIndex: 0,
       fileCount: 1,
       fraction: 0.5,
     });
     // Its computers and phones, which its Devices follows (INF-1352's plan, piece 2).
-    pro.events.emit("inf:devices", []);
-    pro.events.emit("inf:models:changed", { ok: true });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:auth:notice");
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:devices");
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:voice:progress");
+    pro.events.emit("miko:devices", []);
+    pro.events.emit("miko:models:changed", { ok: true });
+    await air.until(() => air.pushes.some((push) => push.channel === "miko:models:changed"));
+    expect(air.pushes.map((push) => push.channel)).toContain("miko:auth:notice");
+    expect(air.pushes.map((push) => push.channel)).toContain("miko:devices");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("miko:voice:progress");
     // This view's look started from the other Mac's saved one (light), so a
     // push in the catalog's theme would be the look the other Mac just sent.
     expect(
       air.pushes.filter(
         (push) =>
-          push.channel === "inf:shell:preferences" &&
+          push.channel === "miko:shell:preferences" &&
           (push.payload as ShellPreferences).appearance.theme ===
             DEFAULT_SHELL_PREFERENCES.appearance.theme,
       ),
@@ -629,7 +631,7 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach" && air.view().readOnly !== null);
     expect(air.view().readOnly).toBe("newer-there");
     // The notice is this Mac's own installed app's, as the Mac where Firstmate lives shows its own.
-    expect(await air.shell.dispatch("inf:update:status", [])).toEqual({
+    expect(await air.shell.dispatch("miko:update:status", [])).toEqual({
       currentVersion: "0.1.28-alpha.3",
       channel: "alpha",
       latestVersion: "0.1.30-alpha.5",
@@ -638,12 +640,12 @@ describe("the app as a view of another Mac", () => {
       upgradeCommand: upgradeCommandFor("alpha"),
       checkedAt: expect.any(Number),
     });
-    expect(await air.shell.dispatch("inf:update:open-release", [])).toEqual({ ok: true });
+    expect(await air.shell.dispatch("miko:update:open-release", [])).toEqual({ ok: true });
     expect(air.ownApp.opened).toEqual([OFFERED.releaseUrl]);
-    await expect(air.shell.dispatch("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(air.shell.dispatch("miko:cards:close", ["card-1"])).rejects.toThrow(
       `only reads from a home on ${newerVersion}`,
     );
-    expect(pro.asked.filter((channel) => channel.startsWith("inf:update:"))).toEqual([]);
+    expect(pro.asked.filter((channel) => channel.startsWith("miko:update:"))).toEqual([]);
   });
 
   it("says why a pasted link did not join, and stays as it was", async () => {
@@ -700,7 +702,7 @@ describe("a quit while this computer's own first mate starts", () => {
 });
 
 describe("a Mac that controls another and runs its work", () => {
-  const workDir = () => join(scratchDir("infinitary-shell-work-"), "work");
+  const workDir = () => join(scratchDir("miko-crew-shell-work-"), "work");
   const sam = { name: "sam", uid: 501 };
 
   it("joins with a link for a Mac: controls it, and its work keeps the same grant and starts in the background", async () => {
@@ -795,17 +797,17 @@ describe("a Mac that controls another and runs its work", () => {
     expect(await air.shell.join(await pro.link("mac"))).toEqual({ ok: true });
     await air.until(() => air.view().contact === "in-reach");
     await air.until(() => air.view().workSetup?.reason === "background-off");
-    expect(pro.asked).not.toContain("inf:devices:work-setup");
+    expect(pro.asked).not.toContain("miko:devices:work-setup");
   });
 
   // INF-5468's plan, piece 2: a home from before the newer-work reason hears what it can read.
-  it("names work a newer Infinitary saved, and tells a home from before that reason only that its work is not reached", async () => {
+  it("names work a newer Miko Crew saved, and tells a home from before that reason only that its work is not reached", async () => {
     const pro = await otherMac(
       { changes: CONTRACT_CHANGES.names.filter((name) => name !== "work-setup-newer-work") },
       { joinsFromAnotherMac: true },
     );
     const dataDir = workDir();
-    // The work folder holds a grant a newer Infinitary saved, on a record version this one does not know.
+    // The work folder holds a grant a newer Miko Crew saved, on a record version this one does not know.
     mkdirSync(dataDir, { recursive: true });
     writeFileSync(join(dataDir, "home.json"), `${JSON.stringify({ version: 2 })}\n`);
     const background = vi.fn(async () => "running" as const);
@@ -829,7 +831,7 @@ describe("a Mac that controls another and runs its work", () => {
       name: "MacBook Air",
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
     const background = vi.fn(async () => {
       lockFolder(dataDir);
@@ -854,7 +856,7 @@ describe("a Mac that controls another and runs its work", () => {
       name: "MacBook Air",
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
     // Removed while its app was closed: its work cleaned its folder up, and
     // the window hears it the next time it dials.
@@ -876,7 +878,7 @@ describe("a Mac that controls another and runs its work", () => {
       user: sam,
     });
     new JoinedHome(dataDir).join(grant, Date.UTC(2026, 9, 3, 14, 6));
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     await mini.shell.start();
     // It opens straight as the home's view: no first mate of its own starts here.
@@ -908,7 +910,7 @@ describe("a Mac that controls another and runs its work", () => {
       window: true,
       user: sam,
     });
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     new JoinedHome(joinedDir).join(held, Date.now());
     const dataDir = workDir();
     const works = await claimLink(await pro.link("mac"), {
@@ -927,7 +929,7 @@ describe("a Mac that controls another and runs its work", () => {
       show: (frame) => seen.push(`${frame.taskId}:${frame.data}`),
       onGone: () => {},
     };
-    await air.shell.dispatch("inf:browser:watch", ["t1"], viewer);
+    await air.shell.dispatch("miko:browser:watch", ["t1"], viewer);
     await air.until(() => pro.pages.watchers("t1") === 1);
 
     pro.pairing.remove(held.deviceId);
@@ -961,11 +963,11 @@ describe("a Mac that controls another and runs its work", () => {
     const mini = shell(undefined, { dataDir });
     const firstRun = { gateOpen: true, firstTurnAt: null, untouched: true };
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run" ? firstRun : { ownCore: channel }) as never);
+      channel === "miko:app:first-run" ? firstRun : { ownCore: channel }) as never);
     await mini.shell.start();
     expect(mini.shell.thisMac().role).toBe("home");
     const asked = () =>
-      mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run").length;
+      mini.own.dispatch.mock.calls.filter(([channel]) => channel === "miko:app:first-run").length;
     const before = asked();
     // Nothing has been added yet: it stays this computer's own first launch, and a poll with no
     // grant waiting asks its first mate nothing.
@@ -998,12 +1000,12 @@ describe("a Mac that controls another and runs its work", () => {
   it("does not follow along once something was done here, after a restart too", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     // The person saved a sign-in or a project here, though the first launch is still up: its core
     // answers the gate open with no turn yet, and without `untouched`.
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "miko:app:first-run"
         ? { gateOpen: true, firstTurnAt: null }
         : { ownCore: channel }) as never);
     await mini.shell.start();
@@ -1032,7 +1034,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(again.startCore).toHaveBeenCalledTimes(1);
     expect(await again.shell.followAdded()).toBe(false);
     expect(
-      again.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+      again.own.dispatch.mock.calls.filter(([channel]) => channel === "miko:app:first-run"),
     ).toEqual([]);
   });
 
@@ -1049,7 +1051,7 @@ describe("a Mac that controls another and runs its work", () => {
         user: sam,
       });
       new JoinedHome(dataDir).join(grant, Date.now());
-      const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+      const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
       mkdirSync(joinedDir, { recursive: true });
       // A note that cannot be read keeps nothing by itself.
       if (note === "broken") writeFileSync(join(joinedDir, "kept-own.json"), "{broken");
@@ -1067,7 +1069,7 @@ describe("a Mac that controls another and runs its work", () => {
       }
       // It never asks a first mate whether anything was done here at its start.
       expect(
-        mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+        mini.own.dispatch.mock.calls.filter(([channel]) => channel === "miko:app:first-run"),
       ).toEqual([]);
     }
   });
@@ -1085,7 +1087,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const work = new JoinedHome(dataDir);
     work.join(grant, Date.now());
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     mkdirSync(joinedDir, { recursive: true });
     new JoinedHome(joinedDir).keepOwn(grant.deviceId);
     const mini = shell(joinedDir, { dataDir });
@@ -1115,7 +1117,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const work = new JoinedHome(dataDir);
     work.join(grant, Date.now());
-    const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
+    const joinedDir = join(scratchDir("miko-crew-shell-"), "joined");
     mkdirSync(joinedDir, { recursive: true });
     new JoinedHome(joinedDir).keepOwn(grant.deviceId);
     const list = new FirstMates(joinedDir);
@@ -1147,7 +1149,7 @@ describe("a Mac that controls another and runs its work", () => {
     new JoinedHome(dataDir).join(grant, Date.now());
     const run = shell(undefined, { dataDir }, { headless: true });
     run.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "miko:app:first-run"
         ? { gateOpen: true, firstTurnAt: null, untouched: true }
         : { ownCore: channel }) as never);
     await run.shell.start();
@@ -1156,7 +1158,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(run.joined.read()).toBeNull();
     expect(run.own.dispose).not.toHaveBeenCalled();
     expect(
-      run.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+      run.own.dispatch.mock.calls.filter(([channel]) => channel === "miko:app:first-run"),
     ).toEqual([]);
   });
 
@@ -1172,7 +1174,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const mini = shell(undefined, { dataDir });
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "miko:app:first-run"
         ? { gateOpen: true, firstTurnAt: null, untouched: true }
         : { ownCore: channel }) as never);
     await mini.shell.start();
@@ -1216,16 +1218,16 @@ describe("notifications on a view of another Mac", () => {
     await air.shell.start();
     await air.shell.join(await pro.link());
     await air.until(() => air.view().contact === "in-reach");
-    await air.until(() => pro.asked.includes("inf:cards:list"));
+    await air.until(() => pro.asked.includes("miko:cards:list"));
     // Asked after that read on the same connection, so answered after it too.
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.shell.dispatch("miko:app:healthcheck", []);
     return air;
   }
   const heard = (air: ReturnType<typeof shell>, id: string) =>
     air.until(() =>
       air.pushes.some(
         (push) =>
-          push.channel === "inf:cards" && (push.payload as Card[]).some((card) => card.id === id),
+          push.channel === "miko:cards" && (push.payload as Card[]).some((card) => card.id === id),
       ),
     );
 
@@ -1286,7 +1288,7 @@ describe("notifications on a view of another Mac", () => {
     expect(posted()).toEqual(there);
     pro.show([old, decision, { ...report, body: "<p>All green, checked again.</p>" }]);
     home.observe(pro.stage.cards);
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.shell.dispatch("miko:app:healthcheck", []);
     expect(air.notified).toHaveLength(2);
     expect(posted()).toEqual(there);
 
@@ -1307,7 +1309,7 @@ describe("notifications on a view of another Mac", () => {
     pro.show([shown("quiet", { title: "Turned off there" })]);
     await air.until(
       () =>
-        pro.asked.filter((channel) => channel === "inf:settings:notifications:get").length === 1,
+        pro.asked.filter((channel) => channel === "miko:settings:notifications:get").length === 1,
     );
     pro.stage.notifications = true;
     pro.show([...pro.stage.cards, shown("loud", { title: "Turned on there" })]);
@@ -1334,8 +1336,10 @@ describe("notifications on a view of another Mac", () => {
     pro.stage.cards = [...pro.stage.cards, shown("restored", { title: "Restored there" })];
     pro.restart();
     await air.until(() => air.view().contact === "in-reach");
-    await air.until(() => pro.asked.filter((channel) => channel === "inf:cards:list").length === 2);
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.until(
+      () => pro.asked.filter((channel) => channel === "miko:cards:list").length === 2,
+    );
+    await air.shell.dispatch("miko:app:healthcheck", []);
     pro.show([...pro.stage.cards, shown("after", { title: "After the restart" })]);
     await air.until(() => air.notified.length === 2);
     expect(air.notified.map((notification) => notification.body.split("\n")[0])).toEqual([

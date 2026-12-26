@@ -1490,7 +1490,7 @@ describe("the merge of a change that joins a batch", () => {
 describe("a change whose crewmate renamed its task's branch", () => {
   const ID = "cd34ef56";
   const OWN = `fm/task-${ID}`;
-  const RENAMED = "inf/split-core-connection-test";
+  const RENAMED = "miko/split-core-connection-test";
   /** The story prepare_change saved for `branch`, the one the working copy had checked out. */
   const prepared = (at: ReturnType<typeof home>, taskId: string, branch: string, head = HEAD) =>
     at.tasks.delivery.updateChangePresentation(
@@ -1554,7 +1554,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
   // open_change branch and opened a pull request of its own in a batching project (INF-11955,
   // the captain's "Start the fix now"). Only a stacked change's base opens one.
   it.each([
-    ["renamed from another branch than the task's own", ["inf/draft"]],
+    ["renamed from another branch than the task's own", ["miko/draft"]],
     ["read by a computer that sends no former names", undefined],
   ])(
     "on another computer refuses a branch %s, named or not, and opens it only stacked",
@@ -1582,7 +1582,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
         title: STORY.title,
         presentation: 1,
         branch: RENAMED,
-        base: "inf/parser-zones",
+        base: "miko/parser-zones",
       });
       expect(opened(at)).toEqual([`openChange ${RENAMED} ${STORY.title}`]);
     },

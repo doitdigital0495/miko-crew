@@ -1328,7 +1328,7 @@ describe("review F4/F5 recovery report bounds", () => {
   });
 
   it("keeps long wait identity stable and distinguishes a changed tail after clipping", () => {
-    initOverflowDir(scratchDir("infinitary-wait-overflow-"));
+    initOverflowDir(scratchDir("miko-crew-wait-overflow-"));
     const { tasks, db } = setup();
     seedTask(tasks, { id: "recovery", title: "Check takeover ownership", status: "idle" });
     const workWait = {

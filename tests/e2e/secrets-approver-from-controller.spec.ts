@@ -63,21 +63,19 @@ test("a window on a computer that controls a first mate that cannot confirm sets
       });
       fixture.canConfirm = false;
     });
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const page = air.page;
     // Joining starts the window over as the other computer's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",
       { timeout: 30_000 },
     );
-    const { link } = await pro.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const grant = await claimLink(link, {
       kind: "mac",
       window: true,
@@ -116,13 +114,13 @@ test("a window on a computer that controls a first mate that cannot confirm sets
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("miko:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
         const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
           .publicKey.export({ format: "der", type: "spki" })
           .toString("base64");
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("miko:secrets:enroll", [{ ...PHONE, key }]);
         await expect(page.locator(`[data-device-row="${grant.deviceId}"]`)).toContainText(
           SECRET_DEVICE_WORDS.comparing(PHONE.label),
         );
@@ -165,7 +163,7 @@ test("a window on a computer that controls a first mate that cannot confirm sets
             (await saved()).map(({ label, confirmedOn }) => ({ label, confirmedOn })),
           )
           .toEqual([{ label: PHONE.label, confirmedOn: expect.any(String) }]);
-        const air_ = (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+        const air_ = (await pro.page.evaluate(() => window.mikocrew.devices.list())).find(
           ({ name }) => name === AIR,
         );
         expect((await saved())[0]?.confirmedOn).toBe(air_?.id);

@@ -11,7 +11,7 @@ import { cardReply, stageAtRest } from "./stack";
 import { typeInto } from "./windowKeys";
 
 async function launchStack() {
-  const userDataDir = scratchDir("infinitary-focus-recovery-");
+  const userDataDir = scratchDir("miko-crew-focus-recovery-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {

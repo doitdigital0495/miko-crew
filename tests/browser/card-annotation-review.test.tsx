@@ -120,7 +120,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     await expect.element(comment).toHaveValue(ANNOTATION_RANGE);
     expect(
       await inCardBody(ANNOTATION_TITLE, () =>
-        Array.from(CSS.highlights.get("inf-point") ?? []).map((range) => range.toString()),
+        Array.from(CSS.highlights.get("miko-point") ?? []).map((range) => range.toString()),
       ),
     ).toEqual([ANNOTATION_RANGE]);
 
@@ -150,7 +150,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     });
 
     // An in-place or past thread can retain this note without mounting its body.
-    bridge.push("inf:cards", []);
+    bridge.push("miko:cards", []);
     await stageAtRest();
     useShellStore.setState((state) => ({ replyNotes: { ...state.replyNotes, [card.id]: notes } }));
     document.body.append(host);
@@ -163,7 +163,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
         </>,
       ),
     );
-    const anchors = host.querySelectorAll<HTMLButtonElement>(".inf-note-anchor button");
+    const anchors = host.querySelectorAll<HTMLButtonElement>(".miko-note-anchor button");
     if (!anchors[0]) throw new Error("missing retained note anchor");
     expect(anchors[0].textContent).toContain(POINTED_AT);
     await userEvent.click(anchors[0]);

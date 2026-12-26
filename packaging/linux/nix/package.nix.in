@@ -1,4 +1,4 @@
-# Infinitary for NixOS, from its Ubuntu package (docs/linux-packages.md).
+# Miko Crew for NixOS, from its Ubuntu package (docs/linux-packages.md).
 # scripts/linux-recipes.ts fills in the @ fields; never edit a rendered copy
 # by hand. Build it with
 #   nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'
@@ -158,7 +158,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Your own AI studio: a first mate and crew that work for you";
-    homepage = "https://getinfinitary.com/";
+    homepage = "https://github.com/doitdigital0495/miko-crew";
     license = lib.licenses.mit;
     mainProgram = "infinitary";
     platforms = [ "@NIXPLATFORM@" ];

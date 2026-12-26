@@ -45,7 +45,7 @@ describe("a crewmate's turn, as CrewTurns runs it", () => {
     await tick();
     const report = h.specs.at(-1)?.onReport;
     if (!report) throw new Error("the crewmate's report tool is not bound");
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     const [kept] = await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, taskId));
     if (!kept) throw new Error("the picture was not kept");

@@ -171,7 +171,7 @@ describe("what each arm serves", () => {
         expect(names).toContain(SHELL_STAND_IN);
         expect(names.filter((name) => isBridgedAppTool(name))).toEqual([]);
         expect(host.spec.instructions.base).toContain(COMMANDS_NOTE);
-        expect(JSON.stringify(host.spec.instructions)).not.toContain("mcp__infinitary__report");
+        expect(JSON.stringify(host.spec.instructions)).not.toContain("mcp__mikocrew__report");
       }
       expect(pictures.spec.instructions.base).toContain("infinitary-task-axi report");
       const readerNames = reader.spec.tools.map((tool) => tool.name);

@@ -33,7 +33,7 @@ const PULL = 55;
  * stand-in GitHub it reads are real. No accounts or shared data are used.
  */
 test("the first mate's own close holds for an open pull request, and the captain's words close it leaving the pull request open", async () => {
-  const userDataDir = scratchDir("infinitary-done-close-");
+  const userDataDir = scratchDir("miko-crew-done-close-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
   const branch = "fm/task-meter";
@@ -90,7 +90,7 @@ test("the first mate's own close holds for an open pull request, and the captain
   });
   try {
     const { page, mockProvider } = launched;
-    const detail = () => page.evaluate(() => window.infinitary.tasks.detail("meter"));
+    const detail = () => page.evaluate(() => window.mikocrew.tasks.detail("meter"));
     const toolResults = () =>
       (mockProvider?.requestBodies() ?? []).flatMap(
         (body) => latestServedTurn(body)?.toolResults ?? [],

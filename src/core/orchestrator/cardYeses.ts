@@ -184,10 +184,10 @@ export function standingAction(
 /** What the standing yes beside a kept write's send asks the first mate to keep, drawn by the host. */
 export function standingStrip(covers: string): string {
   return [
-    '<section class="inf-call" data-inf-call="standing">',
-    `<div class="inf-call-k">${escapeCardText(m.cardStandingStripLead({ button: m.cardStandingYes() }))}</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(covers.trim())}</div>`,
-    `<p class="inf-muted">${escapeCardText(m.cardStandingStripNote())}</p>`,
+    '<section class="miko-call" data-miko-call="standing">',
+    `<div class="miko-call-k">${escapeCardText(m.cardStandingStripLead({ button: m.cardStandingYes() }))}</div>`,
+    `<div class="miko-call-line" data-miko-call-line>${escapeCardText(covers.trim())}</div>`,
+    `<p class="miko-muted">${escapeCardText(m.cardStandingStripNote())}</p>`,
     "</section>",
   ].join("");
 }

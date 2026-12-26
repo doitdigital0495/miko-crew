@@ -1,31 +1,31 @@
 ---
 source:
   start:
-    "c66c3127740a6480"
+    "adb87bda3fb81720"
   "#on-a-mac":
-    "41e34bebe6aafab9"
+    "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
-    "58efc96df0345ded"
+    "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "37bf114272f9b390"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
-    "8edaeb9a7c639d07"
+    "d6255e0fa569bf02"
   "#your-first-launch":
-    "fb31037e15ecc404"
+    "d2ffca160c1f3265"
 title: Instalar
-description: Baixe a versão estável do Infinitary para Mac, Linux ou Windows, ou baixe-o para iPhone e iPad na App Store.
+description: Baixe a versão estável do Miko Crew para Mac, Linux ou Windows, ou baixe-o para iPhone e iPad na App Store.
 ---
 
-Baixe a versão estável do Infinitary para [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) ou [Windows](https://getinfinitary.com/downloads/#windows).
+Baixe a versão estável do Miko Crew para [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) ou [Windows](https://getinfinitary.com/downloads/#windows).
 Se quiser verificar um download, compare o checksum SHA-256 dele com o que aparece ao lado desse arquivo na página de downloads.
 
 ## No Mac {#on-a-mac}
 
 Baixe a **imagem de disco (.dmg)** para Mac com Apple silicon ou com Intel.
-Abra-a e arraste o Infinitary para **Aplicativos**.
-Se preferir o **ZIP**, abra-o e mova o app Infinitary extraído para **Aplicativos**.
+Abra-a e arraste o Miko Crew para **Aplicativos**.
+Se preferir o **ZIP**, abra-o e mova o app Miko Crew extraído para **Aplicativos**.
 
 ## No Linux {#on-linux}
 
@@ -37,7 +37,7 @@ Um AppImage não permite que seu computador confirme que é você, então os uso
 
 ## No Windows {#on-windows}
 
-O Infinitary para Windows é experimental.
+O Miko Crew para Windows é experimental.
 Baixe o **instalador (.exe)** para um PC com Windows 11 e processador Intel ou AMD de 64 bits.
 O instalador ainda não é assinado com um certificado que a Microsoft verifica, então o Windows não conhece o editor dele e avisa duas vezes antes de instalar:
 
@@ -48,13 +48,13 @@ O instalador ainda não é assinado com um certificado que a Microsoft verifica,
 Se o Controle Inteligente de Aplicativos estiver ativado, o Windows bloqueia esta versão e não oferece como executá-la.
 Mantenha o Controle Inteligente de Aplicativos ativado e espere a versão assinada.
 
-O instalador instala o Infinitary só para você, adiciona-o ao menu Iniciar e o abre.
-Se o seu PC não tiver o Git for Windows, o Infinitary oferece instalá-lo na primeira abertura, porque sua tripulação precisa dele.
+O instalador instala o Miko Crew só para você, adiciona-o ao menu Iniciar e o abre.
+Se o seu PC não tiver o Git for Windows, o Miko Crew oferece instalá-lo na primeira abertura, porque sua tripulação precisa dele.
 
 ## No iPhone e no iPad {#on-iphone-and-ipad}
 
-Baixe o Infinitary para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para experimentar as versões novas antes, [envie um e-mail para help@getinfinitary.com para entrar no TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
+Baixe o Miko Crew para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Para experimentar as versões novas antes, [envie um e-mail para help@getinfinitary.com para entrar no TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 Veja [iPhone e iPad](/pt-br/iphone-and-ipad/) para saber como conectar-se ao seu computador.
 
 ## Do que você precisa {#what-you-need}
@@ -65,11 +65,11 @@ Veja [iPhone e iPad](/pt-br/iphone-and-ipad/) para saber como conectar-se ao seu
   Seu imediato precisa de pelo menos uma assinatura que consiga responder: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter com uma chave de API, ou Amazon Bedrock com seu login da AWS.
 - **Claude Code, para o Claude.**
   Se você usa uma assinatura do Claude, instale primeiro o Claude Code nesse computador.
-  O Infinitary usa o Claude Code que você instalou.
+  O Miko Crew usa o Claude Code que você instalou.
 
 ## Sua primeira abertura {#your-first-launch}
 
-1. Abra o Infinitary.
+1. Abra o Miko Crew.
    A janela dá as boas-vindas e mostra um botão para cada provedor.
 2. Escolha seu provedor e faça login do jeito que ele pedir: no navegador, com um código ou com uma chave que você cola.
 3. Quando uma assinatura consegue responder, a caixa de mensagem se abre e seu imediato está pronto.
@@ -77,5 +77,5 @@ Veja [iPhone e iPad](/pt-br/iphone-and-ipad/) para saber como conectar-se ao seu
 Configure seu imediato em um computador que fique ligado o máximo possível.
 Seus outros dispositivos precisam do seu imediato acordado.
 
-Para atualizar ou remover o Infinitary depois, veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/).
+Para atualizar ou remover o Miko Crew depois, veja [Atualizar e remover o Miko Crew](/pt-br/update-and-remove/).
 Se algo não funcionar, veja [Obter ajuda](/pt-br/get-help/).

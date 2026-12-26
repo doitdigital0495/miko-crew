@@ -210,7 +210,7 @@ describe("CardService evidence", () => {
   });
 
   it("uses the current answer hold across reopen and restart without erasing historical messages or choices", () => {
-    const directory = scratchDir("infinitary-thread-witness-");
+    const directory = scratchDir("miko-crew-thread-witness-");
     let { db, tasks, cardStore, make } = setup(openDatabase(directory));
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     let cards = make();
@@ -304,7 +304,7 @@ describe("CardService evidence", () => {
   });
 
   it("says who owes each thread an answer from the current lifecycle, across reopen, close and restart (FI3-359)", () => {
-    const directory = scratchDir("infinitary-thread-owed-");
+    const directory = scratchDir("miko-crew-thread-owed-");
     let { db, tasks, make } = setup(openDatabase(directory));
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     seedTask(tasks, { id: "t2", title: "Ship it", status: "idle" });
@@ -878,7 +878,7 @@ describe("CardService current-update sightings", () => {
  * back and counted it as new.
  */
 describe("CardService quiet revisions", () => {
-  const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-inf-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label></fieldset>`;
+  const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-miko-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label></fieldset>`;
   const review = (checked: string, findings = "The export skips empty rows.") =>
     `<h2>Findings</h2><p>${findings}</p><h2>Checked</h2><p>${checked}</p>${question}`;
   const actions = [
@@ -1092,7 +1092,7 @@ describe("CardService past cards", () => {
   });
 
   // INF-9315 part 1: a past card carries files from the card's latest version,
-  // matching what `inf:cards:file` (`CardFileReads`) serves.
+  // matching what `miko:cards:file` (`CardFileReads`) serves.
   it("carries files from the card's latest version, even when an earlier offer was seen", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Draft the letter", status: "idle" });

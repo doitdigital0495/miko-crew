@@ -8,6 +8,6 @@ describe.runIf(process.platform === "linux")("whether a mount lies at or below a
     // Every Linux system mounts its terminals at /dev/pts.
     expect(await holdsMount("/dev")).toBe(true);
     expect(await holdsMount("/dev/pts")).toBe(true);
-    expect(await holdsMount(scratchDir("infinitary-no-mount-"))).toBe(false);
+    expect(await holdsMount(scratchDir("miko-crew-no-mount-"))).toBe(false);
   });
 });

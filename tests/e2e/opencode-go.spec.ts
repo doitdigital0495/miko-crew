@@ -186,7 +186,7 @@ test.describe("OpenCode Go", () => {
   test("a key without a plan, a refused key and a row with no key each say so, and the computer's key answers none", async () => {
     test.setTimeout(180_000);
     usage = await standInUsage();
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     seedOpenCodeGo(userDataDir, [
       { id: LIVE, key: LIVE_KEY },
       { id: NO_PLAN, key: NO_PLAN_KEY },

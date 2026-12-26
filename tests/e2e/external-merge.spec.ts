@@ -22,7 +22,7 @@ for (const complete of [true, false]) {
     ? "a declared final external merge closes the task and preserves unpublished work"
     : "a prerequisite external merge preserves unfinished tasks, instructions and the working copy";
   test(title, async () => {
-    const root = scratchDir("infinitary-external-merge-");
+    const root = scratchDir("miko-crew-external-merge-");
     const repoDir = join(root, "repo");
     const worktreeDir = join(root, "worktree");
     const taskId = "externalmerge";
@@ -151,7 +151,7 @@ for (const complete of [true, false]) {
     try {
       if (!complete) {
         await expect
-          .poll(() => app.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+          .poll(() => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
           .toMatchObject({ status: "active", delivery: { ci: "merged" } });
         const saved = readSavedData(root, (db) => ({
           task: db
@@ -181,7 +181,7 @@ for (const complete of [true, false]) {
         return;
       }
       await expect
-        .poll(() => app.page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+        .poll(() => app.page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
         .toMatchObject({ status: "done", closedReason: "merged" });
       await expect.poll(() => existsSync(worktreeDir)).toBe(false);
       // The directory is renamed away before retirement marks the saved row.

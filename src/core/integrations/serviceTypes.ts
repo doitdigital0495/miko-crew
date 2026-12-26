@@ -102,7 +102,7 @@ export type IntegrationsServiceOptions = {
   };
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
-  /** The whole view, after every change (`inf:integrations`). */
+  /** The whole view, after every change (`miko:integrations`). */
   push?: (view: IntegrationsView) => void;
   /**
    * The captain changed an action's rule: a place's question up on a card

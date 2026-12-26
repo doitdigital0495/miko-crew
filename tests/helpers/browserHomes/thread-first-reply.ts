@@ -5,7 +5,7 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { cardId: string; title: string };
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["fm-thread-card"]]];
+export const asked: HomeRead[] = [["miko:cards:thread", ["fm-thread-card"]]];
 
 /**
  * The first mate's own decision card, as its emit_card leaves it, with no

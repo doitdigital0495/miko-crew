@@ -7,15 +7,15 @@ source:
   "#make-an-automation":
     "84dbb4621596ed55"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "5001ce5c4ec0117f"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
-    "6d32cdeb12e0cfbb"
-  "#when-infinitary-is-closed":
-    "75c517d6a88b9a2d"
+    "48993142a00d0393"
+  "#when-miko-crew-is-closed":
+    "bbb82cdda11cd6d3"
   "#history":
     "2bf386bd4c89b88d"
   "#what-its-tasks-bring-you":
@@ -74,7 +74,7 @@ Es wird nichts gesendet.
 - **Einmal** läuft zu einem Datum und einer Uhrzeit.
 - **Wenn etwas passiert** läuft jedes Mal, wenn etwas Neues passiert, zum Beispiel **Eine Aufgabe wird geschlossen**, **Arbeit erreicht ein Tag**, oder bei einem Ereignis von etwas, das du in den Einstellungen verbunden hast.
 
-**Arbeit erreicht ein Tag** passiert, sobald eines der Tags deines Projekts die gesamte zusammengeführte Arbeit der Aufgaben enthält, die du nennst, und es sagt, welches Tag. Du kannst ein Muster für den Tag-Namen angeben, etwa `^v[0-9]`, damit nur Tags zählen, deren Namen passen. Infinitary sieht alle 5 Minuten nach, und ein Tag, das entstand, während die App geschlossen war, zählt beim nächsten Nachsehen.
+**Arbeit erreicht ein Tag** passiert, sobald eines der Tags deines Projekts die gesamte zusammengeführte Arbeit der Aufgaben enthält, die du nennst, und es sagt, welches Tag. Du kannst ein Muster für den Tag-Namen angeben, etwa `^v[0-9]`, damit nur Tags zählen, deren Namen passen. Miko Crew sieht alle 5 Minuten nach, und ein Tag, das entstand, während die App geschlossen war, zählt beim nächsten Nachsehen.
 
 Eine tägliche oder wöchentliche Automatisierung behält die **Zeitzone**, die du wählst, und läuft deshalb zur selben Zeit, wo auch immer dein Computer steht.
 
@@ -115,19 +115,19 @@ Eine sich wiederholende Automatisierung, die dein erster Offizier von sich aus e
 
 Ein Projekt kann Automatisierungen neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben in seinem Repository.
 Jede Automatisierung besteht aus zwei Dateien in `.infinitary/rules`: einer `.json`-Datei mit ihrem Namen und wann sie läuft, und einer `.md`-Datei mit ihrer Nachricht.
-Infinitary liest sie aus dem Standard-Branch des Projekts und zeigt sie unter **Einstellungen → Automatisierung**, mit der Datei und der Version, aus der sie stammen.
+Miko Crew liest sie aus dem Standard-Branch des Projekts und zeigt sie unter **Einstellungen → Automatisierung**, mit der Datei und der Version, aus der sie stammen.
 
 - Eine neue Automatisierung aus den Dateien eines Projekts beginnt als Entwurf und läuft erst, wenn du sie einschaltest.
 - Um ihren Namen, ihre Zeiten oder ihre Nachricht zu ändern, änderst du ihre Dateien im Standard-Branch.
   **Einrichtung** zeigt sie, bearbeitet sie aber nicht.
 - Eine Änderung, die du selbst zusammengeführt hast, gilt sofort.
   Jede andere Änderung wartet: Die Automatisierung zeigt **Vorher**, **Nachher** und **Übernehmen** und führt weiter aus, was du freigegeben hast, bis du **Übernehmen** wählst.
-- Eine Datei, die Infinitary nicht verwenden kann, wird auf der Seite des Projekts unter **Einstellungen → Projekte** genannt, und die Automatisierung, die sie festlegt, behält ihre zuletzt übernommene Version.
+- Eine Datei, die Miko Crew nicht verwenden kann, wird auf der Seite des Projekts unter **Einstellungen → Projekte** genannt, und die Automatisierung, die sie festlegt, behält ihre zuletzt übernommene Version.
 
-## Wenn Infinitary geschlossen ist {#when-infinitary-is-closed}
+## Wenn Miko Crew geschlossen ist {#when-miko-crew-is-closed}
 
-Automatisierungen laufen nur, solange Infinitary geöffnet und der Computer wach ist.
-Wenn ein Zeitpunkt vergeht, während es geschlossen ist, läuft die Automatisierung einmal, sobald Infinitary wieder geöffnet wird, und die Nachricht sagt, wie viele Male sie verpasst wurden.
+Automatisierungen laufen nur, solange Miko Crew geöffnet und der Computer wach ist.
+Wenn ein Zeitpunkt vergeht, während es geschlossen ist, läuft die Automatisierung einmal, sobald Miko Crew wieder geöffnet wird, und die Nachricht sagt, wie viele Male sie verpasst wurden.
 
 ## Verlauf {#history}
 

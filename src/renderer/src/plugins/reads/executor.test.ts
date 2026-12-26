@@ -140,7 +140,7 @@ describe("ReadExecutor", () => {
     executor.subscribe("observe.sessions", {}, { onValue: () => {}, onError: () => {} });
     await flush();
     expect(read).toHaveBeenCalledTimes(2);
-    push("inf:quota");
+    push("miko:quota");
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(3);
     await vi.advanceTimersByTimeAsync(2_000 + COALESCE_MS * 2);
@@ -246,18 +246,18 @@ describe("ReadExecutor", () => {
     // delivered at once, and the read's older snapshot is dropped when it
     // finally resolves rather than overwriting the newer board.
     expect(read).toHaveBeenCalledTimes(1);
-    push("inf:tasks", { seq: 2 });
+    push("miko:tasks", { seq: 2 });
     expect(values).toEqual([{ seq: 2 }]);
     resolveRead({ seq: 1 });
     await flush();
     expect(values).toEqual([{ seq: 2 }]);
-    push("inf:tasks", { seq: 3 });
-    push("inf:tasks", { seq: 4 });
+    push("miko:tasks", { seq: 3 });
+    push("miko:tasks", { seq: 4 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(values).toEqual([{ seq: 2 }, { seq: 3 }, { seq: 4 }]);
     expect(read).toHaveBeenCalledTimes(1);
     stop();
-    push("inf:tasks", { seq: 5 });
+    push("miko:tasks", { seq: 5 });
     expect(values).toHaveLength(3);
   });
 
@@ -292,7 +292,7 @@ describe("ReadExecutor", () => {
     ]);
     expect(read).toHaveBeenCalledTimes(1);
     // What the core derives from the stack still arrives on its own push.
-    push("inf:tasks", { seq: 2 });
+    push("miko:tasks", { seq: 2 });
     expect(values.slice(-2)).toEqual([
       { seq: 2, shown: "b" },
       { seq: 2, shown: "b" },
@@ -338,7 +338,7 @@ describe("ReadExecutor", () => {
     expect(orbit).toEqual([lesser, whole]);
     expect(tasks.at(-1)).toEqual(whole);
     // A lesser board of the same seq never replaces the whole one held.
-    push("inf:tasks", lesser);
+    push("miko:tasks", lesser);
     expect(orbit.at(-1)).toEqual(whole);
     for (const stop of [stopOrbit, stopKeys, stopDone]) stop();
   });
@@ -394,7 +394,7 @@ describe("ReadExecutor", () => {
     );
     await flush();
     expect(held).toEqual([{ seq: 1 }]);
-    push("inf:tasks", { seq: 2 });
+    push("miko:tasks", { seq: 2 });
     // A summary opens and closes on each row the pointer crosses.
     for (let row = 0; row < 5; row++) {
       const seen: unknown[] = [];
@@ -409,12 +409,12 @@ describe("ReadExecutor", () => {
     }
     expect(read).toHaveBeenCalledTimes(1);
     // The one push reaches each reader once, and leaving keeps the rest attached.
-    expect(listeners().pushes.get("inf:tasks")?.size).toBe(1);
-    push("inf:tasks", { seq: 3 });
+    expect(listeners().pushes.get("miko:tasks")?.size).toBe(1);
+    push("miko:tasks", { seq: 3 });
     expect(held).toEqual([{ seq: 1 }, { seq: 2 }, { seq: 3 }]);
     // With no reader left nothing holds the board, so the next reader reads it.
     stopHeld();
-    expect(listeners().pushes.get("inf:tasks")?.size).toBe(0);
+    expect(listeners().pushes.get("miko:tasks")?.size).toBe(0);
     executor.subscribe("tasks.board", {}, { onValue: () => {}, onError: () => {} });
     await flush();
     expect(read).toHaveBeenCalledTimes(2);
@@ -530,13 +530,13 @@ describe("ReadExecutor", () => {
       { onValue: () => {}, onError: () => {} },
     );
     expect(listeners().events).toBe(1);
-    expect(listeners().pushes.get("inf:quota")?.size).toBe(1);
+    expect(listeners().pushes.get("miko:quota")?.size).toBe(1);
     expect(vi.getTimerCount()).toBeGreaterThan(0);
     stop();
     stopQuota();
     await flush();
     expect(listeners().events).toBe(0);
-    expect(listeners().pushes.get("inf:quota")?.size).toBe(0);
+    expect(listeners().pushes.get("miko:quota")?.size).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -546,13 +546,13 @@ describe("ReadExecutor", () => {
     type Delta = { baseSeq: number; seq: number; add: number };
     const catalog = {
       "tasks.board": {
-        channel: "inf:tasks:board",
+        channel: "miko:tasks:board",
         args: z.strictObject({}),
         toRequest: () => [],
         invalidate: {
-          valueFromPush: "inf:tasks",
+          valueFromPush: "miko:tasks",
           deltaFromPush: {
-            channel: "inf:tasks:delta",
+            channel: "miko:tasks:delta",
             apply: (current: unknown, delta: unknown) => {
               const value = current as Value;
               const change = delta as Delta;
@@ -574,7 +574,7 @@ describe("ReadExecutor", () => {
     );
     // A delta before the first read has landed: nothing to fold onto, so
     // the read is asked for again and the delta is not delivered.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
+    push("miko:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
     await flush();
     expect(values).toEqual([{ seq: 1, n: 10 }]);
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
@@ -584,26 +584,26 @@ describe("ReadExecutor", () => {
       { seq: 1, n: 10 },
     ]);
     // Contiguous deltas fold on, with no read.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
-    push("inf:tasks:delta", { baseSeq: 2, seq: 3, add: 5 });
+    push("miko:tasks:delta", { baseSeq: 1, seq: 2, add: 1 });
+    push("miko:tasks:delta", { baseSeq: 2, seq: 3, add: 5 });
     expect(values.slice(2)).toEqual([
       { seq: 2, n: 11 },
       { seq: 3, n: 16 },
     ]);
     expect(read).toHaveBeenCalledTimes(2);
     // A stale delta changes nothing and delivers nothing.
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2, add: 100 });
+    push("miko:tasks:delta", { baseSeq: 1, seq: 2, add: 100 });
     expect(values).toHaveLength(4);
     // A gap: one read, and the fresh value replaces the held one.
     set({ seq: 9, n: 99 });
-    push("inf:tasks:delta", { baseSeq: 7, seq: 8, add: 1 });
+    push("miko:tasks:delta", { baseSeq: 7, seq: 8, add: 1 });
     await vi.advanceTimersByTimeAsync(COALESCE_MS * 2);
     expect(read).toHaveBeenCalledTimes(3);
     expect(values.at(-1)).toEqual({ seq: 9, n: 99 });
-    push("inf:tasks:delta", { baseSeq: 9, seq: 10, add: 1 });
+    push("miko:tasks:delta", { baseSeq: 9, seq: 10, add: 1 });
     expect(values.at(-1)).toEqual({ seq: 10, n: 100 });
-    push("inf:tasks", { seq: 20, n: 0 });
-    push("inf:tasks:delta", { baseSeq: 20, seq: 21, add: 2 });
+    push("miko:tasks", { seq: 20, n: 0 });
+    push("miko:tasks:delta", { baseSeq: 20, seq: 21, add: 2 });
     expect(values.at(-1)).toEqual({ seq: 21, n: 2 });
     stop();
   });

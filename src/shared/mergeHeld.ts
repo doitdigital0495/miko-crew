@@ -2,9 +2,10 @@ import {
   type Card,
   type CardAction,
   cardActionSchema,
-  MERGE_HELD_MARK,
+  holdsMerge,
   mergeEffectOf,
 } from "./cards.ts";
+import { ANY_SPELLING } from "./codeNames.ts";
 
 /**
  * The line the host puts at the top of a merge card behind its change
@@ -13,8 +14,10 @@ import {
  * card" still finds the card while its Merge is held.
  */
 export const HELD_LINE = new RegExp(
-  `<p class="inf-panel" ${MERGE_HELD_MARK}="([^"]*)">[\\s\\S]*?</p>`,
+  `<p class="${ANY_SPELLING}-panel" data-${ANY_SPELLING}-merge-held="([^"]*)">[\\s\\S]*?</p>`,
 );
+
+const HELD_MARK = new RegExp(`data-${ANY_SPELLING}-merge-held`, "g");
 
 const unescaped = (text: string): string =>
   text
@@ -60,8 +63,6 @@ export function mergeActionsOf(card: Pick<Card, "actions"> & { body?: string }):
  * writes the line, so a body an agent sends never carries one.
  */
 export function withoutHeldMark(body: string): string {
-  if (!body.includes(MERGE_HELD_MARK)) return body;
-  return body
-    .replace(new RegExp(HELD_LINE.source, "g"), "")
-    .replaceAll(MERGE_HELD_MARK, "data-inf-quoted");
+  if (!holdsMerge(body)) return body;
+  return body.replace(new RegExp(HELD_LINE.source, "g"), "").replace(HELD_MARK, "data-miko-quoted");
 }

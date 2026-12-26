@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { closeSync, existsSync, mkdirSync, openSync, readSync, rmSync, statSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { speaksInfinitaryNames } from "@shared/contractFeatures";
+import { speaksMikoCrewNames } from "@shared/contractFeatures";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE } from "@shared/deviceNames";
 import { computerForgeName } from "@shared/deviceSetup";
@@ -241,9 +241,9 @@ export class PlacedCopies {
         // A working branch cleared meanwhile ends the wait: the start needs no update.
         () => !!(repoId && this.options.workingBranch?.(repoId, taskId)?.trim()),
       );
-    let answer: WorkOrderResponse<"inf:working-copy:prepare">;
+    let answer: WorkOrderResponse<"miko:working-copy:prepare">;
     try {
-      answer = await this.ask(deviceId, "inf:working-copy:prepare", [
+      answer = await this.ask(deviceId, "miko:working-copy:prepare", [
         {
           orderId: routeOrder,
           task: taskId,
@@ -291,7 +291,7 @@ export class PlacedCopies {
     }
     if (base && answer.headSha !== base.headSha)
       throw new Error(
-        `${name} did not prepare the assigned commit. Update Infinitary there before reviewing.`,
+        `${name} did not prepare the assigned commit. Update Miko Crew there before reviewing.`,
       );
     if (answer.cloned && project) {
       const signIn = answer.signedIn
@@ -341,7 +341,7 @@ export class PlacedCopies {
     const from = this.takesWorkingBranch(deviceId)
       ? this.options.workingBranch?.(record.repoId, taskId)?.trim()
       : undefined;
-    const answer = await this.ask(deviceId, "inf:working-copy:prepare", [
+    const answer = await this.ask(deviceId, "miko:working-copy:prepare", [
       {
         task: taskId,
         orderId: `follow-project:${randomUUID()}`,
@@ -373,7 +373,7 @@ export class PlacedCopies {
     freshReading?: boolean,
     /** The version a reviewer conversation last read; a computer without the change is not asked. */
     since?: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
+  ): Promise<WorkOrderResponse<"miko:working-copy:revision">> {
     const repoId = this.options.tasks.get(taskId)?.repoId;
     const working = repoId ? this.options.workingBranch?.(repoId, taskId)?.trim() : undefined;
     if (working && !this.takesWorkingBranch(deviceId))
@@ -382,7 +382,7 @@ export class PlacedCopies {
         deviceId,
         WORKING_BRANCH_PREPARE,
       );
-    return this.ask(deviceId, "inf:working-copy:revision", [
+    return this.ask(deviceId, "miko:working-copy:revision", [
       {
         task: taskId,
         ...(headSha ? { headSha } : {}),
@@ -400,7 +400,7 @@ export class PlacedCopies {
   /**
    * Sends this Mac's default workspace to that computer, as a bundle of only
    * the commits it lacks, in pieces, and answers the commit it now holds
-   * for the task to start from (`inf:working-copy:seed`). Throws when it
+   * for the task to start from (`miko:working-copy:seed`). Throws when it
    * does not arrive whole.
    */
   private async seed(deviceId: string, taskId: string): Promise<string> {
@@ -409,7 +409,7 @@ export class PlacedCopies {
       const repoDir = await this.options.homeRepo(null);
       const sha = repoDir ? await commitOf(repoDir, "HEAD") : null;
       if (!repoDir || !sha) throw new Error(`${HERE.This} has no workspace to send.`);
-      const asked = await this.ask(deviceId, "inf:working-copy:seed", [{ task: taskId, sha }]);
+      const asked = await this.ask(deviceId, "miko:working-copy:seed", [{ task: taskId, sha }]);
       if (asked.outcome === "have") return sha;
       const dir = crewmatePlacedDir(this.options.paths, taskId);
       const file = join(dir, "seed.bundle");
@@ -424,7 +424,7 @@ export class PlacedCopies {
           while (offset < made.bundle.size) {
             const read = readSync(fd, bytes, 0, bytes.length, offset);
             if (read === 0) throw new Error("The bundle changed while it was being sent.");
-            const sent = await this.ask(deviceId, "inf:working-copy:seed", [
+            const sent = await this.ask(deviceId, "miko:working-copy:seed", [
               {
                 task: taskId,
                 sha,
@@ -473,7 +473,7 @@ export class PlacedCopies {
   }
 
   private async checkoutAt(deviceId: string, taskId: string): Promise<CheckedOut | null> {
-    const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+    const status = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
     return status.present ? (status.checkedOut ?? null) : null;
   }
 
@@ -488,9 +488,7 @@ export class PlacedCopies {
     const repoDir = await this.options.homeRepo(repoId);
     if (!repoDir) throw new Error("The source work has no repository here.");
     const named = ref.startsWith("refs/") ? ref : `refs/heads/${ref}`;
-    const infinitary = speaksInfinitaryNames(
-      this.options.devices.version(deviceId)?.contract ?? "",
-    );
+    const infinitary = speaksMikoCrewNames(this.options.devices.version(deviceId)?.contract ?? "");
     // A computer from before the rename takes kept work only under Firstmate
     // 3000's name, and any computer takes only a ref named in the order's
     // letters, so the bundle carries other work under a stand-in kept ref,
@@ -522,7 +520,7 @@ export class PlacedCopies {
       if (!made.sha || !made.bundle) throw new Error("The starting ref could not be bundled.");
       await sendSourceFile(this.options.devices, deviceId, taskId, name, file);
       const to = sourceRefFor(taskId, sourceId, infinitary);
-      const answer = await this.ask(deviceId, "inf:working-copy:source-ref", [
+      const answer = await this.ask(deviceId, "miko:working-copy:source-ref", [
         {
           task: taskId,
           name,
@@ -543,7 +541,7 @@ export class PlacedCopies {
   /** The working copy's dependencies, installed there; a failure is an outcome, never thrown. */
   async install(deviceId: string, taskId: string): Promise<DependencyInstall> {
     try {
-      return await this.ask(deviceId, "inf:working-copy:install", [
+      return await this.ask(deviceId, "miko:working-copy:install", [
         { orderId: `install:${taskId}:${this.options.now()}`, task: taskId },
       ]);
     } catch (caught) {
@@ -559,7 +557,7 @@ export class PlacedCopies {
     const deviceId = this.options.tasks.get(taskId)?.deviceId;
     if (!deviceId || !this.options.devices.inReach(deviceId)) return null;
     try {
-      const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+      const status = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
       if (!status.present) return null;
       return { dirty: status.dirty, unlandedCommits: status.unlandedCommits };
     } catch {
@@ -766,7 +764,7 @@ export class PlacedCopies {
       !listsChange(this.options.devices.version(deviceId)?.changes, WORKING_COPY_UNPUSHED)
     )
       return null;
-    const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId, pushed }]);
+    const status = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId, pushed }]);
     return status.present ? status.unpushed : null;
   }
 
@@ -783,7 +781,7 @@ export class PlacedCopies {
     const shaped = () =>
       listsChange(this.options.devices.version(deviceId)?.changes, WORKING_COPY_SHAPE);
     const status: ComputerCopiesSide["status"] = async (taskId) => {
-      const answer = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+      const answer = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
       if (!answer.present) return { present: false };
       const folder =
         answer.folder !== undefined
@@ -812,7 +810,7 @@ export class PlacedCopies {
         }),
       keep: async (taskId, options) =>
         (
-          await this.ask(deviceId, "inf:working-copy:keep", [
+          await this.ask(deviceId, "miko:working-copy:keep", [
             {
               orderId: `keep:${taskId}`,
               task: taskId,
@@ -825,14 +823,14 @@ export class PlacedCopies {
         if (sha !== kept.sha) throw new Error("The kept work that arrived is not what was kept.");
       },
       retire: async (taskId, kept) => {
-        await this.ask(deviceId, "inf:working-copy:retire", [
+        await this.ask(deviceId, "miko:working-copy:retire", [
           { orderId: `retire:${taskId}`, task: taskId, kept },
         ]);
       },
       checkFiles: (taskId, files) => this.checkFiles(deviceId, taskId, files),
       discard: async (taskId) => {
         this.refuseDiscard(deviceId);
-        await this.ask(deviceId, "inf:working-copy:retire", [
+        await this.ask(deviceId, "miko:working-copy:retire", [
           { orderId: `discard:${taskId}`, task: taskId, kept: null, discard: true },
         ]);
       },
@@ -858,7 +856,7 @@ export class PlacedCopies {
     const checks: FileCheck[] = [];
     for (let at = 0; at < files.length; at += CHECKED_FILES_MAX_PER_ORDER) {
       const sent = files.slice(at, at + CHECKED_FILES_MAX_PER_ORDER);
-      const answer = await this.ask(deviceId, "inf:working-copy:check-files", [
+      const answer = await this.ask(deviceId, "miko:working-copy:check-files", [
         {
           task: taskId,
           files: sent.map(({ path, fileDigest, commit, dirty }) => ({
@@ -1068,7 +1066,7 @@ export class PlacedCopies {
       }
       try {
         await this.options.closeThere(deviceId, taskId);
-        const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+        const status = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
         if (
           status.present &&
           !(await this.retireLeftoverCopy(
@@ -1079,7 +1077,7 @@ export class PlacedCopies {
           ))
         )
           return;
-        await this.ask(deviceId, "inf:session:remove", [
+        await this.ask(deviceId, "miko:session:remove", [
           { orderId: `remove:${taskId}`, task: taskId },
         ]);
       } catch (caught) {
@@ -1144,7 +1142,7 @@ export class PlacedCopies {
         await this.reconcilePending(taskId, deviceId, record.branch);
       const repoDir = await this.options.homeRepo(record.repoId ?? null);
       if (!repoDir) throw new Error(`${HERE.This} has no repository for this task's work.`);
-      const out = await this.ask(deviceId, "inf:working-copy:move-out", [
+      const out = await this.ask(deviceId, "miko:working-copy:move-out", [
         {
           orderId: `move-out:${taskId}:${attempt}`,
           task: taskId,
@@ -1223,7 +1221,7 @@ export class PlacedCopies {
         head: input.head,
         branch: input.branch,
       };
-      const asked = await this.ask(deviceId, "inf:working-copy:move-in", [
+      const asked = await this.ask(deviceId, "miko:working-copy:move-in", [
         { orderId: `move-in:${taskId}:${attempt}:ask`, ...base },
       ]);
       if (asked.outcome !== "need") throw new Error("The moved work was not asked for.");
@@ -1241,7 +1239,7 @@ export class PlacedCopies {
         }
         const packName = `move-${attempt}.pack`;
         await sendSourceFile(this.options.devices, deviceId, taskId, packName, input.pack);
-        const ready = await this.ask(deviceId, "inf:working-copy:move-in", [
+        const ready = await this.ask(deviceId, "miko:working-copy:move-in", [
           {
             orderId: `move-in:${taskId}:${attempt}`,
             ...base,
@@ -1271,17 +1269,17 @@ export class PlacedCopies {
       if (!this.options.devices.inReach(deviceId))
         throw new Error(`${this.options.deviceName(deviceId)} is out of reach.`);
       await this.options.closeThere(deviceId, taskId, `move-close:${taskId}:${this.options.now()}`);
-      const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+      const status = await this.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
       if (status.present) {
         const stamp = this.options.now();
-        const { kept } = await this.ask(deviceId, "inf:working-copy:keep", [
+        const { kept } = await this.ask(deviceId, "miko:working-copy:keep", [
           { orderId: `move-keep:${taskId}:${stamp}`, task: taskId },
         ]);
-        await this.ask(deviceId, "inf:working-copy:retire", [
+        await this.ask(deviceId, "miko:working-copy:retire", [
           { orderId: `move-retire:${taskId}:${stamp}`, task: taskId, kept: kept?.sha ?? null },
         ]);
       }
-      await this.ask(deviceId, "inf:session:remove", [
+      await this.ask(deviceId, "miko:session:remove", [
         { orderId: `move-remove:${taskId}:${this.options.now()}`, task: taskId },
       ]);
     });
@@ -1331,7 +1329,7 @@ export class PlacedCopies {
   ): Promise<string> {
     if (artifact.part !== undefined && !this.writesArtifactParts(deviceId))
       throw new Error("That computer cannot write a selection of an artifact's files yet.");
-    const folder = speaksInfinitaryNames(this.options.devices.version(deviceId)?.contract ?? "")
+    const folder = speaksMikoCrewNames(this.options.devices.version(deviceId)?.contract ?? "")
       ? ARTIFACTS_FOLDER
       : OLDER_ARTIFACTS_FOLDER;
     const path = artifactPath(artifact.runId, artifact.artifactId, folder, artifact.part);
@@ -1340,7 +1338,7 @@ export class PlacedCopies {
     let offset = 0;
     do {
       const piece = bytes.subarray(offset, offset + PLACED_COPY_CHUNK_BYTES);
-      const { outcome } = await this.ask(deviceId, "inf:working-copy:artifact", [
+      const { outcome } = await this.ask(deviceId, "miko:working-copy:artifact", [
         {
           task: taskId,
           runId: artifact.runId,
@@ -1377,7 +1375,7 @@ export class PlacedCopies {
     landed?: (sha: string) => Promise<void>,
   ): Promise<string | null> {
     const have = await this.haves(repoDir, taskId);
-    const made = await this.ask(deviceId, "inf:working-copy:bundle", [
+    const made = await this.ask(deviceId, "miko:working-copy:bundle", [
       { task: taskId, ref, have, ...(branch === undefined ? {} : { branch }) },
     ]);
     const { sha, bundle } = made;
@@ -1454,7 +1452,7 @@ export class PlacedCopies {
     rmSync(file, { force: true });
     let held = 0;
     while (held < size) {
-      const piece = await this.ask(deviceId, "inf:working-copy:read", [
+      const piece = await this.ask(deviceId, "miko:working-copy:read", [
         { task: taskId, ref, offset: held },
       ]);
       if (piece.size !== size || piece.offset !== held || piece.data.length === 0)
@@ -1630,7 +1628,7 @@ export class PlacedCopies {
 
 /**
  * The ref a bundle of that kind carries, as the computer names it: a kept
- * one under Infinitary's name or, from a computer not yet updated, under
+ * one under Miko Crew's name or, from a computer not yet updated, under
  * Firstmate 3000's, read off the bundle's own heads.
  */
 async function bundledName(

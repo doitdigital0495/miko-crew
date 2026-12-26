@@ -6,7 +6,7 @@ import { ANNOUNCED_HOMES_MAX, announcedWithAvahi, announcedWithDnsSd } from "./f
 /**
  * INF-4207 piece 1: a device that reaches its home at no address it keeps
  * listens for the home's announcement and answers where each computer
- * announcing Infinitary can be reached (docs/devices.md, "Finding the home
+ * announcing Miko Crew can be reached (docs/devices.md, "Finding the home
  * again"). Against a stand-in for dns-sd or avahi-browse in memory, printing
  * the lines those tools print; never the system's own.
  */
@@ -97,7 +97,7 @@ describe("hearing where a home announces itself", () => {
     expect(found).toHaveLength(ANNOUNCED_HOMES_MAX);
   });
 
-  it("reads Avahi's resolved lines for Infinitary's service alone", async () => {
+  it("reads Avahi's resolved lines for Miko Crew's service alone", async () => {
     const { run, asked } = standIn(() => [
       "+;eth0;IPv4;studio;_infinitary._tcp;local",
       "=;eth0;IPv4;studio;_infinitary._tcp;local;studio.local;192.168.1.20;47623;",

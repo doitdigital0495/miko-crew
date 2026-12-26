@@ -117,7 +117,7 @@ function policyFor(lists: readonly SourceList[]): ManagedPolicy {
     lists.map(
       (list, at): PolicySource => ({
         kind: "file",
-        location: `/Library/Infinitary/policy-${at}.json`,
+        location: `/Library/MikoCrew/policy-${at}.json`,
         state: list === "unreadable" ? "unreadable" : "read",
         values:
           list === undefined || list === "unreadable"

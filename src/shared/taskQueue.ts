@@ -4,7 +4,7 @@ import type { CrewStop, TaskView } from "./tasks";
 /**
  * The task board's queue and unqueue (FI3-979 piece 3; docs/task-board.md,
  * "Moves"): never-started work changes its start policy on the captain's
- * word, `inf:task:run`'s `queue-task` (when ready: it starts by itself once
+ * word, `miko:task:run`'s `queue-task` (when ready: it starts by itself once
  * nothing holds it) and `unqueue-task` (on request: it waits for the captain's word).
  * Started work goes back to the backlog too (INF-2062): its turn stops, its
  * work is kept, nothing the host sends wakes it, and Start picks it up in

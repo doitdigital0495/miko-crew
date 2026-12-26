@@ -86,7 +86,7 @@ async function command(
  */
 describe.skipIf(process.platform === "win32")("stopping a task's own background job", () => {
   it("stops the owner's job and the heavy run it placed, refuses another task, and tells the end once", async () => {
-    const dir = scratchDir("infinitary-job-stop-");
+    const dir = scratchDir("miko-crew-job-stop-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
@@ -168,7 +168,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
   // ComputerBrowsers, whose cancel must reach that computer's job manager
   // under the granted task alone.
   it("routes a work computer's cancel of a job id to its job manager, under the task it granted", async () => {
-    const dir = scratchDir("infinitary-job-stop-computer-");
+    const dir = scratchDir("miko-crew-job-stop-computer-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,

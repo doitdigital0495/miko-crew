@@ -103,11 +103,11 @@ describe("the feed and a task's record as a panel reads them", () => {
     db.close();
 
     core = await startCore(fakeHost(userDataDir).host);
-    await core.dispatch("inf:quota:refresh", []);
+    await core.dispatch("miko:quota:refresh", []);
     const addresses = (value: unknown) => [...new Set(JSON.stringify(value).match(ADDRESS))];
 
-    const ownFeed = await core.dispatch("inf:feed:recent", []);
-    const panelFeed = await core.dispatch("inf:feed:recent", [{ panel: true }]);
+    const ownFeed = await core.dispatch("miko:feed:recent", []);
+    const panelFeed = await core.dispatch("miko:feed:recent", [{ panel: true }]);
     expect(addresses(ownFeed).sort()).toEqual(["alex@example.net", HOME, WORK].sort());
     expect(addresses(panelFeed)).toEqual(["alex@example.net"]);
     expect(panelFeed.map((line) => line.text)).toEqual(
@@ -119,8 +119,8 @@ describe("the feed and a task's record as a panel reads them", () => {
       ]),
     );
 
-    const ownRecord = await core.dispatch("inf:tasks:detail", ["panel-reads-task"]);
-    const panelRecord = await core.dispatch("inf:tasks:detail", [
+    const ownRecord = await core.dispatch("miko:tasks:detail", ["panel-reads-task"]);
+    const panelRecord = await core.dispatch("miko:tasks:detail", [
       "panel-reads-task",
       { panel: true },
     ]);

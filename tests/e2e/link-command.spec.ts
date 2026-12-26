@@ -16,9 +16,9 @@ import { writeMockClaudeClient } from "./mockClaudeClient";
 
 /**
  * INF-1228's approved plan, piece 3: "`infinitary link` prints a link for
- * another computer or a code for a phone", from the Infinitary a command
+ * another computer or a code for a phone", from the Miko Crew a command
  * started in this account. Promised result: a link another computer's
- * Infinitary joins with, a code and link a phone joins with, one JSON object
+ * Miko Crew joins with, a code and link a phone joins with, one JSON object
  * for a script, and plain words with no running app. Data: the real built
  * app in a disposable HOME and data folder, a mock Claude client, the
  * pairing listener on a loopback port of this test's own; no credentials or

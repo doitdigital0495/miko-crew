@@ -56,7 +56,7 @@ export function ReachAnotherAddress({
         setTrying(true);
         setAnswer(null);
         setProblem(null);
-        void window.infinitary.devices
+        void window.mikocrew.devices
           .reachAt(draft)
           .then((found) => {
             setAnswer(found);

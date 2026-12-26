@@ -4,7 +4,7 @@ import { FramePartsReader, partsHeader } from "./frameParts";
 
 describe("a connection's frames read back from their parts", () => {
   it("joins a frame's parts once the last arrives, and passes a whole frame through", () => {
-    const frame = JSON.stringify({ t: "push", seq: 3, channel: "inf:cards", payload: "é😀 tide" });
+    const frame = JSON.stringify({ t: "push", seq: 3, channel: "miko:cards", payload: "é😀 tide" });
     const bytes = Buffer.from(frame, "utf8");
     const reader = new FramePartsReader();
     expect(reader.read(partsHeader(bytes.length))).toBeUndefined();

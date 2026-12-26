@@ -58,7 +58,7 @@ describe("a Playwright run's evidence directory", () => {
   });
 
   function workingCopy(runs: string[], loose: string[] = []): string {
-    const root = scratchDir("infinitary-evidence-");
+    const root = scratchDir("miko-crew-evidence-");
     for (const run of runs) mkdirSync(join(root, RUNS_DIR, run, "a-test"), { recursive: true });
     for (const name of loose) {
       mkdirSync(join(root, "test-results", name), { recursive: true });
@@ -101,6 +101,6 @@ describe("a Playwright run's evidence directory", () => {
     expect(
       liveRuns(root, (pid) => (pid === RUNNER ? Date.parse("2026-09-30T12:00:03Z") : undefined)),
     ).toEqual([]);
-    expect(liveRuns(scratchDir("infinitary-evidence-"), started)).toEqual([]);
+    expect(liveRuns(scratchDir("miko-crew-evidence-"), started)).toEqual([]);
   });
 });

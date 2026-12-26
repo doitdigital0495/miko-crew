@@ -15,7 +15,7 @@ function obstructed(): { look: ViewLook; told: ShellPreferences[] } {
   const told: ShellPreferences[] = [];
   const look = new ViewLook(new JoinedHome(dir), (value) => told.push(value));
   const { appearance } = DEFAULT_SHELL_PREFERENCES;
-  answerOwnLook(look, "inf:settings:appearance:set", [{ ...appearance, size: 110 }]);
+  answerOwnLook(look, "miko:settings:appearance:set", [{ ...appearance, size: 110 }]);
   expect(new ViewLook(new JoinedHome(dir), () => {}).get().appearance.size).toBe(110);
   rmSync(join(dir, "appearance.json"));
   mkdirSync(join(dir, "appearance.json"));
@@ -28,7 +28,7 @@ function obstructed(): { look: ViewLook; told: ShellPreferences[] } {
 it("refuses the controlling window's appearance save when this Mac cannot write it", () => {
   const { look, told } = obstructed();
   const tried = { ...look.get().appearance, size: 125 as const };
-  expect(() => answerOwnLook(look, "inf:settings:appearance:set", [tried])).toThrow();
+  expect(() => answerOwnLook(look, "miko:settings:appearance:set", [tried])).toThrow();
   expect(look.get().appearance.size).toBe(110);
   expect(told).toEqual([]);
 });
@@ -37,7 +37,7 @@ it("refuses the controlling window's layout save when this Mac cannot write it",
   const { look, told } = obstructed();
   const was = look.get().layout;
   const tried = { ...was, focusedProjectId: "project-1" };
-  expect(() => answerOwnLook(look, "inf:settings:layout:set", [tried])).toThrow();
+  expect(() => answerOwnLook(look, "miko:settings:layout:set", [tried])).toThrow();
   expect(look.get().layout).toEqual(was);
   expect(told).toEqual([]);
 });

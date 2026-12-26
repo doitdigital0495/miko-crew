@@ -31,7 +31,7 @@ const KEYS: Record<string, string> = {
 
 const BASE: BatchChange = {
   taskId: "task-11625",
-  branch: "inf/android-new-card-notice-drag",
+  branch: "miko/android-new-card-notice-drag",
   head: BASE_HEAD,
   title: "test(android): dismiss the new-card notice with a slow sideways drag",
   body: "-",
@@ -39,7 +39,7 @@ const BASE: BatchChange = {
 };
 const BUILT: BatchChange = {
   taskId: "task-11628",
-  branch: "inf/android-sample-choice-after-keyboard",
+  branch: "miko/android-sample-choice-after-keyboard",
   head: BUILT_HEAD,
   title: "test(android): press the sample's choice once the keyboard has stopped moving it",
   body: "-",
@@ -48,7 +48,7 @@ const BUILT: BatchChange = {
 };
 const STACKED: BatchChange = {
   taskId: "task-11632",
-  branch: "inf/android-join-screen-scroll",
+  branch: "miko/android-join-screen-scroll",
   head: STACKED_HEAD,
   title: "fix(android): scroll the join screen to its Joining and problem lines when they show",
   body: "-",
@@ -57,7 +57,7 @@ const STACKED: BatchChange = {
 };
 const OTHER: BatchChange = {
   taskId: "task-12302",
-  branch: "inf/settings-row-focus",
+  branch: "miko/settings-row-focus",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "fix(settings): keep a row's focus when its value changes",
   body: "-",
@@ -172,7 +172,7 @@ describe("a change in line names the task out of the line it waits behind", () =
     const third: BatchChange = {
       ...OTHER,
       taskId: "task-12316",
-      branch: "inf/settings-row-label",
+      branch: "miko/settings-row-label",
       head: "b".repeat(40),
       at: 4_500,
     };

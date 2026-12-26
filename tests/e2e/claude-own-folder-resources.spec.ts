@@ -32,7 +32,7 @@ test.afterEach(async () => {
 test("a Claude crewmate on an account's own folder gets the person's ~/.claude instructions and skills", async () => {
   launched = await launchClaudeCrew({ prepareHome: claudeCodeResourcesHome(MARKER, SKILL_NAME) });
   const { page, mockProvider, homeDir } = launched;
-  await page.evaluate(() => window.infinitary.settings.setPersonalResources(true));
+  await page.evaluate(() => window.mikocrew.settings.setPersonalResources(true));
   const crewTurns = () => {
     const headers = mockProvider?.requestHeaders() ?? [];
     return (mockProvider?.requestBodies() ?? []).filter((_, index) =>

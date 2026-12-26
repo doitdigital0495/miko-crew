@@ -58,7 +58,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     // not the run started again, so the join is still not offered.
     await command.stop();
     await command.open().settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(2);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(2);
     expect(at.shell.followsAdded()).toEqual(starting);
     expect(at.starter.stop).not.toHaveBeenCalled();
     // The service manager would not restart it while the records cannot be read: nothing is offered
@@ -128,7 +128,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     at.command.records = { running: null, run: null, lastStop: null };
     await command.stop();
     await command.open(doorOf(first)).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(2);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(2);
     await new Promise((resolve) => setTimeout(resolve, 400));
     expect(at.shell.thisMac()).toMatchObject({
       command: { state: "waiting", ending: "restart", byWindow: true },
@@ -152,7 +152,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     // The run started again welcomes the window while its records cannot be read: still nothing.
     at.command.records = { running: null, run: null, lastStop: null };
     await command.open(doorOf(again)).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(3);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(3);
     expect(at.shell.followsAdded()).toEqual(starting);
     // The records come back naming it, after one more reading that names no run: that reading
     // settles nothing and offers no join that stops none; the next offers it, with no new welcome.
@@ -164,7 +164,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     });
     expect(at.shell.followsAdded()).toEqual(starting);
     await expect.poll(() => at.shell.followsAdded()).toMatchObject({ joins: true, pastes: true });
-    expect(command.asked("inf:own-window:here")).toHaveLength(3);
+    expect(command.asked("miko:own-window:here")).toHaveLength(3);
     await expect(at.shell.join(await pro.link("mac"))).resolves.toEqual({ ok: true });
     await expect.poll(() => at.shell.thisMac().role).toBe("view");
     const replacement = { pid: again.pid, startedAt: again.startedAt };
@@ -183,7 +183,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     /** The window's first request at each welcome, answered once let go. */
     const heres: (() => void)[] = [];
     command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-      channel === "inf:own-window:here"
+      channel === "miko:own-window:here"
         ? new Promise((resolve) => heres.push(() => resolve({ ok: true })))
         : answer?.(channel as never, args as never)) as never);
     const first = {
@@ -224,7 +224,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     };
     at.command.records = { running: true, run: again, lastStop: null };
     await command.open({ pid: again.pid, startedAt: again.startedAt }).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(2);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(2);
     // Past the wait for its answers, the notice still says the first mate is starting again.
     await new Promise((resolve) => setTimeout(resolve, 400));
     expect(at.shell.thisMac()).toMatchObject({
@@ -286,7 +286,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     expect(at.shell.restartCommand()).toBe(true);
     await command.open().settled();
     await expect
-      .poll(() => command.asked("inf:own-window:here").length, { timeout: 5_000 })
+      .poll(() => command.asked("miko:own-window:here").length, { timeout: 5_000 })
       .toBe(1);
     settle("failed");
     await expect.poll(() => at.shell.followsAdded()).toMatchObject({ joins: true, pastes: true });
@@ -300,7 +300,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     /** The window's first request at each welcome, answered once let go. */
     const heres: (() => void)[] = [];
     command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-      channel === "inf:own-window:here"
+      channel === "miko:own-window:here"
         ? new Promise((resolve) => heres.push(() => resolve({ ok: true })))
         : answer?.(channel as never, args as never)) as never);
     const first = {
@@ -333,13 +333,13 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     // The same run reconnects and answers the window while the starter has not answered.
     await command.stop();
     await command.open(door).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(2);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(2);
     // The window had its answer once it went on to read the rest from that run, and the starter's
     // answer once the window's own handler of it ran, before this test's.
-    const reads = command.asked("inf:settings:dictation:get").length;
+    const reads = command.asked("miko:settings:dictation:get").length;
     if (answers) {
       heres[1]?.();
-      await expect.poll(() => command.asked("inf:settings:dictation:get").length).toBe(reads + 1);
+      await expect.poll(() => command.asked("miko:settings:dictation:get").length).toBe(reads + 1);
     }
     // Until the starter answers, its force stop may still end that run: the waiting notice stays
     // over it, offering nothing, and what the run showed is kept for when the starter answers.
@@ -370,7 +370,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     const answer = command.run.dispatch.getMockImplementation();
     const heres: (() => void)[] = [];
     command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-      channel === "inf:own-window:here"
+      channel === "miko:own-window:here"
         ? new Promise((resolve) => heres.push(() => resolve({ ok: true })))
         : answer?.(channel as never, args as never)) as never);
     const first = {
@@ -397,10 +397,10 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     expect(at.shell.startHere()).toBe(true);
     await command.stop();
     await command.open(door).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(2);
-    const reads = command.asked("inf:settings:dictation:get").length;
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(2);
+    const reads = command.asked("miko:settings:dictation:get").length;
     heres[1]?.();
-    await expect.poll(() => command.asked("inf:settings:dictation:get").length).toBe(reads + 1);
+    await expect.poll(() => command.asked("miko:settings:dictation:get").length).toBe(reads + 1);
     expect(at.shell.thisMac()).toMatchObject({
       command: { state: "waiting", ending: "not-answering", byWindow: true },
     });
@@ -469,7 +469,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
         ownedRun: (status) => ownedRunOf(status),
       });
       await at.shell.start();
-      await expect.poll(() => command.asked("inf:own-window:here").length).toBe(1);
+      await expect.poll(() => command.asked("miko:own-window:here").length).toBe(1);
       const other = { ...run, pid: 43, startedAt: new Date(Date.now() + 1).toISOString() };
       at.command.records = {
         running: true,
@@ -555,7 +555,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
       ownedRun: (status) => ownedRunOf(status),
     });
     await at.shell.start();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(1);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(1);
     const again = {
       pid: 42,
       startedAt: new Date(Date.now() + 1).toISOString(),
@@ -807,7 +807,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     });
     await at.shell.start();
     await command.open(byHand).settled();
-    await expect.poll(() => command.asked("inf:own-window:here").length).toBe(1);
+    await expect.poll(() => command.asked("miko:own-window:here").length).toBe(1);
     const starting = { follows: false, joins: false, pastes: false, outside: false };
     // It leaves, and the folder reads idle before the run this window started writes its record.
     await command.stop();
@@ -844,7 +844,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     /** The window's first request at each welcome, answered once let go. */
     const heres: (() => void)[] = [];
     command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-      channel === "inf:own-window:here"
+      channel === "miko:own-window:here"
         ? new Promise((resolve) => heres.push(() => resolve({ ok: true })))
         : answer?.(channel as never, args as never)) as never);
     const first = {
@@ -885,7 +885,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     // nothing says it is silent again.
     await new Promise((resolve) => setTimeout(resolve, 2_100));
     expect(at.shell.thisMac()).not.toHaveProperty("command");
-    expect(command.asked("inf:own-window:here")).toHaveLength(1);
+    expect(command.asked("miko:own-window:here")).toHaveLength(1);
     expect(at.shell.followsAdded()).toMatchObject({ joins: true, pastes: true });
   });
 
@@ -915,14 +915,14 @@ describe("the window beside a command's first mate, restarts and joins", () => {
 
   // INF-1827 offers Join by its address at first launch, and an installed app's first launch
   // stands beside the command its window started: the command's first mate, which keeps this
-  // computer's SSH trust and Infinitary's own key, asks the other computer for the link.
+  // computer's SSH trust and Miko Crew's own key, asks the other computer for the link.
   it("joins another computer by its address, asking the command's first mate for the link", async () => {
     const pro = await otherMac();
     const command = commandRun();
     const link = await pro.link("mac");
     const fallback = command.run.dispatch.getMockImplementation();
     command.run.dispatch.mockImplementation((async (channel: string, args: unknown[]) =>
-      channel === "inf:devices:link-at"
+      channel === "miko:devices:link-at"
         ? { link, host: "127.0.0.1" }
         : fallback?.(channel as never, args as never)) as never);
     await command.open().settled();
@@ -932,7 +932,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
       expect.objectContaining({ asks: "join" }),
     );
     // That first mate lists `join-by-address-reach`, so it is asked where a refusal stopped too.
-    expect(command.asked("inf:devices:link-at")).toEqual([
+    expect(command.asked("miko:devices:link-at")).toEqual([
       ["kun@studio", { confirm: "ED25519 SHA256:abc", reach: true }],
     ]);
     await expect(at.shell.joinHeld("join")).resolves.toEqual({ ok: true });
@@ -951,7 +951,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     for (const owned of [null, { pid: 4321, startedAt: "2026-11-20T18:00:00.000Z" }]) {
       const command = untouchedCommand();
       await command.open().settled();
-      const workDir = join(scratchDir("infinitary-shell-beside-work-"), "work");
+      const workDir = join(scratchDir("miko-crew-shell-beside-work-"), "work");
       const at = besideShell(command.doorDir, { starts: true, ownedRun: () => owned, workDir });
       await at.start();
       // Beside one started by hand it neither follows nor offers a join that would stop it.
@@ -987,7 +987,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
       running = null;
     });
     await command.open().settled();
-    const workDir = join(scratchDir("infinitary-shell-beside-work-"), "work");
+    const workDir = join(scratchDir("miko-crew-shell-beside-work-"), "work");
     const at = besideShell(command.doorDir, { starts: true, ownedRun: () => running, workDir });
     await at.start();
     await grantFrom(pro, workDir);
@@ -1011,7 +1011,7 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     const command = commandRun();
     const fallback = command.run.dispatch.getMockImplementation();
     command.run.dispatch.mockImplementation((async (channel: string, args: unknown[]) => {
-      if (channel !== "inf:app:first-run") return fallback?.(channel as never, args as never);
+      if (channel !== "miko:app:first-run") return fallback?.(channel as never, args as never);
       meanwhile?.();
       return { gateOpen: true, firstTurnAt: null, untouched: true };
     }) as never);

@@ -1,31 +1,31 @@
 ---
 source:
   start:
-    "c66c3127740a6480"
+    "adb87bda3fb81720"
   "#on-a-mac":
-    "41e34bebe6aafab9"
+    "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
-    "58efc96df0345ded"
+    "225b8caebdb39382"
   "#on-iphone-and-ipad":
-    "37bf114272f9b390"
+    "c3dcbd2b92baf1d7"
   "#what-you-need":
-    "8edaeb9a7c639d07"
+    "d6255e0fa569bf02"
   "#your-first-launch":
-    "fb31037e15ecc404"
+    "d2ffca160c1f3265"
 title: Cài đặt
-description: Tải về Infinitary bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
+description: Tải về Miko Crew bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
 ---
 
-Tải về bản phát hành ổn định của Infinitary cho [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) hoặc [Windows](https://getinfinitary.com/downloads/#windows).
+Tải về bản phát hành ổn định của Miko Crew cho [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) hoặc [Windows](https://getinfinitary.com/downloads/#windows).
 Nếu bạn muốn xác minh một tệp tải về, hãy so sánh mã kiểm tra SHA-256 của nó với mã hiển thị bên cạnh tệp đó trên trang tải về.
 
 ## Trên Mac {#on-a-mac}
 
 Tải về **ảnh đĩa (.dmg)** cho Mac dùng Apple silicon hoặc Intel.
-Mở tệp đó và kéo Infinitary vào **Ứng dụng**.
-Nếu bạn chọn **ZIP**, hãy mở tệp đó và chuyển ứng dụng Infinitary đã giải nén vào **Ứng dụng**.
+Mở tệp đó và kéo Miko Crew vào **Ứng dụng**.
+Nếu bạn chọn **ZIP**, hãy mở tệp đó và chuyển ứng dụng Miko Crew đã giải nén vào **Ứng dụng**.
 
 ## Trên Linux {#on-linux}
 
@@ -37,7 +37,7 @@ AppImage không thể để máy tính của bạn xác nhận đó là bạn, n
 
 ## Trên Windows {#on-windows}
 
-Infinitary cho Windows đang ở giai đoạn thử nghiệm.
+Miko Crew cho Windows đang ở giai đoạn thử nghiệm.
 Tải về **trình cài đặt (.exe)** cho PC Windows 11 có bộ xử lý 64 bit của Intel hoặc AMD.
 Trình cài đặt chưa được ký bằng chứng chỉ mà Microsoft xác minh, nên Windows không biết nhà phát hành của nó và cảnh báo hai lần trước khi cài đặt:
 
@@ -48,13 +48,13 @@ Trình cài đặt chưa được ký bằng chứng chỉ mà Microsoft xác mi
 Nếu Smart App Control đang bật, Windows sẽ chặn bản dựng này và không cho cách nào để chạy nó.
 Vui lòng giữ Smart App Control ở trạng thái bật và chờ bản dựng đã ký.
 
-Trình cài đặt cài Infinitary chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
-Nếu PC của bạn chưa có Git for Windows, Infinitary sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
+Trình cài đặt cài Miko Crew chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
+Nếu PC của bạn chưa có Git for Windows, Miko Crew sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
 
 ## Trên iPhone và iPad {#on-iphone-and-ipad}
 
-Tải Infinitary cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi thư đến help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
+Tải Miko Crew cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
+Để dùng thử sớm các phiên bản mới, [gửi thư đến help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tính của bạn.
 
 ## Những gì bạn cần {#what-you-need}
@@ -65,11 +65,11 @@ Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tí
   Thuyền phó của bạn cần ít nhất một gói đăng ký có thể trả lời: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter với khóa API, hoặc Amazon Bedrock với đăng nhập AWS của bạn.
 - **Claude Code, cho Claude.**
   Nếu bạn dùng gói đăng ký Claude, hãy cài Claude Code trên máy tính đó trước.
-  Infinitary dùng Claude Code mà bạn đã cài.
+  Miko Crew dùng Claude Code mà bạn đã cài.
 
 ## Lần khởi chạy đầu tiên của bạn {#your-first-launch}
 
-1. Mở Infinitary.
+1. Mở Miko Crew.
    Cửa sổ chào đón bạn và hiển thị một nút cho mỗi nhà cung cấp.
 2. Chọn nhà cung cấp của bạn và đăng nhập theo cách nhà cung cấp yêu cầu: trong trình duyệt, bằng một mã, hoặc bằng một khóa bạn dán vào.
 3. Khi một gói đăng ký có thể trả lời, ô tin nhắn sẽ mở và thuyền phó của bạn đã sẵn sàng.
@@ -77,5 +77,5 @@ Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tí
 Hãy thiết lập thuyền phó trên một máy tính luôn bật nhiều nhất có thể.
 Các thiết bị khác của bạn cần thuyền phó đang thức.
 
-Để cập nhật hoặc gỡ Infinitary sau này, xem [Cập nhật và gỡ Infinitary](/vi/update-and-remove/).
+Để cập nhật hoặc gỡ Miko Crew sau này, xem [Cập nhật và gỡ Miko Crew](/vi/update-and-remove/).
 Nếu có gì đó không hoạt động, xem [Nhận trợ giúp](/vi/get-help/).

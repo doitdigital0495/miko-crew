@@ -23,9 +23,9 @@ test("Bank setup copy names Revolut and PayPal and private-window guidance for a
     addable: [{ kind: "bank", name: "Bank", client: { kept: true } }],
   };
 
-  bridge.answer("inf:integrations:list", () => currentView);
-  bridge.answer("inf:retention:scope", { knowledge: false, kept: [] });
-  bridge.answer("inf:integrations:bank:aspsps", {
+  bridge.answer("miko:integrations:list", () => currentView);
+  bridge.answer("miko:retention:scope", { knowledge: false, kept: [] });
+  bridge.answer("miko:integrations:bank:aspsps", {
     banks: [
       {
         name: "PayPal",

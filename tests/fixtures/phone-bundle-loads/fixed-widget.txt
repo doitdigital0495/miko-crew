@@ -1,4 +1,4 @@
-Infinitary.app/PlugIns/InfinitaryWidget.appex/InfinitaryWidget:
+MikoCrew.app/PlugIns/MikoCrewWidget.appex/MikoCrewWidget:
 Load command 15
           cmd LC_LOAD_DYLIB
       cmdsize 48

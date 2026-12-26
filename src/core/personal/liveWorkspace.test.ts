@@ -30,7 +30,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 function repo(): string {
-  const dir = scratchDir("infinitary-live-ws-");
+  const dir = scratchDir("miko-crew-live-ws-");
   execFileSync("git", ["-C", dir, "init", "-q", "-b", "main"]);
   writeFileSync(join(dir, "AGENTS.md"), "# ws\n");
   execFileSync("git", ["-C", dir, "add", "-A"]);
@@ -225,7 +225,7 @@ describe("liveWorkspace", () => {
       execFileSync("git", ["-C", dir, "log", "-1", "--format=%an <%ae>"], {
         encoding: "utf8",
       }).trim(),
-    ).toBe("Infinitary <infinitary@localhost>");
+    ).toBe("Miko Crew <miko-crew@localhost>");
     expect(execFileSync("git", ["-C", dir, "status", "--porcelain"], { encoding: "utf8" })).toBe(
       "",
     );
@@ -301,7 +301,7 @@ describe("liveWorkspace", () => {
     expect(tree).toMatch(/^[0-9a-f]{40,64}$/);
     // A working edit after the commit is not the commit's.
     writeFileSync(join(dir, "clock", "panel.tsx"), "export default () => 1;\n");
-    const copy = join(scratchDir("infinitary-committed-"), "clock");
+    const copy = join(scratchDir("miko-crew-committed-"), "clock");
     await writeCommittedTree(dir, tree as string, copy);
     expect(readFileSync(join(copy, "panel.tsx"), "utf8")).toBe(panel);
     expect(readFileSync(join(copy, "lib", "zone.ts"), "utf8")).toBe(
@@ -314,7 +314,7 @@ describe("liveWorkspace", () => {
     writeFileSync(join(dir, ".claude", "x.md"), "x");
     await commitWorkspace(dir, "chore: a dot directory");
     expect([...(await committedTrees(dir)).keys()]).toEqual(["clock"]);
-    expect(await committedTrees(scratchDir("infinitary-not-a-repo-"))).toEqual(new Map());
+    expect(await committedTrees(scratchDir("miko-crew-not-a-repo-"))).toEqual(new Map());
   });
 
   it("reads the task a working manifest names, and nothing from one that names none", async () => {

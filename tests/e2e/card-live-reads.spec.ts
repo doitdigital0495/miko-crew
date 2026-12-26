@@ -44,7 +44,7 @@ async function liveLines(page: Page) {
 }
 
 async function boardTasks(page: Page): Promise<number> {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length;
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length;
 }
 
 async function commission(page: Page, title: string): Promise<void> {

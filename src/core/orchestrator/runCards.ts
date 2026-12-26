@@ -12,6 +12,7 @@ import {
   isPreviewBody,
   onStage,
 } from "@shared/cards";
+import { ANY_SPELLING } from "@shared/codeNames";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { FRAME_TEMPLATE_MAX_BYTES } from "@shared/plugins/frameDocument";
@@ -189,8 +190,10 @@ export function takesRow(card: Card, task: TaskRecord | undefined): boolean {
  * recording. A question's own fields - choices, ticks, a written-in answer -
  * are drawn in its row under the row's aliases (`rowForm`).
  */
-const OWN_CONTROLS =
-  /<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-inf-(?:demo|sound)/i;
+const OWN_CONTROLS = new RegExp(
+  String.raw`<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-${ANY_SPELLING}-(?:demo|sound)`,
+  "i",
+);
 
 /** The action Not now answers a row with: its own way to say no, or a Not now on an approval card. */
 export function decliningAction(card: Pick<Card, "actions">): CardAction | undefined {
@@ -498,27 +501,27 @@ function composed(
     const pick = crewPick(row.card);
     return [
       // The offer drawn is part of the body, so a row whose own card changes revises the run card.
-      `<li class="inf-build" data-inf-run-row="${text(row.card.id)}" data-inf-run-offer="${text(row.card.offerId ?? "")}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name">${text(row.card.title)}</span>`,
-      `<span class="inf-mono inf-muted">${text(row.task.key || row.task.id)}</span>`,
+      `<li class="miko-build" data-miko-run-row="${text(row.card.id)}" data-miko-run-offer="${text(row.card.offerId ?? "")}">`,
+      '<div class="miko-ask-head">',
+      `<span class="miko-ask-n">${index + 1}</span>`,
+      `<span class="miko-ask-name">${text(row.card.title)}</span>`,
+      `<span class="miko-mono miko-muted">${text(row.task.key || row.task.id)}</span>`,
       "</div>",
       row.task.shape?.unsafe_data_reader === true
-        ? `<p class="inf-muted" ${RUN_READER_ROW}>${text(m.cardRunRowUnsafe())}</p>`
+        ? `<p class="miko-muted" ${RUN_READER_ROW}>${text(m.cardRunRowUnsafe())}</p>`
         : "",
-      `<div class="inf-build-facts">${own.body}</div>`,
-      `<fieldset class="inf-build-choice" data-inf-options-only><legend>${text(m.cardRunRowChoice({ task: row.task.key || row.task.id }))}</legend>`,
+      `<div class="miko-build-facts">${own.body}</div>`,
+      `<fieldset class="miko-build-choice" data-miko-options-only><legend>${text(m.cardRunRowChoice({ task: row.task.key || row.task.id }))}</legend>`,
       ...row.card.actions.map(
         (action) =>
-          `<label><input type="radio" name="${field}" value="${text(action.id)}"${action.id === pick?.id ? " data-inf-recommended" : ""}> ${text(action.label)}</label>`,
+          `<label><input type="radio" name="${field}" value="${text(action.id)}"${action.id === pick?.id ? " data-miko-recommended" : ""}> ${text(action.label)}</label>`,
       ),
       "</fieldset>",
       "</li>",
     ].join("");
   });
   const nameRow = (row: ListedRow, how?: string) =>
-    `<li${row.reader ? ` ${RUN_READER_ROW}` : ""}><span class="inf-mono">${text(row.key)}</span> ${text(row.title)}${how ? `: ${text(how)}` : ""}</li>`;
+    `<li${row.reader ? ` ${RUN_READER_ROW}` : ""}><span class="miko-mono">${text(row.key)}</span> ${text(row.title)}${how ? `: ${text(how)}` : ""}</li>`;
   const card = {
     id: runCardIdOf(ruleId),
     author: "host" as const,
@@ -529,10 +532,10 @@ function composed(
     body: [
       `<p>${text(m.cardRunLead({ count: rows.length }))}</p>`,
       `<p>${text(m.cardRunHow())}</p>`,
-      `<ol class="inf-asks inf-run-rows">${rowLines.join("")}</ol>`,
+      `<ol class="miko-asks miko-run-rows">${rowLines.join("")}</ol>`,
       ...(waiting.length > 0
         ? [
-            `<details class="inf-run-waiting"><summary>${text(m.cardRunWaiting({ count: waiting.length }))}</summary>`,
+            `<details class="miko-run-waiting"><summary>${text(m.cardRunWaiting({ count: waiting.length }))}</summary>`,
             `<p>${text(m.cardRunWaitingHow())}</p>`,
             `<ul>${waiting
               .slice(0, detail)
@@ -543,7 +546,7 @@ function composed(
         : []),
       ...(finished.length > 0
         ? [
-            `<details class="inf-run-finished"><summary>${text(m.cardRunFinished({ count: finished.length }))}</summary>`,
+            `<details class="miko-run-finished"><summary>${text(m.cardRunFinished({ count: finished.length }))}</summary>`,
             `<ul>${finished
               .slice(detail === 0 ? finished.length : -Math.min(detail, finished.length))
               .map((row) => nameRow(row, row.how))
@@ -551,7 +554,7 @@ function composed(
             "</details>",
           ]
         : []),
-      '<dl class="inf-asks-buttons">',
+      '<dl class="miko-asks-buttons">',
       `<dt>${text(m.cardRunSend())}</dt><dd>${text(m.cardRunSendWords())}</dd>`,
       `<dt>${text(m.cardRunDecline())}</dt><dd>${text(m.cardRunDeclineWords())}</dd>`,
       "</dl>",

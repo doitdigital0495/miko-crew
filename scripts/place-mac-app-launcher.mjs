@@ -1,4 +1,4 @@
-// Infinitary's own executables on a Mac (scripts/mac-app-launcher.m;
+// Miko Crew's own executables on a Mac (scripts/mac-app-launcher.m;
 // docs/run.md, "Opened while it runs"): compiled for both chips into one
 // file each and put in place of Electron's main executable,
 // Contents/MacOS/<name>, and beside it as Contents/MacOS/<name> Background,
@@ -82,7 +82,7 @@ function plistText(text) {
 export function compileMacAppLauncher(out, oldest, sdk, bundleId) {
   // A build for two chips leaves empty folders in the compiler's temporary
   // folder, so it gets one of its own, removed after it.
-  const scratch = mkdtempSync(join(tmpdir(), "infinitary-app-launcher-build-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-crew-app-launcher-build-"));
   const ownInfo = [];
   if (bundleId) {
     const info = join(scratch, "Info.plist");
@@ -148,7 +148,7 @@ function launcherFor(oldest, sdk, bundleId) {
   const key = JSON.stringify([oldest, sdk, bundleId ?? null]);
   const known = compiled.get(key);
   if (known) return known;
-  const dir = mkdtempSync(join(tmpdir(), "infinitary-app-launcher-"));
+  const dir = mkdtempSync(join(tmpdir(), "miko-crew-app-launcher-"));
   process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
   const out = join(dir, "launcher");
   compileMacAppLauncher(out, oldest, sdk, bundleId);

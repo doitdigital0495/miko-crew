@@ -25,8 +25,8 @@ const saved: OwnList = { styles: [{ ...warm, id: "own-warm-sleep" }], themes: []
 function core() {
   const writes: unknown[][] = [];
   const dispatch = (async (channel: string, args: unknown) => {
-    if (channel === "inf:settings:own-list:get") return saved;
-    if (channel === "inf:integrations:list") return { integrations: [] };
+    if (channel === "miko:settings:own-list:get") return saved;
+    if (channel === "miko:integrations:list") return { integrations: [] };
     writes.push([channel, args]);
     return undefined;
   }) as CoreDispatch;
@@ -48,7 +48,7 @@ describe("a panel's change of your own ambient styles", () => {
     ).toEqual({ ok: true });
     expect(writes).toEqual([
       [
-        "inf:settings:own-list:set",
+        "miko:settings:own-list:set",
         [{ styles: [{ ...slower, id: "own-warm-sleep" }], themes: [] }],
       ],
     ]);
@@ -76,7 +76,7 @@ it("lets a panel pause a local integration but not replace its command", async (
       changes: { paused: true },
     }),
   ).toEqual({ ok: true });
-  expect(writes).toEqual([["inf:integrations:configure", [id, { paused: true }]]]);
+  expect(writes).toEqual([["miko:integrations:configure", [id, { paused: true }]]]);
 });
 
 // Intent: the captain asked why the Batches panel on another device shows no
@@ -91,8 +91,8 @@ describe("a panel's change pressed in another computer's window", () => {
     const calls: [string, unknown, unknown][] = [];
     const dispatch = (async (channel: string, args: unknown, actor: unknown) => {
       calls.push([channel, args, actor]);
-      if (channel === "inf:settings:appearance:get") return { theme: "dark" };
-      if (channel === "inf:repos:list") return [];
+      if (channel === "miko:settings:appearance:get") return { theme: "dark" };
+      if (channel === "miko:repos:list") return [];
       return undefined;
     }) as CoreDispatch;
     return { dispatch, calls };
@@ -112,7 +112,7 @@ describe("a panel's change pressed in another computer's window", () => {
       ),
     ).toEqual({ ok: true });
     expect(calls.at(-1)).toEqual([
-      "inf:repos:batch-control",
+      "miko:repos:batch-control",
       ["repo-meterlab", { control: "pause" }],
       { kind: "captain", panel: "Batches", ...studio },
     ]);
@@ -133,12 +133,12 @@ describe("a panel's change pressed in another computer's window", () => {
     ).toEqual({ ok: true });
     const window = { deviceId: "studio", name: "Studio", action: "theme" };
     expect(calls[0]).toEqual([
-      "inf:settings:appearance:get",
+      "miko:settings:appearance:get",
       [],
       { kind: "captain", panel: "Look", ...studio, window },
     ]);
     const [channel, , actor] = calls.at(-1) ?? [];
-    expect(channel).toBe("inf:settings:appearance:set");
+    expect(channel).toBe("miko:settings:appearance:set");
     expect(actor).toMatchObject({ window: { ...window, read: { theme: "dark" } } });
   });
 

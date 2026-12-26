@@ -99,9 +99,9 @@ function pictureCardToolCalls(): ScriptedCall[] {
         title: PICTURE_CARD_TITLES.groups,
         body:
           "<p>The row no longer wraps at 640 px.</p>" +
-          `<figure class="inf-pictures">${FIRST_GROUP.map(img).join("")}<figcaption>${PICTURE_GROUP_CAPTION}</figcaption></figure>` +
+          `<figure class="miko-pictures">${FIRST_GROUP.map(img).join("")}<figcaption>${PICTURE_GROUP_CAPTION}</figcaption></figure>` +
           "<p>The checks passed on the change, in both themes.</p>" +
-          `<figure class="inf-pictures">${SECOND_GROUP.map(img).join("")}</figure>`,
+          `<figure class="miko-pictures">${SECOND_GROUP.map(img).join("")}</figure>`,
       },
     },
   ];

@@ -11,7 +11,7 @@ import { useHereAs } from "../devices/useFirstMatePlace";
 /**
  * The one line under a GitHub sign-in (`docs/forge.md`, "GitHub CLI's
  * sign-in"), drawn only where GitHub CLI is on this computer: for a person
- * whose organization blocks apps like Infinitary, use the sign-in GitHub
+ * whose organization blocks apps like Miko Crew, use the sign-in GitHub
  * CLI already holds. Nothing asks GitHub CLI until the click; what went
  * wrong reads in the status line.
  */
@@ -36,7 +36,7 @@ export function GitHubCliLine({
     setAsking(true);
     setProblem("");
     try {
-      const result = await (ask ? ask() : window.infinitary.forges.signInWithCli(address));
+      const result = await (ask ? ask() : window.mikocrew.forges.signInWithCli(address));
       if (result.ok) onDone?.();
       else setProblem(forgeCliProblemText(result.problem, result.host, where));
     } catch {

@@ -29,7 +29,7 @@ const PICKS_BODY = [
     ({ issue, title }) =>
       `<fieldset><legend>What happens with #${issue}?</legend>` +
       `<p>#${issue} asks: ${title}.</p>` +
-      `<label><input type="radio" name="i${issue}" value="plan" data-inf-recommended> Start a plan now</label>` +
+      `<label><input type="radio" name="i${issue}" value="plan" data-miko-recommended> Start a plan now</label>` +
       `<label><input type="radio" name="i${issue}" value="later"> Plan it later</label>` +
       `<label><input type="radio" name="i${issue}" value="close"> Close it with a reply</label>` +
       "</fieldset>",

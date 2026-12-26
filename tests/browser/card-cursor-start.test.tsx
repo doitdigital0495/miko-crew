@@ -21,8 +21,8 @@ const TITLE = "Nightly export per project";
 async function vimCard() {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
+  bridge.answer("miko:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("miko:keyboard:panels", (panels) =>
     keymapSnapshot(vim, 1, panels as PanelCommand[]),
   );
   await openSize();
@@ -40,7 +40,7 @@ const cursorAgainstView = async (frame: HTMLIFrameElement) => {
   const scroller = inShown("[data-card-body]") as HTMLElement;
   const viewTop = scroller.getBoundingClientRect().top - frame.getBoundingClientRect().top;
   const cursor = await inCardBody(TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
     return el
       ? { top: Number.parseFloat(el.style.top), height: Number.parseFloat(el.style.height) }
       : null;
@@ -57,7 +57,7 @@ test("the first w and v at rest start at the top of a body written one block per
   expect(await cursorChar(TITLE)).toBe("e");
   expect(
     await inCardBody(TITLE, () => {
-      const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+      const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
       if (!el) return null;
       el.style.visibility = "hidden";
       const under = document.elementFromPoint(

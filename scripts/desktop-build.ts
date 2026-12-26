@@ -21,14 +21,14 @@ export const DESKTOP_BUILD: readonly string[] = [
   "package.json",
   "LICENSE",
   "NOTICE",
-  "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt",
+  "ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "electron-builder.yml",
   "electron-builder.linux.yml",
   "electron.vite.config.ts",
   "tsconfig*.json",
-  ".claude/skills/infinitary-design/",
+  ".claude/skills/miko-crew-design/",
   // The scripts the release's install, build and packaging run, and what they import.
   "scripts/build.ts",
   "scripts/generate-self-source.mjs",
@@ -54,9 +54,6 @@ export const DESKTOP_BUILD: readonly string[] = [
   "scripts/linux-recipes.ts",
   "scripts/generate-messages.ts",
   "scripts/github-errors.ts",
-  "scripts/brand.ts",
-  "scripts/brand-vite.ts",
-  "scripts/brand-words.ts",
 ];
 
 /**
@@ -71,6 +68,7 @@ export const BUILD_SCRIPTS_THAT_SHIP_NOTHING: Readonly<Record<string, string>> =
   "scripts/refuse-build-during-e2e.ts": "it only refuses a build while journeys run",
   "scripts/heavy-run-place.ts": "it only runs the build in its place in this computer's load line",
   "scripts/prepare-local-codesign.mjs": "it prepares this computer's local signing, never the release's",
+  "scripts/packed-names.ts": "it only reads the finished packages for old names",
   "scripts/phone-android.ts":
     "the message compiler imports it only to write the Android app's files, which the desktop build never packages",
   "scripts/release-notes.ts":

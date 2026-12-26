@@ -58,28 +58,28 @@ const JOINED: DeviceView = {
   ssh: { state: "connected" },
 };
 
-type AddAnswer = InvokeResponse<"inf:devices:add">;
+type AddAnswer = InvokeResponse<"miko:devices:add">;
 
 test("adding a computer by its address follows each step, keeps a refused address, and ignores a cancelled try", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
   const looks: ReturnType<typeof held<NearbyMacsView>>[] = [];
-  bridge.answer("inf:devices:nearby", (watching) => {
+  bridge.answer("miko:devices:nearby", (watching) => {
     if (!watching) return { state: "off", user: null, macs: [] };
     const look = held<NearbyMacsView>();
     looks.push(look);
     return look.promise;
   });
   const adds: ReturnType<typeof held<AddAnswer>>[] = [];
-  bridge.answer("inf:devices:add", () => {
+  bridge.answer("miko:devices:add", () => {
     const add = held<AddAnswer>();
     adds.push(add);
     return add.promise;
   });
-  const addRequests = () => bridge.requests("inf:devices:add");
+  const addRequests = () => bridge.requests("miko:devices:add");
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
@@ -118,8 +118,8 @@ test("adding a computer by its address follows each step, keeps a refused addres
   // look never covers a newer push.
   {
     const aside = document.querySelector("[data-device-address-question]") as HTMLElement;
-    await expect.poll(() => bridge.requests("inf:devices:nearby")).toEqual([[true]]);
-    bridge.push("inf:devices:nearby", { state: "looking", user: USER, macs: [NEARBY_MAC] });
+    await expect.poll(() => bridge.requests("miko:devices:nearby")).toEqual([[true]]);
+    bridge.push("miko:devices:nearby", { state: "looking", user: USER, macs: [NEARBY_MAC] });
     looks[0]?.resolve({ state: "looking", user: USER, macs: [] });
     const row = await shown(`[data-device-nearby-mac="${NEARBY_MAC.at}"]`);
     expect(row.textContent).toContain(NEARBY_MAC.name);
@@ -154,7 +154,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(confirm.textContent).toContain(remoteLoginWords.confirmQuestion(address)[0]);
     expect(confirm.querySelector("[data-device-check-line]")?.textContent).toBe(CHECK_LINE);
     expect(document.querySelector("[data-device-adding]")).toBeNull();
-    await expect.poll(() => bridge.requests("inf:devices:nearby").at(-1)).toEqual([false]);
+    await expect.poll(() => bridge.requests("miko:devices:nearby").at(-1)).toEqual([false]);
   }
 
   // Section: Cancel on the check line goes back to the address, kept as typed.
@@ -212,7 +212,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     await gone("[data-device-password-question]");
     const adding = await shown(`[data-device-adding="${address}"]`);
     expect(adding.textContent).toContain(remoteLoginWords.lettingInRow(address));
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "device_setup",
       address,
       doing: "add",
@@ -227,7 +227,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(document.querySelector(`[data-device-adding="${address}"]`)?.textContent).toContain(
       NEARBY_MAC.name,
     );
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "device_setup",
       address,
       doing: "add",
@@ -241,7 +241,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
       .poll(() => document.querySelector(`[data-device-adding="${address}"]`)?.textContent)
       .toContain(remoteLoginWords.sendingRow(NEARBY_MAC.name, 48 * 1024 * 1024));
     const joined = { ...JOINED, remoteLogin: address };
-    bridge.push("inf:devices", [joined]);
+    bridge.push("miko:devices", [joined]);
     adds[4]?.resolve(joined);
     await gone("[data-device-adding]");
     await selectDevice(joined.id);
@@ -256,7 +256,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(field()?.value).toBe("");
     await userEvent.fill(field() as HTMLInputElement, far);
     await userEvent.click(button(aside, "Add it"));
-    adds[5]?.reject(refusedAs("inf:devices:add", refusal.join("\n")));
+    adds[5]?.reject(refusedAs("miko:devices:add", refusal.join("\n")));
     await expect
       .poll(() =>
         [...document.querySelectorAll("[data-device-address-refusal]")].map(
@@ -275,7 +275,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(addRequests().at(-1)).toEqual([far, {}]);
     await userEvent.click(button(aside, "Cancel"));
     await gone("[data-device-address-question]");
-    adds[6]?.reject(refusedAs("inf:devices:add", refusal.join("\n")));
+    adds[6]?.reject(refusedAs("miko:devices:add", refusal.join("\n")));
     await afterNextFrame();
     expect(document.querySelector("[data-device-address-question]")).toBeNull();
     expect(document.querySelector("[data-device-address-refusal]")).toBeNull();

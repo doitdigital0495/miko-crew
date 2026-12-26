@@ -106,7 +106,7 @@ A reply under a card shown while your first mate is down waits until it is back,
 - Type in it and press a choice to send your words with that choice.
 
 A reply goes to whoever wrote the card.
-On a card Infinitary puts up itself, a reply goes to the crewmate that asked for it, or otherwise to your first mate.
+On a card Miko Crew puts up itself, a reply goes to the crewmate that asked for it, or otherwise to your first mate.
 The first reply opens a thread beside the card, and the author answers there.
 The field and the card's buttons move to the foot of the thread, with **Chat** still last after the main choice.
 When the author changes the card in answer, the card is revised in place, and the thread says so.
@@ -129,7 +129,7 @@ To say which part of a card your words are about, point at it.
 
 You can also select words in the card and press **Annotate** under them.
 **Copy** sits beside it and copies the selected words whole, as ⌘C does (Ctrl+C on Linux and Windows).
-A right-click on selected words in Infinitary's main window opens a menu with **Copy**; in a text field it also has **Cut**, **Paste** and **Select All**.
+A right-click on selected words in Miko Crew's main window opens a menu with **Copy**; in a text field it also has **Cut**, **Paste** and **Select All**.
 A web page on a task's Browser tab, an opened picture and the knowledge graph keep their own right-click.
 
 You can also move a cursor through a card's words and select or answer from the keyboard, like Vim's normal and visual modes.
@@ -281,7 +281,7 @@ A step done on a website can also offer **Do it in the crew's browser**: your fi
 **Decline** says you will not do it: the card closes, the step is dropped, and your first mate hears your no with anything you typed.
 
 A step that needs an administrator, such as rebuilding a Mac's system, shows its exact command whole, with **Copy**.
-In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
+In Miko Crew's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
 Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
 In a window on another computer, or on your phone, the card says where to press **Run in Terminal**.

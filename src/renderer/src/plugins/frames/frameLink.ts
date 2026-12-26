@@ -30,7 +30,7 @@ export type FrameLinkSteps = {
   /** Runs `then` once the frame holds the window's focus, else `otherwise` (`whenFrameHoldsFocus`). */
   whenFocused: (then: () => void, otherwise: () => void) => void;
   focusedOn: () => string;
-  /** The browser: `inf:app:open-external`. */
+  /** The browser: `miko:app:open-external`. */
   open: (href: string) => Promise<unknown>;
   /** Called when the captain pressed a link whose address a card or the app refuses to open. */
   onRefused?: (href: string) => void;

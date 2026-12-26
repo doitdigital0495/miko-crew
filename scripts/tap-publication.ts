@@ -36,12 +36,12 @@
  *     anything but its target, or a tap with no valid targets file, is
  *     refused: nothing is written and it exits 1 with the reason.
  *
- * `--names` says whose tap <dir> is: Infinitary's own (`infinitary`, the
+ * `--names` says whose tap <dir> is: Miko Crew's own (`infinitary`, the
  * default), or Firstmate 3000's (`firstmate`), where the old-cask switch
- * publishes Infinitary under Firstmate 3000's casks, tags and update files
+ * publishes Miko Crew under Firstmate 3000's casks, tags and update files
  * (docs/alpha.md "The old-cask switch").
  *
- * On Infinitary's own tap, the newest stable in the record of past releases
+ * On Miko Crew's own tap, the newest stable in the record of past releases
  * (`release-notes/archive.json`, or the file RELEASE_ARCHIVE names) stands
  * in for a stable target the tap does not carry yet (`alphaActivationProblem`).
  *
@@ -113,7 +113,7 @@ function readBuilds(names: TapNames, tap: string): unknown | undefined {
 }
 
 /**
- * The newest stable the record of past releases names, for Infinitary's own
+ * The newest stable the record of past releases names, for Miko Crew's own
  * tap, which starts empty after Firstmate 3000's stables
  * (`alphaActivationProblem`); undefined on Firstmate 3000's tap or without a record.
  */

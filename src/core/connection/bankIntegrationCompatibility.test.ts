@@ -4,7 +4,7 @@ import { unreadLook } from "./viewHello";
 
 /**
  * Verifies that older desktop views that do not list `bank-integration`
- * receive `inf:integrations:list` and `inf:integrations` without `kind: "bank"`
+ * receive `miko:integrations:list` and `miko:integrations` without `kind: "bank"`
  * rows or addable entries, while updated views receive them intact.
  */
 describe("bank-integration compatibility projection", () => {
@@ -42,8 +42,8 @@ describe("bank-integration compatibility projection", () => {
     ],
   };
 
-  it("drops bank rows and addable entries on both inf:integrations:list replies and inf:integrations pushes for older desktop views", () => {
-    for (const channel of ["inf:integrations:list", "inf:integrations"] as const) {
+  it("drops bank rows and addable entries on both miko:integrations:list replies and miko:integrations pushes for older desktop views", () => {
+    for (const channel of ["miko:integrations:list", "miko:integrations"] as const) {
       const projected = lookFor(channel, listed, ["bankIntegration"]) as typeof listed;
       expect(projected.integrations.map((r) => r.kind)).toEqual(["google"]);
       expect(projected.addable.map((a) => a.kind)).toEqual(["google"]);
@@ -51,7 +51,7 @@ describe("bank-integration compatibility projection", () => {
   });
 
   it("keeps bank rows and addable entries on both replies and pushes for views that list bank-integration", () => {
-    for (const channel of ["inf:integrations:list", "inf:integrations"] as const) {
+    for (const channel of ["miko:integrations:list", "miko:integrations"] as const) {
       const kept = lookFor(channel, listed, []) as typeof listed;
       expect(kept.integrations.map((r) => r.kind)).toEqual(["google", "bank"]);
       expect(kept.addable.map((a) => a.kind)).toEqual(["google", "bank"]);

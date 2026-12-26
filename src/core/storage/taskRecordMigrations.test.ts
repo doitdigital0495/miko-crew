@@ -379,7 +379,7 @@ describe("migration 23 (fleet hygiene backfill, WI-7)", () => {
 
   it("stamps closed_at on closed rows, clears present only where the worktree is gone, and reverses", () => {
     const dir = tmpUserData();
-    const survivingWorktree = scratchDir("infinitary-wt-");
+    const survivingWorktree = scratchDir("miko-crew-wt-");
     const atTwentyTwo = openDatabase(dir, 22);
     let now = 5_000;
     const tasks = new TaskService({ db: atTwentyTwo, now: () => now, strict: true });

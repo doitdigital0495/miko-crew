@@ -66,7 +66,7 @@ test("a step's match reaches sight when Find reads the card again before its pag
   const home = subscribed(await seededHome({ title: TITLE, body: BODY, question: QUESTION }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const read = home["inf:cards:thread"];
+  const read = home["miko:cards:thread"];
   const seeded = typeof read === "function" ? await read("card-find") : read;
   if (!seeded) throw new Error("The seeded home read no thread");
   // The journey's window, whose card body scrolls.
@@ -138,7 +138,7 @@ test("a step's match reaches sight when Find reads the card again before its pag
     };
     const thread: CardThread = { ...seeded, messages: [...seeded.messages, answer] };
     changed = true;
-    bridge.push("inf:cards:thread", thread);
+    bridge.push("miko:cards:thread", thread);
     await expect.poll(() => inShown("[data-thread-messages]").textContent).toContain(ANSWER);
     // Every timer due before the window would stop hearing the page runs,
     // Find's read again among them: the read starts while both steps are

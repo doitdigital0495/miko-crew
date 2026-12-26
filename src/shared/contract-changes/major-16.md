@@ -4,10 +4,10 @@ Views: keep.
 
 The contract no longer carries the team queue, the merge line a project ran in its own CI for every approved change.
 A person's own batches take its place: the app at their home combines their approved changes into one batch pull request, and the delivery value `queue-pr` stays as the saved name of batched pull requests.
-The requests `inf:repos:queue-answer`, `inf:repos:queue-credential` and `inf:repos:queue-credential-create` are removed, and a home on this major refuses each as a request it does not answer.
-A project's view no longer carries `queueWorkflows`, `queueAnsweredAt`, `queuePendingAt` or `queuePause`, in what `inf:repos:list`, `inf:repos:setup`, `inf:repos:configure` and `inf:devices:runs-on` answer.
-The event `repo_queue` is replaced by `repo_batch`, in the `inf:event` push and in `inf:work:events`: a project's batch changed, which is the changes in line, the open batch or its hold.
-The `declaration` that check_change sends through `inf:work:check-change` keeps the verdict `answered` with one meaning: it answers the host's own merge queue removing a version, and no longer the team queue's failure of one.
+The requests `miko:repos:queue-answer`, `miko:repos:queue-credential` and `miko:repos:queue-credential-create` are removed, and a home on this major refuses each as a request it does not answer.
+A project's view no longer carries `queueWorkflows`, `queueAnsweredAt`, `queuePendingAt` or `queuePause`, in what `miko:repos:list`, `miko:repos:setup`, `miko:repos:configure` and `miko:devices:runs-on` answer.
+The event `repo_queue` is replaced by `repo_batch`, in the `miko:event` push and in `miko:work:events`: a project's batch changed, which is the changes in line, the open batch or its hold.
+The `declaration` that check_change sends through `miko:work:check-change` keeps the verdict `answered` with one meaning: it answers the host's own merge queue removing a version, and no longer the team queue's failure of one.
 The host operations `plan-queue` and `keep-delivery` stay in the closed set as retired names that do nothing, so a card saved by an earlier version still reads.
 
 Views keep working, so `VIEW_FLOOR` stays where major 15 put it.
@@ -20,8 +20,8 @@ A computer on another major takes no work; an older paired view or phone keeps w
 This major also absorbs `card-app-parts`, `card-data`, `card-put-off`, `fork-contributions`, `left-behind`, `live-validation-table`, `merge-card-since-seen`, `show-merge-card`, `story-map`, `story-part` and `task-stops`.
 Each was a named wait between a home and a computer that runs its work, and work is taken only on the same major, so every admitted side has them all and the waits are gone.
 A computer sends its home a card's data file before the card, a card that names an app part by reference as written, a card action's put-off choice `until`, a merge card's `sinceSeen` summary, and a story's map view, free-form part and live validation rows.
-A crewmate there shows its merge card in one call through `inf:work:show-merge-card`.
-A home sends a computer a task's registered `stops` with `carriedTo` and `startedAt`, reads the `leftovers` and `keptInFile` its close answers, asks `inf:computer:left-behind` for what finished tasks left there, and sends a contribution's separate push address.
+A crewmate there shows its merge card in one call through `miko:work:show-merge-card`.
+A home sends a computer a task's registered `stops` with `carriedTo` and `startedAt`, reads the `leftovers` and `keptInFile` its close answers, asks `miko:computer:left-behind` for what finished tasks left there, and sends a contribution's separate push address.
 A home asks none of this of a computer on another major, which takes no work.
 
 This major also absorbs `browser-from-any-view`, `card-annotations`, `card-files`, `computer-readings-live`, `custom-token-command`, `devices-from-a-view`, `every-view-asks`, `font-choice`, `from-the-command`, `keep-going-on-credits`, `language-choice`, `panels-in-every-window`, `sign-in-return` and `streamed-events-live`.
@@ -31,7 +31,7 @@ A major that breaks views removes those older forms.
 A view of a home on major 15 offers the task browser, Devices and Knowledge, the captain's panels, a sign-in's return, typed notes and a token command only when that home lists the name, and otherwise says the home needs an update.
 A home refuses a sign-in whose return the asking view cannot bring back, and forwards a token command only to a computer on this major or one that lists `custom-token-command`, since sign-in orders cross majors.
 A phone lists what it reads in its hello on every major, so a home still serves a phone by those names alone.
-`inf:accounts:keep-going` turns an account's Keep going on credits switch on or off; an account and an allowance reading's row may carry `keepGoingOnCredits`, and an allowance catalog model and a crewmate's model choice candidate `onCredits`, with a model on credits published as the band `near_floor`.
+`miko:accounts:keep-going` turns an account's Keep going on credits switch on or off; an account and an allowance reading's row may carry `keepGoingOnCredits`, and an allowance catalog model and a crewmate's model choice candidate `onCredits`, with a model on credits published as the band `near_floor`.
 The closed host operations hold `keep-going-on-credits`, behind the run-out cards' Keep going on credits button; a home leaves that button off every card it pushes or answers to a desktop view on major 15 that does not list the name, as it does for Allow for the rest of this task, and a home without the request refuses it as unknown.
 
 This major also absorbs `board-without-closed`, `messages-while-reading` and `panels-on-the-phone`.
@@ -43,14 +43,14 @@ This major also absorbs `activity-said-here`, `feed-said-here`, `feed-said`, `af
 None had a named wait: each added optional fields an older side ignores, or a request an older home refuses and its asker reads as before.
 Feed lines, task events, first mate notes and a project's Runs on event may carry `said`, the app's own words as a fact, and an Activity or feed line may carry `saidHere`, so a view names the first mate's computer where the line says this computer.
 A change story's after-merge step may carry `holds`, a merge review may keep its source repository and host repository id, and a fork's story ledger may carry its pull request number.
-A project's view may carry `batch`, this person's line of approved changes and open batch, whose open batch may carry `queued`, the version of it the host's own merge queue took; `inf:repos:batch-answer` answers a held batch, check_change may carry `batch`, and a task's `workPosture` may carry `batch` and `atProvider`.
-A task's view may carry `pinnedAt`, set through `inf:task:pin`, and `children.closedIds`, its closed parts' ids in the order they closed; `inf:tasks:keys` reads tasks by their keys; and a task's `modelChoice` may carry `turns`.
-`inf:cards:log` reads a proof log a merge card names.
+A project's view may carry `batch`, this person's line of approved changes and open batch, whose open batch may carry `queued`, the version of it the host's own merge queue took; `miko:repos:batch-answer` answers a held batch, check_change may carry `batch`, and a task's `workPosture` may carry `batch` and `atProvider`.
+A task's view may carry `pinnedAt`, set through `miko:task:pin`, and `children.closedIds`, its closed parts' ids in the order they closed; `miko:tasks:keys` reads tasks by their keys; and a task's `modelChoice` may carry `turns`.
+`miko:cards:log` reads a proof log a merge card names.
 The integrations view may carry `appEvents` and its inbox door `oldName`, an event rule may carry `waitsFor`, and an automation run may carry `screened` and `found`.
-An account may carry `access`, `gateway` and its allowance reading's `credits`, the computer sign-ins view may carry `flows`, and a view sends `inf:quota:opened` when the person opens Subscriptions.
-The Decisions view may carry `approvalVersion` and `uses`, switched through `inf:decisions:use:set`.
-The Secrets view may carry `question`, `phones`, an entry's `kept` and `lastTask`, and a device's `paired` and `stopping`; a use may carry `signIn` and a waiting use `task`; `inf:secrets:approvals` may answer `asked`; `inf:secrets:action` takes `answer`, `ask-phone`, `cancel-phone` and `start-over`; and `inf:secrets:shown` says whether this build keeps protected storage.
-The first mate's own window hears the pushes `inf:own-window:ask` and `inf:presence:dock`, and asks the home-only requests `inf:own-window:answer`, `inf:own-window:here`, `inf:own-window:focused`, `inf:voice:primed`, `inf:settings:keys:get`, `inf:settings:keys:set`, `inf:runbooks:folder` and `inf:update:hold`.
+An account may carry `access`, `gateway` and its allowance reading's `credits`, the computer sign-ins view may carry `flows`, and a view sends `miko:quota:opened` when the person opens Subscriptions.
+The Decisions view may carry `approvalVersion` and `uses`, switched through `miko:decisions:use:set`.
+The Secrets view may carry `question`, `phones`, an entry's `kept` and `lastTask`, and a device's `paired` and `stopping`; a use may carry `signIn` and a waiting use `task`; `miko:secrets:approvals` may answer `asked`; `miko:secrets:action` takes `answer`, `ask-phone`, `cancel-phone` and `start-over`; and `miko:secrets:shown` says whether this build keeps protected storage.
+The first mate's own window hears the pushes `miko:own-window:ask` and `miko:presence:dock`, and asks the home-only requests `miko:own-window:answer`, `miko:own-window:here`, `miko:own-window:focused`, `miko:voice:primed`, `miko:settings:keys:get`, `miko:settings:keys:set`, `miko:runbooks:folder` and `miko:update:hold`.
 The saved keys may name the `tmux` preset with a `prefix`, and a panel manifest's command may name `asks`.
-A push a later whole list replaces goes as an empty push on `inf:replaced`, and the home answers `reload` rather than a replay larger than a reload reads first.
+A push a later whole list replaces goes as an empty push on `miko:replaced`, and the home answers `reload` rather than a replay larger than a reload reads first.
 Retiring a capability name never grants Secrets custody or use.

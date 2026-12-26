@@ -23,7 +23,7 @@ import { USAGE_CONNECTION_FILE, usageConnection } from "./usageConnection";
 
 let tls: CollectorTls;
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-usage-connection-tls-"));
+  tls = collectorTlsFixture(scratchDir("miko-crew-usage-connection-tls-"));
 });
 
 const servers: Server[] = [];

@@ -94,12 +94,12 @@ function bindLocalAuthentication(): LocalAuthentication {
   // A global block literal, as a compiler makes for a block that captures nothing.
   // LocalAuthentication reads it again after the reply returns, so it lives as
   // long as the binding, and one confirmation runs at a time.
-  const Reply = koffi.proto("void InfinitarySecretsLAReply(void *block, uint8 ok, void *error)");
-  const Descriptor = koffi.struct("InfinitarySecretsBlockDescriptor", {
+  const Reply = koffi.proto("void MikoCrewSecretsLAReply(void *block, uint8 ok, void *error)");
+  const Descriptor = koffi.struct("MikoCrewSecretsBlockDescriptor", {
     reserved: "ulong",
     size: "ulong",
   });
-  const Block = koffi.struct("InfinitarySecretsBlockLiteral", {
+  const Block = koffi.struct("MikoCrewSecretsBlockLiteral", {
     isa: "void *",
     flags: "int",
     reserved: "int",

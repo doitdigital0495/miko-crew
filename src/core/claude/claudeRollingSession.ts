@@ -47,7 +47,7 @@ import {
 } from "./claudeEvents";
 import { canonicalClaudeModelId } from "./claudeModelCatalog";
 import { claudeModelName } from "./claudeModels";
-import { clientRunsOnce } from "./claudeOrganizationHooks";
+import { clientRunsHook } from "./claudeOrganizationHooks";
 import {
   type ClaudeModePolicy,
   type ClaudeModeRole,
@@ -186,7 +186,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * reattach or a resume does not keep a refusal fallback on its own.
    */
   private asked: string | undefined;
-  /** The model the client last said answers, as Infinitary names it; what the session reports. */
+  /** The model the client last said answers, as Miko Crew names it; what the session reports. */
   private answering: string | undefined;
   private replyModel: string | undefined;
   private instructions: ServedInstructions | undefined;
@@ -840,7 +840,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
                     ? {
                         hooks: {
                           ...this.spec.hooks,
-                          runs: clientRunsOnce(this.spec.hooks.runs, policy.clientHooks),
+                          clientRuns: clientRunsHook(policy.clientHooks),
                           sessionId: () => this.sessionId,
                           transcriptPath: () => this.recordPath(),
                         },
@@ -1467,7 +1467,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   }
 
   /**
-   * A model the client reported, as Infinitary names it: the client's own
+   * A model the client reported, as Miko Crew names it: the client's own
    * variant and snapshot marks (`[1m]`, a date) name the same model, and the
    * spec's model keeps the id the spec gave it.
    */

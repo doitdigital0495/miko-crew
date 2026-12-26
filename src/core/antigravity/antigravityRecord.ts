@@ -11,7 +11,7 @@ import type { ContractStamp, SessionImage } from "../session/session";
  * as it reads a Pi-served one, through the one reader
  * (`src/core/storage/sessionReader.ts`), with nothing of its own.
  *
- * Antigravity keeps its own conversation store, which Infinitary never
+ * Antigravity keeps its own conversation store, which Miko Crew never
  * reads; this record is built from what the program streams to the client:
  * the prompt as sent, each assistant message's words, thinking and tool
  * calls, and each call's result as a `toolResult` message. The program's

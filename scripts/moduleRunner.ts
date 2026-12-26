@@ -40,7 +40,7 @@ export async function openModuleRunner(plugins: import("vite").PluginOption[] = 
         "@core": join(REPO_ROOT, "src", "core"),
         "@shared": join(REPO_ROOT, "src", "shared"),
         // The panel library a Tasks panel module reads (src/panels/now/rows.ts), for the phone's recorded readings.
-        "@infinitary/ui": join(REPO_ROOT, "src", "renderer", "src", "design", "index.ts"),
+        "@mikocrew/ui": join(REPO_ROOT, "src", "renderer", "src", "design", "index.ts"),
       },
     },
   });

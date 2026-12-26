@@ -18,7 +18,7 @@ import {
 
 /**
  * The phone's door (docs/devices.md, "A phone that joins by its address"):
- * how a phone signed in to this computer over SSH asks the open Infinitary
+ * how a phone signed in to this computer over SSH asks the open Miko Crew
  * for a one-use phone link, by the fixed command in `src/shared/phoneLink.ts`.
  *
  * It is the task channel's pattern (docs/axi-commands.md, "The channel"):

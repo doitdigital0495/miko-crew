@@ -73,7 +73,7 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * the person installed, in its mode for other apps (`agy acp`, the Agent
  * Client Protocol over its stdin and stdout), on the person's own Google
  * sign-in, which only the program holds (INF-3776, the captain's approved
- * plan). Infinitary never reads that sign-in, never calls Google itself,
+ * plan). Miko Crew never reads that sign-in, never calls Google itself,
  * names itself as itself and offers Gemini models only.
  *
  * The program runs its own coding tools; the app's tools reach it as a
@@ -569,7 +569,7 @@ export class AntigravitySession implements ModelSession {
             fs: { readTextFile: false, writeTextFile: false },
             terminal: false,
           },
-          clientInfo: { name: "infinitary", title: "Infinitary", version: this.deps.clientVersion },
+          clientInfo: { name: "infinitary", title: "Miko Crew", version: this.deps.clientVersion },
         },
         this.openWaitMs,
       );
@@ -822,7 +822,7 @@ export class AntigravitySession implements ModelSession {
       if (isRecord(params.toolCall)) this.noteShell(params.toolCall);
       return this.gate.answer(params.toolCall, options);
     }
-    throw new AcpError(-32601, `Infinitary does not answer ${method}.`);
+    throw new AcpError(-32601, `Miko Crew does not answer ${method}.`);
   }
 
   /**

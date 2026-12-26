@@ -46,7 +46,7 @@ test.afterAll(async () => {
 test.afterEach(async ({}, testInfo) => {
   if (testInfo.status === testInfo.expectedStatus || !launched) return;
   // INF-2022: a failed news assertion must retain the owner's actual update identities and readings.
-  const cards = await launched.page.evaluate(() => window.infinitary.cards.list());
+  const cards = await launched.page.evaluate(() => window.mikocrew.cards.list());
   await testInfo.attach("card-update-state", {
     body: JSON.stringify(cards, null, 2),
     contentType: "application/json",
@@ -61,14 +61,14 @@ test("a new card clears when drawn; notes remain after elapsed time and revision
   await test.step("a new card shows the unread badge, never steals the shown card, and clears when paged to", async () => {
     // INF-2022: paging past a card is not reading it. Let each initial card
     // draw and its owner acknowledge the sighting before navigating away.
-    const initialCards = await page.evaluate(() => window.infinitary.cards.list());
+    const initialCards = await page.evaluate(() => window.mikocrew.cards.list());
     for (const card of initialCards) {
       await showCard(page, card.title);
       await expect
         .poll(() =>
           page.evaluate(
             async (id) =>
-              (await window.infinitary.cards.list()).find((candidate) => candidate.id === id)
+              (await window.mikocrew.cards.list()).find((candidate) => candidate.id === id)
                 ?.currentUpdateSeen,
             card.id,
           ),
@@ -128,9 +128,9 @@ test("a new card clears when drawn; notes remain after elapsed time and revision
     // not the retained note's revision. Keep this fixture on the one update it owns.
     await page.evaluate(
       async ({ title, text }) => {
-        const card = (await window.infinitary.cards.list()).find((card) => card.title === title);
+        const card = (await window.mikocrew.cards.list()).find((card) => card.title === title);
         if (!card) throw new Error(`The retained note is missing: ${title}`);
-        await window.infinitary.cards.reply(card.id, text);
+        await window.mikocrew.cards.reply(card.id, text);
       },
       { title: MOCK_QUOTA_NOTE_TITLE, text: REVISE_NOTE_PROMPT_MARKER },
     );

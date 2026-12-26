@@ -85,7 +85,7 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
   });
   views.push(view);
   const ask = (args: unknown[]) =>
-    hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel: "inf:devices:reach", args });
+    hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel: "miko:devices:reach", args });
   return { invoked, ask };
 }
 
@@ -114,7 +114,7 @@ it("answers the home's reach ask from this Mac, pinned to the key it names, and 
     await expect.poll(() => invoked.length, { timeout: 4_000 }).toBe(1);
     expect(invoked).toEqual([
       {
-        channel: "inf:view:answer",
+        channel: "miko:view:answer",
         args: [
           "ask-1",
           {
@@ -160,7 +160,7 @@ it("answers a Tailscale address reached only through this Mac's own built-in Tai
     expect(dialed).toEqual([tailscaleAt]);
     expect(invoked).toEqual([
       {
-        channel: "inf:view:answer",
+        channel: "miko:view:answer",
         args: ["ask-1", { ok: true, result: { addresses: [{ address: tailscaleAt }] } }],
       },
     ]);

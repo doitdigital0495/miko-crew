@@ -139,7 +139,7 @@ class PhoneSessionTest {
         // The message area's rounds are read at each reach, as on the iPhone (INF-6366); no first read is sent again.
         assertEquals("A replay sends no first reads again", listOf(PhoneRequest.`conversation`.raw), second.invokes.map { it["channel"].text })
         val withoutChart = JsonArray(home.list.filter { it["id"].text != "c-chart" })
-        second.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to withoutChart)
+        second.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to withoutChart)
         runCurrent()
         assertEquals(PhoneReach.InReach, h.session.reach.value)
         assertNull(h.session.catchingUp.value)
@@ -292,7 +292,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * The desktop takes `inf:cards:seen-update` as card, lifecycle and update (src/shared/channels/cards.ts); the live
+     * The desktop takes `miko:cards:seen-update` as card, lifecycle and update (src/shared/channels/cards.ts); the live
      * proof showed it refusing any other shape. A sighting it refuses leaves the card new and says nothing, as on the
      * iPhone.
      */
@@ -311,7 +311,7 @@ class PhoneSessionTest {
         assertEquals("The sighting names card, lifecycle and update",
             JsonArray(listOf(JsonPrimitive("c-chart"), JsonPrimitive("life-chart-1"), JsonPrimitive("update-chart-1"))), sighting["args"])
 
-        computer.frame("t" to "result", "id" to sighting["id"].whole, "ok" to false, "error" to mapOf("message" to "Rejected inf:cards:seen-update: malformed request"))
+        computer.frame("t" to "result", "id" to sighting["id"].whole, "ok" to false, "error" to mapOf("message" to "Rejected miko:cards:seen-update: malformed request"))
         runCurrent()
         assertNull("A refused sighting says nothing", h.session.changeNotice.value)
     }
@@ -372,7 +372,7 @@ class PhoneSessionTest {
         h.answer(computer)
         assertNull("The first read's cards are learned, not announced", h.session.notice.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(home.list + lights))
         runCurrent()
         assertTrue("The arrival reads the Notifications switch", computer.invokes.any { it["channel"].text == PhoneRequest.`notifications`.raw })
         h.answer(computer)
@@ -391,7 +391,7 @@ class PhoneSessionTest {
         h.welcome(computer, 0, "reload")
         h.answer(computer)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(home.list + lights))
         runCurrent()
         h.answer(computer)
         assertTrue("The arrival reads the Notifications switch", computer.invokes.any { it["channel"].text == PhoneRequest.`notifications`.raw })

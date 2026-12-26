@@ -65,7 +65,7 @@ const VIRTUAL_MAC = ["scripts/virtual-mac/phone.sh", "scripts/virtual-mac/phone-
 // INF-496: the phone and the computer come from the same pull request, so a new contract
 // version number (a first-number change included) reaches the phone only as this one line.
 // docs/contract.json alone is not an input; its other effects arrive as other lines here.
-export const GENERATED_CONTRACT = "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneContract.generated.swift";
+export const GENERATED_CONTRACT = "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneContract.generated.swift";
 const VERSION_LINE = /^[+-]\s*public static let version = /;
 
 /** True when a zero-context diff of the generated file changes only its version line. */
@@ -96,7 +96,7 @@ export function phoneDecision(
 // INF-3379 (the captain's "Let the generated contract and card words files reach only the parts that read the
 // changed entries"): every part owns these two generated files, but a change to one reaches only the files that
 // read what it changed, and so only those files' owners.
-export const GENERATED_CARD_WORDS = "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift";
+export const GENERATED_CARD_WORDS = "ios/MikoCrew/MikoCrewApp/PhoneCardWords.generated.swift";
 export const GENERATED_ENTRIES = [GENERATED_CONTRACT, GENERATED_CARD_WORDS] as const;
 
 type GeneratedMember = { type: string; names: string[]; isCase: boolean; start: number; end: number };
@@ -210,9 +210,9 @@ export function generatedReach(
 // bundle the whole catalog; a change to them reaches only the parts whose code calls a changed message: the owners of each Swift
 // file naming it through `PhoneMessages`, and a host's owners when the host's own code calls it. A message the phone
 // words only from a saved fact, by its name at run time, reaches no part here; the release check runs every part.
-const PHONE_STRINGS = /^ios\/Infinitary\/InfinitaryKit\/Sources\/InfinitaryKit\/Resources\/[\w-]+\.lproj\/Localizable\.strings(dict)?$/;
+const PHONE_STRINGS = /^ios\/MikoCrew\/MikoCrewKit\/Sources\/MikoCrewKit\/Resources\/[\w-]+\.lproj\/Localizable\.strings(dict)?$/;
 // The hosts scripts/generate-phone-cards.ts bundles.
-const PHONE_HOSTS = /^ios\/Infinitary\/InfinitaryApp\/CardAssets\/\w+Host\.generated\.js$/;
+const PHONE_HOSTS = /^ios\/MikoCrew\/MikoCrewApp\/CardAssets\/\w+Host\.generated\.js$/;
 export const phoneWordsFile = (path: string) =>
   path === PHONE_MESSAGES_PATH || PHONE_STRINGS.test(path) || PHONE_HOSTS.test(path);
 
@@ -311,12 +311,12 @@ export function wordsReach(
 // INF-827 (the captain's approved INF-828 plan): which of the phone journey's parts a change
 // reaches, and how close. 0: it edits test code the part runs; 1: a file the part owns;
 // 2: any other phone input, which reaches every part.
-export const UI_TESTS = "ios/Infinitary/InfinitaryUITests/";
+export const UI_TESTS = "ios/MikoCrew/MikoCrewUITests/";
 // The app-hosted tests run in the rest part, beside the tests no other part names, except a class a part
 // names as its `suite` (INF-2989's weak-link), which runs in that part alone.
-export const APP_TESTS = "ios/Infinitary/InfinitaryTests/";
+export const APP_TESTS = "ios/MikoCrew/MikoCrewTests/";
 // INF-4326: a part on the Mac (`mac`) names a test target of the phone's package and its class as its `suite`.
-export const MAC_TESTS = "ios/Infinitary/InfinitaryKit/Tests/";
+export const MAC_TESTS = "ios/MikoCrew/MikoCrewKit/Tests/";
 // INF-2125 direction C: a part's owned files are its family's, the part name before its first hyphen,
 // so each short part split from join, talk or cards owns what that part owned.
 export const partFamily = (part: string) => part.split("-")[0]!;
@@ -533,7 +533,7 @@ export type PartTable = readonly ({ name: string; test: string } | { name: strin
 /** The test file a part's `suite` class is declared in, which Xcode, or the package for a part on the Mac, names for
  * the class. */
 const suiteFile = (part: PartTable[number]) => !("suite" in part) ? undefined
-  : "mac" in part && part.mac ? `${MAC_TESTS}${part.suite}.swift` : `ios/Infinitary/${part.suite}.swift`;
+  : "mac" in part && part.mac ? `${MAC_TESTS}${part.suite}.swift` : `ios/MikoCrew/${part.suite}.swift`;
 /** Whether a test file runs where a part runs its file: an app-hosted test, or the class of a part on the Mac. */
 export const hostedTest = (path: string, parts: PartTable = PHONE_PARTS) =>
   path.startsWith(APP_TESTS) || parts.some((part) => "mac" in part && part.mac && suiteFile(part) === path);
@@ -700,7 +700,7 @@ export function partReach(
             if (!swiftFunctions(current)?.some((fn) => fn.name === each.name)) continue;
             const table = parts.find((entry) => "test" in entry && entry.test === each.name);
             const owner = table ? undefined : testClass(current, each.name, testClasses(after.values()));
-            repeat(part, table ? `${PHONE_JOURNEY}/${each.name}` : owner ? `InfinitaryUITests/${owner}/${each.name}` : undefined);
+            repeat(part, table ? `${PHONE_JOURNEY}/${each.name}` : owner ? `MikoCrewUITests/${owner}/${each.name}` : undefined);
           } else if (every.filter((name) => side.reached.get(name)!.has(each.name)).length === 1) {
             const table = parts.find((entry) => entry.name === part);
             repeat(part, table && "test" in table ? partIdentifier(table) : undefined);
@@ -782,7 +782,7 @@ export function partReach(
           if (!swiftFunctions(text!)?.some((current) => current.name === fn.name)) continue;
           const owner = testClass(text!, fn.name, testClasses([text!]));
           // The XCTest target: the app's hosted tests, or the package target a part on the Mac names.
-          const target = path.startsWith(APP_TESTS) ? "InfinitaryTests" : path.slice(MAC_TESTS.length).split("/")[0];
+          const target = path.startsWith(APP_TESTS) ? "MikoCrewTests" : path.slice(MAC_TESTS.length).split("/")[0];
           repeat(part, owner ? `${target}/${owner}/${fn.name}` : undefined);
         }
       }
@@ -869,7 +869,7 @@ export function iphoneOnlyParts(parts: readonly string[], reach: readonly PartRe
 }
 
 /** The phone app's own folder: the screens its hand-written Swift files draw. */
-export const APP_SCREENS = "ios/Infinitary/InfinitaryApp/";
+export const APP_SCREENS = "ios/MikoCrew/MikoCrewApp/";
 
 /** INF-4241 piece 9 (the captain's "The middle rule: today's rule, plus the short Duo and iPad passes when the change
  * edits the phone app's screens"): the hand-written Swift files a change edits in the phone app's own folder. A

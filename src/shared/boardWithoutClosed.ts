@@ -2,7 +2,7 @@ import { nowGroupOf } from "./nowPanel";
 import { closedPastWeek, type TaskBoard, type TaskView } from "./tasks";
 
 /**
- * The board without its closed rows (`inf:tasks:board` with `{ closed: false }`):
+ * The board without its closed rows (`miko:tasks:board` with `{ closed: false }`):
  * the first read a view makes when it comes back,
  * which a week of closed work would otherwise hold up (INF-3750: 1.74 MB of a
  * 1,650-row board against 0.24 MB without the closed rows).

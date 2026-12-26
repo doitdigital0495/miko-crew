@@ -93,8 +93,8 @@ describe("a resting builder's lane (INF-10951)", () => {
   // last run can leave a job of the builder's own: stopped by the app's quit, or still running
   // at a crash.
   const lastRun = {
-    quit: { stopped: true, words: "when Infinitary stopped on the computer running it" },
-    crash: { stopped: false, words: "when Infinitary ended unexpectedly" },
+    quit: { stopped: true, words: "when Miko Crew stopped on the computer running it" },
+    crash: { stopped: false, words: "when Miko Crew ended unexpectedly" },
   } as const;
   for (const [how, { stopped, words }] of Object.entries(lastRun))
     it(`opens the saved conversation for its own job a ${how} cut off, told at the next start`, async () => {
@@ -151,7 +151,7 @@ describe("a resting builder's lane (INF-10951)", () => {
         command: REPAIR,
         exitCode: 0,
         durationMs: 4000,
-        tail: "[inf/meter 1a2b3c4] fix(meter): count each press once",
+        tail: "[miko/meter 1a2b3c4] fix(meter): count each press once",
       }),
     ).toBe("kept");
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(prompts + 1));

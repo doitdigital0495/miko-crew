@@ -62,7 +62,7 @@ export function ForgeBrowserAside({
     setFailed(false);
     try {
       const input = { kind: server.kind, address, applicationId: applicationId.trim() };
-      await (computer ? computer.start(input) : window.infinitary.forges.signInWithBrowser(input));
+      await (computer ? computer.start(input) : window.mikocrew.forges.signInWithBrowser(input));
       onDone();
     } catch {
       setFailed(true);
@@ -115,7 +115,7 @@ export function ForgeBrowserAside({
           <li>
             {withCode(m.settingsForgeBrowserStepName, {
               // i18n-exempt: the application's name, a product name
-              name: <code>Infinitary</code>,
+              name: <code>Miko Crew</code>,
               field: <code>{m.settingsForgeBrowserGitlabRedirect()}</code>,
               redirect: (
                 <code>
@@ -149,9 +149,7 @@ export function ForgeBrowserAside({
           variant="secondary"
           size="sm"
           disabled={!host || checking}
-          onClick={() =>
-            host && void window.infinitary.app.openExternal(forgeApplicationsPage(host))
-          }
+          onClick={() => host && void window.mikocrew.app.openExternal(forgeApplicationsPage(host))}
         >
           {m.settingsForgeBrowserOpenApplications({ host: host ?? server.name })}
         </Button>

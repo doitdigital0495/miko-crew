@@ -91,7 +91,7 @@ describe("file change service restart card", () => {
     expect(cards.at(-1)?.body).toContain("from 80 GB to 3.4 MB");
   });
 
-  // The captain's ruling: with Computer cleanup off, Infinitary does not watch the service at all.
+  // The captain's ruling: with Computer cleanup off, Miko Crew does not watch the service at all.
   it("withdraws its cards once the watch goes off, keeping a press until its prompt's deadline", async () => {
     const withdrawn: string[] = [];
     let watched = true;
@@ -358,7 +358,7 @@ describe("file change service restart card", () => {
       const { cards, requests, notices } = cardsFor(false);
       notices.observe(view(off));
       await expect(notices.start(cards[0]?.id, true)).rejects.toThrow(
-        "Press Restart and keep it in check in Infinitary on that Mac",
+        "Press Restart and keep it in check in Miko Crew on that Mac",
       );
       expect(requests).toEqual([]);
     });

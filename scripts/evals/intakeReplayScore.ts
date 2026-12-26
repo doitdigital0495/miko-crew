@@ -156,7 +156,7 @@ export function questionsOf(body: string): string[] {
 function picksLayout(body: string) {
   const document = parseDocument(body, { withStartIndices: true });
   const tags = (name: string, root = document.children) => DomUtils.getElementsByTagName(name, root);
-  const panels = tags("section").filter((node) => node.attribs.class?.split(/\s+/).includes("inf-panel"));
+  const panels = tags("section").filter((node) => node.attribs.class?.split(/\s+/).includes("miko-panel"));
   const overview = tags("table").filter((table) => (table.startIndex ?? 0) < (panels[0]?.startIndex ?? 0));
   const failures: string[] = [];
   if (overview.length !== 1) failures.push("the picks card needs one overview table before its item panels");

@@ -3,12 +3,15 @@ import { workRequests } from "@shared/work";
 import type { TaskIntegrations } from "../integrations";
 import type { IntegrationAnswer } from "../integrations/binding";
 
-const integrationAnswerSchema = workRequests["inf:work:use-integration"].response;
+const integrationAnswerSchema = workRequests["miko:work:use-integration"].response;
 type IntegrationWireAnswer = ReturnType<typeof integrationAnswerSchema.parse>;
 
 /** What a computer that runs work asks its home for the integrations command, by work request. */
 export type AskHomeForIntegrations = (
-  channel: "inf:work:integrations" | "inf:work:use-integration" | "inf:work:ask-integrations-ahead",
+  channel:
+    | "miko:work:integrations"
+    | "miko:work:use-integration"
+    | "miko:work:ask-integrations-ahead",
   input: object,
   signal?: AbortSignal,
 ) => Promise<unknown>;
@@ -41,8 +44,8 @@ function narrowed(
 /**
  * The integrations a task's command reaches on a computer that runs work
  * (docs/integrations.md, "On a computer that runs work"): each list and show
- * is asked of the home (`inf:work:integrations`), and each call too
- * (`inf:work:use-integration`). The home answers it with its own integrations
+ * is asked of the home (`miko:work:integrations`), and each call too
+ * (`miko:work:use-integration`). The home answers it with its own integrations
  * and sign-ins under the task's rules, and keeps the answer, so one asked
  * again after a drop is answered once. Nothing of a sign-in is here. The
  * command's `signal` ends a wait it could no longer answer: one never sent
@@ -54,9 +57,9 @@ export function integrationsAskedOfHome(
 ): TaskIntegrations {
   const asked = async (
     channel:
-      | "inf:work:integrations"
-      | "inf:work:use-integration"
-      | "inf:work:ask-integrations-ahead",
+      | "miko:work:integrations"
+      | "miko:work:use-integration"
+      | "miko:work:ask-integrations-ahead",
     input: object,
     signal?: AbortSignal,
   ): Promise<IntegrationWireAnswer> =>
@@ -67,14 +70,14 @@ export function integrationsAskedOfHome(
   });
   return {
     list: async (signal) => {
-      const answer = await asked("inf:work:integrations", {}, signal);
+      const answer = await asked("miko:work:integrations", {}, signal);
       const rows = answer.data?.integrations;
       if (!Array.isArray(rows)) throw new Error(words(answer).text);
       return rows as Record<string, unknown>[];
     },
     show: async (name, signal, action) => {
       const answer = await asked(
-        "inf:work:integrations",
+        "miko:work:integrations",
         { name, short: true, ...(action === undefined ? {} : { action }) },
         signal,
       );
@@ -83,7 +86,7 @@ export function integrationsAskedOfHome(
     call: async (name, action, input, signal, reason) =>
       words(
         await asked(
-          "inf:work:use-integration",
+          "miko:work:use-integration",
           { name, action, input, ...(reason !== undefined ? { reason } : {}) },
           signal,
         ),
@@ -92,10 +95,10 @@ export function integrationsAskedOfHome(
     ahead: async (rows, signal) => {
       if (!homeAsksAhead())
         return {
-          text: `Refused: ${HOME.the} runs an older Infinitary that cannot ask ahead. Call each action when it is needed; nothing was kept.`,
+          text: `Refused: ${HOME.the} runs an older Miko Crew that cannot ask ahead. Call each action when it is needed; nothing was kept.`,
           refused: "refused",
         };
-      const answer = await asked("inf:work:ask-integrations-ahead", { rows }, signal);
+      const answer = await asked("miko:work:ask-integrations-ahead", { rows }, signal);
       return { ...words(answer), ...(answer.data ? { data: answer.data } : {}) };
     },
   };

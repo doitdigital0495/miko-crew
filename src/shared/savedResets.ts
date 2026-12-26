@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Using a saved Codex reset (docs/codex-client.md, docs/quota.md "Saved
- * resets"): Infinitary asks the Codex CLI the person installed, through its
+ * resets"): Miko Crew asks the Codex CLI the person installed, through its
  * app-server, to use one of the account's saved resets. These are the
  * shapes the window, a computer that runs work and the first mate share.
  */

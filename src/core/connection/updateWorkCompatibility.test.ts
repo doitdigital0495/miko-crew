@@ -26,7 +26,7 @@ it("leaves a device's updateWork out of the list for a view without the change",
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "miko:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -35,12 +35,12 @@ it("leaves a device's updateWork out of the list for a view without the change",
   const current = await connectClient(grant, { changes: ["work-update-saving"] });
   const olderList = z.array(deviceViewSchema.omit({ updateWork: true }));
   const { updateWork: _work, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
-  at.events.emit("inf:devices", [mini]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("miko:devices:list", [])).toEqual([mini]);
+  at.events.emit("miko:devices", [mini]);
+  const pushed = await older.push((push) => push.channel === "miko:devices");
   expect(olderList.parse(pushed.payload)).toEqual([without]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([mini]);
+  expect((await current.push((push) => push.channel === "miko:devices")).payload).toEqual([mini]);
   await older.close();
   await current.close();
 });
@@ -60,7 +60,7 @@ it("leaves a device's updateLetGo out of the list for a view without the change"
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [mini];
+      if (channel === "miko:devices:list") return [mini];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -71,8 +71,8 @@ it("leaves a device's updateLetGo out of the list for a view without the change"
   });
   const olderList = z.array(deviceViewSchema.omit({ updateLetGo: true }));
   const { updateLetGo: _letGo, ...without } = mini;
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([without]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([mini]);
+  expect(olderList.parse(await older.invoke("miko:devices:list", []))).toEqual([without]);
+  expect(await current.invoke("miko:devices:list", [])).toEqual([mini]);
   await older.close();
   await current.close();
 });
@@ -94,7 +94,7 @@ it("leaves a password question's continues out for a view without update-save-li
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:update") return question;
+      if (channel === "miko:devices:update") return question;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -108,18 +108,18 @@ it("leaves a password question's continues out for a view without update-save-li
   const olderQuestion = remoteLoginPasswordQuestionSchema.omit({ continues: true });
   const asked = ["box", { password: "not the password", packageFallback: true, connection: true }];
   const { continues: _continues, ...without } = question;
-  expect(olderQuestion.parse(await older.invoke("inf:devices:update", asked))).toEqual(without);
-  expect(await current.invoke("inf:devices:update", asked)).toEqual(question);
+  expect(olderQuestion.parse(await older.invoke("miko:devices:update", asked))).toEqual(without);
+  expect(await current.invoke("miko:devices:update", asked)).toEqual(question);
   await older.close();
   await current.close();
 });
 
-// Review INF-8024: an older home reads `inf:devices:update`'s options strictly,
+// Review INF-8024: an older home reads `miko:devices:update`'s options strictly,
 // as this contract does without `now`, so it refuses Update now before anything
 // runs there rather than taking it as an ordinary Update; that Update's request,
 // which carries no `now`, reads there as before.
 it("is refused Update now by an older home, which still takes an ordinary Update", () => {
-  const current = invokeContract["inf:devices:update"].request;
+  const current = invokeContract["miko:devices:update"].request;
   const olderOptions = remoteLoginUpdateOptionsSchema.omit({ now: true });
   const older = z.tuple([current.def.items[0], olderOptions.optional()]);
   const password = { password: "correct horse" };

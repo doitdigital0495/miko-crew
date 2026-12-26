@@ -30,7 +30,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("miko-crew-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-core-quota-", [
@@ -101,27 +101,27 @@ describe("the trail a change leaves, driven through the core with no Electron in
   });
 
   it("records overlapping Settings writes once per actual change, as one settled run", async () => {
-    const initial = await core.dispatch("inf:settings:notifications:get", []);
+    const initial = await core.dispatch("miko:settings:notifications:get", []);
     const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
     const before = operations().length;
     await Promise.all([
-      core.dispatch("inf:settings:notifications:set", [!initial]),
-      core.dispatch("inf:settings:notifications:set", [!initial]),
+      core.dispatch("miko:settings:notifications:set", [!initial]),
+      core.dispatch("miko:settings:notifications:set", [!initial]),
     ]);
-    expect(await core.dispatch("inf:settings:notifications:get", [])).toBe(!initial);
+    expect(await core.dispatch("miko:settings:notifications:get", [])).toBe(!initial);
     expect(operations()).toHaveLength(before + 1);
     // Back where the run started: its line and its change are withdrawn.
-    await core.dispatch("inf:settings:notifications:set", [initial]);
+    await core.dispatch("miko:settings:notifications:set", [initial]);
     expect(operations()).toHaveLength(before);
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     const changes: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event" && (payload as FmEvent).type === "personalized")
+      if (channel === "miko:event" && (payload as FmEvent).type === "personalized")
         changes.push((payload as { text: string }).text);
     });
     await Promise.all([
-      core.dispatch("inf:settings:appearance:set", [{ ...appearance, washStrength: 25 }]),
-      core.dispatch("inf:settings:appearance:set", [{ ...appearance, washStrength: 35 }]),
+      core.dispatch("miko:settings:appearance:set", [{ ...appearance, washStrength: 25 }]),
+      core.dispatch("miko:settings:appearance:set", [{ ...appearance, washStrength: 35 }]),
     ]);
     detach();
     // One run: its line is rewritten in place, from where it started to where it settled.
@@ -130,10 +130,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
     const settledAt = (strength: number) =>
       wash.settled?.(start, { strength }) ?? wash.done({ strength });
     expect(changes).toEqual([settledAt(25), settledAt(35)]);
-    expect((await core.dispatch("inf:settings:appearance:get", [])).washStrength).toBe(35);
+    expect((await core.dispatch("miko:settings:appearance:get", [])).washStrength).toBe(35);
     const line = (strength: number) =>
       feedLineFrom({ type: "personalized", actor: "captain", text: settledAt(strength) })?.text;
-    const feed = (await core.dispatch("inf:feed:recent", [])).map((entry) => entry.text);
+    const feed = (await core.dispatch("miko:feed:recent", [])).map((entry) => entry.text);
     expect(feed.at(-1)).toBe(line(35));
     expect(feed).not.toContain(line(25));
     expect(operations().map((task) => task.title)).toEqual([
@@ -142,19 +142,19 @@ describe("the trail a change leaves, driven through the core with no Electron in
         .map((task) => task.title),
       settledAt(35),
     ]);
-    await core.dispatch("inf:settings:appearance:set", [appearance]);
+    await core.dispatch("miko:settings:appearance:set", [appearance]);
     expect(operations()).toHaveLength(before);
-    expect((await core.dispatch("inf:feed:recent", [])).map((entry) => entry.text)).not.toContain(
+    expect((await core.dispatch("miko:feed:recent", [])).map((entry) => entry.text)).not.toContain(
       line(35),
     );
   });
 
   it("trails each whole-window size change once, whether the captain or Firstmate makes it", async () => {
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     const changes: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized")
+      if (channel === "miko:event" && event.type === "personalized")
         changes.push(`${event.actor} · ${event.text}`);
     });
     const operations = () =>
@@ -170,9 +170,9 @@ describe("the trail a change leaves, driven through the core with no Electron in
     const other = appearance.theme === "dark" ? "light" : "dark";
     try {
       // The picker, the size keys and the View menu all write the whole look as the captain.
-      await core.dispatch("inf:settings:appearance:set", [{ ...appearance, size: 110 }]);
+      await core.dispatch("miko:settings:appearance:set", [{ ...appearance, size: 110 }]);
       // A theme change keeps the size, and is no size change.
-      await core.dispatch("inf:settings:appearance:set", [
+      await core.dispatch("miko:settings:appearance:set", [
         { ...appearance, size: 110, theme: other },
       ]);
       const asked = await change.run({
@@ -181,7 +181,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
         evidence: "make everything bigger",
       });
       expect(JSON.parse(asked.text).current).toEqual({ size: 150 });
-      expect(await core.dispatch("inf:settings:appearance:get", [])).toEqual({
+      expect(await core.dispatch("miko:settings:appearance:get", [])).toEqual({
         ...appearance,
         theme: other,
         size: 150,
@@ -193,7 +193,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       ).toMatch(/size/);
       // Named window-size, Firstmate changes nothing else.
       await expect(
-        core.dispatch("inf:settings:appearance:set", [{ ...appearance, size: 125 }], {
+        core.dispatch("miko:settings:appearance:set", [{ ...appearance, size: 125 }], {
           kind: "firstmate",
           wake: "captain",
           action: "window-size",
@@ -219,7 +219,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       );
     } finally {
       detach();
-      await core.dispatch("inf:settings:appearance:set", [appearance]);
+      await core.dispatch("miko:settings:appearance:set", [appearance]);
     }
   });
 
@@ -227,11 +227,11 @@ describe("the trail a change leaves, driven through the core with no Electron in
   // crew labels choice; a panel's older switch still changes the same look,
   // and one step writes one Activity line, never one for each line it moves.
   it("writes one Activity line for a crew labels step, whichever line made it", async () => {
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     const changes: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
       const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized")
+      if (channel === "miko:event" && event.type === "personalized")
         changes.push(`${event.actor} · ${event.text}`);
     });
     const change = createAppTools({
@@ -240,7 +240,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
     }).find((tool) => tool.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     try {
-      await core.dispatch("inf:settings:appearance:set", [
+      await core.dispatch("miko:settings:appearance:set", [
         { ...appearance, crewLabels: "off", showCrewModelNames: false },
       ]);
       await change.run({
@@ -254,12 +254,12 @@ describe("the trail a change leaves, driven through the core with no Electron in
       ]);
     } finally {
       detach();
-      await core.dispatch("inf:settings:appearance:set", [appearance]);
+      await core.dispatch("miko:settings:appearance:set", [appearance]);
     }
   });
 
   it("settles a run of the captain's steps on one setting into one line and one operation", async () => {
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     const wash = ACTIONS["window-wash"];
     const words = (from: number, to: number) =>
       wash.settled?.({ strength: from }, { strength: to }) ?? "";
@@ -270,10 +270,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
         .list()
         .filter((task) => task.kind === "operation")
         .map((task) => task.title);
-    const feed = async () => (await core.dispatch("inf:feed:recent", [])).map((line) => line.text);
+    const feed = async () => (await core.dispatch("miko:feed:recent", [])).map((line) => line.text);
     const setWash = (washStrength: number, actor?: Parameters<typeof core.dispatch>[2]) =>
-      core.dispatch("inf:settings:appearance:set", [{ ...appearance, washStrength }], actor);
-    const layout = await core.dispatch("inf:settings:layout:get", []);
+      core.dispatch("miko:settings:appearance:set", [{ ...appearance, washStrength }], actor);
+    const layout = await core.dispatch("miko:settings:layout:get", []);
     // Any other line ends an open run, so this test's first step starts its own.
     core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a fresh start" });
     const start = (actionValue("window-wash", appearance) as { strength: number }).strength;
@@ -317,7 +317,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
         words(45, 50),
       ]);
       const fold = (collapsed: boolean) =>
-        core.dispatch("inf:settings:layout:set", [
+        core.dispatch("miko:settings:layout:set", [
           { ...layout, collapsedPanels: { ...layout.collapsedPanels, activity: collapsed } },
         ]);
       const lines = (await feed()).length;
@@ -332,7 +332,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
   });
 
   it("keeps a copy's count of what it sent as one line, rewritten in place while it is Activity's newest", async () => {
-    const feed = async () => (await core.dispatch("inf:feed:recent", [])).map((line) => line.text);
+    const feed = async () => (await core.dispatch("miko:feed:recent", [])).map((line) => line.text);
     const count = (sent: number): FmEvent => ({
       type: "device_setup",
       address: "sam@mini.local",
@@ -362,10 +362,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
   });
 
   it("starts a new run once the captain's setting has rested for the wait", async () => {
-    const appearance = await core.dispatch("inf:settings:appearance:get", []);
+    const appearance = await core.dispatch("miko:settings:appearance:get", []);
     const size = ACTIONS["window-size"];
     const setSize = (to: number) =>
-      core.dispatch("inf:settings:appearance:set", [
+      core.dispatch("miko:settings:appearance:set", [
         { ...appearance, size: to as (typeof appearance)["size"] },
       ]);
     const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
@@ -406,7 +406,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
     const runs = `'${process.execPath}' '${join(process.cwd(), "tests/helpers/mcpStandIn.ts")}' stdio modern '${notes}'`;
     const events: FmEvent[] = [];
     const off = core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "miko:event") events.push(event as FmEvent);
     });
     // Hold the settle clock: even back-to-back additions must keep separate records.
     const clock = vi.spyOn(core.services.ticker, "now").mockReturnValue(Date.now());
@@ -427,7 +427,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       try {
         // The same channel Settings calls, including its schema's name trimming.
         for (const name of names.slice(0, 2))
-          await core.dispatch("inf:integrations:add", [{ name: `  ${name}  `, runs }]);
+          await core.dispatch("miko:integrations:add", [{ name: `  ${name}  `, runs }]);
         const answer = await change.run({
           action: "integration-add-mcp",
           value: { name: names[2], runs },
@@ -452,17 +452,17 @@ describe("the trail a change leaves, driven through the core with no Electron in
             text,
           })),
         );
-        const lines = await core.dispatch("inf:feed:recent", []);
+        const lines = await core.dispatch("miko:feed:recent", []);
         for (const event of added)
           expect(lines.filter((line) => line.text === feedLineFrom(event)?.text)).toHaveLength(1);
 
         // A refused duplicate and a program that cannot start write no success.
         const kept = operations().map((task) => task.id);
         await expect(
-          core.dispatch("inf:integrations:add", [{ name: names[0], runs }]),
+          core.dispatch("miko:integrations:add", [{ name: names[0], runs }]),
         ).rejects.toThrow();
         await expect(
-          core.dispatch("inf:integrations:add", [
+          core.dispatch("miko:integrations:add", [
             { name: "Unavailable notes", runs: `'${join(scratchDir("missing-mcp-"), "missing")}'` },
           ]),
         ).rejects.toThrow();
@@ -497,10 +497,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
         .map((task) => task.outcome);
     const captain = (text: string) =>
       feedLineFrom({ type: "personalized", actor: "captain", text })?.text;
-    const feed = async () => (await core.dispatch("inf:feed:recent", [])).map((line) => line.text);
+    const feed = async () => (await core.dispatch("miko:feed:recent", [])).map((line) => line.text);
     let id: string | undefined;
     try {
-      await core.dispatch("inf:integrations:add", [{ name: "Kitchen notes", runs }]);
+      await core.dispatch("miko:integrations:add", [{ name: "Kitchen notes", runs }]);
       const row = () => {
         const found = core.services.integrations
           .view()
@@ -510,7 +510,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       };
       id = row().id;
       const rule = (action: string, allowed: boolean) =>
-        core.dispatch("inf:integrations:rule", [row().id, action, allowed, row().runsRevision]);
+        core.dispatch("miko:integrations:rule", [row().id, action, allowed, row().runsRevision]);
       await rule("list_notes", true);
       await rule("add_note", true);
       expect((await feed()).slice(-3)).toEqual([
@@ -528,7 +528,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
         "Added MCP server Kitchen notes",
         "Changed approval for Kitchen notes's list_notes to Always allowed",
       ]);
-      await core.dispatch("inf:integrations:remove", [row().id]);
+      await core.dispatch("miko:integrations:remove", [row().id]);
       id = undefined;
       expect(operations()).toEqual([
         "Added MCP server Kitchen notes",
@@ -559,8 +559,8 @@ describe("the trail a change leaves, driven through the core with no Electron in
       .spyOn(core.services.forges, "signInWithKey")
       .mockResolvedValue({ ok: false, problem: "address", host: null });
     try {
-      await core.dispatch("inf:integrations:sign-in", ["google", { noticeAccepted: true }]);
-      await core.dispatch("inf:forges:sign-in-key", [
+      await core.dispatch("miko:integrations:sign-in", ["google", { noticeAccepted: true }]);
+      await core.dispatch("miko:forges:sign-in-key", [
         { kind: "github", address: "https://code.example.com/team/app", key: "disposable-key" },
       ]);
       expect(titles()).toEqual(
@@ -575,10 +575,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
   // INF-12223: the captain can ask the first mate to show a panel only in
   // some projects, named as a person names them, and Activity says which.
   it("sets the projects a panel shows in by name or key, refuses an unknown one with the list, and keeps them through a reset", async () => {
-    const old = await core.dispatch("inf:settings:layout:get", []);
+    const old = await core.dispatch("miko:settings:layout:get", []);
     await core.services.repos.setup({ kind: "init", name: "panel-site" });
     await core.services.repos.setup({ kind: "init", name: "panel-api" });
-    const listed = await core.dispatch("inf:projects:list", []);
+    const listed = await core.dispatch("miko:projects:list", []);
     const projectOf = (name: string) => {
       const found = listed.find((project) => project.name === name);
       if (!found) throw new Error(`no project ${name}`);
@@ -593,11 +593,11 @@ describe("the trail a change leaves, driven through the core with no Electron in
     }).find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     const projectsOfTasks = async () =>
-      (await core.dispatch("inf:settings:layout:get", [])).panelProjects?.now;
+      (await core.dispatch("miko:settings:layout:get", [])).panelProjects?.now;
     try {
       detach = core.events.subscribe((channel, payload) => {
         const event = payload as { type: string; text?: string };
-        if (channel === "inf:event" && event.type === "personalized") feed.push(event.text ?? "");
+        if (channel === "miko:event" && event.type === "personalized") feed.push(event.text ?? "");
       });
       await change.run({
         action: "panel",
@@ -628,7 +628,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       ]);
     } finally {
       detach();
-      await core.dispatch("inf:settings:layout:set", [{ ...old, panelProjects: {} }]);
+      await core.dispatch("miko:settings:layout:set", [{ ...old, panelProjects: {} }]);
     }
   });
 });

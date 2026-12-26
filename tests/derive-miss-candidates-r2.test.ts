@@ -145,7 +145,7 @@ function readJsonl<T>(path: string): T[] {
 
 let dir = "";
 beforeEach(() => {
-  dir = scratchDir("infinitary-c2-r2-");
+  dir = scratchDir("miko-crew-c2-r2-");
 });
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });

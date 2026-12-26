@@ -311,7 +311,7 @@ describe("what a person chose for the three old ClickUp actions", () => {
   let root: string;
   beforeEach(async () => {
     standIn = await clickUpStandIn();
-    root = mkdtempSync(join(tmpdir(), "inf-clickup-old-"));
+    root = mkdtempSync(join(tmpdir(), "miko-clickup-old-"));
   });
   afterEach(async () => {
     await standIn.close();

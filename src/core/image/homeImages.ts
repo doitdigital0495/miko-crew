@@ -29,7 +29,7 @@ import {
  * generation switches are the home's, a crewmate here makes pictures on
  * this home's Codex and Grok accounts, and a crewmate on a computer that
  * runs work makes them there, on that computer's accounts, asking the home
- * only the switches and the model (`inf:work:image-choice`).
+ * only the switches and the model (`miko:work:image-choice`).
  */
 
 export type HomeImagesOptions = {
@@ -150,7 +150,7 @@ export class HomeImages {
 
   /**
    * What a computer that runs work is answered before each call
-   * (`inf:work:image-choice`): every row's switch spelled out, since that
+   * (`miko:work:image-choice`): every row's switch spelled out, since that
    * computer reads a row its home left out as off (`besideImages`).
    */
   answer(): { choice: ImageGenerationChoice; model?: { provider: string; id: string } } {

@@ -39,7 +39,7 @@ const QUESTION_ROLES = new Set(["group", "radiogroup"]);
  * The host's own fragments: a settle card's (`SettleFacts.strip`,
  * `SettleFacts.followupNotice`) and a plan card's Critique line (`critiqueLine`).
  */
-const HOST_FRAGMENTS = ["data-facts", "data-followups", "data-inf-plan-critique"];
+const HOST_FRAGMENTS = ["data-facts", "data-followups", "data-miko-plan-critique"];
 
 const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
 const MEDIA_PREFIX = `${APP_FRAME_SCHEME}://${CARD_MEDIA_HOST}/`;

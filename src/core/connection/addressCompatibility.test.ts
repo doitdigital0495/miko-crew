@@ -25,7 +25,7 @@ it("leaves addsByAddress out of where devices find a home for a view without the
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:addresses" || channel === "inf:devices:address:set")
+      if (channel === "miko:devices:addresses" || channel === "miko:devices:address:set")
         return addresses;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
@@ -35,15 +35,15 @@ it("leaves addsByAddress out of where devices find a home for a view without the
   const current = await connectClient(grant, { changes: ["device-adds-by-address"] });
   const olderAddresses = deviceAddressesSchema.omit({ addsByAddress: true });
   const { addsByAddress: _adds, ...without } = addresses;
-  expect(olderAddresses.parse(await older.invoke("inf:devices:addresses", []))).toEqual(without);
-  expect(olderAddresses.parse(await older.invoke("inf:devices:address:set", [null]))).toEqual(
+  expect(olderAddresses.parse(await older.invoke("miko:devices:addresses", []))).toEqual(without);
+  expect(olderAddresses.parse(await older.invoke("miko:devices:address:set", [null]))).toEqual(
     without,
   );
-  expect(await current.invoke("inf:devices:addresses", [])).toEqual(addresses);
-  at.events.emit("inf:devices:addresses", addresses);
-  const pushed = await older.push((push) => push.channel === "inf:devices:addresses");
+  expect(await current.invoke("miko:devices:addresses", [])).toEqual(addresses);
+  at.events.emit("miko:devices:addresses", addresses);
+  const pushed = await older.push((push) => push.channel === "miko:devices:addresses");
   expect(olderAddresses.parse(pushed.payload)).toEqual(without);
-  expect((await current.push((push) => push.channel === "inf:devices:addresses")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "miko:devices:addresses")).payload).toEqual(
     addresses,
   );
   await older.close();

@@ -242,7 +242,7 @@ export async function verifyPowerShellTaskCommands(options: {
   const { axiBinDir, bashPath, shells } = options;
   if (shells.length === 0) throw new Error("Expected at least one PowerShell to check.");
 
-  const dir = scratchDir("infinitary-windows-ps-");
+  const dir = scratchDir("miko-crew-windows-ps-");
   const dataDir = join(dir, "data");
   const line = new LoadLine({ stateFile: join(dir, "load.json") });
   line.observe(ADMIT_READING, null);

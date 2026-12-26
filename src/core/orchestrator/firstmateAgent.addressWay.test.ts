@@ -24,22 +24,22 @@ describe("FirstmateAgent: the way to add a computer", () => {
       const { agent, session, specs, supervisor } = setup({ platform });
       // Each value the general area reads, as the app answers it with nothing set up yet.
       const nothingYet: Record<string, unknown> = {
-        "inf:devices:list": [],
-        "inf:voice:status": { modelReady: false },
-        "inf:release-notes:list": { notes: [] },
-        "inf:knowledge:directions": { state: "ready", rows: [] },
-        "inf:settings:sharing:get": {
+        "miko:devices:list": [],
+        "miko:voice:status": { modelReady: false },
+        "miko:release-notes:list": { notes: [] },
+        "miko:knowledge:directions": { state: "ready", rows: [] },
+        "miko:settings:sharing:get": {
           diagnostics: { enabled: false },
           contribution: { enabled: false },
         },
-        "inf:shell:preferences": { panels: { enabled: false } },
+        "miko:shell:preferences": { panels: { enabled: false } },
         // General's lines include ending a secret read and stopping a copy, which list theirs.
-        "inf:secrets:view": { reads: [] },
-        "inf:standby:list": { standbys: [] },
+        "miko:secrets:view": { reads: [] },
+        "miko:standby:list": { standbys: [] },
         // Offering to add a computer first reads whether an organization turned off remote access.
-        "inf:policy:get": UNMANAGED,
+        "miko:policy:get": UNMANAGED,
         // A home with Hooks off, as at first (docs/hooks.md).
-        "inf:settings:hooks:get": { enabled: false, rows: [], written: [] },
+        "miko:settings:hooks:get": { enabled: false, rows: [], written: [] },
       };
       agent.bindAppDispatch(async (channel) => (nothingYet[channel] ?? {}) as never);
       await agent.converse("add my mini");

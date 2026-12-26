@@ -100,7 +100,7 @@ afterEach(() => {
 
 describe("the kept runbook scan", () => {
   it("walks the runbook folders once for repeated offer reads", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const added = offerBookAt(join(home, "plugins", "team-names"), "team-names", "Team names");
     const books = runbooksWith(() => [added], join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual(["cleanup-look"]);
@@ -113,7 +113,7 @@ describe("the kept runbook scan", () => {
   });
 
   it("reads again when a runbook is added, replaced or edited by hand", async () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const installed: string[] = [];
     const books = runbooksWith(() => installed, join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual([]);
@@ -138,7 +138,7 @@ describe("the kept runbook scan", () => {
   });
 
   it("hears a person's runbooks folder made by hand when it did not exist yet", async () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const personal = join(home, "runbooks");
     const books = runbooksWith(() => [], personal, false);
     expect(Array.from(books.offers())).toEqual([]);
@@ -165,7 +165,7 @@ describe("the kept runbook scan", () => {
   // refresh, and each draw walked every added and personal runbook to find
   // the sections it counts.
   it("finds a person's redrawn section in the last walk each time the merge cards' strips are drawn again", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const personal = join(home, "runbooks");
     const own = join(personal, "short-validation");
     const counted = {
@@ -259,7 +259,7 @@ describe("the kept runbook scan", () => {
   // on every pull request read and a story's sections each time it is drawn,
   // and each read walked every added and personal runbook again.
   it("answers the panel gates, the Programs switch, the comment wake and a story's sections from the last walk", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const personal = join(home, "runbooks");
     const own = join(personal, SHORT_VALIDATION_MANIFEST.id);
     mkdirSync(personal, { recursive: true });
@@ -299,7 +299,7 @@ describe("the kept runbook scan", () => {
   // #1145's fix keeps a fresh read where a person looks right after editing:
   // Settings, Runbooks lists a folder made by hand before the watch hears it.
   it("lists a runbook a person just made in Settings at once, and keeps that walk", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("miko-runbook-reads-");
     const personal = join(home, "runbooks");
     const books = runbooksWith(() => [], personal);
     const settings = plainSettingsChannels({ runbooks: books } as unknown as Parameters<
@@ -309,7 +309,7 @@ describe("the kept runbook scan", () => {
     expect(listed(books.list({ kept: true }))).toBe(false);
     offerBookAt(join(personal, "my-names"), "my-names", "My names");
     expect(listed(books.list({ kept: true }))).toBe(false);
-    expect(listed(settings["inf:settings:runbooks:get"]())).toBe(true);
+    expect(listed(settings["miko:settings:runbooks:get"]())).toBe(true);
     expect(listed(books.list({ kept: true }))).toBe(true);
   });
 });
@@ -365,7 +365,7 @@ describe("the skill files a crew session is served", () => {
   }
 
   it("reads each skill file once for repeated opens, and serves the same text, skills and sha", () => {
-    const home = scratchDir("inf-crew-skills-");
+    const home = scratchDir("miko-crew-skills-");
     const personal = join(home, "runbooks");
     skillBookAt(join(personal, "notes"), "notes", "End with {{tool:report}}.");
     const books = runbooksWith(() => [], personal);
@@ -386,7 +386,7 @@ describe("the skill files a crew session is served", () => {
   });
 
   it("serves each session the app's tools in its own words, whichever opened first", () => {
-    const personal = join(scratchDir("inf-crew-skills-"), "runbooks");
+    const personal = join(scratchDir("miko-crew-skills-"), "runbooks");
     skillBookAt(join(personal, "notes"), "notes", "End with {{tool:report}}.");
     const books = runbooksWith(() => [], personal);
     const inTools = books.crew(code);
@@ -401,7 +401,7 @@ describe("the skill files a crew session is served", () => {
 
   // Linux's recursive watch heard neither the second save by rename nor the swapped folder.
   it("serves a person's edit however it reached the disk", async () => {
-    const home = scratchDir("inf-crew-skills-");
+    const home = scratchDir("miko-crew-skills-");
     const personal = join(home, "runbooks");
     const skill = skillBookAt(join(personal, "notes"), "notes", "First.");
     const books = runbooksWith(() => [], personal);
@@ -428,7 +428,7 @@ describe("the skill files a crew session is served", () => {
   });
 
   it("serves an added runbook's replaced files after a reread", () => {
-    const home = scratchDir("inf-crew-skills-");
+    const home = scratchDir("miko-crew-skills-");
     const added = join(home, "plugins", "notes");
     skillBookAt(added, "notes", "First.");
     const books = runbooksWith(() => [added], join(home, "runbooks"));
@@ -439,7 +439,7 @@ describe("the skill files a crew session is served", () => {
   });
 
   it("reads every open afresh while the personal folder cannot be watched", () => {
-    const personal = join(scratchDir("inf-crew-skills-"), "runbooks");
+    const personal = join(scratchDir("miko-crew-skills-"), "runbooks");
     const skill = skillBookAt(join(personal, "notes"), "notes", "First.");
     // As Linux refuses a watch once its limit is reached.
     vi.mocked(fs.watch).mockImplementation(() => {
@@ -459,7 +459,7 @@ describe("the skill files a crew session is served", () => {
 
   // An update or a removal takes the added folder away before the record of it changes.
   it("opens a session without an added runbook whose folder is away for a moment", () => {
-    const home = scratchDir("inf-crew-skills-");
+    const home = scratchDir("miko-crew-skills-");
     const added = join(home, "plugins", "notes");
     skillBookAt(added, "notes", "First.");
     const manifest = JSON.parse(readFileSync(join(added, "runbook.json"), "utf8"));
@@ -476,7 +476,7 @@ describe("the skill files a crew session is served", () => {
   });
 
   it("keeps no walk from before the personal folder was made, once a fresh read found it", () => {
-    const home = scratchDir("inf-crew-skills-");
+    const home = scratchDir("miko-crew-skills-");
     const personal = join(home, "runbooks");
     const books = runbooksWith(() => [], personal, false);
     expect(served(books, "notes")).toBeUndefined();

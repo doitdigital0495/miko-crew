@@ -229,7 +229,7 @@ describe("independent correction offers", () => {
     expect(offered).toMatchObject({ direction: { until: { task: build.key } } });
     expect(offer.until).toEqual({ taskId: build.id, key: build.key });
     expect(h.cardStore.get(offer.cardId)?.body).toContain(
-      `is kept until <a href="#" data-inf-task="${build.key}">${build.key}</a> merges, when the app retires it.`,
+      `is kept until <a href="#" data-miko-task="${build.key}">${build.key}</a> merges, when the app retires it.`,
     );
   });
 
@@ -240,7 +240,7 @@ describe("independent correction offers", () => {
     );
     const offer = h.consumer.input(h.inputId)?.offer;
     expect(h.cardStore.get(offer?.cardId ?? "")?.body).toContain(
-      `is kept until <a href="#" data-inf-task="${build.key}">${build.key}</a> is done (Wait for a release holding the scope rule), when the app retires it.`,
+      `is kept until <a href="#" data-miko-task="${build.key}">${build.key}</a> is done (Wait for a release holding the scope rule), when the app retires it.`,
     );
   });
 
@@ -497,7 +497,7 @@ describe("independent correction offers", () => {
     const written = parseDocument(card?.body ?? "", { decodeEntities: true });
     const { findAll, findOne, textContent } = DomUtils;
     const figure = findOne(
-      (element) => element.attribs["data-inf-wording"] !== undefined,
+      (element) => element.attribs["data-miko-wording"] !== undefined,
       written.children,
     );
     expect(
@@ -506,13 +506,13 @@ describe("independent correction offers", () => {
         textContent(quote),
       ]),
     ).toEqual([
-      [["data-inf-before"], current],
-      [["data-inf-after"], h.text],
+      [["data-miko-before"], current],
+      [["data-miko-after"], h.text],
     ]);
     const body = parseDocument(cardBodyMarkup(card?.body ?? "").html, { decodeEntities: true });
     const side = (key: string) => {
       const found = findOne(
-        (element) => element.attribs["data-inf-wording-side"] === key,
+        (element) => element.attribs["data-miko-wording-side"] === key,
         body.children,
       );
       if (!found) throw new Error(`The ${key} side is missing.`);
@@ -639,7 +639,9 @@ describe("independent correction offers", () => {
     });
     const card = h.cardStore.get(h.offer.cardId);
     expect(card?.body).toContain("Keep this instruction for your first mate only?");
-    expect(card?.body).toContain(`<blockquote data-inf-before>${kept.direction.text}</blockquote>`);
+    expect(card?.body).toContain(
+      `<blockquote data-miko-before>${kept.direction.text}</blockquote>`,
+    );
     expect(card?.actions?.find((action) => action.id === h.offer.keepActionId)?.label).toBe(
       "Keep new wording",
     );

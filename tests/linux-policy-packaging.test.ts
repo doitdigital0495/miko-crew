@@ -29,7 +29,7 @@ it("stages both package inputs without inheriting group-write permission", async
   expect(mappings[0]).toEqual(mappings[1]);
   const mapping = mappings[0];
   if (!mapping) throw new Error("No policy mapping is configured");
-  const projectDir = scratchDir("infinitary-policy-package-");
+  const projectDir = scratchDir("miko-crew-policy-package-");
   const relativeSource = join("packaging/linux/polkit", basename(mapping.destination));
   const source = join(projectDir, relativeSource);
   mkdirSync(dirname(source), { recursive: true });

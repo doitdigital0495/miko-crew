@@ -26,7 +26,7 @@ import {
  * A 401 is the vendor's verdict on the credential and the ONLY thing that can
  * lead to "sign in again" - and only after a delegated renewal through the
  * account's own client has failed to fix it (fetchQuota.ts). Local expiry
- * metadata never blocks the attempt: the client owns renewal, Infinitary owns the
+ * metadata never blocks the attempt: the client owns renewal, Miko Crew owns the
  * store's location (claudeQuota.ts).
  */
 
@@ -50,7 +50,7 @@ export function claudeWindowLabel(windowId: string): string {
 }
 
 /**
- * Window ids Infinitary understands at the top level of the usage response.
+ * Window ids Miko Crew understands at the top level of the usage response.
  *
  * The response also carries unreleased vendor codenames with the same shape
  * (`nimbus_quill`, `tangelo`, ...). Accepting every record turned those into

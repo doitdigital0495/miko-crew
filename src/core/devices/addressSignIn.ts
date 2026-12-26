@@ -44,7 +44,7 @@ export class RemoteLoginRefusedError extends Error {
   }
 }
 
-/** The yeses and the key Infinitary's own SSH signs in with (`PairingHostTrust`). */
+/** The yeses and the key Miko Crew's own SSH signs in with (`PairingHostTrust`). */
 export type SignInTrust = Pick<
   PairingHostTrust,
   | "rememberedHost"
@@ -114,7 +114,7 @@ export function shellSignInTrust(dir: string, onProblem: (text: string) => void)
 
 /**
  * Signing in to a computer by its address with the person's own SSH, or
- * the password asked once to let Infinitary's own key in (docs/devices.md,
+ * the password asked once to let Miko Crew's own key in (docs/devices.md,
  * "Your yes on the check line" and "The password, once"), and asking it for
  * a one-use link (docs/view.md, "Joining by its address"). Whoever builds it
  * hands in the store of yeses and the key it is the one writer of: the
@@ -176,7 +176,7 @@ export class AddressSignIn {
 
   /**
    * Runs `attempt` signed in with the person's own SSH. Where that computer
-   * did not let their key in, the password asked once lets Infinitary's own
+   * did not let their key in, the password asked once lets Miko Crew's own
    * key in and `attempt` runs again; a Windows PC asks no password yet.
    */
   async withPassword<R extends object>(
@@ -283,7 +283,7 @@ export class AddressSignIn {
 
   /**
    * An SSH refusal from `address`, with the step it could not reach the
-   * computer at: sending once Infinitary began to go there; signing in, at
+   * computer at: sending once Miko Crew began to go there; signing in, at
    * the port the person's SSH settings resolve unless a proxy stands
    * between, when a key read came first, as one does before every sign-in
    * to a computer whose key is remembered; no step otherwise.

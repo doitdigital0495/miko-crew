@@ -21,7 +21,7 @@ const TITLE = "Repair merges on its own";
 /** The cursor's box and the element under its first character. */
 const cursorAt = () =>
   inCardBody(TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-miko-cursor]");
     if (!el) return null;
     const top = Number.parseFloat(el.style.top);
     const height = Number.parseFloat(el.style.height);
@@ -37,8 +37,8 @@ const cursorAt = () =>
 test("k from a heading under a table of pictures lands on the words above, never on a blank", async () => {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
+  bridge.answer("miko:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("miko:keyboard:panels", (panels) =>
     keymapSnapshot(vim, 1, panels as PanelCommand[]),
   );
   await openSize();

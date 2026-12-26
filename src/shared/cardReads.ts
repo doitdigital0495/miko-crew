@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * The live reads a crewmate's card declared (`reads` on emit_card,
  * docs/ui-plugins.md "A card's reads"): names of the read catalog its
- * body's own script may subscribe to through `inf.subscribe`, as a panel's
+ * body's own script may subscribe to through `miko.subscribe`, as a panel's
  * manifest names them. The home checks each against the panels' list when
  * the card is emitted; the window grants only what the open card carries.
  * Plain names here, so a view built before a read joined that list still

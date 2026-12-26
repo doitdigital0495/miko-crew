@@ -94,9 +94,9 @@ it("refuses command settings before forwarding to an old or unknown home, withou
   });
   const { tokenCommand: _command, ...fixed } = command;
   fixed.key = "disposable-fixed-key";
-  for (const channel of ["inf:accounts:custom:connect", "inf:devices:custom:connect"] as const) {
+  for (const channel of ["miko:accounts:custom:connect", "miko:devices:custom:connect"] as const) {
     const args = (input: unknown) =>
-      channel === "inf:accounts:custom:connect" ? [input] : ["work", input];
+      channel === "miko:accounts:custom:connect" ? [input] : ["work", input];
     // Before the home's welcome, and a home on major 15 that does not name the token command.
     for (const unsupported of [
       { version: null, changes: null },
@@ -160,9 +160,9 @@ it("refuses an allowance reader before forwarding to a home that does not list i
     storageApproved: false,
   });
   const { allowanceReader: _reader, ...without } = withReader;
-  for (const channel of ["inf:accounts:custom:connect", "inf:devices:custom:connect"] as const) {
+  for (const channel of ["miko:accounts:custom:connect", "miko:devices:custom:connect"] as const) {
     const args = (input: unknown) =>
-      channel === "inf:accounts:custom:connect" ? [input] : ["work", input];
+      channel === "miko:accounts:custom:connect" ? [input] : ["work", input];
     for (const older of [null, [], ["custom-token-command"]]) {
       changes = older;
       invoke.mockClear();
@@ -198,11 +198,11 @@ it("keeps Secrets' requests from a first mate there without the change, and send
   };
   const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
   expect(view.thisMac()).toMatchObject({ secretsNeedUpdateThere: true });
-  await expect(view.dispatch("inf:secrets:shown", [])).resolves.toEqual({ shown: true });
+  await expect(view.dispatch("miko:secrets:shown", [])).resolves.toEqual({ shown: true });
   for (const [channel, args] of [
-    ["inf:secrets:view", []],
+    ["miko:secrets:view", []],
     [
-      "inf:secrets:entry",
+      "miko:secrets:entry",
       [
         {
           label: "Sentry DSN",
@@ -213,8 +213,8 @@ it("keeps Secrets' requests from a first mate there without the change, and send
         },
       ],
     ],
-    ["inf:secrets:action", [{ kind: "delete-history" }]],
-    ["inf:secrets:history", []],
+    ["miko:secrets:action", [{ kind: "delete-history" }]],
+    ["miko:secrets:history", []],
   ] as const)
     await expect(view.dispatch(channel, args as never)).rejects.toThrow(
       m.viewSecretsUpdateThere({ mac: "MacBook Pro" }),
@@ -223,11 +223,11 @@ it("keeps Secrets' requests from a first mate there without the change, and send
 
   changes = ["secrets-from-a-view"];
   expect(view.thisMac()).not.toHaveProperty("secretsNeedUpdateThere");
-  await expect(view.dispatch("inf:secrets:shown", [])).resolves.toEqual({
+  await expect(view.dispatch("miko:secrets:shown", [])).resolves.toEqual({
     shown: true,
     crewOff: false,
   });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:secrets:shown", []);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:secrets:shown", []);
 });
 
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
@@ -284,16 +284,16 @@ it("hands a streamed reply piece and a computers' reading the home sent live to 
     taskId: "t1",
     text: "The harbour opens at six.",
   } as const;
-  hear?.("inf:event", piece);
+  hear?.("miko:event", piece);
   const reading = {
     computers: [
       { computerId: null, label: "Mac mini", reading: { status: "unknown", reason: "missing" } },
     ],
   };
-  hear?.("inf:computers:resources", reading);
+  hear?.("miko:computers:resources", reading);
   expect(sent).toEqual([
-    ["inf:event", piece],
-    ["inf:computers:resources", reading],
+    ["miko:event", piece],
+    ["miko:computers:resources", reading],
   ]);
 });
 
@@ -334,8 +334,8 @@ function viewWithHeldLook() {
       joinedAt: 1,
     },
     broadcast: (channel, payload) => {
-      if (channel === "inf:shell:preferences") sent.push(payload as ShellPreferences);
-      if (channel === "inf:plugins:personal") panels.push(payload);
+      if (channel === "miko:shell:preferences") sent.push(payload as ShellPreferences);
+      if (channel === "miko:plugins:personal") panels.push(payload);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -358,7 +358,7 @@ function viewWithHeldLook() {
           removed: false,
         }),
         invoke: (async (channel: string) => {
-          if (channel !== "inf:shell:preferences") throw new Error(`Unasked ${channel}`);
+          if (channel !== "miko:shell:preferences") throw new Error(`Unasked ${channel}`);
           await looked;
           return saved;
         }) as never,
@@ -374,11 +374,11 @@ function viewWithHeldLook() {
     saved,
     answerLook,
     /** The other Mac's panels switch, pushed as it changes there. */
-    hearPanels: () => hear("inf:shell:preferences", saved, false),
+    hearPanels: () => hear("miko:shell:preferences", saved, false),
     panels,
     /** The other Mac's panel snapshot, pushed live or replayed on reconnecting. */
     hearSnapshot: (snapshot: PersonalSnapshot, replayed: boolean) =>
-      hear("inf:plugins:personal", snapshot, replayed),
+      hear("miko:plugins:personal", snapshot, replayed),
   };
 }
 
@@ -435,7 +435,7 @@ it("passes a pointing event on live, and drops one a welcome sends again after a
     onConnected: connected,
     record: { version: 1, grant, name: null, joinedAt: 1 },
     broadcast: (channel, payload) => {
-      if (channel === "inf:event") events.push(payload);
+      if (channel === "miko:event") events.push(payload);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -456,18 +456,18 @@ it("passes a pointing event on live, and drops one a welcome sends again after a
     expect.poll(() => events.length, { timeout: 4_000, interval: 10 }).toBe(count);
   // A TLS socket can exist before the home handles the hello and starts sending pushes.
   await expect.poll(() => connected.mock.calls.length, { timeout: 4_000, interval: 10 }).toBe(1);
-  at.events.emit("inf:event", changed);
+  at.events.emit("miko:event", changed);
   await heard(1);
   // The view's own socket goes; the home numbers what it misses, and the welcome sends it again.
   sockets.at(-1)?.terminate();
-  at.events.emit("inf:event", settings);
-  at.events.emit("inf:event", record);
-  at.events.emit("inf:event", changed);
+  at.events.emit("miko:event", settings);
+  at.events.emit("miko:event", record);
+  at.events.emit("miko:event", changed);
   await heard(2);
   expect(events).toEqual([changed, changed]);
   // Asked again while in reach, each moves the window as it arrives.
-  at.events.emit("inf:event", settings);
-  at.events.emit("inf:event", record);
+  at.events.emit("miko:event", settings);
+  at.events.emit("miko:event", record);
   await heard(4);
   expect(events).toEqual([changed, changed, settings, record]);
 });
@@ -561,20 +561,20 @@ it("sends what pressed a card's button only to a home that reads it", async () =
   ]) {
     changes = older;
     invoke.mockClear();
-    await view.dispatch("inf:cards:act", act({ ...pressed, input }) as never);
-    await view.dispatch("inf:cards:note-done", noteDone({ ...pressed, input }) as never);
+    await view.dispatch("miko:cards:act", act({ ...pressed, input }) as never);
+    await view.dispatch("miko:cards:note-done", noteDone({ ...pressed, input }) as never);
     expect(invoke.mock.calls).toEqual([
-      ["inf:cards:act", act(pressed)],
-      ["inf:cards:note-done", noteDone(pressed)],
+      ["miko:cards:act", act(pressed)],
+      ["miko:cards:note-done", noteDone(pressed)],
     ]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  await view.dispatch("inf:cards:act", act({ ...pressed, input }) as never);
-  await view.dispatch("inf:cards:note-done", noteDone({ ...pressed, input }) as never);
+  await view.dispatch("miko:cards:act", act({ ...pressed, input }) as never);
+  await view.dispatch("miko:cards:note-done", noteDone({ ...pressed, input }) as never);
   expect(invoke.mock.calls).toEqual([
-    ["inf:cards:act", act({ ...pressed, input })],
-    ["inf:cards:note-done", noteDone({ ...pressed, input })],
+    ["miko:cards:act", act({ ...pressed, input })],
+    ["miko:cards:note-done", noteDone({ ...pressed, input })],
   ]);
 });
 
@@ -591,15 +591,15 @@ it("refuses a note's press with words before an older home, and sends it to one 
     changes = older;
     invoke.mockClear();
     await expect(
-      view.dispatch("inf:cards:note-done", ["card-1", pressed, words] as never),
+      view.dispatch("miko:cards:note-done", ["card-1", pressed, words] as never),
     ).rejects.toThrow("Send them with Chat first");
-    await view.dispatch("inf:cards:note-done", ["card-1", pressed] as never);
-    expect(invoke.mock.calls).toEqual([["inf:cards:note-done", ["card-1", pressed]]]);
+    await view.dispatch("miko:cards:note-done", ["card-1", pressed] as never);
+    expect(invoke.mock.calls).toEqual([["miko:cards:note-done", ["card-1", pressed]]]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  await view.dispatch("inf:cards:note-done", ["card-1", pressed, words] as never);
-  expect(invoke.mock.calls).toEqual([["inf:cards:note-done", ["card-1", pressed, words]]]);
+  await view.dispatch("miko:cards:note-done", ["card-1", pressed, words] as never);
+  expect(invoke.mock.calls).toEqual([["miko:cards:note-done", ["card-1", pressed, words]]]);
 });
 
 // INF-5192: Add project's listing says when it stopped early. A view lists
@@ -616,7 +616,7 @@ it("lists a host's projects through the older request only on a home without the
     private: true,
   };
   const invoke = vi.fn(async (channel: string) =>
-    channel === "inf:forges:projects" ? [project] : { projects: [project], complete: false },
+    channel === "miko:forges:projects" ? [project] : { projects: [project], complete: false },
   );
   const view = pressView("view-projects-listed-", () => changes, invoke);
   for (const older of [
@@ -625,24 +625,24 @@ it("lists a host's projects through the older request only on a home without the
   ]) {
     changes = older;
     invoke.mockClear();
-    expect(await view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).toEqual({
+    expect(await view.dispatch("miko:forges:projects-listed", ["bitbucket.org"])).toEqual({
       projects: [project],
       complete: true,
     });
-    expect(invoke.mock.calls).toEqual([["inf:forges:projects", ["bitbucket.org"]]]);
+    expect(invoke.mock.calls).toEqual([["miko:forges:projects", ["bitbucket.org"]]]);
   }
   changes = [...CONTRACT_CHANGES.names];
   invoke.mockClear();
-  expect(await view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).toEqual({
+  expect(await view.dispatch("miko:forges:projects-listed", ["bitbucket.org"])).toEqual({
     projects: [project],
     complete: false,
   });
   invoke.mockClear();
   invoke.mockRejectedValueOnce(new Error("Bitbucket answered 401"));
-  await expect(view.dispatch("inf:forges:projects-listed", ["bitbucket.org"])).rejects.toThrow(
+  await expect(view.dispatch("miko:forges:projects-listed", ["bitbucket.org"])).rejects.toThrow(
     "401",
   );
-  expect(invoke.mock.calls).toEqual([["inf:forges:projects-listed", ["bitbucket.org"]]]);
+  expect(invoke.mock.calls).toEqual([["miko:forges:projects-listed", ["bitbucket.org"]]]);
 });
 
 // INF-4207 piece 2: a window says it is catching up while a replay's missed pushes arrive, and live after.
@@ -915,13 +915,13 @@ it("asks the fold once, at the first welcome from a home that lists it", () => {
     },
   });
   views.push(view);
-  const folds = () => invoke.mock.calls.filter(([channel]) => channel === "inf:devices:fold");
+  const folds = () => invoke.mock.calls.filter(([channel]) => channel === "miko:devices:fold");
   link?.onState?.({ ...state, homeChanges: [] });
   expect(folds()).toEqual([]);
   link?.onState?.({ ...state, homeChanges: [...CONTRACT_CHANGES.names] });
   link?.onState?.({ ...state, contact: "lost", homeChanges: [...CONTRACT_CHANGES.names] });
   link?.onState?.({ ...state, homeChanges: [...CONTRACT_CHANGES.names] });
-  expect(folds()).toEqual([["inf:devices:fold", [fold]]]);
+  expect(folds()).toEqual([["miko:devices:fold", [fold]]]);
 });
 
 // The captain's words: "when i'm literally working actively on my desktop app, my phone still
@@ -975,7 +975,9 @@ it("tells the first mate there when this Mac's window is in front and when it le
   });
   views.push(view);
   const said = () =>
-    invoke.mock.calls.filter(([channel]) => channel === "inf:window:front").map(([, args]) => args);
+    invoke.mock.calls
+      .filter(([channel]) => channel === "miko:window:front")
+      .map(([, args]) => args);
 
   // Before the first welcome there is nobody to tell; the welcome says it.
   view.front(true);
@@ -1056,7 +1058,7 @@ it("tells the first mate there whether someone is at this Mac, again at each wel
   views.push(view);
   const said = () =>
     invoke.mock.calls
-      .filter(([channel]) => channel === "inf:window:someone-here")
+      .filter(([channel]) => channel === "miko:window:someone-here")
       .map(([, args]) => args);
 
   // Before the first welcome there is nobody to tell; the welcome says it.
@@ -1070,10 +1072,10 @@ it("tells the first mate there whether someone is at this Mac, again at each wel
   caughtUp?.("replay");
   expect(said()).toEqual([[true], [false], [false]]);
 
-  pushed?.("inf:window:captain-on-phone", {}, false);
+  pushed?.("miko:window:captain-on-phone", {}, false);
   expect(phoneActs).toBe(1);
   // A push heard again on a catch-up is not a new act.
-  pushed?.("inf:window:captain-on-phone", {}, true);
+  pushed?.("miko:window:captain-on-phone", {}, true);
   expect(phoneActs).toBe(1);
 
   // A first mate from before the request is not asked.
@@ -1130,8 +1132,8 @@ it("hands a Secrets change the first mate pushed to this Mac's windows", () => {
     },
   });
   views.push(view);
-  pushed?.("inf:secrets:changed", {}, false);
-  expect(sent).toContain("inf:secrets:changed");
+  pushed?.("miko:secrets:changed", {}, false);
+  expect(sent).toContain("miko:secrets:changed");
 });
 
 // INF-5326's piece 4 review: a panel in this Mac's window reads this Mac's own
@@ -1158,7 +1160,7 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
       joinedAt: 1,
     },
     broadcast: (channel, payload) => {
-      if (channel === "inf:shell:preferences") told.push(payload as ShellPreferences);
+      if (channel === "miko:shell:preferences") told.push(payload as ShellPreferences);
     },
     notifications: { supported: () => false, focused: () => true, show: () => {} },
     onThisMac: () => {},
@@ -1179,8 +1181,8 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
       }),
       invoke: (async (channel: string, args: unknown[]) => {
         asked.push([channel, args]);
-        if (channel === "inf:shell:preferences") return homeLook;
-        if (channel === "inf:settings:current") return { notifications: { enabled: true } };
+        if (channel === "miko:shell:preferences") return homeLook;
+        if (channel === "miko:settings:current") return { notifications: { enabled: true } };
         throw new Error(`Unasked ${channel}`);
       }) as never,
       leave: async () => true,
@@ -1195,19 +1197,19 @@ it("answers a panel's settings read from this Mac's own look, asking the other M
     ambientStyle: "quiet-cove" as const,
     ambientVolume: 25,
   };
-  await view.dispatch("inf:settings:appearance:set", [own]);
+  await view.dispatch("miko:settings:appearance:set", [own]);
   expect(told.at(-1)?.appearance).toEqual(own);
   asked.length = 0;
   expect(
-    await view.dispatch("inf:settings:current", [["theme", "ambient-music", "notifications"]]),
+    await view.dispatch("miko:settings:current", [["theme", "ambient-music", "notifications"]]),
   ).toEqual({
     theme: { theme: "light" },
     "ambient-music": { on: true, paused: false, style: "quiet-cove", volume: 25 },
     notifications: { enabled: true },
   });
-  expect(asked).toEqual([["inf:settings:current", [["notifications"]]]]);
+  expect(asked).toEqual([["miko:settings:current", [["notifications"]]]]);
   asked.length = 0;
-  expect(await view.dispatch("inf:settings:current", [["theme"]])).toEqual({
+  expect(await view.dispatch("miko:settings:current", [["theme"]])).toEqual({
     theme: { theme: "light" },
   });
   expect(asked).toEqual([]);
@@ -1239,20 +1241,20 @@ it("says to update an older home before sending further times, and sends one tim
   for (const older of [null, [], ["paired-project-edits"]]) {
     changes = older;
     for (const [channel, args] of [
-      ["inf:automation:preview", [several]],
-      ["inf:automation:save", [save(several)]],
+      ["miko:automation:preview", [several]],
+      ["miko:automation:save", [save(several)]],
     ] as const)
       await expect(view.dispatch(channel, [...args] as never)).rejects.toThrow(
-        "Update Infinitary on the computer where your first mate lives before giving an automation several times a day.",
+        "Update Miko Crew on the computer where your first mate lives before giving an automation several times a day.",
       );
   }
   expect(invoke).not.toHaveBeenCalled();
-  await view.dispatch("inf:automation:save", [save(once)] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:automation:save", [save(once)]);
+  await view.dispatch("miko:automation:save", [save(once)] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:automation:save", [save(once)]);
   changes = ["automation-several-times"];
   invoke.mockClear();
-  await view.dispatch("inf:automation:preview", [several] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:automation:preview", [several]);
+  await view.dispatch("miko:automation:preview", [several] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:automation:preview", [several]);
 });
 
 // Review of the typed address (`browser-typed-address`): a home without the change refuses a
@@ -1278,10 +1280,10 @@ it("says to update an older home before a typed address goes there, and sends it
   const typed = ["t-1", { kind: "open", url: "example.com" }] as const;
   for (const older of [null, [], ["paired-project-edits"]]) {
     changes = older;
-    const answer = await view.dispatch("inf:browser:input", [...typed] as never);
+    const answer = await view.dispatch("miko:browser:input", [...typed] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
-      /^Update Infinitary on .+ before typing an address here\.$/,
+      /^Update Miko Crew on .+ before typing an address here\.$/,
     );
   }
   expect(invoke).not.toHaveBeenCalled();
@@ -1289,12 +1291,12 @@ it("says to update an older home before a typed address goes there, and sends it
     "t-1",
     { kind: "key", type: "down", key: "Enter", code: "Enter", keyCode: 13, modifiers: 0 },
   ] as const;
-  await view.dispatch("inf:browser:input", [...key] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...key]);
+  await view.dispatch("miko:browser:input", [...key] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:browser:input", [...key]);
   changes = ["browser-typed-address"];
   invoke.mockClear();
-  expect(await view.dispatch("inf:browser:input", [...typed] as never)).toEqual({ ok: true });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...typed]);
+  expect(await view.dispatch("miko:browser:input", [...typed] as never)).toEqual({ ok: true });
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:browser:input", [...typed]);
 });
 
 // The captain's approved Open over http (INF-8676, part 2; `browser-open-over-http`): a home
@@ -1320,16 +1322,16 @@ it("says to update an older home before Open over http goes there, and sends it 
   const overHttp = ["t-1", { kind: "http", url: "neverssl.com" }] as const;
   for (const older of [null, [], ["browser-typed-address"]]) {
     changes = older;
-    const answer = await view.dispatch("inf:browser:input", [...overHttp] as never);
+    const answer = await view.dispatch("miko:browser:input", [...overHttp] as never);
     expect(answer).toMatchObject({ ok: false });
     expect((answer as { text: string }).text).toMatch(
-      /^Update Infinitary on .+ before opening a site over http here\.$/,
+      /^Update Miko Crew on .+ before opening a site over http here\.$/,
     );
   }
   expect(invoke).not.toHaveBeenCalled();
   changes = ["browser-typed-address", "browser-open-over-http"];
-  expect(await view.dispatch("inf:browser:input", [...overHttp] as never)).toEqual({ ok: true });
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:browser:input", [...overHttp]);
+  expect(await view.dispatch("miko:browser:input", [...overHttp] as never)).toEqual({ ok: true });
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:browser:input", [...overHttp]);
 });
 
 // INF-6679: a project's Name and Tags box, changed on a computer that controls the first mate,
@@ -1353,8 +1355,8 @@ it("sends a project's rename and tag change to a home that has the change, and s
     invoke,
   );
   const asks = [
-    ["inf:projects:rename", ["p-1", "Website"]],
-    ["inf:projects:tags", [{ op: "add", projectId: "p-1", name: "bug", description: "Broken." }]],
+    ["miko:projects:rename", ["p-1", "Website"]],
+    ["miko:projects:tags", [{ op: "add", projectId: "p-1", name: "bug", description: "Broken." }]],
   ] as const;
   for (const older of [null, [], ["tag-check"]]) {
     changes = older;
@@ -1422,13 +1424,13 @@ it("says to update an older home before a work computer signs in with another ac
     invoke,
   );
   const another = ["acct-agy", { another: true, deviceId: "mini" }] as const;
-  await expect(view.dispatch("inf:accounts:sign-in", [...another] as never)).rejects.toThrow(
-    /^Update Infinitary on .+ to switch another computer's Google account from here\.$/,
+  await expect(view.dispatch("miko:accounts:sign-in", [...another] as never)).rejects.toThrow(
+    /^Update Miko Crew on .+ to switch another computer's Google account from here\.$/,
   );
   expect(invoke).not.toHaveBeenCalled();
   changes = ["computer-sign-in-channels", "computer-sign-in-another"];
-  await view.dispatch("inf:accounts:sign-in", [...another] as never);
-  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:accounts:sign-in", [...another]);
+  await view.dispatch("miko:accounts:sign-in", [...another] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("miko:accounts:sign-in", [...another]);
 });
 
 // INA-182: paired views advertise `mollieConnector` and show the Mollie chip only when the
@@ -1489,7 +1491,7 @@ it("offers a group's choice only against a home that lists integration-action-gr
 // beside its password-prompt Install is the yes to updates with no password there too.
 it("hands this computer's own install the window's yes to updates with no password", async () => {
   const install = vi.fn(async () => ({ ok: true as const }));
-  await answerOwnApp({ ...unusedUpdates, install } as UpdateChecker, "inf:update:install", [
+  await answerOwnApp({ ...unusedUpdates, install } as UpdateChecker, "miko:update:install", [
     { allowPasswordFree: true },
   ]);
   expect(install.mock.calls).toEqual([[{ allowPasswordFree: true }]]);

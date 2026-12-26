@@ -34,7 +34,7 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * settings.
  */
 test("the captain sets the app's cost limit by keys and sees which recent tasks it would ask about", async () => {
-  const userDataDir = scratchDir("infinitary-cost-limit-");
+  const userDataDir = scratchDir("miko-crew-cost-limit-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -83,7 +83,7 @@ test("the captain sets the app's cost limit by keys and sees which recent tasks 
  * implementation it reviews; no provider, account or external service.
  */
 test("the captain sets a project's cost limit by keys and reads family spend in its task record", async () => {
-  const userDataDir = scratchDir("infinitary-project-cost-");
+  const userDataDir = scratchDir("miko-crew-project-cost-");
   seedUsageLedger(userDataDir);
   const db = openDatabase(userDataDir);
   seedHostedOrigins(db, userDataDir);
@@ -157,7 +157,7 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     await expect(page.locator("[data-icon-label]")).toContainText(
       taskCostWords({ ...spent, limit: DEFAULT_COST_LIMIT, source: "app" }).detail,
     );
-    await page.evaluate(() => window.infinitary.settings.setCostLimit({ usd: 100 }));
+    await page.evaluate(() => window.mikocrew.settings.setCostLimit({ usd: 100 }));
     await expect(cost).toContainText(
       taskCostWords({ ...spent, limit: { usd: 100 }, source: "app" }).amount,
     );

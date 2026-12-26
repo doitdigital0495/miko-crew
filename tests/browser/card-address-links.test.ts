@@ -101,7 +101,7 @@ function inFrame<T>(name: string, read: () => T): Promise<T> {
 /** Each address the bridge linked, by its href and words, in the body's order. */
 function linked(name: string) {
   return inFrame(name, () =>
-    [...document.querySelectorAll("a[data-inf-address]")].map((link) => ({
+    [...document.querySelectorAll("a[data-miko-address]")].map((link) => ({
       href: link.getAttribute("href"),
       words: link.textContent,
     })),
@@ -132,7 +132,7 @@ test("a card body's addresses written as words become links whose press posts th
   // A recorded task's key inside an address stays part of it; the key in the words beside it links to the task.
   expect(
     await inFrame("addresses-card", () =>
-      [...document.querySelectorAll("#tracked [data-inf-key]")].map((key) => key.textContent),
+      [...document.querySelectorAll("#tracked [data-miko-key]")].map((key) => key.textContent),
     ),
   ).toEqual(["INF-12"]);
 
@@ -142,7 +142,7 @@ test("a card body's addresses written as words become links whose press posts th
   );
   // A press on the address in a choice's label opens it and leaves the choice unpicked.
   const picked = await inFrame("addresses-card", () => {
-    document.querySelector<HTMLElement>("label a[data-inf-address]")?.click();
+    document.querySelector<HTMLElement>("label a[data-miko-address]")?.click();
     return document.querySelector<HTMLInputElement>('input[name="model"]')?.checked;
   });
   expect(picked).toBe(false);

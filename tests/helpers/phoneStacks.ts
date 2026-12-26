@@ -72,7 +72,7 @@ export async function phoneLaunchProcesses(
     !app ||
     app.parent !== owner.launcher.pid ||
     !app.executable.includes(`/CoreSimulator/Devices/${owner.simulator}/`) ||
-    !app.executable.endsWith("/Infinitary.app/Infinitary") ||
+    !app.executable.endsWith("/MikoCrew.app/MikoCrew") ||
     !sameProcess(
       owner.manager,
       current.find((process) => process.pid === owner.manager.pid),
@@ -209,7 +209,7 @@ export function capturePhoneKeyboardTimeout({
       if (closed || capture) return;
       // The compact reading comes only from this part's simulator log stream.
       const fault =
-        /\bInfinitary\[(\d+):[^\]]+\] \[com\.apple\.UIKit:KeyboardTaskQueue\].* Keyboard queue task timeout detected$/.exec(
+        /\bMikoCrew\[(\d+):[^\]]+\] \[com\.apple\.UIKit:KeyboardTaskQueue\].* Keyboard queue task timeout detected$/.exec(
           line,
         );
       if (!fault) return;
@@ -311,7 +311,7 @@ export function capturePhoneIdleTimeout({
         const apps = launched.filter(
           (p) =>
             p.executable.includes(`/CoreSimulator/Devices/${owner.simulator}/`) &&
-            p.executable.endsWith("/Infinitary.app/Infinitary"),
+            p.executable.endsWith("/MikoCrew.app/MikoCrew"),
         );
         if (apps.length !== 1)
           throw new Error(

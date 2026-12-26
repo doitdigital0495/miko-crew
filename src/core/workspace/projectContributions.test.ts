@@ -64,7 +64,7 @@ afterEach(() => {
 
 /** Approved change D: real repositories prove the upstream base and fork-only branch push. */
 async function fixture(imported = true, host = "github.com") {
-  const root = scratchDir("infinitary-contribution-route-");
+  const root = scratchDir("miko-crew-contribution-route-");
   const gitConfig = join(root, "gitconfig");
   writeFileSync(gitConfig, "");
   vi.stubEnv("GIT_CONFIG_GLOBAL", gitConfig);

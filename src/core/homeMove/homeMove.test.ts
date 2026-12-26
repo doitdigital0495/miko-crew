@@ -228,12 +228,12 @@ describe("moving the first mate to a computer that runs work", () => {
       ask: async (_id, channel, args) => {
         const sent = JSON.parse(JSON.stringify(args));
         const answer = slow.answer(channel as HomeMoveOrderChannel, sent);
-        if (channel === "inf:home:arrive" && arrives.push(channel) === 1) {
+        if (channel === "miko:home:arrive" && arrives.push(channel) === 1) {
           // The connection goes while the destination still puts the record in place.
           answer.catch(() => {});
           await vi.waitFor(() => expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true));
           // An abandon now is refused: the first mate is being put in place there.
-          dropped = await slow.answer("inf:home:abandon", [{ move: sent[0].move }]);
+          dropped = await slow.answer("miko:home:abandon", [{ move: sent[0].move }]);
           setTimeout(releaseStart, 50);
           throw new DeviceOutOfReachError();
         }
@@ -361,7 +361,7 @@ describe("moving the first mate to a computer that runs work", () => {
     });
     // It only read that computer: what it says of itself, and whether its addresses answer.
     expect(
-      orders.filter((order) => order !== "inf:home:ready" && order !== HOME_REACH_ORDER),
+      orders.filter((order) => order !== "miko:home:ready" && order !== HOME_REACH_ORDER),
     ).toEqual([]);
   });
 
@@ -517,7 +517,7 @@ describe("moving the first mate to a computer that runs work", () => {
     expect(handOvers).toEqual([null]);
     expect(existsSync(join(old.userData, "firstmate.db"))).toBe(true);
     // The old home started again only after the destination said it dropped the move.
-    expect(orders.slice(-2)).toEqual(["inf:home:arrive", "inf:home:abandon"]);
+    expect(orders.slice(-2)).toEqual(["miko:home:arrive", "miko:home:abandon"]);
     expect(filesUnder(to.homeData)).toEqual(before);
     expect(readFileSync(join(to.homeData, "firstmate.db"), "utf8")).toBe("the mini's own record");
     expect(existsSync(join(to.homeData, "fleet", "website"))).toBe(false);
@@ -561,7 +561,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const { outgoing, progress } = move(old, to, {
       ask: async (_id, channel, args) => {
         const sent = JSON.parse(JSON.stringify(args));
-        if (channel === "inf:home:arrive") {
+        if (channel === "miko:home:arrive") {
           order = sent;
           void to.incoming.answer(channel, sent);
           // It stops as it starts the first mate, its record already in place; its connection goes with it.
@@ -582,7 +582,7 @@ describe("moving the first mate to a computer that runs work", () => {
     });
     // The work mode there starts again, with nothing in memory of the arrive, and cannot start the first mate.
     const restarted = to.incomingAt(async () => false);
-    await expect(restarted.answer("inf:home:arrive", order)).rejects.toThrow(
+    await expect(restarted.answer("miko:home:arrive", order)).rejects.toThrow(
       "The move was cut short here and is undone.",
     );
     // The record is as it was; the move's own files wait in the work folder until it is let go.
@@ -591,7 +591,7 @@ describe("moving the first mate to a computer that runs work", () => {
     ).toEqual(before);
     expect(to.started).toEqual([]);
     const [{ move: moveId }] = order as [{ move: string }];
-    expect(await restarted.answer("inf:home:abandon", [{ move: moveId }])).toEqual({
+    expect(await restarted.answer("miko:home:abandon", [{ move: moveId }])).toEqual({
       dropped: true,
     });
     expect(filesUnder(join(to.homeData, "work", HOME_ARRIVING_DIR, moveId))).toEqual([]);
@@ -606,7 +606,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const { outgoing, progress, handOvers } = move(old, to, {
       ask: async (_id, channel, args) => {
         const sent = JSON.parse(JSON.stringify(args));
-        if (channel === "inf:home:arrive" && order === undefined) {
+        if (channel === "miko:home:arrive" && order === undefined) {
           order = sent;
           void to.incoming.answer(channel, sent);
           await vi.waitFor(() =>
@@ -631,7 +631,7 @@ describe("moving the first mate to a computer that runs work", () => {
     expect(readHomeNumber(join(to.homeData, "devices"))).toBe(2);
     expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true);
     const [{ move: moveId }] = order as [{ move: string }];
-    expect(await to.incoming.answer("inf:home:abandon", [{ move: moveId }])).toEqual({
+    expect(await to.incoming.answer("miko:home:abandon", [{ move: moveId }])).toEqual({
       dropped: false,
     });
   });
@@ -644,7 +644,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const { outgoing } = move(old, to, {
       ask: async (_id, channel, args) => {
         const sent = JSON.parse(JSON.stringify(args));
-        if (channel === "inf:home:arrive") {
+        if (channel === "miko:home:arrive") {
           order = sent;
           void to.incoming.answer(channel, sent);
           // The old home quits here; the test asks its orders itself.
@@ -670,10 +670,10 @@ describe("moving the first mate to a computer that runs work", () => {
     });
     const [{ move: moveId }] = order as NonNullable<typeof order>;
     const abandons = [
-      to.incoming.answer("inf:home:abandon", [{ move: moveId }]),
-      to.incoming.answer("inf:home:abandon", [{ move: moveId }]),
+      to.incoming.answer("miko:home:abandon", [{ move: moveId }]),
+      to.incoming.answer("miko:home:abandon", [{ move: moveId }]),
     ];
-    const arrive = to.incoming.answer("inf:home:arrive", order as NonNullable<typeof order>);
+    const arrive = to.incoming.answer("miko:home:arrive", order as NonNullable<typeof order>);
     await vi.waitFor(() => expect(starts).toBe(1));
     letStart(true);
     expect(await Promise.all(abandons)).toEqual([{ dropped: false }, { dropped: false }]);
@@ -692,7 +692,7 @@ describe("moving the first mate to a computer that runs work", () => {
           JSON.parse(JSON.stringify(args)),
         );
         // The old home quits before the destination's answer reaches it.
-        if (channel === "inf:home:arrive") return new Promise(() => {});
+        if (channel === "miko:home:arrive") return new Promise(() => {});
         return JSON.parse(JSON.stringify(answer));
       },
     });
@@ -730,7 +730,7 @@ describe("moving the first mate to a computer that runs work", () => {
     let refusals = 0;
     const { outgoing, progress, handOvers } = move(old, to, {
       ask: async (_id, channel, args) => {
-        if (channel === "inf:home:abandon" && refusals++ === 0)
+        if (channel === "miko:home:abandon" && refusals++ === 0)
           throw new Error("A folder there is in use.");
         return JSON.parse(
           JSON.stringify(
@@ -766,7 +766,7 @@ describe("moving the first mate to a computer that runs work", () => {
       removeMovedHome: (deviceId) => removed.push(deviceId),
       ask: async (_id, channel, args) => {
         // The destination goes dark for good once the old home stopped.
-        if (channel === "inf:home:arrive") {
+        if (channel === "miko:home:arrive") {
           arrives++;
           throw new DeviceOutOfReachError();
         }
@@ -866,7 +866,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const { outgoing, progress } = move(old, to, {
       ask: async (_id, channel, args) => {
         const sent = JSON.parse(JSON.stringify(args));
-        if (channel === "inf:home:arrive") moveId = sent[0].move;
+        if (channel === "miko:home:arrive") moveId = sent[0].move;
         return JSON.parse(
           JSON.stringify(await to.incoming.answer(channel as HomeMoveOrderChannel, sent)),
         );
@@ -874,7 +874,7 @@ describe("moving the first mate to a computer that runs work", () => {
     });
     await outgoing.start("mini");
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
-    expect(await to.incoming.answer("inf:home:abandon", [{ move: moveId }])).toEqual({
+    expect(await to.incoming.answer("miko:home:abandon", [{ move: moveId }])).toEqual({
       dropped: false,
     });
     expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true);
@@ -970,7 +970,7 @@ describe("moving the first mate to a computer that runs work", () => {
   it("names a destination that stopped answering once, as its own line, and never a task", async () => {
     const old = oldHome();
     const refusal = (key: string) =>
-      `${key} "Fix the footer" cannot move: Infinitary could not read what Mac mini runs.`;
+      `${key} "Fix the footer" cannot move: Miko Crew could not read what Mac mini runs.`;
     const { outgoing } = move(old, destination(), {
       localTasks: async () => [
         {
@@ -992,7 +992,7 @@ describe("moving the first mate to a computer that runs work", () => {
     const stopped = {
       id: "stopped-answering",
       level: "blocks",
-      text: "Mac mini stopped answering while Infinitary checked it. Try again in a moment.",
+      text: "Mac mini stopped answering while Miko Crew checked it. Try again in a moment.",
     };
     const gaps = (await outgoing.ready("mini")).gaps;
     expect(gaps.filter((gap) => gap.level === "blocks")).toEqual([stopped]);
@@ -1022,7 +1022,7 @@ describe("moving the first mate to a computer that runs work", () => {
       stage: "failed",
       text: HOME_MOVE_WORDS.failed(
         "Mac mini",
-        "Mac mini stopped answering while Infinitary checked it. Try again in a moment.",
+        "Mac mini stopped answering while Miko Crew checked it. Try again in a moment.",
       ),
     });
     expect(held).toEqual([]);
@@ -1381,7 +1381,7 @@ describe("moving the first mate to a computer that runs work", () => {
     );
     // Claude is signed in there: the next quota push takes its card down, and Codeberg's stays.
     accounts.push({ providerId: "claude" });
-    for (const sink of sinks) sink("inf:quota", {} as never);
+    for (const sink of sinks) sink("miko:quota", {} as never);
     expect(up()).toEqual([`${SIGN_IN_AGAIN_CARD}forge-codeberg.org`]);
   });
 });
@@ -1392,7 +1392,7 @@ describe("moving the first mate to a computer that runs work", () => {
 describe("the Ready list's local server programs", () => {
   /** A folder holding one program the destination has, as nvm keeps one Node. */
   function installed() {
-    const bin = join(scratchDir("infinitary-move-programs-"), "v24.13.1", "bin");
+    const bin = join(scratchDir("miko-crew-move-programs-"), "v24.13.1", "bin");
     mkdirSync(bin, { recursive: true });
     const node = join(bin, "node");
     writeFileSync(node, "#!/bin/sh\n");

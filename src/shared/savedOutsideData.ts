@@ -25,7 +25,7 @@ export type KeptOutsideData = z.infer<typeof keptOutsideDataSchema>;
 /**
  * What one delete did: the conversations it changed, those still working
  * that follow, and those on a computer that runs work that follow once it
- * is back in reach, or once Infinitary there is updated (`outside-data-there.md`).
+ * is back in reach, or once Miko Crew there is updated (`outside-data-there.md`).
  */
 export const outsideDataDeletedSchema = z.strictObject({
   conversations: z.number().int().nonnegative(),
@@ -102,7 +102,7 @@ export const SAVED_OUTSIDE_DATA_WORDS = {
       ...elsewhere.map((entry) => ({
         count: entry.conversations,
         where: ` on ${entry.computer}`,
-        once: entry.until === "reach" ? "it is back in reach" : "Infinitary there is updated",
+        once: entry.until === "reach" ? "it is back in reach" : "Miko Crew there is updated",
       })),
     ];
     if (conversations === 0 && later.length === 0) return "Nothing left to delete.";

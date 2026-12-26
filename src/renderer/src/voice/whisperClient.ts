@@ -11,7 +11,7 @@ import { RecognizerClient, type RecognizerPlace } from "@shared/voiceRecognizer"
 let place: Promise<RecognizerPlace> | null = null;
 
 export function recognizerPlace(): Promise<RecognizerPlace> {
-  place ??= window.infinitary.voice.recognizer().then(
+  place ??= window.mikocrew.voice.recognizer().then(
     ({ where }) => where,
     () => "window" as const,
   );
@@ -36,7 +36,7 @@ const inWindow = new RecognizerClient((events) => {
 /** Loads the model and primes WebGPU once per recognizer. Safe to call repeatedly. */
 export async function warmUpWhisper(): Promise<void> {
   if ((await recognizerPlace()) === "helper") {
-    await window.infinitary.voice.warmUp();
+    await window.mikocrew.voice.warmUp();
     return;
   }
   await inWindow.warmUp();
@@ -45,7 +45,7 @@ export async function warmUpWhisper(): Promise<void> {
 /** Transcribes 16kHz mono PCM to text. */
 export async function transcribeAudio(audio: Float32Array): Promise<string> {
   if ((await recognizerPlace()) === "helper") {
-    return (await window.infinitary.voice.transcribe(audio)).text;
+    return (await window.mikocrew.voice.transcribe(audio)).text;
   }
   return inWindow.transcribe(audio);
 }

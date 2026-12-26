@@ -41,7 +41,7 @@ import { focusedRegion, regionAfter, runFromSearch } from "./windowKeys";
  */
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-task-tag-keys-");
+  const userDataDir = scratchDir("miko-crew-task-tag-keys-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, { id: "repo-harbour", path: repoDir, name: "harbour", key: "HAR", runsOn: null });

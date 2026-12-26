@@ -1,28 +1,28 @@
 ---
 source:
   start:
-    "36cb9da5d82b7fde"
+    "ca27a0c9a88bb490"
   "#the-apps-own-panels":
-    "34f3e368de2569f9"
+    "011824a4765d3f8c"
   "#arrange-your-panels":
     "03bec221a1bf3117"
   "#show-a-panel-only-in-some-projects":
     "64037fac2732e70e"
   "#remove-a-panel":
-    "2ff4bf3ec6a9225b"
+    "3ad64529cf551ffe"
   "#use-the-keyboard":
     "8f105bc859d03d84"
   "#panels-your-first-mate-builds-for-you":
-    "ff78e25c6348225f"
+    "5bb6716ab3e0a9ab"
   "#files-a-panel-shows":
-    "6168c3b263e83377"
+    "f26874d02e038ffb"
   "#turn-your-panels-off":
-    "eb9704164cae1067"
+    "754c2f8e75eb84c3"
 title: Bảng
 description: Các bảng nằm ở hai bên trái và phải của cửa sổ và hiển thị các tác vụ của bạn, hoạt động của thủy thủ đoàn và bất cứ thứ gì khác bạn nhờ thuyền phó xây dựng.
 ---
 
-Bảng là một khung ở bên cạnh cửa sổ Infinitary.
+Bảng là một khung ở bên cạnh cửa sổ Miko Crew.
 Các bảng nằm trên hai thanh bên, một bên trái và một bên phải, quanh cuộc trò chuyện của bạn với thuyền phó.
 Một thanh bên không có gì để hiển thị thì không chiếm chỗ.
 
@@ -32,7 +32,7 @@ Một bảng đã thu gọn vẫn có thể cho biết, trong vài từ, nó ch�
 
 ## Các bảng của chính ứng dụng {#the-apps-own-panels}
 
-Infinitary đi kèm các bảng sau.
+Miko Crew đi kèm các bảng sau.
 
 - **Hoạt động**, ở cuối thanh bên trái.
   Bảng này hiển thị những gì thuyền phó và thủy thủ đoàn của bạn đang làm, từng dòng một.
@@ -98,7 +98,7 @@ Bạn có thể gỡ bỏ một bảng mà bạn đã yêu cầu, hoặc một b
 - **Bằng bàn phím.**
   Nhấn ⌫ trên mũi tên ở phần đầu của bảng, hoặc trên hàng của nó trong **Cài đặt**, **Bảng**.
 
-Infinitary hỏi trước: **Gỡ bỏ** lấy bảng đi cùng dữ liệu đã lưu của nó, và **Hủy** giữ nó lại.
+Miko Crew hỏi trước: **Gỡ bỏ** lấy bảng đi cùng dữ liệu đã lưu của nó, và **Hủy** giữ nó lại.
 Trong khi một thủy thủ đang xây dựng bảng, bảng vẫn ở đó; hãy gỡ bỏ nó khi lượt của tác vụ đó kết thúc.
 Các bảng của chính ứng dụng không thể gỡ bỏ, chỉ có thể ẩn, và một bảng đi kèm một quy trình sẽ mất đi khi bạn tắt quy trình đó.
 
@@ -116,7 +116,7 @@ Xem [Bàn phím](/vi/keyboard/).
 
 Bạn có thể yêu cầu một bảng của riêng mình.
 Hãy nói với thuyền phó bảng đó nên hiển thị gì, chẳng hạn “Hãy làm cho tôi một bảng hiển thị thời tiết ở Tokyo”.
-Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của Infinitary.
+Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của Miko Crew.
 
 Sau khi thủy thủ đoàn của bạn đã hoàn thành ba tác vụ, một ô trống **Tạo bảng của riêng bạn** xuất hiện ở đầu thanh bên trái.
 Nhấp vào đó để bắt đầu lời yêu cầu trong ô tin nhắn.
@@ -135,7 +135,7 @@ Nếu một bảng làm từ trước chưa gửi được theo cách này, hãy
 ## Các tệp mà một bảng hiển thị {#files-a-panel-shows}
 
 Một bảng bạn đã yêu cầu có thể cho bạn xem một tệp PDF, một video, một hình ảnh hay một âm thanh, chẳng hạn một báo cáo nó lấy về cho bạn.
-Nhấn nút của bảng dành cho việc đó, chẳng hạn **Hiển thị**, và tệp mở ra trong trình xem riêng của Infinitary, phía trên cửa sổ.
+Nhấn nút của bảng dành cho việc đó, chẳng hạn **Hiển thị**, và tệp mở ra trong trình xem riêng của Miko Crew, phía trên cửa sổ.
 Lật trang và phóng to một tệp PDF bằng các phím mũi tên và + hoặc -, phát video bằng phím Space, và nhấn Esc để quay về bảng.
 **Lưu** sao chép tệp vào thư mục Tải về của bạn.
 Bảng giữ bản sao riêng của từng tệp, tối đa 2 GB, và bỏ những bản cũ nhất trước.
@@ -151,7 +151,7 @@ Nếu một bảng khác dùng chung dữ liệu đó, dữ liệu vẫn đượ
 Các bảng của chính ứng dụng vẫn ở lại.
 Bật công tắc lại để đưa các bảng của bạn trở lại.
 
-Nếu Infinitary đóng hai lần ngay sau khi khởi động, nó sẽ tự tắt các bảng của bạn, phòng khi một trong số đó là nguyên nhân.
+Nếu Miko Crew đóng hai lần ngay sau khi khởi động, nó sẽ tự tắt các bảng của bạn, phòng khi một trong số đó là nguyên nhân.
 Khi đó, công tắc sẽ ghi rõ điều này.
 Hãy bật chúng lại khi bạn sẵn sàng.
 
@@ -162,4 +162,4 @@ Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc
 Đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để xem một dòng về nó.
 Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
 Nhấn Esc để đóng phần chi tiết.
-Ứng dụng Infinitary trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.
+Ứng dụng Miko Crew trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.

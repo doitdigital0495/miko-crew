@@ -4,26 +4,26 @@ import type { AuthInteractionBridge } from "../pi/piAuth";
 
 type SignInActionChannel = Extract<
   CoreInvokeChannel,
-  | "inf:accounts:custom:profiles"
-  | "inf:accounts:custom:review"
-  | "inf:accounts:custom:address"
-  | "inf:accounts:custom:connect"
-  | "inf:accounts:custom:check"
-  | "inf:accounts:custom:discover"
-  | "inf:accounts:custom:cancel"
-  | "inf:accounts:custom:save"
-  | "inf:accounts:custom:recheck"
-  | "inf:accounts:add"
-  | "inf:accounts:sign-in"
-  | "inf:accounts:use-saved-reset"
-  | "inf:accounts:use-saved-resets"
-  | "inf:forges:sign-in"
-  | "inf:forges:sign-in-browser"
-  | "inf:forges:sign-in-key"
-  | "inf:forges:sign-in-cli"
-  | "inf:forges:cancel"
-  | "inf:forges:commit-identity"
-  | "inf:forges:sign-out"
+  | "miko:accounts:custom:profiles"
+  | "miko:accounts:custom:review"
+  | "miko:accounts:custom:address"
+  | "miko:accounts:custom:connect"
+  | "miko:accounts:custom:check"
+  | "miko:accounts:custom:discover"
+  | "miko:accounts:custom:cancel"
+  | "miko:accounts:custom:save"
+  | "miko:accounts:custom:recheck"
+  | "miko:accounts:add"
+  | "miko:accounts:sign-in"
+  | "miko:accounts:use-saved-reset"
+  | "miko:accounts:use-saved-resets"
+  | "miko:forges:sign-in"
+  | "miko:forges:sign-in-browser"
+  | "miko:forges:sign-in-key"
+  | "miko:forges:sign-in-cli"
+  | "miko:forges:cancel"
+  | "miko:forges:commit-identity"
+  | "miko:forges:sign-out"
 >;
 
 export type SignInActionHandlers = {
@@ -53,20 +53,20 @@ export function signInActionHandlers(
   };
 
   return {
-    "inf:accounts:custom:profiles": (deviceId) => at(deviceId).custom.profiles(),
-    "inf:accounts:custom:review": (baseUrl, mode, pem, deviceId) =>
+    "miko:accounts:custom:profiles": (deviceId) => at(deviceId).custom.profiles(),
+    "miko:accounts:custom:review": (baseUrl, mode, pem, deviceId) =>
       at(deviceId).custom.review(baseUrl, mode, pem ?? undefined),
-    "inf:accounts:custom:address": (baseUrl, deviceId) => at(deviceId).custom.address(baseUrl),
-    "inf:accounts:custom:connect": (input, deviceId) => at(deviceId).custom.connect(input),
-    "inf:accounts:custom:check": (draftId, modelId, deviceId) =>
+    "miko:accounts:custom:address": (baseUrl, deviceId) => at(deviceId).custom.address(baseUrl),
+    "miko:accounts:custom:connect": (input, deviceId) => at(deviceId).custom.connect(input),
+    "miko:accounts:custom:check": (draftId, modelId, deviceId) =>
       at(deviceId).custom.check(draftId, modelId),
-    "inf:accounts:custom:discover": (draftId, deviceId) => at(deviceId).custom.discover(draftId),
-    "inf:accounts:custom:cancel": (draftId, deviceId) => at(deviceId).custom.cancel(draftId),
-    "inf:accounts:custom:save": (draftId, paused, deviceId) =>
+    "miko:accounts:custom:discover": (draftId, deviceId) => at(deviceId).custom.discover(draftId),
+    "miko:accounts:custom:cancel": (draftId, deviceId) => at(deviceId).custom.cancel(draftId),
+    "miko:accounts:custom:save": (draftId, paused, deviceId) =>
       at(deviceId).custom.save(draftId, paused, { reapplyCustomFile: helpers.reapplyCustomFile }),
-    "inf:accounts:custom:recheck": (accountId, deviceId) => at(deviceId).custom.recheck(accountId),
+    "miko:accounts:custom:recheck": (accountId, deviceId) => at(deviceId).custom.recheck(accountId),
 
-    "inf:accounts:add": async (providerId, type, options) =>
+    "miko:accounts:add": async (providerId, type, options) =>
       at(options?.deviceId).add(
         providerId,
         type,
@@ -82,10 +82,10 @@ export function signInActionHandlers(
         },
         bridge,
       ),
-    "inf:accounts:sign-in": (accountId, options) =>
+    "miko:accounts:sign-in": (accountId, options) =>
       at(options?.deviceId).signIn(accountId, { another: options?.another }, bridge),
 
-    "inf:accounts:use-saved-reset": (accountId, options) => {
+    "miko:accounts:use-saved-reset": (accountId, options) => {
       const where = { deviceId: options?.deviceId };
       return options?.signIn
         ? helpers.stoppable((authBridge) =>
@@ -93,7 +93,7 @@ export function signInActionHandlers(
           )
         : services.redeemSavedReset(accountId, where);
     },
-    "inf:accounts:use-saved-resets": async (accountId, on, options) => {
+    "miko:accounts:use-saved-resets": async (accountId, on, options) => {
       const where = { deviceId: options?.deviceId };
       if (on && options?.signIn)
         await helpers.stoppable((authBridge) =>
@@ -103,19 +103,19 @@ export function signInActionHandlers(
       return { ok: true as const };
     },
 
-    "inf:forges:sign-in": (host, deviceId) => at(deviceId).forges.signIn(host),
-    "inf:forges:sign-in-browser": (input, deviceId) => at(deviceId).forges.signInBrowser(input),
-    "inf:forges:sign-in-key": (input, deviceId) => at(deviceId).forges.signInKey(input),
-    "inf:forges:sign-in-cli": (address, deviceId) => at(deviceId).forges.signInCli(address),
-    "inf:forges:cancel": async (deviceId) => {
+    "miko:forges:sign-in": (host, deviceId) => at(deviceId).forges.signIn(host),
+    "miko:forges:sign-in-browser": (input, deviceId) => at(deviceId).forges.signInBrowser(input),
+    "miko:forges:sign-in-key": (input, deviceId) => at(deviceId).forges.signInKey(input),
+    "miko:forges:sign-in-cli": (address, deviceId) => at(deviceId).forges.signInCli(address),
+    "miko:forges:cancel": async (deviceId) => {
       await at(deviceId).forges.cancel();
       return services.forges.view();
     },
-    "inf:forges:commit-identity": async (host, identity, revision, deviceId) => {
+    "miko:forges:commit-identity": async (host, identity, revision, deviceId) => {
       await at(deviceId).forges.setCommitIdentity(host, identity, revision);
       return services.forges.view();
     },
-    "inf:forges:sign-out": async (host, deviceId) => {
+    "miko:forges:sign-out": async (host, deviceId) => {
       await at(deviceId).forges.signOut(host);
       return services.forges.view();
     },

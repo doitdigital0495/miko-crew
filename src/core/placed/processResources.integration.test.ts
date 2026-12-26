@@ -27,7 +27,7 @@ vi.setConfig({ testTimeout: 5_000 });
 /** INF-1621: a task's real shell and Claude-style client remain visible without a screen. No sign-in or real client. */
 describe("live task process observation", () => {
   it("attributes a shell job and a client process, then releases both roots when they exit", async () => {
-    const dir = scratchDir("infinitary-process-shares-");
+    const dir = scratchDir("miko-crew-process-shares-");
     const ready = join(dir, "ready");
     const finish = join(dir, "finish");
     // Both waits are marks a process appends to, each watched as a file, never through
@@ -199,7 +199,7 @@ describe("live task process observation", () => {
    * program's use stays in everything else.
    */
   it("counts a program its shell left behind against the task whose folder it works in", async () => {
-    const work = scratchDir("infinitary-orphan-work-");
+    const work = scratchDir("miko-crew-orphan-work-");
     const shell = spawn("/bin/sh", ["-c", "sleep 60 >/dev/null 2>&1 & echo $!"], {
       cwd: work,
       env: hostEnv(),

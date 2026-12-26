@@ -780,7 +780,7 @@
       {
         "id": "p-inf",
         "key": "INF",
-        "name": "Infinitary",
+        "name": "Miko Crew",
         "archived": false,
         "repo": {
           "name": "infinitary",
@@ -1281,7 +1281,7 @@
       {
         "id": "p-inf",
         "key": "INF",
-        "name": "Infinitary",
+        "name": "Miko Crew",
         "archived": false,
         "repo": {
           "name": "infinitary",
@@ -1334,7 +1334,7 @@
       {
         "id": "p-inf",
         "key": "INF",
-        "name": "Infinitary",
+        "name": "Miko Crew",
         "waiting": 1,
         "working": 3,
         "idle": 3

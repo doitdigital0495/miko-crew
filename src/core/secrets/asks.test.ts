@@ -15,7 +15,7 @@ import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
 // Intent: INF-4239's direction A, the captain's pick: an agent asks by name,
-// place and reason; Infinitary draws its own masked field; the value goes
+// place and reason; Miko Crew draws its own masked field; the value goes
 // straight into Secrets and the asker hears only the reference, name, place
 // and version. Also chosen: an ask may replace a kept secret, naming it and
 // its version; one card asks for several secrets, kept with one click. The
@@ -124,7 +124,7 @@ function fixture(
 const STRIPE = { name: "Stripe test key", place: "Test" };
 
 describe("asking to keep a secret", () => {
-  it("raises Infinitary's own card with one masked field per secret and keeps both with one click", async () => {
+  it("raises Miko Crew's own card with one masked field per secret and keeps both with one click", async () => {
     const f = fixture();
     const answer = await f.settings.askToKeep("task-a", {
       id: "checkout",

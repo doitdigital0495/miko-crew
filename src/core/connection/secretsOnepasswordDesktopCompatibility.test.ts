@@ -21,11 +21,11 @@ const view = {
 
 describe("1Password own-account compatibility", () => {
   it("drops mode and account for a view that predates the change, keeping the row", () => {
-    const seen = lookFor("inf:integrations:list", view, ["onepasswordDesktop"]) as typeof view;
+    const seen = lookFor("miko:integrations:list", view, ["onepasswordDesktop"]) as typeof view;
     expect(seen.integrations[0]?.onepassword).toEqual({ vaults: [], multiVault: false });
   });
 
   it("keeps them for a view that lists the change", () => {
-    expect(lookFor("inf:integrations:list", view, [])).toEqual(view);
+    expect(lookFor("miko:integrations:list", view, [])).toEqual(view);
   });
 });

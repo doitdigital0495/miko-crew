@@ -109,7 +109,7 @@ export function withCritiqueAction<A extends { critique?: true }>(
 }
 
 // i18n-exempt: the Critique line's markup attributes, never words
-const LINE_ATTRIBUTES = 'class="inf-plan-critique" data-inf-plan-critique';
+const LINE_ATTRIBUTES = 'class="miko-plan-critique" data-miko-plan-critique';
 
 /** The card's one Critique line, in the app's words; empty while no critique was asked for. */
 export function critiqueLine(run: PlanCritiqueRun | undefined, version: string): string {

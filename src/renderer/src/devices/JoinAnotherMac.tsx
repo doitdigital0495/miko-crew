@@ -50,7 +50,7 @@ import * as m from "@shared/i18n/messages.generated";
  * person confirms; it lives in this component's memory and nowhere else.
  * Join by its address: type the account and computer, with an optional
  * port, or pick a computer nearby; this computer signs in there with the
- * person's own SSH, checking its key line first, and the Infinitary open
+ * person's own SSH, checking its key line first, and the Miko Crew open
  * there makes a link the main process keeps. The same confirm question
  * follows, and the join is the pasted link's.
  */
@@ -140,7 +140,7 @@ function useSetUpOffered(): boolean {
   const [offered, setOffered] = useState(false);
   useEffect(() => {
     let live = true;
-    void window.infinitary.devices
+    void window.mikocrew.devices
       .setUpHere("offered")
       .then((read) => {
         if (live) setOffered(read.offered);
@@ -168,7 +168,7 @@ function useSetUpHere(open: boolean): { here: SetUpHere | null; unread: boolean 
     let live = true;
     let keyed = false;
     let next: ReturnType<typeof setTimeout> | undefined;
-    void window.infinitary.devices
+    void window.mikocrew.devices
       .setUpHere("addresses")
       .then((read) => {
         if (live && !keyed) setHere(read);
@@ -177,7 +177,7 @@ function useSetUpHere(open: boolean): { here: SetUpHere | null; unread: boolean 
         if (live && !keyed) setUnread(true);
       });
     const read = () =>
-      void window.infinitary.devices
+      void window.mikocrew.devices
         .setUpHere("keys")
         .then((read) => {
           if (!live) return;
@@ -215,12 +215,12 @@ export type JoinAnotherMacProps = {
   /**
    * Opens at Paste its link instead of the chips, where the welcome's
    * commands route ends, or at Join by its address with `address` in its
-   * field, where the welcome's setup found Infinitary already running.
+   * field, where the welcome's setup found Miko Crew already running.
    */
   opens?: "paste" | "address";
   /** The address `opens: "address"` starts with, as typed. */
   address?: string;
-  /** Infinitary is not open there: the welcome screen offers to set it up from here with this. */
+  /** Miko Crew is not open there: the welcome screen offers to set it up from here with this. */
   onSetUpFrom?: (address: string) => void;
   /**
    * Joins one more first mate, which this computer only controls, keeping
@@ -241,10 +241,10 @@ export function useNearby(open: boolean): NearbyMacsView {
   useEffect(() => {
     if (!open) return;
     let live = true;
-    const off = window.infinitary.devices.onNearby((view) => {
+    const off = window.mikocrew.devices.onNearby((view) => {
       if (live) setNearby(view);
     });
-    const ask = () => void window.infinitary.devices.nearby(true).catch(() => undefined);
+    const ask = () => void window.mikocrew.devices.nearby(true).catch(() => undefined);
     ask();
     const renew = setInterval(ask, NEARBY_RENEW_MS);
     return () => {
@@ -252,7 +252,7 @@ export function useNearby(open: boolean): NearbyMacsView {
       off();
       clearInterval(renew);
       setNearby(NEARBY_OFF);
-      void window.infinitary.devices.nearby(false).catch(() => undefined);
+      void window.mikocrew.devices.nearby(false).catch(() => undefined);
     };
   }, [open]);
   return nearby;
@@ -297,7 +297,7 @@ export function JoinAnotherMac({
     setStepState(next);
     onOpenChange?.(next.step !== "closed");
   };
-  const requests = (): JoinByAddress => byAddress ?? window.infinitary.devices;
+  const requests = (): JoinByAddress => byAddress ?? window.mikocrew.devices;
   const cancel = () => {
     setValue("");
     setStep({ step: "closed" });
@@ -305,7 +305,7 @@ export function JoinAnotherMac({
   // One step of asking the computer for its link; each answer is the next step.
   // The shell decides whether a join keeps the others; the question says what it will do.
   const keepsNow = async () =>
-    (await window.infinitary.devices.firstMates().catch(() => null))?.keeps ?? another;
+    (await window.mikocrew.devices.firstMates().catch(() => null))?.keeps ?? another;
   const ask = async (at: string, options: JoinAtOptions = {}) => {
     asked.current = at;
     setStep({ step: "signing-in", address: at, ...(options.password ? { lettingIn: true } : {}) });
@@ -382,7 +382,7 @@ export function JoinAnotherMac({
     setStep({ step: "reaching", address });
     let outcome: JoinOutcome;
     try {
-      outcome = await (join ?? window.infinitary.devices.join)(value);
+      outcome = await (join ?? window.mikocrew.devices.join)(value);
     } catch {
       outcome = { ok: false, refused: "other" };
     }
@@ -413,7 +413,7 @@ export function JoinAnotherMac({
       pastes={pastes}
       outside={outside}
       onOpenSetUp={() => setStep({ step: "set-up" })}
-      onOpenSharing={() => void window.infinitary.devices.openSharing().catch(() => undefined)}
+      onOpenSharing={() => void window.mikocrew.devices.openSharing().catch(() => undefined)}
       onContinue={() => void toConfirm()}
       onConfirm={(computer) => {
         if (step.step === "confirm" && step.byAddress) void joinHeld(computer);
@@ -489,7 +489,7 @@ export type JoinAnotherMacViewProps = {
   onKeyCancel: () => void;
   /** That account's password, typed once. */
   onPassword: (password: string) => void;
-  /** Infinitary is not open there: Set it up from here, with the address as asked. */
+  /** Miko Crew is not open there: Set it up from here, with the address as asked. */
   onSetUpFrom?: (address: string) => void;
   /** Joins one more first mate and keeps the others (`JoinAnotherMacProps.another`). */
   another?: boolean;

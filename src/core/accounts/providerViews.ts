@@ -9,7 +9,7 @@ import type { AccountBackend } from "./accountBackend";
  * their auth methods from Pi's own catalog; every other provider gets them
  * from its backend. The row itself is the same either way, which is the
  * point: the user sees a subscription and its accounts, and nothing about
- * which client Infinitary runs to reach it.
+ * which client Miko Crew runs to reach it.
  */
 
 export type ProviderViewSources = {

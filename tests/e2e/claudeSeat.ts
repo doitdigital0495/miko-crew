@@ -137,7 +137,7 @@ function seedAccounts(userDataDir: string, withCodex: boolean, other?: OtherClau
  * when it is there, has room too - so it is the move a paused seat offers.
  */
 function writeQuotaFixture(now: number, codexPercent: number, other?: OtherClaudeSeat): string {
-  const dir = scratchDir("infinitary-quota-fixture-");
+  const dir = scratchDir("miko-crew-quota-fixture-");
   const HOUR = 3600 * 1000;
   const row = (provider: string, label: string, accountId: string, percent: number) => ({
     provider,
@@ -209,7 +209,7 @@ export type ClaudeSeatLaunch = Pick<
  */
 export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<LaunchedApp> {
   const relaunch = options.userDataDir !== undefined;
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
+  const userDataDir = options.userDataDir ?? scratchDir("miko-crew-e2e-");
   if (!relaunch) seedAccounts(userDataDir, options.withCodex === true, options.otherClaude);
   const launched = await launchSignedInClaude(
     CLAUDE_SEAT_ACCOUNT,
@@ -257,7 +257,7 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
   if (relaunch) return launched;
   // The captain's pick: nothing moves to Claude on its own.
   await launched.page.evaluate(
-    (model) => window.infinitary.settings.setFirstmateModel(model),
+    (model) => window.mikocrew.settings.setFirstmateModel(model),
     CLAUDE_SEAT_MODEL,
   );
   return launched;

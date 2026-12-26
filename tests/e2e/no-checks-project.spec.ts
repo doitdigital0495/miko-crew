@@ -45,7 +45,7 @@ const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).
  */
 test("a project recorded by keys as running no checks shows its merge card at once, watches nothing and merges on one key", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-no-checks-");
+  const userDataDir = scratchDir("miko-crew-no-checks-");
   const bare = join(userDataDir, "github-meterlab.git");
   const meterlab = join(userDataDir, "meterlab");
   const origin = "https://github.com/octo/meterlab.git";
@@ -129,7 +129,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
     await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${GITHUB_CHANGE_PROMPT_MARKER}`);
     await input.press("Enter");
     await expect(shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const taskId =
       board.tasks.find((task) => task.title.includes(GITHUB_CHANGE_PROMPT_MARKER))?.id ?? "";
     expect(taskId).not.toBe("");
@@ -155,7 +155,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
       .poll(() => github.merges().map(({ number, sha }) => ({ number, sha })), { timeout: 30_000 })
       .toEqual([{ number: 100, sha: pushed }]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "done", closedReason: "merged" });
     // The record stands for the project's next change.
     expect(saved()).not.toBeNull();

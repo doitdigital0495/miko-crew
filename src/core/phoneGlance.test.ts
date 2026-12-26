@@ -23,10 +23,7 @@ import { APPLE_PAYLOAD_LIMIT, PhonePushes } from "./phonePush";
  * (PhonePush.json, `glanced`), so both sides read the same facts.
  */
 
-const FIXTURES = join(
-  __dirname,
-  "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures",
-);
+const FIXTURES = join(__dirname, "../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures");
 
 type Focus = {
   board: Pick<TaskBoard, "tasks" | "projects">;

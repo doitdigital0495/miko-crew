@@ -168,10 +168,10 @@ async function commission(app: LaunchedApp, title: string): Promise<() => Promis
     app.page.evaluate(
       async (start) => {
         // The board may shorten a long title; its start names this task alone.
-        const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+        const row = (await window.mikocrew.tasks.board()).tasks.find((task) =>
           task.title.startsWith(start),
         );
-        return row ? window.infinitary.tasks.detail(row.id) : null;
+        return row ? window.mikocrew.tasks.detail(row.id) : null;
       },
       title.slice(0, 60),
     );
@@ -194,7 +194,7 @@ function openBrowser(task: TaskDetail) {
 }
 
 async function cardTitled(page: Page, taskId: string, title: string) {
-  return (await page.evaluate(() => window.infinitary.cards.list())).find(
+  return (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.taskId === taskId && card.title === title,
   );
 }
@@ -313,7 +313,7 @@ const SIGN_UP_PAGE = `<!doctype html>
     <p id="out"></p>
     <p id="reach"></p>
     <script>
-      const app = typeof window.infinitary !== "undefined" || typeof process !== "undefined";
+      const app = typeof window.mikocrew !== "undefined" || typeof process !== "undefined";
       document.getElementById("reach").textContent = app ? "This page reaches the app" : "This page cannot reach the app";
       void fetch("http://localhost:" + location.port + "/api").catch(() => undefined);
       const saved = localStorage.getItem("name");
@@ -725,7 +725,7 @@ for (const runtime of RUNTIMES) {
           await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
           detail = async () =>
             (await app.page.evaluate(
-              (id) => window.infinitary.tasks.detail(id),
+              (id) => window.mikocrew.tasks.detail(id),
               task.id,
             )) as TaskDetail;
         });
@@ -798,7 +798,7 @@ for (const runtime of RUNTIMES) {
             control: "waiting",
           });
           // The one card that asks now names its fresh browser.
-          const asked = (await app.page.evaluate(() => window.infinitary.cards.list())).filter(
+          const asked = (await app.page.evaluate(() => window.mikocrew.cards.list())).filter(
             (card) => card.taskId === task.id && card.status === "ready",
           );
           expect(asked.map((card) => [card.title, card.attachment])).toEqual([

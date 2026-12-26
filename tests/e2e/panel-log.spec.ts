@@ -31,7 +31,7 @@ function chattyLines(path: string): string[] {
 const holding = (lines: string[], words: string) => lines.some((line) => line.includes(words));
 
 test("a panel's own lines, what its process prints and the host's line about it reach the panel log", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-panel-log-");
+  const userDataDir = scratchDir("miko-crew-e2e-panel-log-");
   const paths = appPathsFor(userDataDir);
   mkdirSync(paths.personalWorkspaceDir, { recursive: true });
   seedChattyPanel(paths.personalWorkspaceDir);
@@ -44,7 +44,7 @@ test("a panel's own lines, what its process prints and the host's line about it 
 
     await test.step("what its code logs and prints", async () => {
       expect(
-        await page.evaluate(() => window.infinitary.plugins.invoke("chatty", "talk", null)),
+        await page.evaluate(() => window.mikocrew.plugins.invoke("chatty", "talk", null)),
       ).toEqual({ ok: true, result: "said" });
       await expect
         .poll(() => {
@@ -58,7 +58,7 @@ test("a panel's own lines, what its process prints and the host's line about it 
 
     await test.step("what a process that ends on its own prints last, and the host's line", async () => {
       // Its answer may or may not arrive before the process ends; the log is the subject.
-      await page.evaluate(() => window.infinitary.plugins.invoke("chatty", "end", null));
+      await page.evaluate(() => window.mikocrew.plugins.invoke("chatty", "end", null));
       const ended = stoppedLine({
         incidentId: "",
         reason: "exited",

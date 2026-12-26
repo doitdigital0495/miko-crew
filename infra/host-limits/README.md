@@ -1,6 +1,6 @@
 # Host limits
 
-Fork infrastructure for a Linux computer that runs many agent programs under one account: kernel limits that Ubuntu's defaults set too low. It changes nothing in the app and nothing for other Infinitary users.
+Fork infrastructure for a Linux computer that runs many agent programs under one account: kernel limits that Ubuntu's defaults set too low. It changes nothing in the app and nothing for other Miko Crew users.
 
 ## File watchers
 

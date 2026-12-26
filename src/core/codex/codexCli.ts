@@ -8,7 +8,7 @@ import { hostPlatform } from "../platform";
 import { installerDirs, isExecutable, lookupThroughLoginShell, programFiles } from "../userBin";
 
 /**
- * The Codex CLI the person installed (docs/codex-client.md). Infinitary
+ * The Codex CLI the person installed (docs/codex-client.md). Miko Crew
  * ships none: Codex is a large program the person keeps up to date
  * themselves, as the Claude client is (docs/claude-client.md). It is looked
  * for at `INFINITARY_CODEX_CLI` when it is set, else on the host search

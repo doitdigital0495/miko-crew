@@ -41,7 +41,7 @@ const SHOTS = process.env.SHOT_DIR;
 const PRESS_WORDS = "Look hard at the docs part";
 
 test("Critique on a ready plan card starts a critique, closes nothing, and the planner revises the same card", async () => {
-  const userDataDir = scratchDir("infinitary-plan-critique-");
+  const userDataDir = scratchDir("miko-crew-plan-critique-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -82,7 +82,7 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
     if (SHOTS) await regionShot(card, `${SHOTS}/after-plan-card-ready.png`);
 
     const taskId = await page.evaluate(async (title) => {
-      const board = await window.infinitary.tasks.board();
+      const board = await window.mikocrew.tasks.board();
       return board.tasks.find((task) => task.title.includes(title))?.id;
     }, "meterlab first paint");
     expect(taskId).toBeTruthy();
@@ -97,7 +97,7 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
     await expect(
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_FOLD),
     ).toBeVisible({ timeout: 60_000 });
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-miko-plan-critique]");
     await expect(line).toContainText(
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );
@@ -106,10 +106,7 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
     ).toBeVisible();
     if (SHOTS) await regionShot(card, `${SHOTS}/after-plan-card-revised.png`);
 
-    const detail = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      taskId as string,
-    );
+    const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId as string);
     // The press resolved nothing: the planning task is open and its card was never answered.
     expect(detail.status).not.toBe("done");
     expect(detail.events.some((event) => event.kind === "card_resolved")).toBe(false);
@@ -120,11 +117,11 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
       ),
     ).toBe(true);
     const critiqueId = await page.evaluate(async () => {
-      const board = await window.infinitary.tasks.board();
+      const board = await window.mikocrew.tasks.board();
       return board.tasks.find((task) => task.title.startsWith("Critique:"))?.id;
     });
     const critic = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
+      (id) => window.mikocrew.tasks.detail(id),
       critiqueId as string,
     );
     // The critique is a review child of the planner that closed on its one verdict.

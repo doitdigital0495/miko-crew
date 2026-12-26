@@ -71,7 +71,7 @@ test("work on a spent Claude account moves by itself with its conversation to th
   ).toBeVisible({ timeout: 45_000 });
   const taskId = (await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     TITLE,
   )) as string;
   expect(taskRecord(taskId)?.accountId).toBe(CLAUDE_CREW_ACCOUNT);
@@ -109,7 +109,7 @@ test("work on a spent Claude account moves by itself with its conversation to th
     text: m.crewmateClaudeRanOutMoved({ from: "Personal", account: OTHER.label }),
   });
   const cards = await page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
+    (await window.mikocrew.cards.list()).map((card) => card.title),
   );
   expect(cards).not.toContain(m.cardClaudeSwitchTitle({ to: OTHER.label }));
 });

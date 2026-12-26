@@ -63,9 +63,7 @@ export function CustomReaderField({
           type="button"
           className="fm-custom-link"
           data-custom-reader-format=""
-          onClick={() =>
-            void window.infinitary.app.openExternal(readerFormatPage()).catch(() => {})
-          }
+          onClick={() => void window.mikocrew.app.openExternal(readerFormatPage()).catch(() => {})}
         >
           {m.settingsReaderFormat()}
         </button>

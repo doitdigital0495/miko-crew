@@ -228,10 +228,10 @@ describe("the structurally impossible ledger", () => {
       // No grant names a channel; the frame's only channel is postMessage
       // to the host, which zod-parses a closed message set.
       expect(() =>
-        parsePluginManifest({ ...base, capabilities: { ipc: ["inf:cards:list"] } }),
+        parsePluginManifest({ ...base, capabilities: { ipc: ["miko:cards:list"] } }),
       ).toThrow("ipc");
       expect(() =>
-        parsePluginManifest({ ...base, capabilities: { channels: ["inf:cards:list"] } }),
+        parsePluginManifest({ ...base, capabilities: { channels: ["miko:cards:list"] } }),
       ).toThrow("channels");
     },
     "a plugin reading another plugin's data": () => {

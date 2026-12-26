@@ -330,7 +330,7 @@ export type SupervisorAnswer = "sent" | "gone" | "timeout" | "stopped" | "runnin
 
 /** The stand-in, for a window whose HOME is `homeDir` (its systemd units sit under its `.config`). */
 export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
-  const dir = scratchDir("infinitary-service-manager-");
+  const dir = scratchDir("miko-crew-service-manager-");
   const program = join(dir, process.platform === "linux" ? "systemctl" : "launchctl");
   const state = join(dir, "state");
   mkdirSync(state, { recursive: true });

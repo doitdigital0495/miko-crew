@@ -67,7 +67,7 @@ Each call opens a one-shot session of its own through the same `SessionFactory`,
 Its requests add the Codex backend's hosted `web_search` tool, required, with the sources it read included and nothing stored, the way the pi-web-access Pi package asks (`searchPayload`); the crewmate's own requests stay as they were.
 Pi drops the hosted search's items from what it hands back, so the sources are read from the provider's stream events, never from the model's words: the pages its answer cites first, each with its title, its address and the answer's words citing it as its excerpt (the sentence a citation closes, or the citation's own sentence up to it), then the pages the search only listed, by address alone, at most ten in all.
 The tool answers them between reader-data marks.
-The routed search books its usage on the account and model it ran on (`recordUsage`), which a computer that runs work sends its home with `inf:work:web-search-usage`; the older `web_search` of a computer without `web-search-list` carries it in its result, which the crew books on the task's account and model as for any turn (`tool_end`'s usage, `crewToolHooks.ts`).
+The routed search books its usage on the account and model it ran on (`recordUsage`), which a computer that runs work sends its home with `miko:work:web-search-usage`; the older `web_search` of a computer without `web-search-list` carries it in its result, which the crew books on the task's account and model as for any turn (`tool_end`'s usage, `crewToolHooks.ts`).
 A failed search, or an answer that never searched, says so and names no page.
 
 ## Where a page may go
@@ -154,10 +154,10 @@ Each engine tells the core such a page with `onLoadFailed` (`HostPageEvents`, `s
 The error page takes the whole address as its title, so the view's tab names only its host and port, and the crewmate reads it as it reads the address (`titleOf`, `src/core/browser/browserRecord.ts`).
 Whether the page is on one is read off its address as it is now (`pageBlock`, `src/core/browser/destinations.ts`), never off what the page said, so it holds whoever drives and goes once the page moves on.
 The browser's open fact carries it as `blocked`: `local` for another server on its computer, `private` for a private network, `insecure` for a website over plain http.
-The view says so in Infinitary's words in the line under its row (`blockedWords`, `src/shared/taskBrowser.ts`), after a line that nothing answers and before a stale card's words: for a program on the browser's computer, while the captain holds the page, `Infinitary blocked <site>, a program on the browser's computer. Return control, and the crewmate can let the page reach it.` When the captain returns control on such a page, the crewmate's first look names it after the line saying control came back (`blockedPageWords`, `src/core/browser/pageNotices.ts`): its host and port alone, since the rest of the address may carry a sign-in's code, why it is refused, and what to do.
+The view says so in Miko Crew's words in the line under its row (`blockedWords`, `src/shared/taskBrowser.ts`), after a line that nothing answers and before a stale card's words: for a program on the browser's computer, while the captain holds the page, `Miko Crew blocked <site>, a program on the browser's computer. Return control, and the crewmate can let the page reach it.` When the captain returns control on such a page, the crewmate's first look names it after the line saying control came back (`blockedPageWords`, `src/core/browser/pageNotices.ts`): its host and port alone, since the rest of the address may carry a sign-in's code, why it is refused, and what to do.
 For a program on this computer that is to open the program's address with `infinitary-browser-axi open`, which lets the task's pages reach it, then go `back`, which loads the refused page again with its whole address; if that does not finish, the crewmate asks the captain to sign in again.
 What the page asked for while the captain held it stays his ("Taking control"); only the page it rests on is told.
-While the captain holds a page that rests on a website over plain http, the line reads `Infinitary blocked <site>, a website over plain http, which anyone on the network between can read or change.` and offers Open over http ("Open over http" below).
+While the captain holds a page that rests on a website over plain http, the line reads `Miko Crew blocked <site>, a website over plain http, which anyone on the network between can read or change.` and offers Open over http ("Open over http" below).
 
 ## An organization's rules
 
@@ -179,15 +179,15 @@ A certificate that does not verify is refused under every policy ("Where a page 
 ## Private sites
 
 A site on an office, home or VPN network has a private address, so a task browser reaches it only once the captain lists it.
-Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the Infinitary command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
+Settings › Integrations › Private sites holds the list (`PrivateSitesSection`), one box after the Miko Crew command box: one row per entry with Remove, a suffix's row saying it covers every name under it, and a "+ Site" button that opens the field in its place, which adds one with Enter or Add and closes with Escape or Cancel.
 An entry is a name (`wiki.corp.example`) or a suffix of two or more parts (`.corp.example.com`, typed with or without `*`) that covers every name under it but not its own bare name (`normalizePrivateSite`, `listsPrivateSite`, `src/shared/privateSites.ts`).
 An entry is never an address, `localhost` or a top-level domain alone, and a pasted address adds its host.
 The first mate never adds one: when a crewmate's report names a private site the task needs, it puts up the app's own Allow card (`private-site-allow` in `src/shared/actions.ts`), and only the captain's click on Allow adds the site, landing on Settings › Integrations with the box in view and the site listed.
 
 The home keeps the list in one file (`PrivateSites`, `src/core/browser/privateSites.ts`, `private-sites.json`) and is its one writer.
-The list is one for every computer: a computer that runs work asks the home for it (`inf:work:private-sites`) before each of its crewmate's opens and keeps no copy, and while the home does not answer, the last list it read stands, empty at first.
+The list is one for every computer: a computer that runs work asks the home for it (`miko:work:private-sites`) before each of its crewmate's opens and keeps no copy, and while the home does not answer, the last list it read stands, empty at first.
 A browser here reads the same file before each open.
-Each add or Remove reaches open browsers at once (`PrivateSites.onChange`): the home gives its own browsers the new list and sends it to each computer with an open task browser (`inf:task-browser:private-sites`), and every browser's guard ends the connections it holds to a name no longer listed (`ConnectionGuardHandle.recheck`), so a removed site stops loading at once, on every page.
+Each add or Remove reaches open browsers at once (`PrivateSites.onChange`): the home gives its own browsers the new list and sends it to each computer with an open task browser (`miko:task-browser:private-sites`), and every browser's guard ends the connections it holds to a name no longer listed (`ConnectionGuardHandle.recheck`), so a removed site stops loading at once, on every page.
 A computer out of reach at the change takes the list when the home hears from it again (`PlacedBrowsers.reached`), and the guard checks the list again once a dial ends, so a Remove that lands mid-dial ends that connection too.
 Every computer admitted to work on the current contract includes this order; an older computer must update before it can run work.
 
@@ -278,7 +278,7 @@ A no ends the call as a browser does when a person says no: `NotAllowedError`, o
 While the crewmate drives, every ask is no, and a passkey adds the crewmate's notice ("A passkey request").
 While the captain holds the page (`SiteAsks.pageAsked`, `src/core/browser/siteAsks.ts`):
 
-- a permission the site asks for waits in the view's row above the page, `<site> asks to use your camera.` and the like, with Allow once and Not now, answered through `inf:browser:ask`, a core request every view may ask, which the core answers only for the captain's own browser and its current ask; the browser's fact carries it as `ask`;
+- a permission the site asks for waits in the view's row above the page, `<site> asks to use your camera.` and the like, with Allow once and Not now, answered through `miko:browser:ask`, a core request every view may ask, which the core answers only for the captain's own browser and its current ask; the browser's fact carries it as `ask`;
 - one ask waits at a time, and another while it waits is no;
 - an ask goes, answered no, when the page's call ends or its document goes;
 - Allow once lasts while the captain holds the browser: Return control answers a waiting ask no and takes back every permission the captain allowed, so the crewmate never drives a page with the camera on.
@@ -480,14 +480,14 @@ The button is a Tab stop of its own before the address, and its accessible name 
 After it the field draws the page's host in mono, the rest of its address quieter, so the host never gives way, then what the crewmate did last, or why it paused for the captain's help.
 
 The page reaches the view as pictures, never as itself.
-While a view watches (`inf:browser:watch`, a core request every view may ask), the host streams the hidden page's own pictures over the browser's protocol - one when watching starts and one each time the page changes - and sends each to that viewer alone on `inf:browser:frame`; the view draws the newest on a canvas, fitted to its width or at the page's own size.
+While a view watches (`miko:browser:watch`, a core request every view may ask), the host streams the hidden page's own pictures over the browser's protocol - one when watching starts and one each time the page changes - and sends each to that viewer alone on `miko:browser:frame`; the view draws the newest on a canvas, fitted to its width or at the page's own size.
 The core keeps each viewer's watches (`BrowserViews`, `src/core/browser/browserViews.ts`): a window on the first mate's computer, or the connection of a computer that controls it, which gets its pictures as `live` frames (`docs/connection.md`, "Live pushes") and hands them to its own windows that watch (`docs/view.md`, "A task's browser on a view").
 The page never enters the app's window, so the app's own menus, More's included, draw over it, and nothing the captain does in the view reaches the page.
 A window that unwatches, loads another document or goes, or a connection that drops, stops its pictures.
 Every window works the same way, wherever the first mate lives; only a view of a first mate too old to send pictures says to update it there (`docs/view.md`, "A task's browser on a view").
 
 The page lays out at 1280 by 800 (`TASK_BROWSER_PAGE`) unless the captain maximizes the view (the design skill's ResponseCard, "Maximize").
-Maximized, the view gives the page its room: the place under its row and the browser's lines, above its foot line, which it asks for on `inf:browser:size`, a core request every view may ask, and asks again when the window's size settles.
+Maximized, the view gives the page its room: the place under its row and the browser's lines, above its foot line, which it asks for on `miko:browser:size`, a core request every view may ask, and asks again when the window's size settles.
 The sharing notice and a refusal line take room from the page, which fits under them.
 The core lays every page of the task's browser out at that size (`TaskBrowsers.sizeView`): its window, its viewport, its pictures and every point the captain presses, and a browser, a second page or Open again that opens while the view stays maximized opens at it.
 A resize waits only for a click the crewmate's command is making, and a click waits for a resize, so the page never moves between a command finding a control and pressing it; a read, a wait or a load goes on at the new size.
@@ -496,11 +496,11 @@ Only a viewer that watches the task may ask, and a size is between 320 by 240 an
 While any view watches a task's browser it does not stop for being unused; its half hour starts again when the last view goes.
 
 Each page the browser holds is a Browser tab on the card's strip, reading Browser and the page's title (`browserTabLabel`), the current one selected; the site stays in the view's row.
-Picking a page's tab is navigation, so it is the captain's only while the captain holds the browser (`{ kind: "page" }` on `inf:browser:input`); while the captain watches, the other pages' tabs are disabled.
+Picking a page's tab is navigation, so it is the captain's only while the captain holds the browser (`{ kind: "page" }` on `miko:browser:input`); while the captain watches, the other pages' tabs are disabled.
 
 More holds Fit or Actual size, Stop browser, Copy page address, and Report a problem, which starts the first mate input with "This task's browser has a problem: " for the captain to finish.
-Stop browser (`inf:browser:stop`) stops it at once, and unlike the crewmate's own close it also ends the kept sign-ins the task may use ("What a task keeps").
-Open again (`inf:browser:reopen`) starts a fresh browser, signed in only where the task may still use a kept sign-in, at the page the stopped one was on, refused in words past the computer's limit or once the task has closed; the crewmate's next answer says the captain opened it again.
+Stop browser (`miko:browser:stop`) stops it at once, and unlike the crewmate's own close it also ends the kept sign-ins the task may use ("What a task keeps").
+Open again (`miko:browser:reopen`) starts a fresh browser, signed in only where the task may still use a kept sign-in, at the page the stopped one was on, refused in words past the computer's limit or once the task has closed; the crewmate's next answer says the captain opened it again.
 Both are core requests every view may ask.
 
 ## From a card
@@ -514,7 +514,7 @@ A revision without `browser_button` takes the door away, and the attachment is p
 The card's chrome draws the door between the body and the buttons (`CardAttachment`, `src/renderer/src/cards/`; the design skill's ResponseCard, "A live attachment"): the micro label, the site and who is driving or what stopped it, read off the task's detail as the record's Browser line reads them, and the label as a button.
 On a request card ("Asking for help") it draws no button.
 The click opens the task's browser view at the front of the stack, so it never answers the card, runs no effect and leaves its merge where it was; the body's frame never sees it, and the card docks beside the page ("A card beside the page").
-When the task's browser has stopped and may be opened again (`canOpenAgain`), and its task is open, the same click also asks what Open again asks (`inf:browser:reopen`, `pressReopens` in `CardAttachment.tsx`), so one press brings the page back; a refusal shows when the captain presses Open again in the view, and a view whose changes are off only opens the view.
+When the task's browser has stopped and may be opened again (`canOpenAgain`), and its task is open, the same click also asks what Open again asks (`miko:browser:reopen`, `pressReopens` in `CardAttachment.tsx`), so one press brings the page back; a refusal shows when the captain presses Open again in the view, and a view whose changes are off only opens the view.
 The view compares the door's browser with the task's (`attachmentStanding`): the same one, open or stopped, opens as the record's Open would; one that stopped and was followed by a newer one (`replaced`), or ended by the app's quit (`restarted`), opens with a line under the row saying so, above whatever the task's browser is now.
 The card's line says `this card's browser has stopped` in both cases.
 
@@ -525,7 +525,7 @@ It holds the stopped fact, with the address bare when the captain signed in, the
 Each stop with a reason writes it; the app's quit writes each open browser's page as stopped by the quit (`quit: true`, with `stopped` read as `gone` by a reader without the field); a browser that opens removes it; the task's close removes it, so a closed task's build is never brought back.
 After a restart the first read of the task's browser reads the file as its stopped browser (`TaskBrowsers.endedOf`), with the session and generation it had, so a card from before the restart still names it and Open again, or a card's press, starts it there.
 A computer that runs work answers the home's facts for each task it holds, not only the browsers that spoke since its start (`heldTasks`, `src/core/helper/browsers.ts`), so its restart keeps the page too.
-The view then reads `This browser stopped when Infinitary quit.` or its earlier reason, with Open again, instead of `This task has no browser on this computer.`
+The view then reads `This browser stopped when Miko Crew quit.` or its earlier reason, with Open again, instead of `This task has no browser on this computer.`
 
 ### When nothing answers
 
@@ -549,14 +549,14 @@ That wait for the build is outside the task's command queue, so the captain's mo
 The host runs it with the person's environment (`hostEnv`), below the window's priority (`atUtilityQos`), in the kept folder, in a process group of its own that counts to the task, with its output in `temp/page-start.log` in the task's folder.
 It is not a crewmate's job: its exit wakes nobody by itself, and it is no proof of life for the idle ladder.
 The task's shell is not laid over it, since that shell is lent to a crewmate's conversation and a restart may have none, so a start command cannot reach the task's own commands.
-When a check during an outage finds a start kept for that origin, the host runs it instead of waking the crewmate: the open fact carries `starting` beside `unanswered`, the view's line reads `Nothing answers at <site>, so Infinitary is starting it again. The page shows here once it answers.`, and the page loads once the address answers, with no model asked; the check that started it loads it, once, and only while the page is still on that origin, so a page moved on meanwhile stays where it is.
+When a check during an outage finds a start kept for that origin, the host runs it instead of waking the crewmate: the open fact carries `starting` beside `unanswered`, the view's line reads `Nothing answers at <site>, so Miko Crew is starting it again. The page shows here once it answers.`, and the page loads once the address answers, with no model asked; the check that started it loads it, once, and only while the page is still on that origin, so a page moved on meanwhile stays where it is.
 When the program exits before the address answers, or the wait runs out (the host then stops it), the outage's one wake goes to the crewmate with the command, its exit code or that the wait ran out, and the log's path, and the view says the crewmate was asked; the same outage runs it no more.
 A build the host started stops when its task's browser stops, for any reason (the captain's Stop browser, the crewmate's stop, or 30 minutes unused), unless a turn of its crewmate is running: then it is left alone, and it stops at that turn's end if the browser is still stopped (`PageStarts.stopWithBrowser`, `PageStarts.turn`).
 The crew's turn owner tells the task's browsers when each turn begins and wherever it goes idle, an ongoing personal turn included (`CrewTurns`, through the supervisor's `browsers.turn`).
-It always stops at the task's close and when Infinitary quits, whatever turn runs; the host never stops a program it did not start, and it cannot tell whose program answers at an address, so if anything answers, the page loads and nothing is started.
-A crewmate's `emit_card` with `browser_button` on a page this computer serves, with no start saved for that page's origin, goes up as asked, and its answer adds one line saying a stopped server will wake the crewmate and how to save a start instead (`startWords.missing`); a page Infinitary serves from the project and every other address add nothing.
+It always stops at the task's close and when Miko Crew quits, whatever turn runs; the host never stops a program it did not start, and it cannot tell whose program answers at an address, so if anything answers, the page loads and nothing is started.
+A crewmate's `emit_card` with `browser_button` on a page this computer serves, with no start saved for that page's origin, goes up as asked, and its answer adds one line saying a stopped server will wake the crewmate and how to save a start instead (`startWords.missing`); a page Miko Crew serves from the project and every other address add nothing.
 For a task on a computer that runs work, that computer says so beside each browser fact it sends (`unstarted`, never part of the fact a view reads), and the home reads it there.
-On a computer that runs work the start is kept and run there, the failure travels with the `unanswered` event, and the home tells it of each turn with `inf:task-browser:turn` (`page-start.md`): a turn's end is always sent, even when the home forgot the turn across a restart, and each time that computer comes back in reach the home says again whether each of its tasks' turns runs; a computer on an older build refuses the flag, and its crewmate starts its server itself.
+On a computer that runs work the start is kept and run there, the failure travels with the `unanswered` event, and the home tells it of each turn with `miko:task-browser:turn` (`page-start.md`): a turn's end is always sent, even when the home forgot the turn across a restart, and each time that computer comes back in reach the home says again whether each of its tasks' turns runs; a computer on an older build refuses the flag, and its crewmate starts its server itself.
 
 ### The crewmate beside the page
 
@@ -592,7 +592,7 @@ It reads names only: no value typed into the page and nothing inside a typed fie
 The answer also carries the page's address and title as the crewmate's own reads give them, so where the browser may hold a sign-in the address loses its query and fragment and a key in the address, a name or the title reads hidden.
 While the captain holds the browser the read hides the same, since a sign-in may be under way and the crewmate's next read comes after the return.
 Nothing is recorded by the read, and a mark waits for it, so a note never leaves without the name the read could give.
-The read is a core request every view may ask (`inf:browser:places`), and a view on another computer marks the picture it already has.
+The read is a core request every view may ask (`miko:browser:places`), and a view on another computer marks the picture it already has.
 
 A note on a page is a card note whose `page` holds the page's address and title and, as `under`, the role and name of the smallest thing the outline names around the mark's middle; its `place` is the mark and its excerpt the page's title.
 The popover shows the exact picture that will be sent, the held picture with the mark's number, and Queue keeps the note; while the captain has control it also says that sending shows this picture of the page to the crewmate.
@@ -600,7 +600,7 @@ Point at ends when the popover closes, queued or put away, and the live pictures
 A mark made while the column is folded opens it, so the note is written and waits where it will leave from.
 
 With a card beside the page, the note joins that card's queued notes and leaves as one reply on its thread, with the card's other notes.
-With no card there, it waits above the Crewmate column's message box and leaves with the box's next line, or alone: `inf:task:steer` takes the notes and their pictures as a third value, and `CrewSteer.steerFromCrewmateTab` words them after the captain's words and keeps the pictures as the line's own.
+With no card there, it waits above the Crewmate column's message box and leaves with the box's next line, or alone: `miko:task:steer` takes the notes and their pictures as a third value, and `CrewSteer.steerFromCrewmateTab` words them after the captain's words and keeps the pictures as the line's own.
 Either way the crewmate reads a Pointed at line with the page's title and address, the mark's number and place and what it is on, as `- page "Sign up" (http://127.0.0.1:5173/), mark 1, box 40,133 47×18 in the 1280×800 picture, on text "Name": …`, and gets one picture per held picture with its numbered marks drawn in.
 Marks made on the same held picture share one picture; a page that changed between two marks gives two.
 Nothing reaches the crewmate or the task's record before the captain sends, and a held picture that is never sent is forgotten with its queue.
@@ -617,7 +617,7 @@ It refuses a task with no project, one that runs on another computer, and a file
 Finding is `projectFile` (`src/core/workspace/projectPage.ts`): the folder is resolved once, then every part of the path is read without following it, so a link anywhere on the way is refused, and the end must be a regular file.
 
 The card's chrome draws the door as the browser's other door is drawn (`CardAttachment`, `src/renderer/src/cards/`): the micro label, the path and `opens in this task's browser`, and the label as a button.
-Its click asks `inf:cards:open-page` with the card's id alone, a core request every view may ask: the page opens in the task's browser on the first mate's computer, where the project folder is, and the view watches it there.
+Its click asks `miko:cards:open-page` with the card's id alone, a core request every view may ask: the page opens in the task's browser on the first mate's computer, where the project folder is, and the view watches it there.
 On a computer that controls the first mate, the button is marked off with the reason while changes are off (`docs/view.md`, "A task's browser on a view").
 The core reads the path off the card's own attachment, checks the page again in the project's folder as Settings → Projects holds it now, and asks `TaskBrowsers.openPage`, which answers the browser it opened for the view to open on.
 A refusal comes back in words the strip shows in place of the path until the next click.
@@ -637,7 +637,7 @@ The project line in the sequences document has a finished casual web project's c
 ## Taking control
 
 The captain takes a task's browser over with Take control in the view's row, and hands it back with Return control; nothing else moves it - not a click on the page, a sign-in, a redirect, Hide, a card closing or a timer.
-Both are core requests every view may ask (`inf:browser:take`, `inf:browser:return`), and both name the browser the view shows by its `session` and `generation`, so a stale view never takes or returns a newer one.
+Both are core requests every view may ask (`miko:browser:take`, `miko:browser:return`), and both name the browser the view shows by its `session` and `generation`, so a stale view never takes or returns a newer one.
 
 `BrowserControl.takeControl` (`src/core/browser/browserControl.ts`) marks the browser `taking` at once, so every crewmate command that starts from then on refuses, including one already queued behind the command running.
 The running command finishes, or fails within its 30-second bound, and its answer goes to the crewmate as usual; then the browser is `captain`.
@@ -647,7 +647,7 @@ Nothing the captain opens or downloads while the browser is `captain` goes on th
 While the captain holds it:
 
 - the crewmate's commands refuse in words, its stop too, saying the captain will hand it back and wake it once;
-- the captain's pointer, wheel and keys on the view's picture go to the page through `inf:browser:input`, a core request every view may ask, which the core answers only for the captain's own browser (`TaskBrowsers.captainInput`), as the browser protocol's own input at the page's own pixels, mapped by the size the page was laid out at for the picture drawn, never by the picture's own pixels; the editing keys of the window's own system (⌘ on a Mac, Ctrl on Linux, where Ctrl+Y redoes too) go as the page's editing commands whatever system the page runs on, paste with the words on the captain's own clipboard ("Paste" below), copy lands on the captain's own clipboard ("Copy" below), a pointer moved with a button held drags with that button, and Back, Forward and Reload move the captain's page;
+- the captain's pointer, wheel and keys on the view's picture go to the page through `miko:browser:input`, a core request every view may ask, which the core answers only for the captain's own browser (`TaskBrowsers.captainInput`), as the browser protocol's own input at the page's own pixels, mapped by the size the page was laid out at for the picture drawn, never by the picture's own pixels; the editing keys of the window's own system (⌘ on a Mac, Ctrl on Linux, where Ctrl+Y redoes too) go as the page's editing commands whatever system the page runs on, paste with the words on the captain's own clipboard ("Paste" below), copy lands on the captain's own clipboard ("Copy" below), a pointer moved with a button held drags with that button, and Back, Forward and Reload move the captain's page;
 - nothing records any of it: no timeline line, no fact, no notice, no event, and nothing the IPC layer keeps;
 - what the page says - refused requests, errors, dialogs, popups and its moves - is kept for nobody, so the crewmate never hears of the captain's time, but for one fact the captain chose to share on INF-10590's plan ("Yes, name the site and that it asked for an app, nothing more"): when a page asked to open another app, the crewmate's first look after the return says that site asked, never the address, and suggests another way to sign in or a card to the captain (`askedAppWords`, `src/core/browser/pageNotices.ts`);
 - the browser never stops for being unused, and its fact carries `control: "captain"`, which the record's Browser line reads as `you have control`; the view's row is tinted violet, Return control's dot is violet, and the notice under the row starts `The crewmate cannot see this page.`;
@@ -660,12 +660,12 @@ While the captain holds the page, a click, Tab or Go to the browser's address (�
 Enter opens what the field holds; Escape puts the page's address back and hands the keys back to the page.
 The field offers no suggestions and no history, and nothing but the page's computer sees what is typed.
 
-Enter sends `{ kind: "open", url }` on `inf:browser:input`, answered only for the captain's own browser (`CaptainInput`, `src/core/browser/captainInput.ts`) and recorded nowhere, as every other input of the captain's is.
+Enter sends `{ kind: "open", url }` on `miko:browser:input`, answered only for the captain's own browser (`CaptainInput`, `src/core/browser/captainInput.ts`) and recorded nowhere, as every other input of the captain's is.
 For a page another computer runs, the home sends it on only to a computer with the change `browser-typed-address`, and otherwise answers that the computer needs an update.
 `captainAddress` (`src/core/browser/destinations.ts`) reads what was typed as a person's browser reads it: a name on this computer (`localhost:5173`, `127.0.0.1:8080/app`) gets http, a name with a dot or a listed private site's name gets https, and a public website written with http is tried over https.
 Words with a space, a single word that names nothing, and an address of another scheme (`javascript:`, `file:`) open nothing: the line under the row says to type a web address, and no search service sees them.
 What it reads is judged by the crew's own open check (`checkOpenable`) with the private sites list as it stands, so the captain's address reaches exactly what a crewmate's open reaches ("Where a page may go").
-A refusal is the line under the row in Infinitary's words, naming the host alone, never the rest of the address, which may carry a sign-in's code.
+A refusal is the line under the row in Miko Crew's words, naming the host alone, never the rest of the address, which may carry a sign-in's code.
 An address on this computer joins the browser's `reached` origins, as a page's own move there would, so only a page at that origin reaches it; it never joins the origins a crewmate opened, which every later page reaches.
 The page then loads in the current page, and the field shows its address once the page moves.
 When the field read a public website as https - written with http or with no scheme - and that load fails, the line says the site did not answer over https and offers Open over http for the address as typed (`upgraded` from `captainAddress`; an address written with https is offered nothing).
@@ -673,7 +673,7 @@ When the field read a public website as https - written with http or with no sch
 ### Open over http
 
 The captain may open a public website over plain http, as an ordinary browser does after trying https, but only by a click while holding the page.
-The line under the row offers Open over http when a typed address did not answer over https, or when the page the captain holds rests on a website over plain http; the button sends `{ kind: "http", url }` on `inf:browser:input`, answered only for the captain's own browser (`CaptainInput.openHttp`) and recorded nowhere.
+The line under the row offers Open over http when a typed address did not answer over https, or when the page the captain holds rests on a website over plain http; the button sends `{ kind: "http", url }` on `miko:browser:input`, answered only for the captain's own browser (`CaptainInput.openHttp`) and recorded nowhere.
 For a page another computer runs, the home sends it on only to a computer with the change `browser-open-over-http`, and otherwise answers that the computer needs an update.
 `captainHttp` (`src/core/browser/destinations.ts`) reads the address over http: a name on this computer joins `reached` as a typed one does, a listed private site needs nothing more, and an address written out on a private network is refused as before.
 A public website's host and port then join the browser's `insecure` set, and the page loads over http.
@@ -712,7 +712,7 @@ A copy key empties that clipboard first, so a copy of the words already there st
 A site's write that succeeded and a copy that put words come back whatever their words, even words that computer's clipboard already held, since the captain's own clipboard may not hold them; a refused write, a copy of nothing, a copy past the cap and a picture alone answer no words.
 The captain's inputs reach each page in the order they came, so a release never overtakes the press that waits for its site's grant; each is issued without waiting for the one before it to run.
 
-A right click the page leaves to the browser, one it does not take for its own menu, answers `menu`, and the view shows the window's own Copy, Paste and Select All at the pointer (`inf:window:browser-menu`, `src/main/browserMenu.ts`).
+A right click the page leaves to the browser, one it does not take for its own menu, answers `menu`, and the view shows the window's own Copy, Paste and Select All at the pointer (`miko:window:browser-menu`, `src/main/browserMenu.ts`).
 The guard tells of that right click on the page's own protocol channel, which an input's answer does not wait for, and the page may run a command sent beside an input before the input itself.
 So each press, release and key press answers only after a round trip on that channel begun once the input's own answer came back, which arrives behind whatever the guard told.
 Copy and Select All send the page the copy and select-all keys; Paste pastes into the window, which the view hears as its own paste ("Paste" above), so the window never reads the clipboard on its own.
@@ -732,7 +732,7 @@ Until its first command after the return, and through its first read, the view's
 A browser in the captain's hands - paused for the captain's help, being taken, or the captain's - is the captain's turn: the idle ladder reads it as a witness (`browserWithCaptain`, `docs/report-sort.md`), so the crewmate is never nudged while the captain signs in, and its work posture reads as waiting for the captain.
 
 A page that crashes while the captain holds it stops as any crashed page does (`its page stopped working`), and its crewmate hears it on its next command; nothing is returned and its own crewmate is not woken, though a crewmate waiting for room under the limit is ("What a crewmate has").
-When the app quits or crashes while the captain holds it, the browser is not kept: the next run has no browser, and a request card's strip says its browser stopped when Infinitary quit.
+When the app quits or crashes while the captain holds it, the browser is not kept: the next run has no browser, and a request card's strip says its browser stopped when Miko Crew quit.
 What the captain signed in to in the kept profile stays there, listed or not, until Remove all; nothing else is kept, and the stopped view and the strip say so.
 Open again starts a fresh browser that is the crewmate's.
 
@@ -774,7 +774,7 @@ Its head keeps Point at alone at its top right, for the card's words beside the 
 The click that opened the page answers nothing, so the shell keeps the card in its list (`src/renderer/src/app/cardActions.ts`), and after Hide the stack shows the request again, its line saying the page is the captain's.
 A reply from that field rides the card's thread lane as any reply does, and its steer tells the crewmate the captain holds its browser and wrote from beside the page (`browserHeld` on `thread-reply`), so it answers from what it knows and revises the card if its steps should change.
 The crewmate may revise the request under the same id while the captain holds the browser (`CardBrowserActions.holdsRequest`); the revision redraws in the column and pauses nothing again, and a new request stays refused. ⇧⌘L (`focus.card-reply`) goes from the page to the column's field, and Go to the browser page (`browser.page`) goes back.
-Return control carries the words still in the field (`words` on `inf:browser:return`): the core keeps them for the return's one wake (`CardActions.holdReturnWords`), which may arrive from another computer after the press answers, and the wake carries them verbatim after its own words (`words` on `browser-returned`); the field empties once the return is accepted.
+Return control carries the words still in the field (`words` on `miko:browser:return`): the core keeps them for the return's one wake (`CardActions.holdReturnWords`), which may arrive from another computer after the press answers, and the wake carries them verbatim after its own words (`words` on `browser-returned`); the field empties once the return is accepted.
 A return carries words alone, so pictures, files or notes in the field go first as an ordinary reply, words and all, and a reply refused or still preparing keeps the field and the browser (`returnWordsOf` in `src/renderer/src/cards/returnWords.ts`); words past a reply's limit hold the return with a plain line.
 While a reply in the column waits on its crewmate, its waiting line is a card thread's, and putting the view aside (Hide or the minus) puts the request aside with it (`closeRecord` in `src/renderer/src/app/stackActions.ts`), so the card comes back when the answer lands, as any replied-under card does (`docs/card-threads.md`, "The waiting line"); its open-browser action opens the page again, still the captain's.
 Go to the browser page refuses with its own line while no page of the captain's is shown.
@@ -805,7 +805,7 @@ While the captain signs in, each site the page passes through, such as a separat
 Returning control from the kept profile asks one question above the page, `Your <site> sign-in stays on <computer>. Later tasks:`, naming the site the entry will be kept under, with two choices: `Use it without asking`, which leads and is picked for a site not yet listed, as the captain chose, and `Ask me each time` (`signInRuleLegend`, `ASK_EACH_TIME_LABEL`, `USE_WITHOUT_ASKING_LABEL`).
 A site the computer the browser runs on already lists starts at its rule there, which the browser's fact carries (`rule`), with Manage beside it.
 While the captain holds the browser, each page the captain opens reads its cookies again, and when they cover a name above the page's, the fact carries that wider site (`keepAs`, `SavedSignInGrants.readKeepAs`) and the question names it.
-Return control sends the displayed site and the rule (`inf:browser:return` with `site` and `automatic`); the core checks the site again, and when the site's cookies and its own origins' page storage hold something, it lists the sign-in with that rule and the pages passed through, and the browser may use it from then on (`SavedSignInGrants.keep`).
+Return control sends the displayed site and the rule (`miko:browser:return` with `site` and `automatic`); the core checks the site again, and when the site's cookies and its own origins' page storage hold something, it lists the sign-in with that rule and the pages passed through, and the browser may use it from then on (`SavedSignInGrants.keep`).
 The entry is the whole site the sign-in's cookies cover: the widest name among the cookies the page's parent shares with every name under it, such as `apple.com` for a sign-in made at `idmsa.apple.com`, otherwise the page's own host and port (`signedInSiteOf`).
 The engine never accepts a cookie on a public suffix, so this stops at the registrable domain, as a browser groups one site; the page signed in at stays among the pages passed through.
 The entry is never wider than the site the question named: a session cookie that arrived after the question last read the cookies, with no page opened since, keeps the page's own name, as the captain agreed to.
@@ -860,11 +860,11 @@ Changing it to `Ask me each time` stops later uses and leaves a browser already 
 **Settings.**
 Settings → Secrets lists them last on the main page, under Signed-in sites, in every storage state, and says they stay in each computer's own browser profile, not in protected storage, while a login added there is kept in Secrets; where this window offers no Secrets tab - a build without protected storage, or a computer that controls another - Settings → General lists them instead, after Sharing (`signInsInSecrets`).
 In Secrets, each row shows the site’s current rule and opens to the rule control and Remove.
-The list is per computer: this computer's first, under its name once other computers are listed, then each computer that runs work, with its own sites, or a line saying it could not be asked (`WebsiteSignInsSection`, `src/renderer/src/settings/`, read with `inf:browser:sign-ins`, which answers `available: false` where this build keeps no task browsers).
+The list is per computer: this computer's first, under its name once other computers are listed, then each computer that runs work, with its own sites, or a line saying it could not be asked (`WebsiteSignInsSection`, `src/renderer/src/settings/`, read with `miko:browser:sign-ins`, which answers `available: false` where this build keeps no task browsers).
 Each row shows the site with when the captain signed in there, its rule as a `Later tasks` choice and Remove.
-Remove (`inf:browser:sign-ins:remove`, `SavedSignInGrants.remove`) takes the site off that computer's list, drops its grant and recomputes the sign-in pages passed through from the entries left on every affected running browser (including one whose passed-through pages named it), reopens each kept browser's open page out of the kept profile unless its remaining grants allow every open page (reopening in the kept profile if only another open page was disallowed, and leaving a browser the captain holds until Return control), and clears the site in that computer's kept profile - its cookies, its own origins' page storage, and those of the sign-in pages it passed through and the other names under its site task browsers opened with it, where no other entry names them - so every browser using it is signed out at once, a line goes on each such task's timeline, and each crewmate is told on its next command.
-Under each computer's list, Remove all (`inf:browser:sign-ins:remove-all`, `SavedSignInGrants.removeAll`) signs that computer out of every site, including sign-ins in the kept profile that never reached the list, such as a site whose sign-in the captain abandoned or one passed through on the way: it empties the list and takes every browser's allowances at once, before anything waits, so no open finds its way back in, reopens every browser in the kept profile in an empty context of its own, signed out, then empties the kept profile - the built-in engine's partition of every cookie and every origin's site data, and Chrome's by stopping its kept Chrome and deleting its profile folder, by its path when Chrome is not switched on - and each crewmate whose browser could use a sign-in is told on its next command.
-The list, the rule (`inf:browser:sign-ins:automatic`), Remove and Remove all are core requests the captain asks from any window that controls the first mate; the first mate never changes a rule or removes a site.
+Remove (`miko:browser:sign-ins:remove`, `SavedSignInGrants.remove`) takes the site off that computer's list, drops its grant and recomputes the sign-in pages passed through from the entries left on every affected running browser (including one whose passed-through pages named it), reopens each kept browser's open page out of the kept profile unless its remaining grants allow every open page (reopening in the kept profile if only another open page was disallowed, and leaving a browser the captain holds until Return control), and clears the site in that computer's kept profile - its cookies, its own origins' page storage, and those of the sign-in pages it passed through and the other names under its site task browsers opened with it, where no other entry names them - so every browser using it is signed out at once, a line goes on each such task's timeline, and each crewmate is told on its next command.
+Under each computer's list, Remove all (`miko:browser:sign-ins:remove-all`, `SavedSignInGrants.removeAll`) signs that computer out of every site, including sign-ins in the kept profile that never reached the list, such as a site whose sign-in the captain abandoned or one passed through on the way: it empties the list and takes every browser's allowances at once, before anything waits, so no open finds its way back in, reopens every browser in the kept profile in an empty context of its own, signed out, then empties the kept profile - the built-in engine's partition of every cookie and every origin's site data, and Chrome's by stopping its kept Chrome and deleting its profile folder, by its path when Chrome is not switched on - and each crewmate whose browser could use a sign-in is told on its next command.
+The list, the rule (`miko:browser:sign-ins:automatic`), Remove and Remove all are core requests the captain asks from any window that controls the first mate; the first mate never changes a rule or removes a site.
 
 **What it cannot promise.**
 Sites end sessions on their own schedule.
@@ -890,7 +890,7 @@ The values never reach a crewmate: it asks for the typing and reads only that it
 This is for a site whose sign-in the captain does not do by hand, such as a separate account made for the crew; a code sent to a phone is not covered, and the captain signs in for that ("Signed-in sites").
 
 **Keeping it.**
-Settings → Secrets, under Signed-in sites, and on a window on another computer Settings → General, under Website sign-ins, offers Add a login (only where Secrets is offered) (`WebsiteSignInsSection`, `inf:browser:sign-ins:add-login`): the site, then the username and the password typed only in `SecretField`, and the site's rule, `Use it without asking` or `Ask me each time`.
+Settings → Secrets, under Signed-in sites, and on a window on another computer Settings → General, under Website sign-ins, offers Add a login (only where Secrets is offered) (`WebsiteSignInsSection`, `miko:browser:sign-ins:add-login`): the site, then the username and the password typed only in `SecretField`, and the site's rule, `Use it without asking` or `Ask me each time`.
 `WebLogins.add` (`src/core/browser/webLogins.ts`) keeps two hidden Secrets entries of the `web-login` consumer and lists them as the `login` of the site's entry in `WebSignIns`, with the rule on that entry (`automatic`); the entry holds only the two entries' references, never a value.
 The site is the host the captain typed, without `www.` or a path, subdomains kept (`loginSiteOf`), and a field of that host or any name under it takes the login; only for a page on this computer, `localhost` or `127.0.0.1` with its port is a site too, which the end-to-end journey uses.
 A site that already has a login replaces it and forgets the old two entries.
@@ -970,20 +970,20 @@ Its audit events go to that computer's own managed setup and cross to the home's
 
 The captain reads and drives it from the home as the captain does one here (`PlacedBrowsers` and `HomeBrowsers`, `src/core/placed/placedBrowsers.ts`):
 
-- Its fact is the one that computer last said (`inf:work:browser`), sent once each time it changes and asked for whole each time that computer comes back into reach (`inf:task-browser:facts`).
+- Its fact is the one that computer last said (`miko:work:browser`), sent once each time it changes and asked for whole each time that computer comes back into reach (`miko:task-browser:facts`).
   The record's Browser line, a card's door, the view and the idle ladder read it as they read a fact here.
-- While a view watches, that computer sends the page's pictures (`inf:work:browser-frame`), the newest one at a time, and the room a maximized view gives the page goes there.
+- While a view watches, that computer sends the page's pictures (`miko:work:browser-frame`), the newest one at a time, and the room a maximized view gives the page goes there.
 - Take control, the captain's input, Return control, Stop browser, Open again, a request card's pause and the task's close are orders to that computer (`browserOrders`, `src/shared/workBrowsers.ts`), answered there by the same rules.
   Out of reach, each is refused in words and nothing is done.
-- What that computer has the home do once - a line on the task's timeline, the crewmate's wake on a return - arrives as a work request that the conversation's ledger answers once (`inf:work:browser-event`, `docs/helper.md` "Holding a conversation").
+- What that computer has the home do once - a line on the task's timeline, the crewmate's wake on a return - arrives as a work request that the conversation's ledger answers once (`miko:work:browser-event`, `docs/helper.md` "Holding a conversation").
   Its stopped pages are kept in each task's folder there, and a page nothing answers at is checked there; the crewmate's wake for it arrives as the `unanswered` event, which that computer sends only to a home that lists the `page-unanswered` change, so an older home wakes nobody.
 - That computer keeps its own signed-in sites, in its own kept profile and its own `WebSignIns`, and nothing of a sign-in crosses between computers (`kept-sign-ins`, `src/shared/contract-changes/`).
   A crewmate's sign-in request there reaches the home on its card with its mark (`signIn` on `browserHandoff`, `browser-sign-in-mark`), and the home's request card pause sends it back, so the captain's take opens that computer's kept profile; a home without the change drops the mark, and that sign-in ends with the browser.
   The home adds that computer's name to an open browser's fact (`computer`), so the view's kept-profile words - the captions and the return question - name the computer the sign-in stays on (`signInPlace`).
-  The captain signs in to its page through the view, its Return control carries the rule (`rule` on `inf:task-browser:return`), and a request card's offer is read off its fact.
-  The click on that offer, the crewmate's mark that it failed, the Settings list, the rule, Remove and Remove all are orders to that computer (`inf:task-browser:use-sign-in`, `inf:task-browser:sign-in-failed`, `inf:task-browser:sign-ins`, `inf:task-browser:sign-in-rule`, `inf:task-browser:sign-in-remove`, `inf:task-browser:sign-in-remove-all`), answered there by the same rules.
+  The captain signs in to its page through the view, its Return control carries the rule (`rule` on `miko:task-browser:return`), and a request card's offer is read off its fact.
+  The click on that offer, the crewmate's mark that it failed, the Settings list, the rule, Remove and Remove all are orders to that computer (`miko:task-browser:use-sign-in`, `miko:task-browser:sign-in-failed`, `miko:task-browser:sign-ins`, `miko:task-browser:sign-in-rule`, `miko:task-browser:sign-in-remove`, `miko:task-browser:sign-in-remove-all`), answered there by the same rules.
   A computer without the change keeps no sign-in for later tasks, and its browsers start signed out; one with it refuses the retired copy orders in words.
-- Point at's outline read is an order to that computer (`inf:task-browser:places`), asked only of one that lists the `card-note-places` change; without it the home answers that the outline could not be read, and a mark still carries its place and its picture with no name under it and no stepping by keys.
+- Point at's outline read is an order to that computer (`miko:task-browser:places`), asked only of one that lists the `card-note-places` change; without it the home answers that the outline could not be read, and a mark still carries its place and its picture with no name under it and no stepping by keys.
   Only the read gives the page's address and title as the crewmate's own reads do, so a note made without it names the page's site alone.
 - The home's quit leaves a browser there running with its crewmate's turn; that computer's quit or restart ends it, and the home reads that it has none once that computer is back.
 
@@ -1003,7 +1003,7 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
   The rule is added to each new document in a layer and marked important, so a site's own styles do not win it back, and a dropdown can look different from the same site in another browser.
 - A certificate error, a site's sign-in box and a request for a client certificate are refused and told to the core (`HostBrowserRefusal`); a passkey request is a site's ask ("A site's asks").
 - Every page and frame believes it is in front (`Emulation.setFocusEmulationEnabled`), since its hidden window never is: a site that waits until it is looked at, or reads the clipboard only in front, works as it does in a person's browser.
-- Every page uses an ordinary Chrome user agent, without Infinitary's name and version or Electron's token; reloading and navigating keep it.
+- Every page uses an ordinary Chrome user agent, without Miko Crew's name and version or Electron's token; reloading and navigating keep it.
   The host sets it on each page through Electron, and makes it Electron's fallback (`app.userAgentFallback`) when the task browser is made, before any page opens.
   A page a website opens loads its first document with the identity its renderer and session start from, since native popup navigation ignores Electron's per-page override (`electron/electron#45897`), so the fallback is what that page shows.
   The page's protocol does not carry the identity: a command to a page opened without an opener reaches its renderer only after the first document commits, when its first script may already have run.
@@ -1026,7 +1026,7 @@ These windows are not the app's.
 ## Installed browser engines
 
 When a task opens a browser, the computer running the task tries its own Google Chrome first, then Microsoft Edge, then the built-in engine.
-Neither browser is downloaded by Infinitary, and no app setting chooses one.
+Neither browser is downloaded by Miko Crew, and no app setting chooses one.
 An installed browser is skipped if it is missing, too old, or cannot start or answer, including when a company policy prevents it.
 Too old is older than 135, the first version that draws the in-page dropdown, and on a Mac older than 156, the first version that draws a window created minimized, as every task browser's window is: an older one there runs the page but answers no picture and streams no frame.
 The app logs each refusal and the built-in page records the last reason as a typed fact (`HostBrowserEngine`, `src/core/host.ts`).
@@ -1092,7 +1092,7 @@ Windows and Linux send a link to the copy of the person's own profile, never to 
 
 When the policy key `disableBuiltInBrowserEngine` is on in the task's effective policy, its home's or the computer the browser runs on (`docs/managed-policy.md`), the built-in engine never opens a task browser: `openInEngine` (`src/main/host/engineChoice.ts`) tries the installed Chrome and Edge in their order and, when neither opens, throws `HostEngineRefused` with the last one's reason instead of falling back.
 The core reads the key before each open, and a read that fails counts as on (`installedOnly`, `src/core/browser/taskBrowserOptions.ts`).
-A computer that runs work reads its own policy and asks its home for the home's key (`inf:work:browser-policy`) before each open, true winning; a home without the `managed-browser-engine` change has no such key.
+A computer that runs work reads its own policy and asks its home for the home's key (`miko:work:browser-policy`) before each open, true winning; a home without the `managed-browser-engine` change has no such key.
 The same answer carries the home's browser rules, which that computer joins with its own (`docs/managed-policy.md`, "The crew's browser").
 That computer keeps the home's last answer, off for an older home, in `home-browser-engine.json` in its data folder for the grant it joined with, its one writer `ComputerBrowsers`; while the home does not answer, and after a restart before the home is heard again, that saved answer stands, and only a home never heard counts as on.
 An older computer that runs work never asks, so its browsers keep the built-in engine until it updates.
@@ -1177,7 +1177,7 @@ It also holds a page kept with its task: a page open at the quit read as stopped
 `cardActions.browser.test.ts` holds that the crew's turn owner tells the task's browsers when a turn begins and ends, and that `emit_card` puts the card up with that one line.
 `pageStarts.integration.test.ts` runs a start through a real shell: the owner-only kept file read again by a new run, a loopback server in the saved folder answering and stopped on request, a start that exits first with its code, and a wait that runs out stopping its group, and a start whose folder is gone failing at once with the reason in its log, the corrected start then running; a build left alone when its browser stops during a turn, kept when the browser opened again by the turn's end and stopped at the end of a turn it is still stopped at, and one stopped at once with no turn running or at a close mid-turn.
 `browsers.starts.integration.test.ts` runs a start on a computer that runs work, heard at the home: the crewmate's open running it there, the captain's Stop browser stopping it, Try it starting it again with the home's view reading it as starting, a stop during the crewmate's turn at the home leaving the build until that turn ends, a turn's end reaching that computer after the home forgot the turn and when it comes back in reach, the home reading that a page served there has no saved start, and a start that fails reaching the crewmate's wake at the home with its exit code.
-`tests/e2e/task-browser-start.spec.ts` has a crewmate open its build's page with `--start` while nothing answers, the captain's Stop browser stop the build, and the captain's Try it start it again by keys, the view saying Infinitary is starting it until the page loads, with no wake reaching the crewmate.
+`tests/e2e/task-browser-start.spec.ts` has a crewmate open its build's page with `--start` while nothing answers, the captain's Stop browser stop the build, and the captain's Try it start it again by keys, the view saying Miko Crew is starting it until the page loads, with no wake reaching the crewmate.
 `cardActions.browser.test.ts` holds the `page-unanswered` wake, once for an outage and queued while a turn runs, `wakes.words.crewmate.test.ts` its words, and `CardAttachment.test.tsx` that the press opens a stopped browser again only while it may be opened again, and a quit's line on the strip.
 It also holds the maximized view's room: the page, its pictures and its photographs at the room and back at 1280 by 800 on restore or when that view stops watching, no size from a view that does not watch, the newest room laid out at once while a command loads, never between a click finding its control and pressing it, and a browser, a second page and Open again opening at the room.
 `taskFacts.test.ts`, `TaskFacts.test.tsx` and `stackActions.test.ts` hold who is driving, the record's Browser line and the view's place on the stack.
@@ -1220,13 +1220,13 @@ Its lost-answer journey has the captain pay on a page whose confirmation never c
 
 ## When an administrator turns task browsers off
 
-If either the home or the computer running a task sets `disableBrowser`, the task cannot use Infinitary's built-in browser, Chrome or Edge.
+If either the home or the computer running a task sets `disableBrowser`, the task cannot use Miko Crew's built-in browser, Chrome or Edge.
 The browser view, shortcuts, card controls and page starts are unavailable.
 A browser on the computer enforcing the restriction closes, and any pending handoff is cancelled.
 A previously granted browser command refuses with the policy's name; integrations, files, stops and Secrets keep working where granted.
 Saved site sign-ins and private sites remain unused and can still be removed in Settings.
 Links a person clicks and account sign-ins still open in the default browser.
-The policy controls only Infinitary’s task browser, not browser tools a model provider supplies independently.
+The policy controls only Miko Crew’s task browser, not browser tools a model provider supplies independently.
 An older worker with an existing browser grant must update to keep receiving work while the restriction applies.
 A new task without a browser grant can still start.
 If a worker supports policy reporting but not enforcement, a missing current report alone does not close a browser or invalidate its existing grant.

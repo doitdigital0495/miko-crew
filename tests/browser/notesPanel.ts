@@ -36,10 +36,10 @@ export const notesFailedText = () =>
 
 export function notesWindow(answerNotes: () => unknown): FakeBridge {
   const home = subscribed(freshHome());
-  const mountAnswer = home["inf:frames:mount"];
+  const mountAnswer = home["miko:frames:mount"];
   if (typeof mountAnswer !== "function") throw new Error("the fresh home answers every mount");
-  const bridge = fakeBridge({ ...home, "inf:plugins:personal:list": { extensions: [NOTES] } });
-  bridge.answer("inf:frames:mount", (request) => {
+  const bridge = fakeBridge({ ...home, "miko:plugins:personal:list": { extensions: [NOTES] } });
+  bridge.answer("miko:frames:mount", (request) => {
     if (request.kind === "panel" && request.panel.source !== "builtin") {
       return answerNotes() as ReturnType<typeof mountAnswer>;
     }
@@ -50,7 +50,7 @@ export function notesWindow(answerNotes: () => unknown): FakeBridge {
 
 /** Words the transport and the main process carried, which a panel's place never shows. */
 export const RAW_MOUNT_WORDS = [
-  "inf:frames:mount",
+  "miko:frames:mount",
   "PanelMountError",
   "Error invoking remote method",
 ];

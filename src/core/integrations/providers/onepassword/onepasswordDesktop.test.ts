@@ -9,7 +9,7 @@ import { OnePasswordStore } from "./store";
 
 // Intent: the captain's own 1Password account links through the SDK's desktop
 // sign-in (INA-7 part second-connection): only the account name is kept, as a
-// hidden entry; Infinitary reads only linked items; a check never raises
+// hidden entry; Miko Crew reads only linked items; a check never raises
 // 1Password's prompt; a use waiting on the prompt ends unavailable after the
 // request lifetime with words naming the computer where 1Password waits; and
 // Settings says so where no app or no screen exists.
@@ -59,7 +59,7 @@ describe("1Password own-account connection", () => {
 
     const status = await binding.connectDesktop(` ${ACCOUNT} `);
     expect(status).toMatchObject({ connected: true, mode: "desktop", account: ACCOUNT });
-    // 1Password grants the whole account; Infinitary keeps no vault list and warns of none.
+    // 1Password grants the whole account; Miko Crew keeps no vault list and warns of none.
     expect(status.vaults).toEqual([]);
     expect(status.multiVault).toBe(false);
 

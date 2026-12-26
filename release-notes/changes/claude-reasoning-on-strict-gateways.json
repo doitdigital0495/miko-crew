@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "subscriptions",
       "title": "Claude reasoning profiles save on Anthropic and on strict gateways",
-      "body": "A custom API model with a Claude reasoning profile now saves on Anthropic Messages and on gateways that refuse fields they do not know. On Messages, Infinitary no longer sends per-message settings that need a beta the connection never asks for. On Chat Completions, an OpenRouter profile on any other address sends its levels as reasoning_effort. When a server still refuses a profile's settings, Save says so at the model's Reasoning field and offers Find when checking in one press.",
+      "body": "A custom API model with a Claude reasoning profile now saves on Anthropic Messages and on gateways that refuse fields they do not know. On Messages, Miko Crew no longer sends per-message settings that need a beta the connection never asks for. On Chat Completions, an OpenRouter profile on any other address sends its levels as reasoning_effort. When a server still refuses a profile's settings, Save says so at the model's Reasoning field and offers Find when checking in one press.",
       "picture": {
         "dark": "claude-reasoning-on-strict-gateways-dark.webp",
         "light": "claude-reasoning-on-strict-gateways-light.webp",

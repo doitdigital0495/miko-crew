@@ -73,11 +73,11 @@ const buttons = (id: string) =>
 
 test("the shown first mate keeps its look, and every other one is gray with Switch", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:first-mates", FIRST_MATES);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:first-mates", FIRST_MATES);
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();

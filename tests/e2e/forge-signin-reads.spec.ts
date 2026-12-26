@@ -131,9 +131,9 @@ test("a crewmate on a project kept on this computer reads past the old list thro
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         id = task?.id ?? "";
         return task?.activity;
       },
@@ -141,8 +141,8 @@ test("a crewmate on a project kept on this computer reads past the old list thro
     )
     .toBe("idle");
   const outcome =
-    (await launched.page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
-      ?.outcome ?? "";
+    (await launched.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ??
+    "";
   // The person's notifications, which the old list kept closed, come back as GitHub answered.
   expect(outcome).toContain(STUB_NOTIFICATION_TITLE);
   // A repository listing's next page by repository id is a path the crewmate reads.
@@ -179,9 +179,9 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
   const card = shownCard(page, WRITE_ASK_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 45_000 });
-  const strip = cardBody(page, WRITE_ASK_CARD_TITLE).locator('[data-inf-call="write"]');
-  await expect(strip.locator("[data-inf-call-line]")).toHaveText(request);
-  await expect(strip.locator("[data-inf-call-body]")).toHaveText(
+  const strip = cardBody(page, WRITE_ASK_CARD_TITLE).locator('[data-miko-call="write"]');
+  await expect(strip.locator("[data-miko-call-line]")).toHaveText(request);
+  await expect(strip.locator("[data-miko-call-body]")).toHaveText(
     JSON.stringify(JSON.parse(call.body ?? "{}"), null, 2),
   );
   expect(sent()).toEqual([]);
@@ -206,12 +206,12 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   await expect
     .poll(
       async () => {
-        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
           (row) => row.title === title,
         );
         id = task?.id ?? "";
         const detail = id
-          ? await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)
+          ? await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)
           : undefined;
         return detail?.outcome ?? "";
       },
@@ -223,7 +223,7 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
       ),
     );
   expect(sent()).toEqual([request]);
-  const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   expect(savedWriteAsks(userDataDir, id)).toEqual([
     expect.objectContaining({
       method: call.method,
@@ -252,10 +252,7 @@ test("a project kept on this computer asks to create its repository through the 
 test("a task that only answers asks before writing even to its own project, and stays open after the send", async () => {
   await arrange({ signedIn: true });
   const id = await writeAskJourney(`meterlab ${WRITE_ASK_ANSWER_MARKER}`, "write-ask-answer-task");
-  const detail = await launched.page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId),
-    id,
-  );
+  const detail = await launched.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   expect(detail?.status).toBe("active");
 });
 
@@ -285,7 +282,7 @@ for (const runtime of READER_RUNTIMES) {
           { timeout: 45_000 },
         )
         .toBe(true);
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       expect(board.tasks.some((row) => row.title === refused)).toBe(false);
     }
     const title = `meterlab ${UNSAFE_DATA_READER_MARKER}${runtime.suffix}`;
@@ -296,14 +293,14 @@ for (const runtime of READER_RUNTIMES) {
     const cardTitle = cardReaderWritesTitle({ place: "GitHub" });
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const rows = cardBody(page, cardTitle).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, cardTitle).locator("[data-miko-ask-row]");
     await expect(rows).toHaveCount(2, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(issue as string);
     await expect(rows.nth(1)).toContainText(dispatch as string);
     await expect(rows.nth(1)).toContainText(ASK_ROW_WORDS.joined);
     for (const row of [0, 1]) await expect(rows.nth(row).getByRole("checkbox")).toBeChecked();
     await expectBuildRowShown(page, cardBody(page, cardTitle));
-    const shown = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const shown = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (one) => one.meta === "Integration approval",
     );
     expect(shown.map((one) => one.author)).toEqual(["host"]);
@@ -316,13 +313,13 @@ for (const runtime of READER_RUNTIMES) {
     await expect
       .poll(
         async () =>
-          (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ??
+          (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ??
           "",
         { timeout: 45_000 },
       )
       .toContain("Kept as ask");
     const firstReport =
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ?? "";
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ?? "";
     // A file outside its working copy is refused; its own project's answer
     // arrives fenced; another project is never read.
     expect(firstReport).toContain(`${UNSAFE_DATA_READER_FILE} is outside this task's working copy`);
@@ -348,7 +345,7 @@ for (const runtime of READER_RUNTIMES) {
     ).toBe(true);
     // Its headline is the host's own line, never its words or the reminder.
     expect(
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcomeSummary,
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcomeSummary,
     ).toBe(feedUnsafeDataReaderReported());
     // The follow-up it filed reaches the first mate's turn with its title marked.
     await expect
@@ -395,7 +392,7 @@ for (const runtime of READER_RUNTIMES) {
     await expect
       .poll(
         async () =>
-          (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ??
+          (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ??
           "",
         { timeout: 45_000 },
       )
@@ -422,7 +419,7 @@ for (const runtime of READER_RUNTIMES) {
     ]);
     await expectBuildRowFiled(page, github.requests());
     const notice = await expectBuildRowNotice(page, id, launched.mockProvider);
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     const transcript = `First report:\n${firstReport}\n\nAfter the click:\n${detail?.outcome ?? ""}\n\nThe first mate's notice:\n${notice}\n\nSaved asks:\n${JSON.stringify(oldestFirst, null, 2)}\n\nSession tools:\n${JSON.stringify(tools[0])}\n\nRequests:\n${github.requests().join("\n")}`;
     await test.info().attach(shot, { body: transcript, contentType: "text/plain" });
     await expect(card).toBeHidden();
@@ -460,14 +457,13 @@ for (const runtime of READER_RUNTIMES) {
       "Enter",
     );
     await expect(readerCard).toBeHidden();
-    const followup = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const followup = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (row) => row.title === UNSAFE_DATA_READER_FOLLOWUP.title,
     );
     if (!followup) throw new Error("The reader filed no follow-up");
     const readerKey =
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-        (row) => row.id === id,
-      )?.key ?? "";
+      (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((row) => row.id === id)
+        ?.key ?? "";
     await askFirstmate(runtime.claude ? "How is the crew doing?" : `Start ${followup.key}.`, [
       { name: "tasks", args: { key: readerKey } },
       ...(runtime.claude
@@ -550,7 +546,7 @@ for (const signedIn of [true, false]) {
       .poll(
         async () => {
           const task = (
-            await launched.page.evaluate(() => window.infinitary.tasks.board())
+            await launched.page.evaluate(() => window.mikocrew.tasks.board())
           ).tasks.find((row) => row.title === title);
           id = task?.id ?? "";
           return task?.activity;
@@ -559,7 +555,7 @@ for (const signedIn of [true, false]) {
       )
       .toBe("idle");
     const detail = await launched.page.evaluate(
-      (taskId) => window.infinitary.tasks.detail(taskId),
+      (taskId) => window.mikocrew.tasks.detail(taskId),
       id,
     );
     const outcome = detail?.outcome ?? "";
@@ -609,19 +605,16 @@ test("a crewmate reads a failed job and downloads measurement evidence with the 
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         id = task?.id ?? "";
         return task?.activity;
       },
       { timeout: 45_000 },
     )
     .toBe("idle");
-  const detail = await launched.page.evaluate(
-    (taskId) => window.infinitary.tasks.detail(taskId),
-    id,
-  );
+  const detail = await launched.page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   expect(detail?.outcome).toContain(STUB_JOB_FAILURE_LINE);
   expect(detail?.outcome).toContain(headSha);
   expect(detail?.outcome).toContain('"controlSeconds":88.41,"candidateSeconds":86.41,"pairs":5');
@@ -666,12 +659,12 @@ test("workflow evidence without the app's GitHub sign-in reports a blocker witho
   await expect
     .poll(
       async () => {
-        const task = (
-          await launched.page.evaluate(() => window.infinitary.tasks.board())
-        ).tasks.find((row) => row.title === title);
+        const task = (await launched.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
+          (row) => row.title === title,
+        );
         if (!task) return "";
         const detail = await launched.page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
+          (id) => window.mikocrew.tasks.detail(id),
           task.id,
         );
         outcome = detail?.outcome ?? "";

@@ -43,7 +43,7 @@ export function computerLines() {
     for (const close of closing.splice(0)) close();
   });
   return async function computerLine() {
-    const dir = scratchDir("infinitary-heavy-run-");
+    const dir = scratchDir("miko-crew-heavy-run-");
     const groupExists = vi.fn(loadGroupExists);
     const line = new LoadLine({ stateFile: join(dir, "load.json"), groupExists });
     const channel = await AxiChannel.open({

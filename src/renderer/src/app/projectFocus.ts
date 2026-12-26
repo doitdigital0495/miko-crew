@@ -146,7 +146,7 @@ export function heldProjectFocus(): string | null {
 }
 
 /**
- * The project the conversation's reads ask for (`inf:conversation:thread`,
+ * The project the conversation's reads ask for (`miko:conversation:thread`,
  * docs/project-focus.md): the focus that holds, once the board is read.
  * Before then the saved focus may name a project that lost its pill, and
  * as the stack holds nothing back until the board is read, the

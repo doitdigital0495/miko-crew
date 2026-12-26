@@ -98,53 +98,53 @@ export async function otherMac(
   /** What each Mac's window said of its work half, by the Mac the connection named. */
   const workSetups: { view: string | undefined; report: unknown }[] = [];
   /** What each computer's window said of itself, newest last: whether it is in front and whether someone is there. */
-  const windowSaid: { channel: "inf:window:front" | "inf:window:someone-here"; said: unknown }[] =
+  const windowSaid: { channel: "miko:window:front" | "miko:window:someone-here"; said: unknown }[] =
     [];
   /** Each window's answer to an ask this Mac sent it, by the ask's id. */
   const windowAnswers: { id: string; answer: unknown }[] = [];
   const dispatch = (async (channel, args, actor, viewer) => {
     asked.push(channel);
-    if (channel === "inf:view:answer") {
+    if (channel === "miko:view:answer") {
       const [id, answer] = args as [string, unknown];
       windowAnswers.push({ id, answer });
       return { ok: true };
     }
-    if (channel === "inf:window:front" || channel === "inf:window:someone-here") {
+    if (channel === "miko:window:front" || channel === "miko:window:someone-here") {
       windowSaid.push({ channel, said: (args as unknown[])[0] });
       return { ok: true };
     }
-    if (channel === "inf:devices:work-setup") {
+    if (channel === "miko:devices:work-setup") {
       workSetups.push({
         view: actor?.kind === "captain" ? actor.view : undefined,
         report: (args as unknown[])[0],
       });
       return { ok: true };
     }
-    if (viewer && channel === "inf:browser:watch")
+    if (viewer && channel === "miko:browser:watch")
       return views.watch(viewer, (args as string[])[0] as string);
-    if (viewer && channel === "inf:browser:unwatch") {
+    if (viewer && channel === "miko:browser:unwatch") {
       views.unwatch(viewer, (args as string[])[0] as string);
       return { ok: true };
     }
-    if (viewer && channel === "inf:browser:size") {
+    if (viewer && channel === "miko:browser:size") {
       const [taskId, size] = args as [string, null];
       views.size(viewer, taskId, size);
       return { ok: true };
     }
-    if (channel === "inf:cards:list") return stage.cards;
-    if (channel === "inf:cards:sync") {
+    if (channel === "miko:cards:list") return stage.cards;
+    if (channel === "miko:cards:sync") {
       const version = await cardStackVersion(stage.cards);
       return { stale: version !== (args as unknown[])[0], version };
     }
-    if (channel === "inf:integrations:sign-in-return") {
+    if (channel === "miko:integrations:sign-in-return") {
       returns.push((args as unknown[])[0]);
       return { status: 200, page: "Signed in to Google." };
     }
-    if (channel === "inf:settings:notifications:get") return stage.notifications;
+    if (channel === "miko:settings:notifications:get") return stage.notifications;
     const said = answerInOwnWords(channel);
     if (said !== undefined) return said;
-    if (channel === "inf:plugins:files") return stage.panel;
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:plugins:files") return stage.panel;
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -152,7 +152,7 @@ export async function otherMac(
         protocolVersion: "1.59.0",
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:shell:preferences")
+    if (channel === "miko:shell:preferences")
       return {
         ...DEFAULT_SHELL_PREFERENCES,
         appearance: { ...DEFAULT_SHELL_PREFERENCES.appearance, theme: "light", size: 125 },
@@ -163,7 +163,7 @@ export async function otherMac(
   const port = await claimedPort();
   const at = `127.0.0.1:${port}`;
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-shell-other-"), "devices"),
+    dir: join(scratchDir("miko-crew-shell-other-"), "devices"),
     onProblem: () => {},
     // It offers only its own loopback port, never this computer's network:
     // its welcome's addresses are what a view dials again once it quits, and a
@@ -193,7 +193,7 @@ export async function otherMac(
     windowSaid,
     windowAnswers,
     /** The newest word a window said on `channel`, or undefined while none has. */
-    lastSaid: (channel: "inf:window:front" | "inf:window:someone-here") =>
+    lastSaid: (channel: "miko:window:front" | "miko:window:someone-here") =>
       windowSaid.filter((each) => each.channel === channel).at(-1)?.said,
     events,
     pairing,
@@ -215,7 +215,7 @@ export async function otherMac(
       ) ?? false,
     show: (cards: Card[]) => {
       stage.cards = cards;
-      events.emit("inf:cards", cards);
+      events.emit("miko:cards", cards);
     },
     link: async (kind: DeviceKind = "view") => {
       const { link } = pairing.invite({ kind, at });
@@ -283,7 +283,7 @@ export function ownCore(): OwnCore {
   const goodbye = vi.fn(async () => {});
   // A first mate just started, with nothing done yet (`FirstRunView.untouched`), as at a first launch.
   const dispatch = vi.fn((async (channel) =>
-    channel === "inf:app:first-run"
+    channel === "miko:app:first-run"
       ? { gateOpen: true, firstTurnAt: null, untouched: true }
       : { ownCore: channel }) as CoreDispatch);
   const tailscale = {

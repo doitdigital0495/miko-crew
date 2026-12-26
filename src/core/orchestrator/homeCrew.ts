@@ -580,7 +580,7 @@ export function startHomeCrew({
     broadcastCards: (cards) => {
       notifier.observe(cards);
       emit(
-        "inf:cards",
+        "miko:cards",
         cards.map((card) =>
           card.taskId && browserDisabled(card.taskId) ? withoutBrowserAttachment(card) : card,
         ),
@@ -595,7 +595,7 @@ export function startHomeCrew({
     // the captain is looking at the card he typed under.
     broadcastThread: (thread) => {
       scheduleWorkPresentation();
-      emit("inf:cards:thread", thread);
+      emit("miko:cards:thread", thread);
     },
   });
   githubGateway.presentReaderAsksWith(

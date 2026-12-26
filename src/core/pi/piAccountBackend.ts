@@ -71,7 +71,7 @@ export type PiAccountBackendOptions = {
  * backend is a registration rather than a fork of the vault.
  *
  * One account = one Pi auth file, hence one ModelRuntime. Pi mints and
- * refreshes the credential inside that file; Infinitary owns only the path and
+ * refreshes the credential inside that file; Miko Crew owns only the path and
  * its 0600 mode.
  */
 export class PiAccountBackend implements AccountBackend {

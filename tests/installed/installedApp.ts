@@ -74,7 +74,7 @@ async function appWindow(browser: Browser): Promise<Page> {
       async () => {
         for (const page of browser.contexts().flatMap((context) => context.pages())) {
           const bridged = await page
-            .evaluate(() => typeof window.infinitary?.app?.healthcheck === "function")
+            .evaluate(() => typeof window.mikocrew?.app?.healthcheck === "function")
             .catch(() => false);
           if (bridged) {
             found = page;
@@ -102,7 +102,7 @@ function homeEnv(homeDir: string): Record<string, string> {
   }
   return {
     HOME: homeDir,
-    TMPDIR: scratchDir("infinitary-installed-tmp-"),
+    TMPDIR: scratchDir("miko-crew-installed-tmp-"),
     XDG_CONFIG_HOME: join(homeDir, ".config"),
     XDG_CACHE_HOME: join(homeDir, ".cache"),
     XDG_DATA_HOME: join(homeDir, ".local", "share"),
@@ -126,8 +126,8 @@ export async function launchInstalled(
   } = {},
 ): Promise<InstalledApp> {
   const own = options.ownDataDir;
-  const userDataDir = own ?? scratchDir("infinitary-installed-data-");
-  const homeDir = own ? "" : scratchDir("infinitary-installed-home-");
+  const userDataDir = own ?? scratchDir("miko-crew-installed-data-");
+  const homeDir = own ? "" : scratchDir("miko-crew-installed-home-");
   const mockProvider =
     options.reuseMockProvider ?? (await startMockProvider({ scenarios: options.scenarios }));
   if (own) rmSync(join(own, "DevToolsActivePort"), { force: true });
@@ -135,7 +135,7 @@ export async function launchInstalled(
     mkdirSync(join(userDataDir, "auth"), { recursive: true });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mockProvider.port));
     // A fresh data folder would carry the update check's active mark and count this test
-    // as a computer using Infinitary (docs/sharing.md): mark today already.
+    // as a computer using Miko Crew (docs/sharing.md): mark today already.
     writeFileSync(
       join(userDataDir, ACTIVE_MARK_FILE),
       JSON.stringify({ schemaVersion: 1, ...pacificDay(Date.now()) }),

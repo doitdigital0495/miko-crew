@@ -4,7 +4,7 @@
       "id": "joined-ubuntu-package-update",
       "kind": "fix",
       "title": "Update an Ubuntu work computer from Devices",
-      "body": "If your joined Ubuntu computer uses the Infinitary package, Update can use its Remote Login address to install the new package. Devices waits to see the new version running before it reports success.",
+      "body": "If your joined Ubuntu computer uses the Miko Crew package, Update can use its Remote Login address to install the new package. Devices waits to see the new version running before it reports success.",
       "area": "devices",
       "picture": {
         "dark": "joined-ubuntu-package-update-dark.webp",

@@ -19,7 +19,7 @@ afterEach(async () => {
 });
 
 async function start() {
-  const root = scratchDir("infinitary-helper-clock-");
+  const root = scratchDir("miko-crew-helper-clock-");
   const accountsDir = join(root, "accounts");
   mkdirSync(accountsDir, { recursive: true });
   writeFileSync(

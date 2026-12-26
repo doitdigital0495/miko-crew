@@ -53,7 +53,7 @@ describe("a task's own branch", () => {
   });
 
   it("leaves a commit only on the task's branch out of the change's range", async () => {
-    const root = scratchDir("infinitary-task-own-branch-range-");
+    const root = scratchDir("miko-crew-task-own-branch-range-");
     const bare = join(root, "elsewhere.git");
     const folder = join(root, "folder");
     execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
@@ -106,7 +106,7 @@ describe("merging a change that goes into its task's own branch", () => {
   async function merged(into?: string) {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
-    const root = scratchDir("infinitary-task-own-branch-merge-");
+    const root = scratchDir("miko-crew-task-own-branch-merge-");
     const repos = new RepoRegistry(db, join(root, "fleet"));
     seedProject(db, {
       id: "repo-meter",
@@ -186,7 +186,7 @@ describe("merging a change that goes into its task's own branch", () => {
 // Done's merged-commit read looks.
 describe("the review of work that goes into its own branch", () => {
   it("measures the change from the task's branch and counts that branch's commits as merged", async () => {
-    const dir = scratchDir("infinitary-task-own-branch-review-");
+    const dir = scratchDir("miko-crew-task-own-branch-review-");
     const run = (...args: string[]) =>
       git(dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args);
     const write = (file: string, text: string) => writeFileSync(join(dir, file), text);
@@ -205,7 +205,7 @@ describe("the review of work that goes into its own branch", () => {
     run("commit", "-q", "-m", "fix: read the meter");
     const head = run("rev-parse", "HEAD");
     run("checkout", "-q", "main");
-    const root = scratchDir("infinitary-task-own-branch-copies-");
+    const root = scratchDir("miko-crew-task-own-branch-copies-");
     const workspace = new WorkspaceService(
       {
         worktreesDir: join(root, "worktrees"),

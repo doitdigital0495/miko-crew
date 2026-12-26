@@ -10,9 +10,9 @@ import { escapeCardText } from "./cardText";
  * where the project lives (FI3-1571; design skill `ResponseCard`, "What the
  * click sends"): the author words the why, the host draws exactly what the
  * click does from its own record, so no prompt asks an agent to copy it and
- * a body cannot get it wrong. Each strip carries `data-inf-call` naming its
- * kind, its call line `data-inf-call-line` and a write's body
- * `data-inf-call-body`; the frame stylesheet gives `.inf-call` its look.
+ * a body cannot get it wrong. Each strip carries `data-miko-call` naming its
+ * kind, its call line `data-miko-call-line` and a write's body
+ * `data-miko-call-body`; the frame stylesheet gives `.miko-call` its look.
  */
 
 /**
@@ -32,10 +32,10 @@ const RELEASE_FILE_CALLS: Record<
 /** What the captain's yes on the marked action is kept as, drawn by the host after the lint. */
 export function allowsStrip(label: string, covers: string): string {
   return [
-    '<section class="inf-call" data-inf-call="allows">',
-    `<div class="inf-call-k">${escapeCardText(label)} is kept as your yes to</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(covers.trim())}</div>`,
-    '<p class="inf-muted">It holds for the rest of this task, its review, a retry on a stronger model and any task that takes over its work. Tell the first mate to take it back.</p>',
+    '<section class="miko-call" data-miko-call="allows">',
+    `<div class="miko-call-k">${escapeCardText(label)} is kept as your yes to</div>`,
+    `<div class="miko-call-line" data-miko-call-line>${escapeCardText(covers.trim())}</div>`,
+    '<p class="miko-muted">It holds for the rest of this task, its review, a retry on a stronger model and any task that takes over its work. Tell the first mate to take it back.</p>',
     "</section>",
   ].join("");
 }
@@ -54,11 +54,11 @@ export function gateStrip(label: string, call: { tool: string; input: string }):
     // An input that is not JSON, kept as its runtime's own text, is shown as it was kept.
   }
   return [
-    '<section class="inf-call" data-inf-call="gate">',
-    `<div class="inf-call-k">${escapeCardText(m.cardGateStripHeading({ label }))}</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(call.tool)}</div>`,
-    `<pre data-inf-call-body>${escapeCardText(input)}</pre>`,
-    `<p class="inf-muted">${escapeCardText(m.cardGateStripNote())}</p>`,
+    '<section class="miko-call" data-miko-call="gate">',
+    `<div class="miko-call-k">${escapeCardText(m.cardGateStripHeading({ label }))}</div>`,
+    `<div class="miko-call-line" data-miko-call-line>${escapeCardText(call.tool)}</div>`,
+    `<pre data-miko-call-body>${escapeCardText(input)}</pre>`,
+    `<p class="miko-muted">${escapeCardText(m.cardGateStripNote())}</p>`,
     "</section>",
   ].join("");
 }
@@ -69,19 +69,19 @@ export function skipRulesStrip(review: MergeReview, place: string): string {
   const rows = [
     ...skips.rules.map(
       (rule) =>
-        `<li data-inf-skip="rule">${escapeCardText(rule.rule)} <span class="inf-muted">· rule set ${escapeCardText(rule.ruleset)}</span></li>`,
+        `<li data-miko-skip="rule">${escapeCardText(rule.rule)} <span class="miko-muted">· rule set ${escapeCardText(rule.ruleset)}</span></li>`,
     ),
     ...skips.failedChecks.map(
       (name) =>
-        `<li data-inf-skip="check">failed check <span class="inf-mono">${escapeCardText(name)}</span></li>`,
+        `<li data-miko-skip="check">failed check <span class="miko-mono">${escapeCardText(name)}</span></li>`,
     ),
   ];
   return [
-    '<div class="inf-call" data-inf-call="merge">',
-    `<div class="inf-call-k">Your click merges this on ${escapeCardText(place)}, once</div>`,
-    `<div class="inf-call-line" data-inf-call-line>#${review.number} at ${escapeCardText(review.headSha.slice(0, 7))} · squash · skipping</div>`,
+    '<div class="miko-call" data-miko-call="merge">',
+    `<div class="miko-call-k">Your click merges this on ${escapeCardText(place)}, once</div>`,
+    `<div class="miko-call-line" data-miko-call-line>#${review.number} at ${escapeCardText(review.headSha.slice(0, 7))} · squash · skipping</div>`,
     rows.length ? `<ul>${rows.join("")}</ul>` : "",
-    `<p class="inf-muted">${escapeCardText(place)} says your sign-in may skip each rule. Nothing merges before your click, and a changed pull request merges nothing.</p>`,
+    `<p class="miko-muted">${escapeCardText(place)} says your sign-in may skip each rule. Nothing merges before your click, and a changed pull request merges nothing.</p>`,
     "</div>",
   ].join("");
 }
@@ -94,9 +94,9 @@ export function writeAskStrip(ask: WriteAsk): string {
   if (ask.kind === "integration") return integrationAskStrip(ask);
   if (ask.kind === "web")
     return [
-      '<div class="inf-call" data-inf-call="write">',
-      `<div class="inf-call-k">Your click opens this page on ${escapeCardText(ask.place)} once, signed out</div>`,
-      `<div class="inf-call-line" data-inf-call-line>${escapeCardText(`GET ${ask.url}`)}</div>`,
+      '<div class="miko-call" data-miko-call="write">',
+      `<div class="miko-call-k">Your click opens this page on ${escapeCardText(ask.place)} once, signed out</div>`,
+      `<div class="miko-call-line" data-miko-call-line>${escapeCardText(`GET ${ask.url}`)}</div>`,
       "</div>",
     ].join("");
   // A Build row is drawn only on its approval card, which no crewmate card repeats.
@@ -113,20 +113,20 @@ export function writeAskStrip(ask: WriteAsk): string {
   const through = ask.via === "account" ? "It goes through your github.com sign-in." : "";
   const file =
     ask.file !== undefined
-      ? `<p>A file from this task's working copy. It is read only when you click.</p><pre data-inf-call-body>${escapeCardText(ask.file)}</pre>`
+      ? `<p>A file from this task's working copy. It is read only when you click.</p><pre data-miko-call-body>${escapeCardText(ask.file)}</pre>`
       : "";
   const fileCalls = RELEASE_FILE_CALLS[ask.kind];
   const calls = fileCalls && ask.file !== undefined ? fileCalls(ask.path, ask.file) : undefined;
   const steps = calls ? [`PUT ${calls.put}`, `POST ${calls.link}`] : undefined;
   const callLine = (steps ?? [`${ask.method} ${ask.path}`])
-    .map((step) => `<div class="inf-call-line" data-inf-call-line>${escapeCardText(step)}</div>`)
+    .map((step) => `<div class="miko-call-line" data-miko-call-line>${escapeCardText(step)}</div>`)
     .join("");
   return [
-    '<div class="inf-call" data-inf-call="write">',
-    `<div class="inf-call-k">Your click sends this to ${escapeCardText(ask.place)}, once</div>`,
+    '<div class="miko-call" data-miko-call="write">',
+    `<div class="miko-call-k">Your click sends this to ${escapeCardText(ask.place)}, once</div>`,
     callLine,
-    body !== undefined ? `<pre data-inf-call-body>${escapeCardText(body)}</pre>` : file,
-    `<p class="inf-muted">Nothing is sent before your click.${through ? ` ${through}` : ""}</p>`,
+    body !== undefined ? `<pre data-miko-call-body>${escapeCardText(body)}</pre>` : file,
+    `<p class="miko-muted">Nothing is sent before your click.${through ? ` ${through}` : ""}</p>`,
     "</div>",
   ].join("");
 }
@@ -154,15 +154,15 @@ function feedbackAskStrip(ask: ForgeWriteAsk, feedback: FeedbackAskFacts): strin
     ? m.feedbackStripAccount({ login: feedback.login })
     : m.feedbackStripNoAccount();
   return [
-    '<div class="inf-call" data-inf-call="write" data-inf-call-feedback>',
-    `<div class="inf-call-k">${escapeCardText(m.feedbackStripHeading({ place: ask.place }))}</div>`,
+    '<div class="miko-call" data-miko-call="write" data-miko-call-feedback>',
+    `<div class="miko-call-k">${escapeCardText(m.feedbackStripHeading({ place: ask.place }))}</div>`,
     `<p>${escapeCardText(where)}</p>`,
     feedback.commentOn === undefined
-      ? `<p data-inf-call-title><strong>${escapeCardText(feedback.title)}</strong></p>`
+      ? `<p data-miko-call-title><strong>${escapeCardText(feedback.title)}</strong></p>`
       : "",
-    `<pre data-inf-call-body>${escapeCardText(text)}</pre>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(`${ask.method} ${ask.path}`)}</div>`,
-    `<p class="inf-muted">${escapeCardText(account)}</p>`,
+    `<pre data-miko-call-body>${escapeCardText(text)}</pre>`,
+    `<div class="miko-call-line" data-miko-call-line>${escapeCardText(`${ask.method} ${ask.path}`)}</div>`,
+    `<p class="miko-muted">${escapeCardText(account)}</p>`,
     "</div>",
   ].join("");
 }
@@ -180,11 +180,11 @@ function integrationAskStrip(ask: IntegrationAsk): string {
     // Kept as checked; the service only keeps JSON text.
   }
   return [
-    '<div class="inf-call" data-inf-call="write">',
-    `<div class="inf-call-k">Your click runs this on ${escapeCardText(ask.place)}, once</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(ask.action)}</div>`,
-    `<pre data-inf-call-body>${escapeCardText(input)}</pre>`,
-    `<p class="inf-muted">Nothing runs before your click. It runs with your ${escapeCardText(ask.place)} sign-in.</p>`,
+    '<div class="miko-call" data-miko-call="write">',
+    `<div class="miko-call-k">Your click runs this on ${escapeCardText(ask.place)}, once</div>`,
+    `<div class="miko-call-line" data-miko-call-line>${escapeCardText(ask.action)}</div>`,
+    `<pre data-miko-call-body>${escapeCardText(input)}</pre>`,
+    `<p class="miko-muted">Nothing runs before your click. It runs with your ${escapeCardText(ask.place)} sign-in.</p>`,
     "</div>",
   ].join("");
 }

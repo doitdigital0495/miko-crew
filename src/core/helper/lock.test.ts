@@ -8,7 +8,7 @@ import { FolderBusyError, folderHolder, lockFolder } from "./lock";
 
 describe("the data folder's lock", () => {
   it("makes the folder private and names the process that holds it", () => {
-    const dir = join(scratchDir("infinitary-helper-lock-"), "helper");
+    const dir = join(scratchDir("miko-crew-helper-lock-"), "helper");
     const release = lockFolder(dir, { pid: 4242, alive: (pid) => pid === 4242 });
     expect(statSync(dir).mode & 0o777).toBe(0o700);
     expect(statSync(join(dir, "running.lock")).mode & 0o777).toBe(0o600);
@@ -19,7 +19,7 @@ describe("the data folder's lock", () => {
   });
 
   it("refuses a second process while the first is running", () => {
-    const dir = scratchDir("infinitary-helper-lock-");
+    const dir = scratchDir("miko-crew-helper-lock-");
     const release = lockFolder(dir, { pid: 100, alive: () => true });
     expect(() => lockFolder(dir, { pid: 200, alive: () => true })).toThrow(FolderBusyError);
     try {
@@ -32,7 +32,7 @@ describe("the data folder's lock", () => {
   });
 
   it("refuses to take a folder twice in one process", () => {
-    const dir = scratchDir("infinitary-helper-lock-");
+    const dir = scratchDir("miko-crew-helper-lock-");
     const release = lockFolder(dir);
     expect(() => lockFolder(dir)).toThrow(FolderBusyError);
     release();
@@ -40,7 +40,7 @@ describe("the data folder's lock", () => {
   });
 
   it("takes over a lock whose process is gone", () => {
-    const dir = scratchDir("infinitary-helper-lock-");
+    const dir = scratchDir("miko-crew-helper-lock-");
     writeFileSync(join(dir, "running.lock"), "100\n");
     const release = lockFolder(dir, { pid: 200, alive: (pid) => pid === 200 });
     expect(readFileSync(join(dir, "running.lock"), "utf8")).toBe("200\n");
@@ -48,7 +48,7 @@ describe("the data folder's lock", () => {
   });
 
   it("lets go only of its own lock", () => {
-    const dir = scratchDir("infinitary-helper-lock-");
+    const dir = scratchDir("miko-crew-helper-lock-");
     const release = lockFolder(dir, { pid: 100, alive: () => false });
     // Another process took it over meanwhile.
     writeFileSync(join(dir, "running.lock"), "300\n");

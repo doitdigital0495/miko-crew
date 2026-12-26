@@ -14,11 +14,11 @@ import type { CoreServices } from "../coreServices";
 import { crewmateCardPicturesDir } from "../paths";
 
 type MediaChannel =
-  | "inf:cards:picture"
-  | "inf:cards:typeface"
-  | "inf:cards:media"
-  | "inf:cards:data"
-  | "inf:cards:log";
+  | "miko:cards:picture"
+  | "miko:cards:typeface"
+  | "miko:cards:media"
+  | "miko:cards:data"
+  | "miko:cards:log";
 type MediaHandlers = {
   [C in MediaChannel]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>>;
 };
@@ -29,7 +29,7 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a picture a card names, for a view's frames
     // (docs/view.md). Located from the minted name alone, as the frame
     // scheme locates it; a refusal names no path.
-    "inf:cards:picture": async (name) => {
+    "miko:cards:picture": async (name) => {
       const picture = parseCardPictureFileName(name);
       if (!picture) throw new Error("That is not the name of a card picture.");
       let bytes: Buffer;
@@ -46,7 +46,7 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a project font a preview names, for a view's
     // frames (docs/view.md), located from the minted name alone as a
     // picture is; a refusal names no path.
-    "inf:cards:typeface": async (name) => {
+    "miko:cards:typeface": async (name) => {
       const typeface = parseCardTypefaceFileName(name);
       if (!typeface) throw new Error("That is not the name of a card's font.");
       let bytes: Buffer;
@@ -64,7 +64,7 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // the bridge for it (docs/card-authoring.md, "Data by reference") in a
     // window, a view or a phone: located from the minted name alone, as a
     // picture is; a refusal names no path.
-    "inf:cards:data": async (name) => {
+    "miko:cards:data": async (name) => {
       const data = parseCardDataFileName(name);
       if (!data) throw new Error("That is not the name of a card's data file.");
       let text: string;
@@ -82,7 +82,7 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a proof log a merge card names, for a view's or
     // a phone's log reader (docs/card-authoring.md "Proof logs"), located
     // from the kept name alone as a picture is; a refusal names no path.
-    "inf:cards:log": async (name) => {
+    "miko:cards:log": async (name) => {
       const log = parseCardLogFileName(name);
       if (!log) throw new Error("That is not the name of a proof log.");
       let bytes: Buffer;
@@ -103,7 +103,7 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // A piece of the home's own copy of a card's demo recording, for a
     // view's picture viewer (docs/view.md): located from the minted name
     // alone, read from the offset asked and no further than the file.
-    "inf:cards:media": async (name, offset, length) => {
+    "miko:cards:media": async (name, offset, length) => {
       const recording = parseCardMediaFileName(name);
       if (!recording) throw new Error("That is not the name of a card's recording.");
       const path = join(

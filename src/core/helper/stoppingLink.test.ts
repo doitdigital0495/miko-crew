@@ -44,9 +44,9 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
   it("leaves the home and finishes its stop while the home holds the tool's request", async () => {
     const at = await placed();
     await at.open();
-    const report = at.home.hold("inf:work:report");
+    const report = at.home.hold("miko:work:report");
     model([{ tools: [{ name: "report", args: { text: "Held at the home." } }] }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await report.reached;
 
     const stopping = at.stopComputer();
@@ -57,7 +57,7 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
       // may have done it, never that it went unanswered.
       const record = readTree(join(at.dataDir, "tasks"));
       expect(record).toContain(
-        `the change may already be done. ${changeRecoveryCheck("inf:work:report")}`,
+        `the change may already be done. ${changeRecoveryCheck("miko:work:report")}`,
       );
       expect(record).not.toContain("so the request ended unanswered");
     } finally {
@@ -96,7 +96,7 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
     const at = await placed({ tools: [late] });
     await at.open();
     model([{ tools: [{ name: "late", args: {} }] }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await running;
 
     const tasks = new PlacedTasks(at.dataDir);
@@ -107,7 +107,7 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
         .toBe(true);
       release();
       expect(await settlesWithin(stopping, PROMPT_MS), "the stop finished").toBe(true);
-      expect(at.home.effects.some((effect) => effect.channel === "inf:work:progress")).toBe(false);
+      expect(at.home.effects.some((effect) => effect.channel === "miko:work:progress")).toBe(false);
     } finally {
       release();
       await stopping;
@@ -132,9 +132,9 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
     });
     const at = await placed({ tools: [local], letGoMs: 1_000 });
     await at.open();
-    const events = at.home.hold("inf:work:events");
+    const events = at.home.hold("miko:work:events");
     model([{ tools: [{ name: "local", args: {} }] }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await events.reached;
 
     try {
@@ -171,7 +171,7 @@ describe("a computer that runs work, stopping while a crewmate's tool call is in
     const at = await placed({ tools: [stuck], letGoMs });
     await at.open();
     model([{ tools: [{ name: "stuck", args: {} }] }]);
-    await at.order("inf:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:1", task: TASK, text: "Go." }]);
     await running;
 
     // The limit is a timer on the event loop's millisecond clock, which can

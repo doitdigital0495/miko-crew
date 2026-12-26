@@ -13,7 +13,7 @@ import type { DeviceTailscale, PhoneTailscale, TailscaleStatus } from "@shared/t
  * - `signing-in`: built-in Tailscale is on and waits for its sign-in.
  * - `off`: none of these.
  * - `unknown`: it cannot say, such as a phone or a computer on an older
- *   Infinitary; never a gap.
+ *   Miko Crew; never a gap.
  *
  * A phone (`phone-tailscale`) is `on` while Tailscale in its app runs, `app`
  * while it holds a private-network address, and `off` otherwise.

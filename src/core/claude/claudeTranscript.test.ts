@@ -21,7 +21,7 @@ describe.each([locateClaudeTranscript, locateClaudeTranscriptAsync])("%s", (loca
   });
 
   it("finds the transcript under the encoded cwd", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("miko-crew-claude-cfg-");
     const cwd = "/w/fleet/demo/.worktrees/ab12";
     const dir = join(configDir, "projects", encodeClaudeProjectDir(cwd));
     mkdirSync(dir, { recursive: true });
@@ -31,7 +31,7 @@ describe.each([locateClaudeTranscript, locateClaudeTranscriptAsync])("%s", (loca
   });
 
   it("falls back to scanning the project dirs when the encoding differs", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("miko-crew-claude-cfg-");
     const dir = join(configDir, "projects", "some-future-encoding");
     mkdirSync(dir, { recursive: true });
     const file = join(dir, "sess-2.jsonl");
@@ -40,7 +40,7 @@ describe.each([locateClaudeTranscript, locateClaudeTranscriptAsync])("%s", (loca
   });
 
   it("returns null before the client has written anything", async () => {
-    const configDir = scratchDir("infinitary-claude-cfg-");
+    const configDir = scratchDir("miko-crew-claude-cfg-");
     expect(await locate({ configDir, cwd: "/w", sessionId: "sess-3" })).toBeNull();
     mkdirSync(join(configDir, "projects", "-w"), { recursive: true });
     expect(await locate({ configDir, cwd: "/w", sessionId: "sess-3" })).toBeNull();
@@ -49,7 +49,7 @@ describe.each([locateClaudeTranscript, locateClaudeTranscriptAsync])("%s", (loca
 
 // INF-2248: rolling sessions must discover missing/renamed paths without a synchronous project walk.
 it("shares asynchronous discovery, keeps found paths and retries a missing or removed file", async () => {
-  const configDir = scratchDir("infinitary-claude-lookup-");
+  const configDir = scratchDir("miko-crew-claude-lookup-");
   const cwd = "/work/crew";
   const lookup = new ClaudeTranscriptLookup(configDir, cwd);
   expect(await lookup.find("session")).toBeNull();
@@ -81,10 +81,10 @@ it("shares asynchronous discovery, keeps found paths and retries a missing or re
 // INF-6587's approved plan: the person's connection carries the first mate's turns on Claude's own
 // client too, which the client finishes writing after the app's copy was made.
 it("reads the first mate seat's session from the client's own transcript while it holds more than the app's copy", () => {
-  const recordDir = scratchDir("infinitary-seat-records-");
-  const configDir = scratchDir("infinitary-claude-cfg-");
+  const recordDir = scratchDir("miko-crew-seat-records-");
+  const configDir = scratchDir("miko-crew-claude-cfg-");
   // The seat's home as the app names it; the client names its folder after the resolved one.
-  const home = scratchDir("infinitary-seat-home-");
+  const home = scratchDir("miko-crew-seat-home-");
   const session = "5f0c2a4e-1111-4222-8333-944455556666";
   const prompt = {
     type: "user",

@@ -9,7 +9,7 @@ import {
   type FreezeLine,
   freezeIncidentSchema,
   freezeWake,
-  infinitaryProject,
+  mikoCrewProject,
 } from "./freezeRecorder";
 import { FreezeTally, type VersionSummary } from "./freezeTally";
 import { isFreezeRecorderEnabled } from "./watchdog";
@@ -59,7 +59,7 @@ describe("whether a build runs the freeze recorder", () => {
 describe("the project a freeze's fix goes to", () => {
   it("defaults to the release build's active source", () => {
     const own = project("infinitary", `https://github.com/${releaseConfig.repository}`);
-    expect(infinitaryProject([project("meter", "https://github.com/acme/meter"), own])).toBe(own);
+    expect(mikoCrewProject([project("meter", "https://github.com/acme/meter"), own])).toBe(own);
   });
 
   it.each([
@@ -69,13 +69,13 @@ describe("the project a freeze's fix goes to", () => {
     const other = project("other", `https://github.com/infinitary-labs/${inactive}`);
     const own = project("inf", `git@github.com:Infinitary-Labs/${active}.git`);
     const repository = `infinitary-labs/${active}`;
-    expect(infinitaryProject([other, own], repository)).toBe(own);
-    expect(infinitaryProject([other], repository)).toBeUndefined();
+    expect(mikoCrewProject([other, own], repository)).toBe(own);
+    expect(mikoCrewProject([other], repository)).toBeUndefined();
   });
 
   it("is none when no project lives there, such as a fork or a project kept on this Mac", () => {
     expect(
-      infinitaryProject([
+      mikoCrewProject([
         project("fork", "https://github.com/someone/infinitary"),
         project("local", null),
         project("tap", "https://github.com/infinitary-labs/homebrew-tap"),
@@ -90,7 +90,7 @@ describe("the first mate's wake about a version's freezes", () => {
 
   /** A version's summary from the tally, as the next version's first start takes it (INF-3044). */
   async function summaryOf(lines: FreezeIncident[], version = VERSION): Promise<VersionSummary> {
-    const path = join(scratchDir("infinitary-freeze-wake-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-wake-"), "freeze-tally.json");
     const old = new FreezeTally(path, version);
     old.startRun();
     old.ran(10 * 60_000);

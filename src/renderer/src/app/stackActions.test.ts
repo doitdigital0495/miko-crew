@@ -204,7 +204,7 @@ describe("stack visibility (WI-18)", () => {
     const reply = vi.fn(async () => {
       throw new Error("Card is closed");
     });
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     try {
       state().setReplyDraft("a", "why?");
       const focus = state().focusRequest;
@@ -225,7 +225,7 @@ describe("stack visibility (WI-18)", () => {
     const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
     state().applyCards([item]);
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply, list: async () => [] } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply, list: async () => [] } } });
     try {
       state().setReplyDraft("a", "hello");
       useIntakeStore.setState({ pending: { b: [{ id: "f1", name: "other.txt" }] } });
@@ -249,7 +249,7 @@ describe("stack visibility (WI-18)", () => {
     const reply = vi.fn(async () => {
       throw new Error("not sent");
     });
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     try {
       state().setReplyDraft("a", "x".repeat(CARD_REPLY_MAX_CHARS));
       for (let i = 0; i < 4; i++) state().attachReplyPaste("a", "log".repeat(3000));
@@ -295,7 +295,7 @@ describe("stack visibility (WI-18)", () => {
         refuse = reject;
       });
       const reply = vi.fn(() => collected);
-      vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+      vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
       try {
         const sending = state().sendReply(
           "a",
@@ -334,7 +334,7 @@ describe("stack visibility (WI-18)", () => {
         }),
     );
     vi.stubGlobal("window", {
-      infinitary: { cards: { reply: () => response }, app: { firstRun } },
+      mikocrew: { cards: { reply: () => response }, app: { firstRun } },
     });
     try {
       const sending = state().sendReply("a");
@@ -360,7 +360,7 @@ describe("stack visibility (WI-18)", () => {
       { name: "look", values: ['{"tiltDeg":57}'], changed: true, json: true as const },
     ];
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     try {
       state().setReplyDraft("a", "build it as adjusted");
       const collect = vi.fn(async () => {
@@ -387,7 +387,7 @@ describe("stack visibility (WI-18)", () => {
     const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
     state().applyCards([item]);
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     try {
       const tooLong = "x".repeat(CARD_REPLY_MAX_CHARS + 1);
       state().setReplyDraft("a", tooLong);
@@ -415,7 +415,7 @@ describe("stack visibility (WI-18)", () => {
     const b = ready("b", { actions: DECIDE });
     state().applyCards([a, b]);
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply } } });
     try {
       state().setReplyDraft("a", "why this answer?");
       await state().sendReply("a");
@@ -664,7 +664,7 @@ describe("stack visibility (WI-18)", () => {
     expect(state().unreadCardIds).toEqual(["c"]);
     const sent = [{ id: 1, cardId: "b", who: "captain" as const, text: "why", at: 1 }];
     const reply = vi.fn(async () => ({ cardId: "b", messages: sent }));
-    vi.stubGlobal("window", { infinitary: { cards: { reply }, firstRun: undefined } });
+    vi.stubGlobal("window", { mikocrew: { cards: { reply }, firstRun: undefined } });
     try {
       state().setReplyDraft("b", "why");
       await state().sendReply("b");
@@ -882,7 +882,7 @@ describe("stack visibility (WI-18)", () => {
       return response;
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { minimize: async () => ({ ok: true }), list } },
+      mikocrew: { cards: { minimize: async () => ({ ok: true }), list } },
     });
     const old = ready("note", {
       minimized: true,
@@ -941,7 +941,7 @@ describe("a click on a card's notification", () => {
     const asked = card({ id: "asked", status: "ready" });
     const takeNotified = vi.fn(async () => ({ cardId: "asked" as string | null }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { takeNotified, list: async () => [first, asked] } },
+      mikocrew: { cards: { takeNotified, list: async () => [first, asked] } },
     });
     state().applyCards([first]);
     expect(shownId()).toBe("first");
@@ -1079,7 +1079,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     const other = ready("other", { minimized: true });
     const minimize = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { minimize, list: async () => [retry, other] } },
+      mikocrew: { cards: { minimize, list: async () => [retry, other] } },
     });
     state().applyCards([retry, other]);
     toggleCardsAside(state());
@@ -1096,7 +1096,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     const other = ready("other");
     const close = vi.fn(async (_id: string) => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { close, minimize: close, list: async () => [retry, other] } },
+      mikocrew: { cards: { close, minimize: close, list: async () => [retry, other] } },
     });
     state().applyCards([retry, other]);
     state().putEveryCardAside();
@@ -1117,7 +1117,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     const close = vi.fn((_id: string, _submission?: unknown) => answered);
     const minimize = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { close, minimize, list: async () => owned } },
+      mikocrew: { cards: { close, minimize, list: async () => owned } },
     });
     state().applyCards(owned);
     focus.on = "repo-inf";
@@ -1164,7 +1164,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
       return { ok: true as const };
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { minimize, list: async () => owned } },
+      mikocrew: { cards: { minimize, list: async () => owned } },
     });
     useShellStore.setState({ cardView: "list", listOpen: false });
     state().applyCards(owned);
@@ -1335,7 +1335,7 @@ describe("past cards on the card stack", () => {
 
   it("supplies the turn hint while shown: only its card id, never a task or a visible card", async () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({
       cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
       records: [{ pastCardId: "old-plan" }, { taskId: "t1" }],
@@ -1419,7 +1419,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
 
   it("points the turn at its task while shown, as the record does", async () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     shell().openBrowserView("t2");
     shell().setInputText("how is the check going?");
     shell().submit();
@@ -1435,7 +1435,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
 
   it("opens from a card's live attachment with the card unanswered behind it, and Hide returns to it", () => {
     const act = vi.fn();
-    vi.stubGlobal("window", { infinitary: { cards: { act } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { act } } });
     const first = card({ id: "first", status: "ready", actions: DECIDE, title: "First" });
     const tryIt = card({
       id: "try",
@@ -1473,7 +1473,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
   // "should be consistent with how normal card threads behave".
   it("puts a docked request waiting on its crewmate's answer aside with the view, so it comes back with the answer", async () => {
     const minimize = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { infinitary: { cards: { minimize, list: async () => [] } } });
+    vi.stubGlobal("window", { mikocrew: { cards: { minimize, list: async () => [] } } });
     const request = (awaiting?: "answer") =>
       card({
         id: "ask",

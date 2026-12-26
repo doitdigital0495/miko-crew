@@ -43,7 +43,7 @@ describe("a waiting client held on a computer that runs work", () => {
     expect(await kept.placed.letGoIdle()).toBe(false);
     expect(kept.orders).toEqual([
       {
-        channel: "inf:session:detach",
+        channel: "miko:session:detach",
         args: [{ orderId: expect.stringMatching(/^detach:/), task: "t-1", idle: true }],
       },
     ]);

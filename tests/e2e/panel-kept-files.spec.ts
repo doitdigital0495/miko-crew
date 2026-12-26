@@ -31,7 +31,7 @@ async function settled(page: Page) {
 
 /** The panel's server keeps the file at `path` through the app, as its own action does. */
 function keep(page: Page, path: string, name?: string) {
-  return page.evaluate(([panel, input]) => window.infinitary.plugins.invoke(panel, "keep", input), [
+  return page.evaluate(([panel, input]) => window.mikocrew.plugins.invoke(panel, "keep", input), [
     PANEL,
     { path, ...(name === undefined ? {} : { name }) },
   ] as const);
@@ -46,7 +46,7 @@ function keep(page: Page, path: string, name?: string) {
  * copies go when the panel is removed.
  */
 test("a panel shows the PDF and video its server kept in the app's viewer, only on the captain's press", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-panel-kept-files-");
+  const userDataDir = scratchDir("miko-crew-e2e-panel-kept-files-");
   seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
   const kept = join(appPathsFor(userDataDir).panelFilesDir, PANEL);
   const evidence =
@@ -130,7 +130,7 @@ test("a panel shows the PDF and video its server kept in the app's viewer, only 
 
     // Section: removing the panel lets its copies go.
     const removed = await page.evaluate(
-      (panel) => window.infinitary.plugins.personal.remove(panel),
+      (panel) => window.mikocrew.plugins.personal.remove(panel),
       PANEL,
     );
     expect(removed).toMatchObject({ removed: true });

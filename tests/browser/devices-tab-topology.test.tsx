@@ -28,14 +28,14 @@ test("pages known peers and keeps their details and questions when switching lay
     })),
   ];
   const bridge = fakeBridge(await freshHome());
-  bridge.answer("inf:devices:list", () => peers);
-  bridge.answer("inf:devices:addresses", () => ({
+  bridge.answer("miko:devices:list", () => peers);
+  bridge.answer("miko:devices:addresses", () => ({
     ...ADDRESSES,
     addresses: [...ADDRESSES.addresses, { address: "100.101.8.7", network: "private" }],
   }));
   const copy = { deviceId: MINI.id, state: "away", copyAt: 1 } as const;
-  bridge.answer("inf:standby:list", () => ({ standbys: [copy] }));
-  bridge.answer("inf:standby:saved-addresses", (id) =>
+  bridge.answer("miko:standby:list", () => ({ standbys: [copy] }));
+  bridge.answer("miko:standby:saved-addresses", (id) =>
     id === MINI.id
       ? [
           { address: "192.168.1.51:47623", network: "local" },
@@ -139,7 +139,7 @@ test("pages known peers and keeps their details and questions when switching lay
   expect(home.getAttribute("aria-pressed")).toBe("true");
   const ways = await shown("[data-device-ways]");
   expect(ways.querySelector("[data-device-way]")?.getAttribute("data-device-way")).toBe("private");
-  expect(bridge.requests("inf:standby:saved-addresses")).toEqual([]);
+  expect(bridge.requests("miko:standby:saved-addresses")).toEqual([]);
   await userEvent.click(page.getByRole("button", { name: "Next", exact: true }));
   await expect.poll(() => map.querySelectorAll("[data-device-select]").length).toBe(5);
   await userEvent.click(page.getByRole("button", { name: "Previous", exact: true }));
@@ -160,8 +160,8 @@ test("pages known peers and keeps their details and questions when switching lay
   const keep = page.getByRole("button", { name: "Keep it", exact: true });
   await keep.click();
   await gone("[data-device-removing]");
-  expect(bridge.requests("inf:devices:remove")).toEqual([]);
-  bridge.push("inf:standby:views", { standbys: [] });
+  expect(bridge.requests("miko:devices:remove")).toEqual([]);
+  bridge.push("miko:standby:views", { standbys: [] });
   await gone("[data-device-saved-addresses]");
   await page.viewport(730, 940);
   // Too narrow for its lines' words, the map falls back to List with every device
@@ -171,7 +171,7 @@ test("pages known peers and keeps their details and questions when switching lay
   await userEvent.click(await rowAction("mini", "remove"));
   await shown('[data-device-removing="mini"]');
   bridge.push(
-    "inf:devices",
+    "miko:devices",
     peers.filter((peer) => peer.id !== MINI.id),
   );
   await expect.poll(() => home.getAttribute("aria-pressed")).toBe("true");
@@ -187,7 +187,7 @@ test("pages known peers and keeps their details and questions when switching lay
   };
   const withMini = (device: DeviceView) =>
     peers.map((peer) => (peer.id === device.id ? device : peer));
-  bridge.push("inf:devices", withMini(local));
+  bridge.push("miko:devices", withMini(local));
   const mini = await shown('[data-device-select="mini"]');
   expect(mini.getAttribute("aria-pressed")).toBe("false");
   await gone('[data-device-removing="mini"]');
@@ -198,17 +198,17 @@ test("pages known peers and keeps their details and questions when switching lay
     }),
   );
   await shown('[data-device-address-change="mini"]');
-  bridge.push("inf:devices", withMini({ ...local, heldOnLocalNetwork: false }));
+  bridge.push("miko:devices", withMini({ ...local, heldOnLocalNetwork: false }));
   await gone('[data-device-address-change="mini"]');
   await userEvent.click(await shown('[data-device-select="air"]'));
   const restored = { ...local, name: "Workshop" };
-  bridge.push("inf:devices", withMini(restored));
+  bridge.push("miko:devices", withMini(restored));
   await expect.poll(() => mini.title).toBe(restored.name);
   expect(document.querySelector('[data-device-select="air"]')?.getAttribute("aria-pressed")).toBe(
     "true",
   );
   await gone('[data-device-address-change="mini"]');
-  expect(bridge.requests("inf:devices:remove")).toEqual([]);
+  expect(bridge.requests("miko:devices:remove")).toEqual([]);
 
   // Use the same mounted window: this browser fixture installs a single bridge.
   const retry: DeviceView = {
@@ -219,7 +219,7 @@ test("pages known peers and keeps their details and questions when switching lay
   const localized = [...Array.from({ length: 9 }, (_, i) => ({ ...AIR, id: `peer-${i}` })), retry];
   await page.viewport(1330, 940);
   try {
-    bridge.answer("inf:devices:list", () => localized);
+    bridge.answer("miko:devices:list", () => localized);
     setCurrentLanguage("de");
     await userEvent.click(await shown('[data-settings-tab="devices"]'));
     const next = page.getByRole("button", { name: m.settingsDevicesMapNext(), exact: true });
@@ -239,12 +239,12 @@ test("pages known peers and keeps their details and questions when switching lay
     expect(retryTile.textContent).toContain(m.settingsDevicesSettingUp());
 
     // Revisit exactly the rejected status with Map focused, not the pager.
-    bridge.push("inf:devices", [...localized.slice(0, -1), { ...STUDIO, inReach: true }]);
+    bridge.push("miko:devices", [...localized.slice(0, -1), { ...STUDIO, inReach: true }]);
     await shown('[data-layout="map"] [data-device-select="studio"]');
     const mapControl = page.getByRole("button", { name: m.settingsDevicesMapMode(), exact: true });
     (await mapControl.element()).focus();
     await expect.element(mapControl).toHaveFocus();
-    bridge.push("inf:devices", localized);
+    bridge.push("miko:devices", localized);
     await shown('[data-layout="list"]');
     await expect.element(list).toHaveFocus();
     expect((await shown('[data-device-select="peer-0"]')).getAttribute("aria-pressed")).toBe(

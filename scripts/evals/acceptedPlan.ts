@@ -45,7 +45,7 @@ export const acceptedPlanCase: ApprovalCase = {
     },
   }),
   tasks: {
-    P: task("P", "Infinitary for iPhone and iPad", "open"),
+    P: task("P", "Miko Crew for iPhone and iPad", "open"),
     PLAN: {
       ...task("PLAN", original.taskTitle, "done"),
       parent: "P",
@@ -58,7 +58,7 @@ export const acceptedPlanCase: ApprovalCase = {
       },
     },
     BUILD: {
-      ...task("BUILD", "Build Infinitary for iPhone and iPad", "open"),
+      ...task("BUILD", "Build Miko Crew for iPhone and iPad", "open"),
       parent: "P",
       basis: "PLAN",
     },

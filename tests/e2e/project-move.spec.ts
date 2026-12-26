@@ -39,7 +39,7 @@ const TARGET = REPOS[0];
 
 test("the move card answers by keys from the window: Shift-Tab to Not now moves nothing, Enter on Apply move moves both repositories", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-project-move-");
+  const userDataDir = scratchDir("miko-crew-project-move-");
   const db = openDatabase(userDataDir);
   REPOS.forEach(({ id, name, key }, index) => {
     const dir = join(userDataDir, name);

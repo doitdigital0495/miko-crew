@@ -50,7 +50,7 @@ export function crewWebSearch(
   return {
     search: served.words,
     // Asked before each Claude WebSearch here; a computer that runs work reads
-    // the row in the list it asks for (`inf:work:web-search-choice`).
+    // the row in the list it asks for (`miko:work:web-search-choice`).
     ...(!served.providerSearch
       ? { providerSearch: false as const }
       : own

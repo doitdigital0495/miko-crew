@@ -51,16 +51,16 @@ const approval = () => document.querySelector<HTMLElement>("[data-custom-reader-
 
 test("a reader-only edit is typed under the token command, shown whole beside it, and saves with no model check", async () => {
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": { destination: SAVED.baseUrl, network: "public" },
-    "inf:accounts:custom:connect": (input: CustomApiConnectInput) => ({
+    "miko:accounts:custom:profiles": [],
+    "miko:accounts:custom:address": { destination: SAVED.baseUrl, network: "public" },
+    "miko:accounts:custom:connect": (input: CustomApiConnectInput) => ({
       view: { ...DRAFT, allowanceReader: input.allowanceReader },
       listed: [{ id: "hub-model", context: 200_000, output: 4096 }],
     }),
-    "inf:accounts:custom:save": () => ({ ...SAVED, allowanceReader: TEAM_READER }),
-    "inf:accounts:custom:cancel": { ok: true },
+    "miko:accounts:custom:save": () => ({ ...SAVED, allowanceReader: TEAM_READER }),
+    "miko:accounts:custom:cancel": { ok: true },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -94,11 +94,11 @@ test("a reader-only edit is typed under the token command, shown whole beside it
     // Section: Save sends the reader with the token command and checks no model.
     await userEvent.click(button(mount, "Save"));
     await expect.poll(() => closed).toBe(true);
-    const [sent] = bridge.requests("inf:accounts:custom:connect")[0] as [CustomApiConnectInput];
+    const [sent] = bridge.requests("miko:accounts:custom:connect")[0] as [CustomApiConnectInput];
     expect(sent.tokenCommand).toEqual(TOKEN_COMMAND);
     expect(sent.allowanceReader).toBe(TEAM_READER);
-    expect(bridge.requests("inf:accounts:custom:check")).toEqual([]);
-    expect(bridge.requests("inf:accounts:custom:save")).toEqual([[DRAFT.draftId, false]]);
+    expect(bridge.requests("miko:accounts:custom:check")).toEqual([]);
+    expect(bridge.requests("miko:accounts:custom:save")).toEqual([[DRAFT.draftId, false]]);
   } finally {
     root.unmount();
     mount.remove();
@@ -152,10 +152,10 @@ test("a work computer's reader connection shows that computer's reading with a R
     },
   };
   const bridge = fakeBridge({
-    "inf:devices:shown": { shown: true },
-    "inf:devices:sign-ins": [work],
+    "miko:devices:shown": { shown: true },
+    "miko:devices:sign-ins": [work],
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
@@ -175,10 +175,10 @@ test("a work computer's reader connection shows that computer's reading with a R
 test("Settings shows a reader connection's reading with a Reader tag, and none without a reader", async () => {
   let saved: CustomApiView = SAVED;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:custom:list", () => [saved]);
-  bridge.answer("inf:accounts:list", [ACCOUNT]);
-  bridge.answer("inf:quota:snapshot", READ);
-  bridge.answer("inf:quota:opened", null);
+  bridge.answer("miko:accounts:custom:list", () => [saved]);
+  bridge.answer("miko:accounts:list", [ACCOUNT]);
+  bridge.answer("miko:quota:snapshot", READ);
+  bridge.answer("miko:quota:opened", null);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

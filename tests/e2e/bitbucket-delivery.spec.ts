@@ -86,7 +86,7 @@ async function send(page: Page, text: string) {
  * (`docs/forge.md`, "Bitbucket pull requests").
  */
 async function openedOnBitbucket() {
-  const userDataDir = scratchDir("infinitary-bitbucket-delivery-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-delivery-");
   const bare = join(userDataDir, "bitbucket-field-notes.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const dir = join(userDataDir, "field-notes");
@@ -131,13 +131,13 @@ async function openedOnBitbucket() {
     await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
     const card = shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (row) => row.title === title,
     );
     if (!task) throw new Error("The crewmate's task is missing");
     const branch = task.repo?.branch ?? "";
     expect(branch).not.toBe("");
-    const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+    const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
     return {
       launched,
       page,
@@ -197,7 +197,7 @@ test("a crewmate opens a pull request on bitbucket.org, its build statuses read 
     await expect(facts.checks).toContainText(
       reading ? checkSnapshotState(reading) : "missing check reading",
     );
-    expect(await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id)).toMatchObject({
+    expect(await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id)).toMatchObject({
       delivery: { changeLabel: "#1", prNumber: 1, prUrl: webUrl, ci: "green", headSha: sentUp },
     });
     if (pictures) {
@@ -231,7 +231,7 @@ test("a crewmate opens a pull request on bitbucket.org, its build statuses read 
       },
     ]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), task.id))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id))
       .toMatchObject({ status: "done", closedReason: "merged" });
   } finally {
     await opened.close();
@@ -267,7 +267,7 @@ async function seededMerge(
   crewVerdict?: "ready" | "red",
   signedIn = true,
 ) {
-  const userDataDir = scratchDir("infinitary-bitbucket-merge-");
+  const userDataDir = scratchDir("miko-crew-bitbucket-merge-");
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
@@ -358,7 +358,7 @@ async function seededMerge(
   await expandDock(page, "activity");
   await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
   const key = await taskKey(page, "Sync the notes");
-  const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   return {
     page,
     key,

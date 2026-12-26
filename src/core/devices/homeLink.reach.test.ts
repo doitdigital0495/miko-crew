@@ -39,7 +39,7 @@ describe("a window's answer to your devices' check before a move", () => {
     const window = { deviceId: grant.deviceId, name: "MacBook Air" };
     const addresses = [`127.0.0.1:${listening}`, `127.0.0.1:${closed}`];
     const answers = async (pin: string) => {
-      const reply = windows.ask(window, "inf:devices:reach", [{ addresses, pin }], undefined, {
+      const reply = windows.ask(window, "miko:devices:reach", [{ addresses, pin }], undefined, {
         change: HOME_MOVE_REACH_DEVICES_CHANGE,
         waitMs: DEVICE_REACH_WAIT_MS,
       });
@@ -50,10 +50,10 @@ describe("a window's answer to your devices' check before a move", () => {
         live?.payload,
         grant.deviceId,
         (asked, args) =>
-          asked === "inf:devices:reach"
+          asked === "miko:devices:reach"
             ? answerReachAsk(args)
             : Promise.reject(new Error(`not asked: ${asked}`)),
-        (id, said) => air.link.invoke("inf:view:answer", [id, said]),
+        (id, said) => air.link.invoke("miko:view:answer", [id, said]),
       );
       return reply;
     };
@@ -76,7 +76,7 @@ describe("a window's answer to your devices' check before a move", () => {
       },
     });
 
-    // A window on an Infinitary without the change reads not checked, and is sent nothing.
+    // A window on a Miko Crew without the change reads not checked, and is sent nothing.
     const olderGrant = await at.join("Mac Studio");
     const older = follow(olderGrant, { changes: [WINDOW_ASKS] });
     older.link.start();
@@ -84,7 +84,7 @@ describe("a window's answer to your devices' check before a move", () => {
     await expect(
       windows.ask(
         { deviceId: olderGrant.deviceId, name: "Mac Studio" },
-        "inf:devices:reach",
+        "miko:devices:reach",
         [{ addresses, pin: mini.pin }],
         undefined,
         { change: HOME_MOVE_REACH_DEVICES_CHANGE, waitMs: DEVICE_REACH_WAIT_MS },

@@ -233,7 +233,7 @@ export const steerEventDataSchema = z.object({
    * The kept copies of the pictures the captain sent with it (docs/composer.md,
    * "Pictures you sent"): the lane row that also names them is deleted once
    * delivered, so this is the line's lasting link. Never sent to a view
-   * (`taskDetail`), which reads them through `inf:pictures:sent`.
+   * (`taskDetail`), which reads them through `miko:pictures:sent`.
    */
   pictures: z.array(attachmentRefSchema).optional(),
   /**

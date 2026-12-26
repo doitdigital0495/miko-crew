@@ -12,4 +12,4 @@ No other sentence changes; the line grows by about 12 tokens.
 
 The one altered served sentence, marked:
 
-- Kept, meaning unchanged and widened: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, inbox for the Infinitary command, … at the Bank setup, or at the MCP form filled in." now reads "… bank for read-only bank accounts, clickup for ClickUp, inbox for the Infinitary command, … at the Bank setup, at the ClickUp setup, or at the MCP form filled in."
+- Kept, meaning unchanged and widened: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, inbox for the Miko Crew command, … at the Bank setup, or at the MCP form filled in." now reads "… bank for read-only bank accounts, clickup for ClickUp, inbox for the Miko Crew command, … at the Bank setup, at the ClickUp setup, or at the MCP form filled in."

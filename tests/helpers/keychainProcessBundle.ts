@@ -7,7 +7,7 @@ import { scratchDir } from "./scratchDirs";
 /** Bundle the real process protocol with a scratch reader; no production test switch. */
 export async function bundleKeychainProcess(readerSource: string): Promise<string> {
   const root = resolve(import.meta.dirname, "../..");
-  const outDir = scratchDir("infinitary-keychain-process-");
+  const outDir = scratchDir("miko-crew-keychain-process-");
   const entry = join(outDir, "entry.ts");
   writeFileSync(
     entry,

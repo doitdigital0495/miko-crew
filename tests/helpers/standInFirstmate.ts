@@ -104,7 +104,7 @@ export function standInFirstmate(
   // On Linux the copy is one AppImage file, which carries its marker and
   // its stand-in curl inside itself; on a Mac it is a bundle beside them.
   const linux = process.platform === "linux";
-  const bundle = join(scratchDir("infinitary-remote-app-"), STAND_IN_APP);
+  const bundle = join(scratchDir("miko-crew-remote-app-"), STAND_IN_APP);
   const curlLines = [`printf "curl: %s\\n" "$*" >> ${shellWord(record)}`, '/usr/bin/curl "$@"'];
   if (!linux) {
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });

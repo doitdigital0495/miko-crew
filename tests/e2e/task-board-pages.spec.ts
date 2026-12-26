@@ -175,12 +175,12 @@ function seedBusyBoard(userDataDir: string): void {
 }
 
 const detail = (page: Page, id: string): Promise<TaskDetail> =>
-  page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 const keyOf = async (page: Page, id: string) => (await detail(page, id)).key;
 
 test("with 60 in the backlog and 300 done this week, the board pages every lane and the keys reach every task", async () => {
   test.setTimeout(240_000);
-  const userDataDir = scratchDir("infinitary-task-board-pages-");
+  const userDataDir = scratchDir("miko-crew-task-board-pages-");
   seedBusyBoard(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;
@@ -191,7 +191,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
   try {
     await resizeWindow(app, page, { width: 1600, height: 900 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length, {
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length, {
         timeout: 30_000,
       })
       .toBe(DONE + 3 + BACKLOG + 7 + 4 + 4);
@@ -363,7 +363,7 @@ test("with 60 in the backlog and 300 done this week, the board pages every lane 
       await focusOn(boardTile(page, second));
       await expect.poll(() => focusedTileKey(page)).toBe(second);
       // Another surface queues it underneath.
-      await page.evaluate(() => window.infinitary.task.run("b-1", "queue-task"));
+      await page.evaluate(() => window.mikocrew.task.run("b-1", "queue-task"));
       await expect.poll(() => focusedTileKey(page)).toBe(third);
       await expect(boardLive(page)).toContainText(second);
       await expect(boardViewCount(page, "backlog")).toHaveText(String(BACKLOG - 1));

@@ -74,7 +74,7 @@ async function expectPlaceKept(page: Page, scroller: () => Locator, top: number)
 // INF-513: the captain lost a card's scroll offset by paging away and back.
 test("paging away from a live card and back keeps its reading place", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-scroll-repro-");
+  const userDataDir = scratchDir("miko-crew-scroll-repro-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   const now = Date.now();
@@ -121,7 +121,7 @@ test("paging away from a live card and back keeps its reading place", async () =
 
 test("paging away from a task record and back keeps its reading place", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-scroll-record-");
+  const userDataDir = scratchDir("miko-crew-scroll-record-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const words = (what: string) =>
@@ -186,7 +186,7 @@ test("paging away from a task record and back keeps its reading place", async ()
 
 test("paging away from a past card and back keeps its reading place", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-scroll-past-");
+  const userDataDir = scratchDir("miko-crew-scroll-past-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, { id: "past-task", title: "Plan the harbour", status: "completed" });

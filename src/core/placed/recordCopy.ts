@@ -182,13 +182,13 @@ export class RecordCopy {
         let more = true;
         while (more) {
           const from = boundedFrom(this.held(recordDir), [], skippedStaged);
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
+          const answer = (await devices.ask(deviceId, "miko:session:copy", [
             {
               task,
               from,
               ...(refresh ? { refresh: true } : {}),
             },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          ])) as WorkOrderResponse<"miko:session:copy">;
           let nonStaged = false;
           for (const file of answer.files) {
             if (isStagedRecordPath(file.name)) {
@@ -267,9 +267,9 @@ export class RecordCopy {
               .map(([name, offset]) => ({ name, offset })),
             skippedStaged,
           );
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
+          const answer = (await devices.ask(deviceId, "miko:session:copy", [
             { task, from },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          ])) as WorkOrderResponse<"miko:session:copy">;
           let nonStaged = false;
           for (const file of answer.files) {
             if (isStagedRecordPath(file.name)) {
@@ -327,7 +327,7 @@ export class RecordCopy {
 }
 
 /**
- * Builds the `from` list for one `inf:session:copy` order: always includes
+ * Builds the `from` list for one `miko:session:copy` order: always includes
  * every non-staged record file (so an oversized record is refused cleanly
  * rather than dropping names), and fills any remaining room up to
  * `SESSION_COPY_FROM_MAX` with staged offsets an older work computer sent.

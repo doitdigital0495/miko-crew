@@ -8,6 +8,7 @@ import { type PairedDevice, RELOAD_READS, startConnection } from "@core/connecti
 import { type JournalEntry, replayBytes, replayOf } from "@core/connection/journal";
 import { claimLink } from "@core/devices/dial";
 import { createKeyIdentity } from "@core/devices/identity";
+import type { CoreEventBus, CoreEventSink } from "@core/events";
 import { absentKeychain } from "@core/host";
 import { startCore } from "@core/index";
 import type { CardService } from "@core/orchestrator/cardService";
@@ -260,6 +261,13 @@ export async function startPhoneHome(
       },
     },
   });
+  const putAwayCards = async (): Promise<void> => {
+    for (const card of await core.dispatch("miko:cards:list", []))
+      await core.dispatch(
+        card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
+        [card.id],
+      );
+  };
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
@@ -289,7 +297,7 @@ export async function startPhoneHome(
   // The first mate's turns that have ended, so a journey can wait for the turn an action wakes.
   let firstmateTurnsEnded = 0;
   const stopConversationReading = core.events.subscribe((channel, payload) => {
-    if (channel !== "inf:event") return;
+    if (channel !== "miko:event") return;
     const event = payload as FmEvent;
     if (event.type === "firstmate_state") {
       firstmateBusy = event.busy;
@@ -370,6 +378,7 @@ export async function startPhoneHome(
     | {
         channel: string | string[];
         from: number;
+        silent: boolean;
         entered: ReturnType<typeof cardBarrier>;
         released: ReturnType<typeof cardBarrier>;
       }
@@ -591,9 +600,18 @@ export async function startPhoneHome(
   const reloadWeight = async (board: [] | [{ closed: false }]) => {
     let total = 0;
     for (const read of RELOAD_READS)
-      total += answerBytes(await core.dispatch(read, read === "inf:tasks:board" ? board : []));
+      total += answerBytes(await core.dispatch(read, read === "miko:tasks:board" ? board : []));
     return total;
   };
+  // A silent hold keeps this computer's own news back too, in its order: its allowance reading, every five
+  // minutes, would otherwise reach a phone that a stuck computer sends nothing.
+  const phoneEvents = Object.assign(Object.create(core.events) as CoreEventBus, {
+    subscribe: (sink: CoreEventSink) =>
+      core.events.subscribe((channel, payload) => {
+        if (cardHold?.silent) void cardHold.released.promise.then(() => sink(channel, payload));
+        else sink(channel, payload);
+      }),
+  });
   const connect = (
     protocolVersion = PROTOCOL_VERSION,
     sceneSupport = true,
@@ -602,33 +620,33 @@ export async function startPhoneHome(
   ) => {
     const connection = startConnection({
       dispatch: async (channel, args, actor) => {
-        if (channel === "inf:conversation:state" || channel === "inf:computers:presence") {
+        if (channel === "miko:conversation:state" || channel === "miko:computers:presence") {
           sceneObservationReads += 1;
           if (!sceneSupport) throw new Error("This older home has no scene observation reads");
         }
-        if (loseNextReply === "before" && channel === "inf:converse") {
+        if (loseNextReply === "before" && channel === "miko:converse") {
           loseNextReply = undefined;
           await connection.close();
           throw new Error("The connection dropped before the computer took the message");
         }
-        if (channel === "inf:cards:list") readings.cards += 1;
-        if (channel === "inf:feed:recent") readings.feed += 1;
-        if (channel === "inf:tasks:board") readings.boards += 1;
+        if (channel === "miko:cards:list") readings.cards += 1;
+        if (channel === "miko:feed:recent") readings.feed += 1;
+        if (channel === "miko:tasks:board") readings.boards += 1;
         if (
           [
-            "inf:cards:act",
-            "inf:cards:close",
-            "inf:cards:note-done",
-            "inf:cards:reply",
-            "inf:cards:seen",
-            "inf:cards:seen-update",
-            "inf:cards:media",
-            "inf:cards:minimize",
+            "miko:cards:act",
+            "miko:cards:close",
+            "miko:cards:note-done",
+            "miko:cards:reply",
+            "miko:cards:seen",
+            "miko:cards:seen-update",
+            "miko:cards:media",
+            "miko:cards:minimize",
           ].includes(channel)
         )
           cardRequests.push({ channel, args });
         newCards.refuse(channel, args);
-        if (channel === "inf:cards:draft")
+        if (channel === "miko:cards:draft")
           draftChanges.push(structuredClone((args as unknown[])[1]));
         if (TALK_WRITES.includes(channel)) {
           const safe = (Array.isArray(args) ? args : []).map((arg: unknown) =>
@@ -646,13 +664,17 @@ export async function startPhoneHome(
           );
           writes.push({ channel, actor, args: safe });
         }
-        if (channel === "inf:tasks:board" && boardHold && !boardHold.taken) {
+        if (channel === "miko:tasks:board" && boardHold && !boardHold.taken) {
           const held = boardHold;
           held.taken = true;
           held.entered.resolve();
           await held.released.promise;
         }
-        if (channel === "inf:cards:picture" && Array.isArray(args) && args[0] === latePicture?.name)
+        if (
+          channel === "miko:cards:picture" &&
+          Array.isArray(args) &&
+          args[0] === latePicture?.name
+        )
           latePicture?.asked.resolve();
         const held = [cardHold?.channel].flat().includes(channel) ? cardHold : undefined;
         if (held && !(Number((args as unknown[])[2]) < held.from)) {
@@ -665,23 +687,23 @@ export async function startPhoneHome(
           refuseNext = undefined;
           throw new Error(words);
         }
-        if (homeUpdate && channel.startsWith("inf:home-update:")) {
+        if (homeUpdate && channel.startsWith("miko:home-update:")) {
           homeUpdateAsks.push(channel);
-          if (channel === "inf:home-update:install" && homeUpdate.step === "offered")
+          if (channel === "miko:home-update:install" && homeUpdate.step === "offered")
             homeUpdate = { ...homeUpdate, step: "saving", waitingFor: homeUpdate.stops.tasks };
-          if (channel === "inf:home-update:later" && homeUpdate.step === "saving")
+          if (channel === "miko:home-update:later" && homeUpdate.step === "saving")
             homeUpdate = { ...homeUpdate, step: "offered", waitingFor: [] };
           return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         }
         moveReach.heard(channel, args, actor);
         const result = await core.dispatch(channel, args, actor);
-        const lost = channel === "inf:converse" ? loseNextReply : undefined;
+        const lost = channel === "miko:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
         if (lost === "after") await connection.close();
         if (typeof lost === "number") await new Promise((resolve) => setTimeout(resolve, lost));
         return result;
       },
-      events: core.events,
+      events: phoneEvents,
       devices,
       port,
       address: [],
@@ -846,7 +868,7 @@ export async function startPhoneHome(
         case "POST link":
         case "POST link-with-unreachable":
         case "POST wrong-link": {
-          const invite = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+          const invite = await core.dispatch("miko:devices:invite", [{ kind: "mac" }]);
           if (command === "wrong-link") {
             const wrong = new URL(invite.link);
             wrong.searchParams.set("key", createKeyIdentity("Different test Mac").pin);
@@ -1027,7 +1049,7 @@ export async function startPhoneHome(
         }
         // The captain's click on this computer's own enrollment card, after comparing its code with the phone's.
         case "POST secrets-confirm": {
-          const cards = await core.dispatch("inf:cards:list", []);
+          const cards = await core.dispatch("miko:cards:list", []);
           const card = cards.find((one) => one.id.startsWith("card-secrets-enroll-"));
           const confirm = card?.actions.find(
             (action) => action.label === SECRET_DEVICE_WORDS.confirm,
@@ -1038,11 +1060,11 @@ export async function startPhoneHome(
           let stop = () => {};
           const decided = new Promise<void>((resolve) => {
             stop = core.events.subscribe((channel) => {
-              if (channel === "inf:secrets:changed") resolve();
+              if (channel === "miko:secrets:changed") resolve();
             });
           });
           try {
-            await core.dispatch("inf:cards:act", [card.id, confirm.id, "chrome"]);
+            await core.dispatch("miko:cards:act", [card.id, confirm.id, "chrome"]);
             await within(decided, "The enrollment decision did not end on this computer");
           } finally {
             stop();
@@ -1069,7 +1091,7 @@ export async function startPhoneHome(
             state: answer.state,
             // The field's label says its place once, beside the name (INF-5516's plan).
             place: SECRET_ASK_CARD_WORDS.place("Test"),
-            ...secretAskShown(await core.dispatch("inf:cards:list", [])),
+            ...secretAskShown(await core.dispatch("miko:cards:list", [])),
           };
           break;
         }
@@ -1098,7 +1120,7 @@ export async function startPhoneHome(
           result = {
             state: answer.state,
             title:
-              (await core.dispatch("inf:cards:list", [])).find((card) =>
+              (await core.dispatch("miko:cards:list", [])).find((card) =>
                 card.id.startsWith("card-secrets-ask-"),
               )?.title ?? null,
             stale: SECRET_ASK_CARD_WORDS.stale,
@@ -1114,7 +1136,7 @@ export async function startPhoneHome(
               environment,
               version,
             })),
-            asks: (await core.dispatch("inf:cards:list", [])).filter((card) =>
+            asks: (await core.dispatch("miko:cards:list", [])).filter((card) =>
               card.id.startsWith("card-secrets-ask-"),
             ).length,
           };
@@ -1132,7 +1154,7 @@ export async function startPhoneHome(
               device: device ?? null,
             })),
             devices: view.devices,
-            cards: (await core.dispatch("inf:cards:list", []))
+            cards: (await core.dispatch("miko:cards:list", []))
               .filter((card) => card.id.startsWith("card-secrets-"))
               .map(({ id, title }) => ({ id, title })),
             // The stand-in calendar received the entry exactly when this is the bearer of the invented token.
@@ -1227,8 +1249,8 @@ export async function startPhoneHome(
         case "GET state":
           result = {
             devices: core.services.devices.list(),
-            cards: await core.dispatch("inf:cards:list", []),
-            feed: await core.dispatch("inf:feed:recent", []),
+            cards: await core.dispatch("miko:cards:list", []),
+            feed: await core.dispatch("miko:feed:recent", []),
             cardTitle,
             readings: { ...readings },
           };
@@ -1237,13 +1259,7 @@ export async function startPhoneHome(
         // card store, dispatcher and pinned connection. No crewmate timing or account is needed.
         case "POST held-card-fixture": {
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           core.services.supervisor.cards.hostCards.raiseHostCard({
             id: "card-phone-readiness",
             title: "Keep the harbour entrance clear",
@@ -1293,7 +1309,7 @@ export async function startPhoneHome(
           break;
         }
         case "GET readiness-state": {
-          result = { card: await core.dispatch("inf:cards:past", ["card-phone-readiness"]) };
+          result = { card: await core.dispatch("miko:cards:past", ["card-phone-readiness"]) };
           break;
         }
         case "POST background-wait-fixture":
@@ -1404,7 +1420,7 @@ export async function startPhoneHome(
             runs: writes
               .filter(
                 (write) =>
-                  write.channel === "inf:task:run" &&
+                  write.channel === "miko:task:run" &&
                   Array.isArray(write.args) &&
                   write.args[0] === taskId,
               )
@@ -1416,13 +1432,7 @@ export async function startPhoneHome(
         case "POST cards-fixture": {
           // INF-64 piece 4: actual stored cards, published requests and the existing view journey's promises.
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           const directory = join(userData, "crewmates", task.id, "cards");
           mkdirSync(directory, { recursive: true });
           const picture = `${task.id}-${"a".repeat(32)}.png`;
@@ -1463,7 +1473,7 @@ export async function startPhoneHome(
             title: "Choose the harbour",
             holdsPlace: true,
             body: `<p>Your answer stays on your Mac.</p>
-              <fieldset data-inf-options-only><legend>Which harbour?</legend>
+              <fieldset data-miko-options-only><legend>Which harbour?</legend>
               <label><input type="radio" required name="harbour" value="north"> North Basin</label>
               <label><input type="radio" required name="harbour" value="south"> South Basin</label></fieldset>
               <label for="note">A note</label><input id="note" name="note" value="Morning tide">
@@ -1472,17 +1482,17 @@ export async function startPhoneHome(
               <p id="sandbox">Checking the card boundary</p><p id="appearance"></p>
               <script>
                 const appearance = theme => document.getElementById("appearance").textContent = theme === "dark" ? "Night chart" : "Day chart";
-                appearance(inf.theme); inf.onTheme(appearance);
+                appearance(miko.theme); miko.onTheme(appearance);
                 // INF-3110: a body's own slider keeps its sideways drag; the card's swipe leaves it alone.
                 document.getElementById("depth").addEventListener("input", (event) => {
                   document.getElementById("depth-shown").textContent = "Chart depth " + event.target.value;
                 });
-                inf.stage("chart", {zoom: 1});
+                miko.stage("chart", {zoom: 1});
                 document.getElementById("preview").addEventListener("click", () => {
-                  inf.stage("chart", {zoom: 2}); document.getElementById("marker").textContent = "Marker inside the harbour";
+                  miko.stage("chart", {zoom: 2}); document.getElementById("marker").textContent = "Marker inside the harbour";
                 });
                 Promise.all([
-                  inf.action("settings").then(() => "effect escaped", () => "effect refused"),
+                  miko.action("settings").then(() => "effect escaped", () => "effect refused"),
                   fetch(${JSON.stringify(address)}).then(() => "network escaped", () => "network refused"),
                   Promise.resolve().then(() => parent.document.body).then(() => "parent escaped", () => "parent refused"),
                   Promise.resolve().then(() => webkit.messageHandlers.cardHost.postMessage({type:"hash",scripts:["native access probe"]})).then(() => "native escaped", () => "native refused")
@@ -1516,10 +1526,10 @@ export async function startPhoneHome(
             holdsPlace: true,
             body: `<p>The survey is ready for your reply.</p><img src="app-frame://images/${picture}" alt="Blue harbour survey">
             <figure><svg viewBox="0 0 750 120" width="100%" role="img" aria-label="Harbour approach in three legs"><rect x="20" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="120" y="66" text-anchor="middle" fill="var(--fg-1)">Outer buoy</text><rect x="275" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="375" y="66" text-anchor="middle" fill="var(--fg-1)">North entrance</text><rect x="530" y="30" width="200" height="60" rx="8" fill="var(--accent-dim)" stroke="var(--accent)"/><text x="630" y="66" text-anchor="middle" fill="var(--fg-1)">Inner quay</text></svg><figcaption>The approach in three legs</figcaption></figure>
-            <figure data-inf-demo="app-frame://media/${recording}" data-inf-duration="5000"><img src="app-frame://images/${picture}" alt="The moving harbour marker"><figcaption>Move the harbour marker.</figcaption></figure>
-            <figure data-inf-sound="app-frame://media/${clip}" data-inf-sound-duration="20000"><figcaption>The harbour bell at the north entrance.</figcaption></figure>
-            <p><button type="button" data-inf-log="${cardLogUrl(log)}" data-inf-log-bytes="${logBytes.length}">The harbour survey log</button></p>
-            <button data-inf-action="body">Choose from the body</button>`,
+            <figure data-miko-demo="app-frame://media/${recording}" data-miko-duration="5000"><img src="app-frame://images/${picture}" alt="The moving harbour marker"><figcaption>Move the harbour marker.</figcaption></figure>
+            <figure data-miko-sound="app-frame://media/${clip}" data-miko-sound-duration="20000"><figcaption>The harbour bell at the north entrance.</figcaption></figure>
+            <p><button type="button" data-miko-log="${cardLogUrl(log)}" data-miko-log-bytes="${logBytes.length}">The harbour survey log</button></p>
+            <button data-miko-action="body">Choose from the body</button>`,
             actions: [
               { id: "body", label: "Keep this chart", default: true },
               { id: "browser", label: "Open browser", effect: { kind: "open", target: "browser" } },
@@ -1705,13 +1715,7 @@ export async function startPhoneHome(
         // INF-2565: a first mate card whose thread the captain is reading when the card is revised.
         case "POST flip-card": {
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           cardIDs.flip = core.services.supervisor.addFirstmateCard({
             id: "phone-flip",
             title: "Yes, crewmates on the Mac mini are waiting in its test line",
@@ -1814,7 +1818,7 @@ export async function startPhoneHome(
             body: `<p>The north entrance chart waited on two things this week.</p>
               ${reading("The pilot boats took the survey launch's mornings, so the depth readings waited a day each time.")}
               <fieldset><legend>Which fix goes first?</legend>
-              <label><input type="radio" name="first" required value="boats" data-inf-recommended> Give the launch its own mornings</label>
+              <label><input type="radio" name="first" required value="boats" data-miko-recommended> Give the launch its own mornings</label>
               <label><input type="radio" name="first" required value="sounder"> Fit a second depth sounder</label></fieldset>
               ${reading("A second depth sounder lets the pilot boats take readings on their own runs past the entrance.")}${extra}`,
             actions: [
@@ -1942,13 +1946,7 @@ export async function startPhoneHome(
         // INF-3296's phone piece: a first mate card whose body holds two paragraphs and a list, for notes on a whole
         // part and on words selected in one, behind a card shown ahead of it (INF-4353).
         case "POST note-card": {
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           // INF-4353: a card shown before the notes card, so the notes card's body first draws beside it, kept loaded
           // with no pane, and shows only once the pager moves to it. Like the notes card it asks a choice, so the
           // stack's order (priority, then oldest) puts it first.
@@ -1982,13 +1980,7 @@ export async function startPhoneHome(
         }
         // INF-5608's plan, piece 2: a card whose choice carries the field's photo and note, behind no other card.
         case "POST carried-card": {
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           const said = await controlBody(request);
           const { id } = (said ? JSON.parse(said) : {}) as { id?: string };
           const raised = raiseCarriedCard(core, id);
@@ -2033,7 +2025,7 @@ export async function startPhoneHome(
           result = { title: "The survey boat is back" };
           break;
         case "POST show-merge-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.merge]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.merge]);
           break;
         case "POST google-question-card": {
           await clearPhoneCards(core);
@@ -2050,10 +2042,10 @@ export async function startPhoneHome(
             id: "phone-draft-card",
             title,
             body: `<p>${part}</p>
-              <fieldset data-inf-options-only><legend>Which day should the survey run?</legend>
+              <fieldset data-miko-options-only><legend>Which day should the survey run?</legend>
               <label><input type="radio" name="day" required value="tuesday"> Tuesday</label>
               <label><input type="radio" name="day" required value="thursday"> Thursday</label></fieldset>
-              <fieldset data-inf-options-only><legend>Which boat goes out?</legend>
+              <fieldset data-miko-options-only><legend>Which boat goes out?</legend>
               <label><input type="radio" name="boat" required value="pilot"> The pilot boat</label>
               <label><input type="radio" name="boat" required value="launch"> The survey launch</label></fieldset>`,
             actions: [
@@ -2119,7 +2111,7 @@ export async function startPhoneHome(
             .snapshot()
             .find((one) => one.id === draftCardId)!;
           const now = core.services.cardDrafts.read().find((one) => one.cardId === card.id);
-          result = await core.dispatch("inf:cards:draft", [
+          result = await core.dispatch("miko:cards:draft", [
             card.id,
             {
               since: now?.revision ?? 0,
@@ -2157,7 +2149,7 @@ export async function startPhoneHome(
             title,
             body: `<p>Choose when the next release goes out. Each window trades speed against how closely the crew can watch it.</p>
               ${sections.map(([head, text]) => `<h3>${head}</h3><p>${text}</p>`).join("\n")}
-              <fieldset data-inf-options-only><legend>Which window?</legend>
+              <fieldset data-miko-options-only><legend>Which window?</legend>
               <label><input type="radio" name="window" required value="tonight"> Tonight</label>
               <label><input type="radio" name="window" required value="morning"> Tomorrow morning</label>
               <label><input type="radio" name="window" required value="weekend"> After the weekend</label></fieldset>
@@ -2201,12 +2193,12 @@ export async function startPhoneHome(
             id: "phone-hero",
             title,
             body: `<p>Choose which entrance to keep clear on the next chart.</p>
-              <fieldset data-inf-options-only><legend>Which entrance should stay clear?</legend>
+              <fieldset data-miko-options-only><legend>Which entrance should stay clear?</legend>
               <label><input type="radio" name="entrance" required value="north"> North Basin</label>
               <label><input type="radio" name="entrance" required value="south"> South Basin</label></fieldset>
               <p id="light"></p><script>
               const light = theme => document.getElementById("light").textContent = theme === "dark" ? "Chart for night sailing" : "Chart for daylight sailing";
-              light(inf.theme); inf.onTheme(light);
+              light(miko.theme); miko.onTheme(light);
               </script>`,
             actions: [
               { id: "keep", label: "Use this entrance", default: true },
@@ -2269,14 +2261,17 @@ export async function startPhoneHome(
         }
         // INF-944 item 3: minimize the hero card on the computer, as the captain would there.
         case "POST minimize-hero":
-          await core.dispatch("inf:cards:minimize", [heroId, true]);
+          await core.dispatch("miko:cards:minimize", [heroId, true]);
           result = { ok: true };
           break;
         case "GET hero-state":
           result = {
             card:
               (
-                (await core.dispatch("inf:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("miko:cards:list", [])) as {
+                  id: string;
+                  minimized?: boolean;
+                }[]
               ).find((card) => card.id === heroId) ?? null,
           };
           break;
@@ -2338,11 +2333,16 @@ export async function startPhoneHome(
         // INF-499 #9: hold the real request before dispatch so a competing input has an observable window.
         // INF-2553: any change channel may be held (a card choice by default), so the phone's prediction shows
         // while its request is still out. A card file's hold may start `from` an offset, its third argument.
+        // A `silent` hold is a stuck computer: it sends the phone nothing at all until the release.
         case "POST hold-card-action": {
           const said = await controlBody(request);
-          const asked = JSON.parse(said || "{}") as { channel?: string | string[]; from?: number };
-          const { channel = "inf:cards:act", from = 0 } = asked;
-          cardHold = { channel, from, entered: cardBarrier(), released: cardBarrier() };
+          const asked = JSON.parse(said || "{}") as {
+            channel?: string | string[];
+            from?: number;
+            silent?: boolean;
+          };
+          const { channel = "miko:cards:act", from = 0, silent = false } = asked;
+          cardHold = { channel, from, silent, entered: cardBarrier(), released: cardBarrier() };
           result = { ok: true };
           break;
         }
@@ -2436,10 +2436,10 @@ export async function startPhoneHome(
           result = { saved: "Use the saved harbour sign-in", fallback: "Keep the harbour note" };
           break;
         case "POST show-saved-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.saved]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.saved]);
           break;
         case "POST show-fallback-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.fallback]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.fallback]);
           break;
         case "POST capture-review-start":
           await controls?.start("review-recovery");
@@ -2451,8 +2451,8 @@ export async function startPhoneHome(
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
               card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+                ? "miko:cards:note-done"
+                : "miko:cards:close",
               [card.id],
             );
           const cards = core.services.supervisor;
@@ -2476,8 +2476,8 @@ export async function startPhoneHome(
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
               card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+                ? "miko:cards:note-done"
+                : "miko:cards:close",
               [card.id],
             );
           const supervisor = core.services.supervisor;
@@ -2517,7 +2517,7 @@ export async function startPhoneHome(
           const { title = "Latency findings" } = JSON.parse((await controlBody(request)) || "{}");
           const cards = core.services.supervisor.cards;
           const card = cards.snapshot().find((card) => card.title === title)!;
-          await core.dispatch("inf:cards:seen-update", [
+          await core.dispatch("miko:cards:seen-update", [
             card.id,
             card.lifecycleId!,
             card.currentUpdateId!,
@@ -2551,8 +2551,8 @@ export async function startPhoneHome(
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
               card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+                ? "miko:cards:note-done"
+                : "miko:cards:close",
               [card.id],
             );
           const titles = ["Morning tide", "Harbour pilot", "Evening tide", "Night watch"];
@@ -2578,7 +2578,9 @@ export async function startPhoneHome(
             .find((card) => card.title === title);
           if (!card) throw new Error(`No card is titled ${title}`);
           await core.dispatch(
-            card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+            card.noteDone && !card.noteDone.closesTask
+              ? "miko:cards:note-done"
+              : "miko:cards:close",
             [card.id],
           );
           result = { ok: true };
@@ -2597,7 +2599,7 @@ export async function startPhoneHome(
             .snapshot()
             .find((card) => card.title === title);
           if (!card) throw new Error(`No card is titled ${title}`);
-          await core.dispatch("inf:cards:show", [card.id]);
+          await core.dispatch("miko:cards:show", [card.id]);
           result = { ok: true };
           break;
         }
@@ -2621,7 +2623,7 @@ export async function startPhoneHome(
           result = {
             calls: structuredClone(cardRequests),
             leaks,
-            cards: await core.dispatch("inf:cards:list", []),
+            cards: await core.dispatch("miko:cards:list", []),
             choice: core.services.supervisor.cards.past(cardIDs.choice) ?? null,
             conversation: conversation ?? null,
             conversationEnding: conversation
@@ -2633,7 +2635,10 @@ export async function startPhoneHome(
             merge: core.services.supervisor.cards.past(cardIDs.merge) ?? null,
             mergeCard:
               (
-                (await core.dispatch("inf:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("miko:cards:list", [])) as {
+                  id: string;
+                  minimized?: boolean;
+                }[]
               ).find((card) => card.id === cardIDs.merge) ?? null,
             thread: core.services.supervisor.cards.thread(cardIDs.conversation),
           };
@@ -2667,10 +2672,10 @@ export async function startPhoneHome(
           break;
         }
         case "POST show-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.choice]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.choice]);
           break;
         case "POST show-body-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.conversation]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.conversation]);
           break;
         // INF-209's real native appearance/reading-size checks, only on the launcher's owned simulator.
         case "POST display-light":
@@ -2867,12 +2872,12 @@ export async function startPhoneHome(
           const before = { ...readings };
           // Real typed stream pushes, followed by a real stored card revision as an ordering witness.
           for (let i = 0; i < 100; i++) {
-            core.events.emit("inf:event", {
+            core.events.emit("miko:event", {
               type: "assistant_delta",
               taskId: task.id,
               text: "Reading the Mac. ",
             });
-            core.events.emit("inf:event", {
+            core.events.emit("miko:event", {
               type: "thinking_delta",
               taskId: task.id,
               text: "Checking its connection. ",
@@ -2904,7 +2909,7 @@ export async function startPhoneHome(
         case "POST heavy-away": {
           // INF-2669: what a phone misses while away from a long-running computer whose card list grows by about
           // 80 KB, four cards of about 20 KB each: four card lists, each pushed whole, and the task board's change pushed
-          // with each (`inf:tasks:delta`; whole on `inf:tasks` only first and after rows vanish). Each list waits for its own push, as `away-traffic`'s do, so none is coalesced; `away-cleanup`
+          // with each (`miko:tasks:delta`; whole on `miko:tasks` only first and after rows vanish). Each list waits for its own push, as `away-traffic`'s do, so none is coalesced; `away-cleanup`
           // closes the cards. Both grow with what the journeys sharing this home left. The home sends the lighter of
           // a replay, `replayBytes` (INF-3750's option C: only the newest list and board go whole), and the phone's
           // re-read, `reloadBytes`, whose board leaves out closed rows (INF-6832): a check sizes its link by the lighter.
@@ -2917,7 +2922,7 @@ export async function startPhoneHome(
               channel,
               frame: JSON.stringify({ t: "push", seq, channel, payload }),
             });
-            if (channel === "inf:cards")
+            if (channel === "miko:cards")
               for (const card of payload as { id: string }[]) cardsPushed.add(card.id);
           });
           const line =
@@ -2961,12 +2966,12 @@ export async function startPhoneHome(
             actions: [],
           });
           awayCards.push(card);
-          const listBytes = answerBytes(await core.dispatch("inf:cards:list", []));
+          const listBytes = answerBytes(await core.dispatch("miko:cards:list", []));
           result = { card, listBytes, reloadBytes: await reloadWeight([]) };
           break;
         }
         case "POST emote":
-          core.events.emit("inf:event", { type: "firstmate_emote", emote: "ponder" });
+          core.events.emit("miko:event", { type: "firstmate_emote", emote: "ponder" });
           result = { ok: true };
           break;
         case "POST away-cleanup":
@@ -2977,13 +2982,7 @@ export async function startPhoneHome(
           break;
         case "POST empty-cards":
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           result = { ok: true };
           break;
         case "POST stream-reset":
@@ -3067,7 +3066,7 @@ export async function startPhoneHome(
           await until(() => !firstmateBusy);
           // The previous journey's crew note is obsolete for this fixture. Its author withdraws it:
           // reading this ordinary note would wake that crew and produce another Rivet count card.
-          for (const card of await core.dispatch("inf:cards:list", [])) {
+          for (const card of await core.dispatch("miko:cards:list", [])) {
             const crew = card.author === "crewmate" ? card.taskId : undefined;
             if (card.author === "firstmate" || crew)
               core.services.supervisor.closeCard(
@@ -3077,9 +3076,9 @@ export async function startPhoneHome(
               );
           }
           // A card the phone saw stays ended on the stage (INF-3071); closing it tells nobody.
-          for (const card of await core.dispatch("inf:cards:list", []))
-            if (card.ended) await core.dispatch("inf:cards:close", [card.id]);
-          const remaining = (await core.dispatch("inf:cards:list", [])).map((card) => card.author);
+          for (const card of await core.dispatch("miko:cards:list", []))
+            if (card.ended) await core.dispatch("miko:cards:close", [card.id]);
+          const remaining = (await core.dispatch("miko:cards:list", [])).map((card) => card.author);
           if (remaining.length) throw new Error(`The stage keeps cards by ${remaining.join(", ")}`);
           result = { text: FM_SEAT_HOLD_MARKER, cards: remaining.length, busy: firstmateBusy };
           observations.push({ check: "character-fixture", result });
@@ -3104,17 +3103,11 @@ export async function startPhoneHome(
         case "POST character-finished": {
           if (!firstmateBusy || provider.heldFirstmate() !== 1)
             throw new Error("The character was not showing a real held conversational turn");
-          await core.dispatch("inf:converse", [FM_SEAT_STEER_WORD]);
+          await core.dispatch("miko:converse", [FM_SEAT_STEER_WORD]);
           provider.releaseHeldFirstmate();
           await until(() => !firstmateBusy);
           // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
-            await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
-              [card.id],
-            );
+          await putAwayCards();
           result = { busy: firstmateBusy, held: provider.heldFirstmate() };
           observations.push({ check: "character-finished", result });
           break;
@@ -3147,7 +3140,7 @@ export async function startPhoneHome(
           break;
         }
         case "POST show-context-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.context]);
+          result = await core.dispatch("miko:cards:show-past", [cardIDs.context]);
           break;
         case "POST context-sent":
           result = await talk.contextSent();
@@ -3203,7 +3196,7 @@ export async function startPhoneHome(
           break;
         case "POST row-moves-fixture":
           result = await seedRowMoves(core.services.tasks, "phone-work", () =>
-            core.dispatch("inf:tasks:board", []),
+            core.dispatch("miko:tasks:board", []),
           );
           break;
         case "POST row-moves-dropped":
@@ -3213,8 +3206,8 @@ export async function startPhoneHome(
         case "GET talk-state":
           result = {
             writes,
-            lastTurn: await core.dispatch("inf:conversation:last-turn", []),
-            task: await core.dispatch("inf:tasks:detail", ["phone-work"]),
+            lastTurn: await core.dispatch("miko:conversation:last-turn", []),
+            task: await core.dispatch("miko:tasks:detail", ["phone-work"]),
             asks: core.services.tasks.capture.listAsks(),
             held: provider.heldRequests(),
           };
@@ -3229,7 +3222,7 @@ export async function startPhoneHome(
           await until(() =>
             core.services.supervisor.cards.snapshot().some((card) => card.taskId === "phone-work"),
           );
-          result = await core.dispatch("inf:tasks:detail", ["phone-work"]);
+          result = await core.dispatch("miko:tasks:detail", ["phone-work"]);
           observations.push({ check: "phone-start-ran-on-mac", result });
           break;
         case "POST talk-interrupted":
@@ -3240,7 +3233,7 @@ export async function startPhoneHome(
                 .timeline("phone-work")
                 .some((event) => event.kind === "interrupted" && event.actor === "captain"),
           );
-          result = await core.dispatch("inf:tasks:detail", ["phone-work"]);
+          result = await core.dispatch("miko:tasks:detail", ["phone-work"]);
           observations.push({ check: "phone-interrupt", result });
           break;
         case "POST talk-resumable":
@@ -3264,7 +3257,7 @@ export async function startPhoneHome(
           await until(
             () => core.services.tasks.get("phone-work")?.outcome === MOCK_CLAUDE_STEERED_REPORT,
           );
-          result = { writes, task: await core.dispatch("inf:tasks:detail", ["phone-work"]) };
+          result = { writes, task: await core.dispatch("miko:tasks:detail", ["phone-work"]) };
           observations.push({ check: "phone-continue-and-steer", result });
           break;
         case "POST capture-composer-start":
@@ -3351,7 +3344,7 @@ export async function startPhoneHome(
     asPhone: async <Result>(
       work: (ask: Awaited<ReturnType<typeof startScriptedClient>>["ask"]) => Promise<Result>,
     ): Promise<Result> => {
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("miko:devices:invite", [{ kind: "mac" }]);
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -3367,7 +3360,7 @@ export async function startPhoneHome(
       }
     },
     checkPublishedClient: async () => {
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("miko:devices:invite", [{ kind: "mac" }]);
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -3376,15 +3369,15 @@ export async function startPhoneHome(
       });
       const client = await startScriptedClient(grant);
       try {
-        const answer = await client.ask("inf:cards:list", []);
+        const answer = await client.ask("miko:cards:list", []);
         if (
           answer.ok !== true ||
           !Array.isArray(answer.value) ||
           !answer.value.some((card) => card.title === cardTitle)
         )
           throw new Error("The published-contract client did not read the test home's card");
-        const conversation = await client.ask("inf:conversation:state", []);
-        const computers = await client.ask("inf:computers:presence", []);
+        const conversation = await client.ask("miko:conversation:state", []);
+        const computers = await client.ask("miko:computers:presence", []);
         if (conversation.ok !== true || computers.ok !== true)
           throw new Error("The published-contract phone could not read its scene observations");
         return {

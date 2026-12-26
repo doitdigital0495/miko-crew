@@ -29,7 +29,7 @@ fakeCrewTimersEachTest();
 
 /** The chart's key: the words naming each mark it draws, in order. */
 const chartKey = (body: string) =>
-  lines(body.match(/<p class="inf-gantt-key">.*?<\/p>/)?.[0] ?? "");
+  lines(body.match(/<p class="miko-gantt-key">.*?<\/p>/)?.[0] ?? "");
 
 // INF-7341's approved plan, part 3, the captain's pick "Yes, the app draws it from what the
 // card declares": the plan card shows when each part and step starts, worded where it is
@@ -76,7 +76,7 @@ describe("the plan card's strip of when each part and step starts", () => {
           host: "github.com",
           owner: "o",
           name: "meter",
-          branch: `inf/${id}`,
+          branch: `miko/${id}`,
           delivery: "direct-pr",
           method: "squash",
         },
@@ -106,11 +106,11 @@ describe("the plan card's strip of when each part and step starts", () => {
     // sections": a body with nothing folded at its end gets the strip after its last words,
     // and the captain's steps beside it.
     expect(body.startsWith("<p>Part 1 adds the guard.")).toBe(true);
-    expect(body).toContain('once Google answers.</p><section class="inf-plan-parts"');
-    expect(body).toContain('</section><section class="inf-plan-steps" data-inf-plan-steps>');
+    expect(body).toContain('once Google answers.</p><section class="miko-plan-parts"');
+    expect(body).toContain('</section><section class="miko-plan-steps" data-miko-plan-steps>');
     // INF-8102 words why only the captain can do a step beside it; the steps drawn in the
     // body keep that line, in each language the views word it in.
-    const steps = body.slice(body.indexOf('<section class="inf-plan-steps"'));
+    const steps = body.slice(body.indexOf('<section class="miko-plan-steps"'));
     expect(steps).toContain(
       ">Why only you: The provider requires the account owner to make the verification request.</p>",
     );
@@ -144,7 +144,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     // is done, so the chart is three bars long and the rows run in that order.
     const bars = [
       ...body.matchAll(
-        /<li data-inf-plan-part="([^"]*)".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
+        /<li data-miko-plan-part="([^"]*)".*?<i class="miko-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
       ),
     ].map((row) => [row[1], row[2]]);
     expect(bars).toEqual([
@@ -179,7 +179,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
     const site = h.repos.ensurePersonal(scratchDir("plan-strip-site-"));
     await h.planCard({
-      body: '<p>Two parts.</p><fieldset data-inf-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
+      body: '<p>Two parts.</p><fieldset data-miko-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-miko-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
       parts: [
         GUARD,
         {
@@ -255,7 +255,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     // at its approval 1.6 and the share at 2.2, on a chart 3.2 long.
     const bars = [
       ...shownBody(h).matchAll(
-        /<li data-inf-plan-part="([^"]*)".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
+        /<li data-miko-plan-part="([^"]*)".*?<i class="miko-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
       ),
     ].map((row) => [row[1], row[2]]);
     expect(bars).toEqual([
@@ -307,7 +307,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     approveMerge(h, audit.id);
     h.tasks.placement.setBuiltOn(docs.id, {
       task: api.key,
-      branch: "inf/api",
+      branch: "miko/api",
       head: "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a",
     });
     const part = (id: string, needs: { on: string }[]) => ({
@@ -345,7 +345,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     const body = shownBody(h);
     expect(body).toContain(`>${audit.key} “Audit the export API” merges</span></div>`);
     expect(body).toMatch(
-      /<li data-inf-plan-part="summary".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 45.45%;/,
+      /<li data-miko-plan-part="summary".*?<i class="miko-gantt-bar[^"]*" style="inset-inline-start: 45.45%;/,
     );
 
     const filed = await fileChain(h);
@@ -378,9 +378,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     });
     // The row's track, after its words.
     const row =
-      shownBody(h).split('<li data-inf-plan-part="screen"')[1]?.split("</li></ol>")[0] ?? "";
+      shownBody(h).split('<li data-miko-plan-part="screen"')[1]?.split("</li></ol>")[0] ?? "";
     const lanes = [
-      ...row.matchAll(/class="inf-gantt-v inf-gantt-to" style="inset-inline-start: ([^"]+)"/g),
+      ...row.matchAll(/class="miko-gantt-v miko-gantt-to" style="inset-inline-start: ([^"]+)"/g),
     ].map((hit) => hit[1]);
     // Both waits clear where the two parts end, at 1 on a chart 2 long.
     expect(lanes).toEqual([
@@ -389,9 +389,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     ]);
     for (const lane of lanes)
       expect(row).toContain(
-        `<i class="inf-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(50% - ${lane})"></i>`,
+        `<i class="miko-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(50% - ${lane})"></i>`,
       );
-    expect(row).toMatch(/<i class="inf-gantt-bar" style="inset-inline-start: 50%;/);
+    expect(row).toMatch(/<i class="miko-gantt-bar" style="inset-inline-start: 50%;/);
   });
 
   // The second review of INF-7986's chart: the graph clears a finished task's wait before it
@@ -439,7 +439,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     });
     const body = shownBody(h);
     // The third review: the part and the step share the one row of their wait on the same task.
-    const outsideRows = [...body.matchAll(/<li data-inf-plan-outside>.*?<\/li>/g)].map(
+    const outsideRows = [...body.matchAll(/<li data-miko-plan-outside>.*?<\/li>/g)].map(
       (hit) => hit[0],
     );
     expect(outsideRows).toHaveLength(2);
@@ -447,12 +447,12 @@ describe("the plan card's strip of when each part and step starts", () => {
     expect(outsideRows.filter((row) => row.includes(docs.key))).toHaveLength(1);
     // A part's or step's row, from its opening tag up to the next row.
     const rowOf = (opening: string) =>
-      (body.split(opening)[1] ?? "").split(/<li data-inf-plan-|<\/ol>/)[0] ?? "";
+      (body.split(opening)[1] ?? "").split(/<li data-miko-plan-|<\/ol>/)[0] ?? "";
     const lanes = (row: string, end: "from" | "to") =>
       [
         ...row.matchAll(
           new RegExp(
-            `class="inf-gantt-v inf-gantt-${end}" style="inset-inline-start: ([^"]+)"`,
+            `class="miko-gantt-v miko-gantt-${end}" style="inset-inline-start: ([^"]+)"`,
             "g",
           ),
         ),
@@ -460,15 +460,15 @@ describe("the plan card's strip of when each part and step starts", () => {
     // Both waits clear at approval, so each line leaves its own mark there, two from the API's
     // and one from the docs', and reaches the part and the step there, on the track.
     expect(outsideRows.flatMap((row) => lanes(row, "from"))).toEqual(["0%", "0%", "0%"]);
-    expect(lanes(rowOf('<li data-inf-plan-part="client"'), "to")).toEqual(["0%", "0%"]);
-    expect(lanes(rowOf(`<li data-inf-plan-part="${GOOGLE_REQUEST.id}"`), "to")).toEqual(["0%"]);
+    expect(lanes(rowOf('<li data-miko-plan-part="client"'), "to")).toEqual(["0%", "0%"]);
+    expect(lanes(rowOf(`<li data-miko-plan-part="${GOOGLE_REQUEST.id}"`), "to")).toEqual(["0%"]);
     expect(body).toContain(`>${api.key} “Add the export API” merges</span></div>`);
     expect(body).toMatch(
-      /<li data-inf-plan-part="client".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 0%;/,
+      /<li data-miko-plan-part="client".*?<i class="miko-gantt-bar[^"]*" style="inset-inline-start: 0%;/,
     );
     expect(body).toMatch(
       new RegExp(
-        `<li data-inf-plan-part="${GOOGLE_REQUEST.id}" data-inf-plan-step>.*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 0%;`,
+        `<li data-miko-plan-part="${GOOGLE_REQUEST.id}" data-miko-plan-step>.*?<i class="miko-gantt-bar[^"]*" style="inset-inline-start: 0%;`,
       ),
     );
     const filed = await fileChain(h);
@@ -536,11 +536,11 @@ describe("the plan card's strip of when each part and step starts", () => {
       needs: [{ on: api.key }],
     };
     const declared = {
-      body: '<p>Two parts.</p><fieldset data-inf-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
+      body: '<p>Two parts.</p><fieldset data-miko-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-miko-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
       parts: [GUARD, PHONE],
     };
     const sectionOf = (body: string) =>
-      body.slice(body.indexOf('<section class="inf-plan-parts"'), body.indexOf("</section>"));
+      body.slice(body.indexOf('<section class="miko-plan-parts"'), body.indexOf("</section>"));
 
     // The step waits on the guard's merge, so it starts later than approval: the chart.
     await h.planCard({
@@ -548,21 +548,19 @@ describe("the plan card's strip of when each part and step starts", () => {
       required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["guard"] }],
     });
     const charted = sectionOf(shownBody(h));
-    expect(charted).toContain('<ol class="inf-gantt-rows">');
-    expect(charted).toContain('class="inf-gantt-note"');
+    expect(charted).toContain('<ol class="miko-gantt-rows">');
+    expect(charted).toContain('class="miko-gantt-note"');
     expect(lines(strip(shownBody(h))).at(-1)).toBe("Asks you after part 1 merges");
 
     // Every part and step starts at approval, the phone part's one wait on a task already
     // merged included: no chart, no outside row, and each row's words and tick as before.
     await h.planCard({ ...declared, required_actions: [GOOGLE_REQUEST] });
     const listed = sectionOf(shownBody(h));
-    expect(listed).not.toContain("inf-gantt");
-    expect(listed).not.toContain("data-inf-plan-outside");
-    expect([...listed.matchAll(/<li data-inf-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual([
-      "guard",
-      "phone",
-      GOOGLE_REQUEST.id,
-    ]);
+    expect(listed).not.toContain("miko-gantt");
+    expect(listed).not.toContain("data-miko-plan-outside");
+    expect([...listed.matchAll(/<li data-miko-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual(
+      ["guard", "phone", GOOGLE_REQUEST.id],
+    );
     expect(lines(strip(shownBody(h)))).toEqual([
       "When each part and step starts",
       "Starts when you approve this plan",
@@ -572,9 +570,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     ]);
     expect(listed).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended>',
+      '<input type="checkbox" name="careful" value="phone" checked data-miko-recommended>',
     );
-    expect(listed).toContain(`<p class="inf-plan-careful-why">${PHONE.review}</p>`);
+    expect(listed).toContain(`<p class="miko-plan-careful-why">${PHONE.review}</p>`);
 
     // What start_plan files for that answer starts at once, both parts together.
     h.supervisor.cardActions.act(h.plan.id, "build", "chrome", {
@@ -589,6 +587,6 @@ describe("the plan card's strip of when each part and step starts", () => {
 
   it("draws nothing on a plan card that declares no parts", async () => {
     const h = await plannerWithPlanCard();
-    expect(shownBody(h)).not.toContain("inf-plan-parts");
+    expect(shownBody(h)).not.toContain("miko-plan-parts");
   });
 });

@@ -27,7 +27,7 @@ import { pressKey } from "./windowKeys";
  * - First mate app_change for device-tailscale raises the consent card.
  */
 test("built-in Tailscale switch, sign-in, link address, caller label, and first-mate consent card", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-e2e-ts-"));
   const triggerFile = join(scratch, "signed-in.flag");
   const peerListenFile = join(scratch, "peer-listen.txt");
   const standIn = writeTailscaleStandIn(scratch, {
@@ -80,7 +80,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     // Pairing link carries the built-in Tailscale address while on.
     await page.locator('[data-device-add="mac"]').click();
     await page
-      .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
+      .getByRole("button", { name: "Paste a link into Miko Crew there", exact: true })
       .click();
     const link = (await linkInTab(page).textContent()) ?? "";
     const parsed = parsePairingLink(link);
@@ -112,7 +112,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     // Verify a new pairing link no longer carries the Tailscale address once off.
     await page.locator('[data-device-add="mac"]').click();
     await page
-      .getByRole("button", { name: "Paste a link into Infinitary there", exact: true })
+      .getByRole("button", { name: "Paste a link into Miko Crew there", exact: true })
       .click();
     const offLink = (await linkInTab(page).textContent()) ?? "";
     const offParsed = parsePairingLink(offLink);
@@ -139,7 +139,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
 });
 
 test("controlling computer shows this computer's Tailscale on its own row and signs in separately from the home", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-view-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-e2e-ts-view-"));
   const triggerFile = join(scratch, "air-signed-in.flag");
   const airStandIn = writeTailscaleStandIn(scratch, {
     initialState: "NeedsLogin",
@@ -162,7 +162,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
   try {
-    const link = (await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })))
+    const link = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
       .link;
     const grant = await claimLink(link, {
       kind: "mac",
@@ -222,7 +222,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
 });
 
 test("home and controlling apps set built-in Tailscale for every connected desktop computer", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-remote-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-e2e-ts-remote-"));
   const workTrigger = join(scratch, "work-signed-in.flag");
   const airTrigger = join(scratch, "air-signed-in.flag");
   const workStandInDir = join(scratch, "work-bin");
@@ -275,7 +275,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
   try {
     // 1. Pair and start headless work computer ("Linux Box").
     const workLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }))
+      await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }))
     ).link;
     const workJoined = await joinHome({
       text: workLink,
@@ -300,9 +300,8 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     workRun = startedWork.run;
 
     // 2. Pair and launch controlling computer ("MacBook Air").
-    const airLink = (
-      await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-    ).link;
+    const airLink = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
+      .link;
     const airGrant = await claimLink(airLink, {
       kind: "mac",
       name: "MacBook Air",
@@ -414,7 +413,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
  * on; a phone, which cannot say yet, never warns.
  */
 test("Your devices marks which devices are on Tailscale on the map, the bar and each row", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-marks-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-e2e-ts-marks-"));
   const workTrigger = join(scratch, "box-signed-in.flag");
   const bin = (name: string) => {
     const dir = join(scratch, name);
@@ -468,7 +467,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const invite = async (kind: "mac" | "work") =>
-      (await pro.page.evaluate((k) => window.infinitary.devices.invite({ kind: k }), kind)).link;
+      (await pro.page.evaluate((k) => window.mikocrew.devices.invite({ kind: k }), kind)).link;
 
     // Linux Box: built-in Tailscale off, and no Tailscale app.
     const workJoined = await joinHome({
@@ -626,7 +625,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
  * app it reads on; a phone that never says, as one on an older app, never warns.
  */
 test("a phone's own Tailscale marks its line, the count and its row", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-phone-"));
+  const scratch = mkdtempSync(join(tmpdir(), "miko-e2e-ts-phone-"));
   const proStandIn = writeTailscaleStandIn(join(scratch, "pro-bin"), {
     initialState: "Running",
     account: "alex@example.com",
@@ -642,9 +641,8 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
   try {
     const user = { name: userInfo().username, uid: userInfo().uid };
     const join_ = async (name: string) => {
-      const link = (
-        await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }))
-      ).link;
+      const link = (await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })))
+        .link;
       const grant = await claimLink(link, { kind: "mac", name, window: true, user });
       const client = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });
       phones.push(client);
@@ -668,7 +666,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
 
     // 1. The iPhone says it is off: its line, the count and its row read a gap, with no switch.
     expect(
-      await iphone.client.invoke("inf:devices:phone-tailscale", [
+      await iphone.client.invoke("miko:devices:phone-tailscale", [
         { inApp: false, privateNetwork: false },
       ]),
     ).toEqual({ ok: true });
@@ -690,7 +688,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     await expect(ipadRow.locator("[data-phone-tailscale]")).toHaveCount(0);
 
     // 2. Tailscale in its app turns on: Connected, counted, and its row says so.
-    await iphone.client.invoke("inf:devices:phone-tailscale", [
+    await iphone.client.invoke("miko:devices:phone-tailscale", [
       { inApp: true, privateNetwork: false },
     ]);
     await expect(line(iphone.id)).toHaveAttribute("data-tone", "live");
@@ -703,7 +701,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     );
 
     // 3. Only the Tailscale app's address: still on.
-    await iphone.client.invoke("inf:devices:phone-tailscale", [
+    await iphone.client.invoke("miko:devices:phone-tailscale", [
       { inApp: false, privateNetwork: true },
     ]);
     await expect(way.locator('[data-tailscale-standing="on"]')).toHaveText(

@@ -1,9 +1,9 @@
-import type { PanelProps, PanelTaskBoard } from "@infinitary/contracts";
-import { Button } from "@infinitary/ui";
+import type { PanelProps, PanelTaskBoard } from "@mikocrew/contracts";
+import { Button } from "@mikocrew/ui";
 import { useEffect, useState } from "react";
 
 /**
- * The phone's desk fixture (ios/Infinitary/InfinitaryUITests/PhoneJourney+Panels.swift): a panel granted the
+ * The phone's desk fixture (ios/MikoCrew/MikoCrewUITests/PhoneJourney+Panels.swift): a panel granted the
  * computer's notifications setting and task moves. As it opens it turns notifications off with no tap of the
  * captain's, and says what it was answered; its button queues the desk's own task (`phone-desk-task`, which the test home
  * seeds waiting for the captain's word) once the board says queuing it is allowed, and says what that answered.

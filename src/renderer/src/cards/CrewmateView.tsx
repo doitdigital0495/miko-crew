@@ -374,7 +374,7 @@ const Composer = memo(function Composer({
         useShellStore.getState().showReplyNotice(pageNotes, picturesRefusal(drawnSets));
         return;
       }
-      const result = await window.infinitary.task.steer(taskId, text, more);
+      const result = await window.mikocrew.task.steer(taskId, text, more);
       if (result.ok) {
         change("");
         // What left with the line leaves the box; anything given while it was leaving stays.
@@ -656,7 +656,7 @@ export function CrewmateView({
 
   const interrupt = useCallback(() => {
     setStopping(true);
-    void window.infinitary.task
+    void window.mikocrew.task
       .interrupt(taskId)
       .then((result) => {
         if (!result.ok) setStopping(false);
@@ -665,10 +665,10 @@ export function CrewmateView({
   }, [taskId]);
   const showCard = useCallback((cardId: string, open: boolean) => {
     if (open) useShellStore.getState().focusCard(cardId);
-    else void window.infinitary.cards.showPast(cardId).catch(() => {});
+    else void window.mikocrew.cards.showPast(cardId).catch(() => {});
   }, []);
   const openChange = useCallback((url: string) => {
-    if (isSafeCardHref(url)) void window.infinitary.app.openExternal(url).catch(() => {});
+    if (isSafeCardHref(url)) void window.mikocrew.app.openExternal(url).catch(() => {});
   }, []);
   const toggle = useCallback(
     (id: string) =>

@@ -129,7 +129,7 @@ describe("the update notice on a view's update", () => {
       "./updateState"
     );
     let status: UpdateStatus = { ...ALPHA_OFFER, install: { asksPassword: false } };
-    const stub = { infinitary: { update: { status: async () => status } } };
+    const stub = { mikocrew: { update: { status: async () => status } } };
     const had = (globalThis as { window?: unknown }).window;
     (globalThis as { window?: unknown }).window = stub;
     vi.useFakeTimers();

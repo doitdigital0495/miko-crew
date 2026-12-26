@@ -41,7 +41,7 @@ const ID = "activity-folds";
 const WORDS = "merge the fix first, then rerun it";
 
 async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
-  const userDataDir = scratchDir("infinitary-record-activity-");
+  const userDataDir = scratchDir("miko-crew-record-activity-");
   const db = openDatabase(userDataDir);
   let at = Date.now() - 60 * 60_000;
   const tasks = new TaskService({ db, strict: true, now: () => (at += 60_000) });
@@ -177,7 +177,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
-    const detail: TaskDetail = await page.evaluate((id) => window.infinitary.tasks.detail(id), ID);
+    const detail: TaskDetail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), ID);
     // Nothing about the task is left out: every event but the evidence is a row or under one.
     const read = detail.activityLog.flatMap((row) => [
       row.id,
@@ -245,7 +245,7 @@ test("a record's Activity folds minor events under the row they led to, opened b
     await expect(viewer.getByText(detail.title, { exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(viewer).toBeHidden();
-    await pressKey(proof.locator("[data-inf-demo-play]"), "Enter");
+    await pressKey(proof.locator("[data-miko-demo-play]"), "Enter");
     await expect(viewer.locator("[data-demo-animation]")).toBeVisible();
     await pressKey(viewer.locator("[data-demo-player] button"), "Enter");
     await expect(viewer.locator("[data-demo-animation]")).toHaveCount(0);
@@ -280,7 +280,7 @@ const SESSION = "5a1d2c3e-0f00-4bcd-8e11-2a6f0c9d7b10";
 
 /** A record whose crewmate's session the app kept, as the Claude client writes one. */
 function seededWithSession(): { userDataDir: string; described: string[] } {
-  const userDataDir = scratchDir("infinitary-record-actions-");
+  const userDataDir = scratchDir("miko-crew-record-actions-");
   const db = openDatabase(userDataDir);
   const base = Date.now() - 60 * 60_000;
   let at = base;
@@ -329,10 +329,10 @@ function seededWithSession(): { userDataDir: string; described: string[] } {
     "Push the branch",
   ];
   call(2, "Bash", { command: "gh run view --log-failed", description: described[0] });
-  call(3.9, "mcp__infinitary__note_progress", { text: "The journey opens the panel too early." });
+  call(3.9, "mcp__mikocrew__note_progress", { text: "The journey opens the panel too early." });
   call(6, "Bash", { command: "pnpm exec playwright test", description: described[1] });
   call(8, "Bash", { command: "for i in 1 2 3; do pnpm e2e; done", description: described[2] });
-  call(8.9, "mcp__infinitary__report", { text: "The journey waits for its data now." });
+  call(8.9, "mcp__mikocrew__report", { text: "The journey waits for its data now." });
   call(10, "Bash", { command: "git push", description: described[3] });
 
   seedCrewTranscript(userDataDir, ACTED, `${SESSION}.jsonl`, lines);
@@ -344,10 +344,7 @@ test("a record's Activity folds what the crewmate did under the row it led to, r
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
-    const detail: TaskDetail = await page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
-      ACTED,
-    );
+    const detail: TaskDetail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), ACTED);
     // Each call but those to the app's own tools, in the line the crewmate wrote, under the
     // row it led to: the update, the report (with the update it restates), and the close.
     const under = (kind: string) =>

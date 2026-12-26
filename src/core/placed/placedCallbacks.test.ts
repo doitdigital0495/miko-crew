@@ -110,7 +110,7 @@ describe("a task that runs on a computer that runs work", () => {
       );
       return progress(...args);
     });
-    await at.home().placed.answer(at.deviceId, "inf:work:progress", request);
+    await at.home().placed.answer(at.deviceId, "miko:work:progress", request);
     expect(effect).toHaveBeenCalledTimes(1);
     effect.mockRestore();
     expect(readFileSync(join(dir, "begun.jsonl"), "utf8")).toContain(
@@ -137,7 +137,7 @@ describe("a task that runs on a computer that runs work", () => {
       .timeline(request.task)
       .filter((event) => event.kind === "progress").length;
     for (let repeat = 0; repeat < 2; repeat++)
-      await expect(home.placed.answer(at.deviceId, "inf:work:progress", request)).rejects.toThrow(
+      await expect(home.placed.answer(at.deviceId, "miko:work:progress", request)).rejects.toThrow(
         "stopped while recording your progress",
       );
     expect(
@@ -152,16 +152,16 @@ describe("a task that runs on a computer that runs work", () => {
     expect(JSON.parse(kept).report).toBeUndefined();
     expect(JSON.parse(kept).error).toContain("Read your task with tasks before continuing");
     expect(JSON.parse(kept).error).not.toContain("timeline with tasks");
-    expect(JSON.parse(kept).error).not.toMatch(/inf:work:|the destination/);
+    expect(JSON.parse(kept).error).not.toMatch(/(miko|inf):work:|the destination/);
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "miko:work:report", {
         task: request.task,
         callId: "report-cut",
         text: "Must not replay this report.",
       }),
     ).rejects.toThrow("the report may already be recorded");
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:card", {
+      home.placed.answer(at.deviceId, "miko:work:card", {
         task: request.task,
         callId: "card-cut",
         card: {
@@ -172,7 +172,7 @@ describe("a task that runs on a computer that runs work", () => {
       }),
     ).rejects.toThrow("stopped while showing this card, so it may already be up");
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:reply", {
+      home.placed.answer(at.deviceId, "miko:work:reply", {
         task: request.task,
         callId: "reply-cut",
         cardId: "card-t-begun",
@@ -181,7 +181,7 @@ describe("a task that runs on a computer that runs work", () => {
     ).rejects.toThrow("cannot confirm whether the reply was posted");
     // Reads still run on another ask, rather than acquiring a begun mark.
     const read = { task: request.task, callId: "read-cut", input: {} };
-    await home.placed.answer(at.deviceId, "inf:work:tasks", read);
+    await home.placed.answer(at.deviceId, "miko:work:tasks", read);
     expect(readFileSync(join(dir, "begun.jsonl"), "utf8")).not.toContain("read-cut");
     expect(home.tasks.get(request.task)?.outcome).toBeNull();
     slow.open();
@@ -201,7 +201,7 @@ describe("a task that runs on a computer that runs work", () => {
       deviceId: at.deviceId,
     });
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:progress", {
+      home.placed.answer(at.deviceId, "miko:work:progress", {
         task: "t-not-ready",
         callId: "not-ready",
         text: "Not yet.",
@@ -225,7 +225,7 @@ describe("a task that runs on a computer that runs work", () => {
     let copies = 0;
     const sent = vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") {
+      if (channel === "miko:session:copy") {
         copies += 1;
         if (copies === 1) {
           firstCopy.open();
@@ -302,7 +302,7 @@ describe("a task that runs on a computer that runs work", () => {
     const home = at.home();
     const task = "t-message-files";
     const attachments = keepImages("captain-message-files", [{ ...pngImage, name: "dialog.png" }]);
-    initOverflowDir(scratchDir("infinitary-message-files-"));
+    initOverflowDir(scratchDir("miko-crew-message-files-"));
     const messageFiles: MessageFile[] = [];
     const content =
       "Date,Observation\r\n2026-10-25,Dialog cannot open\r\n".repeat(100) +
@@ -404,7 +404,7 @@ describe("a task that runs on a computer that runs work", () => {
       body: "<p>Run the remover on the shell PC.</p>",
       actions: [],
     });
-    const answer = await home.placed.answer(at.deviceId, "inf:work:card", {
+    const answer = await home.placed.answer(at.deviceId, "miko:work:card", {
       task: "t-old-cards",
       callId: "old-shared-write",
       card: {
@@ -416,7 +416,7 @@ describe("a task that runs on a computer that runs work", () => {
       },
     });
     expect(answer).toMatchObject({
-      refused: { reason: "other", why: expect.stringContaining("runs an older Infinitary") },
+      refused: { reason: "other", why: expect.stringContaining("runs an older Miko Crew") },
     });
     expect(home.supervisor.cards.thread(id).messages).toEqual([]);
     const cards = home.supervisor.cards.snapshot();
@@ -528,7 +528,7 @@ describe("a task that runs on a computer that runs work", () => {
         protocolVersion,
       });
       const home = at.home();
-      initOverflowDir(scratchDir("infinitary-attachment-update-"));
+      initOverflowDir(scratchDir("miko-crew-attachment-update-"));
       const messageFiles: MessageFile[] = [];
       const text = withPastedFiles("Read this", [{ name: "empty.txt", text: "" }], messageFiles);
       seedTask(home.tasks, {
@@ -570,7 +570,7 @@ describe("a task that runs on a computer that runs work", () => {
     // printed or leaked because it's possible the file can contain secrets".
     const at = await world();
     const secret = `client_secret=${createHash("sha256").update("INF-992").digest("hex")}`;
-    const found = join(scratchDir("infinitary-placed-found-"), "client secret.json");
+    const found = join(scratchDir("miko-crew-placed-found-"), "client secret.json");
     writeFileSync(found, `{"installed":{"${secret}"}}\n`);
     model([{ text: "Waiting for the client file." }]);
     await at.start("t-wait", "Build with the Google client file.");
@@ -653,7 +653,7 @@ describe("a task that runs on a computer that runs work", () => {
           JSON.parse(line) as { channel: string; answer?: { rows: Record<string, unknown>[] } },
       );
     const replies = calls
-      .filter((call) => call.channel === "inf:work:tasks")
+      .filter((call) => call.channel === "miko:work:tasks")
       .map((call) => call.answer);
     expect(replies).toHaveLength(2);
     expect(replies[0]?.rows[0]).toMatchObject({ task_id: target.id, key: target.key });
@@ -715,7 +715,7 @@ describe("a task that runs on a computer that runs work", () => {
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line) as { channel: string });
-    expect(calls.map((call) => call.channel)).toEqual(["inf:work:progress", "inf:work:report"]);
+    expect(calls.map((call) => call.channel)).toEqual(["miko:work:progress", "miko:work:report"]);
   });
 
   // INF-3022's plan, "a crewmate on a work computer reaches the same tool":
@@ -762,7 +762,7 @@ describe("a task that runs on a computer that runs work", () => {
           .trim()
           .split("\n")
           .map((line) => (JSON.parse(line) as { channel: string }).channel)
-          .filter((channel) => channel === "inf:work:start-program"),
+          .filter((channel) => channel === "miko:work:start-program"),
       )
       .toHaveLength(1);
   });
@@ -826,10 +826,10 @@ describe("a task that runs on a computer that runs work", () => {
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line) as { callId: string; channel: string; error?: string })
-      .find((line) => line.channel === "inf:work:download-artifact");
+      .find((line) => line.channel === "miko:work:download-artifact");
     expect(kept?.error).toContain("had no progress for 5 minutes");
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:download-artifact", {
+      home.placed.answer(at.deviceId, "miko:work:download-artifact", {
         task: "t-limit",
         callId: kept?.callId ?? "",
         input: { runId: 41, artifactId: 9 },
@@ -857,7 +857,7 @@ describe("a task that runs on a computer that runs work", () => {
     const home = at.home();
     await expect.poll(() => home.tasks.get("t-close-later")?.activity).toBe("idle");
     const roster = async () =>
-      (await home.devices.ask(at.deviceId, "inf:session:roster", [])) as {
+      (await home.devices.ask(at.deviceId, "miko:session:roster", [])) as {
         tasks: { task: string; closed: boolean }[];
       };
 
@@ -890,12 +890,12 @@ describe("a task that runs on a computer that runs work", () => {
     const ask = home.devices.ask.bind(home.devices);
     let checkpointSeen = false;
     const orders = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-      if (args[1] === "inf:working-copy:bundle" && !checkpointSeen) {
+      if (args[1] === "miko:working-copy:bundle" && !checkpointSeen) {
         checkpointSeen = true;
         checkpoint.entered.open();
         await checkpoint.release.held;
       }
-      if (args[1] === "inf:working-copy:keep") {
+      if (args[1] === "miko:working-copy:keep") {
         retirement.entered.open();
         await retirement.release.held;
       }
@@ -966,7 +966,7 @@ describe("a task that runs on a computer that runs work", () => {
     const recording = Buffer.from(Array.from({ length: 10 }, (_, at) => at));
     const kept = join(crewmateCardPicturesDir(home.paths, "t-demo"), `${id}.mp4`);
     const piece = (callId: string, offset: number, bytes: Buffer, size = recording.length) =>
-      home.placed.answer(at.deviceId, "inf:work:media", {
+      home.placed.answer(at.deviceId, "miko:work:media", {
         task: "t-demo",
         callId,
         id,
@@ -984,7 +984,7 @@ describe("a task that runs on a computer that runs work", () => {
       /past the recording's end/,
     );
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:media", {
+      home.placed.answer(at.deviceId, "miko:work:media", {
         task: "t-demo",
         callId: "call-4",
         id: `t-other-${"e".repeat(32)}`,
@@ -1007,7 +1007,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
     const id = `t-font-${"a".repeat(32)}`;
     const font = projectFontBytes();
-    await home.placed.answer(at.deviceId, "inf:work:typeface", {
+    await home.placed.answer(at.deviceId, "miko:work:typeface", {
       task: "t-font",
       callId: "call-1",
       id,
@@ -1017,7 +1017,7 @@ describe("a task that runs on a computer that runs work", () => {
     const kept = join(crewmateCardPicturesDir(home.paths, "t-font"), `${id}.woff2`);
     expect(readFileSync(kept)).toEqual(font);
     writeFileSync(kept, Buffer.alloc(font.length));
-    await home.placed.answer(at.deviceId, "inf:work:typeface", {
+    await home.placed.answer(at.deviceId, "miko:work:typeface", {
       task: "t-font",
       callId: "call-1b",
       id,
@@ -1026,7 +1026,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
     expect(readFileSync(kept)).toEqual(font);
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:typeface", {
+      home.placed.answer(at.deviceId, "miko:work:typeface", {
         task: "t-font",
         callId: "call-2",
         id: `t-other-${"a".repeat(32)}`,
@@ -1061,7 +1061,7 @@ describe("a task that runs on a computer that runs work", () => {
       builtOn: project.main,
     });
     seedDelivery(home.tasks, "t-lines", { headSha: first, ci: "green", ciAt: Date.now() });
-    await home.placed.answer(at.deviceId, "inf:work:card", {
+    await home.placed.answer(at.deviceId, "miko:work:card", {
       task: "t-lines",
       callId: "line-card",
       card: {
@@ -1135,7 +1135,7 @@ describe("a task that runs on a computer that runs work", () => {
     const file = handoverFileName("invoice.txt", sha256);
     const dir = crewmateHandoverDir(home.paths, "t-hand");
     const hand = (callId: string, offset: number, piece: Buffer, sha = sha256) =>
-      home.placed.answer(at.deviceId, "inf:work:handover-file", {
+      home.placed.answer(at.deviceId, "miko:work:handover-file", {
         task: "t-hand",
         callId,
         file,
@@ -1178,7 +1178,7 @@ describe("a task that runs on a computer that runs work", () => {
     const dir = crewmatePlacedDir(at.home().paths, "t-torn");
     const kept = { task: "t-torn", callId: "progress-kept", text: "Kept before the quit." };
     const cut = { task: "t-torn", callId: "progress-cut", text: "Cut by the quit." };
-    const answered = await at.home().placed.answer(at.deviceId, "inf:work:progress", kept);
+    const answered = await at.home().placed.answer(at.deviceId, "miko:work:progress", kept);
     const progress = () =>
       at
         .home()
@@ -1197,19 +1197,19 @@ describe("a task that runs on a computer that runs work", () => {
     });
     await at.inReach("t-torn");
     const home = at.home();
-    await expect(home.placed.answer(at.deviceId, "inf:work:progress", kept)).resolves.toEqual(
+    await expect(home.placed.answer(at.deviceId, "miko:work:progress", kept)).resolves.toEqual(
       answered,
     );
     expect(progress()).toHaveLength(1);
     // The cut one was never begun: done now, once, however often it is asked.
     for (let repeat = 0; repeat < 2; repeat++)
-      await expect(home.placed.answer(at.deviceId, "inf:work:progress", cut)).resolves.toEqual(
+      await expect(home.placed.answer(at.deviceId, "miko:work:progress", cut)).resolves.toEqual(
         answered,
       );
     expect(progress()).toHaveLength(2);
     await at.restartHome();
     await at.inReach("t-torn");
-    await expect(at.home().placed.answer(at.deviceId, "inf:work:progress", cut)).resolves.toEqual(
+    await expect(at.home().placed.answer(at.deviceId, "miko:work:progress", cut)).resolves.toEqual(
       answered,
     );
     expect(progress()).toHaveLength(2);
@@ -1227,7 +1227,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => api.openRequests()).toBe(1);
     const calls = join(crewmatePlacedDir(at.home().paths, "t-unread"), "calls.jsonl");
     const request = { task: "t-unread", callId: "progress-kept", text: "Kept before the quit." };
-    const answered = await at.home().placed.answer(at.deviceId, "inf:work:progress", request);
+    const answered = await at.home().placed.answer(at.deviceId, "miko:work:progress", request);
     const progress = () =>
       at
         .home()
@@ -1242,13 +1242,13 @@ describe("a task that runs on a computer that runs work", () => {
     await at.inReach("t-unread");
     const home = at.home();
     for (let repeat = 0; repeat < 2; repeat++)
-      await expect(home.placed.answer(at.deviceId, "inf:work:progress", request)).rejects.toThrow(
+      await expect(home.placed.answer(at.deviceId, "miko:work:progress", request)).rejects.toThrow(
         "EISDIR: illegal operation on a directory, read",
       );
     expect(progress()).toHaveLength(1);
     rmSync(calls, { recursive: true });
     renameSync(`${calls}.aside`, calls);
-    await expect(home.placed.answer(at.deviceId, "inf:work:progress", request)).resolves.toEqual(
+    await expect(home.placed.answer(at.deviceId, "miko:work:progress", request)).resolves.toEqual(
       answered,
     );
     expect(progress()).toHaveLength(1);
@@ -1268,7 +1268,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
     for (const task of ["t-here", "t-elsewhere", "t-missing"])
       await expect(
-        home.placed.answer(at.deviceId, "inf:work:report", {
+        home.placed.answer(at.deviceId, "miko:work:report", {
           task,
           callId: "call-1",
           text: "Not yours.",
@@ -1324,30 +1324,30 @@ describe("a task that runs on a computer that runs work", () => {
     };
     const frame = { data: "aGVsbG8=", width: 2, height: 1 };
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser", { task: "t-browse", fact }),
+      home.placed.answer(at.deviceId, "miko:work:browser", { task: "t-browse", fact }),
     ).resolves.toEqual({ ok: true });
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser-frame", { task: "t-browse", frame }),
+      home.placed.answer(at.deviceId, "miko:work:browser-frame", { task: "t-browse", frame }),
     ).resolves.toEqual({ ok: true });
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser-sign-in", {
+      home.placed.answer(at.deviceId, "miko:work:browser-sign-in", {
         task: "t-browse",
         site: "club.example",
       }),
     ).resolves.toEqual({ signIn: saved });
     // The captain's private sites list is lent whole, read live (INF-3116, answer A).
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:private-sites", { task: "t-browse" }),
+      home.placed.answer(at.deviceId, "miko:work:private-sites", { task: "t-browse" }),
     ).resolves.toEqual({ sites: ["wiki.corp.example"] });
     // The home's disableBuiltInBrowserEngine reaches that computer's browser (INF-10824 review F1),
     // and so do its browser keys (the captain's answer to INF-10825's review).
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser-policy", { task: "t-browse" }),
+      home.placed.answer(at.deviceId, "miko:work:browser-policy", { task: "t-browse" }),
     ).resolves.toEqual({ installedOnly: true, rules: homeRules });
     const note = { kind: "note" as const, text: "Signed in to the club." };
     for (let repeat = 0; repeat < 2; repeat++)
       await expect(
-        home.placed.answer(at.deviceId, "inf:work:browser-event", {
+        home.placed.answer(at.deviceId, "miko:work:browser-event", {
           task: "t-browse",
           callId: "note-1",
           event: note,
@@ -1362,7 +1362,7 @@ describe("a task that runs on a computer that runs work", () => {
     ]);
     const dir = crewmatePlacedDir(home.paths, "t-browse");
     const kept = readFileSync(join(dir, "calls.jsonl"), "utf8").trim().split("\n");
-    expect(kept.map((line) => JSON.parse(line).channel)).toEqual(["inf:work:browser-event"]);
+    expect(kept.map((line) => JSON.parse(line).channel)).toEqual(["miko:work:browser-event"]);
     // An audit event, a crewmate's shell command there, is heard each time it
     // is said and never kept: the call ledger holds no line for it (INF-10843
     // review, shell-cross-ledger); a repeat keeps its audit id, by which a
@@ -1388,7 +1388,7 @@ describe("a task that runs on a computer that runs work", () => {
     heard.length = 0;
     for (let repeat = 0; repeat < 2; repeat++)
       await expect(
-        home.placed.answer(at.deviceId, "inf:work:browser-event", {
+        home.placed.answer(at.deviceId, "miko:work:browser-event", {
           task: "t-browse",
           callId: "audit-1",
           event: audit,
@@ -1408,10 +1408,10 @@ describe("a task that runs on a computer that runs work", () => {
     });
     heard.length = 0;
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser", { task: "t-closed", fact }),
+      home.placed.answer(at.deviceId, "miko:work:browser", { task: "t-closed", fact }),
     ).rejects.toThrow("That task is closed on");
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser-event", {
+      home.placed.answer(at.deviceId, "miko:work:browser-event", {
         task: "t-closed",
         callId: "note-2",
         event: note,
@@ -1419,7 +1419,7 @@ describe("a task that runs on a computer that runs work", () => {
     ).rejects.toThrow("That task is closed on");
     const signIn = { kind: "sign-in" as const, site: "club.example", id: "club", held };
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:browser-event", {
+      home.placed.answer(at.deviceId, "miko:work:browser-event", {
         task: "t-closed",
         callId: "sign-in-1",
         event: signIn,
@@ -1467,7 +1467,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-deploy")?.activity).toBe("idle");
     expect(home.placed.takesSecretUses(at.deviceId)).toBe(true);
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:secret-take", {
+      home.placed.answer(at.deviceId, "miko:work:secret-take", {
         task: "t-deploy",
         callId: "take-1",
         request: "use-1",
@@ -1482,20 +1482,20 @@ describe("a task that runs on a computer that runs work", () => {
       callId: "ended-1",
       input: { op: "ended" as const, request: "use-1", result: { exitCode: 0 } },
     };
-    await expect(home.placed.answer(at.deviceId, "inf:work:secret-use", ended)).resolves.toEqual({
+    await expect(home.placed.answer(at.deviceId, "miko:work:secret-use", ended)).resolves.toEqual({
       ok: true,
     });
     expect(heard.at(-1)).toEqual(["use", "t-deploy", at.deviceId, "ended"]);
     // Nothing new starts for a closed task: only how a started program ended is heard.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:secret-take", {
+      home.placed.answer(at.deviceId, "miko:work:secret-take", {
         task: "t-deploy",
         callId: "take-2",
         request: "use-2",
       }),
     ).rejects.toThrow("That task is closed on");
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:secret-use", {
+      home.placed.answer(at.deviceId, "miko:work:secret-use", {
         task: "t-deploy",
         callId: "status-1",
         input: { op: "status", request: "use-1" },
@@ -1547,7 +1547,7 @@ describe("a task that runs on a computer that runs work", () => {
       await expect.poll(() => home.tasks.get("t-deploy")?.activity).toBe("idle");
       expect(home.placed.takesSecretUses(at.deviceId)).toBe(true);
       await expect(
-        home.placed.answer(at.deviceId, "inf:work:secret-use", {
+        home.placed.answer(at.deviceId, "miko:work:secret-use", {
           task: "t-deploy",
           callId: "status-1",
           input: { op: "status", request: "use-1" },
@@ -1605,7 +1605,7 @@ describe("a task that runs on a computer that runs work", () => {
       result: { values: { DEPLOY_TOKEN: { value: "aW52ZW50ZWQ=" } } },
     };
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:secret-bring", {
+      home.placed.answer(at.deviceId, "miko:work:secret-bring", {
         task: "t-bring",
         callId: "deliver-1",
         input: deliver,
@@ -1699,12 +1699,12 @@ describe("a task that runs on a computer that runs work", () => {
       await at.inReach("t-ask");
       const ask = () =>
         kind === "bring"
-          ? at.home().placed.answer(at.deviceId, "inf:work:secret-bring", {
+          ? at.home().placed.answer(at.deviceId, "miko:work:secret-bring", {
               task: "t-ask",
               callId: "ask-1",
               input: ASKS.bring,
             })
-          : at.home().placed.answer(at.deviceId, "inf:work:secret-use", {
+          : at.home().placed.answer(at.deviceId, "miko:work:secret-use", {
               task: "t-ask",
               callId: "ask-1",
               input: ASKS[kind],
@@ -1724,7 +1724,7 @@ describe("a task that runs on a computer that runs work", () => {
         reason: "cancelled",
         actor: "captain",
       });
-      await expect.poll(() => at.ordered).toContain("inf:session:close");
+      await expect.poll(() => at.ordered).toContain("miko:session:close");
     }
 
     // Intent: docs/secrets.md, "On a computer that runs work": a report of how
@@ -1742,7 +1742,7 @@ describe("a task that runs on a computer that runs work", () => {
 
       it(`ends a ${kind} once its computer restarted, and takes the same one asked after that`, async () => {
         const { at, ask, waiting, letOpen, reachedSecrets } = await waitingAsk(kind);
-        const opens = () => at.ordered.filter((channel) => channel === "inf:session:open").length;
+        const opens = () => at.ordered.filter((channel) => channel === "miko:session:open").length;
         const before = opens();
         await at.restartComputer();
         // The home read the restarted computer's roster: it opens the conversation there again.

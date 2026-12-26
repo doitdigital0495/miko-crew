@@ -11,9 +11,9 @@ const SESSION = "5b0d8c2e-1f3a-4c6b-9e7d-2a4f6c8e0b1d";
 
 /** The task's record and its crewmate's transcript, which the Crewmate tab reads when it opens. */
 export const asked: HomeRead[] = [
-  ["inf:tasks:detail", [TASK_ID]],
-  ["inf:tasks:crewmate", [TASK_ID]],
-  ["inf:tasks:crewmate:live", [TASK_ID]],
+  ["miko:tasks:detail", [TASK_ID]],
+  ["miko:tasks:crewmate", [TASK_ID]],
+  ["miko:tasks:crewmate:live", [TASK_ID]],
 ];
 
 /** One idle task whose crewmate has a session, so its Crewmate tab takes a line. */

@@ -30,34 +30,34 @@ import {
 
 // INF-7970: Settings Secrets and signed copy use the paired transport; rehearsal stays home.
 const pairedSecretsChannels = [
-  "inf:secrets:action",
-  "inf:secrets:approvals",
-  "inf:secrets:bring",
-  "inf:secrets:decide",
-  "inf:secrets:enroll",
+  "miko:secrets:action",
+  "miko:secrets:approvals",
+  "miko:secrets:bring",
+  "miko:secrets:decide",
+  "miko:secrets:enroll",
   // A controlling computer's program confirms an approver's setup on a home that cannot confirm (#372).
-  "inf:secrets:enroll-confirm",
-  "inf:secrets:entry",
-  "inf:secrets:history",
-  "inf:secrets:keep",
-  "inf:secrets:link",
-  "inf:secrets:paired-copy",
-  "inf:secrets:shown",
-  "inf:secrets:view",
+  "miko:secrets:enroll-confirm",
+  "miko:secrets:entry",
+  "miko:secrets:history",
+  "miko:secrets:keep",
+  "miko:secrets:link",
+  "miko:secrets:paired-copy",
+  "miko:secrets:shown",
+  "miko:secrets:view",
 ];
 
 describe("ipc contract", () => {
   // INF-2022: adding exact-update acknowledgements must not change the existing two-argument request.
   it("keeps legacy sighting arguments unchanged while adding a separate exact-update request", () => {
-    expect(parseInvokeRequest("inf:cards:seen", ["card-findings", "offer-findings"])).toEqual([
+    expect(parseInvokeRequest("miko:cards:seen", ["card-findings", "offer-findings"])).toEqual([
       "card-findings",
       "offer-findings",
     ]);
     expect(() =>
-      parseInvokeRequest("inf:cards:seen", ["card-findings", "offer-findings", "update-findings"]),
+      parseInvokeRequest("miko:cards:seen", ["card-findings", "offer-findings", "update-findings"]),
     ).toThrow();
     expect(
-      parseInvokeRequest("inf:cards:seen-update", [
+      parseInvokeRequest("miko:cards:seen-update", [
         "card-findings",
         "lifecycle-findings",
         "released-answer",
@@ -66,7 +66,7 @@ describe("ipc contract", () => {
   });
 
   it("accepts a well-formed healthcheck response", () => {
-    const parsed = invokeContract["inf:app:healthcheck"].response.parse({
+    const parsed = invokeContract["miko:app:healthcheck"].response.parse({
       ok: true,
       version: "0.0.0",
       platform: "darwin",
@@ -79,7 +79,7 @@ describe("ipc contract", () => {
   });
 
   it("reads a capability it does not know yet, so a newer home's list still parses", () => {
-    const parsed = invokeContract["inf:app:healthcheck"].response.parse({
+    const parsed = invokeContract["miko:app:healthcheck"].response.parse({
       ok: true,
       version: "0.0.0",
       platform: "darwin",
@@ -93,7 +93,7 @@ describe("ipc contract", () => {
     expect(PROTOCOL_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
     // A response without it is not a healthcheck: a client that reads the
     // field must never see undefined instead of a version.
-    const missing = invokeContract["inf:app:healthcheck"].response.safeParse({
+    const missing = invokeContract["miko:app:healthcheck"].response.safeParse({
       ok: true,
       version: "0.0.0",
       platform: "darwin",
@@ -104,16 +104,16 @@ describe("ipc contract", () => {
   it("bounds a captain turn by the limits the composer reads", () => {
     const at = "x".repeat(CONVERSE_TEXT_MAX_CHARS);
     const image = { mimeType: "image/png" as const, data: "iVBORw0KGgo=" };
-    expect(parseInvokeRequest("inf:converse", [at])).toEqual([at]);
-    expect(() => parseInvokeRequest("inf:converse", [`${at}x`])).toThrow();
-    expect(() => parseInvokeRequest("inf:converse", [{ text: `${at}x` }])).toThrow();
+    expect(parseInvokeRequest("miko:converse", [at])).toEqual([at]);
+    expect(() => parseInvokeRequest("miko:converse", [`${at}x`])).toThrow();
+    expect(() => parseInvokeRequest("miko:converse", [{ text: `${at}x` }])).toThrow();
     // A message takes a whole set, up to 25 MB of pictures together (docs/composer.md, "Paste and limits").
     const nine = Array.from({ length: 9 }, () => image);
-    expect(parseInvokeRequest("inf:converse", [{ images: nine }])).toEqual([{ images: nine }]);
+    expect(parseInvokeRequest("miko:converse", [{ images: nine }])).toEqual([{ images: nine }]);
     const large = { mimeType: "image/png" as const, data: "A".repeat(6 * 1024 * 1024) };
     const fits = Array.from({ length: 5 }, () => large);
-    expect(parseInvokeRequest("inf:converse", [{ images: fits }])).toEqual([{ images: fits }]);
-    expect(() => parseInvokeRequest("inf:converse", [{ images: [...fits, large] }])).toThrow();
+    expect(parseInvokeRequest("miko:converse", [{ images: fits }])).toEqual([{ images: fits }]);
+    expect(() => parseInvokeRequest("miko:converse", [{ images: [...fits, large] }])).toThrow();
   });
 
   // The main message lent to the card overlay and handed back (docs/card-overlay.md, "The message
@@ -141,7 +141,7 @@ describe("ipc contract", () => {
     // Five of 4.5 MB fit; a sixth takes them to 27 MB.
     const five = draftOf(Array.from({ length: 5 }, (_, i) => picture(i, large)));
     const six = draftOf(Array.from({ length: 6 }, (_, i) => picture(i, large)));
-    for (const channel of ["inf:composer:lent", "inf:overlay:hand-back"] as const) {
+    for (const channel of ["miko:composer:lent", "miko:overlay:hand-back"] as const) {
       const request = invokeContract[channel].request;
       expect(request.parse([nine])).toEqual([nine]);
       expect(request.parse([five])).toEqual([five]);
@@ -152,11 +152,11 @@ describe("ipc contract", () => {
   it("allows four file pastes in turns and replies but refuses a fifth or oversized UTF-8 text", () => {
     const files = Array.from({ length: 4 }, () => ({ text: "x".repeat(78438) }));
     for (const [channel, args] of [
-      ["inf:converse", [{ text: "look", files }]],
-      ["inf:cards:reply", ["card-1", { text: "look", files }]],
+      ["miko:converse", [{ text: "look", files }]],
+      ["miko:cards:reply", ["card-1", { text: "look", files }]],
     ] as const) {
       expect(parseInvokeRequest(channel, args)).toEqual(args);
-      const prefix = channel === "inf:cards:reply" ? ["card-1"] : [];
+      const prefix = channel === "miko:cards:reply" ? ["card-1"] : [];
       expect(() =>
         parseInvokeRequest(channel, [...prefix, { files: [...files, files[0]] }]),
       ).toThrow();
@@ -170,13 +170,13 @@ describe("ipc contract", () => {
   });
 
   it("parses a request once, for whichever transport carries it", () => {
-    expect(parseInvokeRequest("inf:cards:act", ["card-1", "land", "chrome"])).toEqual([
+    expect(parseInvokeRequest("miko:cards:act", ["card-1", "land", "chrome"])).toEqual([
       "card-1",
       "land",
       "chrome",
     ]);
-    expect(() => parseInvokeRequest("inf:cards:act", ["card-1", "land"])).toThrow(
-      "Rejected inf:cards:act: malformed request",
+    expect(() => parseInvokeRequest("miko:cards:act", ["card-1", "land"])).toThrow(
+      "Rejected miko:cards:act: malformed request",
     );
   });
 
@@ -185,16 +185,16 @@ describe("ipc contract", () => {
     // characters, and the first mate's addition read the same words.
     const runs = "https://mcp.example.com/mcp";
     expect(() =>
-      parseInvokeRequest("inf:integrations:add", [
+      parseInvokeRequest("miko:integrations:add", [
         { name: "n".repeat(65), runs },
         { signIn: true },
       ]),
-    ).toThrow("Rejected inf:integrations:add: name is longer than 64 characters");
+    ).toThrow("Rejected miko:integrations:add: name is longer than 64 characters");
     expect(() =>
-      parseInvokeRequest("inf:integrations:add", [{ name: "Docs", runs: "r".repeat(2049) }]),
-    ).toThrow("Rejected inf:integrations:add: runs is longer than 2048 characters");
+      parseInvokeRequest("miko:integrations:add", [{ name: "Docs", runs: "r".repeat(2049) }]),
+    ).toThrow("Rejected miko:integrations:add: runs is longer than 2048 characters");
     expect(
-      parseInvokeRequest("inf:integrations:add", [
+      parseInvokeRequest("miko:integrations:add", [
         { name: "n".repeat(64), runs: "r".repeat(2048) },
       ]),
     ).toEqual([{ name: "n".repeat(64), runs: "r".repeat(2048) }]);
@@ -205,12 +205,12 @@ describe("ipc contract", () => {
     // refuses a choice over metadata (docs/card-evidence.md).
     const submission = { id: "gesture-0001", offerId: "offer-1" };
     const act = ["card-1", "go", "chrome", undefined, submission];
-    expect(parseInvokeRequest("inf:cards:act", act)).toEqual(act);
-    expect(parseInvokeRequest("inf:cards:close", ["card-1", { unreadable: true }])).toEqual([
+    expect(parseInvokeRequest("miko:cards:act", act)).toEqual(act);
+    expect(parseInvokeRequest("miko:cards:close", ["card-1", { unreadable: true }])).toEqual([
       "card-1",
       { unreadable: true },
     ]);
-    expect(parseInvokeRequest("inf:cards:reply", ["card-1", "Why?", submission])).toEqual([
+    expect(parseInvokeRequest("miko:cards:reply", ["card-1", "Why?", submission])).toEqual([
       "card-1",
       "Why?",
       submission,
@@ -220,21 +220,21 @@ describe("ipc contract", () => {
   it("preserves optional card action values, including falsy values", () => {
     for (const value of [{ planes: [{ speed: 0.5, tiltDeg: 42 }] }, null, false, 0, ""]) {
       const args = ["card-1", "use-settings", "frame", value];
-      expect(parseInvokeRequest("inf:cards:act", args)).toEqual(args);
+      expect(parseInvokeRequest("miko:cards:act", args)).toEqual(args);
     }
   });
 
   it("carries the plugin host's reads and the mediated fetch seam on the core surface", () => {
-    expect(invokeContract["inf:observe:live"].surface).toBe("core");
-    expect(invokeContract["inf:plugins:fetch"].surface).toBe("core");
+    expect(invokeContract["miko:observe:live"].surface).toBe("core");
+    expect(invokeContract["miko:plugins:fetch"].surface).toBe("core");
     expect(
-      invokeContract["inf:plugins:fetch"].response.parse({
+      invokeContract["miko:plugins:fetch"].response.parse({
         ok: false,
         error: { code: "capability_not_granted", message: "none" },
       }),
     ).toMatchObject({ ok: false });
     expect(
-      invokeContract["inf:plugins:fetch"].request.safeParse([
+      invokeContract["miko:plugins:fetch"].request.safeParse([
         {
           pluginId: "jira",
           alias: "jira",
@@ -243,7 +243,7 @@ describe("ipc contract", () => {
       ]).success,
     ).toBe(false);
     expect(
-      invokeContract["inf:frames:mount"].response.safeParse({ mountId: "m", url: "https://x/" })
+      invokeContract["miko:frames:mount"].response.safeParse({ mountId: "m", url: "https://x/" })
         .success,
     ).toBe(false);
   });
@@ -255,24 +255,24 @@ describe("ipc contract", () => {
    * renderer can read them.
    */
   it("carries the captain's preferences on the core surface, strictly shaped", () => {
-    expect(invokeContract["inf:settings:appearance:get"].surface).toBe("core");
-    expect(invokeContract["inf:settings:layout:get"].surface).toBe("core");
-    expect(parseInvokeRequest("inf:settings:appearance:set", [{ theme: "light" }])).toEqual([
+    expect(invokeContract["miko:settings:appearance:get"].surface).toBe("core");
+    expect(invokeContract["miko:settings:layout:get"].surface).toBe("core");
+    expect(parseInvokeRequest("miko:settings:appearance:set", [{ theme: "light" }])).toEqual([
       { theme: "light" },
     ]);
-    expect(() => parseInvokeRequest("inf:settings:appearance:set", [{ theme: "sepia" }])).toThrow(
+    expect(() => parseInvokeRequest("miko:settings:appearance:set", [{ theme: "sepia" }])).toThrow(
       "malformed request",
     );
     expect(() =>
-      parseInvokeRequest("inf:settings:appearance:set", [{ theme: "dark", scale: 2 }]),
+      parseInvokeRequest("miko:settings:appearance:set", [{ theme: "dark", scale: 2 }]),
     ).toThrow("malformed request");
     // A layout row written before Step 1 carries only the collapse record;
     // the two newer records default to empty rather than refusing the row.
     expect(
-      parseInvokeRequest("inf:settings:layout:set", [{ collapsedPanels: { activity: false } }]),
+      parseInvokeRequest("miko:settings:layout:set", [{ collapsedPanels: { activity: false } }]),
     ).toEqual([{ collapsedPanels: { activity: false }, hiddenPanels: {}, placements: {} }]);
     expect(
-      parseInvokeRequest("inf:settings:layout:set", [
+      parseInvokeRequest("miko:settings:layout:set", [
         {
           collapsedPanels: {},
           hiddenPanels: { now: true },
@@ -287,20 +287,20 @@ describe("ipc contract", () => {
       },
     ]);
     expect(() =>
-      parseInvokeRequest("inf:settings:layout:set", [
+      parseInvokeRequest("miko:settings:layout:set", [
         { collapsedPanels: {}, placements: { activity: { x: "middle", y: "top" } } },
       ]),
     ).toThrow("malformed request");
     // The one value the host applies (1.6.0): a core channel and a core push
     // carrying the same shape, so the pushed value equals a fresh read.
-    expect(invokeContract["inf:shell:preferences"].surface).toBe("core");
-    expect(pushContract["inf:shell:preferences"].surface).toBe("core");
-    expect(pushContract["inf:shell:preferences"].payload).toBe(
-      invokeContract["inf:shell:preferences"].response,
+    expect(invokeContract["miko:shell:preferences"].surface).toBe("core");
+    expect(pushContract["miko:shell:preferences"].surface).toBe("core");
+    expect(pushContract["miko:shell:preferences"].payload).toBe(
+      invokeContract["miko:shell:preferences"].response,
     );
-    expect(CORE_PUSH_CHANNELS).toContain("inf:shell:preferences");
+    expect(CORE_PUSH_CHANNELS).toContain("miko:shell:preferences");
     expect(() =>
-      parseInvokeRequest("inf:settings:layout:set", [{ collapsedPanels: { activity: "no" } }]),
+      parseInvokeRequest("miko:settings:layout:set", [{ collapsedPanels: { activity: "no" } }]),
     ).toThrow("malformed request");
   });
 
@@ -331,165 +331,165 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
-      "inf:app:choose-file",
-      "inf:app:choose-folder",
-      "inf:app:open-external",
-      "inf:app:open-kept-files",
-      "inf:app:open-runbook-folder",
-      "inf:app:quit",
-      // Reset Infinitary quits this program and starts it again (docs/reset.md).
-      "inf:app:reset",
-      "inf:app:restart-command",
+      "miko:app:choose-file",
+      "miko:app:choose-folder",
+      "miko:app:open-external",
+      "miko:app:open-kept-files",
+      "miko:app:open-runbook-folder",
+      "miko:app:quit",
+      // Reset Miko Crew quits this program and starts it again (docs/reset.md).
+      "miko:app:reset",
+      "miko:app:restart-command",
       // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
-      "inf:app:save-picture",
-      "inf:app:start-here",
-      "inf:app:stop-command",
-      "inf:cards:open-saved-file",
-      "inf:cards:open-task-folder",
+      "miko:app:save-picture",
+      "miko:app:start-here",
+      "miko:app:stop-command",
+      "miko:cards:open-saved-file",
+      "miko:cards:open-task-folder",
       // A card's file saved into the Downloads of the computer whose window
       // the captain clicked Save in (docs/card-authoring.md, "Files for the captain").
-      "inf:cards:save-file",
+      "miko:cards:save-file",
       // Save all: every file of a card into one new folder in that computer's Downloads.
-      "inf:cards:save-files",
+      "miko:cards:save-files",
       // The picture viewer's Save to Downloads, into that computer's Downloads.
-      "inf:cards:save-picture",
+      "miko:cards:save-picture",
       // Save all on a task's Files tab: every listed file of its cards into one new folder there
       // (docs/task-card-tabs.md, "The Files tab").
-      "inf:cards:save-task-files",
-      "inf:cards:saved-files",
-      "inf:cards:saved-task-files",
+      "miko:cards:save-task-files",
+      "miko:cards:saved-files",
+      "miko:cards:saved-task-files",
       // The card a click on its notification asked this window to open (docs/view.md, "Notifications").
-      "inf:cards:take-notified",
+      "miko:cards:take-notified",
       // The file viewer's view of a card's file, served in a frame of this window's own until it
       // closes (docs/card-authoring.md, "Files for the captain").
-      "inf:cards:view-close",
-      "inf:cards:view-file",
-      "inf:cards:view-piece",
+      "miko:cards:view-close",
+      "miko:cards:view-file",
+      "miko:cards:view-piece",
       // The window's unsent message lent to the card overlay, and words the overlay kept with
       // no window to take them (docs/card-overlay.md, "The message box").
-      "inf:composer:lent",
-      "inf:composer:take-kept",
+      "miko:composer:lent",
+      "miko:composer:take-kept",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
-      "inf:devices:control-from-here",
+      "miko:devices:control-from-here",
       // The approved plan for several first mates on a desktop: the list this computer
       // keeps and the switch between them (docs/view.md, "Several first mates").
-      "inf:devices:first-mates",
+      "miko:devices:first-mates",
       // Following along once this computer's first mate's computer added it, at the first
       // launch (docs/view.md, "Following along").
-      "inf:devices:follow-added",
-      "inf:devices:join",
-      "inf:devices:join-at",
-      "inf:devices:join-held",
-      "inf:devices:leave",
-      "inf:devices:local-tailscale:get",
-      "inf:devices:local-tailscale:logout",
-      "inf:devices:local-tailscale:set",
+      "miko:devices:follow-added",
+      "miko:devices:join",
+      "miko:devices:join-at",
+      "miko:devices:join-held",
+      "miko:devices:leave",
+      "miko:devices:local-tailscale:get",
+      "miko:devices:local-tailscale:logout",
+      "miko:devices:local-tailscale:set",
       // Sharing settings and what this computer reads of itself for Set up from your first
       // mate's computer (docs/view.md, "Set up from your first mate's computer").
-      "inf:devices:open-sharing",
-      "inf:devices:reach",
+      "miko:devices:open-sharing",
+      "miko:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
-      "inf:devices:reach-at",
-      "inf:devices:set-up-here",
+      "miko:devices:reach-at",
+      "miko:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
-      "inf:devices:set-up-work",
-      "inf:devices:show-first-mate",
+      "miko:devices:set-up-work",
+      "miko:devices:show-first-mate",
       // Take over from the copy this Mac keeps (docs/devices.md, "Taking over").
-      "inf:devices:take-over",
-      "inf:devices:this-mac",
-      "inf:files:choose",
-      "inf:files:inspect",
-      "inf:frames:alive",
-      "inf:frames:focused",
-      "inf:frames:mount",
-      "inf:frames:unmount",
-      "inf:keyboard:keymap",
-      "inf:keyboard:letter-ran",
-      "inf:keyboard:offer",
-      "inf:keyboard:panels",
-      "inf:keyboard:record",
+      "miko:devices:take-over",
+      "miko:devices:this-mac",
+      "miko:files:choose",
+      "miko:files:inspect",
+      "miko:frames:alive",
+      "miko:frames:focused",
+      "miko:frames:mount",
+      "miko:frames:unmount",
+      "miko:keyboard:keymap",
+      "miko:keyboard:letter-ran",
+      "miko:keyboard:offer",
+      "miko:keyboard:panels",
+      "miko:keyboard:record",
       // INF-4555's accepted plan: the key reminder's switch, this computer's own.
-      "inf:keyboard:reminders",
-      "inf:keyboard:reminders:set",
-      "inf:keyboard:run",
-      "inf:keyboard:save",
-      "inf:keyboard:send",
+      "miko:keyboard:reminders",
+      "miko:keyboard:reminders:set",
+      "miko:keyboard:run",
+      "miko:keyboard:save",
+      "miko:keyboard:send",
       // INF-10846's approved plan: the yes a person gives at a work computer's own window, which
       // that computer's helper keeps, so no home's protocol carries it.
-      "inf:local-yes:work-answer",
-      "inf:local-yes:work-end",
-      "inf:local-yes:work-get",
+      "miko:local-yes:work-answer",
+      "miko:local-yes:work-end",
+      "miko:local-yes:work-get",
       // INF-7063's approved plan: the card overlay's switch and key, this computer's own,
       // and its panel's page; INF-7222's accepted plan adds its message box's hand-back.
-      "inf:overlay:hand-back",
-      "inf:overlay:hide",
-      "inf:overlay:pointer",
-      "inf:overlay:ready",
-      "inf:overlay:settings",
-      "inf:overlay:settings:set",
-      "inf:overlay:shape",
-      "inf:overlay:start",
-      "inf:overlay:wide",
+      "miko:overlay:hand-back",
+      "miko:overlay:hide",
+      "miko:overlay:pointer",
+      "miko:overlay:ready",
+      "miko:overlay:settings",
+      "miko:overlay:settings:set",
+      "miko:overlay:shape",
+      "miko:overlay:start",
+      "miko:overlay:wide",
       // A panel's kept file in the same viewer, and its Save into Downloads on the computer whose
       // window asked (docs/personal-panels.md, "Files a panel shows").
-      "inf:plugins:save-kept-file",
-      "inf:plugins:view-kept-file",
+      "miko:plugins:save-kept-file",
+      "miko:plugins:view-kept-file",
       // The save sheet for Secrets history, metadata only, on the window the
       // captain chose it in (docs/secrets.md).
-      "inf:secrets:export",
-      "inf:update:unsent",
-      "inf:voice:mic-access",
-      "inf:voice:open-mic-settings",
+      "miko:secrets:export",
+      "miko:update:unsent",
+      "miko:voice:mic-access",
+      "miko:voice:open-mic-settings",
       // This Mac's voice helper and the recordings the window hands it
       // (docs/architecture.md section 8).
-      "inf:voice:recognizer",
-      "inf:voice:transcribe",
-      "inf:voice:warm-up",
+      "miko:voice:recognizer",
+      "miko:voice:transcribe",
+      "miko:voice:warm-up",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
-      "inf:window:browser-menu",
+      "miko:window:browser-menu",
       // The window's own buttons where the app draws them (design skill
       // readme, "Linux desktop conventions").
-      "inf:window:control",
+      "miko:window:control",
       // The card's Copy beside Annotate (docs/card-threads.md, "Pointing at a card").
-      "inf:window:copy",
+      "miko:window:copy",
       // The window's fence, pushed back behind every push sent before it.
-      "inf:window:fence",
+      "miko:window:fence",
       // How long this computer went untouched, for a card's seen report (src/main/presence.ts).
-      "inf:window:idle",
+      "miko:window:idle",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
-      "inf:window:presence",
-      "inf:window:state",
+      "miko:window:presence",
+      "miko:window:state",
     ]);
     const corePush = new Set<string>(CORE_PUSH_CHANNELS);
     expect(PUSH_CHANNELS.filter((channel) => !corePush.has(channel))).toEqual([
       // INF-1348: desktop-only grouping leaves the paired core contract unchanged.
-      "inf:events",
+      "miko:events",
       // The window told to open the card a click on its notification asked for (docs/view.md, "Notifications").
-      "inf:cards:notified",
-      "inf:devices:this-mac",
-      "inf:devices:first-mates",
-      "inf:devices:local-tailscale",
-      "inf:keyboard:command",
+      "miko:cards:notified",
+      "miko:devices:this-mac",
+      "miko:devices:first-mates",
+      "miko:devices:local-tailscale",
+      "miko:keyboard:command",
       // INF-3547's accepted plan, piece 2: a movement key handed to the frame holding focus.
-      "inf:keyboard:move",
-      "inf:keyboard:taken",
-      "inf:keyboard:keymap",
-      "inf:keyboard:recorded",
-      "inf:keyboard:reminders",
-      "inf:keyboard:next",
+      "miko:keyboard:move",
+      "miko:keyboard:taken",
+      "miko:keyboard:keymap",
+      "miko:keyboard:recorded",
+      "miko:keyboard:reminders",
+      "miko:keyboard:next",
       // INF-7063's approved plan: the card overlay's switch, and its panel told to let go.
-      "inf:overlay:settings",
-      "inf:overlay:leave",
+      "miko:overlay:settings",
+      "miko:overlay:leave",
       // INF-7222's accepted plan: the window asked for its unsent message, given it back,
       // and told words are kept (docs/card-overlay.md, "The message box").
-      "inf:composer:lend-ask",
-      "inf:composer:hand-back",
-      "inf:composer:kept",
-      "inf:window:state",
-      "inf:window:presence",
-      "inf:window:fence",
+      "miko:composer:lend-ask",
+      "miko:composer:hand-back",
+      "miko:composer:kept",
+      "miko:window:state",
+      "miko:window:presence",
+      "miko:window:fence",
       // INF-10846's approved plan: the yes a work computer's own helper keeps, told to its window.
-      "inf:local-yes:work",
+      "miko:local-yes:work",
     ]);
   });
 
@@ -506,377 +506,377 @@ describe("ipc contract", () => {
     for (const channel of HOST_INVOKE_CHANNELS)
       expect("reach" in invokeContract[channel], channel).toBe(false);
     expect([...VIEW_INVOKE_CHANNELS].sort()).toEqual([
-      "inf:accounts:add",
-      "inf:accounts:allowance-reader",
-      "inf:accounts:allowance-reader-check",
-      "inf:accounts:budget",
-      "inf:accounts:custom:address",
-      "inf:accounts:custom:cancel",
-      "inf:accounts:custom:check",
-      "inf:accounts:custom:connect",
-      "inf:accounts:custom:discover",
-      "inf:accounts:custom:file",
-      "inf:accounts:custom:file:set",
-      "inf:accounts:custom:list",
-      "inf:accounts:custom:prepare",
-      "inf:accounts:custom:profiles",
-      "inf:accounts:custom:recheck",
-      "inf:accounts:custom:review",
-      "inf:accounts:custom:save",
-      "inf:accounts:keep-going",
-      "inf:accounts:list",
-      "inf:accounts:pin",
-      "inf:accounts:remove",
-      "inf:accounts:rename",
-      "inf:accounts:set-enabled",
-      "inf:accounts:sign-in",
-      "inf:accounts:use-on",
-      "inf:accounts:use-saved-reset",
-      "inf:accounts:use-saved-resets",
-      "inf:app:first-run",
-      "inf:app:first-run:crew-word",
-      "inf:app:healthcheck",
-      "inf:app:reset-scope",
-      "inf:auth:cancel",
-      "inf:auth:prompt-reply",
-      "inf:auth:providers",
-      "inf:automation:apply",
-      "inf:automation:delete",
-      "inf:automation:history",
-      "inf:automation:kept",
-      "inf:automation:kept-check",
-      "inf:automation:kept-forget",
-      "inf:automation:kept-remove",
-      "inf:automation:labels",
-      "inf:automation:list",
-      "inf:automation:notes",
-      "inf:automation:notes-save",
-      "inf:automation:pause-all",
-      "inf:automation:preview",
-      "inf:automation:save",
-      "inf:automation:state",
-      "inf:batches:list",
-      "inf:browser:ask",
-      "inf:browser:input",
-      "inf:browser:places",
-      "inf:browser:private-sites",
-      "inf:browser:private-sites:add",
-      "inf:browser:private-sites:remove",
-      "inf:browser:reopen",
-      "inf:browser:return",
-      "inf:browser:sign-ins",
-      "inf:browser:sign-ins:add-login",
-      "inf:browser:sign-ins:automatic",
-      "inf:browser:sign-ins:remove",
-      "inf:browser:sign-ins:remove-all",
-      "inf:browser:size",
-      "inf:browser:stop",
-      "inf:browser:take",
-      "inf:browser:unwatch",
-      "inf:browser:watch",
-      "inf:cards:act",
-      "inf:cards:close",
-      "inf:cards:data",
-      "inf:cards:draft",
-      "inf:cards:drafts",
-      "inf:cards:file",
-      "inf:cards:list",
-      "inf:cards:log",
-      "inf:cards:media",
-      "inf:cards:minimize",
-      "inf:cards:note-done",
-      "inf:cards:open-page",
-      "inf:cards:past",
-      "inf:cards:picture",
-      "inf:cards:reply",
-      "inf:cards:seen",
-      "inf:cards:seen-update",
-      "inf:cards:show",
-      "inf:cards:show-past",
-      "inf:cards:sync",
-      "inf:cards:thread",
-      "inf:cards:typeface",
-      "inf:claude-policy:get",
-      "inf:computers:presence",
-      "inf:computers:resources",
-      "inf:conversation:last-turn",
-      "inf:conversation:state",
-      "inf:conversation:take-back",
-      "inf:conversation:thread",
-      "inf:converse",
-      "inf:crew:counts",
-      "inf:decisions:key:remove",
-      "inf:decisions:key:set",
-      "inf:decisions:use:set",
-      "inf:devices:add",
-      "inf:devices:added-address:add",
-      "inf:devices:added-address:remove",
-      "inf:devices:address:set",
-      "inf:devices:addresses",
-      "inf:devices:app-follow",
-      "inf:devices:carry-on",
-      "inf:devices:change-address",
-      "inf:devices:custom:address",
-      "inf:devices:custom:cancel",
-      "inf:devices:custom:check",
-      "inf:devices:custom:connect",
-      "inf:devices:custom:discover",
-      "inf:devices:custom:profiles",
-      "inf:devices:custom:recheck",
-      "inf:devices:custom:review",
-      "inf:devices:custom:save",
+      "miko:accounts:add",
+      "miko:accounts:allowance-reader",
+      "miko:accounts:allowance-reader-check",
+      "miko:accounts:budget",
+      "miko:accounts:custom:address",
+      "miko:accounts:custom:cancel",
+      "miko:accounts:custom:check",
+      "miko:accounts:custom:connect",
+      "miko:accounts:custom:discover",
+      "miko:accounts:custom:file",
+      "miko:accounts:custom:file:set",
+      "miko:accounts:custom:list",
+      "miko:accounts:custom:prepare",
+      "miko:accounts:custom:profiles",
+      "miko:accounts:custom:recheck",
+      "miko:accounts:custom:review",
+      "miko:accounts:custom:save",
+      "miko:accounts:keep-going",
+      "miko:accounts:list",
+      "miko:accounts:pin",
+      "miko:accounts:remove",
+      "miko:accounts:rename",
+      "miko:accounts:set-enabled",
+      "miko:accounts:sign-in",
+      "miko:accounts:use-on",
+      "miko:accounts:use-saved-reset",
+      "miko:accounts:use-saved-resets",
+      "miko:app:first-run",
+      "miko:app:first-run:crew-word",
+      "miko:app:healthcheck",
+      "miko:app:reset-scope",
+      "miko:auth:cancel",
+      "miko:auth:prompt-reply",
+      "miko:auth:providers",
+      "miko:automation:apply",
+      "miko:automation:delete",
+      "miko:automation:history",
+      "miko:automation:kept",
+      "miko:automation:kept-check",
+      "miko:automation:kept-forget",
+      "miko:automation:kept-remove",
+      "miko:automation:labels",
+      "miko:automation:list",
+      "miko:automation:notes",
+      "miko:automation:notes-save",
+      "miko:automation:pause-all",
+      "miko:automation:preview",
+      "miko:automation:save",
+      "miko:automation:state",
+      "miko:batches:list",
+      "miko:browser:ask",
+      "miko:browser:input",
+      "miko:browser:places",
+      "miko:browser:private-sites",
+      "miko:browser:private-sites:add",
+      "miko:browser:private-sites:remove",
+      "miko:browser:reopen",
+      "miko:browser:return",
+      "miko:browser:sign-ins",
+      "miko:browser:sign-ins:add-login",
+      "miko:browser:sign-ins:automatic",
+      "miko:browser:sign-ins:remove",
+      "miko:browser:sign-ins:remove-all",
+      "miko:browser:size",
+      "miko:browser:stop",
+      "miko:browser:take",
+      "miko:browser:unwatch",
+      "miko:browser:watch",
+      "miko:cards:act",
+      "miko:cards:close",
+      "miko:cards:data",
+      "miko:cards:draft",
+      "miko:cards:drafts",
+      "miko:cards:file",
+      "miko:cards:list",
+      "miko:cards:log",
+      "miko:cards:media",
+      "miko:cards:minimize",
+      "miko:cards:note-done",
+      "miko:cards:open-page",
+      "miko:cards:past",
+      "miko:cards:picture",
+      "miko:cards:reply",
+      "miko:cards:seen",
+      "miko:cards:seen-update",
+      "miko:cards:show",
+      "miko:cards:show-past",
+      "miko:cards:sync",
+      "miko:cards:thread",
+      "miko:cards:typeface",
+      "miko:claude-policy:get",
+      "miko:computers:presence",
+      "miko:computers:resources",
+      "miko:conversation:last-turn",
+      "miko:conversation:state",
+      "miko:conversation:take-back",
+      "miko:conversation:thread",
+      "miko:converse",
+      "miko:crew:counts",
+      "miko:decisions:key:remove",
+      "miko:decisions:key:set",
+      "miko:decisions:use:set",
+      "miko:devices:add",
+      "miko:devices:added-address:add",
+      "miko:devices:added-address:remove",
+      "miko:devices:address:set",
+      "miko:devices:addresses",
+      "miko:devices:app-follow",
+      "miko:devices:carry-on",
+      "miko:devices:change-address",
+      "miko:devices:custom:address",
+      "miko:devices:custom:cancel",
+      "miko:devices:custom:check",
+      "miko:devices:custom:connect",
+      "miko:devices:custom:discover",
+      "miko:devices:custom:profiles",
+      "miko:devices:custom:recheck",
+      "miko:devices:custom:review",
+      "miko:devices:custom:save",
       // Fix it on a Mac's row, and what a Mac's window found of its work (docs/devices.md, "A Mac that has not finished setting up").
-      "inf:devices:fix-work",
-      "inf:devices:fold",
-      "inf:devices:forge-sign-in",
-      "inf:devices:forge-sign-in-browser",
-      "inf:devices:forge-sign-in-cli",
-      "inf:devices:forge-sign-in-key",
-      "inf:devices:forge-sign-out",
-      "inf:devices:invite",
-      "inf:devices:keep",
-      "inf:devices:list",
-      "inf:devices:nearby",
-      "inf:devices:own-name",
-      "inf:devices:phone-tailscale",
-      "inf:devices:push",
-      "inf:devices:remove",
-      "inf:devices:rename",
-      "inf:devices:restart",
-      "inf:devices:runs-on",
-      "inf:devices:set-ability",
-      "inf:devices:shown",
-      "inf:devices:sign-in",
-      "inf:devices:sign-in:answer",
-      "inf:devices:sign-in:cancel",
-      "inf:devices:sign-ins",
-      "inf:devices:sign-out",
-      "inf:devices:stop",
-      "inf:devices:tailscale:devices",
-      "inf:devices:tailscale:get",
-      "inf:devices:tailscale:logout",
-      "inf:devices:tailscale:set",
-      "inf:devices:try-again",
-      "inf:devices:update",
-      "inf:devices:update-app",
-      "inf:devices:update-later",
-      "inf:devices:work-setup",
-      "inf:feed:recent",
-      "inf:forges:cancel",
-      "inf:forges:changes",
-      "inf:forges:commit-identity",
-      "inf:forges:list",
-      "inf:forges:projects",
-      "inf:forges:projects-listed",
-      "inf:forges:sign-in",
-      "inf:forges:sign-in-browser",
-      "inf:forges:sign-in-cli",
-      "inf:forges:sign-in-key",
-      "inf:forges:sign-out",
-      "inf:home-move:cancel",
-      "inf:home-move:look-for-space",
-      "inf:home-move:now",
-      "inf:home-move:ready",
-      "inf:home-move:start",
-      "inf:home-move:start-here",
-      "inf:home-reset:start",
-      "inf:home-update:install",
-      "inf:home-update:later",
-      "inf:home-update:status",
-      "inf:integrations:add",
-      "inf:integrations:bank:app",
-      "inf:integrations:bank:aspsps",
-      "inf:integrations:bank:link-cancel",
-      "inf:integrations:bank:link-finish",
-      "inf:integrations:bank:link-start",
-      "inf:integrations:bank:prepare",
-      "inf:integrations:check",
-      "inf:integrations:clickup:connect",
-      "inf:integrations:client",
-      "inf:integrations:configure",
-      "inf:integrations:eboekhouden:connect",
-      "inf:integrations:forget-place",
-      "inf:integrations:inbox-link",
-      "inf:integrations:list",
-      "inf:integrations:onepassword:connect",
-      "inf:integrations:onepassword:desktop",
-      "inf:integrations:onepassword:fields",
-      "inf:integrations:onepassword:items",
-      "inf:integrations:onepassword:resolve",
-      "inf:integrations:onepassword:vaults",
-      "inf:integrations:places",
-      "inf:integrations:remove",
-      "inf:integrations:rule",
-      "inf:integrations:rules",
-      "inf:integrations:secret",
-      "inf:integrations:sign-in",
-      "inf:integrations:sign-in-again",
-      "inf:integrations:sign-in-cancel",
-      "inf:integrations:sign-in-page",
-      "inf:integrations:sign-in-return",
-      "inf:knowledge:collections",
-      "inf:knowledge:concepts",
-      "inf:knowledge:direction",
-      "inf:knowledge:direction:set",
-      "inf:knowledge:directions",
-      "inf:knowledge:enabled",
-      "inf:knowledge:entry",
-      "inf:knowledge:findings",
-      "inf:knowledge:graph",
-      "inf:knowledge:refs",
-      "inf:knowledge:uses",
-      "inf:models:available",
-      "inf:models:check",
-      "inf:models:reasoning:set",
-      "inf:models:slots",
-      "inf:models:slots:reset",
-      "inf:models:slots:set",
-      "inf:models:speed:set",
+      "miko:devices:fix-work",
+      "miko:devices:fold",
+      "miko:devices:forge-sign-in",
+      "miko:devices:forge-sign-in-browser",
+      "miko:devices:forge-sign-in-cli",
+      "miko:devices:forge-sign-in-key",
+      "miko:devices:forge-sign-out",
+      "miko:devices:invite",
+      "miko:devices:keep",
+      "miko:devices:list",
+      "miko:devices:nearby",
+      "miko:devices:own-name",
+      "miko:devices:phone-tailscale",
+      "miko:devices:push",
+      "miko:devices:remove",
+      "miko:devices:rename",
+      "miko:devices:restart",
+      "miko:devices:runs-on",
+      "miko:devices:set-ability",
+      "miko:devices:shown",
+      "miko:devices:sign-in",
+      "miko:devices:sign-in:answer",
+      "miko:devices:sign-in:cancel",
+      "miko:devices:sign-ins",
+      "miko:devices:sign-out",
+      "miko:devices:stop",
+      "miko:devices:tailscale:devices",
+      "miko:devices:tailscale:get",
+      "miko:devices:tailscale:logout",
+      "miko:devices:tailscale:set",
+      "miko:devices:try-again",
+      "miko:devices:update",
+      "miko:devices:update-app",
+      "miko:devices:update-later",
+      "miko:devices:work-setup",
+      "miko:feed:recent",
+      "miko:forges:cancel",
+      "miko:forges:changes",
+      "miko:forges:commit-identity",
+      "miko:forges:list",
+      "miko:forges:projects",
+      "miko:forges:projects-listed",
+      "miko:forges:sign-in",
+      "miko:forges:sign-in-browser",
+      "miko:forges:sign-in-cli",
+      "miko:forges:sign-in-key",
+      "miko:forges:sign-out",
+      "miko:home-move:cancel",
+      "miko:home-move:look-for-space",
+      "miko:home-move:now",
+      "miko:home-move:ready",
+      "miko:home-move:start",
+      "miko:home-move:start-here",
+      "miko:home-reset:start",
+      "miko:home-update:install",
+      "miko:home-update:later",
+      "miko:home-update:status",
+      "miko:integrations:add",
+      "miko:integrations:bank:app",
+      "miko:integrations:bank:aspsps",
+      "miko:integrations:bank:link-cancel",
+      "miko:integrations:bank:link-finish",
+      "miko:integrations:bank:link-start",
+      "miko:integrations:bank:prepare",
+      "miko:integrations:check",
+      "miko:integrations:clickup:connect",
+      "miko:integrations:client",
+      "miko:integrations:configure",
+      "miko:integrations:eboekhouden:connect",
+      "miko:integrations:forget-place",
+      "miko:integrations:inbox-link",
+      "miko:integrations:list",
+      "miko:integrations:onepassword:connect",
+      "miko:integrations:onepassword:desktop",
+      "miko:integrations:onepassword:fields",
+      "miko:integrations:onepassword:items",
+      "miko:integrations:onepassword:resolve",
+      "miko:integrations:onepassword:vaults",
+      "miko:integrations:places",
+      "miko:integrations:remove",
+      "miko:integrations:rule",
+      "miko:integrations:rules",
+      "miko:integrations:secret",
+      "miko:integrations:sign-in",
+      "miko:integrations:sign-in-again",
+      "miko:integrations:sign-in-cancel",
+      "miko:integrations:sign-in-page",
+      "miko:integrations:sign-in-return",
+      "miko:knowledge:collections",
+      "miko:knowledge:concepts",
+      "miko:knowledge:direction",
+      "miko:knowledge:direction:set",
+      "miko:knowledge:directions",
+      "miko:knowledge:enabled",
+      "miko:knowledge:entry",
+      "miko:knowledge:findings",
+      "miko:knowledge:graph",
+      "miko:knowledge:refs",
+      "miko:knowledge:uses",
+      "miko:models:available",
+      "miko:models:check",
+      "miko:models:reasoning:set",
+      "miko:models:slots",
+      "miko:models:slots:reset",
+      "miko:models:slots:set",
+      "miko:models:speed:set",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
-      "inf:pictures:sent",
+      "miko:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.
-      "inf:plugins:app-panel-files",
-      "inf:plugins:app-panels",
+      "miko:plugins:app-panel-files",
+      "miko:plugins:app-panels",
       // INF-3660's plan, "Your panels, in every window": a panel asks the first mate from any window.
-      "inf:plugins:ask-again",
-      "inf:plugins:ask-firstmate",
-      "inf:plugins:db",
-      "inf:plugins:fetch",
-      "inf:plugins:files",
-      "inf:plugins:integrations",
-      "inf:plugins:invoke",
+      "miko:plugins:ask-again",
+      "miko:plugins:ask-firstmate",
+      "miko:plugins:db",
+      "miko:plugins:fetch",
+      "miko:plugins:files",
+      "miko:plugins:integrations",
+      "miko:plugins:invoke",
       // A panel's kept file, read by the window whose panel page the captain pressed, as
-      // `inf:cards:file` is (docs/personal-panels.md, "Files a panel shows").
-      "inf:plugins:kept-file",
-      "inf:plugins:library",
-      "inf:plugins:personal:list",
-      "inf:plugins:personal:mounts",
-      "inf:plugins:remove",
-      "inf:plugins:retry",
+      // `miko:cards:file` is (docs/personal-panels.md, "Files a panel shows").
+      "miko:plugins:kept-file",
+      "miko:plugins:library",
+      "miko:plugins:personal:list",
+      "miko:plugins:personal:mounts",
+      "miko:plugins:remove",
+      "miko:plugins:retry",
       // The captain asked why the Batches panel on another device shows no Start or Pause:
       // a panel's granted setting change from any window (panel-settings-from-a-view).
-      "inf:plugins:settings:change",
-      "inf:plugins:update",
-      "inf:policy:get",
-      "inf:projects:list",
-      "inf:projects:rename",
-      "inf:projects:suggest-tags",
-      "inf:projects:tag-check",
-      "inf:projects:tag-checks",
-      "inf:projects:tags",
-      "inf:quota:models",
-      "inf:quota:opened",
-      "inf:quota:refresh",
-      "inf:quota:snapshot",
-      "inf:repos:apply-file-settings",
-      "inf:repos:batch-answer",
-      "inf:repos:batch-control",
-      "inf:repos:configure",
-      "inf:repos:folder",
-      "inf:repos:folder:set",
-      "inf:repos:list",
-      "inf:repos:move",
-      "inf:repos:removal",
-      "inf:repos:remove",
-      "inf:repos:setup",
-      "inf:retention:delete-outside",
-      "inf:retention:kept-files:computers",
-      "inf:retention:kept-files:get",
-      "inf:retention:kept-files:remove",
-      "inf:retention:kept-files:set",
-      "inf:retention:purge",
-      "inf:retention:scope",
+      "miko:plugins:settings:change",
+      "miko:plugins:update",
+      "miko:policy:get",
+      "miko:projects:list",
+      "miko:projects:rename",
+      "miko:projects:suggest-tags",
+      "miko:projects:tag-check",
+      "miko:projects:tag-checks",
+      "miko:projects:tags",
+      "miko:quota:models",
+      "miko:quota:opened",
+      "miko:quota:refresh",
+      "miko:quota:snapshot",
+      "miko:repos:apply-file-settings",
+      "miko:repos:batch-answer",
+      "miko:repos:batch-control",
+      "miko:repos:configure",
+      "miko:repos:folder",
+      "miko:repos:folder:set",
+      "miko:repos:list",
+      "miko:repos:move",
+      "miko:repos:removal",
+      "miko:repos:remove",
+      "miko:repos:setup",
+      "miko:retention:delete-outside",
+      "miko:retention:kept-files:computers",
+      "miko:retention:kept-files:get",
+      "miko:retention:kept-files:remove",
+      "miko:retention:kept-files:set",
+      "miko:retention:purge",
+      "miko:retention:scope",
       ...pairedSecretsChannels,
-      "inf:settings:appearance:get",
-      "inf:settings:cost-limit:get",
-      "inf:settings:cost-limit:set",
-      "inf:settings:crew-actions:get",
-      "inf:settings:crew-actions:set",
-      "inf:settings:crew-grouping:get",
-      "inf:settings:crew-grouping:set",
-      "inf:settings:current",
-      "inf:settings:decisions",
-      "inf:settings:decisions:set",
-      "inf:settings:firstmate-account:get",
-      "inf:settings:firstmate-account:set",
-      "inf:settings:firstmate-model:get",
-      "inf:settings:firstmate-model:set",
-      "inf:settings:hooks:change",
-      "inf:settings:hooks:file",
-      "inf:settings:hooks:get",
-      "inf:settings:image-generation:get",
-      "inf:settings:image-generation:set",
-      "inf:settings:layout:get",
-      "inf:settings:local-orchestrator:get",
-      "inf:settings:local-orchestrator:set",
-      "inf:settings:notifications:get",
-      "inf:settings:notifications:set",
-      "inf:settings:own-list:get",
-      "inf:settings:own-list:join",
-      "inf:settings:own-list:remove",
-      "inf:settings:own-themes:get",
-      "inf:settings:personal-resources:get",
-      "inf:settings:personal-resources:set",
-      "inf:settings:routing:get",
-      "inf:settings:routing:set",
-      "inf:settings:runbooks:copy",
-      "inf:settings:runbooks:get",
-      "inf:settings:runbooks:remove",
-      "inf:settings:runbooks:set",
-      "inf:settings:sharing:ask",
-      "inf:settings:sharing:get",
-      "inf:settings:sharing:phone",
-      "inf:settings:sharing:preview",
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:viewed",
-      "inf:settings:summary-point:get",
-      "inf:settings:summary-point:set",
-      "inf:settings:usage-connection:get",
-      "inf:settings:usage-connection:remove",
-      "inf:settings:usage-connection:save",
-      "inf:settings:web-search:add",
-      "inf:settings:web-search:get",
-      "inf:settings:web-search:remove",
-      "inf:settings:web-search:set",
-      "inf:shell:preferences",
-      "inf:sql:query",
-      "inf:standby:keep-home",
-      "inf:standby:keep-secrets",
-      "inf:standby:list",
-      "inf:standby:name",
-      "inf:standby:other-home",
-      "inf:standby:ready",
-      "inf:task:abort",
-      "inf:task:close-done",
-      "inf:task:delete",
-      "inf:task:interrupt",
-      "inf:task:move",
-      "inf:task:move-options",
+      "miko:settings:appearance:get",
+      "miko:settings:cost-limit:get",
+      "miko:settings:cost-limit:set",
+      "miko:settings:crew-actions:get",
+      "miko:settings:crew-actions:set",
+      "miko:settings:crew-grouping:get",
+      "miko:settings:crew-grouping:set",
+      "miko:settings:current",
+      "miko:settings:decisions",
+      "miko:settings:decisions:set",
+      "miko:settings:firstmate-account:get",
+      "miko:settings:firstmate-account:set",
+      "miko:settings:firstmate-model:get",
+      "miko:settings:firstmate-model:set",
+      "miko:settings:hooks:change",
+      "miko:settings:hooks:file",
+      "miko:settings:hooks:get",
+      "miko:settings:image-generation:get",
+      "miko:settings:image-generation:set",
+      "miko:settings:layout:get",
+      "miko:settings:local-orchestrator:get",
+      "miko:settings:local-orchestrator:set",
+      "miko:settings:notifications:get",
+      "miko:settings:notifications:set",
+      "miko:settings:own-list:get",
+      "miko:settings:own-list:join",
+      "miko:settings:own-list:remove",
+      "miko:settings:own-themes:get",
+      "miko:settings:personal-resources:get",
+      "miko:settings:personal-resources:set",
+      "miko:settings:routing:get",
+      "miko:settings:routing:set",
+      "miko:settings:runbooks:copy",
+      "miko:settings:runbooks:get",
+      "miko:settings:runbooks:remove",
+      "miko:settings:runbooks:set",
+      "miko:settings:sharing:ask",
+      "miko:settings:sharing:get",
+      "miko:settings:sharing:phone",
+      "miko:settings:sharing:preview",
+      "miko:settings:sharing:set",
+      "miko:settings:sharing:viewed",
+      "miko:settings:summary-point:get",
+      "miko:settings:summary-point:set",
+      "miko:settings:usage-connection:get",
+      "miko:settings:usage-connection:remove",
+      "miko:settings:usage-connection:save",
+      "miko:settings:web-search:add",
+      "miko:settings:web-search:get",
+      "miko:settings:web-search:remove",
+      "miko:settings:web-search:set",
+      "miko:shell:preferences",
+      "miko:sql:query",
+      "miko:standby:keep-home",
+      "miko:standby:keep-secrets",
+      "miko:standby:list",
+      "miko:standby:name",
+      "miko:standby:other-home",
+      "miko:standby:ready",
+      "miko:task:abort",
+      "miko:task:close-done",
+      "miko:task:delete",
+      "miko:task:interrupt",
+      "miko:task:move",
+      "miko:task:move-options",
       // INF-3127: a paired phone pins a task to the top of Tasks as the Mac does.
-      "inf:task:pin",
-      "inf:task:run",
-      "inf:task:steer",
-      "inf:task:switch-model",
-      "inf:task:switch-options",
-      "inf:task:tags",
-      "inf:tasks:board",
-      "inf:tasks:crewmate",
-      "inf:tasks:crewmate:live",
-      "inf:tasks:crewmate:picture",
-      "inf:tasks:crewmate:result",
-      "inf:tasks:detail",
-      "inf:tasks:keys",
-      "inf:tasks:opened",
-      "inf:tasks:search",
-      "inf:usage:reporting",
-      "inf:usage:summary",
-      "inf:usage:task-costs",
-      "inf:usage:tasks",
-      "inf:usage:wrapped",
-      "inf:view:answer",
-      "inf:view:tailscale",
-      "inf:window:front",
-      "inf:window:someone-here",
+      "miko:task:pin",
+      "miko:task:run",
+      "miko:task:steer",
+      "miko:task:switch-model",
+      "miko:task:switch-options",
+      "miko:task:tags",
+      "miko:tasks:board",
+      "miko:tasks:crewmate",
+      "miko:tasks:crewmate:live",
+      "miko:tasks:crewmate:picture",
+      "miko:tasks:crewmate:result",
+      "miko:tasks:detail",
+      "miko:tasks:keys",
+      "miko:tasks:opened",
+      "miko:tasks:search",
+      "miko:usage:reporting",
+      "miko:usage:summary",
+      "miko:usage:task-costs",
+      "miko:usage:tasks",
+      "miko:usage:wrapped",
+      "miko:view:answer",
+      "miko:view:tailscale",
+      "miko:window:front",
+      "miko:window:someone-here",
     ]);
   });
 
@@ -899,65 +899,65 @@ describe("ipc contract", () => {
    */
   it("lets a computer that runs work ask only the work requests", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
-      "inf:work:action-gate",
-      "inf:work:ask-integrations-ahead",
-      "inf:work:browser",
-      "inf:work:browser-event",
-      "inf:work:browser-frame",
-      "inf:work:browser-policy",
-      "inf:work:browser-sign-in",
-      "inf:work:card",
-      "inf:work:card-refused",
-      "inf:work:check-change",
-      "inf:work:close-card",
-      "inf:work:copy-file",
-      "inf:work:download-artifact",
-      "inf:work:events",
-      "inf:work:files",
-      "inf:work:followup",
-      "inf:work:github-read",
-      "inf:work:github-write",
-      "inf:work:handover-file",
-      "inf:work:image-choice",
-      "inf:work:image-usage",
-      "inf:work:integrations",
-      "inf:work:job-exit",
-      "inf:work:knowledge",
-      "inf:work:media",
-      "inf:work:open-change",
-      "inf:work:picture",
-      "inf:work:policy",
-      "inf:work:prepare-change",
-      "inf:work:private-sites",
-      "inf:work:progress",
-      "inf:work:read-card",
-      "inf:work:read-workflow",
-      "inf:work:reader-integrations",
-      "inf:work:reader-use-integration",
-      "inf:work:record-knowledge",
-      "inf:work:reply",
-      "inf:work:report",
-      "inf:work:revise-required-action",
-      "inf:work:secret-ask",
-      "inf:work:secret-bring",
-      "inf:work:secret-take",
-      "inf:work:secret-use",
-      "inf:work:secrets",
-      "inf:work:show-merge-card",
-      "inf:work:sign-in",
-      "inf:work:sign-ins",
-      "inf:work:speed",
-      "inf:work:speed-note",
-      "inf:work:start-program",
-      "inf:work:tailscale",
-      "inf:work:task-command-facts",
-      "inf:work:tasks",
-      "inf:work:typeface",
-      "inf:work:use-integration",
-      "inf:work:web-read",
-      "inf:work:web-search-choice",
-      "inf:work:web-search-service",
-      "inf:work:web-search-usage",
+      "miko:work:action-gate",
+      "miko:work:ask-integrations-ahead",
+      "miko:work:browser",
+      "miko:work:browser-event",
+      "miko:work:browser-frame",
+      "miko:work:browser-policy",
+      "miko:work:browser-sign-in",
+      "miko:work:card",
+      "miko:work:card-refused",
+      "miko:work:check-change",
+      "miko:work:close-card",
+      "miko:work:copy-file",
+      "miko:work:download-artifact",
+      "miko:work:events",
+      "miko:work:files",
+      "miko:work:followup",
+      "miko:work:github-read",
+      "miko:work:github-write",
+      "miko:work:handover-file",
+      "miko:work:image-choice",
+      "miko:work:image-usage",
+      "miko:work:integrations",
+      "miko:work:job-exit",
+      "miko:work:knowledge",
+      "miko:work:media",
+      "miko:work:open-change",
+      "miko:work:picture",
+      "miko:work:policy",
+      "miko:work:prepare-change",
+      "miko:work:private-sites",
+      "miko:work:progress",
+      "miko:work:read-card",
+      "miko:work:read-workflow",
+      "miko:work:reader-integrations",
+      "miko:work:reader-use-integration",
+      "miko:work:record-knowledge",
+      "miko:work:reply",
+      "miko:work:report",
+      "miko:work:revise-required-action",
+      "miko:work:secret-ask",
+      "miko:work:secret-bring",
+      "miko:work:secret-take",
+      "miko:work:secret-use",
+      "miko:work:secrets",
+      "miko:work:show-merge-card",
+      "miko:work:sign-in",
+      "miko:work:sign-ins",
+      "miko:work:speed",
+      "miko:work:speed-note",
+      "miko:work:start-program",
+      "miko:work:tailscale",
+      "miko:work:task-command-facts",
+      "miko:work:tasks",
+      "miko:work:typeface",
+      "miko:work:use-integration",
+      "miko:work:web-read",
+      "miko:work:web-search-choice",
+      "miko:work:web-search-service",
+      "miko:work:web-search-usage",
     ]);
     for (const channel of WORK_INVOKE_CHANNELS)
       expect(VIEW_INVOKE_CHANNELS as readonly string[]).not.toContain(channel);
@@ -974,26 +974,26 @@ describe("ipc contract", () => {
     const views = new Set<string>(VIEW_INVOKE_CHANNELS);
     expect(stays.length).toBeGreaterThan(0);
     for (const channel of stays) expect(views.has(channel), channel).toBe(false);
-    for (const prefix of ["inf:voice:status", "inf:secrets:rehearse"])
+    for (const prefix of ["miko:voice:status", "miko:secrets:rehearse"])
       expect(stays.filter((channel) => channel === prefix)).toEqual([prefix]);
     for (const channel of [
-      "inf:browser:watch",
-      "inf:browser:size",
-      "inf:browser:input",
-      "inf:browser:take",
-      "inf:browser:ask",
-      "inf:browser:return",
+      "miko:browser:watch",
+      "miko:browser:size",
+      "miko:browser:input",
+      "miko:browser:take",
+      "miko:browser:ask",
+      "miko:browser:return",
       // Point at's outline read: a view on another computer marks the picture it already has.
-      "inf:browser:places",
+      "miko:browser:places",
     ])
       expect(views.has(channel), channel).toBe(true);
     // Each signed-in Settings read a view of any first mate opens.
     for (const channel of [
-      "inf:accounts:list",
-      "inf:settings:routing:get",
-      "inf:repos:list",
-      "inf:devices:list",
-      "inf:knowledge:enabled",
+      "miko:accounts:list",
+      "miko:settings:routing:get",
+      "miko:repos:list",
+      "miko:devices:list",
+      "miko:knowledge:enabled",
     ])
       expect(views.has(channel), channel).toBe(true);
   });
@@ -1003,7 +1003,7 @@ describe("ipc contract", () => {
   // approved plan, part 1, adds Settings -> Secrets ("From a window on another computer"); a use's
   // rehearsal stays on the first mate's computer.
   it("keeps a Secrets use's rehearsal on the first mate's computer", () => {
-    const secrets = CORE_INVOKE_CHANNELS.filter((channel) => channel.startsWith("inf:secrets:"));
+    const secrets = CORE_INVOKE_CHANNELS.filter((channel) => channel.startsWith("miko:secrets:"));
     const home = secrets.filter((channel) => invokeContract[channel].reach === "home");
     expect(home.length).toBeGreaterThan(0);
     for (const channel of home) expect(isViewInvokeChannel(channel), channel).toBe(false);

@@ -55,7 +55,7 @@ beforeAll(async () => {
 afterAll(() => installGitStarter(undefined));
 
 it("reads a lost starter as this computer's fault, never the project host's answer", async () => {
-  const location = { kind: "git" as const, host: null, place: null, dir: scratchDir("inf-git-") };
+  const location = { kind: "git" as const, host: null, place: null, dir: scratchDir("miko-git-") };
   const transient = { failure: "transient" };
   await expect(new PlainGitForge(location).changeFor("work")).rejects.toMatchObject(transient);
   // Checking where a push goes reads git first: unanswered is not "wrong address".
@@ -71,8 +71,8 @@ it("reads a lost starter as this computer's fault, never the project host's answ
 
 it("calls a push cut off uncertain, and one git never made unsent", async () => {
   cut = "nothing";
-  const dir = scratchDir("inf-git-push-");
-  const origin = scratchDir("inf-git-origin-");
+  const dir = scratchDir("miko-git-push-");
+  const origin = scratchDir("miko-git-origin-");
   await git(origin, ["init", "--quiet", "--bare", "-b", "main"]);
   await git(dir, ["init", "--quiet", "-b", "work"]);
   await git(dir, [

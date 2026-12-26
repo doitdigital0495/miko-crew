@@ -35,7 +35,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
   async function reviewedUpdate() {
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
-    const repos = new RepoRegistry(db, join(scratchDir("infinitary-settle-review-"), "fleet"));
+    const repos = new RepoRegistry(db, join(scratchDir("miko-crew-settle-review-"), "fleet"));
     const { repo } = await repos.setup({ kind: "init", name: "reviewed-update" });
     repos.configure(repo.id, {
       origin: "https://github.com/x/y.git",

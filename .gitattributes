@@ -8,8 +8,8 @@ ios/**/Localizable.strings linguist-generated
 ios/**/Localizable.stringsdict linguist-generated
 ios/**/InfoPlist.strings linguist-generated
 ios/**/AppShortcuts.strings linguist-generated
-ios/Infinitary/InfinitaryApp/CardAssets/** linguist-generated
-ios/Infinitary/InfinitaryApp/Assets.xcassets/LaunchBackground.colorset/Contents.json linguist-generated
+ios/MikoCrew/MikoCrewApp/CardAssets/** linguist-generated
+ios/MikoCrew/MikoCrewApp/Assets.xcassets/LaunchBackground.colorset/Contents.json linguist-generated
 android/**/*.generated.* linguist-generated
 android/app/src/main/res/values*/strings.xml linguist-generated
 android/app/src/main/res/values*/colors.xml linguist-generated

@@ -43,7 +43,7 @@ const box = (selector: string) => {
 test("the bar's left part stops short of the project pill at the smallest window", async () => {
   const home = subscribed(await seededHome({ projects: PROJECTS }));
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:this-mac", CONTROLLING);
+  bridge.answer("miko:devices:this-mac", CONTROLLING);
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect.poll(() => box("[data-project-focus-pill]")).not.toBeNull();

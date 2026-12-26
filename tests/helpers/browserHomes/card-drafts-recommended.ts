@@ -9,7 +9,7 @@ const CARD_ID = "card-drafts-recommended";
 type Input = { title: string; body: string; actions: CardAction[] };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** The first mate's own card, with no draft yet: no window has picked anything. */
 export default function seed(userDataDir: string, { title, body, actions }: Input): void {

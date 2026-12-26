@@ -83,7 +83,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     const context = vm.createContext({});
     vm.runInContext(
       readFileSync(
-        join(import.meta.dirname, "../ios/Infinitary/InfinitaryApp/SettingsWords.generated.js"),
+        join(import.meta.dirname, "../ios/MikoCrew/MikoCrewApp/SettingsWords.generated.js"),
         "utf8",
       ),
       context,
@@ -102,17 +102,17 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         return line.value as Value;
       };
       const now = Date.now();
-      const list = await read<AutomationList>("inf:automation:list");
-      const projects = await read("inf:projects:list");
-      const books = await read<RunbookView[]>("inf:settings:runbooks:get");
-      const usage = await read("inf:usage:summary", [{ period: "30d", scope: "all" }]);
+      const list = await read<AutomationList>("miko:automation:list");
+      const projects = await read("miko:projects:list");
+      const books = await read<RunbookView[]>("miko:settings:runbooks:get");
+      const usage = await read("miko:usage:summary", [{ period: "30d", scope: "all" }]);
       const rules: Record<string, PhoneRule> = {};
       for (const rule of list.rules) {
-        const { dates } = await read<{ dates: number[] }>("inf:automation:preview", [rule.spec]);
+        const { dates } = await read<{ dates: number[] }>("miko:automation:preview", [rule.spec]);
         rules[rule.name ?? rule.id] = page<PhoneRule>("automationRule", {
           rule,
           dates,
-          runs: await read("inf:automation:history", [rule.id]),
+          runs: await read("miko:automation:history", [rule.id]),
           projects,
           integrations: null,
           home: HOME,
@@ -123,11 +123,11 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         books,
         rules,
         intelligence: page<PhoneIntelligence>("intelligence", {
-          accounts: await read("inf:accounts:list"),
-          snapshot: await read("inf:quota:snapshot"),
-          providers: await read("inf:auth:providers"),
+          accounts: await read("miko:accounts:list"),
+          snapshot: await read("miko:quota:snapshot"),
+          providers: await read("miko:auth:providers"),
           devices: [],
-          firstmateAccount: await read("inf:settings:firstmate-account:get"),
+          firstmateAccount: await read("miko:settings:firstmate-account:get"),
           home: HOME,
           now,
         }),
@@ -135,9 +135,9 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         tokens: page<PhoneUsage>("usage", { summary: usage, unit: "tokens", home: HOME }),
         dollars: page<PhoneUsage>("usage", { summary: usage, unit: "usd", home: HOME }),
         projects: page<PhoneProjects>("projects", {
-          repos: await read("inf:repos:list"),
+          repos: await read("miko:repos:list"),
           projects,
-          folder: (await read<{ path: string }>("inf:repos:folder")).path,
+          folder: (await read<{ path: string }>("miko:repos:folder")).path,
           devices: null,
           home: HOME,
         }),
@@ -170,7 +170,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(team?.meters).toMatchObject([{ text: "57%", stale: true }]);
     // INF-10022: a pay-per-use account with no allowance reader says its month, its replies with no price counted.
     expect(metered?.state?.text).toBe(
-      "API key set · Infinitary doesn't read the allowance for this provider. About $0.0036 this month, estimated · 1 reply had no price",
+      "API key set · Miko Crew doesn't read the allowance for this provider. About $0.0036 this month, estimated · 1 reply had no price",
     );
 
     // Automation: each rule's state and the one thing the phone may do to it.

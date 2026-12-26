@@ -16,12 +16,12 @@ import { z } from "zod";
  * - `app-place`: the app runs from a place that does not last, a disk image
  *   or a copy macOS moved aside, which the background cannot start;
  * - `background-off`: the system refused the background item, as macOS does
- *   while its Login Items setting keeps Infinitary out of the background;
+ *   while its Login Items setting keeps Miko Crew out of the background;
  * - `no-background`: this computer has no way to start work in the
  *   background that the app can use;
- * - `newer-work`: a newer Infinitary saved this user's work here, which the
+ * - `newer-work`: a newer Miko Crew saved this user's work here, which the
  *   app there cannot read and leaves as it is (docs/helper.md, "Saved by a
- *   newer Infinitary");
+ *   newer Miko Crew");
  * - `local-network`: the work runs, and its home finds it dials on the local
  *   network, where macOS holds a background program's dial until someone at
  *   that Mac allows it (docs/devices.md, "Held on the local network");
@@ -47,7 +47,7 @@ export type WorkSetupReason = z.infer<typeof workSetupReasonSchema>;
 
 /**
  * What a Mac's window found of its work half, as it tells its home
- * (`inf:devices:work-setup`): `running` once a live run holds the work
+ * (`miko:devices:work-setup`): `running` once a live run holds the work
  * folder, `starting` while the background was asked and its run has not
  * taken the folder yet, `blocked` with the reason it cannot be set up.
  * `copyGone` when the copy of the app the work folder recorded was no longer
@@ -77,7 +77,7 @@ export type DeviceWorkSetup = z.infer<typeof deviceWorkSetupSchema>;
  * (`work-setup`): check the work half and set it up again. A window from
  * before ignores it.
  */
-export const WORK_SETUP_LIVE = "inf:devices:set-up-work";
+export const WORK_SETUP_LIVE = "miko:devices:set-up-work";
 
 export const workSetupAskSchema = z.strictObject({ deviceId: z.string().min(1).max(64) });
 

@@ -168,7 +168,7 @@ export type TaskTools = {
   inbox?: InboxDoor;
   /**
    * What `infinitary-axi` asks as the captain (`CommandDoor`,
-   * docs/axi-commands.md, "Infinitary from your terminal"): only a request
+   * docs/axi-commands.md, "Miko Crew from your terminal"): only a request
    * the connection's local door admitted reaches it (`person`).
    */
   captain?: CaptainTool;
@@ -482,7 +482,7 @@ export class AxiChannel {
   /**
    * One request of the captain's own command, `infinitary-axi` or its old
    * name, which the connection's local door admitted by its key
-   * (docs/axi-commands.md, "Infinitary from your terminal"). It reaches the
+   * (docs/axi-commands.md, "Miko Crew from your terminal"). It reaches the
    * tools it is given and no task's. A request that also carries a task's
    * key came from a crewmate's shell and is refused: the command is the
    * captain's, never the crew's. The door refuses one from a program the
@@ -501,7 +501,7 @@ export class AxiChannel {
     };
     if (this.closed) {
       request.resume();
-      answer(failed("Infinitary is quitting.", "NO_CHANNEL"));
+      answer(failed("Miko Crew is quitting.", "NO_CHANNEL"));
       return;
     }
     if (request.headers[KEY_HEADER] !== undefined) {

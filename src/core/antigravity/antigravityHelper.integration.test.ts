@@ -14,7 +14,7 @@ import { antigravityAvailableModels } from "./antigravityModels";
 import { ANTIGRAVITY_ON_COMPUTERS } from "./placedContract";
 
 it("admits a new Antigravity session only with a compatible home and serving own sign-in; reattaches and defers replay across downgrade (approved work-computer plan)", async () => {
-  const root = scratchDir("infinitary-placed-agy-admission-");
+  const root = scratchDir("miko-crew-placed-agy-admission-");
   const scenario = join(root, "scenario.json");
   const cmdScenario = join(root, "cmd-scenario.json");
   const log = join(root, "acp.jsonl");
@@ -71,8 +71,8 @@ it("admits a new Antigravity session only with a compatible home and serving own
       () => {},
     ),
     ask: async (channel, args) => {
-      if (channel !== "inf:work:events") throw new Error(`Unexpected helper request: ${channel}`);
-      const [{ events: batch }] = workRequests["inf:work:events"].request.parse(args);
+      if (channel !== "miko:work:events") throw new Error(`Unexpected helper request: ${channel}`);
+      const [{ events: batch }] = workRequests["miko:work:events"].request.parse(args);
       if (!compatible) {
         const unknown = batch.filter(
           ({ event }) => event.type === "turn_ended" && event.state?.backend === "antigravity",
@@ -95,7 +95,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
     tools: [],
   };
   const open = (orderId: string, reattach = false) =>
-    host.answer("inf:session:open", [
+    host.answer("miko:session:open", [
       { orderId, task, spec: { ...spec, ...(reattach ? { reattach } : {}) } },
     ]);
   try {
@@ -142,7 +142,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
         tokenLink: join(geminiDir, "antigravity-cli", "antigravity-oauth-token"),
       }),
     );
-    await host.answer("inf:session:prompt", [
+    await host.answer("miko:session:prompt", [
       { orderId: "prompt", task, text: "Check the footer alignment." },
     ]);
     await expect
@@ -156,7 +156,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
     compatible = false;
     expect(await open("older-reattach", true)).toEqual({ needsOpen: true });
     await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the first mate/i);
-    await host.answer("inf:session:abort", [{ orderId: "stop", task }]);
+    await host.answer("miko:session:abort", [{ orderId: "stop", task }]);
     await expect
       .poll(() => tasks.outbox(task, 0).find(({ event }) => event.type === "turn_ended")?.seq)
       .toEqual(expect.any(Number));
@@ -170,7 +170,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
       .toHaveLength(1);
     expect(events.map(({ seq }) => seq)).toEqual(events.map((_, index) => index + 1));
     await expect(
-      host.answer("inf:session:open", [{ orderId: "signed-out", task: "next-print-proof", spec }]),
+      host.answer("miko:session:open", [{ orderId: "signed-out", task: "next-print-proof", spec }]),
     ).rejects.toThrow(/not signed in/i);
   } finally {
     await host.close();

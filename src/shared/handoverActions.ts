@@ -110,7 +110,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "miko:devices:list",
     value: deviceIdSchema,
     line: `Offer to change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the captain asks: app_change offers the captain one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. Name it by its id from app_state.`,
     alwaysTrail: true,
@@ -134,7 +134,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "miko:devices:list",
     value: deviceIdSchema,
     line: `Offer to move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your first mate shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
     alwaysTrail: true,
@@ -146,7 +146,7 @@ export const handoverLines = {
       if (device.inReach !== true)
         throw new Error(`${label} is out of reach, so the first mate cannot move there now.`);
       if (device.otherVersion)
-        throw new Error(`${label} runs another version of Infinitary. Update it first.`);
+        throw new Error(`${label} runs another version of Miko Crew. Update it first.`);
       if (!offersHomeMove(device)) throw new Error(`${label} cannot take the first mate now.`);
       return deviceCard(
         "app-home-move",
@@ -165,8 +165,8 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
-    offerReads: "inf:standby:list",
+    current: "miko:devices:list",
+    offerReads: "miko:standby:list",
     value: deviceIdSchema,
     line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where only their turning on its Can run your first mate starts it. Turning it off is theirs there too. Name it by its id from app_state.`,
     alwaysTrail: true,
@@ -200,7 +200,7 @@ export const handoverLines = {
     handover: "projects",
     multiMachine: true,
     change: null,
-    current: "inf:devices:sign-ins",
+    current: "miko:devices:sign-ins",
     value: deviceIdSchema,
     line: `Sign a ${COMPUTER.one} that runs work in to GitHub with a sign-in of its own when the captain asks: app_change offers one card whose button opens Settings → Integrations with that ${COMPUTER.one}'s GitHub sign-in started under its row. Name it by its deviceId from app_state. Nothing from ${HERE.this}'s sign-in goes there, and you never see the code.`,
     alwaysTrail: true,
@@ -255,7 +255,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:standby:list",
+    current: "miko:standby:list",
     value: z.strictObject({}),
     line: `When two first mates answer with one number, as after a takeover whose old home came back, offer the captain the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
     alwaysTrail: true,
@@ -286,7 +286,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "settings",
     change: null,
-    current: "inf:automation:kept",
+    current: "miko:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
     line: "Offer to forget a job kept running past its task's close whose remove did not finish, by id, when the captain asks: app_change offers one card whose button opens it in Settings → Automation, where only their Forget takes it off the list. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
     alwaysTrail: true,

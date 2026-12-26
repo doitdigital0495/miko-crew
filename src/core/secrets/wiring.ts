@@ -88,7 +88,7 @@ type SecretsSupervisor = {
 
 /**
  * How this app was installed, as Settings names the way out when the computer
- * cannot confirm the person: on Linux by its package, where one Infinitary
+ * cannot confirm the person: on Linux by its package, where one Miko Crew
  * cannot name reads as an AppImage, since an installed package names itself.
  */
 export function secretsInstall(linux: { package: LinuxPackage | null } | null): SecretsInstall {
@@ -151,7 +151,7 @@ export function startSecrets(options: {
   const taskOpen = (task: string) =>
     !TaskService.isClosed(tasks.get(task) ?? { status: "dropped" });
   const taskTitle = (task: string) => tasks.get(task)?.title;
-  const changed = () => emit("inf:secrets:changed", {});
+  const changed = () => emit("miko:secrets:changed", {});
   const secrets = new SecretsSettings({
     beforeUse: options.beforeUse,
     ...(host

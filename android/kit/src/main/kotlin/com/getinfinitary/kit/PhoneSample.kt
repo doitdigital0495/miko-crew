@@ -93,8 +93,8 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                 val index = cards.indexOfFirst { it["id"].text == card }
                 if (index >= 0) {
                     val answered = cards.removeAt(index)
-                    val pushes = mutableListOf(push("inf:cards", cardList()))
-                    answered["taskId"].text?.let { task -> if (finish(task)) pushes += push("inf:tasks", board()) }
+                    val pushes = mutableListOf(push("miko:cards", cardList()))
+                    answered["taskId"].text?.let { task -> if (finish(task)) pushes += push("miko:tasks", board()) }
                     return listOf(result(none)) + pushes
                 }
             }
@@ -102,7 +102,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                 val index = cards.indexOfFirst { it["id"].text == card }
                 if (index >= 0) {
                     cards[index]["minimized"] = JsonPrimitive(args.getOrNull(1).bool ?: true)
-                    return listOf(result(none), push("inf:cards", cardList()))
+                    return listOf(result(none), push("miko:cards", cardList()))
                 }
             }
             PhoneCardRequest.`reply`.raw -> if (card != null && cards.any { it["id"].text == card }) {
@@ -112,7 +112,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                     PhoneJson.obj("who" to JsonPrimitive("captain"), "text" to JsonPrimitive(words), "at" to at),
                     PhoneJson.obj("who" to JsonPrimitive("firstmate"), "text" to JsonPrimitive(PhoneMessages.`phoneSampleReply`()), "at" to at),
                 )
-                return listOf(result(none), push("inf:cards:thread", thread(card)))
+                return listOf(result(none), push("miko:cards:thread", thread(card)))
             }
             PhoneRequest.`converse`.raw -> {
                 val first = args.firstOrNull()
@@ -122,7 +122,7 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
                     "you" to JsonPrimitive(words.trim()), "previous" to previous, "sentAt" to JsonPrimitive(wall()),
                     "reply" to PhoneJson.obj("text" to JsonPrimitive(PhoneMessages.`phoneSampleReply`())),
                 )
-                return listOf(result(PhoneJson.obj("ok" to JsonPrimitive(true))), push("inf:event", PhoneJson.obj("type" to JsonPrimitive("firstmate_reply"))))
+                return listOf(result(PhoneJson.obj("ok" to JsonPrimitive(true))), push("miko:event", PhoneJson.obj("type" to JsonPrimitive("firstmate_reply"))))
             }
         }
         return listOf(PhoneJson.obj(

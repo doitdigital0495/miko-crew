@@ -32,8 +32,8 @@ export type KeptFilesControl = {
   computers(): KeptFilesComputers;
 };
 
-/** A computer's answer to `inf:session:clean-temp`, as the temporary folder pass reads it. */
-export function tempRemovalOf(result: WorkOrderResponse<"inf:session:clean-temp">): TempRemoval {
+/** A computer's answer to `miko:session:clean-temp`, as the temporary folder pass reads it. */
+export function tempRemovalOf(result: WorkOrderResponse<"miko:session:clean-temp">): TempRemoval {
   if (result.status === "removed")
     return { status: result.kept ? "kept" : "removed", bytes: result.bytes };
   if (result.status === "pending")

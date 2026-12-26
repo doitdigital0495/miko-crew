@@ -24,7 +24,7 @@ import {
 } from "./workIdentity";
 
 /**
- * The most kept files one `inf:working-copy:check-files` order names; the
+ * The most kept files one `miko:working-copy:check-files` order names; the
  * home sends a read's files past it in the next order.
  */
 export const CHECKED_FILES_MAX_PER_ORDER = 64;
@@ -32,7 +32,7 @@ export const CHECKED_FILES_MAX_PER_ORDER = 64;
 /** A task's branch name, as git would take it; git itself refuses the rest when it makes the branch. */
 const taskBranchSchema = z.string().min(1).max(255);
 
-/** A file the home sent as a source file (`inf:session:source-file`), by its name there. */
+/** A file the home sent as a source file (`miko:session:source-file`), by its name there. */
 const sourceFileSchema = z.object({
   name: z
     .string()
@@ -54,7 +54,7 @@ export const workingCopyOrders = {
    * answers where it is. With no project, it is one of the computer's own
    * local workspace, as a task with no project is here.
    */
-  "inf:working-copy:prepare": {
+  "miko:working-copy:prepare": {
     effect: "change",
     request: ordered({
       project: z
@@ -67,7 +67,7 @@ export const workingCopyOrders = {
       base: workingCopyBaseSchema.optional(),
       /**
        * With no project: the commit of the home's default workspace the
-       * working copy starts from, sent first (`inf:working-copy:seed`).
+       * working copy starts from, sent first (`miko:working-copy:seed`).
        */
       seed: commitSchema.optional(),
       /**
@@ -124,7 +124,7 @@ export const workingCopyOrders = {
    * bundle may leave out. The bundle then crosses in pieces the way an
    * artifact does; `ready` once every byte is there and the commit is.
    */
-  "inf:working-copy:seed": {
+  "miko:working-copy:seed": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -147,7 +147,7 @@ export const workingCopyOrders = {
     }),
   },
   /** Installs the working copy's dependencies there, as a new one's are here. */
-  "inf:working-copy:install": {
+  "miko:working-copy:install": {
     effect: "change",
     request: ordered({}),
     response: z.union([
@@ -157,7 +157,7 @@ export const workingCopyOrders = {
     ]),
   },
   /** Reads a task's committed revision and complete changed-file list on this computer. */
-  "inf:working-copy:revision": {
+  "miko:working-copy:revision": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -247,7 +247,7 @@ export const workingCopyOrders = {
    * Kept knowledge sources that name a file, each checked against the file
    * in the task's working copy there (`working-copy-shape.md`), in order.
    */
-  "inf:working-copy:check-files": {
+  "miko:working-copy:check-files": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -276,7 +276,7 @@ export const workingCopyOrders = {
     }),
   },
   /** Whether the working copy holds edits or commits that never merged. */
-  "inf:working-copy:status": {
+  "miko:working-copy:status": {
     effect: "read",
     /**
      * `pushed`: the version where the project lives, which the answer's
@@ -345,7 +345,7 @@ export const workingCopyOrders = {
    * says it has. `sha` is where the ref points, null when there is none;
    * with no `bundle` the home has that commit already.
    */
-  "inf:working-copy:bundle": {
+  "miko:working-copy:bundle": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -364,7 +364,7 @@ export const workingCopyOrders = {
     response: z.object({ sha: commitSchema.nullable(), bundle: bundleSchema.optional() }),
   },
   /** The bundle (or move pack) made last for that ref, from `offset`: at most `PLACED_COPY_CHUNK_BYTES`. */
-  "inf:working-copy:read": {
+  "miko:working-copy:read": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -385,7 +385,7 @@ export const workingCopyOrders = {
    * is saved there as one commit on its kept ref, once, and answered the
    * same when asked again. Null when nothing is unmerged.
    */
-  "inf:working-copy:keep": {
+  "miko:working-copy:keep": {
     effect: "change",
     /**
      * `always`: save one commit even when nothing is unmerged, as a
@@ -402,7 +402,7 @@ export const workingCopyOrders = {
    * home did not record: `from` is the rebuilt branch still checked out.
    * Sent only to a computer that lists `working-copy-adopt-branch`.
    */
-  "inf:working-copy:adopt-branch": {
+  "miko:working-copy:adopt-branch": {
     effect: "change",
     request: ordered({
       from: z.string().min(1).max(255),
@@ -424,7 +424,7 @@ export const workingCopyOrders = {
    * own discard of a kept copy, removed with whatever it holds
    * (`working-copy-shape.md`).
    */
-  "inf:working-copy:retire": {
+  "miko:working-copy:retire": {
     effect: "change",
     request: ordered({ kept: commitSchema.nullable(), discard: z.literal(true).optional() }),
     response: doneSchema,
@@ -436,7 +436,7 @@ export const workingCopyOrders = {
    * before 8.4: `.firstmate-artifacts/`) once every
    * piece is there and its digest matches; never over a file already there.
    */
-  "inf:working-copy:artifact": {
+  "miko:working-copy:artifact": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -465,7 +465,7 @@ export const workingCopyOrders = {
    * files and the task's own folders - waits in `bundles/` for `read` with
    * `move`, and its branch's commits for `bundle` with `branch`.
    */
-  "inf:working-copy:move-out": {
+  "miko:working-copy:move-out": {
     effect: "change",
     request: ordered({
       /** Ignored files in the working copy that move too (`ComputerMove.keep`). */
@@ -481,7 +481,7 @@ export const workingCopyOrders = {
    * makes the working copy at `head` and unpacks the work, checked against
    * what left (`ready`). Asked again once ready, it answers the same.
    */
-  "inf:working-copy:move-in": {
+  "miko:working-copy:move-in": {
     effect: "change",
     request: ordered({
       /**
@@ -507,7 +507,7 @@ export const workingCopyOrders = {
       head: commitSchema,
       bundle: sourceFileSchema.optional(),
       pack: sourceFileSchema.optional(),
-      /** The task's branch as the home names it, as `inf:working-copy:prepare` takes it. */
+      /** The task's branch as the home names it, as `miko:working-copy:prepare` takes it. */
       branch: taskBranchSchema.optional(),
     }),
     response: z.discriminatedUnion("outcome", [

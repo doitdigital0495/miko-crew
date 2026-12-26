@@ -57,8 +57,7 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
     await expect.poll(() => runner.state().contact, { timeout: 30_000 }).toBe("in-reach");
     await selectDevice(app.page, device.id);
     const row = () => app.page.locator(`[data-device-row="${device.id}"]`);
-    const ssh = async () =>
-      (await app.page.evaluate(() => window.infinitary.devices.list()))[0]?.ssh;
+    const ssh = async () => (await app.page.evaluate(() => window.mikocrew.devices.list()))[0]?.ssh;
     await expect.poll(ssh).toEqual({ state: "connected" });
     await expect(reachDot(row())).toHaveAttribute("data-tone", "ok");
     await expect(row().locator("[data-device-identity]")).toContainText(sshd.address);
@@ -97,7 +96,7 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
     // INF-5355: the first mate's card for a new address chooses this Mac's row in Devices, where
     // Change address is the captain's own button; nothing changes from the card.
     await leaveSettings(app.page);
-    const devices = await app.page.evaluate(() => window.infinitary.devices.list());
+    const devices = await app.page.evaluate(() => window.mikocrew.devices.list());
     const offer = offeredCard("device-change-address", { deviceId: device.id }, devices);
     await askFirstmate(
       app.page,
@@ -107,7 +106,7 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
     const card = await handoverCard(app.page, offer);
     await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
     await expect(row()).toHaveAttribute("data-device-acts", /\baddress\b/);
-    expect((await app.page.evaluate(() => window.infinitary.devices.list()))[0]?.remoteLogin).toBe(
+    expect((await app.page.evaluate(() => window.mikocrew.devices.list()))[0]?.remoteLogin).toBe(
       sshd.address,
     );
 
@@ -120,8 +119,7 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
     await app.page.keyboard.press("Enter");
     await expect
       .poll(
-        async () =>
-          (await app.page.evaluate(() => window.infinitary.devices.list()))[0]?.remoteLogin,
+        async () => (await app.page.evaluate(() => window.mikocrew.devices.list()))[0]?.remoteLogin,
         { timeout: 30_000 },
       )
       .toBe(sshd.alias);
@@ -167,8 +165,7 @@ test("a Mac added by its address that leaves for another Firstmate: this Mac sto
     const device = await addByAddress(app.page, sshd.address);
     const label = deviceLabel(device);
     const runner = run();
-    const ssh = async () =>
-      (await app.page.evaluate(() => window.infinitary.devices.list()))[0]?.ssh;
+    const ssh = async () => (await app.page.evaluate(() => window.mikocrew.devices.list()))[0]?.ssh;
     await expect.poll(ssh, { timeout: 30_000 }).toEqual({ state: "connected" });
 
     // While this Mac is quit, that Mac leaves it for another Firstmate: its
@@ -195,7 +192,7 @@ test("a Mac added by its address that leaves for another Firstmate: this Mac sto
     await expect(question.getByRole("button")).toHaveText(["Keep it", "Remove now"]);
     await pressKey(question.getByRole("button", { name: "Remove now", exact: true }), "Enter");
     await expect
-      .poll(async () => (await app.page.evaluate(() => window.infinitary.devices.list())).length)
+      .poll(async () => (await app.page.evaluate(() => window.mikocrew.devices.list())).length)
       .toBe(0);
 
     await app.page.keyboard.press("Escape");
@@ -240,7 +237,7 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
       },
     );
     expect(joined).toContain(STAND_IN_JOINED);
-    const [device] = await app.page.evaluate(() => window.infinitary.devices.list());
+    const [device] = await app.page.evaluate(() => window.mikocrew.devices.list());
     if (!device) throw new Error("Nothing joined.");
     expect(device).not.toHaveProperty("remoteLogin");
 
@@ -263,7 +260,7 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
 
     await openDevices(page);
     const listed = async () =>
-      (await page.evaluate(() => window.infinitary.devices.list())).find(
+      (await page.evaluate(() => window.mikocrew.devices.list())).find(
         (entry) => entry.id === device.id,
       );
     expect(await listed()).toMatchObject({ inReach: false, heldOnLocalNetwork: true });
@@ -289,9 +286,9 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
     await expect
       .poll(async () => (await listed())?.remoteLogin, { timeout: 30_000 })
       .toBe(sshd.address);
-    expect(
-      (await page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
-    ).toEqual([device.id]);
+    expect((await page.evaluate(() => window.mikocrew.devices.list())).map(({ id }) => id)).toEqual(
+      [device.id],
+    );
 
     // Its run there reaches this Mac through this Mac's own SSH connection.
     const runner = workRuns(runs, work)();

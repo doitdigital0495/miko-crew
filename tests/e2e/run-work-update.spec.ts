@@ -13,7 +13,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * A computer a command joined, updated by its home over the connection
- * (docs/helper.md): the copy kept there gets the home's Infinitary, or
+ * (docs/helper.md): the copy kept there gets the home's Miko Crew, or
  * downloads the published version itself, keeps it in its place, and ends
  * for its background to start it again.
  */
@@ -28,7 +28,7 @@ test.afterEach(endRunWork);
  */
 function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   if (process.platform === "darwin") return env;
-  const bin = scratchDir("infinitary-run-work-mac-bin-");
+  const bin = scratchDir("miko-crew-run-work-mac-bin-");
   writeFileSync(join(bin, "uname"), "#!/bin/sh\necho Darwin\n");
   chmodSync(join(bin, "uname"), 0o755);
   return { ...env, PATH: `${bin}:${env.PATH ?? ""}` };
@@ -37,7 +37,7 @@ function onAMac(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 test("updated over the connection: the copy a command kept gets the home's Firstmate with its own key, keeps it, and ends for its background to start it again", async () => {
   // The home sends a bundle whose program starts the built app, as an
   // installed Firstmate's own program is the app itself.
-  const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("miko-crew-run-work-bundle-"), "Firstmate 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
   const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
@@ -106,7 +106,7 @@ test("updated over the connection, the copy a command kept downloads the publish
   test.skip(process.platform !== "darwin", "a Mac downloads a Mac's app");
   const program = (bundle: string) => join(bundle, "Contents", "MacOS", "Firstmate 3000");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("infinitary-run-work-bundle-"), "Firstmate 3000.app");
+    const bundle = join(scratchDir("miko-crew-run-work-bundle-"), "Firstmate 3000.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(

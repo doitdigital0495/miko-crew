@@ -44,7 +44,7 @@ describe("PanelDrafts", () => {
   });
 
   it("draws each draft that shows in a rail's chrome under its draft id, inert and hidden", () => {
-    vi.stubGlobal("window", { infinitary: { plugins: { db: {}, invoke: async () => ({}) } } });
+    vi.stubGlobal("window", { mikocrew: { plugins: { db: {}, invoke: async () => ({}) } } });
     panelDrafts.set([
       draft({ id: "clock", title: "Tokyo clock" }),
       draft({ id: "quiet", present: false }),

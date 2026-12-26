@@ -52,7 +52,7 @@ const grokLine: AccountModels = {
 };
 
 /**
- * The Gemini models Infinitary serves from a Google AI plan's Antigravity
+ * The Gemini models Miko Crew serves from a Google AI plan's Antigravity
  * offer (INF-8670, with Orchestrators hidden per INF-9508).
  */
 const ANTIGRAVITY_OFFERED = ["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen"];
@@ -240,7 +240,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
 
   it("announces nothing from an account still on the shipped catalog", () => {
     // A client-served account whose own read has not succeeded: what it
-    // holds is Infinitary's shipped list, which is not news, only seen.
+    // holds is Miko Crew's shipped list, which is not news, only seen.
     let readSucceeded = false;
     const settings = new SettingsStore(openInMemoryDatabase());
     let rows: AccountModels[] = [claude];

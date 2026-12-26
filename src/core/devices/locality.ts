@@ -38,7 +38,7 @@ export type LocalityChallenge = {
  * writable by none but this one. Throws when it cannot be left.
  */
 export function placeLocalityChallenge(base = "/tmp"): LocalityChallenge {
-  const dir = mkdtempSync(join(base, "infinitary-here-"));
+  const dir = mkdtempSync(join(base, "miko-crew-here-"));
   const token = randomBytes(32).toString("base64url");
   const path = join(dir, "here");
   try {

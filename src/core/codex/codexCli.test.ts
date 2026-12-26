@@ -13,7 +13,7 @@ import { checkCodexCli, parseCodexVersion } from "./codexCli";
  */
 
 function onPath() {
-  const dir = scratchDir("infinitary-codex-cli-");
+  const dir = scratchDir("miko-crew-codex-cli-");
   const file = join(dir, "codex");
   writeFileSync(file, "#!/bin/sh\necho codex-cli 0.155.1\n");
   chmodSync(file, 0o755);

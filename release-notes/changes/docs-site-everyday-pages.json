@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "docs-site-everyday-pages",
-      "reason": "Adds three documentation site pages, What you can ask for, Settings and Update and remove Infinitary, and links to them from existing pages; nothing in the app changes."
+      "reason": "Adds three documentation site pages, What you can ask for, Settings and Update and remove Miko Crew, and links to them from existing pages; nothing in the app changes."
     }
   ]
 }

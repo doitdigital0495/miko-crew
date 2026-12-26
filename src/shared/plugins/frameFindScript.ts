@@ -77,7 +77,7 @@ export const FRAME_FIND_SCRIPT = `
     return ranges;
   }
   function clearFind() {
-    if (globalThis.CSS && CSS.highlights) { CSS.highlights.delete("inf-find"); CSS.highlights.delete("inf-find-current"); }
+    if (globalThis.CSS && CSS.highlights) { CSS.highlights.delete("miko-find"); CSS.highlights.delete("miko-find-current"); }
   }
   function markFind(data) {
     if (!Array.isArray(data.spans) || !data.spans.length) { clearFind(); finding = { seq: 0, nodes: [], starts: [], current: null }; post({ type: "found", seq: data.seq, mark: data.mark }); return; }
@@ -89,7 +89,7 @@ export const FRAME_FIND_SCRIPT = `
       if (globalThis.CSS && CSS.highlights) {
         var every = new Highlight();
         finding.ranges.forEach(function (range) { if (range) every.add(range); });
-        CSS.highlights.set("inf-find", every);
+        CSS.highlights.set("miko-find", every);
       }
     }
     var current = Number.isSafeInteger(data.current) && data.current >= 0 ? finding.ranges[data.current] || null : null;
@@ -97,7 +97,7 @@ export const FRAME_FIND_SCRIPT = `
       var lit = new Highlight();
       if (current) lit.add(current);
       lit.priority = 1;
-      CSS.highlights.set("inf-find-current", lit);
+      CSS.highlights.set("miko-find-current", lit);
     }
     // The window reads the find again, with the same match, when the host
     // updates the page or the card's presentation draws again (cardFind.ts):
@@ -116,6 +116,6 @@ export const FRAME_FIND_SCRIPT = `
     });
   }
   var findStyle = document.createElement("style");
-  findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}";
+  findStyle.textContent = "::highlight(miko-find){background:var(--accent-dim)}::highlight(miko-find-current){background:var(--accent);color:var(--bg-0)}";
   document.head.appendChild(findStyle);
 `;

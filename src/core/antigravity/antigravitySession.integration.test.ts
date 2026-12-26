@@ -33,9 +33,9 @@ import { createAntigravitySessionFactory } from "./session";
 
 /**
  * Intent: INF-3776's approved plan, its first pull request - "Crewmates:
- * find the installed program, talk to it, serve Infinitary's tools, keep
+ * find the installed program, talk to it, serve Miko Crew's tools, keep
  * the transcript, and test against a scripted stand-in" - under the
- * captain's constraints: Infinitary names itself as itself, offers Gemini
+ * captain's constraints: Miko Crew names itself as itself, offers Gemini
  * models only, and never reads the program's sign-in. The stand-in
  * (`tests/helpers/agyStandIn.ts`) speaks the program's protocol over a
  * real child process; no Google sign-in or network service is used.
@@ -78,7 +78,7 @@ function setUp(
     hooks?: NonNullable<SessionSpec["hooks"]>;
   } = {},
 ) {
-  const home = scratchDir("infinitary-antigravity-");
+  const home = scratchDir("miko-crew-antigravity-");
   // The person's own home, where their instructions and skills are read from.
   const personHome = join(home, "person");
   mkdirSync(personHome);
@@ -188,7 +188,7 @@ describe("an Antigravity crewmate under the action gate", () => {
               },
             },
             { permission: { name: "view_file", kind: "read" } },
-            { permission: { name: "infinitary/note_progress", kind: "other" } },
+            { permission: { name: "mikocrew/note_progress", kind: "other" } },
             { say: "Done." },
           ],
           [{ say: "Second turn." }],
@@ -359,7 +359,7 @@ describe("an Antigravity crewmate", () => {
     const init = run.log().find((entry) => entry.method === "initialize");
     expect((init?.params as { clientInfo: unknown } | undefined)?.clientInfo).toEqual({
       name: "infinitary",
-      title: "Infinitary",
+      title: "Miko Crew",
       version: "9.9.9-test",
     });
     expect(run.log()).toContainEqual({
@@ -374,7 +374,7 @@ describe("an Antigravity crewmate", () => {
     expect((created?.params as { mcpServers: unknown[] } | undefined)?.mcpServers).toEqual([
       {
         type: "http",
-        name: "infinitary",
+        name: "mikocrew",
         url: expect.stringMatching(/^http:\/\/127\.0\.0\.1:\d+\/mcp$/),
         headers: [{ name: "Authorization", value: "(present)" }],
       },
@@ -382,7 +382,7 @@ describe("an Antigravity crewmate", () => {
     // Intent: the approved plan lets the app name its server eager only when the
     // program hides its tools behind call_mcp_tool, which the 1.5.27 program did.
     expect((created?.params as { _meta?: unknown } | undefined)?._meta).toEqual({
-      antigravity: { eagerMcpServers: ["infinitary"] },
+      antigravity: { eagerMcpServers: ["mikocrew"] },
     });
 
     await session.prompt("Run the tests and note the result.");
@@ -500,7 +500,7 @@ describe("an Antigravity crewmate", () => {
   it("refuses a model that is not Gemini, and a program that offers none", async () => {
     await expect(
       setUp({ models: [OTHER, GEMINI], turns: [] }, { model: OTHER.id }).start(),
-    ).rejects.toThrow("Infinitary runs Antigravity on Gemini models only");
+    ).rejects.toThrow("Miko Crew runs Antigravity on Gemini models only");
     await expect(setUp({ models: [OTHER], turns: [] }).start()).rejects.toThrow(
       "Antigravity offers no Gemini model on this sign-in.",
     );
@@ -512,7 +512,7 @@ describe("an Antigravity crewmate", () => {
     await expect(
       setUp({ models: [ORCH, GEMINI], turns: [] }, { model: ORCH.id }).start(),
     ).rejects.toThrow(
-      "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+      "Orchestrator (Neon) works only inside Antigravity, so Miko Crew cannot run it.",
     );
     const run = setUp({
       models: [GEMINI, ORCH],
@@ -524,7 +524,7 @@ describe("an Antigravity crewmate", () => {
     expect(run.events).toContainEqual({
       type: "turn_failed",
       taskId: "task-1",
-      error: "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+      error: "Orchestrator (Neon) works only inside Antigravity, so Miko Crew cannot run it.",
     });
     expect(run.events).not.toContainEqual({
       type: "model_served",
@@ -545,7 +545,7 @@ describe("an Antigravity crewmate", () => {
     expect(run.events).toContainEqual({
       type: "turn_failed",
       taskId: "task-1",
-      error: `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
+      error: `Miko Crew runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
     });
     expect(run.events).not.toContainEqual({
       type: "model_served",
@@ -567,7 +567,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(run.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
+      `Miko Crew runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
     );
     expect(run.log()).toContainEqual({ ignoredModelSet: GEMINI.id });
     expect(run.prompts()).toEqual([]);
@@ -593,7 +593,7 @@ describe("an Antigravity crewmate", () => {
 
   it("runs a crewmate's program in a folder of its own beside its record, never the person's own", async () => {
     // Intent: the captain's choice on INF-9194, "Run each crewmate in an
-    // Antigravity folder of Infinitary's own, as your first mate already
+    // Antigravity folder of Miko Crew's own, as your first mate already
     // does": the program loads the skills and servers of the folder it runs
     // in, and they share its tool budget with the app's own tools.
     const run = setUp({ turns: [[{ say: "One." }], [{ say: "Two." }]] });
@@ -612,7 +612,7 @@ describe("an Antigravity crewmate", () => {
     // separately manage sign-ins": once the program ends, the task's folder
     // keeps no name for agy's token, which on Windows is a hard link that
     // would keep the token's bytes after agy signs out or replaces its file.
-    const home = scratchDir("infinitary-agy-own-home-");
+    const home = scratchDir("miko-crew-agy-own-home-");
     const ownToken = join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token");
     mkdirSync(join(ownToken, ".."), { recursive: true });
     writeFileSync(ownToken, "agy's own");
@@ -645,7 +645,7 @@ describe("an Antigravity crewmate", () => {
     // Intent: as above. Every session of a task runs in one folder, and a
     // renewal starts the next session's program before the last has exited:
     // the earlier program's exit must not take the link from the later one.
-    const home = scratchDir("infinitary-agy-own-home-");
+    const home = scratchDir("miko-crew-agy-own-home-");
     const ownToken = join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token");
     mkdirSync(join(ownToken, ".."), { recursive: true });
     writeFileSync(ownToken, "agy's own");
@@ -723,7 +723,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(bare.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the Gemini model, so Miko Crew sent it no work.",
     );
     expect(bare.prompts()).toEqual([]);
 
@@ -735,7 +735,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(moved.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
+      `Miko Crew runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
     );
     expect(moved.prompts()).toEqual([]);
   });
@@ -750,7 +750,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(run.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
+      `Miko Crew runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
     );
     expect(run.prompts()).toEqual([]);
   });
@@ -770,7 +770,7 @@ describe("an Antigravity crewmate", () => {
       { resume: { backend: "antigravity", sessionId: "standin-forgotten" } },
     );
     await expect(failedReopen.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the Gemini model, so Miko Crew sent it no work.",
     );
     expect(failedReopen.log()).toContainEqual(
       expect.objectContaining({ method: "session/resume" }),
@@ -785,7 +785,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(another.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the Gemini model, so Miko Crew sent it no work.",
     );
     expect(another.prompts()).toEqual([]);
   });

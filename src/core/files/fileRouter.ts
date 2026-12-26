@@ -147,23 +147,23 @@ export class FileRouter {
       );
     if (!computer.answers)
       throw new Refused(
-        `Infinitary on ${computer.name} must be updated before this file can be read.`,
+        `Miko Crew on ${computer.name} must be updated before this file can be read.`,
       );
     return fileSnapshotSchema.parse(
-      await this.options.ask(machine, "inf:files:snapshot", [{ path }]),
+      await this.options.ask(machine, "miko:files:snapshot", [{ path }]),
     );
   }
 
   async readThere(machine: string, id: string, offset: number): Promise<Buffer> {
-    const piece = fileOrders["inf:files:read"].response.parse(
-      await this.options.ask(machine, "inf:files:read", [{ id, offset }]),
+    const piece = fileOrders["miko:files:read"].response.parse(
+      await this.options.ask(machine, "miko:files:read", [{ id, offset }]),
     );
     if (piece.offset !== offset) throw new Refused("The copy stopped short; save it again.");
     return Buffer.from(piece.data, "base64");
   }
 
   async releaseThere(machine: string, id: string): Promise<void> {
-    await this.options.ask(machine, "inf:files:release", [{ id }]).catch(() => undefined);
+    await this.options.ask(machine, "miko:files:release", [{ id }]).catch(() => undefined);
   }
 
   /**
@@ -248,7 +248,7 @@ export class FileRouter {
           ? "out of reach"
           : computer.answers
             ? "in reach"
-            : "needs Infinitary updated",
+            : "needs Miko Crew updated",
         thisTask: runsOn === computer.id,
       })),
     ];
@@ -261,7 +261,7 @@ export class FileRouter {
       reader.machine === LOCAL_MACHINE_ID
         ? await this.options.here.list(reader.path)
         : fileListingSchema.parse(
-            await this.options.ask(reader.machine, "inf:files:list", [{ path: reader.path }]),
+            await this.options.ask(reader.machine, "miko:files:list", [{ path: reader.path }]),
           );
     if (reader.asAnotherUser) {
       // As that user resolved it, links followed; what it may not copy shows as protected.
@@ -352,8 +352,8 @@ export class FileRouter {
     let offset = 0;
     try {
       while (offset < snapshot.size) {
-        const piece = fileOrders["inf:files:read"].response.parse(
-          await this.options.ask(source.id, "inf:files:read", [{ id: snapshot.id, offset }]),
+        const piece = fileOrders["miko:files:read"].response.parse(
+          await this.options.ask(source.id, "miko:files:read", [{ id: snapshot.id, offset }]),
         );
         const bytes = Buffer.from(piece.data, "base64");
         if (piece.offset !== offset || bytes.length === 0)
@@ -423,7 +423,7 @@ export class FileRouter {
       throw new Refused(`${computer.name} is out of reach now; ask again once it is back.`);
     if (computer && !computer.answers)
       throw new Refused(
-        `Infinitary on ${computer.name} must be updated before its files can be read.`,
+        `Miko Crew on ${computer.name} must be updated before its files can be read.`,
       );
     return match;
   }

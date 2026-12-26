@@ -70,13 +70,13 @@ let mounted: { root: Root; holder: HTMLElement } | undefined;
 // The file viewer closes its view through the window's bridge when it goes,
 // which is after each test's own end.
 beforeAll(() => {
-  Object.defineProperty(window, "infinitary", {
+  Object.defineProperty(window, "mikocrew", {
     configurable: true,
     value: { cards: { closeView: async () => ({ ok: true }) } },
   });
 });
 afterAll(() => {
-  delete (window as { infinitary?: unknown }).infinitary;
+  delete (window as { mikocrew?: unknown }).mikocrew;
 });
 
 afterEach(async () => {

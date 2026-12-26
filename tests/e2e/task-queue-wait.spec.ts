@@ -47,7 +47,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
   try {
-    const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), build.id);
+    const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), build.id);
     const line = detail.queueWait?.line;
     expect(line).toContain(plan.key);
     expect(detail.queueWait?.since).toBeGreaterThanOrEqual(build.createdAt);
@@ -58,7 +58,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
     const backlog = nowFrame(page).locator('[data-now-group-header="backlog"]');
     await focusOn(backlog);
     await pressKey(backlog, "Enter");
-    const planDetail = await page.evaluate((id) => window.infinitary.tasks.detail(id), plan.id);
+    const planDetail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), plan.id);
     const go = planDetail.queueWait?.line;
     expect(go).toBeTruthy();
     // Captain's card review: Backlog stays compact; only Queued adds the wait line.

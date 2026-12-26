@@ -159,7 +159,7 @@ test.describe("keys set on the computer", () => {
   test("sign no account in, reach no meter and lend no account their models", async () => {
     test.setTimeout(180_000);
     meters = await standInMeters();
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     seedAccounts(userDataDir);
     app = await launchApp({
       userDataDir,

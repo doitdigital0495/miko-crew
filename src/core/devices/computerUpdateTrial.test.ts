@@ -30,14 +30,14 @@ afterEach(async () => {
 });
 
 /**
- * The Infinitary rename (FI3-1780 step 2): a home that moved to Infinitary
- * writes its channel names in Infinitary's spelling, keeps the update order's
+ * The Miko Crew rename (FI3-1780 step 2): a home that moved to Miko Crew
+ * writes its channel names in Miko Crew's spelling, keeps the update order's
  * one name, and sends its own app, `Infinitary.app`. This computer keeps that
  * app beside its own and moves its background to it in one step, under that
  * app's label. Its background answers through a stand-in launchctl, which
  * writes down what it was asked.
  */
-describe("a computer whose home moved to Infinitary", () => {
+describe("a computer whose home moved to Miko Crew", () => {
   function inBackground(dataDir: string, refuses?: (args: readonly string[]) => boolean) {
     const asked: string[][] = [];
     const context: BackgroundContext = {
@@ -67,11 +67,11 @@ describe("a computer whose home moved to Infinitary", () => {
     return service;
   }
 
-  it("keeps Infinitary's app, starts its background from it first, and takes its own copy and agent away last", async () => {
+  it("keeps Miko Crew's app, starts its background from it first, and takes its own copy and agent away last", async () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
     });
     const kept = join(at.dataDir, "app", "Firstmate 3000.app");
     const { context, asked } = inBackground(at.dataDir);
@@ -90,7 +90,7 @@ describe("a computer whose home moved to Infinitary", () => {
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(at.dataDir)).toEqual({ service: { label, file }, app: moved });
     expect(readFileSync(join(moved, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
-      "Infinitary's own copy",
+      "Miko Crew's own copy",
     );
     expect(readFileSync(file, "utf8")).toContain(
       `<string>${join(moved, "Contents", "MacOS", "Infinitary")}</string>`,
@@ -116,7 +116,7 @@ describe("a computer whose home moved to Infinitary", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
     });
     const kept = join(at.dataDir, "app", "Firstmate 3000.app");
     const label = workLabelOf("inf", "release");
@@ -139,11 +139,11 @@ describe("a computer whose home moved to Infinitary", () => {
     );
   });
 
-  it("keeping its work in Firstmate 3000's data folder, moves that folder into Infinitary's before its background moves to the copy there", async () => {
+  it("keeping its work in Firstmate 3000's data folder, moves that folder into Miko Crew's before its background moves to the copy there", async () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       inDataFolder: true,
     });
     writeFileSync(join(at.dataDir, "work.log"), "a note\n");
@@ -157,7 +157,7 @@ describe("a computer whose home moved to Infinitary", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await running.ended).toBe("updated");
 
-    // The whole folder is in Infinitary's now; Firstmate 3000's is its recovery copy.
+    // The whole folder is in Miko Crew's now; Firstmate 3000's is its recovery copy.
     const older = join(at.appData, "firstmate-3000");
     const work = join(at.appData, "infinitary", "work");
     expect(existsSync(join(older, "retired-profile.json"))).toBe(true);
@@ -168,7 +168,7 @@ describe("a computer whose home moved to Infinitary", () => {
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(work)).toEqual({ service: { label, file }, app: moved });
     expect(readFileSync(join(moved, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
-      "Infinitary's own copy",
+      "Miko Crew's own copy",
     );
     const plist = readFileSync(file, "utf8");
     expect(plist).toContain(`<string>${join(moved, "Contents", "MacOS", "Infinitary")}</string>`);
@@ -195,7 +195,7 @@ describe("a computer whose home moved to Infinitary", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       inDataFolder: true,
       waitMs: 300,
     });
@@ -483,7 +483,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       waitMs: 200,
     });
     const { context, loggedOut } = standInBackground(at.dataDir);
@@ -509,7 +509,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const at = await world({
       kept: true,
       speaks: "inf",
-      app: bundle("Infinitary's own copy", "Infinitary"),
+      app: bundle("Miko Crew's own copy", "Infinitary"),
       waitMs: 200,
     });
     const { context, asked } = standInBackground(at.dataDir);

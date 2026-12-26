@@ -885,7 +885,7 @@ export const BATCH_CHECK = "infinitary/queue";
 
 /**
  * Whether a check carries the batch check's name: the app's own one, or one
- * with a bracketed suffix that the team queue an earlier Infinitary shipped
+ * with a bracketed suffix that the team queue an earlier Miko Crew shipped
  * left on the host. Neither is one of the change's own checks.
  */
 export function isBatchCheckName(name: string): boolean {
@@ -991,7 +991,7 @@ export function mergeWayFor(
 
 /**
  * Whether an address can belong to someone who could be credited: not the
- * app's own (`infinitary@localhost`), with a dot after the `@`, not under a
+ * app's own (`miko-crew@localhost`), with a dot after the `@`, not under a
  * name reserved for examples, tests or a local network (RFC 2606, RFC 6761,
  * RFC 6762), such as the stand-in names a test or an unset git writes, and
  * not a known AI model's or bot's (`MODEL_ADDRESSES`), since the captain

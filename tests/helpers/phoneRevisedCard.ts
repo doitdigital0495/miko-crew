@@ -164,12 +164,12 @@ export function revisedCardBody(version: RevisedCardVersion): string {
   <legend>Which fix should make the gauge catch held readings?</legend>
   <label><input type="radio" name="fix" value="held-rows" required> List held readings on the gauge's list</label>
   <label><input type="radio" name="fix" value="link-waits" required> Link held readings to the reading that ends their wait</label>
-  <label><input type="radio" name="fix" value="both" required data-inf-recommended> Both: link them, and list them as the backup</label>
-  <label><input type="radio" name="fix" value="other" required data-inf-write-in> Something else</label>
+  <label><input type="radio" name="fix" value="both" required data-miko-recommended> Both: link them, and list them as the backup</label>
+  <label><input type="radio" name="fix" value="other" required data-miko-write-in> Something else</label>
 </fieldset>
 <fieldset>
   <legend>Also fix the second cause, the north pier reading the wrong copy of the tide table?</legend>
-  <label><input type="checkbox" name="table-docs" value="yes" data-inf-recommended> Say in the manual which copy lists the spring tides</label>
+  <label><input type="checkbox" name="table-docs" value="yes" data-miko-recommended> Say in the manual which copy lists the spring tides</label>
 </fieldset>`;
   const folded = version === "folded-marked";
   const drawn = sections(version)

@@ -81,7 +81,7 @@ export async function rebuildPlacedBranch(
       outcome: "failed",
       // i18n-exempt: served to the crewmate in check_change's answer, never shown directly to a person
       error:
-        "The computer holding the task's working copy needs an Infinitary update before it can move the task to another branch.",
+        "The computer holding the task's working copy needs a Miko Crew update before it can move the task to another branch.",
     };
   if (record.shape?.branch_rebuild !== undefined) {
     try {
@@ -97,7 +97,7 @@ export async function rebuildPlacedBranch(
   // before moving the mark so recovery verifies the original ref before restoring.
   let fromHead: string;
   try {
-    const status = await context.ask(deviceId, "inf:working-copy:status", [
+    const status = await context.ask(deviceId, "miko:working-copy:status", [
       { task: taskId, includeMarkedBranches: true },
     ]);
     const marked = status.markedBranches;
@@ -118,7 +118,7 @@ export async function rebuildPlacedBranch(
       (error: unknown) => messageOf(error),
     );
   try {
-    await context.ask(deviceId, "inf:working-copy:adopt-branch", [
+    await context.ask(deviceId, "miko:working-copy:adopt-branch", [
       { orderId: context.orderId(from, to), task: taskId, from, to },
     ]);
   } catch (caught) {
@@ -149,7 +149,7 @@ export async function rebuildPlacedBranch(
  * verification capability before sending any restore, restores only when the
  * saved record matches this computer and `ownBranch` with `from !== to` (and
  * the worker confirms `refs/heads/<ownBranch>` still points at `fromHead`),
- * then confirms via `inf:working-copy:status` that `ownBranch` is the sole
+ * then confirms via `miko:working-copy:status` that `ownBranch` is the sole
  * marked branch holding the expected commit before clearing `branch_rebuild`.
  * Inconsistent, self-move or malformed records issue no restore and require a
  * saved `home_copy` checkpoint uncontradicted by home's ref before verifying
@@ -184,7 +184,7 @@ export async function reconcileBranchRebuild(
     const pending = parsed.data;
     expectedHead = pending.fromHead;
     try {
-      await context.ask(deviceId, "inf:working-copy:adopt-branch", [
+      await context.ask(deviceId, "miko:working-copy:adopt-branch", [
         {
           orderId: context.orderId(pending.to, ownBranch),
           task: taskId,
@@ -208,9 +208,9 @@ export async function reconcileBranchRebuild(
       throw new Error(UNCONFIRMED_WORDS);
     expectedHead = homeCopySha;
   }
-  let status: WorkOrderResponse<"inf:working-copy:status">;
+  let status: WorkOrderResponse<"miko:working-copy:status">;
   try {
-    status = await context.ask(deviceId, "inf:working-copy:status", [
+    status = await context.ask(deviceId, "miko:working-copy:status", [
       { task: taskId, includeMarkedBranches: true, expectedHead },
     ]);
   } catch {

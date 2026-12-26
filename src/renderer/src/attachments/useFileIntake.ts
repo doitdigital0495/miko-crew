@@ -19,8 +19,8 @@ export function useFileIntake(dest: FileDestination | undefined): FileIntake | u
     () =>
       dest
         ? {
-            onFiles: (files: File[]) => void giveFiles(dest, files, window.infinitary.files),
-            onPick: () => void pickFiles(dest, window.infinitary.files),
+            onFiles: (files: File[]) => void giveFiles(dest, files, window.mikocrew.files),
+            onPick: () => void pickFiles(dest, window.mikocrew.files),
             pending,
             onCancel: (id: string) => cancelPending(dest.key, id),
             status,

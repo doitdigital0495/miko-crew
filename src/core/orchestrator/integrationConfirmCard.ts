@@ -26,7 +26,7 @@ function placeMarkdown(message: string): string {
 
 /**
  * The card for a place's own question about one call (docs/integrations.md,
- * "Google"): Google stopped a call Infinitary let run, to ask the captain
+ * "Google"): Google stopped a call Miko Crew let run, to ask the captain
  * first. Its title names the service that asks (Gmail, Google Calendar,
  * Google Drive, Google Docs, Google Sheets) and the action, or, for a read
  * the action needs first (`step`), that read as a step of the action, with
@@ -36,19 +36,19 @@ function placeMarkdown(message: string): string {
  * allow is the declining choice and Allow once the default, with the Always
  * choices quiet beside them; Not now, which sends nothing, is offered
  * only when Google gives no such choice. It offers no lasting allowance of
- * Infinitary's own, and no other ask joins it. Its words are worded in the
+ * Miko Crew's own, and no other ask joins it. Its words are worded in the
  * captain's language each time it is drawn.
  *
  * A question about the very call a sending action is named for (Gmail's
  * send_message) reads the captain's rule for that action (INF-9048, the
  * captain's answer "Always allow this tool: one question per send after one
- * click"): while it is Asks you, Infinitary's own card comes before every
+ * click"): while it is Asks you, Miko Crew's own card comes before every
  * send, so Google's Always allow this tool is the default and its line says
- * Infinitary still asks. Every other question keeps Allow once. While the
+ * Miko Crew still asks. Every other question keeps Allow once. While the
  * action is Always allowed, which Settings draws as Google asking, the line
  * under an Always choice says nothing asks before the action after it
  * (INF-10361's answer "Reads and changes"). A step, a rule not given, and a
- * send that ran under Asks you with no card of Infinitary's own before it
+ * send that ran under Asks you with no card of Miko Crew's own before it
  * (`unasked`) say only that Google keeps the choice.
  *
  * The agent's reason shows under Google's words, since for an action at
@@ -142,7 +142,7 @@ export function integrationConfirmCard(
       ask.confirm.question ? `<p><strong>${text(ask.confirm.question)}</strong></p>` : "",
       step ? `<p>${text(m.integrationsConfirmStepLine({ asker, step, action }))}</p>` : "",
       ask.reason ? `<h3>${text(why)}</h3><blockquote>${text(ask.reason)}</blockquote>` : "",
-      alwaysLine ? `<p class="inf-muted">${text(alwaysLine)}</p>` : "",
+      alwaysLine ? `<p class="miko-muted">${text(alwaysLine)}</p>` : "",
       writeAskStrip(ask),
     ].join(""),
     actions,

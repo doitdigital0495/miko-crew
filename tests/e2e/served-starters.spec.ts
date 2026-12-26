@@ -68,7 +68,7 @@ test("a served starter list places a newly signed-in model at its served level, 
   const grok = starterFor("xai", "medium");
   const key = `xai/${grok}`;
   const served: ServedStarters = { schema: 1, starters: { xai: { [grok]: ["high"] } } };
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
 
   // Part 1: the feed answers, and the app keeps its answer.
   const feed = await standInFeed(served);

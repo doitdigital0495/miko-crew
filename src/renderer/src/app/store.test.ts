@@ -137,7 +137,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     vi.setSystemTime(T0);
     lastTurn.mockReset();
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         conversation: { send: vi.fn(async () => ({ ok: true as const })), lastTurn },
       },
     });

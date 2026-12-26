@@ -438,7 +438,7 @@ describe("the plan-to-build handoff", () => {
   }, 60_000);
 
   it("counts a thread reply under a card the replay never showed, and the answer that did not play", async () => {
-    const dir = scratchDir("infinitary-replay-thread-skip-");
+    const dir = scratchDir("miko-crew-replay-thread-skip-");
     try {
       const sources = fixture("handoff-approval");
       const tables = JSON.parse(readFileSync(sources.tablesPath ?? "", "utf8")) as {
@@ -584,7 +584,7 @@ describe("framed recordings (R2)", () => {
   }
 
   it("replays a framed copy of sep14 with the same fidelity and scores", async () => {
-    const root = scratchDir("infinitary-framed-replay-");
+    const root = scratchDir("miko-crew-framed-replay-");
     try {
       const copy = join(root, "sep14");
       cpSync(join(FIXTURES, "sep14"), copy, { recursive: true });
@@ -693,7 +693,7 @@ describe("the CLI", () => {
   let dir: string;
 
   beforeAll(() => {
-    dir = scratchDir("infinitary-replay-cli-");
+    dir = scratchDir("miko-crew-replay-cli-");
   });
 
   afterAll(() => {
@@ -992,7 +992,7 @@ describe("the replay window (--from / --to)", () => {
   let dir: string;
 
   beforeAll(() => {
-    dir = scratchDir("infinitary-replay-window-");
+    dir = scratchDir("miko-crew-replay-window-");
   });
 
   afterAll(() => {
@@ -1124,7 +1124,7 @@ describe("the replay window (--from / --to)", () => {
 
 describe("a Claude-served crewmate's record (the session contract's step 6)", () => {
   function userData(): { root: string; pi: string; claude: string } {
-    const root = scratchDir("infinitary-replay-crew-");
+    const root = scratchDir("miko-crew-replay-crew-");
     return {
       root,
       pi: piCrewTwin(crewSessionsDir(root, "pi-task")),
@@ -1156,7 +1156,7 @@ describe("a Claude-served crewmate's record (the session contract's step 6)", ()
     // the build's notice into the running turn, which went on to show the
     // plan card. Nobody served that notice, so nothing would ever prompt a
     // turn that started there.
-    const dir = crewSessionsDir(scratchDir("infinitary-replay-crew-notice-"), "claude-task");
+    const dir = crewSessionsDir(scratchDir("miko-crew-replay-crew-notice-"), "claude-task");
     const store = new SessionRecordStore(dir);
     const sessionId = "c1a0de00-0000-4000-8000-0000000071ce";
     const line = (body: Record<string, unknown>) => ({
@@ -1219,7 +1219,7 @@ describe("a Claude-served crewmate's record (the session contract's step 6)", ()
 
   it("exports it in its own dialect, sidecar and all, and it reads back as the same work", () => {
     const { root, claude } = userData();
-    const target = scratchDir("infinitary-replay-crew-export-");
+    const target = scratchDir("miko-crew-replay-crew-export-");
     exportFixture(discoverSources({ name: "crew", root }), target);
     const copy = discoverSources({ name: "copy", root: target });
     const [copied] = copy.crewmateFiles["claude-task"] ?? [];

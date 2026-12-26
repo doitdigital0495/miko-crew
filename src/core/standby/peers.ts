@@ -5,6 +5,7 @@ import type { IncomingMessage } from "node:http";
 import { createServer, type Server } from "node:https";
 import { join, resolve, sep } from "node:path";
 import type { Duplex } from "node:stream";
+import { COPY_LINK_SPELLING, channelIn, ownChannel } from "@shared/codeNames";
 import { isPhoneSystem, PAIRING_LINK_ALSO_MAX } from "@shared/devices";
 import {
   COPY_FILES_ORDER,
@@ -490,8 +491,9 @@ export class StandbyPeers {
         const reply = (out: PhoneLinkFrame) => {
           if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(out));
         };
-        const asked = isStandbyPhoneOrderChannel(frame.channel)
-          ? answer(frame.channel, frame.args)
+        const channel = ownChannel(frame.channel);
+        const asked = isStandbyPhoneOrderChannel(channel)
+          ? answer(channel, frame.args)
           : Promise.reject(new Error(`No order ${frame.channel} from a phone.`));
         void asked.then(
           (value) => reply({ t: "answer", id: frame.id, value }),
@@ -695,7 +697,13 @@ export class StandbyPeers {
 
   private send(link: Link, frame: CopyLinkFrame): void {
     if (link.ws.readyState !== WebSocket.OPEN) return;
-    link.ws.send(JSON.stringify(frame));
+    link.ws.send(
+      JSON.stringify(
+        frame.t === "ask"
+          ? { ...frame, channel: channelIn(frame.channel, COPY_LINK_SPELLING) }
+          : frame,
+      ),
+    );
   }
 
   private frame(link: Link, data: RawData, isBinary: boolean): void {
@@ -718,7 +726,7 @@ export class StandbyPeers {
         return;
       case "ask":
         if (!link.heard) return;
-        void this.answerCopy(frame.channel, frame.args).then(
+        void this.answerCopy(ownChannel(frame.channel), frame.args).then(
           (value) => this.send(link, { t: "answer", id: frame.id, value }),
           (error: unknown) =>
             this.send(link, {

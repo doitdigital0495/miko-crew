@@ -416,7 +416,7 @@ describe("confirming the directions saved before heard marks", () => {
    * opens them with no mark.
    */
   function olderHome(texts: Record<string, string>): KnowledgeService {
-    const dir = join(scratchDir("infinitary-heard-"), "knowledge");
+    const dir = join(scratchDir("miko-crew-heard-"), "knowledge");
     mkdirSync(dir, { recursive: true });
     const projects = { get: () => undefined, list: () => [] };
     const earlier = new KnowledgeService({ dir, projects });

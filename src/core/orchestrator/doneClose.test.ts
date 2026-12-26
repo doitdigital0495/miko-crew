@@ -132,7 +132,7 @@ describe("a held batch's repair", () => {
     ["t-export", "fix(export): keep the column order"],
   ].map(([taskId, title], at) => ({
     taskId: taskId as string,
-    branch: `inf/${taskId}`,
+    branch: `miko/${taskId}`,
     head: String(at + 1).repeat(40),
     title: title as string,
     body: "",
@@ -178,7 +178,7 @@ describe("a held batch's repair", () => {
       repoId: "project",
       repoDir: "/not-mounted/project",
       worktreeDir: "/not-mounted/repair",
-      branch: "inf/repair-batch",
+      branch: "miko/repair-batch",
       outcome: REPORT,
     });
     const review: MergeReview = {

@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: How to add a project to Infinitary, put several repositories in one, give it tags, focus the window on one, choose how its changes are merged, and remove it.
+description: How to add a project to Miko Crew, put several repositories in one, give it tags, focus the window on one, choose how its changes are merged, and remove it.
 ---
 
 A project is what your crew works on: one repository, or several that belong together, such as an app and its service.
@@ -22,7 +22,7 @@ You can add a project in two ways.
 The **Add project** row has four buttons:
 
 1. **Folder on this computer** adds a folder you already have.
-   If the folder does not use git yet, Infinitary starts git there with an empty first commit.
+   If the folder does not use git yet, Miko Crew starts git there with an empty first commit.
 2. **GitHub repo**, **GitLab repo** or **Bitbucket repo** clones a project from where it lives.
    Pick it from **Your GitHub repos**, use **Find a repo** to search, or paste its link.
    With many repos, some may not be checked, and the list says so; paste a link to add one that is missing.
@@ -35,7 +35,7 @@ Projects you already added never move when you change it.
 
 **Task key** is optional.
 Type up to four letters or digits, and the next project's tasks are numbered with it.
-Leave it empty, and Infinitary makes a key from the project's name.
+Leave it empty, and Miko Crew makes a key from the project's name.
 
 For a project on another host, ask your first mate.
 
@@ -43,7 +43,7 @@ If any accounts are limited to selected projects, **Add project** lists them wit
 
 ## Your GitHub, GitLab or Bitbucket sign-in
 
-To clone a project and offer its changes, Infinitary uses your sign-in to GitHub, GitLab or Bitbucket.
+To clone a project and offer its changes, Miko Crew uses your sign-in to GitHub, GitLab or Bitbucket.
 
 If you are not signed in when you press **GitHub repo**, **GitLab repo** or **Bitbucket repo**, the row shows **Sign in to GitHub**, **Sign in to GitLab** or **Sign in to Bitbucket** instead of your projects.
 That button opens **Settings → Integrations**, where your sign-ins live; see [Integrations](/integrations/).
@@ -106,7 +106,7 @@ To combine two projects, move the repositories of one into the other.
 
 Each project keeps its own list of tags, such as bug, feature or idea.
 A tag has a name and a description that says which tasks qualify.
-Tags help you find and group tasks, and nothing else in Infinitary acts on a tag.
+Tags help you find and group tasks, and nothing else in Miko Crew acts on a tag.
 
 A project's page lists its tags under **Tags**, each with how many tasks carry it.
 
@@ -151,7 +151,7 @@ Close the summary and the light goes back.
 Every task key in a card's head, its words, its title and thread, a task's page, the Activity panel and Settings has a project part, such as `WEB` in `WEB-12`: point at it to see that project's counts and repositories.
 
 Press the **×** beside the pill (**Show all projects**), or pick **All projects** in the row, to see everything again.
-Infinitary remembers your focus when you restart it.
+Miko Crew remembers your focus when you restart it.
 
 On your iPhone or iPad, tap **Filter** at the right of the top bar to focus the phone on one project.
 The phone keeps its own focus for each computer, apart from the one on your computer.
@@ -181,12 +181,12 @@ A project that lives only on this computer offers **local merge** alone.
 
 When a change is ready, its crewmate brings you a merge card.
 The card's button says what it does, such as **Merge the pull request**, **Merge the branch** or **Merge in the next batch**.
-If the checks are still running, the button reads **Merge when checks pass**, and Infinitary merges once they pass.
+If the checks are still running, the button reads **Merge when checks pass**, and Miko Crew merges once they pass.
 
 On a project with batched pull requests, the **Batches** panel lets you run its batches by hand, and your first mate does the same when you ask.
 **Start now** starts the waiting batch before the wait between batches ends.
 **Pause** holds new batches, even past that wait and after a restart, until you press **Resume**.
-These buttons work the same in Infinitary's window on another computer that controls your first mate.
+These buttons work the same in Miko Crew's window on another computer that controls your first mate.
 **Stop** closes the batch being checked after asking: its changes go back to the front of the line, keep their approval, and wait paused until you start them.
 Its checks still running where the project lives are cancelled, except on Bitbucket Data Center, whose checks another service runs.
 **Try again** appears first on a held batch when a setting blocks the merge, no repair is working on it, or nothing is moving it (its repair stopped, no check runs and no fix is on its way), combining the batch again and running every check over.
@@ -222,7 +222,7 @@ A pull request's description holds the change's story with no hidden lines.
 On GitHub, a **Careful** change ends it with a review record, hidden from the page, only when the project's checks read one.
 
 **Disclose AI assistance** is on for a project whose changes go through pull requests.
-When a crewmate reviews someone else's pull request, the comment it posts opens with a line saying an Infinitary crewmate wrote it.
+When a crewmate reviews someone else's pull request, the comment it posts opens with a line saying a Miko Crew crewmate wrote it.
 Change the line and press **Save**, or turn the switch off to leave it out.
 
 ## Settings from a project's files
@@ -265,7 +265,7 @@ If no account may run the project, its work waits until one does.
 Removing takes the project off the list.
 Its folder and its finished tasks stay.
 Adding it again uses the folder it left in your projects folder instead of cloning a second copy, and the project starts over with default settings.
-If the project still has tasks, Infinitary names them, and you finish or drop them first.
+If the project still has tasks, Miko Crew names them, and you finish or drop them first.
 
 In a project of several repositories, **Remove** takes away the repository whose tab is chosen, and the project keeps the others.
 

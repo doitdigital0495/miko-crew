@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: المهام وأفراد الطاقم
@@ -69,7 +69,7 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **المؤجلة**: تنتظر أن تضغط **بدء**.
   المهمة التي أنشأها أحد أفراد الطاقم أثناء عمله على مهمة أخرى تُخبرك، عندما تمرّر المؤشر عليها أو على بطاقتها في لوحة المهام، هل اطّلع عليها نائب القبطان بعد، وبعد أن يطّلع عليها، لماذا تنتظرك.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **في قائمة الانتظار**: تبدأ تلقائيًا حين يمكنها ذلك.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **جارٍ البدء**: يجهّز Infinitary فرد الطاقم الخاص بها.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **جارٍ البدء**: يجهّز Miko Crew فرد الطاقم الخاص بها.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **قيد العمل**: فرد طاقم يعمل عليها الآن.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **قيد العمل، مع عمل في الخلفية**: شيء بدأه فرد الطاقم، مثل بناء طويل أو تشغيل للاختبارات، لا يزال يعمل.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **قيد العمل، في انتظار الفحوصات**: ينتظر فرد الطاقم انتهاء الفحوصات على تغييره.
@@ -288,9 +288,9 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 - لا تبدأ إلا بعد أن تدمج كل واحدة من تلك المهام تغييرها، أو تنتهي دون شيء تدمجه.
 - إذا أُسقطت إحداها، لا تفعل الخطوة شيئًا ويخبرك نائب القبطان.
 - إذا طلبت الخطوة بعد أن يصبح العمل في إصدار، تنتظر حتى يحمل أحد وسوم مشروعك العمل؛ انظر [الأتمتة](/ar/automation/#when-it-runs).
-  يقرأ Infinitary وسوم مشروعك بنفسه كل 5 دقائق، فتبدأ الخطوة بعد قليل من أن يحمل وسمٌ العمل؛ والمشروع الذي لا يضع وسومًا لإصداراته أبدًا ليس فيه ما تنتظره.
+  يقرأ Miko Crew وسوم مشروعك بنفسه كل 5 دقائق، فتبدأ الخطوة بعد قليل من أن يحمل وسمٌ العمل؛ والمشروع الذي لا يضع وسومًا لإصداراته أبدًا ليس فيه ما تنتظره.
 
-لا يضيف Infinitary إلى التغيير المدموج كلمات تغلق بلاغًا، لذا يُغلق البلاغ عبر مهمة تلك الخطوة نفسها.
+لا يضيف Miko Crew إلى التغيير المدموج كلمات تغلق بلاغًا، لذا يُغلق البلاغ عبر مهمة تلك الخطوة نفسها.
 
 ## إغلاق المهمة {#closing-a-task}
 

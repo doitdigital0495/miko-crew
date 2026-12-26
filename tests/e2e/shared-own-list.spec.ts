@@ -49,7 +49,7 @@ const DUSK = {
   },
 };
 
-const look = (page: Page) => page.evaluate(() => window.infinitary.settings.getAppearance());
+const look = (page: Page) => page.evaluate(() => window.mikocrew.settings.getAppearance());
 const themeNames = async (page: Page) =>
   ((await look(page)).ownColorThemes ?? []).map((theme) => theme.name);
 const styleNames = async (page: Page) =>
@@ -77,13 +77,11 @@ test("own styles and themes are one list every computer shows, joined once and r
     await expect.poll(() => wearing(home.page)).toBe("own-moss");
 
     // Studio joins, then comes back as an app updated with its own list from before.
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     let studio = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Studio" } });
     opened.push(studio);
     await studio.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

@@ -90,7 +90,7 @@ describe("a Mac's window checking its work", () => {
     expect(background).not.toHaveBeenCalled();
   });
 
-  it("never writes over work a newer Infinitary saved, and names it", async () => {
+  it("never writes over work a newer Miko Crew saved, and names it", async () => {
     const dataDir = workDir();
     const grant = grantFor("studio");
     new JoinedHome(dataDir).join(grant, 1_000);
@@ -195,7 +195,7 @@ describe("a Mac a command or its address added, opened later as a window", () =>
       joinedAt: 2_000,
       background,
       // This window runs from a disk image, which the kept copy does not need.
-      appPath: "/Volumes/Infinitary/Infinitary.app/Contents/MacOS/Infinitary",
+      appPath: "/Volumes/MikoCrew/Infinitary.app/Contents/MacOS/Infinitary",
       platform: "darwin",
     });
     expect(found).toEqual({ state: "running" });
@@ -233,11 +233,11 @@ describe("where an app runs from", () => {
   const app = "Infinitary.app/Contents/MacOS/Infinitary";
   it("does not last on a disk image or in a moved-aside copy, on a Mac only", () => {
     const readOnly = () => false;
-    expect(placeDoesNotLast(`/Volumes/Infinitary/${app}`, "darwin", readOnly)).toBe(true);
+    expect(placeDoesNotLast(`/Volumes/MikoCrew/${app}`, "darwin", readOnly)).toBe(true);
     expect(placeDoesNotLast(`/private/var/AppTranslocation/A/d/${app}`, "darwin")).toBe(true);
     // A drive the person can write to is a place like any other.
     expect(placeDoesNotLast(`/Volumes/Work/${app}`, "darwin", () => true)).toBe(false);
     expect(placeDoesNotLast(`/Applications/${app}`, "darwin")).toBe(false);
-    expect(placeDoesNotLast(`/Volumes/Infinitary/${app}`, "linux", readOnly)).toBe(false);
+    expect(placeDoesNotLast(`/Volumes/MikoCrew/${app}`, "linux", readOnly)).toBe(false);
   });
 });

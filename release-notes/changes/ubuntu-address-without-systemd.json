@@ -4,7 +4,7 @@
       "id": "ubuntu-address-without-systemd",
       "kind": "fix",
       "title": "Adding an Ubuntu computer by its address finishes setting it up",
-      "body": "Adding an Ubuntu 24.04 or 26.04 computer by its address in Settings → Devices installed Infinitary there, then said it could not set it up and that nothing changed. The add now finishes and the computer joins your devices. Where systemd does not run, such as in a container, the install no longer stops there, and two lines name the one command an administrator runs so its work keeps running after that account logs out.",
+      "body": "Adding an Ubuntu 24.04 or 26.04 computer by its address in Settings → Devices installed Miko Crew there, then said it could not set it up and that nothing changed. The add now finishes and the computer joins your devices. Where systemd does not run, such as in a container, the install no longer stops there, and two lines name the one command an administrator runs so its work keeps running after that account logs out.",
       "area": "devices",
       "picture": {
         "dark": "ubuntu-address-without-systemd-dark.webp",

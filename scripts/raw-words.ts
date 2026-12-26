@@ -99,7 +99,8 @@ const KEY_NAMES = new Set([
   "Process",
   "PageUp",
   "PageDown",
-  "Infinitary",
+  // The app's name, as `readsAsWords` joins it.
+  "MikoCrew",
 ]);
 
 /** Calls whose string arguments name code, not words: selectors, attributes, events, errors and logs. */
@@ -162,7 +163,8 @@ function readsAsCode(text: string): boolean {
 }
 
 export function readsAsWords(text: string): boolean {
-  const trimmed = text.replace(/\s+/g, " ").trim();
+  // The app's name is one name, never two words.
+  const trimmed = text.replace(/\s+/g, " ").trim().replaceAll("Miko Crew", "MikoCrew");
   if (!/\p{L}/u.test(trimmed)) return false;
   if (readsAsCode(trimmed)) return false;
   if (/^(https?:|mailto:|file:|data:|[./~]|#[\w-]+$)/.test(trimmed)) return false;
@@ -1035,7 +1037,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/shared/checksSpan.ts": 6,
   "src/shared/claudeAccess.ts": 21,
   "src/shared/claudeClient.ts": 3,
-  "src/shared/codeNames.ts": 3,
+  "src/shared/codeNames.ts": 2,
   "src/shared/commandNotice.ts": 14,
   "src/shared/composer.ts": 16,
   "src/shared/contributions.ts": 13,

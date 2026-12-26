@@ -65,7 +65,7 @@ A card the learner answered never comes back with buttons (`docs/card-threads.md
 The round's own script checks each answer against a key the teacher wrote, so the learner answering starts no model turn.
 It shows progress dots and an item count, a drawn board or number line, a feedback line, a hint button with one-step hints, a worked example after two misses and a finish screen with the first-try result and one next practice goal.
 The quiz part moves the right answer through every position and never twice in a row; the teacher writes choices of about equal length.
-It stages a compact `round` summary with `inf.stage`, which the footer choice carries to the teacher: items, first try, misses and hints.
+It stages a compact `round` summary with `miko.stage`, which the footer choice carries to the teacher: items, first try, misses and hints.
 The footer is `Next round` and `Stop for today`; the first card of a subject asks the learner's goal, in a field named `goal`.
 `Stop for today` leaves a welcome-back card on the stack: the goal and skill chips marked learned, practising or next, with `Start today's lesson` and `Stop these lessons`.
 It stays until chosen and the task stays open, so a restart brings it back with no nudge or stall card.

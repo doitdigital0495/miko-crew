@@ -53,7 +53,7 @@ export async function stopHomesAndComputers(): Promise<void> {
 
 /** A project named website with a bare origin, holding `files` beside its README. */
 export function projectWithOrigin(files: Record<string, string> = {}): string {
-  const root = scratchDir("infinitary-e2e-work-computer-secrets-");
+  const root = scratchDir("miko-crew-e2e-work-computer-secrets-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -103,7 +103,7 @@ function grokModels(port: number): string {
  */
 export async function homeAndComputer(scenarios: Scenario[]) {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-work-computer-secrets-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-work-computer-secrets-home-");
   seedGrokKey(userDataDir);
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
@@ -120,8 +120,8 @@ export async function homeAndComputer(scenarios: Scenario[]) {
   apps.push(app);
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
-  const invite = await app.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = realpathSync(scratchDir("infinitary-e2e-work-computer-secrets-computer-"));
+  const invite = await app.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+  const dataDir = realpathSync(scratchDir("miko-crew-e2e-work-computer-secrets-computer-"));
   seedGrokKey(dataDir);
   mkdirSync(join(dataDir, "pi-base"), { recursive: true });
   writeFileSync(join(dataDir, "pi-base", "models.json"), grokModels(port));

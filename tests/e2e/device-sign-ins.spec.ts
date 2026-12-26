@@ -303,7 +303,7 @@ async function ask(page: Page, action: string, value: unknown) {
 function scriptedClaude(terminalSignedIn = false, organization?: string) {
   const seen = { browser: [] as unknown[], pasted: [] as unknown[], logouts: [] as string[] };
   // Nested, so each account's own folder beside it stays in this scratch folder.
-  const terminal = join(scratchDir("infinitary-e2e-computer-claude-"), "terminal");
+  const terminal = join(scratchDir("miko-crew-e2e-computer-claude-"), "terminal");
   mkdirSync(terminal, { mode: 0o700 });
   const signedIn = new Set<string>(terminalSignedIn ? [terminal] : []);
   const who = (folder: string) =>
@@ -409,7 +409,7 @@ async function homeAndComputer(
   restoreFetch = standInProviders();
   // The computer in this process asks the same GitHub stand-in the home does.
   if (options.github) Object.assign(process.env, options.github.env);
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   if (options.github) seedGitHubSignIn(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -418,8 +418,8 @@ async function homeAndComputer(
   });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("miko-crew-e2e-computer-");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
@@ -481,7 +481,7 @@ async function homeAndComputer(
 
 /** A project with an origin, for a task to run in on the computer. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-device-project-");
+  const root = scratchDir("miko-crew-e2e-device-project-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -531,7 +531,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   const send = aside.getByRole("button", { name: `Send to ${PLACE.who}`, exact: true });
   await expect(send).toBeDisabled();
   // The captain's accepted row 6: the home owns the prompt, not this mounted tab.
-  const [before] = await page.evaluate(() => window.infinitary.devices.signIns());
+  const [before] = await page.evaluate(() => window.mikocrew.devices.signIns());
   const signInId = before?.flows?.find((flow) => flow.target === "account")?.signInId;
   expect(signInId).toBeTruthy();
   await page.getByRole("tab", { name: "Appearance", exact: true }).click();
@@ -539,7 +539,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
   await expect(aside.getByLabel(`The key for ${PLACE.who}`)).toBeVisible();
   await expect(aside.getByRole("button", { name: "Cancel", exact: true })).toBeVisible();
-  const [after] = await page.evaluate(() => window.infinitary.devices.signIns());
+  const [after] = await page.evaluate(() => window.mikocrew.devices.signIns());
   expect(after?.flows?.find((flow) => flow.target === "account")?.signInId).toBe(signInId);
   await aside.getByLabel(`The key for ${PLACE.who}`).fill(KEY);
   await send.click();
@@ -589,8 +589,8 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
 
   // Nothing the home keeps holds what was typed; the computer's own store does.
   const readable = JSON.stringify([
-    await page.evaluate(() => window.infinitary.cards.list()),
-    await page.evaluate(() => window.infinitary.devices.signIns()),
+    await page.evaluate(() => window.mikocrew.cards.list()),
+    await page.evaluate(() => window.mikocrew.devices.signIns()),
   ]);
   for (const typed of [KEY, PASTED, endsOn]) {
     expect(readable).not.toContain(typed);
@@ -942,7 +942,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
   const { page, deviceId } = await homeAndComputer({ github, sameVersion: true });
   const askFor = (action: keyof typeof ACTIONS, value: unknown) =>
     askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
-  const devices = await page.evaluate(() => window.infinitary.devices.list());
+  const devices = await page.evaluate(() => window.mikocrew.devices.list());
 
   await test.step("joined by a command, it has no address to change, and one first mate needs no keeping", async () => {
     const computer = devices.find((device) => device.id === deviceId);
@@ -972,7 +972,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
       // Nothing started: no move's Ready list, and no copy kept.
       await expect(page.locator(`[data-home-move="${deviceId}"]`)).toHaveCount(0);
       expect(
-        (await page.evaluate(() => window.infinitary.devices.standby.list())).standbys.map(
+        (await page.evaluate(() => window.mikocrew.devices.standby.list())).standbys.map(
           (view) => view.deviceId,
         ),
       ).toEqual([]);
@@ -981,7 +981,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
 
   await test.step("the GitHub card opens Integrations with that computer's code started", async () => {
     const signIns = async () =>
-      (await page.evaluate(() => window.infinitary.devices.signIns())) as DeviceSignIns[];
+      (await page.evaluate(() => window.mikocrew.devices.signIns())) as DeviceSignIns[];
     // The computer says it can sign in to GitHub once its sign-ins answer.
     await expect
       .poll(async () => {
@@ -1058,7 +1058,7 @@ test("a computer signs in to GitHub Enterprise with a key typed here, by keys, a
 
 /** GitHub CLI on the computer, signed in to github.com with a sign-in of its own; it logs every call. */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
-  const dir = scratchDir("infinitary-e2e-computer-gh-");
+  const dir = scratchDir("miko-crew-e2e-computer-gh-");
   const log = join(dir, "gh-calls.log");
   const path = join(dir, "gh");
   writeFileSync(
@@ -1151,7 +1151,7 @@ test("a custom API added on a computer is kept there and its model can be placed
       .poll(() =>
         page.evaluate(
           (id) =>
-            window.infinitary.devices
+            window.mikocrew.devices
               .signIns()
               .then(
                 (rows) =>
@@ -1163,7 +1163,7 @@ test("a custom API added on a computer is kept there and its model can be placed
       .not.toBe("");
     const accountId = await page.evaluate(
       (id) =>
-        window.infinitary.devices
+        window.mikocrew.devices
           .signIns()
           .then(
             (rows) =>
@@ -1191,7 +1191,7 @@ test("a custom API added on a computer is kept there and its model can be placed
     await expect
       .poll(() =>
         page.evaluate(() =>
-          window.infinitary.models.slots().then((board) => {
+          window.mikocrew.models.slots().then((board) => {
             const row = [...board.models, ...board.byName].find(
               (model) => model.id === "operator-model",
             );
@@ -1205,14 +1205,14 @@ test("a custom API added on a computer is kept there and its model can be placed
       levelLane(placed, "medium").getByRole("button", { name: "operator-model", exact: true }),
     ).toBeVisible();
 
-    const slots = await page.evaluate(() => window.infinitary.models.slots());
+    const slots = await page.evaluate(() => window.mikocrew.models.slots());
     expect(
       slots.models.find((model) => model.id === "operator-model" && model.place === "Builder")
         ?.slots,
     ).toEqual(["medium"]);
     // The key went to the computer once. This Mac keeps no copy; the computer's store does.
     expect(
-      JSON.stringify(await page.evaluate(() => window.infinitary.devices.signIns())),
+      JSON.stringify(await page.evaluate(() => window.mikocrew.devices.signIns())),
     ).not.toContain(key);
     expect(savedText(app.userDataDir).some(({ text }) => text.includes(key))).toBe(false);
     expect(savedText(dataDir).some(({ text }) => text.includes(key))).toBe(true);
@@ -1230,8 +1230,8 @@ test("a custom API added on a computer is kept there and its model can be placed
     if (!provider) throw new Error("The computer's model has no provider on the board.");
     const { repo } = await page.evaluate(
       async ({ path, device }) => {
-        const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "studio" });
-        await window.infinitary.devices.runsOn(result.repo.id, device);
+        const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "studio" });
+        await window.mikocrew.devices.runsOn(result.repo.id, device);
         return result;
       },
       { path: projectWithOrigin(), device: deviceId },
@@ -1256,7 +1256,7 @@ test("a custom API added on a computer is kept there and its model can be placed
     await expect
       .poll(
         async () => {
-          month = (await page.evaluate(() => window.infinitary.quota.refresh()))?.spend?.find(
+          month = (await page.evaluate(() => window.mikocrew.quota.refresh()))?.spend?.find(
             (row) => row.accountId === accountId,
           );
           return month?.records ?? 0;
@@ -1291,7 +1291,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
   const there = (homeId: string) =>
     page.evaluate(
       ({ id, homeId }) =>
-        window.infinitary.devices
+        window.mikocrew.devices
           .signIns()
           .then((rows) =>
             rows
@@ -1312,7 +1312,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     });
     expect(await saveCustomApi(page)).toBe("saved");
     const homeId = await page.evaluate(() =>
-      window.infinitary.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
+      window.mikocrew.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
     );
     const here = customApiBlock(page, homeId);
     await expect(here.block).toContainText("Ready");
@@ -1342,7 +1342,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
 
     // A new name here reaches it at once, with no request to the server.
     const before = api.requests.length;
-    await page.evaluate((id) => window.infinitary.accounts.rename(id, "Team models"), homeId);
+    await page.evaluate((id) => window.mikocrew.accounts.rename(id, "Team models"), homeId);
     await expect.poll(async () => (await there(homeId))?.label).toBe("Team models");
     expect(api.requests.length).toBe(before);
 
@@ -1381,7 +1381,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
       .poll(async () => {
         const view = await page.evaluate(
           (id) =>
-            window.infinitary.devices
+            window.mikocrew.devices
               .signIns()
               .then((rows) => rows.find((row) => row.deviceId === id)?.signIns?.custom ?? []),
           deviceId,
@@ -1433,7 +1433,7 @@ test("a custom API used on a computer, and approved again there, checks there on
     });
     expect(await saveCustomApi(page)).toBe("saved");
     const homeId = await page.evaluate(() =>
-      window.infinitary.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
+      window.mikocrew.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
     );
     const here = customApiBlock(page, homeId);
     await expect(here.block).toContainText("Ready");
@@ -1446,7 +1446,7 @@ test("a custom API used on a computer, and approved again there, checks there on
     expect(await saveCustomApi(page)).toBe("saved");
     const there = await page.evaluate(
       ({ id, homeId }) =>
-        window.infinitary.devices
+        window.mikocrew.devices
           .signIns()
           .then((rows) =>
             rows
@@ -1491,7 +1491,7 @@ test("a custom API used on a computer, and approved again there, checks there on
     const approvedThere = () =>
       page.evaluate(
         ({ id, homeId }) =>
-          window.infinitary.devices
+          window.mikocrew.devices
             .signIns()
             .then((rows) =>
               rows
@@ -1574,7 +1574,7 @@ test("a connection from the connection file here is used on a computer, and a ne
   const there = (homeId: string) =>
     page.evaluate(
       ({ id, homeId }) =>
-        window.infinitary.devices
+        window.mikocrew.devices
           .signIns()
           .then(
             (rows) =>
@@ -1608,7 +1608,7 @@ test("a connection from the connection file here is used on a computer, and a ne
     await f.key.fill("sk-e2e-custom-file-here");
     expect(await saveCustomApi(page)).toBe("saved");
     const homeId = await page.evaluate(() =>
-      window.infinitary.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
+      window.mikocrew.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
     );
     const here = customApiBlock(page, homeId);
     await expect(here.block).toContainText("Ready");

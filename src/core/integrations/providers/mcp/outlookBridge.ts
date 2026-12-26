@@ -334,7 +334,7 @@ export class OutlookBridge {
     });
     if (!ref) {
       throw this.options.onConnectError(
-        "Infinitary keeps Outlook's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+        "Miko Crew keeps Outlook's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
       );
     }
     const record: OutlookSavedSignIn = {

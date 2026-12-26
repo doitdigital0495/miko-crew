@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  An administrator's policy for Infinitary on a Mac: https://docs.getinfinitary.com/manage-in-your-organization/
-  Each key set to true turns its part of Infinitary off. Remove a key, or set it to false, to leave that part on.
+  An administrator's policy for Miko Crew on a Mac: https://docs.getinfinitary.com/manage-in-your-organization/
+  Each key set to true turns its part of Miko Crew off. Remove a key, or set it to false, to leave that part on.
   restrictLoopbackMcp limits an MCP server on this Mac to localhost or 127.0.0.1 with a port from 1024 to 65535.
   allowedApprovalModes lists the crew's approval modes a person may pick: full, auto and ask. Remove it to allow all three.
   autoReview holds your organization's rules for the automatic reviewer; replace the example rules with your own.
@@ -21,7 +21,7 @@
 			<key>PayloadUUID</key>
 			<string>EFD7980E-C6AB-42AA-B0DB-FCC3134E27B2</string>
 			<key>PayloadDisplayName</key>
-			<string>Infinitary settings</string>
+			<string>Miko Crew settings</string>
 			<key>PayloadEnabled</key>
 			<true/>
 			<key>disableBrowser</key>
@@ -154,9 +154,9 @@
 		</dict>
 	</array>
 	<key>PayloadDisplayName</key>
-	<string>Infinitary policy</string>
+	<string>Miko Crew policy</string>
 	<key>PayloadDescription</key>
-	<string>Turns off parts of Infinitary on this Mac, as your organization sets.</string>
+	<string>Turns off parts of Miko Crew on this Mac, as your organization sets.</string>
 	<key>PayloadIdentifier</key>
 	<string>com.getinfinitary.infinitary.policy</string>
 	<key>PayloadScope</key>

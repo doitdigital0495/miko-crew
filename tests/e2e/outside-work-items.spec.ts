@@ -146,7 +146,7 @@ async function rowTitled(page: Page, title: string): Promise<string> {
   await expect
     .poll(
       async () => {
-        const board = await page.evaluate(() => window.infinitary.tasks.board());
+        const board = await page.evaluate(() => window.mikocrew.tasks.board());
         id = board.tasks.find((row) => row.title === title)?.id ?? "";
         return id;
       },
@@ -170,7 +170,7 @@ const briefText = (request: string) => JSON.stringify(JSON.parse(request || "{}"
 
 test("an issue on GitHub hears how its fix ended: a reply and a close on one click, after the merge and release", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-issue-");
+  const userDataDir = arrange("miko-crew-outside-issue-");
   github = await startGitHubStub();
   github.setProjects([
     { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
@@ -185,7 +185,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
   await send(page, OUTSIDE_ISSUE_ASK);
   const id = await rowTitled(page, OUTSIDE_ISSUE_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   // The first mate's one call filed a reader: it only answers in words.
   expect((await detail())?.deliverable).toBe("answer");
 
@@ -194,14 +194,14 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (one) => one.title === title,
         ),
       { timeout: 60_000 },
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-miko-ask-row]");
   await expect(rows).toHaveCount(2, { timeout: 45_000 });
   const [reply, close] = OUTSIDE_ISSUE_WRITES.map((call) => `${call.method} ${call.path}`);
   await expect(rows.nth(0)).toContainText(reply as string);
@@ -257,9 +257,9 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
 
 test("a ticket in the captain's tracker hears how its fix ended through that integration's own card", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = arrange("infinitary-outside-ticket-");
+  const userDataDir = arrange("miko-crew-outside-ticket-");
   github = await startGitHubStub();
-  const notes = join(scratchDir("infinitary-outside-notes-"), "notes.json");
+  const notes = join(scratchDir("miko-crew-outside-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   launched = await launchApp({
     withMockProvider: true,
@@ -268,14 +268,14 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
     env: github.env,
   });
   const { app, page } = launched;
-  await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+  await page.evaluate((server) => window.mikocrew.integrations.addMcp(server), {
     name: "Notes",
     runs: `'${process.execPath}' '${NOTES_STAND_IN}' stdio modern '${notes}'`,
   });
 
   await send(page, OUTSIDE_TICKET_ASK);
   const id = await rowTitled(page, OUTSIDE_TICKET_TITLE);
-  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = () => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   // Filed read-only as the guide says, and with no reader mark: only the captain's people write the ticket.
   expect(
     readSavedData(userDataDir, (db) => new TaskStore(db).get(id)?.shape?.unsafe_data_reader),
@@ -285,7 +285,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).some(
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
           (one) => one.title === title,
         ),
       { timeout: 60_000 },

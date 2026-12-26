@@ -71,7 +71,7 @@ it("reuses compaction statements while reading fresh history and parameters", ()
 // Trimming revisited protected payloads on every over-cap write. Exercise
 // the installed index on saved data, and ask SQLite for each actual plan.
 it("seeks compactable candidates after reopening saved data and keeps every exemption", () => {
-  const dir = scratchDir("infinitary-compaction-index-");
+  const dir = scratchDir("miko-crew-compaction-index-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
   seedTask(tasks, { id: "checks", title: "Check the fix", status: "running" });

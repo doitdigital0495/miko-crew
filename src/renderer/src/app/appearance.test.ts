@@ -21,7 +21,7 @@ describe("appearance saves", () => {
       },
     });
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         settings: {
           getAppearance: async () => SAVED,
           setAppearance: (appearance: Record<string, unknown>) => {

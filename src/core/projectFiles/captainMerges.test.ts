@@ -32,7 +32,7 @@ function approval(issuer: MergeAuthorization["issuer"], number: number, sha: str
       owner: "octo",
       name: "harbour",
       prNumber: number,
-      branch: `inf/task-${number}`,
+      branch: `miko/task-${number}`,
       delivery: "direct-pr",
       method: "squash",
     },
@@ -74,7 +74,7 @@ it("counts only merges the captain's click made, never the app's merge under aut
       title: `Change ${one.number}`,
       status: "idle",
       repoId: "harbour",
-      branch: `inf/task-${one.number}`,
+      branch: `miko/task-${one.number}`,
     });
     seedDelivery(tasks, one.id, {
       ...delivery(one.number),

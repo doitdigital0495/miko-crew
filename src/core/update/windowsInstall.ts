@@ -221,7 +221,7 @@ export function windowsHandOverScript(values: {
     "function Recover {",
     "  try {",
     "    Add-Type -AssemblyName System.Windows.Forms",
-    `    [void][System.Windows.Forms.MessageBox]::Show(${literal(WINDOWS_HAND_OVER_WORDS.noCopy(values.page))}, 'Infinitary')`,
+    `    [void][System.Windows.Forms.MessageBox]::Show(${literal(WINDOWS_HAND_OVER_WORDS.noCopy(values.page))}, 'Miko Crew')`,
     "  } catch {}",
     "  Start-Process $page",
     "}",

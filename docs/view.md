@@ -17,7 +17,7 @@ An `allowRemoteAccess` list without `computer-windows` does the same for windows
   The window's core requests go to the other Mac through `ViewBackend` (`src/main/view/viewBackend.ts`) and its link to that Mac, `HomeLink` (`src/core/devices/homeLink.ts`).
 
 The window's calls, its pushes, its look, its frames' card pictures, its permissions and its focus and wake hooks all go through the shell, so nothing else in the main process reads a core directly.
-The window asks `inf:devices:this-mac`, a host channel, for what this app is, and follows its push of the same name: `home`, with the Mac it last left, or `view`, with that Mac's name, its address, when this Mac joined, whether it is in reach and since when it was last heard, whether the two copies of Infinitary are too far apart to make changes, how many times it had to read everything again, and whether the pushes a welcome replays are still arriving (`replaying`).
+The window asks `miko:devices:this-mac`, a host channel, for what this app is, and follows its push of the same name: `home`, with the Mac it last left, or `view`, with that Mac's name, its address, when this Mac joined, whether it is in reach and since when it was last heard, whether the two copies of Miko Crew are too far apart to make changes, how many times it had to read everything again, and whether the pushes a welcome replays are still arriving (`replaying`).
 
 What a view keeps is `JoinedHome`'s (`src/core/devices/joinedHome.ts`) and the list of first mates' (`FirstMates`, `src/core/devices/firstMates.ts`), the two writers over `userData/joined/` (0700, every file 0600):
 
@@ -53,7 +53,7 @@ A link joins only by being pasted there and confirmed: nothing on either Mac ans
    It cannot control it." with Take work for it, and a computer that would only control, beside a first mate of its own, refuses that link as one for another kind before anything is sent (`docs/devices.md`, "Choosing what it can do").
    It explains that this Mac shows the first mate while cards, tasks and conversation stay on that Mac.
    Cancel and set it up here is the alternative for keeping the first mate on this Mac, not a move of the other Mac's record.
-3. `inf:devices:join` uses the link once as the link's kind - `mac`, or an older home's `view` - under this Mac's own name (`computerName`, `src/core/devices/computerName.ts`: the name macOS shows in System Settings, or the network name without `.local`), saying it joins with its window and, for a Mac, the macOS user its work runs as, and saves the grant.
+3. `miko:devices:join` uses the link once as the link's kind - `mac`, or an older home's `view` - under this Mac's own name (`computerName`, `src/core/devices/computerName.ts`: the name macOS shows in System Settings, or the network name without `.local`), saying it joins with its window and, for a Mac, the macOS user its work runs as, and saves the grant.
    Paired as a Mac, it also sets its work up (below, "A Mac that runs work").
 4. The shell stops this Mac's own core and its connection, becomes a view, and every window starts over as the other Mac's.
    Until a window's new page commits it hears no push (`startWindowsOver`, `src/main/windows.ts`): the page it leaves hears none of the other Mac's pushes, so the other Mac's "in reach" line appears only on the new page.
@@ -70,36 +70,36 @@ The Mac where the first mate lives takes a second app on its own Mac for a view,
 "+ Join by its address" reaches the same question with no link to copy (INF-1827, design skill `components/devices/JoinAnotherMac`, "By its address"), on a Mac and on Linux alike.
 
 1. The person types the address they sign in to that computer with, such as `kun@studio`, and a port when its SSH server listens on another than 22 (`addressAtPort`); or picks a computer nearby, which fills the address from the "Your account" field above the list.
-2. `inf:devices:join-at` signs in there with the person's own SSH (`RemoteLogin.linkAt`): the key-line question the first time, kept by address and port, and the password once when that computer refuses the person's key, letting Infinitary's own key in as Settings -> Devices does.
-   This computer's own first mate signs in, which beside a command the window started, as at an installed app's first launch, is the command's: the shell asks it each step with `inf:devices:link-at` (`docs/run.md`, "Joining another computer").
-   A computer with no first mate of its own, which shows a first mate it keeps, signs in from the shell itself with the same steps (`AddressSignIn`, `src/core/devices/addressSignIn.ts`), keeping its key-line yeses and Infinitary's own key in `userData/sign-in/` (0700, every file 0600), the same files a first mate keeps in its devices folder, which the shell alone writes.
-3. That computer's open Infinitary makes a one-use computer link (`docs/devices.md`, "A computer that joins by its address"), which the shell holds; the window gets only whether it runs work and names a private address.
-4. The window asks step 2's question above, naming the computer the typed address names (`kun@studio` asks of `studio`), and `inf:devices:join-held` joins with the held link as step 3 above does, dialing first the host SSH reached; Cancel forgets it.
+2. `miko:devices:join-at` signs in there with the person's own SSH (`RemoteLogin.linkAt`): the key-line question the first time, kept by address and port, and the password once when that computer refuses the person's key, letting Miko Crew's own key in as Settings -> Devices does.
+   This computer's own first mate signs in, which beside a command the window started, as at an installed app's first launch, is the command's: the shell asks it each step with `miko:devices:link-at` (`docs/run.md`, "Joining another computer").
+   A computer with no first mate of its own, which shows a first mate it keeps, signs in from the shell itself with the same steps (`AddressSignIn`, `src/core/devices/addressSignIn.ts`), keeping its key-line yeses and Miko Crew's own key in `userData/sign-in/` (0700, every file 0600), the same files a first mate keeps in its devices folder, which the shell alone writes.
+3. That computer's open Miko Crew makes a one-use computer link (`docs/devices.md`, "A computer that joins by its address"), which the shell holds; the window gets only whether it runs work and names a private address.
+4. The window asks step 2's question above, naming the computer the typed address names (`kun@studio` asks of `studio`), and `miko:devices:join-held` joins with the held link as step 3 above does, dialing first the host SSH reached; Cancel forgets it.
 
 A Windows PC signs in with Windows' own SSH, `ssh.exe` in `System32\OpenSSH`, which reads the remembered key's file by a path written with forward slashes; it signs in with the person's key alone, so a computer that refuses that key answers that it did, with no password step.
-Each stop is one warning line with the address kept: Infinitary not open there, which starts nothing there, and on the welcome screen's One already running reads "Infinitary is not open on {address}.
+Each stop is one warning line with the address kept: Miko Crew not open there, which starts nothing there, and on the welcome screen's One already running reads "Miko Crew is not open on {address}.
 Open it there and ask again, or set it up from here." with **Set it up from here**, which opens Another computer's setup with that address (`docs/first-launch.md`, "Setting it up from here"); too old; controlling another computer; this computer itself; no curl on Linux; or Remote Login's own refusals, where one that could not reach the computer names the step and port it stopped at (`docs/devices.md`, "When it could not reach the computer").
 Nothing reaches the feed or the record until the join itself.
 
 ### Set up from your first mate's computer
 
 "+ Set up from your first mate's computer" opens an aside with what the person types or compares on that computer to add this one by its address, which then keeps this one updated and reaches it by itself (INF-4931, design skill `components/devices/JoinAnotherMac`).
-`inf:devices:set-up-here` reads it all without an administrator (`setUpHere`, `src/core/devices/setUpHere.ts`): the chip asks only whether the way is offered here, and the open aside asks the account and addresses, which answer at once, and the keys beside them, again every few seconds while it is open, so it follows this computer's addresses.
+`miko:devices:set-up-here` reads it all without an administrator (`setUpHere`, `src/core/devices/setUpHere.ts`): the chip asks only whether the way is offered here, and the open aside asks the account and addresses, which answer at once, and the keys beside them, again every few seconds while it is open, so it follows this computer's addresses.
 When no address can be read yet, the aside says "Could not find this computer's address yet." and reads again.
 
-- **The address**: the account Infinitary runs as at this computer's private network address (100.64.0.0/10, such as Tailscale's) first, with Copy, and "Its private network address, such as Tailscale's, reaches it wherever both computers are on it."; then "On the same network only:" with its local network name, the one the nearby list fills on the other computer, and its own Copy.
+- **The address**: the account Miko Crew runs as at this computer's private network address (100.64.0.0/10, such as Tailscale's) first, with Copy, and "Its private network address, such as Tailscale's, reaches it wherever both computers are on it."; then "On the same network only:" with its local network name, the one the nearby list fills on the other computer, and its own Copy.
 - **Remote Login**: whether this computer's SSH server answers with a key, on loopback or at the address shown first (`readOwnHostKey`), so a server that listens on that address alone reads on; it reads off only where both refuse the connection, and says nothing while it cannot tell, so "Remote Login is on here." or "Remote Login is off here.
-  Turn it on, then add this computer.", with Open Sharing settings on a Mac (`inf:devices:open-sharing`); on Linux it names its SSH server.
+  Turn it on, then add this computer.", with Open Sharing settings on a Mac (`miko:devices:open-sharing`); on Linux it names its SSH server.
 - **The check line**: while Remote Login is on, the line the other computer's question shows, under "Your first mate's computer asks you to compare this line."
 - **The wait**: "Waiting for your first mate's computer to add this one.
   This window then opens your first mate by itself.", over Cancel.
 
 ### Following along
 
-While the welcome is open on this computer's own first mate and no sign-in is under way, the window asks `inf:devices:follow-added` whichever choice is showing or before one is picked: every second while the answer promises nothing, so the join chips follow a command the window started within a second of its welcome, and every five seconds once it does (`useFollowAdded`).
+While the welcome is open on this computer's own first mate and no sign-in is under way, the window asks `miko:devices:follow-added` whichever choice is showing or before one is picked: every second while the answer promises nothing, so the join chips follow a command the window started within a second of its welcome, and every five seconds once it does (`useFollowAdded`).
 Asks overlap when one answers slowly, and an answer to an earlier ask that arrives after a later ask's answer is dropped, so the chips follow the shell's newest answer (`newestAnswers`).
 The shell itself decides (`ShellJoins.followAdded`, `src/main/shellJoin.ts`).
-When nothing was done on this computer - the gate is still up, with no turn, no saved sign-in or connection, and no ask, task, card or project (`inf:app:first-run`'s `untouched`, `FirstRunService`) - and the work folder holds a grant an address add left there (`windowFromWork`), the window becomes a view of that home with no relaunch: the empty first mate beside it stops, as a pasted link's join stops it, and every window starts over as the other computer's.
+When nothing was done on this computer - the gate is still up, with no turn, no saved sign-in or connection, and no ask, task, card or project (`miko:app:first-run`'s `untouched`, `FirstRunService`) - and the work folder holds a grant an address add left there (`windowFromWork`), the window becomes a view of that home with no relaunch: the empty first mate beside it stops, as a pasted link's join stops it, and every window starts over as the other computer's.
 A window opened beside a command's first mate follows the same way, and joins at all (`joinable`), only beside the run its starter owns (`ownedRun`): one the window's own run agent started, as that run's own note says.
 While no command runs, the shell accepts a pasted link's join alone (`ShellJoins.join`, `followsAdded`'s `pastes`): that join names no run to stop, so the agent is let go with no stop file and no signal, its Mac or Linux job ending only a run it started itself, and a command started by hand meanwhile keeps going; Join by its address and following along wait for the run the starter owns.
 That is the shell's answer, not a chip on screen: with no command running, the window draws its stopped notice and no first-launch group, since the group comes from the command's first mate.
@@ -135,7 +135,7 @@ Where something was done, the window notes that it keeps its own first mate besi
 A window opened with a grant waiting and no such note - the grant came while it was closed, or the note cannot be read - opens as that home's view at once, whatever was done here, as a computer added by a command or its address always has (`Shell.start`, below); it starts no first mate of its own and asks none whether anything was done.
 A run with no window never adopts a waiting grant itself (`ShellOptions.headless`): only a window opens one, following along beside it, so the window and the command never both take it, and a run a configured home keeps in the background goes on running after its window quits.
 A switch that has saved the grant opens as the home's view even when its own first mate does not stop cleanly (`Shell.switchToView`).
-Each answer of `inf:devices:follow-added` says what the window would do (`followsAdded`), all four read from one reading of the command beside it: `follows` when it would follow along, `joins` when Join by its address works here, which beside a command means one its starter owns, `pastes` when Paste its link works, which also holds while no command runs, and `outside` only while the records say a command started outside this window runs, never one it started that is still starting, nor records that cannot be read.
+Each answer of `miko:devices:follow-added` says what the window would do (`followsAdded`), all four read from one reading of the command beside it: `follows` when it would follow along, `joins` when Join by its address works here, which beside a command means one its starter owns, `pastes` when Paste its link works, which also holds while no command runs, and `outside` only while the records say a command started outside this window runs, never one it started that is still starting, nor records that cannot be read.
 The status line promises only that: the switch where it follows; where something was done, that it keeps its own first mate, naming Paste its link and Join by its address to join after it; and beside a command started outside it (`outside`), that it stays beside that command, with Paste its link and Join by its address unavailable and a line asking to stop that first mate first.
 Until the shell first answers, or while it cannot be asked, the status line promises nothing and Paste its link and Join by its address stay unavailable, and the window keeps asking, so they become available once that command stops or the answer changes: within a second where the answer promised nothing, and by the next five-second ask beside a command started outside it.
 While a command the window started is still starting, it promises nothing either, with both unavailable and no line naming a first mate started outside it.
@@ -167,7 +167,7 @@ The window opens at its next start on the one it showed last, unless managed pol
 Every first mate shows with this computer's own look and keys, and with the shown first mate's panels.
 Beside this computer's own first mate, that look is its own first mate's (`OwnLookOver`): the window reads it and the own styles and themes Settings lists there, Remove in Settings goes there (`WINDOW_LOOK`), and every look the window reads or is pushed is `OwnLookOver`'s, never the copy the shown first mate's link keeps.
 With no first mate of its own, it is the top folder's look, which every kept first mate shares, and Settings lists the shown first mate's own styles and themes ("Your own styles and themes").
-`inf:devices:show-first-mate` asks for a switch, `inf:devices:leave` leaves the shown one or the one it names, and `inf:devices:first-mates` reads the list and pushes it again on each change.
+`miko:devices:show-first-mate` asks for a switch, `miko:devices:leave` leaves the shown one or the one it names, and `miko:devices:first-mates` reads the list and pushes it again on each change.
 
 **The switcher.**
 With more than one kept, the top bar's left line names the shown first mate and is the switcher (`FirstMateLine`, `src/renderer/src/devices/FirstMateSwitcher.tsx`).
@@ -178,9 +178,9 @@ Command search lists each first mate as "Show your first mate on MacBook Pro", a
 
 **The links in the background.**
 While the app runs, it keeps a link open to each kept first mate the window does not show: a `ViewBackend` with `background` set, opened at start and when a first mate is joined, over the same `HomeLink` the window would dial (`Shell.openLinks`, `src/main/shell.ts`).
-A link in the background opens no page, catches no sign-in's return, follows no version of the app on its own, writes no look and answers only one kind of window ask: a switch of this computer's own built-in Tailscale, on, off or Sign out, from its row there, since the link pushes that Tailscale's live status (`inf:devices:local-tailscale:*`).
+A link in the background opens no page, catches no sign-in's return, follows no version of the app on its own, writes no look and answers only one kind of window ask: a switch of this computer's own built-in Tailscale, on, off or Sign out, from its row there, since the link pushes that Tailscale's live status (`miko:devices:local-tailscale:*`).
 Every other ask of a window goes unanswered there, and the first mate hears the thirty-second answer that the change may or may not have happened ("What the first mate asks of a window" below).
-Each tells its first mate that this window is not in front (`inf:window:front`), and whether someone is at this computer (`inf:window:someone-here`) as truthfully as the shown one does, so each first mate holds a card's push to a phone while the captain works here (`docs/phone-push.md`, "When the computer sends").
+Each tells its first mate that this window is not in front (`miko:window:front`), and whether someone is at this computer (`miko:window:someone-here`) as truthfully as the shown one does, so each first mate holds a card's push to a phone while the captain works here (`docs/phone-push.md`, "When the computer sends").
 Only the shown link is told the window is in front.
 Update app pressed on this computer's row there still works for a link in the background: it catches up to that computer's version and starts this app again once no words are left unsent, even while another first mate is shown.
 A link going to the background lets go of the version it was getting and the pictures it kept; shown again, it reads this computer's one look afresh, since another first mate shown meanwhile may have changed it, and follows the version and the list of styles and themes again.
@@ -190,7 +190,7 @@ The window opened beside a command keeps them as the window of its own first mat
 Each kept first mate the window does not show reads Answers now while its link is in reach, Not answering from here once it is out of reach, and Checking while it dials (`Shell.reachOf`).
 One whose link it refused because this computer's Can control your first mate is off ("A computer that cannot control" below) reads Cannot control it with an idle dot until it lets the link in again, and the menu, its row in Settings → Devices and command search offer no way to show it.
 While its computer is out of reach, the one whose work runs here offers Take over on its row instead (below).
-The list and the menu follow each link's changes (the `inf:devices:first-mates` push).
+The list and the menu follow each link's changes (the `miko:devices:first-mates` push).
 
 **Its own cards.**
 While another first mate is shown, the window shows only that one: what this computer's own first mate pushes about its work - its cards, tasks, streamed turns, drafts, devices, readings, standby copies and home move - stays out of the window, and only its look reaches it.
@@ -218,15 +218,15 @@ Another kept first mate's state offers no work notice and no Take over; the top 
 A Mac (`mac`, `docs/devices.md`) both controls that Mac's first mate from its window and runs its work with no window (`docs/helper.md`, "A Mac that also controls"): one device on that Mac's list, whose window and work keep the same grant, each connection saying which it is (`as`, `docs/connection.md`).
 
 - **Joined here at its first launch**: the grant goes to this user's work folder too, and the work starts in the background from this app (`setUpWork`, below): a LaunchAgent on a Mac, a systemd user service on Linux (`docs/helper.md`, "In the background").
-  A Linux computer joins a Mac's or a Linux computer's first mate this way, and a Mac a Linux computer's, each with its own system's Infinitary.
+  A Linux computer joins a Mac's or a Linux computer's first mate this way, and a Mac a Linux computer's, each with its own system's Miko Crew.
   Nothing runs there until a project is set to run on it.
-- **Added by a command or its address**: Infinitary opened here with no grant of its own starts as a view of the home its work runs for, with that grant and no new link (`Shell.start`, `windowFromWork`); one already open at its first launch follows along (above, "Following along").
+- **Added by a command or its address**: Miko Crew opened here with no grant of its own starts as a view of the home its work runs for, with that grant and no new link (`Shell.start`, `windowFromWork`); one already open at its first launch follows along (above, "Following along").
   A window that opens that way beside no command lets this computer's run agent go for good, as a join does, when Start at login or an earlier start left it in place (`letViewAgentGo`, `src/main/commandStarter.ts`); a run that agent starts on a folder whose window already opened as the view - as an earlier version left it, or where that let-go failed - ends with 0 and takes the agent's files away itself (`docs/run.md`, "Stopping and its reasons").
   A run with no window before then starts this computer's own first mate, since only a window adopts a waiting grant (above).
   It follows where the work's grant dials, and dials through the route the home's SSH keeps when the home reaches it that way.
-- **Clicking Infinitary there** while its work runs opens its window as a view of the home, however it joined.
+- **Clicking Miko Crew there** while its work runs opens its window as a view of the home, however it joined.
   On a Mac joined here at its first launch the work runs this same app, so macOS may hand the click to the work, which opens the app beside itself as a new copy that becomes this view (`docs/helper.md`, "What it is").
-- **Another user on that Mac** only runs work: Infinitary opened as that user is its own.
+- **Another user on that Mac** only runs work: Miko Crew opened as that user is its own.
 - `thisMac`'s `runsWork` says it, so Leave says it stops that work too (below).
 - **Removed as the entry its window holds** while its work runs for the same home as another entry, the window takes the work's grant at once and carries on, with its windows open as they are (`Shell.removedThere`); `thisMac`'s `carriedOn` makes Settings -> Devices say so (`docs/devices.md`, "One computer, one entry").
 - **On the list twice**, the window asks the home to fold its own entry into the one its work keeps once it is in reach (`foldProof`, `ViewBackend`), then carries on as above.
@@ -236,12 +236,12 @@ A Mac (`mac`, `docs/devices.md`) both controls that Mac's first mate from its wi
 The captain can turn off Can control your first mate for a Mac that runs work (`docs/devices.md`, "What a computer can do").
 The home then cuts its window at once with a `control-off` frame and `controlOff` (4403), and refuses each later window at its hello, while its work keeps running.
 The window's link (`HomeLink`) reads that close as not allowed rather than out of reach: it says so on `thisMac` (`controlOff`), the window shows none of the home's board, its cards kept from before included, leaves Settings and shows only the note (`App`, `applyThisMac`), and the link dials again only at its slowest wait, so the window opens again by itself once control is back on.
-Its work keeps the home's word in `own-abilities.json` beside its grant (`docs/helper.md`), so Infinitary clicked there opens as its own app rather than a view of that home while control is off (`windowFromWork`).
+Its work keeps the home's word in `own-abilities.json` beside its grant (`docs/helper.md`), so Miko Crew clicked there opens as its own app rather than a view of that home while control is off (`windowFromWork`).
 A window that turned off its own control is cut before its answer comes back, so it says nothing failed (`DeviceAbilities`).
 Settings -> Devices' first mates list says of that first mate "Cannot control it · This computer takes work for it", with no Switch, as soon as its work link says control is off there (`Shell.firstMatesView`, `WorkGrant.controlOffThere`).
 That word marks only the entry holding the very grant the work keeps, matched by its device id; another entry this window keeps for the same home is a separate device, which still offers Switch.
 That own window carries the same words in a strip under the input (`thisMac.workFor`, read by `controlSaidThere` and again as the window comes to the front; `ControlOffNotice`).
-Once the switch is back on while it runs, the strip reads "This computer can control your first mate on MacBook Pro again." with Control it from here (`inf:devices:control-from-here`), which follows that grant with no new link, even when this window kept its own first mate beside it, which a launch never adopts.
+Once the switch is back on while it runs, the strip reads "This computer can control your first mate on MacBook Pro again." with Control it from here (`miko:devices:control-from-here`), which follows that grant with no new link, even when this window kept its own first mate beside it, which a launch never adopts.
 Meanwhile the pill reads "This computer takes work for your first mate on MacBook Pro.
 It cannot control it.
 To control it from here, turn on Can control your first mate for this computer in Settings → Devices on MacBook Pro.", and the top line "MacBook Pro cannot be controlled from here" (`pillWords`, `topLine`).
@@ -249,7 +249,7 @@ A cut window whose computer keeps a copy (its Can run your first mate is on) sti
 The window cannot ask the home, so it reads the reach its own work writes on each change (`home-reach.json`, `docs/helper.md`) and offers Take over only while that file says out of reach (`ViewTakeOver.offer`, `watchReach`); the section stands alone in the middle of the window, in place of the board (`ControlOffTakeOver`).
 While the window shows another kept first mate, that cut window never shows, so the first mate whose work runs here offers the same Take over on its row, without switching to it (`Shell.rowTakeOver`, `FirstMateRow.takeOver`).
 The switcher lists "Take over from MacBook Pro" under its row that cannot be picked, with the line saying why, and the keyboard reaches it; it opens that row in Settings → Devices with its question asked.
-The row there carries a Take over button beside the same line and the line saying when this computer's copy is from (`settingsTakeOverSay`), which its question keeps, asks in place as the section does, and takes over through that first mate's link in the background (`inf:devices:take-over` with its id); the window stays on the first mate it shows, and any other row's Take over is refused.
+The row there carries a Take over button beside the same line and the line saying when this computer's copy is from (`settingsTakeOverSay`), which its question keeps, asks in place as the section does, and takes over through that first mate's link in the background (`miko:devices:take-over` with its id); the window stays on the first mate it shows, and any other row's Take over is refused.
 Until that computer said what taking over needs (`TakeOverOffer.ready`), the row shows the never-told line (`settingsTakeOverNeverTold`) beside a disabled Take over, and the switcher's item shows the same line and cannot be picked (`aria-disabled`, still reached from the keyboard).
 A launch that opens as its own app while control is off shows its own first mate, so its window offers no Take over; a phone can still ask that computer.
 
@@ -259,26 +259,26 @@ A window that runs work here for another first mate shows that work's asks in th
 
 ### Setting its work up again
 
-The window checks its work half and sets it up again by itself (`setUpWork`, `src/core/helper/workSetup.ts`; `Shell.checkWork`), with no new link, at every connection to the home, the first of each launch included, as its window comes back to the front while its work could not start (`Shell.windowFront`), on the notice's Try again (`inf:devices:set-up-work`) and on the home's Fix it (below).
+The window checks its work half and sets it up again by itself (`setUpWork`, `src/core/helper/workSetup.ts`; `Shell.checkWork`), with no new link, at every connection to the home, the first of each launch included, as its window comes back to the front while its work could not start (`Shell.windowFront`), on the notice's Try again (`miko:devices:set-up-work`) and on the home's Fix it (below).
 None runs before a launch's first welcome, which proves the Mac is still on its home's list, so a Mac removed while its app was closed sets nothing up again and hears it was removed instead.
 One check runs at a time, and one asked meanwhile runs once more after it.
 A window that only controls, or a computer that runs no work, checks nothing; a Windows PC whose window joined runs work and checks it as a Mac does, with Task Scheduler as its background (`docs/helper.md`, "Running").
 
 1. The work folder keeps the window's own grant: a missing one is written again, under the folder's lock.
    Another device's grant there stays as it is and is named, `other-home` for another first mate's and `other-entry` for this one's under another entry on its list, and so does a removal there that has not finished, `removal-unfinished`.
-   A grant a newer Infinitary saved, one this version cannot read, is never written over and is named `newer-work` (`docs/helper.md`, "Saved by a newer Infinitary").
+   A grant a newer Miko Crew saved, one this version cannot read, is never written over and is named `newer-work` (`docs/helper.md`, "Saved by a newer Miko Crew").
 2. A live run holds the folder (`folderHolder`), or the data folder's move is about to start one: nothing is touched.
 3. Otherwise the background is set up again from the copy of the app the work folder records beside it (`installed.json`, `backgroundFromRecord`), as a command's or an address's join left it, so a removal and the home's updates still find it; with none, from the app that runs now, unless that app runs from a place it cannot be started from later, a disk image under `/Volumes` or a copy macOS moved aside (`placeDoesNotLast`), `app-place`.
    A recorded copy that is no longer there is not used: the app that checks sets the background up from itself, the record is cleared, and the home's feed says so once (`copyGone`).
    The system refusing it is `background-off`, a computer with no background the app can use `no-background`, and a run it started that has not taken the folder within a moment reads as starting.
 
 What the check found (`WorkSetupReport`, `src/shared/workSetup.ts`) is never only logged.
-The window keeps it for its own notice and tells its home over the connection (`inf:devices:work-setup`), only when the home lists the `work-setup` change; an older home hears nothing and the notice still shows here.
+The window keeps it for its own notice and tells its home over the connection (`miko:devices:work-setup`), only when the home lists the `work-setup` change; an older home hears nothing and the notice still shows here.
 The home's list says what it reads of this Mac's own row, so the window clears the notice once its work is in reach there, and shows the home's reading, `local-network` or `not-reached`, while its own check found a run; while the home updates or restarts that work, it reads nothing of its reach and the window shows no notice for it (`docs/devices.md`, "A Mac that has not finished setting up").
 The notice sits under the input, in the quiet strip the other notices wear (`WorkSetupNotice`, design skill `components/devices/DevicesTab`, "A Mac that has not finished setting up"), with the reason, Not now and Try again, which checks again now.
 Not now folds it, for as long as the window runs, into a quiet line at the top bar's left that opens it again; a new reason, or a stop after the work ran, shows it whole again.
 A maximized card puts it aside with the main message, its buttons' labels included.
-The home's Fix it on this Mac's row reaches the window as a live frame (`inf:devices:set-up-work`), which checks again the same way.
+The home's Fix it on this Mac's row reaches the window as a live frame (`miko:devices:set-up-work`), which checks again the same way.
 
 ## The window on the first mate's own computer
 
@@ -312,17 +312,17 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 
 - A channel whose `reach` is `views` goes to the other Mac, as the captain at another Mac (`docs/connection.md`, "Requests").
   What a person types here is the captain's own words there, so the first mate there may make an own-words change on it, such as removing a project (`docs/devices.md`).
-- `inf:shell:preferences` and the appearance and layout reads and writes are this Mac's own (`ViewLook`, `src/main/view/viewLook.ts`), starting from the other Mac's look the first time it is in reach (the captain's pick on FI3-681).
+- `miko:shell:preferences` and the appearance and layout reads and writes are this Mac's own (`ViewLook`, `src/main/view/viewLook.ts`), starting from the other Mac's look the first time it is in reach (the captain's pick on FI3-681).
   The panels switch is the exception: it is the other Mac's, read at each welcome and followed when it changes ("Panels in every window" below), while how the panels sit is this Mac's own layout.
   The window's project focus rides that layout, so a Mac that controls another keeps its own focus, and its messages carry it to the first mate there as the project filter (`docs/project-focus.md`, "The first mate").
 - The person's own styles and themes are the other Mac's, one list every window shows, while what this Mac plays and wears stays its own ("Your own styles and themes" below).
 - The window's keys are this Mac's own too, and never a core channel: the main process's installed map reads and writes them through `ViewLook`, starting on a new profile's keyboard preset, or Legacy for a look kept from before presets, and the other Mac never hears of them (`docs/keyboard.md`, "Changing keys").
-- `inf:update:status`, `inf:update:check` and `inf:update:open-release` are this Mac's own: the app installed here, read by the same update checker the Mac where the first mate lives makes for itself (`createInstalledUpdateChecker`, `src/core/update/updateChecker.ts`; `docs/alpha.md`, "Update channels").
+- `miko:update:status`, `miko:update:check` and `miko:update:open-release` are this Mac's own: the app installed here, read by the same update checker the Mac where the first mate lives makes for itself (`createInstalledUpdateChecker`, `src/core/update/updateChecker.ts`; `docs/alpha.md`, "Update channels").
   The top bar shows the same update notice, with this Mac's version, channel and upgrade command, and the version in its line opens that version's release page here.
   The other Mac is never asked: its own notice is about its own app.
 - A press of Only this time, or of Allow for this task when the home lists the task kind, on a Secrets use card is this Mac's own signed answer (`MacApprover`, `src/main/view/macApprover.ts`): set up as an approver, it asks this Mac's Touch ID or password and signs; otherwise it refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow, and never sends the press (`docs/secrets.md`, "Remote decisions").
-  Bring into Secrets on a bring that hands kept keys to its program goes the same way (`MacApprover.bring`): it carries this Mac's signed decision in `inf:secrets:bring`, or is refused here with where to set it up, and that bring's card says where while this Mac does not approve; while the home cannot confirm the person, both name the devices that can allow instead, and the card adds nothing when there are none.
-- Reset Infinitary in Settings → General is the window's own `inf:app:reset`, a host channel: once the person confirms here, this Mac's program asks the other Mac `inf:home-reset:start`, a program-only channel the window's page never sends, and resets itself only after the other Mac answered (`docs/reset.md`, "From a computer that controls the first mate").
+  Bring into Secrets on a bring that hands kept keys to its program goes the same way (`MacApprover.bring`): it carries this Mac's signed decision in `miko:secrets:bring`, or is refused here with where to set it up, and that bring's card says where while this Mac does not approve; while the home cannot confirm the person, both name the devices that can allow instead, and the card adds nothing when there are none.
+- Reset Miko Crew in Settings → General is the window's own `miko:app:reset`, a host channel: once the person confirms here, this Mac's program asks the other Mac `miko:home-reset:start`, a program-only channel the window's page never sends, and resets itself only after the other Mac answered (`docs/reset.md`, "From a computer that controls the first mate").
 - Anything else is refused here, without being sent: "answered only on the computer where your first mate lives".
   That is what stays with the first mate's computer (`reach: "home"`): a Secrets use's rehearsal (`docs/secrets.md`, "Remote decisions"), and what is only ever that computer's own - its look, dictation, voice model, Observe, release notes, Dock and update, and what only the window on that computer may ask (`docs/run.md`, "The window opened beside it").
   Its computers and phones, the addresses they find it at, and its Knowledge are asked there (`reach: "views"`, the `devices-from-a-view` contract change), as the captain at another computer, and so is Settings → Secrets (`secrets-from-a-view`, "Settings on a view", below), answered only to a computer's window whose hello lists that change, never to a phone.
@@ -330,7 +330,7 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 
 Only the pushes a view shows reach the window (`VIEW_PUSHES`): the feed's events, the cards and their threads, quota, model names, the task board, a sign-in's steps, the sign-ins where projects live, integrations, Diagnostics, and the first mate's computers and phones with their addresses, nearby computers, sign-ins, presence and resources.
 Streamed reply pieces and tool starts and ends arrive as `live` frames, outside the numbering, and reach the window as events as they did numbered (docs/connection.md, "Live pushes").
-The captain's panels and their data reach it too (`inf:plugins:personal`, `inf:plugins:db`).
+The captain's panels and their data reach it too (`miko:plugins:personal`, `miko:plugins:db`).
 The other Mac's look and voice are its own; of its look the view hears only the panels switch.
 
 A file given to the input, a reply or a task's Crewmate tab goes to the other Mac inside the message (`docs/composer.md`, "Files"): pictures and strict UTF-8 text files up to 5 MB always become chips, and once the home's welcome lists `message-any-files` (`thisMac.anyFiles`), any other file (including text over 5 MB or non-UTF-8) up to 25 MB together becomes a chip too, its bytes riding the message as staged strings (`docs/connection.md`, "A request longer than a frame").
@@ -339,26 +339,26 @@ Paths on this Mac still mean nothing there (`takesPaths` stays false), so on a v
 Against an older home that does not list `message-any-files`, non-text and >5 MB files are not added and the input's line names that Mac: "Only pictures and text files can go to MacBook Pro.
 Other files were not added."
 
-Frames are built by this app, as on the Mac where the first mate lives; a card picture's name is asked of the other Mac (`inf:cards:picture`, a `views` read that answers the home's own copy as base64), and the frame scheme serves the answer (`src/main/frames/frameProtocol.ts`).
-A project font a preview's `@font-face` names is asked of the other Mac the same way (`inf:cards:typeface`, a `views` read of a minted font name answering the home's own copy as base64), and the frame scheme's `typefaces` host serves the answer; a font the home cannot answer is not served, and the preview draws in the app's own typefaces (`docs/card-authoring.md`, "Fonts by reference").
-A data file a card's script asks the bridge for is asked of the other Mac by this window (`inf:cards:data`, a `views` read of a minted data name answering the home's own copy as text), and only for a name the card's body carries; one the home cannot answer reaches the script as a refusal (`docs/card-authoring.md`, "Data by reference").
+Frames are built by this app, as on the Mac where the first mate lives; a card picture's name is asked of the other Mac (`miko:cards:picture`, a `views` read that answers the home's own copy as base64), and the frame scheme serves the answer (`src/main/frames/frameProtocol.ts`).
+A project font a preview's `@font-face` names is asked of the other Mac the same way (`miko:cards:typeface`, a `views` read of a minted font name answering the home's own copy as base64), and the frame scheme's `typefaces` host serves the answer; a font the home cannot answer is not served, and the preview draws in the app's own typefaces (`docs/card-authoring.md`, "Fonts by reference").
+A data file a card's script asks the bridge for is asked of the other Mac by this window (`miko:cards:data`, a `views` read of a minted data name answering the home's own copy as text), and only for a name the card's body carries; one the home cannot answer reaches the script as a refusal (`docs/card-authoring.md`, "Data by reference").
 An app part a card's body names by reference takes this window's own copy of the part's code, as on the window's own computer (`docs/card-authoring.md`, "Parts by reference").
-A proof log a merge card names is asked of the other Mac the same way (`inf:cards:log`, a `views` read of a kept log's name answering the home's own copy as base64), and the log reader shows the answer; a log the home cannot answer reads as one that could not be read (`docs/card-authoring.md`, "Proof logs").
-A card's file for the captain saves into this Mac's Downloads: the window's own process asks the other Mac for it a piece of 1 MB at a time (`inf:cards:file`, a `views` read of the card's file answering that piece as base64 with the whole file's size and sha256) and saves it here once it arrives whole (`docs/card-authoring.md`, "Files for the captain").
-A card's demo recording plays in this app's picture viewer a range at a time (a GIF demo is asked whole, in the same pieces, each time Play is pressed): each range is asked of the other Mac at most one piece of 1 MB at a time (`inf:cards:media`, a `views` read of a minted recording name, an offset and a length, answering that piece as base64 and the whole file's size), never kept, since the player asks again for what it needs.
+A proof log a merge card names is asked of the other Mac the same way (`miko:cards:log`, a `views` read of a kept log's name answering the home's own copy as base64), and the log reader shows the answer; a log the home cannot answer reads as one that could not be read (`docs/card-authoring.md`, "Proof logs").
+A card's file for the captain saves into this Mac's Downloads: the window's own process asks the other Mac for it a piece of 1 MB at a time (`miko:cards:file`, a `views` read of the card's file answering that piece as base64 with the whole file's size and sha256) and saves it here once it arrives whole (`docs/card-authoring.md`, "Files for the captain").
+A card's demo recording plays in this app's picture viewer a range at a time (a GIF demo is asked whole, in the same pieces, each time Play is pressed): each range is asked of the other Mac at most one piece of 1 MB at a time (`miko:cards:media`, a `views` read of a minted recording name, an offset and a length, answering that piece as base64 and the whole file's size), never kept, since the player asks again for what it needs.
 
 ## What the first mate asks of a window
 
 A window's own settings are its computer's, so the first mate changes them at the window the captain names, never at its own computer's in their place (the captain's pick on the Settings parity review).
 `app_state` marks those lines `window: true`: a window's look and layout, its update check and channel, and its key reminder (`WINDOW_CHANNELS`, `src/shared/windowAsks.ts`).
-The home's Devices (`DeviceTailscaleHub`, `src/core/tailscale/deviceTailscale.ts`) also asks a connected window its local built-in Tailscale channels (`inf:devices:local-tailscale:get`, `:set`, and `:logout` in `WINDOW_CHANNELS`) when that window lists the `computer-tailnet` change, so Settings → Devices on the home or any controlling app can turn built-in Tailscale on or off, open its sign-in link, and sign out for that computer.
-During a move's Ready list, the old home asks each connected window that lists the `home-move-reach-devices` change to dial the computer the first mate moves to (`inf:devices:reach`, in `WINDOW_CHANNELS` and `WINDOW_ONLY_CHANNELS`, waiting ten seconds, `DEVICE_REACH_WAIT_MS`); the window answers from its own process (`answerReachAsk`, `src/core/homeMove/reach.ts`), trying a Tailscale address through its own built-in Tailscale too, side by side within the same 5 seconds (`dialTailscale`), never through `ViewBackend.dispatch` (docs/devices.md, "The Ready list").
-A phone whose hello lists `home-move-reach-phone` is asked the same `inf:devices:reach` and answers it from the phone (docs/ios.md, "Moving the first mate").
+The home's Devices (`DeviceTailscaleHub`, `src/core/tailscale/deviceTailscale.ts`) also asks a connected window its local built-in Tailscale channels (`miko:devices:local-tailscale:get`, `:set`, and `:logout` in `WINDOW_CHANNELS`) when that window lists the `computer-tailnet` change, so Settings → Devices on the home or any controlling app can turn built-in Tailscale on or off, open its sign-in link, and sign out for that computer.
+During a move's Ready list, the old home asks each connected window that lists the `home-move-reach-devices` change to dial the computer the first mate moves to (`miko:devices:reach`, in `WINDOW_CHANNELS` and `WINDOW_ONLY_CHANNELS`, waiting ten seconds, `DEVICE_REACH_WAIT_MS`); the window answers from its own process (`answerReachAsk`, `src/core/homeMove/reach.ts`), trying a Tailscale address through its own built-in Tailscale too, side by side within the same 5 seconds (`dialTailscale`), never through `ViewBackend.dispatch` (docs/devices.md, "The Ready list").
+A phone whose hello lists `home-move-reach-phone` is asked the same `miko:devices:reach` and answers it from the phone (docs/ios.md, "Moving the first mate").
 `app_state` and `app_change` each take the computer by its name or id in `computer`, from the computers that control this one; left out, it means this computer.
 The `ambient.own-style` and `theme.own-theme` reads take none: they answer the one list the first mate's computer keeps ("Your own styles and themes" below).
 On a captain turn while another computer or phone is paired, `captain_at` names which computer or phone the captain wrote or clicked from (`docs/devices.md`, "Where the captain is"), and `app_change`'s `computer` points at it.
-The core sends one live frame (`inf:view:ask`, `ViewWindows`, `src/core/viewWindows.ts`) to one connection of that Mac, the newest that lists the `window-asks` contract change, so the ask's id reaches no other connection and the change runs once.
-The window answers as its own Settings would, through the same `ViewBackend.dispatch` and the same key reminder store (`answerWindowAsk`, `src/shared/windowAnswer.ts`), by `inf:view:answer`.
+The core sends one live frame (`miko:view:ask`, `ViewWindows`, `src/core/viewWindows.ts`) to one connection of that Mac, the newest that lists the `window-asks` contract change, so the ask's id reaches no other connection and the change runs once.
+The window answers as its own Settings would, through the same `ViewBackend.dispatch` and the same key reminder store (`answerWindowAsk`, `src/shared/windowAnswer.ts`), by `miko:view:answer`.
 The first mate builds a change to the look or the layout from one reading of the window's value, and the ask carries every field this request sets, each with its value in that reading (`changes`), one it sets to the value read included; a line that owns several fields names those a value sets (`ActionLine.sets`), so music played with no volume named leaves the window's volume alone.
 The window reads its own value again: a field that reads as the first mate read it, or already as the change asks, is fine; one its own Settings moved to another value since makes it change nothing and say so (`changedThere`); otherwise it sets only those fields over its value as it is then, so its own edit to any other field stays.
 It answers its value after the change and its value just before (`before`).
@@ -383,12 +383,12 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   The line a view's joining writes ends "Your first mate's tasks and conversation stay on MacBook Pro."
 - A line that says this computer or here as a place saves both as places in its fact (`PLACE_SAID`, `src/shared/deviceNames.ts`), and the view names them (`placesAs`) and words the line again: here becomes on that computer.
   A project's Runs on line, a computer gone out of reach and the way to run a waiting task here instead save theirs, so a project moved back reads "harbour-site runs on MacBook Pro now" and its next task "starts on MacBook Pro" there.
-- In a task's record (`inf:tasks:detail`), each Activity line the core marks as its own words (`saidHere`, set by `condenseActivity` in `src/core/tasks/recordActivity.ts`), folded lines included: what the host, its own steering or the first mate wrote, never the captain's words or a crewmate's.
+- In a task's record (`miko:tasks:detail`), each Activity line the core marks as its own words (`saidHere`, set by `condenseActivity` in `src/core/tasks/recordActivity.ts`), folded lines included: what the host, its own steering or the first mate wrote, never the captain's words or a crewmate's.
   A pull request a line links moves with the words before it.
   The record's Activity draws a line's timeline reading in its place (`timeline`, `src/core/tasks/taskTimeline.ts`), so each reading the same writers wrote is named the same way: its summary, its whole text and its retained details (`speaksAsFirstMatesComputer`, `src/shared/tasks.ts`).
   The brief and a turn's decision are kept exactly as served and stay as written.
   The record's newest problem (`plainProblem`) is named too.
-- A card the first mate's computer writes itself (`author: "host"`): its title and body, in `inf:cards:list`, `inf:cards:show`, the past card reads and the `inf:cards` push, before the view's notifications read it.
+- A card the first mate's computer writes itself (`author: "host"`): its title and body, in `miko:cards:list`, `miko:cards:show`, the past card reads and the `miko:cards` push, before the view's notifications read it.
   The body is markup, so the name goes in escaped, and the change bars' marks move with the words before them.
 
 The window on the first mate's own computer asks over the local door, never through `ViewBackend`, so it shows each sentence as written.
@@ -401,18 +401,18 @@ A panel the captain made or added shows the same in every window that shows his 
 The first mate keeps each panel, builds it and holds its data; a window asks for what it draws and draws it itself, and the panel's own code that runs outside a frame, its server actions, still runs once, on the first mate's computer.
 
 - **What a window asks.**
-  The list of panels (`inf:plugins:personal:list`, then the `inf:plugins:personal` push), each panel's data (`inf:plugins:db` and its push), a server action (`inf:plugins:invoke`), a mediated fetch, an integration, SQL, and Try again, Update and Ask again on a panel that stopped: all have `reach` `views` (the `panels-in-every-window` contract change), asked as the captain at another computer.
+  The list of panels (`miko:plugins:personal:list`, then the `miko:plugins:personal` push), each panel's data (`miko:plugins:db` and its push), a server action (`miko:plugins:invoke`), a mediated fetch, an integration, SQL, and Try again, Update and Ask again on a panel that stopped: all have `reach` `views` (the `panels-in-every-window` contract change), asked as the captain at another computer.
 - **A panel's files.**
-  Before a window draws a panel it asks the first mate for that panel's built files (`inf:plugins:files`, `src/shared/personal/panelFiles.ts`), naming the source, the panel and the version its list named.
+  Before a window draws a panel it asks the first mate for that panel's built files (`miko:plugins:files`, `src/shared/personal/panelFiles.ts`), naming the source, the panel and the version its list named.
   The first mate reads them where they are (`readPanelGraph`, `src/core/personal/panelGraph.ts`) and answers the bytes with the version of the app they were built for, or nothing for a panel it does not serve from that source at exactly that version.
   The first mate names no folder, so every window draws from the same answer: the window serves those bytes to the panel's frame by their hashes, under the same bounds the first mate's read keeps (`src/main/frames/frameMounts.ts`; `docs/ui-plugins.md`, "The frame realm").
 - **Versions.**
   The files are built for the panel library of the first mate's version of the app.
-  A window on that version draws them from its own library; a window on another version asks the first mate for its library at the version the files name (`inf:plugins:library`, "Panels on the phone" below; `Shell.panelLibrary`, `src/main/shell.ts`), as a phone does.
+  A window on that version draws them from its own library; a window on another version asks the first mate for its library at the version the files name (`miko:plugins:library`, "Panels on the phone" below; `Shell.panelLibrary`, `src/main/shell.ts`), as a phone does.
   The window holds that library only whole: every file must match the pin the answer names, or none of it is held.
   It keeps one copy per version in memory, while a panel draws from it, and serves it at a host of that version's own, `app-frame://lib-<16 hex of the version's SHA-256>/`, never at `app-frame://lib/`, whose files only its own build made (`docs/ui-plugins.md`, "The frame realm").
   The app's own panels always draw from the window's own library.
-  When the library cannot be had, such as from a first mate too old to answer it, the window draws the panel's place with one line instead: "This panel opens once Infinitary here and on the computer where your first mate lives are on the same version."
+  When the library cannot be had, such as from a first mate too old to answer it, the window draws the panel's place with one line instead: "This panel opens once Miko Crew here and on the computer where your first mate lives are on the same version."
 - **A panel that cannot open.**
   The mount answers why from a closed set (`PANEL_MOUNT_REFUSALS`, `src/shared/plugins/frameDocument.ts`): `other-version`, `first-mate-out-of-reach`, `not-served-now`, `too-large`, `no-entry` or `too-many-open`.
   The window words each from its catalog (`panelMount*`), with Retry where asking again can clear it, and never shows the main process's own words.
@@ -421,9 +421,9 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
   A panel a crewmate is still building is drawn out of sight on the first mate's own computer (`docs/personal-panels.md`, "Built apart").
   A window on another computer is told of no such panel and is answered none of its files.
 - **Where each panel was drawn.**
-  Every window says what it did with each panel (`inf:plugins:personal:mounts`); the first mate keeps only its own computer's window's word, since that is the window a crewmate's capture photographs, and beside a command that window's own program takes the picture (`docs/personal-panels.md`, "Placed on the rail").
+  Every window says what it did with each panel (`miko:plugins:personal:mounts`); the first mate keeps only its own computer's window's word, since that is the window a crewmate's capture photographs, and beside a command that window's own program takes the picture (`docs/personal-panels.md`, "Placed on the rail").
 - **The switch and the layout.**
-  The panels switch in Settings is the first mate's, set at its own computer's window; a view reads it from `inf:shell:preferences` at each welcome and follows it when it changes, and takes nothing else of that look (`ViewLook.heardPanels`).
+  The panels switch in Settings is the first mate's, set at its own computer's window; a view reads it from `miko:shell:preferences` at each welcome and follows it when it changes, and takes nothing else of that look (`ViewLook.heardPanels`).
   A switch heard before this Mac has a look of its own waits for the other Mac's saved look, so the window is never drawn in the default look first (`ViewBackend.heardPanels`).
   How the panels sit is each computer's own layout, except in the window opened beside a command, which follows the first mate's whole look.
   A panel's `settings.current` read follows the same split: a setting this Mac's own look holds, such as the theme or the music, is read from that look, and only the rest, such as notifications or the cost limit, is asked of the first mate (`ViewBackend.settingsNow`).
@@ -437,12 +437,12 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
 
 ## Panels on the phone
 
-The first mate answers Infinitary on iPhone and iPad everything a window on another computer asks for the captain's panels ("Panels in every window" above): the list and its push, each panel's built files, its data, its server actions, its integrations and SQL, all as the captain at another computer.
+The first mate answers Miko Crew on iPhone and iPad everything a window on another computer asks for the captain's panels ("Panels in every window" above): the list and its push, each panel's built files, its data, its server actions, its integrations and SQL, all as the captain at another computer.
 It answers a phone a panel's files whatever the phone's own version, since a phone never carries the first mate's build.
-Infinitary on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Panels").
+Miko Crew on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Panels").
 
 - **The library.**
-  A panel's files import the frame realm's library of the version they were built for (`PanelFiles.builtFor`), which a window on that version serves from its own build, so the first mate also answers that library by its version (`inf:plugins:library`, `src/shared/personal/panelFiles.ts`), for a device that keeps one copy per version and for a window on another version ("Versions" above).
+  A panel's files import the frame realm's library of the version they were built for (`PanelFiles.builtFor`), which a window on that version serves from its own build, so the first mate also answers that library by its version (`miko:plugins:library`, `src/shared/personal/panelFiles.ts`), for a device that keeps one copy per version and for a window on another version ("Versions" above).
   It answers every file of the library its own build made, each with its pin, but the app's own panels under `builtin/` (`readPanelLibrary`, `src/core/personal/panelLibrary.ts`), which it answers one panel at a time ("The app's own panels on the phone" below).
   It answers nothing for another version, and refuses a file whose bytes no longer match its pin, as the shell never serves one to its own frames.
   It reads the library once a run, from where the host says this build put it (`HostCapabilities.frameLib`).
@@ -451,7 +451,7 @@ Infinitary on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Pane
 - **An older first mate.**
   A first mate older than major 16 that does not list `panels-on-the-phone` refuses the library as not a request it answers.
 - **A panel's own changes.**
-  A panel's task moves and pins (`inf:task:run`, `inf:task:pin`) and its granted setting changes (`inf:plugins:settings:change`, the `panel-settings-from-a-view` contract change) reach the first mate from the phone as from a window, as the captain at another computer: the first mate runs a setting that lives with it, refuses a window's own setting from a phone in words saying it belongs to each computer's own window, and refuses one that stays with its own computer (`docs/ui-plugins.md`, "Changing settings").
+  A panel's task moves and pins (`miko:task:run`, `miko:task:pin`) and its granted setting changes (`miko:plugins:settings:change`, the `panel-settings-from-a-view` contract change) reach the first mate from the phone as from a window, as the captain at another computer: the first mate runs a setting that lives with it, refuses a window's own setting from a phone in words saying it belongs to each computer's own window, and refuses one that stays with its own computer (`docs/ui-plugins.md`, "Changing settings").
   The phone hands a panel only the settings that live with the first mate, and only while the first mate's welcome lists that change and the phone may do more than read (`docs/ios.md`, "Panels").
 
 ### The app's own panels on the phone
@@ -459,20 +459,20 @@ Infinitary on iPhone and iPad draws them on its Panels tab (`docs/ios.md`, "Pane
 The first mate also serves a phone the app's own panels it shows now, so the phone draws them from the desktop's own panel code as it draws the captain's.
 
 - **The list.**
-  `inf:plugins:app-panels` (`src/shared/personal/appPanels.ts`) names every app panel whose gate is open and whose files this build made, in the order the rails know them, with what the panel list gives one of the captain's panels and a version that is a hash of this build's version and its files' pins, so a device that keeps the files by that version keeps the library they import with them (`appPanelsFor`, `src/core/personal/appPanelsServed.ts`).
+  `miko:plugins:app-panels` (`src/shared/personal/appPanels.ts`) names every app panel whose gate is open and whose files this build made, in the order the rails know them, with what the panel list gives one of the captain's panels and a version that is a hash of this build's version and its files' pins, so a device that keeps the files by that version keeps the library they import with them (`appPanelsFor`, `src/core/personal/appPanelsServed.ts`).
   The gates are the window's: Knowledge while this build keeps knowledge and there is some, Automation while a rule is saved or a job is kept running past its task's close, and a built-in runbook's panel, such as Batches, while that runbook is on (`appPanelGates`); the first mate's own surfaces read the same rule.
   The first mate names every panel it shows; which of them the phone already draws as a screen of its own is the phone's call (`docs/ios.md`, "Panels").
 - **Its push.**
-  The first mate reads the list again after each event that may move a gate and each change to the record of kept jobs, which a task's close writes after its own events, and pushes `inf:plugins:app-panels` when it changed (`watchAppPanels`).
+  The first mate reads the list again after each event that may move a gate and each change to the record of kept jobs, which a task's close writes after its own events, and pushes `miko:plugins:app-panels` when it changed (`watchAppPanels`).
 - **A panel's files.**
-  `inf:plugins:app-panel-files` answers the panel's files under its `builtin/` folder of the library, each by its path in that folder with the pin the build gave it, and the version of the app they import the library of (`readAppPanelFiles`).
+  `miko:plugins:app-panel-files` answers the panel's files under its `builtin/` folder of the library, each by its path in that folder with the pin the build gave it, and the version of the app they import the library of (`readAppPanelFiles`).
   It answers nothing for a panel not shown now or for another version, and refuses a file whose bytes no longer match its pin.
 - **An older first mate.**
   A first mate that does not list `app-panels-on-the-phone` serves none of the app's own panels, and the phone shows only the captain's.
 
 ## Pages it would open
 
-A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' Infinitary opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`ViewBackend.openPage`).
+A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `miko:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' Miko Crew opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`ViewBackend.openPage`).
 A page the first mate's own window asks for opens on that computer, as a command's first mate has none and sends all of them to its views (`docs/run.md`, "Control from another computer").
 A Claude sign-in asked from a view runs the client with no browser on the first mate's computer, and the link the client prints opens on the view instead (`loginWithBrowser`, `src/core/claude/claudeAuth.ts`).
 A sign-in that shows a code or asks for a pasted answer shows it on this computer as in the window.
@@ -481,26 +481,26 @@ A sign-in whose page sends the browser back to the first mate's own loopback add
 ## A sign-in that returns to the first mate's computer
 
 Google's sign-in for an installed app sends the browser back to `127.0.0.1` at a port the first mate's computer listens on, which reaches nothing on another computer (INF-3454's plan, the captain's answer direction=catch-here).
-So a sign-in asked from a view hands the view its page and the port, as the push `inf:app:sign-in-page` with a return id, in place of `inf:app:open-page` (`openSignInPage`, `src/core/index.ts`).
-The view listens on the same port of its own loopback address, opens the page once, and passes the path and query the browser brings back to the first mate's computer (`inf:integrations:sign-in-return`, `ViewBackend.openSignInPage`).
+So a sign-in asked from a view hands the view its page and the port, as the push `miko:app:sign-in-page` with a return id, in place of `miko:app:open-page` (`openSignInPage`, `src/core/index.ts`).
+The view listens on the same port of its own loopback address, opens the page once, and passes the path and query the browser brings back to the first mate's computer (`miko:integrations:sign-in-return`, `ViewBackend.openSignInPage`).
 The first mate's computer hands it only to its own waiting sign-in's port, only with GET, and only once: a return the sign-in took with 200 spends the id, and one that ended or was cancelled refuses it (`SignInReturns`, `src/core/signInReturns.ts`).
 Only the one-time code and the sign-in's state cross, and the code is useless without the check the waiting sign-in keeps; Google's keys stay on the first mate's computer.
 The browser then shows the sign-in's own page, passed back as it answered, and the view stops listening.
 
 When the view cannot listen on that port, such as when the first mate runs on the same computer, or the first mate's computer refused what it passed on, Settings → Integrations asks for the address the browser ended on (`RETURN_PASTE_WORDS`, `src/renderer/src/devices/viewWords.ts`).
 A pasted address gives only its path and query; its host and port are never used, and anything but an `http` loopback address is refused.
-The wait ends with the push `inf:app:sign-in-ended`, whatever ended the sign-in, and the field goes with it; a reconnect that reads everything again clears it too, while one that replays what it missed keeps it and keeps listening.
+The wait ends with the push `miko:app:sign-in-ended`, whatever ended the sign-in, and the field goes with it; a reconnect that reads everything again clears it too, while one that replays what it missed keeps it and keeps listening.
 A Google sign-in sends that push only once the sign-in it brought is kept and the connections pushed, so a computer or phone that reads the connections as it hears the push reads the new sign-in, even when its own sign-in request lost its answer (`IntegrationBinding.signIn`).
 A browser that comes back while the connection is down is not passed on, since a request that changes something is refused while the first mate's computer is out of reach: the browser shows a page saying it could not reach that computer, and Settings asks for the address.
 A first mate older than major 16 that does not list `sign-in-return` sends the view nothing for this sign-in, so the view's Google notice says to update that computer and its accept stays off (`googleUpdateThereWords`).
 A view older than major 16 that does not list it is refused before any page opens, with words saying to update the view; the first mate's own window, and a first mate started by a command, sign in as before at home.
 A development run may set the loopback address the view listens on with `INFINITARY_SIGN_IN_RETURN_HOST`, so two development runs on one Linux PC each play a computer of their own; a packaged app ignores it.
-Infinitary on iPhone and iPad does the same from its Settings (`docs/ios.md`, "Google in Settings").
+Miko Crew on iPhone and iPad does the same from its Settings (`docs/ios.md`, "Google in Settings").
 
 ## A first mate on an older version
 
 A first mate older than major 16 that does not list `every-view-asks` refuses what a view of it could not ask before, so this app says so rather than asking (`needsUpdateThere`, read from its welcome).
-A Settings section that needs an answer from it shows "Update Infinitary on Mac mini to do this from here." in place of its rows; Appearance, Keyboard and Automation work as ever, and Devices shows the same words under Leave.
+A Settings section that needs an answer from it shows "Update Miko Crew on Mac mini to do this from here." in place of its rows; Appearance, Keyboard and Automation work as ever, and Devices shows the same words under Leave.
 A card's button that opens Settings sends nothing and says the same, so the card stays on both computers; the first launch says it in place of its chips, and Switch Usage units and the allowance recheck refuse with those words.
 A first mate older than major 16 that lists `every-view-asks` but not `devices-from-a-view` refuses a view's devices and Knowledge (`devicesNeedUpdateThere`): Devices shows the same words under Leave in place of that computer's list, a card's Devices button says them and sends nothing, and no Knowledge panel shows.
 Once a window knows that version, nothing asks it the wider set on its own either: the diagnostics notice and the one-time sharing ask stay away, Automation's When choice lists no integration events, and a task browser's signed-in sites are not read.
@@ -517,14 +517,14 @@ The window on the first mate's own computer still asks its own first mate's heal
 ## Updating the first mate's computer
 
 A view can see and start the first mate's computer's own update, so a computer left on an older version is brought up to date without anyone at it (`src/shared/homeUpdate.ts`, the `home-update` contract change).
-The home answers `inf:home-update:status`, `inf:home-update:install` and `inf:home-update:later` on every major, and Update and Update later pass the read-only gate (`READ_ONLY_ASKS`, `docs/connection.md`), so they work across the very version split they end.
+The home answers `miko:home-update:status`, `miko:home-update:install` and `miko:home-update:later` on every major, and Update and Update later pass the read-only gate (`READ_ONLY_ASKS`, `docs/connection.md`), so they work across the very version split they end.
 A view knows the home answers them when its welcome lists `home-update` or speaks a later major (`homeAnswersUpdate`, `thisMac.homeUpdates`); an older home shows no update control.
 The home offers only what its own Version row offers: a copy updated through Homebrew, one whose installation was not confirmed, or one whose installer asks for a password says why in the row and offers nothing from afar (`createHomeUpdates`, `src/core/update/homeUpdate.ts`).
 Update runs the home's own update unchanged, so the crew's work is saved first, Update later lets it go, and each stopped turn carries on after the restart (`docs/alpha.md`, "Saving work before an update").
-A first mate a command started has no window of its own, so it opens the window beside it and asks it to install (`inf:own-window:ask`'s `update` kind); a window that does not open in time says so, and nothing starts.
-The home's update notice opens on its own when a view starts the update and names who asked (`inf:update:asked`, `askedFrom`), so someone at that computer can still choose Update later.
+A first mate a command started has no window of its own, so it opens the window beside it and asks it to install (`miko:own-window:ask`'s `update` kind); a window that does not open in time says so, and nothing starts.
+The home's update notice opens on its own when a view starts the update and names who asked (`miko:update:asked`, `askedFrom`), so someone at that computer can still choose Update later.
 
-On a Mac that controls another, Settings → General shows "Infinitary on Mac mini" under the Version row, with where its update stands and Update or Update later (`HomeUpdateRow`, words in `src/renderer/src/settings/homeUpdateWords.ts`); a section that waits for that computer's update shows the same row under its words.
+On a Mac that controls another, Settings → General shows "Miko Crew on Mac mini" under the Version row, with where its update stands and Update or Update later (`HomeUpdateRow`, words in `src/renderer/src/settings/homeUpdateWords.ts`); a section that waits for that computer's update shows the same row under its words.
 Update asks first, naming the running work that finishes before the restart, how many background jobs stop, and that nobody can undo it from here if the new version does not start.
 While the work is saved the row says when the save's limit stops what still runs; an update an older home let go at its limit reads as an ordinary offer, with Update.
 While it moves the row reads again every few seconds; a computer that does not answer once it began restarting reads "Restarting", and one still silent after a few minutes says someone needs to check it at the computer.
@@ -535,9 +535,9 @@ It stands in the window's opening beside a command's first mate with `INFINITARY
 ## Following the home's version
 
 An app open on another computer follows the version its home runs, so a computer left on an older app catches up with nobody at it (`AppFollowsHome`, `src/core/update/appFollowsHome.ts`; the `app-follows-home` contract change).
-At each connection it reads the home's version from `inf:home-update:status`; while that is newer than its own, it gets that exact version through its own updater in the background, even when its own update channel is Stable and the home runs an alpha.
+At each connection it reads the home's version from `miko:home-update:status`; while that is newer than its own, it gets that exact version through its own updater in the background, even when its own update channel is Stable and the home runs an alpha.
 A direct Mac copy reads the home's version's own release manifest (`feeds/versions/<version>.json`, `versionManifestUrl`) and downloads it as its own update would, with no new feed; a version the release source never published answers `unpublished`.
-Once it has the version, it starts again on it as soon as nobody uses it here: no window of it is in front and none holds words not yet sent, the message box's words, pictures and pastes or a reply under a card with its words, notes, pastes and pictures typed in that window (`holdsUnsentWords`, `inf:update:unsent`).
+Once it has the version, it starts again on it as soon as nobody uses it here: no window of it is in front and none holds words not yet sent, the message box's words, pictures and pastes or a reply under a card with its words, notes, pastes and pictures typed in that window (`holdsUnsentWords`, `miko:update:unsent`).
 A card's words and notes another window typed, which follow the captain into this one, hold nothing here: the first mate's computer keeps them, and changing them here makes them this window's own (`src/renderer/src/app/takenDrafts.ts`); what a card answered or withdrawn elsewhere left here holds nothing either, since no field shows it once the card leaves the stack.
 The restart runs the app's own install of that version alone (`installFollowed`), so a running first mate's save and Update later still apply, and a channel change or a newer home version since it got ready refuses it rather than install another.
 The install asks again whether nobody uses the app once the work is saved, just before the update is staged and once it is staged, before the app shuts down; someone back at it by then keeps it running, and it waits for the next moment nobody uses it, as an install that answers `later` does.
@@ -545,7 +545,7 @@ A staged update is applied at the next start, so a version staged by an install 
 Once the home runs a newer version the app follows that one, and its install stages it in place of the older one before it quits, only once that version's own archive is downloaded and checked, since macOS's staging names no version; one that stops following offers its own channel's newest the same way, and until another is staged the older one still applies at the next start.
 Each connection reads the home's version again, and the moment a welcomed connection closes it ends what that connection started - a read, a download or an install not yet past its next question - so an app waiting on one version follows the home's newer one, and one whose home runs its version or an older one again stops following and offers its own channel's newest, as it does once it no longer controls that home.
 Catching up and installing run one at a time: an install resumed by the row's Update or by nobody using the app waits behind work under way, and the home's version is read again once that ends.
-It tells the home each step with `inf:devices:app-follow`: `getting` with how far, `waiting` (with `pressed` while a press of Update app waits only for words left unsent), `restarting`, `cannot` with why, and `failed` with the app's own words (`appFollowReportSchema`, `src/shared/appFollow.ts`).
+It tells the home each step with `miko:devices:app-follow`: `getting` with how far, `waiting` (with `pressed` while a press of Update app waits only for words left unsent), `restarting`, `cannot` with why, and `failed` with the app's own words (`appFollowReportSchema`, `src/shared/appFollow.ts`).
 An AppImage gets that exact version's AppImage from the builds file, or the checksum its release publishes beside it, checks its SHA-256, saves the crew's work and renames it into place, then starts it, as its own update does (`versionDownload`, `src/core/update/updateChecker.ts`); a version that published none answers `unpublished`.
 A Homebrew copy runs its own cask's upgrade, `brew update && brew upgrade --cask`, once the work is saved, and only while its cask offers exactly the home's version, which the upgrade installs; it looks at the cask again once the work is saved, and a failed upgrade answers `failed` with the command and keeps the copy running (`upgradeCask`).
 A copy never goes past the version the home was updated to, which waits for a person's click, so it runs no brew while the cask offers another version: an older one answers `cannot` with `package-manager`, and a newer one answers `cannot` with `home-first`, for which the home's row says to update the home first (`docs/devices.md`, "Updating the app open there"); a home built before `app-follow-home-first` hears `package-manager`.
@@ -554,7 +554,7 @@ A Homebrew before 5.1.12 or from 6.0.22 does not quit the app, which hears that 
 A copy whose installed cask is another channel than the one a policy locks answers `cannot` with `package-manager`, since the locked channel's cask is not installed there.
 A deb or an rpm, whose install asks a password, a Windows PC, which installs nothing there since the installer would end the work it runs, an Arch or NixOS package, a copy whose installation is unconfirmed, whose own words say why, and a run from source answer `cannot` and change nothing, so the home's card asks for it to be updated there (`docs/devices.md`, "Updating the app open there").
 An app whose computer's administrator policy keeps it on Stable answers `cannot` with `policy` for a home on an alpha, gets nothing and waits for a stable home; a home built before `policy-locked-values` hears `installation` with the policy's words (`docs/managed-policy.md`, "The update channel").
-Update app on the home's Devices row sends the live frame `inf:devices:update-app-now`, and the app catches up at once and starts again as soon as it has the version, even with a window in front, but never while a window holds words not yet sent: those keep it waiting, and it starts again once they are sent or cleared (`wordsLeft`), since they were typed in that window and someone may still be writing them there.
+Update app on the home's Devices row sends the live frame `miko:devices:update-app-now`, and the app catches up at once and starts again as soon as it has the version, even with a window in front, but never while a window holds words not yet sent: those keep it waiting, and it starts again once they are sent or cleared (`wordsLeft`), since they were typed in that window and someone may still be writing them there.
 The press holds for that catching up and the version it got while that waits, so one that ends short of installing leaves the next one to wait for nobody to use the app.
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
 A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, and its update with `INFINITARY_MAC_UPDATE_STAND_IN` (`tests/e2e/app-follows-home.spec.ts`).
@@ -562,21 +562,21 @@ A development or end-to-end run stands in its installed version with `INFINITARY
 ## Notifications
 
 A view posts the other Mac's card-worthy moments to this Mac's Notification Center as that Mac posts them to its own.
-`ViewBackend` runs the same `CardNotifier` (`src/core/notifications.ts`) over the same `inf:cards` pushes, so the same card makes the same quiet notification on both Macs, with no sound: what it asks, its name and its first prose (`docs/phone-push.md`, "What is sealed"), except that a view reads no task record, so it names the card by its own title and shows no project.
+`ViewBackend` runs the same `CardNotifier` (`src/core/notifications.ts`) over the same `miko:cards` pushes, so the same card makes the same quiet notification on both Macs, with no sound: what it asks, its name and its first prose (`docs/phone-push.md`, "What is sealed"), except that a view reads no task record, so it names the card by its own title and shows no project.
 
 - It posts only while this Mac's window is in the background or shows another first mate; each Mac reads its own window.
   While more than one first mate is kept, each posts with its first mate's name as the subtitle ("Several first mates" above); on Windows and Linux, which show no subtitle, the name is the body's first line.
-- It follows the other Mac's own Notifications switch (Settings → General there), asked with `inf:settings:notifications:get`, a `views` read, before each one.
+- It follows the other Mac's own Notifications switch (Settings → General there), asked with `miko:settings:notifications:get`, a `views` read, before each one.
   A switch it could not ask about posts nothing.
-- What the view finds when it reads everything again - at its start, or after a reload - is old news, as restored cards are at a restart: it seeds from `inf:cards:list` and posts only what changes after.
+- What the view finds when it reads everything again - at its start, or after a reload - is old news, as restored cards are at a restart: it seeds from `miko:cards:list` and posts only what changes after.
 - A replay is news: a card that became ready while a dropped connection was being mended posts when its push arrives.
 
-A paired phone hears the same moments through a second `CardNotifier` on the first mate's computer, sealed through Infinitary's relay (`docs/phone-push.md`).
-This Mac says to the first mate there whether its window is in front (`inf:window:front`) and whether someone is at this Mac (`inf:window:someone-here`), at each change and again at each welcome, so that computer holds a card's push to a phone while the captain works here and sends it once they leave (`docs/phone-push.md`, "When the computer sends").
-It asks the second only of a first mate that lists the `someone-here` change, and hears `inf:window:captain-on-phone` when the captain acted on a phone.
+A paired phone hears the same moments through a second `CardNotifier` on the first mate's computer, sealed through Miko Crew's relay (`docs/phone-push.md`).
+This Mac says to the first mate there whether its window is in front (`miko:window:front`) and whether someone is at this Mac (`miko:window:someone-here`), at each change and again at each welcome, so that computer holds a card's push to a phone while the captain works here and sends it once they leave (`docs/phone-push.md`, "When the computer sends").
+It asks the second only of a first mate that lists the `someone-here` change, and hears `miko:window:captain-on-phone` when the captain acted on a phone.
 
 A click on a notification, a view's or the first mate's own computer's, brings the window forward with that card at the front (INF-4243's plan, piece 5: "Notifications appear and open their card").
-The click notes the card in the main process (`noteNotifiedCard`, `src/main/notifiedCard.ts`) and tells the window with `inf:cards:notified`; the window takes it with `inf:cards:take-notified`, which clears it, and reads the cards again first when it does not hold that card yet (`openNotifiedCard`, `src/renderer/src/app/stackActions.ts`).
+The click notes the card in the main process (`noteNotifiedCard`, `src/main/notifiedCard.ts`) and tells the window with `miko:cards:notified`; the window takes it with `miko:cards:take-notified`, which clears it, and reads the cards again first when it does not hold that card yet (`openNotifiedCard`, `src/renderer/src/app/stackActions.ts`).
 A window the click had to open takes it once it starts, so it never depends on a push reaching a page still loading.
 Each notification on screen is held until it goes, the newest for each card, since one the garbage collector took hears no click.
 A run from source started with `INFINITARY_NOTIFICATIONS_STAND_IN=1` posts to a stand-in instead (`src/main/host/notificationCenterStandIn.ts`), which a journey reads and clicks in the main process, since an isolated run posts nothing to the real Notification Center; a packaged build never does.
@@ -599,14 +599,14 @@ On macOS it dials through macOS's own nc, as every device does (`docs/devices.md
   `HomeLink` says each welcome to `onWelcoming` before its state turns in reach, with how many pushes it missed, and to `onReplayed` once the last push it sent again is handled; `ViewBackend` says `replaying` from the one to the other, and only when something was missed.
   A welcome that reloads - the other Mac restarted, or this one was away longer than its journal keeps - raises `caughtUp`, and the window reads everything again in place (`resync` in the shell store, and `resyncReads`, `src/renderer/src/plugins/reads/resync.ts`, which every read subscription follows).
   Nothing typed is lost to a reload: the window does not start over.
-- **Read only**: a welcome whose `access` is `read` (`docs/contract.md`) means the two copies of Infinitary are too far apart; the window says which one is newer and makes no changes but one.
-  A first mate on major 16 or later, one whose welcome lists `messages-while-reading`, or one that speaks a newer major than this view, still hears plain words (`messagesWhileReading`): the input sends them as one string without the hints about what is on screen, a turn with pictures or files stays with "Only words can go until Infinitary is updated." under it, and the pill says the first mate still hears the captain and buttons come back once the older side is updated.
+- **Read only**: a welcome whose `access` is `read` (`docs/contract.md`) means the two copies of Miko Crew are too far apart; the window says which one is newer and makes no changes but one.
+  A first mate on major 16 or later, one whose welcome lists `messages-while-reading`, or one that speaks a newer major than this view, still hears plain words (`messagesWhileReading`): the input sends them as one string without the hints about what is on screen, a turn with pictures or files stays with "Only words can go until Miko Crew is updated." under it, and the pill says the first mate still hears the captain and buttons come back once the older side is updated.
   When the newer one is there, the window asks for this Mac to be updated, and this Mac's own update notice is how.
   A development run may stand in another contract version for the Mac where the first mate lives with `INFINITARY_CONTRACT_VERSION`, and its view floor with `INFINITARY_VIEW_FLOOR`, so a view on the same build reads as too far apart, and leave contract changes out of its welcome with `INFINITARY_CONTRACT_CHANGES_WITHOUT` (names separated by commas), so a view on the same build meets a first mate without them; a packaged app ignores all three.
 
 ### When the first mate moves
 
-When the first mate moves to another computer, its welcome's home number goes up by one and every window hears `inf:home:moved` with the new home's addresses (`docs/devices.md`, "Moving the first mate").
+When the first mate moves to another computer, its welcome's home number goes up by one and every window hears `miko:home:moved` with the new home's addresses (`docs/devices.md`, "Moving the first mate").
 The window keeps those addresses and the number beside its grant (`JoinedHome.keepHomeNumber`) and dials the new home with no new link; one that heard a higher number refuses a first mate with a lower one.
 The old home's own window starts again as a window of the new home, and a window on the destination starts again as the home itself.
 Dictation runs only in the window on the first mate's own computer, so a computer that becomes a window of another loses it; the Ready list says so before the click.
@@ -627,7 +627,7 @@ Catching up changes nothing about what is refused: changes are on as soon as the
 
 ## Out of reach in the window
 
-- **One pill** under the top bar says why changes are off: asleep or on another network, Infinitary closed there, or a newer or older Infinitary there; when contact returns and the catch-up is done it reads "MacBook Pro is back.
+- **One pill** under the top bar says why changes are off: asleep or on another network, Miko Crew closed there, or a newer or older Miko Crew there; when contact returns and the catch-up is done it reads "MacBook Pro is back.
   This computer caught up." and fades (`ViewPill`).
 - **Changes are off** (`changesOff`, `src/renderer/src/devices/viewWords.ts`) while the other Mac is not in reach or too far apart: card buttons are marked off, still Tab stops whose reason is their description and shows on rest, the pointer's or the keyboard's focus, unless the notice already shows it whole (`docs/keyboard.md`, "Facts shown on rest"), a close says why it did not happen, and sending from the input or a reply refuses at once with "Not sent.
   Your words stay here until MacBook Pro is back." under it.
@@ -641,11 +641,11 @@ It is INF-9312's approved plan, the captain's pick of one shared list.
 Each computer keeps only which one it plays and wears, by id, in its own look.
 
 - **Reading.**
-  A view reads the list with `inf:settings:own-list:get` and keeps it in its look's lists (`ViewLook.keepList`), so the window still shows it while the other Mac is out of reach.
+  A view reads the list with `miko:settings:own-list:get` and keeps it in its look's lists (`ViewLook.keepList`), so the window still shows it while the other Mac is out of reach.
   It also keeps it as that first mate's own copy, `own-list.json` in that first mate's folder, written after the look, so a computer that keeps several first mates knows which picks came from which list.
-  It follows each change by the `inf:shell:preferences` push, whose look carries the list; of the rest of that look it still takes only the panels switch.
+  It follows each change by the `miko:shell:preferences` push, whose look carries the list; of the rest of that look it still takes only the panels switch.
 - **Joining once.**
-  On its first connect after the update, once caught up, a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`ViewBackend.followOwnList`).
+  On its first connect after the update, once caught up, a view sends its own list with `miko:settings:own-list:join` and marks `own-list-joined.json` (`ViewBackend.followOwnList`).
   Each kept first mate marks its own, in its `kept/<id>/` folder.
   Since every first mate shows with this computer's one look (above, "Switching"), one shown for the first time joins the list that look holds: the copy of the first mate shown before it, or this computer's own.
   The first mate's computer keeps every item it holds as it is and adds each joining one under its own name, or, when that name holds different content, under the name and the lowest number from 2 that gives a free id (`joinOwnList`); nothing is dropped.
@@ -654,12 +654,12 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
   Until it has joined, the view never takes the list from a push, so a list kept only here is never overwritten before it joins.
 - **Saving and removing.**
   Saving or changing one is the first mate's own setting, its `ambient-own-style` and `own-theme` lines; playing and wearing stay a window setting (`ambient-music`, `theme`).
-  Remove in Settings sends `inf:settings:own-list:remove`, which the first mate's computer answers with the list without it; out of reach, the view refuses it and keeps the list.
-  Every computer playing a removed style plays Infinitary and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when a first mate whose copy held it is heard without it (`withoutGonePicks`).
+  Remove in Settings sends `miko:settings:own-list:remove`, which the first mate's computer answers with the list without it; out of reach, the view refuses it and keeps the list.
+  Every computer playing a removed style plays Miko Crew and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when a first mate whose copy held it is heard without it (`withoutGonePicks`).
   A switch to a first mate whose list lacks the pick keeps it, as does a save from that first mate's Settings: the window wears the theme's base and plays the default there, and wears and plays it again when a first mate that has it is shown.
   Settings says so under Yours, for themes and for styles.
 - **Older views and homes.**
-  A view whose hello does not list `shared-own-list` keeps its own list in its own look, as before (`src/shared/contract-changes/shared-own-list.md`); an `inf:settings:appearance:set` carrying lists changes nothing on the first mate's computer.
+  A view whose hello does not list `shared-own-list` keeps its own list in its own look, as before (`src/shared/contract-changes/shared-own-list.md`); an `miko:settings:appearance:set` carrying lists changes nothing on the first mate's computer.
   A view of a home whose welcome does not list it keeps its own list too, and Remove takes one off this Mac only.
   The window opened beside an older first mate a command started answers Remove itself, and the appearance save that follows carries the shorter list to that first mate's look (`BesideWindow.dispatch`).
   The phone keeps no own styles or themes and is unchanged.
@@ -670,7 +670,7 @@ While the first mate is out of reach (`lost` or `closed`), Settings -> Devices o
 It opens a field for a host, or a host and port, with `CONNECTION_PORT` when no port is typed, and Try it; Enter tries it and Escape closes the field, giving focus back to the button.
 A window reached through the home's SSH has only that route and is not offered it (`reachesAnother`).
 A window whose **Can control your first mate** is off is not offered it either, because the home refuses its hello at every address.
-Try it (`inf:devices:reach-at`, this window's own) dials the address once, pinned to the home's key (`reachShown`, `reachAnother`, `src/core/devices/reachAnother.ts`):
+Try it (`miko:devices:reach-at`, this window's own) dials the address once, pinned to the home's key (`reachShown`, `reachAnother`, `src/core/devices/reachAnother.ts`):
 
 - **Reached**: "MacBook Pro answered at 10.0.0.5:47623 with its own key.
   This computer reaches it there now."
@@ -691,7 +691,7 @@ Once the connection dialed there is welcomed, the window gives the first mate th
 Settings shows every section of the first mate's computer but Observe, each read and changed there, beside Appearance, this Mac's own look ("Set on this computer only.
 MacBook Pro keeps its own."), Keyboard, this Mac's own keys, and Panels, this Mac's own layout; Automation is the other Mac's own automations, read and changed there, where they run (`docs/automation.md`, "On a computer that controls another"), and Devices starts with `ControllingTab` (`src/renderer/src/settings/ControllingTab.tsx`): which Mac this one controls, when it joined and at what address, and Leave.
 Under `ControllingTab`, the home's switch and every connected desktop computer's row expose the same built-in Tailscale switch, sign-in link, and Sign out button.
-This controlling computer's own row there draws its built-in Tailscale ("Tailscale on this computer", `LocalTailscaleRow`), backed by the host-local `inf:devices:local-tailscale:*` channels, which also answer remote `ViewWindows` asks so another controlling app can toggle it; its switch belongs to this computer, not to the link, so it never stands under Controlling, and it waits with the rest of the list while the first mate's computer is too old to answer it.
+This controlling computer's own row there draws its built-in Tailscale ("Tailscale on this computer", `LocalTailscaleRow`), backed by the host-local `miko:devices:local-tailscale:*` channels, which also answer remote `ViewWindows` asks so another controlling app can toggle it; its switch belongs to this computer, not to the link, so it never stands under Controlling, and it waits with the rest of the list while the first mate's computer is too old to answer it.
 While that computer cannot answer the list at all, such as while it is out of reach, this computer's row stands alone with that Tailscale (`ThisComputerAlone`), since built-in Tailscale is how this computer reaches it from another network.
 A change to Appearance or Panels that this Mac cannot write is refused, so Settings says why beside the choice and shows the saved look again (`ViewLook.setAppearance`, `setLayout`); the window opened beside a first mate keeps a failed copy quietly instead, since that first mate keeps the look (`followAppearance`, `followLayout`).
 Under it is that computer's own Devices, read and changed there through the same pairing owners: its computers and phones with their sign-ins, links and commands made there, a computer added by its address, Update and Remove (`docs/devices.md`).
@@ -702,19 +702,19 @@ An account row under a computer that runs work names that computer instead, sinc
 General leaves out that computer's Start at login, Dock, dictation and panels switch, which are set at its own window (`GeneralTab`); the panels it switches show here all the same.
 A project's folder is typed as its path on that computer, since a folder picker here shows only this computer's folders: Choose folder on the projects folder's line under Add project, and Folder on Mac mini in Add project (`FOLDER_THERE_WORDS`, `src/renderer/src/settings/addProjectWords.ts`); that computer checks the path and says why one cannot be used.
 Their keyboard commands work there (`src/renderer/src/app/commandRefusals.ts`).
-The Name of a project of several repositories and a project's Tags box change the project there too; a first mate's computer without that change (`paired-project-edits.md`) is not sent them, and the press says to update Infinitary there.
+The Name of a project of several repositories and a project's Tags box change the project there too; a first mate's computer without that change (`paired-project-edits.md`) is not sent them, and the press says to update Miko Crew there.
 Secrets is that computer's Secrets, at the same bar as there: its list, Add secret, Replace, Forget, End access, waiting requests and Use history, with Forget's and Delete history's questions asked in this window only (`docs/secrets.md`, "From a window on another computer").
 Backup and restore, Start over and a phone's Approves secret uses are off here, each with a line naming that computer, except Approves secret uses while that computer cannot confirm the person and this one can confirm with its own system confirmation (`docs/secrets.md`, "Setting up from a computer that controls it"), and so is Unlock unless that computer's store is GNOME Keyring, which this window unlocks or sets up with the keyring password typed here; Export history saves on this Mac.
 Copy value stays off unless this window is an enrolled Mac with Touch ID and its home supports signed copy.
 Remove on a saved decision and Stop approvals work in an enrolled Mac window after its own Touch ID or password (docs/secrets.md, "Signed removals").
-A first mate's computer without that change shows the Secrets tab with one line saying to update Infinitary there (`secretsNeedUpdateThere`).
+A first mate's computer without that change shows the Secrets tab with one line saying to update Miko Crew there (`secretsNeedUpdateThere`).
 A first mate's card for an act Settings shows only on that computer (moving the first mate, keeping a copy, keeping one of two first mates) sends nothing from here: the card stays up and says to choose it on that computer (`fromHomeWords`).
 The first mate refuses the click from a paired window too, an older one included, with the same instruction, so its card stays up (`cardActions.ts`).
 A card for a page or a row of Secrets opens it in this window; a window or a first mate's computer without `secrets-from-a-view` keeps it to that computer as before.
 
 ## Asking to keep a secret on a view
 
-An ask to keep a secret is answered at any window: this Mac draws the card's masked fields as the first mate's computer does and sends Save secret with the typed values in its own request over the connection, `inf:secrets:keep`, which that computer keeps straight in its Secrets (`docs/secrets.md`, "Asking to keep a secret").
+An ask to keep a secret is answered at any window: this Mac draws the card's masked fields as the first mate's computer does and sends Save secret with the typed values in its own request over the connection, `miko:secrets:keep`, which that computer keeps straight in its Secrets (`docs/secrets.md`, "Asking to keep a secret").
 A window on a version that does not list the change gets the card without Save secret and says where to answer it.
 
 ## Card buttons that open Settings
@@ -739,7 +739,7 @@ A drop ends every watch there, so each welcome watches again, with that room.
 
 - **Taking it over.**
   A crewmate's request card's open-browser action - Open browser and sign in, Sign in myself, Open browser and pay - is sent from a view as from the first mate's own window: the other Mac answers the card on both Macs and hands the browser to the captain, and this Mac opens the view.
-  Take control, Return control, Stop and Open again in the view are sent the same way, and the captain's clicks, typing and paste go to the page there (`inf:browser:input`).
+  Take control, Return control, Stop and Open again in the view are sent the same way, and the captain's clicks, typing and paste go to the page there (`miko:browser:input`).
   Its words name the computer where the first mate lives (`firstMatePlace`): "Your aurora.example sign-in stays on MacBook Pro.
   Later tasks:", "signed in on aurora.example · kept on MacBook Pro".
 - **While changes are off.**
@@ -750,7 +750,7 @@ A drop ends every watch there, so each welcome watches again, with that room.
   When the sign-in cannot be used, the browser stays paused there and the feed says why, as on that Mac (`docs/task-browser.md`, "Signed-in sites").
 - **A first mate too old to send pictures.**
   A first mate older than major 16 whose welcome does not list `browser-from-any-view` answers no watch, so this Mac marks itself `browserNeedsUpdateThere` and asks nothing of a task's browser.
-  The take-over buttons send nothing and the card says so (`browserNotHereWords`, through `doneThereWords`), on the button's rest, the pointer's or the keyboard's focus, and, once clicked, as its inline line: "Update Infinitary on MacBook Pro to show this task's browser here."
+  The take-over buttons send nothing and the card says so (`browserNotHereWords`, through `doneThereWords`), on the button's rest, the pointer's or the keyboard's focus, and, once clicked, as its inline line: "Update Miko Crew on MacBook Pro to show this task's browser here."
   The card's door and the record's Open still open the task's browser view, which shows the stopped panel's shape in place of a page (`browserShownThereWords`), with that line over "Until then, only a window on MacBook Pro can show it.", and no Open again.
 
 ## Leave, and Remove at the other Mac
@@ -800,8 +800,8 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
 - `tests/e2e/update-channels.spec.ts`, "a Mac controlling a newer Firstmate on another Mac is offered its own update": the other Mac's newer contract named in the top bar, this Mac's own offer there, its release page opened here, and the other Mac offered nothing.
 - `src/main/shell.test.ts`, "a Mac that controls another and runs its work": joining with a link for a Mac keeps the grant for its work and sets it up in the background, a refused background named on the window and told to the home and set up again on the home's Fix it, an older home told nothing while the window still names it, a lost grant written again at the first connection after a launch, nothing set up again for a Mac its home removed while its app was closed, a Mac a command added opens as a view with its work's grant and never again as the device it left, and a grant that only runs work stays the work's; `src/core/helper/fromWindow.test.ts` and `src/core/helper/workSetup.test.ts` the work folder's side, each reason on real folders.
 - `tests/e2e/devices-work-setup.spec.ts`: a Mac joins by a link while a stand-in service manager refuses its first start; the window's notice and the home's Devices row name the reason, with Fix it on the row, and Try again on the window, pressed from the keyboard, brings its work into reach.
-- `tests/e2e/view-home-moved.spec.ts`: the other Mac starts again at another address, which no address the window keeps names; the window refuses another computer announcing Infinitary with a key of its own, comes back by the other Mac's announcement, keeps its new address, and that Mac pairs nothing new.
-- `tests/e2e/view.spec.ts`, "a Mac joined at its first launch also runs that Mac's work": the home standing in another Mac for each app, a link pasted at first launch joins a Mac that controls and, its work started, is in reach to run work; a Mac a command added opens Infinitary there and controls with no first launch and no new link, and its Leave says it stops its work too.
+- `tests/e2e/view-home-moved.spec.ts`: the other Mac starts again at another address, which no address the window keeps names; the window refuses another computer announcing Miko Crew with a key of its own, comes back by the other Mac's announcement, keeps its new address, and that Mac pairs nothing new.
+- `tests/e2e/view.spec.ts`, "a Mac joined at its first launch also runs that Mac's work": the home standing in another Mac for each app, a link pasted at first launch joins a Mac that controls and, its work started, is in reach to run work; a Mac a command added opens Miko Crew there and controls with no first launch and no new link, and its Leave says it stops its work too.
 - `src/core/devices/firstMates.test.ts`: the list saved whole, `home.json` kept for an older version and none on a computer with its own first mate, an older version's join and leave followed, and the fallback after losing the shown one; its bounded check runs every sequence of up to four steps, each cut short at every write or delete, and holds that a cut-short save leaves the list as before or after, that leaving one never changes another's grant, that work runs for at most one, and that the shown one is always kept.
 - `src/main/shell.firstMates.test.ts`, "several first mates on one computer": a join beside a used first mate keeps its core and joins as one that only controls, switching to and from it, its own card's notification showing it, a link kept to the first mate not shown that hears the window is not in front and whether someone is here and is shown with no new dial, that only the shown one hears the window is in front (a bounded check over every order of up to four front changes and switches, from a computer hosting its own first mate and from one with none), one look kept across a switch on a computer with none of its own, whose top entry kept in the background carries on as its work's entry when removed there, a click on a card posted before a switch showing its first mate, its reach read from its link, Update app pressed on its row there catching it up, its switch of this computer's built-in Tailscale answered there while every other window ask is not, its cards posted here under its own switch with its name and a click showing it, its removal forgetting it alone, the window opening on the last one shown, Leave of one keeping the other, an older first mate's refusal of `controls` joining as before with no work set up, its own first mate's pushes kept out of the window while another is shown, its own list, Remove and look kept with its own first mate then, and whether a join keeps the others; `src/main/shell.besideFirstMates.test.ts` the same beside a command's first mate - a link to the other kept first mate that answers, a switch to it and back while the command's first mate keeps running and its pushes stay out, the window opening on the last one shown, Leave of one not shown, a refused switch saying why, and that only the shown first mate, the command's included, hears the window is in front (a bounded check over every order of up to four front changes and switches); `src/renderer/src/settings/FirstMatesSection.test.tsx` Leave on every other computer's row and a refused switch's words on its row; `src/core/devices/pairing.test.ts` the home's side of `controls`; `src/renderer/src/app/firstMateWords.test.ts` the message box's words put back for the first mate they were typed for.
 - `src/main/shell.signIn.test.ts`: a computer with no first mate of its own joins another by its address over a real SSH server, signing in with the shell's own store, which keeps the yes in `sign-in/`; the join keeps the first mate it controlled beside it, never starts its own first mate again, and the next ask goes straight to a link.

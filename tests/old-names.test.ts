@@ -3,7 +3,7 @@ import { classify, oldNamesIn } from "../scripts/old-names";
 
 /**
  * The old-name ledger (step 8 of the Infinitary rename, FI3-1780's plan:
- * "a ledger that classifies every remaining old name"; docs/infinitary-rename.md).
+ * "a ledger that classifies every remaining old name"; docs/miko-crew-rename.md).
  * `pnpm check` runs it over the tree; here, what it says of one line.
  */
 describe("the old-name ledger", () => {
@@ -70,7 +70,7 @@ describe("the old-name ledger", () => {
     ).toEqual([["Firstmate 3000", "identity"]]);
     expect(
       classOf(
-        ".claude/skills/infinitary-design/copy/Vocabulary.prompt.md",
+        ".claude/skills/miko-crew-design/copy/Vocabulary.prompt.md",
         "| Firstmate 3000, FM3000, Firstmate, for the app | Infinitary, the app's name |",
       ),
     ).toEqual([

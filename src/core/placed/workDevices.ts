@@ -175,12 +175,12 @@ export class WorkDevices {
     await this.link?.moved?.(payload);
   }
 
-  /** Tells every connected device this computer is going to sleep (`inf:home:goodbye`). */
+  /** Tells every connected device this computer is going to sleep (`miko:home:goodbye`). */
   async tellGoodbye(): Promise<void> {
     await this.link?.goodbye?.();
   }
 
-  /** Tells every connected device where this home's copies would answer (`inf:home:routes`). */
+  /** Tells every connected device where this home's copies would answer (`miko:home:routes`). */
   async tellRoutes(): Promise<void> {
     await this.link?.routes?.();
   }

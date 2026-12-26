@@ -39,7 +39,7 @@ const card = (id: string, title: string, body: string): Card => ({
 
 test("a card too large to run its drawings opens with its words, and a long title still mounts", async () => {
   expect(LONG_TITLE.length).toBeGreaterThan(FRAME_TITLE_MAX);
-  const userDataDir = scratchDir("infinitary-card-too-large-");
+  const userDataDir = scratchDir("miko-crew-card-too-large-");
   const db = openDatabase(userDataDir);
   try {
     const cards = new CardStore(db);

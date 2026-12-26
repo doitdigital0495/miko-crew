@@ -43,7 +43,7 @@ function stall(index: number, frames: FreezeLine["frames"], wallMs: number): Fre
 
 describe("the per-version freeze tally", () => {
   it("summarizes all of a version's stalls over its runs once, when the next version first starts", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-"), "freeze-tally.json");
     // Two runs of the old version, 600 stalls between them: more than the
     // 500-line record keeps.
     let index = 0;
@@ -104,7 +104,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("keeps the current version's stalls across its own restarts", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-same-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-same-"), "freeze-tally.json");
     const first = new FreezeTally(path, OLD, build(OLD));
     first.startRun();
     first.add(stall(0, FEED, 180));
@@ -122,7 +122,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("answers nothing for a version that ran without a stall", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-quiet-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-quiet-"), "freeze-tally.json");
     const quiet = new FreezeTally(path, OLD, build(OLD));
     quiet.startRun();
     quiet.stop();
@@ -135,7 +135,7 @@ describe("the per-version freeze tally", () => {
   // 48 MB, and rewriting it ended the app with "JavaScript heap out of memory".
   // The old app's file is one line of JSON holding every path.
   it("cuts a large tally an earlier app left to the paths with the most time, and still counts every stall", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-large-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-large-"), "freeze-tally.json");
     const paths = LOCATIONS_KEPT + LOCATIONS_SLACK * 3;
     // A name with quotes, brackets and a longer character, as a computed method's can have.
     const name = 'get ["a]}\\"] é';
@@ -196,7 +196,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("keeps the bound and the dropped counts over restarts of one version", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-bound-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-bound-"), "freeze-tally.json");
     const each = LOCATIONS_KEPT + LOCATIONS_SLACK + 1;
     for (const run of [0, 1]) {
       const tally = new FreezeTally(path, OLD, build(OLD));
@@ -223,7 +223,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("starts empty from a file cut short", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-cut-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-cut-"), "freeze-tally.json");
     const old = new FreezeTally(path, OLD, build(OLD));
     old.add(stall(0, FEED, 180));
     old.stop();
@@ -246,7 +246,7 @@ describe("the per-version freeze tally", () => {
     ["bytes after its end", (list: string) => `${list}\0\0`],
     ["a stall no location holds", (list: string) => list.replace('"stalls":2', '"stalls":3')],
   ])("starts empty from a file with %s", async (_, damage) => {
-    const path = join(scratchDir("infinitary-freeze-tally-damaged-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-damaged-"), "freeze-tally.json");
     const old = new FreezeTally(path, OLD, build(OLD));
     old.add(stall(1, FEED, 180));
     old.add(stall(2, TASK_NAME, 120));
@@ -261,7 +261,7 @@ describe("the per-version freeze tally", () => {
   });
 
   it("starts empty from a file listing a location again after the bound cut it", async () => {
-    const path = join(scratchDir("infinitary-freeze-tally-again-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-again-"), "freeze-tally.json");
     const paths = LOCATIONS_KEPT + LOCATIONS_SLACK;
     const old = new FreezeTally(path, OLD, build(OLD));
     for (let n = 0; n < paths; n += 1)
@@ -286,7 +286,7 @@ describe("the per-version freeze tally", () => {
   // INF-10149, the captain's pick: written whole on the main thread every
   // minute, alpha.131's 8 MB tally held it up to 120 ms on an efficiency core.
   it("leaves the main thread out of writing the tally: its own thread writes each minute's whole file", () => {
-    const path = join(scratchDir("infinitary-freeze-tally-thread-"), "freeze-tally.json");
+    const path = join(scratchDir("miko-crew-freeze-tally-thread-"), "freeze-tally.json");
     const serialized = vi.spyOn(JSON, "stringify");
     try {
       const tally = new FreezeTally(path, OLD, build(OLD));

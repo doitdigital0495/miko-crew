@@ -31,7 +31,7 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
  * the three task reads joined in task-system P3).
  *
  * A read is host-pushed app data a plugin frame may subscribe to by NAME.
- * The frame never holds IPC, never sees `window.infinitary`, and never
+ * The frame never holds IPC, never sees `window.mikocrew`, and never
  * composes a query: it names a catalog entry its manifest declared, hands
  * over args the entry's own schema bounds, and the host executes and
  * pushes. Every entry maps to a `surface: "core"` channel of the contract
@@ -51,7 +51,7 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
 
 export type ReadInvalidation<A> = {
   events?: (event: FmEvent, args: A) => boolean;
-  pushes?: readonly Exclude<CorePushChannel, "inf:event">[];
+  pushes?: readonly Exclude<CorePushChannel, "miko:event">[];
   /**
    * A push whose payload IS this read's value: the host hands it to every
    * subscriber as it arrives instead of re-reading (no second coalescing
@@ -59,7 +59,7 @@ export type ReadInvalidation<A> = {
    * from the same query the read runs. Only for an argument-less read whose
    * channel answers with exactly the pushed shape.
    */
-  valueFromPush?: Exclude<CorePushChannel, "inf:event">;
+  valueFromPush?: Exclude<CorePushChannel, "miko:event">;
   /**
    * A push that carries a CHANGE to this read's value (task-system P5):
    * the host folds it onto the value the subscriber already holds with
@@ -68,7 +68,7 @@ export type ReadInvalidation<A> = {
    * held yet), which is the host's cue to re-run the read instead.
    */
   deltaFromPush?: {
-    channel: Exclude<CorePushChannel, "inf:event">;
+    channel: Exclude<CorePushChannel, "miko:event">;
     apply: (current: unknown, delta: unknown) => unknown | null;
   };
   /** Reproject held raw values on local presentation changes, without changing the delta base. */
@@ -211,11 +211,11 @@ const OBSERVE_LIVE_EVENTS: ReadonlySet<FmEvent["type"]> = new Set([
 
 export const readCatalog = {
   "computers.resources": entry({
-    channel: "inf:computers:resources",
+    channel: "miko:computers:resources",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
-      valueFromPush: "inf:computers:resources",
+      valueFromPush: "miko:computers:resources",
       // Renew the shared core source's demand lease, never sample per subscription.
       pollMs: RESOURCE_DEMAND_RENEW_MS,
     },
@@ -223,7 +223,7 @@ export const readCatalog = {
       "Current CPU, memory and disk readings for the computers that run work, with age or why unavailable.",
   }),
   "observe.sessions": entry({
-    channel: "inf:observe:sessions",
+    channel: "miko:observe:sessions",
     args: noArgs,
     toRequest: () => [],
     invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2_000 },
@@ -231,7 +231,7 @@ export const readCatalog = {
       "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md).",
   }),
   "observe.session": entry({
-    channel: "inf:observe:detail",
+    channel: "miko:observe:detail",
     args: sessionArgs,
     toRequest: (args) => [args.id],
     invalidate: {
@@ -246,7 +246,7 @@ export const readCatalog = {
     description: "One session's header and transcript, read from its file.",
   }),
   "observe.live": entry({
-    channel: "inf:observe:live",
+    channel: "miko:observe:live",
     args: sessionArgs,
     toRequest: (args) => [args.id],
     invalidate: {
@@ -260,7 +260,7 @@ export const readCatalog = {
   // trail of a catalog change; next runs and history move with the clock,
   // so the read also refreshes while the section is open.
   "automation.list": entry({
-    channel: "inf:automation:list",
+    channel: "miko:automation:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -272,7 +272,7 @@ export const readCatalog = {
   // Kept running (docs/leftover-programs.md, "Kept running"): a close keeps
   // a job and writes its timeline line; a Remove's trail is a feed line.
   "automation.kept": entry({
-    channel: "inf:automation:kept",
+    channel: "miko:automation:kept",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -293,7 +293,7 @@ export const readCatalog = {
   // opening or closing, an approval carried to a new version - and a task's
   // key and title come with it.
   "batches.list": entry({
-    channel: "inf:batches:list",
+    channel: "miko:batches:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -315,7 +315,7 @@ export const readCatalog = {
   }),
   // A delivery is handled when a Firstmate turn ends, which no feed line says.
   "automation.history": entry({
-    channel: "inf:automation:history",
+    channel: "miko:automation:history",
     args: z.strictObject({ id: z.string().min(1) }),
     toRequest: (args) => [args.id],
     invalidate: {
@@ -331,7 +331,7 @@ export const readCatalog = {
   // A rule's notes change by the captain's save, whose catalog trail is
   // read at once, or by a crewmate's report, which the poll reads.
   "automation.notes": entry({
-    channel: "inf:automation:notes",
+    channel: "miko:automation:notes",
     // Every version unless only the newest is asked for.
     args: z.strictObject({
       id: z.string().min(1),
@@ -348,20 +348,20 @@ export const readCatalog = {
   // Settings → Usage (docs/usage.md): re-read when a model response is
   // recorded or a task changes, so the tab keeps up while it is open.
   "usage.summary": entry({
-    channel: "inf:usage:summary",
+    channel: "miko:usage:summary",
     args: usageQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["miko:tasks", "miko:tasks:delta"],
     },
     description:
       "Recorded model usage by period and kind of work, in tokens and estimated dollars.",
   }),
   // Read on opening and every minute: the setup lives in files and a shell the app does not watch.
   "usage.reporting": entry({
-    channel: "inf:usage:reporting",
+    channel: "miko:usage:reporting",
     args: noArgs,
     toRequest: () => [],
     invalidate: { pollMs: 60_000 },
@@ -370,25 +370,25 @@ export const readCatalog = {
       "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → Intelligence, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again.",
   }),
   "usage.tasks": entry({
-    channel: "inf:usage:tasks",
+    channel: "miko:usage:tasks",
     args: usageTasksQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["miko:tasks", "miko:tasks:delta"],
     },
     description:
       "Tasks with recorded usage by period and kind of work, ordered by creation time or estimated cost, and their count.",
   }),
   "usage.taskCosts": entry({
-    channel: "inf:usage:task-costs",
+    channel: "miko:usage:task-costs",
     args: usageTaskCostsQuerySchema,
     toRequest: (args) => [args],
     invalidate: {
       events: (event) =>
         event.type === "turn_end" || (event.type === "tool_end" && event.usage !== undefined),
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["miko:tasks", "miko:tasks:delta"],
     },
     // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
     description:
@@ -397,7 +397,7 @@ export const readCatalog = {
   // Usage's Wrapped numbers also count answered cards and merged changes,
   // so a card's answer re-reads them too.
   "usage.wrapped": entry({
-    channel: "inf:usage:wrapped",
+    channel: "miko:usage:wrapped",
     args: usageWrappedQuerySchema,
     toRequest: (args) => [args],
     // Read on open and on a period change, then slowly: it scans the period's
@@ -416,35 +416,35 @@ export const readCatalog = {
   // one refused. The push IS the snapshot the core pushes on every
   // reconcile, so the read takes it as its value.
   "personal.mounts": entry({
-    channel: "inf:plugins:personal:list",
+    channel: "miko:plugins:personal:list",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { valueFromPush: "inf:plugins:personal" },
+    invalidate: { valueFromPush: "miko:plugins:personal" },
     description: "The personal panels the core has mounted, with their state (dev-only).",
   }),
   "quota.snapshot": entry({
-    channel: "inf:quota:snapshot",
+    channel: "miko:quota:snapshot",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { pushes: ["inf:quota"] },
+    invalidate: { pushes: ["miko:quota"] },
     description: "The latest quota reading across signed-in accounts.",
   }),
   "feed.recent": entry({
-    channel: "inf:feed:recent",
+    channel: "miko:feed:recent",
     args: noArgs,
     toRequest: (_args, grant) => (grant.panel ? [{ panel: true }] : []),
     invalidate: { events: changesFeed },
     description: "The persisted activity feed, oldest first.",
   }),
   "crew.counts": entry({
-    channel: "inf:crew:counts",
+    channel: "miko:crew:counts",
     args: noArgs,
     toRequest: () => [],
     invalidate: { events: (event) => event.type === "crew_counts" },
     description: "Live crew strip counts.",
   }),
   "repos.list": entry({
-    channel: "inf:repos:list",
+    channel: "miko:repos:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -459,7 +459,7 @@ export const readCatalog = {
       "The managed fleet. Setup, settings and removal are `app_change` lines shared with Settings.",
   }),
   "update.status": entry({
-    channel: "inf:update:status",
+    channel: "miko:update:status",
     args: noArgs,
     toRequest: () => [],
     invalidate: { pollMs: 60_000 },
@@ -473,7 +473,7 @@ export const readCatalog = {
   // the write) rather than re-reading on every task event; a detail
   // re-reads only when ITS task changes or gains a timeline event.
   "tasks.board": entry({
-    channel: "inf:tasks:board",
+    channel: "miko:tasks:board",
     // `closed: false` asks for the board without its closed rows: a reader
     // that has no use for them yet, so a view's first read stays light.
     args: z.strictObject({ closed: z.literal(false).optional() }),
@@ -485,7 +485,7 @@ export const readCatalog = {
     },
     invalidate: {
       presentation: true,
-      valueFromPush: "inf:tasks",
+      valueFromPush: "miko:tasks",
       // A newer board, or the whole board where a lesser one is held, is news.
       sameValue: (current, next) => {
         const held = current as TaskBoard;
@@ -496,7 +496,7 @@ export const readCatalog = {
       // After the first push the core pushes what changed; the executor
       // folds it onto the board it holds, and a gap re-reads.
       deltaFromPush: {
-        channel: "inf:tasks:delta",
+        channel: "miko:tasks:delta",
         apply: (current, delta) =>
           applyTaskBoardDelta(current as TaskBoard, delta as TaskBoardDelta),
       },
@@ -505,13 +505,13 @@ export const readCatalog = {
       "The live task board: open, underway, and recently closed work. `closed: false` leaves out the closed rows a reader has no use for yet.",
   }),
   "tasks.detail": entry({
-    channel: "inf:tasks:detail",
+    channel: "miko:tasks:detail",
     args: taskArgs,
     toRequest: (args, grant) => (grant.panel ? [args.id, { panel: true }] : [args.id]),
     invalidate: {
       presentation: true,
       // A card closing or leaving changes the record's Cards row too.
-      pushes: ["inf:tasks", "inf:tasks:delta", "inf:cards"],
+      pushes: ["miko:tasks", "miko:tasks:delta", "miko:cards"],
       // Its own browser's fact moves on every command the crewmate runs,
       // and so does its Now line, which a card's thread shows while the
       // crewmate works on the captain's reply (INF-990 friction 3).
@@ -539,7 +539,7 @@ export const readCatalog = {
   // home without those answers sends the whole transcript, which
   // `sameValue` drops when it did not move.
   "tasks.crewmate": entry({
-    channel: "inf:tasks:crewmate",
+    channel: "miko:tasks:crewmate",
     args: taskArgs,
     toRequest: (args, _grant, held) => (held === undefined ? [args.id] : [args.id, held]),
     held: {
@@ -558,7 +558,7 @@ export const readCatalog = {
   }),
   // What the crewmate is writing in its running turn, before its session holds it.
   "tasks.crewmate.live": entry({
-    channel: "inf:tasks:crewmate:live",
+    channel: "miko:tasks:crewmate:live",
     args: taskArgs,
     toRequest: (args) => [args.id],
     invalidate: {
@@ -572,30 +572,30 @@ export const readCatalog = {
   // Typed text finds closed work the board no longer lists (FI3-579 piece
   // 3). Re-read when the board changes, so a dropped task appears at once.
   "tasks.search": entry({
-    channel: "inf:tasks:search",
+    channel: "miko:tasks:search",
     args: z.strictObject({ query: z.string().max(200) }),
     toRequest: (args) => [args.query],
-    invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
+    invalidate: { pushes: ["miko:tasks", "miko:tasks:delta"] },
     description: "Closed work older than the board's window, or dropped, matching typed text.",
   }),
   // The tasks the window's words name by exact key, live or closed at any
   // age (INF-3896): one request for every key the board does not list.
   "tasks.keys": entry({
-    channel: "inf:tasks:keys",
+    channel: "miko:tasks:keys",
     args: z.strictObject({
       keys: z.array(z.string().min(1).max(64)).min(1).max(TASK_KEYS_PER_READ),
     }),
     toRequest: (args) => [args.keys],
-    invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
+    invalidate: { pushes: ["miko:tasks", "miko:tasks:delta"] },
     description: "Recorded tasks, live or closed at any age, with exactly these keys.",
   }),
   "projects.list": entry({
-    channel: "inf:projects:list",
+    channel: "miko:projects:list",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
       presentation: true,
-      pushes: ["inf:tasks", "inf:tasks:delta"],
+      pushes: ["miko:tasks", "miko:tasks:delta"],
       events: (event) =>
         event.type === "repo_setup" ||
         event.type === "repo_configured" ||
@@ -610,10 +610,10 @@ export const readCatalog = {
   // re-read when a sign-in changes and every five minutes while a panel
   // shows it. Not signed in, it answers empty and says so.
   "forge.changes": entry({
-    channel: "inf:forges:changes",
+    channel: "miko:forges:changes",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { pushes: ["inf:forges"], pollMs: 300_000 },
+    invalidate: { pushes: ["miko:forges"], pollMs: 300_000 },
     description:
       "Your open pull requests where your projects live, newest first, with their checks.",
   }),
@@ -624,7 +624,7 @@ export const readCatalog = {
   // each before it opens the collection. Re-read after a write and when a
   // project comes or goes; a finding's sources are checked again then.
   "knowledge.collections": entry({
-    channel: "inf:knowledge:collections",
+    channel: "miko:knowledge:collections",
     args: noArgs,
     toRequest: () => [],
     invalidate: {
@@ -634,7 +634,7 @@ export const readCatalog = {
       "Each knowledge collection, private first, with its concepts, findings and directions counted.",
   }),
   "knowledge.graph": entry({
-    channel: "inf:knowledge:graph",
+    channel: "miko:knowledge:graph",
     args: knowledgeGraphArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
@@ -642,14 +642,14 @@ export const readCatalog = {
       "One collection's concepts and their connections, at most 75 and 200, with what was left out.",
   }),
   "knowledge.concepts": entry({
-    channel: "inf:knowledge:concepts",
+    channel: "miko:knowledge:concepts",
     args: knowledgeConceptsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "A page of one collection's concepts, by name or as typed words find them.",
   }),
   "knowledge.findings": entry({
-    channel: "inf:knowledge:findings",
+    channel: "miko:knowledge:findings",
     args: knowledgeFindingsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
@@ -657,14 +657,14 @@ export const readCatalog = {
       "A page of one collection's findings with their standing, filtered for rechecking or differing evidence.",
   }),
   "knowledge.entry": entry({
-    channel: "inf:knowledge:entry",
+    channel: "miko:knowledge:entry",
     args: knowledgeEntryArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "One concept or finding whole: its evidence, checks, history and declared uses.",
   }),
   "knowledge.directions": entry({
-    channel: "inf:knowledge:directions",
+    channel: "miko:knowledge:directions",
     args: knowledgeDirectionsArgsSchema,
     toRequest: (args) => [args],
     invalidate: {
@@ -673,7 +673,7 @@ export const readCatalog = {
     description: "Standing directions for one project, with their origin, never ordinary findings.",
   }),
   "knowledge.direction": entry({
-    channel: "inf:knowledge:direction",
+    channel: "miko:knowledge:direction",
     args: knowledgeDirectionArgsSchema,
     toRequest: (args) => [args],
     invalidate: {
@@ -685,14 +685,14 @@ export const readCatalog = {
   // work declared it used, for its record: re-read after a write, as the
   // browser's are.
   "knowledge.refs": entry({
-    channel: "inf:knowledge:refs",
+    channel: "miko:knowledge:refs",
     args: knowledgeRefsArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
     description: "The concepts and findings among the ids a card names, with where each stands.",
   }),
   "knowledge.uses": entry({
-    channel: "inf:knowledge:uses",
+    channel: "miko:knowledge:uses",
     args: knowledgeUsesArgsSchema,
     toRequest: (args) => [args],
     invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
@@ -704,10 +704,10 @@ export const readCatalog = {
   // own controls and by the Firstmate's `personalize` tool alike; every
   // write pushes the whole value, so the read takes the push as its own.
   "shell.preferences": entry({
-    channel: "inf:shell:preferences",
+    channel: "miko:shell:preferences",
     args: noArgs,
     toRequest: () => [],
-    invalidate: { valueFromPush: "inf:shell:preferences" },
+    invalidate: { valueFromPush: "miko:shell:preferences" },
     description:
       "The theme, the rail layout, and the panels switch the host applies for the captain.",
   }),
@@ -716,11 +716,11 @@ export const readCatalog = {
   // never a line without one. A look change pushes the whole preferences;
   // every other catalog change leaves a `personalized` line.
   "settings.current": entry({
-    channel: "inf:settings:current",
+    channel: "miko:settings:current",
     args: z.strictObject({ names: panelSettingNamesSchema }),
     toRequest: (args) => [args.names],
     invalidate: {
-      pushes: ["inf:shell:preferences"],
+      pushes: ["miko:shell:preferences"],
       events: (event) => event.type === "personalized",
       sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
     },
@@ -738,12 +738,12 @@ export const readCatalog = {
   // (src/core/sql/sqlEngine.ts), and an answer that says the same thing is
   // not delivered again.
   sql: entry({
-    channel: "inf:sql:query",
+    channel: "miko:sql:query",
     args: sqlQuerySchema,
     toRequest: (args, grant) => [{ ...args, views: [...(grant.sql ?? [])] as never }],
     invalidate: {
       events: () => true,
-      pushes: ["inf:quota"],
+      pushes: ["miko:quota"],
       sameValue: sameSqlAnswer,
     },
     description: "A read-only SQL query over the published views of the app's record.",

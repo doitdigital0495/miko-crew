@@ -18,11 +18,11 @@ import { openSize, openWindow } from "./window";
 test("a move that ends keeps its words and buttons inside the panel", async () => {
   const bridge = fakeBridge(freshHome());
   const label = deviceLabel(MINI);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:ready", { deviceId: "mini", name: label, gaps: [] });
+  bridge.answer("miko:devices:list", [AIR, MINI]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:home-move:ready", { deviceId: "mini", name: label, gaps: [] });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -38,7 +38,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
   const holding = `Your first mate stopped, and is waiting for ${label} to answer.`;
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, {
       stage: "arriving",
       text: holding,
@@ -59,7 +59,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
     .toBe(m.settingsDevicesMoveKeepWaiting());
   await userEvent.keyboard("{Enter}");
   await gone("[data-home-move-sure]");
-  expect(bridge.requests("inf:home-move:start-here")).toHaveLength(0);
+  expect(bridge.requests("miko:home-move:start-here")).toHaveLength(0);
 
   // Section: a move the old home picks up again after it relaunched knows
   // only that it reached the start: every earlier step reads done with no
@@ -71,7 +71,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   );
   const starting = `Starting your first mate on ${label}.`;
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, { stage: "arriving", text: starting, move: { steps: resumed } }),
   );
   await expect.poll(() => rowOf(offer, "start").dataset.state).toBe("now");
@@ -88,7 +88,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   // Section: a cancel heads the panel as stopped and says the move's own words.
   const cancelled = `The move to ${label} was cancelled. Your first mate stays here.`;
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, {
       stage: "cancelled",
       text: cancelled,
@@ -104,7 +104,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   const why = `Your first mate could not move to ${label}, and stays here. The copy failed.`;
   const failed = copying({ state: "failed" });
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, { stage: "failed", text: why, move: { startedAt: STARTED, steps: failed } }),
   );
   const panel = await shown('[data-home-move="mini"] [data-home-move-panel]');
@@ -124,7 +124,7 @@ test("a move that ends keeps its words and buttons inside the panel", async () =
   // Section: moved: the move's words head it at 100%, every step done.
   const moved = `Your first mate now runs on ${label}.`;
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, {
       stage: "moved",
       text: moved,

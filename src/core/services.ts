@@ -189,7 +189,7 @@ export async function createServices(
         userAgent: policyUserAgent(host.app.version),
       },
     }));
-  const stopPolicyPush = policy.subscribe((current) => emit("inf:policy", current));
+  const stopPolicyPush = policy.subscribe((current) => emit("miko:policy", current));
   const yesAtHome = startLocalYes({ paths, host, policy, emit, devices: () => devices });
   const saidPolicies = new SaidPolicies();
   // A journey's Claude Code policy, read where the organization's
@@ -308,7 +308,7 @@ export async function createServices(
     host,
     paths,
     repos,
-    push: (view) => emit("inf:forges", view),
+    push: (view) => emit("miko:forges", view),
     beforeAct,
   });
   startTimings.mark("forges");
@@ -480,7 +480,7 @@ export async function createServices(
         placedWork.observe("home", snapshot);
         onQuotaRefreshed();
         reconcileFirstRun();
-        emit("inf:quota", snapshot);
+        emit("miko:quota", snapshot);
       }),
     allowanceReaderOffers: () => settings.allowanceReaderOffers(),
     step,
@@ -755,7 +755,7 @@ export async function createServices(
     forgetLinks: (connection) =>
       integrationSecrets?.forgetLinksForConnection(connection) ?? Promise.resolve([]),
     rejoinLinks: () => integrationSecrets?.rejoinLinks() ?? Promise.resolve(),
-    onOnePasswordChanged: () => emit("inf:secrets:changed", {}),
+    onOnePasswordChanged: () => emit("miko:secrets:changed", {}),
     computerName: () => devices.names.own() ?? sourceComputer,
     ...(options.humanScreen ? { screen: options.humanScreen } : {}),
   });
@@ -869,7 +869,7 @@ export async function createServices(
     devices: () => devices.list(),
     homeName,
     now: ticker.now,
-    onPhone: () => emit("inf:window:captain-on-phone", {}),
+    onPhone: () => emit("miko:window:captain-on-phone", {}),
   });
   // What a /feedback report's command reads and keeps (docs/feedback.md).
   const feedbackHost = startHomeFeedback({
@@ -887,7 +887,7 @@ export async function createServices(
     timeline,
     githubGateway,
   });
-  const cardDrafts = new CardDrafts(db, (draft) => emit("inf:cards:draft", draft));
+  const cardDrafts = new CardDrafts(db, (draft) => emit("miko:cards:draft", draft));
   // The search services the person adds with their own keys and the routed search (docs/web-search.md).
   const { webSearchKeys, webSearch } = openHomeWebSearch({
     keys: integrationKeys,

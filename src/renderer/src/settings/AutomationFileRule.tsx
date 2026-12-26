@@ -36,7 +36,7 @@ export function FileRuleSource({ rule }: { rule: AutomationRule }) {
 /**
  * A change to the rule's files the captain did not merge: what runs now
  * beside what the file says, and Apply, which takes the change at the
- * commit shown (`inf:automation:apply`). A change that moved since is
+ * commit shown (`miko:automation:apply`). A change that moved since is
  * refused, so Apply never takes text this view did not show.
  */
 export function FileRulePending({
@@ -54,7 +54,7 @@ export function FileRulePending({
     setBusy(true);
     setError(null);
     try {
-      onApplied(await window.infinitary.automation.apply(rule.id, pending.commit));
+      onApplied(await window.mikocrew.automation.apply(rule.id, pending.commit));
     } catch (caught) {
       setError(messageOf(caught));
     } finally {

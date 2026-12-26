@@ -596,7 +596,7 @@ export class ProjectSetups {
     this.waitingForSignIn.delete(key);
     let repo: RepoView;
     try {
-      const result = await dispatch("inf:repos:setup", [choice.spec]);
+      const result = await dispatch("miko:repos:setup", [choice.spec]);
       if (!result.created) {
         return { outcome: "already", name: result.repo.name, repoId: result.repo.id };
       }
@@ -627,14 +627,14 @@ export class ProjectSetups {
     const unsaved: string[] = [];
     if (Object.keys(patch).length > 0) {
       try {
-        repo = await dispatch("inf:repos:configure", [repo.id, patch as RepoPolicyPatch]);
+        repo = await dispatch("miko:repos:configure", [repo.id, patch as RepoPolicyPatch]);
       } catch (error) {
         unsaved.push(errorText(error));
       }
     }
     if (choice.runsOn !== repo.runsOn && runsHereOnly(repo) === null) {
       try {
-        repo = await dispatch("inf:devices:runs-on", [repo.id, choice.runsOn]);
+        repo = await dispatch("miko:devices:runs-on", [repo.id, choice.runsOn]);
       } catch (error) {
         unsaved.push(errorText(error));
       }
@@ -809,7 +809,7 @@ function leading(words: string): string {
  * question at the start of the line, its control at the end, a hairline above.
  */
 function row(legend: string, control: string, optionsOnly = true): string {
-  return `<fieldset${optionsOnly ? " data-inf-options-only" : ""} style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin: 0; padding: var(--space-2) 0; border: none; border-top: 1px solid var(--line-1); border-radius: 0"><legend style="float: inline-start; padding: 0">${escapeCardText(legend)}</legend>${control}</fieldset>`;
+  return `<fieldset${optionsOnly ? " data-miko-options-only" : ""} style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin: 0; padding: var(--space-2) 0; border: none; border-top: 1px solid var(--line-1); border-radius: 0"><legend style="float: inline-start; padding: 0">${escapeCardText(legend)}</legend>${control}</fieldset>`;
 }
 
 function radios(
@@ -824,11 +824,11 @@ function radios(
         `<label style="margin: 0"><input type="radio" name="${name}" value="${option.value}"${option.value === checked ? " checked" : ""}> ${escapeCardText(option.label)}</label>`,
     )
     .join("");
-  return row(legend, `<div class="inf-row" style="gap: var(--space-4)">${labels}</div>`);
+  return row(legend, `<div class="miko-row" style="gap: var(--space-4)">${labels}</div>`);
 }
 
 function fact(key: string, value: string, mono = false): string {
-  return `<div class="inf-fact"><span class="inf-fact-k">${escapeCardText(key)}</span><span class="inf-fact-v${mono ? " inf-mono" : ""}">${escapeCardText(value)}</span></div>`;
+  return `<div class="miko-fact"><span class="miko-fact-k">${escapeCardText(key)}</span><span class="miko-fact-v${mono ? " miko-mono" : ""}">${escapeCardText(value)}</span></div>`;
 }
 
 const NEW_PROJECT_LABEL = "A new project";
@@ -895,7 +895,7 @@ function settingRows(
   const runsOn = checked.origin
     ? row(
         WORDS.runsOn,
-        `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-inf-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
+        `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-miko-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
         false,
       )
     : "";
@@ -1001,7 +1001,7 @@ export function setupCard(
       body: [
         `${cardWordsMark([titleSaid, startSaid, notNowSaid])}${saidMark(leadSaid, "p")}`,
         left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
-        `<div class="inf-facts">${facts.join("")}</div>`,
+        `<div class="miko-facts">${facts.join("")}</div>`,
         startsGit,
         `<details data-setup-settings style="margin-top: var(--space-3)"><summary style="cursor: pointer">${saidMark(suggestedSaid, "span")}</summary><div style="margin-top: var(--space-2); border-bottom: 1px solid var(--line-1)">${settings.join("")}</div></details>`,
       ]
@@ -1035,7 +1035,7 @@ export function setupCard(
           ? `<p>Your first mate asks to add the repository <b>${escapeCardText(offer.name)}</b> to your project <b>${escapeCardText(into.name)}</b>. Its tasks take the key ${escapeCardText(into.key)}. Nothing changes until you click ${WORDS.addInto}.</p>`
           : `<p>Your first mate asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
       left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
-      `<div class="inf-facts">${facts.join("")}</div>`,
+      `<div class="miko-facts">${facts.join("")}</div>`,
       startsGit,
       `<div style="margin-top: var(--space-3); border-bottom: 1px solid var(--line-1)">${settings.join("")}</div>`,
     ]
@@ -1098,16 +1098,16 @@ export function batchSetupCard(
         `<div style="flex: 1 1 auto; min-width: 0">`,
         `<label for="setup-include-${item.token}" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; margin: 0; cursor: pointer">`,
         `<b>${escapeCardText(item.name)}</b>`,
-        `<span class="inf-mono inf-muted" style="font-size: 11px; overflow-wrap: anywhere">${escapeCardText(source)}</span>`,
+        `<span class="miko-mono miko-muted" style="font-size: 11px; overflow-wrap: anywhere">${escapeCardText(source)}</span>`,
         `</label>`,
         note
-          ? `<div class="inf-muted" style="font-size: 12px; margin-top: 2px">${escapeCardText(note)}</div>`
+          ? `<div class="miko-muted" style="font-size: 12px; margin-top: 2px">${escapeCardText(note)}</div>`
           : "",
         `<details style="margin-top: var(--space-1)">`,
-        `<summary class="inf-muted" style="font-size: 12px; cursor: pointer"><span>${saidMark(said("projectsSetupBatchSuggested"), "span")}: ${escapeCardText(suggestedValues)}</span></summary>`,
+        `<summary class="miko-muted" style="font-size: 12px; cursor: pointer"><span>${saidMark(said("projectsSetupBatchSuggested"), "span")}: ${escapeCardText(suggestedValues)}</span></summary>`,
         `<div style="margin-top: var(--space-2)">`,
         checked.leftFolder ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
-        `<div class="inf-facts">${facts.join("")}</div>`,
+        `<div class="miko-facts">${facts.join("")}</div>`,
         startsGit,
         `<div style="margin-top: var(--space-2)">${settings.join("")}</div>`,
         `</div>`,
@@ -1128,7 +1128,7 @@ export function batchSetupCard(
     body: [
       `${cardWordsMark([titleSaid, addSaid, notNowSaid])}${saidMark(said("projectsSetupBatchLead"), "p")}`,
       work,
-      `<fieldset data-inf-options-only style="margin: var(--space-3) 0 0; padding: 0; border: none; border-bottom: 1px solid var(--line-1)"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">${saidMark(said("projectsSetupBatchListLegend"), "span")}</legend>${renderedRows}</fieldset>`,
+      `<fieldset data-miko-options-only style="margin: var(--space-3) 0 0; padding: 0; border: none; border-bottom: 1px solid var(--line-1)"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">${saidMark(said("projectsSetupBatchListLegend"), "span")}</legend>${renderedRows}</fieldset>`,
     ]
       .filter(Boolean)
       .join("\n"),

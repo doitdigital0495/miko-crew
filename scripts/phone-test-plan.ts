@@ -80,7 +80,7 @@ export function partPlanPath(built: string, device: PhoneDevice, part: string, s
 // pass checks INF-4210's promises in the Duo's flat poses: closed upright and on its side, and open like a book; open, it
 // turns onto its side and back, and Home's card keeps its place and width like a book (INF-4539). The gate moves the
 // hinge, and turns the open Duo, once through scripts/phone-hinge.ts and fails the part when the Duo does not show it.
-export const PHONE_JOURNEY = "InfinitaryUITests/PhoneJourney";
+export const PHONE_JOURNEY = "MikoCrewUITests/PhoneJourney";
 export type PhoneDevice = "iphone" | "ipad" | "duo";
 /** A row of PHONE_PARTS: the part's name, the journey test or app-hosted class it runs, whether it chooses a library
  * photo, the devices beyond the iPhone it runs on with the reason each needs it, and, where the Duo is one of them,
@@ -184,7 +184,7 @@ export const PHONE_PARTS = [
   { name: "move-reach", test: "testMoveReachFromThePhone", photos: false, keys: true, devices: ["ipad"], why: "Your computer opens as the iPad's own sheet, where Reach it at another address opens its field in the computer's row and is driven by keys" },
   // INF-4794: card pushes, from the one-sentence ask through a sealed card push the test home's real sender posts
   // to its stand-in relay, which the simulator delivers with the relay's words (a simulated push runs no
-  // notification part), to the tap that brings Infinitary back.
+  // notification part), to the tap that brings Miko Crew back.
   { name: "push", test: "testCardPushes", photos: false },
   // INF-5265: one phone keeping two computers, the test home and a second home in a process of its own
   // (tests/helpers/phoneSecondHome.ts): the bar names the one shown, the sheet marks the other and shows it by keys,
@@ -261,7 +261,7 @@ export function phoneExecutionArguments(grades: boolean, allowanceSeconds: numbe
 
 /** INF-1541 piece 1 (the captain's choice "The test code skips Apple's animation wait and checks each target itself"):
  * every journey replaces XCTest's private quiescence wait so no wait asks for the app's animation reply, and prints
- * "Phone animation wait skipped: " once it has (ios/Infinitary/InfinitaryUITests/PhoneAnimationWait.swift); a part whose
+ * "Phone animation wait skipped: " once it has (ios/MikoCrew/MikoCrewUITests/PhoneAnimationWait.swift); a part whose
  * log never says so ran with Apple's wait. `missed` counts XCTest's own line for an animation wait that ran out, which
  * INF-1538's stalled part printed 18 times; the replacement leaves none, so any the gate counts got past it. */
 export function phoneAnimationWaits(output: string): { skipped: boolean; missed: number } {
@@ -277,15 +277,15 @@ export function phoneAnimationWaits(output: string): { skipped: boolean; missed:
  * the crew reveal's geometry and the scene evidence recorder - rather than the app. The rest part skips them; the
  * `tools` selection runs them, on request from a change to those tools. */
 export const PHONE_TOOL_TESTS = [
-  "InfinitaryUITests/PhoneWaitsTests",
-  "InfinitaryUITests/PhoneTargetPixelsTests",
+  "MikoCrewUITests/PhoneWaitsTests",
+  "MikoCrewUITests/PhoneTargetPixelsTests",
   `${PHONE_JOURNEY}/testCrewRevealRejectsRecordedClippingEdge`,
   `${PHONE_JOURNEY}/testCrewRevealWaitsForTheOrbitNotADrag`,
-  "InfinitaryTests/PhoneSceneEvidenceTests/testFrameSamplesKeepTheirDrawingScopeAndSource",
-  "InfinitaryTests/PhoneSceneEvidenceTests/testWarmupTraceRecordsActualMainRunLoopProgress",
-  "InfinitaryTests/PhoneSceneEvidenceTests/testStoppedDisplaySampleNamesMissingCallbacks",
-  "InfinitaryTests/PhoneSceneEvidenceTests/testMainThreadStallDoesNotSpendTheDisplayBudget",
-  "InfinitaryTests/PhoneSceneEvidenceTests/testLongIdleSampleNamesTheActualUnexpectedMode",
+  "MikoCrewTests/PhoneSceneEvidenceTests/testFrameSamplesKeepTheirDrawingScopeAndSource",
+  "MikoCrewTests/PhoneSceneEvidenceTests/testWarmupTraceRecordsActualMainRunLoopProgress",
+  "MikoCrewTests/PhoneSceneEvidenceTests/testStoppedDisplaySampleNamesMissingCallbacks",
+  "MikoCrewTests/PhoneSceneEvidenceTests/testMainThreadStallDoesNotSpendTheDisplayBudget",
+  "MikoCrewTests/PhoneSceneEvidenceTests/testLongIdleSampleNamesTheActualUnexpectedMode",
 ] as const;
 
 /** The App Store's pictures (scripts/app-store-pictures.ts): the phone joined to a computer holding the launch video's
@@ -343,7 +343,7 @@ export function partSelection(name: string, only?: PhoneToolSelection, tools: re
   // INF-1083: prove the native clock in either mode without grading unrelated UI journeys.
   if (only) {
     if (name !== "rest") throw new Error("Native wait-clock and tool tests belong to the rest part");
-    return only === "waits" ? ["-only-testing:InfinitaryUITests/PhoneWaitsTests"]
+    return only === "waits" ? ["-only-testing:MikoCrewUITests/PhoneWaitsTests"]
       : PHONE_TOOL_TESTS.map((test) => `-only-testing:${test}`);
   }
   const index = PHONE_PARTS.findIndex((part) => part.name === name);
@@ -402,7 +402,7 @@ export function phoneTestSelection(part: string, tests: readonly string[] = [], 
   const selection = partSelection(part, only, tools);
   const named = [...new Set([...tests, ...tools])];
   for (const test of named)
-    if (!/^(?:InfinitaryTests|InfinitaryUITests|PhoneWeakLinkTests)\/\w+\/test\w+$/.test(test)) throw new Error(`Invalid phone test: ${test}`);
+    if (!/^(?:MikoCrewTests|MikoCrewUITests|PhoneWeakLinkTests)\/\w+\/test\w+$/.test(test)) throw new Error(`Invalid phone test: ${test}`);
   if (!tests.length) return selection;
   if (part === "sample" && tests.length === 1 && tests[0] === PHONE_STORE_TEST) return [`-only-testing:${PHONE_STORE_TEST}`];
   const matches = (test: string, selected: string) => test === selected || test.startsWith(`${selected}/`);
@@ -429,7 +429,7 @@ export function phoneTestsStarted(part: string, output: string, tests: readonly 
 }
 
 /** INF-12060: the XCTest cases a selection runs, each as xcodebuild's "Test Case" lines name it
- * (`-[InfinitaryUITests.PhoneJourney testPanelFiles]`), when each of its entries names one test method. A selection of
+ * (`-[MikoCrewUITests.PhoneJourney testPanelFiles]`), when each of its entries names one test method. A selection of
  * a class, or of everything but what it skips, has none: which cases it runs is known only as they start. */
 export function phoneSelectedCases(selection: readonly string[]): string[] | undefined {
   const methods = selection.map((arg) => /^-only-testing:(\w+)\/(\w+)\/(test\w+)$/.exec(arg));

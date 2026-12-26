@@ -96,7 +96,7 @@ async function everywhere(page: Page, accent: string): Promise<void> {
 }
 
 test("a color theme picked in Settings recolors the window and every open frame at once", async () => {
-  const userDataDir = scratchDir("infinitary-color-themes-");
+  const userDataDir = scratchDir("miko-crew-color-themes-");
   seedCard(userDataDir);
   const { page, close } = await launchApp({ userDataDir, withMockProvider: true });
   const settings = page.getByRole("button", { name: "Settings", exact: true });
@@ -124,8 +124,8 @@ test("a color theme picked in Settings recolors the window and every open frame 
           .catch(() => {});
     }
     await page.evaluate(async () => {
-      const saved = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({
+      const saved = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({
         ...saved,
         theme: "dark",
         colorTheme: "dracula",
@@ -155,7 +155,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
       )
       .toBe(NIGHT_OWL_ACCENT);
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getAppearance()))
       .toMatchObject({ theme: "dark", colorTheme: "night-owl" });
     // A card drawn after the pick is born in it.
     await closeSettings();
@@ -166,7 +166,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
     await themes.getByRole("radio", { name: "Light", exact: true }).check();
     await expect.poll(() => page.evaluate(() => document.body.dataset.colorTheme)).toBeUndefined();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getAppearance()))
       .not.toHaveProperty("colorTheme");
     await closeSettings();
     await everywhere(page, LIGHT_ACCENT);
@@ -183,7 +183,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
 // Data: a fresh profile, one card, and the trial's terminal and all-orange asks. Completion: the
 // window's and the card's --accent and the saved own-color-themes row. No network.
 test("the first mate saves, changes and removes a theme of the person's own", async () => {
-  const userDataDir = scratchDir("infinitary-own-color-themes-");
+  const userDataDir = scratchDir("miko-crew-own-color-themes-");
   seedCard(userDataDir);
   const { page, close } = await launchApp({
     userDataDir,

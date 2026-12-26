@@ -65,37 +65,37 @@ async function answerInWords(
   request: Record<string, unknown>,
 ): Promise<unknown> {
   switch (channel) {
-    case "inf:work:picture":
-      return picture(reach.paths, placed.task, request as InvokeRequest<"inf:work:picture">[0]);
-    case "inf:work:media":
+    case "miko:work:picture":
+      return picture(reach.paths, placed.task, request as InvokeRequest<"miko:work:picture">[0]);
+    case "miko:work:media":
       return recordingPiece(
         reach.paths,
         placed.task,
-        request as InvokeRequest<"inf:work:media">[0],
+        request as InvokeRequest<"miko:work:media">[0],
       );
-    case "inf:work:handover-file":
+    case "miko:work:handover-file":
       return handoverPiece(
         reach.paths,
         placed.task,
-        request as InvokeRequest<"inf:work:handover-file">[0],
+        request as InvokeRequest<"miko:work:handover-file">[0],
       );
-    case "inf:work:typeface":
-      return typeface(reach.paths, placed.task, request as InvokeRequest<"inf:work:typeface">[0]);
+    case "miko:work:typeface":
+      return typeface(reach.paths, placed.task, request as InvokeRequest<"miko:work:typeface">[0]);
     // The task's record is the home's; a task closed or not yet known shows its command alone.
-    case "inf:work:task-command-facts": {
-      const { command } = request as InvokeRequest<"inf:work:task-command-facts">[0];
+    case "miko:work:task-command-facts": {
+      const { command } = request as InvokeRequest<"miko:work:task-command-facts">[0];
       // Still starting, it has no task record to read: the bare command there shows its verbs.
       return { facts: reach.host()?.taskCommandFacts?.(placed.task, command) ?? {} };
     }
-    case "inf:work:job-exit": {
-      const { exit } = request as InvokeRequest<"inf:work:job-exit">[0];
+    case "miko:work:job-exit": {
+      const { exit } = request as InvokeRequest<"miko:work:job-exit">[0];
       const host = reach.host();
       if (!host) throw new NotHeldHere(`${HERE.This} is still starting.`);
       host.jobExit(placed.task, { ...exit, ownerId: placed.task });
       return { ok: true };
     }
-    case "inf:work:browser-event": {
-      const { event } = request as InvokeRequest<"inf:work:browser-event">[0];
+    case "miko:work:browser-event": {
+      const { event } = request as InvokeRequest<"miko:work:browser-event">[0];
       const browsers = reach.browsers();
       if (!browsers) throw new NotHeldHere(`${HERE.This} is still starting.`);
       placed.ledger.begin(channel, request);
@@ -112,8 +112,8 @@ async function answerInWords(
     throw new Error("That tool is not this task's.");
   };
   switch (channel) {
-    case "inf:work:card": {
-      const { card } = request as InvokeRequest<"inf:work:card">[0];
+    case "miko:work:card": {
+      const { card } = request as InvokeRequest<"miko:work:card">[0];
       const onCard = callbacks?.onCard ?? missing();
       try {
         const shown = await onCard(card as DeclaredCardInput);
@@ -134,28 +134,28 @@ async function answerInWords(
         return { refused: { message: caught.message, reason: caught.reason, why: caught.why } };
       }
     }
-    case "inf:work:card-refused": {
-      const { refusal } = request as InvokeRequest<"inf:work:card-refused">[0];
+    case "miko:work:card-refused": {
+      const { refusal } = request as InvokeRequest<"miko:work:card-refused">[0];
       callbacks?.onCardRefused?.(refusal);
       return { ok: true };
     }
-    case "inf:work:speed-note": {
-      const { model, selection } = request as InvokeRequest<"inf:work:speed-note">[0];
+    case "miko:work:speed-note": {
+      const { model, selection } = request as InvokeRequest<"miko:work:speed-note">[0];
       callbacks?.onSpeed?.(model, selection);
       return { ok: true };
     }
-    case "inf:work:speed": {
-      const { model } = request as InvokeRequest<"inf:work:speed">[0];
+    case "miko:work:speed": {
+      const { model } = request as InvokeRequest<"miko:work:speed">[0];
       return (await callbacks?.requestedSpeed?.(model)) ?? "standard";
     }
     // A call nobody here can decide does not run.
-    case "inf:work:action-gate": {
-      const { action, approval } = request as InvokeRequest<"inf:work:action-gate">[0];
+    case "miko:work:action-gate": {
+      const { action, approval } = request as InvokeRequest<"miko:work:action-gate">[0];
       const gate = callbacks?.actionGate ?? missing();
       return await gate(action, undefined, approval);
     }
     // The list as it stands; a session served no search here hears every row off.
-    case "inf:work:web-search-choice":
+    case "miko:work:web-search-choice":
       return (
         callbacks?.webSearchChoice?.() ?? {
           choice: { codex: false, claude: false, exa: false },
@@ -163,8 +163,8 @@ async function answerInWords(
         }
       );
     // The home sends it, since only the home keeps the service's key.
-    case "inf:work:web-search-service": {
-      const { service, query } = request as InvokeRequest<"inf:work:web-search-service">[0];
+    case "miko:work:web-search-service": {
+      const { service, query } = request as InvokeRequest<"miko:work:web-search-service">[0];
       return (
         (await callbacks?.onWebSearchService?.(service, query)) ?? {
           searched: false,
@@ -174,8 +174,8 @@ async function answerInWords(
         }
       );
     }
-    case "inf:work:web-search-usage": {
-      const { accountId, model, usage } = request as InvokeRequest<"inf:work:web-search-usage">[0];
+    case "miko:work:web-search-usage": {
+      const { accountId, model, usage } = request as InvokeRequest<"miko:work:web-search-usage">[0];
       callbacks?.onWebSearchUsage?.({
         ...(accountId ? { accountId } : {}),
         ...(model ? { model } : {}),
@@ -184,23 +184,23 @@ async function answerInWords(
       return { ok: true };
     }
     // The switch as it stands; a session served no picture tool here hears it off.
-    case "inf:work:image-choice":
+    case "miko:work:image-choice":
       return callbacks?.imageChoice?.() ?? { choice: { codex: false } };
-    case "inf:work:image-usage": {
-      const { accountId, model, usage } = request as InvokeRequest<"inf:work:image-usage">[0];
+    case "miko:work:image-usage": {
+      const { accountId, model, usage } = request as InvokeRequest<"miko:work:image-usage">[0];
       callbacks?.onImageUsage?.({ accountId, model, usage });
       return { ok: true };
     }
-    case "inf:work:check-change": {
+    case "miko:work:check-change": {
       if (!reach.takesCheckDeclarations(placed.deviceId))
         return {
-          text: "Update Infinitary on the work computer before it reads check facts and records check or repair declarations. No declaration was recorded.",
+          text: "Update Miko Crew on the work computer before it reads check facts and records check or repair declarations. No declaration was recorded.",
         };
       break;
     }
     // The integrations command there, answered by this Mac's own integrations under the task's rules.
-    case "inf:work:integrations": {
-      const { input } = request as InvokeRequest<"inf:work:integrations">[0];
+    case "miko:work:integrations": {
+      const { input } = request as InvokeRequest<"miko:work:integrations">[0];
       const integrations = callbacks?.integrations ?? missing();
       if (input.name === undefined) return { data: { integrations: await integrations.list() } };
       const shown = input.short
@@ -208,8 +208,8 @@ async function answerInWords(
         : await shownToOlder(integrations, input.name);
       return isIntegrationAnswer(shown) ? shown : { data: shown };
     }
-    case "inf:work:use-integration": {
-      const { input } = request as InvokeRequest<"inf:work:use-integration">[0];
+    case "miko:work:use-integration": {
+      const { input } = request as InvokeRequest<"miko:work:use-integration">[0];
       const integrations = callbacks?.integrations ?? missing();
       return await integrations.call(
         input.name,
@@ -219,8 +219,8 @@ async function answerInWords(
         input.reason,
       );
     }
-    case "inf:work:ask-integrations-ahead": {
-      const { input } = request as InvokeRequest<"inf:work:ask-integrations-ahead">[0];
+    case "miko:work:ask-integrations-ahead": {
+      const { input } = request as InvokeRequest<"miko:work:ask-integrations-ahead">[0];
       const ahead = (callbacks?.integrations ?? missing()).ahead;
       return ahead
         ? await ahead(input.rows)
@@ -231,7 +231,7 @@ async function answerInWords(
           };
     }
     // The Secrets command there lists this Mac's catalog: each field picked, so only metadata leaves.
-    case "inf:work:secrets": {
+    case "miko:work:secrets": {
       const catalog = callbacks?.secretsCatalog ?? missing();
       return {
         secrets: (await catalog.list()).map(({ ref, label, version, environment }) => ({
@@ -243,13 +243,13 @@ async function answerInWords(
       };
     }
     // The files command there, answered by this Mac as for a crewmate of its own (docs/files.md).
-    case "inf:work:files": {
-      const { input } = request as InvokeRequest<"inf:work:files">[0];
+    case "miko:work:files": {
+      const { input } = request as InvokeRequest<"miko:work:files">[0];
       const files = callbacks?.files ?? missing();
       return input.op === "computers" ? await files.computers() : await files.list(input.target);
     }
-    case "inf:work:copy-file": {
-      const { input } = request as InvokeRequest<"inf:work:copy-file">[0];
+    case "miko:work:copy-file": {
+      const { input } = request as InvokeRequest<"miko:work:copy-file">[0];
       return await (callbacks?.files ?? missing()).copy(input.target);
     }
     default:
@@ -295,7 +295,7 @@ function cardFile(
 function picture(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:picture">[0],
+  request: InvokeRequest<"miko:work:picture">[0],
 ): { ok: true } {
   const { dir, file } = cardFile(paths, task, request, "picture");
   mkdirSync(dir, { recursive: true });
@@ -312,7 +312,7 @@ function picture(
 function typeface(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:typeface">[0],
+  request: InvokeRequest<"miko:work:typeface">[0],
 ): { ok: true } {
   const { dir, file } = cardFile(paths, task, request, "font");
   mkdirSync(dir, { recursive: true });
@@ -328,7 +328,7 @@ function typeface(
 async function recordingPiece(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:media">[0],
+  request: InvokeRequest<"miko:work:media">[0],
 ): Promise<{ ok: true }> {
   const { dir, file } = cardFile(paths, task, request, "recording");
   const piece = await receivePiece(dir, file, request, "recording");
@@ -345,7 +345,7 @@ async function recordingPiece(
 async function handoverPiece(
   paths: AppPaths,
   task: string,
-  request: InvokeRequest<"inf:work:handover-file">[0],
+  request: InvokeRequest<"miko:work:handover-file">[0],
 ): Promise<{ ok: true }> {
   const dir = crewmateHandoverDir(paths, task);
   const file = join(dir, request.file);

@@ -1,6 +1,6 @@
 # The corpus export (PoC-2 capture, C4)
 
-One local command that packages everything Infinitary has already captured into an eval/training corpus: the **supervision** decisions from the tables, **pre-S7c archived** supervision turns, the first mate's **dispatch** turns, and R2's provenance events.
+One local command that packages everything Miko Crew has already captured into an eval/training corpus: the **supervision** decisions from the tables, **pre-S7c archived** supervision turns, the first mate's **dispatch** turns, and R2's provenance events.
 The supervision-turn extractor is a reader of pre-S7c exports only (`docs/supervision-extractor.md`): the app no longer writes supervision transcripts, while current whose-turn outcomes still appear in the `supervision_outcomes` compatibility view (`docs/report-sort.md`).
 No schema change, no second store, no product surface, no telemetry, nothing leaves the box.
 

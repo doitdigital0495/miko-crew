@@ -218,7 +218,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
         page,
         `Here is log part ${turn}, just acknowledge it:\n${filler(turn, 12000)}`,
       );
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.mikocrew.cards.list());
       const failure = cards.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID);
       if (failure) {
         await expect(pager(page, cards.length)).toBeVisible();
@@ -235,7 +235,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
     // turns leave room for them, so none is refused.
     for (const text of ["try again", "hello", "hello again", "hello"]) {
       await askFirstmate(page, text);
-      const after = await page.evaluate(() => window.infinitary.cards.list());
+      const after = await page.evaluate(() => window.mikocrew.cards.list());
       expect(
         after.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID),
         `"${text}" after compaction recovers instead of showing a context failure`,
@@ -244,7 +244,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
     // A fold can follow the last reply; its recovery is only sent on the next request.
     if (log.at(-1)?.kind === "summary") {
       await askFirstmate(page, "one more after the fold");
-      const after = await page.evaluate(() => window.infinitary.cards.list());
+      const after = await page.evaluate(() => window.mikocrew.cards.list());
       expect(
         after.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID),
         "the follow-up after a trailing fold recovers instead of showing a context failure",
@@ -268,7 +268,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       served.slice(1).every((entry) => entry.context === "changes" || entry.recovery),
       "a complete context after the first one follows a fold",
     ).toBe(true);
-    const cards = await page.evaluate(() => window.infinitary.cards.list());
+    const cards = await page.evaluate(() => window.mikocrew.cards.list());
     await expect(pager(page, cards.length)).toBeVisible();
     await showCard(page, `Noted part ${calls}`);
     await regionShot(

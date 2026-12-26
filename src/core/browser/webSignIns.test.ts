@@ -30,7 +30,7 @@ const cookie = (domain: string, name: string, extra: Partial<HostCookie> = {}): 
   ...extra,
 });
 
-const folder = () => join(scratchDir("infinitary-web-sign-ins-"), "web-sign-ins");
+const folder = () => join(scratchDir("miko-crew-web-sign-ins-"), "web-sign-ins");
 
 describe("the list of signed-in sites", () => {
   it("keeps one entry per site in a folder only the person can read, with no part of the sign-in in it", () => {
@@ -231,7 +231,7 @@ describe("a kept login on a signed-in site", () => {
   const refs = { username: "entry-user", password: "entry-pass" };
 
   it("lists the site with its rule, keeps the entries across a later sign-in, and returns the replaced ones", () => {
-    const store = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const store = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
     const first = store.setLogin("ebh.example", refs, true);
     expect(first.replaced).toBeUndefined();
     expect(store.list().find((one) => one.site === "ebh.example")).toMatchObject({
@@ -249,7 +249,7 @@ describe("a kept login on a signed-in site", () => {
   });
 
   it("never lists the entries' references to a window", () => {
-    const store = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+    const store = new WebSignIns(scratchDir("miko-crew-web-sign-ins-"), () => 1_000);
     store.setLogin("ebh.example", refs, true);
     expect(JSON.stringify(store.list())).not.toContain("entry-user");
   });

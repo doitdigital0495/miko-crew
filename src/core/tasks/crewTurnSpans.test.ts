@@ -64,7 +64,7 @@ describe("a crewmate's turns", () => {
   });
 
   it("reads every kept session of the task, oldest turn first", () => {
-    const root = scratchDir("infinitary-crew-turns-");
+    const root = scratchDir("miko-crew-crew-turns-");
     const dir = join(root, "harbour", "sessions");
     mkdirSync(dir, { recursive: true });
     const write = (name: string, lines: Record<string, unknown>[]) =>
@@ -95,7 +95,7 @@ describe("a crewmate's turns", () => {
   // let go under the transcript reader's cap kept costing a whole parse of
   // its sessions at every time read.
   it("reads an unchanged session again only after it grew, even once its follower was let go", () => {
-    const root = scratchDir("infinitary-crew-turns-kept-");
+    const root = scratchDir("miko-crew-crew-turns-kept-");
     const write = (id: string, lines: Record<string, unknown>[]) => {
       const dir = join(root, id, "sessions");
       mkdirSync(dir, { recursive: true });

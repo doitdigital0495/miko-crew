@@ -87,7 +87,7 @@ const DECISION_TITLE = "Which channel do we sound first?";
 const NOTE_TITLE = "Harbour note";
 
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-record-controls-");
+  const userDataDir = scratchDir("miko-crew-record-controls-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
@@ -256,7 +256,7 @@ test.beforeAll(async () => {
   await expect(reportLine(first.page, await taskKey(first.page, INTERRUPTED_TITLE))).toBeVisible({
     timeout: 30_000,
   });
-  const spawned: TaskBoard = await first.page.evaluate(() => window.infinitary.tasks.board());
+  const spawned: TaskBoard = await first.page.evaluate(() => window.mikocrew.tasks.board());
   interruptedId = spawned.tasks.find((task) => task.title === INTERRUPTED_TITLE)?.id as string;
   await first.close();
   // The app quit while that crewmate's turn was still running.
@@ -265,7 +265,7 @@ test.beforeAll(async () => {
   db.close();
 
   launched = await launchApp({ userDataDir, withMockProvider: true });
-  const board: TaskBoard = await launched.page.evaluate(() => window.infinitary.tasks.board());
+  const board: TaskBoard = await launched.page.evaluate(() => window.mikocrew.tasks.board());
   keys = Object.fromEntries(board.tasks.map((task) => [task.id, task.key]));
   await expandDock(launched.page, "now");
   // Queued work starts by itself and always shows, like Working; the backlog
@@ -339,7 +339,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   await expectRecordTaskStatus(page);
   // INF-2362: Backlog's wait moved from the mark to the attention box,
   // not out of the record. Keep the full words check at that owner.
-  const planned = await page.evaluate(() => window.infinitary.tasks.detail("rc-start"));
+  const planned = await page.evaluate(() => window.mikocrew.tasks.detail("rc-start"));
   const waits = recordAttentionWaits(planned);
   expect(waits).toHaveLength(1);
   expect(waits[0]?.kind).toBe("backlog");
@@ -370,7 +370,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
     .poll(
       () =>
         page.evaluate(() =>
-          window.infinitary.tasks.detail("rc-start").then((task) => ({
+          window.mikocrew.tasks.detail("rc-start").then((task) => ({
             status: task.status,
             dispatched: task.events.some((event) => event.kind === "dispatched"),
           })),
@@ -399,7 +399,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   await end(page).click();
   await expect(footer(page)).toHaveAttribute("data-record-footer", "bar");
   await expect(
-    page.evaluate(() => window.infinitary.tasks.detail("rc-start").then((task) => task.status)),
+    page.evaluate(() => window.mikocrew.tasks.detail("rc-start").then((task) => task.status)),
   ).resolves.toBe("active");
 
   // A second click on the same spot cancels; the confirm sits in the next slot.
@@ -408,7 +408,7 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   await reopenDropped(page, "rc-start");
   await expectRecordTaskStatus(page);
   await expectRecordBar(page);
-  const stopped = await page.evaluate(() => window.infinitary.tasks.detail("rc-start"));
+  const stopped = await page.evaluate(() => window.mikocrew.tasks.detail("rc-start"));
   expect(stopped).toMatchObject({ status: "dropped", closedReason: "cancelled" });
   await closeRecord(page);
 });
@@ -436,10 +436,7 @@ test("interrupted work reads in danger and offers Continue beside Drop task; Con
   await expect
     .poll(
       async () => {
-        const detail = await page.evaluate(
-          (id) => window.infinitary.tasks.detail(id),
-          interruptedId,
-        );
+        const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), interruptedId);
         const steer = detail.events.filter((event) => event.kind === "steered").at(-1);
         observations.push({ activity: detail.activity, posture: detail.workPosture, steer });
         return { interrupted: detail.activity === "interrupted", actor: steer?.actor };
@@ -468,8 +465,10 @@ async function openRecordFromPanel(page: Page, taskId: string): Promise<void> {
     .evaluate(
       (_body, id) =>
         (
-          window as unknown as { inf: { action: (id: string, value: unknown) => Promise<unknown> } }
-        ).inf.action("point.openRecord", { taskId: id }),
+          window as unknown as {
+            miko: { action: (id: string, value: unknown) => Promise<unknown> };
+          }
+        ).miko.action("point.openRecord", { taskId: id }),
       taskId,
     );
   await expect(pane(page)).toHaveAttribute("data-task-record", taskId);
@@ -517,14 +516,14 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
     "data-now-selected",
     "",
   );
-  const board: TaskBoard = await page.evaluate(() => window.infinitary.tasks.board());
+  const board: TaskBoard = await page.evaluate(() => window.mikocrew.tasks.board());
   expect(board.tasks.find((task) => task.id === "rc-decision")?.waitingCardId).toBe(
     "card-rc-decision-1",
   );
 });
 
 /**
- * Holds every mount of a record's body frame (`inf:frames:mount`) until the
+ * Holds every mount of a record's body frame (`miko:frames:mount`) until the
  * returned release, which serves them and puts the app's own handler back:
  * the record waits for its body to draw (INF-510) and, when its hold ends
  * with the body still unable to load, appears as it is (FI3-948), so a press
@@ -533,7 +532,7 @@ test("while a decision card waits the bar keeps Drop task, and Show the card bri
  */
 async function holdRecordBodies(app: ElectronApplication): Promise<() => Promise<void>> {
   await app.evaluate(({ ipcMain }) => {
-    const channel = "inf:frames:mount";
+    const channel = "miko:frames:mount";
     const handlers = (
       ipcMain as typeof ipcMain & {
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -612,7 +611,7 @@ test("a press on the bar that goes down before the record's body draws lands on 
       .toBeGreaterThan(card.height);
     await closeRecord(page);
     await expect(
-      page.evaluate(() => window.infinitary.tasks.detail("rc-press").then((task) => task.status)),
+      page.evaluate(() => window.mikocrew.tasks.detail("rc-press").then((task) => task.status)),
     ).resolves.toBe("open");
   } finally {
     if (down) await page.mouse.up();
@@ -643,7 +642,7 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
   await page.keyboard.press("Enter");
   await expect(footer(page)).toHaveAttribute("data-record-footer", "bar");
   await expect(
-    page.evaluate(() => window.infinitary.tasks.detail("rc-drop").then((task) => task.status)),
+    page.evaluate(() => window.mikocrew.tasks.detail("rc-drop").then((task) => task.status)),
   ).resolves.toBe("open");
 
   // Hidden while it asks: nothing is dropped, and the record met again is
@@ -652,7 +651,7 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
   await closeRecord(page);
   await expect(
-    page.evaluate(() => window.infinitary.tasks.detail("rc-drop").then((task) => task.status)),
+    page.evaluate(() => window.mikocrew.tasks.detail("rc-drop").then((task) => task.status)),
   ).resolves.toBe("open");
 
   await openRecord(page, "rc-drop");
@@ -669,20 +668,20 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
   );
   await page.screenshot({ path: test.info().outputPath("drop-task/retained.png") });
 
-  const dropped = await page.evaluate(() => window.infinitary.tasks.detail("rc-drop"));
+  const dropped = await page.evaluate(() => window.mikocrew.tasks.detail("rc-drop"));
   expect(dropped).toMatchObject({ status: "dropped", closedReason: "cancelled" });
   expect(dropped.events.filter((event) => event.kind === "status")).toHaveLength(1);
   expect(dropped.events.at(-1)?.actor).toBe("captain");
   const after = await page.evaluate(() =>
-    Promise.all([
-      window.infinitary.tasks.detail("rc-waiter"),
-      window.infinitary.tasks.board(),
-    ]).then(([waiter, board]) => ({
-      waiter,
-      linked: board.links.some(
-        (link) => link.fromId === "rc-drop" && link.toId === "rc-waiter" && link.type === "blocks",
-      ),
-    })),
+    Promise.all([window.mikocrew.tasks.detail("rc-waiter"), window.mikocrew.tasks.board()]).then(
+      ([waiter, board]) => ({
+        waiter,
+        linked: board.links.some(
+          (link) =>
+            link.fromId === "rc-drop" && link.toId === "rc-waiter" && link.type === "blocks",
+        ),
+      }),
+    ),
   );
   expect(after.waiter.status).toBe("open");
   expect(after.waiter.flags.ready).toBe(false);
@@ -720,8 +719,8 @@ test("a blocked backlog task can be dropped, and so can a parent, whose open par
   await expect(
     page.evaluate(() =>
       Promise.all([
-        window.infinitary.tasks.detail("rc-parent"),
-        window.infinitary.tasks.detail("rc-part"),
+        window.mikocrew.tasks.detail("rc-parent"),
+        window.mikocrew.tasks.detail("rc-part"),
       ]).then(([parent, part]) => [parent.status, part.status]),
     ),
   ).resolves.toEqual(["dropped", "open"]);
@@ -793,7 +792,7 @@ test("at the narrowest window Drop task still asks once and drops the task", asy
   await next(page).click();
   await expect
     .poll(() =>
-      page.evaluate(() => window.infinitary.tasks.detail("rc-queued").then((task) => task.status)),
+      page.evaluate(() => window.mikocrew.tasks.detail("rc-queued").then((task) => task.status)),
     )
     .toBe("dropped");
   await resizeWindow(app, page, before);
@@ -821,7 +820,7 @@ test("a Start that fails after it was accepted hides its record at once, and the
     .poll(
       () =>
         page.evaluate(() =>
-          window.infinitary.tasks.detail("rc-fail").then((task) => ({
+          window.mikocrew.tasks.detail("rc-fail").then((task) => ({
             status: task.status,
             starting: task.startAttempt !== undefined,
           })),

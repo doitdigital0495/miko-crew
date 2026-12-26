@@ -10,7 +10,7 @@ What the first mate is now told:
 - The Tasks events gain `task_tagged`, "Work reaches a tag", with a required `tasks` filter and an optional `tag` expression; it runs once and names the earliest such tag. Home: the event's description, served where the agents read events.
 - A Start or `start_now` on a tag-moment task no matching tag holds yet, or one with nothing merged, is refused with a line saying it starts once such a tag holds its merged work. Home: that refusal, beside the existing start-wait refusal.
 
-What a crewmate is now told: a tag-moment side-effect task's brief says Infinitary started it once a tag, matching the expression when one was given, held every merged wait or part, and to name that tag in its work and report. Home: the builder's brief.
+What a crewmate is now told: a tag-moment side-effect task's brief says Miko Crew started it once a tag, matching the expression when one was given, held every merged wait or part, and to name that tag in its work and report. Home: the builder's brief.
 
 The fixed context grows by about 90 tokens in the two tool schemas; the event description and the brief line are served only where they apply.
 

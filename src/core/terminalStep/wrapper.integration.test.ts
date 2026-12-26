@@ -26,7 +26,7 @@ const WORDS: WrapperWords = {
 };
 
 function stepFolder() {
-  const root = scratchDir("infinitary-terminal-step-");
+  const root = scratchDir("miko-crew-terminal-step-");
   const recorder = join(root, "login-shell");
   // The stand-in login shell: it is called as `<shell> -l -c <command>` and keeps the command.
   writeFileSync(recorder, `#!/bin/sh\nprintf '%s' "$3" > "$RECORD"\nexit 7\n`, { mode: 0o700 });
@@ -115,7 +115,7 @@ const PIECES = [
   "🙂",
   "Ω≈ç√",
   "x",
-  "infinitary_step",
+  "mikocrew_step",
   "exit 0",
 ];
 
@@ -154,7 +154,7 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
   });
 
   it("refuses a folder off its version or with uncommitted edits before asking for Return", () => {
-    const repo = scratchDir("infinitary-terminal-step-repo-");
+    const repo = scratchDir("miko-crew-terminal-step-repo-");
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repo, ...args], {
         env: hostEnv({
@@ -253,7 +253,7 @@ describe.runIf(process.platform === "win32")("a terminal step's PowerShell wrapp
     for (let index = 0; index < WINDOWS_CASES; index++) {
       const text = windowsText(next);
       const command = `Write-Output ${powershellQuote(text)}`;
-      const root = scratchDir("infinitary-terminal-step-");
+      const root = scratchDir("miko-crew-terminal-step-");
       const wrapper = join(root, "step.ps1");
       writeFileSync(wrapper, powershellWrapper({ dir: root, command, words: WORDS }));
       const result = spawnSync(

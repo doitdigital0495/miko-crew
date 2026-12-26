@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "363a59988a0fbe60"
+    "d535364b31c5f5ae"
   "#where-runbooks-live":
-    "aa84e75e33b67321"
+    "952e9f7fef58d811"
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "3b398b5f999ee04e"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
-    "e8f69a71c316a9d6"
+    "923fdd1008aa6061"
   "#make-a-built-in-runbook-yours":
     "33383ed4e56637b8"
   "#add-a-runbook-someone-shared":
-    "6959af2be494a9d1"
+    "c52fbf852ea9a6e7"
   "#from-another-computer":
     "3dcf50c7e7a414fe"
   "#use-the-keyboard":
@@ -26,7 +26,7 @@ description: La guía escrita que siguen tu primer oficial y tu tripulación par
 
 Un manual es una guía escrita que tu primer oficial y tu tripulación siguen para un tipo de trabajo, como planear un cambio, dar una lección o nombrar confirmaciones.
 Contiene palabras, ejemplos e imágenes, y no ejecuta nada en tu computadora.
-Infinitary trae sus propios manuales, y puedes crear o agregar más.
+Miko Crew trae sus propios manuales, y puedes crear o agregar más.
 
 <img class="picture-dark" src="/pictures/runbooks-dark.webp" alt="Configuración, sección Manuales: la lista Built in con Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Programs y Casual projects, cada uno con una descripción corta, un botón View y un interruptor activado." width="1168" height="618" />
 <img class="picture-light" src="/pictures/runbooks-light.webp" alt="Configuración, sección Manuales: la lista Built in con Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Programs y Casual projects, cada uno con una descripción corta, un botón View y un interruptor activado." width="1168" height="618" />
@@ -38,7 +38,7 @@ También puedes buscar **Abrir Manuales** en la búsqueda de comandos.
 
 La sección tiene tres grupos:
 
-- **Incluidos** enumera los manuales que vienen con Infinitary.
+- **Incluidos** enumera los manuales que vienen con Miko Crew.
 - **Tuyos** enumera los manuales que agregaste o hiciste con tu primer oficial.
 - **Crea los tuyos** tiene **Tu carpeta de manuales** y ejemplos de lo que puedes pedir.
 
@@ -58,7 +58,7 @@ Un manual desactivado no guía a nadie, pero se queda en la lista, para que pued
 
 La mayoría de los manuales incluidos empiezan activados.
 Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** y **Formal verification**.
-**Computer cleanup** empieza desactivado solo en una instalación nueva: si ya usabas Infinitary, conserva el ajuste que tenías.
+**Computer cleanup** empieza desactivado solo en una instalación nueva: si ya usabas Miko Crew, conserva el ajuste que tenías.
 
 - **Common workflows**: cómo aborda tu primer oficial la planificación, la construcción, las correcciones y la investigación.
 - **Delivery judgment**: cómo juzgan los tripulantes las comprobaciones, las reparaciones y cuándo un cambio está listo para fusionarse, en el trabajo que pasa por una solicitud de incorporación de cambios.
@@ -78,7 +78,7 @@ Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **P
   Consulta [Proyectos](/es/projects/#how-changes-reach-your-project).
 - **Pull request comments**: un tripulante responde los comentarios de su solicitud de incorporación de cambios hasta que se fusiona.
   Hace por sí mismo las correcciones claras, y te trae las dudosas como una elección.
-- **Outside work items**: cuando un trabajo responde a una incidencia, un ticket o una solicitud guardada fuera de Infinitary, una tarea propia responde a ese elemento y lo cierra cuando el trabajo se publica.
+- **Outside work items**: cuando un trabajo responde a una incidencia, un ticket o una solicitud guardada fuera de Miko Crew, una tarea propia responde a ese elemento y lo cierra cuando el trabajo se publica.
   Cada respuesta o cierre espera tu clic, salvo que lo hayas permitido.
   También define qué puede proponer un tripulante que lee una incidencia y las opciones que te da su tarjeta, como **Dar la bienvenida a una solicitud de incorporación de cambios** en una idea: no se anota nada, y el tripulante pide responder, a la manera del proyecto, que una solicitud de incorporación de cambios es bienvenida.
   Consulta [Un paso que espera al trabajo](/es/tasks-and-crewmates/#a-step-that-waits-on-work).
@@ -86,14 +86,14 @@ Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **P
   Trae una automatización que puedes pausar en Configuración → **Automatización**, y desactivar el manual la quita.
 - **Computer cleanup**: una revisión que solo lee, después de que aceptas, y una tarjeta para elegir qué restos detener.
   Consulta [Lo que puedes pedir](/es/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
-  Mientras está activado, Infinitary también vigila el servicio de cambios de archivos de macOS en cada Mac y muestra una tarjeta cuando usa demasiada memoria, que ofrece **Reiniciar y mantener bajo control**; mientras está desactivado, Infinitary no revisa ese servicio en absoluto.
+  Mientras está activado, Miko Crew también vigila el servicio de cambios de archivos de macOS en cada Mac y muestra una tarjeta cuando usa demasiada memoria, que ofrece **Reiniciar y mantener bajo control**; mientras está desactivado, Miko Crew no revisa ese servicio en absoluto.
   Al desactivarlo, una tarjeta ofrece quitar el reinicio automático de cada Mac donde está activado.
 - **Moving secrets in**: cómo un tripulante pasa secretos de otra herramienta a **Secretos** sin que ningún agente vea un valor.
   Un tripulante solo lo lee durante ese traslado.
   Consulta [Secretos](/es/secrets/).
-- **Migrar desde kunchenguid/firstmate**: cómo tu primer oficial y un tripulante migran proyectos, trabajo en cola, preferencias fijas y archivos de secretos desde una carpeta de `kunchenguid/firstmate` a Infinitary sin modificar esa carpeta.
+- **Migrar desde kunchenguid/firstmate**: cómo tu primer oficial y un tripulante migran proyectos, trabajo en cola, preferencias fijas y archivos de secretos desde una carpeta de `kunchenguid/firstmate` a Miko Crew sin modificar esa carpeta.
   Consulta [Migrar desde kunchenguid/firstmate](/es/from-firstmate/).
-- **Feedback**: escribe `/feedback` y unas palabras en cualquier cuadro de mensaje, y un tripulante redacta una incidencia para el creador de Infinitary que tú lees y publicas.
+- **Feedback**: escribe `/feedback` y unas palabras en cualquier cuadro de mensaje, y un tripulante redacta una incidencia para el creador de Miko Crew que tú lees y publicas.
   Lleva datos sobre la app y tu sistema, nunca tus nombres, rutas ni proyectos.
 - **Advanced architecture**: traza un mapa de las partes de un proyecto y de cómo se conectan, y muestra lo que un cambio mueve en ese mapa.
   Es un experimento.
@@ -102,7 +102,7 @@ Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **P
   Un cambio sin una regla así solo añade una línea a su informe.
   Es un experimento.
 
-Infinitary no te deja desactivar **Batched pull requests** mientras un proyecto usa solicitudes de incorporación de cambios por lotes, y nombra ese proyecto.
+Miko Crew no te deja desactivar **Batched pull requests** mientras un proyecto usa solicitudes de incorporación de cambios por lotes, y nombra ese proyecto.
 
 ## Leer un manual {#read-a-runbook}
 
@@ -127,11 +127,11 @@ Un cambio en un manual de esa carpeta llega a tu primer oficial y a tu tripulaci
 Un manual también puede añadir su propia sección a las tarjetas de fusión.
 Guarda en su propia carpeta un esquema de lo que da el tripulante y una plantilla para la tarjeta y otra para la pull request.
 Pídele uno a tu primer oficial, por ejemplo: "Crea un manual que añada una sección Lector de pantalla a las tarjetas de fusión, con cada página leída en voz alta."
-La siguiente tarjeta de fusión muestra la sección, sin actualizar Infinitary.
+La siguiente tarjeta de fusión muestra la sección, sin actualizar Miko Crew.
 Un manual puede volver a dibujar de la misma forma la tabla Live validation de la tarjeta de fusión, por ejemplo: "Crea un manual que muestre Live validation como una línea por escenario."
-Infinitary la rellena con su propio registro de lo que se comprobó en vivo, así que el tripulante nunca la escribe.
+Miko Crew la rellena con su propio registro de lo que se comprobó en vivo, así que el tripulante nunca la escribe.
 También puede volver a dibujar la lista de comprobaciones de Checked y el desplegable How it was checked, por ejemplo: "Crea un manual que muestre las comprobaciones como una tabla."
-El tripulante sigue escribiendo las comprobaciones que hizo, e Infinitary las dibuja con las plantillas del manual.
+El tripulante sigue escribiendo las comprobaciones que hizo, e Miko Crew las dibuja con las plantillas del manual.
 
 ## Hacer tuyo un manual incluido {#make-a-built-in-runbook-yours}
 
@@ -162,7 +162,7 @@ Una actualización de un manual agregado vuelve a preguntarte en el mismo tipo d
 Para quitar un manual agregado, pide a tu primer oficial que lo quite por su nombre.
 Un manual incluido que desactivó se queda desactivado hasta que lo vuelvas a activar.
 
-Un manual de **Tuyos** que Infinitary no puede leer muestra por qué, sin interruptor, y no guía a nadie hasta que se corrija.
+Un manual de **Tuyos** que Miko Crew no puede leer muestra por qué, sin interruptor, y no guía a nadie hasta que se corrija.
 
 ## Desde otra computadora {#from-another-computer}
 

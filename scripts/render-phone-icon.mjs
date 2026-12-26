@@ -1,5 +1,5 @@
 // INF-80: the design skill's square asset, flat, opaque and 1024px for iOS.
-// The committed phone icon is Infinitary's own, not this asset (docs/ios.md,
+// The committed phone icon is Miko Crew's own, not this asset (docs/ios.md,
 // "Generated and bundled assets"), so a run replaces it.
 // Run with HOME=CFFIXED_USER_HOME=INFINITARY_ICON_HOME set to a scratch folder.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -14,7 +14,7 @@ if (!home || process.env.HOME !== home || process.env.CFFIXED_USER_HOME !== home
 }
 app.setPath("userData", join(home, "icon-renderer"));
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const output = join(root, "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png");
+const output = join(root, "ios/MikoCrew/MikoCrewApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png");
 
 // An opaque RGB PNG, not an RGBA PNG whose alpha happens to be 255: Apple
 // refuses an alpha channel on the store icon. NativeImage's bitmap is BGRA.
@@ -42,7 +42,7 @@ function rgbPng(image) {
 }
 
 app.whenReady().then(async () => {
-  const svg = readFileSync(join(root, ".claude/skills/infinitary-design/assets/app-icon.svg"), "utf8");
+  const svg = readFileSync(join(root, ".claude/skills/miko-crew-design/assets/app-icon.svg"), "utf8");
   const window = new BrowserWindow({ show: false, width: 1024, height: 1024, webPreferences: { offscreen: true } });
   await window.loadURL(`data:text/html;base64,${Buffer.from(`<html><body style="margin:0;overflow:hidden">${svg}</body></html>`).toString("base64")}`);
   await window.webContents.executeJavaScript("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))");

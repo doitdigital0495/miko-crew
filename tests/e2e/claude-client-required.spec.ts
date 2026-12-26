@@ -70,7 +70,7 @@ async function openIntelligence(page: import("@playwright/test").Page) {
 }
 
 test("a signed-in Claude account on a Mac with no Claude Code is not ready, not signed out", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -92,13 +92,13 @@ test("a signed-in Claude account on a Mac with no Claude Code is not ready, not 
     await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
     await expect(row.getByRole("button")).toHaveCount(1);
     const titles = await app.page.evaluate(async () =>
-      (await window.infinitary.cards.list()).map((card) => card.title),
+      (await window.mikocrew.cards.list()).map((card) => card.title),
     );
     expect(titles).not.toContain(firstmatePauseTitle("signed_out", "Claude"));
     expect(titles).not.toContain(PROVIDER_SIGN_IN_TITLE);
 
     // The account serves no model: a spawn could only fail.
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(
       available.filter((model: { provider: string }) => model.provider === "anthropic-claude"),
     ).toEqual([]);
@@ -108,7 +108,7 @@ test("a signed-in Claude account on a Mac with no Claude Code is not ready, not 
 });
 
 test("a Claude Code older than the SDK's own is named with both versions", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,
@@ -137,7 +137,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
     await expect(row.getByRole("img", { name: "not ready" })).toBeVisible();
     await expect(row).not.toHaveAttribute("data-hold", /.+/);
     await expect(row.getByRole("button")).toHaveCount(1);
-    const available = await app.page.evaluate(() => window.infinitary.models.available());
+    const available = await app.page.evaluate(() => window.mikocrew.models.available());
     expect(
       available.filter((model: { provider: string }) => model.provider === "anthropic-claude"),
     ).toEqual([]);
@@ -147,7 +147,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
 });
 
 test("with no Claude Code and no account, the Claude chip is disabled with the install note", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   const app = await launchApp({
     withMockProvider: true,
     userDataDir,
@@ -167,7 +167,7 @@ test("with no Claude Code and no account, the Claude chip is disabled with the i
 
 test("a Firstmate on Claude whose Claude Code is gone pauses with the client's sentence, and asks to move", async () => {
   const mockProvider = await startMockProvider();
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   let app = await launchClaudeSeat({ mockProvider, homeDir, withCodex: true });
   const { userDataDir } = app;
   await app.close();
@@ -197,7 +197,7 @@ test("a Firstmate on Claude whose Claude Code is gone pauses with the client's s
 });
 
 test("with only Claude and no Claude Code, the stage says why the gate is still up", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedClaudeAccount(userDataDir);
   const app = await launchApp({
     withMockProvider: true,

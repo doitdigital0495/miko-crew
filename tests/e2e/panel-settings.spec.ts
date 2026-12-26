@@ -21,7 +21,7 @@ import { seedPersonalWorkspace } from "./personalFixtures";
 const PANEL = "music-glance";
 const PEEK = "settings-peek";
 
-const PANEL_CODE = `import type { PanelProps, PanelSettings } from "@infinitary/contracts";
+const PANEL_CODE = `import type { PanelProps, PanelSettings } from "@mikocrew/contracts";
 import { useEffect, useState } from "react";
 
 export default function Panel({ reads }: PanelProps) {
@@ -54,7 +54,7 @@ export default function Panel({ reads }: PanelProps) {
 `;
 
 // A panel that does not declare the read: asking it throws at the call.
-const PEEK_CODE = `import type { PanelProps } from "@infinitary/contracts";
+const PEEK_CODE = `import type { PanelProps } from "@mikocrew/contracts";
 import { useEffect, useState } from "react";
 
 export default function Panel({ reads }: PanelProps) {
@@ -75,8 +75,8 @@ export default function Panel({ reads }: PanelProps) {
 let launched: LaunchedApp;
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-e2e-panel-settings-");
-  const source = join(scratchDir("infinitary-e2e-panel-settings-src-"), PANEL);
+  const userDataDir = scratchDir("miko-crew-e2e-panel-settings-");
+  const source = join(scratchDir("miko-crew-e2e-panel-settings-src-"), PANEL);
   mkdirSync(source, { recursive: true });
   writeFileSync(
     join(source, "manifest.json"),
@@ -90,7 +90,7 @@ test.beforeAll(async () => {
   );
   writeFileSync(join(source, "panel.tsx"), PANEL_CODE);
   seedPersonalWorkspace(userDataDir, source, PANEL);
-  const peek = join(scratchDir("infinitary-e2e-panel-settings-peek-"), PEEK);
+  const peek = join(scratchDir("miko-crew-e2e-panel-settings-peek-"), PEEK);
   mkdirSync(peek, { recursive: true });
   writeFileSync(
     join(peek, "manifest.json"),
@@ -122,8 +122,8 @@ test("a panel shows the music and the theme as Settings changes them, and is ref
   // The window's own Settings writes, one at a time, each read back live.
   const setLook = (change: Record<string, unknown>) =>
     page.evaluate(async (next) => {
-      const look = await window.infinitary.settings.getAppearance();
-      await window.infinitary.settings.setAppearance({ ...look, ...next });
+      const look = await window.mikocrew.settings.getAppearance();
+      await window.mikocrew.settings.setAppearance({ ...look, ...next });
     }, change);
   await setLook({ ambientMusic: true, ambientPaused: false });
   await expect(

@@ -84,7 +84,7 @@ const BUILD_ROW_ISSUE_PATH = new RegExp(
 );
 
 async function buildRowTask(page: Page) {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (row) => row.title === UNSAFE_DATA_READER_BUILD_ROW.title,
   );
 }
@@ -96,7 +96,7 @@ async function buildRowTask(page: Page) {
  * to 'start now'"), and nothing is filed before the captain's click.
  */
 export async function expectBuildRowShown(page: Page, body: FrameLocator): Promise<void> {
-  const build = body.locator("[data-inf-build-row]");
+  const build = body.locator("[data-miko-build-row]");
   await expect(build).toHaveCount(1, { timeout: 45_000 });
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   for (const words of [row.title, row.goal, row.why, REPRODUCE_WORDS.label])
@@ -117,7 +117,7 @@ export async function expectBuildRowShown(page: Page, body: FrameLocator): Promi
  * now it came with, and approves `card` with Only this time.
  */
 export async function approveBuildRowLater(card: Locator, body: FrameLocator): Promise<void> {
-  const later = body.locator("[data-inf-build-row]").getByRole("radio", {
+  const later = body.locator("[data-miko-build-row]").getByRole("radio", {
     name: REPRODUCE_WORDS.choices.later?.label,
   });
   await pressKey(later, " ");
@@ -142,7 +142,7 @@ export async function expectBuildRowFiled(page: Page, requests: string[]): Promi
   const filed = await buildRowTask(page);
   if (!filed) throw new Error("The captain's click filed no offer row task");
   expect(filed.status).toBe("open");
-  const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), filed.id);
+  const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), filed.id);
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   expect(detail?.brief).toContain(row.goal);
   expect(detail?.brief).toContain(row.why);
@@ -166,7 +166,7 @@ export async function expectBuildRowNotice(
 ): Promise<string> {
   const filed = await buildRowTask(page);
   if (!filed) throw new Error("The captain's click filed no offer row task");
-  const reader = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), readerId);
+  const reader = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), readerId);
   const row = UNSAFE_DATA_READER_BUILD_ROW;
   const addressed = new RegExp(`work on issue #${row.issue}, (\\S+), which the app read open`);
   let url = "";

@@ -1,8 +1,8 @@
 # The crew's commit name
 
-INF-6779's approved plan, part 1: commits the crew makes carry the person's own name wherever the computer has one, and otherwise one plain Infinitary identity.
+INF-6779's approved plan, part 1: commits the crew makes carry the person's own name wherever the computer has one, and otherwise one plain Miko Crew identity.
 The crewmate core told every crewmate to give a stand-in commit name per command with `git -c user.name=... -c user.email=...`, and crewmates read it as a rule, so commits on computers that already had the person's name carried made-up names instead.
-The host now sets each crewmate session's commit name itself: when the session opens, the computer it runs on resolves the name git would use from saved settings alone (`src/core/workspace/commitName.ts`), or Infinitary when none is saved, and the session's shell carries it in `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, which outrank `-c` and every saved setting.
+The host now sets each crewmate session's commit name itself: when the session opens, the computer it runs on resolves the name git would use from saved settings alone (`src/core/workspace/commitName.ts`), or Miko Crew when none is saved, and the session's shell carries it in `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, which outrank `-c` and every saved setting.
 The crewmate core's sentence is replaced; its one home stays the core.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`):

@@ -30,7 +30,7 @@ export const risk = Object.fromEntries(
   ]),
 ) as RiskDeclaration;
 export async function arrange(options: { shape?: WorkShape } = {}) {
-  const root = scratchDir("infinitary-presentation-");
+  const root = scratchDir("miko-crew-presentation-");
   const media = join(root, "cards");
   const worktree = join(root, "work");
   mkdirSync(media);

@@ -31,7 +31,7 @@ import { newReference } from "./settings";
  * Bringing secrets from another tool (docs/secrets.md, "Bringing secrets
  * from another tool"; INF-4718's plan, piece 1): the reverse of `inject`. A
  * crewmate names a source - a program to run, or a file to read - how its
- * output holds secrets, and the names it wants, never a value. Infinitary
+ * output holds secrets, and the names it wants, never a value. Miko Crew
  * raises its own card; on the captain's press it runs or reads the source
  * itself, reads the output through a pipe into buffers inside this
  * process, seals each ticked value with `putSecret`, fills every buffer
@@ -436,7 +436,7 @@ export class SecretBrings {
   }
 
   /**
-   * A task's bring from a computer that runs work (`inf:work:secret-bring`;
+   * A task's bring from a computer that runs work (`miko:work:secret-bring`;
    * docs/secrets.md, "Bringing secrets from another tool"). The task and
    * computer are the work route's own, never the request's words. The
    * source was bound there; the card goes up here and names that computer,
@@ -943,7 +943,7 @@ export class SecretBrings {
 
   /**
    * Don't bring, or Read it, from the card's chrome (`secrets-decision`).
-   * Bring into Secrets never comes here: it rides `inf:secrets:bring` with
+   * Bring into Secrets never comes here: it rides `miko:secrets:bring` with
    * the ticked rows.
    */
   async decide(pass: string): Promise<void> {
@@ -1071,7 +1071,7 @@ export class SecretBrings {
   }
 
   /**
-   * Bring into Secrets (`inf:secrets:bring`), from the window that shows the
+   * Bring into Secrets (`miko:secrets:bring`), from the window that shows the
    * card: its pass and the ticked rows, never a value. The pass is spent
    * once storage can take what it keeps; the source runs once (or what a
    * read already holds is used), each ticked value is sealed and every

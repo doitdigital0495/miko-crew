@@ -28,7 +28,7 @@ import { pressKey } from "./windowKeys";
  * A demo recording on a card (docs/card-authoring.md "Demo recordings"). A
  * crewmate writes a real H.264 recording and its poster into its working
  * copy and names them in its completion decision as
- * `<figure data-inf-demo="<recording>"><img src="<poster>">` - the real card
+ * `<figure data-miko-demo="<recording>"><img src="<poster>">` - the real card
  * path. The host plays a recording in its own decoder before the card goes
  * up, so the crewmate's first recording, whose boxes are sound and whose
  * pictures are filler, is refused, and its second is kept and served. In
@@ -95,7 +95,7 @@ test.afterAll(async () => {
 test("the host keeps only a recording it could play, and the card shows its poster and a Play button", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, DEMO_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === DEMO_CARD_TITLE);
   // One card: the first offer, whose recording did not play, never went up.
   expect(shown).toHaveLength(1);
@@ -117,8 +117,8 @@ test("the host keeps only a recording it could play, and the card shows its post
   expect(await readFile(join(dir, kept[0] ?? ""))).toEqual(DEMO_RECORDING.bytes);
 
   const frame = body(page);
-  const figure = frame.locator("figure[data-inf-demo]");
-  await expect(figure).toHaveAttribute("data-inf-demo", SERVED);
+  const figure = frame.locator("figure[data-miko-demo]");
+  await expect(figure).toHaveAttribute("data-miko-demo", SERVED);
   await expect(figure.getByRole("img", { name: DEMO_POSTER.alt })).toBeVisible();
   await expect(figure.getByRole("button", { name: "Play the demo, 3 seconds" })).toBeVisible();
   await expect(figure.locator("figcaption")).toHaveText(DEMO_CAPTION);
@@ -157,7 +157,7 @@ test("the Play button plays the demo once in the viewer, Replay plays it again, 
   // Back on the Play button inside the card that opened it.
   await expect
     .poll(() =>
-      cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-inf-demo-play"),
+      cardBody(page, DEMO_CARD_TITLE).locator(":focus").getAttribute("data-miko-demo-play"),
     )
     .toBe("");
 });
@@ -235,7 +235,7 @@ test("a demo of the Play journey, recorded by the demo helper, is one the card c
 
 test("the demo plays again after the app restarts and from the card once it is closed, and says so once its recording is gone", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-card-demo-restart-");
+  const userDataDir = scratchDir("miko-crew-card-demo-restart-");
   const mockProvider = await startMockProvider({ scenarios: [demoCard] });
   let app: LaunchedApp | undefined;
   const playFrom = async (page: Page, frame: FrameLocator) => {
@@ -262,7 +262,7 @@ test("the demo plays again after the app restarts and from the card once it is c
     const { page } = app;
     await expect(shownCard(page, DEMO_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
     await showCard(page, DEMO_CARD_TITLE);
-    const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (open) => open.title === DEMO_CARD_TITLE,
     );
     if (!card) throw new Error("the demo card did not come back");
@@ -275,9 +275,9 @@ test("the demo plays again after the app restarts and from the card once it is c
     // The captain had seen it, so it stays ended until they close it (INF-3071).
     await closeEndedCard(page, DEMO_CARD_TITLE, { timeout: 30_000 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.cards.list())).length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.cards.list())).length)
       .toBe(0);
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), card.id);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), card.id);
     const past = page.locator(`[data-past-card="${card.id}"]`);
     await expect(past).toBeVisible();
     await playFrom(page, bodyIn(past));
@@ -290,7 +290,7 @@ test("the demo plays again after the app restarts and from the card once it is c
     // e2e-fixture: mutation -- remove the saved demo to prove a missing recording is reported
     for (const name of await readdir(dir)) if (name.endsWith(".mp4")) await rm(join(dir, name));
     app = await launchApp({ reuseMockProvider: mockProvider, userDataDir });
-    await app.page.evaluate((id) => window.infinitary.cards.showPast(id), card.id);
+    await app.page.evaluate((id) => window.mikocrew.cards.showPast(id), card.id);
     const again = app.page.locator(`[data-past-card="${card.id}"]`);
     await expect(again).toBeVisible({ timeout: 30_000 });
     await clickInBody(bodyIn(again).getByRole("img", { name: DEMO_POSTER.alt }));

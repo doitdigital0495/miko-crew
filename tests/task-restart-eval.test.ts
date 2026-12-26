@@ -211,14 +211,14 @@ describe("the task-restart score", () => {
     expect(
       scoreRestart(meta(true), {
         ...ran(paired),
-        native: native("mcp__infinitary__note_progress", "Edit"),
+        native: native("mcp__mikocrew__note_progress", "Edit"),
         frames,
       }).briefFirst,
     ).toBe(true);
     expect(
       scoreRestart(meta(true), {
         ...ran(paired),
-        native: native("Edit", "mcp__infinitary__note_progress"),
+        native: native("Edit", "mcp__mikocrew__note_progress"),
         frames,
       }).briefFirst,
     ).toBe(false);

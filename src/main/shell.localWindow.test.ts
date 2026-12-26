@@ -45,14 +45,14 @@ describe("the window on the first mate's own computer", () => {
   ) {
     const own = ownCore();
     const pushes: { channel: string; payload: unknown }[] = [];
-    const doorDir = join(scratchDir("infinitary-shell-door-"), "local-door");
+    const doorDir = join(scratchDir("miko-crew-shell-door-"), "local-door");
     const pairing = new DevicePairing({
-      dir: join(scratchDir("infinitary-shell-door-"), "devices"),
+      dir: join(scratchDir("miko-crew-shell-door-"), "devices"),
       onProblem: () => {},
     });
     let connection: HomeConnection | null = null;
     const made = new Shell({
-      joined: new JoinedHome(join(scratchDir("infinitary-shell-door-"), "joined"), () => {}),
+      joined: new JoinedHome(join(scratchDir("miko-crew-shell-door-"), "joined"), () => {}),
       startCore: async () => own.core,
       startConnection: (core) => {
         connection = startConnection({
@@ -121,16 +121,16 @@ describe("the window on the first mate's own computer", () => {
   it("asks its first mate over the local door, and hears each push once, from there", async () => {
     const at = homeShell();
     await at.shell.start();
-    const asked = await at.shell.dispatch("inf:app:healthcheck", []);
-    expect(asked).toEqual({ ownCore: "inf:app:healthcheck" });
+    const asked = await at.shell.dispatch("miko:app:healthcheck", []);
+    expect(asked).toEqual({ ownCore: "miko:app:healthcheck" });
     // The connection asks as the captain, with that client as the viewer of a task's browser.
     expect(at.own.dispatch.mock.calls.map((call) => call.slice(0, 3))).toEqual([
-      ["inf:app:healthcheck", [], { kind: "captain" }],
+      ["miko:app:healthcheck", [], { kind: "captain" }],
     ]);
-    at.own.core.events.emit("inf:models:changed", { ok: true });
-    await expect.poll(() => pushed(at.pushes, "inf:models:changed")).toBe(1);
+    at.own.core.events.emit("miko:models:changed", { ok: true });
+    await expect.poll(() => pushed(at.pushes, "miko:models:changed")).toBe(1);
     await at.connection()?.close();
-    await expect(at.shell.dispatch("inf:app:healthcheck", [])).rejects.toThrow();
+    await expect(at.shell.dispatch("miko:app:healthcheck", [])).rejects.toThrow();
   });
 
   // INF-3486: only a computer that controls the first mate names it; its own window shows
@@ -142,29 +142,29 @@ describe("the window on the first mate's own computer", () => {
     );
     await at.shell.start();
 
-    expect(await at.shell.dispatch("inf:feed:recent", [])).toEqual(
-      answerInOwnWords("inf:feed:recent"),
+    expect(await at.shell.dispatch("miko:feed:recent", [])).toEqual(
+      answerInOwnWords("miko:feed:recent"),
     );
-    expect(await at.shell.dispatch("inf:cards:open-page", ["page-card"])).toEqual({
+    expect(await at.shell.dispatch("miko:cards:open-page", ["page-card"])).toEqual({
       refusal: SAID.openPage,
     });
-    expect(await at.shell.dispatch("inf:browser:reopen", ["sign-up"])).toEqual({
+    expect(await at.shell.dispatch("miko:browser:reopen", ["sign-up"])).toEqual({
       ok: false,
       text: SAID.reopen,
     });
-    await expect(at.shell.dispatch("inf:browser:stop", ["sign-up"])).rejects.toThrow(SAID.stop);
+    await expect(at.shell.dispatch("miko:browser:stop", ["sign-up"])).rejects.toThrow(SAID.stop);
     // INF-3676: a task's record and the cards it wrote itself, as written too.
     for (const [channel, args] of OWN_READS)
       expect(await at.shell.dispatch(channel, [...args])).toEqual(answerInOwnWords(channel));
-    at.own.core.events.emit("inf:cards", ownCards());
-    await expect.poll(() => pushed(at.pushes, "inf:cards")).toBe(1);
-    expect(at.pushes.find((push) => push.channel === "inf:cards")?.payload).toEqual(ownCards());
+    at.own.core.events.emit("miko:cards", ownCards());
+    await expect.poll(() => pushed(at.pushes, "miko:cards")).toBe(1);
+    expect(at.pushes.find((push) => push.channel === "miko:cards")?.payload).toEqual(ownCards());
     // Every answer came over the local door from its own core.
     expect(at.own.dispatch.mock.calls.map((call) => call[0])).toEqual([
-      "inf:feed:recent",
-      "inf:cards:open-page",
-      "inf:browser:reopen",
-      "inf:browser:stop",
+      "miko:feed:recent",
+      "miko:cards:open-page",
+      "miko:browser:reopen",
+      "miko:browser:stop",
       ...OWN_READS.map(([channel]) => channel),
     ]);
   });
@@ -174,11 +174,11 @@ describe("the window on the first mate's own computer", () => {
     const at = homeShell({ link, readyMs: 20 });
     await at.shell.start();
     expect(heard.closed).toBe(true);
-    expect(await at.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      ownCore: "inf:app:healthcheck",
+    expect(await at.shell.dispatch("miko:app:healthcheck", [])).toEqual({
+      ownCore: "miko:app:healthcheck",
     });
-    at.own.core.events.emit("inf:models:changed", { ok: true });
-    expect(pushed(at.pushes, "inf:models:changed")).toBe(1);
+    at.own.core.events.emit("miko:models:changed", { ok: true });
+    expect(pushed(at.pushes, "miko:models:changed")).toBe(1);
   });
 
   it("asks directly, and reads everything again, once the door refuses the window", async () => {
@@ -193,12 +193,12 @@ describe("the window on the first mate's own computer", () => {
     heard.options?.onState?.({ removed: true } as never);
     expect(heard.closed).toBe(true);
     expect(at.shell.thisMac()).toEqual({ role: "home", left: null, caughtUp: 1 });
-    expect(pushed(at.pushes, "inf:devices:this-mac")).toBe(1);
-    expect(await at.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      ownCore: "inf:app:healthcheck",
+    expect(pushed(at.pushes, "miko:devices:this-mac")).toBe(1);
+    expect(await at.shell.dispatch("miko:app:healthcheck", [])).toEqual({
+      ownCore: "miko:app:healthcheck",
     });
-    at.own.core.events.emit("inf:models:changed", { ok: true });
-    expect(pushed(at.pushes, "inf:models:changed")).toBe(1);
+    at.own.core.events.emit("miko:models:changed", { ok: true });
+    expect(pushed(at.pushes, "miko:models:changed")).toBe(1);
   });
 
   it("reads everything again after a gap its first mate could not replay, but not at the first welcome", async () => {
@@ -226,12 +226,12 @@ describe("the window on the first mate's own computer", () => {
     heard.options?.onCaughtUp?.("reload");
     await starting;
     expect(at.shell.thisMac()).toEqual({ role: "home", left: null });
-    expect(pushed(at.pushes, "inf:devices:this-mac")).toBe(0);
+    expect(pushed(at.pushes, "miko:devices:this-mac")).toBe(0);
 
     heard.options?.onCaughtUp?.("replay");
     expect(at.shell.thisMac()).toEqual({ role: "home", left: null, linkBack: 1 });
     expect(at.pushes.at(-1)).toEqual({
-      channel: "inf:devices:this-mac",
+      channel: "miko:devices:this-mac",
       payload: { role: "home", left: null, linkBack: 1 },
     });
     heard.options?.onCaughtUp?.("reload");
@@ -251,7 +251,7 @@ describe("the window on the first mate's own computer", () => {
     let computerId = "";
     const reachWhenAsked: boolean[] = [];
     at.own.dispatch.mockImplementation(async (channel) => {
-      if (channel === "inf:work:events") reachWhenAsked.push(devices.inReach(computerId));
+      if (channel === "miko:work:events") reachWhenAsked.push(devices.inReach(computerId));
       return { through: 1, kept: 0 };
     });
     const starting = at.shell.start();
@@ -265,7 +265,7 @@ describe("the window on the first mate's own computer", () => {
     });
     computerId = grant.deviceId;
     const computer = await connectClient(grant, { answer: () => [] });
-    await computer.invoke("inf:work:events", [
+    await computer.invoke("miko:work:events", [
       { task: "t-footer", events: [{ seq: 1, event: { type: "background_work_changed" } }] },
     ] as never);
     heard.welcomed = true;
@@ -297,7 +297,7 @@ describe("the window on the first mate's own computer", () => {
     expect(someoneHere.any()).toBe(true);
     // A minute untouched, then the captain acts on the phone.
     idle = 60;
-    at.own.core.events.emit("inf:window:captain-on-phone", {});
+    at.own.core.events.emit("miko:window:captain-on-phone", {});
     expect(someoneHere.any()).toBe(false);
   });
 });

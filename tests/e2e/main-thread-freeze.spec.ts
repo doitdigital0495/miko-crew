@@ -120,7 +120,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
   // on a shared runner; the passes, turns, starts and the merge take about
   // two more.
   test.setTimeout(420_000);
-  const userDataDir = scratchDir("infinitary-freeze-journey-");
+  const userDataDir = scratchDir("miko-crew-freeze-journey-");
   // The seed hands this worker's event loop a turn between its transactions,
   // which is when the statements it prepared are freed (WRITES_PER_TURN).
   // Written in one synchronous call it held them all, several gigabytes, and
@@ -296,11 +296,11 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const mergeCard = shownCard(page, FREEZE_MERGE_TITLE);
     step("while a change with a required action merged");
     await mergeCard.getByRole("button", { name: MERGE_WORDS.land, exact: true }).click();
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     const gaugeId = (await board()).tasks.find((row) => row.key === gaugeKey)?.id;
     if (!gaugeId) throw new Error("The gauge task never reached the board.");
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), gaugeId), {
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), gaugeId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done" });

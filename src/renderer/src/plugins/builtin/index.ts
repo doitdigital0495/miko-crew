@@ -156,7 +156,7 @@ export const builtinBindings: PluginBindings = {
       onAView: true,
       // A build without protected storage offers no tab: nothing to open and not use.
       enabled: () =>
-        window.infinitary.secrets
+        window.mikocrew.secrets
           .shown()
           .then((result) => result.shown)
           .catch(() => false),
@@ -167,11 +167,11 @@ export const builtinBindings: PluginBindings = {
       onAView: true,
       onAnOlderFirstMate: true,
       enabled: async () =>
-        (await window.infinitary.devices
+        (await window.mikocrew.devices
           .thisMac()
           .then((thisMac) => thisMac.role === "view")
           .catch(() => false)) ||
-        window.infinitary.devices
+        window.mikocrew.devices
           .shown()
           .then((result) => result.shown)
           .catch(() => false),
@@ -180,7 +180,7 @@ export const builtinBindings: PluginBindings = {
       frame: observeTemplate,
       // Main already gates the IPC; a failure to ask reads as "off".
       enabled: () =>
-        window.infinitary.observe
+        window.mikocrew.observe
           .enabled()
           .then((result) => result.enabled)
           .catch(() => false),
@@ -316,12 +316,12 @@ export function startGatedPanels(host: PluginHost): () => void {
       return;
     }
     asking = true;
-    void window.infinitary.knowledge
+    void window.mikocrew.knowledge
       .enabled()
       .then(({ enabled, held }) => {
         if (stopped) return;
         if (enabled && !off) {
-          off = window.infinitary.events.on((event) => {
+          off = window.mikocrew.events.on((event) => {
             if (
               event.type === "knowledge_changed" ||
               event.type === "memory_noted" ||
@@ -393,7 +393,7 @@ export function startGatedPanels(host: PluginHost): () => void {
     ]),
   );
   const askRunbooks = () => {
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .getRunbooks()
       .then((runbooks) => {
         if (stopped) return;
@@ -403,7 +403,7 @@ export function startGatedPanels(host: PluginHost): () => void {
       .catch(() => {});
   };
   askRunbooks();
-  const offRunbooks = window.infinitary.events.on((event) => {
+  const offRunbooks = window.mikocrew.events.on((event) => {
     if (event.type === "runbooks_changed") askRunbooks();
   });
 

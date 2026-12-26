@@ -98,11 +98,11 @@ async function expandDock(dock: string, title: string): Promise<void> {
 
 test("the captain's drag resizes a card and holds while it is up", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ notes: NOTES })));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   // The core keeps the layout the window sends, here the dock the captain opens.
-  bridge.answer("inf:settings:layout:set", (layout) => layout);
+  bridge.answer("miko:settings:layout:set", (layout) => layout);
   // The activity dock's frame asks whether the main process runs; here it does.
-  bridge.answer("inf:frames:alive", { ok: true });
+  bridge.answer("miko:frames:alive", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => one('[data-card-pager][data-pager-count="4"]')).not.toBeNull();

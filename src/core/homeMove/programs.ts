@@ -9,7 +9,7 @@ import { HOME_MOVE_WORDS } from "./words";
 
 /**
  * A Ready list note for each local server whose program the computer a
- * first mate moves to does not have (`inf:home:programs`), since the move
+ * first mate moves to does not have (`miko:home:programs`), since the move
  * keeps each command as written; none when it cannot answer.
  */
 export async function programsMissing(

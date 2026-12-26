@@ -33,7 +33,7 @@ const FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", "reading
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture argument before testInfo.
 test("a runbook of your own shows its panel only while it is on", async ({}, testInfo) => {
-  const userDataDir = scratchDir("infinitary-e2e-runbook-panel-");
+  const userDataDir = scratchDir("miko-crew-e2e-runbook-panel-");
   const folder = join(userDataDir, "fleet", "personal", "runbooks", RUNBOOK);
   mkdirSync(folder, { recursive: true });
   // e2e-fixture: input -- Author the person's own runbook and its panel folder, the input this journey shows.

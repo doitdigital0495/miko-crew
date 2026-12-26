@@ -50,7 +50,7 @@ function occurrences(text: string, needle: string): number {
 async function taskId(page: Page, title: string): Promise<string> {
   const id = await page.evaluate(
     async (wanted) =>
-      (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
+      (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted)?.id,
     title,
   );
   if (!id) throw new Error(`no task titled ${title}`);
@@ -61,7 +61,7 @@ test("a crewmate its organisation refuses waits without a turn, is told once, an
   // Three launches of one app: each keeps the minute it would have as a
   // test of its own.
   test.setTimeout(3 * 60_000);
-  const homeDir = scratchDir("infinitary-home-");
+  const homeDir = scratchDir("miko-crew-home-");
   const mockProvider: MockProviderServer = await startMockProvider();
   const firstmateBodies = () =>
     mockProvider.requestBodies().filter((body) => body.includes(FIRSTMATE_PERSONA));

@@ -594,7 +594,7 @@ It is lit the instant a rest begins and cleared the instant it ends, with no bea
 The stage follows it with the corner brackets alone: for a lit crewmate that is not the one it inspects, `CrewOrbit` draws the `.fm-crew-target` brackets round the painted crewmate (`placeLit`, per frame with compare-before-write, and once under reduced motion) and sets `data-crew-lit` on the formation.
 There is no summary, no hairline, no pause and no slowing: `data-stage-rate` and the stage clock are untouched, as the 2026-10-01 ruling says a row's rest never moves the stage.
 A lit task that is no crewmate here, or whose crewmate is leaving, draws nothing.
-Its other followers are the Tasks row (`data-now-lit`), the board tile (`data-board-lit`), a panel's keys (`PanelView.litTaskId`), a card body's or record's keys (`data-inf-lit`, `docs/ui-plugins.md` "Pointing and the view") and the keys the window draws (`data-task-lit`).
+Its other followers are the Tasks row (`data-now-lit`), the board tile (`data-board-lit`), a panel's keys (`PanelView.litTaskId`), a card body's or record's keys (`data-miko-lit`, `docs/ui-plugins.md` "Pointing and the view") and the keys the window draws (`data-task-lit`).
 Nothing is scrolled or paged into view: a lit row lights where it is.
 It is window view state: nothing is saved and nothing crosses IPC.
 

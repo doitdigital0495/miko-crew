@@ -7,7 +7,7 @@ const CARD_ID = "fm-steady-card";
 type Input = { title: string };
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** The first mate's own decision card, as its emit_card leaves it, with no thread yet. */
 export default function seed(userDataDir: string, { title }: Input): void {

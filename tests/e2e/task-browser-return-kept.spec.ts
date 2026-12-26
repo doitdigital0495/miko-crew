@@ -60,10 +60,8 @@ test("a command kept while the captain took control looks afresh once he returns
   const title = `${RETURN_KEPT_MARKER}${url}`;
   const detail = async (): Promise<TaskDetail | null> =>
     page.evaluate(async (wanted) => {
-      const row = (await window.infinitary.tasks.board()).tasks.find(
-        (task) => task.title === wanted,
-      );
-      return row ? window.infinitary.tasks.detail(row.id) : null;
+      const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+      return row ? window.mikocrew.tasks.detail(row.id) : null;
     }, title);
   const heard = () =>
     browserShellMessages(

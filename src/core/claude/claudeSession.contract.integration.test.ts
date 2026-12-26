@@ -80,7 +80,7 @@ describeSessionContract({
   backend: "claude",
   shell: "Bash",
   world: async () => {
-    const home = scratchDir("infinitary-claude-contract-home-");
+    const home = scratchDir("miko-crew-claude-contract-home-");
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
     });

@@ -75,13 +75,13 @@ function flushLookups(): void {
   const keys = [...pending];
   pending.clear();
   for (let at = 0; at < keys.length; at += TASK_KEYS_PER_READ) {
-    void window.infinitary.plugins
+    void window.mikocrew.plugins
       .read("tasks.keys", { keys: keys.slice(at, at + TASK_KEYS_PER_READ) })
       .then(found)
       .catch(() => {
         // A home built before this read answers each key's search of earlier work.
         for (const key of keys.slice(at, at + TASK_KEYS_PER_READ)) {
-          void window.infinitary.plugins
+          void window.mikocrew.plugins
             .read("tasks.search", { query: key })
             .then((rows) => found(rows.filter((row) => row.key === key)))
             .catch(() => {});

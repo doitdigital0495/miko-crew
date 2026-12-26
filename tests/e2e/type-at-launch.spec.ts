@@ -43,7 +43,7 @@ async function typeAtWindow(app: ElectronApplication, keys: readonly string[]): 
 }
 
 test("a cold launch takes the first letters in the main message, and sends them once the first mate is ready", async () => {
-  const homeDir = scratchDir("infinitary-type-at-launch-home-");
+  const homeDir = scratchDir("miko-crew-type-at-launch-home-");
   standIn = serviceManagerStandIn(homeDir);
   launched = await launchApp({
     homeDir,

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { OWN_IDENTITY, type Spelling } from "@shared/codeNames";
+import { type IdentitySpelling, OWN_IDENTITY } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import {
   type BuildFlavor,
@@ -18,7 +18,7 @@ import { isProfileRetired } from "../storage/retiredProfile";
  * folder of the macOS user it runs as. Nothing else in that folder is opened:
  * not the record, not the single-instance lock, not a sign-in.
  *
- * Across the Infinitary rename the work may still be in an older spelling's
+ * Across the Miko Crew rename the work may still be in an older spelling's
  * folder, until the one-time move brings that folder into this app's own
  * (docs/helper.md, "Under the other name"): the work is read where it is now.
  */
@@ -27,14 +27,14 @@ export type HelperPlace = {
   readonly packaged: boolean;
   readonly flavor: BuildFlavor;
   /** Whose app this is (`@shared/codeNames`): its own folder is this spelling's. */
-  readonly spelling: Spelling;
+  readonly spelling: IdentitySpelling;
   /** Its own data: the grant, the lock. 0700, every file in it 0600. */
   readonly dataDir: string;
   /**
    * The spelling whose folder `dataDir` is in, which the background's label
    * follows: this app's own, or an older one's while the work is still there.
    */
-  readonly folderSpelling: Spelling;
+  readonly folderSpelling: IdentitySpelling;
   /**
    * The one-time move that brings the work into this app's own folder, due
    * now (src/core/folderMove/move.ts); null when none is. Until it is made,
@@ -56,7 +56,7 @@ export type HelperPlaceInput = {
   appData: string;
   env: NodeJS.ProcessEnv;
   /** Whose folders it reads (src/main/userDataDir.ts `folderSpellingFor`); this build's own unless given. */
-  spelling?: Spelling;
+  spelling?: IdentitySpelling;
 };
 
 export function helperPlace(input: HelperPlaceInput): HelperPlace {
@@ -84,7 +84,7 @@ export function holdsWork(dir: string): boolean {
  */
 export function workFolderNow(input: {
   appData: string;
-  spelling: Spelling;
+  spelling: IdentitySpelling;
   flavor: BuildFlavor;
 }): Pick<HelperPlace, "dataDir" | "folderSpelling" | "move" | "retired"> {
   const own = join(input.appData, userDataFolderOf(input.spelling, input.flavor));

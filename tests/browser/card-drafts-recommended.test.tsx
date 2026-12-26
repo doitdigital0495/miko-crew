@@ -19,11 +19,11 @@ const TITLE = "Plan outside contributions";
 const ACTIONS: CardAction[] = [{ id: "go", label: "Approve and build", default: true }];
 const BODY = `
   <fieldset><legend>When does a round read new issues?</legend>
-    <label><input type="radio" name="intake" value="weekdays" data-inf-recommended> Weekdays</label>
+    <label><input type="radio" name="intake" value="weekdays" data-miko-recommended> Weekdays</label>
     <label><input type="radio" name="intake" value="on-ask"> Only when you ask</label>
   </fieldset>
   <fieldset><legend>Who merges an outside pull request?</legend>
-    <label><input type="radio" name="merge" value="you" data-inf-recommended> You</label>
+    <label><input type="radio" name="merge" value="you" data-miko-recommended> You</label>
     <label><input type="radio" name="merge" value="anyone"> Anyone with write access</label>
   </fieldset>
   <fieldset><legend>How often does the round report?</legend>
@@ -52,18 +52,18 @@ test("a pick of a card's recommended option goes to the card's shared draft, kee
   const home = subscribed(await seededHome({ title: TITLE, body: BODY, actions: ACTIONS }));
   const drafts = draftStandIn([]);
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:draft", drafts.change);
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:draft", drafts.change);
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
   await stageAtRest();
-  expect(bridge.requests("inf:cards:draft")).toEqual([]);
+  expect(bridge.requests("miko:cards:draft")).toEqual([]);
 
   // Section: the recommended option, picked alone, goes once the captain pauses; the authored default does not.
   await pick("weekdays");
-  await expect.poll(() => bridge.requests("inf:cards:draft").length).toBe(1);
-  const [cardId, change] = bridge.requests("inf:cards:draft")[0] ?? [];
+  await expect.poll(() => bridge.requests("miko:cards:draft").length).toBe(1);
+  const [cardId, change] = bridge.requests("miko:cards:draft")[0] ?? [];
   expect(cardId).toBe(CARD_ID);
   expect(change?.answers).toEqual([
     { name: "intake", values: ["weekdays"], labels: ["Weekdays"], changed: false },
@@ -71,8 +71,8 @@ test("a pick of a card's recommended option goes to the card's shared draft, kee
 
   // Section: picked again after another option, before the pause, it still goes.
   await pick("you", "anyone", "you");
-  await expect.poll(() => bridge.requests("inf:cards:draft").length).toBe(2);
-  expect(bridge.requests("inf:cards:draft")[1]?.[1]?.answers).toEqual([
+  await expect.poll(() => bridge.requests("miko:cards:draft").length).toBe(2);
+  expect(bridge.requests("miko:cards:draft")[1]?.[1]?.answers).toEqual([
     { name: "merge", values: ["you"], labels: ["You"], changed: false },
   ]);
   expect(

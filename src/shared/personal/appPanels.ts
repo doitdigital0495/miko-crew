@@ -66,7 +66,7 @@ export type AppPanelFilesRequest = z.infer<typeof appPanelFilesRequestSchema>;
  */
 export const appPanelFilesSchema = z
   .strictObject({
-    /** This computer's version: the library the files import (`inf:plugins:library`). */
+    /** This computer's version: the library the files import (`miko:plugins:library`). */
     builtFor: z.string().min(1).max(64),
     files: z.array(
       z.strictObject({

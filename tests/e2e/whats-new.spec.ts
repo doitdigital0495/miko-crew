@@ -73,8 +73,8 @@ const CATALOG: Catalog = {
 
 /** A profile that last opened the earlier version, with a decision still open. */
 function upgradedProfile(): { userDataDir: string; notes: string } {
-  const userDataDir = scratchDir("infinitary-whats-new-");
-  const notes = scratchDir("infinitary-whats-new-notes-");
+  const userDataDir = scratchDir("miko-crew-whats-new-");
+  const notes = scratchDir("miko-crew-whats-new-notes-");
   writeFileSync(join(notes, "release-notes.json"), JSON.stringify(CATALOG));
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
@@ -133,7 +133,7 @@ test("What's new brings the release note back from the Help menu, command search
   try {
     const { app, page } = launched;
     await expect(promptInput(page)).toBeVisible();
-    const cards = (await page.evaluate(() => window.infinitary.cards.list())) as Card[];
+    const cards = (await page.evaluate(() => window.mikocrew.cards.list())) as Card[];
     const noteId = cards[0]?.id ?? "";
     expect(cards.map((card) => card.id)).toEqual([noteId, "card-open-decision"]);
     const pastNote = page.locator(`[data-past-card="${noteId}"]`);
@@ -160,7 +160,7 @@ test("What's new brings the release note back from the Help menu, command search
         await chooseHelpItem(app);
         await expect.poll(() => shownEntryId(page)).toBe(noteId);
       }
-      expect((await page.evaluate(() => window.infinitary.cards.list())).length).toBe(2);
+      expect((await page.evaluate(() => window.mikocrew.cards.list())).length).toBe(2);
     });
 
     await test.step("with the note closed, both bring it back read-only, and make no new card", async () => {
@@ -170,7 +170,7 @@ test("What's new brings the release note back from the Help menu, command search
       await runFromSearch(app, page, "cards.done");
       await expect
         .poll(() =>
-          page.evaluate(() => window.infinitary.cards.list().then((l) => l.map((c) => c.id))),
+          page.evaluate(() => window.mikocrew.cards.list().then((l) => l.map((c) => c.id))),
         )
         .toEqual(["card-open-decision"]);
       await runFromSearch(app, page, "whats-new.show");
@@ -191,7 +191,7 @@ test("What's new brings the release note back from the Help menu, command search
         await expect(pastNote).toHaveCount(0);
       }
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.id),
+        (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.id),
       ).toEqual(["card-open-decision"]);
     });
 
@@ -342,7 +342,7 @@ test("General reveals older notes from the keyboard and opens the selected saved
     await expect(page.locator('[data-past-card="release-example-1"]')).toBeVisible();
     expect(
       await page.evaluate(() =>
-        window.infinitary.releaseNotes.list().then((view) => view.notes.length),
+        window.mikocrew.releaseNotes.list().then((view) => view.notes.length),
       ),
     ).toBe(5);
     await page.keyboard.press("Escape");

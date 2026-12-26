@@ -64,7 +64,7 @@ export type ImageCaller = {
 
 export type ImageServiceOptions = {
   /**
-   * The home's switches, read at each call (here, or `inf:work:image-choice`
+   * The home's switches, read at each call (here, or `miko:work:image-choice`
    * there); it throws when the home cannot be asked, and then nothing is sent.
    */
   choice(): ImageGenerationChoice | Promise<ImageGenerationChoice>;

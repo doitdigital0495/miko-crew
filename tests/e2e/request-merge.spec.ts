@@ -135,7 +135,7 @@ function seedReviewCard(
 // merge whichever branch its pull request is on; INF-2744 makes it a merge
 // card whose `after: continue` keeps the task open.
 test("a merge card that continues the task merges its own pull request and the task continues (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-own-");
+  const userDataDir = scratchDir("miko-crew-request-own-");
   const taskId = "owntask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -214,7 +214,7 @@ test("a merge card that continues the task merges its own pull request and the t
         },
       ]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -235,7 +235,7 @@ async function seedReviewedOffer(
   /** The crew's review draft instead: `review` is what GitHub holds it for once it is ready. */
   draft?: { files: string[]; codeOwners: string },
 ) {
-  const userDataDir = scratchDir(`infinitary-request-${dir}-`);
+  const userDataDir = scratchDir(`miko-crew-request-${dir}-`);
   const taskId = "reviewtask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -388,7 +388,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expandDock(page, "now");
     const key = await taskKey(page, "Ship the reviewed pull request");
     await expect(nowRow(page, key).locator("[data-now-word]")).toContainText("@alice");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((row) => row.id === taskId)?.workPosture).toMatchObject({
       state: "idle",
       review: { state: "required", who: REVIEWERS },
@@ -565,7 +565,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request, and its
 });
 
 test("a merge card for an adopted pull request merges that pull request and leaves the task open (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-adopted-");
+  const userDataDir = scratchDir("miko-crew-request-adopted-");
   const taskId = "adoptask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -658,7 +658,7 @@ test("a merge card for an adopted pull request merges that pull request and leav
       ]);
     expect(github.requests().some((request) => request.startsWith("PATCH "))).toBe(false);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
     await expandDock(page, "activity");
@@ -676,7 +676,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
   // INF-457: the captain's two clicks on PR #94 were refused because GitHub,
   // just after main moved, answered mergeable null (state unknown) to the
   // click's one read, and clean to reads seconds later at the same head.
-  const userDataDir = scratchDir("infinitary-request-undecided-");
+  const userDataDir = scratchDir("miko-crew-request-undecided-");
   const taskId = "undecided";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -757,7 +757,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
     expect(merge).toBeGreaterThan(0);
     expect(requests.slice(0, merge).filter((request) => request === read)).toHaveLength(3);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     await expandDock(page, "activity");
     await expect(taskLine(page, await taskKey(page, "Watch the release"), "note")).toBeVisible();
@@ -780,7 +780,7 @@ test("a merge card for an adopted pull request waits while GitHub works out whet
 // once, its own pull request's and an adopted one's; each click merges its
 // own pull request alone, and the task continues after both.
 test("one task holds a merge card for each of two pull requests, and each click merges its own (INF-2744)", async () => {
-  const userDataDir = scratchDir("infinitary-request-two-");
+  const userDataDir = scratchDir("miko-crew-request-two-");
   const taskId = "twotask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
@@ -856,7 +856,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     const { page } = launched;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list()))
+        (await page.evaluate(() => window.mikocrew.cards.list()))
           .filter((card) => card.taskId === taskId)
           .map((card) => card.title)
           .sort(),
@@ -877,7 +877,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
     }
     expect(github.merges().map((merge) => merge.number)).toEqual([own.number, 151]);
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId))
+      .poll(() => page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId))
       .toMatchObject({ status: "active" });
     expect(existsSync(repo.worktreeDir)).toBe(true);
   } finally {
@@ -887,7 +887,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
 });
 
 test("a merge that skips the branch rules is prepared by its crewmate, named on the card, and sent once on the captain's key", async () => {
-  const userDataDir = scratchDir("infinitary-request-skip-");
+  const userDataDir = scratchDir("miko-crew-request-skip-");
   // A project on GitHub whose release pull request waits on a code owner's
   // review and has one failed check; the captain's account may skip both.
   const repoDir = join(userDataDir, "shipyard");
@@ -938,12 +938,12 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect(card).toBeVisible({ timeout: 45_000 });
     // The host drew what the click does: every rule that can hold the merge
     // and the failed check, never the rules that only guard the branch.
-    const strip = cardBody(page, SKIP_RULES_CARD_TITLE).locator('[data-inf-call="merge"]');
+    const strip = cardBody(page, SKIP_RULES_CARD_TITLE).locator('[data-miko-call="merge"]');
     const named = rules.flatMap((rule) => mergeRuleWords(rule.type) ?? []);
-    await expect(strip.locator('[data-inf-skip="rule"]')).toHaveCount(named.length);
+    await expect(strip.locator('[data-miko-skip="rule"]')).toHaveCount(named.length);
     for (const words of named) await expect(strip).toContainText(words);
-    await expect(strip.locator('[data-inf-skip="check"]')).toHaveCount(1);
-    await expect(strip.locator('[data-inf-skip="check"]')).toContainText(SKIP_RULES_FAILED_CHECK);
+    await expect(strip.locator('[data-miko-skip="check"]')).toHaveCount(1);
+    await expect(strip.locator('[data-miko-skip="check"]')).toContainText(SKIP_RULES_FAILED_CHECK);
     expect(github.asyncMerges()).toEqual([]);
     expect(github.requests().some((request) => request.startsWith("PUT "))).toBe(false);
     const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
@@ -984,12 +984,12 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     await expect
       .poll(
         async () => {
-          const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
             (row) => row.title === title,
           );
           id = task?.id ?? "";
           const detail = id
-            ? await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)
+            ? await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)
             : undefined;
           return detail?.outcome ?? "";
         },
@@ -999,7 +999,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
     expect(github.asyncMerges()).toEqual(once);
     // The adopted pull request merged; the task stays open with its working copy.
     await expect
-      .poll(() => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
+      .poll(() => page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))
       .toMatchObject({ status: "active" });
     const transcript = `${github.requests().join("\n")}\n\nAsync merges:\n${JSON.stringify(github.asyncMerges(), null, 2)}`;
     await test.info().attach("skip-rules-merge", { body: transcript, contentType: "text/plain" });
@@ -1019,7 +1019,7 @@ test("a merge that skips the branch rules is prepared by its crewmate, named on 
 // batch"). No real account, contributed package scripts or shared host
 // changes are involved.
 test("a crewmate reads a fork and the captain's keyboard merge merges its reviewed version", async () => {
-  const userDataDir = scratchDir("infinitary-contributor-review-");
+  const userDataDir = scratchDir("miko-crew-contributor-review-");
   const repo = seedRepo(userDataDir, "forkfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
   const github = await startGitHubStub();
@@ -1123,7 +1123,7 @@ test("a crewmate reads a fork and the captain's keyboard merge merges its review
 for (const card of ["review", "story"] as const) {
   test(`a reviewed outside pull request joins the next batch from its ${card} card, approved once, with its author's commit unchanged, and its task closes merged`, async () => {
     test.setTimeout(3 * 60_000);
-    const userDataDir = scratchDir(`infinitary-outside-batch-${card}-`);
+    const userDataDir = scratchDir(`miko-crew-outside-batch-${card}-`);
     const repo = seedRepo(userDataDir, "outsidebatch");
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repo.repoDir, ...args], { stdio: "pipe" })
@@ -1199,7 +1199,7 @@ for (const card of ["review", "story"] as const) {
       );
       await expect(shown).toBeVisible({ timeout: 45_000 });
       expect(github.reviews()).toEqual([]);
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((row) =>
+      const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((row) =>
         row.title.includes(marker),
       );
       if (!task) throw new Error("The review task was not recorded");
@@ -1271,7 +1271,7 @@ for (const card of ["review", "story"] as const) {
 // merged head and squash payload, not a claim about a real model's judgment.
 for (const kind of ["github", "gitlab"] as const) {
   test(`${kind}: the app publishes a fork story and merges the fork's version under the story's title`, async () => {
-    const userDataDir = scratchDir("infinitary-contributor-story-");
+    const userDataDir = scratchDir("miko-crew-contributor-story-");
     const repoDir = join(userDataDir, "meterlab");
     const bare = join(userDataDir, "host.git");
     const git = (...args: string[]) =>
@@ -1361,7 +1361,7 @@ for (const kind of ["github", "gitlab"] as const) {
       await input.press("Enter");
       const card = shownCard(page, CONTRIBUTOR_STORY_TITLE);
       await expect(card).toBeVisible({ timeout: 45_000 });
-      const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
+      const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((task) =>
         task.title.includes(CONTRIBUTOR_STORY_MARKER),
       );
       if (!task) throw new Error("The proof task was not recorded");

@@ -51,14 +51,14 @@ function viewEnv(installs: string | null): Record<string, string> {
 
 /** The app on the other computer, joined as a view of the computer whose window makes the link. */
 async function viewJoining(home: LaunchedApp, installs: string | null): Promise<LaunchedApp> {
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const view = await launchApp({
-    userDataDir: scratchDir("infinitary-app-follows-view-"),
+    userDataDir: scratchDir("miko-crew-app-follows-view-"),
     env: viewEnv(installs),
   });
   // Joining starts the window over, so its answer may never return to this page.
   await view.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.mikocrew.devices.join(link);
   }, invite.link);
   await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -71,7 +71,7 @@ async function viewJoining(home: LaunchedApp, installs: string | null): Promise<
 async function viewRow(home: LaunchedApp): Promise<Locator> {
   const id = await home.page.evaluate(
     async (name) =>
-      (await window.infinitary.devices.list()).find((device) => device.name === name)?.id,
+      (await window.mikocrew.devices.list()).find((device) => device.name === name)?.id,
     VIEW,
   );
   expect(id).toBeTruthy();
@@ -134,7 +134,7 @@ test("an app on another computer gets the first mate's computer's version by its
   const opened: LaunchedApp[] = [];
   const provider = await startMockProvider();
   try {
-    const homeDir = scratchDir("infinitary-app-follows-home-");
+    const homeDir = scratchDir("miko-crew-app-follows-home-");
     // A first mate signed in, so the words typed there can be cleared.
     const homeAgain = () =>
       launchApp({
@@ -145,9 +145,9 @@ test("an app on another computer gets the first mate's computer's version by its
     let home = await homeAgain();
     opened.push(home);
     const version = await home.page.evaluate(
-      async () => (await window.infinitary.update.status()).currentVersion,
+      async () => (await window.mikocrew.update.status()).currentVersion,
     );
-    const installs = join(scratchDir("infinitary-app-follows-installs-"), "installs");
+    const installs = join(scratchDir("miko-crew-app-follows-installs-"), "installs");
     let view = await viewJoining(home, installs);
     opened.push(view);
 
@@ -220,12 +220,12 @@ test("an app on another computer that cannot update by itself says why on its ro
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("infinitary-app-follows-cannot-"),
+      userDataDir: scratchDir("miko-crew-app-follows-cannot-"),
       env: { INFINITARY_DEVICE_NAME: HOME },
     });
     opened.push(home);
     const version = await home.page.evaluate(
-      async () => (await window.infinitary.update.status()).currentVersion,
+      async () => (await window.mikocrew.update.status()).currentVersion,
     );
     const view = await viewJoining(home, null);
     opened.push(view);

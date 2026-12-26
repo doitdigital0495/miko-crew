@@ -142,7 +142,7 @@ function recordOpenedPages(launched: LaunchedApp): Promise<void> {
 }
 
 function updateStatus(page: Page): Promise<UpdateStatus> {
-  return page.evaluate(() => window.infinitary.update.status());
+  return page.evaluate(() => window.mikocrew.update.status());
 }
 
 /**
@@ -227,7 +227,7 @@ test("a Mac controlling a newer Firstmate on another Mac is offered its own upda
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchApp({
       env: {
         ...tap.env,
@@ -238,7 +238,7 @@ test("a Mac controlling a newer Firstmate on another Mac is offered its own upda
     await recordOpenedPages(air);
     // Joining starts the window over, so its answer may never return to this page.
     await air.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     // It reads, and names this Mac as the one to update before buttons come back; a home on a
     // newer major still hears this Mac's plain words (INF-4012 piece 2, docs/contract.md).
@@ -261,7 +261,7 @@ test("a Mac controlling a newer Firstmate on another Mac is offered its own upda
     await air.page.keyboard.press("Enter");
     await expect
       .poll(
-        async () => (await pro.page.evaluate(() => window.infinitary.conversation.lastTurn()))?.you,
+        async () => (await pro.page.evaluate(() => window.mikocrew.conversation.lastTurn()))?.you,
       )
       .toBe(words);
     await expect(promptInput(air.page)).toHaveValue("");
@@ -412,7 +412,7 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling Infinitary on another
+// INF-8407: the reported PC was a window controlling Miko Crew on another
 // computer. Its Update channel row belongs to its own copy: the choice saves
 // in its own data folder and leaves the computer it controls alone.
 test("a deb window controlling another computer chooses its own channel", async () => {
@@ -432,9 +432,7 @@ test("a deb window controlling another computer chooses its own channel", async 
   });
   let view: LaunchedApp | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const viewData = scratchDir("fm-update-view-");
     view = await launchApp({
       userDataDir: viewData,
@@ -447,7 +445,7 @@ test("a deb window controlling another computer chooses its own channel", async 
     });
     // Joining starts the window over, so its answer may never return to this page.
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

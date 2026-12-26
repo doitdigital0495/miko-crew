@@ -35,7 +35,7 @@ describe("the served sequences (contract v4.6)", () => {
     timeout: 60_000,
   }, async () => {
     const provider = await startMockProvider();
-    const root = scratchDir("infinitary-sequences-");
+    const root = scratchDir("miko-crew-sequences-");
     const store = join(root, "store");
     mkdirSync(store, { recursive: true });
     mkdirSync(join(root, "home"), { recursive: true });

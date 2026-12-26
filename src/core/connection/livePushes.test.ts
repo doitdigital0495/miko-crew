@@ -37,7 +37,7 @@ it("keeps streamed reply pieces and tool events out of the numbering, so a short
     { type: "tool_end", taskId: "t1", callId: "c1", toolName: "bash", isError: false },
   ] as const;
   for (let round = 0; round < 4; round++)
-    for (const event of turn) at.events.emit("inf:event", event);
+    for (const event of turn) at.events.emit("miko:event", event);
   const priced = {
     type: "tool_end",
     taskId: "t1",
@@ -46,15 +46,15 @@ it("keeps streamed reply pieces and tool events out of the numbering, so a short
     isError: false,
     usage: { input: 1200, output: 300 },
   } as const;
-  at.events.emit("inf:event", priced);
+  at.events.emit("miko:event", priced);
   changed(at.events);
 
   // Twenty streamed events against a journal of four: only the two numbered pushes are kept.
   const back = await connectClient(grant, { cursor });
   expect(back.welcome.catchUp).toBe("replay");
   expect(back.pushes.map((push) => [push.seq, push.channel])).toEqual([
-    [cursor.seq + 1, "inf:event"],
-    [cursor.seq + 2, "inf:models:changed"],
+    [cursor.seq + 1, "miko:event"],
+    [cursor.seq + 2, "miko:models:changed"],
   ]);
   expect(back.pushes[0]?.payload).toEqual(priced);
   expect(back.lives).toEqual([]);
@@ -62,7 +62,7 @@ it("keeps streamed reply pieces and tool events out of the numbering, so a short
   for (const view of [current, older, phone])
     await view.push((push) => push.seq === cursor.seq + 2);
   const streamed = Array.from({ length: 4 }, () => turn).flat();
-  expect(current.lives).toEqual(streamed.map((payload) => ({ channel: "inf:event", payload })));
+  expect(current.lives).toEqual(streamed.map((payload) => ({ channel: "miko:event", payload })));
   expect(current.pushes.map((push) => push.seq)).toEqual([
     cursor.seq,
     cursor.seq + 1,
@@ -109,21 +109,21 @@ it("sends the computers' readings outside the numbering, and none to a phone", a
       },
     ],
   }));
-  for (const reading of readings) at.events.emit("inf:computers:resources", reading);
+  for (const reading of readings) at.events.emit("miko:computers:resources", reading);
   changed(at.events);
 
   // Six readings against a journal of four: only the one numbered push is kept, so the gap still replays.
   const back = await connectClient(grant, { cursor });
   expect(back.welcome.catchUp).toBe("replay");
   expect(back.pushes.map((push) => [push.seq, push.channel])).toEqual([
-    [cursor.seq + 1, "inf:models:changed"],
+    [cursor.seq + 1, "miko:models:changed"],
   ]);
   expect(back.lives).toEqual([]);
 
   for (const view of [current, older, phone])
     await view.push((push) => push.seq === cursor.seq + 1);
   expect(current.lives).toEqual(
-    readings.map((payload) => ({ channel: "inf:computers:resources", payload })),
+    readings.map((payload) => ({ channel: "miko:computers:resources", payload })),
   );
   expect(current.pushes.map((push) => push.seq)).toEqual([cursor.seq, cursor.seq + 1]);
   // A view from before the change reads them as before, under the newest number already sent.
@@ -134,8 +134,8 @@ it("sends the computers' readings outside the numbering, and none to a phone", a
   // The phone never shows them, so it is sent none, and its numbering stays whole.
   expect(phone.lives).toEqual([]);
   expect(phone.pushes.map((push) => [push.seq, push.channel])).toEqual([
-    [cursor.seq, "inf:models:changed"],
-    [cursor.seq + 1, "inf:models:changed"],
+    [cursor.seq, "miko:models:changed"],
+    [cursor.seq + 1, "miko:models:changed"],
   ]);
 });
 
@@ -158,14 +158,14 @@ it("sends a card's draft live to a window whose hello lists the change, and none
     words: "After the morning tide",
     notes: [],
   };
-  at.events.emit("inf:cards:draft", draft);
+  at.events.emit("miko:cards:draft", draft);
   changed(at.events);
 
   for (const view of [listing, other]) await view.push((push) => push.seq === cursor.seq + 1);
-  expect(listing.lives).toEqual([{ channel: "inf:cards:draft", payload: draft }]);
+  expect(listing.lives).toEqual([{ channel: "miko:cards:draft", payload: draft }]);
   // It takes no number, so a dropped window's place in the journal never moves for it.
-  expect(listing.pushes.map((push) => push.channel)).not.toContain("inf:cards:draft");
+  expect(listing.pushes.map((push) => push.channel)).not.toContain("miko:cards:draft");
   expect(other.lives).toEqual([]);
-  expect(other.pushes.map((push) => push.channel)).not.toContain("inf:cards:draft");
+  expect(other.pushes.map((push) => push.channel)).not.toContain("miko:cards:draft");
   await first.close();
 });

@@ -15,7 +15,7 @@ import { IntegrationYeses } from "./yeses";
  * then run inside without a card.
  */
 function fixture() {
-  const dir = scratchDir("infinitary-place-allow-");
+  const dir = scratchDir("miko-crew-place-allow-");
   const store = new IntegrationSettingsStore(dir);
   const signIns = new Map([["github.com", { state: "ok" as const, login: "octo" }]]);
   const writes: string[] = [];

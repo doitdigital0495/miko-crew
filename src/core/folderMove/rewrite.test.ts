@@ -68,9 +68,9 @@ function seedMovedHome(dir: string, from: string, to: string): void {
 
 describe("the folder move's rewrite of a task's folders", () => {
   it("rewrites a placed task's project folder and working copy, and keeps its conversation file", () => {
-    const from = scratchDir("infinitary-rewrite-from-");
-    const staged = scratchDir("infinitary-rewrite-staged-");
-    const to = join(scratchDir("infinitary-rewrite-to-"), "home");
+    const from = scratchDir("miko-crew-rewrite-from-");
+    const staged = scratchDir("miko-crew-rewrite-staged-");
+    const to = join(scratchDir("miko-crew-rewrite-to-"), "home");
     seedMovedHome(staged, from, from);
     rewriteDatabases(staged, [from], to);
 
@@ -91,9 +91,9 @@ describe("the folder move's rewrite of a task's folders", () => {
   });
 
   it("repairs a home that already moved, and leaves a folder the person kept", () => {
-    const from = scratchDir("infinitary-rewrite-older-");
-    const kept = scratchDir("infinitary-rewrite-kept-");
-    const home = scratchDir("infinitary-rewrite-home-");
+    const from = scratchDir("miko-crew-rewrite-older-");
+    const kept = scratchDir("miko-crew-rewrite-kept-");
+    const home = scratchDir("miko-crew-rewrite-home-");
     seedMovedHome(home, from, home);
     seedMovedHome(kept, from, kept);
     const at = "2026-08-01T00:00:00.000Z";

@@ -284,7 +284,7 @@ export function approvalKey(publicKey: string): KeyObject | undefined {
  * (`KeyCredential.RequestSignAsync`), for an RSA-2048 key.
  * `RemoteApprovals.consume` calls it with the challenge it kept; it is
  * exported so the phone's signer is checked against this same code
- * (InfinitaryKit's Fixtures/secrets.json).
+ * (MikoCrewKit's Fixtures/secrets.json).
  */
 export function verifyDecision(
   publicKey: string,
@@ -325,7 +325,7 @@ function verifyMessage(publicKey: string, message: string, signature: string): b
  * eight digits from SHA-256 of the offered key's SPKI, computed by each side
  * from the key it holds. A different device offering its own key shows a
  * different code. The phone computes it the same way (checked by
- * InfinitaryKit's Fixtures/secrets.json).
+ * MikoCrewKit's Fixtures/secrets.json).
  */
 export function approvalCode(publicKey: string): string {
   const digest = createHash("sha256").update(Buffer.from(publicKey, "base64")).digest();

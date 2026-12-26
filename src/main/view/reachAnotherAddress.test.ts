@@ -133,7 +133,7 @@ async function run(
         state: () => ({ ...state, contact: open ? "in-reach" : "lost" }),
         // The dispatcher's rule: a view's add names the view that asked.
         invoke: (async (channel: string, args: [string]) => {
-          if (channel === "inf:devices:added-address:add")
+          if (channel === "miko:devices:added-address:add")
             return pairing.addAddress(args[0], windowId);
           return null;
         }) as never,

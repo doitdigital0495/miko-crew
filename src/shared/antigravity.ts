@@ -26,7 +26,7 @@ export const ANTIGRAVITY_FAQ_URL = "https://antigravity.google/docs/faq";
 /**
  * Google's reply on the program's issue tracker, which the sign-in links to
  * beside the terms: a coordinating agent handing whole tasks to unmodified
- * `agy acp` sessions for one person is allowed. Infinitary's crewmates are
+ * `agy acp` sessions for one person is allowed. Miko Crew's crewmates are
  * that use; its first mate is not, so it never runs on Antigravity.
  */
 export const ANTIGRAVITY_TERMS_REPLY_URL =
@@ -98,7 +98,7 @@ export const ANTIGRAVITY_SIGN_IN_WARNING: SignInWarning = {
 
 /**
  * Google's install page for the Antigravity CLI (`agy`), opened on its CLI
- * tab: the program Infinitary runs, which Google installs apart from its
+ * tab: the program Miko Crew runs, which Google installs apart from its
  * Antigravity desktop app and IDE.
  */
 export const ANTIGRAVITY_CLI_INSTALL_URL =
@@ -112,7 +112,7 @@ export function antigravityChipInstallNote(): string {
 /**
  * The one sentence a computer with no Antigravity program shows; with
  * `appFound`, the one that says Google's Antigravity app or IDE is there
- * but its command-line program, which Infinitary runs, is not.
+ * but its command-line program, which Miko Crew runs, is not.
  */
 export function antigravityMissingText(here: string = HERE.this, appFound = false): string {
   return appFound

@@ -11,7 +11,7 @@ const execute = promisify(execFile);
 // INF-886 / INF-965: starve the actual app, including detached descendants,
 // resume stopped-at-exec children, and bound/cancel an experiment without leaks.
 function experiment(mode: "complete" | "hold", timeout: number, env?: NodeJS.ProcessEnv) {
-  const root = scratchDir("infinitary-starvation-tree-");
+  const root = scratchDir("miko-crew-starvation-tree-");
   const marker = join(root, "completed");
   const child = spawn(
     "python3",
@@ -100,7 +100,7 @@ it("resumes detached children stopped at birth and observes their real completed
 // INF-982: a system-wide process listing can wait on an unrelated process in exec.
 // Keep exercising real detached children when that global reader is unavailable.
 it("completes owned work without depending on the system-wide process listing", async () => {
-  const tools = scratchDir("infinitary-starvation-no-ps-");
+  const tools = scratchDir("miko-crew-starvation-no-ps-");
   writeFileSync(
     join(tools, "ps"),
     "#!/bin/sh\necho 'System-wide process listing is unavailable' >&2\nexit 1\n",
@@ -120,7 +120,7 @@ it("completes owned work without depending on the system-wide process listing", 
 // INF-886's paired native load runs: a fresh inspection stalled during resume.
 // The captured pause must be released even when discovery cannot answer.
 it("resumes its observed pause set without requiring another process inspection", async () => {
-  const marker = join(scratchDir("infinitary-starvation-resume-"), "completed");
+  const marker = join(scratchDir("miko-crew-starvation-resume-"), "completed");
   await execute("python3", ["-B", "tests/fixtures/resume-without-snapshot.py", marker]);
   expect(readFileSync(marker, "utf8")).toBe("resumed work completed");
 });
@@ -188,7 +188,7 @@ it("ends a command still running at its experiment limit", async () => {
 it.skipIf(process.platform !== "linux")(
   "stops a parent waiting in vfork on a child stopped before exec",
   async () => {
-    const gate = join(scratchDir("infinitary-starvation-vfork-"), "gate");
+    const gate = join(scratchDir("miko-crew-starvation-vfork-"), "gate");
     const { stdout } = await execute("python3", [
       "scripts/starve-check.py",
       "--timeout",

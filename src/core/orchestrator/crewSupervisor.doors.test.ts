@@ -275,19 +275,19 @@ describe("the window's card channels reach the card stack", () => {
   it("records a sighting of the version shown and of its released update, each on its own", async () => {
     const { dispatch } = crew([savedNote("card-fm-meter", "The meter reads kWh")]);
     const shown = async () =>
-      (await dispatch("inf:cards:list", [])).find((c) => c.id === "card-fm-meter");
+      (await dispatch("miko:cards:list", [])).find((c) => c.id === "card-fm-meter");
     const first = await shown();
     expect(first).toMatchObject({ seen: false, currentUpdateSeen: false });
-    await dispatch("inf:cards:seen", ["card-fm-meter", first?.offerId]);
+    await dispatch("miko:cards:seen", ["card-fm-meter", first?.offerId]);
     expect(await shown()).toMatchObject({ seen: true, currentUpdateSeen: false });
     // An update of another lifecycle is not this one's.
-    await dispatch("inf:cards:seen-update", [
+    await dispatch("miko:cards:seen-update", [
       "card-fm-meter",
       "an-earlier-lifecycle",
       first?.currentUpdateId,
     ]);
     expect(await shown()).toMatchObject({ currentUpdateSeen: false });
-    await dispatch("inf:cards:seen-update", [
+    await dispatch("miko:cards:seen-update", [
       "card-fm-meter",
       first?.lifecycleId,
       first?.currentUpdateId,
@@ -298,10 +298,10 @@ describe("the window's card channels reach the card stack", () => {
   it("puts a card aside and brings it back", async () => {
     const { dispatch } = crew([savedNote("card-fm-meter", "The meter reads kWh")]);
     const listed = async () =>
-      (await dispatch("inf:cards:list", [])).find((c) => c.id === "card-fm-meter");
-    await dispatch("inf:cards:minimize", ["card-fm-meter", true]);
+      (await dispatch("miko:cards:list", [])).find((c) => c.id === "card-fm-meter");
+    await dispatch("miko:cards:minimize", ["card-fm-meter", true]);
     expect((await listed())?.minimized).toBe(true);
-    expect(await dispatch("inf:cards:show", ["card-fm-meter"])).toMatchObject({
+    expect(await dispatch("miko:cards:show", ["card-fm-meter"])).toMatchObject({
       id: "card-fm-meter",
     });
     expect((await listed())?.minimized).toBeFalsy();
@@ -309,9 +309,9 @@ describe("the window's card channels reach the card stack", () => {
 
   it("keeps the captain's reply on the card's thread", async () => {
     const { dispatch } = crew([savedNote("card-fm-meter", "The meter reads kWh")]);
-    await dispatch("inf:cards:reply", ["card-fm-meter", "Which meters show watts?"]);
+    await dispatch("miko:cards:reply", ["card-fm-meter", "Which meters show watts?"]);
     expect(
-      (await dispatch("inf:cards:thread", ["card-fm-meter"])).messages.map((line) => [
+      (await dispatch("miko:cards:thread", ["card-fm-meter"])).messages.map((line) => [
         line.who,
         line.text,
       ]),
@@ -321,20 +321,20 @@ describe("the window's card channels reach the card stack", () => {
   // INF-2794: the close request only puts the note aside; its own button closes it.
   it("puts a note aside, closes it on its button and shows it again closed", async () => {
     const { dispatch } = crew([savedNote("card-fm-meter", "The meter reads kWh")]);
-    expect(await dispatch("inf:cards:past", ["card-fm-meter"])).toBeNull();
-    await dispatch("inf:cards:close", ["card-fm-meter"]);
+    expect(await dispatch("miko:cards:past", ["card-fm-meter"])).toBeNull();
+    await dispatch("miko:cards:close", ["card-fm-meter"]);
     expect(
-      (await dispatch("inf:cards:list", [])).find((card) => card.id === "card-fm-meter"),
+      (await dispatch("miko:cards:list", [])).find((card) => card.id === "card-fm-meter"),
     ).toMatchObject({ minimized: true });
-    expect(await dispatch("inf:cards:past", ["card-fm-meter"])).toBeNull();
-    await dispatch("inf:cards:note-done", ["card-fm-meter"]);
-    expect((await dispatch("inf:cards:list", [])).map((card) => card.id)).not.toContain(
+    expect(await dispatch("miko:cards:past", ["card-fm-meter"])).toBeNull();
+    await dispatch("miko:cards:note-done", ["card-fm-meter"]);
+    expect((await dispatch("miko:cards:list", [])).map((card) => card.id)).not.toContain(
       "card-fm-meter",
     );
-    const past = await dispatch("inf:cards:past", ["card-fm-meter"]);
+    const past = await dispatch("miko:cards:past", ["card-fm-meter"]);
     expect(past).toMatchObject({ id: "card-fm-meter", title: "The meter reads kWh" });
-    expect(await dispatch("inf:cards:show", ["card-fm-meter"])).toEqual(past);
-    await expect(dispatch("inf:cards:show", ["card-nowhere"])).rejects.toThrow(
+    expect(await dispatch("miko:cards:show", ["card-fm-meter"])).toEqual(past);
+    await expect(dispatch("miko:cards:show", ["card-nowhere"])).rejects.toThrow(
       "No card card-nowhere.",
     );
   });

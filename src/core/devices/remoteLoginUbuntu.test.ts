@@ -63,7 +63,7 @@ describe("sending the package's bytes", () => {
     ["grew", 10, 10],
     ["shrank", 30, 20],
   ] as const)("sends no more than the size named when the file %s", async (_, size, sent) => {
-    const path = join(scratchDir("infinitary-send-bounded-"), "infinitary.deb");
+    const path = join(scratchDir("miko-crew-send-bounded-"), "infinitary.deb");
     writeFileSync(path, Buffer.alloc(20, 7));
     const file = await open(path);
     const sink = new PassThrough();
@@ -86,7 +86,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   ];
 
   /**
-   * An Ubuntu 24.04 computer on x64 with no Infinitary, whose account may
+   * An Ubuntu 24.04 computer on x64 with no Miko Crew, whose account may
    * install with no password: a folder first on its search path with its
    * `uname`, `dpkg-query`, `sudo` (which runs what it is given as this user,
    * as root would), `apt-get` and `loginctl`, each writing down what it was
@@ -94,7 +94,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
    * says so and fails. The package's program is the stand-in Firstmate.
    */
   function ubuntu(record: string, linger: "on" | "no-systemd", arch = "x86_64") {
-    const bin = scratchDir("infinitary-ubuntu-bin-");
+    const bin = scratchDir("miko-crew-ubuntu-bin-");
     const tool = (name: string, lines: readonly string[]) =>
       writeFileSync(join(bin, name), ["#!/bin/sh", ...lines, ""].join("\n"), { mode: 0o755 });
     const asked = (name: string) => shellWord(join(record, name));
@@ -139,7 +139,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
 
   /** A stand-in tap whose release at `version` publishes Ubuntu packages by chip. */
   function debRelease(deb: Buffer | { x64?: Buffer; arm64?: Buffer }, version: string): string {
-    const dir = scratchDir("infinitary-ubuntu-release-");
+    const dir = scratchDir("miko-crew-ubuntu-release-");
     const tag = publicTagFor(version, PUBLIC_RELEASE_NAMES);
     if (!tag) throw new Error("The fixture version is not publishable.");
     mkdirSync(join(dir, tag));
@@ -174,7 +174,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   ) {
     const sshd = await server();
     const them = otherUser();
-    const record = scratchDir(`infinitary-ubuntu-${label}-record-`);
+    const record = scratchDir(`miko-crew-ubuntu-${label}-record-`);
     const standIn = standInProgram(
       standInFirstmate(join(record, "started"), THEIR_UID, {
         joined: "at-login",
@@ -186,7 +186,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     const release = join(record, "release");
     const askDone = join(record, "ask-done");
     const program = ask.hangs
-      ? join(scratchDir(`infinitary-ubuntu-${label}-wrap-`), "program")
+      ? join(scratchDir(`miko-crew-ubuntu-${label}-wrap-`), "program")
       : standIn;
     if (ask.hangs) {
       onTestFinished(() => writeFileSync(release, ""));
@@ -217,7 +217,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       chip: "arm64",
       published: new PublishedBuilds({
         version: "0.13.0",
-        dir: scratchDir(`infinitary-ubuntu-${label}-builds-`),
+        dir: scratchDir(`miko-crew-ubuntu-${label}-builds-`),
         fetchImpl: standInTapFetch(debRelease({ x64: debX64, arm64: debArm64 }, "0.13.0")),
       }),
     });
@@ -316,7 +316,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
    * read before and after, so a check can show it was never touched.
    */
   function watchStaging(worker: Awaited<ReturnType<typeof joinedWorker>>) {
-    const made = join(scratchDir("infinitary-ubuntu-made-"), "made");
+    const made = join(scratchDir("miko-crew-ubuntu-made-"), "made");
     writeFileSync(made, "");
     writeFileSync(
       join(worker.there.bin, "mktemp"),
@@ -380,7 +380,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     expect(pause).not.toHaveBeenCalled();
     expect(readdirSync(record)).not.toContain("installed.deb");
     joined.join(grant, Date.now());
-    writeInstalled(them.work, { app: join(them.work, "Infinitary.AppImage"), service: null });
+    writeInstalled(them.work, { app: join(them.work, "Miko Crew.AppImage"), service: null });
     await expect(at.remote.update(grant.deviceId, confirmed)).rejects.toMatchObject({
       lines: expect.arrayContaining([expect.stringContaining("does not reach the Ubuntu package")]),
     });
@@ -674,7 +674,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   it("gives the send and the install each the time limit", { timeout: 40_000 }, async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = scratchDir("infinitary-ubuntu-limits-record-");
+    const record = scratchDir("miko-crew-ubuntu-limits-record-");
     const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
     const there = ubuntu(record, "on");
     writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
@@ -697,7 +697,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       chip: "arm64",
       published: new PublishedBuilds({
         version: "0.13.0",
-        dir: scratchDir("infinitary-ubuntu-limits-builds-"),
+        dir: scratchDir("miko-crew-ubuntu-limits-builds-"),
         fetchImpl: standInTapFetch(debRelease(deb, "0.13.0")),
       }),
     });
@@ -742,7 +742,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   it("says an update whose installer ran past the time limit may already have installed it, never that nothing changed", async () => {
     const sshd = await server();
     const them = otherUser();
-    const record = scratchDir("infinitary-ubuntu-slow-record-");
+    const record = scratchDir("miko-crew-ubuntu-slow-record-");
     const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
     const there = ubuntu(record, "on");
     writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
@@ -754,7 +754,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       chip: "arm64",
       published: new PublishedBuilds({
         version: "0.13.0",
-        dir: scratchDir("infinitary-ubuntu-slow-builds-"),
+        dir: scratchDir("miko-crew-ubuntu-slow-builds-"),
         fetchImpl: standInTapFetch(debRelease(deb, "0.13.0")),
       }),
     });
@@ -805,12 +805,12 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     async (_, during, unconfirmed) => {
       const sshd = await server();
       const them = otherUser();
-      const record = scratchDir("infinitary-ubuntu-lost-record-");
+      const record = scratchDir("miko-crew-ubuntu-lost-record-");
       const started = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, "on");
       writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
       // Root's folders are made under this test's own scratch folder, not the system's.
-      const folders = scratchDir("infinitary-ubuntu-lost-folders-");
+      const folders = scratchDir("miko-crew-ubuntu-lost-folders-");
       writeFileSync(
         join(there.bin, "mktemp"),
         `#!/bin/sh\nfor last in "$@"; do :; done\nexec /usr/bin/mktemp -d ${shellWord(folders)}/"$(basename "$last")"\n`,
@@ -854,7 +854,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
         chip: "arm64",
         published: new PublishedBuilds({
           version: "0.13.0",
-          dir: scratchDir("infinitary-ubuntu-lost-builds-"),
+          dir: scratchDir("miko-crew-ubuntu-lost-builds-"),
           fetchImpl: standInTapFetch(debRelease(deb, "0.13.0")),
         }),
       });
@@ -911,7 +911,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     async (linger) => {
       const sshd = await server();
       const them = otherUser();
-      const record = scratchDir("infinitary-ubuntu-record-");
+      const record = scratchDir("miko-crew-ubuntu-record-");
       const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, linger);
       const deb = randomBytes(64_000);
@@ -920,7 +920,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
         chip: "arm64",
         published: new PublishedBuilds({
           version: "0.13.0",
-          dir: join(scratchDir("infinitary-ubuntu-home-builds-"), "builds"),
+          dir: join(scratchDir("miko-crew-ubuntu-home-builds-"), "builds"),
           fetchImpl: standInTapFetch(debRelease(deb, "0.13.0")),
         }),
       });
@@ -993,7 +993,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     async ({ arch, chip }) => {
       const sshd = await server();
       const them = otherUser();
-      const record = scratchDir(`infinitary-ubuntu-${chip}-record-`);
+      const record = scratchDir(`miko-crew-ubuntu-${chip}-record-`);
       const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, "on", arch);
       const debX64 = Buffer.from("x64-ubuntu-deb-payload".repeat(3000));
@@ -1004,7 +1004,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
         chip: "arm64",
         published: new PublishedBuilds({
           version: "0.13.0",
-          dir: join(scratchDir(`infinitary-ubuntu-${chip}-builds-`), "builds"),
+          dir: join(scratchDir(`miko-crew-ubuntu-${chip}-builds-`), "builds"),
           fetchImpl: standInTapFetch(debRelease({ x64: debX64, arm64: debArm64 }, "0.13.0")),
         }),
       });

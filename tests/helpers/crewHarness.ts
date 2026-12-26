@@ -492,7 +492,7 @@ export function catalogLessRouter(
 }
 
 export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
-  const paths = appPathsFor(scratchDir("infinitary-crew-"));
+  const paths = appPathsFor(scratchDir("miko-crew-crew-"));
   const events: FmEvent[] = [];
   const ops: string[] = [];
   /**

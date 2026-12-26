@@ -34,7 +34,7 @@ describe("a computer's own copy, as its hello says", () => {
     expect(
       runsSystemPackage(
         { dataDir: DATA_DIR, background: null },
-        { service: SYSTEMD_UNIT, app: "/home/sam/.local/share/infinitary/Infinitary.AppImage" },
+        { service: SYSTEMD_UNIT, app: "/home/sam/.local/share/infinitary/MikoCrew.AppImage" },
       ),
     ).toBe(false);
   });

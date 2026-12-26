@@ -64,7 +64,7 @@ export type WorkToolRequest = {
 };
 
 export const WORK_TOOL_REQUESTS = {
-  "inf:work:card": {
+  "miko:work:card": {
     tool: "emit_card",
     slot: "onCard",
     carries: ["card"],
@@ -72,7 +72,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ card: placedCardSchema }),
     response: placedCardAnswerSchema,
   },
-  "inf:work:close-card": {
+  "miko:work:close-card": {
     tool: "close_card",
     slot: "onCloseCard",
     carries: "fields",
@@ -80,7 +80,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ cardId: z.string(), reason: z.string().optional() }),
     response: toolTextSchema,
   },
-  "inf:work:followup": {
+  "miko:work:followup": {
     tool: "file_followup",
     slot: "onFollowup",
     carries: ["input"],
@@ -103,7 +103,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:start-program": {
+  "miko:work:start-program": {
     tool: "start_program",
     slot: "onStartProgram",
     carries: ["input"],
@@ -122,7 +122,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:progress": {
+  "miko:work:progress": {
     tool: "note_progress",
     slot: "onProgress",
     carries: ["text", "plan"],
@@ -141,7 +141,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:report": {
+  "miko:work:report": {
     tool: "report",
     slot: "onReport",
     carries: ["text", "summary", "declared"],
@@ -175,7 +175,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:reply": {
+  "miko:work:reply": {
     tool: "reply",
     slot: "onReply",
     carries: "fields",
@@ -197,7 +197,7 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /** Correct a required action's words (major 15); an older home lacks it. */
-  "inf:work:revise-required-action": {
+  "miko:work:revise-required-action": {
     tool: "revise_required_action",
     slot: "onReviseRequiredAction",
     carries: ["input"],
@@ -206,7 +206,7 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /** Read one card before revising or answering it (major 15); an older home lacks it. */
-  "inf:work:read-card": {
+  "miko:work:read-card": {
     tool: "tasks",
     slot: "onReadCard",
     carries: ["cardId"],
@@ -214,7 +214,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ cardId: z.string().min(1) }),
     response: toolTextSchema,
   },
-  "inf:work:tasks": {
+  "miko:work:tasks": {
     tool: "tasks",
     slot: "onQueryTasks",
     carries: ["input"],
@@ -259,7 +259,7 @@ export const WORK_TOOL_REQUESTS = {
       order: z.array(z.string()).optional(),
     }),
   },
-  "inf:work:read-workflow": {
+  "miko:work:read-workflow": {
     tool: "read_workflow",
     slot: "onReadWorkflow",
     carries: ["input"],
@@ -275,7 +275,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:github-read": {
+  "miko:work:github-read": {
     tool: "github_read",
     slot: "onGithubRead",
     carries: ["input"],
@@ -290,7 +290,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:github-write": {
+  "miko:work:github-write": {
     tool: "github_write",
     slot: "onGithubWrite",
     carries: ["input"],
@@ -312,7 +312,7 @@ export const WORK_TOOL_REQUESTS = {
    * open_change: the home offers the task's branch where the project lives,
    * with its own sign-in, once it has brought the branch home.
    */
-  "inf:work:prepare-change": {
+  "miko:work:prepare-change": {
     tool: "prepare_change",
     slot: "onPrepareChange",
     carries: ["input"],
@@ -320,7 +320,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: stagedChangePresentationSchema }),
     response: toolTextSchema,
   },
-  "inf:work:open-change": {
+  "miko:work:open-change": {
     tool: "open_change",
     slot: "onOpenChange",
     carries: ["input"],
@@ -332,7 +332,7 @@ export const WORK_TOOL_REQUESTS = {
    * show_merge_card: the home walks the steps up to
    * the merge card and shows it, or answers the one thing missing.
    */
-  "inf:work:show-merge-card": {
+  "miko:work:show-merge-card": {
     tool: "show_merge_card",
     slot: "onShowMergeCard",
     carries: ["input"],
@@ -341,7 +341,7 @@ export const WORK_TOOL_REQUESTS = {
     response: toolTextSchema,
   },
   /** check_change: the home reads the change's checks, and records what the crewmate declared. */
-  "inf:work:check-change": {
+  "miko:work:check-change": {
     tool: "check_change",
     slot: "onCheckChange",
     carries: ["input"],
@@ -351,10 +351,10 @@ export const WORK_TOOL_REQUESTS = {
   },
   /**
    * download_artifact: the home downloads it with its own sign-in and
-   * writes it into the task's working copy here (`inf:working-copy:artifact`)
+   * writes it into the task's working copy here (`miko:working-copy:artifact`)
    * before it answers.
    */
-  "inf:work:download-artifact": {
+  "miko:work:download-artifact": {
     tool: "download_artifact",
     slot: "onDownloadArtifact",
     carries: ["input"],
@@ -380,7 +380,7 @@ export const WORK_TOOL_REQUESTS = {
    * reader it binds for a crewmate of its own (docs/knowledge.md, "Who has
    * it"), from `KNOWLEDGE_THERE_SINCE` on.
    */
-  "inf:work:knowledge": {
+  "miko:work:knowledge": {
     tool: "knowledge",
     slot: "knowledge.read",
     carries: ["input"],
@@ -392,7 +392,7 @@ export const WORK_TOOL_REQUESTS = {
    * record_knowledge: the home writes its own knowledge for the crewmate, under the same rules.
    * It repeats safely: knowledge keeps its own request id, so a cut-off is asked again.
    */
-  "inf:work:record-knowledge": {
+  "miko:work:record-knowledge": {
     tool: "record_knowledge",
     slot: "knowledge.record",
     carries: ["input"],
@@ -407,7 +407,7 @@ export const WORK_TOOL_REQUESTS = {
    * answers each under the reader's own rules and fences, so a reader held
    * on a computer that lists `fenced-reader.md` is served them there.
    */
-  "inf:work:reader-integrations": {
+  "miko:work:reader-integrations": {
     tool: "integrations",
     slot: "onIntegrations",
     carries: ["input"],
@@ -415,7 +415,7 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: integrationsShownInputSchema }),
     response: toolTextSchema,
   },
-  "inf:work:reader-use-integration": {
+  "miko:work:reader-use-integration": {
     tool: "use_integration",
     slot: "onUseIntegration",
     carries: ["input"],
@@ -430,7 +430,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-  "inf:work:web-read": {
+  "miko:work:web-read": {
     tool: "web_read",
     slot: "onWebRead",
     carries: ["input"],
@@ -440,7 +440,7 @@ export const WORK_TOOL_REQUESTS = {
     }),
     response: toolTextSchema,
   },
-} as const satisfies Record<`inf:work:${string}`, WorkToolRequest>;
+} as const satisfies Record<`miko:work:${string}`, WorkToolRequest>;
 
 export type WorkToolChannel = keyof typeof WORK_TOOL_REQUESTS;
 /** A tool a computer that runs work serves by asking its home. */

@@ -10,7 +10,7 @@ const CARD_ID = "card-hero-shots";
 const TASK_ID = "task-hero-shots";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** What the card-files-fold test's story reads back. */
 type Input = {

@@ -45,13 +45,13 @@ function liveReadsBody(): string {
     "<script>(function () {" +
     "function put(name, text) { document.querySelector('[data-' + name + ']').textContent = String(text); }" +
     "var answers = 0;" +
-    `inf.subscribe("sql", { sql: "SELECT COUNT(*) AS n FROM ${view}" }, function (value) {` +
+    `miko.subscribe("sql", { sql: "SELECT COUNT(*) AS n FROM ${view}" }, function (value) {` +
     "answers += 1; put('count', value.rows[0].n); put('updates', answers);" +
     "}, function (error) { put('stopped', error.code); });" +
-    `inf.subscribe("${LIVE_READS_DECLARED.reads[0]}", {}, function () { put('board', 'live'); });` +
-    `inf.subscribe("${LIVE_READS_UNDECLARED}", {}, function () { put('undeclared', 'answered'); })` +
+    `miko.subscribe("${LIVE_READS_DECLARED.reads[0]}", {}, function () { put('board', 'live'); });` +
+    `miko.subscribe("${LIVE_READS_UNDECLARED}", {}, function () { put('undeclared', 'answered'); })` +
     ".ready.catch(function (error) { put('undeclared', error.code); });" +
-    `inf.subscribe("sql", { sql: "SELECT COUNT(*) AS n FROM ${LIVE_READS_OTHER_VIEW}" }, function (value) {` +
+    `miko.subscribe("sql", { sql: "SELECT COUNT(*) AS n FROM ${LIVE_READS_OTHER_VIEW}" }, function (value) {` +
     "put('other-view', value.refused || 'answered'); });" +
     "})();</script></figure>"
   );

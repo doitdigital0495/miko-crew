@@ -37,7 +37,7 @@ export type HomeUsageFacts = {
   /** Hands the usage report every broadcast event (`EventSeam.attachUsageReport`). */
   hearEvents(hear: (event: FmEvent) => void): void;
   /**
-   * Where Infinitary's own usage report goes (docs/usage-report.md), from
+   * Where Miko Crew's own usage report goes (docs/usage-report.md), from
    * their sources: a company's Claude Code setup, a connection the person
    * adds. With none, nothing is sent or kept. Asked on every heard event,
    * so it answers from what its sources already hold.
@@ -75,7 +75,7 @@ export type HomeUsage = {
   appCostLimitView(): Promise<AppCostLimitView>;
   /** Record one response's usage now. */
   recordUsage(input: Omit<UsageInput, "at">): void;
-  /** Infinitary's own usage report; stopped once, with the app. */
+  /** Miko Crew's own usage report; stopped once, with the app. */
   usageReporter: UsageReporter;
 };
 

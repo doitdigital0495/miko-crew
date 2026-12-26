@@ -118,7 +118,7 @@ export async function handoverOffer(
       "device-sign-in",
     ].includes(action)
   ) {
-    const policy = await dispatch("inf:policy:get", []);
+    const policy = await dispatch("miko:policy:get", []);
     // Every kind closed; a kind closed alone is refused where its path is.
     if (!someRemoteAllowed(policy.effective)) throw new Error(REMOTE_ACCESS_DISABLED);
   }
@@ -180,11 +180,11 @@ export async function actionRequest(
     ? await dispatch(line.current as CoreInvokeChannel, [])
     : null;
   if (action === "panel") {
-    const personal = await dispatch("inf:plugins:personal:list", []);
-    const { held: knowledge } = await dispatch("inf:knowledge:enabled", []);
-    const rules = await dispatch("inf:automation:list", []);
+    const personal = await dispatch("miko:plugins:personal:list", []);
+    const { held: knowledge } = await dispatch("miko:knowledge:enabled", []);
+    const rules = await dispatch("miko:automation:list", []);
     const automation = rules.state === "ready" && rules.rules.length > 0;
-    const runbooks = await dispatch("inf:settings:runbooks:get", []);
+    const runbooks = await dispatch("miko:settings:runbooks:get", []);
     const surfaces = listSurfaces(current as Layout, personal, {
       knowledge,
       automation,
@@ -217,7 +217,7 @@ export async function actionRequest(
                 ? null
                 : panelProjectIds(
                     value.projects as string[],
-                    await dispatch("inf:projects:list", []),
+                    await dispatch("miko:projects:list", []),
                   ),
           }
         : {}),

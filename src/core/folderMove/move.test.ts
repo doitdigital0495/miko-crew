@@ -828,7 +828,7 @@ describe("the one-time move of a data folder", () => {
    * next page could not find the app's helper programs; the work's background
    * run, kept there too, would stop the same way. Bring refuses instead.
    */
-  it("refuses to set its own folder aside while Infinitary runs from inside it, and changes nothing", async () => {
+  it("refuses to set its own folder aside while Miko Crew runs from inside it, and changes nothing", async () => {
     const own = (world: World) => {
       mkdirSync(join(world.to, "crewmates", "mine"), { recursive: true });
       writeFileSync(join(world.to, "firstmate.db"), "");
@@ -849,7 +849,7 @@ describe("the one-time move of a data folder", () => {
       "Infinitary.app",
       "Contents",
       "MacOS",
-      "Infinitary",
+      "Miko Crew",
     );
     mkdirSync(dirname(program), { recursive: true });
     writeFileSync(program, "");
@@ -918,8 +918,8 @@ function asarWithLink(): Buffer {
 describe("the copy and its check inside Electron", () => {
   it("copy a folder holding an installed app's app.asar, and the check passes on the copy", async () => {
     const inElectron = await bundleForElectron("tests/helpers/folderMoveProcess.ts");
-    const folder = scratchDir("infinitary-asar-from-");
-    const staged = scratchDir("infinitary-asar-to-");
+    const folder = scratchDir("miko-crew-asar-from-");
+    const staged = scratchDir("miko-crew-asar-to-");
     const app = join(folder, "work/app/Infinitary.app/Contents/Resources");
     mkdirSync(app, { recursive: true });
     writeFileSync(join(app, "app.asar"), asarWithLink());

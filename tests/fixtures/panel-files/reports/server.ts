@@ -1,4 +1,4 @@
-import type { PanelKeptFile, ServerModule } from "@infinitary/contracts";
+import type { PanelKeptFile, ServerModule } from "@mikocrew/contracts";
 
 /**
  * The panel-files fixture's server (tests/e2e/panel-kept-files.spec.ts):

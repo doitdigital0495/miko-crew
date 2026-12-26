@@ -210,7 +210,7 @@ export function ProjectPage({
                 description={m.settingsProjectsGroupNameDescription({ key: entry.project.key })}
                 surface="project-name"
                 save={async (next) => {
-                  const renamed = await window.infinitary.projects.rename(entry.project.id, next);
+                  const renamed = await window.mikocrew.projects.rename(entry.project.id, next);
                   actions.onRenamed(entry.project.id, renamed.name);
                 }}
               />
@@ -222,7 +222,7 @@ export function ProjectPage({
                 description={m.settingsProjectsNameDescription()}
                 surface="project-name"
                 save={async (next) => {
-                  await window.infinitary.repos.configure(chosen.id, { name: next });
+                  await window.mikocrew.repos.configure(chosen.id, { name: next });
                 }}
               />
             )}
@@ -940,7 +940,7 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
     setSaving(true);
     setError(null);
     try {
-      await window.infinitary.repos.configure(repo.id, {
+      await window.mikocrew.repos.configure(repo.id, {
         ...(withName && name !== repo.name ? { name } : {}),
         ...(!scopeFromFile && (scope || null) !== (repo.scope ?? null)
           ? { scope: scope || null }

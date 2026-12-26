@@ -391,7 +391,7 @@ export class PageActions {
     if (!logins || !store) {
       return refused(
         // i18n-exempt: a command answer served to the crewmate, not shown to a person
-        `This browser keeps no logins: they are kept on the computer that runs Infinitary's Secrets, and this browser runs on another. Ask the captain on a card with ${appTool("emit_card")} browser_handoff to sign in.`,
+        `This browser keeps no logins: they are kept on the computer that runs Miko Crew's Secrets, and this browser runs on another. Ask the captain on a card with ${appTool("emit_card")} browser_handoff to sign in.`,
       );
     }
     const address = pageAddress(browser);

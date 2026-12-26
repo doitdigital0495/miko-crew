@@ -6,7 +6,15 @@ import {
 } from "@shared/actionGate";
 import type { HookRun } from "@shared/hooks";
 import { type HookRunContext, runHook } from "./hookRunner";
-import { hookInput, matches, postAnswer, preAnswer, type WireCall, wireCall } from "./hookWire";
+import {
+  callFor,
+  hookInput,
+  matches,
+  postAnswer,
+  preAnswer,
+  type WireCall,
+  wireCall,
+} from "./hookWire";
 
 /**
  * The hooks at one crewmate call (docs/hooks.md, "Answers"): the
@@ -25,6 +33,8 @@ export type CrewHooks = {
    * Hooks is on, and the person's turned-on hooks, none while Hooks is off.
    */
   runs: () => readonly HookRun[];
+  /** Whether the runtime's own client already runs this hook at this call, so the gate does not. */
+  clientRuns?: (hook: HookRun, tool: string) => boolean;
   context: Omit<HookRunContext, "signal" | "cwd">;
   sessionId: () => string;
   transcriptPath?: () => string | undefined;
@@ -48,7 +58,12 @@ export type PostHooks = {
 const NONE: PreHooks = { notes: [] };
 
 function covering(hooks: CrewHooks, event: HookRun["event"], tool: string): HookRun[] {
-  return hooks.runs().filter((hook) => hook.event === event && matches(hook.matcher, tool));
+  return hooks
+    .runs()
+    .filter(
+      (hook) =>
+        hook.event === event && matches(hook.matcher, tool) && !hooks.clientRuns?.(hook, tool),
+    );
 }
 
 /** Run the hooks before a call, on the call as Claude Code names it. */
@@ -69,7 +84,7 @@ export async function beforeCall(
       set.map(async (hook) => ({
         hook,
         answer: preAnswer(
-          await runHook(hook, wireInput(hooks, "PreToolUse", call, cwd), {
+          await runHook(hook, wireInput(hooks, "PreToolUse", callFor(hook.matcher, call), cwd), {
             ...hooks.context,
             cwd,
             ...(options.signal ? { signal: options.signal } : {}),
@@ -121,11 +136,15 @@ export async function afterCall(
       set.map(async (hook) => ({
         hook,
         answer: postAnswer(
-          await runHook(hook, wireInput(hooks, "PostToolUse", call, cwd, response), {
-            ...hooks.context,
-            cwd,
-            ...(options.signal ? { signal: options.signal } : {}),
-          }),
+          await runHook(
+            hook,
+            wireInput(hooks, "PostToolUse", callFor(hook.matcher, call), cwd, response),
+            {
+              ...hooks.context,
+              cwd,
+              ...(options.signal ? { signal: options.signal } : {}),
+            },
+          ),
         ),
       })),
     );

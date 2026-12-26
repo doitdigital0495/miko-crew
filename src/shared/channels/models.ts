@@ -13,28 +13,28 @@ import type { ChannelDeclaration } from "./common";
 
 /** The first mate's account and model, quota, routing and the models crewmates use. */
 export const modelChannels = {
-  "inf:settings:firstmate-account:get": {
+  "miko:settings:firstmate-account:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.string().nullable(),
   },
-  "inf:settings:firstmate-account:set": {
+  "miko:settings:firstmate-account:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().nullable()]),
     response: z.string().nullable(),
   },
-  "inf:quota:snapshot": {
+  "miko:quota:snapshot": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: quotaSnapshotViewSchema.nullable(),
   },
-  "inf:quota:refresh": {
+  "miko:quota:refresh": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -43,7 +43,7 @@ export const modelChannels = {
   },
   // The person opened Subscriptions: an allowance read only on a press is
   // read now (docs/quota.md).
-  "inf:quota:opened": {
+  "miko:quota:opened": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -52,42 +52,42 @@ export const modelChannels = {
   },
   // Check for new models on one account's row: its model list read now,
   // with no model turn (docs/model-lists.md, "Checking one account now").
-  "inf:models:check": {
+  "miko:models:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(200)]),
     response: modelCheckSchema,
   },
-  "inf:quota:models": {
+  "miko:quota:models": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: modelsCatalogViewSchema.nullable(),
   },
-  "inf:settings:routing:get": {
+  "miko:settings:routing:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: routingSettingsSchema,
   },
-  "inf:settings:routing:set": {
+  "miko:settings:routing:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([routingSettingsSchema]),
     response: routingSettingsSchema,
   },
-  "inf:settings:firstmate-model:get": {
+  "miko:settings:firstmate-model:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: piModelRefViewSchema.nullable(),
   },
-  "inf:settings:firstmate-model:set": {
+  "miko:settings:firstmate-model:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -96,35 +96,35 @@ export const modelChannels = {
   },
   // The dev-only local seat (roadmap 1.7): a packaged build answers
   // `available: false` and refuses the write; docs/local-orchestrator.md.
-  "inf:settings:local-orchestrator:get": {
+  "miko:settings:local-orchestrator:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: localOrchestratorViewSchema,
   },
-  "inf:settings:local-orchestrator:set": {
+  "miko:settings:local-orchestrator:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([localOrchestratorSettingSchema]),
     response: localOrchestratorViewSchema,
   },
-  "inf:models:available": {
+  "miko:models:available": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(piModelRefViewSchema),
   },
-  "inf:models:slots": {
+  "miko:models:slots": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:slots:set": {
+  "miko:models:slots:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -132,21 +132,21 @@ export const modelChannels = {
     request: z.tuple([z.string(), slotSchema, z.boolean()]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:speed:set": {
+  "miko:models:speed:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), crewSpeedSchema]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:reasoning:set": {
+  "miko:models:reasoning:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), slotSchema, reasoningChoiceSchema.nullable()]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:slots:reset": {
+  "miko:models:slots:reset": {
     effect: "change",
     surface: "core",
     reach: "views",

@@ -9,17 +9,17 @@ The up and down arrows move between them, and Escape or **Back** leaves Settings
 
 You can also ask your first mate to change a setting for you, such as "switch to the light theme" or "turn on ambient music".
 
-When a card asks you to change a setting, its button names where that setting lives, such as **Settings › Integrations › Infinitary command**, when you rest on it or reach it with Tab.
+When a card asks you to change a setting, its button names where that setting lives, such as **Settings › Integrations › Miko Crew command**, when you rest on it or reach it with Tab.
 Pressing it opens that section with the setting in view and its control ready, and changing it stays your own choice.
 
 To find a setting by its words, type in **Find a setting** at the top of the section list, or press ⌘K (Ctrl+K on Linux and Windows) and type there.
 Words such as inbox, theme or spending find the setting even where its name lacks them; choose one with the arrows and press Enter to open it as a card's button does.
 
-<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Command search after typing inbox: a Settings group lists Infinitary command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
-<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Command search after typing inbox: a Settings group lists Infinitary command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
+<img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Command search after typing inbox: a Settings group lists Miko Crew command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
+<img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Command search after typing inbox: a Settings group lists Miko Crew command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Infinitary rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Infinitary rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Miko Crew rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Miko Crew rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
 
 ## The sections
 
@@ -43,7 +43,7 @@ See [Your other computers](/your-other-computers/).
 
 ## General
 
-- **Start at login** opens Infinitary when you sign in to your computer.
+- **Start at login** opens Miko Crew when you sign in to your computer.
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
 - **Hooks** runs your own Claude Code hooks before and after each crewmate call, on Claude, Pi and Antigravity models alike.
@@ -64,24 +64,24 @@ See [Your other computers](/your-other-computers/).
   **Open folder** shows them, and **Remove** deletes them all after one question; a shorter time says how many tasks' files it deletes and asks first.
   On a computer that runs work, they move into a Kept working files folder on that computer, and the row shows how much each computer keeps.
   A computer that runs an older version still deletes a task's temporary folder at its close, and keeps its other files in place until the time ends.
-  Some files go by their own rule whatever you choose: files from Google after 30 days, a task's working copy at its close, and files Infinitary builds for itself.
-  Others are beyond Infinitary's reach: the AI programs' own files, scratch they leave in your computer's temporary folder, what AI providers keep, logs on your project's host, and your backups.
+  Some files go by their own rule whatever you choose: files from Google after 30 days, a task's working copy at its close, and files Miko Crew builds for itself.
+  Others are beyond Miko Crew's reach: the AI programs' own files, scratch they leave in your computer's temporary folder, what AI providers keep, logs on your project's host, and your backups.
 - **Purge task data** removes every task, with its working copy, its notes, its cards and its kept working files, and the knowledge your crew recorded.
   Your projects, sign-ins and settings stay.
   Press **Purge**, then **Confirm purge**.
-- **Reset Infinitary** takes Infinitary on this computer back to how it was just installed.
-  It deletes everything Infinitary keeps here, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
-  Press **Reset**, then **Reset Infinitary**, and confirm it is you the way your computer asks.
-  See [Reset Infinitary](/update-and-remove/#reset-infinitary).
+- **Reset Miko Crew** takes Miko Crew on this computer back to how it was just installed.
+  It deletes everything Miko Crew keeps here, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
+  Press **Reset**, then **Reset Miko Crew**, and confirm it is you the way your computer asks.
+  See [Reset Miko Crew](/update-and-remove/#reset-miko-crew).
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **General** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** names the version you run, and opens each release note you were shown again.
-  Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
-  See [Update and remove Infinitary](/update-and-remove/).
+  Under it, Miko Crew says whether you are up to date, with a button such as **Check for updates**.
+  See [Update and remove Miko Crew](/update-and-remove/).
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
-Nothing there can be changed in the app; see [Manage Infinitary in your organization](/manage-in-your-organization/).
+Nothing there can be changed in the app; see [Manage Miko Crew in your organization](/manage-in-your-organization/).
 
 On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
 On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
@@ -102,27 +102,27 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
   40% is the default, which keeps words readable over a bright desktop.
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.
   A pick recolors the window, its cards and its panels at once, and the arrow keys move between the choices.
-  To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Infinitary keeps every color easy to read.
+  To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Miko Crew keeps every color easy to read.
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
   Your themes are on every computer, so **Remove** takes one off all of them, and a computer that had it on goes back to **Dark** or **Light**.
 
 ### Fonts
 
-Infinitary has three fonts you can choose:
+Miko Crew has three fonts you can choose:
 
 - **App font**: the words of the window, its panels, buttons and Settings.
 - **Reading font**: what the crew writes on cards.
   It stays **Same as the app font** until you choose another.
 - **Code font**: code, keys and task keys.
 
-Each offers Infinitary's own font, **This computer's font**, or one of your **Installed fonts**.
+Each offers Miko Crew's own font, **This computer's font**, or one of your **Installed fonts**.
 
 ### Language
 
-**Language** sets the words Infinitary shows, and the language your first mate and crew write to you in.
+**Language** sets the words Miko Crew shows, and the language your first mate and crew write to you in.
 English is the default.
 The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, and Russian, each named in its own language.
-Some parts of Infinitary still show English.
+Some parts of Miko Crew still show English.
 
 ### Sound
 
@@ -131,11 +131,11 @@ It follows the crew, and chimes when something waits for you.
 It is off until you turn it on.
 
 - **Style** chooses the music, from ten styles in four kinds: **Space**, **Pirate**, **Nautical** and **Island**.
-  It starts on **Infinitary**.
+  It starts on **Miko Crew**.
 - **Your own music** has **Describe your own**, which starts a message to your first mate.
   Describe the music you want, and your first mate writes it as a style, listed under **Yours** in **Style**.
   **Remove** shows while one of your own styles is chosen, and takes it off the list.
-  Your styles are on every computer too, so **Remove** takes one off all of them, and a computer playing it plays **Infinitary**.
+  Your styles are on every computer too, so **Remove** takes one off all of them, and a computer playing it plays **Miko Crew**.
 - **Volume** sets how loud the music plays.
 - **Pause when you're away**, on a Mac or a Windows PC, pauses the music while your screen is off or locked, so it does not keep your computer awake.
   It plays again when you are back, and it is on until you turn it off.
@@ -149,7 +149,7 @@ Command search has **Play or stop ambient music** and **Choose ambient music** t
 
 A runbook is written guidance your first mate and crew follow for a kind of work.
 
-- **Built in** lists the ones that come with Infinitary.
+- **Built in** lists the ones that come with Miko Crew.
   **View** reads one, and its switch turns it on or off.
 - **Yours** lists the runbooks you added or made with your first mate.
 - **Make your own** has **Your runbooks folder**, where they live, with **Open folder**.

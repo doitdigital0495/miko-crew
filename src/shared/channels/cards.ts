@@ -33,14 +33,14 @@ import { taskBrowserHandleSchema } from "../taskBrowser";
 import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
 
 export const cardChannels = {
-  "inf:cards:list": {
+  "miko:cards:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: cardsSnapshotSchema,
   },
-  "inf:cards:sync": {
+  "miko:cards:sync": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -53,7 +53,7 @@ export const cardChannels = {
   // stale or unreadable one where docs/card-evidence.md names, and a yes on
   // a host card's held integration calls that names no offer; the wire
   // takes it as it comes.
-  "inf:cards:act": {
+  "miko:cards:act": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -66,21 +66,21 @@ export const cardChannels = {
     ]),
     response: z.object({ effect: shellEffectSchema.optional(), refusal: z.string().optional() }),
   },
-  "inf:cards:minimize": {
+  "miko:cards:minimize": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.boolean(), z.string().uuid().optional()]),
     response: okSchema,
   },
-  "inf:cards:show": {
+  "miko:cards:show": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string()]),
     response: z.union([cardSchema, pastCardSchema]),
   },
-  "inf:cards:close": {
+  "miko:cards:close": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -93,7 +93,7 @@ export const cardChannels = {
   // the card's field holds words, carries them as act's chrome value does
   // (`{ answers }` with the `anything_else` answer, `note-done-words.md`),
   // with the field's notes, files and pictures (`choice-attachments.md`).
-  "inf:cards:note-done": {
+  "miko:cards:note-done": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -104,7 +104,7 @@ export const cardChannels = {
   // window visible and focused (1.48.0). The core records it once and
   // compares the card's next revision with it (`Card.changes`); a version
   // the stage no longer shows is ignored.
-  "inf:cards:seen": {
+  "miko:cards:seen": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -112,7 +112,7 @@ export const cardChannels = {
     response: okSchema,
   },
   // Exact released-update sightings, additive to the legacy two-argument offer sighting.
-  "inf:cards:seen-update": {
+  "miko:cards:seen-update": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -120,8 +120,8 @@ export const cardChannels = {
     response: okSchema,
   },
   // The card's thread (cards-as-threads phase 1): read it once when the
-  // card comes up, then follow the `inf:cards:thread` push.
-  "inf:cards:thread": {
+  // card comes up, then follow the `miko:cards:thread` push.
+  "miko:cards:thread": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -130,15 +130,15 @@ export const cardChannels = {
   },
   // Each open card's unsent draft (`card-drafts.md`; docs/card-authoring.md,
   // "Unsent picks follow you"): a window reads every one at each welcome,
-  // then follows the `inf:cards:draft` live frame.
-  "inf:cards:drafts": {
+  // then follows the `miko:cards:draft` live frame.
+  "miko:cards:drafts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: cardDraftsSchema,
   },
-  "inf:cards:draft": {
+  "miko:cards:draft": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -149,7 +149,7 @@ export const cardChannels = {
   // the home's own copy of a picture a card names, which its frame asks of
   // the view's own shell. The name is the one the home minted
   // (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:picture": {
+  "miko:cards:picture": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -164,7 +164,7 @@ export const cardChannels = {
   // a preview in the home's own copy of a font its `@font-face` names, which
   // its frame asks of the view's own shell. Only a minted font name
   // (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:typeface": {
+  "miko:cards:typeface": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -182,10 +182,10 @@ export const cardChannels = {
   },
   // A card's data file by its file name (docs/card-authoring.md, "Data by
   // reference"): how a window, a view or a phone hands a card's frame the
-  // text its script asks the bridge for (`inf.data`), from the home's own
+  // text its script asks the bridge for (`miko.data`), from the home's own
   // copy. Only a minted data name (`@shared/cardPictures`); anything else is
   // refused.
-  "inf:cards:data": {
+  "miko:cards:data": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -200,7 +200,7 @@ export const cardChannels = {
   // a view or a phone opens the home's own copy of a log a merge card names
   // in its log reader (docs/card-authoring.md "Proof logs"). Only a kept
   // log's name (`@shared/cardPictures`); anything else is refused.
-  "inf:cards:log": {
+  "miko:cards:log": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -216,7 +216,7 @@ export const cardChannels = {
   // in its picture viewer or a card's sound strip. Only a minted recording name, at most `CARD_MEDIA_PIECE_BYTES`
   // from an offset; the answer says the whole file's size. An empty piece
   // asks for the size alone.
-  "inf:cards:media": {
+  "miko:cards:media": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -244,7 +244,7 @@ export const cardChannels = {
   // or the phone whose Open the captain pressed, gets the file, wherever its
   // kept copy is, at most `CARD_FILE_PIECE_BYTES` from an offset. Nothing is
   // read before that click or press.
-  "inf:cards:file": {
+  "miko:cards:file": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -256,9 +256,9 @@ export const cardChannels = {
     response: cardFilePieceSchema,
   },
   // Saves a card's file into Downloads on the computer whose window asked,
-  // reading it through `inf:cards:file` (docs/card-authoring.md, "Files for
+  // reading it through `miko:cards:file` (docs/card-authoring.md, "Files for
   // the captain"): never over another file of the same name.
-  "inf:cards:save-file": {
+  "miko:cards:save-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128)]),
@@ -268,7 +268,7 @@ export const cardChannels = {
   // as its own file, into Downloads on the computer whose window asked,
   // named for the card and never over another file (the design skill's
   // PictureViewer, "The picture's menu").
-  "inf:cards:save-picture": {
+  "miko:cards:save-picture": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(1024), pictureSaveSourceSchema]),
@@ -276,9 +276,9 @@ export const cardChannels = {
   },
   // View on a card file's row (the design skill's FileViewer): opens one view
   // of the file in the app's own viewer, judged by its own first bytes, read
-  // through `inf:cards:file` as a Save reads it; the view's frame is served at
-  // a host of its own until `inf:cards:view-close`.
-  "inf:cards:view-file": {
+  // through `miko:cards:file` as a Save reads it; the view's frame is served at
+  // a host of its own until `miko:cards:view-close`.
+  "miko:cards:view-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128)]),
@@ -286,14 +286,14 @@ export const cardChannels = {
   },
   // A PDF's piece for its view's frame, base64, at an offset that is a whole
   // number of card file pieces: a PDF reaches its frame only this way.
-  "inf:cards:view-piece": {
+  "miko:cards:view-piece": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().regex(FILE_VIEW_ID), z.number().int().nonnegative()]),
     response: z.string(),
   },
   // The viewer closed: its view's host answers nothing from now on.
-  "inf:cards:view-close": {
+  "miko:cards:view-close": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().regex(FILE_VIEW_ID)]),
@@ -302,8 +302,8 @@ export const cardChannels = {
   // Save all on a card's files: every named file into one new folder in
   // Downloads on the computer whose window asked, named for the task
   // (docs/card-authoring.md, "Files for the captain"), each read through
-  // `inf:cards:file` and checked as a single Save is.
-  "inf:cards:save-files": {
+  // `miko:cards:file` and checked as a single Save is.
+  "miko:cards:save-files": {
     effect: "change",
     surface: "host",
     request: z.tuple([
@@ -316,8 +316,8 @@ export const cardChannels = {
   // Save all on a task's Files tab: every listed file of the task's cards
   // into one new folder in Downloads on the computer whose window asked,
   // named for the task (docs/task-card-tabs.md, "The Files tab"), each read
-  // through `inf:cards:file` from its own card and checked as a single Save is.
-  "inf:cards:save-task-files": {
+  // through `miko:cards:file` from its own card and checked as a single Save is.
+  "miko:cards:save-task-files": {
     effect: "change",
     surface: "host",
     request: z.tuple([
@@ -328,25 +328,25 @@ export const cardChannels = {
     response: cardFilesSavedSchema,
   },
   // Whether this computer's window saved a task's listed files with Save all, and where.
-  "inf:cards:saved-task-files": {
+  "miko:cards:saved-task-files": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64), z.array(taskFileRefSchema)]),
     response: savedCardFilesSchema,
   },
-  "inf:cards:open-task-folder": {
+  "miko:cards:open-task-folder": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(64)]),
     response: openCardFileResultSchema,
   },
-  "inf:cards:saved-files": {
+  "miko:cards:saved-files": {
     effect: "read",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.array(z.string().min(1).max(128))]),
     response: savedCardFilesSchema,
   },
-  "inf:cards:open-saved-file": {
+  "miko:cards:open-saved-file": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128).nullable()]),
@@ -354,7 +354,7 @@ export const cardChannels = {
   },
   // A closed card as the captain last saw it (FI3-579 piece 2): a pure
   // read, null for a card that is open or unknown.
-  "inf:cards:past": {
+  "miko:cards:past": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -365,7 +365,7 @@ export const cardChannels = {
   // stage (FI3-579 piece 4). The one door the Cards row, the filter and the
   // Firstmate (catalog action show-card) share: it saves nothing, raises no
   // card and runs no effect; an open or unknown card is refused in words.
-  "inf:cards:show-past": {
+  "miko:cards:show-past": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -379,7 +379,7 @@ export const cardChannels = {
   // control, answering which browser for the view. It never answers the
   // card. The page opens in the browser on the first mate's computer, whose
   // project folder it is, so any view may ask and then watches it there.
-  "inf:cards:open-page": {
+  "miko:cards:open-page": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -394,7 +394,7 @@ export const cardChannels = {
   // card's is a captain turn about that card - and returns the thread as it
   // now stands, so the sent message paints without a race. Images ride as
   // they do on converse (1.19.0).
-  "inf:cards:reply": {
+  "miko:cards:reply": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -410,7 +410,7 @@ export const cardChannels = {
           answers: cardAnswersSchema.optional(),
           notes: cardNotesSchema.optional(),
           /**
-           * The window's project filter, as `inf:converse` carries it
+           * The window's project filter, as `miko:converse` carries it
            * (`project-filter-on-every-message.md`): a reply under a first
            * mate card tells it, and a crewmate's ignores it.
            */

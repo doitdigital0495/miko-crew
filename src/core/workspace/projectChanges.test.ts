@@ -37,8 +37,8 @@ describe("the app's exact-change card", () => {
       tell: () => {},
     });
     changes.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:list") return [current];
-      if (channel === "inf:repos:configure") {
+      if (channel === "miko:repos:list") return [current];
+      if (channel === "miko:repos:configure") {
         current = { ...current, ...(args[1] as object) };
         return current;
       }
@@ -84,7 +84,7 @@ describe("the app's exact-change card", () => {
         tell: () => {},
       });
       changes.bindDispatch((async (channel: string) => {
-        if (channel === "inf:repos:list") return [project];
+        if (channel === "miko:repos:list") return [project];
         throw new Error(`No ${channel} here.`);
       }) as CoreDispatch);
       await changes.request(
@@ -116,7 +116,7 @@ describe("the app's exact-change card", () => {
         tell: () => {},
       });
       changes.bindDispatch((async (channel: string) => {
-        if (channel === "inf:repos:list") return [project];
+        if (channel === "miko:repos:list") return [project];
         throw new Error(`No ${channel} here.`);
       }) as CoreDispatch);
       await changes.request(
@@ -144,7 +144,7 @@ describe("the app's exact-change card", () => {
       tell: () => {},
     });
     changes.bindDispatch((async (channel: string) => {
-      if (channel === "inf:repos:list") return [WEBSITE];
+      if (channel === "miko:repos:list") return [WEBSITE];
       throw new Error(`No ${channel} here.`);
     }) as CoreDispatch);
     // The first mate asks, with no captain words behind it, to run website
@@ -174,7 +174,7 @@ describe("the card the app's own address look raises", () => {
   it("says the app found a different address in the folder, not that the first mate asks", async () => {
     const saved = {
       ...WEBSITE,
-      path: scratchDir("infinitary-address-look-"),
+      path: scratchDir("miko-crew-address-look-"),
       origin: "git@github.com:someone/website.git",
     };
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
@@ -189,7 +189,7 @@ describe("the card the app's own address look raises", () => {
       tell: () => {},
     });
     changes.bindDispatch((async (channel: string) => {
-      if (channel === "inf:repos:list") return [saved];
+      if (channel === "miko:repos:list") return [saved];
       throw new Error(`No ${channel} here.`);
     }) as CoreDispatch);
 
@@ -219,8 +219,8 @@ describe("named project placement", () => {
       tell: () => {},
     });
     changes.bindDispatch((async (channel: string, args: unknown[]) => {
-      if (channel === "inf:repos:list") return [current];
-      if (channel === "inf:devices:runs-on") {
+      if (channel === "miko:repos:list") return [current];
+      if (channel === "miko:devices:runs-on") {
         sent.push(args);
         current = { ...current, runsOn: args[1] as string | null };
         return current;

@@ -1,4 +1,4 @@
-import type { PanelTaskBoard } from "@infinitary/contracts";
+import type { PanelTaskBoard } from "@mikocrew/contracts";
 import type { NowRow, PanelGroup } from "./rows";
 
 /**

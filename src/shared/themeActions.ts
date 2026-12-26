@@ -36,8 +36,8 @@ export const themeLines = {
     fields: ["theme", "colorTheme"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "miko:settings:appearance:set",
+    current: "miko:settings:appearance:get",
     value: themeChoiceSchema,
     // i18n-exempt: served to the first mate, a model, never shown
     line: `The window's color theme when asked, preserving size, window wash and crew model names: dark, light, a built-in theme by its id (${BUILT_IN_THEME_IDS.map((id) => `${id} for ${BUILT_IN_THEMES[id].name}`).join(", ")}), or one of the person's own by its id (own-theme). A theme changes colors only. Each computer's window keeps its own; the phone keeps its own Theme setting.`,
@@ -69,8 +69,8 @@ export const themeLines = {
     fields: ["themes"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:own-list:set",
-    current: "inf:settings:own-list:get",
+    change: "miko:settings:own-list:set",
+    current: "miko:settings:own-list:get",
     value: z.strictObject({
       save: ownThemeAskSchema
         .optional()

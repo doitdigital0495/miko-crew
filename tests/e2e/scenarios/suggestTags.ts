@@ -30,7 +30,7 @@ export const suggestTags: Scenario =
             asking: true,
             body: [
               "<p>I read harbour's one open task and suggest these tags.</p>",
-              '<fieldset><legend>Tags to add</legend><label><input type="checkbox" name="tags" value="bug" data-inf-recommended> bug: something that used to work is broken now; not new work.</label></fieldset>',
+              '<fieldset><legend>Tags to add</legend><label><input type="checkbox" name="tags" value="bug" data-miko-recommended> bug: something that used to work is broken now; not new work.</label></fieldset>',
             ].join(""),
             actions: [
               { id: "add", label: "Add the ticked tags", default: true },

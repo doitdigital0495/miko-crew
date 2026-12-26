@@ -66,11 +66,11 @@ test.afterEach(async () => {
       test.info().outputPath("diagnostic-state.json"),
       JSON.stringify(
         await launched.page.evaluate(async () => ({
-          firstRun: await window.infinitary.app.firstRun(),
-          firstmateModel: await window.infinitary.settings.getFirstmateModel(),
-          available: await window.infinitary.models.available(),
-          slots: await window.infinitary.models.slots(),
-          custom: await window.infinitary.accounts.custom.list(),
+          firstRun: await window.mikocrew.app.firstRun(),
+          firstmateModel: await window.mikocrew.settings.getFirstmateModel(),
+          available: await window.mikocrew.models.available(),
+          slots: await window.mikocrew.models.slots(),
+          custom: await window.mikocrew.accounts.custom.list(),
         })),
         null,
         2,
@@ -88,7 +88,7 @@ test.afterEach(async () => {
 function placements(page: Page, provider: string, id: string): Promise<Slot[]> {
   return page.evaluate(
     async ({ provider, id }) => {
-      const view = await window.infinitary.models.slots();
+      const view = await window.mikocrew.models.slots();
       return (
         [...view.models, ...view.byName].find((row) => row.provider === provider && row.id === id)
           ?.slots ?? []
@@ -99,12 +99,12 @@ function placements(page: Page, provider: string, id: string): Promise<Slot[]> {
 }
 
 async function offered(page: Page, provider: string): Promise<string[]> {
-  const models = await page.evaluate(() => window.infinitary.models.available());
+  const models = await page.evaluate(() => window.mikocrew.models.available());
   return models.filter((entry) => entry.provider === provider).map((entry) => entry.id);
 }
 
 async function gateOpen(page: Page): Promise<boolean> {
-  return (await page.evaluate(() => window.infinitary.app.firstRun())).gateOpen;
+  return (await page.evaluate(() => window.mikocrew.app.firstRun())).gateOpen;
 }
 
 /**
@@ -119,7 +119,7 @@ async function connectCustomOnly(
 ): Promise<{ id: string; providerId: string }> {
   const saved = await page.evaluate(
     async ({ baseUrl, protocol, models }) => {
-      const custom = window.infinitary.accounts.custom;
+      const custom = window.mikocrew.accounts.custom;
       const { destination } = await custom.review(baseUrl, "local");
       const draft = await custom.prepare({
         label: "Operator gateway",
@@ -141,7 +141,7 @@ async function connectCustomOnly(
     },
     { baseUrl, protocol, models: [FIRSTMATE_MODEL, CREW_MODEL] },
   );
-  const account = (await page.evaluate(() => window.infinitary.accounts.list())).find(
+  const account = (await page.evaluate(() => window.mikocrew.accounts.list())).find(
     (entry) => entry.id === saved.accountId,
   );
   if (!account) throw new Error("The custom connection was not saved");
@@ -154,15 +154,15 @@ async function connectCustomOnly(
     [CREW_MODEL, "high"],
   ] as const)
     await page.evaluate(
-      ({ key, slot }) => window.infinitary.models.setSlotMembership(key, slot, true),
+      ({ key, slot }) => window.mikocrew.models.setSlotMembership(key, slot, true),
       { key: `${providerId}/${id}`, slot },
     );
-  await page.evaluate((model) => window.infinitary.settings.setFirstmateModel(model), {
+  await page.evaluate((model) => window.mikocrew.settings.setFirstmateModel(model), {
     provider: providerId,
     id: FIRSTMATE_MODEL,
   });
   // The window re-reads the gate on a quota push; a model choice pushes none.
-  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.evaluate(() => window.mikocrew.quota.refresh());
   return { id: account.id, providerId };
 }
 
@@ -213,9 +213,9 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       // Right after the upgrade the gate names the connection the Firstmate
       // was chosen on and asks for its fresh check in place, never for a
       // subscription.
-      const [connection] = await page.evaluate(() => window.infinitary.accounts.custom.list());
+      const [connection] = await page.evaluate(() => window.mikocrew.accounts.custom.list());
       const label = connection?.label ?? "";
-      const fresh = (await page.evaluate(() => window.infinitary.app.firstRun())).freshCheck;
+      const fresh = (await page.evaluate(() => window.mikocrew.app.firstRun())).freshCheck;
       expect(fresh?.accountId).toBe(account.id);
       expect(fresh?.models).toEqual(expect.arrayContaining([FIRSTMATE_MODEL, CREW_MODEL]));
       // A card on the stage covers the gate; the welcome the setup earned
@@ -276,7 +276,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
  * Prerequisites: the hermetic launcher. Shared resources: none; folders, servers and ports are private.
  */
 test("GitHub sign-in keeps distinct integration names and the crew reaches both", async () => {
-  const userDataDir = scratchDir("infinitary-integration-names-");
+  const userDataDir = scratchDir("miko-crew-integration-names-");
   const notes = await serveNotesHttp("modern");
   const github = await startGitHubStub();
   let launched: LaunchedApp | undefined;
@@ -308,20 +308,21 @@ test("GitHub sign-in keeps distinct integration names and the crew reaches both"
     await expect(form.getByRole("status")).toBeVisible();
     await expect(form.getByRole("status")).toContainText("GitHub");
     expect(
-      (await page.evaluate(() => window.infinitary.integrations.list())).integrations,
+      (await page.evaluate(() => window.mikocrew.integrations.list())).integrations,
     ).toHaveLength(1);
     await pressKey(form.getByRole("button", { name: INTEGRATIONS_MCP_WORDS.cancel }), "Enter");
     // The same GitHub device flow still serves project work.
     await pressKey(tab.locator('[data-integration-add="github"] button'), "Enter");
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.forges.list())).flow?.host)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.forges.list())).flow?.host)
       .toBe("github.com");
     github.device.approve();
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.integrations.list())).integrations.map(
-          (row) => [row.name, row.account],
-        ),
+        (await page.evaluate(() => window.mikocrew.integrations.list())).integrations.map((row) => [
+          row.name,
+          row.account,
+        ]),
       )
       .toEqual([
         ["GitHub", STUB_LOGIN],
@@ -330,7 +331,7 @@ test("GitHub sign-in keeps distinct integration names and the crew reaches both"
     await expect(tab.locator('[data-integration-row="github"]')).toContainText(
       `GitHub · ${STUB_LOGIN}`,
     );
-    await page.evaluate(() => window.infinitary.forges.projects("github.com"));
+    await page.evaluate(() => window.mikocrew.forges.projects("github.com"));
     expect(github.requests()).toContain("GET /user/repos");
     await launched.close();
     launched = await launchApp({
@@ -376,10 +377,10 @@ test("GitHub sign-in keeps distinct integration names and the crew reaches both"
     await input.press("Enter");
     const outcome = () =>
       page.evaluate(async (wanted) => {
-        const row = (await window.infinitary.tasks.board()).tasks.find(
+        const row = (await window.mikocrew.tasks.board()).tasks.find(
           (task) => task.title === wanted,
         );
-        return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+        return row ? ((await window.mikocrew.tasks.detail(row.id))?.outcome ?? "") : "";
       }, title);
     await expect.poll(outcome, { timeout: 60_000 }).toContain(GITHUB_NAMES_REPORT);
     const report = await outcome();
@@ -528,7 +529,7 @@ async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<stri
  * none.
  */
 test("a task's history an older release saved reads the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-history-");
+  const userDataDir = scratchDir("miko-crew-upgraded-history-");
   const key = seedHistory(userDataDir);
   const older = asSavedByOlderRelease(userDataDir);
   const saved = savedRows(userDataDir);
@@ -557,7 +558,7 @@ test("a task's history an older release saved reads the same after the upgrade",
     result: Record<string, unknown>,
   ): Promise<TaskDetail> => {
     const detail: TaskDetail = await app.page.evaluate(
-      (id) => window.infinitary.tasks.detail(id),
+      (id) => window.mikocrew.tasks.detail(id),
       HISTORY_ID,
     );
     const rows = savedRows(userDataDir).events;
@@ -783,7 +784,7 @@ function builtOnKeys(firstmate: Record<string, Record<string, unknown>>): string
 /** What the window and the first mate read of every seeded task's relationships. */
 async function relationshipsAsRead(app: LaunchedApp, keys: Record<keyof typeof RELATED, string>) {
   const details = await app.page.evaluate(
-    (ids) => Promise.all(ids.map((id) => window.infinitary.tasks.detail(id))),
+    (ids) => Promise.all(ids.map((id) => window.mikocrew.tasks.detail(id))),
     Object.values(RELATED),
   );
   const shown = Object.fromEntries(
@@ -819,7 +820,7 @@ async function relationshipsAsRead(app: LaunchedApp, keys: Record<keyof typeof R
  * Shared resources: none.
  */
 test("tasks an older release related by name read the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-relationships-");
+  const userDataDir = scratchDir("miko-crew-upgraded-relationships-");
   const keys = seedRelationships(userDataDir);
   const launch = () =>
     launchApp({ withMockProvider: true, scenarios: [upgradedRelationshipsRead], userDataDir });
@@ -1091,7 +1092,7 @@ const RUNNING_FIELDS = {
 /** What the window and the first mate read of every seeded task's running work. */
 async function runningWorkAsRead(app: LaunchedApp, keys: Record<keyof typeof RUNNING, string>) {
   const details = await app.page.evaluate(
-    (ids) => Promise.all(ids.map((id) => window.infinitary.tasks.detail(id))),
+    (ids) => Promise.all(ids.map((id) => window.mikocrew.tasks.detail(id))),
     Object.values(RUNNING),
   );
   const shown = Object.fromEntries(
@@ -1141,7 +1142,7 @@ function currentConversation(read: Record<string, unknown> | undefined): unknown
  * Shared resources: none.
  */
 test("running work and policy inputs an older release saved read the same after the upgrade", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-running-work-");
+  const userDataDir = scratchDir("miko-crew-upgraded-running-work-");
   const keys = seedRunningWork(userDataDir);
   const launch = () =>
     launchApp({ withMockProvider: true, scenarios: [upgradedRelationshipsRead], userDataDir });

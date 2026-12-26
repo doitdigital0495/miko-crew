@@ -53,7 +53,7 @@ async function searchThere(choice: Record<string, boolean>) {
   const at = await placed({
     webSearch: { accounts: async () => [], claudeLoginHere: "claude", exaUrl: exa.url },
   });
-  at.home.answer("inf:work:web-search-choice", { choice, models: {} });
+  at.home.answer("miko:work:web-search-choice", { choice, models: {} });
   at.spec.tools = [...at.spec.tools, "web_search"];
   await at.open();
   const tool = at.opened[0]?.tools?.find((served) => served.name === "web_search");
@@ -70,8 +70,8 @@ describe("a crewmate's web search on a computer that runs work", () => {
     expect(exa.bodies).toHaveLength(1);
     expect(JSON.parse(exa.bodies[0] ?? "{}").params.arguments.query).toBe("electron showInactive");
     // Once before the search and once before Exa Free, the one row this computer can ask.
-    const searchAsks = asked.filter((channel) => channel.startsWith("inf:work:web-search"));
-    expect(searchAsks).toEqual(["inf:work:web-search-choice", "inf:work:web-search-choice"]);
+    const searchAsks = asked.filter((channel) => channel.startsWith("miko:work:web-search"));
+    expect(searchAsks).toEqual(["miko:work:web-search-choice", "miko:work:web-search-choice"]);
   });
 
   it("sends nothing when the home has the row off", async () => {

@@ -40,14 +40,14 @@ test("a report is one quiet feed line, sorted in code, with no card and no secon
   await waitForFirstmateIdle(page, 20_000);
 
   // Exactly one line about that report: no paraphrase of it follows.
-  const lines = await page.evaluate(() => window.infinitary.feed.recent());
+  const lines = await page.evaluate(() => window.mikocrew.feed.recent());
   expect(lines.filter((line) => line.taskKey === key && line.event === "report")).toHaveLength(1);
 
   // The report earned no card, and the task is still the crewmate's to
   // resume - a report is not a close (WI-11).
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   expect(cards).toEqual([]);
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   expect(board.tasks.some((task) => task.status === "active")).toBe(true);
 
   // None of the machinery names itself: the word reaches no surface.

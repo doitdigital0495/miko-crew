@@ -1,7 +1,7 @@
 import type { QuotaProviderView, QuotaWindowView } from "./quota";
 
 /**
- * Derived quota signals: Infinitary's own quota math.
+ * Derived quota signals: Miko Crew's own quota math.
  * Everything here is pure and recomputed from a snapshot's windows plus a
  * clock, never persisted: a projection is only honest at the moment it is
  * read.

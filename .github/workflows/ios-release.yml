@@ -1,5 +1,5 @@
-name: Infinitary to TestFlight
-run-name: Infinitary ${{ inputs.version }}${{ inputs.check_build && format(' — check build {0}', inputs.check_build) || ' — TestFlight' }}
+name: Miko Crew to TestFlight
+run-name: Miko Crew ${{ inputs.version }}${{ inputs.check_build && format(' — check build {0}', inputs.check_build) || ' — TestFlight' }}
 
 # INF-64 piece 3 / INF-80. Only a deliberate dispatch on merged main releases.
 # Unsigned checks use the vBoxx phone queue; Xcode signing stays on the host.
@@ -161,7 +161,7 @@ jobs:
             pnpm install --frozen-lockfile --store-dir "$store"
       # The same-source unsigned phone job must pass before this host job starts.
       - id: upload
-        name: Archive and upload Infinitary
+        name: Archive and upload Miko Crew
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.COMPANY_APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.COMPANY_APP_STORE_CONNECT_ISSUER_ID }}

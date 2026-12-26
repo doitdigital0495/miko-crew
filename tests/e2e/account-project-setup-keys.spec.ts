@@ -15,7 +15,7 @@ const logins = [
 ] as const;
 
 async function launchWithClaude(existing: readonly (typeof logins)[number][] = []) {
-  const userDataDir = scratchDir("infinitary-account-project-setup-");
+  const userDataDir = scratchDir("miko-crew-account-project-setup-");
   seedAccountRoot(userDataDir);
   for (const { id } of existing) seedAccountStore(userDataDir, CLAUDE_PROVIDER_ID, id);
   seedAccountRegistry(
@@ -40,7 +40,7 @@ test("INF-8793: the next account asks once, with All projects selected and a key
   const launched = await launchWithClaude();
   try {
     const { page } = launched;
-    await page.evaluate(() => window.infinitary.repos.setup({ kind: "init", name: "studio-site" }));
+    await page.evaluate(() => window.mikocrew.repos.setup({ kind: "init", name: "studio-site" }));
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
     const intelligence = page.getByRole("tab", { name: "Intelligence", exact: true });
     await pressKey(intelligence, "Enter");
@@ -76,7 +76,7 @@ test("INF-8793: the next account asks once, with All projects selected and a key
     const selected = question.getByRole("radio", { name: m.projectsPickerSelected() });
     await expect(all).toBeChecked();
     await expect(all).toBeFocused();
-    const studio = (await page.evaluate(() => window.infinitary.projects.list())).find(
+    const studio = (await page.evaluate(() => window.mikocrew.projects.list())).find(
       (each) => each.name === "studio-site",
     );
     if (!studio) throw new Error("The studio-site project is missing.");
@@ -130,8 +130,8 @@ test("INF-8793: Add project asks only about limited accounts, with no permission
   try {
     const { page } = launched;
     const previous = await page.evaluate(async () => {
-      await window.infinitary.repos.setup({ kind: "init", name: "studio-site" });
-      const project = (await window.infinitary.projects.list()).find(
+      await window.mikocrew.repos.setup({ kind: "init", name: "studio-site" });
+      const project = (await window.mikocrew.projects.list()).find(
         ({ name }) => name === "studio-site",
       );
       if (!project) throw new Error("Missing studio-site project");
@@ -145,7 +145,7 @@ test("INF-8793: Add project asks only about limited accounts, with no permission
     await expect(choices).toHaveCount(0);
     await page.evaluate(
       async ({ previous, ids }) => {
-        for (const id of ids) await window.infinitary.accounts.setUseOn(id, [previous]);
+        for (const id of ids) await window.mikocrew.accounts.setUseOn(id, [previous]);
       },
       { previous, ids: logins.slice(0, 2).map(({ id }) => id) },
     );
@@ -181,8 +181,8 @@ test("INF-8793: Add project asks only about limited accounts, with no permission
     await expect(allowed).not.toContainText(logins[1].email);
     const saved = await page.evaluate(
       async ({ first, second }) => {
-        const accounts = await window.infinitary.accounts.list();
-        const project = (await window.infinitary.projects.list()).find(
+        const accounts = await window.mikocrew.accounts.list();
+        const project = (await window.mikocrew.projects.list()).find(
           ({ name }) => name === "launch-site",
         );
         return {

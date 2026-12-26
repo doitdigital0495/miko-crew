@@ -1,3 +1,10 @@
+import { ANY_SPELLING } from "./codeNames";
+
+const PANEL = new RegExp(
+  `<section class="${ANY_SPELLING}-plan-steps" data-${ANY_SPELLING}-plan-steps>.*?</section>`,
+  "gs",
+);
+
 /**
  * A plan card's body without the host's panel of the captain's steps
  * (`planStepsPanel`, src/core/orchestrator/planPartsStrip.ts): for a reader
@@ -5,5 +12,5 @@
  * no longer asks for them.
  */
 export function withoutPlanStepsPanel(body: string): string {
-  return body.replace(/<section class="inf-plan-steps" data-inf-plan-steps>.*?<\/section>/gs, "");
+  return body.replace(PANEL, "");
 }

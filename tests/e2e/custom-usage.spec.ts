@@ -27,7 +27,7 @@ async function answerThrough(
 ): Promise<void> {
   await page.evaluate(
     async ({ baseUrl, label, id, cost }) => {
-      const draft = await window.infinitary.accounts.custom.prepare({
+      const draft = await window.mikocrew.accounts.custom.prepare({
         baseUrl,
         approvedDestination: baseUrl,
         label,
@@ -41,19 +41,19 @@ async function answerThrough(
         storageApproved: false,
         models: [{ id, context: 200000, output: 4096, ...(cost ? { cost } : {}) }],
       });
-      const checked = await window.infinitary.accounts.custom.check(draft.draftId ?? "", id);
+      const checked = await window.mikocrew.accounts.custom.check(draft.draftId ?? "", id);
       if (!checked.models[0]?.checked) throw new Error("Fixture model check failed");
-      const saved = await window.infinitary.accounts.custom.save(draft.draftId ?? "", false);
-      const account = (await window.infinitary.accounts.list()).find(
+      const saved = await window.mikocrew.accounts.custom.save(draft.draftId ?? "", false);
+      const account = (await window.mikocrew.accounts.list()).find(
         (entry) => entry.id === saved.accountId,
       );
       if (!account) throw new Error("Fixture account missing");
-      await window.infinitary.settings.setFirstmateModel({ provider: account.providerId, id });
-      await window.infinitary.settings.setFirstmateAccount(account.id);
+      await window.mikocrew.settings.setFirstmateModel({ provider: account.providerId, id });
+      await window.mikocrew.settings.setFirstmateAccount(account.id);
     },
     { baseUrl, label, id, cost },
   );
-  const cardsBefore = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+  const cardsBefore = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
     (card) => card.title === MOCK_ANSWER_TITLE,
   ).length;
   const input = promptInput(page);
@@ -63,7 +63,7 @@ async function answerThrough(
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).filter(
+        (await page.evaluate(() => window.mikocrew.cards.list())).filter(
           (card) => card.title === MOCK_ANSWER_TITLE,
         ).length,
     )
@@ -207,7 +207,7 @@ test("a connection's block says its month and Add prices opens the model's Name 
       let row: AccountSpend | undefined;
       await expect
         .poll(async () => {
-          row = (await page.evaluate(() => window.infinitary.quota.refresh()))?.spend?.find(
+          row = (await page.evaluate(() => window.mikocrew.quota.refresh()))?.spend?.find(
             (entry) => entry.accountId === accountId,
           );
           return row?.records ?? 0;

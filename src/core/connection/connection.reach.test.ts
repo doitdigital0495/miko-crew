@@ -17,29 +17,29 @@ describe("the home's connection", () => {
     const grant = await at.join("view");
     const a = await connectClient(grant);
 
-    const health = await a.invoke("inf:app:healthcheck", []);
+    const health = await a.invoke("miko:app:healthcheck", []);
     expect(health.capabilities).toEqual(["connection"]);
     // INF-2631: the captain, naming the view that asked, so a phone's own
     // usage events go under that phone's install ID.
     expect(at.asked).toEqual([
       {
-        channel: "inf:app:healthcheck",
+        channel: "miko:app:healthcheck",
         args: [],
         actor: { kind: "captain", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
       },
     ]);
     // The core's own refusal comes back as the answer.
-    await expect(a.invoke("inf:cards:act", ["card-1"])).rejects.toThrow("malformed request");
+    await expect(a.invoke("miko:cards:act", ["card-1"])).rejects.toThrow("malformed request");
 
-    for (const channel of ["inf:voice:status", "inf:observe:enabled", "inf:presence:get"])
+    for (const channel of ["miko:voice:status", "miko:observe:enabled", "miko:presence:get"])
       await expect(a.invoke(channel as never, [{}])).rejects.toThrow(
         `answered only on ${HOME.the}`,
       );
-    for (const channel of ["inf:app:open-external", "inf:not-a-channel", "__proto__", "toString"])
+    for (const channel of ["miko:app:open-external", "miko:not-a-channel", "__proto__", "toString"])
       await expect(a.invoke(channel as never, [])).rejects.toThrow(
         "not a request this home answers",
       );
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:app:healthcheck", "inf:cards:act"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["miko:app:healthcheck", "miko:cards:act"]);
   });
 
   // INF-1352's plan, the captain's answer one_rule=every-view: a paired computer is the captain
@@ -50,17 +50,17 @@ describe("the home's connection", () => {
     const a = await connectClient(grant, { changes: ["every-view-asks"] });
     expect(a.welcome.startedByCommand).toBeUndefined();
 
-    await expect(a.invoke("inf:settings:routing:set", [{}])).rejects.toThrow("malformed request");
+    await expect(a.invoke("miko:settings:routing:set", [{}])).rejects.toThrow("malformed request");
     const stays = CORE_INVOKE_CHANNELS.filter(
       (channel) => invokeContract[channel].reach === "home",
     );
     expect(stays.length).toBeGreaterThan(0);
     for (const channel of stays)
       await expect(a.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(a.invoke("inf:work:progress", [{}])).rejects.toThrow(
+    await expect(a.invoke("miko:work:progress", [{}])).rejects.toThrow(
       "asked only by a computer that runs work",
     );
-    expect(windowed.asked.map((ask) => ask.channel)).toEqual(["inf:settings:routing:set"]);
+    expect(windowed.asked.map((ask) => ask.channel)).toEqual(["miko:settings:routing:set"]);
     expect(windowed.asked[0]?.actor).toEqual({
       kind: "captain",
       view: grant.deviceId,
@@ -104,27 +104,27 @@ describe("the home's connection", () => {
 
     // In the window a change reaches the core, whose stand-in refuses it.
     for (const device of [current])
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      await expect(device.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(
         "malformed request",
       );
     // Outside it a device still reads and is sent every push, and changes nothing.
     for (const device of [behind, older, newer]) {
-      expect(await device.invoke("inf:app:healthcheck", [])).toMatchObject({ ok: true });
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      expect(await device.invoke("miko:app:healthcheck", [])).toMatchObject({ ok: true });
+      await expect(device.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(
         "only reads from a home on 3.2.0 until it is updated",
       );
     }
     changed(at.events);
     await Promise.all(
       [behind, older, newer].map((device) =>
-        device.push((push) => push.channel === "inf:models:changed"),
+        device.push((push) => push.channel === "miko:models:changed"),
       ),
     );
     expect(at.asked.map((ask) => ask.channel)).toEqual([
-      "inf:cards:close",
-      "inf:app:healthcheck",
-      "inf:app:healthcheck",
-      "inf:app:healthcheck",
+      "miko:cards:close",
+      "miko:app:healthcheck",
+      "miko:app:healthcheck",
+      "miko:app:healthcheck",
     ]);
   });
 
@@ -146,13 +146,13 @@ describe("the home's connection", () => {
     ]);
     // In the window a view's change reaches the core, whose stand-in refuses it.
     for (const device of [behind, newer])
-      await expect(device.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+      await expect(device.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(
         "malformed request",
       );
-    await expect(below.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(below.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(
       "only reads from a home on 3.2.0 until it is updated",
     );
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:cards:close", "inf:cards:close"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["miko:cards:close", "miko:cards:close"]);
   });
 
   // INF-4012 piece 2, the captain's "1 and 2 together, the small piece 2 first": a phone or a Mac
@@ -184,20 +184,20 @@ describe("the home's connection", () => {
       ).toBe(true);
     for (const device of [phone, mac]) {
       // The core's stand-in refuses everything it is asked, so reaching it is the proof.
-      await expect(device.invoke("inf:converse", ["Merge the harbour fix"])).rejects.toThrow(
+      await expect(device.invoke("miko:converse", ["Merge the harbour fix"])).rejects.toThrow(
         "malformed request",
       );
       for (const [channel, args] of [
-        ["inf:converse", [{ text: "Merge the harbour fix" }]],
-        ["inf:converse", ["   "]],
-        ["inf:converse", ["Merge the harbour fix", "extra"]],
-        ["inf:cards:close", ["card-1"]],
+        ["miko:converse", [{ text: "Merge the harbour fix" }]],
+        ["miko:converse", ["   "]],
+        ["miko:converse", ["Merge the harbour fix", "extra"]],
+        ["miko:cards:close", ["card-1"]],
       ] as const)
         await expect(device.invoke(channel, [...args])).rejects.toThrow(
           `only reads from a home on ${PROTOCOL_VERSION} until it is updated`,
         );
     }
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:converse", "inf:converse"]);
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["miko:converse", "miko:converse"]);
   });
 
   // INF-1649 review R4, the captain's "Keep version-11 views read-only": a computer viewing from
@@ -220,11 +220,11 @@ describe("the home's connection", () => {
       "read",
       "full",
     ]);
-    await expect(computer.invoke("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(computer.invoke("miko:cards:close", ["card-1"])).rejects.toThrow(
       "only reads from a home on 3.2.0 until it is updated",
     );
-    await expect(phone.invoke("inf:cards:close", ["card-1"])).rejects.toThrow("malformed request");
-    expect(at.asked.map((ask) => ask.channel)).toEqual(["inf:cards:close"]);
+    await expect(phone.invoke("miko:cards:close", ["card-1"])).rejects.toThrow("malformed request");
+    expect(at.asked.map((ask) => ask.channel)).toEqual(["miko:cards:close"]);
   });
 
   // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
@@ -242,25 +242,25 @@ describe("the home's connection", () => {
       changes: ["secrets-from-a-view"],
       system: { system: "ios" },
     });
-    await expect(window.invoke("inf:secrets:action", [{}])).rejects.toThrow("malformed request");
+    await expect(window.invoke("miko:secrets:action", [{}])).rejects.toThrow("malformed request");
     for (const device of [older, phone])
       for (const channel of [
-        "inf:secrets:shown",
-        "inf:secrets:view",
-        "inf:secrets:entry",
-        "inf:secrets:action",
-        "inf:secrets:history",
+        "miko:secrets:shown",
+        "miko:secrets:view",
+        "miko:secrets:entry",
+        "miko:secrets:action",
+        "miko:secrets:history",
       ] as const)
         await expect(device.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(phone.invoke("inf:secrets:approvals", [{}])).rejects.toThrow("malformed request");
+    await expect(phone.invoke("miko:secrets:approvals", [{}])).rejects.toThrow("malformed request");
     expect(at.asked.map((ask) => ask.channel)).toEqual([
-      "inf:secrets:action",
-      "inf:secrets:approvals",
+      "miko:secrets:action",
+      "miko:secrets:approvals",
     ]);
   });
 
   // INF-9453, part fix-phone-class: a device that paired as a phone is never
-  // served inf:home-reset:start or the Secrets page channels, whatever system
+  // served miko:home-reset:start or the Secrets page channels, whatever system
   // a later hello names.
   it("refuses home reset and Secrets page channels to a paired phone whatever system its hello names", async () => {
     const problems: string[] = [];
@@ -269,11 +269,11 @@ describe("the home's connection", () => {
     const dispatched: string[] = [];
     const dispatch = (async (channel, _args, actor) => {
       dispatched.push(channel);
-      if (channel === "inf:home-reset:start") {
+      if (channel === "miko:home-reset:start") {
         const view = actor?.kind === "captain" ? actor.view : undefined;
         return view
-          ? asAView(() => handlers["inf:home-reset:start"](), { view })
-          : handlers["inf:home-reset:start"]();
+          ? asAView(() => handlers["miko:home-reset:start"](), { view })
+          : handlers["miko:home-reset:start"]();
       }
       throw new Error(`Rejected ${channel}: malformed request`);
     }) as CoreDispatch;
@@ -288,12 +288,12 @@ describe("the home's connection", () => {
     });
 
     const secretsChannels = [
-      "inf:secrets:shown",
-      "inf:secrets:view",
-      "inf:secrets:entry",
-      "inf:secrets:action",
-      "inf:secrets:history",
-      "inf:secrets:paired-copy",
+      "miko:secrets:shown",
+      "miko:secrets:view",
+      "miko:secrets:entry",
+      "miko:secrets:action",
+      "miko:secrets:history",
+      "miko:secrets:paired-copy",
     ] as const;
     const helloSystems = ["ios", "macos", "linux", "windows", undefined] as const;
 
@@ -313,14 +313,14 @@ describe("the home's connection", () => {
       });
       for (const channel of secretsChannels)
         await expect(client.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-      await expect(client.invoke("inf:home-reset:start", [])).rejects.toThrow(
+      await expect(client.invoke("miko:home-reset:start", [])).rejects.toThrow(
         "Only a computer that controls this first mate can reset it.",
       );
       await client.close();
     }
     expect(resets).toBe(0);
     expect(at.pairing.list().find((d) => d.id === phoneGrant.deviceId)?.system).toBe("ios");
-    expect(dispatched.filter((c) => c.startsWith("inf:secrets:"))).toEqual([]);
+    expect(dispatched.filter((c) => c.startsWith("miko:secrets:"))).toEqual([]);
     expect(problems).toHaveLength(3); // macos, linux, windows
 
     // 2. Paired before systems were kept: first hello says ios, later hello
@@ -337,7 +337,7 @@ describe("the home's connection", () => {
     });
     for (const channel of secretsChannels)
       await expect(spoofed.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
-    await expect(spoofed.invoke("inf:home-reset:start", [])).rejects.toThrow(
+    await expect(spoofed.invoke("miko:home-reset:start", [])).rejects.toThrow(
       "Only a computer that controls this first mate can reset it.",
     );
     await spoofed.close();
@@ -356,8 +356,8 @@ describe("the home's connection", () => {
       changes: ["secrets-from-a-view", "paired-secret-copy"],
       system: { system: "ios" },
     });
-    await expect(macAsIos.invoke("inf:secrets:view", [{}])).rejects.toThrow("malformed request");
-    expect(await macAsIos.invoke("inf:home-reset:start", [])).toEqual({ ok: true });
+    await expect(macAsIos.invoke("miko:secrets:view", [{}])).rejects.toThrow("malformed request");
+    expect(await macAsIos.invoke("miko:home-reset:start", [])).toEqual({ ok: true });
     expect(resets).toBe(1);
     expect(at.pairing.list().find((d) => d.id === macGrant.deviceId)?.system).toBe("macos");
     await macAsIos.close();

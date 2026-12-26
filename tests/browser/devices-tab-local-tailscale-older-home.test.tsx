@@ -9,7 +9,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Settings -> Devices on a computer that controls a first mate on an older
- * Infinitary (docs/view.md, "Settings on a view"). This computer's built-in
+ * Miko Crew (docs/view.md, "Settings on a view"). This computer's built-in
  * Tailscale lives on its own row in Your devices, not under Controlling (the
  * ask: Tailscale on this computer "doesn't feel belong under the
  * 'controlling' one"). While the first mate's computer cannot list its
@@ -31,10 +31,10 @@ const OLDER_HOME: ThisMac = {
   devicesNeedUpdateThere: true,
 };
 
-test("while the first mate's computer runs an older Infinitary, its update line replaces this computer's Tailscale", async () => {
+test("while the first mate's computer runs an older Miko Crew, its update line replaces this computer's Tailscale", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", OLDER_HOME);
-  bridge.answer("inf:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
+  bridge.answer("miko:devices:this-mac", OLDER_HOME);
+  bridge.answer("miko:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
   await openSize();
   await openWindow(bridge);
   // Its Devices holds no list to wait on, only Controlling and the update line.

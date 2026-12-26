@@ -1,6 +1,6 @@
 # An emote is a mark in the words, not a tool call
 
-INF-10096, from the captain's ask to make Infinitary clearly first in every area: a typed "hi" cost the first mate two model requests, the second only to read the emote tool's "Emote requested: greet".
+INF-10096, from the captain's ask to make Miko Crew clearly first in every area: a typed "hi" cost the first mate two model requests, the second only to read the emote tool's "Emote requested: greet".
 A tool call needs its result served back, so any answer that emoted asked the model once more.
 The `emote` tool is gone, and the first mate now writes one emote mark such as `<emote>greet</emote>` in the same answer as its words.
 The host plays each mark as the words stream in and strips every mark from the closing words, so the reply line and a card thread never show one (`src/core/orchestrator/emoteMarks.ts`).

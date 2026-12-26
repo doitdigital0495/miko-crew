@@ -28,7 +28,7 @@ export function standInCore() {
   const asked: { channel: string; args: unknown; actor: unknown }[] = [];
   const dispatch = (async (channel, args, actor) => {
     asked.push({ channel, args, actor });
-    if (channel === "inf:app:healthcheck")
+    if (channel === "miko:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -36,7 +36,7 @@ export function standInCore() {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:work:progress") return { text: "Noted." };
+    if (channel === "miko:work:progress") return { text: "Noted." };
     throw new Error(`Rejected ${channel}: malformed request`);
   }) as CoreDispatch;
   return { dispatch, asked, events: new CoreEventBus() };
@@ -59,7 +59,7 @@ export async function home(
 ) {
   const { pairing: pairingOptions, ...connectionOptions } = options;
   const core = standInCore();
-  const devicesDir = join(scratchDir("infinitary-connection-"), "devices");
+  const devicesDir = join(scratchDir("miko-crew-connection-"), "devices");
   const pairing = new DevicePairing({
     dir: devicesDir,
     onProblem: () => {},
@@ -93,7 +93,7 @@ export async function home(
  */
 export const ANOTHER_USER = { name: "builder", uid: (process.getuid?.() ?? 0) + 1 };
 
-export const changed = (events: CoreEventBus) => events.emit("inf:models:changed", { ok: true });
+export const changed = (events: CoreEventBus) => events.emit("miko:models:changed", { ok: true });
 
 /**
  * Posts to `/pair` over a pinned socket, the way a device would but with any

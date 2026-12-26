@@ -118,7 +118,7 @@ describe("an outside pull request in a batch", () => {
   it("goes in under the app's name when the computer saves no git name", async () => {
     const at = host();
     const outside = outsidePull(at);
-    const empty = scratchDir("infinitary-combine-no-name-");
+    const empty = scratchDir("miko-crew-combine-no-name-");
     vi.stubEnv("HOME", empty);
     vi.stubEnv("GIT_CONFIG_GLOBAL", join(empty, ".gitconfig"));
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
@@ -135,7 +135,7 @@ describe("an outside pull request in a batch", () => {
       });
 
       expect(run(at.home, "log", "-1", "--format=%an <%ae>|%cn <%ce>", result.head ?? "")).toBe(
-        "Infinitary <infinitary@localhost>|Infinitary <infinitary@localhost>",
+        "Miko Crew <miko-crew@localhost>|Miko Crew <miko-crew@localhost>",
       );
     } finally {
       vi.unstubAllEnvs();

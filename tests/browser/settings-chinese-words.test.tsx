@@ -67,7 +67,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
     "Connections",
     "Nothing connected yet.",
     "MCP server",
-    "Infinitary command",
+    "Miko Crew command",
     "Programs on this computer",
     "Turn it on to see the line to run.",
     "Private sites",
@@ -93,16 +93,16 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
 test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Simplified Chinese", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "miko:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: "zh-Hans" },
     },
     // One model listed, as once a subscription is connected, so the Models
     // disclosure and the Decisions group inside it draw.
-    "inf:models:slots": {
+    "miko:models:slots": {
       models: [
         {
           provider: "anthropic",
@@ -117,17 +117,17 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
     },
     // A Mac whose protected storage is open with nothing added yet, where task
     // browsers can run, so the signed-in sites and private sites lists show.
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": {
-      ...(home["inf:secrets:view"] as InvokeResponse<"inf:secrets:view">),
+    "miko:secrets:shown": { shown: true },
+    "miko:secrets:view": {
+      ...(home["miko:secrets:view"] as InvokeResponse<"miko:secrets:view">),
       availability: "available",
     },
-    "inf:browser:sign-ins": {
-      ...(home["inf:browser:sign-ins"] as InvokeResponse<"inf:browser:sign-ins">),
+    "miko:browser:sign-ins": {
+      ...(home["miko:browser:sign-ins"] as InvokeResponse<"miko:browser:sign-ins">),
       available: true,
     },
-    "inf:browser:private-sites": {
-      ...(home["inf:browser:private-sites"] as InvokeResponse<"inf:browser:private-sites">),
+    "miko:browser:private-sites": {
+      ...(home["miko:browser:private-sites"] as InvokeResponse<"miko:browser:private-sites">),
       available: true,
     },
   });
@@ -152,12 +152,12 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
   expect(left).toEqual({});
 
   // GitHub signed in: the first mate's computer's group draws its row and its Commits as row.
-  bridge.answer("inf:integrations:list", {
-    ...(home["inf:integrations:list"] as InvokeResponse<"inf:integrations:list">),
+  bridge.answer("miko:integrations:list", {
+    ...(home["miko:integrations:list"] as InvokeResponse<"miko:integrations:list">),
     integrations: [GITHUB_THROUGH_CLI],
   });
-  bridge.answer("inf:forges:list", {
-    ...(home["inf:forges:list"] as InvokeResponse<"inf:forges:list">),
+  bridge.answer("miko:forges:list", {
+    ...(home["miko:forges:list"] as InvokeResponse<"miko:forges:list">),
     signIns: [
       {
         host: "github.com",

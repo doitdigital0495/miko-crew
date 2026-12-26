@@ -18,7 +18,7 @@ import { SignInsThere } from "./SignInsThere";
 export function useStandbyViews(): StandbyViews {
   const [views, setViews] = useState<StandbyViews>({ standbys: [] });
   useEffect(() => {
-    const standby = window.infinitary?.devices?.standby;
+    const standby = window.mikocrew?.devices?.standby;
     if (!standby) return;
     let current = true;
     const stop = standby.onViews((next) => setViews(next));
@@ -94,7 +94,7 @@ export function StandbyQuestion({
     // Once the computer answered, its own line says where its secrets stand.
     if (secrets !== "asking") setSaid(null);
     void copyState;
-    window.infinitary.devices.standby
+    window.mikocrew.devices.standby
       .ready(device.id)
       .then((answer) => {
         if (current) setReady(answer);
@@ -108,7 +108,7 @@ export function StandbyQuestion({
   }, [device.id, label, secrets, copyState]);
   const keepSecrets = () => {
     setProblem(null);
-    void window.infinitary.devices.standby
+    void window.mikocrew.devices.standby
       .keepSecrets(device.id)
       .then((answer) => {
         if (answer.ok) setSaid(answer.text);
@@ -118,7 +118,7 @@ export function StandbyQuestion({
   };
   const stop = () => {
     setProblem(null);
-    void window.infinitary.devices.standby
+    void window.mikocrew.devices.standby
       .name(device.id, false)
       .then((answer) => {
         if (answer.ok) onClose();

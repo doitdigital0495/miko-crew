@@ -33,18 +33,18 @@ const ADDRESS = "you@100.94.48.29";
 /** The two lines the home rejects an add with when nothing answered there. */
 const UNREACHABLE = remoteLoginWords.refused("unreachable", { address: ADDRESS });
 
-type AddAnswer = InvokeResponse<"inf:devices:add">;
+type AddAnswer = InvokeResponse<"miko:devices:add">;
 
 /** A Devices tab whose every add the test answers, with the adds it was asked. */
 async function devicesWithHeldAdds() {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   const adds: ReturnType<typeof held<AddAnswer>>[] = [];
-  bridge.answer("inf:devices:add", () => {
+  bridge.answer("miko:devices:add", () => {
     const add = held<AddAnswer>();
     adds.push(add);
     return add.promise;
@@ -52,7 +52,7 @@ async function devicesWithHeldAdds() {
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
-  return { bridge, adds, devices, asked: () => bridge.requests("inf:devices:add") };
+  return { bridge, adds, devices, asked: () => bridge.requests("miko:devices:add") };
 }
 
 const field = () => document.querySelector<HTMLInputElement>("#device-remote-login");
@@ -79,7 +79,7 @@ test("an add under way says Checking from the press on, a second press waits for
   const { bridge, adds, devices, asked } = await devicesWithHeldAdds();
   const checking = m.settingsDevicesCheckingRow({ address: ADDRESS });
   const refuse = (index: number) =>
-    adds[index]?.reject(refusedAs("inf:devices:add", UNREACHABLE.join("\n")));
+    adds[index]?.reject(refusedAs("miko:devices:add", UNREACHABLE.join("\n")));
   const cancelAside = async () => {
     const aside = await shown("[data-device-address-question]");
     await userEvent.click(button(aside, m.settingsDevicesCancel()));
@@ -149,7 +149,7 @@ test("an add under way says Checking from the press on, a second press waits for
   window.dispatchEvent(new WheelEvent("wheel", { deltaY: -1000 }));
   scroller.scrollTop = 0;
   await expect.poll(() => inView(row)).toBe(false);
-  bridge.push("inf:event", {
+  bridge.push("miko:event", {
     type: "device_setup",
     address: ADDRESS,
     doing: "add",

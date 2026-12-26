@@ -112,7 +112,7 @@ async function command(
  */
 describe("cancelling a task's own heavy run", () => {
   it("stops only the asking task's runs, waiting or running, and lists each with its command and folder", async () => {
-    const dir = scratchDir("infinitary-load-cancel-");
+    const dir = scratchDir("miko-crew-load-cancel-");
     const folder = realpathSync(dir);
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
@@ -194,7 +194,7 @@ describe("cancelling a task's own heavy run", () => {
   });
 
   it("says a run's program had started when pkill on its command text ends it", async () => {
-    const dir = scratchDir("infinitary-load-pkill-");
+    const dir = scratchDir("miko-crew-load-pkill-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
@@ -252,7 +252,7 @@ describe("a group left holding only exited processes (#1139)", () => {
   });
 
   async function setup() {
-    const dir = scratchDir("infinitary-load-zombies-");
+    const dir = scratchDir("miko-crew-load-zombies-");
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,

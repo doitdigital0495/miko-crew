@@ -40,9 +40,9 @@ function withoutLabels<T extends object>(rule: T): T {
 
 /** The requests that answer with the one rule they changed (null when an Apply retires it). */
 const RULE_ANSWERS = new Set([
-  "inf:automation:save",
-  "inf:automation:state",
-  "inf:automation:apply",
+  "miko:automation:save",
+  "miko:automation:state",
+  "miko:automation:apply",
 ]);
 
 /** The automation list without the rules a view from before the change cannot read. */
@@ -56,7 +56,7 @@ export function automationFor(
       return value;
     return withoutLabels(value);
   }
-  if (channel !== "inf:automation:list") return value;
+  if (channel !== "miko:automation:list") return value;
   const times = listsChange(changes, AUTOMATION_SEVERAL_TIMES);
   const files = listsChange(changes, AUTOMATION_PROJECT_FILES);
   const labelled = listsChange(changes, AUTOMATION_LABELS);
@@ -74,10 +74,10 @@ export function automationFor(
 
 /** The changes that name an existing rule by its id, first in their request. */
 const RULE_CHANGES = new Set([
-  "inf:automation:save",
-  "inf:automation:state",
-  "inf:automation:delete",
-  "inf:automation:notes-save",
+  "miko:automation:save",
+  "miko:automation:state",
+  "miko:automation:delete",
+  "miko:automation:notes-save",
 ]);
 
 /**
@@ -119,7 +119,7 @@ export function previewArgsFor(
   args: unknown[],
   homeChanges: readonly string[] | null | undefined,
 ): unknown[] {
-  if (channel !== "inf:automation:preview" || listsChange(homeChanges, AUTOMATION_PREVIEW_RULE))
+  if (channel !== "miko:automation:preview" || listsChange(homeChanges, AUTOMATION_PREVIEW_RULE))
     return args;
   return args.slice(0, 1);
 }

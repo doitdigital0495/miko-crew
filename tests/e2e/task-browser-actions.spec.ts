@@ -72,7 +72,7 @@ async function withActions(
   info: TestInfo,
   use: (bench: Bench) => Promise<void>,
 ): Promise<void> {
-  const dir = scratchDir("infinitary-browser-actions-");
+  const dir = scratchDir("miko-crew-browser-actions-");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

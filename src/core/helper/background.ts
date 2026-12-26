@@ -2,7 +2,7 @@ import { execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import type { NetworkInterfaceInfo } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { OWN_IDENTITY, type Spelling, workLabelOf, workLabels } from "@shared/codeNames";
+import { type IdentitySpelling, OWN_IDENTITY, workLabelOf, workLabels } from "@shared/codeNames";
 import { automaticStartupSchema } from "@shared/devices";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { z } from "zod";
@@ -86,7 +86,7 @@ export type BackgroundContext = {
    * is still in an older spelling's folder keeps that spelling's label, and
    * the one-time move hands it to this app's own. This app's own when absent.
    */
-  spelling?: Spelling;
+  spelling?: IdentitySpelling;
   /** The user's home folder, whose `Library/LaunchAgents` holds a Mac's agent. */
   homeDir: string;
   /** The user's number: the agent runs in that user's own session. */
@@ -136,7 +136,10 @@ function writeAutomaticStartup(
  * stands in for the installed one (`workLabelOf`, `@shared/codeNames`); for
  * a work folder of another spelling, that spelling's.
  */
-export function serviceLabel(flavor: BuildFlavor, spelling: Spelling = OWN_IDENTITY): string {
+export function serviceLabel(
+  flavor: BuildFlavor,
+  spelling: IdentitySpelling = OWN_IDENTITY,
+): string {
   return workLabelOf(spelling, flavor);
 }
 
@@ -204,8 +207,8 @@ export function serviceUnit(options: {
   env: Readonly<Record<string, string>>;
 }): string {
   return agentUnit({
-    title: 'Infinitary\'s work for this user (docs/helper.md, "In the background").',
-    description: "Infinitary work",
+    title: 'Miko Crew\'s work for this user (docs/helper.md, "In the background").',
+    description: "Miko Crew work",
     launcher: options.launcher,
     command: ["work", "run", "--background"],
     keepAlive: {
@@ -251,8 +254,8 @@ export function bootUnit(options: {
   env: Readonly<Record<string, string>>;
 }): string {
   return agentUnit({
-    title: 'Infinitary started at boot for this user (docs/run.md, "Starting at boot").',
-    description: "Infinitary",
+    title: 'Miko Crew started at boot for this user (docs/run.md, "Starting at boot").',
+    description: "Miko Crew",
     launcher: options.launcher,
     command: ["run", ...(options.settings ? ["--settings", options.settings] : [])],
     keepAlive: { afterFailure: { preventExits: BOOT_UNIT_KEEPS_STOPPED } },
@@ -547,7 +550,7 @@ export type MovedInBackground = {
  * Sets up the agent under `label` and starts it. Under the label
  * `installed.json` records already, or with none recorded, that is all, as
  * a join or an update always did. Under another label it is a move, in one
- * step (the Infinitary rename, FI3-1780 step 2): a renamed app's agent, or
+ * step (the Miko Crew rename, FI3-1780 step 2): a renamed app's agent, or
  * one coming back to this app, takes the place of the one recorded. The
  * new one is set up and started first, and recorded only once the service
  * manager took it; the old one goes last (`retire`). Their runs never
@@ -754,8 +757,8 @@ export async function stopUnjoinedTask(context: BackgroundContext): Promise<void
 }
 
 /**
- * Work a newer Infinitary saved (docs/helper.md, "Saved by a newer
- * Infinitary"): the run that found it pauses its agent, so the service
+ * Work a newer Miko Crew saved (docs/helper.md, "Saved by a newer
+ * Miko Crew"): the run that found it pauses its agent, so the service
  * manager does not start this version on it again and again; the agent's
  * file stays, so a newer copy's window or an update loads it again. An
  * update's trial still open here is left to its watcher, which goes back

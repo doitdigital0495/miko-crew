@@ -21,7 +21,7 @@ import type { CaptainOpInput } from "./protocol";
 
 /**
  * The door `infinitary-axi` enters through (docs/axi-commands.md,
- * "Infinitary from your terminal"; INF-1894, from INF-1880's and INF-1893's
+ * "Miko Crew from your terminal"; INF-1894, from INF-1880's and INF-1893's
  * agreed plans): a request the connection's local door admitted by its key
  * runs as the captain, the actor the window on this computer has, alone in a
  * command process while it runs (`AxiChannel.person`).
@@ -53,9 +53,9 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Miko Crew started asked, so nothing was sent.`;
 
-const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
+const CALLER_UNREAD = `Miko Crew could not tell which program asked, so nothing was sent.`;
 
 /** A refusal `person` answers: its words, and a help line when there is a next step. */
 type Refusal = { refused: string; help?: string };
@@ -78,7 +78,7 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
 
 /** The pushes `watch` never prints: Secrets stay the window's alone. */
 function watchSees(channel: string): boolean {
-  return !channel.includes("secret") && channel !== "inf:browser:frame";
+  return !channel.includes("secret") && channel !== "miko:browser:frame";
 }
 
 export const COMMAND_CHANNELS: readonly CoreInvokeChannel[] =
@@ -210,7 +210,7 @@ export class CommandDoor {
     this.on = options.inbox.on;
     this.detach = options.events.subscribe((channel, payload) => {
       if (!watchSees(channel)) return;
-      if (channel === "inf:integrations") this.on = options.inbox.on;
+      if (channel === "miko:integrations") this.on = options.inbox.on;
       // Off, a push is numbered and nothing is kept, so a cursor from before reloads.
       const { on } = this;
       this.journal.record(

@@ -13,7 +13,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.decodeFromJsonElement
 
-/** What the home says of this phone's Secrets approvals (`inf:secrets:approvals`), the iPhone's `PhoneApprovals`. */
+/** What the home says of this phone's Secrets approvals (`miko:secrets:approvals`), the iPhone's `PhoneApprovals`. */
 @Serializable
 data class PhoneApprovals(
     val availability: String,

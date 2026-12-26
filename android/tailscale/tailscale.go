@@ -38,22 +38,22 @@ type status struct {
 	Error     string `json:"error,omitempty"`
 }
 
-//export infTailscaleStart
-func infTailscaleStart(dir, hostname *C.char) *C.char {
+//export mikoTailscaleStart
+func mikoTailscaleStart(dir, hostname *C.char) *C.char {
 	if err := start(C.GoString(dir), C.GoString(hostname)); err != nil {
 		return C.CString(err.Error())
 	}
 	return nil
 }
 
-//export infTailscaleStatus
-func infTailscaleStatus() *C.char {
+//export mikoTailscaleStatus
+func mikoTailscaleStatus() *C.char {
 	text, _ := json.Marshal(read())
 	return C.CString(string(text))
 }
 
-//export infTailscaleProxy
-func infTailscaleProxy() *C.char {
+//export mikoTailscaleProxy
+func mikoTailscaleProxy() *C.char {
 	addr, password, err := proxy()
 	if err != nil {
 		return nil
@@ -61,8 +61,8 @@ func infTailscaleProxy() *C.char {
 	return C.CString(addr + "\n" + password)
 }
 
-//export infTailscaleStop
-func infTailscaleStop() {
+//export mikoTailscaleStop
+func mikoTailscaleStop() {
 	// Held through Close: a start that came in meanwhile would open the same state folder twice.
 	mu.Lock()
 	defer mu.Unlock()
@@ -72,8 +72,8 @@ func infTailscaleStop() {
 	}
 }
 
-//export infTailscaleFree
-func infTailscaleFree(p *C.char) { C.free(unsafe.Pointer(p)) }
+//export mikoTailscaleFree
+func mikoTailscaleFree(p *C.char) { C.free(unsafe.Pointer(p)) }
 
 func start(dir, hostname string) error {
 	mu.Lock()

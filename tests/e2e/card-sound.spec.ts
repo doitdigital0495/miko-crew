@@ -85,7 +85,7 @@ test.afterAll(async () => {
 test("the host refuses a recording with pictures as sound and keeps the clip, shown as a Listen button with its length", async () => {
   const { page, userDataDir } = launched;
   await showCard(page, SOUND_CARD_TITLE);
-  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  const cards = await page.evaluate(() => window.mikocrew.cards.list());
   const shown = cards.filter((card) => card.title === SOUND_CARD_TITLE);
   // One card: the first offer, whose sound held pictures, never went up.
   expect(shown).toHaveLength(1);
@@ -101,9 +101,9 @@ test("the host refuses a recording with pictures as sound and keeps the clip, sh
     kept.map((name) => (name.endsWith(".m4a") ? SOUND_CLIP.bytes : SOUND_DEMO.bytes)),
   );
 
-  const figure = cardBody(page, SOUND_CARD_TITLE).locator("figure[data-inf-sound]");
-  await expect(figure).toHaveAttribute("data-inf-sound", SERVED);
-  await expect(figure).toHaveAttribute("data-inf-sound-duration", String(read.clip.durationMs));
+  const figure = cardBody(page, SOUND_CARD_TITLE).locator("figure[data-miko-sound]");
+  await expect(figure).toHaveAttribute("data-miko-sound", SERVED);
+  await expect(figure).toHaveAttribute("data-miko-sound-duration", String(read.clip.durationMs));
   await expect(figure.locator("figcaption")).toHaveText(SOUND_CAPTION);
   await expect(figure.getByRole("button", { name: `Listen, ${SECONDS} seconds` })).toBeVisible();
   // Nothing plays on arrival: no strip, and no player anywhere in the window.
@@ -117,8 +117,8 @@ test("a demo that keeps its sound says so, plays with its sound on the press, an
   const { page } = launched;
   await showCard(page, SOUND_CARD_TITLE);
   const body = cardBody(page, SOUND_CARD_TITLE);
-  const demo = body.locator("figure[data-inf-demo]");
-  await expect(demo).toHaveAttribute("data-inf-demo-sound", "true");
+  const demo = body.locator("figure[data-miko-demo]");
+  await expect(demo).toHaveAttribute("data-miko-demo-sound", "true");
   const play = demo.getByRole("button", {
     name: `Play the demo with sound, ${DEMO_SECONDS} seconds`,
   });
@@ -146,7 +146,7 @@ test("Listen plays the clip in the card's strip to its end, Replay and Pause hol
   test.setTimeout(90_000);
   const { app, page } = launched;
   await showCard(page, SOUND_CARD_TITLE);
-  const figure = cardBody(page, SOUND_CARD_TITLE).locator("figure[data-inf-sound]");
+  const figure = cardBody(page, SOUND_CARD_TITLE).locator("figure[data-miko-sound]");
   await pressKey(figure.getByRole("button", { name: `Listen, ${SECONDS} seconds` }), "Enter");
 
   // The press plays it at once, in the window's hidden test run, as when the window is hidden.

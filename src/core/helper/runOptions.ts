@@ -164,7 +164,7 @@ export type StartHelperOptions = {
    */
   dial?: (grant: DeviceGrant, reached: (at: string) => void) => Promise<WebSocket>;
   /**
-   * The addresses heard announcing Infinitary on the local network, the
+   * The addresses heard announcing Miko Crew on the local network, the
    * dial's last way to the home (docs/helper.md, "Finding the home again"):
    * the command passes this computer's own Bonjour, or a development run's
    * dns-sd stand-in (`homeFinder`); none when left out.
@@ -222,7 +222,7 @@ export type StartHelperOptions = {
   signIns?: (options: {
     dataDir: string;
     packaged: boolean;
-    tell: (channel: "inf:work:sign-in" | "inf:work:sign-ins", args: unknown) => Promise<unknown>;
+    tell: (channel: "miko:work:sign-in" | "miko:work:sign-ins", args: unknown) => Promise<unknown>;
     log: (line: string) => void;
     keychain?: HostKeychain;
     homeChanges?: () => readonly string[] | null | undefined;
@@ -320,7 +320,7 @@ export type StartHelperOptions = {
   homeFirewall?: () => Promise<HomeFirewall | null>;
   /**
    * How this computer dials another for your devices' check before a move
-   * (`inf:home:dial`); `pinnedReach` unless a test stands in a network that
+   * (`miko:home:dial`); `pinnedReach` unless a test stands in a network that
    * does not route there.
    */
   homeMoveDial?: ReachDial;

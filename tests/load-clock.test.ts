@@ -37,7 +37,7 @@ async function run(
   freeze: Freeze,
   graded = false,
 ): Promise<Outcome> {
-  const signals = scratchDir("infinitary-load-clock-");
+  const signals = scratchDir("miko-crew-load-clock-");
   const child = spawn(process.execPath, [playwrightCli, "test", "--config", config, "-g", title], {
     cwd: repoRoot,
     env: {

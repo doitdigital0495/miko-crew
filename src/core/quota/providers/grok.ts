@@ -38,7 +38,7 @@ const MODELS_URL = "https://api.x.ai/v1/models";
  * The request is the smallest set the meter was observed to accept: the
  * bearer, the gRPC-web content type and marker, and an empty request
  * message. No browser Origin/Referer and no borrowed client identity - the
- * meter answers without them, so Infinitary does not claim to be something it is
+ * meter answers without them, so Miko Crew does not claim to be something it is
  * not.
  */
 export const GROK_USAGE_URL = "https://grok.com/grok_api_v2.GrokBuildBilling/GetGrokCreditsConfig";
@@ -53,8 +53,8 @@ const GRPC_WEB_HEADERS = {
 };
 
 /**
- * What Infinitary says about an xAI sign-in that answered with no window: the
- * vendor returned nothing Infinitary could read as usage. It states what
+ * What Miko Crew says about an xAI sign-in that answered with no window: the
+ * vendor returned nothing Miko Crew could read as usage. It states what
  * happened on this read - never that the credential is incapable of
  * exposing usage, which no test here has established.
  */
@@ -102,7 +102,7 @@ const PERIOD_WEEKLY = 2n;
 
 export type GrokUsageParse =
   | { kind: "windows"; windows: QuotaWindowView[] }
-  /** A well-formed message with nothing Infinitary reads as a window. */
+  /** A well-formed message with nothing Miko Crew reads as a window. */
   | { kind: "empty" }
   | { kind: "unrecognized" };
 

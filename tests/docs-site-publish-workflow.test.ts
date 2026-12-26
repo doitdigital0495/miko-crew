@@ -90,7 +90,7 @@ describe("who and what starts a publish", () => {
     ],
     [
       "a manual run on a task branch",
-      { ...mainPush, ref: "refs/heads/inf/publish-docs-site" },
+      { ...mainPush, ref: "refs/heads/miko/publish-docs-site" },
       false,
     ],
     [
@@ -107,7 +107,7 @@ describe("who and what starts a publish", () => {
     ["a copy of the repository", { ...mainPush, repository: "someone-else/infinitary" }, false],
     ["a release run on main that succeeded", releaseEnded("success"), true],
     ["a release run that failed", releaseEnded("failure"), false],
-    ["a release run from another branch", releaseEnded("success", "inf/other"), false],
+    ["a release run from another branch", releaseEnded("success", "miko/other"), false],
     [
       "someone else's release run",
       { ...releaseEnded("success"), actor: "github-actions[bot]" },
@@ -259,9 +259,9 @@ describe("the docs site's checkouts", () => {
       for (const tag of ["v0.8.13", "v0.8.14-alpha.113", "phone-v0.26.0"]) git(work, "tag", tag);
       git(work, "commit", "--allow-empty", "-q", "-m", "main later");
       const main = git(work, "rev-parse", "HEAD");
-      git(work, "checkout", "-q", "-b", "inf/other", first);
+      git(work, "checkout", "-q", "-b", "miko/other", first);
       git(work, "commit", "--allow-empty", "-q", "-m", "another task");
-      git(work, "checkout", "-q", "-b", "inf/site", first);
+      git(work, "checkout", "-q", "-b", "miko/site", first);
       writeFileSync(join(work, "page.md"), "page\n");
       git(work, "add", "page.md");
       git(work, "commit", "-q", "-m", "a site change");
@@ -414,7 +414,7 @@ describe("only main's newest version publishes", () => {
     commit("fix: an app change", "src/main/index.ts");
     commit(
       "feat: a design system change the site does not read",
-      ".claude/skills/infinitary-design/tokens/motion.css",
+      ".claude/skills/miko-crew-design/tokens/motion.css",
     );
     expect(run({ COMMIT: older, EVENT: "push" })).toMatchObject({
       status: 0,
@@ -427,14 +427,14 @@ describe("only main's newest version publishes", () => {
   it.each([
     [
       "adds a font beside the fonts the site already reads",
-      ".claude/skills/infinitary-design/assets/fonts/new.woff2",
+      ".claude/skills/miko-crew-design/assets/fonts/new.woff2",
     ],
     ["changes the archive pins", "release-notes/archive.json"],
     ["changes an archived manifest", "release-notes/releases/0.8.2.json"],
     ["adds a file directly under the site's folder", "docs-site/tsconfig.json"],
     ["edits a file directly under the site's folder", "docs-site/.gitignore"],
   ])("leaves a merge to the newer merge's run when that merge %s", (_, file) => {
-    commit("feat: a font", ".claude/skills/infinitary-design/assets/fonts/first.woff2");
+    commit("feat: a font", ".claude/skills/miko-crew-design/assets/fonts/first.woff2");
     commit("docs: ignore the build", "docs-site/.gitignore");
     const older = commit("docs: a page", "docs-site/src/content/docs/install.md");
     commit("docs: a later change", file);

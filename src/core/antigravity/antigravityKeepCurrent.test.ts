@@ -23,7 +23,7 @@ const READ_MS = 2_000;
 const RESET_MS = 4_000_000_000_000;
 
 function world() {
-  const accountsDir = join(scratchDir("infinitary-keep-current-"), "accounts");
+  const accountsDir = join(scratchDir("miko-crew-keep-current-"), "accounts");
   mkdirSync(accountsDir, { recursive: true });
   writeFileSync(
     join(accountsDir, "registry.json"),

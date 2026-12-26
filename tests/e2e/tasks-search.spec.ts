@@ -100,7 +100,7 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { app, page } = launched;
   try {
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     await expect.poll(async () => (await board()).tasks.length).toBe(5);
     const keys = (await board()).tasks.map((task) => task.key);
     const iconKey = (await board()).tasks.find((task) => task.id === "icon")?.key;
@@ -208,7 +208,7 @@ test("Search tasks opens the search in a panel that lists no row, and its words 
   const launched = await launchApp({ userDataDir });
   const { page } = launched;
   try {
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     await expect
       .poll(async () => (await board()).tasks.map((task) => task.id))
       .toEqual(expect.arrayContaining(["answer"]));

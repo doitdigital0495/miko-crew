@@ -73,7 +73,7 @@ export function copiesThere(options: {
       },
       takesCurrentWork: () => true,
     },
-    paths: appPathsFor(scratchDir("infinitary-copies-there-home-")),
+    paths: appPathsFor(scratchDir("miko-crew-copies-there-home-")),
     homeRepo: async () => undefined,
     projects: () => [],
     deviceName: () => "Mac mini",

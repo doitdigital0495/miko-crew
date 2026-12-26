@@ -71,7 +71,7 @@ sealed class PhoneLook {
 }
 
 /**
- * One of the person's own color themes as the computer worked it out (`inf:settings:own-themes:get`): its id and name,
+ * One of the person's own color themes as the computer worked it out (`miko:settings:own-themes:get`): its id and name,
  * the base it sits on and every color token, so the phone draws it with none of the math.
  */
 data class PhoneOwnTheme(val id: String, val name: String, val base: String, val tokens: Map<String, String>) {

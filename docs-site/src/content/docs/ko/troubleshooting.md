@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "d3d868fc33767f98"
+    "3e937ee46fc171ed"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -13,26 +13,26 @@ source:
   "#the-checks-failed-on-a-pull-request":
     "d463089ee3437801"
   "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
+    "c873fd7b7573a83b"
   "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
+    "59d00f3046ccf9ee"
   "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "1f652a70d4a4d9f8"
+  "#miko-crew-could-not-start":
+    "f93fe6c72869d7f8"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "17690e33df906919"
   "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
+    "e76fca2752e19584"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "4687a4165fafbc28"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: 문제 해결
-description: Infinitary에서 자주 생기는 문제와, 각 문제에서 앱이 보여 주는 말, 그리고 할 일이에요.
+description: Miko Crew에서 자주 생기는 문제와, 각 문제에서 앱이 보여 주는 말, 그리고 할 일이에요.
 ---
 
-아래의 문제마다 Infinitary가 보여 주는 말로 시작해요.
+아래의 문제마다 Miko Crew가 보여 주는 말로 시작해요.
 
 ## 구독에 다시 로그인해야 할 때 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -94,21 +94,21 @@ Claude와 Codex에서는 **크레딧으로 계속하기**를 쓰면 제공자에
 ## 다른 컴퓨터에 연락이 닿지 않을 때 {#another-computer-is-out-of-reach}
 
 다른 컴퓨터의 창에 "다른 컴퓨터에 다시 연락이 닿을 때까지 변경할 수 없어요. 잠자기 상태이거나 다른 네트워크에 있을 수 있어요."라고 표시돼요.
-또는 그 컴퓨터에서 "Infinitary가 닫혀 있어요"라고 표시돼요.
+또는 그 컴퓨터에서 "Miko Crew가 닫혀 있어요"라고 표시돼요.
 
-1. 일등항해사가 있는 컴퓨터를 깨우고, 그곳에서 Infinitary를 여세요.
+1. 일등항해사가 있는 컴퓨터를 깨우고, 그곳에서 Miko Crew를 여세요.
 2. 두 컴퓨터를 같은 네트워크나 같은 사설 네트워크에 두세요.
 3. 설정 → **기기**에서 그 컴퓨터 줄의 **다시 시도**를 누르세요.
 
 주소로 추가한 컴퓨터의 주소가 바뀌었다면 그 줄의 점 세 개로 메뉴를 열고 **주소 변경**을 고르세요.
-Mac에서는 그 Mac 앞에 있는 사람이 허용하기 전까지 macOS가 Infinitary의 로컬 네트워크 사용을 막을 수 있어요.
+Mac에서는 그 Mac 앞에 있는 사람이 허용하기 전까지 macOS가 Miko Crew의 로컬 네트워크 사용을 막을 수 있어요.
 그러면 그 줄에 대신 **주소로 추가**가 나타나요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
 
 ## 컴퓨터가 두 번 나열될 때 {#a-computer-is-listed-twice}
 
 설정 → **기기**에 같은 이름이 두 번 보여요: 연락이 닿는 줄 하나와, 아직 작업이 남아 있는 연락 닿지 않는 줄 하나예요.
-일을 실행하는 컴퓨터가 저장된 작업이 지워진 뒤나 Infinitary를 새로 설치한 뒤에 다시 참여하면 이렇게 돼요.
+일을 실행하는 컴퓨터가 저장된 작업이 지워진 뒤나 Miko Crew를 새로 설치한 뒤에 다시 참여하면 이렇게 돼요.
 연락이 닿는 줄에는 "같은 이름과 사용자의 이전 항목이 연락 닿지 않음 상태"라는 문구가 보여요.
 
 1. 연락이 닿는 줄에서 **여기서 작업 이어가기**를 누르세요.
@@ -123,48 +123,48 @@ Mac에서는 그 Mac 앞에 있는 사람이 허용하기 전까지 macOS가 Inf
 ## 창이 반응하지 않을 때 {#the-window-stops-answering}
 
 먼저 잠시 기다리세요.
-계속 멈춰 있으면 Infinitary를 종료하고 다시 여세요.
+계속 멈춰 있으면 Miko Crew를 종료하고 다시 여세요.
 일등항해사나 선원이 다 처리하지 못한 메시지는 다시 열 때 이어서 처리돼요.
 
-## Infinitary를 시작하지 못했어요 {#infinitary-could-not-start}
+## Miko Crew를 시작하지 못했어요 {#miko-crew-could-not-start}
 
-Infinitary가 시작을 마치기 전에 두 번 멈추면, "Infinitary를 시작하지 못했어요"라는 제목의 화면이 나타나요.
+Miko Crew가 시작을 마치기 전에 두 번 멈추면, "Miko Crew를 시작하지 못했어요"라는 제목의 화면이 나타나요.
 화면에는 "시작을 마치기 전에 두 번 멈췄어요. 저장된 작업은 바뀌지 않았어요."라고 적혀 있어요.
 
-- **다시 시도**는 Infinitary를 한 번 더 시작해요.
-- **Infinitary 재설정**은 처음 설치한 것처럼 새로 시작해요.
+- **다시 시도**는 Miko Crew를 한 번 더 시작해요.
+- **Miko Crew 재설정**은 처음 설치한 것처럼 새로 시작해요.
   먼저 물어보고, **모두 유지**를 누르면 돌아가요. 그다음 컴퓨터가 본인임을 확인해요.
-  Infinitary가 이 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
-- **종료**는 화면을 닫고, 다음에 Infinitary를 시작하면 이 화면이 다시 나타나요.
+  Miko Crew가 이 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
+- **종료**는 화면을 닫고, 다음에 Miko Crew를 시작하면 이 화면이 다시 나타나요.
 
-저장된 작업을 열 수 없을 때 Infinitary가 보여 주는 화면에도 **Infinitary 재설정**이 있어요.
-재설정이 무엇을 지우는지는 [Infinitary 재설정하기](/ko/update-and-remove/#reset-infinitary)를 보세요.
+저장된 작업을 열 수 없을 때 Miko Crew가 보여 주는 화면에도 **Miko Crew 재설정**이 있어요.
+재설정이 무엇을 지우는지는 [Miko Crew 재설정하기](/ko/update-and-remove/#reset-miko-crew)를 보세요.
 
 ### 터미널에서 재설정하기 {#reset-from-a-terminal}
 
-창이 전혀 열리지 않으면, Infinitary를 종료하고 터미널에서 다음을 실행하세요:
+창이 전혀 열리지 않으면, Miko Crew를 종료하고 터미널에서 다음을 실행하세요:
 
 ```sh
 infinitary reset
 ```
 
 Mac에서는 `/Applications/Infinitary.app/Contents/MacOS/Infinitary`를 `infinitary` 대신 입력하고, AppImage라면 파일의 경로를 입력하세요.
-컴퓨터가 본인임을 확인하면, 명령이 "Infinitary를 재설정했어요. 다음에 열면 환영 화면이 나와요."라고 답해요.
-이 컴퓨터에서 Infinitary가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
+컴퓨터가 본인임을 확인하면, 명령이 "Miko Crew를 재설정했어요. 다음에 열면 환영 화면이 나와요."라고 답해요.
+이 컴퓨터에서 Miko Crew가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
 
 ## macOS가 다른 앱의 데이터에 대해 물을 때 {#macos-asks-about-other-apps-data}
 
-macOS가 "Infinitary이(가) 다른 앱의 데이터에 접근하려고 합니다."라고 물을 수 있어요.
+macOS가 "Miko Crew이(가) 다른 앱의 데이터에 접근하려고 합니다."라고 물을 수 있어요.
 선원의 검색이 다른 앱이 보관하는 파일에 닿을 때 일어나요.
-Infinitary의 작업에는 그런 파일이 거의 필요 없으므로, 보통은 **허용 안 함**을 눌러도 괜찮아요.
+Miko Crew의 작업에는 그런 파일이 거의 필요 없으므로, 보통은 **허용 안 함**을 눌러도 괜찮아요.
 답할 때까지 작업 기록에는 "macOS를 기다리는 중"이라고 표시되고, 그다음 검색이 이어서 진행돼요.
 
 ## Claude Code가 없을 때 {#claude-code-is-missing}
 
 Claude 구독을 쓰려면 먼저 그 컴퓨터에 Claude Code를 설치하세요.
-없으면 Infinitary가 "이 컴퓨터에 Claude Code가 설치되어 있지 않아요. 여기서 Claude를 쓰려면 설치하세요."라고 알려 줘요.
+없으면 Miko Crew가 "이 컴퓨터에 Claude Code가 설치되어 있지 않아요. 여기서 Claude를 쓰려면 설치하세요."라고 알려 줘요.
 설치된 버전이 너무 오래되었다면, 필요한 버전을 알려 주고 `claude update`를 실행하라고 해요.
-다른 컴퓨터에서는 Claude Code가 그곳에서 직접 로그인해요: 그곳에서 한 번 로그인하면 Infinitary가 그 로그인을 사용해요.
+다른 컴퓨터에서는 Claude Code가 그곳에서 직접 로그인해요: 그곳에서 한 번 로그인하면 Miko Crew가 그 로그인을 사용해요.
 
 ## 그래도 해결되지 않으면 {#still-stuck}
 

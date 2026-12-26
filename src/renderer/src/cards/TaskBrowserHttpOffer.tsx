@@ -28,7 +28,7 @@ export function TaskBrowserHttpOffer({
   const open = async () => {
     setSending(true);
     try {
-      const answer = await window.infinitary.browser.input(taskId, { kind: "http", url });
+      const answer = await window.mikocrew.browser.input(taskId, { kind: "http", url });
       if (!answer.ok) onRefusal(answer.text);
     } catch (caught) {
       onRefusal((caught instanceof Error && caught.message) || m.cardBrowserAddressFailed());

@@ -86,15 +86,15 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
       join(metadataDir, "package.json"),
       JSON.stringify({
         ...JSON.parse(readFileSync(join(appDir, "package.json"), "utf8")),
-        infinitaryBuildFlavor: "dev",
+        mikoCrewBuildFlavor: "dev",
       }),
     );
   }
   // A released build carries its self-source resources. Model that bundle,
   // rather than reading Electron's own empty Resources folder.
-  const resourcesDir = scratchDir("infinitary-packaged-resources-");
+  const resourcesDir = scratchDir("miko-crew-packaged-resources-");
   symlinkSync(appDir, join(resourcesDir, "self-source"), "dir");
-  const entry = join(scratchDir("infinitary-packaged-entry-"), "entry.mjs");
+  const entry = join(scratchDir("miko-crew-packaged-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `
@@ -131,7 +131,7 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
  * installed app does.
  */
 export function shippedChromiumEntry(appDir = builtAppDir()): string {
-  const entry = join(scratchDir("infinitary-shipped-chromium-entry-"), "entry.mjs");
+  const entry = join(scratchDir("miko-crew-shipped-chromium-entry-"), "entry.mjs");
   writeFileSync(
     entry,
     `
@@ -509,7 +509,7 @@ export function hermeticEnv(input: {
     HOME: homeDir,
     // Chromium's own Linux temporary files belong to this app, not the
     // run root, including when a process aborts during startup.
-    TMPDIR: scratchDir("infinitary-app-tmp-"),
+    TMPDIR: scratchDir("miko-crew-app-tmp-"),
     CFFIXED_USER_HOME: homeDir,
     // Linux desktop libraries follow XDG rather than HOME when these are
     // inherited. Keep every app's caches and configuration private too.
@@ -532,7 +532,7 @@ export function hermeticEnv(input: {
     // journey starts on the shipped starter map (docs/model-lists.md).
     INFINITARY_STARTERS_URL: "http://127.0.0.1:9/infinitary-starters.json",
     // Phone card pushes, withdrawals and letter reads go to the same unused
-    // port, never to Infinitary's real relay (docs/phone-push.md); a spec that
+    // port, never to Miko Crew's real relay (docs/phone-push.md); a spec that
     // tests pushes names its own stand-in in `env`.
     INFINITARY_PUSH_RELAY_URL: "http://127.0.0.1:9/v1/push",
     // A task browser resolves only the names a spec gives it, so no page
@@ -602,8 +602,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // Throwaway dirs survive `close()`: a relaunch test reads the same
   // userData after the first app has quit. scratchDir removes them when this
   // Playwright worker exits, inside the run's private TMPDIR either way.
-  const userDataDir = options.userDataDir ?? scratchDir("infinitary-e2e-");
-  const homeDir = options.homeDir ?? scratchDir("infinitary-home-");
+  const userDataDir = options.userDataDir ?? scratchDir("miko-crew-e2e-");
+  const homeDir = options.homeDir ?? scratchDir("miko-crew-home-");
   options.prepareHome?.(homeDir);
 
   let mockProvider: MockProviderServer | undefined = options.reuseMockProvider;
@@ -643,7 +643,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     chromiumSandbox: true,
     // Playwright removes its own artifacts dir only when the app closes
     // cleanly; a scratch one goes even when closeApp has to kill the app.
-    artifactsDir: scratchDir("infinitary-pw-artifacts-"),
+    artifactsDir: scratchDir("miko-crew-pw-artifacts-"),
     ...(options.recordVideo ? { recordVideo: options.recordVideo } : {}),
     // Fake media devices: hold-to-talk opens a synthetic mic, so the app
     // never asks for the real one. macOS still asks for the runner's

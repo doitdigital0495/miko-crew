@@ -179,7 +179,7 @@ test("F6 and Shift+F6 go round the window's parts, and the arrows move through t
  * own path (`task.run`), while the keyboard stays in the Tasks list.
  */
 test("a task the keyboard rests on keeps focus, the Tab stop and its summary as it moves to another group", async () => {
-  const userDataDir = scratchDir("infinitary-keyboard-moves-");
+  const userDataDir = scratchDir("miko-crew-keyboard-moves-");
   const db = openDatabase(userDataDir);
   try {
     const now = Date.now();
@@ -215,7 +215,7 @@ test("a task the keyboard rests on keeps focus, the Tab stop and its summary as 
     const backlog = list.locator('[data-now-group-header="backlog"]');
     const focused = (target: string) => list.locator(`${target}:focus`);
     const toBacklog = (id: string) =>
-      page.evaluate((taskId) => window.infinitary.task.run(taskId, "unqueue-task"), id);
+      page.evaluate((taskId) => window.mikocrew.task.run(taskId, "unqueue-task"), id);
     const f6AwayAndBack = async () => {
       let at = await regionAfter(app, page, "panel:now", "F6");
       while (at !== "panel:now") at = await regionAfter(app, page, at, "F6");

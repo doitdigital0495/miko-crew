@@ -45,7 +45,7 @@ function git(cwd: string, ...args: string[]): string {
 }
 
 function bisectStepVariables(linked: string): Record<string, string> {
-  const dump = join(scratchDir("infinitary-bisect-step-"), "env");
+  const dump = join(scratchDir("miko-crew-bisect-step-"), "env");
   git(linked, "bisect", "start", "HEAD", "HEAD~2");
   try {
     git(linked, "bisect", "run", "sh", "-c", 'env > "$0"', dump);
@@ -74,7 +74,7 @@ function projectState(project: string, linked: string) {
 
 test("an app started inside a git bisect run step commits only in its own folders", async () => {
   test.setTimeout(120_000);
-  const project = scratchDir("infinitary-starter-project-");
+  const project = scratchDir("miko-crew-starter-project-");
   git(project, "init", "--initial-branch=main");
   git(project, "config", "user.name", "Ledger Author");
   git(project, "config", "user.email", "author@localhost");
@@ -84,7 +84,7 @@ test("an app started inside a git bisect run step commits only in its own folder
     git(project, "add", file);
     git(project, "commit", "-m", `add ${file}`);
   }
-  const linked = join(scratchDir("infinitary-starter-linked-"), "ledger-bisect");
+  const linked = join(scratchDir("miko-crew-starter-linked-"), "ledger-bisect");
   git(project, "worktree", "add", "-b", "bisect-scratch", linked);
 
   const step = bisectStepVariables(linked);

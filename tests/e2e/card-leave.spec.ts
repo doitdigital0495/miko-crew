@@ -73,7 +73,7 @@ test("each registered corner puts away without ending work; only Done receipts t
       title: `Launch ${kind}`,
       body:
         kind === "decision"
-          ? '<p>Keep the review beside the checklist.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="day" value="friday"> Friday</label><label><input type="radio" name="day" value="other" data-inf-write-in>Something else</label></fieldset>'
+          ? '<p>Keep the review beside the checklist.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="day" value="friday"> Friday</label><label><input type="radio" name="day" value="other" data-miko-write-in>Something else</label></fieldset>'
           : "<p>The review stays beside the launch checklist.</p>",
       meta: "crew",
       status: "ready",
@@ -238,7 +238,7 @@ test("each registered corner puts away without ending work; only Done receipts t
         await showCard(page, "Launch attention");
         await pressKey(leave(), "Enter");
         await expect(shownCard(page, "Launch attention")).toBeHidden();
-        const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+        const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (c) => c.id === "card-attention-launch",
         );
         expect(card).toMatchObject({ minimized: true, status: "ready" });

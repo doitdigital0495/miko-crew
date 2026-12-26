@@ -13,5 +13,5 @@ The line grows by about 110 tokens.
 
 `node scripts/served-sentences.ts` lists no removed or altered sentence in the readings it measures, since none of them carries the device-invite line; the one altered sentence there is:
 
-- Before: "Each of those three adds a computer that can control you from Infinitary opened there and can run the work of projects set to run on it."
-- After: "Each of those three adds a computer that can control you from Infinitary opened there and can take work, running the projects set to run on it."
+- Before: "Each of those three adds a computer that can control you from Miko Crew opened there and can run the work of projects set to run on it."
+- After: "Each of those three adds a computer that can control you from Miko Crew opened there and can take work, running the projects set to run on it."

@@ -18,7 +18,7 @@ it("returns an empty recording piece beyond the end without changing its size", 
     const directory = join(core.paths.crewmatesDir, "task-media", "cards");
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name), recording);
-    expect(await core.dispatch("inf:cards:media", [name, recording.length + 1, 10])).toEqual({
+    expect(await core.dispatch("miko:cards:media", [name, recording.length + 1, 10])).toEqual({
       contentType: "video/mp4",
       size: recording.length,
       data: "",
@@ -43,11 +43,11 @@ it("answers a kept proof log's text by its name, and refuses a name it never kee
     const directory = join(core.paths.crewmatesDir, "task-log", "cards");
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, name), text);
-    expect(await core.dispatch("inf:cards:log", [name])).toEqual({
+    expect(await core.dispatch("miko:cards:log", [name])).toEqual({
       contentType: CARD_LOG_TYPES.json,
       data: text.toString("base64"),
     });
-    await expect(core.dispatch("inf:cards:log", ["task-log-session.jsonl"])).rejects.toThrow();
+    await expect(core.dispatch("miko:cards:log", ["task-log-session.jsonl"])).rejects.toThrow();
   } finally {
     await core.dispose();
     await catalogRefreshesSettled();

@@ -32,9 +32,9 @@ import { TERMINAL_STEP_OP } from "./terminalStep.ts";
  * own cards spend a one-time pass with `secrets-decision` (`arg` = the pass)
  * and keep what an agent asked for with `secrets-keep` (`arg` = the fields the
  * window draws as JSON, `SecretKeepOffer`): the window sends that one with the
- * typed values on `inf:secrets:keep`, never as a card choice; `secrets-bring`
+ * typed values on `miko:secrets:keep`, never as a card choice; `secrets-bring`
  * (`arg` = the rows the window draws as JSON, `SecretBringOffer`) goes the
- * same way with the ticked rows on `inf:secrets:bring`. The offer of
+ * same way with the ticked rows on `miko:secrets:bring`. The offer of
  * the event screen turns Screen automation events on with
  * `turn-on-event-screen` (`arg` = the disclosure version the card showed;
  * docs/automation.md, "Offering the screen"). A rule's run card answers
@@ -45,7 +45,7 @@ import { TERMINAL_STEP_OP } from "./terminalStep.ts";
  * never declared to a body's frame, so only the captain's click on the
  * card's own controls runs one.
  *
- * The task record's footer (`TASK_LIFECYCLE_OPS`, `inf:task:run`) runs the
+ * The task record's footer (`TASK_LIFECYCLE_OPS`, `miko:task:run`) runs the
  * same start, stop and continue ops, plus Drop task on never-started work,
  * and the task board adds queue and unqueue. Drop task, queue and unqueue
  * are not card effects. Merge, discard and keep stay on cards.

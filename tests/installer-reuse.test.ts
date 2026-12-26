@@ -135,7 +135,7 @@ it.each([
 
 const env = () => ({ ...hostEnv(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" });
 function repository() {
-  const scratch = scratchDir("inf-installer-reuse-");
+  const scratch = scratchDir("miko-installer-reuse-");
   const root = join(scratch, "source");
   mkdirSync(join(root, "tests/fixtures/installed-updates"), { recursive: true });
   writeFileSync(

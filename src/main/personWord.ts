@@ -98,7 +98,7 @@ export const OPEN_ONCE_CLOSED = 1;
 
 /**
  * The box for a word, in the language a launch speaks at its start, before
- * any choice in Settings is read (`startLanguage`): that Infinitary is open
+ * any choice in Settings is read (`startLanguage`): that Miko Crew is open
  * and to click it in the Dock, or whether to open it here once the holder
  * that showed nothing closes, Leave it first and the answer to a box closed
  * any other way.
@@ -110,13 +110,13 @@ export function personWordBox(word: PersonWord, preferred: readonly string[], pa
     word === "dock"
       ? {
           type: "info",
-          title: "Infinitary",
+          title: "Miko Crew",
           message: m.dialogOpenInDock(),
           detail: m.dialogOpenInDockDetail(),
         }
       : {
           type: "info",
-          title: "Infinitary",
+          title: "Miko Crew",
           message: m.dialogOpenInDock(),
           detail: m.dialogOnceClosedDetail(),
           buttons: [m.dialogLeaveIt(), m.dialogOpenOnceClosed()],
@@ -127,7 +127,7 @@ export function personWordBox(word: PersonWord, preferred: readonly string[], pa
 }
 
 /**
- * The copy that shows one word: it keeps out of the Dock, so the Infinitary the word names there is
+ * The copy that shows one word: it keeps out of the Dock, so the Miko Crew the word names there is
  * the only one to click, takes its profile for itself alone (`claimWordProfile`), and ends with the launch
  * that asked for it (`endWithRequester`, and on a Mac, whose box holds the copy's main thread,
  * `endWithRequesterOffMain`). Once

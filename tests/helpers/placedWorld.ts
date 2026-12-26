@@ -390,7 +390,7 @@ export async function world(
     runsForAnotherFirstmate?: (deviceId: string) => boolean;
     /**
      * Its work starts in Firstmate 3000's folder, as a computer's does
-     * before its first update to Infinitary (`moveComputer`).
+     * before its first update to Miko Crew (`moveComputer`).
      */
     inOlderFolder?: boolean;
     /**
@@ -460,7 +460,7 @@ export async function world(
      */
     personal?: Parameters<typeof startPlacedHome>[0]["personal"];
     /**
-     * It runs Infinitary from its Ubuntu package, on this version, joined from
+     * It runs Miko Crew from its Ubuntu package, on this version, joined from
      * another computer: its run takes the package install order with this
      * stand-in sudo, and this background starts it again once installed
      * (tests/helpers/ubuntuPackage.ts). `build` is the deb this Mac sends it.
@@ -474,7 +474,7 @@ export async function world(
     };
   } = {},
 ) {
-  const userData = scratchDir("infinitary-placed-home-");
+  const userData = scratchDir("miko-crew-placed-home-");
   let pairing: DevicePairing | undefined;
   const pairingNow = () => {
     pairing ??= new DevicePairing({
@@ -499,8 +499,8 @@ export async function world(
   await home.settled();
   // The application-data folder that holds both apps' folders, for a computer
   // whose work starts in Firstmate 3000's.
-  const appData = options.inOlderFolder ? scratchDir("infinitary-placed-app-data-") : undefined;
-  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("infinitary-placed-computer-");
+  const appData = options.inOlderFolder ? scratchDir("miko-crew-placed-app-data-") : undefined;
+  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("miko-crew-placed-computer-");
   if (appData) mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -522,7 +522,7 @@ export async function world(
   let protocolVersion = options.protocolVersion;
   /** The contract changes the running computer's hello lists. */
   let changes = options.changes;
-  /** The version of Infinitary the running Ubuntu computer's hello names. */
+  /** The version of Miko Crew the running Ubuntu computer's hello names. */
   let appVersion = options.ubuntu?.app;
   const ubuntu = options.ubuntu;
   /** Every binding the home asked the computer to resolve with its own sign-ins. */
@@ -695,7 +695,7 @@ export async function world(
         const answer = held.answer.bind(held);
         held.answer = (channel, args) => {
           ordered.push(channel);
-          if (channel === "inf:session:open")
+          if (channel === "miko:session:open")
             openedSpecs.push((args as [{ spec: PlacedSpec }])[0].spec);
           if (workOrderRefusal) return Promise.reject(workOrderRefusal);
           const answered = answer(channel, args);
@@ -734,7 +734,7 @@ export async function world(
   else await inReach();
   return {
     deviceId,
-    /** The computer's work folder now: Infinitary's once `moveComputer` moved it. */
+    /** The computer's work folder now: Miko Crew's once `moveComputer` moved it. */
     get dataDir() {
       return dataDir;
     },
@@ -787,7 +787,7 @@ export async function world(
       protocolVersion?: string;
       /** The contract changes its new version lists. */
       changes?: readonly string[];
-      /** The version of Infinitary an Ubuntu computer's new run names. */
+      /** The version of Miko Crew an Ubuntu computer's new run names. */
       appVersion?: string;
     }) => {
       if (updated?.protocolVersion) protocolVersion = updated.protocolVersion;
@@ -801,8 +801,8 @@ export async function world(
       await run?.stop();
     },
     /**
-     * The computer's first update to Infinitary: its work stops, the
-     * one-time move brings Firstmate 3000's folder into Infinitary's, and its
+     * The computer's first update to Miko Crew: its work stops, the
+     * one-time move brings Firstmate 3000's folder into Miko Crew's, and its
      * work runs again from there (docs/helper.md, "Under the other name"),
      * after `moved` runs on the work folder the move made.
      */
@@ -965,7 +965,7 @@ export async function commit(dir: string, message: string): Promise<string> {
  * whose workflow evidence answers one artifact.
  */
 export async function gitProject() {
-  const root = scratchDir("infinitary-placed-project-");
+  const root = scratchDir("miko-crew-placed-project-");
   const origin = join(root, "origin.git");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");

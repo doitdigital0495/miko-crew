@@ -112,7 +112,7 @@ export function startHomeFirstmate({
   workDevices: Pick<WorkDevices, "runningVersions">;
   /** Your devices' computers, for the versions each one runs. */
   computers: Pick<Computers, "list">;
-  /** Whether Infinitary let its own key in at an address, which no task's SSH can use. */
+  /** Whether Miko Crew let its own key in at an address, which no task's SSH can use. */
   ownKeyAt: (address: string) => boolean;
   /** This computer as every place names it: the name the person chose, or its own. */
   homeComputerName: () => string;

@@ -77,7 +77,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
       id: "swipe-question",
       title: questionTitle,
       body: `<p>Choose how often the harbour beacon reports.</p>
-      <fieldset data-inf-options-only><legend>Interval</legend>
+      <fieldset data-miko-options-only><legend>Interval</legend>
       <label><input type="radio" required name="interval" value="short"> Every 15 minutes</label>
       <label><input type="radio" required name="interval" value="long"> Every hour</label></fieldset>`,
       actions: [{ id: "apply-interval", label: "Apply interval", default: true }],

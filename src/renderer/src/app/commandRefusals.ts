@@ -526,7 +526,7 @@ const REFUSALS: Readonly<
     facts.savingForUpdate ? null : m.refuseNoUpdateIsSavingWorkNow(),
   // From anywhere, Settings included: it goes to General and checks there.
   "updates.check": (_s, facts) =>
-    facts.checksUpdates ? null : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
+    facts.checksUpdates ? null : m.refuseMikoCrewCouldNotConfirmHowThisCopy(),
   // From anywhere, Settings included: only where the first mate's computer answers its update from here.
   "updates.home": (s) =>
     isView(s.thisMac) && s.thisMac.homeUpdates ? null : m.refuseNoUpdateIsAvailable(),

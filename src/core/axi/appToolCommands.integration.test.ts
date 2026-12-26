@@ -437,7 +437,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   });
 
   it("supports --input file.json, --<flag>-file, @file.json, --no-<bool>, and exits 2 naming the field on malformed input", async () => {
-    const dir = scratchDir("infinitary-bridge-files-");
+    const dir = scratchDir("miko-crew-bridge-files-");
     const reportSpec = BRIDGED_SPECS.find((s) => s.name === "report");
     const followupSpec = BRIDGED_SPECS.find((s) => s.name === "file_followup");
     if (!reportSpec || !followupSpec) throw new Error("Missing report or file_followup spec");
@@ -549,7 +549,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * 10 times as a missing file.
    */
   it("takes a boolean's true or false after a space or =, and a whole call's JSON inline, @file or as a path", async () => {
-    const dir = scratchDir("infinitary-bridge-forms-");
+    const dir = scratchDir("miko-crew-bridge-forms-");
     const tasksSpec = BRIDGED_SPECS.find((s) => s.name === "tasks");
     const followupSpec = BRIDGED_SPECS.find((s) => s.name === "file_followup");
     if (!tasksSpec || !followupSpec) throw new Error("Missing tasks or file_followup spec");
@@ -610,7 +610,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     });
 
     // SessionCompletionStore -> TaskRepetitionStore attributes 3 failed repeats to `github_read`.
-    const dir = scratchDir("infinitary-bridge-rep-");
+    const dir = scratchDir("miko-crew-bridge-rep-");
     const sessionFile = join(dir, "session.jsonl");
     const cmd = "infinitary-forge-axi read --path /repos/o/r/issues";
     const lines = [1, 2, 3].flatMap((n) => [

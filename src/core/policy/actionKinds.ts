@@ -155,7 +155,7 @@ export function piPass(
  * An Antigravity permission question's tool call, by the Agent Client
  * Protocol's own kind and locations. `appTool` is whether the call names one
  * of the session's own app tools: the program names them with or without
- * their server (`report`, `infinitary/report`, `mcp_infinitary_report`), so
+ * their server (`report`, `mikocrew/report`, `mcp_mikocrew_report`), so
  * the session that knows its tools says so (`appToolCall`).
  */
 export function acpPass(cwd: string, call: Json, appTool: boolean): GatePass | undefined {

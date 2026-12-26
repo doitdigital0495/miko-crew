@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync, readlinkSync } from "node:fs";
 import { basename, join } from "node:path";
-import { APP_IDENTITIES, SPELLINGS, type Spelling } from "@shared/codeNames";
+import { APP_IDENTITIES, IDENTITY_SPELLINGS, type IdentitySpelling } from "@shared/codeNames";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { readInstalled, type Service } from "../helper/background";
 import { folderHolder, holderAlive, processAlive, STOPPED_RUN_WAIT_MS } from "../helper/lock";
@@ -12,7 +12,7 @@ import { hostEnv } from "../hostEnv";
  * Taking over from the older copy that holds the saved work (INF-5468's
  * plan, piece 3; docs/saved-data-compatibility.md, "An older copy still
  * running"): before the one-time move, the older folder may still be held
- * by an earlier Infinitary, under either name, with no window - its background
+ * by an earlier Miko Crew, under either name, with no window - its background
  * work (`work/running.lock`) or a run a command started (Chromium's
  * `SingletonLock`). The step reads who holds it from those locks, confirms
  * the process is one of ours by its program, lets go of the agent the older
@@ -70,7 +70,7 @@ export type TakeOver =
  * `/opt/firstmate-3000/firstmate-3000` (docs/linux-packages.md).
  */
 export const OUR_PROGRAMS: readonly string[] = [
-  ...SPELLINGS.flatMap((spelling) => Object.values(APP_IDENTITIES[spelling].app)),
+  ...IDENTITY_SPELLINGS.flatMap((spelling) => Object.values(APP_IDENTITIES[spelling].app)),
   "infinitary",
   "firstmate-3000",
 ];
@@ -81,7 +81,7 @@ export const OUR_PROGRAMS: readonly string[] = [
  * `.run` (`runLabelOf`, src/core/helper/runAgent.ts); none on other systems.
  */
 export function olderRunAgent(options: {
-  spelling: Spelling;
+  spelling: IdentitySpelling;
   flavor: BuildFlavor;
   platform: NodeJS.Platform;
   homeDir: string;

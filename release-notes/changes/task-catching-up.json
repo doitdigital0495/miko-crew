@@ -4,7 +4,7 @@
       "id": "task-catching-up",
       "kind": "fix",
       "title": "Tasks on another computer say catching up after a restart, not out of reach",
-      "body": "After Infinitary restarts, a task that runs on another of your computers takes a moment to catch up with what happened there. Its Tasks row used to say out of reach while that computer was connected. It now says catching up in the quiet color, and resting on the row shows since when. Out of reach is kept for a computer Infinitary cannot reach.",
+      "body": "After Miko Crew restarts, a task that runs on another of your computers takes a moment to catch up with what happened there. Its Tasks row used to say out of reach while that computer was connected. It now says catching up in the quiet color, and resting on the row shows since when. Out of reach is kept for a computer Miko Crew cannot reach.",
       "area": "tasks",
       "picture": {
         "dark": "task-catching-up-dark.webp",

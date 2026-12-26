@@ -40,7 +40,7 @@ import type { UsageReportProtocol } from "./usageReporter";
 
 let tls: CollectorTls;
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-usage-report-tls-"));
+  tls = collectorTlsFixture(scratchDir("miko-crew-usage-report-tls-"));
 });
 
 const servers: (Server | HttpServer)[] = [];
@@ -169,8 +169,8 @@ describe("the usage report to a company's secure collector", () => {
     // A company renews its certificate files at the same paths, and the report keeps its
     // connections for the whole app run, so it must not go on sending the old file.
     const collector = await secureCollector(false);
-    const renewed = join(scratchDir("infinitary-usage-report-renewal-"), "company-ca.pem");
-    writeFileSync(renewed, collectorTlsFixture(scratchDir("infinitary-usage-report-old-tls-")).ca);
+    const renewed = join(scratchDir("miko-crew-usage-report-renewal-"), "company-ca.pem");
+    writeFileSync(renewed, collectorTlsFixture(scratchDir("miko-crew-usage-report-old-tls-")).ca);
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const report = await codexReporter({
       OTEL_EXPORTER_OTLP_ENDPOINT: collector.url,

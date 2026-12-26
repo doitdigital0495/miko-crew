@@ -56,7 +56,7 @@ describe("Careful work committed with no review open", () => {
     seedProject(h.db, {
       id: "meterlab",
       name: "Meterlab",
-      path: scratchDir("inf-careful-review-"),
+      path: scratchDir("miko-careful-review-"),
       origin: "https://github.com/octo/meterlab.git",
       delivery: "queue-pr",
     });

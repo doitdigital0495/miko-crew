@@ -9,7 +9,7 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { cardId: string; title: string };
 
 /** The card's thread, empty until the captain replies, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", ["thread-card"]]];
+export const asked: HomeRead[] = [["miko:cards:thread", ["thread-card"]]];
 
 /** A crewmate holding for the captain under its own decision card. */
 export default function seed(userDataDir: string, { cardId, title }: Input): void {

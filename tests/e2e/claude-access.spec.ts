@@ -46,7 +46,7 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
       // The client's browser sign-in never ran: it would have left its login
       // marker in the Claude folder (`writeMockClaudeClient`).
       expect(existsSync(join(app.homeDir, ".claude", "stub-credential"))).toBe(false);
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
       const claude = accounts.find((account) => account.providerId === "anthropic-claude");
       expect(claude).toMatchObject({ connected: true, access: "claude-settings" });
       const row = page.locator(`[data-account-row="${claude?.id}"]`);
@@ -59,7 +59,7 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
 
       // The first mate answers on Claude, through the gateway.
       await page.evaluate(
-        (model) => window.infinitary.settings.setFirstmateModel(model),
+        (model) => window.mikocrew.settings.setFirstmateModel(model),
         CLAUDE_SEAT_MODEL,
       );
       await page.keyboard.press("Escape");

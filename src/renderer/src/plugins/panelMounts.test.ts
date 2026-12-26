@@ -22,7 +22,7 @@ import { type RailRoomPanel, railRoom } from "./railRoom";
 import { railStore } from "./railStore";
 
 // The real focus's first subscriber opens the window's task board read,
-// which needs the preload's `window.infinitary`; a unit run has no window.
+// which needs the preload's `window.mikocrew`; a unit run has no window.
 // These tests give the focus to readPanelMounts directly, so its change
 // feed stands in as one that never moves.
 vi.mock("../app/projectFocus", async (original) => {

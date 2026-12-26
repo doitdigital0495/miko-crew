@@ -1038,7 +1038,7 @@ describe("Claude Keychain VALUE refusal (CL-C / D-3)", () => {
 
   it("a decline is a visible retryable failure, and a later retry that succeeds is a working meter", async () => {
     clearKeychainLock();
-    const dir = scratchDir("infinitary-quota-keychain-");
+    const dir = scratchDir("miko-crew-quota-keychain-");
     const { keychain, valueReads, allow } = decliningThenAllowingKeychain("denied");
     const lastFailure = new Map<string, ProviderOutcome>();
     const auth: QuotaAuth = {
@@ -1094,7 +1094,7 @@ describe("Claude Keychain VALUE refusal (CL-C / D-3)", () => {
 
   it("a missing grant retries on every tick and a later read is a working meter", async () => {
     clearKeychainLock();
-    const dir = scratchDir("infinitary-quota-keychain-");
+    const dir = scratchDir("miko-crew-quota-keychain-");
     const { keychain, valueReads, allow } = decliningThenAllowingKeychain("blocked");
     const lastFailure = new Map<string, ProviderOutcome>();
     const auth: QuotaAuth = {
@@ -1128,7 +1128,7 @@ describe("Claude Keychain VALUE refusal (CL-C / D-3)", () => {
     const fetchQuota = createQuotaFetcher({ auth, http, models: () => [], now: () => NOW });
 
     // A background tick suppresses the macOS dialog on purpose, so an item
-    // Infinitary has not been granted access to yet fails here. That is a missing
+    // Miko Crew has not been granted access to yet fails here. That is a missing
     // grant, not a session that cannot show dialogs: the meter must ask for
     // the one Always Allow rather than send the captain off to relaunch.
     const blocked = await fetchQuota("interval");

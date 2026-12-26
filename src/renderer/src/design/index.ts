@@ -1,8 +1,8 @@
 // The typed design-system component library, ported from the design skill
-// (.claude/skills/infinitary-design). The skill owns every visual rule;
+// (.claude/skills/miko-crew-design). The skill owns every visual rule;
 // these ports keep the mock's visual logic identical.
 //
-// This barrel is also the `@infinitary/ui` module a panel imports in the
+// This barrel is also the `@mikocrew/ui` module a panel imports in the
 // frame realm (docs/personal-panels.md): every value exported here reaches a
 // panel through the frame lib, so adding one is adding to the panel library,
 // deliberately.

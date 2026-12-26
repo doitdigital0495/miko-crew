@@ -186,11 +186,11 @@ describe("shellCommands", () => {
     const { panel, ...commands } = shellCommands(win);
     expect(Object.keys(commands)).toEqual(SHELL_COMMAND_IDS);
     commands["focus.main-message"]();
-    expect(sent).toEqual([["inf:keyboard:command", { command: "focus.main-message" }]]);
+    expect(sent).toEqual([["miko:keyboard:command", { command: "focus.main-message" }]]);
     panel("panel:reading-list/open");
     expect(sent).toEqual([
-      ["inf:keyboard:command", { command: "focus.main-message" }],
-      ["inf:keyboard:command", { command: "panel:reading-list/open" }],
+      ["miko:keyboard:command", { command: "focus.main-message" }],
+      ["miko:keyboard:command", { command: "panel:reading-list/open" }],
     ]);
     close();
     commands["focus.main-message"]();
@@ -204,8 +204,8 @@ describe("shellCommands", () => {
     expect(type({ key: "l", code: "KeyL", meta: true })).toBe(true);
     expect(type({ key: "x", code: "KeyX" })).toBe(false);
     expect(sent).toEqual([
-      ["inf:keyboard:taken", {}],
-      ["inf:keyboard:command", { command: "focus.main-message" }],
+      ["miko:keyboard:taken", {}],
+      ["miko:keyboard:command", { command: "focus.main-message" }],
     ]);
   });
 });
@@ -264,8 +264,8 @@ describe("two-key shortcuts", () => {
     followWindowCommands(win, handlers, keys);
     type({ key: "j", code: "KeyJ", meta: true });
     const pair = { key: "j", meta: true, second: { key: "s" } };
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:next")).toEqual([
-      ["inf:keyboard:next", { next: [{ id: "settings.keyboard", binding: pair }] }],
+    expect(sent.filter(([channel]) => channel === "miko:keyboard:next")).toEqual([
+      ["miko:keyboard:next", { next: [{ id: "settings.keyboard", binding: pair }] }],
     ]);
     type({ key: "s", code: "KeyS" });
     type({ key: "j", code: "KeyJ", meta: true });
@@ -274,7 +274,7 @@ describe("two-key shortcuts", () => {
     // An unlisted key ends the wait.
     type({ key: "x", code: "KeyX" });
     expect(
-      sent.filter(([channel]) => channel === "inf:keyboard:next").map(([, body]) => body),
+      sent.filter(([channel]) => channel === "miko:keyboard:next").map(([, body]) => body),
     ).toEqual([
       { next: [{ id: "settings.keyboard", binding: pair }] },
       { next: null },
@@ -350,7 +350,7 @@ describe("a plain first key when not typing", () => {
     expect(ran).toEqual([]);
     startWait();
     expect(sent.at(-1)).toEqual([
-      "inf:keyboard:next",
+      "miko:keyboard:next",
       {
         // In the catalog's order.
         next: [
@@ -395,11 +395,11 @@ describe("recording a key", () => {
     expect(ran).toEqual([]);
     expect(sent).toEqual([
       [
-        "inf:keyboard:recorded",
+        "miko:keyboard:recorded",
         { key: "k", code: "KeyK", meta: true, ctrl: false, alt: false, shift: false },
       ],
       [
-        "inf:keyboard:recorded",
+        "miko:keyboard:recorded",
         { key: "q", code: "KeyQ", meta: true, ctrl: false, alt: false, shift: false },
       ],
     ]);
@@ -461,7 +461,7 @@ describe("InstalledKeymap", () => {
         ...DEFAULT_SAVED_KEYMAP,
         keys: { "commands.search": [{ key: "q", meta: true }] },
       }),
-    ).toThrow("Search commands: ⌘Q quits Infinitary");
+    ).toThrow("Search commands: ⌘Q quits Miko Crew");
     expect(kept.setKeymap).not.toHaveBeenCalled();
     expect(keymap.current().version).toBe(1);
   });
@@ -639,7 +639,7 @@ describe("not-typing offers", () => {
         panels: () => [],
       });
       const next = () =>
-        window.sent.filter(([channel]) => channel === "inf:keyboard:next").map(([, body]) => body);
+        window.sent.filter(([channel]) => channel === "miko:keyboard:next").map(([, body]) => body);
       return { ...window, ...recording, next };
     }
 
@@ -782,7 +782,7 @@ describe('movement commands (docs/keyboard.md, "Moving by a key of your own")', 
       { type: "keyDown", keyCode: "Down" },
       { type: "keyUp", keyCode: "Down" },
     ]);
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:move")).toEqual([]);
+    expect(sent.filter(([channel]) => channel === "miko:keyboard:move")).toEqual([]);
   });
 
   it("leaves the key it pressed to the page, so a movement never presses another", () => {
@@ -811,9 +811,9 @@ describe('movement commands (docs/keyboard.md, "Moving by a key of your own")', 
     focusFrame("inner", "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70");
     type({ key: "˜", code: "KeyN", alt: true });
     expect(pressed).toEqual([]);
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:move")).toEqual([
-      ["inf:keyboard:move", { key: "ArrowDown", frame: "6d4f9a52-8c1e-4e7b-9a43-2f1d0c5b7e18" }],
-      ["inf:keyboard:move", { key: "ArrowDown", frame: "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70" }],
+    expect(sent.filter(([channel]) => channel === "miko:keyboard:move")).toEqual([
+      ["miko:keyboard:move", { key: "ArrowDown", frame: "6d4f9a52-8c1e-4e7b-9a43-2f1d0c5b7e18" }],
+      ["miko:keyboard:move", { key: "ArrowDown", frame: "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70" }],
     ]);
   });
 });

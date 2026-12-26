@@ -10,7 +10,7 @@
  * src/shared/ipc.ts). An alpha waits for such a build on TestFlight, as Apple
  * confirmed it to ios-release.yml's availability job; a stable waits for such a
  * build live in the App Store, and waits for nothing until Apple shows a version
- * of Infinitary was ever released there. Once one was, a stable always waits,
+ * of Miko Crew was ever released there. Once one was, a stable always waits,
  * also while no version is live (INF-1649 review R7, the captain's "Once the app
  * has been released, stable releases always need a compatible live phone version"). A major that kept views leaves the TestFlight build
  * already there enough; a major that broke views makes the phone build go first.
@@ -169,7 +169,7 @@ const RELEASED_STATES = new Set([
 ]);
 
 /**
- * What the App Store shows of Infinitary: whether any version was ever released
+ * What the App Store shows of Miko Crew: whether any version was ever released
  * there, and the phone build live now, or null while none is. Apple's version
  * states: READY_FOR_SALE (appStoreState) and READY_FOR_DISTRIBUTION
  * (appVersionState) are live; a replaced or removed version was released.
@@ -388,10 +388,10 @@ async function iphoneOrder(channel: "alpha" | "stable", desktop: Contract, repo:
   const read = appleReader(env);
   const { released, live } = await storeRelease(read, await findPhoneApp(read));
   if (!released)
-    return say("No version of Infinitary was released in the App Store yet, so this stable waits for no phone.");
+    return say("No version of Miko Crew was released in the App Store yet, so this stable waits for no phone.");
   if (live === null)
     return refuse(
-      `no version of Infinitary is live in the App Store, though one was released before. Release a phone build that changes things on contract ${desktop.major} to the App Store before this stable.`,
+      `no version of Miko Crew is live in the App Store, though one was released before. Release a phone build that changes things on contract ${desktop.major} to the App Store before this stable.`,
     );
   const archive = readPhoneReleaseArchive(repo);
   const run = Number(live.split(".")[0]);

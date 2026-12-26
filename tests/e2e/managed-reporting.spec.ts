@@ -38,7 +38,7 @@ test("Managed collector: General names its host, Usage warns while it refuses, a
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   const host = `127.0.0.1:${(server.address() as AddressInfo).port}`;
-  const managed = join(scratchDir("infinitary-managed-settings-"), "managed-settings.json");
+  const managed = join(scratchDir("miko-crew-managed-settings-"), "managed-settings.json");
   writeFileSync(
     managed,
     JSON.stringify({
@@ -76,7 +76,7 @@ test("Managed collector: General names its host, Usage warns while it refuses, a
     await test.step("once it takes them, the kept heartbeats arrive, each once", async () => {
       const refused = new Set(arrived.map((batch) => batch.body));
       expect(
-        [...refused].some((body) => body.includes('"infinitary.heartbeat"')),
+        [...refused].some((body) => body.includes('"mikocrew.heartbeat"')),
         "a heartbeat was refused and kept",
       ).toBe(true);
       status = 200;

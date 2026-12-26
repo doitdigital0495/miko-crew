@@ -52,7 +52,7 @@ describe("RequestLimit", () => {
   it("answers a change that never finishes with the unknown-outcome warning at five minutes, naming its step", async () => {
     const { requests, limited } = limit();
     const out = heard(
-      requests.run("t1", "check_change", "inf:work:check-change", () => {
+      requests.run("t1", "check_change", "miko:work:check-change", () => {
         noteStep("reading the default branch's run of each failed check");
         return never();
       }),
@@ -85,7 +85,7 @@ describe("RequestLimit", () => {
 
   it("answers a read that never finishes 'ask again', saying nothing was changed", async () => {
     const { requests } = limit();
-    const out = heard(requests.run("t1", "github_read", "inf:work:github-read", never));
+    const out = heard(requests.run("t1", "github_read", "miko:work:github-read", never));
     await vi.advanceTimersByTimeAsync(REQUEST_QUIET_MS);
     expect(out.error).toBe(
       "The computer where your first mate lives had no progress on this github_read call for 5 minutes (its last step: starting), so it stopped waiting. It is a read, so nothing was changed. Ask for it again if you still need it.",
@@ -96,7 +96,7 @@ describe("RequestLimit", () => {
     const { requests, limited } = limit();
     const minute = () => new Promise((resolve) => setTimeout(resolve, 60_000));
     const steps = heard(
-      requests.run("t1", "show_merge_card", "inf:work:show-merge-card", async () => {
+      requests.run("t1", "show_merge_card", "miko:work:show-merge-card", async () => {
         noteStep("preparing the story");
         await new Promise((resolve) => setTimeout(resolve, 4 * 60_000));
         noteStep("reading the change's checks");
@@ -106,7 +106,7 @@ describe("RequestLimit", () => {
     );
     // A slow artifact: one piece a minute for eight minutes, never a named step.
     const bytes = heard(
-      requests.run("t1", "download_artifact", "inf:work:download-artifact", async () => {
+      requests.run("t1", "download_artifact", "miko:work:download-artifact", async () => {
         for (let piece = 0; piece < 8; piece++) {
           await minute();
           noteProgress();
@@ -124,7 +124,7 @@ describe("RequestLimit", () => {
     const { requests } = limit();
     let marked = false;
     void requests
-      .run("t1", "show_merge_card", "inf:work:show-merge-card", async () => {
+      .run("t1", "show_merge_card", "miko:work:show-merge-card", async () => {
         marked = true;
         try {
           return await untilLimit(never);
@@ -142,12 +142,12 @@ describe("RequestLimit", () => {
   it("says a tool reached the limit again only when nothing of it answered in between", async () => {
     const { requests, limited } = limit();
     const stuck = () =>
-      requests.run("t1", "check_change", "inf:work:check-change", never).catch(() => undefined);
+      requests.run("t1", "check_change", "miko:work:check-change", never).catch(() => undefined);
     void stuck();
     await vi.advanceTimersByTimeAsync(REQUEST_QUIET_MS);
     void stuck();
     await vi.advanceTimersByTimeAsync(REQUEST_QUIET_MS);
-    await requests.run("t1", "check_change", "inf:work:check-change", () => "overall: pending");
+    await requests.run("t1", "check_change", "miko:work:check-change", () => "overall: pending");
     void stuck();
     await vi.advanceTimersByTimeAsync(REQUEST_QUIET_MS);
     expect(limited.map((l) => l.again)).toEqual([false, true, false]);
@@ -157,7 +157,7 @@ describe("RequestLimit", () => {
     const { requests, limited } = limit();
     let count: () => void = () => undefined;
     const upload = heard(
-      requests.run("t1", "github_write", "inf:work:github-write", async () => {
+      requests.run("t1", "github_write", "miko:work:github-write", async () => {
         count = progressCounter();
         await new Promise((resolve) => setTimeout(resolve, 8 * 60_000));
         return "uploaded";
@@ -181,7 +181,7 @@ describe("RequestLimit", () => {
     let joined: AbortSignal | undefined;
     let wrote = false;
     void requests
-      .run("t1", "show_merge_card", "inf:work:show-merge-card", async () => {
+      .run("t1", "show_merge_card", "miko:work:show-merge-card", async () => {
         joined = requestSignal(own.signal);
         await new Promise((resolve) => setTimeout(resolve, REQUEST_QUIET_MS + 60_000));
         throwIfGivenUp();

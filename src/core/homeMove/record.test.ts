@@ -13,7 +13,7 @@ import { hashFile, listRecord } from "./record";
  */
 describe("a file's hash", () => {
   it("answers only once the file it read is closed again", async () => {
-    const file = join(scratchDir("infinitary-record-hash-"), "transcript.jsonl");
+    const file = join(scratchDir("miko-crew-record-hash-"), "transcript.jsonl");
     const data = Buffer.from('{"line":1}\n'.repeat(10_000));
     writeFileSync(file, data);
     const reads: ReadStream[] = [];
@@ -35,7 +35,7 @@ describe("a file's hash", () => {
  */
 describe("the record a move carries", () => {
   it("holds each panel's kept files and index beside the panel's workspace", () => {
-    const userData = scratchDir("infinitary-record-panel-files-");
+    const userData = scratchDir("miko-crew-record-panel-files-");
     const kept = join(userData, "panel-files", "reports");
     mkdirSync(kept, { recursive: true });
     writeFileSync(join(kept, `${"a".repeat(64)}.file`), "%PDF-1.7\n");

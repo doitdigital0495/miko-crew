@@ -71,7 +71,7 @@ test("switch to light flips the theme with one feed line and no card", async () 
   await expect(page.getByRole("radio", { name: "Light", exact: true })).toBeChecked();
   await page.screenshot({ path: test.info().outputPath("theme-after.png") });
   await page.keyboard.press("Escape");
-  const operations = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+  const operations = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.filter(
     (t) => t.kind === "operation",
   );
   const applied = operations.filter((t) => t.title === ACTIONS.theme.done({ theme: "light" }));
@@ -95,7 +95,7 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   await expect(page.locator('[data-side-panel="now"]')).toHaveCount(0);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   // The record is the core's, and it says exactly that.
-  const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
+  const layout = await page.evaluate(() => window.mikocrew.settings.getLayout());
   expect(layout.hiddenPanels).toEqual({ now: true });
   await page.screenshot({ path: test.info().outputPath("panel-hidden.png") });
 
@@ -106,7 +106,7 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   await expect(page.locator('[data-side-panel="now"]')).toHaveCount(1);
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("panel-shown.png") });
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   for (const description of ["hidden", "shown"]) {
     const applied = board.tasks.filter(
       (t) =>
@@ -117,7 +117,7 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   await test.info().attach("panel-saved-state", {
     body: JSON.stringify(
       {
-        layout: await page.evaluate(() => window.infinitary.settings.getLayout()),
+        layout: await page.evaluate(() => window.mikocrew.settings.getLayout()),
         operations: board.tasks.filter((t) => t.kind === "operation"),
       },
       null,
@@ -134,10 +134,10 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   // and closes the note that close leaves for the captain (INF-1677), so the
   // next test's no-card check is about what its own ask did.
   await expect.poll(() => buildingInWorkspace(page), { timeout: 30_000 }).toEqual([]);
-  for (const card of await page.evaluate(() => window.infinitary.cards.list()))
+  for (const card of await page.evaluate(() => window.mikocrew.cards.list()))
     await page.evaluate(
       ({ id, note }) =>
-        note ? window.infinitary.cards.noteDone(id) : window.infinitary.cards.close(id),
+        note ? window.mikocrew.cards.noteDone(id) : window.mikocrew.cards.close(id),
       { id: card.id, note: Boolean(card.noteDone) },
     );
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
@@ -145,7 +145,7 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
 
 test("move Activity to the right changes its rail without changing collapse or opening a card", async () => {
   const { page } = launched;
-  const before = await page.evaluate(() => window.infinitary.settings.getLayout());
+  const before = await page.evaluate(() => window.mikocrew.settings.getLayout());
   await say(
     page,
     APP_CATALOG_PROMPT_MARKER +
@@ -158,7 +158,7 @@ test("move Activity to the right changes its rail without changing collapse or o
   // placements an older build read stay as they were.
   await expect
     .poll(async () => {
-      const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
+      const layout = await page.evaluate(() => window.mikocrew.settings.getLayout());
       return {
         collapsedPanels: layout.collapsedPanels,
         hiddenPanels: layout.hiddenPanels,
@@ -186,7 +186,7 @@ test("move Activity to the right changes its rail without changing collapse or o
 function buildingInWorkspace(page: Page): Promise<string[]> {
   return page.evaluate(
     async (name) =>
-      (await window.infinitary.tasks.board()).tasks
+      (await window.mikocrew.tasks.board()).tasks
         .filter(
           (task) =>
             task.repo?.name === name && (task.status === "open" || task.status === "active"),
@@ -213,10 +213,10 @@ test("a panel instruction is a standing direction for the personal workspace", a
   await expect.poll(() => buildingInWorkspace(page), { timeout: 30_000 }).toEqual([]);
   // That task's close leaves its note for the captain (INF-1677); closing it
   // here keeps the check below about what the direction itself shows.
-  for (const card of await page.evaluate(() => window.infinitary.cards.list()))
+  for (const card of await page.evaluate(() => window.mikocrew.cards.list()))
     await page.evaluate(
       ({ id, note }) =>
-        note ? window.infinitary.cards.noteDone(id) : window.infinitary.cards.close(id),
+        note ? window.mikocrew.cards.noteDone(id) : window.mikocrew.cards.close(id),
       { id: card.id, note: Boolean(card.noteDone) },
     );
   const before = savePointCount(workspace);
@@ -225,7 +225,7 @@ test("a panel instruction is a standing direction for the personal workspace", a
     feedLine(page, ACTIONS.direction.done({ op: "add", text: MOCK_STANDING_INSTRUCTION })),
   ).toBeVisible({ timeout: 30_000 });
   const listed = await page.evaluate(() =>
-    window.infinitary.plugins.read("knowledge.directions", { scope: "all" }),
+    window.mikocrew.plugins.read("knowledge.directions", { scope: "all" }),
   );
   const saved =
     listed.state === "ready"

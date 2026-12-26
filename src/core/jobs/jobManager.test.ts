@@ -41,7 +41,7 @@ vi.mock("../utilityQos", async (importOriginal) => {
 
 // A job's live output spills to the overflow dir; the app wires userData's
 // at boot, so this file wires a scratch one.
-beforeAll(() => initOverflowDir(scratchDir("infinitary-job-overflow-")));
+beforeAll(() => initOverflowDir(scratchDir("miko-crew-job-overflow-")));
 
 /** One event-loop turn: I/O callbacks run, and a fake clock does not move. */
 const turn = () => new Promise((resolve) => setImmediate(resolve));
@@ -78,7 +78,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     const none = () => {
       throw new Error("No bash shell found.");
     };
-    const cwd = scratchDir("infinitary-job-windows-");
+    const cwd = scratchDir("miko-crew-job-windows-");
     for (const find of [wsl, none]) {
       const jobs = new JobManager({
         onExit: () => {},
@@ -100,7 +100,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   it("on NixOS, with no /bin/bash, runs the command in the bash its search path finds (#363)", async () => {
     // INF-10275: NixOS keeps bash in the system profile, never at /bin/bash,
     // so `sh` failed to exec it and every command answered exit 127.
-    const profile = join(scratchDir("infinitary-job-nixos-"), "run/current-system/sw/bin");
+    const profile = join(scratchDir("miko-crew-job-nixos-"), "run/current-system/sw/bin");
     mkdirSync(profile, { recursive: true });
     symlinkSync("/bin/bash", join(profile, "bash"));
     const noBinBash = (path: string) => path !== "/bin/bash" && existsSync(path);
@@ -127,7 +127,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   });
 
   it("with no bash at all, answers that bash is needed without running anything", async () => {
-    const cwd = scratchDir("infinitary-job-no-bash-");
+    const cwd = scratchDir("miko-crew-job-no-bash-");
     const jobs = new JobManager({
       onExit: () => {},
       platform: "linux",
@@ -197,7 +197,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   // app was busy while the command ran, then read stdout before stderr.
   it("keeps the order the command wrote stdout and stderr in, however late the app reads them", async () => {
     const { jobs, exits } = manager();
-    const written = join(scratchDir("infinitary-job-order-"), "written");
+    const written = join(scratchDir("miko-crew-job-order-"), "written");
     const outcome = jobs.run({
       ownerId: "t1",
       command: `echo "[main 1a2b3c4] fix: the meter"; echo "To /srv/notes.git" >&2; echo " * [new branch] HEAD -> main" >&2; echo "https://gitlab.com/group/notes.git"; touch '${written}'`,
@@ -280,7 +280,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
     // The cap runs on a clock the test moves, and the command says when it
     // has printed and waits to be let go, so what the job carries at the cap
     // does not depend on how fast a loaded machine starts a shell.
-    const dir = scratchDir("infinitary-job-cap-");
+    const dir = scratchDir("miko-crew-job-cap-");
     const printed = join(dir, "printed");
     const release = join(dir, "release");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -320,7 +320,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   // reached the app; the shell waits for the answer, at most one cap more.
   it("waits past the cap for a shell whose task command reached the app, at most one cap more", async () => {
     const { jobs, exits } = manager();
-    const dir = scratchDir("infinitary-job-answering-");
+    const dir = scratchDir("miko-crew-job-answering-");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     // Each shell writes the id it was told and waits to be let go, so what
     // the cap sees does not depend on how fast a loaded machine starts it.
@@ -421,7 +421,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   it("measures a job's duration on the host's clock", async () => {
     let clock = 1_000_000;
     const { jobs, exits } = manager(() => clock);
-    const release = join(scratchDir("infinitary-job-clock-"), "release");
+    const release = join(scratchDir("miko-crew-job-clock-"), "release");
     const outcome = await jobs.run({
       ownerId: "t1",
       command: `while [ ! -e '${release}' ]; do sleep 0.02; done`,
@@ -592,10 +592,10 @@ describe("a job's exit wake", () => {
       tail: "",
     };
     expect(served({ ...cutOff, interrupted: "quit" }, "crewmate")).toBe(
-      '[job] background job 45d291d9 did not finish: "pnpm test:ios" was stopped after 12m 3s, when Infinitary stopped on the computer running it. No exit will come; run it again if you still need its result.',
+      '[job] background job 45d291d9 did not finish: "pnpm test:ios" was stopped after 12m 3s, when Miko Crew stopped on the computer running it. No exit will come; run it again if you still need its result.',
     );
     expect(served({ ...cutOff, durationMs: 0, interrupted: "crash" }, "crewmate")).toBe(
-      '[job] background job 45d291d9 did not finish there: "pnpm test:ios" was still running when Infinitary ended unexpectedly on the computer running it, and it may have kept running, even to the end. No exit will come; check what it left before you run it again.',
+      '[job] background job 45d291d9 did not finish there: "pnpm test:ios" was still running when Miko Crew ended unexpectedly on the computer running it, and it may have kept running, even to the end. No exit will come; check what it left before you run it again.',
     );
   });
 
@@ -663,7 +663,7 @@ describe.skipIf(process.platform === "win32")(
       `"${process.execPath}" -e "const c=require('child_process').spawn('sleep',['60'],{detached:true,stdio:'ignore'});require('fs').writeFileSync(process.argv[1],String(c.pid));c.on('exit',()=>process.exit())" "${pidFile}"`;
 
     async function startJob(jobs: JobManager): Promise<{ jobId: string; group: number }> {
-      const pidFile = join(scratchDir("infinitary-job-stop-"), "group");
+      const pidFile = join(scratchDir("miko-crew-job-stop-"), "group");
       const outcome = await jobs.run({
         ownerId: "t1",
         command: ownGroup(pidFile),
@@ -755,7 +755,7 @@ describe("a crewmate's shell from a Dock launch (the person's search path)", () 
   });
 
   it("finds the node the person's shell puts on the path, though the app's own path is the system folders", async () => {
-    const dir = scratchDir("infinitary-jobs-path-");
+    const dir = scratchDir("miko-crew-jobs-path-");
     const nvm = join(dir, "nvm", "bin");
     plantProgram(nvm, "node", "v99.0.0-planted");
     process.env.PATH = "/usr/bin:/bin";

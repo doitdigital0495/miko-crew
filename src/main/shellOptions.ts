@@ -128,7 +128,7 @@ export type ShellOptions = {
   /** This Mac's own name, which it joins another by. */
   deviceName: () => Promise<string>;
   /**
-   * The version of Infinitary this app is, which its window's connection
+   * The version of Miko Crew this app is, which its window's connection
    * tells the computer it controls (docs/devices.md, "Each copy's version").
    */
   appVersion?: string;

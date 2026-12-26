@@ -50,7 +50,7 @@ export type HomeUpkeep = {
     disconnectAccount: (accountId: string) => Promise<unknown>;
     accountHasActiveTurns: (accountId: string) => boolean;
   };
-  emit: (channel: "inf:models:changed", payload: { ok: true }) => void;
+  emit: (channel: "miko:models:changed", payload: { ok: true }) => void;
 };
 
 export type HomeForges = {
@@ -340,5 +340,5 @@ async function removeHere(options: HomeComputerOptions, accountId: string): Prom
 
 /** Tells the window and the pickers that the models on offer changed. */
 function modelsChanged(upkeep: HomeUpkeep): void {
-  upkeep.emit("inf:models:changed", { ok: true });
+  upkeep.emit("miko:models:changed", { ok: true });
 }

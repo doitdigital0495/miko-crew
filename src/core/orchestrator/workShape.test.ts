@@ -222,7 +222,7 @@ describe("the deliverable axis (Task B)", () => {
     const { taskId } = await supervisor.intake.commission({
       title: "Build the agreed iOS app card, Activity and tab fixes",
       intent: {
-        goal: "Build the approved INF-944 plan for the Infinitary iOS app as one change. Before deciding the action buttons, first show the captain a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
+        goal: "Build the approved INF-944 plan for the Miko Crew iOS app as one change. Before deciding the action buttons, first show the captain a playable preview comparing the Mac's row buttons with glass buttons on its own card, and build the buttons only after he picks.",
         userWords: "the action buttons are WAY too big... looking very odd on the phone.",
         constraints: [
           {
@@ -1118,7 +1118,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
       status: "idle",
       repoId: "repo-1",
       worktreeDir: "/work/part1",
-      branch: "inf/first-step",
+      branch: "miko/first-step",
       deviceId: "mini-1",
     });
     tasks.close(closed.id, { status: "done", reason: "landed", actor: "host" });
@@ -1132,12 +1132,12 @@ describe("branch_from a closed task whose work is still on another computer", ()
       status: "running",
       repoId: "repo-1",
       worktreeDir: "/work/part2",
-      branch: "inf/second-step",
+      branch: "miko/second-step",
       deviceId: "mini-1",
     });
     const refused = handOffShape(tasks, { branch_from: running.key }, "repo-1");
     expect(refused).toEqual({
-      refused: `branch_from ${running.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch inf/second-step, if it pushed it, in the brief for the new crewmate to start from. Or call again with branch_from once ${running.key}'s work is home and saved.`,
+      refused: `branch_from ${running.key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name its branch miko/second-step, if it pushed it, in the brief for the new crewmate to start from. Or call again with branch_from once ${running.key}'s work is home and saved.`,
     });
   });
 
@@ -1172,7 +1172,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
                 status: unstarted ? "queued" : status === "in-place" ? "running" : "idle",
                 repoId: "repo-1",
                 ...(copyless ? {} : { worktreeDir: `/work/${id}` }),
-                ...(hasBranch ? { branch: `inf/source-${cases}` } : {}),
+                ...(hasBranch ? { branch: `miko/source-${cases}` } : {}),
                 ...(elsewhere ? { deviceId: "mini-1" } : {}),
               });
               // Claimed for its start, with its working copy still being made.
@@ -1199,7 +1199,7 @@ describe("branch_from a closed task whose work is still on another computer", ()
               const home = present && !elsewhere && hasBranch;
               expect("refused" in start, where).toBe(!(home || saved));
               if (!("refused" in start))
-                expect(start.ref, where).toBe(home ? `inf/source-${cases - 1}` : keptRef);
+                expect(start.ref, where).toBe(home ? `miko/source-${cases - 1}` : keptRef);
               // Closed with its work only on another computer: it waits, never starts.
               const onItsWay = closed && present && elsewhere && !saved;
               expect(waits !== undefined, where).toBe(onItsWay);

@@ -17,8 +17,8 @@ export async function arrangeMacUpdates(
   targets?: Partial<Record<"stable" | "alpha", string | null>>,
   receipt = DIRECT_MAC_INSTALLATION,
 ) {
-  const health = await launched.page.evaluate(() => window.infinitary.app.healthcheck());
-  const output = scratchDir("inf-mac-update-fixture-");
+  const health = await launched.page.evaluate(() => window.mikocrew.app.healthcheck());
+  const output = scratchDir("miko-mac-update-fixture-");
   await build({
     configFile: false,
     logLevel: "silent",
@@ -45,8 +45,8 @@ export async function arrangeMacUpdates(
         args.receipt,
       );
       Object.assign(globalThis.__macUpdateFixture.targets, args.targets);
-      ipcMain.removeHandler("inf:app:healthcheck");
-      ipcMain.handle("inf:app:healthcheck", () => ({ ...args.health, version: args.version }));
+      ipcMain.removeHandler("miko:app:healthcheck");
+      ipcMain.handle("miko:app:healthcheck", () => ({ ...args.health, version: args.version }));
     },
     {
       module: join(output, "fixture.cjs"),

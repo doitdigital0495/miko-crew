@@ -131,7 +131,7 @@ describe("onePasswordIntegration", () => {
       vaults: [
         {
           id: "v-staging",
-          name: "Infinitary Staging",
+          name: "Miko Crew Staging",
           items: [
             {
               id: "i-grafana",
@@ -168,7 +168,7 @@ describe("onePasswordIntegration", () => {
     const connected = await binding.connect(Buffer.from(TOKEN_1, "utf8"));
     expect(connected.connected).toBe(true);
     expect(connected.multiVault).toBe(true);
-    expect(connected.vaults.map((v) => v.name)).toEqual(["Infinitary Staging", "Extra Vault"]);
+    expect(connected.vaults.map((v) => v.name)).toEqual(["Miko Crew Staging", "Extra Vault"]);
 
     const rows = binding.connections();
     expect(rows).toHaveLength(1);
@@ -184,12 +184,12 @@ describe("onePasswordIntegration", () => {
 
     // Resolve op:// reference to IDs without returning any value.
     const resolved = await binding.resolveReference(
-      "op://Infinitary Staging/Grafana Read-Only/API/credential",
+      "op://Miko Crew Staging/Grafana Read-Only/API/credential",
     );
     expect(resolved).toEqual({
       connection: "c-op-test-1",
       vaultId: "v-staging",
-      vaultName: "Infinitary Staging",
+      vaultName: "Miko Crew Staging",
       itemId: "i-grafana",
       itemName: "Grafana Read-Only",
       fieldId: "f-token",
@@ -218,7 +218,7 @@ describe("onePasswordIntegration", () => {
     expect(await binding.linkedSource.read({ source: "onepassword", ...resolved })).toBeUndefined();
     await expect(binding.listVaults()).rejects.toThrow(/paused/i);
     await expect(
-      binding.resolveReference("op://Infinitary Staging/Grafana Read-Only/API/credential"),
+      binding.resolveReference("op://Miko Crew Staging/Grafana Read-Only/API/credential"),
     ).rejects.toThrow(/paused/i);
     setPaused(false);
 
@@ -297,7 +297,7 @@ async function backupWithLink() {
   const target = {
     source: "onepassword" as const,
     vaultId: "v-staging",
-    vaultName: "Infinitary Staging",
+    vaultName: "Miko Crew Staging",
     itemId: "i-grafana",
     itemName: "Grafana Read-Only",
     fieldId: "f-token",

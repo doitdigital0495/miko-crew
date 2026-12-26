@@ -192,7 +192,7 @@ export class DeviceUpdateNudge {
         if (device.inReach)
           this.options.broadcastEvent({
             type: "firstmate_note",
-            text: `${deviceLabel(device)} runs ${HERE.this}'s version of Infinitary now.`,
+            text: `${deviceLabel(device)} runs ${HERE.this}'s version of Miko Crew now.`,
           });
       }
       this.raised.delete(deviceId);
@@ -283,7 +283,7 @@ export class DeviceUpdateNudge {
       this.forget(deviceId, "this build did not start there");
       return;
     }
-    // Only a Mac builds Infinitary from code: Devices' row says so on Match.
+    // Only a Mac builds Miko Crew from code: Devices' row says so on Match.
     if (!buildsSourceThere(device.system)) {
       // i18n-exempt: why it forgot the card, for the log, never shown
       this.forget(deviceId, "it cannot build source");

@@ -476,7 +476,7 @@ describe("Google's MCP servers", () => {
   });
 
   // INF-9048, the captain's answer "Always allow this tool: one question per send after one
-  // click": Infinitary keeps each Always choice it sends to Gmail's question, Settings shows it
+  // click": Miko Crew keeps each Always choice it sends to Gmail's question, Settings shows it
   // under the action, and signing out forgets it, since Gmail may ask again then.
   it("keeps the Always choice sent to Gmail's send question for Settings, and forgets it at sign-out", async () => {
     const world = await signedIn();
@@ -524,7 +524,7 @@ describe("Google's MCP servers", () => {
         at: world.clock.now,
       },
     ]);
-    // Gmail keeps it: the next send runs after Infinitary's own click, with no question of Gmail's.
+    // Gmail keeps it: the next send runs after Miko Crew's own click, with no question of Gmail's.
     expect((await sendOnce("Paid: invoice 2215")).outcome).toEqual({ kind: "ran" });
     expect(google.sent.map((message) => message.subject)).toEqual([
       "Paid: invoice 2214",

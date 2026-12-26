@@ -103,10 +103,10 @@ function sequences(length: number): Press[][] {
 
 test("a crewmate's card opens the account's reader sheet filled in, and only Run it and save sets it", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", [ACCESS]);
-  bridge.answer("inf:quota:snapshot", NOT_MEASURED);
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("miko:accounts:list", [ACCESS]);
+  bridge.answer("miko:quota:snapshot", NOT_MEASURED);
+  bridge.answer("miko:quota:opened", null);
+  bridge.answer("miko:cards:act", {
     effect: {
       kind: "open",
       target: "subscriptions",
@@ -114,11 +114,11 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
       readerCommand: COMMAND,
     },
   });
-  bridge.answer("inf:accounts:allowance-reader-check", {
+  bridge.answer("miko:accounts:allowance-reader-check", {
     ok: true,
     windows: [{ id: "seven_day", label: "weekly", percentRemaining: 62 }],
   });
-  bridge.answer("inf:accounts:allowance-reader", { ok: true });
+  bridge.answer("miko:accounts:allowance-reader", { ok: true });
   await openSize();
   await openWindow(bridge);
 
@@ -135,7 +135,7 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
     .element(page.getByRole("tab", { name: "Intelligence", exact: true, selected: true }))
     .toBeVisible();
   expect(document.activeElement).toBe(field());
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([]);
 
   // Section: every sequence of up to three other presses from the filled
   // sheet leaves the reader unset.
@@ -148,7 +148,7 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
         await settle();
       }
       tried += 1;
-      expect(bridge.requests("inf:accounts:allowance-reader"), run.join(" ")).toEqual([]);
+      expect(bridge.requests("miko:accounts:allowance-reader"), run.join(" ")).toEqual([]);
     }
   expect(tried).toBe(6 + 36 + 216);
 
@@ -158,9 +158,9 @@ test("a crewmate's card opens the account's reader sheet filled in, and only Run
   await expect
     .poll(() => sheet()?.querySelector("[data-reader-approve]")?.textContent)
     .toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([]);
   button("approve")?.click();
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
+  expect(bridge.requests("miko:accounts:allowance-reader")).toEqual([[ACCESS.id, COMMAND]]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 120_000);

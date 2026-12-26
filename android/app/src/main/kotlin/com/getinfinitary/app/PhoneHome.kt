@@ -90,7 +90,7 @@ class PhoneHome(
     val sshNearby = SshNearby(context, scope)
 
     /**
-     * Join by its address's steps: the phone signs in with its own key, asks the open Infinitary there for a link, and
+     * Join by its address's steps: the phone signs in with its own key, asks the open Miko Crew there for a link, and
      * joins with it as with a scanned code, typed address first. The link is never shown.
      */
     val address = AddressJoinSteps(

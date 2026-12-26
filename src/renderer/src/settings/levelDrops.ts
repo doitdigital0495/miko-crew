@@ -84,7 +84,7 @@ export function chipDisplayParts(model: Pick<SlotModelView, "providerLabel" | "l
 }
 
 /**
- * Show the first two pinned models in the order Infinitary tries them.
+ * Show the first two pinned models in the order Miko Crew tries them.
  */
 export function alwaysUseBanner(first: string, second?: string): string {
   return second === undefined

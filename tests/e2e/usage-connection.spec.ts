@@ -75,7 +75,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
   const collector = await startCollector();
   const { arrived, url, host } = collector;
   let custody: Map<CustodySlot, Buffer> = new Map();
-  const userDataDir = scratchDir("infinitary-usage-connection-");
+  const userDataDir = scratchDir("miko-crew-usage-connection-");
   let launched: Awaited<ReturnType<typeof launchSecrets>> | undefined = await launchSecrets({
     userDataDir,
   });
@@ -129,7 +129,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).some(
+            (await page.evaluate(() => window.mikocrew.cards.list())).some(
               (card) => card.title === MOCK_ANSWER_TITLE,
             ),
           { timeout: 30_000 },
@@ -218,7 +218,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
   }
 });
 
-/** A key of a shape Infinitary recognizes, made up for the run. */
+/** A key of a shape Miko Crew recognizes, made up for the run. */
 const KEY = "sk-ant-api03-invented-example-key";
 /** The task the first mate commissions, whose crewmate takes its own turn. */
 const CREW_TITLE = "Count the idle meter's minutes";
@@ -260,7 +260,7 @@ function eventsNamed(arrived: Arrived[], name: string): Record<string, string>[]
 
 /** How many answer cards the first mate has shown. */
 async function answers(page: LaunchedApp["page"]): Promise<number> {
-  return (await page.evaluate(() => window.infinitary.cards.list())).filter(
+  return (await page.evaluate(() => window.mikocrew.cards.list())).filter(
     (card) => card.title === MOCK_ANSWER_TITLE,
   ).length;
 }
@@ -281,7 +281,7 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
   test.setTimeout(5 * 60_000);
   const collector = await startCollector();
   const { arrived, url, host } = collector;
-  const userDataDir = scratchDir("infinitary-usage-words-");
+  const userDataDir = scratchDir("miko-crew-usage-words-");
   let launched: Awaited<ReturnType<typeof launchSecrets>> | undefined = await launchSecrets({
     userDataDir,
   });
@@ -434,7 +434,7 @@ test("a turn on Claude's own client carries its prompts and replies too", async 
         () =>
           page.evaluate(
             (endpoint) =>
-              window.infinitary.settings
+              window.mikocrew.settings
                 .saveUsageConnection({ endpoint, format: "standard", headers: [], words: true })
                 .then((answer) => answer.saved)
                 .catch(() => false),

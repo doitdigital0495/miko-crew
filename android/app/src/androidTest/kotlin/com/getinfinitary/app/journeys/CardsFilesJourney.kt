@@ -16,7 +16,7 @@ import java.security.MessageDigest
  * more fold to three rows and a counting row with Show all, and no Save all.
  *
  * Data: the harbour answer note's five files, real copies the test home's core keeps and serves through its own
- * `inf:cards:file` read, with their names and sizes as the computer words them; the tide table takes two pieces.
+ * `miko:cards:file` read, with their names and sizes as the computer words them; the tide table takes two pieces.
  * Completion: the rows fold and open; a held read shows progress and Cancel, and folding keeps that row and its Cancel;
  * Cancel stops it; a refused read keeps the row's name and size and shows the computer's words; the PDF opens in another
  * app's window, and Back takes it to its row; the two-piece tide table opens whole, its copy matching the table's sha256.
@@ -54,7 +54,7 @@ class CardsFilesJourney : TalkJourney() {
         requireThat(wordsIn(reveal(toggle, "the files' Show fewer")) == "Show fewer", "Opened, the toggle reads Show fewer")
 
         // The computer holds the fourth file's read: its row shows progress and Cancel, and folding keeps that row.
-        home("hold-card-action", body = """{"channel":"inf:cards:file"}""")
+        home("hold-card-action", body = """{"channel":"miko:cards:file"}""")
         open(lines[3])
         home("card-action-held")
         val survey = row(lines[3])
@@ -71,7 +71,7 @@ class CardsFilesJourney : TalkJourney() {
         noCopies("Cancel left the survey's part file")
 
         // The computer holds the tide table's second piece: the first is written, and Cancel removes it while held.
-        home("hold-card-action", body = """{"channel":"inf:cards:file","from":1048576}""")
+        home("hold-card-action", body = """{"channel":"miko:cards:file","from":1048576}""")
         open(lines[1])
         home("card-action-held")
         requireSoon("The first piece waits in its part file") { copies().any { it.name == ".part" } }
@@ -82,7 +82,7 @@ class CardsFilesJourney : TalkJourney() {
 
         // The computer refuses the next read: the row keeps its name and size and says why, in the computer's words.
         val refusal = "The app no longer keeps tide-table.csv: its card copies were removed. Ask for the file again."
-        home("refuse-next-change", body = JSONObject().put("channel", "inf:cards:file").put("words", refusal).toString())
+        home("refuse-next-change", body = JSONObject().put("channel", "miko:cards:file").put("words", refusal).toString())
         open(lines[1])
         requireSoon("The refused row says the computer's words") {
             wordsIn(row(lines[1]).findObject(By.res("card-file-failure"))) == refusal

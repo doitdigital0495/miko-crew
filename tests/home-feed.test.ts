@@ -39,7 +39,7 @@ function sha(bytes: Buffer | string): string {
 
 function buildBundle(version: string): Bundle {
   const names = expectedAssetNames(version);
-  const root = scratchDir("inf-home-feed-bundle-");
+  const root = scratchDir("miko-home-feed-bundle-");
   const inputs = join(root, "in");
   const out = join(root, "out");
   mkdirSync(inputs);
@@ -95,7 +95,7 @@ async function repack(
   skip: string[] = [],
 ) {
   const archiveName = `infinitary-${version}-downloads.tar.gz`;
-  const work = scratchDir("inf-home-feed-repack-");
+  const work = scratchDir("miko-home-feed-repack-");
   writeFileSync(join(work, "a.tgz"), bundle.get(archiveName) as Buffer);
   await run("tar", ["-xzf", join(work, "a.tgz"), "-C", work]);
   change(work);
@@ -167,7 +167,7 @@ async function standIn() {
   servers.push(server);
   await new Promise<void>((ready) => server.listen(0, "127.0.0.1", ready));
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  const base = join(scratchDir("inf-home-feed-base-"), "infinitary-fork");
+  const base = join(scratchDir("miko-home-feed-base-"), "infinitary-fork");
   served.root = join(base, "downloads");
   const env = {
     ...hostEnv(),
@@ -238,7 +238,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
     expect(check.code).toBe(0);
   });
 
-  it("mirrors a release made before the rename under its Infinitary names, and one made after under the name setting's", async () => {
+  it("mirrors a release made before the rename under its older names, and one made after under Miko Crew's", async () => {
     const home = await standIn();
     const version = "0.8.19-alpha.9001";
     const now = expectedAssetNames(version);
@@ -802,7 +802,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
 
   it("refuses a base folder inside the app's data folder", async () => {
     const home = await standIn();
-    const scratchHome = scratchDir("inf-home-feed-home-");
+    const scratchHome = scratchDir("miko-home-feed-home-");
     const base = join(scratchHome, ".config/infinitary/feed");
     const env = {
       ...home.env,

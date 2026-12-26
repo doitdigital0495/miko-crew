@@ -16,7 +16,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>What Infinitary is | Infinitary</title>"
+    "body": "<title>What Miko Crew is | Miko Crew</title>"
   },
   "/install/": {
     "status": 200,
@@ -35,7 +35,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>Install | Infinitary</title>"
+    "body": "<title>Install | Miko Crew</title>"
   },
   "/no-such-page/": {
     "status": 404,
@@ -54,7 +54,7 @@
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY"
     },
-    "body": "<title>404 | Infinitary</title>"
+    "body": "<title>404 | Miko Crew</title>"
   },
   "plain-http": {
     "status": 301,

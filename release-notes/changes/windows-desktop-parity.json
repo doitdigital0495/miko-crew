@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "cards",
       "title": "Clicking a notification opens its card",
-      "body": "When you click a notification about a card, Infinitary comes to the front with that card showing, rather than whichever card you last looked at.",
+      "body": "When you click a notification about a card, Miko Crew comes to the front with that card showing, rather than whichever card you last looked at.",
       "noPicture": "The change is what a click on a system notification opens, which a still of the window before and after cannot show.",
       "provenance": { "origin": "change" }
     }

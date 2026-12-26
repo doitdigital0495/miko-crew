@@ -100,7 +100,7 @@ export function automationFilesOf(services: Pick<CoreServices, "projectFiles">) 
 }
 
 /**
- * The captain's Apply of a file rule's waiting change (`inf:automation:apply`):
+ * The captain's Apply of a file rule's waiting change (`miko:automation:apply`):
  * the rule as it stands after, or none once the change removed it.
  */
 export async function automationApplyOf(

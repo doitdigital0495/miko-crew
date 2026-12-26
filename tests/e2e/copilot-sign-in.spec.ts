@@ -174,7 +174,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
     await expect(step).toHaveCount(0);
     await expect(chip).toBeVisible();
     await expect(gate.getByRole("alert")).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.accounts.list())).toEqual([]);
+    expect(await page.evaluate(() => window.mikocrew.accounts.list())).toEqual([]);
 
     await setStandIn(launched, { expiresIn: 2 });
     await pressKey(chip, "Enter");
@@ -188,7 +188,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.accounts.list())).map(
+          (await page.evaluate(() => window.mikocrew.accounts.list())).map(
             ({ providerId, label }) => ({ providerId, label }),
           ),
         { timeout: 20_000 },
@@ -202,7 +202,7 @@ test("the first screen's Copilot chip goes straight to the code, by keys, throug
 
 test("signing in again to a GitHub Enterprise Copilot account asks nothing it already knows", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-copilot-");
+  const userDataDir = scratchDir("miko-crew-copilot-");
   const accountId = "acct_copilot_enterprise";
   const authPath = join(userDataDir, "accounts", COPILOT_PROVIDER_ID, accountId, "auth.json");
   seedAccountStore(userDataDir, COPILOT_PROVIDER_ID, accountId, { recursive: true, mode: 0o700 });

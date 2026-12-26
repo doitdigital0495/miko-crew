@@ -7,15 +7,15 @@ source:
   "#make-an-automation":
     "84dbb4621596ed55"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "5001ce5c4ec0117f"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
-    "6d32cdeb12e0cfbb"
-  "#when-infinitary-is-closed":
-    "75c517d6a88b9a2d"
+    "48993142a00d0393"
+  "#when-miko-crew-is-closed":
+    "bbb82cdda11cd6d3"
   "#history":
     "2bf386bd4c89b88d"
   "#what-its-tasks-bring-you":
@@ -74,7 +74,7 @@ No se envía nada.
 - **Una vez** se ejecuta en una fecha y hora.
 - **Cuando pasa algo** se ejecuta cada vez que pasa algo nuevo, como **Una tarea se cierra**, **El trabajo llega a un tag**, o un evento de algo que conectaste en Configuración.
 
-**El trabajo llega a un tag** ocurre cuando uno de los tags de tu proyecto contiene todo el trabajo fusionado de las tareas que nombras, y dice qué tag es. Puedes dar un patrón de nombre de tag, como `^v[0-9]`, para que solo cuenten los tags cuyo nombre coincide. Infinitary mira cada 5 minutos, y un tag creado mientras la app estaba cerrada cuenta en la siguiente revisión.
+**El trabajo llega a un tag** ocurre cuando uno de los tags de tu proyecto contiene todo el trabajo fusionado de las tareas que nombras, y dice qué tag es. Puedes dar un patrón de nombre de tag, como `^v[0-9]`, para que solo cuenten los tags cuyo nombre coincide. Miko Crew mira cada 5 minutos, y un tag creado mientras la app estaba cerrada cuenta en la siguiente revisión.
 
 Una automatización diaria o semanal conserva la **Zona horaria** que elijas, así que se ejecuta a la misma hora dondequiera que esté tu computadora.
 
@@ -115,19 +115,19 @@ Una automatización que se repite y que tu primer oficial crea por su cuenta esp
 
 Un proyecto puede guardar automatizaciones junto a su código, en una carpeta `.infinitary` en la raíz de su repositorio.
 Cada automatización son dos archivos en `.infinitary/rules`: un archivo `.json` con su nombre y cuándo se ejecuta, y un archivo `.md` con su mensaje.
-Infinitary los lee de la rama predeterminada del proyecto y los muestra en **Configuración → Automatización**, con el archivo y la versión de la que vienen.
+Miko Crew los lee de la rama predeterminada del proyecto y los muestra en **Configuración → Automatización**, con el archivo y la versión de la que vienen.
 
 - Una automatización nueva desde los archivos de un proyecto empieza como borrador y solo se ejecuta cuando la activas.
 - Para cambiar su nombre, sus horas o su mensaje, cambia sus archivos en la rama predeterminada.
   **Configuración** los muestra pero no los edita.
 - Un cambio que fusionaste tú mismo se aplica de inmediato.
   Cualquier otro cambio espera: la automatización muestra **Antes**, **Después** y **Aplicar**, y sigue ejecutando lo que aprobaste hasta que eliges **Aplicar**.
-- Un archivo que Infinitary no puede usar aparece en la página del proyecto en **Configuración → Proyectos**, y la automatización que declara conserva su última versión aplicada.
+- Un archivo que Miko Crew no puede usar aparece en la página del proyecto en **Configuración → Proyectos**, y la automatización que declara conserva su última versión aplicada.
 
-## Cuando Infinitary está cerrado {#when-infinitary-is-closed}
+## Cuando Miko Crew está cerrado {#when-miko-crew-is-closed}
 
-Las automatizaciones solo se ejecutan mientras Infinitary está abierto y la computadora está despierta.
-Si pasa una hora mientras está cerrado, la automatización se ejecuta una vez cuando Infinitary vuelve a abrirse, y la indicación dice cuántas veces se perdió.
+Las automatizaciones solo se ejecutan mientras Miko Crew está abierto y la computadora está despierta.
+Si pasa una hora mientras está cerrado, la automatización se ejecuta una vez cuando Miko Crew vuelve a abrirse, y la indicación dice cuántas veces se perdió.
 
 ## Historial {#history}
 

@@ -17,7 +17,7 @@ import { openWindow } from "./window";
 
 function turnsWith(bridge: FakeBridge, marker: string) {
   return bridge
-    .requests("inf:converse")
+    .requests("miko:converse")
     .map(([turn]) => turn)
     .filter((turn) => (typeof turn === "string" ? turn : (turn.text ?? "")).includes(marker));
 }
@@ -52,7 +52,7 @@ const chips = () => document.querySelectorAll("[data-voice-input-attachment]");
 
 test("nothing typed or pasted in the message box disappears without being sent", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("miko:converse", { ok: true });
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
   const png = await picturePng();

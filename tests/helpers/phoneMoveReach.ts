@@ -55,11 +55,11 @@ export function phoneMoveReachControls(home: PhoneMoveReachHome) {
   };
   return {
     /**
-     * Hands the phone's `inf:view:answer` to these asks too; the core's own window asks hold none of their ids, and
+     * Hands the phone's `miko:view:answer` to these asks too; the core's own window asks hold none of their ids, and
      * answer it as they answer any other.
      */
     heard(channel: string, args: unknown, actor: unknown): void {
-      if (channel !== "inf:view:answer" || !Array.isArray(args)) return;
+      if (channel !== "miko:view:answer" || !Array.isArray(args)) return;
       const [id, answer] = args as [unknown, unknown];
       if (typeof id === "string")
         windows.answered(id, answer, actor as Parameters<typeof windows.answered>[2]);

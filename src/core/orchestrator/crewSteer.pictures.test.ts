@@ -69,12 +69,12 @@ async function placed(fields: Parameters<typeof workComputer>[2]) {
  */
 async function waitingTask() {
   const crewmate = fakeCrewmate();
-  const mini = scratchDir("infinitary-mini-handover-");
+  const mini = scratchDir("miko-crew-mini-handover-");
   const sourceFile = vi.fn(async (_device: string, _task: string, file: string, from: string) => {
     copyFileSync(from, join(mini, file));
     return join(mini, file);
   });
-  const work = scratchDir("infinitary-mini-work-");
+  const work = scratchDir("miko-crew-mini-work-");
   const h = setup(crewmate, {
     machines: workComputer(MINI, "Studio Mac mini", {
       sourceFile,
@@ -163,13 +163,13 @@ describe("a first mate steer's pictures past the riding count", () => {
         response: { mode: "guidance-only" },
         ...shown(sixPictures()),
       }),
-    ).rejects.toThrow("Update Infinitary on the work computer before it can receive");
+    ).rejects.toThrow("Update Miko Crew on the work computer before it can receive");
     await expect(
       h.supervisor.steer.steerAfterFiles("t-source", h.taskId, "compare these", {
         response: { mode: "guidance-only" },
         ...shown(sixPictures()),
       }),
-    ).rejects.toThrow("Update Infinitary on the work computer before it can receive");
+    ).rejects.toThrow("Update Miko Crew on the work computer before it can receive");
 
     // Refused before the lane changes: no stuck message is released, no files line is written.
     expect(unstick).not.toHaveBeenCalled();
@@ -286,7 +286,7 @@ describe("a first mate steer's pictures past the riding count", () => {
         response: { mode: "guidance-only" },
         ...shown(sixPictures()),
       }),
-    ).rejects.toThrow("Update Infinitary on the work computer before it can receive");
+    ).rejects.toThrow("Update Miko Crew on the work computer before it can receive");
 
     expect(unstick).not.toHaveBeenCalled();
     expect(h.supervisor.steer.handingOver(h.taskId)).toBe(false);

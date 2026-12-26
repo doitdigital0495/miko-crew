@@ -1,13 +1,13 @@
 /*
- * The docs site in Infinitary's own look (docs/docs-site.md, "The look").
+ * The docs site in Miko Crew's own look (docs/docs-site.md, "The look").
  * The colors and the two faces come from the design system's token files by
  * path, so this sheet copies no value a token defines: it only says which
  * token each of Starlight's own names takes. Dark is the default; light
  * follows the visitor's system or choice, through the same data-theme="light"
  * the tokens already answer to.
  */
-@import "../../../.claude/skills/infinitary-design/tokens/colors.css";
-@import "../../../.claude/skills/infinitary-design/tokens/fonts.css";
+@import "../../../.claude/skills/miko-crew-design/tokens/colors.css";
+@import "../../../.claude/skills/miko-crew-design/tokens/fonts.css";
 /*
  * The type tokens give each script Space Grotesk does not draw the visitor's
  * own typeface for it, by the page's lang, with tracking at zero
@@ -15,7 +15,7 @@
  * of Starlight's, so only their custom properties and Arabic's zero tracking
  * reach the site, never the app window's own body and link rules.
  */
-@import "../../../.claude/skills/infinitary-design/tokens/typography.css" layer(starlight.base.tokens);
+@import "../../../.claude/skills/miko-crew-design/tokens/typography.css" layer(starlight.base.tokens);
 
 :root,
 :root[data-theme="light"] {

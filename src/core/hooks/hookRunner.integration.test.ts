@@ -17,7 +17,7 @@ import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
  */
 
 const windows = process.platform === "win32";
-const work = scratchDir("inf-hook-runner-");
+const work = scratchDir("miko-hook-runner-");
 const unique = randomUUID().slice(0, 8);
 
 function crew(command: string, event: HookRun["event"], organization: boolean): CrewHooks {
@@ -69,7 +69,7 @@ async function expectWent(command: string, words?: string) {
 }
 
 describe.runIf(windows)("a hook on Windows, under cmd.exe", () => {
-  const absent = `C:\\Program Files\\Infinitary hook test ${unique}\\command-guard.exe`;
+  const absent = `C:\\Program Files\\Miko Crew hook test ${unique}\\command-guard.exe`;
   const warn = join(work, "warn.cmd");
   const deny = join(work, "deny.cmd");
   writeFileSync(warn, "@echo off\r\necho this repository builds with make 1>&2\r\nexit /b 1\r\n");

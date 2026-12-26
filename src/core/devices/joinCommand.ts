@@ -59,7 +59,7 @@ import {
  *   else from this Mac with the same link (`FETCH_APP_PATH`). It unpacks it
  *   and has it join with `--fetched`, so the person is not asked twice. Both
  *   Macs then run the same version and need only the same network. On Linux
- *   it joins with an Infinitary installed there, or installs the Ubuntu
+ *   it joins with a Miko Crew installed there, or installs the Ubuntu
  *   package first on Ubuntu 24.04 and 26.04, before it gets the AppImage
  *   (INF-1181).
  *
@@ -87,7 +87,7 @@ export type JoinCommandInput = {
    */
   download?: UpdateDownload & { expiresAt: number };
   /**
-   * This computer's version, which an Infinitary already installed on a
+   * This computer's version, which a Miko Crew already installed on a
    * Linux computer must be to join with it (captain's pick on INF-1181).
    */
   version: string;
@@ -105,7 +105,7 @@ export type JoinCommandInput = {
   /**
    * On a Windows home, where this user keeps their per-user programs
    * (`%LOCALAPPDATA%`): the command for another user here is a line for
-   * PowerShell that starts that user's own Infinitary at the same place in
+   * PowerShell that starts that user's own Miko Crew at the same place in
    * their own folder (`anotherWindowsUserCommand`).
    */
   windows?: { localAppData: string };
@@ -122,7 +122,7 @@ export function powerShellWord(text: string): string {
 
 /**
  * The line another Windows user on this PC runs in PowerShell (docs/helper.md,
- * "Another user here"). Windows installs Infinitary for each user in their
+ * "Another user here"). Windows installs Miko Crew for each user in their
  * own `%LOCALAPPDATA%\Programs`, which no other user may read, so the line
  * names the program at the same place in the folder of whoever runs it,
  * never this user's own. The program asks its question in that PowerShell
@@ -281,7 +281,7 @@ function needArms(): string {
   return [...specific, ...any].join(" ");
 }
 
-/** The words for an installed Infinitary of another version, with the line that updates it; said in parts. */
+/** The words for an installed Miko Crew of another version, with the line that updates it; said in parts. */
 const OTHER_VERSION = otherVersion(NAME, VERSION, WHAT);
 
 /**
@@ -333,7 +333,7 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
  * `printf %b` reads it, `${15}` the line that updates an ARM64 Ubuntu package
  * there to it, or empty, and any later words are the link's other addresses.
  *
- * On Linux it first looks for an Infinitary installed there, which joins by
+ * On Linux it first looks for a Miko Crew installed there, which joins by
  * itself when it is this computer's version and stops with the line that
  * updates it when not; on Ubuntu 24.04 and 26.04 with none, after the yes it
  * gets the Ubuntu package from this computer and installs it with sudo, as
@@ -358,7 +358,7 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
  */
 const MAC_SCRIPT = [
   'L="$1"; N="$2"; A="$3"; H="$4"; P="$5"; C="$6"; D="$7"; S="$8"; E="$9"; V="${10}"; Q="${11}"; R="${12}"; O="${13}"; U="$(id -un)"; M="$(uname -m)"',
-  // Infinitary runs on a Mac, and on Linux with an x64 or ARM64 chip: any other computer stops here.
+  // Miko Crew runs on a Mac, and on Linux with an x64 or ARM64 chip: any other computer stops here.
   `case "$(uname -s)" in Darwin) K=/usr/bin/curl; W=macos; if [ "$M" = arm64 ]; then M=arm64; else M=x64; fi;; Linux) K="$(command -v curl)"; W=linux; case "$M" in x86_64|amd64) M=x64;; aarch64|arm64) M=arm64; Q="\${15}";; *) ${say(otherSystem())}; exit 1;; esac;; *) ${say(otherSystem())}; exit 1;; esac`,
   // Whether the account's programs keep running after it logs out.
   'lg() { loginctl show-user "$U" --property=Linger --value 2>/dev/null; }',
@@ -367,12 +367,12 @@ const MAC_SCRIPT = [
   // written where `--background` names): it stays on after this user logs out
   // where systemd lets this user say so, or it names the one line that does.
   `j() { b="$(mktemp 2>/dev/null)"; "$@" \${b:+--background "$b"} "$L"; r=$?; o="$(cat "$b" 2>/dev/null)"; [ -n "$b" ] && rm -f "$b"; if [ "$r" = 0 ] && [ "$W" = linux ] && { [ "$o" = running ] || [ "$o" = at-login ]; } && command -v loginctl >/dev/null 2>&1; then if [ "$(lg)" = yes ] || loginctl enable-linger --no-ask-password "$U" >/dev/null 2>&1; then ${say(afterLogout(USER, true))}; else ${say(afterLogout(USER, false))}; fi; fi; }`,
-  // An Infinitary installed on Linux - the Ubuntu package's program, or one on
+  // A Miko Crew installed on Linux - the Ubuntu package's program, or one on
   // the search path - joins by itself, asking its own yes, with nothing got
   // from this computer; one of another version stops with the line that
   // updates it (captain's picks on INF-1181).
   'I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v infinitary 2>/dev/null)"; fi; fi',
-  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#Infinitary }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W infinitary >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
+  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#Miko Crew }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W infinitary >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
   // Ubuntu 24.04 and 26.04 with none get the Ubuntu package, which keeps the
   // sandbox on and brings git and Xvfb, and install it with sudo, as adding
   // the computer by its address does; an account that may not stops here.
@@ -409,13 +409,13 @@ const MAC_SCRIPT = [
   // Stopped part way, as by Control-C, it leaves nothing it fetched.
   `trap 'rm -rf "$T"; exit 1' HUP INT TERM`,
   // What the home answered for a code it would not take, said as words, with nothing kept.
-  `refused() { if grep -q "\\"used\\"" "$T/f" 2>/dev/null; then ${say(commandUsed(NAME))}; elif grep -q "\\"expired\\"" "$T/f" 2>/dev/null; then if [ -n "$D" ]; then ${say(commandExpired(NAME, DOWNLOAD_COMMAND_LINK_TTL_MS))}; else ${say(commandExpired(NAME))}; fi; elif [ "$1" = 404 ]; then ${say(commandNothingToSend(NAME))}; elif [ "$1" = 401 ]; then ${say(commandClosed(NAME))}; else ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; fi; rm -rf "$T"; exit 1; }`,
+  `refused() { if grep -q "\\"used\\"" "$T/f" 2>/dev/null; then ${say(commandUsed(NAME))}; elif grep -q "\\"expired\\"" "$T/f" 2>/dev/null; then if [ -n "$D" ]; then ${say(commandExpired(NAME, DOWNLOAD_COMMAND_LINK_TTL_MS))}; else ${say(commandExpired(NAME))}; fi; elif [ "$1" = 404 ]; then ${say(commandNothingToSend(NAME))}; elif [ "$1" = 401 ]; then ${say(commandClosed(NAME))}; else ${say([`Could not get Miko Crew from ${NAME}.`, NOTHING_CHANGED])}; fi; rm -rf "$T"; exit 1; }`,
   // A size in the words a file's chip uses, as fileSizeWords says it.
   `z() { awk -v n="$1" 'BEGIN { if (n < 1024) printf "%d B", n; else if (n < 1048576) { k = int(n / 1024 + 0.5); if (k < 1) k = 1; printf "%d KB", k } else if (n < 1073741824) printf "%.1f MB", n / 1048576; else printf "%.1f GB", n / 1073741824 }'; }`,
   // Ubuntu gets the package from this computer, checks it again as root,
   // installs it, which turns linger on too, and joins with its program,
   // which asks nothing: the person said yes above.
-  `if [ -n "$Y" ]; then printf "%s" ${line(`Getting Infinitary from ${NAME}… `)}`,
+  `if [ -n "$Y" ]; then printf "%s" ${line(`Getting Miko Crew from ${NAME}… `)}`,
   `s="$(printf "{\\"code\\":\\"%s\\",\\"system\\":\\"linux\\",\\"chip\\":\\"%s\\",\\"package\\":\\"deb\\"}" "$C" "$M" | k -o "$T/f" -w "%{http_code} %header{${FETCH_APP_SHA256_HEADER}}" -H "Content-Type: application/json" --data-binary @- "https://$A${FETCH_APP_PATH}")"; h="\${s#* }"; s="\${s%% *}"`,
   'if [ "$s" != 200 ]; then echo; refused "$s"; fi',
   'F="$T/infinitary.deb"; mv "$T/f" "$F" || { echo; rm -rf "$T"; exit 1; }',
@@ -437,11 +437,11 @@ const MAC_SCRIPT = [
   'e="$(cat "$T/e" 2>/dev/null)"',
   `if [ "$e" = 0 ]; then echo ", done."; B="$(ls -d "$T"/*.app | head -n 1)"; elif [ "$e" = 7 ]; then echo; ${say([commandDownloadFallback(NAME, true)])}; else echo; ${say([commandDownloadFallback(NAME, false)])}; fi`,
   "fi",
-  `if [ -z "$B" ]; then printf "%s" ${line(`Getting Infinitary from ${NAME}… `)}`,
+  `if [ -z "$B" ]; then printf "%s" ${line(`Getting Miko Crew from ${NAME}… `)}`,
   `s="$(printf "{\\"code\\":\\"%s\\",\\"system\\":\\"%s\\",\\"chip\\":\\"%s\\"}" "$C" "$W" "$M" | k -o "$T/f" -w "%{http_code}" -H "Content-Type: application/json" --data-binary @- "https://$A${FETCH_APP_PATH}")"`,
   'if [ "$s" != 200 ]; then echo; refused "$s"; fi',
-  `if [ "$W" = linux ]; then B="$T/${LINUX_APP_FILE}"; mv "$T/f" "$B" && chmod 0700 "$B" || { echo; ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }; echo "done."`,
-  `else if [ "$(head -c 2 "$T/f")" = PK ]; then /usr/bin/ditto -x -k "$T/f" "$T"; else tar -xzf "$T/f" -C "$T"; fi || { echo; ${say([`Could not get Infinitary from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }`,
+  `if [ "$W" = linux ]; then B="$T/${LINUX_APP_FILE}"; mv "$T/f" "$B" && chmod 0700 "$B" || { echo; ${say([`Could not get Miko Crew from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }; echo "done."`,
+  `else if [ "$(head -c 2 "$T/f")" = PK ]; then /usr/bin/ditto -x -k "$T/f" "$T"; else tar -xzf "$T/f" -C "$T"; fi || { echo; ${say([`Could not get Miko Crew from ${NAME}.`, NOTHING_CHANGED])}; rm -rf "$T"; exit 1; }`,
   'rm -f "$T/f"; echo "done."',
   'B="$(ls -d "$T"/*.app | head -n 1)"; fi',
   "fi",

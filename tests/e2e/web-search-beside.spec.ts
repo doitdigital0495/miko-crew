@@ -62,7 +62,7 @@ test.afterEach(async () => {
 
 /** A project where it lives, a bare repository on this disk, and the home's clone of it. */
 function projectWithOrigin(): string {
-  const root = scratchDir("infinitary-e2e-web-search-beside-");
+  const root = scratchDir("miko-crew-e2e-web-search-beside-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -162,7 +162,7 @@ async function exaStandIn() {
 /** The home, and the Mac mini joined to it from a data folder of its own, in reach. */
 async function homeAndComputer(options: { codexThere?: boolean; scenarios?: boolean }) {
   process.env.PI_OFFLINE = "1";
-  const userDataDir = scratchDir("infinitary-e2e-web-search-beside-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-web-search-beside-home-");
   seedAccounts(userDataDir);
   const app = await launchApp({
     userDataDir,
@@ -172,8 +172,8 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
   });
   apps.push(app);
   const { page } = app;
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-e2e-web-search-beside-computer-");
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+  const dataDir = scratchDir("miko-crew-e2e-web-search-beside-computer-");
   const port = app.mockProvider?.port;
   if (!port) throw new Error("The stand-in provider did not start.");
   seedAccounts(dataDir, options.codexThere);
@@ -229,7 +229,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 }
 
 async function startedTask(page: Page, title: string): Promise<string> {
-  const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
+  const { tasks } = await page.evaluate(() => window.mikocrew.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);
   return task.id;
@@ -262,8 +262,8 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const { app, page, deviceId } = await homeAndComputer({ scenarios: true });
   const { repo } = await page.evaluate(
     async ({ path, device }) => {
-      const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
-      await window.infinitary.devices.runsOn(result.repo.id, device);
+      const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "website" });
+      await window.mikocrew.devices.runsOn(result.repo.id, device);
       return result;
     },
     { path: projectWithOrigin(), device: deviceId },
@@ -286,7 +286,7 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   const view = () =>
     page.evaluate(
       (taskId) =>
-        window.infinitary.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
+        window.mikocrew.tasks.board().then((board) => board.tasks.find((t) => t.id === taskId)),
       id,
     );
   await expect

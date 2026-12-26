@@ -1,4 +1,4 @@
-// Infinitary's own executables on a Mac (docs/run.md, "Opened while it
+// Miko Crew's own executables on a Mac (docs/run.md, "Opened while it
 // runs"): scripts/place-mac-app-launcher.mjs compiles this file for both
 // chips and puts it in the app twice at packaging - in place of Electron's
 // main executable, Contents/MacOS/<name>, and beside it as
@@ -8,7 +8,7 @@
 // Each starts the app exactly as Electron's own main executable does - the
 // standard streams steadied, Node.js alone only where the run-as-Node fuse
 // allows it, and otherwise the whole start handed to Electron Framework -
-// after one choice of file. macOS hands a click on Infinitary in the Dock,
+// after one choice of file. macOS hands a click on Miko Crew in the Dock,
 // Finder or Spotlight, and `open -a`, to a running copy that lives at the
 // app's bundle or runs the app's main executable. A start that never shows a
 // window (`<app> run`, `<app> work ...` and the short commands beside them,
@@ -90,7 +90,7 @@ static bool own_file(char out[PATH_MAX]) {
 // returns only when macOS refused, and the start then goes on where it is.
 static void move_to(const char *file, char *argv[]) {
   execv(file, argv);
-  fprintf(stderr, "Infinitary: could not start from %s: %s\n", file, strerror(errno));
+  fprintf(stderr, "Miko Crew: could not start from %s: %s\n", file, strerror(errno));
 }
 
 // Gives this copy the app's own info and names `file` as the place macOS
@@ -125,7 +125,7 @@ static bool live_at(const char *file, const char *app) {
       [(NSMutableDictionary *)info setObject:path forKey:@"LSBundlePath"];
       return true;
     } @catch (NSException *refused) {
-      fprintf(stderr, "Infinitary: starting from the app's main executable instead: %s\n",
+      fprintf(stderr, "Miko Crew: starting from the app's main executable instead: %s\n",
               refused.reason.UTF8String ?: "its info could not change");
       return false;
     }
@@ -173,7 +173,7 @@ int main(int argc, char *argv[]) {
   void *framework = dlopen("@executable_path/../Frameworks/Electron Framework.framework/Electron Framework",
                            RTLD_NOW | RTLD_GLOBAL);
   if (framework == NULL) {
-    fprintf(stderr, "Infinitary could not load Electron Framework: %s\n", dlerror());
+    fprintf(stderr, "Miko Crew could not load Electron Framework: %s\n", dlerror());
     return 1;
   }
 
@@ -187,7 +187,7 @@ int main(int argc, char *argv[]) {
 
   int (*electron_main)(int, char **) = (int (*)(int, char **))dlsym(framework, "ElectronMain");
   if (electron_main == NULL) {
-    fprintf(stderr, "Infinitary could not start Electron: %s\n", dlerror());
+    fprintf(stderr, "Miko Crew could not start Electron: %s\n", dlerror());
     return 1;
   }
   return electron_main(argc, argv);

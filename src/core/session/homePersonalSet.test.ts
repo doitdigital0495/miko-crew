@@ -24,7 +24,7 @@ describe("hook copies in the personal set", () => {
   );
 
   function homeSet(personal: boolean) {
-    const home = scratchDir("infinitary-personal-hooks-");
+    const home = scratchDir("miko-crew-personal-hooks-");
     mkdirSync(join(home, ".claude", "skills", "review"), { recursive: true });
     writeFileSync(
       join(home, ".claude", "skills", "review", "SKILL.md"),

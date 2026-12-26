@@ -324,9 +324,9 @@ describe("a picture on a computer that runs work", () => {
     const input = {
       ask: async (channel: string, args: Record<string, unknown>) => {
         asked.push(
-          channel === "inf:work:image-usage" ? `${channel} ${String(args.accountId)}` : channel,
+          channel === "miko:work:image-usage" ? `${channel} ${String(args.accountId)}` : channel,
         );
-        if (channel === "inf:work:image-choice") {
+        if (channel === "miko:work:image-choice") {
           if (answer instanceof Error) throw answer;
           return answer;
         }
@@ -364,7 +364,7 @@ describe("a picture on a computer that runs work", () => {
       const generate = conversationImages(host, spec(["generate_image"]), input);
       const made = await generate?.({ prompt: "A fox", path: "fox.png" });
       expect(bound).toEqual([]);
-      expect(asked[0]).toBe("inf:work:image-choice");
+      expect(asked[0]).toBe("miko:work:image-choice");
       expect(made).toMatchObject({ isError: true });
       expect(made?.text).toContain(words);
     }
@@ -467,6 +467,6 @@ describe("a picture on a computer that runs work", () => {
     expect(bound).toEqual(["acct-codex"]);
     expect(opened.map((each) => each.model)).toEqual([cheapest]);
     // One ask before the one account's request, and the usage booked at the home.
-    expect(asked).toEqual(["inf:work:image-choice", "inf:work:image-usage acct-codex"]);
+    expect(asked).toEqual(["miko:work:image-choice", "miko:work:image-usage acct-codex"]);
   });
 });

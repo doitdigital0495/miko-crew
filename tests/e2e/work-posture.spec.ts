@@ -43,7 +43,7 @@ test("a background job keeps both indicators active alongside a question; its ex
     const key = await taskKey(page, WORK_POSTURE_MARKER);
     const posture = () =>
       page.evaluate(
-        async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),
+        async (key) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === key),
         key,
       );
     await expect.poll(async () => (await posture())?.activity, { timeout: 30_000 }).toBe("idle");
@@ -89,7 +89,7 @@ test("a background job keeps both indicators active alongside a question; its ex
       /0 working.*1 idle/,
     );
     expect(
-      (await app.page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (await app.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
         (t) => t.key === key,
       )?.workPosture,
     ).toEqual({ state: "idle", reason: "captain" });
@@ -108,7 +108,7 @@ test("both visible indicators stay hot for a background job and cool when no wor
     const key = await taskKey(page, `${WORK_POSTURE_MARKER} ${WORK_POSTURE_QUIET_MARKER}`);
     const task = () =>
       page.evaluate(
-        async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),
+        async (key) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === key),
         key,
       );
     await expect.poll(async () => (await task())?.activity, { timeout: 30_000 }).toBe("idle");
@@ -174,7 +174,7 @@ test("both visible indicators stay hot for a background job and cool when no wor
  * parts show in the crew status the first mate is served.
  */
 test("each task's status moves on its own while several work at once: guidance held and served, a declared wait, a review and a part opening and closing", async () => {
-  const userDataDir = scratchDir("infinitary-crew-postures-");
+  const userDataDir = scratchDir("miko-crew-crew-postures-");
   const db = openDatabase(userDataDir);
   seedProject(db, {
     id: CREW_PROJECT_ID,
@@ -189,7 +189,7 @@ test("each task's status moves on its own while several work at once: guidance h
     const input = promptInput(page);
     const crew = () =>
       page.evaluate(async (titles) => {
-        const rows = (await window.infinitary.tasks.board()).tasks;
+        const rows = (await window.mikocrew.tasks.board()).tasks;
         return Object.fromEntries(
           Object.entries(titles).map(([name, title]) => [
             name,
@@ -210,7 +210,7 @@ test("each task's status moves on its own while several work at once: guidance h
      * projection when asked, so they are asked once the rows match, never polled.
      */
     const workingAndIdle = async () => {
-      const { working, idle } = await page.evaluate(() => window.infinitary.crew.counts());
+      const { working, idle } = await page.evaluate(() => window.mikocrew.crew.counts());
       return { working, idle };
     };
     const idOf = async (name: PosturedTask) => {
@@ -221,12 +221,12 @@ test("each task's status moves on its own while several work at once: guidance h
     const steer = async (name: PosturedTask, words: string) =>
       page.evaluate(
         async ([id, words]) => {
-          await window.infinitary.task.steer(id, words);
+          await window.mikocrew.task.steer(id, words);
         },
         [await idOf(name), words] as const,
       );
     const detail = async (name: PosturedTask) =>
-      page.evaluate((id) => window.infinitary.tasks.detail(id), await idOf(name));
+      page.evaluate((id) => window.mikocrew.tasks.detail(id), await idOf(name));
     const openParts = async () =>
       ((await detail("release")).parts ?? [])
         .filter((part) => part.status === "active")

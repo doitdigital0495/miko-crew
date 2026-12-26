@@ -35,10 +35,10 @@ type Sweep = {
 /** Runs inside the facts frame, so it closes over nothing. */
 async function sweep(): Promise<Sweep> {
   await document.fonts.ready;
-  const facts = document.querySelector<HTMLElement>(".inf-facts");
-  const states = document.querySelector<HTMLElement>(".inf-foot-states");
-  const state = document.querySelector<HTMLElement>('.inf-foot-state[data-fact="checks"]');
-  const ref = document.querySelector<HTMLElement>(".inf-foot-ref");
+  const facts = document.querySelector<HTMLElement>(".miko-facts");
+  const states = document.querySelector<HTMLElement>(".miko-foot-states");
+  const state = document.querySelector<HTMLElement>('.miko-foot-state[data-fact="checks"]');
+  const ref = document.querySelector<HTMLElement>(".miko-foot-ref");
   if (!facts || !states || !state || !ref) throw new Error("The facts drew no foot line");
   const refBelow = () => ref.getBoundingClientRect().top >= states.getBoundingClientRect().bottom;
   const at = (width: number) => {

@@ -6,11 +6,11 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * Infinitary's own bring card, answered on the phone (docs/secrets.md, "Bringing secrets from another tool"), the iPhone's
+ * Miko Crew's own bring card, answered on the phone (docs/secrets.md, "Bringing secrets from another tool"), the iPhone's
  * `PhoneSecretBring`. A host card's Bring into Secrets button carries the rows it offers as its host effect's argument, as
  * the Mac reads them (`secretBringRows`, src/shared/secretBring.ts); the phone draws one tick box each and sends only the
  * button's one-time pass and the ticked rows' ids in their own request, never as a card choice. No value is ever on the
- * phone: Infinitary runs or reads the source itself on the computer the card names.
+ * phone: Miko Crew runs or reads the source itself on the computer the card names.
  */
 data class PhoneSecretBring(
     /** The Bring into Secrets button's id, its one-time pass. */
@@ -63,7 +63,7 @@ data class PhoneSecretBring(
     }
 
     companion object {
-        /** The bring a card offers, or null: only an Infinitary card whose Bring button names its rows as the Mac reads them. */
+        /** The bring a card offers, or null: only a Miko Crew card whose Bring button names its rows as the Mac reads them. */
         fun of(card: PhoneCard): PhoneSecretBring? {
             if (card.author != "host") return null
             for (action in card.actions.filter(::isBring)) {

@@ -4,7 +4,7 @@ This bundle is for the fork's dedicated Linux worker. It does not configure GitH
 
 ## Boundary
 
-The controller accepts an owner-only approval file naming the fork, an allowlisted `inf/` or `fm/` branch ref, its full commit, the full `main` commit, and the `linux-branch` check set. It fetches the two refs read-only, verifies both commits and their ancestry, and checks that neither ref moved immediately before starting. The job starts from a detached copy in a fresh rootless Podman container. Only the fetched public Git repository enters the container; the publisher's credentials and host runner directories do not.
+The controller accepts an owner-only approval file naming the fork, an allowlisted `miko/` or `fm/` branch ref, its full commit, the full `main` commit, and the `linux-branch` check set. It fetches the two refs read-only, verifies both commits and their ancestry, and checks that neither ref moved immediately before starting. The job starts from a detached copy in a fresh rootless Podman container. Only the fetched public Git repository enters the container; the publisher's credentials and host runner directories do not.
 
 The job runs the repository's existing Linux selectors and selected checks, not workflow YAML. It stops if the selection requires Mac, phone, unsupported workflow or sweep coverage. A successful Linux run is not proof of those checks. It does not replace the author's bare `pnpm check:changed` before a push.
 

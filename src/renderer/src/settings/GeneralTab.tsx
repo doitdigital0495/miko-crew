@@ -53,16 +53,14 @@ export { SectionLabel, SettingRow } from "./settingRows";
  * WHY they are off instead of reading as a setting the captain forgot.
  */
 function YourPanelsRow() {
-  const save = useSettingSave(
-    async () => (await window.infinitary.settings.getPreferences()).panels,
-  );
+  const save = useSettingSave(async () => (await window.mikocrew.settings.getPreferences()).panels);
   const panels = save.value;
   const switchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void save.refresh();
     try {
-      return window.infinitary.settings.onPreferences((preferences) => {
+      return window.mikocrew.settings.onPreferences((preferences) => {
         save.apply(preferences.panels);
       });
     } catch {
@@ -96,7 +94,7 @@ function YourPanelsRow() {
             checked={panels?.enabled ?? true}
             disabled={!panels || save.saving}
             onChange={(checked) => {
-              void save.save(() => window.infinitary.settings.setPanels(checked));
+              void save.save(() => window.mikocrew.settings.setPanels(checked));
             }}
           />
         </div>
@@ -325,13 +323,13 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
   const [byName, setByName] = useState<ByNameModel[]>([]);
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
   const save = useSettingSave(async () => ({
-    model: await window.infinitary.settings.getFirstmateModel(),
+    model: await window.mikocrew.settings.getFirstmateModel(),
   }));
   const chosen = save.value?.model ?? null;
 
   const readLists = useCallback(() => {
-    void window.infinitary.models.available().then(setAvailable);
-    void window.infinitary.models.slots().then((view) =>
+    void window.mikocrew.models.available().then(setAvailable);
+    void window.mikocrew.models.slots().then((view) =>
       setByName(
         view.byName.map((model) => ({
           provider: model.provider,
@@ -348,12 +346,12 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       void save.refresh();
     };
     refresh();
-    return window.infinitary.models.onChanged(refresh);
+    return window.mikocrew.models.onChanged(refresh);
   }, [readLists, save.refresh]);
 
   const choose = (model: PiModelRefView | null) => {
     void save
-      .save(async () => ({ model: await window.infinitary.settings.setFirstmateModel(model) }))
+      .save(async () => ({ model: await window.mikocrew.settings.setFirstmateModel(model) }))
       .then((saved) => {
         if (!saved) return;
         // A model chosen by name is kept now, so it joins the listed choices.
@@ -399,14 +397,14 @@ function DictationRow() {
   const dictation = useShellStore((s) => s.dictation);
   const picking = useShellStore((s) => s.pickingDictationKey);
   const save = useSettingSave(async () => {
-    const saved = await window.infinitary.settings.getDictation();
+    const saved = await window.mikocrew.settings.getDictation();
     useShellStore.getState().applyDictation(saved);
     return saved;
   });
   const write = useCallback(
     (next: DictationSettings) => {
       void save.save(async () => {
-        const saved = await window.infinitary.settings.setDictation(next);
+        const saved = await window.mikocrew.settings.setDictation(next);
         useShellStore.getState().applyDictation(saved);
         return saved;
       });
@@ -483,7 +481,7 @@ function DictationRow() {
 }
 
 /**
- * Stop, beside Infinitary started by a command (docs/run.md, "Quit and
+ * Stop, beside Miko Crew started by a command (docs/run.md, "Quit and
  * Stop"): quitting closes only the window, so this row is where the person
  * ends the first mate and crew. A first press arms it, as Purge does.
  */
@@ -497,7 +495,7 @@ function StopCommandRow() {
       return;
     }
     setStopping(true);
-    void window.infinitary.app
+    void window.mikocrew.app
       .stopCommand()
       .then((stopped) => setNote(stopped ? null : m.settingsCommandStopFailed()))
       .catch((caught: unknown) =>
@@ -540,8 +538,8 @@ export function GeneralTab() {
   const byCommand = thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
   // Presence (D-17): dock on, start-at-login off by default; both live in
   // main (login item with the OS, dock visibility persisted).
-  const presenceSave = useSettingSave(() => window.infinitary.presence.get());
-  const notificationSave = useSettingSave(() => window.infinitary.settings.getNotifications());
+  const presenceSave = useSettingSave(() => window.mikocrew.presence.get());
+  const notificationSave = useSettingSave(() => window.mikocrew.settings.getNotifications());
   const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
   const presence = presenceSave.value;
   const notifications = notificationSave.value;
@@ -561,7 +559,7 @@ export function GeneralTab() {
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.retention
+    void window.mikocrew.retention
       .scope()
       .then(({ knowledge }) => {
         if (!live) return;
@@ -574,12 +572,12 @@ export function GeneralTab() {
   }, []);
 
   const saveNotifications = (enabled: boolean) => {
-    void notificationSave.save(() => window.infinitary.settings.setNotifications(enabled));
+    void notificationSave.save(() => window.mikocrew.settings.setNotifications(enabled));
   };
 
   const savePresence = (next: PresenceSettings, field: keyof PresenceSettings) => {
     setPresenceField(field);
-    void presenceSave.save(() => window.infinitary.presence.set(next));
+    void presenceSave.save(() => window.mikocrew.presence.set(next));
   };
 
   const purge = () => {
@@ -591,7 +589,7 @@ export function GeneralTab() {
     purgeInFlight.current = true;
     setPurging(true);
     setPurgedNote(null);
-    void window.infinitary.retention
+    void window.mikocrew.retention
       .purge()
       .then(({ purgedTasks }) => {
         setPurgedNote(purgedTasksText(purgedTasks));

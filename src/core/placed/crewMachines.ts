@@ -370,7 +370,7 @@ export type CrewMachines = {
     freshReading?: boolean,
     /** The version a reviewer conversation last read: the answer names the commits and paths since. */
     since?: string,
-  ): Promise<WorkOrderResponse<"inf:working-copy:revision">>;
+  ): Promise<WorkOrderResponse<"miko:working-copy:revision">>;
   /**
    * Whether the computer takes a task with no project (`speaksSeed`); absent
    * where the home cannot tell.
@@ -631,17 +631,17 @@ export type PlacedBrowserSink = {
   automaticSignIn?: (
     task: string,
     site: string,
-  ) => InvokeResponse<"inf:work:browser-sign-in">["signIn"];
+  ) => InvokeResponse<"miko:work:browser-sign-in">["signIn"];
   heardFact: (
     deviceId: string,
     task: string,
-    fact: InvokeRequest<"inf:work:browser">[0]["fact"],
+    fact: InvokeRequest<"miko:work:browser">[0]["fact"],
     unstarted?: true,
   ) => void;
-  heardFrame: (task: string, frame: InvokeRequest<"inf:work:browser-frame">[0]["frame"]) => void;
+  heardFrame: (task: string, frame: InvokeRequest<"miko:work:browser-frame">[0]["frame"]) => void;
   heardEvent: (
     deviceId: string,
     task: string,
-    event: InvokeRequest<"inf:work:browser-event">[0]["event"],
+    event: InvokeRequest<"miko:work:browser-event">[0]["event"],
   ) => void;
 };

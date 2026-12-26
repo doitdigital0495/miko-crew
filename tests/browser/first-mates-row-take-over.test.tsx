@@ -55,16 +55,16 @@ test("a first mate that cut this computer's control offers Take over on its row 
     asked: null,
   };
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:first-mates", {
+  bridge.answer("miko:devices:first-mates", {
     ...FIRST_MATES,
     rows: [{ ...pro, takeOver: offer }, studio],
   });
-  bridge.answer("inf:devices:show-first-mate", { shown: true });
-  bridge.answer("inf:devices:take-over", { ok: false, text: "Nothing was taken over." });
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:show-first-mate", { shown: true });
+  bridge.answer("miko:devices:take-over", { ok: false, text: "Nothing was taken over." });
+  bridge.answer("miko:devices:list", []);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
   await openSize();
   await openWindow(bridge);
 
@@ -107,7 +107,7 @@ test("a first mate that cut this computer's control offers Take over on its row 
   await userEvent.keyboard("{Tab}");
   expect(document.activeElement?.textContent).toContain(m.settingsTakeOverButton());
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:devices:take-over")).toEqual([["home"]]);
+  await expect.poll(() => bridge.requests("miko:devices:take-over")).toEqual([["home"]]);
   // The refusal shows on the row, which stays.
   await shown('[data-first-mate-row="home"] [data-take-over-said]');
 
@@ -118,8 +118,8 @@ test("a first mate that cut this computer's control offers Take over on its row 
     rows: [{ ...pro, takeOver: { ...offer, ready: false } }, studio],
   };
   // The switcher reads the list again when it opens, so the answer changes with the push.
-  bridge.answer("inf:devices:first-mates", notReady);
-  bridge.push("inf:devices:first-mates", notReady);
+  bridge.answer("miko:devices:first-mates", notReady);
+  bridge.push("miko:devices:first-mates", notReady);
   const neverTold = m.settingsTakeOverNeverTold({ name: "MacBook Pro" });
   await expect
     .poll(() => document.querySelector('[data-first-mate-row="home"]')?.textContent ?? "")
@@ -133,7 +133,7 @@ test("a first mate that cut this computer's control offers Take over on its row 
   expect(waiting.textContent).toContain(neverTold);
   waiting.click();
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-  expect(bridge.requests("inf:devices:take-over")).toEqual([["home"]]);
-  expect(bridge.requests("inf:devices:show-first-mate")).toEqual([]);
+  expect(bridge.requests("miko:devices:take-over")).toEqual([["home"]]);
+  expect(bridge.requests("miko:devices:show-first-mate")).toEqual([]);
   expect(unansweredOf(bridge)).toEqual([]);
 });

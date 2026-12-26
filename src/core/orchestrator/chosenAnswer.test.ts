@@ -27,7 +27,7 @@ function fixture() {
   const tasks = new TaskService({ db, strict: true, now });
   const inbox = new InboxStore(db);
   const cardStore = new CardStore(db);
-  const root = scratchDir("infinitary-chosen-answer-");
+  const root = scratchDir("miko-crew-chosen-answer-");
   const workspace = new WorkspaceService(
     {
       worktreesDir: join(root, "worktrees"),

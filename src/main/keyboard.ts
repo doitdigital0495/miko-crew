@@ -278,7 +278,7 @@ export function pressMoveKey(contents: WebContents, id: MoveCommandId): void {
     return;
   }
   const frame = focusedFrameName(contents);
-  if (frame) contents.send("inf:keyboard:move", { key, frame });
+  if (frame) contents.send("miko:keyboard:move", { key, frame });
 }
 
 /**
@@ -321,21 +321,21 @@ export function recordWindowKeys(contents: WebContents, recording: boolean): voi
  *
  * A two-key shortcut's first key is the window's too, and the window waits
  * for the second with no time limit, telling the page each key that may
- * follow (`inf:keyboard:next`), which it shows as the next-keys hint: a
+ * follow (`miko:keyboard:next`), which it shows as the next-keys hint: a
  * listed key runs its pair's command and reaches nothing else, and any other
  * key ends the wait and acts as it would have. Escape, the window losing
  * focus, the window page's navigation, recording and an input method's
  * composition end it.
  *
  * While Keyboard settings records a key the window runs nothing: every key
- * but a lone modifier goes to the page as `inf:keyboard:recorded`, and to
+ * but a lone modifier goes to the page as `miko:keyboard:recorded`, and to
  * nothing else, the menu included.
  *
  * On a Ctrl system, which has no menu bar, the window also takes the keys a
  * Mac's menu holds (`desktop`): Ctrl+Q quits and Ctrl+W closes the window.
  *
  * Every key the window takes, the page is told it took one, never which
- * (`inf:keyboard:taken`): Chromium then holds back every key's release until
+ * (`miko:keyboard:taken`): Chromium then holds back every key's release until
  * the next key goes down, so the page would otherwise never learn that its
  * dictation key was pressed with another (docs/composer.md, "Voice").
  */
@@ -367,7 +367,7 @@ export function followWindowCommands(
     frame: WebContents["focusedFrame"];
   } | null = null;
   const tellNext = (next: NextKey[] | null) => {
-    if (!contents.isDestroyed()) contents.send("inf:keyboard:next", { next });
+    if (!contents.isDestroyed()) contents.send("miko:keyboard:next", { next });
   };
   const stopWaiting = () => {
     if (!waiting) return;
@@ -431,7 +431,7 @@ export function followWindowCommands(
   });
   const take = (event: { preventDefault: () => void }) => {
     event.preventDefault();
-    if (!contents.isDestroyed()) contents.send("inf:keyboard:taken", {});
+    if (!contents.isDestroyed()) contents.send("miko:keyboard:taken", {});
   };
 
   const resolve = (event: { preventDefault: () => void }, press: KeyPress, notTyping: boolean) => {
@@ -570,7 +570,7 @@ export function followWindowCommands(
       event.preventDefault();
       if (press.repeat || contents.isDestroyed()) return;
       const { key, code, meta, ctrl, alt, shift } = press;
-      contents.send("inf:keyboard:recorded", { key, code, meta, ctrl, alt, shift });
+      contents.send("miko:keyboard:recorded", { key, code, meta, ctrl, alt, shift });
       return;
     }
     const bindings = keys.bindings();
@@ -647,7 +647,7 @@ export function shellCommands(
   Readonly<{ panel: (id: PanelCommandId, letter?: true) => void }> {
   const tell = (command: ShellCommandId | PanelCommandId, letter?: true) => {
     if (!win.isDestroyed() && !win.webContents.isDestroyed())
-      win.webContents.send("inf:keyboard:command", { command, ...(letter ? { letter } : {}) });
+      win.webContents.send("miko:keyboard:command", { command, ...(letter ? { letter } : {}) });
   };
   return {
     ...(Object.fromEntries(

@@ -213,7 +213,7 @@ test("saves every file of a folded card into one new Downloads folder named for 
 /**
  * INF-9315 part 1: after closing a card with files, opening it again as a past
  * card still draws its file rows (folding at five with Show all and Save all),
- * and bytes move to Downloads only on Save / Save all through `inf:cards:file`.
+ * and bytes move to Downloads only on Save / Save all through `miko:cards:file`.
  */
 test("saves and opens files from a closed past card by keys", async () => {
   const launched = await launchApp({ scenarios: [cardFilesPack], withMockProvider: true });
@@ -230,7 +230,7 @@ test("saves and opens files from a closed past card by keys", async () => {
     await expect(card.locator("[data-card-key]")).toBeVisible();
     const cardId = await page.evaluate(
       (title) =>
-        window.infinitary.cards.list().then((list) => list.find((c) => c.title === title)?.id),
+        window.mikocrew.cards.list().then((list) => list.find((c) => c.title === title)?.id),
       CARD_FILES_PACK_TITLE,
     );
     expect(cardId).toBeTruthy();
@@ -242,7 +242,7 @@ test("saves and opens files from a closed past card by keys", async () => {
     expect(existsSync(join(downloads, CARD_FILE_LETTER.name))).toBe(false);
 
     // Reopen as a past card and verify folded rows, Save -> Open, and Save all.
-    await page.evaluate((id) => window.infinitary.cards.showPast(id), cardId as string);
+    await page.evaluate((id) => window.mikocrew.cards.showPast(id), cardId as string);
     await expect(page.locator(`[data-past-card="${cardId}"]`)).toBeVisible();
     const pastCard = page.locator("[data-past-strip]").locator("xpath=../..");
     const rows = pastCard.locator("[data-card-file]");

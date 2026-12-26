@@ -804,7 +804,7 @@ describe("FirstmateAgent capture", () => {
     // The real steer runs: its message joins the task only as the steer's row is written.
     const steer = vi.spyOn(supervisor.steer, "steerCrewmate");
     // INF-1389 friction 3 also carries complete text files before ask capture attaches the spawn.
-    initOverflowDir(scratchDir("infinitary-firstmate-files-"));
+    initOverflowDir(scratchDir("miko-crew-firstmate-files-"));
     const messageFiles: MessageFile[] = [];
     const text = withPastedFiles(
       "fix this dialog, and tell pagination",

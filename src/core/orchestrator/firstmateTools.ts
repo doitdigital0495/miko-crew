@@ -709,7 +709,7 @@ export function buildFirstmateTools(
               if (!record) return false;
               const appDispatch = host.appDispatch();
               if (!appDispatch) throw new Error("App actions are not connected.");
-              await appDispatch("inf:automation:delete", [id], {
+              await appDispatch("miko:automation:delete", [id], {
                 kind: "firstmate",
                 wake: host.authority().appWake,
                 action: "automation-delete",
@@ -856,7 +856,7 @@ export function buildFirstmateTools(
           });
         })
       : []),
-    // Asking to keep a secret: Infinitary's own card is what the turn did.
+    // Asking to keep a secret: Miko Crew's own card is what the turn did.
     ...(host.options.secretAsks
       ? createSecretTools(host.options.secretAsks, (askId) =>
           host.noteDelivery({

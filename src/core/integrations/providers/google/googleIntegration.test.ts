@@ -58,7 +58,7 @@ const changeAllowed = (name: string) =>
 
 /**
  * INF-784, piece 5 of the accepted integrations plan (INF-775): "one Google
- * row on Infinitary's own client, signing in once on a loopback address
+ * row on Miko Crew's own client, signing in once on a loopback address
  * with PKCE and asking every Gmail and Calendar permission up front, with
  * Gmail actions and new-mail events" - the captain's q8 ("one Google row
  * that signs in once for both, asking every permission up front") and q5
@@ -183,7 +183,7 @@ describe("Google as an integration", () => {
         name: "Google",
         account: STAND_IN_ACCOUNT,
         health: "ok",
-        // INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends":
+        // INF-10361, the captain's answer "Reads and changes: Miko Crew asks only before sends":
         // reads and changes start at Always allowed, drawn as Google asks; only the send asks.
         asker: "Google",
         // The first 22, whose names and rules the later ones left as they were;
@@ -637,13 +637,13 @@ describe("Google as an integration", () => {
     expect(firstmate.text).toContain("only a crewmate can call it");
     expect(firstmate.card).toBeUndefined();
 
-    refusals.set("task-1", "update Infinitary on Kun's Mac mini first.");
+    refusals.set("task-1", "update Miko Crew on Kun's Mac mini first.");
     const older = await integrations
       .forTask("task-1")
       .call("Google", "save_attachment", { id, part: "1" }, undefined, reason);
     expect(older).toMatchObject({
       refused: "refused",
-      text: "Not run: update Infinitary on Kun's Mac mini first.",
+      text: "Not run: update Miko Crew on Kun's Mac mini first.",
     });
     expect(tasks.get("task-1")?.delivery?.writeAsks ?? []).toEqual([]);
     expect(google.calls()).toHaveLength(asked);
@@ -976,7 +976,7 @@ describe("Google as an integration", () => {
   });
 
   it("gives a packaged build no client of its own and ignores development overrides", () => {
-    // INF-6344: Infinitary's registered client is retired; a packaged build names none.
+    // INF-6344: Miko Crew's registered client is retired; a packaged build names none.
     const setup = googleSetup({
       packaged: true,
       env: {

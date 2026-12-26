@@ -45,7 +45,7 @@ async function click(node: ReturnType<Page["locator"]>) {
 }
 
 test("a closed task's record lists its cards newest first and opens one as the read-only past card", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-");
+  const userDataDir = scratchDir("miko-crew-record-cards-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {
@@ -107,7 +107,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
     await settled(page, () => page.locator(RECORD_FRAME_SELECTOR).boundingBox());
     await page.screenshot({ path: test.info().outputPath("record-cards-row.png") });
 
-    const before = await page.evaluate(() => window.infinitary.tasks.detail("cards-task"));
+    const before = await page.evaluate(() => window.mikocrew.tasks.detail("cards-task"));
     await click(lines.nth(2).locator("button"));
     const past = page.locator('[data-past-card="plan"]');
     await expect(past).toBeVisible();
@@ -116,8 +116,8 @@ test("a closed task's record lists its cards newest first and opens one as the r
       "data-past-chosen",
       "",
     );
-    expect(await page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
-    expect((await page.evaluate(() => window.infinitary.tasks.detail("cards-task"))).cards).toEqual(
+    expect(await page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
+    expect((await page.evaluate(() => window.mikocrew.tasks.detail("cards-task"))).cards).toEqual(
       before.cards,
     );
     await page.screenshot({ path: test.info().outputPath("record-cards-past.png") });
@@ -135,7 +135,7 @@ test("a closed task's record lists its cards newest first and opens one as the r
 });
 
 test("a card still on the stage reads On the stage and its link focuses the live card", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-open-");
+  const userDataDir = scratchDir("miko-crew-record-cards-open-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {
@@ -192,7 +192,7 @@ test("a card still on the stage reads On the stage and its link focuses the live
 });
 
 test("INF-2794: a note's Got it reads it quietly and its record keeps a focusable link", async () => {
-  const userDataDir = scratchDir("infinitary-record-cards-cross-");
+  const userDataDir = scratchDir("miko-crew-record-cards-cross-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {

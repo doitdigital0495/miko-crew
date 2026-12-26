@@ -3,13 +3,13 @@ source:
   start:
     "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "78b71378192623d3"
+    "ab0146946c1570a8"
   "#how-it-finds-pages":
     "07592330cd06580f"
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
-    "80e0d46038b47f19"
+    "5b2be7e7c074c67e"
   "#point-at-a-place-on-the-page":
     "510b7d8da72dba9b"
   "#when-a-page-needs-you":
@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#a-login-you-keep":
-    "139205acdb913027"
+    "9edb40d74c2b84e2"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -25,7 +25,7 @@ source:
   "#files-and-downloads":
     "e5a532ba7dfc59d5"
   "#on-your-other-computers":
-    "74cb53fc5e7c75ef"
+    "8bc4b56f5ea0e5e2"
 title: Der Browser der Crew
 description: Ein Crewmitglied kann für seine Aufgabe Websites in einem eigenen Browser öffnen. Sieh ihm zu, übernimm die Steuerung, wenn eine Seite dich braucht, und entscheide, welche deiner Anmeldungen spätere Aufgaben nutzen dürfen.
 ---
@@ -46,11 +46,11 @@ Ist der Arbeitscomputer nicht verbunden, wenn der Heimcomputer die Aufgabenbrows
 
 Der Browser läuft auf dem Computer, auf dem die Aufgabe läuft, und gehört genau zu dieser einen Aufgabe.
 Er startet leer und bei nichts angemeldet und ist von deinem eigenen Browser getrennt, sodass er nie die Anmeldungen, den Verlauf oder die gespeicherten Passwörter deines eigenen Browsers nutzt.
-Ist auf diesem Computer Google Chrome oder Microsoft Edge installiert, läuft der Browser der Aufgabe darin, auf dieselbe Weise getrennt; sonst nutzt er den von Infinitary.
+Ist auf diesem Computer Google Chrome oder Microsoft Edge installiert, läuft der Browser der Aufgabe darin, auf dieselbe Weise getrennt; sonst nutzt er den von Miko Crew.
 Auf einem Computer, den deine Organisation verwaltet, kann ihr Administrator Chrome oder Edge vorschreiben: Dann startet jeder Browser mit einem frischen Profil unter der Browserrichtlinie der Organisation, und ist keiner nutzbar, öffnet sich der Browser nicht, und das Crewmitglied und der Browser-Tab sagen, warum.
 Sein Fenster bleibt minimiert, und die Bilder, die das Crewmitglied von der Seite macht, holen es nie auf deinen Bildschirm.
 Es kann kurz erscheinen, wenn eine Website eine zweite Seite öffnet, und unter Linux auch, wenn der Browser startet.
-Unter Linux kann auch ein Klick in die Seite es in den Vordergrund holen und ihm die Tastatur geben; Infinitary bittet Chrome dann, es wieder zu minimieren.
+Unter Linux kann auch ein Klick in die Seite es in den Vordergrund holen und ihm die Tastatur geben; Miko Crew bittet Chrome dann, es wieder zu minimieren.
 Nichts, was eine Seite verlangt, öffnet sich in deinem eigenen Browser oder in einer anderen App.
 Auch eine Anmeldung, die eine App auf deinem Computer öffnen will, etwa einen Authenticator, wird abgelehnt.
 Wenn du die Steuerung hast, sagt es dir die Zeile unter der Adressleiste: Melde dich anders an, etwa mit einem Code.
@@ -65,7 +65,7 @@ Solange das Crewmitglied steuert, sagt der Browser Nein, wenn eine Seite deine K
 Eine Website, die einen Passkey verlangt, erfährt, dass es keinen gibt, und bietet deshalb einen anderen Weg an, etwa ein Passwort oder einen Code.
 Braucht eine Seite eine Anmeldung, einen Code oder eine Zahlung, fragt das Crewmitglied dich ([weiter unten](#when-a-page-needs-you)).
 
-Der Browser stoppt, wenn das Crewmitglied ihn schließt, wenn du **Browser stoppen** drückst, wenn seine Aufgabe geschlossen wird, nach 30 Minuten ohne Nutzung, solange niemand zusieht, oder wenn Infinitary beendet wird.
+Der Browser stoppt, wenn das Crewmitglied ihn schließt, wenn du **Browser stoppen** drückst, wenn seine Aufgabe geschlossen wird, nach 30 Minuten ohne Nutzung, solange niemand zusieht, oder wenn Miko Crew beendet wird.
 Jeder Computer führt so viele Aufgabenbrowser gleichzeitig aus, wie sein Arbeitsspeicher zulässt: einen pro 4 GB, höchstens einen pro Prozessor und nie mehr als 16.
 Ein Computer mit 16 GB führt vier aus, einer mit 8 GB zwei.
 
@@ -116,7 +116,7 @@ Solange du die Steuerung hast:
 - du kannst eine Webadresse ins Adressfeld tippen oder einfügen, in das dich ein Klick oder ⌥⌘L (Strg+Alt+L unter Linux und Windows) bringt, und sie mit Enter öffnen; nichts hält fest, was du dort tippst, also muss ein Anmeldelink aus deinen E-Mails nie durch eine Karte;
 - eine Website, die über https nicht antwortet, oder ein Link, der zu einfachem http führt, bietet in der Zeile unter dem Adressfeld **Über http öffnen** an; dein Klick öffnet diese Website über http, bis du die Steuerung zurückgibst, das Feld zeigt dort **Nicht sicher**, und das Crewmitglied öffnet Websites weiterhin nur über https;
 - fragt dich eine Seite, die deine Kamera, dein Mikrofon, die Zwischenablage oder Mitteilungen verlangt, in einer Zeile über der Seite, mit **Einmal erlauben** und **Nicht jetzt**, und „Steuerung zurückgeben“ nimmt zurück, was du erlaubt hast;
-- öffnet eine Seite, die eine Datei verlangt, die eigene Dateiauswahl von Infinitary für dich.
+- öffnet eine Seite, die eine Datei verlangt, die eigene Dateiauswahl von Miko Crew für dich.
 
 Nachdem du die Steuerung zurückgegeben hast, sieht sich das Crewmitglied die Seite neu an.
 Was du in die Felder der Seite getippt hast, liest es nicht: Sie erscheinen als ausgefüllt, ihre Worte bleiben verborgen.
@@ -187,16 +187,16 @@ Hat eine gespeicherte Anmeldung die Seite nicht angemeldet, steht auf der nächs
 
 Manche Websites brauchen eine Anmeldung, die die Crew selbst nutzen kann, etwa ein eigenes Konto, das du für eine Buchhaltungs-Website angelegt hast.
 Drücke in den Einstellungen → **Geheimnisse** unter **Angemeldete Websites** auf **Anmeldung hinzufügen**, gib die Website, einen Benutzernamen und ein Passwort ein und wähle die Regel, **Ohne Nachfrage nutzen** oder **Jedes Mal fragen**.
-Infinitary bewahrt beide Werte in den Geheimnissen auf, wo nur du sehen kannst, dass sie existieren.
+Miko Crew bewahrt beide Werte in den Geheimnissen auf, wo nur du sehen kannst, dass sie existieren.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, steht dasselbe Formular in den Einstellungen → **Allgemein** unter **Website-Anmeldungen**.
 
-Ist der Browser einer Aufgabe auf einer Seite dieser Website, bittet das Crewmitglied Infinitary, sich anzumelden, und Infinitary tippt Benutzernamen und Passwort in das eigene Anmeldeformular der Seite, auch wenn es in einem Frame derselben Website sitzt.
+Ist der Browser einer Aufgabe auf einer Seite dieser Website, bittet das Crewmitglied Miko Crew, sich anzumelden, und Miko Crew tippt Benutzernamen und Passwort in das eigene Anmeldeformular der Seite, auch wenn es in einem Frame derselben Website sitzt.
 Das Crewmitglied liest keinen der Werte: Die Felder zeigen „(value hidden)“, solange ein Feld einen hält, wird kein Bild aufgenommen, und die Aktivität der Aufgabe nennt jede Nutzung deiner Anmeldung ohne die Werte.
-Infinitary drückt nie die Schaltfläche des Formulars; das tun das Crewmitglied oder du.
+Miko Crew drückt nie die Schaltfläche des Formulars; das tun das Crewmitglied oder du.
 Ein Passwort tippt es nur in ein Passwortfeld, nur auf einer Seite der Website, für die du es aufbewahrt hast, und nie über einfaches http.
 Ein Code, der an dein Telefon geschickt wird, ist nicht abgedeckt: Melde dich dafür selbst an.
 Bei **Jedes Mal fragen** fragt die Aufgabe zuerst auf ihrer Karte, und **Meine Anmeldung bei example.com nutzen** erlaubt das Tippen.
-Entfernst du die Website, vergisst Infinitary die Anmeldung mit ihr.
+Entfernst du die Website, vergisst Miko Crew die Anmeldung mit ihr.
 Eine Aufgabe tippt eine aufbewahrte Anmeldung nur, wenn ihr Browser auf dem Computer läuft, auf dem dein erster Offizier lebt.
 
 ## Private Websites {#private-sites}
@@ -243,5 +243,5 @@ Eine Datei, die es nicht hat, musst du geben: Es fragt dich auf einer Karte, die
 Eine Aufgabe, die auf einem deiner anderen Computer läuft, hat ihren Browser dort.
 Du siehst ihm zu und übernimmst die Steuerung aus jedem Fenster, wie bei einem Browser auf diesem Computer.
 Dieser Computer behält seine eigenen angemeldeten Websites, und die Liste der [privaten Websites](#private-sites) gilt auch dort.
-Eine Seite dort, die eine Datei verlangt, während du die Steuerung hast, wartet auf das Crewmitglied, weil die Dateiauswahl von Infinitary diesen Computer nicht erreicht.
+Eine Seite dort, die eine Datei verlangt, während du die Steuerung hast, wartet auf das Crewmitglied, weil die Dateiauswahl von Miko Crew diesen Computer nicht erreicht.
 Siehe [Deine anderen Computer](/de/your-other-computers/).

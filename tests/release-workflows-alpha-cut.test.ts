@@ -76,7 +76,7 @@ describe("an alpha with nothing new to build", () => {
       merge: "bed09e54a662a8b7d14372999257282134e6ad23",
       cuts: false,
       files: [
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney.swift",
+        "ios/MikoCrew/MikoCrewUITests/PhoneJourney.swift",
         "release-notes/changes/phone-choice-close-question.json",
         "tests/helpers/phoneHome.ts",
       ],

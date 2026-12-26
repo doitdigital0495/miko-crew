@@ -37,19 +37,17 @@ import { shownCard } from "./stack";
 
 /** Every card on the stack, shown or waiting behind the one that is. */
 function cardTitles(page: Page): Promise<string[]> {
-  return page.evaluate(async () =>
-    (await window.infinitary.cards.list()).map((card) => card.title),
-  );
+  return page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 }
 
 type ClaudeSeatApp = LaunchedApp & { mockProvider: MockProviderServer };
 
 async function seatState(page: Page) {
   return page.evaluate(async () => ({
-    cards: await window.infinitary.cards.list(),
-    board: await window.infinitary.tasks.board(),
-    account: await window.infinitary.settings.getFirstmateAccount(),
-    model: await window.infinitary.settings.getFirstmateModel(),
+    cards: await window.mikocrew.cards.list(),
+    board: await window.mikocrew.tasks.board(),
+    account: await window.mikocrew.settings.getFirstmateAccount(),
+    model: await window.mikocrew.settings.getFirstmateModel(),
   }));
 }
 
@@ -113,9 +111,9 @@ test("a captain turn is answered with a card, on Claude", async ({ seat }) => {
   for (const entry of headers) {
     expect(entry.authorization).toBe(`Bearer ${MOCK_CLAUDE_OAUTH_TOKEN}`);
   }
-  const bound = await page.evaluate(() => window.infinitary.settings.getFirstmateAccount());
+  const bound = await page.evaluate(() => window.mikocrew.settings.getFirstmateAccount());
   expect(bound).toBe(CLAUDE_SEAT_ACCOUNT);
-  const model = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+  const model = await page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
   expect(model).toEqual(CLAUDE_SEAT_MODEL);
 });
 
@@ -128,7 +126,7 @@ test("a crewmate is spawned through spawn_crewmate from the Claude seat", async 
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_CLAUDE_CARD_TITLE);
   expect(
     claudeSeatRequests(mockProvider).some(
-      (body) => body.includes("mcp__infinitary__spawn_crewmate") && body.includes('"tool_use_id"'),
+      (body) => body.includes("mcp__mikocrew__spawn_crewmate") && body.includes('"tool_use_id"'),
     ),
   ).toBe(true);
 });
@@ -170,7 +168,7 @@ test("the Intelligence tab's picker offers Claude for Firstmate, and picking it 
 }) => {
   const { page } = seat;
   const firstmateModel = async () => {
-    const model = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
+    const model = await page.evaluate(() => window.mikocrew.settings.getFirstmateModel());
     return model ? `${model.provider}/${model.id}` : null;
   };
   await page.getByRole("button", { name: "Settings", exact: true }).click();

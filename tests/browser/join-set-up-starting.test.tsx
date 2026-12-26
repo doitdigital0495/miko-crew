@@ -17,7 +17,7 @@ test("while a command the window started is still starting, nothing says a first
   const home = freshHome();
   const bridge = fakeBridge(home);
   // The shell's answer while the command this window started has not welcomed it yet.
-  bridge.answer("inf:devices:follow-added", {
+  bridge.answer("miko:devices:follow-added", {
     followed: false,
     follows: false,
     joins: false,
@@ -28,7 +28,7 @@ test("while a command the window started is still starting, nothing says a first
   await openWindow(bridge);
   await chooseAtWelcome("running");
   await shown("[data-join-set-up-chip]");
-  await expect.poll(() => bridge.requests("inf:devices:follow-added").length).toBeGreaterThan(0);
+  await expect.poll(() => bridge.requests("miko:devices:follow-added").length).toBeGreaterThan(0);
   const paste = await shown("[data-join-chip]");
   const byAddress = await shown("[data-join-address-chip]");
   // Neither join is offered, and no line names a first mate started outside this window.

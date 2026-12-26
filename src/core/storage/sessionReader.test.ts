@@ -40,7 +40,7 @@ function jsonl(lines: Line[]): string {
 
 /** A Claude seat session in the app's store: the copy and its served sidecar. */
 function claudeSession(lines: Line[], sidecar: Line[]): string {
-  const store = new SessionRecordStore(scratchDir("infinitary-session-reader-"));
+  const store = new SessionRecordStore(scratchDir("miko-crew-session-reader-"));
   const path = store.transcriptPath(SESSION);
   writeFileSync(path, jsonl(lines));
   writeFileSync(store.sidecarPath(SESSION), jsonl(sidecar));
@@ -78,7 +78,7 @@ describe("the one session reader (W1 S11)", () => {
   });
 
   it("reads a Pi session exactly as it was written", () => {
-    const dir = scratchDir("infinitary-session-reader-");
+    const dir = scratchDir("miko-crew-session-reader-");
     // Even filed where Claude's sessions live: the path decides nothing.
     const path = join(dir, "claude-looking.jsonl");
     const raw = `${JSON.stringify({ type: "session", id: "pi-1", timestamp: "2026-09-26T10:00:00.000Z" })}\n${JSON.stringify({ type: "message", id: "m1", message: { role: "user", content: "hi" } })}\n{"torn`;
@@ -128,7 +128,7 @@ describe("the one session reader (W1 S11)", () => {
             role: "assistant",
             model: "claude-opus-5-5",
             content: [
-              { type: "tool_use", id: "toolu_1", name: "mcp__infinitary__crew_status", input: {} },
+              { type: "tool_use", id: "toolu_1", name: "mcp__mikocrew__crew_status", input: {} },
             ],
             stop_reason: "tool_use",
           },
@@ -216,7 +216,7 @@ describe("the one session reader (W1 S11)", () => {
     ]);
   });
 
-  // The Infinitary rename (step 8 of FI3-1780's plan): a conversation
+  // The Miko Crew rename (step 8 of FI3-1780's plan): a conversation
   // recorded before it names the app's tools under its old server.
   it("reads the app's tools by their own names under the server's name before the rename too", () => {
     const call = (name: string) =>
@@ -242,6 +242,7 @@ describe("the one session reader (W1 S11)", () => {
       JSON.stringify(readSession(path).entries).match(/"name":"([^"]+)"/)?.[1];
     expect(named(call("mcp__firstmate__crew_status"))).toBe("crew_status");
     expect(named(call("mcp__infinitary__crew_status"))).toBe("crew_status");
+    expect(named(call("mcp__mikocrew__crew_status"))).toBe("crew_status");
     expect(named(call("Bash"))).toBe("Bash");
   });
 
@@ -496,7 +497,7 @@ describe("the one session reader (W1 S11)", () => {
             {
               type: "tool_use",
               id: "t2",
-              name: "mcp__infinitary__report",
+              name: "mcp__mikocrew__report",
               input: { text: "Done." },
             },
           ],
@@ -534,7 +535,7 @@ describe("the one session reader (W1 S11)", () => {
   });
 
   it("reads a file's dialect off its first line alone, however long that line is", () => {
-    const dir = scratchDir("infinitary-session-reader-");
+    const dir = scratchDir("miko-crew-session-reader-");
     const long = join(dir, "long.jsonl");
     writeFileSync(
       long,
@@ -593,7 +594,7 @@ describe("a session's lines between two moments", () => {
       message(11, "a3", { role: "assistant", content: [{ type: "text", text: "Read too." }] }),
       message(20, "u3", { role: "user", content: [{ type: "text", text: "Later." }] }),
     ];
-    const path = join(scratchDir("infinitary-session-window-"), "pi.jsonl");
+    const path = join(scratchDir("miko-crew-session-window-"), "pi.jsonl");
     const text = `${jsonl(lines)}{"type":"message","id":"torn`;
     writeFileSync(path, text);
     const offsetAfter = (id: string) => {
@@ -643,7 +644,7 @@ describe("a session's lines between two moments", () => {
           {
             type: "tool_use",
             id: "toolu_1",
-            name: "mcp__infinitary__emit_card",
+            name: "mcp__mikocrew__emit_card",
             input: { title: "Fix started" },
           },
         ]),
@@ -680,7 +681,7 @@ describe("following a long session", () => {
   // INA-484: a crewmate's sessions reach hundreds of MB, and the first read
   // held every line parsed before the reader let go of any tool output.
   it("holds one line at a time while it reads a session for the first time", async () => {
-    const file = join(scratchDir("infinitary-follow-long-"), `${SESSION}.jsonl`);
+    const file = join(scratchDir("miko-crew-follow-long-"), `${SESSION}.jsonl`);
     writeFileSync(file, longSession(60));
     const before = await liveHeap();
     const held: number[] = [];

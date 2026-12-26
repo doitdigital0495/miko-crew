@@ -107,7 +107,7 @@ async function send(page: Page, text: string) {
 
 for (const runtime of READER_RUNTIMES) {
   test(`an unsafe data reader on ${runtime.name} reads an allowed integration marked and its other calls wait on its one card`, async () => {
-    const userDataDir = scratchDir("infinitary-reader-integrations-");
+    const userDataDir = scratchDir("miko-crew-reader-integrations-");
     const origin = "https://github.com/octo/meterlab.git";
     const bare = join(userDataDir, "github-meterlab.git");
     git("init", "--bare", "--initial-branch=main", bare);
@@ -139,12 +139,12 @@ for (const runtime of READER_RUNTIMES) {
       { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
     ]);
     github.headOf((branch) => git("-C", bare, "rev-parse", `refs/heads/${branch}`));
-    const items = scratchDir("infinitary-reader-items-");
+    const items = scratchDir("miko-crew-reader-items-");
     writeFileSync(
       join(items, "items.jsonl"),
       `${JSON.stringify({ id: "a", summary: "First" })}\n${JSON.stringify({ id: "b", summary: "Second" })}\n`,
     );
-    const notes = join(scratchDir("infinitary-reader-notes-"), "notes.json");
+    const notes = join(scratchDir("miko-crew-reader-notes-"), "notes.json");
     writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
     const env = { ...github.env, INFINITARY_STAND_IN_INTEGRATION: items };
     const scenarios = [readerIntegrations];
@@ -152,22 +152,22 @@ for (const runtime of READER_RUNTIMES) {
       ? await launchClaudeCrew({ scenarios, userDataDir, env })
       : await launchApp({ withMockProvider: true, scenarios, userDataDir, env });
     const { app, page } = launched;
-    await page.evaluate((server) => window.infinitary.integrations.addMcp(server), {
+    await page.evaluate((server) => window.mikocrew.integrations.addMcp(server), {
       name: "Notes",
       runs: `'${process.execPath}' '${NOTES_STAND_IN}' stdio modern '${notes}'`,
     });
     // The captain sets the stand-in's count and the notes server's list to Always allow.
     const connected = await page.evaluate(async () =>
-      (await window.infinitary.integrations.list()).integrations.map((one) => [one.id, one.name]),
+      (await window.mikocrew.integrations.list()).integrations.map((one) => [one.id, one.name]),
     );
     const idOf = (name: string) => connected.find((one) => one[1] === name)?.[0] ?? "";
     const notesRule = await page.evaluate(
       async ({ standIn, notesId }) => {
-        await window.infinitary.integrations.rule(standIn, "count_items", true);
-        const notes = (await window.infinitary.integrations.list()).integrations.find(
+        await window.mikocrew.integrations.rule(standIn, "count_items", true);
+        const notes = (await window.mikocrew.integrations.list()).integrations.find(
           (row) => row.id === notesId,
         );
-        const result = await window.infinitary.integrations.rule(
+        const result = await window.mikocrew.integrations.rule(
           notesId,
           "list_notes",
           true,
@@ -188,7 +188,7 @@ for (const runtime of READER_RUNTIMES) {
     const title = cardReaderCallsTitle();
     const card = shownCard(page, title);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, title).locator("[data-miko-ask-row]");
     // The allowed count ran with no row; the notes read, the note and the issue wait.
     await expect(rows).toHaveCount(3, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(READER_LIST_REASON);
@@ -197,7 +197,7 @@ for (const runtime of READER_RUNTIMES) {
     await expect(rows.nth(2)).toContainText(`${READER_ISSUE.method} ${READER_ISSUE.path}`);
     await expect(card).not.toContainText(READER_COUNT_REASON);
     for (const row of [0, 1, 2]) await expect(rows.nth(row).getByRole("checkbox")).toBeChecked();
-    const shown = (await page.evaluate(() => window.infinitary.cards.list())).filter(
+    const shown = (await page.evaluate(() => window.mikocrew.cards.list())).filter(
       (one) => one.meta === "Integration approval",
     );
     expect(shown.map((one) => one.title)).toEqual([title]);
@@ -207,7 +207,7 @@ for (const runtime of READER_RUNTIMES) {
     ]);
     const id = shown[0]?.taskId ?? "";
     const outcome = async () =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))?.outcome ?? "";
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id))?.outcome ?? "";
     await expect.poll(outcome, { timeout: 45_000 }).toContain(READER_LISTED);
     const listed = await outcome();
     // Its list gives each rule as it holds for the reader: the allowed count

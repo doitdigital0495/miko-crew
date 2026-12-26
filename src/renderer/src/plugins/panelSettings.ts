@@ -35,7 +35,7 @@ export async function changeFrom(
 const changeForReal: SettingChanger = (extensionId, action, value) =>
   changeFrom(
     useShellStore.getState().thisMac,
-    (id, name, to) => window.infinitary.plugins.changeSetting(id, name, to),
+    (id, name, to) => window.mikocrew.plugins.changeSetting(id, name, to),
     extensionId,
     action,
     value,

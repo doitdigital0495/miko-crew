@@ -66,7 +66,7 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     .poll(
       () =>
         page.evaluate(async () =>
-          (await window.infinitary.forges.list()).signIns.map((signIn) => signIn.state),
+          (await window.mikocrew.forges.list()).signIns.map((signIn) => signIn.state),
         ),
       { timeout: 15_000 },
     )
@@ -99,9 +99,9 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     await input.press("Enter");
     const card = shownCard(page, FEEDBACK_CARD_TITLE);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-    await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
-    const shown = (await strip.locator("[data-inf-call-body]").textContent()) ?? "";
+    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-miko-call-feedback]");
+    await expect(strip.locator("[data-miko-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+    const shown = (await strip.locator("[data-miko-call-body]").textContent()) ?? "";
     // The crewmate's words lead; the host added the diagnostics and its mark beneath.
     expect(shown.startsWith(FEEDBACK_WORDS)).toBe(true);
     expect(shown).toContain("<!-- infinitary-feedback v1 kind=bug");
@@ -194,7 +194,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   await expect
     .poll(
       () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+        page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title)),
       { timeout: 30_000 },
     )
     .toContain(FIRSTMATE_FAILURE_TITLE);
@@ -208,7 +208,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
       () =>
         page.evaluate(
           async (title) =>
-            (await window.infinitary.tasks.board()).tasks.filter((task) => task.title === title)
+            (await window.mikocrew.tasks.board()).tasks.filter((task) => task.title === title)
               .length,
           title,
         ),
@@ -216,8 +216,8 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
     )
     .toBe(1);
   const started = await page.evaluate(async (title) => {
-    const task = (await window.infinitary.tasks.board()).tasks.find((each) => each.title === title);
-    return task ? window.infinitary.tasks.detail(task.id) : null;
+    const task = (await window.mikocrew.tasks.board()).tasks.find((each) => each.title === title);
+    return task ? window.mikocrew.tasks.detail(task.id) : null;
   }, title);
   expect(started?.intent?.userWords).toBe(words);
   expect(started?.repo ?? null).toBeNull();
@@ -236,13 +236,13 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   await expect
     .poll(
       () =>
-        page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title)),
+        page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title)),
       { timeout: 60_000 },
     )
     .toContain(FEEDBACK_CARD_TITLE);
   await showCard(page, FEEDBACK_CARD_TITLE);
-  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-  await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-miko-call-feedback]");
+  await expect(strip.locator("[data-miko-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
   expect(stub.openedIssues()).toEqual([]);
   if (evidence) await page.screenshot({ path: join(evidence, "feedback-stuck-review-card.png") });
 });

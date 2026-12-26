@@ -2,8 +2,8 @@ import type {
   PanelKnowledgeConnection,
   PanelKnowledgeEntryConnection,
   PanelKnowledgeGraph,
-} from "@infinitary/contracts";
-import { Button, focusWithRing } from "@infinitary/ui";
+} from "@mikocrew/contracts";
+import { Button, focusWithRing } from "@mikocrew/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,

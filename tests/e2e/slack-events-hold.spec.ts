@@ -59,13 +59,13 @@ test.afterEach(async () => {
 });
 
 test("a task held until someone replies in a Slack thread starts again on someone else's reply, not the person's own", async () => {
-  const userDataDir = scratchDir("infinitary-slack-hold-");
+  const userDataDir = scratchDir("miko-crew-slack-hold-");
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "launch",
     title: "Answer the launch questions",
     status: "idle",
-    worktreeDir: scratchDir("infinitary-slack-hold-work-"),
+    worktreeDir: scratchDir("miko-crew-slack-hold-work-"),
   });
   db.close();
   const slack = await serveSlack({ id: APP_ID, redirect: mcpOwnAppReturn(), secret: APP_SECRET });

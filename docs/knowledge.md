@@ -127,9 +127,9 @@ Only a write that changed the collection is the turn's action for answer deliver
 Recording edits no project file, commits nothing and grants no permission.
 
 A crewmate on a computer that runs work (`docs/helper.md`, "Holding a conversation") holds the same pair, bound by this Mac to the same actor: its task and its project, without a saving grant.
-That computer serves both tools and asks this Mac to run each call (`inf:work:knowledge`, `inf:work:record-knowledge`); this Mac answers with that binding and keeps the answer, so a call asked again after a drop is answered from what it kept.
+That computer serves both tools and asks this Mac to run each call (`miko:work:knowledge`, `miko:work:record-knowledge`); this Mac answers with that binding and keeps the answer, so a call asked again after a drop is answered from what it kept.
 Its brief carries the same saved-knowledge line, written here.
-Its working copy there is no folder of this Mac's, so its actor names none: a kept file source is checked in that working copy by that computer (`inf:working-copy:check-files`, `docs/helper.md`, "Its working copies"), and reads as unknown while that computer cannot check it; a new file citation is refused there as it is here.
+Its working copy there is no folder of this Mac's, so its actor names none: a kept file source is checked in that working copy by that computer (`miko:working-copy:check-files`, `docs/helper.md`, "Its working copies"), and reads as unknown while that computer cannot check it; a new file citation is refused there as it is here.
 A computer on a contract older than `KNOWLEDGE_THERE_SINCE` (`src/shared/contractFeatures.ts`) is given neither the tool pair nor the saved-knowledge line; applicable directions still ride its served turns.
 
 | Bound | Size |
@@ -144,7 +144,7 @@ A computer on a contract older than `KNOWLEDGE_THERE_SINCE` (`src/shared/contrac
 
 The first mate adds, revises and retires the captain's standing directions on its own judgment of what the captain wants, whatever began the turn: the captain's words, the captain's choice on a card, a confirmation click and a message the captain sends while it works all count, and the host checks only where it says it heard them ("Heard from the captain" below) (INF-638, the captain: "why not just give first mate a tool to freely read and write standing directions, and then rely on the agent's judgment on when/how to do it?").
 It does so through the app action catalog, as it changes any setting: `app_change` with the `direction` line, whose `judgment` tier lets it act at any wake and keeps its evidence as the change's reason (`docs/orchestrator-contract.md`, "App action catalog").
-The line's channel, `inf:knowledge:direction:set`, runs `StandingDirections.change` through the dispatcher, the same path a captain's own control takes, so each change leaves one feed line and one operation; Knowledge has no such control yet.
+The line's channel, `miko:knowledge:direction:set`, runs `StandingDirections.change` through the dispatcher, the same path a captain's own control takes, so each change leaves one feed line and one operation; Knowledge has no such control yet.
 Every direction it writes is stamped `captain-turn`, the captain's instruction, and its history keeps the reason the first mate gave.
 `record_knowledge` refuses a direction, pointing the first mate at `app_change`.
 A crewmate never writes a direction; it reports the captain's words or choice with `needs_firstmate`.
@@ -192,7 +192,7 @@ Only a heard current revision is consent: `keptYeses` (`src/core/tasks/alreadyAl
 `renderDirections` serves each direction's `heard`, where it was heard or `false`, and Knowledge's inspector says it for the current revision and for each one in the history.
 A heard current direction of the task's project or Everywhere can also pass a task's soft holds, when the first mate cites it by its `d:` id for that task's override; the host ends the override once the direction is revised or retired (`docs/delivery-rigor.md`, "The override").
 
-A direction whose current revision was saved before Infinitary kept these marks has none, and reads as not heard (`docs/saved-data-compatibility.md`, "The knowledge collection").
+A direction whose current revision was saved before Miko Crew kept these marks has none, and reads as not heard (`docs/saved-data-compatibility.md`, "The knowledge collection").
 At the first start that finds any, the first mate is asked once to raise one card listing them, each a checkbox whose value is its `d:` id with none ticked (`askToConfirmDirections`, `src/core/orchestrator/directionsToConfirm.ts`; the captain's pick: "Confirm today's directions once, on one card").
 It revises each ticked one with its unchanged wording, citing that card, so the new revision is heard from it; the rest stay instructions that are not heard.
 The inbox keeps the ask with no task, so it is never asked again, and a start that finds none records the ask as made.
@@ -233,7 +233,7 @@ A task started before this rule keeps the candidate list its saved brief was wri
 ## Keeping and clearing it
 
 Closing a task keeps everything it recorded; knowledge is never pruned with the record.
-In every build the Settings purge (`inf:retention:purge`) clears the collection after writers stop, and its row says so before the first click (`inf:retention:scope`).
+In every build the Settings purge (`miko:retention:purge`) clears the collection after writers stop, and its row says so before the first click (`miko:retention:scope`).
 Purging never touches a project's files.
 The task export (`pnpm export:tasks`, `docs/task-retention.md`) carries no knowledge, and there is no knowledge export yet.
 
@@ -252,7 +252,7 @@ Browsing reads and never writes: rotating, selecting, filtering and opening evid
 
 The Knowledge panel is an ordinary app panel folder, `src/panels/knowledge/` (`docs/ui-plugins.md`, "The app's own panels are ordinary folders"), under Tasks at the bottom of the right rail, collapsed at first.
 It waits on the `knowledge` gate (`AppPanelFolder.gate`, `src/shared/surfaces.ts`), which is open while this build keeps knowledge and has some to show: an entry in a collection the window reads, or an active direction, or a collection that cannot be read (`KnowledgeService.held`).
-The window asks `inf:knowledge:enabled` once the captain's own panels have their places, and again after each `knowledge_changed`, each project that comes or goes, each home-window resync, and each time the window's link comes back (a welcome after a drop, `thisMac`'s `linkBack`, even when a view stayed in reach throughout, or a view's first mate coming back in reach), and registers the panel, its card and its command while the gate is open (`startGatedPanels`, `src/renderer/src/plugins/builtin/index.ts`).
+The window asks `miko:knowledge:enabled` once the captain's own panels have their places, and again after each `knowledge_changed`, each project that comes or goes, each home-window resync, and each time the window's link comes back (a welcome after a drop, `thisMac`'s `linkBack`, even when a view stayed in reach throughout, or a view's first mate coming back in reach), and registers the panel, its card and its command while the gate is open (`startGatedPanels`, `src/renderer/src/plugins/builtin/index.ts`).
 A view of another computer asks the first mate's computer (`reach: "views"`), so it shows that computer's Knowledge; a view of a first mate too old to answer it, and a profile with nothing recorded, have none of them, and the first entry the crew records brings them; a purge takes them away again.
 It takes its place on that rail however many panels the rail already holds.
 The core lists the panel among the first mate's surfaces on the same gate (`listSurfaces`).
@@ -268,7 +268,7 @@ The command `panel:knowledge/open` (Open Knowledge, no default key) opens your g
 
 ### The reads
 
-The browser reads seven catalog entries, and the app's other surfaces two more (`src/shared/reads.ts`), each over a `home` channel of its own (`inf:knowledge:*`, `src/shared/channels/knowledge.ts`; shapes in `src/shared/knowledge.ts`), answered by `KnowledgeService` (`KnowledgeWindow` for entries, `StandingDirections` for directions) with personal entries in the captain's collection and directions in their own scope:
+The browser reads seven catalog entries, and the app's other surfaces two more (`src/shared/reads.ts`), each over a `home` channel of its own (`miko:knowledge:*`, `src/shared/channels/knowledge.ts`; shapes in `src/shared/knowledge.ts`), answered by `KnowledgeService` (`KnowledgeWindow` for entries, `StandingDirections` for directions) with personal entries in the captain's collection and directions in their own scope:
 
 | Read | Answers |
 | --- | --- |

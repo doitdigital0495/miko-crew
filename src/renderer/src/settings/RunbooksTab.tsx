@@ -32,7 +32,7 @@ import {
 import { useSettingSave } from "./useSettingSave";
 
 export function RunbooksTab() {
-  const saved = useSettingSave(() => window.infinitary.settings.getRunbooks());
+  const saved = useSettingSave(() => window.mikocrew.settings.getRunbooks());
   const thisMac = useShellStore((s) => s.thisMac);
   const policy = useManagedPolicy();
   const remote = isView(thisMac);
@@ -63,13 +63,13 @@ export function RunbooksTab() {
   }, [saved.refresh]);
   // A policy that locks a runbook, or lets one go, changes what each row
   // serves, so the list is read again whenever the policy changes.
-  useEffect(() => window.infinitary.policy.onChange(() => void saved.refresh()), [saved.refresh]);
+  useEffect(() => window.mikocrew.policy.onChange(() => void saved.refresh()), [saved.refresh]);
   const open = async (id?: string) => {
     setOpening(id ?? "personal");
     setError(null);
     try {
-      if (id) await window.infinitary.settings.viewRunbook(id);
-      else await window.infinitary.settings.openRunbooksFolder();
+      if (id) await window.mikocrew.settings.viewRunbook(id);
+      else await window.mikocrew.settings.openRunbooksFolder();
     } catch {
       setError(m.settingsRunbooksOpenFailed());
     } finally {
@@ -174,7 +174,7 @@ export function RunbooksTab() {
                   disabled={saved.saving}
                   onClick={() =>
                     void saved
-                      .save(() => window.infinitary.settings.removeRunbook(book.id))
+                      .save(() => window.mikocrew.settings.removeRunbook(book.id))
                       .finally(() => setAsking(null))
                   }
                 >
@@ -234,7 +234,7 @@ export function RunbooksTab() {
                   checked={book.enabled}
                   disabled={saved.saving}
                   onChange={(enabled) =>
-                    void saved.save(() => window.infinitary.settings.setRunbook(book.id, enabled))
+                    void saved.save(() => window.mikocrew.settings.setRunbook(book.id, enabled))
                   }
                 />
               )}

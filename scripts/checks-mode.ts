@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
  * added the typecheck and lint. INF-2273 leaves edited unit-file rounds
  * local for every file; those rounds are not controlled by CI mode.
  *
- * Local by default, so anyone building Infinitary checks on their own
+ * Local by default, so anyone building Miko Crew checks on their own
  * computer. `git config --global infinitary.checks ci` sends the journeys,
  * the phone check, the replay gate, the typecheck and the lint through CI
  * instead: each refuses outside CI and names its route on request. Inside CI (`CI` is set) they

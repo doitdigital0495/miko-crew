@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { cpSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { patchedDependencies } from "../scripts/apply-skipped-patches.ts";
 import { hostEnv } from "../src/core/hostEnv";
@@ -28,25 +28,34 @@ const own = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")) as 
   scripts: { postinstall: string };
 };
 
-/** A patch of the published core's one line, as `pnpm patch-commit` writes one. */
-const corePatch = (clock: string) =>
+/** A patch of a published file's one line, as `pnpm patch-commit` writes one. */
+const linePatch = (file: string, from: string, to: string) =>
   [
-    "diff --git a/clock.js b/clock.js",
+    `diff --git a/${file} b/${file}`,
     "index 0000000..1111111 100644",
-    "--- a/clock.js",
-    "+++ b/clock.js",
+    `--- a/${file}`,
+    `+++ b/${file}`,
     "@@ -1 +1 @@",
-    '-exports.clock = "wall";',
-    `+exports.clock = "${clock}";`,
+    `-${from}`,
+    `+${to}`,
     "",
   ].join("\n");
+
+const RUNNER_LINE = 'module.exports = require("pw-core/clock");';
+
+/** Each package's patch, all told apart by the one clock they name. */
+const PATCHES: Record<string, (clock: string) => string> = {
+  "pw-core": (clock) =>
+    linePatch("clock.js", 'exports.clock = "wall";', `exports.clock = "${clock}";`),
+  "pw-runner": (clock) => linePatch("index.js", RUNNER_LINE, `${RUNNER_LINE} // ${clock}`),
+};
 
 describe(script, () => {
   let folder: string;
   let registry: Awaited<ReturnType<typeof npmRegistryStandIn>> | undefined;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-skipped-patches-");
+    folder = scratchDir("miko-crew-skipped-patches-");
   });
 
   afterEach(async () => {
@@ -56,86 +65,91 @@ describe(script, () => {
   });
 
   // The project's own pnpm, three times (docs/test-cohorts.md, "Budgets").
-  it("applies a changed patch pnpm left out of an install over an earlier one", {
-    timeout: 20_000,
-  }, async () => {
-    registry = await npmRegistryStandIn(folder, [
-      {
-        manifest: { name: "pw-test", version: "1.0.0", dependencies: { "pw-runner": "1.0.0" } },
-        files: { "index.js": 'module.exports = require("pw-runner");\n' },
-      },
-      {
-        manifest: { name: "pw-runner", version: "1.0.0", dependencies: { "pw-core": "1.0.0" } },
-        files: { "index.js": 'module.exports = require("pw-core/clock");\n' },
-      },
-      {
-        manifest: { name: "pw-core", version: "1.0.0" },
-        files: { "clock.js": 'exports.clock = "wall";\n' },
-      },
-    ]);
-    const project = join(folder, "project");
-    mkdirSync(join(project, "scripts"), { recursive: true });
-    mkdirSync(join(project, "patches"), { recursive: true });
-    cpSync(join(repoRoot, script), join(project, script));
-    const step = own.scripts.postinstall.split("&&").find((part) => part.includes(script));
-    const manifest = {
-      type: own.type,
-      dependencies: { "pw-test": "1.0.0" },
-      scripts: { postinstall: step?.trim() },
-    };
-    writeFileSync(
-      join(project, "pnpm-workspace.yaml"),
-      "patchedDependencies:\n  pw-core@1.0.0: patches/pw-core@1.0.0.patch\n",
-    );
-    const patch = join(project, "patches", "pw-core@1.0.0.patch");
-    // The clock the project gets through the runner's own link to its core.
-    const clock = () =>
-      readFileSync(
-        join(
-          project,
-          "node_modules",
-          ".pnpm",
-          "pw-runner@1.0.0",
-          "node_modules",
-          "pw-core",
-          "clock.js",
-        ),
-        "utf8",
+  // With the runner patched too, as Playwright's is, pnpm keeps the runner's earlier folder,
+  // which still links the core under its earlier patch: the rename to Miko Crew reworded six
+  // patches at once, and every install over an earlier one then failed on those folders.
+  it.each([{ patched: ["pw-core"] }, { patched: ["pw-core", "pw-runner"] }])(
+    "applies the changed patches of $patched over an earlier install",
+    {
+      timeout: 20_000,
+    },
+    async ({ patched }) => {
+      registry = await npmRegistryStandIn(folder, [
+        {
+          manifest: { name: "pw-test", version: "1.0.0", dependencies: { "pw-runner": "1.0.0" } },
+          files: { "index.js": 'module.exports = require("pw-runner");\n' },
+        },
+        {
+          manifest: { name: "pw-runner", version: "1.0.0", dependencies: { "pw-core": "1.0.0" } },
+          files: { "index.js": `${RUNNER_LINE}\n` },
+        },
+        {
+          manifest: { name: "pw-core", version: "1.0.0" },
+          files: { "clock.js": 'exports.clock = "wall";\n' },
+        },
+      ]);
+      const project = join(folder, "project");
+      mkdirSync(join(project, "scripts"), { recursive: true });
+      mkdirSync(join(project, "patches"), { recursive: true });
+      cpSync(join(repoRoot, script), join(project, script));
+      const step = own.scripts.postinstall.split("&&").find((part) => part.includes(script));
+      const manifest = {
+        type: own.type,
+        dependencies: { "pw-test": "1.0.0" },
+        scripts: { postinstall: step?.trim() },
+      };
+      writeFileSync(
+        join(project, "pnpm-workspace.yaml"),
+        `patchedDependencies:\n${patched.map((name) => `  ${name}@1.0.0: patches/${name}@1.0.0.patch\n`).join("")}`,
       );
+      const writePatches = (root: string, clock: string) => {
+        for (const name of patched) {
+          const patch = PATCHES[name]?.(clock) ?? "";
+          writeFileSync(join(root, "patches", `${name}@1.0.0.patch`), patch);
+        }
+      };
+      /** Where a package's own link to a dependency leads. */
+      const linked = (from: string, name: string) => join(dirname(realpathSync(from)), name);
+      // The clock the project gets through the runner's own link to its core.
+      const clock = () => {
+        const runner = linked(join(project, "node_modules", "pw-test"), "pw-runner");
+        return readFileSync(join(linked(runner, "pw-core"), "clock.js"), "utf8");
+      };
 
-    writeFileSync(patch, corePatch("load"));
-    const first = await pnpmInstall(folder, registry.registry, manifest, {}, [
-      "install",
-      "--no-frozen-lockfile",
-    ]);
-    expect(first.status, first.output).toBe(0);
-    expect(clock()).toBe('exports.clock = "load";\n');
+      writePatches(project, "load");
+      const first = await pnpmInstall(folder, registry.registry, manifest, {}, [
+        "install",
+        "--no-frozen-lockfile",
+      ]);
+      expect(first.status, first.output).toBe(0);
+      expect(clock()).toBe('exports.clock = "load";\n');
 
-    // The patch changes in a commit that brings its lockfile, written by an
-    // install elsewhere; the first folder then installs from that lockfile
-    // over its first install, as a pull or a reused worktree does.
-    const elsewhere = join(folder, "elsewhere");
-    mkdirSync(join(elsewhere, "project", "patches"), { recursive: true });
-    cpSync(join(project, "pnpm-workspace.yaml"), join(elsewhere, "project", "pnpm-workspace.yaml"));
-    writeFileSync(
-      join(elsewhere, "project", "patches", "pw-core@1.0.0.patch"),
-      corePatch("deadline"),
-    );
-    const committed = await pnpmInstall(elsewhere, registry.registry, manifest, {}, [
-      "install",
-      "--no-frozen-lockfile",
-      "--ignore-scripts",
-    ]);
-    expect(committed.status, committed.output).toBe(0);
-    writeFileSync(patch, corePatch("deadline"));
-    cpSync(join(elsewhere, "project", "pnpm-lock.yaml"), join(project, "pnpm-lock.yaml"));
-    const again = await pnpmInstall(folder, registry.registry, manifest, {}, [
-      "install",
-      "--frozen-lockfile",
-    ]);
-    expect(again.status, again.output).toBe(0);
-    expect(clock()).toBe('exports.clock = "deadline";\n');
-  });
+      // The patch changes in a commit that brings its lockfile, written by an
+      // install elsewhere; the first folder then installs from that lockfile
+      // over its first install, as a pull or a reused worktree does.
+      const elsewhere = join(folder, "elsewhere");
+      mkdirSync(join(elsewhere, "project", "patches"), { recursive: true });
+      cpSync(
+        join(project, "pnpm-workspace.yaml"),
+        join(elsewhere, "project", "pnpm-workspace.yaml"),
+      );
+      writePatches(join(elsewhere, "project"), "deadline");
+      const committed = await pnpmInstall(elsewhere, registry.registry, manifest, {}, [
+        "install",
+        "--no-frozen-lockfile",
+        "--ignore-scripts",
+      ]);
+      expect(committed.status, committed.output).toBe(0);
+      writePatches(project, "deadline");
+      cpSync(join(elsewhere, "project", "pnpm-lock.yaml"), join(project, "pnpm-lock.yaml"));
+      const again = await pnpmInstall(folder, registry.registry, manifest, {}, [
+        "install",
+        "--frozen-lockfile",
+      ]);
+      expect(again.status, again.output).toBe(0);
+      expect(clock()).toBe('exports.clock = "deadline";\n');
+    },
+  );
 
   it("checks every patch the project's own pnpm-workspace.yaml names, as pnpm reads them", () => {
     const read = spawnSync("pnpm", ["config", "get", "patchedDependencies", "--json"], {

@@ -565,10 +565,10 @@ describe("the task graph (task-system P2)", () => {
         // The status line (INF-3709's plan): a task with no checks has no
         // state, so the line holds only the reference - the project, and
         // the rigor level because it is not Default.
-        `<p class="inf-foot-line"><span class="inf-foot-ref"><span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">${DEFAULT_WORKSPACE_WORD}</span></span>` +
+        `<p class="miko-foot-line"><span class="miko-foot-ref"><span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">${DEFAULT_WORKSPACE_WORD}</span></span>` +
         `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}">${RIGOR_WORDS.quick}</span> ${RIGOR_REFERENCE_WORD}</span></span></p>` +
         // The app's line says the merge closes the task (INF-2490).
-        `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK}>${MERGE_CLOSES_WORDS.closes}</p>` +
+        `<p class="miko-merge-closes" ${MERGE_CLOSES_MARK}>${MERGE_CLOSES_WORDS.closes}</p>` +
         "</div>",
     );
     (specs[0] as CrewmateSpec).onCard?.({
@@ -581,7 +581,7 @@ describe("the task graph (task-system P2)", () => {
     });
     await tick();
     expect(cards().find((card) => card.title === "Two ways to silence it")?.body).not.toContain(
-      "inf-facts",
+      "miko-facts",
     );
   });
 
@@ -670,7 +670,7 @@ describe("the task graph (task-system P2)", () => {
       });
       const body = cards().find((card) => card.taskId === taskId)?.body ?? "";
       expect(body.indexOf('data-fact="checks"')).toBeLessThan(body.indexOf('data-fact="lines"'));
-      expect(body.indexOf('class="inf-foot-ref"')).toBeLessThan(body.indexOf('data-fact="lines"'));
+      expect(body.indexOf('class="miko-foot-ref"')).toBeLessThan(body.indexOf('data-fact="lines"'));
 
       seedDelivery(tasks, taskId, { headSha: revised, ci: "green", ciAt: Date.now() });
       await tick();

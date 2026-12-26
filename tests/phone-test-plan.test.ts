@@ -70,13 +70,13 @@ const built = JSON.parse(readFileSync("tests/fixtures/phone-test-plan/xcode-26.4
 describe("the phone check's built test plan", () => {
   it("names PHONE_TEST_HOME in both the app-hosted and the UI test targets", () => {
     expect(testHomeKeys(built).sort()).toEqual([
-      "InfinitaryTests.EnvironmentVariables.PHONE_TEST_HOME",
-      "InfinitaryUITests.EnvironmentVariables.PHONE_TEST_HOME",
+      "MikoCrewTests.EnvironmentVariables.PHONE_TEST_HOME",
+      "MikoCrewUITests.EnvironmentVariables.PHONE_TEST_HOME",
     ]);
   });
   it("refuses a plan where the scheme no longer passes a test home", () => {
     const without = structuredClone(built);
-    for (const target of ["InfinitaryTests", "InfinitaryUITests"])
+    for (const target of ["MikoCrewTests", "MikoCrewUITests"])
       delete without[target].EnvironmentVariables.PHONE_TEST_HOME;
     expect(() => testHomeKeys(without)).toThrow(/no PHONE_TEST_HOME/);
   });
@@ -85,7 +85,7 @@ describe("the phone check's built test plan", () => {
   it("writes each target's test home, budgets and site visit, and turns XCTest's automatic screen capture off", () => {
     const home = "http://127.0.0.1:51573/3f0c9e2a7d4b4c61a8e5f1b2c3d4e5f60718293a4b5c6d7e";
     expect(partPlanEdits(built, { home, budgets: true, siteVisit: false })).toEqual(
-      ["InfinitaryUITests", "InfinitaryTests"].flatMap((target) => [
+      ["MikoCrewUITests", "MikoCrewTests"].flatMap((target) => [
         [`${target}.EnvironmentVariables.PHONE_TEST_HOME`, home],
         [`${target}.EnvironmentVariables.INFINITARY_PERF_BUDGETS`, "1"],
         [`${target}.EnvironmentVariables.INFINITARY_PHONE_SITE_VISIT`, "0"],
@@ -98,7 +98,7 @@ describe("the phone check's built test plan", () => {
     // wrote its copy to one path named for the part alone, and the first pass then drove the second pass's test home.
     const products =
       "/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/infinitary-native-AFTDPH/DerivedData/Build/Products";
-    const builtPlan = join(products, "Infinitary_iphonesimulator27.1-arm64.xctestrun");
+    const builtPlan = join(products, "MikoCrew_iphonesimulator27.1-arm64.xctestrun");
     const lanes = ["D2BE64A7-904E-449F-874B-71AD830D05AD", "9B291690-9562-4A2F-B268-AC5CEC9521A9"];
     const copies = lanes.map((simulator) =>
       partPlanPath(builtPlan, "iphone", "talk-drafts", simulator),
@@ -158,7 +158,7 @@ describe("the phone journey's parts", () => {
     ]);
     // The other app-hosted tests ride with the rest part.
     expect(
-      partsRunning("InfinitaryTests/RecoveryTests/testMissingCertificateReusesTheStoredKey"),
+      partsRunning("MikoCrewTests/RecoveryTests/testMissingCertificateReusesTheStoredKey"),
     ).toEqual(["rest"]);
   });
   // INF-2625's phone guard: a part names a test the build has, so no part selects nothing.
@@ -217,8 +217,8 @@ describe("the phone journey's parts", () => {
     expect(() => partDevices("everything")).toThrow(/No phone journey part is named everything/);
   });
   it("still runs a test no part names, such as a new or renamed one", () => {
-    expect(partsRunning("InfinitaryUITests/PhoneJourney/testSomethingNew")).toEqual(["rest"]);
-    expect(partsRunning("InfinitaryUITests/PhoneSettingsJourney/testSettings")).toEqual(["rest"]);
+    expect(partsRunning("MikoCrewUITests/PhoneJourney/testSomethingNew")).toEqual(["rest"]);
+    expect(partsRunning("MikoCrewUITests/PhoneSettingsJourney/testSettings")).toEqual(["rest"]);
   });
   // INF-1438: each part in the table's start order, on the slower iPad first.
   // INF-2052: the parts that choose a photo run last on each device, so a held library photo holds no part before them.
@@ -809,8 +809,8 @@ describe("the end of a part's selected tests", () => {
     "tests/fixtures/phone-test-plan/cards-swipe-failed-xcodebuild.log",
     "utf8",
   ).split("\n");
-  const panels = "-[InfinitaryUITests.PhoneJourney testPanelFiles]";
-  const swipe = "-[InfinitaryUITests.PhoneJourney testCardsSwipeToDecide]";
+  const panels = "-[MikoCrewUITests.PhoneJourney testPanelFiles]";
+  const swipe = "-[MikoCrewUITests.PhoneJourney testCardsSwipeToDecide]";
   // The index of the line on which `ended` settled, or -1 when it never did.
   const endsAt = async (lines: readonly string[], cases: readonly string[]) => {
     const listener = phoneCasesEnded(cases);
@@ -832,14 +832,14 @@ describe("the end of a part's selected tests", () => {
       phoneSelectedCases(
         phoneTestSelection(
           "rest",
-          ["InfinitaryUITests/PhoneJourney/testCharacterAndPastChoices"],
+          ["MikoCrewUITests/PhoneJourney/testCharacterAndPastChoices"],
           undefined,
-          ["InfinitaryUITests/PhoneWaitsTests/testMissingWorkReachesItsFailureDeadline"],
+          ["MikoCrewUITests/PhoneWaitsTests/testMissingWorkReachesItsFailureDeadline"],
         ),
       ),
     ).toEqual([
-      "-[InfinitaryUITests.PhoneJourney testCharacterAndPastChoices]",
-      "-[InfinitaryUITests.PhoneWaitsTests testMissingWorkReachesItsFailureDeadline]",
+      "-[MikoCrewUITests.PhoneJourney testCharacterAndPastChoices]",
+      "-[MikoCrewUITests.PhoneWaitsTests testMissingWorkReachesItsFailureDeadline]",
     ]);
     expect(phoneSelectedCases(phoneTestSelection("weak-link"))).toBeUndefined();
     expect(phoneSelectedCases(phoneTestSelection("rest"))).toBeUndefined();
@@ -879,7 +879,7 @@ describe("the end of a part's selected tests", () => {
       line(failed, /^Restarting after unexpected exit/),
       line(failed, /^Test Suite 'Selected tests' passed/),
       // A test the part did not select, as the iPhone's join-read part printed its end.
-      "Test Case '-[InfinitaryUITests.PhoneJourney testJoinAndRead]' passed (93.243 seconds).",
+      "Test Case '-[MikoCrewUITests.PhoneJourney testJoinAndRead]' passed (93.243 seconds).",
     ];
     expect(new Set(pool).size).toBe(8);
     let sequences = 0;
@@ -902,7 +902,7 @@ describe("the end of a part's selected tests", () => {
 describe("the native clock proof selection", () => {
   it("selects only the existing native clock class on request, leaving ordinary parts unchanged", () => {
     expect(partSelection("rest", "waits")).toEqual([
-      "-only-testing:InfinitaryUITests/PhoneWaitsTests",
+      "-only-testing:MikoCrewUITests/PhoneWaitsTests",
     ]);
     // INF-4326: a part on the Mac is no target of the app's build, so the rest part skips only the device parts. It
     // skips the App Store pictures' store test too, which only the sample part's pass at the store's sizes runs.
@@ -920,7 +920,7 @@ describe("the native clock proof selection", () => {
 // The rest part skips the phone check's own tool tests, so a pass of it runs a tool test whose own code changed only by
 // name (`tools`), beside whatever else the pass selects.
 describe("an edited tool test in a pass of the rest part", () => {
-  const holding = everyTest.filter((test) => test.startsWith("InfinitaryUITests/PhoneWaitsTests/"));
+  const holding = everyTest.filter((test) => test.startsWith("MikoCrewUITests/PhoneWaitsTests/"));
   const [edited] = holding;
   const restRuns = (test: string) => chosen(partSelection("rest"), test);
   it("runs the tool class that holds it beside the part's own tests, and skips every other tool test", () => {
@@ -930,7 +930,7 @@ describe("an edited tool test in a pass of the rest part", () => {
     for (const test of everyTest)
       expect(chosen(selection, test), test).toBe(restRuns(test) || holding.includes(test));
     // A further round that names its tests runs them and the edited tool test, and nothing else.
-    const named = ["InfinitaryUITests/PhoneJourney/testCharacterAndPastChoices"];
+    const named = ["MikoCrewUITests/PhoneJourney/testCharacterAndPastChoices"];
     const further = phoneTestSelection("rest", named, undefined, [edited!]);
     expect(everyTest.filter((test) => chosen(further, test))).toEqual(
       everyTest.filter((test) => test === named[0] || test === edited),
@@ -973,7 +973,7 @@ describe("an edited tool test in a pass of the rest part", () => {
     const [, suite, method] = edited!.split("/");
     expect(phoneTestsStarted("join-read", joinRead)).toBe(true);
     expect(phoneTestsStarted("join-read", joinRead, [], [edited!])).toBe(false);
-    const started = `${joinRead}\nTest Case '-[InfinitaryUITests.${suite} ${method}]' started.\n`;
+    const started = `${joinRead}\nTest Case '-[MikoCrewUITests.${suite} ${method}]' started.\n`;
     expect(phoneTestsStarted("join-read", started, [], [edited!])).toBe(true);
   });
 });
@@ -1192,7 +1192,7 @@ describe("dealing a request's passes into jobs", () => {
     const further = phonePasses(["iphone"], {
       parts: ["rest"],
       repeats: ["talk-tasks"],
-      repeatTests: { "talk-tasks": ["InfinitaryUITests/PhoneJourney/testTasksAndSteer"] },
+      repeatTests: { "talk-tasks": ["MikoCrewUITests/PhoneJourney/testTasksAndSteer"] },
     });
     expect(readPhonePlan(JSON.stringify(further))).toEqual(further);
     for (const [plan, refusal] of [
@@ -1393,10 +1393,9 @@ describe("a part's work", () => {
   });
   // A launch is the tested app's own: a log of an app under another identifier counts none.
   it("counts the launches of the app the Xcode project builds", () => {
-    const project = readFileSync(
-      "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj",
-      "utf8",
-    ).split("\n");
+    const project = readFileSync("ios/MikoCrew/MikoCrew.xcodeproj/project.pbxproj", "utf8").split(
+      "\n",
+    );
     const app = project
       .filter((line) => line.includes("INFOPLIST_FILE = Info.plist;"))
       .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]);

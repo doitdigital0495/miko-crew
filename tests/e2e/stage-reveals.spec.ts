@@ -59,7 +59,7 @@ function seededCard(
 }
 
 async function launchWithCards(cards: ReturnType<typeof seededCard>[]) {
-  const userDataDir = scratchDir("infinitary-next-card-");
+  const userDataDir = scratchDir("miko-crew-next-card-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   for (const card of cards) store.upsert(card);
@@ -141,7 +141,7 @@ test("under reduced motion a new reply arrives without moving, and stays after a
 // INF-3155, the captain: "when all the cards are already read, dismissing the
 // current card should reveal the next one, not going back to the first".
 test("with every card read, a close reveals the next card or at the last the one before it, and hiding a record the oldest card", async () => {
-  const userDataDir = scratchDir("infinitary-reveal-first-");
+  const userDataDir = scratchDir("miko-crew-reveal-first-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const records = ["harbour", "tides"].map((id) =>
@@ -214,7 +214,7 @@ test("with every card read, a close reveals the next card or at the last the one
     await expect(pagerAt(page, 3, 3)).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("after-last-dismiss.png") });
     await test.info().attach("remaining ordered cards", {
-      body: JSON.stringify(await page.evaluate(() => window.infinitary.cards.list())),
+      body: JSON.stringify(await page.evaluate(() => window.mikocrew.cards.list())),
       contentType: "application/json",
     });
   } finally {
@@ -235,7 +235,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
   try {
     const { page } = app;
     const answers = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list()))
+      (await page.evaluate(() => window.mikocrew.cards.list()))
         .filter((card) => card.title === MOCK_ANSWER_TITLE)
         .map((card) => card.id);
     const unreadBadge = page.getByRole("status").filter({ hasText: "new" });
@@ -269,7 +269,7 @@ test("closing a card brings up the first unread card, not the first card, and a 
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.cards.list())).find(
+            (await page.evaluate(() => window.mikocrew.cards.list())).find(
               (card) => card.id === "replying",
             )?.awaiting ?? "answered",
           { timeout: 30_000 },
@@ -354,7 +354,7 @@ test("a reply under a lone card keeps its body as the captain left it", async ()
 
 for (const held of ["record", "past"] as const) {
   test(`Hide on a ${held} reuses the prepared first live card despite an unread arrival`, async () => {
-    const userDataDir = scratchDir("infinitary-hide-successor-");
+    const userDataDir = scratchDir("miko-crew-hide-successor-");
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({ db, strict: true });
     const task = seedTask(tasks, {
@@ -388,7 +388,7 @@ for (const held of ["record", "past"] as const) {
         await pressRow(page, task.key);
         await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       } else {
-        await page.evaluate(() => window.infinitary.cards.showPast("past"));
+        await page.evaluate(() => window.mikocrew.cards.showPast("past"));
         await expect(page.locator('[data-past-card="past"]')).toBeVisible();
       }
       await receiveUnreadCard(page);

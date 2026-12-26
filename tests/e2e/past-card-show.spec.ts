@@ -17,7 +17,7 @@ const PLAN_TITLE = "How to make every view of a task consistent";
  * with no new card made; the shell's own gesture takes the same door.
  */
 test("asking Firstmate for an earlier plan shows it read-only on the stage and makes no new card", async () => {
-  const userDataDir = scratchDir("infinitary-show-card-");
+  const userDataDir = scratchDir("miko-crew-show-card-");
   const db = openDatabase(userDataDir);
   const store = new CardStore(db);
   store.upsert({
@@ -39,7 +39,7 @@ test("asking Firstmate for an earlier plan shows it read-only on the stage and m
   const app = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page } = app;
-    const live = () => page.evaluate(() => window.infinitary.cards.list());
+    const live = () => page.evaluate(() => window.mikocrew.cards.list());
     expect(await live()).toEqual([]);
     await promptInput(page).fill(
       APP_CATALOG_PROMPT_MARKER +
@@ -60,7 +60,7 @@ test("asking Firstmate for an earlier plan shows it read-only on the stage and m
     // Hide closes the held entry; the shell's own gesture reopens it through the same door.
     await page.keyboard.press("Escape");
     await expect(past).toHaveCount(0);
-    await page.evaluate(() => window.infinitary.cards.showPast("plan-views"));
+    await page.evaluate(() => window.mikocrew.cards.showPast("plan-views"));
     await expect(past).toBeVisible();
     expect(await live()).toEqual([]);
   } finally {

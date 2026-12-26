@@ -27,8 +27,8 @@ export const workOrderIdSchema = z.string().min(1).max(4096);
 
 /**
  * The most bytes one answer or order carries of a file that crosses in
- * pieces: a conversation's record (`inf:session:copy`), a git bundle
- * (`inf:working-copy:read`), a downloaded artifact (`inf:working-copy:artifact`).
+ * pieces: a conversation's record (`miko:session:copy`), a git bundle
+ * (`miko:working-copy:read`), a downloaded artifact (`miko:working-copy:artifact`).
  */
 export const PLACED_COPY_CHUNK_BYTES = 4 * 1024 * 1024;
 

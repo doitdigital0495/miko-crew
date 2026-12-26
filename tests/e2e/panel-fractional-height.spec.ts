@@ -15,7 +15,7 @@ const PANEL = `[data-side-panel="${PANEL_ID}"]`;
 const SCROLLER = `${PANEL} [data-side-panel-body]`;
 
 function drawingSource(size: "content" | "fill"): string {
-  const source = join(scratchDir("infinitary-panel-fractional-source-"), "fractional-drawing");
+  const source = join(scratchDir("miko-crew-panel-fractional-source-"), "fractional-drawing");
   cpSync(join(process.cwd(), "tests/fixtures/frame-realm/fractional"), source, { recursive: true });
   const path = join(source, "manifest.json");
   writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, "utf8")), size }));
@@ -67,7 +67,7 @@ test("fractional-height installed panels stop resizing, show all of their docume
         .getByRole("button", { name: button, exact: true })
         .evaluate((el) => (el as HTMLElement).click());
       if (name === "shrunk") {
-        await page.evaluate(() => window.infinitary.settings.setAppearance({ theme: "light" }));
+        await page.evaluate(() => window.mikocrew.settings.setAppearance({ theme: "light" }));
         await expect(frame.locator(":root")).toHaveAttribute("data-theme", "light");
       }
       if (name === "tall") {

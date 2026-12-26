@@ -14,7 +14,7 @@ import { z } from "zod";
  * external store like the rail's: the core never knows what a page said.
  */
 
-/** The ids a panel's frame speaks to its rail through (`inf.action`). */
+/** The ids a panel's frame speaks to its rail through (`miko.action`). */
 export const PANEL_RAIL_ACTIONS = ["rail.summarize", "rail.show", "rail.refuse"] as const;
 
 /** Why a panel is off its rail, in its own words: at most this many characters. */

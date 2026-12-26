@@ -97,11 +97,11 @@ export function framedPlaced(
         orderId: order.orderId,
       });
       if (bytes > CONNECTION_MAX_FRAME_BYTES) throw new OrderTooLongError(bytes);
-      if (channel === "inf:session:prompt" && refusingPrompts > 0) {
+      if (channel === "miko:session:prompt" && refusingPrompts > 0) {
         refusingPrompts -= 1;
         throw new OrderTooLongError(bytes);
       }
-      if (channel === "inf:session:prompt") {
+      if (channel === "miko:session:prompt") {
         turn += 1;
         await answer();
         return { turn } as never;

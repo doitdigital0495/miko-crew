@@ -122,7 +122,7 @@ function cardPicker(page: Page) {
 // INF-7877 part 3: find a put-aside card by its words, focus it with Enter,
 // then use Go to a card to find every card, including one the project focus holds back.
 test("search restores a put-aside card and the cards-only picker finds another project's card", async () => {
-  const userDataDir = scratchDir("infinitary-card-search-");
+  const userDataDir = scratchDir("miko-crew-card-search-");
   const key = seedDecisions(userDataDir);
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -187,7 +187,7 @@ test("search restores a put-aside card and the cards-only picker finds another p
 
 // INF-7877 part 3: Enter cannot open a replacement when the selected card ends.
 test("Enter leaves card search open when the selected card ends", async () => {
-  const userDataDir = scratchDir("infinitary-card-search-removal-");
+  const userDataDir = scratchDir("miko-crew-card-search-removal-");
   seedDecisions(userDataDir);
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -199,7 +199,7 @@ test("Enter leaves card search open when the selected card ends", async () => {
     const selected = picker.rows.first();
     await expect(selected).toHaveAttribute("data-command-card", "release-checklist");
     await expect(selected).toHaveAttribute("aria-selected", "true");
-    await page.evaluate(() => window.infinitary.cards.noteDone("release-checklist"));
+    await page.evaluate(() => window.mikocrew.cards.noteDone("release-checklist"));
     await expect(picker.rows).toHaveCount(2);
     await expect(picker.rows.first()).toHaveAttribute("data-command-card", "pricing-review");
     await page.keyboard.press("Enter");

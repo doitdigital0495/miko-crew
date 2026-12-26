@@ -17,7 +17,7 @@
   const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
   root.classList.toggle("touch", touch);
   // full screen: the app opened this body again over its window, at the state the card's map stood at
-  const opened = window.inf?.expanded?.(root) || null;
+  const opened = window.miko?.expanded?.(root) || null;
   const full = !!opened && typeof opened === "object";
   // the card's bridge shows only the map, filling the window, and hands a pinch over as ⌘-scroll
   root.classList.toggle("full", full);
@@ -34,8 +34,8 @@
     let text = block.textContent;
     if (src) {
       // a card names its data in a file, as it names a picture: the card's bridge hands the app's copy over
-      if (!window.inf?.data) throw new Error("only a card can read its data file");
-      text = await window.inf.data(src);
+      if (!window.miko?.data) throw new Error("only a card can read its data file");
+      text = await window.miko.data(src);
     } else if (block.hasAttribute("data-packed")) {
       const bin = Uint8Array.from(atob(text.trim()), (c) => c.charCodeAt(0));
       text = await new Response(

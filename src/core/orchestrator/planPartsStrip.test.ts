@@ -7,7 +7,7 @@ import { placePlanStrips } from "./planPartsStrip";
  * the captain reads what the plan is before what its approval starts.
  */
 describe("placePlanStrips", () => {
-  const STRIP = '<section class="inf-plan-parts" data-inf-plan-parts>…</section>';
+  const STRIP = '<section class="miko-plan-parts" data-miko-plan-parts>…</section>';
 
   it("puts the strips after the plan's words and questions, before its trailing folded sections", () => {
     const body =

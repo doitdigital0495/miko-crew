@@ -19,7 +19,7 @@ import {
 
 for (const preview of [true, false]) {
   test(`closing after sent ${preview ? "settings" : "answers"} loses nothing`, async () => {
-    const userDataDir = scratchDir("infinitary-sent-settings-");
+    const userDataDir = scratchDir("miko-crew-sent-settings-");
     const db = openDatabase(userDataDir);
     new CardStore(db).upsert({
       id: "settings",
@@ -31,7 +31,7 @@ for (const preview of [true, false]) {
       status: "ready",
       body: preview
         ? '<style>label { display: block; }</style><label>Tone <input name="tone" value="warm"></label><script>document.documentElement.dataset.preview = "ready";</script>'
-        : '<fieldset><legend>Tone</legend><label><input type="radio" name="tone" value="warm" data-inf-recommended>Warm</label><label><input type="radio" name="tone" value="plain">Plain</label></fieldset>',
+        : '<fieldset><legend>Tone</legend><label><input type="radio" name="tone" value="warm" data-miko-recommended>Warm</label><label><input type="radio" name="tone" value="plain">Plain</label></fieldset>',
       actions: [
         { id: "approve", label: "Build it", default: true },
         { id: "leave", label: "Leave it" },
@@ -54,7 +54,7 @@ for (const preview of [true, false]) {
       await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
         1,
       );
-      const thread = await page.evaluate(() => window.infinitary.cards.thread("settings"));
+      const thread = await page.evaluate(() => window.mikocrew.cards.thread("settings"));
       expect(
         thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
@@ -74,7 +74,7 @@ for (const preview of [true, false]) {
 
       await expect
         .poll(async () =>
-          (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (await page.evaluate(() => window.mikocrew.cards.list())).some(
             (card) => card.id === "settings" && card.minimized,
           ),
         )
@@ -87,7 +87,7 @@ for (const preview of [true, false]) {
 
 for (const status of ["ready", "streaming"] as const) {
   test(`upgrade a saved ${status} card removes Revise and preserves its choices and reply`, async () => {
-    const userDataDir = scratchDir("infinitary-footer-settings-");
+    const userDataDir = scratchDir("miko-crew-footer-settings-");
     saveKeepOpenCard(userDataDir, {
       id: "legacy",
       title: "Choose your settings",
@@ -108,7 +108,7 @@ for (const status of ["ready", "streaming"] as const) {
       const { page } = launched;
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
       await expect(shownEntry(page)).toBeVisible();
-      const cards = await page.evaluate(() => window.infinitary.cards.list());
+      const cards = await page.evaluate(() => window.mikocrew.cards.list());
       expect(cards.find((card) => card.id === "legacy")).toMatchObject({
         status: "ready",
         // The author's choices, and the app's Decline beside them (INF-3108).
@@ -136,7 +136,7 @@ for (const status of ["ready", "streaming"] as const) {
       await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
         1,
       );
-      const thread = await page.evaluate(() => window.infinitary.cards.thread("legacy"));
+      const thread = await page.evaluate(() => window.mikocrew.cards.thread("legacy"));
       expect(
         thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
@@ -145,7 +145,7 @@ for (const status of ["ready", "streaming"] as const) {
       await expect
         .poll(() =>
           page.evaluate(() =>
-            window.infinitary.cards
+            window.mikocrew.cards
               .list()
               .then((cards) => cards.some((card) => card.id === "legacy" && card.minimized)),
           ),

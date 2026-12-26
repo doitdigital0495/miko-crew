@@ -107,7 +107,7 @@ async function home(
 ) {
   const port = await claimedPort();
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-ssh-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-ssh-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
     port,
@@ -124,7 +124,7 @@ async function home(
   connections.push(connection);
   const work = new WorkDevices();
   work.attach(connection);
-  const record = join(scratchDir("infinitary-ssh-record-"), "started");
+  const record = join(scratchDir("miko-crew-ssh-record-"), "started");
   const said: DeviceConnectionEvent[] = [];
   const lines: string[] = [];
   const controlBase = socketScratchDir("fm-c-");
@@ -206,7 +206,7 @@ async function home(
 }
 
 function otherUser() {
-  const home = scratchDir("infinitary-ssh-user-");
+  const home = scratchDir("miko-crew-ssh-user-");
   const work = join(home, "work");
   return {
     work,

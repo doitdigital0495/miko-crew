@@ -35,7 +35,7 @@ async function say(page: Page, text: string): Promise<void> {
 }
 
 async function cards(page: Page) {
-  return page.evaluate(() => window.infinitary.cards.list());
+  return page.evaluate(() => window.mikocrew.cards.list());
 }
 
 const notices = async (page: Page) =>
@@ -137,7 +137,7 @@ test("the retry only shows an answer: work it tries to start is refused and the 
   try {
     const { page } = app;
     const workTasks = async () =>
-      (await page.evaluate(() => window.infinitary.tasks.board())).tasks.filter(
+      (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.filter(
         (task) => task.kind === "work",
       );
     expect(await workTasks()).toEqual([]);
@@ -169,7 +169,7 @@ test("a message answered by a card or a reaction is never retried", async () => 
 });
 
 test("a restart after the notice keeps the count: no second retry and no second notice", async () => {
-  const userDataDir = scratchDir("infinitary-answer-delivery-");
+  const userDataDir = scratchDir("miko-crew-answer-delivery-");
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {

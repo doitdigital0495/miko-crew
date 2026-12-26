@@ -61,8 +61,8 @@ Nothing older is invented.
 An availability observation's identifier supplies `currentUpdateId`; `currentUpdateSeen` is true once a `seen` observation names that exact identifier, or one earlier in the quiet run the update ends: decision revisions that each ask what the update before them asked, with nobody but the app writing in the thread between them (`QuietUpdates.read` in `src/core/storage/quietUpdates.ts`; `docs/card-threads.md`, "A quiet revision").
 A quiet update records no sighting of its own; the window reports one only for an update that does not read as seen.
 A released revision or final author answer gets a new identifier, including an unchanged-body, unchanged-offer answer; status pushes, repeated close-outs and redraws do not.
-`inf:cards:seen-update(cardId, lifecycleId, updateId)` rejects stale lifecycle/update reports, deduplicates accepted sightings and broadcasts the new snapshot.
-The existing `inf:cards:seen(cardId, offerId)` still records historical offers for revision highlights, but cannot acknowledge a released answer without its identifier.
+`miko:cards:seen-update(cardId, lifecycleId, updateId)` rejects stale lifecycle/update reports, deduplicates accepted sightings and broadcasts the new snapshot.
+The existing `miko:cards:seen(cardId, offerId)` still records historical offers for revision highlights, but cannot acknowledge a released answer without its identifier.
 Older observations with no exact identifier remain untouched and cannot prove the latest answer was read, so an old card can appear new once.
 Sightings never hide cards or change another view's selection; notes have no automatic disappearance rule.
 `seen` is the one kind something on screen reads back: a card's revision is compared with the newest offer seen on its lifecycle, and the difference is the revised line and change bars (`docs/card-authoring.md` "What changed since you looked").
@@ -71,21 +71,21 @@ The export reads past it: the episode schema does not carry it.
 
 ### The past card
 
-`CardStore.past` reads a closed card back for the stage (`inf:cards:past`, FI3-579): the newest `seen` offer on the card's lifecycle, else the offer its closing interaction chose from, else the newest offer, else the row itself; how it ended from the closing `action` or `exit` observation; the answers from that action (the row's `answers_json` as a fallback); and the thread.
+`CardStore.past` reads a closed card back for the stage (`miko:cards:past`, FI3-579): the newest `seen` offer on the card's lifecycle, else the offer its closing interaction chose from, else the newest offer, else the row itself; how it ended from the closing `action` or `exit` observation; the answers from that action (the row's `answers_json` as a fallback); and the thread.
 Its ending's `by` is that observation's actor, so a choice the body's own script made stays `frame`.
 `pastCardEndingWords` (`src/shared/pastCard.ts`) credits such a choice to the card's author by `scriptChooser`, the rule its resolution follows, so the past card, the record's Cards row and the first mate's turn never say the captain chose it.
 Its actions travel without their `effect`.
 It is a pure read: it records no observation, takes no turn and never reopens the card.
 
-Bringing one forward is `inf:cards:show` (FI3-579 piece 4), the single door behind the `show-card` catalog action: it brings an open card back to the stack, a crewmate's new card still waiting for its close-out and a crewmate's held edit of a card already up included (`docs/card-threads.md`, "When a card reaches the stage"), refuses an unknown card in words, and for a closed card broadcasts `past_card_shown` and returns the same read (`inf:cards:show-past` is the closed-card half alone).
+Bringing one forward is `miko:cards:show` (FI3-579 piece 4), the single door behind the `show-card` catalog action: it brings an open card back to the stack, a crewmate's new card still waiting for its close-out and a crewmate's held edit of a card already up included (`docs/card-threads.md`, "When a card reaches the stage"), refuses an unknown card in words, and for a closed card broadcasts `past_card_shown` and returns the same read (`miko:cards:show-past` is the closed-card half alone).
 It stores nothing, emits no card and runs no effect.
 The first mate's call leaves one feed line and operation record; the captain's own gesture leaves none.
-What's new brings a closed release note forward the same way, broadcasting `past_card_shown` from `inf:release-notes:show` (`docs/release-notes.md` "Reading a note again").
+What's new brings a closed release note forward the same way, broadcasting `past_card_shown` from `miko:release-notes:show` (`docs/release-notes.md` "Reading a note again").
 
 The record's Cards row (FI3-579 piece 1) lists a task's cards through `TaskDetail.cards`: `CardStore.forTask` reads the rows filed under the task plus the card ids its timeline names (`card_raised` / `card_resolved` refs, which reach a first mate decision's card that carries no task id), newest first.
 A closed card reads as the version last seen with `pastCardEndingWords`; an open one reads "On the stage".
 A purged card is absent.
-The row's link goes through the one door above for a closed card (`window.infinitary.cards.showPast`) and `focusCard` for an open one.
+The row's link goes through the one door above for a closed card (`window.mikocrew.cards.showPast`) and `focusCard` for an open one.
 The shared minus puts a card aside or reads a note without writing a closing feed line.
 An `aside_press` observation records each window's request to put an open card aside, including a request for one already aside; its window identifier lasts for the window and its paired-computer identifier is present when known; an older window falls back to its connection identifier.
 It remains evidence of the request even if the presentation does not move.
@@ -99,9 +99,9 @@ A revision on a shown crewmate card records the shown offer as still `available`
 ## What a click carries
 
 The shell stamps each gesture (`src/renderer/src/app/cardActions.ts`): a random 32-hex interaction id, the lifecycle and offer ids of the card it mounted, and for a footer click with a form, whether the reading was `fresh`, a `fallback` to the last draft, or `none`, whether the card was remounted with another offer while it waited, and the question definitions.
-It rides `inf:cards:act`, `inf:cards:close` and `inf:cards:reply` as one optional trailing argument (protocol 1.37.0).
+It rides `miko:cards:act`, `miko:cards:close` and `miko:cards:reply` as one optional trailing argument (protocol 1.37.0).
 A button's press also says what pressed it, as `input` (`src/renderer/src/app/pressInput.ts`, INF-4175): a pointer and which (`mouse`, `pen` or `touch`), the focused button's own `Enter` or `Space`, or a window command that presses it - by its key (`key`, with the `command` and the `keys` it had installed then, such as ⌘1) or chosen in command search (`command-search`, with the `command`).
-A footer choice and a note's own button send it on `inf:cards:act` and `inf:cards:note-done`; the action observation keeps it beside the press.
+A footer choice and a note's own button send it on `miko:cards:act` and `miko:cards:note-done`; the action observation keeps it beside the press.
 The shell sends none when it cannot tell, such as a click a script made, so a missing input is unknown, never guessed; the core leaves out an input it cannot read and records the rest of the press.
 What pressed a button never changes what the press does.
 A view leaves `input` out for a home that does not list `card-press-input` (`src/main/view/cardPressInput.ts`), since an older home reads the submission strictly.

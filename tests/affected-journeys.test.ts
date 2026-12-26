@@ -642,7 +642,7 @@ describe("journeys a change declares (INF-631)", () => {
 /**
  * INF-1136's fix 4, the captain's pick: "Teach the journey picker to catch a
  * changed message between the app's window and its core". Main was red from
- * 5:29 to 9:26 PM because the change in the fixture gave inf:retention:scope
+ * 5:29 to 9:26 PM because the change in the fixture gave miko:retention:scope
  * a new field, and knowledge-gate, which compares that answer whole, was not
  * chosen. The fixture is that change's own contract, preload and journeys.
  */
@@ -692,15 +692,15 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     const after = apply(fixture.before, fixture.edits);
     const reasons = select(change(fixture.before, after));
     expect(reasons.get(knowledgeGate)).toEqual([
-      "calls window.infinitary.retention.scope, whose message inf:retention:scope the change edits",
+      "calls window.mikocrew.retention.scope, whose message miko:retention:scope the change edits",
     ]);
     // Of the contract's channels, the change edits the two it means to, and
     // the journey that edits itself gains no reason of this kind.
     const { read, readBefore } = change(fixture.before, after);
     const messages = changedMessages(fixture.changed, read, readBefore);
     expect(Object.fromEntries(messages.methods)).toEqual({
-      "retention.scope": "inf:retention:scope",
-      "retention.deleteOutside": "inf:retention:delete-outside",
+      "retention.scope": "miko:retention:scope",
+      "retention.deleteOutside": "miko:retention:delete-outside",
     });
     expect(messages.reads.size).toBe(0);
     expect(reasons.get("tests/e2e/integrations-google.spec.ts")).toEqual([
@@ -709,7 +709,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
   });
 
   it("does not count a comment on a message as a change to it", () => {
-    // The same change's new words on inf:retention:scope, without its code.
+    // The same change's new words on miko:retention:scope, without its code.
     const comment = (text: string) =>
       text.match(
         / {2}\/\*\*(?:(?!\*\/)[\s\S])*What a purge clears(?:(?!\*\/)[\s\S])*\*\/\n/,
@@ -727,7 +727,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
   });
 
   it("chooses a journey that reads a changed message by the read's name", () => {
-    // fca460b9 made inf:knowledge:directions' argument optional, and
+    // fca460b9 made miko:knowledge:directions' argument optional, and
     // knowledge-directions reads it by name with this line.
     const after = { ...fixture.before };
     const before = apply(after, [
@@ -739,12 +739,12 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     ]);
     const journey = {
       "tests/e2e/knowledge-directions.spec.ts":
-        'window.infinitary.plugins.read("knowledge.directions", { scope: "captain" }),',
+        'window.mikocrew.plugins.read("knowledge.directions", { scope: "captain" }),',
     };
     const reasons = select(change(before, after, journey, ["src/shared/ipc.ts"]));
     expect(Object.fromEntries(reasons)).toEqual({
       "tests/e2e/knowledge-directions.spec.ts": [
-        "reads knowledge.directions, whose message inf:knowledge:directions the change edits",
+        "reads knowledge.directions, whose message miko:knowledge:directions the change edits",
       ],
     });
   });
@@ -1104,7 +1104,7 @@ describe("complete journey selection", () => {
     const reasons = new Map([
       [
         "tests/e2e/request-merge.spec.ts",
-        ["reads data-inf-merge, which the change adds or removes"],
+        ["reads data-miko-merge, which the change adds or removes"],
       ],
       [
         "tests/e2e/card-threads.spec.ts",

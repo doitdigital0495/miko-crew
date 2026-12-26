@@ -13,7 +13,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 describe("narrow journey checkouts", () => {
   // The accepted velocity review keeps the source, main, batches, release tags and named base, not other branches.
   it("checks out the requested version with only the refs the journey job reads", () => {
-    const dir = scratchDir("infinitary-journey-refs-");
+    const dir = scratchDir("miko-crew-journey-refs-");
     const repo = join(dir, "infinitary-apps");
     const env = {
       ...hostEnv(),
@@ -33,16 +33,16 @@ describe("narrow journey checkouts", () => {
     };
     const main = commit("Base app version");
     git(repo, "tag", "v0.8.19-alpha.182");
-    git(repo, "tag", "inf/stacked-base");
+    git(repo, "tag", "miko/stacked-base");
     git(repo, "branch", "infinitary-batch/1310");
-    git(repo, "switch", "--quiet", "-c", "inf/stacked-base");
+    git(repo, "switch", "--quiet", "-c", "miko/stacked-base");
     const base = commit("Change ahead in the batch line");
-    git(repo, "switch", "--quiet", "-c", "inf/journey-checkout");
+    git(repo, "switch", "--quiet", "-c", "miko/journey-checkout");
     const source = commit("Requested journey version");
     git(repo, "update-ref", "refs/pull/1313/merge", source);
     commit("A push after the request starts");
     git(repo, "switch", "--quiet", "main");
-    git(repo, "switch", "--quiet", "-c", "inf/unrelated-change");
+    git(repo, "switch", "--quiet", "-c", "miko/unrelated-change");
     const unrelated = commit("Unrelated task branch");
 
     const routes = [
@@ -50,23 +50,23 @@ describe("narrow journey checkouts", () => {
       [
         "journeys.yml",
         "affected-journeys",
-        { base: "inf/stacked-base" },
+        { base: "miko/stacked-base" },
         source,
-        "inf/stacked-base",
+        "miko/stacked-base",
         base,
       ],
       [
         "source-journeys.yml",
         "source-desktop",
-        { ref: "refs/pull/1313/merge", "repeat-base": "refs/heads/inf/stacked-base" },
+        { ref: "refs/pull/1313/merge", "repeat-base": "refs/heads/miko/stacked-base" },
         source,
-        "refs/heads/inf/stacked-base",
+        "refs/heads/miko/stacked-base",
         base,
       ],
       [
         "source-journeys.yml",
         "source-desktop",
-        { ref: "inf/stacked-base" },
+        { ref: "miko/stacked-base" },
         base,
         "origin/main",
         main,
@@ -82,17 +82,17 @@ describe("narrow journey checkouts", () => {
       [
         "android.yml",
         "request",
-        { ref: source, base: "origin/inf/stacked-base" },
+        { ref: source, base: "origin/miko/stacked-base" },
         source,
-        "origin/inf/stacked-base",
+        "origin/miko/stacked-base",
         base,
       ],
       [
         "android.yml",
         "request",
-        { base: "origin/inf/no-longer-present" },
+        { base: "origin/miko/no-longer-present" },
         source,
-        "origin/inf/no-longer-present",
+        "origin/miko/no-longer-present",
         undefined,
       ],
     ] as const;

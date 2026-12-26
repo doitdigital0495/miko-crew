@@ -213,7 +213,7 @@ describe("the Android check's caches", () => {
         true,
       ),
       ...runJobs("android.yml", {
-        github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+        github: { event_name: "workflow_dispatch", ref: "refs/heads/miko/a-change" },
         inputs: { affected: true },
         needs: { request: dealt },
       }),
@@ -496,7 +496,7 @@ describe("the Android check's caches", () => {
       // A branch's entry at the same commit, which a fill on main never lists.
       {
         id: 11821099999,
-        ref: "refs/heads/inf/a-change",
+        ref: "refs/heads/miko/a-change",
         key: home("fbc233a0", SHA),
         created_at: "2026-12-09T05:52:30Z",
       },
@@ -566,7 +566,7 @@ describe("the Android check's caches", () => {
     );
     // A request whose chooser dealt one emulator job, which sets up Gradle as the build job does.
     const request = runJobs("android.yml", {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+      github: { event_name: "workflow_dispatch", ref: "refs/heads/miko/a-change" },
       inputs: { affected: true },
       needs: {
         request: {

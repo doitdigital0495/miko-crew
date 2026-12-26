@@ -1,20 +1,20 @@
 ---
 source:
   start:
-    "0f902e32a5ab69d0"
+    "2ba7ba3bab09d40b"
   "#how-a-move-works":
-    "62a27c54262907d7"
+    "1f9a9b446c09305c"
   "#what-comes-over":
     "0829cfda17c5cae8"
   "#what-stays-behind":
-    "4eed20695967ace0"
+    "18956a1fd45e465d"
   "#turning-the-runbook-off":
     "d002a2c2bec3efe5"
 title: Migrar do kunchenguid/firstmate
-description: Traga seus projetos, tarefas na fila, preferências permanentes e arquivos de segredos de uma pasta do kunchenguid/firstmate para o Infinitary sem alterar essa pasta.
+description: Traga seus projetos, tarefas na fila, preferências permanentes e arquivos de segredos de uma pasta do kunchenguid/firstmate para o Miko Crew sem alterar essa pasta.
 ---
 
-Se você vem gerenciando projetos com [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) no terminal, o Infinitary pode migrar sua configuração em duas escolhas.
+Se você vem gerenciando projetos com [kunchenguid/firstmate](https://github.com/kunchenguid/firstmate) no terminal, o Miko Crew pode migrar sua configuração em duas escolhas.
 Sua pasta do `kunchenguid/firstmate` nunca é alterada, então continua funcionando durante a migração e depois que você termina.
 
 ## Como funciona uma migração {#how-a-move-works}
@@ -22,7 +22,7 @@ Sua pasta do `kunchenguid/firstmate` nunca é alterada, então continua funciona
 1. Pressione **Trazer meus projetos** abaixo dos pontos de partida da primeira abertura, pressione **Migrar uma configuração do kunchenguid/firstmate** em Configurações → **Projetos** (ou execute o comando de mesmo nome), ou peça diretamente ao seu imediato informando o caminho da sua pasta do `kunchenguid/firstmate`.
    No computador do seu imediato, os botões e o comando abrem o seletor de pastas e preparam o pedido com o caminho dessa pasta na caixa de mensagem sem enviar.
 2. Um tripulante lê essa pasta e quaisquer ambientes locais de segundos imediatos sem alterar nenhum arquivo, e relata os projetos encontrados.
-3. Seu imediato propõe esses projetos no cartão de configuração de projetos do Infinitary.
+3. Seu imediato propõe esses projetos no cartão de configuração de projetos do Miko Crew.
    Escolha o que adicionar e ajuste as configurações de cada projeto antes de confirmar.
 4. Depois que os projetos forem adicionados, o tripulante mostra um único cartão para o restante: tarefas na fila por projeto, preferências permanentes reescritas como diretrizes, arquivos de segredos pelo caminho e qualquer trabalho em andamento.
 5. Escolha **Bring these over** para registrar as tarefas mantidas, salvar as diretrizes mantidas e iniciar uma tarefa de transferência de segredos para cada arquivo mantido.
@@ -42,9 +42,9 @@ Se você não informar uma pasta, seu imediato pede o caminho em uma linha e nun
 ## O que fica para trás {#what-stays-behind}
 
 - **Trabalho em andamento**: tarefas ativas no `kunchenguid/firstmate` ficam lá por padrão para que dois sistemas nunca trabalhem na mesma branch ou pull request ao mesmo tempo.
-  Quando uma branch já está enviada sem nada faltando, você também pode parar esse agente por conta própria e deixar o Infinitary assumir.
+  Quando uma branch já está enviada sem nada faltando, você também pode parar esse agente por conta própria e deixar o Miko Crew assumir.
 - **Histórico e relatórios**: tarefas concluídas, arquivos antigos e relatórios passados permanecem na sua pasta do `kunchenguid/firstmate`.
-- **Estrutura sem equivalente**: observadores, backends de sessão, pools de worktrees e modos ausente são substituídos pela supervisão própria, cópias de trabalho e aplicativo complementar do Infinitary.
+- **Estrutura sem equivalente**: observadores, backends de sessão, pools de worktrees e modos ausente são substituídos pela supervisão própria, cópias de trabalho e aplicativo complementar do Miko Crew.
 - **Ambientes em outros computadores**: ambientes remotos acessados por SSH são citados sem serem lidos; adicione esse computador em [Seus outros computadores](/pt-br/your-other-computers/) para migrá-lo também.
 
 Encerrar o `kunchenguid/firstmate` ou apagar a pasta dele é sempre um passo seu depois que o trabalho em andamento terminar.

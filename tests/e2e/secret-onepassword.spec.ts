@@ -53,7 +53,7 @@ test("1Password live linked credentials: connect, link, inject with rotation, as
     vaults: [
       {
         id: "vault-staging",
-        name: "Infinitary Staging",
+        name: "Miko Crew Staging",
         items: [
           {
             id: "item-grafana",
@@ -95,14 +95,14 @@ test("1Password live linked credentials: connect, link, inject with rotation, as
     await intTab.locator("[data-onepassword-submit]").click();
 
     await expect(intTab.locator('[data-integration-row="onepassword"]')).toBeVisible();
-    await expect(intTab.locator("[data-onepassword-vaults]")).toContainText("Infinitary Staging");
+    await expect(intTab.locator("[data-onepassword-vaults]")).toContainText("Miko Crew Staging");
     await expect(intTab.locator("[data-onepassword-vaults]")).toContainText("Extra Vault");
     await expect(intTab.locator("[data-onepassword-readonly-advice]")).toBeVisible();
     await expect(intTab.locator("[data-onepassword-warn-multi]")).toBeVisible();
     await expect(intTab.locator("[data-onepassword-no-actions]")).toBeVisible();
 
     // Verify 0 agent actions on the 1Password integration.
-    const intList = await page.evaluate(() => window.infinitary.integrations.list());
+    const intList = await page.evaluate(() => window.mikocrew.integrations.list());
     const opRow = intList.integrations.find((row) => row.kind === "onepassword");
     expect(opRow?.actions).toEqual([]);
 
@@ -302,7 +302,7 @@ esac
     await askFieldset.locator('[data-onepassword-mode="ref"]').click();
     await askFieldset
       .locator("[data-onepassword-ref]")
-      .fill("op://Infinitary Staging/Metrics Key/api_key");
+      .fill("op://Miko Crew Staging/Metrics Key/api_key");
     await askFieldset.locator("[data-onepassword-resolve]").click();
     await expect(askFieldset.locator('[data-secret-ask-linked="s1"]')).toContainText("Metrics Key");
     await page.getByRole("button", { name: "Save secret" }).click();
@@ -315,7 +315,7 @@ esac
     await runFromSearch(app, page, "settings.secrets");
     await secretsArea(page, "history");
     const linkedHistory = secTab.locator("[data-secret-history-linked]").first();
-    await expect(linkedHistory).toContainText("Infinitary Staging");
+    await expect(linkedHistory).toContainText("Miko Crew Staging");
     await expect(linkedHistory).toContainText("vault-staging");
     await expect(linkedHistory).toContainText("Grafana Read-Only");
     await expect(linkedHistory).toContainText("item-grafana");

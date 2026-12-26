@@ -39,7 +39,7 @@ import { createClaudeSessionFactory } from "./session";
  * INF-2835: across one day's sessions, ten calls of `note_progress`,
  * `report`, `tasks` and `read_workflow` came back as the client's bare "No
  * such tool available", and half of those crewmates moved on without the
- * call. The client serves each app tool as `mcp__infinitary__<name>`, so the
+ * call. The client serves each app tool as `mcp__mikocrew__<name>`, so the
  * refusal must carry that full name for the next call to be the right one.
  */
 
@@ -84,10 +84,10 @@ function resultFor(request: StubRequest | undefined, callId: string): string {
 }
 
 /**
- * The model's side: note progress by the bare name, then, if the refusal
+ * The model's side: note progress by the name it was told, then, if the refusal
  * named the full one, call that, then end the turn.
  */
-function notesProgressByItsOwnName(callId: string): void {
+function notesProgressBy(called: string, callId: string): void {
   const first = api.requests.length;
   api.answer((request: StubRequest, res: ServerResponse) => {
     const index = request.n - first - 1;
@@ -98,7 +98,7 @@ function notesProgressByItsOwnName(callId: string): void {
       beginAnthropicStream(res, 42, request.n);
       writeAnthropicToolUse(res, 0, {
         id: index === 0 ? callId : `${callId}_again`,
-        name: index === 0 ? "note_progress" : `${CLAUDE_SEAT_TOOL_PREFIX}note_progress`,
+        name: index === 0 ? called : `${CLAUDE_SEAT_TOOL_PREFIX}note_progress`,
         args: { text: PROGRESS },
       });
       finishAnthropicStream(res, "tool_use", 7);
@@ -109,12 +109,14 @@ function notesProgressByItsOwnName(callId: string): void {
 }
 
 it.each([
-  ["with hooks on", ""],
-  ["with every hook off", "hooks:\n  Stop: []\n"],
+  ["its own name with hooks on", "note_progress", ""],
+  ["its own name with every hook off", "note_progress", "hooks:\n  Stop: []\n"],
+  // A conversation begun before the app took its name was told the older server's.
+  ["an older version's name", "mcp__infinitary__note_progress", ""],
 ])(
-  "answers a call of an app tool by its own name with the full name, and the next call reaches the tool, %s",
-  async (_, hooks) => {
-    const home = scratchDir("infinitary-claude-tool-names-home-");
+  "answers a call of an app tool by %s with the full name, and the next call reaches the tool",
+  async (_, called, hooks) => {
+    const home = scratchDir("miko-crew-claude-tool-names-home-");
     const stub = writeMockClaudeClient(home, {
       turns: {
         baseUrl: api.url,
@@ -130,7 +132,7 @@ it.each([
       `---\nname: release-notes\ndescription: How a change adds its release note.\n${hooks}---\nAdd one note per change.\n`,
     );
     execFileSync("git", ["init", "-q", cwd]);
-    const paths = appPathsFor(scratchDir("infinitary-claude-tool-names-app-"));
+    const paths = appPathsFor(scratchDir("miko-crew-claude-tool-names-app-"));
     const store = new SessionRecordStore(crewmateSessionsDir(paths, "task-1"));
     stores.push(store);
     const factory = createClaudeSessionFactory({
@@ -153,7 +155,7 @@ it.each([
       { backend: "claude", accountId: "acct_claude" },
     );
     const first = api.requests.length;
-    notesProgressByItsOwnName("toolu_progress");
+    notesProgressBy(called, "toolu_progress");
     const session = await factory.open(spec);
     try {
       await session.prompt("Record where the work stands.");
@@ -171,13 +173,13 @@ it.each([
     expect(served.filter((name) => spec.tools.some((tool) => tool.name === name))).toEqual([]);
     // The client's refusal comes back with the full name in the same result.
     const refused = resultFor(requests[1], "toolu_progress");
-    expect(refused).toContain("No such tool available: note_progress");
-    expect(refused).toContain(claudeFullToolNameLine("note_progress"));
+    expect(refused).toContain(`No such tool available: ${called}`);
+    expect(refused).toContain(claudeFullToolNameLine(called));
     // The next call, by that name, reaches the app's tool: the note is taken.
     expect(delegate.calls).toEqual([{ callback: "onProgress", input: PROGRESS }]);
     // A call that reached its tool carries no such line.
     expect(resultFor(requests[2], "toolu_progress_again")).not.toContain(
-      claudeFullToolNameLine("note_progress"),
+      claudeFullToolNameLine(called),
     );
   },
 );

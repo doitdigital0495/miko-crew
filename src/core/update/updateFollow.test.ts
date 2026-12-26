@@ -22,8 +22,8 @@ const OLD_BUILD = "the AppImage this computer runs";
 const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex");
 
 function appImageCopy(published: { sha256: string } | null) {
-  const root = scratchDir("inf-appimage-follow-");
-  const appImage = join(root, "Infinitary.AppImage");
+  const root = scratchDir("miko-appimage-follow-");
+  const appImage = join(root, "Miko Crew.AppImage");
   writeFileSync(appImage, OLD_BUILD);
   const userDataDir = join(root, "data");
   mkdirSync(userDataDir);
@@ -85,7 +85,7 @@ describe("an AppImage open on another computer follows the home's version", () =
     expect(result?.ok).toBe(false);
     expect(readFileSync(f.appImage, "utf8")).toBe(OLD_BUILD);
     expect(readdirSync(dirname(f.appImage)).filter((name) => name.endsWith(".AppImage"))).toEqual([
-      "Infinitary.AppImage",
+      "Miko Crew.AppImage",
     ]);
     expect(f.relaunch).not.toHaveBeenCalled();
   });
@@ -112,14 +112,14 @@ describe("a deb or an rpm open on another computer", () => {
   it.each(["deb", "rpm"])(
     "answers cannot for a %s, whose install asks a password",
     async (kind) => {
-      const resourcesDir = scratchDir("inf-linux-resources-");
+      const resourcesDir = scratchDir("miko-linux-resources-");
       writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), kind);
       const fetchImpl = vi.fn(async () => Response.json({}));
       const updates = createInstalledUpdateChecker({
         app: {
           version: "0.8.18",
           packaged: true,
-          userDataDir: scratchDir("inf-linux-data-"),
+          userDataDir: scratchDir("miko-linux-data-"),
           platform: "linux",
           resourcesDir,
         },

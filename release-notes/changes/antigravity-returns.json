@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "subscriptions",
       "title": "Crewmates can run on your Google AI plan through Antigravity again",
-      "body": "Google has updated its Antigravity terms, so Settings → Intelligence offers Antigravity again when it is installed on your computer. Before you sign in, Infinitary shows what the new terms allow, that Google can suspend your Antigravity access and you can appeal, and that Google's FAQ has not caught up yet. Antigravity's own Google sign-in signs you in, and Infinitary never sees your password or tokens. Crewmates use the Gemini models in your plan, and your allowance is read every five minutes while they work. If you connected Antigravity before, its row comes back as you left it.",
+      "body": "Google has updated its Antigravity terms, so Settings → Intelligence offers Antigravity again when it is installed on your computer. Before you sign in, Miko Crew shows what the new terms allow, that Google can suspend your Antigravity access and you can appeal, and that Google's FAQ has not caught up yet. Antigravity's own Google sign-in signs you in, and Miko Crew never sees your password or tokens. Crewmates use the Gemini models in your plan, and your allowance is read every five minutes while they work. If you connected Antigravity before, its row comes back as you left it.",
       "picture": {
         "dark": "antigravity-returns-dark.webp",
         "light": "antigravity-returns-light.webp",

@@ -104,8 +104,8 @@ export async function connectClient(
     system?: { system?: string; chip?: string };
     /**
      * The spellings of channel names its hello says it reads (docs/connection.md,
-     * "Two spellings"): this app's own by default; null says none, as a
-     * device from before the Infinitary rename does.
+     * "Three spellings"): this app's own by default; null says none, as a
+     * device from before the Miko Crew rename does.
      */
     spellings?: readonly string[] | null;
     tamper?: TamperedUpgrade;
@@ -257,7 +257,11 @@ export async function connectClient(
         answers.set(id, (frame) => {
           if (frame.t !== "result") return;
           if (!frame.ok) return reject(new Error(frame.error));
-          resolve(invokeContract[channel].response.parse(frame.value) as never);
+          resolve(
+            invokeContract[ownChannel(channel) as InvokeChannel].response.parse(
+              frame.value,
+            ) as never,
+          );
         });
         socket.send(JSON.stringify({ t: "invoke", id, channel, args }));
       }),

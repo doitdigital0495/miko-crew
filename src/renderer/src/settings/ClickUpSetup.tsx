@@ -37,7 +37,7 @@ export function ClickUpSetup({
     setBusy(true);
     setError(null);
     try {
-      const view = await window.infinitary.integrations.clickup.connect({ token });
+      const view = await window.mikocrew.integrations.clickup.connect({ token });
       if (tokenField.current) tokenField.current.value = "";
       onConnected(view);
     } catch (caught) {

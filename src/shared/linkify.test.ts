@@ -167,7 +167,7 @@ describe("an address longer than its path can open stays words (issue #699)", ()
         href: address,
       }).success;
       expect(link, `bridge ${length}`).toBe(length <= bodyCap);
-      const open = shellChannels["inf:app:open-external"].request.safeParse([address]).success;
+      const open = shellChannels["miko:app:open-external"].request.safeParse([address]).success;
       expect(open, `opener ${length}`).toBe(length <= threadCap);
     }
   });

@@ -121,7 +121,7 @@ function caseOf(random: () => number) {
     failed: random() < 0.3,
     attributes: {
       "gen_ai.operation.name": "invoke_agent",
-      "infinitary.role": "crewmate",
+      "mikocrew.role": "crewmate",
       ...(words[0] ? wordsAttributes(words[0].words) : {}),
     },
   };

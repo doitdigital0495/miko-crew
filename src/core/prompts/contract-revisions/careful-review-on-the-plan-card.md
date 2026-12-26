@@ -6,8 +6,8 @@ The plan's audit found that six parts of two multi-part plans had Review careful
 What the crew is now told, in the handoff text (`HANDOFF` in `../cardContract.ts`, crew half):
 
 - A plan card with more than one part asks one optional checkbox question listing every part for a careful review, with a reason beside each recommended part.
-- The recommended parts arrive checked and marked `data-inf-recommended`: the one exception to choices arriving unpicked (contract 4.56), which the lint already allows because the question is optional.
-- Its fieldset is marked `data-inf-options-only`, since ticking none means none.
+- The recommended parts arrive checked and marked `data-miko-recommended`: the one exception to choices arriving unpicked (contract 4.56), which the lint already allows because the question is optional.
+- Its fieldset is marked `data-miko-options-only`, since ticking none means none.
 
 What the first mate is now told, in the same text (first mate half), beside filing every piece in the approval's turn: a part the submitted careful-review answer ticks is filed with `rigor_ask` reviewed, and an unticked part keeps the project's default.
 

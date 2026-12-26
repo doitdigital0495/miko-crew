@@ -114,7 +114,7 @@ const agents = new Set<number>();
 /**
  * Non-executable stand-ins for both Ubuntu package paths so wrapped loopback
  * SSH sessions keep kept-copy lookup on their scratch copy even on runners
- * with Infinitary installed. Package tests override them via `options.programs`.
+ * with Miko Crew installed. Package tests override them via `options.programs`.
  */
 const ABSENT_UBUNTU_PACKAGE_PATHS: Readonly<Record<string, string>> = {
   [UBUNTU_PACKAGE_BIN]: "/dev/null/infinitary",
@@ -192,7 +192,7 @@ export async function startSshServer(
     env?: Record<string, string>;
   } = {},
 ): Promise<SshServer> {
-  const dir = scratchDir("infinitary-sshd-");
+  const dir = scratchDir("miko-crew-sshd-");
   const hostKey = keygen(join(dir, "host"));
   const otherHostKey = keygen(join(dir, "other-host"));
   const good = keygen(join(dir, "good"));
@@ -455,7 +455,7 @@ export async function startSshServer(
         // Another Mac cannot read the home computer's locality challenge.
         ...(options.elsewhere
           ? [
-              `if (command) command = command.replace(/'\\/tmp\\/infinitary-here-[^']+\\/here'/g, ${JSON.stringify(shellWord(join(dir, "elsewhere-no-token")))});`,
+              `if (command) command = command.replace(/'\\/tmp\\/miko-crew-here-[^']+\\/here'/g, ${JSON.stringify(shellWord(join(dir, "elsewhere-no-token")))});`,
             ]
           : []),
         `const child = spawn("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args, ...(command === undefined ? [] : [${JSON.stringify(prefix)} + " " + command])], { stdio: "inherit", env });`,

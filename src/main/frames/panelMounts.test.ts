@@ -31,7 +31,7 @@ const libPins = Object.fromEntries(
 );
 
 function graph(files: Record<string, string>): string {
-  const dir = scratchDir("infinitary-panel-graph-");
+  const dir = scratchDir("miko-crew-panel-graph-");
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
     writeFileSync(join(dir, path), text);
@@ -284,7 +284,7 @@ describe("a panel mount", () => {
     ).resolves.toEqual({ refused: "not-served-now" });
   });
 
-  // INF-7113's approved plan, Part 1: inf:frames:mount answers a refusal
+  // INF-7113's approved plan, Part 1: miko:frames:mount answers a refusal
   // with one reason from a closed set, which the window words from its
   // catalog; the main process's own English never reaches the panel's place.
   it("refuses a panel it cannot draw with a typed reason, and holds nothing for it", async () => {
@@ -318,7 +318,7 @@ describe("a panel mount", () => {
     for (const [why, panelLibrary] of [
       ["no way to ask", undefined],
       ["the first mate is on another version now", async () => null],
-      ["the asking failed", async () => Promise.reject(new Error("inf:plugins:library refused"))],
+      ["the asking failed", async () => Promise.reject(new Error("miko:plugins:library refused"))],
       ["one file fails its pin", async () => oneByteChanged],
       ["no boot module", async () => withoutBoot],
       ["answered for another version", async () => ({ ...libraryAnswer(), version: "0.6.8" })],
@@ -337,7 +337,7 @@ describe("a panel mount", () => {
         panels: {
           ...sources(),
           panelFiles: async () => {
-            throw new Error("inf:plugins:files is not a request this home answers.");
+            throw new Error("miko:plugins:files is not a request this home answers.");
           },
         },
       }).mountPanel(installedRequest()),

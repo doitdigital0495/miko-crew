@@ -27,7 +27,7 @@ const STORY_LENGTHS = [
 /** As many approved changes as the batch GitHub refused, each with a story of a real length. */
 const CHANGES: BatchChange[] = Array.from({ length: 20 }, (_, index) => ({
   taskId: `t-change-${index + 1}`,
-  branch: `inf/change-${index + 1}`,
+  branch: `miko/change-${index + 1}`,
   head: id(`change ${index + 1}`),
   title: `fix(meter): read the meter's dial ${index + 1} as it shows`,
   body: `- Dial ${index + 1} reads as the meter shows it.`,

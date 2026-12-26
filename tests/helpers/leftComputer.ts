@@ -52,7 +52,7 @@ export function leftComputer(cert: string = createKeyIdentity("Home").cert): {
   workDir: string;
   homeKey: string;
 } {
-  const homeData = join(realpathSync(scratchDir("infinitary-left-computer-")), "userData");
+  const homeData = join(realpathSync(scratchDir("miko-crew-left-computer-")), "userData");
   const workDir = join(homeData, "work");
   const aside = join(homeData, MOVED_AWAY_DIR, MOVE);
   mkdirSync(join(aside, "devices"), { recursive: true });

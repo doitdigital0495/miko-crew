@@ -8,7 +8,7 @@ import { migrateConversations } from "../helper/migrateConversations";
 
 /** INF-416 L, captain: migrate before removal; preserve history, order, and the recovery copy. */
 function fixture(later: boolean) {
-  const root = scratchDir("infinitary-conversation-migration-");
+  const root = scratchDir("miko-crew-conversation-migration-");
   const from = join(root, "firstmate-3000");
   const to = join(root, "infinitary");
   const older = join(from, "work", "tasks", "footer", "sessions");
@@ -94,8 +94,8 @@ describe("protocol 9's one-time conversation migration", () => {
   it("refuses a different conversation without committing the migration", () => {
     const at = fixture(false);
     const other = SessionManager.create(
-      scratchDir("infinitary-other-work-"),
-      scratchDir("infinitary-other-record-"),
+      scratchDir("miko-crew-other-work-"),
+      scratchDir("miko-crew-other-record-"),
     );
     other.appendMessage({ role: "user", content: "A different task.", timestamp: Date.now() });
     writeFileSync(at.target, readFileSync(other.getSessionFile() as string));

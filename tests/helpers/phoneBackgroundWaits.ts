@@ -47,7 +47,7 @@ export function phoneBackgroundWaits(core: Core) {
           text: "Waiting for the website build.",
           declared: { checkBack: { minutes: 30, waitingFor: "Website build" } },
         });
-      const board = await core.dispatch("inf:tasks:board", []);
+      const board = await core.dispatch("miko:tasks:board", []);
       const wait = board.tasks.find((row) => row.id === id)?.waits?.find((w) => w.kind === "job");
       return {
         taskId: id,

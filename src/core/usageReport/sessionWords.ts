@@ -56,7 +56,7 @@ export const WORDS_ARGUMENTS_MAX = 2_000;
 const CURSORS_MAX = 64;
 
 /**
- * A turn's words from Infinitary's own session records (docs/usage-report.md,
+ * A turn's words from Miko Crew's own session records (docs/usage-report.md,
  * "Prompts and replies"), for the person's reporting connection when its
  * switch is on: the prompts and steers it was sent, and its replies and tool
  * calls with their arguments, whichever provider served it, read through

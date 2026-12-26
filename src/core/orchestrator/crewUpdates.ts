@@ -93,14 +93,14 @@ type LocalUpdate = {
 export const HELD_ASK_AGAIN_MS = 10_000;
 
 /** A paused task's timeline line while this computer is updated. */
-const UPDATE_PAUSE_NOTE = "paused while Infinitary is updated";
+const UPDATE_PAUSE_NOTE = "paused while Miko Crew is updated";
 
 /** Why a task this computer's own update stopped has not carried on (`stopForUpdate`). */
-const LOCAL_UPDATE_WAIT = "Infinitary is being updated";
+const LOCAL_UPDATE_WAIT = "Miko Crew is being updated";
 
 /** Why a task its computer's update paused has not carried on (`notePaused`). */
 function remoteUpdateWait({ computer, restart }: RemoteUpdate): string {
-  return `Infinitary on ${computer} is being ${restart ? "restarted" : "updated"}`;
+  return `Miko Crew on ${computer} is being ${restart ? "restarted" : "updated"}`;
 }
 
 /**
@@ -117,10 +117,10 @@ export function updatePauseLine(
   restart?: boolean,
 ): string {
   if (computer === undefined)
-    return `${title} paused while Infinitary is updated. It carries on after the update.`;
+    return `${title} paused while Miko Crew is updated. It carries on after the update.`;
   if (behind)
-    return `${title} waits for Infinitary on ${computer} to be updated. It carries on once ${computer} is.`;
-  return `${title} paused while Infinitary on ${computer} is ${restart ? "restarted" : "updated"}. It carries on once ${computer} is back.`;
+    return `${title} waits for Miko Crew on ${computer} to be updated. It carries on once ${computer} is.`;
+  return `${title} paused while Miko Crew on ${computer} is ${restart ? "restarted" : "updated"}. It carries on once ${computer} is back.`;
 }
 
 /** What the crew's updates reach of the supervisor beyond its options. */
@@ -366,10 +366,10 @@ export class CrewUpdates {
     this.host.restarts.recordRestartOutcome(
       taskId,
       "waiting",
-      `Infinitary on ${computer} must be updated first`,
+      `Miko Crew on ${computer} must be updated first`,
     );
     if (waiting) return;
-    this.options.tasks.note(taskId, `waits for Infinitary on ${computer} to be updated`, {
+    this.options.tasks.note(taskId, `waits for Miko Crew on ${computer} to be updated`, {
       news: true,
     });
     const title = this.options.tasks.get(taskId)?.title;
@@ -713,7 +713,7 @@ export class CrewUpdates {
     const done = update.restart ? "restarted" : "updated";
     this.host.restarts.observe(task.id);
     this.host.restarts.recordRestartOutcome(task.id, "waiting", remoteUpdateWait(update));
-    this.options.tasks.note(task.id, `paused while Infinitary on ${update.computer} is ${done}`, {
+    this.options.tasks.note(task.id, `paused while Miko Crew on ${update.computer} is ${done}`, {
       news: true,
     });
   }

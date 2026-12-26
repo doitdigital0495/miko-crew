@@ -13,7 +13,7 @@ export const DECISION_FIRST_APPROVAL_VERSION = 1;
 export const DECISION_APPROVAL_VERSION = 2;
 
 /**
- * Every way Infinitary asks a decision model a question, one entry per use
+ * Every way Miko Crew asks a decision model a question, one entry per use
  * (docs/decision-models.md, "The uses"). Settings → Intelligence draws its
  * Uses list from this list alone, and the decision service checks a use's
  * switch here before any model or key is read. Adding a use is adding an
@@ -29,7 +29,7 @@ export const DECISION_APPROVAL_VERSION = 2;
 
 /**
  * How a use is switched:
- * - `always-on`: Infinitary needs it to work; its switch shows on and
+ * - `always-on`: Miko Crew needs it to work; its switch shows on and
  *   locked, and the home refuses to turn it off.
  * - `default-on`: on until the person turns it off.
  * - `needs-ok`: off until the person agrees to its own disclosure in the

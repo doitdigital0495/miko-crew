@@ -156,7 +156,7 @@ export class ShellJoins {
     if (mode?.kind === "beside") return mode.shown !== null;
     if (mode?.kind !== "home") return false;
     if (mode.shown) return true;
-    const firstRun = await this.host.dispatch("inf:app:first-run", []).catch(() => null);
+    const firstRun = await this.host.dispatch("miko:app:first-run", []).catch(() => null);
     return firstRun?.untouched !== true;
   }
 
@@ -351,7 +351,7 @@ export class ShellJoins {
     // Only a grant waiting asks the first mate anything: most polls find none.
     const waiting = this.host.workGrant.waiting();
     if (!waiting) return false;
-    const firstRun = await this.host.dispatch("inf:app:first-run", []).catch(() => null);
+    const firstRun = await this.host.dispatch("miko:app:first-run", []).catch(() => null);
     // Only a profile with nothing done here: no turn, sign-in, connection,
     // ask, task, card or project (`FirstRunView.untouched`). A profile with
     // something done keeps its own first mate, after a restart too.

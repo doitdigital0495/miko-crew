@@ -300,7 +300,7 @@ export const REVERSE_MIGRATION_45_INBOX = `${REVERSE_MIGRATION_74} ${REVERSE_MIG
 
 /** A throwaway userData folder; scratchDir removes it once the test file ends. */
 export function tmpUserData(): string {
-  return scratchDir("infinitary-mig-");
+  return scratchDir("miko-crew-mig-");
 }
 
 export function appliedVersions(db: AppDatabase): number[] {

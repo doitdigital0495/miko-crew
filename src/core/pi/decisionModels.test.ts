@@ -17,7 +17,7 @@ import { decisionModelsOf } from "./decisionModels";
 import { catalogRefreshesSettled, createModelRuntime } from "./modelRuntime";
 
 it("uses the selected account's Pi sign-in, bounds choices, records the served model and reported cost, and falls back without new egress", async () => {
-  const dir = scratchDir("infinitary-openrouter-decisions-");
+  const dir = scratchDir("miko-crew-openrouter-decisions-");
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "auth.json"),
@@ -332,7 +332,7 @@ it("uses the selected account's Pi sign-in, bounds choices, records the served m
 });
 
 it("refuses a reply past 64 KB before Pi parses it, and the person's own model answers", async () => {
-  const dir = scratchDir("infinitary-openrouter-decisions-oversized-");
+  const dir = scratchDir("miko-crew-openrouter-decisions-oversized-");
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "auth.json"),

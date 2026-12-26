@@ -47,7 +47,7 @@ export const HOME_UPDATE_STEPS = [
 export type HomeUpdateStep = (typeof HOME_UPDATE_STEPS)[number];
 
 export const homeUpdateSchema = z.object({
-  /** The Infinitary version the home runs. */
+  /** The Miko Crew version the home runs. */
   version: z.string(),
   /** The update channel the home follows, as its own Version row names it. */
   channel: z.string(),
@@ -128,6 +128,6 @@ export function homeUpdateOf(
 }
 
 /** The update requests a view asks, by their frozen names. */
-export const HOME_UPDATE_STATUS = "inf:home-update:status";
-export const HOME_UPDATE_INSTALL = "inf:home-update:install";
-export const HOME_UPDATE_LATER = "inf:home-update:later";
+export const HOME_UPDATE_STATUS = "miko:home-update:status";
+export const HOME_UPDATE_INSTALL = "miko:home-update:install";
+export const HOME_UPDATE_LATER = "miko:home-update:later";

@@ -15,7 +15,7 @@ const DAY = 24 * 60 * 60 * 1000;
 function fixture() {
   let now = 100 * DAY;
   const store = new PersonalStore(openInMemoryDatabase(), () => now);
-  const dir = scratchDir("infinitary-panel-outside-");
+  const dir = scratchDir("miko-crew-panel-outside-");
   const outside = new PanelOutsideData(dir, store);
   return {
     store,

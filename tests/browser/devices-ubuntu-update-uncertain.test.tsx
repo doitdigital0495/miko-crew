@@ -19,7 +19,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-type UpdateAnswer = InvokeResponse<"inf:devices:update">;
+type UpdateAnswer = InvokeResponse<"miko:devices:update">;
 
 test("an Ubuntu update that may already have installed after its typed address, host and password keeps its warning with nothing to try again", async () => {
   const bridge = fakeBridge(freshHome());
@@ -33,14 +33,14 @@ test("an Ubuntu update that may already have installed after its typed address, 
     otherVersion: { app: "0.8.1", than: "older", takesWork: true, updateBy: "connection" },
   };
   let answer = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:update", () => answer.promise);
+  bridge.answer("miko:devices:list", [worker]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:update", () => answer.promise);
   await openSize();
   await openWindow(bridge);
   await openDevices();
-  const updates = () => bridge.requests("inf:devices:update");
+  const updates = () => bridge.requests("miko:devices:update");
 
   // No address is known, so the worker's form opens empty and the captain types one.
   await selectDevice(worker.id);

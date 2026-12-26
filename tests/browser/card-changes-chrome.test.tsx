@@ -49,7 +49,7 @@ test("title and button revision links focus their real regions without choosing"
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => newestLinks().length).toBe(2);
@@ -71,6 +71,6 @@ test("title and button revision links focus their real regions without choosing"
   await expect.poll(() => focused(buttons)).toBe(true);
 
   expect(inShown("[data-card-title]").textContent).toContain(TITLE);
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  expect(bridge.requests("miko:cards:act")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

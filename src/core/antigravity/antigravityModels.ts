@@ -4,7 +4,7 @@ import type { CatalogReader, ServedModel } from "../models/servedModels";
 import { isOfferedAntigravityModel, type OfferedModel } from "./acpReading";
 
 /**
- * Infinitary's shipped Antigravity catalog (docs/model-lists.md): what an
+ * Miko Crew's shipped Antigravity catalog (docs/model-lists.md): what an
  * Antigravity account serves until a session, the sign-in or the offer check
  * has named the models the program offers this sign-in, and again whenever
  * that list is not in hand. Gemini models only (INF-3776, kept by INF-7957): Google's

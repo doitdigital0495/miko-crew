@@ -130,19 +130,19 @@ export function install(
     },
   });
   for (const name of [
-    "inf:update:status",
-    "inf:update:check",
-    "inf:update:channel",
-    "inf:update:install",
-    "inf:update:later",
-    "inf:update:open-release",
+    "miko:update:status",
+    "miko:update:check",
+    "miko:update:channel",
+    "miko:update:install",
+    "miko:update:later",
+    "miko:update:open-release",
   ])
     ipcMain.removeHandler(name);
-  ipcMain.handle("inf:update:status", () => checker.getStatus());
-  ipcMain.handle("inf:update:check", () => checker.checkNow());
-  ipcMain.handle("inf:update:channel", (_, channel) => checker.setChannel?.(channel));
-  ipcMain.handle("inf:update:install", () => checker.install());
-  ipcMain.handle("inf:update:later", () => checker.later?.() ?? checker.getStatus());
-  ipcMain.handle("inf:update:open-release", () => checker.openReleasePage());
+  ipcMain.handle("miko:update:status", () => checker.getStatus());
+  ipcMain.handle("miko:update:check", () => checker.checkNow());
+  ipcMain.handle("miko:update:channel", (_, channel) => checker.setChannel?.(channel));
+  ipcMain.handle("miko:update:install", () => checker.install());
+  ipcMain.handle("miko:update:later", () => checker.later?.() ?? checker.getStatus());
+  ipcMain.handle("miko:update:open-release", () => checker.openReleasePage());
   return state;
 }

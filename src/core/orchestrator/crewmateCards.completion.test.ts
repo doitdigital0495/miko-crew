@@ -174,7 +174,7 @@ describe("CrewSupervisor", () => {
     expect(() =>
       specs[0]?.onCard?.({
         title: "Reduced motion needs an answer",
-        body: '<p>Pick how the reveal behaves when motion is reduced.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-inf-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
+        body: '<p>Pick how the reveal behaves when motion is reduced.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-miko-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
         actions: [{ id: "save-answer", label: "Save this answer", default: true }],
       }),
     ).toThrow(

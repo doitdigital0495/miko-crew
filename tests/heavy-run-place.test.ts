@@ -56,6 +56,12 @@ vi.setConfig({ testTimeout: 25_000 });
  * workers that start outgrows the file's budget.
  */
 const COLD_VITEST_BUDGET_MS = 90_000;
+/**
+ * The first journey run on a fresh check machine starts Playwright and the
+ * e2e global setup from cold, so the pair of them has its own budget: five
+ * times its fastest run on the Linux check, 24.1 s. The run after it takes 5.9 s.
+ */
+const COLD_JOURNEY_BUDGET_MS = 125_000;
 const WAITING_TREE_MIB = 256;
 
 // The ordinary-use Mac reading recorded by SCR-380 (src/core/placed/loadLine.integration.test.ts).
@@ -138,12 +144,12 @@ function residentTreeMib(root: number): number {
  */
 function journeyRun(shellEnv: NodeJS.ProcessEnv, args: string[] = []) {
   const fixtures = join(__dirname, "fixtures", "run-evidence");
-  const log = join(scratchDir("infinitary-heavy-journey-"), "started.log");
+  const log = join(scratchDir("miko-crew-heavy-journey-"), "started.log");
   writeFileSync(log, "");
-  const release = join(scratchDir("infinitary-heavy-release-"), "go");
+  const release = join(scratchDir("miko-crew-heavy-release-"), "go");
   const env: NodeJS.ProcessEnv = {
     ...shellEnv,
-    TMPDIR: scratchDir("infinitary-heavy-tmp-"),
+    TMPDIR: scratchDir("miko-crew-heavy-tmp-"),
     INFINITARY_FIXTURE_LOG: log,
     INFINITARY_FIXTURE_RELEASE: release,
     // Its specs open no microphone (tests/run-evidence-playwright.test.ts).
@@ -210,6 +216,7 @@ describe("a local heavy run in this computer's load line", () => {
         run.dispose();
       }
     },
+    COLD_JOURNEY_BUDGET_MS,
   );
 
   // INF-1700: the dash watcher must keep the input pipe and terminate the
@@ -401,7 +408,7 @@ describe("a local heavy run whose shell has no load line", () => {
 
 /** Scratch git repository shaped for `scripts/check-changed.ts` scope tests (none, typecheck, full). */
 function checkChangedRepo() {
-  const dir = scratchDir("infinitary-heavy-check-changed-");
+  const dir = scratchDir("miko-crew-heavy-check-changed-");
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
@@ -638,7 +645,7 @@ process.stdin.resume();
     const needs = vitestRunNeeds(1).needs;
     const env: NodeJS.ProcessEnv = {
       ...shell("vitest-one"),
-      TMPDIR: scratchDir("infinitary-heavy-vitest-tmp-"),
+      TMPDIR: scratchDir("miko-crew-heavy-vitest-tmp-"),
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
@@ -895,7 +902,7 @@ it.each([
 ])("a stop while $file is being made leaves no file", async ({ nth }) => {
   const { line, shell, runs } = await computerLine();
   line.observe(reading, null);
-  const dir = scratchDir("infinitary-heavy-mktemp-");
+  const dir = scratchDir("miko-crew-heavy-mktemp-");
   const count = join(dir, "count");
   const made = join(dir, "made");
   const release = join(dir, "release");

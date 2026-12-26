@@ -1,6 +1,6 @@
 /**
  * Write-boundary injection/exfil scan for durable notes (Hermes' threat
- * patterns, sized to Infinitary). Defense-in-depth behind structural origin:
+ * patterns, sized to Miko Crew). Defense-in-depth behind structural origin:
  * a hit refuses the write and names the pattern. Content scanning cannot
  * catch poisoned facts reliably; origin gating carries the real weight.
  */

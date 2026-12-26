@@ -34,7 +34,7 @@ import {
 
 /**
  * The runtime schemas and the public types are two spellings of one
- * contract: what the host accepts is exactly what `infinitary-env.d.ts`
+ * contract: what the host accepts is exactly what `miko-crew-env.d.ts`
  * tells an extension it may write.
  */
 describe("personal contracts", () => {
@@ -64,7 +64,7 @@ describe("personal contracts", () => {
       "react",
       "react/jsx-runtime",
       "react/jsx-dev-runtime",
-      "@infinitary/ui",
+      "@mikocrew/ui",
     ]);
   });
 

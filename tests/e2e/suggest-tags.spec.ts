@@ -36,7 +36,7 @@ test.afterEach(async () => {
 
 test("Suggest tags in an empty Tags box asks the first mate by keys, with the press's note naming the project", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-suggest-tags-");
+  const userDataDir = scratchDir("miko-crew-suggest-tags-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {

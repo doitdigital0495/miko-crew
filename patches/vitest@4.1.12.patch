@@ -6,7 +6,7 @@ index 5e59edbaa734215b8c920201c4ec23a65afe872d..57199e664cb2af0d37e6eb41952a7118
  	if (source.stack !== void 0) target.stack = source.stack.replace(source.message, target.message);
  	return target;
  }
-+// Infinitary (INF-1083): on an ordinary run, tests/helpers/budgets.ts starts a load
++// Miko Crew (INF-1083): on an ordinary run, tests/helpers/budgets.ts starts a load
 +// clock in each worker, and a wait's window counts only the time the worker got to
 +// run, ending by its wall cap. A graded run (INFINITARY_PERF_BUDGETS=1) starts none
 +// and keeps the wall clock. Returns the timer's cancel.
@@ -68,7 +68,7 @@ index 02dd4714b90340442ab2b2b72a704a99c9b5e4b8..3344126dbb3cdad2e7e57222b39d028c
 @@ -1,2 +1,8 @@
  #!/usr/bin/env node
 -import './dist/cli.js'
-+// Infinitary (INA-627): the repository asks this computer's load line before Vitest
++// Miko Crew (INA-627): the repository asks this computer's load line before Vitest
 +// loads, so a direct run waiting there holds only this Node process (docs/heavy-runs.md).
 +import { existsSync } from 'node:fs'
 +

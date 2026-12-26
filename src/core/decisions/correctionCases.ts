@@ -773,10 +773,10 @@ function offerBody(offer: {
   const words = CORRECTION_OFFER_WORDS;
   const key = offer.taskKey ? escapeCardText(offer.taskKey) : "";
   const source = offer.taskKey
-    ? filled(words.fromTask(SLOT), `<a href="#" data-inf-task="${key}">${key}</a>`)
+    ? filled(words.fromTask(SLOT), `<a href="#" data-miko-task="${key}">${key}</a>`)
     : escapeCardText(words.fromConversation);
   const untilLink = offer.until
-    ? `<a href="#" data-inf-task="${escapeCardText(offer.until.key)}">${escapeCardText(offer.until.key)}</a>`
+    ? `<a href="#" data-miko-task="${escapeCardText(offer.until.key)}">${escapeCardText(offer.until.key)}</a>`
     : "";
   const until = !offer.until
     ? ""
@@ -789,7 +789,7 @@ function offerBody(offer: {
   const wording =
     offer.current === undefined
       ? `<blockquote style="white-space:pre-wrap">${escapeCardText(offer.proposed)}</blockquote>`
-      : `<figure data-inf-wording><blockquote data-inf-before>${escapeCardText(offer.current)}</blockquote><blockquote data-inf-after>${escapeCardText(offer.proposed)}</blockquote></figure>`;
+      : `<figure data-miko-wording><blockquote data-miko-before>${escapeCardText(offer.current)}</blockquote><blockquote data-miko-after>${escapeCardText(offer.proposed)}</blockquote></figure>`;
   return (
     `<p>${
       offer.reach.kind === "project"

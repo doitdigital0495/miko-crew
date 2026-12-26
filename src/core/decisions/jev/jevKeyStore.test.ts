@@ -13,7 +13,7 @@ import { DecisionKeyStore } from "./jevKeyStore";
 const dirs: string[] = [];
 
 function store(): { store: DecisionKeyStore; userData: string } {
-  const userData = scratchDir("infinitary-decisions-");
+  const userData = scratchDir("miko-crew-decisions-");
   dirs.push(userData);
   return { store: new DecisionKeyStore(userData), userData };
 }

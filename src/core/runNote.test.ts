@@ -11,7 +11,7 @@ import { beginRunNote, RUN_NOTE_FILE } from "./runNote";
 
 describe("the run note", () => {
   it("reads a clean end after a run that stopped in order, and an unexpected one after a run that did not", () => {
-    const dir = scratchDir("infinitary-run-note-");
+    const dir = scratchDir("miko-crew-run-note-");
     const first = beginRunNote(dir);
     // The folder's first run: nothing ran before it.
     expect(first.endedUnexpectedly).toBe(false);
@@ -29,7 +29,7 @@ describe("the run note", () => {
 
   it("reads a clean end where the note cannot be written", () => {
     // A data folder path that runs through a file: nothing can be written there.
-    const file = join(scratchDir("infinitary-run-note-blocked-"), "not-a-folder");
+    const file = join(scratchDir("miko-crew-run-note-blocked-"), "not-a-folder");
     writeFileSync(file, "");
     const lines: string[] = [];
     const note = beginRunNote(join(file, "work"), { log: (line) => lines.push(line) });
@@ -41,7 +41,7 @@ describe("the run note", () => {
   it("reads a clean end, and starts, where the note left behind cannot be removed", () => {
     // Something already at the note's path that a plain remove refuses, as a
     // file another program holds open refuses one on Windows.
-    const dir = scratchDir("infinitary-run-note-stuck-");
+    const dir = scratchDir("miko-crew-run-note-stuck-");
     mkdirSync(join(dir, RUN_NOTE_FILE));
     const lines: string[] = [];
     const note = beginRunNote(dir, { log: (line) => lines.push(line) });

@@ -6,7 +6,7 @@ import { FILE_TIME_SLACK_MS, SIDECAR_SUFFIX, sessionFilesIn } from "../storage/s
 /**
  * Where Claude's own client keeps a session transcript.
  *
- * A Claude crewmate's `tasks.session_file` is the session id Infinitary minted
+ * A Claude crewmate's `tasks.session_file` is the session id Miko Crew minted
  * for the resume token (session.ts), not a file. The client writes
  * the transcript itself, as JSONL, under the account's config folder:
  * `<folder>/projects/<encoded cwd>/<session id>.jsonl`, the folder being

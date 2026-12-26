@@ -11,7 +11,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
 
 /**
  * Coherence by construction (the talk-to-personalize plan, Step 3): a
- * personal panel builds from `@infinitary/ui`, the app's own components, and
+ * personal panel builds from `@mikocrew/ui`, the app's own components, and
  * an extension written the way a data skill teaches mounts on a rail and
  * paints what its data says, measured here against the built app.
  *
@@ -30,7 +30,7 @@ test.describe("the fixture extensions the data skills teach", () => {
     // workspace and the host compiles them - so a skill that taught an
     // import the compiler refuses, or a panel shape that will not render,
     // fails here.
-    const userDataDir = scratchDir("infinitary-e2e-skills-");
+    const userDataDir = scratchDir("miko-crew-e2e-skills-");
     // The token-watch fixture has its own journey (token-dashboard.spec.ts).
     seedPersonalWorkspace(
       userDataDir,
@@ -42,7 +42,7 @@ test.describe("the fixture extensions the data skills teach", () => {
     // `quota.snapshot` read (Step 4), so the app's sensor is pointed at a
     // fixture carrying the three states the honesty rules are about: a real
     // reading, a carried-forward one, and one the sensor could not measure.
-    const quotaFixtureDir = seedQuotaFixture(scratchDir("infinitary-quota-fixture-"), {
+    const quotaFixtureDir = seedQuotaFixture(scratchDir("miko-crew-quota-fixture-"), {
       generatedAt: "2026-09-18T00:00:00.000Z",
       providers: [
         {
@@ -110,7 +110,7 @@ test.describe("the fixture extensions the data skills teach", () => {
       .poll(
         async () =>
           launched.page.evaluate(() =>
-            window.infinitary.plugins.personal
+            window.mikocrew.plugins.personal
               .list()
               .then((snapshot) =>
                 snapshot.extensions.map((extension) => [

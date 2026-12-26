@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "40ee84f52afe8229"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -85,9 +85,9 @@ Lies die Karte und wähl dann:
 - **Verwerfen** gibt die Arbeit auf.
 
 Wenn die Überprüfungen noch laufen, heißt die Schaltfläche **Zusammenführen, sobald die Überprüfungen erfolgreich sind**.
-Klick darauf, und Infinitary führt zusammen, sobald sie erfolgreich sind.
+Klick darauf, und Miko Crew führt zusammen, sobald sie erfolgreich sind.
 Wenn die Überprüfungen fehlgeschlagen sind, heißt die Schaltfläche **Nach dem Beheben der Fehler zusammenführen**.
-Klick darauf, und Infinitary führt zusammen, sobald die Fehler behoben sind und die Überprüfungen erfolgreich waren.
+Klick darauf, und Miko Crew führt zusammen, sobald die Fehler behoben sind und die Überprüfungen erfolgreich waren.
 
 Um stattdessen eine Änderung zu verlangen, tipp ins Feld der Karte, das „noch etwas hinzuzufügen?“ zeigt, und drück **Chat**.
 Das Crewmitglied antwortet in einem Verlauf neben der Karte und aktualisiert die Karte, wenn es fertig ist.

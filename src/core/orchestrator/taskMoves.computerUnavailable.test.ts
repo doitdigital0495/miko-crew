@@ -200,7 +200,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     h.reach.mini = false;
     const cwd = join(h.paths.worktreesDir, h.taskId);
     await git(h.repo.path, ["worktree", "add", "--quiet", cwd, h.branch]);
-    // Infinitary stopped while the work moved here.
+    // Miko Crew stopped while the work moved here.
     h.tasks.placement.setComputerMove(h.taskId, {
       from: MINI,
       to: RUNS_ON_THIS_MAC,

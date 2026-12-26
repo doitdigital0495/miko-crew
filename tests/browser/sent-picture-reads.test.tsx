@@ -14,7 +14,7 @@ import {
  * INF-7521's approved plan, part 2: a picture the captain sent opens in the
  * viewer on a press and the arrows page the others; only a copy the computer
  * says is gone draws as gone. Each picture here is a real PNG the browser
- * encodes, read through a stand-in for `inf:pictures:sent` that answers when
+ * encodes, read through a stand-in for `miko:pictures:sent` that answers when
  * the test says, as a slow or failing computer would.
  */
 
@@ -25,20 +25,20 @@ type Asked = {
   fail: () => void;
 };
 
-const bridge = window as unknown as { infinitary?: unknown };
-const before = bridge.infinitary;
+const bridge = window as unknown as { mikocrew?: unknown };
+const before = bridge.mikocrew;
 let mounted: (() => void) | undefined;
 
 afterEach(() => {
   mounted?.();
   mounted = undefined;
-  bridge.infinitary = before;
+  bridge.mikocrew = before;
 });
 
 /** Every read the row asks for, answered only when the test answers it. */
 function slowComputer(): Asked[] {
   const asked: Asked[] = [];
-  bridge.infinitary = {
+  bridge.mikocrew = {
     conversation: {
       sentPicture: (owner: SentPictureOwner, number: number) =>
         new Promise<SentPictureRead>((resolve, reject) =>

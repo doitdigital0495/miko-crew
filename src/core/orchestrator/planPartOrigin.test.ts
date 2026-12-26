@@ -27,7 +27,7 @@ async function approvedPlan() {
   const h = await plannerWithPlanCard({
     parts: [GUARD, SECOND_PLAN],
     required_actions: [],
-    body: '<fieldset><legend>How far to trim</legend><label><input type="radio" name="trim" value="45k" data-inf-recommended> To 45,000 tokens</label><label><input type="radio" name="trim" value="other" data-inf-write-in> Something else</label></fieldset>',
+    body: '<fieldset><legend>How far to trim</legend><label><input type="radio" name="trim" value="45k" data-miko-recommended> To 45,000 tokens</label><label><input type="radio" name="trim" value="other" data-miko-write-in> Something else</label></fieldset>',
   });
   const answers = [
     { name: "trim", values: ["45k"], labels: ["To 45,000 tokens"], changed: true },

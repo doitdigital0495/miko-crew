@@ -53,12 +53,12 @@ test("Secrets opens in a window on another computer: add, forget and the row car
         environment: "staging",
       });
     }, KEPT);
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -136,7 +136,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       );
       const entry = (await homeView()).entries.find((one) => one.label === ADDED);
       if (!entry) throw new Error("no row");
-      const refused = await page.evaluate((input) => window.infinitary.secrets.action(input), {
+      const refused = await page.evaluate((input) => window.mikocrew.secrets.action(input), {
         kind: "copy",
         ref: entry.ref,
         version: entry.version,
@@ -147,7 +147,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
         () => (globalThis as SecretsJourneyGlobal).secretsJourney.clipboard,
       );
       const backup = await page.evaluate(() =>
-        window.infinitary.secrets.action({ kind: "backup-recovery" }),
+        window.mikocrew.secrets.action({ kind: "backup-recovery" }),
       );
       expect(backup.message).toBe(m.settingsSecretsOnlyThere({ mac: "MacBook Pro" }));
       expect(held).toEqual({ held: null, writes: 0, clears: 0 });

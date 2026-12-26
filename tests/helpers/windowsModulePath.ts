@@ -17,7 +17,7 @@ export const POWERSHELL_7_MODULE_PATH = [POWERSHELL_7_MODULES, WINDOWS_MODULES].
 
 /** A module path whose first folder holds script modules of these names, ahead of Windows' own. */
 export function plantedModulePath(modules: Readonly<Record<string, string>>): string {
-  const planted = scratchDir("infinitary-planted-modules-");
+  const planted = scratchDir("miko-crew-planted-modules-");
   for (const [name, script] of Object.entries(modules)) {
     mkdirSync(join(planted, name));
     writeFileSync(

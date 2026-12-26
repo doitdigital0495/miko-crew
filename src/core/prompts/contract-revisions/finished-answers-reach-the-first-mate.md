@@ -6,7 +6,7 @@ The whose-turn rule sorted that report as the captain's turn, so no wake carried
 Its rules also read as "leave it": context rows were records, not requests, and a closed answer meant stop.
 The captain asked for general pieces, not a rule for this one case: let the first mate see every finished answer, state its goal once, and teach by example.
 
-Each piece is an app change every Infinitary user gets.
+Each piece is an app change every Miko Crew user gets.
 
 What the first mate is now told:
 

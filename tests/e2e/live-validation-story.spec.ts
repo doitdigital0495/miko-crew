@@ -35,7 +35,7 @@ const READING_LOG = "The reopened task reading";
  * opens in the log reader from a name-and-size line, never inside the card (INF-3887).
  */
 test("a saved story shows its recorded scenarios and opens their kept evidence", async () => {
-  const userDataDir = scratchDir("infinitary-validation-story-");
+  const userDataDir = scratchDir("miko-crew-validation-story-");
   const { branchHead } = seedRepo(userDataDir);
   const head = branchHead("main");
   const id = "validation-story";
@@ -252,7 +252,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
     await expectNoCard(page, title);
     await expandDock(page, "now");
     await openGroup(page, "landed");
-    const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     await pressRow(page, detail.key);
     const record = recordFrame(page);
     await pressKey(record.locator('[data-record-section="details"] > summary'), "Enter");

@@ -28,10 +28,10 @@ const row = (id: string) => document.querySelector<HTMLElement>(`[data-device-ro
 test("a computer this Mac updates by itself reads as updating in its row until it is done", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", () => [AIR, MINI, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("miko:devices:list", () => [AIR, MINI, STUDIO]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
@@ -48,7 +48,7 @@ test("a computer this Mac updates by itself reads as updating in its row until i
     text: string,
     copy?: { state: "sending"; sent: number },
   ) =>
-    bridge.push("inf:event", {
+    bridge.push("miko:event", {
       type: "device_setup",
       address: "sam@mini.local",
       doing: "update",

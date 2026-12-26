@@ -51,7 +51,7 @@ async function settled<T>(read: () => Promise<T> | T): Promise<T> {
 
 test("an unchanged card settles at the outer scrollbar threshold and still resizes and scrolls", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, body: BODY }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   // Exercise width-consuming scrollbars even where native scrollbars overlay
   // content. This is the reproduction's 15px gutter; overflow, gutter

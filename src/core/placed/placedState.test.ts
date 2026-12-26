@@ -17,7 +17,7 @@ import { loadPlaced, type Placed, type PlacedHome } from "./placedState";
 
 const report: CallLine = {
   callId: "report-1",
-  channel: "inf:work:report",
+  channel: "miko:work:report",
   after: 6,
   answer: null,
   report: { text: "The footer holds." },

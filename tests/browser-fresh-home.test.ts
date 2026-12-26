@@ -24,7 +24,7 @@ afterEach(() => {
 
 /** A Claude Code on this computer's search path; `ran` exists once anything has run it. */
 function installedClaudeCode(): { ran: string } {
-  const bin = scratchDir("infinitary-installed-claude-");
+  const bin = scratchDir("miko-crew-installed-claude-");
   const ran = join(bin, "ran");
   const client = join(bin, "claude");
   writeFileSync(client, `#!/bin/sh\n: > "${ran}"\necho "2.1.999 (Claude Code)"\n`);
@@ -36,7 +36,7 @@ function installedClaudeCode(): { ran: string } {
 }
 
 function claudeRow(answers: FreshHomeAnswers) {
-  const providers = answers.plain["inf:auth:providers"] as InvokeResponse<"inf:auth:providers">;
+  const providers = answers.plain["miko:auth:providers"] as InvokeResponse<"miko:auth:providers">;
   return providers.find((provider) => provider.id === "anthropic-claude");
 }
 

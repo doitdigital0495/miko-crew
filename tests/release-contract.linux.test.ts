@@ -51,11 +51,11 @@ describe("the Linux packages", () => {
   it("installs to a folder whose path holds no space, so Chromium's sandbox helper runs", () => {
     expect(linuxConfig.productName).toBe("infinitary");
     expect(linux.executableName).toBe("infinitary");
-    expect(linux.desktop.entry.Name).toBe("Infinitary");
+    expect(linux.desktop.entry.Name).toBe("Miko Crew");
     expect(linux.desktop.entry.Exec).toBeUndefined();
   });
 
-  // FI3-1780 step 10: Infinitary's packages take Firstmate 3000's place, and
+  // FI3-1780 step 10: Miko Crew's packages take Firstmate 3000's place, and
   // the rpm makes its links again once the obsoleted package is gone.
   it("replaces, conflicts with and provides Firstmate 3000's package", () => {
     for (const format of ["deb", "rpm"]) {
@@ -196,10 +196,9 @@ describe("the Linux packages", () => {
     ).toThrow(/https/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every Linux
-  // package links to Infinitary's website, as the casks do. electron-builder
-  // names the repository, which is private, when the metadata has none.
-  it("names Infinitary's website as every package's homepage", async () => {
+  // The captain's ask that nothing leads to the project this one is based on:
+  // every Linux package links to Miko Crew's own page, as the casks do.
+  it("names Miko Crew's own page as every package's homepage", async () => {
     const { renderRecipes, tapUrl } = await import("../scripts/linux-recipes.ts");
     const debName = "infinitary-0.4.0-linux-amd64.deb";
     const recipes = renderRecipes({
@@ -218,7 +217,7 @@ describe("the Linux packages", () => {
   // and publishedAssetName, and release.yml fetches both artifacts.
   it("publishes x64 and arm64 Linux packages keyed by chip in linux-recipes, publishedBuilds and release.yml", async () => {
     const { writeRelease } = await import("../scripts/linux-recipes.ts");
-    const dir = scratchDir("infinitary-linux-release-chips-");
+    const dir = scratchDir("miko-crew-linux-release-chips-");
     const packages = join(dir, "packages");
     const out = join(dir, "out");
     mkdirSync(packages);
@@ -328,7 +327,7 @@ describe("the Linux packages", () => {
     );
     expect(capStep?.if).toBe("steps.gate.outputs.skip != 'true'");
     expect(capStep?.run).toBeTruthy();
-    const repoDir = scratchDir("infinitary-older-alpha-cap-");
+    const repoDir = scratchDir("miko-crew-older-alpha-cap-");
     const isolatedEnv: NodeJS.ProcessEnv = {
       PATH: process.env.PATH,
       HOME: repoDir,

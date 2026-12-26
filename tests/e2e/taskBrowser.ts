@@ -295,8 +295,8 @@ export function windowCount(app: ElectronApplication): Promise<number> {
  */
 export async function stopTaskBrowsers(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    const { tasks } = await window.infinitary.tasks.board();
-    for (const task of tasks) await window.infinitary.browser.stop(task.id);
+    const { tasks } = await window.mikocrew.tasks.board();
+    for (const task of tasks) await window.mikocrew.browser.stop(task.id);
   });
 }
 

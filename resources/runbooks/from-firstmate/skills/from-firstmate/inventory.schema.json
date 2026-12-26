@@ -36,7 +36,7 @@
           "folder": { "type": "string" },
           "origin": { "type": ["string", "null"] },
           "posture": { "type": "string", "description": "The registry bracket as written, or 'none'." },
-          "already": { "type": "string", "description": "Its key in Infinitary when it is already a project." },
+          "already": { "type": "string", "description": "Its key in Miko Crew when it is already a project." },
           "landing": { "enum": ["clone", "link", "leave-out"] },
           "delivery": { "enum": ["direct-pr", "local-only"] },
           "autonomy": { "type": "boolean" },

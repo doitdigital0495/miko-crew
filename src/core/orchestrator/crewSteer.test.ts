@@ -124,7 +124,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
       `Response request ${foreign.request.id} does not belong to this task. Nothing was sent.`,
     );
 
-    // On a computer whose Infinitary predates tracked responses, one is never asked of it.
+    // On a computer whose Miko Crew predates tracked responses, one is never asked of it.
     h.tasks.placement.setDevice(h.taskId, MINI);
     takesResponses = false;
     await expect(
@@ -132,7 +132,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
         response: { mode: "expected" },
       }),
     ).rejects.toThrow(
-      "Update Infinitary on the work computer before requesting a tracked response. Nothing was sent.",
+      "Update Miko Crew on the work computer before requesting a tracked response. Nothing was sent.",
     );
 
     // The two requests written above are the only rows: no refused steer reached the lane.
@@ -220,7 +220,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     const h = await running({ sourceFile, takesHandover: () => true });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, "t-finder"));
     const source = { response: { mode: "guidance-only" as const } };
@@ -278,7 +278,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     const h = await running({ sourceFile, takesHandover: () => true });
     h.tasks.placement.setDevice(h.taskId, MINI);
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, "t-finder"));
     const source = { response: { mode: "guidance-only" as const } };
@@ -327,7 +327,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     await started;
     expect(h.tasks.get(taskId)).toMatchObject({ status: "open", startPolicy: "on-request" });
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, "t-finder"));
     const source = { response: { mode: "guidance-only" as const } };
@@ -439,7 +439,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     await tick();
     expect(await h.supervisor.sessions.releaseConversation(taskId)).toBe(true);
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, "t-finder"));
     const opened = h.sessions.open.mock.calls.length;
@@ -469,7 +469,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     await tick();
     await endTurn(crewmate, taskId, "The meter counts every press.");
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, "t-finder"));
     // The copy to the task's folder is still going when the app quits.
@@ -512,7 +512,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     seedTask(h.tasks, { id: "t-finder", title: "Find the screenshot", status: "idle" });
     seedTask(h.tasks, { id: "t-empty", title: "Find nothing", status: "idle" });
     seedTask(h.tasks, { id: "t-later", title: "Fix the clipped card", status: "queued" });
-    const picture = join(scratchDir("infinitary-handed-"), "clipped card.png");
+    const picture = join(scratchDir("miko-crew-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     const handover = crewmateHandoverDir(h.paths, "t-finder");
     const [kept] = await keepHandoverFiles([picture], handover);
@@ -533,7 +533,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     );
     h.tasks.placement.setDevice(h.taskId, MINI);
     await expect(h.supervisor.sessions.handFiles("t-finder", h.taskId)).rejects.toThrow(
-      `${key(h.taskId)} runs on Studio Mac mini, which needs an update to Infinitary before it can take handed files.`,
+      `${key(h.taskId)} runs on Studio Mac mini, which needs an update to Miko Crew before it can take handed files.`,
     );
     expect(sourceFile).not.toHaveBeenCalled();
 
@@ -562,7 +562,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     expect(h.supervisor.sessions.outsideFileRefusal(h.taskId)).toBeUndefined();
     h.tasks.placement.setDevice(h.taskId, MINI);
     const refusal =
-      "update Infinitary on Studio Mac mini before a file from outside can be saved into this task's folder there.";
+      "update Miko Crew on Studio Mac mini before a file from outside can be saved into this task's folder there.";
     expect(h.supervisor.sessions.outsideFileRefusal(h.taskId)).toBe(refusal);
     await expect(
       h.supervisor.sessions.saveOutsideFile(h.taskId, "invoice.pdf", bytes),
@@ -579,7 +579,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     });
     expect(sourceFile.mock.calls).toEqual([
       // Verified there against the digest the file was named by.
-      [MINI, h.taskId, file, expect.stringContaining("infinitary-outside-"), "handover", sha256],
+      [MINI, h.taskId, file, expect.stringContaining("miko-crew-outside-"), "handover", sha256],
     ]);
   });
 
@@ -1055,7 +1055,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
       recordDir: "/tmp/placed-record",
       callbacks: undefined,
       order: async (channel, args) => {
-        if (channel !== "inf:session:steer") throw new Error(`no ${channel} here`);
+        if (channel !== "miko:session:steer") throw new Error(`no ${channel} here`);
         steered.push(String((args as [{ text: string }])[0].text));
         return { delivered: answers.shift() ?? true } as never;
       },
@@ -1187,7 +1187,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
   // captain's words and that a file rode them, never the file's start or where its full copy is.
   it("quotes a line with a file outside its lane without the file's text or path", async () => {
     const h = await running();
-    initOverflowDir(scratchDir("infinitary-crew-steer-undelivered-"));
+    initOverflowDir(scratchDir("miko-crew-crew-steer-undelivered-"));
     h.crewmate.steer.mockRejectedValue(new Error("The turn did not take the steer."));
     const notes = "# Settings, Appearance\n\n- The Theme row sits under Layout.\n";
     await h.supervisor.steer.steerFromCrewmateTab(h.taskId, "Keep the toggle reachable", {
@@ -1232,7 +1232,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     const file = handoverFileName("notes.md", createHash("sha256").update(notes).digest("hex"));
 
     async function placed() {
-      const receiver = new PlacedTasks(scratchDir("infinitary-crew-steer-receiver-"));
+      const receiver = new PlacedTasks(scratchDir("miko-crew-crew-steer-receiver-"));
       let takesHandover = false;
       let hold: Promise<void> | undefined;
       let broken = false;
@@ -1254,7 +1254,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
         takesHandover: () => takesHandover,
       });
       h.tasks.placement.setDevice(h.taskId, MINI);
-      initOverflowDir(scratchDir("infinitary-crew-steer-files-"));
+      initOverflowDir(scratchDir("miko-crew-crew-steer-files-"));
       const there = join(receiver.folders(h.taskId).temp, HANDOVER_IN_DIR_NAME, file);
       let release = () => {};
       return {
@@ -1282,7 +1282,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
       const h = await placed();
       const line = { files: [{ name: "notes.md", text: notes }] };
       const update =
-        "Update Infinitary on the work computer before it can receive this message’s attachments.";
+        "Update Miko Crew on the work computer before it can receive this message’s attachments.";
       expect(await h.supervisor.steer.steerFromCrewmateTab(h.taskId, "", line)).toEqual({
         ok: false,
         text: update,
@@ -1343,10 +1343,10 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
           undefined,
           files,
         ),
-      ).toThrow("Update Infinitary on the work computer");
+      ).toThrow("Update Miko Crew on the work computer");
       // Got it with the same files is refused before it closes the note, which stays up.
       expect(() => h.supervisor.pressNote(cardId, undefined, { answers: [], files })).toThrow(
-        "Update Infinitary on the work computer",
+        "Update Miko Crew on the work computer",
       );
       expect(h.supervisor.cards.shown(cardId)?.id).toBe(cardId);
       expect(captainLines()).toEqual([]);

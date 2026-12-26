@@ -12,16 +12,16 @@ import { button, shown } from "./devicesTab";
 
 test("a first mate's computer that does not answer leaves the row on its question, focus kept", async () => {
   const bridge = fakeBridge({
-    "inf:app:reset-scope": { tasks: 0 },
-    "inf:app:reset": { outcome: "unreached" },
+    "miko:app:reset-scope": { tasks: 0 },
+    "miko:app:reset": { outcome: "unreached" },
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);
   root.render(<ResetRow home="Mac mini" />);
   try {
-    (await shown('[data-setting="reset-infinitary"] button')).focus();
+    (await shown('[data-setting="reset-miko-crew"] button')).focus();
     await userEvent.keyboard("{Enter}");
     await shown("[data-reset-question]");
     // Keep everything holds focus; the reset itself is one Tab away.
@@ -34,7 +34,7 @@ test("a first mate's computer that does not answer leaves the row on its questio
       .toContain(m.settingsGeneralResetUnreached({ home: "Mac mini" }));
     expect(mount.querySelector("[data-reset-question]")).not.toBeNull();
     expect(document.activeElement).toBe(button(mount, m.settingsGeneralReset()));
-    expect(bridge.requests("inf:app:reset")).toHaveLength(1);
+    expect(bridge.requests("miko:app:reset")).toHaveLength(1);
   } finally {
     root.unmount();
     mount.remove();

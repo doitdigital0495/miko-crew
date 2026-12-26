@@ -83,7 +83,7 @@ async function stuckStopping(options: { restartHome: boolean; turnRunning?: bool
 
   at.refuseWorkOrders("This computer is stopping.");
   await expect
-    .poll(() => home.devices.ask(at.deviceId, "inf:session:roster", []).catch((e) => String(e)))
+    .poll(() => home.devices.ask(at.deviceId, "miko:session:roster", []).catch((e) => String(e)))
     .toContain("This computer is stopping.");
 
   if (options.restartHome) {
@@ -194,7 +194,7 @@ describe("a leave-behind move off a connected computer still catching up", () =>
     const reading = vi
       .spyOn(home.devices, "ask")
       .mockImplementation(async (device, channel, args) => {
-        if (channel === "inf:session:roster") await unanswered.held;
+        if (channel === "miko:session:roster") await unanswered.held;
         return ask(device, channel, args);
       });
     stops.push(() => {

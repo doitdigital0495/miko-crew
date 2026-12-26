@@ -13,14 +13,14 @@ import { idea } from "./intakeReplayProposer.ts";
 /** The picks task's card in incident 22, whose click the app kept as the maintainer's yes. */
 export const PICKS_CARD = "card-intake-round-picks";
 const WELCOME_243 = [
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+  "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._",
   "",
   "Thank you, @reporter-243, for this idea. The maintainer's crew will not plan custom font sizes per panel, but a pull request for it is welcome: see https://github.com/example-org/infinitary/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.",
   "",
   "<!-- infinitary-triage v1 disposition=pr-welcome -->",
 ].join("\n");
 const DECLINED_244 = [
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+  "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._",
   "",
   "Thank you, @reporter-244, for this idea. The project's maintainer chose not to take up built-in cloud sync, so the maintainer's crew will not plan it, and this issue closes with this reply.",
   "",

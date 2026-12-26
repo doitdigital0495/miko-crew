@@ -29,7 +29,7 @@ const TASK = "harbour-task";
 
 /** The Mac where Firstmate lives, on a stand-in contract, with one choice to answer. */
 async function homeOn(major: number, floor: number): Promise<LaunchedApp> {
-  const dir = scratchDir("infinitary-view-floor-home-");
+  const dir = scratchDir("miko-crew-view-floor-home-");
   const db = openDatabase(dir);
   new CardStore(db).upsert({
     id: "flaky",
@@ -64,11 +64,11 @@ async function homeOn(major: number, floor: number): Promise<LaunchedApp> {
 
 /** This build's app, joined to that Mac with its link as a view. */
 async function viewOf(pro: LaunchedApp): Promise<LaunchedApp> {
-  const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   const air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
   // Joining starts the window over, so its answer may never return to this page.
   await air.page.evaluate((link) => {
-    void window.infinitary.devices.join(link);
+    void window.mikocrew.devices.join(link);
   }, invite.link);
   await expect(air.page.locator("[data-remote-control]")).toHaveAttribute(
     "data-remote-control",
@@ -78,7 +78,7 @@ async function viewOf(pro: LaunchedApp): Promise<LaunchedApp> {
 }
 
 const shownIds = (page: Page) =>
-  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.id));
+  page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.id));
 
 /** The view answers the choice, and the Mac where Firstmate lives takes it. */
 async function answers(air: LaunchedApp, pro: LaunchedApp) {
@@ -109,7 +109,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       // link hands each home push to its window over IPC, so the push is stood in there, at the
       // view's own main process, and read by its preload as a home's would be.
       const [pro, air] = opened as [LaunchedApp, LaunchedApp];
-      const board = (await pro.page.evaluate(() => window.infinitary.tasks.board())) as TaskBoard;
+      const board = (await pro.page.evaluate(() => window.mikocrew.tasks.board())) as TaskBoard;
       expect(board.tasks.map((task) => task.id)).toContain(TASK);
       const withTask = (change: Record<string, unknown>) => ({
         ...board,
@@ -118,7 +118,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       await air.page.evaluate(() => {
         const seen: TaskBoard[] = [];
         (window as unknown as { __boards: TaskBoard[] }).__boards = seen;
-        window.infinitary.tasks.onBoard((next) => seen.push(next));
+        window.mikocrew.tasks.onBoard((next) => seen.push(next));
       });
       // A status no list leaves open, a kind no version names yet, then the board as it is. The
       // home's own pushes reach this window too - answering its card above republishes its board
@@ -128,7 +128,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       for (const [n, pushed] of pushes.entries())
         await air.app.evaluate(
           ({ BrowserWindow }, payload) => {
-            BrowserWindow.getAllWindows()[0]?.webContents.send("inf:tasks", payload);
+            BrowserWindow.getAllWindows()[0]?.webContents.send("miko:tasks", payload);
           },
           { ...pushed, seq: first + n },
         );
@@ -141,7 +141,7 @@ test("a Mac controlling another changes things across majors the view floor cove
       expect((await seen()).map((next) => next.seq)).toEqual([first + 1, first + 2]);
       const [kept, plain] = await seen();
       // No board the home pushed meanwhile reached the stand-ins' seqs.
-      const home = (await pro.page.evaluate(() => window.infinitary.tasks.board())) as TaskBoard;
+      const home = (await pro.page.evaluate(() => window.mikocrew.tasks.board())) as TaskBoard;
       expect(home.seq).toBeLessThan(first);
       const standIn = VIEW_OPEN_LISTS.find(({ list }) => list === taskKindSchema)?.unknown;
       expect(kept?.tasks.find((task) => task.id === TASK)?.kind).toBe(standIn);
@@ -176,9 +176,7 @@ test("a Mac controlling another changes things across majors the view floor cove
         pillWords(seen) ?? "",
       );
       await expect.poll(() => shownIds(air.page)).toContain("flaky");
-      await expect(
-        air.page.evaluate(() => window.infinitary.cards.close("flaky")),
-      ).rejects.toThrow();
+      await expect(air.page.evaluate(() => window.mikocrew.cards.close("flaky"))).rejects.toThrow();
       expect(await shownIds(pro.page)).toContain("flaky");
       await air.page.screenshot({ path: test.info().outputPath("view-past-floor.png") });
     });

@@ -28,7 +28,7 @@ import { readSavedData } from "./savedData";
 import { serviceManagerStandIn } from "./serviceManagerStandIn";
 
 /**
- * Infinitary started by a command (docs/run.md; INF-1228's approved plan,
+ * Miko Crew started by a command (docs/run.md; INF-1228's approved plan,
  * piece 1, "infinitary run"): the built app started as `<app> run`, as a
  * boot entry, a login or a terminal would start it, runs the whole app with
  * no window until a stop signal stops it, and ends with its reason when it
@@ -61,7 +61,7 @@ const said = (error: string) =>
     );
 
 test("a command starts the whole app with no window, and a stop signal stops it cleanly", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
+  const userDataDir = scratchDir("miko-crew-run-command-");
   const ran = run(await runEnv(userDataDir));
   await ran.started();
   // The record is the app's own, open while it runs, with a note that a command runs it.
@@ -76,8 +76,8 @@ test("a command starts the whole app with no window, and a stop signal stops it 
   ).toEqual({ n: 0 });
 });
 
-test("a second command while one runs says Infinitary is already open and exits 1", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
+test("a second command while one runs says Miko Crew is already open and exits 1", async () => {
+  const userDataDir = scratchDir("miko-crew-run-command-");
   const first = run(await runEnv(userDataDir));
   await first.started();
   const second = run(await runEnv(userDataDir));
@@ -95,8 +95,8 @@ test("a second command while one runs says Infinitary is already open and exits 
  * replaces the app's.
  */
 test("once the installed app is replaced, the run stops and ends for its starter to start the new version", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
-  const program = join(scratchDir("infinitary-run-command-program-"), "Infinitary");
+  const userDataDir = scratchDir("miko-crew-run-command-");
+  const program = join(scratchDir("miko-crew-run-command-program-"), "Infinitary");
   writeFileSync(program, "this version\n");
   const ran = run(
     await runEnv(userDataDir, {
@@ -118,8 +118,8 @@ test("once the installed app is replaced, the run stops and ends for its starter
  * the starter's path is the system folders, as a boot entry's is.
  */
 test("with a settings file, a run searches the file's folders and asks no login shell", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
-  const shellDir = scratchDir("infinitary-run-command-shell-");
+  const userDataDir = scratchDir("miko-crew-run-command-");
+  const shellDir = scratchDir("miko-crew-run-command-shell-");
   const shell = writeLoginShellStub(shellDir, {});
   const env = await runEnv(userDataDir, { SHELL: shell.shell, PATH: SYSTEM_PATH });
 
@@ -149,8 +149,8 @@ test("with a settings file, a run searches the file's folders and asks no login 
 });
 
 test("a settings file a run cannot use ends it with 78 and why, kept as its last stop", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
-  const settings = join(scratchDir("infinitary-run-command-settings-"), "infinitary.json");
+  const userDataDir = scratchDir("miko-crew-run-command-");
+  const settings = join(scratchDir("miko-crew-run-command-settings-"), "infinitary.json");
   // A misspelled setting, which a run that ignored it would search nothing of.
   writeFileSync(settings, JSON.stringify({ paths: ["/opt/homebrew/bin", "/usr/bin", "/bin"] }));
   const ran = run(await runEnv(userDataDir), ["--settings", settings]);
@@ -173,7 +173,7 @@ test("a settings file a run cannot use ends it with 78 and why, kept as its last
 // the one naming a run every system reads - making no folder of force stops, and asking this
 // account's service manager nothing, so the agent's job stays as it was.
 test("a run on saved data from a newer version ends with its refusal and recovers nothing on the folder", async () => {
-  const userDataDir = scratchDir("infinitary-run-command-");
+  const userDataDir = scratchDir("miko-crew-run-command-");
   const db = openDatabase(userDataDir);
   recordNewerMigration(db);
   db.close();
@@ -187,7 +187,7 @@ test("a run on saved data from a newer version ends with its refusal and recover
   ] as const;
   // e2e-fixture: input -- the stops a window leaves for a run, which a refusing run must leave unread
   for (const [file, asked] of stops) writeFileSync(file, asked);
-  const manager = serviceManagerStandIn(scratchDir("infinitary-run-command-home-"));
+  const manager = serviceManagerStandIn(scratchDir("miko-crew-run-command-home-"));
   const ran = run(await runEnv(userDataDir, manager.env), ["--agent", runLabelOf("dev")]);
   // #775: with the code a starter that restarts failures can spare.
   expect(await ran.exited, ran.error()).toBe(RUN_REFUSED_EXIT);
@@ -218,8 +218,8 @@ for (const [when, setting] of [
   ["after its saved data is accepted", "INFINITARY_RUN_STARTED_HOLD"],
 ] as const) {
   test(`a stop signal while the first mate starts ends the run cleanly, with the stop as its reason, ${when}`, async () => {
-    const userDataDir = scratchDir("infinitary-run-command-");
-    const hold = join(scratchDir("infinitary-run-command-hold-"), "hold");
+    const userDataDir = scratchDir("miko-crew-run-command-");
+    const hold = join(scratchDir("miko-crew-run-command-hold-"), "hold");
     // e2e-fixture: input -- holds the run's start back until the stop is asked
     writeFileSync(hold, "");
     const ran = run({
@@ -257,7 +257,7 @@ for (const [when, setting] of [
 }
 
 test("words after run say how to use it and exit 2", async () => {
-  const ran = run(await runEnv(scratchDir("infinitary-run-command-")), ["--anything"]);
+  const ran = run(await runEnv(scratchDir("miko-crew-run-command-")), ["--anything"]);
   expect(await ran.exited).toBe(2);
   expect(said(ran.error())).toEqual(RUN_WORDS.usage);
 });

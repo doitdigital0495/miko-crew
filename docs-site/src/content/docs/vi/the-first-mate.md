@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "92b4fe206b063c18"
+    "52b1633c393565a3"
   "#what-your-first-mate-does":
     "445bb8c333154838"
   "#what-it-leaves-to-the-crew":
@@ -13,20 +13,20 @@ source:
   "#add-pictures-and-files":
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "e0453815b6e9e9fe"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "990b1a5573480551"
   "#keep-its-computer-on":
-    "08c683de7b7b2fe4"
+    "5ff8ef7d67599d09"
 title: Thuyền phó
 description: Thuyền phó của bạn là ai, làm gì và không làm gì, cách trò chuyện với thuyền phó, và cách chọn mô hình thuyền phó dùng để trả lời.
 ---
 
-Thuyền phó của bạn là người bạn trò chuyện cùng trong Infinitary.
+Thuyền phó của bạn là người bạn trò chuyện cùng trong Miko Crew.
 Thuyền phó được vẽ ở giữa cửa sổ, và điều hành thủy thủ đoàn của bạn.
 
 ## Thuyền phó của bạn làm gì {#what-your-first-mate-does}
@@ -90,7 +90,7 @@ Nhấn hoặc giữ phím đọc chính tả để nói.
 Gợi ý trong ô tin nhắn nêu tên phím đó: “nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói”.
 Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.
-Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Infinitary vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
+Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Miko Crew vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
 Để đổi phím, hoặc tắt đọc chính tả, hãy dùng **Đọc chính tả** trong [Cài đặt → Chung](/vi/settings/#general).
 
 ### Trả lời trên thẻ {#answer-it-on-a-card}
@@ -126,7 +126,7 @@ Việc mở và đọc cuộc trò chuyện không báo gì cho thuyền phó c�
 
 Thuyền phó của bạn trả lời qua một trong các gói đăng ký của bạn.
 Để chọn mô hình, hãy mở Cài đặt → Trí tuệ và dùng **Mô hình của thuyền phó**.
-**Tự động (từ các gói đăng ký)** để Infinitary chọn từ những gì các gói đăng ký của bạn cung cấp.
+**Tự động (từ các gói đăng ký)** để Miko Crew chọn từ những gì các gói đăng ký của bạn cung cấp.
 Thay đổi có hiệu lực vào lần tới thuyền phó của bạn rảnh.
 
 Nếu bạn có hai tài khoản với cùng một nhà cung cấp, hàng đó hiển thị **Mô hình và tài khoản của thuyền phó**, và bạn cũng có thể chọn tài khoản.
@@ -142,7 +142,7 @@ Thuyền phó của bạn ở trên một máy tính.
 Điện thoại và các máy tính khác của bạn liên lạc với thuyền phó tại đó.
 Hãy thiết lập thuyền phó trên một máy tính luôn bật nhiều nhất có thể.
 
-Khi máy tính đó đang ngủ hoặc Infinitary đang đóng tại đó, thuyền phó của bạn không thể trả lời.
-Để mở Infinitary khi bạn đăng nhập, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.
+Khi máy tính đó đang ngủ hoặc Miko Crew đang đóng tại đó, thuyền phó của bạn không thể trả lời.
+Để mở Miko Crew khi bạn đăng nhập, hãy bật **Khởi chạy khi đăng nhập** trong Cài đặt → Chung.
 
 Để liên lạc với thuyền phó từ nơi khác, xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone và iPad](/vi/iphone-and-ipad/).

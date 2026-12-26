@@ -249,7 +249,7 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.ready?.journal.restored() ?? [];
   }
 
-  /** The uses this opening ended because Infinitary stopped while they waited or ran (`UseJournal.cutOff`). */
+  /** The uses this opening ended because Miko Crew stopped while they waited or ran (`UseJournal.cutOff`). */
   cutOff(): { intent: string; receipt: EndedUseReceipt }[] {
     return this.ready?.journal.cutOff() ?? [];
   }
@@ -876,7 +876,7 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /**
-   * Metadata-only rehearsal for the `inf:secrets:rehearse` request: which rules
+   * Metadata-only rehearsal for the `miko:secrets:rehearse` request: which rules
    * a use would meet and its checked facts, without journaling, approving or
    * running anything. No surface calls it since the crew's pre-check (`check`)
    * took its place; the request goes with the contract's next major.

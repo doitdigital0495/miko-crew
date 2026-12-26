@@ -25,7 +25,7 @@ test("legacy revisions have no guessed links and keep plain-text paragraph break
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect
@@ -42,7 +42,7 @@ test("legacy revisions have no guessed links and keep plain-text paragraph break
     .toEqual(PARAGRAPHS);
   // The core's own reading of the thread the window drew names no revision
   // on any message.
-  const [cardId] = bridge.requests("inf:cards:thread")[0] ?? [];
+  const [cardId] = bridge.requests("miko:cards:thread")[0] ?? [];
   if (!cardId) throw new Error("The window read no thread");
   const { messages } = await bridge.api.cards.thread(cardId);
   expect(messages.length).toBeGreaterThan(0);

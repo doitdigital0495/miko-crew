@@ -29,7 +29,7 @@ it("serves only the supplied prompt and live appended instructions, with a priva
 });
 
 it("serves a working copy's instruction file and skills as they stand at each reload", async () => {
-  const cwd = scratchDir("infinitary-loader-project-");
+  const cwd = scratchDir("miko-crew-loader-project-");
   const loader = createCrewmateResourceLoader("base prompt", undefined, { cwd });
   await loader.reload();
   expect(loader.getAgentsFiles()).toEqual({ agentsFiles: [] });

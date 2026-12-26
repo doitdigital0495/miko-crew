@@ -747,7 +747,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
   const byClass = (name: string) => records.filter((r) => r.observed_class === name);
 
   beforeEach(() => {
-    dir = scratchDir("infinitary-c5-");
+    dir = scratchDir("miko-crew-c5-");
     buildFixtureUserData(dir);
     records = extractDispatchCorpus({
       sessionsDir: join(dir, "firstmate", "sessions"),
@@ -901,7 +901,7 @@ describe("dispatch extractor - end to end over a fixture userData", () => {
   });
 
   it("reads the settings row the way the app writes it (JSON-encoded)", () => {
-    const moved = scratchDir("infinitary-c5-moved-");
+    const moved = scratchDir("miko-crew-c5-moved-");
     const file = join(moved, "rolling.jsonl");
     writeFileSync(file, fixtureJsonl());
     const db = openDatabase(dir);
@@ -1023,7 +1023,7 @@ describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
   });
 
   it("reads both seats' sessions of one userData in time order", () => {
-    const userData = scratchDir("infinitary-both-seats-");
+    const userData = scratchDir("miko-crew-both-seats-");
     const sessionsDir = join(userData, "firstmate", "sessions");
     mkdirSync(sessionsDir, { recursive: true });
     writeFileSync(
@@ -1074,7 +1074,7 @@ describe("dispatch extractor - CLI", () => {
     expect(defaultUserDataDir()).toBe("/tmp/override");
     delete process.env.INFINITARY_USER_DATA_DIR;
     // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, Firstmate 3000's (the Infinitary rename's
+    // or, before the one-time move, Firstmate 3000's (the Miko Crew rename's
     // step 10), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
@@ -1087,7 +1087,7 @@ describe("dispatch extractor - CLI", () => {
   });
 
   it("fails loudly rather than writing an empty corpus when nothing is found", () => {
-    const empty = scratchDir("infinitary-c5-empty-");
+    const empty = scratchDir("miko-crew-c5-empty-");
     expect(main(["--user-data", empty])).toBe(1);
     rmSync(empty, { recursive: true, force: true });
   });

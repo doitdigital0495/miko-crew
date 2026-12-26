@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { CLAUDE_SEAT_TOOL_SERVER } from "../../src/core/storage/sessionReader.ts";
 import type { CrewState } from "./antigravityCrew.ts";
 import { KINDS, type Kind, TASK_BRANCH } from "./antigravityCrewKinds.ts";
 
@@ -35,7 +36,10 @@ export type CaseScore = {
 
 const INDIRECT = /call_mcp_tool/i;
 // The program's words when it cut one of the app's tools (`agyNotEnabled`).
-const CUT = /tool\s+"?[\w.:/-]+"?\s+is not enabled for server\s+"?infinitary"?/i;
+const CUT = new RegExp(
+  `tool\\s+"?[\\w.:/-]+"?\\s+is not enabled for server\\s+"?${CLAUDE_SEAT_TOOL_SERVER}"?`,
+  "i",
+);
 
 const succeeded = (results: readonly Result[], name: string) =>
   results.some((entry) => entry.name === name && entry.result === "success");

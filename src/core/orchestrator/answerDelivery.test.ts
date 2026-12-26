@@ -158,7 +158,7 @@ describe("the one notice", () => {
       at: sent,
       withdrawnCard: "The panels plan is already in the apps repo",
     });
-    expect(card.body.startsWith('<blockquote class="inf-lit">')).toBe(true);
+    expect(card.body.startsWith('<blockquote class="miko-lit">')).toBe(true);
     expect(words(card.body)).toEqual([
       "Your message, 9:58 AM",
       "for the apps repo",

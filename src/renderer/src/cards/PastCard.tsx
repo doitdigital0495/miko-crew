@@ -40,7 +40,7 @@ export function usePastCard(cardId: string | undefined): PastRead | null {
   useEffect(() => {
     if (!cardId) return;
     let live = true;
-    window.infinitary.cards
+    window.mikocrew.cards
       .past(cardId)
       .then((card) => {
         if (live)
@@ -135,7 +135,7 @@ export function PastCardColumn({
   onInteraction?: () => void;
   onPicture?: React.ComponentProps<typeof HtmlCardBody>["onPicture"];
   /**
-   * A starter in the body was pressed (`data-inf-draft`): its words start the
+   * A starter in the body was pressed (`data-miko-draft`): its words start the
    * captain's message, which reaches the first mate with this card as context
    * (design skill, "Past card"). It writes nothing to the card.
    */
@@ -285,7 +285,7 @@ export function PastCardColumn({
             {carried?.notes?.map((note, at) => (
               <div
                 key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
-                className="inf-sent-note"
+                className="miko-sent-note"
                 data-past-card-note=""
               >
                 <NoteAnchor

@@ -26,7 +26,7 @@ test("the last card closing with words in the box leaves the box alone up, its c
   await userEvent.click(page.getByRole("button", { name: "Approve", exact: true }));
   await expect.poll(() => document.querySelector("[data-overlay-message-alone]")).not.toBeNull();
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("miko:overlay:hide")).toEqual([]);
   expect(box()?.value).toBe(HALF_TYPED);
   expect(document.activeElement).toBe(box());
   expect([box()?.selectionStart, box()?.selectionEnd]).toEqual([

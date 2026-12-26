@@ -18,7 +18,7 @@ describe("native phone recordings", () => {
     expect(recording.enabled).toBe(true);
     expect(recording.childArgs).toEqual(["--raw-demo"]);
     await recording.prepare();
-    const root = scratchDir("infinitary-raw-phone-recording-");
+    const root = scratchDir("miko-crew-raw-phone-recording-");
     const raw = join(root, "conversation.mp4"),
       kept = join(root, "evidence");
     const clip = join("tests", "fixtures", "demo", "moving-box.mp4");

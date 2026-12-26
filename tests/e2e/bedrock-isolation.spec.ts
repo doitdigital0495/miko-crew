@@ -25,8 +25,8 @@ test("ambient AWS settings cannot offer or call Bedrock without a connected acco
       const bedrockCounts = () =>
         page.evaluate(async (provider) => {
           const [accounts, models] = await Promise.all([
-            window.infinitary.accounts.list(),
-            window.infinitary.models.available(),
+            window.mikocrew.accounts.list(),
+            window.mikocrew.models.available(),
           ]);
           return {
             accounts: accounts.filter((row) => row.providerId === provider).length,

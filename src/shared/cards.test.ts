@@ -253,7 +253,7 @@ describe("isPreviewBody", () => {
   it("reads only a body that runs controls of its own as playable", () => {
     const styledPlan =
       '<style>.pf fieldset label{display:block}</style><div class="pf"><p>Two calls.</p>' +
-      '<fieldset><legend>Whose plugins?</legend><label><input type="radio" name="sources" value="claude" data-inf-recommended> Claude Code only</label></fieldset></div>';
+      '<fieldset><legend>Whose plugins?</legend><label><input type="radio" name="sources" value="claude" data-miko-recommended> Claude Code only</label></fieldset></div>';
     expect(isPreviewBody(styledPlan)).toBe(true);
     expect(isPlayableBody(styledPlan)).toBe(false);
     expect(isPlayableBody(`${styledPlan}<script>draw()</script>`)).toBe(true);
@@ -276,11 +276,11 @@ describe("isPreviewBody", () => {
 describe("splitSettleFacts", () => {
   // The strip as the host writes it (intake.taskGraph.test.ts pins the same markup).
   const strip =
-    '<div class="inf-facts" data-facts><p class="inf-foot-line">' +
-    '<span class="inf-foot-states"><span class="inf-foot-state" data-fact="checks" data-level="ok" title="read just now" tabindex="0"><svg class="inf-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" fill="var(--ok)"/></svg><span class="inf-foot-k">Checks</span> <span class="inf-foot-v">passed</span></span></span>' +
-    '<span class="inf-foot-ref"><span data-fact="project"><span class="inf-foot-v">Default workspace</span></span></span>' +
+    '<div class="miko-facts" data-facts><p class="miko-foot-line">' +
+    '<span class="miko-foot-states"><span class="miko-foot-state" data-fact="checks" data-level="ok" title="read just now" tabindex="0"><svg class="miko-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" fill="var(--ok)"/></svg><span class="miko-foot-k">Checks</span> <span class="miko-foot-v">passed</span></span></span>' +
+    '<span class="miko-foot-ref"><span data-fact="project"><span class="miko-foot-v">Default workspace</span></span></span>' +
     "</p></div>";
-  const followups = '<div class="inf-followups" data-followups><div>FM3K-2</div></div>';
+  const followups = '<div class="miko-followups" data-followups><div>FM3K-2</div></div>';
 
   it("lifts the host's strip out from between the author's body and the follow-up rows", () => {
     const author = "<h3>Why</h3><p>The meter read early.</p>";
@@ -292,7 +292,7 @@ describe("splitSettleFacts", () => {
   });
 
   it("takes the last strip, the host's, when the author's body carries a lookalike", () => {
-    const lookalike = '<div class="inf-facts" data-facts><span>Project</span></div>';
+    const lookalike = '<div class="miko-facts" data-facts><span>Project</span></div>';
     const author = `<p>Lead.</p>${lookalike}<p>More.</p>`;
     expect(splitSettleFacts(`${author}${strip}`)).toEqual({
       body: author,
@@ -301,9 +301,9 @@ describe("splitSettleFacts", () => {
     });
   });
 
-  it("lifts the strip a home on the other side of the Infinitary rename writes", () => {
+  it("lifts the strip a home on the other side of the Miko Crew rename writes", () => {
     const author = "<p>Ready to merge.</p>";
-    const theirs = strip.replaceAll("fm-", "inf-");
+    const theirs = strip.replaceAll("fm-", "miko-");
     expect(splitSettleFacts(`${author}${theirs}`)).toEqual({
       body: author,
       facts: theirs,
@@ -321,8 +321,8 @@ describe("splitSettleFacts", () => {
 // after this merge", read from the card's own actions.
 describe("the merge card's closes line", () => {
   const strip =
-    '<div class="inf-facts" data-facts><p class="inf-foot-line">' +
-    '<span class="inf-foot-ref"><span data-fact="project"><span class="inf-foot-v">meterlab</span></span></span>' +
+    '<div class="miko-facts" data-facts><p class="miko-foot-line">' +
+    '<span class="miko-foot-ref"><span data-fact="project"><span class="miko-foot-v">meterlab</span></span></span>' +
     "</p></div>";
   const requestMerge: Card = {
     ...card,

@@ -36,7 +36,7 @@ function turnInATool(sessionId: string): string {
       parentUuid: uuid,
       message: {
         role: "assistant",
-        content: [{ type: "tool_use", id: "toolu_1", name: "mcp__infinitary__look_up", input: {} }],
+        content: [{ type: "tool_use", id: "toolu_1", name: "mcp__mikocrew__look_up", input: {} }],
         stop_reason: "tool_use",
       },
       uuid: randomUUID(),
@@ -58,7 +58,7 @@ describe("clientRecords", () => {
   ])(
     "sees a steer the client queues just after the wait first read its transcript, its folder %s",
     async (_folder, folderFirst) => {
-      const home = scratchDir("infinitary-client-records-");
+      const home = scratchDir("miko-crew-client-records-");
       const box = {
         configDir: join(home, ".claude"),
         cwd: join(home, "firstmate", "home"),

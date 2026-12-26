@@ -91,7 +91,7 @@ async function startedTask(crewmates: FakeCrewmate[] = [], change = false) {
     seedProject(h.db, {
       id: "sign-in",
       name: "sign-in",
-      path: scratchDir("infinitary-sign-in-"),
+      path: scratchDir("miko-crew-sign-in-"),
       origin: "https://github.com/octo/sign-in.git",
       delivery: "direct-pr",
     });
@@ -663,7 +663,7 @@ describe("a yes for a call the action gate stopped", () => {
     await emitFor(h, actionKey(call));
     await endTurn(h.crewmate, h.taskId, "The command waits on your yes.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === h.taskId);
-    expect(card?.body).toContain('data-inf-call="gate"');
+    expect(card?.body).toContain('data-miko-call="gate"');
     expect(card?.body).toContain("npm publish --access public");
     expect(card?.body).not.toContain("is kept as your yes to");
     if (!card) throw new Error("the consent card did not go up");

@@ -1,6 +1,6 @@
 # Google as an integration
 
-INF-775 piece 5, built on its accepted plan (the captain's Approve and build, with q4 Infinitary's own Google client and q8 one Google row that signs in once for Gmail and Calendar, asking every permission up front).
+INF-775 piece 5, built on its accepted plan (the captain's Approve and build, with q4 Miko Crew's own Google client and q8 one Google row that signs in once for Gmail and Calendar, asking every permission up front).
 The `app_change` line `integration-add` now names the kind `google` beside `github`, and refuses a kind this version of the app cannot sign in to, so the first mate offers Google only where the app has its own Google client.
 Its handover opens Settings -> Integrations with Google's sign-in started, the way GitHub's is.
 What Google can do reaches the first mate through the existing `integrations` and `use_integration` tools, from the binding's own action and event words, so no tool description changes.

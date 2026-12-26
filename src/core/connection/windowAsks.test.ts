@@ -30,7 +30,7 @@ it("asks one window of a Mac over the connection, and hears that window's answer
   let windows: ViewWindows | undefined;
   const at = await home({
     dispatch: (async (channel, args, actor) => {
-      if (channel === "inf:view:answer") {
+      if (channel === "miko:view:answer") {
         const [id, answer] = args as [string, unknown];
         return windows?.answered(id, answer, actor);
       }
@@ -48,11 +48,11 @@ it("asks one window of a Mac over the connection, and hears that window's answer
   const newest = await connectClient(grant, { changes: [WINDOW_ASKS] });
 
   const studio = { deviceId: grant.deviceId, name: "Studio" };
-  const asked = windows.ask(studio, "inf:settings:appearance:get", []);
+  const asked = windows.ask(studio, "miko:settings:appearance:get", []);
   const frame = await askOf(newest);
   // Another window of the same Mac never saw the ask's id, so it cannot answer it.
-  await first.invoke("inf:view:answer", [frame.id, { ok: true, result: { forged: true } }]);
-  await newest.invoke("inf:view:answer", [
+  await first.invoke("miko:view:answer", [frame.id, { ok: true, result: { forged: true } }]);
+  await newest.invoke("miko:view:answer", [
     frame.id,
     { ok: true, result: { ...DEFAULT_APPEARANCE, usageUnit: "usd" } },
   ]);
@@ -69,7 +69,7 @@ it("stops holding an ask once its wait runs out, so the window's late answer rea
   const answers: unknown[] = [];
   const at = await home({
     dispatch: (async (channel, args, actor) => {
-      if (channel === "inf:view:answer") {
+      if (channel === "miko:view:answer") {
         answers.push(args);
         const [id, answer] = args as [string, unknown];
         return windows?.answered(id, answer, actor);
@@ -86,12 +86,12 @@ it("stops holding an ask once its wait runs out, so the window's late answer rea
   const studio = { deviceId: grant.deviceId, name: "Studio" };
   // Only the timers the ask sets are the test's clock; the connection keeps its own.
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-  const asked = windows.ask(studio, "inf:settings:appearance:get", []);
+  const asked = windows.ask(studio, "miko:settings:appearance:get", []);
   vi.advanceTimersByTime(WINDOW_ANSWER_WAIT_MS);
   vi.useRealTimers();
   await expect(asked).rejects.toThrow(WINDOW_ASK_WORDS.noAnswer("Studio"));
   const frame = await askOf(window);
-  await window.invoke("inf:view:answer", [frame.id, { ok: true, result: DEFAULT_APPEARANCE }]);
+  await window.invoke("miko:view:answer", [frame.id, { ok: true, result: DEFAULT_APPEARANCE }]);
   expect(answers).toEqual([]);
   await window.close();
 });

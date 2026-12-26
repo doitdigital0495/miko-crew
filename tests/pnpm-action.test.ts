@@ -111,7 +111,7 @@ describe(".github/actions/pnpm", () => {
   let slow: Awaited<ReturnType<typeof npmRegistryStandIn>> | undefined;
 
   beforeEach(() => {
-    folder = scratchDir("infinitary-pnpm-action-");
+    folder = scratchDir("miko-crew-pnpm-action-");
   });
 
   afterEach(async () => {

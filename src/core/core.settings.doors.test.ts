@@ -21,7 +21,7 @@ describe("the doors that bring a card or a release note forward, driven through 
   let core: Core;
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-");
+    userDataDir = scratchDir("miko-crew-core-");
     // The same isolation e2e uses: no pi.dev catalog fetch, quota off files.
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-core-quota-", [
@@ -53,11 +53,11 @@ describe("the doors that bring a card or a release note forward, driven through 
       "Launch plan",
       "Review the launch.",
     );
-    const version = await cardStackVersion(await core.dispatch("inf:cards:list", []));
-    expect(await core.dispatch("inf:cards:sync", [version])).toEqual({ stale: false, version });
-    await core.dispatch("inf:cards:minimize", ["launch-sync", true]);
-    expect((await core.dispatch("inf:cards:sync", [version])).stale).toBe(true);
-    const cards = await core.dispatch("inf:cards:list", []);
+    const version = await cardStackVersion(await core.dispatch("miko:cards:list", []));
+    expect(await core.dispatch("miko:cards:sync", [version])).toEqual({ stale: false, version });
+    await core.dispatch("miko:cards:minimize", ["launch-sync", true]);
+    expect((await core.dispatch("miko:cards:sync", [version])).stale).toBe(true);
+    const cards = await core.dispatch("miko:cards:list", []);
     expect(cards.find((card) => card.id === "launch-sync")?.minimized).toBe(true);
   });
 
@@ -69,13 +69,13 @@ describe("the doors that bring a card or a release note forward, driven through 
     );
     const connection = { show: () => {}, onGone: () => {}, deviceId: "paired-computer" };
     await core.dispatch(
-      "inf:cards:minimize",
+      "miko:cards:minimize",
       ["launch-press", true, "d5c7e42e-843d-4c65-99f9-4182352ee00a"],
       { kind: "captain" },
       connection,
     );
     await core.dispatch(
-      "inf:cards:minimize",
+      "miko:cards:minimize",
       ["launch-press", true, "d5c7e42e-843d-4c65-99f9-4182352ee00b"],
       { kind: "captain" },
       connection,
@@ -97,13 +97,13 @@ describe("the doors that bring a card or a release note forward, driven through 
     );
     const connection = { show: () => {}, onGone: () => {}, deviceId: "paired-computer" };
     await core.dispatch(
-      "inf:cards:close",
+      "miko:cards:close",
       ["launch-corner", undefined, "d5c7e42e-843d-4c65-99f9-4182352ee00a"],
       { kind: "captain" },
       connection,
     );
     await core.dispatch(
-      "inf:cards:close",
+      "miko:cards:close",
       ["launch-corner", undefined, "d5c7e42e-843d-4c65-99f9-4182352ee00b"],
       { kind: "captain" },
       connection,
@@ -120,7 +120,7 @@ describe("the doors that bring a card or a release note forward, driven through 
   it("brings a closed card forward through the one show-card door for the captain and Firstmate alike", async () => {
     const events: FmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "miko:event") events.push(payload as FmEvent);
     });
     let wake: "captain" | "scheduled" | "other" = "captain";
     const tools = createAppTools({
@@ -143,9 +143,9 @@ describe("the doors that bring a card or a release note forward, driven through 
         "What it said.",
       );
       supervisor.pressNote("card-show-past");
-      const stack = async () => (await core.dispatch("inf:cards:list", [])).map((c) => c.id);
+      const stack = async () => (await core.dispatch("miko:cards:list", [])).map((c) => c.id);
       const stackBefore = await stack();
-      const pastBefore = await core.dispatch("inf:cards:past", ["card-show-past"]);
+      const pastBefore = await core.dispatch("miko:cards:past", ["card-show-past"]);
       const operationsBefore = operations().length;
       // Firstmate discovers the door and how to find the id from the catalog.
       const line = JSON.parse((await state.run({ area: "general" })).text).find(
@@ -166,25 +166,25 @@ describe("the doors that bring a card or a release note forward, driven through 
       );
       expect(await stack()).toEqual(stackBefore);
       // The captain's own gesture takes the same door and writes no line.
-      const past = await core.dispatch("inf:cards:show-past", ["card-show-past"]);
+      const past = await core.dispatch("miko:cards:show-past", ["card-show-past"]);
       expect(past.id).toBe("card-show-past");
       expect(shown()).toHaveLength(2);
       expect(operations()).toHaveLength(operationsBefore + 1);
-      expect(await core.dispatch("inf:cards:past", ["card-show-past"])).toEqual(pastBefore);
+      expect(await core.dispatch("miko:cards:past", ["card-show-past"])).toEqual(pastBefore);
       // INF-476: the asked door now restores an open minimized card, without resolving it.
-      await core.dispatch("inf:cards:minimize", ["card-show-open", true]);
+      await core.dispatch("miko:cards:minimize", ["card-show-open", true]);
       expect(
-        (await core.dispatch("inf:cards:list", [])).find((card) => card.id === "card-show-open")
+        (await core.dispatch("miko:cards:list", [])).find((card) => card.id === "card-show-open")
           ?.minimized,
       ).toBe(true);
       expect(JSON.parse((await ask({ cardId: "card-show-open" })).text).action).toBe("show-card");
       expect(
-        (await core.dispatch("inf:cards:list", [])).find((card) => card.id === "card-show-open"),
+        (await core.dispatch("miko:cards:list", [])).find((card) => card.id === "card-show-open"),
       ).toMatchObject({ status: "ready" });
       expect(events).toContainEqual({ type: "open_card_shown", cardId: "card-show-open" });
       // Unknown cards still refuse; the compatible old door still refuses an open card.
       expect((await ask({ cardId: "no-such-card" })).text).toContain("No card");
-      await expect(core.dispatch("inf:cards:show-past", ["card-show-open"])).rejects.toThrow(
+      await expect(core.dispatch("miko:cards:show-past", ["card-show-open"])).rejects.toThrow(
         /No closed card/,
       );
       expect(shown()).toHaveLength(2);
@@ -193,7 +193,7 @@ describe("the doors that bring a card or a release note forward, driven through 
       expect(JSON.parse((await ask({ cardId: "card-show-past" })).text).action).toBe("show-card");
       expect(shown()).toHaveLength(3);
       await expect(
-        core.dispatch("inf:cards:show-past", ["card-show-past"], {
+        core.dispatch("miko:cards:show-past", ["card-show-past"], {
           kind: "firstmate",
           wake: "captain",
           action: "theme",
@@ -209,7 +209,7 @@ describe("the doors that bring a card or a release note forward, driven through 
   it("brings a release note forward through the one What's new door for the captain and Firstmate alike", async () => {
     const events: FmEvent[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event") events.push(payload as FmEvent);
+      if (channel === "miko:event") events.push(payload as FmEvent);
     });
     let wake: "captain" | "other" = "captain";
     const tools = createAppTools({
@@ -235,8 +235,8 @@ describe("the doors that bring a card or a release note forward, driven through 
     });
     try {
       settings.setReleaseTracking({ ...saved, deliveries: {} });
-      expect((await core.dispatch("inf:release-notes:list", [])).notes).toEqual([]);
-      await expect(core.dispatch("inf:release-notes:show", [null])).rejects.toThrow(
+      expect((await core.dispatch("miko:release-notes:list", [])).notes).toEqual([]);
+      await expect(core.dispatch("miko:release-notes:show", [null])).rejects.toThrow(
         "No release notes yet.",
       );
       expect((await ask({})).text).toContain("No release notes yet.");
@@ -262,19 +262,19 @@ describe("the doors that bring a card or a release note forward, driven through 
           "0.0.3": delivery("card-note-quiet", [], 2),
         },
       });
-      const stack = async () => (await core.dispatch("inf:cards:list", [])).map((c) => c.id);
+      const stack = async () => (await core.dispatch("miko:cards:list", [])).map((c) => c.id);
       const stackBefore = await stack();
       const operationsBefore = operations().length;
 
       // The captain's door: the newest note that listed changes comes back
       // read-only, past the newer one that said nothing was new; no line.
-      expect(await core.dispatch("inf:release-notes:show", [null])).toMatchObject({
+      expect(await core.dispatch("miko:release-notes:show", [null])).toMatchObject({
         version: "0.0.2",
         cardId: "card-note-listed",
         open: false,
       });
       expect(shown()).toEqual([{ type: "past_card_shown", cardId: "card-note-listed" }]);
-      expect(await core.dispatch("inf:release-notes:show", ["0.0.3"])).toMatchObject({
+      expect(await core.dispatch("miko:release-notes:show", ["0.0.3"])).toMatchObject({
         open: true,
       });
       expect(shown().at(-1)).toEqual({ type: "open_card_shown", cardId: "card-note-quiet" });

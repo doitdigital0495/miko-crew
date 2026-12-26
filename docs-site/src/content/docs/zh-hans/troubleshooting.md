@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "d3d868fc33767f98"
+    "3e937ee46fc171ed"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -13,26 +13,26 @@ source:
   "#the-checks-failed-on-a-pull-request":
     "d463089ee3437801"
   "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
+    "c873fd7b7573a83b"
   "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
+    "59d00f3046ccf9ee"
   "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "1f652a70d4a4d9f8"
+  "#miko-crew-could-not-start":
+    "f93fe6c72869d7f8"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "17690e33df906919"
   "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
+    "e76fca2752e19584"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "4687a4165fafbc28"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: 故障排除
-description: Infinitary 中的常见问题、应用针对每个问题显示的文字，以及该怎么做。
+description: Miko Crew 中的常见问题、应用针对每个问题显示的文字，以及该怎么做。
 ---
 
-下面的每个问题都以 Infinitary 显示给你的文字开头。
+下面的每个问题都以 Miko Crew 显示给你的文字开头。
 
 ## 某个订阅需要你重新登录 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -94,21 +94,21 @@ description: Infinitary 中的常见问题、应用针对每个问题显示的�
 ## 另一台电脑无法联系 {#another-computer-is-out-of-reach}
 
 另一台电脑上的窗口会写着：另一台电脑回来之前“暂不能更改”。它可能在睡眠，或在另一个网络上。
-或者写着：那台电脑上的“Infinitary 已关闭”。
+或者写着：那台电脑上的“Miko Crew 已关闭”。
 
-1. 唤醒大副所在的电脑，并在那里打开 Infinitary。
+1. 唤醒大副所在的电脑，并在那里打开 Miko Crew。
 2. 让两台电脑处于同一个网络，或同一个私有网络。
 3. 在设置 → “**设备**”中，点击它那一行的“**重试**”。
 
 如果你按地址添加的电脑有了新地址，请打开它的菜单（它那一行上的三个点），然后选择“**更改地址**”。
-在 Mac 上，macOS 可能会阻止 Infinitary 使用本地网络，直到那台 Mac 前的人允许它。
+在 Mac 上，macOS 可能会阻止 Miko Crew 使用本地网络，直到那台 Mac 前的人允许它。
 这时它那一行会改为提供“**按地址添加**”。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)。
 
 ## 一台电脑出现了两次 {#a-computer-is-listed-twice}
 
 设置 → “**设备**”中同一个名称出现了两次：一行可以联系，另一行无法联系，而且上面还有任务。
-当一台运行工作的电脑在它已保存的工作被删除后重新加入，或者在那里全新安装了 Infinitary 之后，就会这样。
+当一台运行工作的电脑在它已保存的工作被删除后重新加入，或者在那里全新安装了 Miko Crew 之后，就会这样。
 可以联系的那一行会写着“同名同用户的一个较早条目无法联系”。
 
 1. 在可以联系的那一行上，点击“**在这里继续它的任务**”。
@@ -123,48 +123,48 @@ description: Infinitary 中的常见问题、应用针对每个问题显示的�
 ## 窗口不再响应 {#the-window-stops-answering}
 
 先稍等片刻。
-如果一直卡住，请退出 Infinitary 再重新打开。
+如果一直卡住，请退出 Miko Crew 再重新打开。
 你的大副或某个船员尚未处理完的消息，会在它打开时重新接上。
 
-## Infinitary 无法启动 {#infinitary-could-not-start}
+## Miko Crew 无法启动 {#miko-crew-could-not-start}
 
-如果 Infinitary 有两次在完成启动前就停止了，它会显示一个标题为“Infinitary 无法启动”的界面。
+如果 Miko Crew 有两次在完成启动前就停止了，它会显示一个标题为“Miko Crew 无法启动”的界面。
 界面上写着：“它在完成启动前停止了两次。你保存的工作没有被更改。”
 
-- “**重试**”会再启动一次 Infinitary。
-- “**重置 Infinitary**”会像刚安装时一样重新开始。
+- “**重试**”会再启动一次 Miko Crew。
+- “**重置 Miko Crew**”会像刚安装时一样重新开始。
   它会先询问，点击“**全部保留**”可以返回，随后你的电脑会确认是你本人。
-  它会删除 Infinitary 在这台电脑上保存的一切，而你自己文件夹中的项目会保留所有文件和提交。
-- “**退出**”会关闭这个界面，下次启动 Infinitary 时它会再次出现。
+  它会删除 Miko Crew 在这台电脑上保存的一切，而你自己文件夹中的项目会保留所有文件和提交。
+- “**退出**”会关闭这个界面，下次启动 Miko Crew 时它会再次出现。
 
-Infinitary 在无法打开你已保存的工作时显示的界面，也提供“**重置 Infinitary**”。
-重置会删除什么，请参阅[重置 Infinitary](/zh-hans/update-and-remove/#reset-infinitary)。
+Miko Crew 在无法打开你已保存的工作时显示的界面，也提供“**重置 Miko Crew**”。
+重置会删除什么，请参阅[重置 Miko Crew](/zh-hans/update-and-remove/#reset-miko-crew)。
 
 ### 从终端重置 {#reset-from-a-terminal}
 
-如果完全没有窗口打开，请退出 Infinitary，并在终端中运行：
+如果完全没有窗口打开，请退出 Miko Crew，并在终端中运行：
 
 ```sh
 infinitary reset
 ```
 
 在 Mac 上，请输入 `/Applications/Infinitary.app/Contents/MacOS/Infinitary` 来代替 `infinitary`；如果是 AppImage，请输入该文件的路径。
-你的电脑确认是你本人后，命令会回答：“Infinitary 已重置。下次打开时会显示欢迎界面。”
-如果 Infinitary 正在这台电脑上打开，或者你没有确认，命令会说明没有重置任何内容。
+你的电脑确认是你本人后，命令会回答：“Miko Crew 已重置。下次打开时会显示欢迎界面。”
+如果 Miko Crew 正在这台电脑上打开，或者你没有确认，命令会说明没有重置任何内容。
 
 ## macOS 询问其他应用的数据 {#macos-asks-about-other-apps-data}
 
-macOS 可能会询问“‘Infinitary’想访问其他 App 的数据。”
+macOS 可能会询问“‘Miko Crew’想访问其他 App 的数据。”
 当船员的搜索触及另一个应用保存的文件时，就会出现这种情况。
-Infinitary 的工作很少需要这些文件，所以通常点击“**不允许**”就可以。
+Miko Crew 的工作很少需要这些文件，所以通常点击“**不允许**”就可以。
 在你回答之前，任务的记录会写着“正在等待 macOS”，之后搜索会继续。
 
 ## 找不到 Claude Code {#claude-code-is-missing}
 
 要使用 Claude 订阅，请先在那台电脑上安装 Claude Code。
-没有它的话，Infinitary 会说“这台电脑上没有安装 Claude Code。请安装它，以便在这里使用 Claude。”
+没有它的话，Miko Crew 会说“这台电脑上没有安装 Claude Code。请安装它，以便在这里使用 Claude。”
 如果你的版本太旧，它会写出所需的版本，并提示运行 `claude update`。
-在另一台电脑上，Claude Code 在那里自行登录：只需在那里登录一次，Infinitary 就会使用那个登录。
+在另一台电脑上，Claude Code 在那里自行登录：只需在那里登录一次，Miko Crew 就会使用那个登录。
 
 ## 仍然卡住 {#still-stuck}
 

@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: 任务和船员
@@ -69,7 +69,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **待办列表**：它在等你点击“**开始**”。
   船员在处理另一个任务时创建的任务，当你把指针停在它或它在任务看板上的卡片上时，会告诉你大副是否已经看过；看过之后，会说明它为什么在等你。
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **排队中**：条件允许时，它会自动开始。
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **正在开始**：Infinitary 正在为它准备船员。
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **正在开始**：Miko Crew 正在为它准备船员。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **工作中**：现在有一名船员在做它。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，在做后台工作**：它的船员启动的某件事（例如耗时较长的构建或测试运行）仍在运行。
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，正在等待检查**：它的船员在等它那项改动的检查完成。
@@ -288,9 +288,9 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 - 只有这些任务都已合并各自的改动，或在没有可合并内容的情况下完成，它才会开始。
 - 如果其中一个被放弃，这个步骤什么也不做，你的大副会告诉你。
 - 如果你要求在工作进入某个版本后再做这个步骤，它会等到你项目的某个标签包含这项工作；参见[自动化](/zh-hans/automation/#when-it-runs)。
-  Infinitary 每 5 分钟自己读取一次你项目的标签，所以标签包含这项工作后不久步骤就会开始；从不给版本打标签的项目没有可等待的东西。
+  Miko Crew 每 5 分钟自己读取一次你项目的标签，所以标签包含这项工作后不久步骤就会开始；从不给版本打标签的项目没有可等待的东西。
 
-Infinitary 不会在合并的改动里加入关闭议题的字样，所以议题由这个步骤自己的任务来关闭。
+Miko Crew 不会在合并的改动里加入关闭议题的字样，所以议题由这个步骤自己的任务来关闭。
 
 ## 结束任务 {#closing-a-task}
 

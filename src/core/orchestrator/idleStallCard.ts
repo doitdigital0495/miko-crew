@@ -48,7 +48,7 @@ function pullRequestLine(record: TaskRecord): string {
   const url = record.delivery?.prUrl;
   if (number === undefined || number !== record.delivery?.prNumber) return "";
   if (!url || !/^https:\/\//.test(url)) return "";
-  const link = `<a class="inf-mono" href="${escapeCardText(url)}">PR #${number}</a>`;
+  const link = `<a class="miko-mono" href="${escapeCardText(url)}">PR #${number}</a>`;
   return `<p>${m.cardStallPullRequest({ pullRequest: link })}</p>`;
 }
 

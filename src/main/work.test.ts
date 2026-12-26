@@ -1,7 +1,7 @@
 import { dirname } from "node:path";
 import { runCli } from "@core/helper/cli";
 import { APP_FRAME_SCHEME } from "@shared/csp";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { bundleSelfSourceWorker } from "../../tests/helpers/selfSourceWorkerBundle";
 import { sourceInstall } from "../../tests/helpers/sourceInstall";
@@ -126,6 +126,36 @@ it("starts a quick command on Windows without waiting for Electron or looking fo
 });
 
 /**
+ * docs/helper.md, "Removed": the agent's next run finishes a removal. On a
+ * hosted Mac it began before Electron was ready, where no process can start
+ * git, and kept a readable working copy as one it could not read.
+ */
+it.each([
+  { system: "a Mac", at: "darwin" },
+  { system: "Linux", at: "linux" },
+] as const)("the work's run on $system starts once Electron can start git", async ({ at }) => {
+  platform.current = at;
+  Object.defineProperty(process, "resourcesPath", {
+    value: "/resources",
+    configurable: true,
+    writable: true,
+  });
+  let ready = () => {};
+  electronApp.whenReady.mockReturnValueOnce(
+    new Promise<void>((resolve) => {
+      ready = resolve;
+    }),
+  );
+  const started = runWorkMode(["run"], "/main");
+  // A turn of the event loop, past every microtask the start could wait on.
+  await new Promise((resolve) => setImmediate(resolve));
+  expect(runCli).not.toHaveBeenCalled();
+  ready();
+  await started;
+  expect(runCli).toHaveBeenCalledOnce();
+});
+
+/**
  * A reporter's MacBook does crew work for their other Mac: it joined that home
  * at its window's first launch, so its work runs the app they click, and macOS
  * hands their click in the Dock or Finder to that work, which opened nothing
@@ -171,7 +201,7 @@ it.each([
 );
 
 /**
- * A Ubuntu computer's work service stopped at each start saying "Infinitary
+ * A Ubuntu computer's work service stopped at each start saying "Miko Crew
  * needs Xvfb", though its package had installed Xvfb, which would not start
  * there (INF-8200, from INF-8182's WSLg computer). Where Xvfb would not
  * start, the words now say so and give Xvfb's own reason; where there is no
@@ -187,7 +217,7 @@ it.each([
       said: "Failed to activate virtual core keyboard: 2",
     } as const,
     says: [
-      "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.",
+      "Xvfb is installed on this computer, but it would not start, and Miko Crew needs it to run with no screen.",
       "Xvfb said: Failed to activate virtual core keyboard: 2",
       "Fix what keeps Xvfb from starting, then run this again.",
     ],
@@ -195,7 +225,7 @@ it.each([
   {
     start: { kind: "no-xvfb" } as const,
     says: [
-      "Infinitary needs Xvfb to run work on a computer with no screen.",
+      "Miko Crew needs Xvfb to run work on a computer with no screen.",
       "Install Xvfb with your system's software, then run this again.",
     ],
   },
@@ -223,6 +253,11 @@ it.each([
   },
 );
 
+let sourceWorker: string;
+beforeAll(async () => {
+  sourceWorker = await bundleSelfSourceWorker();
+}, 60_000);
+
 // AGENTS.md, "A new feature works in every setup": a computer that only runs
 // work opens crewmates too, so its source check runs in the built worker.
 it("checks its own source in the built worker beside its other entries", async () => {
@@ -233,8 +268,7 @@ it("checks its own source in the built worker beside its other entries", async (
     writable: true,
   });
   electronApp.getVersion.mockReturnValue(installed.location.version);
-  const mainDir = dirname(await bundleSelfSourceWorker());
-  runWorkMode(["run"], mainDir);
+  await runWorkMode(["run"], dirname(sourceWorker));
   // The check in this thread would give the same facts, so the thread's own
   // start and the absence of the fallback's warning tell the two apart.
   const threads = vi.fn();

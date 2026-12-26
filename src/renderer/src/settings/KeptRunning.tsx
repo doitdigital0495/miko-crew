@@ -126,17 +126,17 @@ export function KeptRunning() {
     }
   };
   const check = (job: KeptJobView) =>
-    run(job.id, async () => replace(await window.infinitary.automation.checkKept(job.id)));
+    run(job.id, async () => replace(await window.mikocrew.automation.checkKept(job.id)));
   const remove = (job: KeptJobView) =>
     run(job.id, async () => {
       setConfirming(null);
-      const result = await window.infinitary.automation.removeKept(job.id);
+      const result = await window.mikocrew.automation.removeKept(job.id);
       if (result.removed) setJobs((list) => (list ?? []).filter((entry) => entry.id !== job.id));
       else if (result.job) replace(result.job);
     });
   const forget = (job: KeptJobView) =>
     run(job.id, async () => {
-      await window.infinitary.automation.forgetKept(job.id);
+      await window.mikocrew.automation.forgetKept(job.id);
       setJobs((list) => (list ?? []).filter((entry) => entry.id !== job.id));
     });
 

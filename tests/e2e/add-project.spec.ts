@@ -39,7 +39,7 @@ async function backToList(page: Page): Promise<void> {
 }
 
 test("adds folders and new projects in Settings without waking Firstmate, opens duplicates and reports refusals", async () => {
-  const home = scratchDir("infinitary-add-local-home-");
+  const home = scratchDir("miko-crew-add-local-home-");
   const missing = join(home, "missing-private-project");
   redirectGitClone(home, "https://github.com/octo/private-notes.git", missing);
   const launched = await launchApp({
@@ -50,7 +50,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
   try {
     const { app, page } = launched;
     const requestsBefore = launched.mockProvider?.requests();
-    const folder = realpathSync(scratchDir("infinitary-settings-adopt-"));
+    const folder = realpathSync(scratchDir("miko-crew-settings-adopt-"));
     writeFileSync(join(folder, "notes.txt"), "keep this untracked\n");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Projects", exact: true }).click();
@@ -62,7 +62,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     }, folder);
     await add.getByRole("button", { name: ADD_PROJECT_WORDS.folderHere }).click();
     await expect(addedNotice(page)).toContainText(ADD_PROJECT_WORDS.startedGit);
-    let repos = await page.evaluate(() => window.infinitary.repos.list());
+    let repos = await page.evaluate(() => window.mikocrew.repos.list());
     const adopted = repos.find((repo) => repo.path === folder);
     if (!adopted) throw new Error("Folder not added");
     await expect(projectSettings(page, adopted.id)).toBeVisible();
@@ -74,12 +74,12 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     await expect(addedNotice(page)).toContainText("already added");
     await expect(projectSettings(page, adopted.id)).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.repos.list())).filter(
+      (await page.evaluate(() => window.mikocrew.repos.list())).filter(
         (repo) => repo.path === folder,
       ),
     ).toHaveLength(1);
     await backToList(page);
-    const chosen = realpathSync(scratchDir("infinitary-add-chosen-folder-"));
+    const chosen = realpathSync(scratchDir("miko-crew-add-chosen-folder-"));
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     }, chosen);
@@ -98,7 +98,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     if (evidence) await add.screenshot({ path: join(evidence, "new-project-form.png") });
     await add.getByRole("button", { name: "Start project" }).click();
     await expect(addedNotice(page)).toContainText("Added launch-site.");
-    repos = await page.evaluate(() => window.infinitary.repos.list());
+    repos = await page.evaluate(() => window.mikocrew.repos.list());
     const created = repos.find((repo) => repo.name === "launch-site");
     expect(created).toMatchObject({
       kind: "project",
@@ -108,7 +108,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     });
     if (!created) throw new Error("New project not added");
     expect(created.path).toBe(
-      join((await page.evaluate(() => window.infinitary.repos.folder())).path, "launch-site"),
+      join((await page.evaluate(() => window.mikocrew.repos.folder())).path, "launch-site"),
     );
     await expect(projectSettings(page, created.id)).toBeVisible();
     await assertSettingsFits(page);
@@ -116,7 +116,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     await backToList(page);
     await add.getByRole("button", { name: "New project", exact: true }).click();
     await expect(taskKey).toHaveValue("");
-    const keys = () => page.evaluate(() => window.infinitary.projects.list());
+    const keys = () => page.evaluate(() => window.mikocrew.projects.list());
     expect((await keys()).find((project) => project.name === "launch-site")?.key).toBe("WEB");
     await add.getByLabel("Name", { exact: true }).fill("launch-pad");
     await taskKey.fill("WEB");
@@ -146,7 +146,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     );
     if (evidence) await add.screenshot({ path: join(evidence, "github-signin-refusal.png") });
     const operations = await page.evaluate(async () =>
-      (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
+      (await window.mikocrew.tasks.board()).tasks.filter((task) => task.kind === "operation"),
     );
     expect(
       operations.filter((task) => task.title === `Set up project ${adopted.name}`),
@@ -166,9 +166,9 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
 });
 
 test("lists and adds GitHub repos using the app sign-in, filters and marks added repos", async () => {
-  const home = scratchDir("infinitary-add-github-home-");
-  const userDataDir = scratchDir("infinitary-add-github-data-");
-  const source = realpathSync(scratchDir("infinitary-add-github-source-"));
+  const home = scratchDir("miko-crew-add-github-home-");
+  const userDataDir = scratchDir("miko-crew-add-github-data-");
+  const source = realpathSync(scratchDir("miko-crew-add-github-source-"));
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", source, ...args], { encoding: "utf8" });
   git("init", "-q", "-b", "main");
@@ -206,7 +206,7 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
     if (evidence) await add.screenshot({ path: join(evidence, "github-repo-form.png") });
     await add.getByRole("button", { name: "Add", exact: true }).first().click();
     await expect(addedNotice(page)).toContainText("Added field-notes.");
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     const repo = repos.find((row) => row.name === "field-notes");
     expect(repo).toMatchObject({
       setupKind: "clone",
@@ -236,9 +236,9 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
 
 test("clones a project from a GitHub Enterprise host the app is signed in to, as a GitHub project there", async () => {
   const enterprise = "github.example.com";
-  const home = scratchDir("infinitary-add-enterprise-home-");
-  const userDataDir = scratchDir("infinitary-add-enterprise-data-");
-  const source = join(scratchDir("infinitary-add-enterprise-source-"), "field-notes");
+  const home = scratchDir("miko-crew-add-enterprise-home-");
+  const userDataDir = scratchDir("miko-crew-add-enterprise-data-");
+  const source = join(scratchDir("miko-crew-add-enterprise-source-"), "field-notes");
   execFileSync("git", ["init", "-q", "-b", "main", source]);
   execFileSync(
     "git",
@@ -277,7 +277,7 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
     await add.getByLabel("Find a repo").fill("field");
     await add.getByRole("button", { name: "Add", exact: true }).first().click();
     await expect(addedNotice(page)).toContainText("Added field-notes.");
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     expect(repos.find((row) => row.name === "field-notes")).toMatchObject({
       setupKind: "clone",
       origin: `https://${enterprise}/octo/field-notes.git`,
@@ -319,7 +319,7 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
  * task key, not one of its own.
  */
 test("adds a second repository to a project by keys, and a task filed in it takes the project's key", async () => {
-  const home = scratchDir("infinitary-add-repository-home-");
+  const home = scratchDir("miko-crew-add-repository-home-");
   const launched = await launchApp({
     withMockProvider: true,
     homeDir: home,
@@ -328,10 +328,10 @@ test("adds a second repository to a project by keys, and a task filed in it take
   try {
     const { app, page } = launched;
     const { repo: wallet } = await page.evaluate(() =>
-      window.infinitary.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
+      window.mikocrew.repos.setup({ kind: "init", name: "wallet", key: "WAL" }),
     );
     const projectOf = async (name: string) =>
-      (await page.evaluate(() => window.infinitary.projects.list())).find((project) =>
+      (await page.evaluate(() => window.mikocrew.projects.list())).find((project) =>
         project.repos?.some((repo) => repo.name === name),
       );
     const walletProject = await projectOf("wallet");
@@ -362,7 +362,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
 
     const tabs = panel.locator("[data-repository-tab]");
     await expect(tabs).toHaveCount(2);
-    const repos = await page.evaluate(() => window.infinitary.repos.list());
+    const repos = await page.evaluate(() => window.mikocrew.repos.list());
     const api = repos.find((repo) => repo.name === "wallet-api");
     if (!api) throw new Error("wallet-api was not added");
     const apiTab = panel.locator(`[data-repository-tab="${api.id}"]`);
@@ -405,7 +405,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
     ]);
     const [, key] = /Planned (\S+) /.exec(planned ?? "") ?? [];
     expect(key).toMatch(/^WAL-\d+$/);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((task) => task.key === key)?.projectId).toBe(walletProject.id);
   } finally {
     await launched.close();
@@ -418,7 +418,7 @@ test("runs Migrate a kunchenguid/firstmate setup from command search and drafts 
   try {
     const { app, page } = launched;
     const requestsBefore = launched.mockProvider?.requests() ?? 0;
-    const folder = realpathSync(scratchDir("infinitary-firstmate-migrate-"));
+    const folder = realpathSync(scratchDir("miko-crew-firstmate-migrate-"));
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     }, folder);

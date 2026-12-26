@@ -23,11 +23,11 @@ const FILES = 1_204_311;
 test("the start's row says what the computer it moves to does, with its count, and its segment fills by it", async () => {
   const bridge = fakeBridge(freshHome());
   const label = deviceLabel(MINI);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:cancel", { ok: true, text: "" });
+  bridge.answer("miko:devices:list", [AIR, MINI]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:home-move:cancel", { ok: true, text: "" });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -57,7 +57,7 @@ test("the start's row says what the computer it moves to does, with its count, a
 
   // Section: before the computer says anything, the start counts nothing:
   // the generic words, a moving stripe across its segment and its time so far.
-  bridge.push("inf:home-move:progress", atStart({ fill: 0 }));
+  bridge.push("miko:home-move:progress", atStart({ fill: 0 }));
   const panel = await shown('[data-home-move="mini"] [data-home-move-panel]');
   await expect.poll(() => detail(panel)).toBe(m.devicesMoveStepStarting());
   expect(segment(panel).hasAttribute("data-busy")).toBe(true);
@@ -84,7 +84,7 @@ test("the start's row says what the computer it moves to does, with its count, a
     [{ phase: "starting", fill: 0.75 }, m.devicesMoveStepLaunching(), "starting"],
   ];
   for (const [start, words, phase] of said) {
-    bridge.push("inf:home-move:progress", atStart(start));
+    bridge.push("miko:home-move:progress", atStart(start));
     await expect.poll(() => detail(panel)).toBe(words);
     expect(rowOf(panel, "start").dataset.phase).toBe(phase);
     // A counted start shows its fill, not the stripe.
@@ -93,7 +93,7 @@ test("the start's row says what the computer it moves to does, with its count, a
   }
 
   // Section: out of reach while it starts, the row keeps its count and says it waits.
-  bridge.push("inf:home-move:progress", atStart({ ...said[3]?.[0], state: "waiting" }));
+  bridge.push("miko:home-move:progress", atStart({ ...said[3]?.[0], state: "waiting" }));
   await expect
     .poll(() => detail(panel))
     .toBe(`${m.devicesMoveStepLaunching()} · ${m.devicesMoveStepWaiting()}`);

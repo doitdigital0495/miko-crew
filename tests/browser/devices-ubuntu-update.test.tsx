@@ -18,7 +18,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-type UpdateAnswer = InvokeResponse<"inf:devices:update">;
+type UpdateAnswer = InvokeResponse<"miko:devices:update">;
 
 test("Ubuntu updates from the row and card keep their worker selected through the question", async () => {
   const bridge = fakeBridge(freshHome());
@@ -32,10 +32,10 @@ test("Ubuntu updates from the row and card keep their worker selected through th
     otherVersion: { app: "0.8.1", than: "older", takesWork: true, updateBy: "connection" },
   };
   let received = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:update", () => received.promise);
+  bridge.answer("miko:devices:list", [worker, STUDIO]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:update", () => received.promise);
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -53,8 +53,8 @@ test("Ubuntu updates from the row and card keep their worker selected through th
       await selectDevice(STUDIO.id);
       useShellStore.setState({ pendingDeviceArrival: { update: worker.id } });
     }
-    await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(index + 1);
-    expect(bridge.requests("inf:devices:update").at(-1)).toEqual([
+    await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(index + 1);
+    expect(bridge.requests("miko:devices:update").at(-1)).toEqual([
       worker.id,
       { packageFallback: true, connection: true },
     ]);
@@ -78,14 +78,16 @@ test("Ubuntu updates from the row and card keep their worker selected through th
 
   // A consumed newer Update card must not resurrect an older Remove card.
   const oldRemove = held<DeviceView[]>();
-  const beforeRemove = bridge.requests("inf:devices:list").length;
-  bridge.answer("inf:devices:list", () => oldRemove.promise);
+  const beforeRemove = bridge.requests("miko:devices:list").length;
+  bridge.answer("miko:devices:list", () => oldRemove.promise);
   useShellStore.setState({ pendingDeviceArrival: { remove: STUDIO.id } });
-  await expect.poll(() => bridge.requests("inf:devices:list").length).toBeGreaterThan(beforeRemove);
+  await expect
+    .poll(() => bridge.requests("miko:devices:list").length)
+    .toBeGreaterThan(beforeRemove);
   received = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker, STUDIO]);
+  bridge.answer("miko:devices:list", [worker, STUDIO]);
   useShellStore.setState({ pendingDeviceArrival: { update: worker.id } });
-  await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(3);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(3);
   received.resolve({ asks: "package-address", address });
   const newQuestion = await shown('[data-worker-update="mini"] [data-device-address-question]');
   oldRemove.resolve([worker, STUDIO]);
@@ -93,15 +95,17 @@ test("Ubuntu updates from the row and card keep their worker selected through th
   await userEvent.click(button(newQuestion, "Cancel"));
   await selectDevice(STUDIO.id);
   expect(document.querySelector('[data-device-removing="studio"]')).toBeNull();
-  expect(bridge.requests("inf:devices:remove")).toHaveLength(0);
+  expect(bridge.requests("miko:devices:remove")).toHaveLength(0);
   expect(useShellStore.getState().pendingDeviceArrival).toBeNull();
 
   // A card lookup that began first must not interrupt a later row update.
   const lookup = held<DeviceView[]>();
-  const beforeLookup = bridge.requests("inf:devices:list").length;
-  bridge.answer("inf:devices:list", () => lookup.promise);
+  const beforeLookup = bridge.requests("miko:devices:list").length;
+  bridge.answer("miko:devices:list", () => lookup.promise);
   useShellStore.setState({ pendingDeviceArrival: { update: STUDIO.id } });
-  await expect.poll(() => bridge.requests("inf:devices:list").length).toBeGreaterThan(beforeLookup);
+  await expect
+    .poll(() => bridge.requests("miko:devices:list").length)
+    .toBeGreaterThan(beforeLookup);
   received = held<UpdateAnswer>();
   await selectDevice(worker.id);
   await userEvent.click(
@@ -110,22 +114,22 @@ test("Ubuntu updates from the row and card keep their worker selected through th
       m.settingsDevicesMatchNamed({ device: "Ubuntu worker" }),
     ),
   );
-  await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(4);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(4);
   received.resolve({ asks: "package-address", address });
   const pending = await shown('[data-worker-update="mini"] [data-device-address-question]');
-  bridge.answer("inf:devices:list", [STUDIO]);
+  bridge.answer("miko:devices:list", [STUDIO]);
   lookup.resolve([worker, STUDIO]);
   await expect
     .poll(() => useShellStore.getState().pendingDeviceArrival)
     .toEqual({ update: STUDIO.id });
-  expect(bridge.requests("inf:devices:update")).toHaveLength(4);
+  expect(bridge.requests("miko:devices:update")).toHaveLength(4);
   expect(pending.isConnected).toBe(true);
 
   // Removing the worker from the list clears the obsolete question and resumes the card.
   received = held<UpdateAnswer>();
-  bridge.push("inf:devices", [STUDIO]);
-  await expect.poll(() => bridge.requests("inf:devices:update")).toHaveLength(5);
-  expect(bridge.requests("inf:devices:update").at(-1)).toEqual([STUDIO.id, {}]);
+  bridge.push("miko:devices", [STUDIO]);
+  await expect.poll(() => bridge.requests("miko:devices:update")).toHaveLength(5);
+  expect(bridge.requests("miko:devices:update").at(-1)).toEqual([STUDIO.id, {}]);
   expect(pending.isConnected).toBe(false);
   received.resolve(STUDIO);
 });

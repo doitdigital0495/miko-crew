@@ -33,7 +33,7 @@ export type HomePersonal = {
   onChange: (listener: () => void) => () => void;
 };
 
-const keepAnswerSchema = workOrders["inf:session:personal"].response;
+const keepAnswerSchema = workOrders["miko:session:personal"].response;
 
 /**
  * Keeps the home's personal instructions and skills on each computer that
@@ -124,7 +124,7 @@ export class PersonalSync {
     if (!still || (plugins && still.disableClaudePluginSkills)) return;
     if (!this.kept.has(deviceId) || this.kept.get(deviceId)?.version === version.version) return;
     const answer = keepAnswerSchema.parse(
-      await this.options.devices.ask(deviceId, "inf:session:personal", [
+      await this.options.devices.ask(deviceId, "miko:session:personal", [
         {
           version: version.version,
           since: version.since,

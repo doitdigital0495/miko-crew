@@ -1,5 +1,5 @@
 /*
- * Infinitary's git on a crewmate's search path (git integration phase 2,
+ * Miko Crew's git on a crewmate's search path (git integration phase 2,
  * docs/forge.md "The app's own git").
  *
  * The app puts the directory holding this program, built as `git`, first on

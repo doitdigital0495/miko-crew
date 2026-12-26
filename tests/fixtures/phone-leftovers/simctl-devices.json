@@ -11,7 +11,7 @@
         "logPathSize": 196608,
         "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
         "state": "Shutdown",
-        "name": "Infinitary lab"
+        "name": "Miko Crew lab"
       },
       {
         "dataPath": "/Users/captain/Library/Developer/CoreSimulator/Devices/32ADB0DE-C4F5-4E4E-8A90-37952DA9B29B/data",
@@ -21,7 +21,7 @@
         "isAvailable": true,
         "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16",
         "state": "Shutdown",
-        "name": "Infinitary isolated test"
+        "name": "Miko Crew isolated test"
       }
     ],
     "com.apple.CoreSimulator.SimRuntime.iOS-26-1": [

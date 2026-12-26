@@ -46,7 +46,7 @@ function recordingBackend() {
 }
 
 it("keeps a saved Antigravity sign-in on disk, out of every live read, asking its program nothing", async () => {
-  const paths = appPathsFor(scratchDir("infinitary-vault-"));
+  const paths = appPathsFor(scratchDir("miko-crew-vault-"));
   const token = join(
     paths.accountsDir,
     ANTIGRAVITY_PROVIDER_ID,
@@ -153,7 +153,7 @@ it("lists no saved Antigravity sign-in and every other one, keeping the registry
     const what = mix.map((account) => account.id).join(", ") || "no sign-in";
     const antigravity = mix.filter((account) => account.providerId === ANTIGRAVITY_PROVIDER_ID);
     const others = mix.filter((account) => account.providerId !== ANTIGRAVITY_PROVIDER_ID);
-    const paths = appPathsFor(scratchDir("infinitary-vault-"));
+    const paths = appPathsFor(scratchDir("miko-crew-vault-"));
     const registry = join(paths.accountsDir, "registry.json");
     mkdirSync(paths.accountsDir, { recursive: true });
     const pins = antigravity[0] ? { [ANTIGRAVITY_PROVIDER_ID]: antigravity[0].id } : {};

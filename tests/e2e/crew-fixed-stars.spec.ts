@@ -38,7 +38,7 @@ const CREW = [
 ] as const;
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-fixed-stars-");
+  const userDataDir = scratchDir("miko-crew-fixed-stars-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   for (const [id, title] of CREW) {
@@ -69,7 +69,7 @@ test("a crewmate whose task is pinned from its Tasks row by keys hangs as a fixe
   try {
     await resizeWindow(app, page, { width: 1280, height: 1000 });
     const key = async (id: string) =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
     const twoKey = await key("fs-two");
     const list = nowFrame(page);
     const pin = list.locator('[data-now-pin="fs-two"]');

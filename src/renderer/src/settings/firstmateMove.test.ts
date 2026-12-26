@@ -15,7 +15,7 @@ describe("startFirstmateMove", () => {
     chooseFolder.mockReset();
     vi.stubGlobal("window", {
       location: { search: "" },
-      infinitary: { app: { chooseFolder } },
+      mikocrew: { app: { chooseFolder } },
     });
     useShellStore.setState({
       view: "settings",

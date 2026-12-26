@@ -25,7 +25,7 @@ import { renderWake, withAttachmentsKept, withHandedNamed } from "./wakes";
 
 describe("any file attached to a message (INF-8893 part 1)", () => {
   it("prepareComposerTurn keeps private copies, adds [attached file: name, size] + firstmate hint without local path, and keeps receipt clean", () => {
-    const dir = scratchDir("infinitary-any-file-turn-");
+    const dir = scratchDir("miko-crew-any-file-turn-");
     initAttachmentsDir(join(dir, "attachments"));
     const pdf = Buffer.from("%PDF-1.7\n%sample-bytes-12345");
     const turn = prepareComposerTurn({
@@ -42,7 +42,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("AskStore keeps kind 'file' in images_json, skips it in picturesOf, and exposes it in messageFiles and Files you sent", () => {
-    const dir = scratchDir("infinitary-any-file-ask-");
+    const dir = scratchDir("miko-crew-any-file-ask-");
     initAttachmentsDir(join(dir, "attachments"));
     const db = openDatabase(join(dir, "db"));
     try {
@@ -90,7 +90,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("keepCarried stores kept copies for card choices and populates sentFiles and keptFiles", () => {
-    const dir = scratchDir("infinitary-any-file-choice-");
+    const dir = scratchDir("miko-crew-any-file-choice-");
     initAttachmentsDir(join(dir, "attachments"));
     const deckBytes = Buffer.from("%PDF-1.7\x00");
     const carried = keepCarried({
@@ -104,7 +104,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("CrewBrief delivers kind 'file' copies with name, size, and path, reports gone copies plainly, and refuses computers that cannot receive handed files", async () => {
-    const dir = scratchDir("infinitary-any-file-brief-");
+    const dir = scratchDir("miko-crew-any-file-brief-");
     initAttachmentsDir(join(dir, "attachments"));
     const budgetBytes = Buffer.from("%PDF-1.7\x00\x02\x03");
     const [kept] = keepFiles(randomUUID(), [
@@ -160,7 +160,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("steer handover delivers attached files and renders delivered and missing file lines on attachments-kept", async () => {
-    const dir = scratchDir("infinitary-any-file-steer-");
+    const dir = scratchDir("miko-crew-any-file-steer-");
     initAttachmentsDir(join(dir, "attachments"));
     const [okFile, goneFile] = keepFiles(randomUUID(), [
       { name: "ok.pdf", data: Buffer.from("%PDF-ok").toString("base64") },
@@ -189,7 +189,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("TaskCapture.messageFiles reads keptFiles from card_resolved and skips refused ask events", () => {
-    const dir = scratchDir("infinitary-any-file-capture-");
+    const dir = scratchDir("miko-crew-any-file-capture-");
     initAttachmentsDir(join(dir, "attachments"));
     const db = openDatabase(join(dir, "db"));
     try {
@@ -272,7 +272,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("carries kept files from a first-mate card-choice or answer-closed wake into AskCapture.actionFiles", () => {
-    const dir = scratchDir("infinitary-any-file-choice-origin-");
+    const dir = scratchDir("miko-crew-any-file-choice-origin-");
     initAttachmentsDir(join(dir, "attachments"));
     const db = openDatabase(join(dir, "db"));
     try {
@@ -384,7 +384,7 @@ describe("any file attached to a message (INF-8893 part 1)", () => {
   });
 
   it("persists kind 'reference' on AskStore and ChoiceCarriedRecord without copying and formats unified home/work brief lines", async () => {
-    const dir = scratchDir("infinitary-attached-refs-");
+    const dir = scratchDir("miko-crew-attached-refs-");
     const attachDir = join(dir, "attachments");
     initAttachmentsDir(attachDir);
     const db = openDatabase(join(dir, "db"));

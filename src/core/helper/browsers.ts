@@ -115,7 +115,7 @@ export type ComputerBrowsersOptions = {
   signInsDir?: string;
   /**
    * Where this computer keeps its home's last answer to
-   * `inf:work:browser-policy`, which stands while the home is out of reach
+   * `miko:work:browser-policy`, which stands while the home is out of reach
    * and across a restart; ComputerBrowsers is its only writer.
    */
   homeKeyFile?: string;
@@ -159,7 +159,7 @@ const MANAGED_BROWSER_ENGINE = contractChange("managed-browser-engine");
 /** A home that answers its own browser keys beside its engine key (`home-browser-rules.md`). */
 const HOME_BROWSER_RULES = contractChange("home-browser-rules");
 
-/** The home's last answer to `inf:work:browser-policy`, saved here. */
+/** The home's last answer to `miko:work:browser-policy`, saved here. */
 type HomeKey = { installedOnly: boolean; rules?: BrowserRuleValues | null };
 /** A home that takes a browser's audit events (`audit-events.md`). */
 const AUDIT_EVENTS = contractChange("audit-events");
@@ -272,10 +272,10 @@ export class ComputerBrowsers {
       // against the home's rules as they stand now.
       privateSites: async (task) => {
         const [said] = await Promise.all([
-          options.tell("inf:work:private-sites", [{ task }]),
+          options.tell("miko:work:private-sites", [{ task }]),
           this.askHome(task),
         ]);
-        return workRequests["inf:work:private-sites"].response.parse(said).sites;
+        return workRequests["miko:work:private-sites"].response.parse(said).sites;
       },
     });
     this.unsubscribePolicy = options.policy?.subscribe(() => this.policyChanged());
@@ -339,8 +339,8 @@ export class ComputerBrowsers {
       return false;
     }
     const said = await this.options
-      .tell("inf:work:browser-policy", [{ task }])
-      .then((answer) => workRequests["inf:work:browser-policy"].response.parse(answer))
+      .tell("miko:work:browser-policy", [{ task }])
+      .then((answer) => workRequests["miko:work:browser-policy"].response.parse(answer))
       .catch(() => undefined);
     if (!said) return undefined;
     const rules = listsChange(changes, HOME_BROWSER_RULES)
@@ -538,14 +538,14 @@ export class ComputerBrowsers {
   private async act(channel: BrowserOrderChannel, request: unknown): Promise<unknown> {
     const browsers = this.browsers;
     switch (channel) {
-      case "inf:task-browser:policy": {
-        const [{ disabled }] = request as BrowserOrderRequest<"inf:task-browser:policy">;
+      case "miko:task-browser:policy": {
+        const [{ disabled }] = request as BrowserOrderRequest<"miko:task-browser:policy">;
         this.setHomeDisabled(disabled);
         this.policyChanged();
         void this.homePolicyChanged();
         return { ok: true };
       }
-      case "inf:task-browser:facts":
+      case "miko:task-browser:facts":
         return {
           // A restart here forgets which browsers spoke; a page kept with a held task still answers.
           facts: [...new Set([...this.known, ...(this.options.heldTasks?.() ?? [])])].flatMap(
@@ -555,102 +555,102 @@ export class ComputerBrowsers {
             },
           ),
         };
-      case "inf:task-browser:watch": {
-        const [{ task, watching }] = request as BrowserOrderRequest<"inf:task-browser:watch">;
+      case "miko:task-browser:watch": {
+        const [{ task, watching }] = request as BrowserOrderRequest<"miko:task-browser:watch">;
         if (watching && !this.disabled()) this.watch(task);
         else this.unwatch(task);
         return { ok: true };
       }
-      case "inf:task-browser:size": {
-        const [{ task, size }] = request as BrowserOrderRequest<"inf:task-browser:size">;
+      case "miko:task-browser:size": {
+        const [{ task, size }] = request as BrowserOrderRequest<"miko:task-browser:size">;
         const watch = this.watching.get(task);
         if (watch) browsers.sizeView(task, watch.sink, size);
         return { ok: true };
       }
-      case "inf:task-browser:input": {
-        const [{ task, input, here }] = request as BrowserOrderRequest<"inf:task-browser:input">;
+      case "miko:task-browser:input": {
+        const [{ task, input, here }] = request as BrowserOrderRequest<"miko:task-browser:input">;
         browsers.captainAt(task, here === true);
         return browsers.captainInput(task, input);
       }
-      case "inf:task-browser:places": {
-        const [{ task }] = request as BrowserOrderRequest<"inf:task-browser:places">;
+      case "miko:task-browser:places": {
+        const [{ task }] = request as BrowserOrderRequest<"miko:task-browser:places">;
         return browsers.places(task);
       }
-      case "inf:task-browser:take": {
-        const [{ task, handle, here }] = request as BrowserOrderRequest<"inf:task-browser:take">;
+      case "miko:task-browser:take": {
+        const [{ task, handle, here }] = request as BrowserOrderRequest<"miko:task-browser:take">;
         browsers.captainAt(task, here === true);
         return browsers.takeControl(task, handle);
       }
-      case "inf:task-browser:ask": {
+      case "miko:task-browser:ask": {
         const [{ task, handle, id, answer, here }] =
-          request as BrowserOrderRequest<"inf:task-browser:ask">;
+          request as BrowserOrderRequest<"miko:task-browser:ask">;
         browsers.captainAt(task, here);
         return browsers.answerAsk(task, handle, id, answer);
       }
-      case "inf:task-browser:return": {
-        const [{ task, handle, rule }] = request as BrowserOrderRequest<"inf:task-browser:return">;
+      case "miko:task-browser:return": {
+        const [{ task, handle, rule }] = request as BrowserOrderRequest<"miko:task-browser:return">;
         return browsers.returnControl(
           task,
           handle,
           rule ? { site: rule.site, automatic: rule.automatic } : {},
         );
       }
-      case "inf:task-browser:stop": {
-        const [{ task }] = request as BrowserOrderRequest<"inf:task-browser:stop">;
+      case "miko:task-browser:stop": {
+        const [{ task }] = request as BrowserOrderRequest<"miko:task-browser:stop">;
         return browsers.stopByCaptain(task);
       }
-      case "inf:task-browser:reopen": {
-        const [{ task }] = request as BrowserOrderRequest<"inf:task-browser:reopen">;
+      case "miko:task-browser:reopen": {
+        const [{ task }] = request as BrowserOrderRequest<"miko:task-browser:reopen">;
         return browsers.reopen(task);
       }
-      case "inf:task-browser:turn": {
-        const [{ task, running }] = request as BrowserOrderRequest<"inf:task-browser:turn">;
+      case "miko:task-browser:turn": {
+        const [{ task, running }] = request as BrowserOrderRequest<"miko:task-browser:turn">;
         browsers.turn(task, running);
         return { ok: true };
       }
-      case "inf:task-browser:request": {
+      case "miko:task-browser:request": {
         const [{ task, request: asked }] =
-          request as BrowserOrderRequest<"inf:task-browser:request">;
+          request as BrowserOrderRequest<"miko:task-browser:request">;
         return browsers.requestHelp(task, asked);
       }
       // The retired copies: this computer keeps its own sign-ins.
-      case "inf:task-browser:grant":
+      case "miko:task-browser:grant":
         return {
           ok: false,
-          text: "That computer keeps its own sign-ins now. Update Infinitary on this computer to use them.",
+          text: "That computer keeps its own sign-ins now. Update Miko Crew on this computer to use them.",
         } satisfies TaskBrowserCommandResult;
-      case "inf:task-browser:sign-out":
+      case "miko:task-browser:sign-out":
         return { ok: true };
-      case "inf:task-browser:use-sign-in": {
-        const [{ task, handle }] = request as BrowserOrderRequest<"inf:task-browser:use-sign-in">;
+      case "miko:task-browser:use-sign-in": {
+        const [{ task, handle }] = request as BrowserOrderRequest<"miko:task-browser:use-sign-in">;
         return browsers.grantSavedSignIn(task, handle);
       }
-      case "inf:task-browser:sign-in-failed": {
-        const [{ task, site }] = request as BrowserOrderRequest<"inf:task-browser:sign-in-failed">;
+      case "miko:task-browser:sign-in-failed": {
+        const [{ task, site }] = request as BrowserOrderRequest<"miko:task-browser:sign-in-failed">;
         return { ok: browsers.markSavedSignInFailed(task, site) };
       }
-      case "inf:task-browser:sign-ins":
+      case "miko:task-browser:sign-ins":
         return { signIns: browsers.savedSignIns() };
-      case "inf:task-browser:sign-in-rule": {
+      case "miko:task-browser:sign-in-rule": {
         const [{ site, id, automatic }] =
-          request as BrowserOrderRequest<"inf:task-browser:sign-in-rule">;
+          request as BrowserOrderRequest<"miko:task-browser:sign-in-rule">;
         return this.disabled()
           ? browserPolicyResult()
           : browsers.allowAutomaticSignIn(site, id, automatic);
       }
-      case "inf:task-browser:sign-in-remove": {
-        const [{ site }] = request as BrowserOrderRequest<"inf:task-browser:sign-in-remove">;
+      case "miko:task-browser:sign-in-remove": {
+        const [{ site }] = request as BrowserOrderRequest<"miko:task-browser:sign-in-remove">;
         return browsers.removeSavedSignIn(site);
       }
-      case "inf:task-browser:sign-in-remove-all":
+      case "miko:task-browser:sign-in-remove-all":
         return browsers.removeAllSavedSignIns();
-      case "inf:task-browser:private-sites": {
-        const [{ sites }] = request as BrowserOrderRequest<"inf:task-browser:private-sites">;
+      case "miko:task-browser:private-sites": {
+        const [{ sites }] = request as BrowserOrderRequest<"miko:task-browser:private-sites">;
         if (!this.disabled()) browsers.privateSitesChanged(sites);
         return { ok: true };
       }
-      case "inf:task-browser:close": {
-        const [{ task }] = request as BrowserOrderRequest<"inf:task-browser:close">;
+      case "miko:task-browser:close": {
+        const [{ task }] = request as BrowserOrderRequest<"miko:task-browser:close">;
         this.close(task);
         return { ok: true };
       }
@@ -685,7 +685,7 @@ export class ComputerBrowsers {
     this.sending.set(task, state);
     const send = (picture: HostBrowserFrame): void => {
       void this.options
-        .tell("inf:work:browser-frame", [{ task, frame: picture }])
+        .tell("miko:work:browser-frame", [{ task, frame: picture }])
         .catch(() => undefined)
         .finally(() => {
           const next = state.next;
@@ -713,7 +713,7 @@ export class ComputerBrowsers {
     this.telling.set(task, state);
     const tell = (): void => {
       void this.options
-        .tell("inf:work:browser", [
+        .tell("miko:work:browser", [
           { task, fact: this.browsers.fact(task) ?? null, ...this.startFact(task) },
         ])
         .catch(() => undefined)
@@ -731,7 +731,7 @@ export class ComputerBrowsers {
   private event(task: string | undefined, event: BrowserOrderEvent): void {
     if (!task) return;
     void this.options
-      .ask("inf:work:browser-event", [{ task, callId: randomUUID(), event }])
+      .ask("miko:work:browser-event", [{ task, callId: randomUUID(), event }])
       .catch((error: unknown) =>
         this.options.log(
           // i18n-exempt: a log line, never shown to a person

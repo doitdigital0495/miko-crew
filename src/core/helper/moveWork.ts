@@ -17,7 +17,7 @@ import { type HelperPlace, workFolderNow } from "./place";
 import type { Launcher } from "./serviceLifecycle";
 
 /**
- * The work's own part in the one-time move of the Infinitary rename
+ * The work's own part in the one-time move of the Miko Crew rename
  * (docs/helper.md, "Under the other name"): a run of this app that finds
  * its work still in an older spelling's folder brings that whole folder
  * into its own with the move engine (src/core/folderMove/move.ts) before it

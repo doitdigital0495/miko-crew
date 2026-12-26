@@ -79,7 +79,7 @@ test("a wording reply and restart keep one exact project direction through the k
     expect(directions(dir)).toEqual([]);
     const original = await running.page.evaluate(
       async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.id,
+        (await window.mikocrew.cards.list()).find((card) => card.title === title)?.id,
       CORRECTION_OFFER_WORDS.title,
     );
     const reply = cardReply(running.page);
@@ -96,7 +96,7 @@ test("a wording reply and restart keep one exact project direction through the k
     await showCard(running.page, CORRECTION_OFFER_WORDS.title);
     const restored = await running.page.evaluate(
       async (title) =>
-        (await window.infinitary.cards.list()).find((card) => card.title === title)?.id,
+        (await window.mikocrew.cards.list()).find((card) => card.title === title)?.id,
       CORRECTION_OFFER_WORDS.title,
     );
     expect(restored).toBe(original);
@@ -201,7 +201,7 @@ test("aside leaves the independent offer pending and Just this time saves nothin
       .poll(() =>
         running.page.evaluate(
           async (title) =>
-            (await window.infinitary.cards.list()).filter(
+            (await window.mikocrew.cards.list()).filter(
               (card) => card.title === title && !card.ended,
             ).length,
           CORRECTION_OFFER_WORDS.title,
@@ -225,8 +225,7 @@ test("an explicit keep request retains the existing writer while automatic reply
     expect(readings.questions).toEqual([]);
     expect(
       await running.page.evaluate(
-        async (title) =>
-          (await window.infinitary.cards.list()).some((card) => card.title === title),
+        async (title) => (await window.mikocrew.cards.list()).some((card) => card.title === title),
         CORRECTION_OFFER_WORDS.title,
       ),
     ).toBe(false);
@@ -277,14 +276,14 @@ test("an older Jev approval asks once from the keyboard, beside the locked task 
   if (!kind || !replyChecks) throw new Error("Both uses are listed");
   const readings = seen();
   const running = await open(dir, readings);
-  const decisions = () => running.page.evaluate(() => window.infinitary.models.decisions());
+  const decisions = () => running.page.evaluate(() => window.mikocrew.models.decisions());
   const switchOf = (view: Awaited<ReturnType<typeof decisions>>, id: string) =>
     view.uses?.find((use) => use.id === id)?.on;
   try {
     // Turned on the way the first approval screen did, from an older computer.
     await running.page.evaluate(async (approval) => {
-      await window.infinitary.models.setDecisionKey("jev", "ts-stand-in-key-0000000000");
-      await window.infinitary.models.setDecisions({
+      await window.mikocrew.models.setDecisionKey("jev", "ts-stand-in-key-0000000000");
+      await window.mikocrew.models.setDecisions({
         version: 1,
         answerer: { kind: "native", id: "jev" },
         egress: { jev: { enabled: true, consentedVersion: approval } },

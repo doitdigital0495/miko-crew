@@ -37,7 +37,7 @@ afterEach(async () => {
 
 let tls: CollectorTls;
 beforeAll(() => {
-  tls = collectorTlsFixture(scratchDir("infinitary-usage-connection-grpc-tls-"));
+  tls = collectorTlsFixture(scratchDir("miko-crew-usage-connection-grpc-tls-"));
 });
 
 async function collector(options: Parameters<typeof grpcCollectorStandIn>[0] = {}) {
@@ -185,7 +185,7 @@ describe("the reporting connection over OTLP/gRPC", () => {
       expect(call.timeoutMs).toBeLessThanOrEqual(10_000);
     }
     expect(metricNames(standIn.received)).toEqual(
-      expect.arrayContaining(["gen_ai.client.token.usage", "infinitary.cost.usage"]),
+      expect.arrayContaining(["gen_ai.client.token.usage", "mikocrew.cost.usage"]),
     );
     expect(spanNames(standIn.received)).toEqual(["chat gpt-5.5"]);
     expect(ready.secrets.cards).toEqual([]);
@@ -403,7 +403,7 @@ describe("the reporting connection over OTLP/gRPC", () => {
     // through the connection's own resolver, so a call that arrives was made
     // to the checked address with the name checked and sent as the authority.
     const named = collectorTlsFixture(
-      scratchDir("infinitary-usage-connection-grpc-named-tls-"),
+      scratchDir("miko-crew-usage-connection-grpc-named-tls-"),
       "collector.example.test",
     );
     const standIn = await collector({ tls: { cert: named.serverCert, key: named.serverKey } });

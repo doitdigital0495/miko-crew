@@ -60,8 +60,8 @@ test("local-subdomain links in notes, decisions and scripted cards reach the hos
     expect(await opened(launched)).toEqual(Array(3).fill(LOCAL_LINK_HREF));
 
     // The same gate still refuses a public http address, in the host itself.
-    await page.evaluate(() => window.infinitary.app.openExternal("http://localhost.example.com/"));
-    await page.evaluate(() => window.infinitary.app.openExternal("http://evillocalhost/"));
+    await page.evaluate(() => window.mikocrew.app.openExternal("http://localhost.example.com/"));
+    await page.evaluate(() => window.mikocrew.app.openExternal("http://evillocalhost/"));
     expect(await opened(launched)).toHaveLength(3);
   } finally {
     await launched.close();
@@ -103,7 +103,7 @@ function linkForgingCard(): Card {
 }
 
 test("a card's script cannot open its own link; the captain's click and Enter on it do", async () => {
-  const userDataDir = scratchDir("infinitary-card-links-");
+  const userDataDir = scratchDir("miko-crew-card-links-");
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert(linkForgingCard());

@@ -11,7 +11,7 @@ const idOf = (index: number) => `list-keys-${index + 1}`;
 
 /** Each note's thread, read when the stage under the list shows or prepares it. */
 export const asked: HomeRead[] = Array.from({ length: COUNT }, (_, i) => [
-  "inf:cards:thread",
+  "miko:cards:thread",
   [idOf(i)],
 ]);
 

@@ -19,7 +19,7 @@ import {
 
 /** Current blockers are live work, not the closed edges retained in the task's history. */
 function seeded(): string {
-  const userDataDir = scratchDir("infinitary-closed-blockers-");
+  const userDataDir = scratchDir("miko-crew-closed-blockers-");
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
@@ -85,7 +85,7 @@ test.afterAll(async () => {
 
 async function openRecord(id: string): Promise<void> {
   const { page } = launched;
-  const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  const detail = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
   // Every open row here waits for the captain's word: the backlog.
   const backlog = nowFrame(page).locator('[data-now-group-header="backlog"]');
   if (detail.status === "open" && (await backlog.getAttribute("aria-expanded")) === "false") {
@@ -101,7 +101,7 @@ test("an active task names only its open and active blockers", async () => {
   const { page } = launched;
   await openRecord("mixed");
   await evidence("mixed-blockers");
-  const board = await page.evaluate(() => window.infinitary.tasks.board());
+  const board = await page.evaluate(() => window.mikocrew.tasks.board());
   const key = (id: string) => board.tasks.find((task) => task.id === id)?.key;
   const current = board.tasks.find((task) => task.id === "mixed");
   expect(current?.blockedBy).toHaveLength(2);
@@ -112,7 +112,7 @@ test("an active task names only its open and active blockers", async () => {
   // active row held: every wait holds the start and the merge until the
   // other task closes (INF-3167), whoever recorded it.
   expect(current?.flags.blocked).toBe(true);
-  const detail = await page.evaluate(() => window.infinitary.tasks.detail("mixed"));
+  const detail = await page.evaluate(() => window.mikocrew.tasks.detail("mixed"));
   expect(detail.blockedBy).toEqual(current?.blockedBy);
   await expect(recordCard(page).locator("[data-record-attention]")).toBeVisible();
   for (const id of ["live-open", "live-active"]) {
@@ -130,7 +130,7 @@ test("an active task names only its open and active blockers", async () => {
 test("a dropped edge still prevents starting without naming closed work as a live blocker", async () => {
   const { page } = launched;
   await openRecord("dead-start");
-  const detail = await page.evaluate(() => window.infinitary.tasks.detail("dead-start"));
+  const detail = await page.evaluate(() => window.mikocrew.tasks.detail("dead-start"));
   expect(detail).toMatchObject({
     blockedBy: [],
     flags: { blocked: true, ready: false, needsYou: true },
@@ -146,7 +146,7 @@ test("a dropped edge still prevents starting without naming closed work as a liv
   expect(dependencies).toHaveLength(2);
   expect(waits.filter((wait) => wait.kind === "backlog")).toHaveLength(1);
   for (const id of ["merged", "dropped", "discarded"]) {
-    const closed = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const closed = await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     const wait = dependencies.find((entry) => entry.taskKeys?.includes(closed.key));
     if (closed.status === "dropped") {
       expect(wait).toMatchObject({ label: `${closed.key} (dropped)`, since: expect.any(Number) });
@@ -172,7 +172,7 @@ test("an active task with only closed dependencies has no blocker banner", async
   const { page } = launched;
   await openRecord("clear");
   await evidence("closed-blockers");
-  const detail = await page.evaluate(() => window.infinitary.tasks.detail("clear"));
+  const detail = await page.evaluate(() => window.mikocrew.tasks.detail("clear"));
   expect(detail).toMatchObject({ blockedBy: [], flags: { blocked: false } });
   await expect(recordCard(page).locator("[data-record-attention]")).toBeHidden();
   if (evidenceDir) {

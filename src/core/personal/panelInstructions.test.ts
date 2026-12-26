@@ -47,7 +47,7 @@ function knowledgeAt(dir?: string) {
 }
 
 async function workspaceWithOldFile(): Promise<string> {
-  const dir = scratchDir("infinitary-panel-instructions-");
+  const dir = scratchDir("miko-crew-panel-instructions-");
   await git(dir, ["init", "-q"]);
   writeOld(dir);
   await git(dir, ["add", "--", OLD_PANEL_INSTRUCTIONS_PATH]);
@@ -122,7 +122,7 @@ describe("carryPanelInstructions", () => {
   it("leaves the file untouched when Knowledge cannot be read", async () => {
     const dir = await workspaceWithOldFile();
     // A collection whose folder is a file cannot be opened.
-    const blocked = join(scratchDir("infinitary-panel-knowledge-"), "knowledge");
+    const blocked = join(scratchDir("miko-crew-panel-knowledge-"), "knowledge");
     writeFileSync(blocked, "not a folder");
     const carried = await carryPanelInstructions({
       workspaceDir: dir,

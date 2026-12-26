@@ -7,7 +7,7 @@ import {
   type PhonePagePanel,
   panelPageActions,
   phonePanelChanges,
-} from "../../../../ios/Infinitary/CardRuntime/panelActions";
+} from "../../../../ios/MikoCrew/CardRuntime/panelActions";
 
 /**
  * Intent: part 2 of the approved plan for the Batches panel's controls on the
@@ -83,7 +83,7 @@ describe("a panel's page on the phone", () => {
     ).resolves.toEqual({ ok: true });
     expect(sent).toEqual([
       {
-        channel: "inf:plugins:settings:change",
+        channel: "miko:plugins:settings:change",
         args: [
           "batches-panel",
           "project-batch-control",
@@ -98,12 +98,12 @@ describe("a panel's page on the phone", () => {
     await own.act("tasks.run", { taskId: "t-1", move: "queue-task" });
     await own.act("tasks.pin", { taskId: "t-1", pinned: true });
     expect(own.sent).toEqual([
-      { channel: "inf:task:run", args: ["t-1", "queue-task", null, { panel: "Desk" }] },
-      { channel: "inf:task:pin", args: ["t-1", true, { panel: "Desk" }] },
+      { channel: "miko:task:run", args: ["t-1", "queue-task", null, { panel: "Desk" }] },
+      { channel: "miko:task:pin", args: ["t-1", true, { panel: "Desk" }] },
     ]);
     const app = page(panelOf({ moves: true }), true);
     await app.act("tasks.run", { taskId: "t-1", move: "queue-task" });
-    expect(app.sent).toEqual([{ channel: "inf:task:run", args: ["t-1", "queue-task", null] }]);
+    expect(app.sent).toEqual([{ channel: "miko:task:run", args: ["t-1", "queue-task", null] }]);
   });
 
   // Rule 3, a bounded check: every shared setting, every move, both pins, from each kind of panel, with the tap

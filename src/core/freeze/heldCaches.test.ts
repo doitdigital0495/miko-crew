@@ -26,7 +26,7 @@ function record(dir: string) {
 
 describe("the memory reading's held caches", () => {
   it("counts the first mate's transcript copy apart from the crew's", () => {
-    const root = scratchDir("infinitary-held-copies-");
+    const root = scratchDir("miko-crew-held-copies-");
     const firstmate = join(root, "firstmate", "claude");
     const crew = join(root, "crewmates", "8c300001", "sessions");
     record(firstmate);
@@ -42,7 +42,7 @@ describe("the memory reading's held caches", () => {
   });
 
   it("reads no line the copy gained since it was parsed", () => {
-    const dir = join(scratchDir("infinitary-held-unread-"), "sessions");
+    const dir = join(scratchDir("miko-crew-held-unread-"), "sessions");
     record(dir);
     const stores = sessionRecordStores();
     const lines = stores.of(dir).index(SESSION).entries.length;

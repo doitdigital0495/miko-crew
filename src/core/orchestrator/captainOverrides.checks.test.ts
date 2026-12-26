@@ -705,7 +705,7 @@ describe("CrewSupervisor", () => {
             .cards()
             .find((card) => card.id === h.card.id)
             ?.body.match(
-              /<span class="inf-foot-state" data-fact="override"[\s\S]*?<\/span><\/span>/,
+              /<span class="miko-foot-state" data-fact="override"[\s\S]*?<\/span><\/span>/,
             )?.[0];
         expect(strip()).toBeUndefined();
         h.supervisor.overrides.declareOverride(h.taskId, {

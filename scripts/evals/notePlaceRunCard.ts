@@ -41,7 +41,7 @@ export function noteOnRow(card: Card, rowCardId: string, spot: NoteSpot): CardNo
   if (!part) throw new Error(`The run card draws no row for ${rowCardId}`);
   const drawn = parseDocument(cardBodyMarkup(card.body).html);
   const node = DomUtils.findOne(
-    (element) => element.attribs["data-inf-target"] === String(part.start),
+    (element) => element.attribs["data-miko-target"] === String(part.start),
     drawn.children,
   );
   if (!node) throw new Error("The drawn run card has no target for the row");

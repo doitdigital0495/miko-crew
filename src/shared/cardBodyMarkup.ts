@@ -47,12 +47,12 @@ function plainTextBody(text: string): string {
  * The body as markup with a change bar beside each new part (the design
  * skill's ResponseCard "revised line"; docs/card-authoring.md "What changed
  * since you looked"). `marks` are where each new part's opening tag starts
- * in the body, as the core read it; each such tag gains `data-inf-changed`, and
+ * in the body, as the core read it; each such tag gains `data-miko-changed`, and
  * one bar per part, anchored to it, follows the body - so a paragraph, a
  * list item, a table row, a figure and a question are marked alike and
  * nothing inside a part changes. `marked` is false when no offset named a
  * tag, and the markup is then the body's own but for its parts (below).
- * The internal marker is separate from the author's `data-inf-new` picture tag.
+ * The internal marker is separate from the author's `data-miko-new` picture tag.
  * Last, each app part the body names takes this build's own code in its place
  * (`withAppParts`; docs/card-authoring.md, "Parts by reference"), after every
  * offset above was read against the body as written, so every reader that
@@ -79,19 +79,19 @@ export function cardBodyMarkup(
     const at = start + tag[0].length;
     const n = bars.length;
     const changed = marks.includes(start);
-    marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
+    marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-miko-target="${start}"` : ""}${changed ? ` data-miko-changed="${n}"` : ""}${marked.slice(at)}`;
     if (changed) bars.push(n);
   }
   if (bars.length === 0) return { html: drawnParts(marked), marked: false };
   // Each bar needs its own anchor name; the names ride a style block, never
   // the part's own style attribute, which the author may have written.
-  const anchors = bars.map((n) => `[data-inf-changed="${n}"]{anchor-name:--fm-new-${n}}`).join("");
+  const anchors = bars.map((n) => `[data-miko-changed="${n}"]{anchor-name:--fm-new-${n}}`).join("");
   const drawn = bars
-    .map((n) => `<i data-inf-bar="" style="position-anchor:--fm-new-${n}"></i>`)
+    .map((n) => `<i data-miko-bar="" style="position-anchor:--fm-new-${n}"></i>`)
     .join("");
   // i18n-exempt: not shown (markup)
   return {
-    html: `${drawnParts(marked)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
+    html: `${drawnParts(marked)}<style>${anchors}</style><div data-miko-bars="" aria-hidden="true">${drawn}</div>`,
     marked: true,
   };
 }

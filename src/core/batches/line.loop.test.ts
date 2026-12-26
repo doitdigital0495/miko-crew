@@ -32,7 +32,7 @@ const TOLD_GATE = "279a6960fc489381e9b67890fced9824775aa885";
 
 const GATE: BatchChange = {
   taskId: "INF-10838",
-  branch: "inf/one-action-gate-and-automatic-reviewer-for-every-7a22",
+  branch: "miko/one-action-gate-and-automatic-reviewer-for-every-7a22",
   head: GATE_HEAD,
   title: "feat(policy): one action gate and automatic reviewer for every model",
   body: "-",
@@ -48,7 +48,7 @@ const GATE: BatchChange = {
 };
 const TERMINAL: BatchChange = {
   taskId: "INF-11400",
-  branch: "inf/app-change-a-step-that-opens-in-your-terminal-f338",
+  branch: "miko/app-change-a-step-that-opens-in-your-terminal-f338",
   head: TERMINAL_HEAD,
   title: "feat(required-actions): run a step's command in your terminal",
   body: "-",
@@ -63,7 +63,7 @@ const TERMINAL: BatchChange = {
 };
 const SECRETS: BatchChange = {
   taskId: "INF-11679",
-  branch: "inf/keep-native-decision-model-keys-in-secrets",
+  branch: "miko/keep-native-decision-model-keys-in-secrets",
   head: SECRETS_HEAD,
   title: "feat(decisions): keep native decision models' keys in Secrets",
   body: "-",
@@ -75,7 +75,7 @@ const SECRETS: BatchChange = {
 };
 const READINESS: BatchChange = {
   taskId: "INF-READINESS",
-  branch: "inf/share-one-readiness-rule",
+  branch: "miko/share-one-readiness-rule",
   head: "2".repeat(40),
   title: "refactor(tasks): share one readiness rule between the ready query and a step's card",
   body: "-",
@@ -309,7 +309,7 @@ describe("line waits hold only at the carried version, and a loop is named", () 
     }));
     return {
       taskId: `t-${index}`,
-      branch: `inf/t-${index}`,
+      branch: `miko/t-${index}`,
       head: HEADS[index] ?? "e".repeat(40),
       title: `change ${index}`,
       body: "-",

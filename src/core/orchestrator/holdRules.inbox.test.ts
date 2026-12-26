@@ -58,7 +58,7 @@ describe("a hold a connected source's event ends (INF-5145 part 2)", () => {
   async function inboxHold() {
     const h = await stopped();
     const { supervisor, tasks } = h;
-    const root = scratchDir("infinitary-hold-inbox-");
+    const root = scratchDir("miko-crew-hold-inbox-");
     const paths = appPathsFor(join(root, "userData"));
     const inbox = new Inbox({
       dir: join(paths.integrationsDir, INBOX_ID),

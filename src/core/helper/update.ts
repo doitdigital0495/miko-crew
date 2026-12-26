@@ -4,7 +4,7 @@ import { hostname } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import type { Writable } from "node:stream";
-import { type Spelling, spellingOfMacApp, workLabelOf } from "@shared/codeNames";
+import { type IdentitySpelling, spellingOfMacApp, workLabelOf } from "@shared/codeNames";
 import { FETCH_APP_TYPES } from "@shared/connection";
 import { readsFetchAppSystem } from "@shared/contractFeatures";
 import { COMPUTER } from "@shared/deviceNames";
@@ -70,14 +70,14 @@ import {
  * (docs/helper.md, "A copy that does not start"): the agent's file and the
  * record are put back should the copy not reach the home in time.
  *
- * A home on the other side of the Infinitary rename sends that app, under
+ * A home on the other side of the Miko Crew rename sends that app, under
  * its own name (FI3-1780 step 2): `Infinitary.app` to a computer that keeps
  * `Firstmate 3000.app`, or back. It is kept beside the one here, and the
  * background moves to it, under that app's own label, before the run ends;
  * the old copy and agent go once the run let the folder go (`afterRun`),
  * kept aside on trial while the new agent runs, and put back with the old
  * agent should the new copy not reach the home in time.
- * An app that keeps its work in another folder - Infinitary's - takes the
+ * An app that keeps its work in another folder - Miko Crew's - takes the
  * work there first: once the run let the folder go, the whole data folder
  * moves into that app's own with the one-time move (src/core/folderMove/),
  * and only then does the background move to the copy, in the new folder.
@@ -431,7 +431,7 @@ export async function downloadHere(options: DownloadHereOptions): Promise<Downlo
       options.onProgress({ ...count, state: "downloading" });
     });
     if (code !== 0) {
-      options.log?.(`could not download Infinitary here (${code ?? "stopped"})`);
+      options.log?.(`could not download Miko Crew here (${code ?? "stopped"})`);
       return { fallback: code === 7 ? "mismatch" : "failed", ...last };
     }
     const bundle = readdirSync(into).find((entry) => entry.endsWith(".app"));
@@ -556,7 +556,7 @@ async function keepRenamed(
     rmSync(kept, { recursive: true, force: true });
     rmSync(previous, { recursive: true, force: true });
     throw new Error(
-      `Infinitary could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
+      `Miko Crew could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
     );
   }
   const before = installed.service;
@@ -604,7 +604,7 @@ async function moveThenHandOver(
   options: UpdateHereOptions & {
     background: { context: BackgroundContext; env: Readonly<Record<string, string>> };
   },
-  at: { from: string; to: string; old: string; kept: string; spelling: Spelling },
+  at: { from: string; to: string; old: string; kept: string; spelling: IdentitySpelling },
 ): Promise<void> {
   const { context, env } = options.background;
   const log = options.log ?? (() => {});
@@ -658,7 +658,7 @@ async function getFirstmate(
   want: Parameters<typeof fetchFirstmate>[3],
 ): Promise<string> {
   const notWhole = () =>
-    new Error(`Infinitary did not arrive whole from the ${COMPUTER.one} that sent it.`);
+    new Error(`Miko Crew did not arrive whole from the ${COMPUTER.one} that sent it.`);
   let form = "tar" as "tar" | "zip" | "appimage";
   let tar: ChildProcess | null = null;
   let unpacked: Promise<number | null> = Promise.resolve(0);

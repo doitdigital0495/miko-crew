@@ -233,7 +233,7 @@ export const APART = { accentHot: 0.12, accentDanger: 0.12, hotDanger: 0.06 } as
 export const COLOR_THEME_ATTRIBUTE = "data-color-theme";
 
 /** The id of the window's sheet that lays its color theme, and the attribute on it naming the base it was laid on. */
-export const COLOR_THEME_SHEET = { id: "inf-color-theme", base: "data-base" } as const;
+export const COLOR_THEME_SHEET = { id: "miko-color-theme", base: "data-base" } as const;
 
 /** Words on accent-filled controls in Dark and Light, as colors.css has them. */
 export const SHIPPED_ON_ACCENT = "#05070d";

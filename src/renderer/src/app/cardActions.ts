@@ -130,7 +130,7 @@ export type CardSlice = {
   /**
    * A card action. A footer click passes `collect`, the body frame's fresh
    * reading of its form: the answers ride the click (never a body's own
-   * `inf.action`), falling back on the last reading when the frame cannot
+   * `miko.action`), falling back on the last reading when the frame cannot
    * give one.
    */
   actOnCard: (
@@ -150,7 +150,7 @@ export type CardSlice = {
   pressNote: (cardId: string, mounted?: CardMount, input?: CardPressInput) => Promise<void>;
   /** Read one card's thread from the core; idempotent, and safe to call on every show. */
   loadThread: (cardId: string) => void;
-  /** Adopt a pushed thread (`inf:cards:thread`). */
+  /** Adopt a pushed thread (`miko:cards:thread`). */
   applyThread: (cardId: string, messages: CardMessage[]) => void;
   setReplyDraft: (cardId: string, text: string) => void;
   attachReplyImages: (cardId: string, items: ImageAttachment[]) => void;
@@ -213,8 +213,8 @@ export function leaveCard(
   mounted?: CardMount,
 ): Promise<unknown> {
   return card?.corner
-    ? window.infinitary.cards.close(cardId, submissionFor(mounted))
-    : window.infinitary.cards.minimize(cardId, true);
+    ? window.mikocrew.cards.close(cardId, submissionFor(mounted))
+    : window.mikocrew.cards.minimize(cardId, true);
 }
 
 /** What waits in a card's field besides its words: its queued notes, pasted files, attached files and pictures. */
@@ -321,13 +321,13 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   };
   /**
    * Keep on an ask card: reads its masked fields now and sends them with the
-   * button's one-time pass. Infinitary withdraws the card once everything is
+   * button's one-time pass. Miko Crew withdraws the card once everything is
    * kept; otherwise the card stays and shows why, with what was typed still
    * in its fields for another Keep.
    */
   const keepSecrets = (cardId: string, pass: string): Promise<void> =>
     secretsPress(cardId, pass, async () => {
-      const answer = await window.infinitary.secrets.keep({
+      const answer = await window.mikocrew.secrets.keep({
         pass,
         values: readSecretValues(cardId) ?? [],
       });
@@ -337,12 +337,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   /**
    * Bring into Secrets on a bring card: sends the ids of the ticked rows
    * with the button's one-time pass, never a value (docs/secrets.md,
-   * "Bringing secrets from another tool"). Infinitary withdraws the card once
+   * "Bringing secrets from another tool"). Miko Crew withdraws the card once
    * the bring ends; otherwise the card stays and shows why.
    */
   const bringSecrets = (cardId: string, pass: string): Promise<void> =>
     secretsPress(cardId, pass, async () => {
-      const answer = await window.infinitary.secrets.bring({
+      const answer = await window.mikocrew.secrets.bring({
         pass,
         picked: readBringPicks(cardId) ?? [],
       });
@@ -512,7 +512,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           }
           if (pick.kind === "refused") throw new Error(pick.text);
         }
-        const { effect, refusal } = await window.infinitary.cards.act(
+        const { effect, refusal } = await window.mikocrew.cards.act(
           cardId,
           actionId,
           source,
@@ -696,7 +696,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         }
         const carried = held && marked ? await carriedOf(marked, held) : undefined;
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
-        await window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words);
+        await window.mikocrew.cards.noteDone(cardId, submissionFor(mounted, input), words);
         if (held) forgetMarked(cardId, []);
         if (answers.length > 0) set((s) => ({ replyDrafts: withoutKey(s.replyDrafts, cardId) }));
       } catch (caught) {
@@ -713,7 +713,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // Claim the slot before the round trip so a re-render mid-flight does
       // not fire a second read for the same card.
       set((s) => ({ threads: { ...s.threads, [cardId]: [] } }));
-      void window.infinitary.cards
+      void window.mikocrew.cards
         .thread(cardId)
         .then((thread) => get().applyThread(thread.cardId, thread.messages))
         .catch(() => {
@@ -916,7 +916,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
                 ],
               }
             : text;
-        const thread = await window.infinitary.cards.reply(cardId, payload, submission);
+        const thread = await window.mikocrew.cards.reply(cardId, payload, submission);
         // The reply left with its marked pictures: this window keeps none of them.
         forgetMarked(cardId, []);
         // Paint it before anything else is awaited: the card stays on the
@@ -943,7 +943,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           sendingReplies: withoutKey(s.sendingReplies, cardId),
         }));
         // A core with no list leaves the stack as it is.
-        if (typeof window.infinitary.cards.list === "function")
+        if (typeof window.mikocrew.cards.list === "function")
           void readCardsAgain(get).catch(() => {});
       }
     },
@@ -971,7 +971,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       try {
         if (changesOff(mac) && isView(mac)) throw new Error(changesOffWords(mac));
         noteCardPress([cardId]);
-        await window.infinitary.cards.minimize(cardId, true);
+        await window.mikocrew.cards.minimize(cardId, true);
       } catch (error) {
         set((s) => ({
           cardActionErrors: {

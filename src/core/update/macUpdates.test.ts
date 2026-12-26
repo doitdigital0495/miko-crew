@@ -48,7 +48,7 @@ function deferred<T>() {
 }
 function fixture(
   version = "0.5.0-alpha.9",
-  dataRoot = scratchDir("inf-mac-updates-"),
+  dataRoot = scratchDir("miko-mac-updates-"),
   work?: CrewWorkForUpdate,
   policy?: ChannelPolicy,
 ) {
@@ -117,7 +117,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   );
 
   it("keeps the explicit channel and saved work during the old-cask handover", async () => {
-    const root = scratchDir("inf-mac-old-cask-");
+    const root = scratchDir("miko-mac-old-cask-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
@@ -133,7 +133,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   });
 
   it("adopts an explicit older version-bound subscription when an app is copied by hand", async () => {
-    const root = scratchDir("inf-mac-versioned-channel-");
+    const root = scratchDir("miko-mac-versioned-channel-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", version: "0.4.1" }),
@@ -316,11 +316,11 @@ describe("INF-640 Mac update consent and channel ownership", () => {
   it("reports permission failure and never calls native installation", async () => {
     const f = fixture();
     f.driver.download.mockRejectedValue(
-      new MacUpdateProblem("Copy Infinitary into Applications and open that copy before updating."),
+      new MacUpdateProblem("Copy Miko Crew into Applications and open that copy before updating."),
     );
     expect(await f.checker.install()).toEqual({
       ok: false,
-      problem: "Copy Infinitary into Applications and open that copy before updating.",
+      problem: "Copy Miko Crew into Applications and open that copy before updating.",
     });
     expect((await f.checker.getStatus()).phase).toBe("error");
     expect(f.driver.install).not.toHaveBeenCalled();
@@ -353,14 +353,14 @@ describe("INF-640 Mac update consent and channel ownership", () => {
     });
     const installing = f.checker.install();
     await started.promise;
-    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Infinitary restarts");
+    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Miko Crew restarts");
     expect(readUpdateChannelMarker(f.dataRoot)).toBe("alpha");
     staged.resolve();
     await installing;
   });
 
   it("remembers a manually selected channel across differently named installed builds", async () => {
-    const root = scratchDir("inf-mac-channel-");
+    const root = scratchDir("miko-mac-channel-");
     saveMacUpdateChannel(root, "stable");
     const f = fixture("0.5.0-alpha.9", root);
     f.driver.check.mockResolvedValue(offer("0.5.0"));
@@ -377,7 +377,7 @@ describe("INF-640 Mac update consent and channel ownership", () => {
     );
     expect((await f.checker.install()).ok).toBe(false);
     expect((await f.checker.getStatus()).phase).toBe("ready");
-    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Infinitary restarts");
+    await expect(f.checker.setChannel?.("stable")).rejects.toThrow("after Miko Crew restarts");
     expect(await f.checker.install()).toEqual({ ok: true });
     expect(f.driver.download).toHaveBeenCalledTimes(1);
     expect(f.driver.install).toHaveBeenCalledTimes(2);
@@ -516,7 +516,7 @@ describe("an offered update on a direct Mac copy", () => {
     };
     const checker = createMacUpdateChecker({
       currentVersion: "0.5.0-alpha.9",
-      dataRoot: scratchDir("inf-mac-updates-"),
+      dataRoot: scratchDir("miko-mac-updates-"),
       driver,
       releasesUrl: releaseSource.releasesUrl,
       openExternal: vi.fn(),
@@ -674,7 +674,7 @@ describe("per-copy Mac installation routing", () => {
 // INF-5372's plan, piece 2: an app on another computer gets "the home's version", so a Stable app can get an alpha.
 describe("following the version of the computer this copy controls", () => {
   function following(version: string) {
-    const dataRoot = scratchDir("inf-mac-follow-");
+    const dataRoot = scratchDir("miko-mac-follow-");
     saveMacUpdateChannel(dataRoot, "stable");
     const f = fixture(version, dataRoot);
     const checkVersion = vi.fn<NonNullable<MacUpdateDriver["checkVersion"]>>(async (exact) =>
@@ -823,12 +823,12 @@ describe("following the version of the computer this copy controls", () => {
   it("answers that its installation cannot be replaced when the download says so", async () => {
     const f = following("0.8.3");
     f.driver.download.mockRejectedValueOnce(
-      new MacUpdateProblem("Copy Infinitary into Applications and open that copy before updating."),
+      new MacUpdateProblem("Copy Miko Crew into Applications and open that copy before updating."),
     );
     expect(await f.follow("0.8.4")).toEqual({
       ok: false,
       reason: "installation",
-      problem: "Copy Infinitary into Applications and open that copy before updating.",
+      problem: "Copy Miko Crew into Applications and open that copy before updating.",
     });
     expect(f.driver.install).not.toHaveBeenCalled();
   });

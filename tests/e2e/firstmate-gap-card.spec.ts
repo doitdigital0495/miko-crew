@@ -51,7 +51,7 @@ let mainHead: string;
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {
-  const userDataDir = scratchDir("infinitary-firstmate-gap-card-");
+  const userDataDir = scratchDir("miko-crew-firstmate-gap-card-");
   const repo = seedRepo(userDataDir);
   mainHead = repo.branchHead("main");
   github = await startGitHubStub();
@@ -93,8 +93,8 @@ async function taskOf(page: Page, marker: string): Promise<string> {
   let id: string | undefined;
   await expect
     .poll(async () => {
-      id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-        (item: TaskView) => item.title.includes(marker),
+      id = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((item: TaskView) =>
+        item.title.includes(marker),
       )?.id;
       return id;
     })
@@ -103,7 +103,7 @@ async function taskOf(page: Page, marker: string): Promise<string> {
 }
 
 const validation = (page: Page, id: string) =>
-  page.evaluate((task) => window.infinitary.tasks.detail(task), id).then((d) => d.liveValidation);
+  page.evaluate((task) => window.mikocrew.tasks.detail(task), id).then((d) => d.liveValidation);
 
 test("the first mate's card bound to a task's gaps accepts exactly the ticked ones there", async () => {
   const { page } = launched;

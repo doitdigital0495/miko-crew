@@ -113,8 +113,8 @@ async function setup() {
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return listed;
-      if (channel === "inf:secrets:view") return secretsView;
+      if (channel === "miko:integrations:list") return listed;
+      if (channel === "miko:secrets:view") return secretsView;
       throw new Error(`Unexpected request: ${channel}`);
     }) as CoreDispatch,
   });
@@ -126,10 +126,10 @@ it("hides 1Password connections and addable chip from older views", async () => 
   const changes = ["mcp-command-edit", "integration-sign-in-attempts", "integration-runs-at"];
   const older = await connectClient(grant, { changes });
   const current = await connectClient(grant, { changes: [...changes, "secrets-onepassword"] });
-  const read = olderIntegrationsView.parse(await older.invoke("inf:integrations:list", []));
+  const read = olderIntegrationsView.parse(await older.invoke("miko:integrations:list", []));
   expect(read.integrations.map((row) => row.id)).toEqual(["github-main"]);
   expect(read.addable.map((row) => row.kind)).toEqual(["google"]);
-  expect(integrationsViewSchema.parse(await current.invoke("inf:integrations:list", []))).toEqual(
+  expect(integrationsViewSchema.parse(await current.invoke("miko:integrations:list", []))).toEqual(
     listed,
   );
   await older.close();
@@ -144,12 +144,12 @@ it("strips 1Password linked fields from Secrets for older views", async () => {
   const current = await connectClient(grant, {
     changes: ["secrets-from-a-view", "web-search-services", "secrets-onepassword"],
   });
-  const read = await older.invoke("inf:secrets:view", []);
+  const read = await older.invoke("miko:secrets:view", []);
   expect(olderSecrets.safeParse(read).success).toBe(true);
   expect(read.onepasswordConnected).toBeUndefined();
   expect(read.entries[0]?.linked).toBeUndefined();
   expect(read.history[0]?.linked).toBeUndefined();
-  expect(secretsViewSchema.parse(await current.invoke("inf:secrets:view", []))).toEqual(
+  expect(secretsViewSchema.parse(await current.invoke("miko:secrets:view", []))).toEqual(
     secretsView,
   );
   await older.close();

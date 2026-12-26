@@ -5,7 +5,7 @@ import type { StartCodexProcess } from "../../src/core/codex/appServer";
 
 /**
  * A stand-in for the Codex CLI's app-server (docs/codex-client.md), in
- * memory: it answers the account requests Infinitary sends in the shapes
+ * memory: it answers the account requests Miko Crew sends in the shapes
  * Codex CLI 0.155.1's own protocol bindings name, and its no-account
  * answers are the ones that version gave a scratch home. A real one would
  * spend a saved reset.

@@ -1,10 +1,10 @@
-# Infinitary trên App Store
+# Miko Crew trên App Store
 
 Bản giới thiệu tiếng Việt đã được duyệt, nói cùng nội dung với bản tiếng Anh `en-US.md`.
 
 ## App name
 
-Infinitary
+Miko Crew
 
 ## Subtitle
 
@@ -20,7 +20,7 @@ ai,tác nhân,lập trình,tác vụ,tự động hóa,từ xa,thủy thủ,thuy
 
 ## Description
 
-Infinitary cho iPhone và iPad giữ bạn kết nối với Infinitary trên máy tính của bạn, nơi một thuyền phó và thủy thủ đoàn các tác nhân AI làm việc trên dự án của bạn bằng chính gói đăng ký mô hình của bạn.
+Miko Crew cho iPhone và iPad giữ bạn kết nối với Miko Crew trên máy tính của bạn, nơi một thuyền phó và thủy thủ đoàn các tác nhân AI làm việc trên dự án của bạn bằng chính gói đăng ký mô hình của bạn.
 
 Từ điện thoại, bạn có thể:
 - Trả lời các thẻ thuyền phó đưa đến bạn: một lựa chọn, một kế hoạch cần chấp thuận, một thay đổi cần hợp nhất.
@@ -28,9 +28,9 @@ Từ điện thoại, bạn có thể:
 - Xem mọi tác vụ và việc mỗi thủy thủ đang làm, và theo dõi hoạt động trên máy tính của bạn ngay khi nó diễn ra.
 - Giữ nhiều máy tính, chẳng hạn một máy ở nhà và một máy ở chỗ làm, và chuyển qua lại giữa chúng.
 
-Công việc của bạn vẫn là của bạn. Tin nhắn và câu trả lời của bạn chỉ đến máy tính của chính bạn, qua một kết nối được mã hóa chỉ tin cậy khóa của máy tính đó. Để thẻ từ máy tính vẫn đến được với bạn khi ứng dụng đóng, điện thoại cũng đăng ký với dịch vụ chuyển tiếp thông báo của Infinitary, dịch vụ này chỉ chuyển đi những thẻ đã niêm phong mà nó không thể đọc. Ứng dụng không gửi gì đến nhà cung cấp AI, không cần tài khoản và không có quảng cáo.
+Công việc của bạn vẫn là của bạn. Tin nhắn và câu trả lời của bạn chỉ đến máy tính của chính bạn, qua một kết nối được mã hóa chỉ tin cậy khóa của máy tính đó. Để thẻ từ máy tính vẫn đến được với bạn khi ứng dụng đóng, điện thoại cũng đăng ký với dịch vụ chuyển tiếp thông báo của Miko Crew, dịch vụ này chỉ chuyển đi những thẻ đã niêm phong mà nó không thể đọc. Ứng dụng không gửi gì đến nhà cung cấp AI, không cần tài khoản và không có quảng cáo.
 
-Bắt đầu: cài Infinitary trên máy tính Mac, Windows hoặc Linux của bạn từ getinfinitary.com, rồi mở Cài đặt, Thiết bị, Một điện thoại, và quét mã bằng ứng dụng này.
+Bắt đầu: cài Miko Crew trên máy tính Mac, Windows hoặc Linux của bạn từ getinfinitary.com, rồi mở Cài đặt, Thiết bị, Một điện thoại, và quét mã bằng ứng dụng này.
 
 Chưa có máy tính? Chạm Xem thử bản mẫu để dùng thử ứng dụng với công việc giả lập.
 
@@ -46,7 +46,7 @@ Chưa có máy tính? Chạm Xem thử bản mẫu để dùng thử ứng dụn
 - Ứng dụng giờ nói tiếng Nga và tiếng Việt, và hiển thị chữ tiếng Việt, tiếng Ba Lan, tiếng Séc và tiếng Thổ Nhĩ Kỳ bằng phông chữ riêng của ứng dụng.
 - Các tab Thủy thủ dài mở ngay lập tức, và tác vụ cùng thẻ vẫn nhanh khi kết nối chậm.
 
-Một số thay đổi cần phiên bản Infinitary mới nhất trên máy tính của bạn.
+Một số thay đổi cần phiên bản Miko Crew mới nhất trên máy tính của bạn.
 
 ## URLs
 

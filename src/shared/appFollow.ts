@@ -2,7 +2,7 @@ import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * An Infinitary app open on another computer follows the home's version
+ * A Miko Crew app open on another computer follows the home's version
  * (docs/view.md, "Following the home's version"; `app-follows-home`): at each
  * connection it reads the version the home runs and, while it is older, gets
  * that exact version through its own updater and starts it again while nobody
@@ -54,7 +54,7 @@ export const appFollowReasonSchema = z.enum([
 export type AppFollowReason = z.infer<typeof appFollowReasonSchema>;
 
 /**
- * What an app tells the home of its catching up (`inf:devices:app-follow`):
+ * What an app tells the home of its catching up (`miko:devices:app-follow`):
  * the home's version it follows, its step, and how far or why.
  */
 export const appFollowReportSchema = z.strictObject({
@@ -87,7 +87,7 @@ export type AppFollowResult =
  * words are left unsent there. An
  * app from before ignores it.
  */
-export const APP_UPDATE_LIVE = "inf:devices:update-app-now";
+export const APP_UPDATE_LIVE = "miko:devices:update-app-now";
 
 export const appUpdateAskSchema = z.strictObject({ deviceId: z.string().min(1).max(64) });
 

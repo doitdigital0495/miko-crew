@@ -498,7 +498,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
       "infinitary-load-axi",
       "infinitary-stops-axi",
       "infinitary-secrets-axi",
-      "<infinitary_source>",
+      "<mikocrew_source>",
     ]) {
       expect(prompt, note).toContain(note);
     }

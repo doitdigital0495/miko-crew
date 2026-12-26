@@ -10,7 +10,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 describe("INF-125: retained proof opens through the existing viewer", () => {
   it("opens only the record's kept image and recording, never plays without a press, and uses kept captions and duration", async () => {
-    const root = scratchDir("inf-record-proof-");
+    const root = scratchDir("miko-record-proof-");
     const picture = join(root, "poster.png");
     const media = join(root, "recording.gif");
     if (!DEMO_POSTER.bytes) throw new Error("The recorded fixture must supply its poster bytes.");

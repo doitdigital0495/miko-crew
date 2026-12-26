@@ -7,8 +7,8 @@ import type { CardAction } from "@shared/cards";
  * one of the host's own ops - is run by the HOST, and the host runs it only
  * from its own chrome: the footer button the captain clicks. A card body is
  * agent-authored and can be prompt-injected, and since WI-16 it can run its
- * own script at mount, so an effect action reachable from `inf.action` (or a
- * `data-inf-action` click the bridge turns into one) would let a card merge
+ * own script at mount, so an effect action reachable from `miko.action` (or a
+ * `data-miko-action` click the bridge turns into one) would let a card merge
  * its own PR before the captain had read it (the one live vector the old
  * sanitizer never touched; captain decision, 2026-09-15). Undeclared ids are
  * already refused per mount by `FrameController`, so withholding the id IS

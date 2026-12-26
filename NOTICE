@@ -48,8 +48,8 @@ tailscale-helper/THIRD_PARTY_LICENSES.txt in source.
 
 JetBrains Mono and Space Grotesk are licensed under the SIL Open Font License,
 version 1.1. Their full notice accompanies the fonts in the app bundles and
-is in ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt in source.
-The Swift package notices are in ios/Infinitary/InfinitaryApp/Notices/.
+is in ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt in source.
+The Swift package notices are in ios/MikoCrew/MikoCrewApp/Notices/.
 This product includes PDF.js (https://github.com/mozilla/pdf.js) 4.10.38,
 Copyright Mozilla Foundation, licensed under the Apache License, Version 2.0,
 bundled into the file viewer's scripts. Its license ships with the app as
@@ -102,7 +102,7 @@ Pinned to da5e102031f151a30e3534766ac23a903cc6f79d (tailscale.com v1.106.3).
 Statically links tailscale.com (BSD-3-Clause), wireguard-go (MIT), gVisor (Apache-2.0),
 the Go runtime (BSD-3-Clause), and the other Go modules linked into the iOS archive
 (-tags ios,ts_omit_logtail); their full copyright and license texts ship in
-ios/Infinitary/InfinitaryApp/Notices/libtailscale-NOTICE.txt.
+ios/MikoCrew/MikoCrewApp/Notices/libtailscale-NOTICE.txt.
 
 BSD 3-Clause License
 

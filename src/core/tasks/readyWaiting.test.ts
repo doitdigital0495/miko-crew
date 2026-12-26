@@ -65,7 +65,7 @@ function setup() {
       presentationChanged: () => tasks.invalidatePresentation(),
       broadcastCards: (snapshot) => {
         if (!paused) localCards = snapshot;
-        emit("inf:cards", snapshot);
+        emit("miko:cards", snapshot);
         if (!paused) for (const listener of localListeners) listener();
       },
     });
@@ -321,10 +321,10 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.boards.at(-1)?.seq).toBe(h.protocol.board().seq);
-      const delta = h.delivery.findLast((entry) => entry.channel === "inf:tasks:delta")
+      const delta = h.delivery.findLast((entry) => entry.channel === "miko:tasks:delta")
         ?.value as TaskBoardDelta;
       expect(delta.baseSeq).toBeGreaterThan(ready.seq);
-      h.transport("inf:tasks", ready);
+      h.transport("miko:tasks", ready);
       expect(h.boards.at(-1)?.seq).toBe(h.protocol.board().seq);
       h.assertWaiting("t", null);
       h.cards.replyFromCrewmate("t", {
@@ -426,9 +426,9 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       let latest: Card[] = [];
       let base: TaskBoard | null = null;
       for (const pushed of h.delivery) {
-        if (pushed.channel === "inf:cards") latest = pushed.value as Card[];
-        if (pushed.channel === "inf:tasks") base = pushed.value as TaskBoard;
-        else if (pushed.channel === "inf:tasks:delta")
+        if (pushed.channel === "miko:cards") latest = pushed.value as Card[];
+        if (pushed.channel === "miko:tasks") base = pushed.value as TaskBoard;
+        else if (pushed.channel === "miko:tasks:delta")
           base = applyTaskBoardDelta(required(base), pushed.value as TaskBoardDelta);
         else continue;
         expect(base).not.toBeNull();

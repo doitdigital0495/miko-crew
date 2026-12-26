@@ -17,8 +17,8 @@ import { windowShot } from "./pictures";
 // Two isolated apps and the normal mock provider exercise the real join and remote view.
 test("Japanese first launch joins another computer and reports its connection", async () => {
   test.setTimeout(120_000);
-  const guestData = scratchDir("infinitary-language-join-");
-  const homeData = scratchDir("infinitary-language-home-");
+  const guestData = scratchDir("miko-crew-language-join-");
+  const homeData = scratchDir("miko-crew-language-home-");
   for (const data of [guestData, homeData]) {
     const db = openDatabase(data);
     new SettingsStore(db).setAppearance({ theme: "dark", language: "ja" });
@@ -33,9 +33,7 @@ test("Japanese first launch joins another computer and reports its connection", 
       userDataDir: homeData,
       env: { INFINITARY_DEVICE_NAME: "Studio" },
     });
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     guest = await launchApp({
       userDataDir: guestData,
       reuseMockProvider: provider,

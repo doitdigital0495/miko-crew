@@ -9,14 +9,14 @@ describe("the native reader's published response shapes", () => {
     expect(() => assertPhoneReaderShapes(contract())).not.toThrow();
   });
   it.each([
-    ["inf:cards:list", "id"],
-    ["inf:cards:list", "title"],
-    ["inf:cards:list", "author"],
-    ["inf:cards:list", "body"],
-    ["inf:cards:list", "actions"],
-    ["inf:feed:recent", "kind"],
-    ["inf:feed:recent", "text"],
-    ["inf:feed:recent", "at"],
+    ["miko:cards:list", "id"],
+    ["miko:cards:list", "title"],
+    ["miko:cards:list", "author"],
+    ["miko:cards:list", "body"],
+    ["miko:cards:list", "actions"],
+    ["miko:feed:recent", "kind"],
+    ["miko:feed:recent", "text"],
+    ["miko:feed:recent", "at"],
   ])("refuses a missing or incompatible %s field %s", (channel, field) => {
     const missing = contract();
     const row = missing.requests[channel].response.items;
@@ -28,15 +28,15 @@ describe("the native reader's published response shapes", () => {
   });
   // INF-64 piece 5: contract evolution cannot silently break Talk or Tasks decoders.
   it.each([
-    ["inf:tasks:board", ["properties", "tasks", "items"], "title"],
-    ["inf:tasks:detail", [], "key"],
-    ["inf:tasks:detail", ["properties", "events", "items"], "text"],
-    ["inf:tasks:search", ["items"], "id"],
-    ["inf:tasks:crewmate", ["anyOf", 1], "lines"],
-    ["inf:tasks:crewmate", ["anyOf", 2], "unchanged"],
-    ["inf:tasks:crewmate", ["anyOf", 0], "from"],
-    ["inf:tasks:crewmate", ["anyOf", 0], "base"],
-    ["inf:tasks:crewmate:live", [], "text"],
+    ["miko:tasks:board", ["properties", "tasks", "items"], "title"],
+    ["miko:tasks:detail", [], "key"],
+    ["miko:tasks:detail", ["properties", "events", "items"], "text"],
+    ["miko:tasks:search", ["items"], "id"],
+    ["miko:tasks:crewmate", ["anyOf", 1], "lines"],
+    ["miko:tasks:crewmate", ["anyOf", 2], "unchanged"],
+    ["miko:tasks:crewmate", ["anyOf", 0], "from"],
+    ["miko:tasks:crewmate", ["anyOf", 0], "base"],
+    ["miko:tasks:crewmate:live", [], "text"],
   ] as const)("refuses an incompatible native work reading in %s", (channel, path, field) => {
     const changed = contract();
     let row = changed.requests[channel].response;
@@ -51,7 +51,7 @@ describe("the native reader's published response shapes", () => {
     [["properties", "links", "properties", "added", "items"], "toId"],
   ] as const)("refuses an incompatible board delta at %j field %s", (path, field) => {
     const changed = contract();
-    let row = changed.pushes["inf:tasks:delta"].payload;
+    let row = changed.pushes["miko:tasks:delta"].payload;
     for (const part of path) row = row[part];
     row.required = row.required.filter((key: string) => key !== field);
     expect(() => assertPhoneReaderShapes(changed)).toThrow(`must require ${field}`);
@@ -59,14 +59,14 @@ describe("the native reader's published response shapes", () => {
   // INF-82's live character must keep consuming the real typed conversation state.
   it("refuses a missing or incompatible first-mate busy event", () => {
     const missing = contract();
-    const events = missing.pushes["inf:event"].payload.oneOf;
-    missing.pushes["inf:event"].payload.oneOf = events.filter(
+    const events = missing.pushes["miko:event"].payload.oneOf;
+    missing.pushes["miko:event"].payload.oneOf = events.filter(
       (event: { properties: { type: { const: string } } }) =>
         event.properties.type.const !== "firstmate_state",
     );
     expect(() => assertPhoneReaderShapes(missing)).toThrow("firstmate_state must require busy");
     const changed = contract();
-    const busy = changed.pushes["inf:event"].payload.oneOf.find(
+    const busy = changed.pushes["miko:event"].payload.oneOf.find(
       (event: { properties: { type: { const: string } } }) =>
         event.properties.type.const === "firstmate_state",
     );
@@ -83,14 +83,14 @@ describe("the native reader's published response shapes", () => {
     ["a secret's environment", ["waiting", "secrets"], "environment"],
   ] as const)("refuses a phone approval reading without %s", (_name, path, field) => {
     const changed = contract();
-    let row = changed.requests["inf:secrets:approvals"].response;
+    let row = changed.requests["miko:secrets:approvals"].response;
     for (const part of path) row = row.properties[part].items;
     row.required = row.required.filter((key: string) => key !== field);
     expect(() => assertPhoneReaderShapes(changed)).toThrow(`must require ${field}`);
   });
   it("refuses replacing the pushed card rows with a wrapper", () => {
     const changed = contract();
-    changed.pushes["inf:cards"].payload = { type: "object" };
-    expect(() => assertPhoneReaderShapes(changed)).toThrow("inf:cards must return an array");
+    changed.pushes["miko:cards"].payload = { type: "object" };
+    expect(() => assertPhoneReaderShapes(changed)).toThrow("miko:cards must return an array");
   });
 });

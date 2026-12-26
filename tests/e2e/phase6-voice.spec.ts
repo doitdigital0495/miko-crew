@@ -111,7 +111,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
       dictationCap("MetaRight"),
     );
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getDictation()))
       .toEqual({ enabled: true, key: "MetaRight" });
     await page.keyboard.press("Escape");
     await expect(
@@ -162,7 +162,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     app = await launchApp({ userDataDir, withMockProvider: true, voiceModelReady: false });
     page = app.page;
     await expect(page.getByPlaceholder(m.shellPromptMessageFirstMate())).toBeVisible();
-    expect(await page.evaluate(() => window.infinitary.settings.getDictation())).toEqual({
+    expect(await page.evaluate(() => window.mikocrew.settings.getDictation())).toEqual({
       enabled: false,
       key: "MetaRight",
     });
@@ -183,7 +183,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
         JSON.stringify(
           {
             ...probe,
-            persisted: await page.evaluate(() => window.infinitary.settings.getDictation()),
+            persisted: await page.evaluate(() => window.mikocrew.settings.getDictation()),
           },
           null,
           2,
@@ -220,7 +220,7 @@ test("turning dictation off drops an active recording without losing typed text"
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("switch", { name: "Dictation", exact: true }).click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.settings.getDictation()))
+      .poll(() => page.evaluate(() => window.mikocrew.settings.getDictation()))
       .toMatchObject({ enabled: false });
     await page.keyboard.up(DICTATION_KEY);
     await page.keyboard.press("Escape");

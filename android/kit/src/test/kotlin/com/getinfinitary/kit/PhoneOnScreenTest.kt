@@ -76,7 +76,7 @@ class PhoneOnScreenTest {
         phone.screen.stopped()
         phone.pass(2_000)
         val first = phone.computers.single()
-        first.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
+        first.frame("t" to "push", "seq" to 1, "channel" to "miko:cards", "payload" to JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
         phone.pass(3_000)
         assertEquals("Away a few seconds, the words still say in reach", PhoneReach.InReach, phone.session.reach.value)
 

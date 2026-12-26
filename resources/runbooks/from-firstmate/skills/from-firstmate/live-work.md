@@ -60,7 +60,7 @@ For each one, show on the card: its id and title, its project, its branch, wheth
 Then ask, per project that has any, with these options:
 
 1. **kunchenguid/firstmate finishes it.** Recommended. The project comes over now; this work lands or is torn down in kunchenguid/firstmate, as it would have. Your report tells the first mate which branches and pull requests kunchenguid/firstmate still owns, so no task here touches them.
-2. **Infinitary takes it over.** Only for work whose branch is on origin with nothing missing. The captain first stops that task's agent in kunchenguid/firstmate, which is their own step and one of the card's required actions; then a new task here continues on that branch. Declare the part with the branch's name, the pull request's address and "Take over" in its title, and make it need that required action.
+2. **Miko Crew takes it over.** Only for work whose branch is on origin with nothing missing. The captain first stops that task's agent in kunchenguid/firstmate, which is their own step and one of the card's required actions; then a new task here continues on that branch. Declare the part with the branch's name, the pull request's address and "Take over" in its title, and make it need that required action.
 3. **Leave it out.** Nothing is filed. It stays kunchenguid/firstmate's.
 
 Never offer a takeover of work that is not on origin: the only copy is in a worktree kunchenguid/firstmate may recycle.

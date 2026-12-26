@@ -1,13 +1,13 @@
 {
   "__xctestrun_metadata__": {
     "ContainerInfo": {
-      "ContainerName": "Infinitary",
-      "SchemeName": "Infinitary"
+      "ContainerName": "MikoCrew",
+      "SchemeName": "MikoCrew"
     },
     "FormatVersion": 1
   },
-  "InfinitaryUITests": {
-    "BlueprintName": "InfinitaryUITests",
+  "MikoCrewUITests": {
+    "BlueprintName": "MikoCrewUITests",
     "TestHostBundleIdentifier": "com.getinfinitary.infinitary.uitests.xctrunner",
     "IsUITestBundle": true,
     "EnvironmentVariables": {
@@ -26,7 +26,7 @@
     "TestingEnvironmentVariables": {
       "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
       "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__TESTROOT__/Debug-iphonesimulator/PackageFrameworks:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
-      "XCODE_SCHEME_NAME": "Infinitary",
+      "XCODE_SCHEME_NAME": "MikoCrew",
       "DYLD_INSERT_LIBRARIES": "/usr/lib/libRPAC.dylib",
       "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator",
       "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",
@@ -34,8 +34,8 @@
       "PERFC_SUPPRESS_SYSTEM_REPORTS": "1"
     }
   },
-  "InfinitaryTests": {
-    "BlueprintName": "InfinitaryTests",
+  "MikoCrewTests": {
+    "BlueprintName": "MikoCrewTests",
     "TestHostBundleIdentifier": "com.getinfinitary.infinitary",
     "IsAppHostedTestBundle": true,
     "EnvironmentVariables": {
@@ -54,7 +54,7 @@
     "TestingEnvironmentVariables": {
       "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
       "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__TESTROOT__/Debug-iphonesimulator/PackageFrameworks:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
-      "XCODE_SCHEME_NAME": "Infinitary",
+      "XCODE_SCHEME_NAME": "MikoCrew",
       "DYLD_INSERT_LIBRARIES": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/usr/lib/libRPAC.dylib",
       "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator",
       "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",

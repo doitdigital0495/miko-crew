@@ -7,7 +7,7 @@ const deliveredHead = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
 const supersededNumber = 42;
 const approvedChange = {
   taskId: "date-parser",
-  branch: "inf/date-parser",
+  branch: "miko/date-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "Dates with a time zone are read as written.",
@@ -296,7 +296,7 @@ it.each(["withdraw", "approval", "replace", "reword"] as const)(
     const last = {
       ...approvedChange,
       taskId: "date-reports",
-      branch: "inf/date-reports",
+      branch: "miko/date-reports",
       head: deliveredHead,
       at: 1001,
     };

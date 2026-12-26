@@ -1,4 +1,4 @@
-A home moving its first mate asks the computer it moves to `inf:home:reach`, with no arguments, before Move now and again before the stop.
+A home moving its first mate asks the computer it moves to `miko:home:reach`, with no arguments, before Move now and again before the stop.
 The computer listens for up to 60 seconds at each address it would offer, at that address's port, with TLS 1.3 and the key it joined with, and closes each connection once its handshake ends.
 It answers each of those addresses, with `failure` (`not-here`, `in-use` or `failed`) where it could not listen, and its own firewall that may keep devices out (`firewall`), when it knows of one.
 It stops listening before an arrive places anything, so the first mate it starts there can listen at those addresses.

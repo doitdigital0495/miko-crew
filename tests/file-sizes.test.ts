@@ -33,7 +33,7 @@ describe("the size check", () => {
 
   it("reads code and skips data, generated, vendored and fixture files", () => {
     expect(isCodeFile(LISTED)).toBe(true);
-    expect(isCodeFile("ios/Infinitary/InfinitaryUITests/PhoneJourney.swift")).toBe(true);
+    expect(isCodeFile("ios/MikoCrew/MikoCrewUITests/PhoneJourney.swift")).toBe(true);
     expect(isCodeFile("tests/e2e/mockProvider.ts")).toBe(true);
     // The Android app's Kotlin and its Gradle scripts are code (INF-10335's approved plan, part 3).
     expect(isCodeFile("android/app/src/main/kotlin/com/getinfinitary/app/ResourceWords.kt")).toBe(
@@ -45,10 +45,10 @@ describe("the size check", () => {
       "pnpm-lock.yaml",
       "packaging/build/icon.icns",
       "scripts/bench/data/empty-patch-sweep.json",
-      "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
+      "ios/MikoCrew/MikoCrewApp/CardAssets/CardHost.generated.js",
       "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneMessages.generated.kt",
-      ".claude/skills/infinitary-design/vendor/react-dom.development.js",
-      ".claude/skills/infinitary-design/_ds_bundle.js",
+      ".claude/skills/miko-crew-design/vendor/react-dom.development.js",
+      ".claude/skills/miko-crew-design/_ds_bundle.js",
       "tests/fixtures/replay/fleet-captain-only/tables.json",
     ])
       expect(isCodeFile(path), path).toBe(false);

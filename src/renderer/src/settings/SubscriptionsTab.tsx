@@ -207,7 +207,7 @@ export function FirstmateAccountSelect({
  * sensor's own tick reads again.
  */
 function askSensorNow(apply: (snapshot: QuotaSnapshotView | null) => void): void {
-  void window.infinitary.quota
+  void window.mikocrew.quota
     .refresh()
     .then(apply)
     .catch(() => {});
@@ -238,14 +238,14 @@ export function SubscriptionsTab() {
   const place = useFirstMatePlace();
   const [providers, setProviders] = useState<ProviderView[]>([]);
   // The list is the saved state an account's edit returns to when refused.
-  const accountsSave = useSettingSave(() => window.infinitary.accounts.list());
+  const accountsSave = useSettingSave(() => window.mikocrew.accounts.list());
   const accounts = accountsSave.value ?? NO_ACCOUNTS;
   const [snapshot, setSnapshot] = useState<QuotaSnapshotView | null>(null);
   // A snapshot read applies only when no snapshot was pushed while it was out: that push is newer.
   const snapshotPushes = useRef(0);
-  const slotSave = useSettingSave(() => window.infinitary.models.slots());
-  const decisionSave = useSettingSave(() => window.infinitary.models.decisions());
-  const personalSave = useSettingSave(() => window.infinitary.settings.getPersonalResources());
+  const slotSave = useSettingSave(() => window.mikocrew.models.slots());
+  const decisionSave = useSettingSave(() => window.mikocrew.models.decisions());
+  const personalSave = useSettingSave(() => window.mikocrew.settings.getPersonalResources());
   // The organization's policy turns the switch off, read-only (docs/managed-policy.md).
   const policy = useManagedPolicy();
   const personalOff = policy?.effective.disablePersonalResources === true;
@@ -256,13 +256,13 @@ export function SubscriptionsTab() {
     void personalOff;
     void refreshPersonal();
   }, [personalOff, refreshPersonal]);
-  const routingSave = useSettingSave(() => window.infinitary.settings.getRouting());
+  const routingSave = useSettingSave(() => window.mikocrew.settings.getRouting());
   const slots = slotSave.value;
   const decisions = decisionSave.value;
   const routing = routingSave.value;
   // Firstmate's own seat: its account (beside the row menu's crew ✱) and the
   // model whose provider that account must belong to.
-  const accountSave = useSettingSave(() => window.infinitary.settings.getFirstmateAccount());
+  const accountSave = useSettingSave(() => window.mikocrew.settings.getFirstmateAccount());
   const flagshipAccountId = accountSave.value;
   const [seatModel, setSeatModel] = useState<PiModelRefView | null>(null);
   const [busyProvider, setBusyProvider] = useState<string | null>(null);
@@ -293,13 +293,13 @@ export function SubscriptionsTab() {
   const [grouped, setGrouped] = useState(false);
 
   const refresh = useCallback(() => {
-    void window.infinitary.auth
+    void window.mikocrew.auth
       .providers()
       .then(setProviders)
       .catch(() => {});
     void accountsSave.refresh();
     void accountSave.refresh();
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .getFirstmateModel()
       .then(setSeatModel)
       .catch(() => {});
@@ -315,14 +315,14 @@ export function SubscriptionsTab() {
   useEffect(() => {
     refresh();
     const pushes = snapshotPushes.current;
-    void window.infinitary.quota.snapshot().then((read) => {
+    void window.mikocrew.quota.snapshot().then((read) => {
       if (snapshotPushes.current === pushes) setSnapshot(read);
     });
     // Opening the tab is the press that reads an allowance read only on a
     // press (Antigravity's usage report, docs/antigravity-client.md); an
     // older home has no such request, and the tab keeps its snapshot.
     void Promise.resolve()
-      .then(() => window.infinitary.quota.opened())
+      .then(() => window.mikocrew.quota.opened())
       .then((next) => {
         if (next) setSnapshot(next);
       })
@@ -331,19 +331,19 @@ export function SubscriptionsTab() {
     void personalSave.refresh();
     // Status dots poll while the tab is open.
     const interval = setInterval(refresh, 10_000);
-    const offSnapshot = window.infinitary.quota.onSnapshot((incoming) => {
+    const offSnapshot = window.mikocrew.quota.onSnapshot((incoming) => {
       snapshotPushes.current += 1;
       setSnapshot(incoming);
       // The same reading can discover a changed Claude login and row label.
       void accountsSave.refresh();
       void slotSave.refresh();
     });
-    const offPrompt = window.infinitary.auth.onPrompt(setPrompt);
-    const offNotice = window.infinitary.auth.onNotice((notice) => {
+    const offPrompt = window.mikocrew.auth.onPrompt(setPrompt);
+    const offNotice = window.mikocrew.auth.onNotice((notice) => {
       setNotices((current) => ({ ...current, [notice.providerId]: notice }));
     });
     // A Firstmate model change takes an account of its provider with it.
-    const offModels = window.infinitary.models.onChanged(refresh);
+    const offModels = window.mikocrew.models.onChanged(refresh);
     return () => {
       clearInterval(interval);
       offSnapshot();
@@ -354,7 +354,7 @@ export function SubscriptionsTab() {
   }, [refresh, routingSave.refresh, slotSave.refresh, personalSave.refresh, accountsSave.refresh]);
 
   const saveRouting = (next: RoutingSettings) => {
-    void routingSave.save(() => window.infinitary.settings.setRouting(next));
+    void routingSave.save(() => window.mikocrew.settings.setRouting(next));
   };
 
   const clearAuthFlow = useCallback((providerId: string) => {
@@ -386,7 +386,7 @@ export function SubscriptionsTab() {
     cancelled.current = false;
     void runAccountAdd(provider.id, () =>
       addWithAccountUseQuestion(() =>
-        window.infinitary.accounts.add(
+        window.mikocrew.accounts.add(
           provider.id,
           type,
           host ? { enterpriseHost: host } : undefined,
@@ -395,7 +395,7 @@ export function SubscriptionsTab() {
     )
       .then((added) => {
         // The sign-in finished in the browser: the window comes forward.
-        void window.infinitary.app.controlWindow("front").catch(() => {});
+        void window.mikocrew.app.controlWindow("front").catch(() => {});
         // Invite a rename right away ("Personal", "Work #2" are editable),
         // unless the sign-in named the account itself.
         if (!added.identity && !pendingAccountUseQuestions().has(added.id))
@@ -416,7 +416,7 @@ export function SubscriptionsTab() {
   };
   const cancelSignIn = () => {
     cancelled.current = true;
-    void window.infinitary.auth.cancel().catch(() => {});
+    void window.mikocrew.auth.cancel().catch(() => {});
   };
 
   // Leaving this tab used to drop the busy flag while the sign-in kept
@@ -451,10 +451,10 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.mikocrew.accounts
         .signIn(account.id, options)
         .then(() => {
-          void window.infinitary.app.controlWindow("front").catch(() => {});
+          void window.mikocrew.app.controlWindow("front").catch(() => {});
         })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -481,7 +481,7 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.mikocrew.accounts
         .redeemSavedReset(account.id, { signIn: true })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -501,7 +501,7 @@ export function SubscriptionsTab() {
   const toggleAutoResets = useCallback(
     (account: AccountView) => {
       if (account.useSavedResets) {
-        void window.infinitary.accounts
+        void window.mikocrew.accounts
           .setUseSavedResets(account.id, false)
           .catch((caught) => ended(account.providerId, account.id, caught))
           .finally(() => void refresh());
@@ -511,7 +511,7 @@ export function SubscriptionsTab() {
       setSignInEnded(null);
       cancelled.current = false;
       forgetSignInNotice(account.providerId);
-      void window.infinitary.accounts
+      void window.mikocrew.accounts
         .setUseSavedResets(account.id, true, { signIn: true })
         .catch((caught) => ended(account.providerId, account.id, caught))
         .finally(() => {
@@ -571,14 +571,14 @@ export function SubscriptionsTab() {
         refusal = caught;
         throw caught;
       }
-      return window.infinitary.accounts.list();
+      return window.mikocrew.accounts.list();
     });
     refresh();
     if (!saved) throw refusal ?? new Error(m.settingsSaveFailed());
   };
 
   const chooseFirstmateAccount = (accountId: string) => {
-    void accountSave.save(() => window.infinitary.settings.setFirstmateAccount(accountId));
+    void accountSave.save(() => window.mikocrew.settings.setFirstmateAccount(accountId));
   };
 
   const useOnProjects = useUseOnProjects();
@@ -586,7 +586,7 @@ export function SubscriptionsTab() {
   const answerPrompt = (value: string | null) => {
     if (!prompt) return;
     if (value === null) cancelled.current = true;
-    void window.infinitary.auth.replyPrompt(prompt.promptId, value);
+    void window.mikocrew.auth.replyPrompt(prompt.promptId, value);
     answeredSignInPrompt(prompt.promptId);
     setPrompt(null);
   };
@@ -637,34 +637,34 @@ export function SubscriptionsTab() {
       else if (provider) startAdd(provider, "oauth", enterpriseHost);
     },
     rename: (account, label) =>
-      editAccount(() => window.infinitary.accounts.rename(account.id, label)),
+      editAccount(() => window.mikocrew.accounts.rename(account.id, label)),
     setEnabled: (account, enabled) =>
-      editAccount(() => window.infinitary.accounts.setEnabled(account.id, enabled)),
+      editAccount(() => window.mikocrew.accounts.setEnabled(account.id, enabled)),
     pin: (account) =>
       editAccount(() =>
-        window.infinitary.accounts.pin(account.providerId, account.pinned ? null : account.id),
+        window.mikocrew.accounts.pin(account.providerId, account.pinned ? null : account.id),
       ),
     keepGoing: (account) =>
       editAccount(() =>
-        window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits),
+        window.mikocrew.accounts.keepGoing(account.id, !account.keepGoingOnCredits),
       ),
-    remove: (account) => editAccount(() => window.infinitary.accounts.remove(account.id)),
+    remove: (account) => editAccount(() => window.mikocrew.accounts.remove(account.id)),
     savedReset: applySavedReset,
     savedResets: toggleAutoResets,
     offerUseOn: (account) => ({
       projects: choicesForUseOn(useOnProjects, account.useOn),
       onSave: savingUseOn(
-        (projects) => window.infinitary.accounts.setUseOn(account.id, projects),
+        (projects) => window.mikocrew.accounts.setUseOn(account.id, projects),
         () => editAccount(async () => {}),
       ),
     }),
-    checkReader: (command) => window.infinitary.accounts.checkAllowanceReader(command),
+    checkReader: (command) => window.mikocrew.accounts.checkAllowanceReader(command),
     saveReader: (account, command) =>
-      window.infinitary.accounts
+      window.mikocrew.accounts
         .setAllowanceReader(account.id, command)
         .then(() => accountsSave.refresh()),
     saveBudget: (account, budget) =>
-      window.infinitary.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
+      window.mikocrew.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;
@@ -686,7 +686,7 @@ export function SubscriptionsTab() {
     refreshInFlight.current = true;
     setRefreshing(true);
     setError(null);
-    void window.infinitary.quota
+    void window.mikocrew.quota
       .refresh()
       .then((next) => {
         setSnapshot(next);
@@ -780,7 +780,7 @@ export function SubscriptionsTab() {
               setModelsFocus(account.id);
             },
             onResetSlots: () => {
-              void slotSave.save(() => window.infinitary.models.resetSlots(account.providerId));
+              void slotSave.save(() => window.mikocrew.models.resetSlots(account.providerId));
             },
             ...(offersModelCheck(account)
               ? { onCheckModels: () => void checkModels(account) }
@@ -830,28 +830,28 @@ export function SubscriptionsTab() {
                 onSaveRouting={saveRouting}
                 routingError={routingSave.error}
                 onSetSlotMembership={(key, slot, on) =>
-                  slotSave.save(() => window.infinitary.models.setSlotMembership(key, slot, on))
+                  slotSave.save(() => window.mikocrew.models.setSlotMembership(key, slot, on))
                 }
                 onSetSpeed={(key, speed) =>
-                  slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
+                  slotSave.save(() => window.mikocrew.models.setSpeed(key, speed))
                 }
                 onSetReasoning={(key, slot, level) =>
-                  slotSave.save(() => window.infinitary.models.setReasoning(key, slot, level))
+                  slotSave.save(() => window.mikocrew.models.setReasoning(key, slot, level))
                 }
                 onResetSlots={() => {
-                  void slotSave.save(() => window.infinitary.models.resetSlots());
+                  void slotSave.save(() => window.mikocrew.models.resetSlots());
                 }}
                 onSetDecisions={(next) =>
-                  decisionSave.save(() => window.infinitary.models.setDecisions(next))
+                  decisionSave.save(() => window.mikocrew.models.setDecisions(next))
                 }
                 onSetDecisionKey={(id, key) =>
-                  decisionSave.save(() => window.infinitary.models.setDecisionKey(id, key))
+                  decisionSave.save(() => window.mikocrew.models.setDecisionKey(id, key))
                 }
                 onRemoveDecisionKey={(id) => {
-                  void decisionSave.save(() => window.infinitary.models.removeDecisionKey(id));
+                  void decisionSave.save(() => window.mikocrew.models.removeDecisionKey(id));
                 }}
                 onSetDecisionUse={(request) => {
-                  void decisionSave.save(() => window.infinitary.models.setDecisionUse(request));
+                  void decisionSave.save(() => window.mikocrew.models.setDecisionUse(request));
                 }}
               />
             ) : null
@@ -881,7 +881,7 @@ export function SubscriptionsTab() {
                       disabled={personalSave.value === null || personalSave.saving}
                       onChange={(enabled) =>
                         void personalSave.save(() =>
-                          window.infinitary.settings.setPersonalResources(enabled),
+                          window.mikocrew.settings.setPersonalResources(enabled),
                         )
                       }
                     />

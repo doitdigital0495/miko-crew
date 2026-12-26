@@ -270,7 +270,7 @@ function TaskFilesSaveAll({
   const [notice, setNotice] = useState("");
   useEffect(() => {
     let live = true;
-    window.infinitary.cards.savedTaskFiles(taskId, refs).then(
+    window.mikocrew.cards.savedTaskFiles(taskId, refs).then(
       (snapshot) => live && setBatch(snapshot.batch),
       () => live && setBatch(null),
     );
@@ -279,7 +279,7 @@ function TaskFilesSaveAll({
     };
   }, [taskId, refs]);
   const press = async () => {
-    const api = window.infinitary.cards;
+    const api = window.mikocrew.cards;
     setSaving(!batch);
     setNotice("");
     try {

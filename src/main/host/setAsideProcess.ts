@@ -11,7 +11,7 @@ import { utilityProcess } from "electron";
  */
 export function createSetAsideProcessSpawner(
   entryPath: string,
-  serviceName = "Infinitary File Copy",
+  serviceName = "Miko Crew File Copy",
 ): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {

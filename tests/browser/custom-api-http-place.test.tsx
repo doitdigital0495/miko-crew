@@ -52,13 +52,13 @@ async function approvalTop(within: Element): Promise<number> {
 test("the HTTP approval stays where it is when the line saying where Save sends arrives", async () => {
   const answers: ((answer: CustomApiAddress) => void)[] = [];
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": () =>
+    "miko:accounts:custom:profiles": [],
+    "miko:accounts:custom:address": () =>
       new Promise<CustomApiAddress>((resolve) => {
         answers.push(resolve);
       }),
   });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   await openSize();
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -75,7 +75,7 @@ test("the HTTP approval stays where it is when the line saying where Save sends 
     );
     const dialog = await shown(".fm-custom-dialog");
     await expect
-      .poll(() => bridge.requests("inf:accounts:custom:address"))
+      .poll(() => bridge.requests("miko:accounts:custom:address"))
       .toEqual([[DEFINITION.baseUrl]]);
     const asked = await approvalTop(dialog);
     // While the answer is on its way the line says nothing yet.
@@ -98,7 +98,9 @@ test("the HTTP approval stays where it is when the line saying where Save sends 
     const added = await shown(".fm-custom-dialog");
     const address = await shown("[data-custom-api-form] input[id$='-address']");
     await userEvent.fill(address, TYPED);
-    await expect.poll(() => bridge.requests("inf:accounts:custom:address").at(-1)).toEqual([TYPED]);
+    await expect
+      .poll(() => bridge.requests("miko:accounts:custom:address").at(-1))
+      .toEqual([TYPED]);
     const typed = await approvalTop(added);
     expect(added.querySelector("[data-custom-sends-to]")).toBeNull();
     answers.at(-1)?.({ destination: TYPED, network: "local" });

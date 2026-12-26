@@ -138,7 +138,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-public static class InfinitaryLook {
+public static class MikoCrewLook {
   [StructLayout(LayoutKind.Sequential)]
   struct Request {
     public uint Version;
@@ -282,8 +282,8 @@ Add-Type -TypeDefinition @'
 ${LOOK_SOURCE}
 '@
 $ask = $env:INFINITARY_LOOK | ConvertFrom-Json
-if ($ask.look -eq 'browse') { exit [InfinitaryLook]::Browse($ask.type, [int]$ask.seconds) }
-exit [InfinitaryLook]::Resolve($ask.instance, [int]$ask.seconds)
+if ($ask.look -eq 'browse') { exit [MikoCrewLook]::Browse($ask.type, [int]$ask.seconds) }
+exit [MikoCrewLook]::Resolve($ask.instance, [int]$ask.seconds)
 `;
 
 /**

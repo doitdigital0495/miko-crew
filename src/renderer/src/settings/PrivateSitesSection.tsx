@@ -203,14 +203,14 @@ export function PrivateSitesSection() {
   const [error, setError] = useState<string | null>(null);
   const [arrived, setArrived] = useState(0);
   const load = useCallback(async () => {
-    setView(await window.infinitary.browser.privateSites().catch(() => null));
+    setView(await window.mikocrew.browser.privateSites().catch(() => null));
   }, []);
   const add = useCallback(
     async (site: string): Promise<boolean> => {
       setBusy(site);
       setError(null);
       try {
-        const result = await window.infinitary.browser.addPrivateSite(site);
+        const result = await window.mikocrew.browser.addPrivateSite(site);
         if (!result.ok) {
           setError(result.text);
           return false;
@@ -240,7 +240,7 @@ export function PrivateSitesSection() {
     setBusy(site);
     setError(null);
     try {
-      const result = await window.infinitary.browser.removePrivateSite(site);
+      const result = await window.mikocrew.browser.removePrivateSite(site);
       if (!result.ok) setError(result.text);
       else setView({ available: true, sites: result.sites });
     } catch {

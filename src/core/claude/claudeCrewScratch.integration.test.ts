@@ -56,7 +56,7 @@ afterEach(async () => {
 });
 
 async function crewmateTurn(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-crew-scratch-");
+  const home = scratchDir("miko-crew-claude-crew-scratch-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },

@@ -44,7 +44,7 @@ export const STANDBY_DIR = "standby";
 /** The copy itself, laid out as the record is in the home's data folder. */
 export const STANDBY_COPY = "copy";
 const STATE_FILE = "state.json";
-/** What taking over needs beside the record, as the home last said it (`inf:standby:home`). */
+/** What taking over needs beside the record, as the home last said it (`miko:standby:home`). */
 const HOME_FILE = "home.json";
 /** An apply in flight, written before any file of the copy changes, so a restart finishes it. */
 const REDO_FILE = "redo.json";

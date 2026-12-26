@@ -50,7 +50,7 @@ describe("a client that knows only the published contract", () => {
   const major = Number(PROTOCOL_VERSION.split(".")[0]);
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-core-contract-");
+    userDataDir = scratchDir("miko-crew-core-contract-");
     _quotaDir = quotaFixture("infinitary-core-contract-quota-");
     process.env.PI_OFFLINE = "1";
     // Crewmates idle for an hour and a half, nudged and woken twice: each
@@ -92,31 +92,31 @@ describe("a client that knows only the published contract", () => {
   });
 
   const pairView = async (name: string, where = at) => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at: where }]);
+    const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at: where }]);
     await connection.settled();
     return claimLink(link, { ...AT_FIRST_LAUNCH, name });
   };
 
   const answerAndRead = async (client: ScriptedClient, taskId: (typeof stuck)[number]) => {
     const cardId = `card-stall-${taskId}`;
-    const listed = await client.ask("inf:cards:list", []);
+    const listed = await client.ask("miko:cards:list", []);
     expect(listed).toMatchObject({ t: "result", ok: true });
     const card = (listed.value as Card[]).find((candidate) => candidate.id === cardId);
     expect(card?.actions.map((action) => action.id)).toContain("discard");
 
-    expect(await client.ask("inf:cards:act", [cardId, "discard", "chrome"])).toMatchObject({
+    expect(await client.ask("miko:cards:act", [cardId, "discard", "chrome"])).toMatchObject({
       t: "result",
       ok: true,
     });
     await client.line(
       (line) =>
         line.t === "push" &&
-        line.channel === "inf:cards" &&
+        line.channel === "miko:cards" &&
         !(line.payload as Card[]).some((candidate) => candidate.id === cardId),
     );
     await waitFor(() => core.services.tasks.get(taskId)?.status === "dropped", 10_000);
 
-    const feed = await client.ask("inf:feed:recent", []);
+    const feed = await client.ask("miko:feed:recent", []);
     expect(feed).toMatchObject({ t: "result", ok: true });
     const key = core.services.tasks.get(taskId)?.key;
     expect(
@@ -144,9 +144,9 @@ describe("a client that knows only the published contract", () => {
       speak: `${VIEW_FLOOR - 1}.4.0`,
     });
     expect(client.welcome).toMatchObject({ protocolVersion: PROTOCOL_VERSION, access: "read" });
-    expect(await client.ask("inf:feed:recent", [])).toMatchObject({ t: "result", ok: true });
+    expect(await client.ask("miko:feed:recent", [])).toMatchObject({ t: "result", ok: true });
     expect(
-      await client.ask("inf:cards:act", ["card-stall-contract-behind", "discard", "chrome"]),
+      await client.ask("miko:cards:act", ["card-stall-contract-behind", "discard", "chrome"]),
     ).toMatchObject({ t: "result", ok: false });
     expect(core.services.tasks.get("contract-behind")?.status).not.toBe("dropped");
     console.info(
@@ -154,7 +154,7 @@ describe("a client that knows only the published contract", () => {
       JSON.stringify({
         welcome: client.welcome,
         taskStatus: core.services.tasks.get("contract-behind")?.status,
-        cardStillOpen: (await core.dispatch("inf:cards:list", [])).some(
+        cardStillOpen: (await core.dispatch("miko:cards:list", [])).some(
           (card) => card.id === "card-stall-contract-behind",
         ),
       }),
@@ -202,7 +202,7 @@ describe("a client that knows only the published contract", () => {
         ]),
       );
     };
-    const file = join(scratchDir("infinitary-core-contract-file-"), "contract.json");
+    const file = join(scratchDir("miko-crew-core-contract-file-"), "contract.json");
     writeFileSync(file, JSON.stringify(withoutKind(published)));
     const client = await startScriptedClient(await pairView("Older file"), { contract: file });
     // Added once the client listens, so the home pushes the board that carries it.
@@ -216,14 +216,14 @@ describe("a client that knows only the published contract", () => {
     const pushed = await client.line(
       (line) =>
         line.t === "push" &&
-        (line.channel === "inf:tasks" || line.channel === "inf:tasks:delta") &&
+        (line.channel === "miko:tasks" || line.channel === "miko:tasks:delta") &&
         JSON.stringify(line.payload).includes('"contract-newer-kind"'),
     );
     expect(JSON.stringify(pushed.payload)).toContain(`"kind":"${kind}"`);
-    const detail = await client.ask("inf:tasks:detail", ["contract-newer-kind"]);
+    const detail = await client.ask("miko:tasks:detail", ["contract-newer-kind"]);
     expect(detail).toMatchObject({ t: "result", ok: true });
     expect(JSON.stringify(detail.value)).toContain(`"kind":"${kind}"`);
-    expect(await client.ask("inf:tasks:board", [])).toMatchObject({ t: "result", ok: true });
+    expect(await client.ask("miko:tasks:board", [])).toMatchObject({ t: "result", ok: true });
     expect(await client.close()).toBe(0);
     expect(client.lines.filter((line) => line.t === "invalid")).toEqual([]);
   });
@@ -250,12 +250,12 @@ describe("a client that knows only the published contract", () => {
       });
       for (const client of [older, newer]) {
         expect(client.welcome.access).toBe("read");
-        const listed = await client.ask("inf:cards:list", []);
+        const listed = await client.ask("miko:cards:list", []);
         expect(
           (listed.value as Card[]).some((card) => card.id === "card-stall-contract-outside"),
         ).toBe(true);
-        expect(await client.ask("inf:feed:recent", [])).toMatchObject({ t: "result", ok: true });
-        const answered = await client.ask("inf:cards:act", [
+        expect(await client.ask("miko:feed:recent", [])).toMatchObject({ t: "result", ok: true });
+        const answered = await client.ask("miko:cards:act", [
           "card-stall-contract-outside",
           "discard",
           "chrome",
@@ -266,7 +266,7 @@ describe("a client that knows only the published contract", () => {
       }
       expect(core.services.tasks.get("contract-outside")?.status).not.toBe("dropped");
       expect(
-        (await core.dispatch("inf:cards:list", [])).some(
+        (await core.dispatch("miko:cards:list", [])).some(
           (card) => card.id === "card-stall-contract-outside",
         ),
       ).toBe(true);

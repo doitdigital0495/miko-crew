@@ -177,7 +177,7 @@ export function useCardFileSaves(cardId: string, files: readonly CardFile[], fol
   const ids = useMemo(() => (idsKey ? idsKey.split("\n") : []), [idsKey]);
   useEffect(() => {
     let live = true;
-    window.infinitary.cards.savedFiles(cardId, ids).then(
+    window.mikocrew.cards.savedFiles(cardId, ids).then(
       (snapshot) => {
         if (live) setSaved(snapshot);
       },
@@ -191,7 +191,7 @@ export function useCardFileSaves(cardId: string, files: readonly CardFile[], fol
   }, [cardId, ids]);
   const act = async (id: string | null, opening: boolean, name: string) => {
     const key = id ?? "";
-    const api = window.infinitary.cards;
+    const api = window.mikocrew.cards;
     const tell = (line: string) => setNotices((was) => ({ ...was, [key]: line }));
     setPending({ id, saving: !opening });
     tell("");
@@ -252,7 +252,7 @@ export function useFileViewing(
       <FileViewer
         key={file.id}
         name={file.name}
-        open={() => window.infinitary.cards.viewFile(cardId, file.id)}
+        open={() => window.mikocrew.cards.viewFile(cardId, file.id)}
         saving={saves.pending?.id === file.id && saves.pending.saving}
         saveLine={
           saves.notices[file.id] ||

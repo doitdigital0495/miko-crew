@@ -53,7 +53,7 @@ export function phoneSentRowControls(core: Core) {
   let ended = 0;
   core.events.subscribe((channel, payload) => {
     const event = payload as FmEvent;
-    if (channel !== "inf:event" || event.type !== "firstmate_state") return;
+    if (channel !== "miko:event" || event.type !== "firstmate_state") return;
     busy = event.busy;
     if (!busy) ended += 1;
   });
@@ -105,7 +105,7 @@ export function phoneSentRowControls(core: Core) {
   /** Sends a conversation message and answers its saved id once its first mate turn has ended. */
   const converse = async (text: string) => {
     const before = new Set(core.services.tasks.capture.listAsks().map((ask) => ask.id));
-    await core.dispatch("inf:converse", [
+    await core.dispatch("miko:converse", [
       text
         ? {
             text,
@@ -132,9 +132,9 @@ export function phoneSentRowControls(core: Core) {
      * choice, the conversation (a message with words and one with a picture alone) and a task's Crewmate tab.
      */
     async seed() {
-      for (const card of await core.dispatch("inf:cards:list", []))
+      for (const card of await core.dispatch("miko:cards:list", []))
         await core.dispatch(
-          card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+          card.noteDone && !card.noteDone.closesTask ? "miko:cards:note-done" : "miko:cards:close",
           [card.id],
         );
       const cards = core.services.supervisor.cards;
@@ -158,7 +158,7 @@ export function phoneSentRowControls(core: Core) {
       cards.closeOut({ kind: "firstmate" }, "turn-end");
       cards.flushBroadcast();
       await firstmateTurn(() =>
-        core.dispatch("inf:cards:reply", [
+        core.dispatch("miko:cards:reply", [
           threadId,
           { text: thread.words, files: [{ text: SENT_ROWS_LOG }], images: two },
         ]),
@@ -176,7 +176,7 @@ export function phoneSentRowControls(core: Core) {
       cards.closeOut({ kind: "firstmate" }, "turn-end");
       cards.flushBroadcast();
       await firstmateTurn(() =>
-        core.dispatch("inf:cards:act", [
+        core.dispatch("miko:cards:act", [
           pastId,
           "print",
           "chrome",
@@ -221,7 +221,7 @@ export function phoneSentRowControls(core: Core) {
 
     /** The test home's dispatch runs this before each read: it counts the read, then holds or fails it as gated. */
     async read(channel: string, args: unknown): Promise<void> {
-      if (channel !== "inf:pictures:sent" || !Array.isArray(args)) return;
+      if (channel !== "miko:pictures:sent" || !Array.isArray(args)) return;
       const [owner, number] = args as [SentPictureOwner, number];
       owners.set(owner.kind, owner);
       const at = key(owner.kind, owner.id, number);
@@ -297,7 +297,7 @@ export function phoneSentRowControls(core: Core) {
     },
 
     showPast(id: string): Promise<unknown> {
-      return core.dispatch("inf:cards:show-past", [id]);
+      return core.dispatch("miko:cards:show-past", [id]);
     },
   };
   /** The part's control commands, each reading its body only once it is one of them; undefined for any other. */

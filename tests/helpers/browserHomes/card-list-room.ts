@@ -15,7 +15,7 @@ const waitingId = (index: number) => `room-waiting-${index + 1}`;
 
 /** Each waiting card's thread, read when the stage under the list shows or prepares it. */
 export const asked: HomeRead[] = Array.from({ length: 12 }, (_, index) => [
-  "inf:cards:thread",
+  "miko:cards:thread",
   [waitingId(index)],
 ]);
 

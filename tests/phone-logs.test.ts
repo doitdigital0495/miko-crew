@@ -39,7 +39,7 @@ const fixture = (onLine?: (line: string) => void) => {
     env: {},
     evidence,
     children,
-    predicate: 'process == "Infinitary"',
+    predicate: 'process == "MikoCrew"',
     onLine,
   });
   return { child, stop, evidence, children, observing };
@@ -54,7 +54,7 @@ describe("the native gate's pre-failure log", () => {
     const log = await observing;
     onLine.mockClear();
     const reading =
-      "2026-10-24 16:41:17.302 F  Infinitary[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
+      "2026-10-24 16:41:17.302 F  MikoCrew[7496:f94e] [com.apple.UIKit:KeyboardTaskQueue] -[UIKeyboardTaskQueue _lockWhenReadyForMainThread] Keyboard queue task timeout detected";
     child.stdout.write(reading.slice(0, 80));
     expect(onLine).not.toHaveBeenCalled();
     child.stdout.write(`${reading.slice(80)}\n`);
@@ -64,9 +64,9 @@ describe("the native gate's pre-failure log", () => {
 
   it("keeps the earlier app reading when the simulator domain tears down", async () => {
     const { child, stop, evidence, children, observing } = fixture();
-    child.stdout.write('Filtering the log data using "process == \\"Infinitary\\""\n');
+    child.stdout.write('Filtering the log data using "process == \\"MikoCrew\\""\n');
     const log = await observing;
-    child.stdout.write("Infinitary: card's choice reached its host\n");
+    child.stdout.write("Miko Crew: card's choice reached its host\n");
     child.stderr.write("Domain is tearing down\n");
     stop();
     await log.close();
@@ -84,7 +84,7 @@ describe("the native gate's pre-failure log", () => {
     const { child, evidence, children, observing } = fixture();
     child.stdout.write("Filtering the log data using the requested predicate\n");
     const log = await observing;
-    child.stdout.write("Infinitary: last native reading\n");
+    child.stdout.write("Miko Crew: last native reading\n");
     await log.close();
     expect(child.kill).toHaveBeenCalledExactlyOnceWith("SIGTERM");
     expect(children.size).toBe(0);

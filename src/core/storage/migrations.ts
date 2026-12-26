@@ -1412,7 +1412,7 @@ export const MIGRATIONS: readonly Migration[] = [
     );
     addColumn(db, "schedules", "card_id", "TEXT");
   },
-  // INF-3898 piece 2 (docs/axi-commands.md, "Infinitary from your terminal"):
+  // INF-3898 piece 2 (docs/axi-commands.md, "Miko Crew from your terminal"):
   // the captain's own command marks what it says and chooses, as it marks
   // task events. A message, a thread line and a card's choice record
   // `command` when `infinitary-axi` sent them; every older row and every

@@ -15,7 +15,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 /**
  * Joining by its address at first launch (INF-1827; docs/view.md, "Joining
  * by its address"): a fresh app signs in to the computer its first mate is
- * on with the person's own SSH, asks the Infinitary open there for a link,
+ * on with the person's own SSH, asks the Miko Crew open there for a link,
  * and joins as a pasted link does, every step from the keyboard. Both apps
  * run on this computer; a throwaway SSH server on loopback stands in for
  * that computer's Remote Login, and every session it runs reads the first
@@ -73,7 +73,7 @@ async function joinByItsAddress(page: Page, sshd: SshServer): Promise<void> {
 async function listsJoined(pro: LaunchedApp, name: string): Promise<void> {
   await expect
     .poll(async () =>
-      (await pro.page.evaluate(() => window.infinitary.devices.list())).find(
+      (await pro.page.evaluate(() => window.mikocrew.devices.list())).find(
         (device) => device.name === name,
       ),
     )
@@ -88,8 +88,8 @@ async function sshToward(pro: LaunchedApp): Promise<{ sshd: SshServer; program: 
   const sshd = await startSshServer();
   // The first time this computer reaches it, it asks the key line.
   sshd.knownHosts("unknown");
-  // A home of its own there, so no other Infinitary of this account answers.
-  const there = scratchDir("infinitary-e2e-join-there-");
+  // A home of its own there, so no other Miko Crew of this account answers.
+  const there = scratchDir("miko-crew-e2e-join-there-");
   const ssh = sshd.ssh({
     remote: { HOME: there, CFFIXED_USER_HOME: there, INFINITARY_USER_DATA_DIR: pro.userDataDir },
   });
@@ -147,7 +147,7 @@ test("a first launch beside the command its window started joins another compute
     env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   const { sshd, program } = await sshToward(pro);
-  const homeDir = scratchDir("infinitary-e2e-join-beside-home-");
+  const homeDir = scratchDir("miko-crew-e2e-join-beside-home-");
   const manager = serviceManagerStandIn(homeDir);
   standIn = manager;
   const label = runLabelOf("dev");
@@ -165,7 +165,7 @@ test("a first launch beside the command its window started joins another compute
     const { page } = air;
     // The window stands beside the command it started, which welcomes it, which on a busy
     // runner takes seconds, before the person asks anything of it.
-    expect(await page.evaluate(() => window.infinitary.devices.thisMac())).toMatchObject({
+    expect(await page.evaluate(() => window.mikocrew.devices.thisMac())).toMatchObject({
       role: "home",
       byCommand: true,
     });
@@ -173,7 +173,7 @@ test("a first launch beside the command its window started joins another compute
       .poll(
         () =>
           page.evaluate(() =>
-            window.infinitary.devices.list().then(
+            window.mikocrew.devices.list().then(
               () => true,
               () => false,
             ),

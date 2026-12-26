@@ -378,7 +378,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
       INTEGRATION_APPROVAL_WORDS.always,
       INTEGRATION_APPROVAL_WORDS.task,
     ]);
-    for (const ask of asks) expect(folded?.body).toContain(`data-inf-ask-row="${ask.id}"`);
+    for (const ask of asks) expect(folded?.body).toContain(`data-miko-ask-row="${ask.id}"`);
     // The last revision marks the row that joined in it.
     expect(folded?.body.split(ASK_ROW_WORDS.joined)).toHaveLength(2);
     const prompts = crewmate.promptCalls.length;
@@ -425,11 +425,11 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
         const { channel, args } = input as { channel: string; args: unknown[] };
         try {
           const value =
-            channel === "inf:cards:list"
+            channel === "miko:cards:list"
               ? h.supervisor.cards.ended.stack()
-              : channel === "inf:tasks:board"
+              : channel === "miko:tasks:board"
                 ? { tasks: [], projects: [] }
-                : channel === "inf:cards:act"
+                : channel === "miko:cards:act"
                   ? (() => {
                       try {
                         return h.supervisor.cardActions.act(
@@ -687,7 +687,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -731,7 +731,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
         }),
       ]),
     );
-    expect(h.card.body).toContain(`data-inf-call="standing"`);
+    expect(h.card.body).toContain(`data-miko-call="standing"`);
     expect(h.card.body).toContain(COVERS);
   });
 
@@ -787,7 +787,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "other",
       name: "other",
-      path: scratchDir("infinitary-other-"),
+      path: scratchDir("miko-crew-other-"),
       origin: "https://github.com/meter-co/other.git",
       delivery: "direct-pr",
     });
@@ -841,7 +841,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -882,7 +882,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });
@@ -912,7 +912,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     seedProject(h.db, {
       id: "meter",
       name: "meter",
-      path: scratchDir("infinitary-meter-"),
+      path: scratchDir("miko-crew-meter-"),
       origin: "https://github.com/meter-co/meter.git",
       delivery: "direct-pr",
     });

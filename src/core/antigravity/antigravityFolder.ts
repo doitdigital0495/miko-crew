@@ -74,7 +74,7 @@ export function antigravityTokenFile(geminiDir: string): string {
 
 /**
  * Typed existence check for `<geminiDir>/antigravity-cli/antigravity-oauth-token`.
- * Infinitary never reads the file's contents; only whether a regular file exists.
+ * Miko Crew never reads the file's contents; only whether a regular file exists.
  */
 export function hasAntigravityTokenFile(geminiDir: string): boolean {
   try {
@@ -169,7 +169,7 @@ export function removeAntigravityFolder(accountDir: string): void {
 }
 
 /**
- * Wipes a sign-in Infinitary saved in an account's folder and deletes the
+ * Wipes a sign-in Miko Crew saved in an account's folder and deletes the
  * folder, sending the program nothing: an ACP `logout` on a folder signed
  * in to the same Google account as agy's own sign-in could revoke that one
  * too (docs/antigravity-client.md, "One account on agy's own sign-in").

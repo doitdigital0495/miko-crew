@@ -1,62 +1,62 @@
 ---
 source:
   start:
-    "989446edf4bba757"
+    "1eab4abce4dbb0d5"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
-  "#1-install-infinitary":
-    "a8986359157edc55"
+    "8a4ec5806dbd47cf"
+  "#1-install-miko-crew":
+    "937ecafc7e22e138"
   "#2-start-it":
-    "06c78753821318b5"
+    "f7fd95cbba35a988"
   "#3-let-your-other-computer-in":
-    "c72bf6daf023e320"
+    "bdd5e363563f9d38"
   "#4-make-a-link":
-    "fc29f647be5f206e"
+    "12446cf254b63911"
   "#5-join-from-your-other-computer":
-    "f6f020334a5a6d56"
+    "a4d710db84eab6a7"
   "#6-connect-a-subscription":
     "303332e2e33e7a8c"
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "fd638df3f68f6b61"
   "#stop-it":
-    "410b23e22dddaa67"
+    "9c9f3a2f0e88f3e6"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "42d6c23ccb892030"
 title: حاسوب بلا شاشة
-description: شغّل Infinitary بأمر على خادم Linux أو حاسوب آخر لا يجلس عنده أحد، ليقيم نائب القبطان هناك، وتحكّم فيه من Mac أو حاسوب Linux أو حاسوب Windows.
+description: شغّل Miko Crew بأمر على خادم Linux أو حاسوب آخر لا يجلس عنده أحد، ليقيم نائب القبطان هناك، وتحكّم فيه من Mac أو حاسوب Linux أو حاسوب Windows.
 ---
 
 يمكن أن يقيم نائب القبطان على حاسوب لا يجلس عنده أحد، مثل خادم Linux تستأجره أو تحتفظ به في المنزل.
-هناك يعمل Infinitary بلا نافذة، ويُشغَّل بأمر.
+هناك يعمل Miko Crew بلا نافذة، ويُشغَّل بأمر.
 وتتحكم في نائب القبطان من حاسوب آخر: Mac أو حاسوب Linux أو حاسوب Windows.
 
 يتطلب ذلك أربع خطوات على الحاسوب الذي بلا شاشة، ثم خطوتين على حاسوبك الآخر:
 
-1. ثبّت Infinitary هناك.
+1. ثبّت Miko Crew هناك.
 2. شغّله بأمر.
 3. اسمح لحاسوبك الآخر بالدخول.
 4. أنشئ رابطًا.
-5. الصق الرابط في Infinitary على حاسوبك الآخر.
+5. الصق الرابط في Miko Crew على حاسوبك الآخر.
 6. اربط اشتراكًا من حاسوبك الآخر.
 
 ## ما تحتاج إليه {#what-you-need}
 
 - **حاسوب Linux بمعالج x64 أو ARM64 وsystemd**، مثل Ubuntu أو Fedora.
-  على Ubuntu 24.04 أو 26.04 وعلى Fedora، تجلب الحزمة كل ما يحتاج إليه Infinitary هناك غير ذلك.
+  على Ubuntu 24.04 أو 26.04 وعلى Fedora، تجلب الحزمة كل ما يحتاج إليه Miko Crew هناك غير ذلك.
 - **حساب عادي هناك، لا root.**
   سجّل الدخول إلى ذلك الحساب عبر SSH لكل خطوة أدناه.
 - **شبكة يتصل بها الحاسوبان.**
-  لا يفتح Infinitary أي حاسوب على الإنترنت أبدًا، لذا ضع الحاسوبين على الشبكة الخاصة نفسها، مثل Tailscale، ما لم يتشاركا شبكة محلية.
-- **Infinitary على حاسوبك الآخر، دون إعداد بعد.**
+  لا يفتح Miko Crew أي حاسوب على الإنترنت أبدًا، لذا ضع الحاسوبين على الشبكة الخاصة نفسها، مثل Tailscale، ما لم يتشاركا شبكة محلية.
+- **Miko Crew على حاسوبك الآخر، دون إعداد بعد.**
   تنضم إلى نائب القبطان من أول تشغيل له.
   إذا كنت قد أعددت نائب قبطان هناك بالفعل، فانظر [إذا كان لحاسوبك الآخر نائب قبطان بالفعل](#if-your-other-computer-already-has-a-first-mate).
 - **اشتراك ذكاء اصطناعي.**
   تسجّل الدخول إليه من حاسوبك الآخر في النهاية.
   إذا كنت تستخدم Claude، فثبّت Claude Code أولًا على الحاسوب الذي بلا شاشة.
 
-## 1. تثبيت Infinitary {#1-install-infinitary}
+## 1. تثبيت Miko Crew {#1-install-miko-crew}
 
 في [صفحة التنزيلات](https://getinfinitary.com/downloads/#linux)، انسخ رابط الحزمة المناسبة لنظام ذلك الحاسوب.
 ثم نزّلها على الحاسوب الذي بلا شاشة وثبّتها.
@@ -68,7 +68,7 @@ sudo apt install ./infinitary-*.deb
 ```
 
 على Fedora، ثبّت ملف .rpm بالطريقة نفسها، باستخدام `sudo dnf install ./infinitary-*.rpm`.
-تثبّت الحزمة أيضًا git وXvfb، اللذين يحتاج إليهما Infinitary ليعمل هناك.
+تثبّت الحزمة أيضًا git وXvfb، اللذين يحتاج إليهما Miko Crew ليعمل هناك.
 
 على نظام Linux آخر بمعالج x64 أو ARM64، نزّل ملف AppImage واسمح له بالعمل باستخدام `chmod +x`.
 يحتاج إلى تثبيت git وXvfb وFUSE 2، وإلى مكتبات يملكها حاسوب مكتبي وكثيرًا ما يفتقدها الخادم، مثل GTK 3.
@@ -82,7 +82,7 @@ sudo apt install ./infinitary-*.deb
 infinitary start-at-boot
 ```
 
-يبدأ Infinitary الآن، بلا نافذة، ويبدأ من جديد كلما سجّل ذلك الحساب الدخول.
+يبدأ Miko Crew الآن، بلا نافذة، ويبدأ من جديد كلما سجّل ذلك الحساب الدخول.
 يذكر الأمر أين تقرأ ما يقوله.
 
 لكي يواصل العمل بعد تسجيل خروجك، ولكي يبدأ كلما بدأ الحاسوب، قد يطبع الأمر أيضًا سطرًا واحدًا يشغّله مسؤول مرة واحدة:
@@ -92,14 +92,14 @@ sudo loginctl enable-linger <your account>
 ```
 
 شغّل ذلك السطر إذا ظهر.
-للتحقق من أن Infinitary يعمل، استخدم `infinitary status`.
+للتحقق من أن Miko Crew يعمل، استخدم `infinitary status`.
 
-إذا قال Infinitary إنه يحتاج إلى Xvfb، فثبّت Xvfb ببرامج نظامك، ثم شغّل الأمر من جديد.
+إذا قال Miko Crew إنه يحتاج إلى Xvfb، فثبّت Xvfb ببرامج نظامك، ثم شغّل الأمر من جديد.
 إذا قال إن الحاسوب لا يملك systemd لهذا المستخدم، فإن `infinitary help run` يسرد طرقًا أخرى لتشغيله.
 
 ## 3. السماح لحاسوبك الآخر بالدخول {#3-let-your-other-computer-in}
 
-يصل حاسوبك الآخر إلى Infinitary عبر المنفذ 47623.
+يصل حاسوبك الآخر إلى Miko Crew عبر المنفذ 47623.
 إذا كان هناك جدار حماية مفعّل، فاسمح بدخول ذلك المنفذ مرة واحدة.
 مع ufw، كما على Ubuntu:
 
@@ -119,22 +119,22 @@ sudo firewall-cmd --permanent --add-port=47623/tcp && sudo firewall-cmd --reload
 infinitary link
 ```
 
-يطبع رابطًا، مع العبارة «Paste this link into Infinitary on your other computer, at its first launch.»
+يطبع رابطًا، مع العبارة «Paste this link into Miko Crew on your other computer, at its first launch.»
 يعمل الرابط مرة واحدة، لمدة عشر دقائق.
 شغّل الأمر من جديد للحصول على رابط جديد.
 
 ## 5. الانضمام من حاسوبك الآخر {#5-join-from-your-other-computer}
 
-1. افتح Infinitary على حاسوبك الآخر لأول مرة.
+1. افتح Miko Crew على حاسوبك الآخر لأول مرة.
 2. اختر **لصق رابطه**، والصق الرابط، واضغط **متابعة**.
-3. يسأل Infinitary مرة واحدة هل تتحكم في نائب القبطان من هناك.
+3. يسأل Miko Crew مرة واحدة هل تتحكم في نائب القبطان من هناك.
    اضغط **التحكم فيه من هنا**.
 
 يعرض حاسوبك الآخر الآن نائب القبطان.
 تبقى بطاقاته ومهامه ومحادثته على الحاسوب الذي بلا شاشة.
 
 بدلًا من الرابط، يمكنك اختيار **الانضمام بعنوانه** وكتابة العنوان الذي تسجّل به الدخول إلى ذلك الحاسوب عبر SSH، مثل `you@vps`.
-عندها يطلب Infinitary بنفسه رابطًا من Infinitary الذي يعمل هناك.
+عندها يطلب Miko Crew بنفسه رابطًا من Miko Crew الذي يعمل هناك.
 من حاسوب Windows، يجب أن يسمح ذلك الحاسوب بدخول مفتاح SSH الخاص بك، لأن حاسوب Windows لا يطلب كلمة مرور.
 
 ## 6. ربط اشتراك {#6-connect-a-subscription}
@@ -158,7 +158,7 @@ infinitary link
 ## تحديثه {#update-it}
 
 ثبّت الحزمة الجديدة بالطريقة نفسها كما في الخطوة 1.
-يلاحظ Infinitary هناك الإصدار الجديد، فيتوقف، ثم يبدأ من جديد عليه بنفسه.
+يلاحظ Miko Crew هناك الإصدار الجديد، فيتوقف، ثم يبدأ من جديد عليه بنفسه.
 
 لتحديث حزمة Ubuntu أو Fedora من حاسوبك الآخر دون كلمة مرور، شغّل هذا مرة واحدة هناك:
 
@@ -175,18 +175,18 @@ sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
 infinitary start-at-boot --off
 ```
 
-يوقف هذا Infinitary هناك ويمنعه من البدء من جديد.
+يوقف هذا Miko Crew هناك ويمنعه من البدء من جديد.
 يبقى عمل نائب القبطان المحفوظ على ذلك الحاسوب.
 
 ## حين يحدث خطأ ما {#when-something-goes-wrong}
 
-- **يقول `infinitary link` «Infinitary is not running here, as this user.»**
+- **يقول `infinitary link` «Miko Crew is not running here, as this user.»**
   شغّله كما في الخطوة 2، باسم الحساب نفسه، ثم أنشئ الرابط من جديد.
-- **يقول «Infinitary here controls your first mate on another computer.»**
+- **يقول «Miko Crew here controls your first mate on another computer.»**
   انضم ذلك الحاسوب بالفعل إلى نائب قبطان آخر؛ أنشئ الرابط على ذاك الحاسوب بدلًا منه.
 - **لا يستطيع حاسوبك الآخر الوصول إلى العنوان الذي في الرابط.**
   تحقق من أن الحاسوبين على الشبكة الخاصة نفسها، ومن أن المنفذ 47623 مسموح بدخوله، كما في الخطوة 3.
-- **توقف Infinitary ولا تعرف السبب.**
+- **توقف Miko Crew ولا تعرف السبب.**
   يقول `infinitary status` لماذا توقف آخر مرة، ويقول سجل التشغيل الذي ذكره `infinitary start-at-boot` الباقي.
 
 انظر أيضًا [حواسيبك الأخرى](/ar/your-other-computers/) و[حل المشكلات](/ar/troubleshooting/).

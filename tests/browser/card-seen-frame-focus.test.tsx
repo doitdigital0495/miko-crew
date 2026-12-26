@@ -18,7 +18,7 @@ import { openSize, openWindow } from "./window";
 const TITLE = "Sampler result";
 
 function listedCard(home: Awaited<ReturnType<typeof seededHome>>): Card {
-  const listed = home["inf:cards:list"];
+  const listed = home["miko:cards:list"];
   if (!Array.isArray(listed) || listed.length !== 1)
     throw new Error("The seeded home lists no single card");
   return listed[0] as Card;
@@ -42,7 +42,7 @@ test("a shown card counts as seen when the window comes back with the focus insi
     await openWindow(bridge);
     await bodyDrawn(TITLE);
     await stageAtRest();
-    expect(bridge.requests("inf:cards:seen-update")).toEqual([]);
+    expect(bridge.requests("miko:cards:seen-update")).toEqual([]);
 
     // Section: the captain brings the window back, and the focus returns to
     // the link inside the card's body: the body's own window gains it, and
@@ -52,7 +52,7 @@ test("a shown card counts as seen when the window comes back with the focus insi
       window.dispatchEvent(new FocusEvent("focus"));
     });
     await expect
-      .poll(() => bridge.requests("inf:cards:seen-update"))
+      .poll(() => bridge.requests("miko:cards:seen-update"))
       .toEqual([[card.id, card.lifecycleId, card.currentUpdateId]]);
   } finally {
     Reflect.deleteProperty(document, "hasFocus");

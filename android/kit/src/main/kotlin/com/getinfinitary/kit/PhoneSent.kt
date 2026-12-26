@@ -7,7 +7,7 @@ import java.util.Base64
 /**
  * What the captain sent beside their words (docs/composer.md, "Pictures you sent" and "Files you sent";
  * `src/shared/attachments.ts`): each picture by the record that sent it and its number from 1, read whole with
- * `inf:pictures:sent`, and each text file by its name and size, never the preview the first mate read.
+ * `miko:pictures:sent`, and each text file by its name and size, never the preview the first mate read.
  */
 data class PhoneSentPictures(
     /** The record to read from, as the computer named it (`SentPictureOwner`); handed back unread. */

@@ -69,7 +69,7 @@ import { googleWaits } from "./waits";
  * Google client, kept from the file Google gives for it (INF-5549's plan,
  * pieces 2 and 3). A new sign-in takes only an own client, unless the run
  * names a client of its own for development or tests (`googleSetup`); a
- * sign-in made with Infinitary's retired client has no client to renew it,
+ * sign-in made with Miko Crew's retired client has no client to renew it,
  * so it reads as needing a sign-in, which asks for an own client first.
  * The own client's secret is a
  * second hidden Secrets entry the same broker adds to the code exchange and
@@ -138,7 +138,7 @@ export type GoogleIntegrationOptions = {
   /**
    * The run's own client, named only by a development run: it takes a new
    * sign-in while the person keeps no client of their own, and renews one
-   * made with it. Absent, a sign-in made with Infinitary's retired client
+   * made with it. Absent, a sign-in made with Miko Crew's retired client
    * cannot renew.
    */
   client?: GoogleClient;
@@ -197,7 +197,7 @@ export type GoogleOwnClient = { id: string; secret: Buffer };
  * Google asks the person itself before reading or changing what others own
  * or see, and relays that question here (`IntegrationConfirm`), so its reads
  * and changes start with Google asking alone (the answer "Reads and changes:
- * Infinitary asks only before sends"). Sends keep Infinitary's question:
+ * Miko Crew asks only before sends"). Sends keep Miko Crew's question:
  * Google asks before each send, with no yes for a whole task.
  */
 export const GOOGLE_ASKS_ITSELF = {
@@ -427,7 +427,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       register();
       const used = await options.keys.use({
         id: randomUUID(),
-        reason: "Infinitary renews your Google sign-in so Gmail, Calendar and Drive keep working.",
+        reason: "Miko Crew renews your Google sign-in so Gmail, Calendar and Drive keep working.",
         broker: GOOGLE_BROKER,
         input: { ref },
       });
@@ -820,7 +820,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
         const used = await options.keys
           .use({
             id: randomUUID(),
-            reason: "Infinitary tells Google to forget the Google sign-in you removed.",
+            reason: "Miko Crew tells Google to forget the Google sign-in you removed.",
             broker: GOOGLE_BROKER,
             input: { ref: record.key },
           })
@@ -934,7 +934,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
         {
           id: GOOGLE_ID,
           account: record.account,
-          // A sign-in made with Infinitary's retired client has nothing to renew it.
+          // A sign-in made with Miko Crew's retired client has nothing to renew it.
           health: !record.client && !runClient ? "needs_reauth" : record.health,
           ...(everyServiceBlocked(record) ? { blocked: true as const } : {}),
           actions: [

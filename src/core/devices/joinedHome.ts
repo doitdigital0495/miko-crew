@@ -247,8 +247,8 @@ export class JoinedHome {
   }
 
   /**
-   * Whether the grant here was saved by a newer Infinitary than this one
-   * (docs/helper.md, "Saved by a newer Infinitary"): `home.json` reads as
+   * Whether the grant here was saved by a newer Miko Crew than this one
+   * (docs/helper.md, "Saved by a newer Miko Crew"): `home.json` reads as
    * this version's record but for a later version number or fields this
    * version does not know. It is not read as no grant, and nothing here
    * writes over it. False with no file, or one unreadable for another reason.

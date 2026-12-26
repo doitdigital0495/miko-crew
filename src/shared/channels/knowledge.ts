@@ -30,42 +30,42 @@ export const knowledgeChannels = {
   // Knowledge panel, and the browser's reads, scoped as Firstmate's are.
   // Every build answers them, to this computer's window and to a view
   // (`DEVICES_FROM_A_VIEW`).
-  "inf:knowledge:enabled": {
+  "miko:knowledge:enabled": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.object({ enabled: z.boolean(), held: z.boolean() }),
   },
-  "inf:knowledge:collections": {
+  "miko:knowledge:collections": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: knowledgeCollectionsSchema,
   },
-  "inf:knowledge:graph": {
+  "miko:knowledge:graph": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeGraphArgsSchema]),
     response: knowledgeGraphSchema,
   },
-  "inf:knowledge:concepts": {
+  "miko:knowledge:concepts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeConceptsArgsSchema]),
     response: knowledgeConceptsSchema,
   },
-  "inf:knowledge:findings": {
+  "miko:knowledge:findings": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeFindingsArgsSchema]),
     response: knowledgeFindingsSchema,
   },
-  "inf:knowledge:entry": {
+  "miko:knowledge:entry": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -74,14 +74,14 @@ export const knowledgeChannels = {
   },
   // With no arguments, every scope's first page: the catalog's `direction`
   // line reads its current value so.
-  "inf:knowledge:directions": {
+  "miko:knowledge:directions": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeDirectionsArgsSchema.optional()]),
     response: knowledgeDirectionsSchema,
   },
-  "inf:knowledge:direction": {
+  "miko:knowledge:direction": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -92,7 +92,7 @@ export const knowledgeChannels = {
   // `direction` line (src/shared/actions.ts): the captain's window and the
   // first mate's app_change ask it alike (docs/knowledge.md, "Directions are
   // the first mate's to keep").
-  "inf:knowledge:direction:set": {
+  "miko:knowledge:direction:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -104,14 +104,14 @@ export const knowledgeChannels = {
   // work declared it used, for its record (docs/knowledge.md, "References in
   // an answer" and "Knowledge used on a task"): scoped and refused as the
   // browser's reads are.
-  "inf:knowledge:refs": {
+  "miko:knowledge:refs": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeRefsArgsSchema]),
     response: knowledgeRefsSchema,
   },
-  "inf:knowledge:uses": {
+  "miko:knowledge:uses": {
     effect: "read",
     surface: "core",
     reach: "views",

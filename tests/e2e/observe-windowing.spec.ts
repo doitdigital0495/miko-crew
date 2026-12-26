@@ -23,7 +23,7 @@ function transcript(count: number) {
 }
 
 test("Observe reaches every row of a long history and crew, and never lists the retired session, even with its file kept", async () => {
-  const userDataDir = scratchDir("infinitary-observe-scale-");
+  const userDataDir = scratchDir("miko-crew-observe-scale-");
   const file = join(userDataDir, "main.jsonl");
   const retired = join(userDataDir, "supervision.jsonl");
   // Dogfood's history length; its last row is the one the end of the list shows.
@@ -55,7 +55,7 @@ test("Observe reaches every row of a long history and crew, and never lists the 
     const list = frame.locator("[data-observe-session-list]");
     await expect(scroller.getByText(observeTranscriptRow(rows - 1))).toBeInViewport();
     await expect(frame.locator('[data-observe-group="supervision"]')).toHaveCount(0);
-    expect(await page.evaluate(() => window.infinitary.observe.sessions())).not.toEqual(
+    expect(await page.evaluate(() => window.mikocrew.observe.sessions())).not.toEqual(
       expect.arrayContaining([expect.objectContaining({ id: "supervision" })]),
     );
     expect(readFileSync(retired, "utf8")).toBe(transcript(1));

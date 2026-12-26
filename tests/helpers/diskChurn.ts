@@ -29,7 +29,7 @@ for (let round = 0; ; round += 1) {
  * into a scratch folder after its test.
  */
 export async function churnDisk(): Promise<{ stop: () => Promise<void> }> {
-  const child = spawn(process.execPath, ["-e", CHURN, scratchDir("infinitary-disk-churn-")], {
+  const child = spawn(process.execPath, ["-e", CHURN, scratchDir("miko-crew-disk-churn-")], {
     stdio: ["ignore", "pipe", "inherit"],
   });
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));

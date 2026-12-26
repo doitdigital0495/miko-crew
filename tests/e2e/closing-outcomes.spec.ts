@@ -37,7 +37,7 @@ async function openClosing(app: LaunchedApp, task: { key: string; title: string 
 for (const kind of ["question", "operation"] as const) {
   // biome-ignore lint/correctness/noEmptyPattern: Playwright needs the fixture slot for testInfo; Electron owns the window.
   test(`closing ${kind} outcome`, async ({}, testInfo) => {
-    const userDataDir = scratchDir("infinitary-closing-outcome-");
+    const userDataDir = scratchDir("miko-crew-closing-outcome-");
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({
       db,
@@ -70,12 +70,12 @@ for (const kind of ["question", "operation"] as const) {
       let { activity, closing } = await openClosing(app, task);
       await expect(closing.locator("[data-record-whole]")).toHaveText(input.outcome);
       await regionShot(activity, testInfo.outputPath(`closing-${kind}.png`));
-      const before = await app.page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+      const before = await app.page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
       await app.close();
       app = await launchApp({ userDataDir, withMockProvider: true });
       ({ activity, closing } = await openClosing(app, task));
       await expect(closing.locator("[data-record-whole]")).toHaveText(input.outcome);
-      const after = await app.page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+      const after = await app.page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
       expect(after.timeline).toEqual(before.timeline);
       await testInfo.attach("closing-outcome", {
         body: Buffer.from(

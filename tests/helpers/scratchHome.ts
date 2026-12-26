@@ -12,7 +12,7 @@ import { scratchDir } from "./scratchDirs";
 export function withScratchHome<T>(read: (appData: string) => T): T {
   const names = ["HOME", "XDG_CONFIG_HOME", "APPDATA"] as const;
   const saved = Object.fromEntries(names.map((name) => [name, process.env[name]]));
-  const home = scratchDir("infinitary-scratch-home-");
+  const home = scratchDir("miko-crew-scratch-home-");
   process.env.HOME = home;
   process.env.XDG_CONFIG_HOME = join(home, ".config");
   process.env.APPDATA = join(home, "AppData", "Roaming");

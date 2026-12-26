@@ -52,7 +52,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * open Settings", for a first mate started by a command (docs/run.md,
  * "Control from another computer"), and INF-1352's plan, pieces 1 and 2, the
  * captain's answer one_rule=every-view: the same from a first mate with its
- * window. Promised result: from another computer's Infinitary, a card's Open
+ * window. Promised result: from another computer's Miko Crew, a card's Open
  * settings button opens Settings there; its Projects, Intelligence, Usage,
  * Automation and Integrations open by keys; a projects folder typed there is
  * checked and saved where the first mate lives; a Google sign-in started there
@@ -254,7 +254,7 @@ async function googleSignInFromHere(
     const paste = tab.locator("[data-integration-return-paste]");
     if (way === "caught") {
       await expect
-        .poll(() => page.evaluate(() => window.infinitary.devices.thisMac()))
+        .poll(() => page.evaluate(() => window.mikocrew.devices.thisMac()))
         .toMatchObject({ role: "view", signInReturn: { caught: true } });
       // 127.0.0.1 on this computer is VIEW_RETURN_HOST in the journey's two-computer play.
       back.hostname = VIEW_RETURN_HOST;
@@ -403,9 +403,7 @@ test("another computer controls a first mate with its window: a card's Settings 
   });
   try {
     const openedThere = await recordOpened(home.app);
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     view = await launchApp({ env: { INFINITARY_DEVICE_NAME: VIEW_NAME } });
     const opened = await recordOpened(view.app);
     await joinWith(view.page, invite.link);
@@ -464,7 +462,7 @@ test("another computer controls a first mate with its window: a card's Settings 
         .toBe("in-reach");
       // It is the first mate's computer, listed there and here.
       expect(
-        (await home.page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
+        (await home.page.evaluate(() => window.mikocrew.devices.list())).map(({ id }) => id),
       ).toContain(deviceId);
       const row = await selectDevice(page, deviceId);
       await expect(row).toBeVisible();
@@ -474,7 +472,7 @@ test("another computer controls a first mate with its window: a card's Settings 
       expect(await started.run.ended).toBe("removed");
       await expect(row).toHaveCount(0);
       expect(
-        (await home.page.evaluate(() => window.infinitary.devices.list())).map(({ id }) => id),
+        (await home.page.evaluate(() => window.mikocrew.devices.list())).map(({ id }) => id),
       ).not.toContain(deviceId);
     });
   } finally {

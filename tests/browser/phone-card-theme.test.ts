@@ -49,7 +49,7 @@ test("a phone card's body stands on the card's own surface in a dark theme and i
       },
     },
   };
-  await import("../../ios/Infinitary/CardRuntime/cardHost");
+  await import("../../ios/MikoCrew/CardRuntime/cardHost");
   document.body.style.cssText = `margin:0;background:${CARD}`;
 
   await window.phoneCard.mount({

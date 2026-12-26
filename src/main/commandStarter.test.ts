@@ -35,7 +35,7 @@ function starterFor(how: { packaged: boolean; isolated: boolean }) {
   return commandStarter({
     work,
     flavor: "dev",
-    dataDir: scratchDir("infinitary-command-starter-"),
+    dataDir: scratchDir("miko-crew-command-starter-"),
     switched: false,
     ...how,
   });
@@ -68,10 +68,10 @@ describe("which window starts the command", () => {
   // another data folder, and the window waited on it forever.
   it("starts none from an installed app whose home is not the account's own", () => {
     vi.stubEnv("INFINITARY_WINDOW_STARTS_RUN", "");
-    vi.stubEnv("CFFIXED_USER_HOME", scratchDir("infinitary-command-starter-home-"));
+    vi.stubEnv("CFFIXED_USER_HOME", scratchDir("miko-crew-command-starter-home-"));
     expect(starterFor({ packaged: true, isolated: false })).toBeNull();
     vi.stubEnv("CFFIXED_USER_HOME", "");
-    vi.stubEnv("HOME", scratchDir("infinitary-command-starter-home-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-command-starter-home-"));
     expect(starterFor({ packaged: true, isolated: false })).toBeNull();
   });
 

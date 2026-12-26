@@ -73,7 +73,7 @@ it("names the open model request, not an ended retry, after two overloaded answe
     }
     // The fourth request's reply has begun and its words never come.
   });
-  const root = scratchDir("infinitary-pi-retries-");
+  const root = scratchDir("miko-crew-pi-retries-");
   const store = join(root, "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");

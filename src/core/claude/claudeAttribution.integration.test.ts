@@ -72,7 +72,7 @@ afterEach(async () => {
  * that runs the SDK's query (or the one handed in).
  */
 function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
-  const home = scratchDir("infinitary-claude-attribution-home-");
+  const home = scratchDir("miko-crew-claude-attribution-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, maxRetries: 0, ...(client ? { client } : {}) },
@@ -99,7 +99,7 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
   const spec = crewmateSessionSpec(
-    appPathsFor(scratchDir("infinitary-claude-attribution-app-")),
+    appPathsFor(scratchDir("miko-crew-claude-attribution-app-")),
     {
       ...crewmateToolDelegate(),
       machineId: LOCAL_MACHINE_ID,

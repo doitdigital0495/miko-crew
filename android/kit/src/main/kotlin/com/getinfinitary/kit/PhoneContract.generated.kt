@@ -56,14 +56,14 @@ object PhoneContract {
     const val androidSystem = "android-system"
     const val phoneSceneLevel = "phone-scene-level"
     const val takeBackWindowMs: Double = 60000.0
-    const val cards = "inf:cards:list"
-    const val feed = "inf:feed:recent"
+    const val cards = "miko:cards:list"
+    const val feed = "miko:feed:recent"
     val hereWords = listOf("This computer", "this computer")
     const val placeThis = "placeThisComputer"
     const val placeHere = "placeHere"
-    const val welcomeBodyMark = "data-inf-app-body=\"welcome\""
+    const val welcomeBodyMark = "data-miko-app-body=\"welcome\""
     const val welcomeTitle = "How we work"
-    const val cardWordsMark = "data-inf-card-words"
+    const val cardWordsMark = "data-miko-card-words"
     const val saidList = "[list]"
     const val placeOn = "placeOn"
 }
@@ -96,23 +96,23 @@ enum class FeedChange(val raw: String) {
 }
 
 enum class PhoneCardRequest(val raw: String) {
-    `act`("inf:cards:act"),
-    `close`("inf:cards:close"),
-    `seen`("inf:cards:seen"),
-    `seenUpdate`("inf:cards:seen-update"),
-    `thread`("inf:cards:thread"),
-    `past`("inf:cards:past"),
-    `reply`("inf:cards:reply"),
-    `picture`("inf:cards:picture"),
-    `typeface`("inf:cards:typeface"),
-    `media`("inf:cards:media"),
-    `data`("inf:cards:data"),
-    `log`("inf:cards:log"),
-    `minimize`("inf:cards:minimize"),
-    `noteDone`("inf:cards:note-done"),
-    `drafts`("inf:cards:drafts"),
-    `draft`("inf:cards:draft"),
-    `file`("inf:cards:file"),
+    `act`("miko:cards:act"),
+    `close`("miko:cards:close"),
+    `seen`("miko:cards:seen"),
+    `seenUpdate`("miko:cards:seen-update"),
+    `thread`("miko:cards:thread"),
+    `past`("miko:cards:past"),
+    `reply`("miko:cards:reply"),
+    `picture`("miko:cards:picture"),
+    `typeface`("miko:cards:typeface"),
+    `media`("miko:cards:media"),
+    `data`("miko:cards:data"),
+    `log`("miko:cards:log"),
+    `minimize`("miko:cards:minimize"),
+    `noteDone`("miko:cards:note-done"),
+    `drafts`("miko:cards:drafts"),
+    `draft`("miko:cards:draft"),
+    `file`("miko:cards:file"),
     ;
 
     val changes: Boolean
@@ -127,67 +127,67 @@ enum class PhoneCardRequest(val raw: String) {
 }
 
 enum class PhoneRequest(val raw: String) {
-    `converse`("inf:converse"),
-    `lastTurn`("inf:conversation:last-turn"),
-    `board`("inf:tasks:board"),
-    `conversation`("inf:conversation:thread"),
-    `detail`("inf:tasks:detail"),
-    `search`("inf:tasks:search"),
-    `crew`("inf:tasks:crewmate"),
-    `live`("inf:tasks:crewmate:live"),
-    `result`("inf:tasks:crewmate:result"),
-    `run`("inf:task:run"),
-    `pin`("inf:task:pin"),
-    `steer`("inf:task:steer"),
-    `interrupt`("inf:task:interrupt"),
-    `notifications`("inf:settings:notifications:get"),
-    `conversationState`("inf:conversation:state"),
-    `computers`("inf:computers:presence"),
-    `secretApprovals`("inf:secrets:approvals"),
-    `secretEnroll`("inf:secrets:enroll"),
-    `secretDecide`("inf:secrets:decide"),
-    `secretKeep`("inf:secrets:keep"),
-    `secretBring`("inf:secrets:bring"),
-    `integrations`("inf:integrations:list"),
-    `signIn`("inf:integrations:sign-in"),
-    `signInReturn`("inf:integrations:sign-in-return"),
-    `signInCancel`("inf:integrations:sign-in-cancel"),
-    `integrationRemove`("inf:integrations:remove"),
-    `keepClient`("inf:integrations:client"),
-    `integrationCheck`("inf:integrations:check"),
-    `accounts`("inf:accounts:list"),
-    `quota`("inf:quota:snapshot"),
-    `providers`("inf:auth:providers"),
-    `devicesShown`("inf:devices:shown"),
-    `deviceSignIns`("inf:devices:sign-ins"),
-    `firstmateAccount`("inf:settings:firstmate-account:get"),
-    `automations`("inf:automation:list"),
-    `automationHistory`("inf:automation:history"),
-    `automationPreview`("inf:automation:preview"),
-    `automationProjects`("inf:projects:list"),
-    `automationApply`("inf:automation:apply"),
-    `automationState`("inf:automation:state"),
-    `automationPauseAll`("inf:automation:pause-all"),
-    `automationSave`("inf:automation:save"),
-    `usageSummary`("inf:usage:summary"),
-    `projects`("inf:repos:list"),
-    `projectsFolder`("inf:repos:folder"),
-    `projectConfigure`("inf:repos:configure"),
-    `runbooks`("inf:settings:runbooks:get"),
-    `runbookSet`("inf:settings:runbooks:set"),
-    `homeUpdate`("inf:home-update:status"),
-    `homeUpdateInstall`("inf:home-update:install"),
-    `homeUpdateLater`("inf:home-update:later"),
-    `devicesPush`("inf:devices:push"),
-    `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
-    `takeBack`("inf:conversation:take-back"),
-    `crewGrouping`("inf:settings:crew-grouping:get"),
-    `crewGroupingSet`("inf:settings:crew-grouping:set"),
-    `ownThemes`("inf:settings:own-themes:get"),
-    `sentPicture`("inf:pictures:sent"),
-    `firstRun`("inf:app:first-run"),
-    `viewAnswer`("inf:view:answer"),
-    `devicesAddedAddressAdd`("inf:devices:added-address:add"),
+    `converse`("miko:converse"),
+    `lastTurn`("miko:conversation:last-turn"),
+    `board`("miko:tasks:board"),
+    `conversation`("miko:conversation:thread"),
+    `detail`("miko:tasks:detail"),
+    `search`("miko:tasks:search"),
+    `crew`("miko:tasks:crewmate"),
+    `live`("miko:tasks:crewmate:live"),
+    `result`("miko:tasks:crewmate:result"),
+    `run`("miko:task:run"),
+    `pin`("miko:task:pin"),
+    `steer`("miko:task:steer"),
+    `interrupt`("miko:task:interrupt"),
+    `notifications`("miko:settings:notifications:get"),
+    `conversationState`("miko:conversation:state"),
+    `computers`("miko:computers:presence"),
+    `secretApprovals`("miko:secrets:approvals"),
+    `secretEnroll`("miko:secrets:enroll"),
+    `secretDecide`("miko:secrets:decide"),
+    `secretKeep`("miko:secrets:keep"),
+    `secretBring`("miko:secrets:bring"),
+    `integrations`("miko:integrations:list"),
+    `signIn`("miko:integrations:sign-in"),
+    `signInReturn`("miko:integrations:sign-in-return"),
+    `signInCancel`("miko:integrations:sign-in-cancel"),
+    `integrationRemove`("miko:integrations:remove"),
+    `keepClient`("miko:integrations:client"),
+    `integrationCheck`("miko:integrations:check"),
+    `accounts`("miko:accounts:list"),
+    `quota`("miko:quota:snapshot"),
+    `providers`("miko:auth:providers"),
+    `devicesShown`("miko:devices:shown"),
+    `deviceSignIns`("miko:devices:sign-ins"),
+    `firstmateAccount`("miko:settings:firstmate-account:get"),
+    `automations`("miko:automation:list"),
+    `automationHistory`("miko:automation:history"),
+    `automationPreview`("miko:automation:preview"),
+    `automationProjects`("miko:projects:list"),
+    `automationApply`("miko:automation:apply"),
+    `automationState`("miko:automation:state"),
+    `automationPauseAll`("miko:automation:pause-all"),
+    `automationSave`("miko:automation:save"),
+    `usageSummary`("miko:usage:summary"),
+    `projects`("miko:repos:list"),
+    `projectsFolder`("miko:repos:folder"),
+    `projectConfigure`("miko:repos:configure"),
+    `runbooks`("miko:settings:runbooks:get"),
+    `runbookSet`("miko:settings:runbooks:set"),
+    `homeUpdate`("miko:home-update:status"),
+    `homeUpdateInstall`("miko:home-update:install"),
+    `homeUpdateLater`("miko:home-update:later"),
+    `devicesPush`("miko:devices:push"),
+    `devicesPhoneTailscale`("miko:devices:phone-tailscale"),
+    `takeBack`("miko:conversation:take-back"),
+    `crewGrouping`("miko:settings:crew-grouping:get"),
+    `crewGroupingSet`("miko:settings:crew-grouping:set"),
+    `ownThemes`("miko:settings:own-themes:get"),
+    `sentPicture`("miko:pictures:sent"),
+    `firstRun`("miko:app:first-run"),
+    `viewAnswer`("miko:view:answer"),
+    `devicesAddedAddressAdd`("miko:devices:added-address:add"),
     ;
 
     val changes: Boolean
@@ -554,7 +554,7 @@ enum class PhoneDiagnosticEvent(val raw: String) {
     ;
 
     companion object {
-        const val request = "inf:settings:sharing:phone"
+        const val request = "miko:settings:sharing:phone"
         const val change = "phone-diagnostics"
         fun of(raw: String): PhoneDiagnosticEvent? = entries.firstOrNull { it.raw == raw }
     }
@@ -615,14 +615,14 @@ object PhoneGoogleWords {
     data class Item(val name: String?, val text: String)
     data class Group(val heading: String, val items: List<Item>)
     const val noticeTitle = "Before you connect Google"
-    const val noticeLead = "Read what Infinitary uses from your Google account and where it goes. Google's sign-in page opens only after you accept."
+    const val noticeLead = "Read what Miko Crew uses from your Google account and where it goes. Google's sign-in page opens only after you accept."
     val noticeGroups: List<Group> =
         listOf(
-            Group("What Infinitary uses", listOf(Item("Gmail", "The senders, recipients, subjects, dates, labels and text of your messages and drafts, and the names, types and sizes of attachments. A crewmate can save an attachment into its task's folder."), Item("Calendar", "Your calendars, their events with titles, times, places, descriptions and guests, and the times you are busy."), Item("Drive", "The names, types, owners, sizes and links of your files, who can open them, their comments and versions, and the content of each file the crew reads. A crewmate can save a file into its task's folder, make, copy, rename and move files, upload a new version, and make Google Docs and Sheets and change their text and cells. Infinitary asks for all of Drive, which could also delete files for good; no action of Infinitary's does that."), Item(null, "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends, person it invites, invitation it answers, file it shares, comment it replies to and file it asks access to waits for your approval. Moving mail or files to the trash, deleting events and clearing cells are off until you turn them on. Google asks you itself before Infinitary reads or changes what others own or see, an event made or changed with guests included; labels, drafts and changes to your own events, files, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations."))),
-            Group("Where it goes", listOf(Item("Your AI provider", "What your first mate and crew read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations."), Item("Other computers", "If another computer runs your first mate's work, the results that work needs reach it over Infinitary's encrypted connection and stay in its saved conversations for the same 30 days. Your Google sign-in stays on this computer."), Item("Saved task records", "What your first mate and crew read stays in their saved conversations for 30 days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or 30 days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the 30 days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer."))),
-            Group("Messages written to mislead", listOf(Item("What Infinitary does", "Anyone can send you words written to steer an AI, or share a file with them. Infinitary hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions."), Item("What it cannot stop", "A message can still mislead an AI model. A crewmate can reach the internet without asking you, so a misled crewmate could send what it read elsewhere."))),
+            Group("What Miko Crew uses", listOf(Item("Gmail", "The senders, recipients, subjects, dates, labels and text of your messages and drafts, and the names, types and sizes of attachments. A crewmate can save an attachment into its task's folder."), Item("Calendar", "Your calendars, their events with titles, times, places, descriptions and guests, and the times you are busy."), Item("Drive", "The names, types, owners, sizes and links of your files, who can open them, their comments and versions, and the content of each file the crew reads. A crewmate can save a file into its task's folder, make, copy, rename and move files, upload a new version, and make Google Docs and Sheets and change their text and cells. Miko Crew asks for all of Drive, which could also delete files for good; no action of Miko Crew's does that."), Item(null, "Miko Crew uses them only to do what you ask and to run the rules you turn on. Each message it sends, person it invites, invitation it answers, file it shares, comment it replies to and file it asks access to waits for your approval. Moving mail or files to the trash, deleting events and clearing cells are off until you turn them on. Google asks you itself before Miko Crew reads or changes what others own or see, an event made or changed with guests included; labels, drafts and changes to your own events, files, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations."))),
+            Group("Where it goes", listOf(Item("Your AI provider", "What your first mate and crew read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations."), Item("Other computers", "If another computer runs your first mate's work, the results that work needs reach it over Miko Crew's encrypted connection and stay in its saved conversations for the same 30 days. Your Google sign-in stays on this computer."), Item("Saved task records", "What your first mate and crew read stays in their saved conversations for 30 days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or 30 days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the 30 days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer."))),
+            Group("Messages written to mislead", listOf(Item("What Miko Crew does", "Anyone can send you words written to steer an AI, or share a file with them. Miko Crew hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions."), Item("What it cannot stop", "A message can still mislead an AI model. A crewmate can reach the internet without asking you, so a misled crewmate could send what it read elsewhere."))),
         )
-    const val noticeClosing = "Infinitary runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Infinitary to train AI models."
+    const val noticeClosing = "Miko Crew runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Miko Crew to train AI models."
     const val accept = "Accept and continue to Google"
     const val cancel = "Cancel"
     val waiting: String
@@ -644,59 +644,59 @@ object PhoneGoogleWords {
 }
 
 enum class PhonePanelRequest(val raw: String) {
-    `automationHistory`("inf:automation:history"),
-    `automationKept`("inf:automation:kept"),
-    `automationList`("inf:automation:list"),
-    `automationNotes`("inf:automation:notes"),
-    `batchesList`("inf:batches:list"),
-    `cardsList`("inf:cards:list"),
-    `computersResources`("inf:computers:resources"),
-    `crewCounts`("inf:crew:counts"),
-    `feedRecent`("inf:feed:recent"),
-    `forgesChanges`("inf:forges:changes"),
-    `knowledgeCollections`("inf:knowledge:collections"),
-    `knowledgeConcepts`("inf:knowledge:concepts"),
-    `knowledgeDirection`("inf:knowledge:direction"),
-    `knowledgeDirections`("inf:knowledge:directions"),
-    `knowledgeEntry`("inf:knowledge:entry"),
-    `knowledgeFindings`("inf:knowledge:findings"),
-    `knowledgeGraph`("inf:knowledge:graph"),
-    `knowledgeRefs`("inf:knowledge:refs"),
-    `knowledgeUses`("inf:knowledge:uses"),
-    `pluginsAppPanelFiles`("inf:plugins:app-panel-files"),
-    `pluginsAppPanels`("inf:plugins:app-panels"),
-    `pluginsAskAgain`("inf:plugins:ask-again"),
-    `pluginsAskFirstmate`("inf:plugins:ask-firstmate"),
-    `pluginsDb`("inf:plugins:db"),
-    `pluginsFetch`("inf:plugins:fetch"),
-    `pluginsFiles`("inf:plugins:files"),
-    `pluginsIntegrations`("inf:plugins:integrations"),
-    `pluginsInvoke`("inf:plugins:invoke"),
-    `pluginsKeptFile`("inf:plugins:kept-file"),
-    `pluginsLibrary`("inf:plugins:library"),
-    `pluginsPersonalList`("inf:plugins:personal:list"),
-    `pluginsRetry`("inf:plugins:retry"),
-    `pluginsSettingsChange`("inf:plugins:settings:change"),
-    `pluginsUpdate`("inf:plugins:update"),
-    `projectsList`("inf:projects:list"),
-    `quotaSnapshot`("inf:quota:snapshot"),
-    `reposList`("inf:repos:list"),
-    `settingsCurrent`("inf:settings:current"),
-    `shellPreferences`("inf:shell:preferences"),
-    `sqlQuery`("inf:sql:query"),
-    `taskPin`("inf:task:pin"),
-    `taskRun`("inf:task:run"),
-    `tasksBoard`("inf:tasks:board"),
-    `tasksCrewmate`("inf:tasks:crewmate"),
-    `tasksCrewmateLive`("inf:tasks:crewmate:live"),
-    `tasksDetail`("inf:tasks:detail"),
-    `tasksKeys`("inf:tasks:keys"),
-    `tasksSearch`("inf:tasks:search"),
-    `usageReporting`("inf:usage:reporting"),
-    `usageSummary`("inf:usage:summary"),
-    `usageTaskCosts`("inf:usage:task-costs"),
-    `usageTasks`("inf:usage:tasks"),
-    `usageWrapped`("inf:usage:wrapped"),
+    `automationHistory`("miko:automation:history"),
+    `automationKept`("miko:automation:kept"),
+    `automationList`("miko:automation:list"),
+    `automationNotes`("miko:automation:notes"),
+    `batchesList`("miko:batches:list"),
+    `cardsList`("miko:cards:list"),
+    `computersResources`("miko:computers:resources"),
+    `crewCounts`("miko:crew:counts"),
+    `feedRecent`("miko:feed:recent"),
+    `forgesChanges`("miko:forges:changes"),
+    `knowledgeCollections`("miko:knowledge:collections"),
+    `knowledgeConcepts`("miko:knowledge:concepts"),
+    `knowledgeDirection`("miko:knowledge:direction"),
+    `knowledgeDirections`("miko:knowledge:directions"),
+    `knowledgeEntry`("miko:knowledge:entry"),
+    `knowledgeFindings`("miko:knowledge:findings"),
+    `knowledgeGraph`("miko:knowledge:graph"),
+    `knowledgeRefs`("miko:knowledge:refs"),
+    `knowledgeUses`("miko:knowledge:uses"),
+    `pluginsAppPanelFiles`("miko:plugins:app-panel-files"),
+    `pluginsAppPanels`("miko:plugins:app-panels"),
+    `pluginsAskAgain`("miko:plugins:ask-again"),
+    `pluginsAskFirstmate`("miko:plugins:ask-firstmate"),
+    `pluginsDb`("miko:plugins:db"),
+    `pluginsFetch`("miko:plugins:fetch"),
+    `pluginsFiles`("miko:plugins:files"),
+    `pluginsIntegrations`("miko:plugins:integrations"),
+    `pluginsInvoke`("miko:plugins:invoke"),
+    `pluginsKeptFile`("miko:plugins:kept-file"),
+    `pluginsLibrary`("miko:plugins:library"),
+    `pluginsPersonalList`("miko:plugins:personal:list"),
+    `pluginsRetry`("miko:plugins:retry"),
+    `pluginsSettingsChange`("miko:plugins:settings:change"),
+    `pluginsUpdate`("miko:plugins:update"),
+    `projectsList`("miko:projects:list"),
+    `quotaSnapshot`("miko:quota:snapshot"),
+    `reposList`("miko:repos:list"),
+    `settingsCurrent`("miko:settings:current"),
+    `shellPreferences`("miko:shell:preferences"),
+    `sqlQuery`("miko:sql:query"),
+    `taskPin`("miko:task:pin"),
+    `taskRun`("miko:task:run"),
+    `tasksBoard`("miko:tasks:board"),
+    `tasksCrewmate`("miko:tasks:crewmate"),
+    `tasksCrewmateLive`("miko:tasks:crewmate:live"),
+    `tasksDetail`("miko:tasks:detail"),
+    `tasksKeys`("miko:tasks:keys"),
+    `tasksSearch`("miko:tasks:search"),
+    `usageReporting`("miko:usage:reporting"),
+    `usageSummary`("miko:usage:summary"),
+    `usageTaskCosts`("miko:usage:task-costs"),
+    `usageTasks`("miko:usage:tasks"),
+    `usageWrapped`("miko:usage:wrapped"),
     ;
 
     val changes: Boolean
@@ -707,7 +707,7 @@ enum class PhonePanelRequest(val raw: String) {
 
     companion object {
         /** The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own. */
-        val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pushes: Set<String> = setOf("miko:cards", "miko:computers:resources", "miko:event", "miko:forges", "miko:plugins:app-panels", "miko:plugins:db", "miko:plugins:personal", "miko:quota", "miko:shell:preferences", "miko:tasks", "miko:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
@@ -738,7 +738,7 @@ object PhoneStandbyContract {
     const val change = "standby-phone"
     const val path = "/phone"
     const val maxFrameBytes = 65536
-    const val offer = "inf:standby:offer"
-    const val takeOver = "inf:standby:take-over"
-    const val routes = "inf:home:routes"
+    const val offer = "miko:standby:offer"
+    const val takeOver = "miko:standby:take-over"
+    const val routes = "miko:home:routes"
 }

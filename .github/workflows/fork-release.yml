@@ -210,8 +210,6 @@ jobs:
       ref: ${{ needs.resolve.outputs.source_commit }}
       version: ${{ needs.resolve.outputs.version }}
       hosted: true
-      # The fork's releases show the name in packaging/brand.json (docs/fork-brand.md).
-      brand: true
       # The fork's download address is on its own tailnet, which GitHub's
       # machines never join (docs/alpha.md, "Fork releases").
       release_source_unreachable: true
@@ -229,7 +227,6 @@ jobs:
       # is set the call builds and checks the installer on hosted Windows and
       # skips them (docs/alpha.md, "Fork releases").
       hosted: ${{ vars.WINDOWS_CLEAN_RUNNER == '' }}
-      brand: true
 
   windows-update:
     name: Manual request · Windows update check
@@ -275,6 +272,8 @@ jobs:
             android/app/debug.keystore
             scripts/android-alignment.ts
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json
@@ -311,15 +310,11 @@ jobs:
         name: Work out the version code
         run: echo "version_code=$(node .release-tooling/scripts/fork-release.ts android-version-code --version "$VERSION")" >> "$GITHUB_OUTPUT"
 
-      # The label and strings the Gradle build packs take the name here, in this disposable checkout.
-      - name: Apply the name setting to packed text
-        run: node scripts/brand.ts pack
-
       - name: Build the release app
         working-directory: android
         env:
           VERSION_CODE: ${{ steps.code.outputs.version_code }}
-        run: ./gradlew --stacktrace :app:assembleRelease "-Pinfinitary.versionCode=$VERSION_CODE" "-Pinfinitary.versionName=$VERSION" -Pinfinitary.signWith=debug
+        run: ./gradlew --stacktrace :app:assembleRelease "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$VERSION" -Pmikocrew.signWith=debug
 
       - name: Check the built file
         run: |
@@ -330,6 +325,8 @@ jobs:
             --keystore .release-tooling/android/app/debug.keystore \
             --mapping android/app/build/outputs/mapping/release/mapping.txt
           node .release-tooling/scripts/android-alignment.ts android/app/build/outputs/apk/release/app-release.apk
+          # An old name nobody allowed fails the build (docs/fork-brand.md, "The packed check").
+          node .release-tooling/scripts/packed-names.ts android/app/build/outputs/apk/release/app-release.apk
 
       - id: keep
         name: Name the file for the release
@@ -478,6 +475,8 @@ jobs:
             .github/actions/linux-packages/
             scripts/linux-package-sums.ts
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json
@@ -600,7 +599,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          # The release's title and download names come from the name setting.
+          # The release's title and download names come from packaging/brand.json.
           eval "$(node .release-tooling/scripts/fork-release.ts brand-env)"
           # contents: write sees draft releases too, so refuse any duplicate tag before creating.
           EXISTING_RELEASES="$(gh api --paginate "repos/${REPOSITORY}/releases" --jq '.[].tag_name')"
@@ -728,6 +727,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             scripts/fork-release.ts
+            scripts/name-rules.ts
+            scripts/packed-names.ts
             src/shared/semver.ts
             src/shared/brand.ts
             packaging/brand.json

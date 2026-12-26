@@ -48,8 +48,8 @@ export function useHomeCustomDefinitions(active: boolean): Map<string, CustomHom
     let live = true;
     const read = () =>
       void Promise.all([
-        window.infinitary.accounts.custom.list(),
-        window.infinitary.accounts.custom.file().catch(() => undefined),
+        window.mikocrew.accounts.custom.list(),
+        window.mikocrew.accounts.custom.file().catch(() => undefined),
       ])
         .then(([views, file]) => {
           if (!live) return;
@@ -63,7 +63,7 @@ export function useHomeCustomDefinitions(active: boolean): Map<string, CustomHom
         .catch(() => {});
     read();
     const timer = setInterval(read, 3000);
-    const off = window.infinitary.models.onChanged(read);
+    const off = window.mikocrew.models.onChanged(read);
     return () => {
       live = false;
       clearInterval(timer);
@@ -126,7 +126,7 @@ export function CustomConnection({
   onEdit?: () => void;
   onSaved?: () => void;
   onSetEnabled: (enabled: boolean) => void;
-  /** Why Pause is off while that computer's Infinitary cannot take it yet. */
+  /** Why Pause is off while that computer's Miko Crew cannot take it yet. */
   pauseOff?: string;
   /** Its Use on as that computer said it, and how to change it (docs/subscriptions-tab.md, "Use on"). */
   useOn?: { current: readonly string[] | undefined; offer: UseOnOffer };
@@ -525,9 +525,9 @@ export function CustomApiAccountsSection() {
   const refresh = useCallback(() => {
     void useShellStore.getState().loadFirstRun();
     void Promise.all([
-      window.infinitary.accounts.custom.list(),
-      window.infinitary.accounts.list(),
-      window.infinitary.settings.getFirstmateModel(),
+      window.mikocrew.accounts.custom.list(),
+      window.mikocrew.accounts.list(),
+      window.mikocrew.settings.getFirstmateModel(),
     ])
       .then(([custom, accounts, selected]) => {
         setViews(custom);
@@ -535,15 +535,15 @@ export function CustomApiAccountsSection() {
         if (!choosing.current) setChosen(selected);
       })
       .catch(() => setError(m.accountsCustomApiListFailed()));
-    window.infinitary.quota.snapshot().then(setSnapshot, () => {});
+    window.mikocrew.quota.snapshot().then(setSnapshot, () => {});
     // On its own: a home too old to read a connection file still lists every connection.
-    window.infinitary.accounts.custom.file().then(setFile, () => setFile(undefined));
+    window.mikocrew.accounts.custom.file().then(setFile, () => setFile(undefined));
   }, []);
   useEffect(() => {
     refresh();
     const timer = setInterval(refresh, 3000);
     // A connection saved from Add appears at once, not at the next poll.
-    const off = window.infinitary.models.onChanged(refresh);
+    const off = window.mikocrew.models.onChanged(refresh);
     return () => {
       clearInterval(timer);
       off();
@@ -638,7 +638,7 @@ export function CustomApiAccountsSection() {
             {...(fromFile?.definition ? { onEdit: () => setApproving(view) } : {})}
             onSaved={refresh}
             onSetEnabled={(enabled) =>
-              void window.infinitary.accounts
+              void window.mikocrew.accounts
                 .setEnabled(accountId, enabled)
                 .then(refresh)
                 .catch(failed(m.accountsCustomApiChangeFailed()))
@@ -647,7 +647,7 @@ export function CustomApiAccountsSection() {
               warning: m.accountsCustomApiDisconnectWarning(),
               label: m.accountsCustomApiStopAndDisconnect(),
               run: () =>
-                void window.infinitary.accounts
+                void window.mikocrew.accounts
                   .remove(accountId)
                   .then(refresh)
                   .catch(failed(m.accountsCustomApiDisconnectFailed())),
@@ -672,7 +672,7 @@ export function CustomApiAccountsSection() {
                     const before = chosen;
                     choosing.current = true;
                     setChosen({ provider, id: model.id });
-                    void window.infinitary.settings
+                    void window.mikocrew.settings
                       .setFirstmateModel({ provider, id: model.id })
                       .then(setChosen, (caught: unknown) => {
                         setChosen(before);
@@ -690,7 +690,7 @@ export function CustomApiAccountsSection() {
             {...(accountId
               ? {
                   budget: (budget: AccountBudget | null) =>
-                    window.infinitary.accounts.setBudget(accountId, budget).then(refresh),
+                    window.mikocrew.accounts.setBudget(accountId, budget).then(refresh),
                 }
               : {})}
             useOn={{
@@ -698,7 +698,7 @@ export function CustomApiAccountsSection() {
               offer: {
                 projects: choicesForUseOn(useOnProjects, account?.useOn),
                 onSave: (projects) =>
-                  window.infinitary.accounts.setUseOn(accountId, projects).then(refresh),
+                  window.mikocrew.accounts.setUseOn(accountId, projects).then(refresh),
               },
             }}
           >

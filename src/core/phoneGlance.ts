@@ -8,7 +8,7 @@ import { cutText } from "@shared/textCut";
  * What a sealed push tells the phone's Home Screen widget of this computer
  * (docs/phone-push.md, "What the widget is told"; INF-7404's approved plan,
  * piece 3): the record the phone's own app writes from the same board and
- * cards (`PhoneGlance.of`, ios/Infinitary/InfinitaryKit/.../PhoneGlanceFacts.swift),
+ * cards (`PhoneGlance.of`, ios/MikoCrew/MikoCrewKit/.../PhoneGlanceFacts.swift),
  * so the widget draws the same facts whichever wrote them last.
  */
 

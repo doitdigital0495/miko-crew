@@ -32,7 +32,7 @@ function findingCard(
     .join("");
   return {
     title: "Review of INF-6521: one question waits",
-    body: `<p>The change keeps words the captain placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-inf-write-in> Something else</label></fieldset>`,
+    body: `<p>The change keeps words the captain placed.</p><fieldset><legend>${legend}</legend>${options}<label><input type="radio" name="${QUESTION}" value="other" data-miko-write-in> Something else</label></fieldset>`,
     actions: [
       { id: "send", label: "Send my answer", default: true },
       { id: "not-now", label: "Not now", declines: true },

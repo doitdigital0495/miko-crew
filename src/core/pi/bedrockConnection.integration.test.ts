@@ -47,8 +47,8 @@ const MODEL =
 let tls: ReturnType<typeof customApiCaFixture>;
 let profileDir: string;
 beforeAll(() => {
-  tls = customApiCaFixture(scratchDir("infinitary-bedrock-address-tls-"));
-  profileDir = scratchDir("infinitary-bedrock-address-profile-");
+  tls = customApiCaFixture(scratchDir("miko-crew-bedrock-address-tls-"));
+  profileDir = scratchDir("miko-crew-bedrock-address-profile-");
   writeFileSync(
     join(profileDir, "credentials"),
     `[fixture]\naws_access_key_id=${PROFILE_KEY_ID}\naws_secret_access_key=disposable-profile-secret\n`,
@@ -177,7 +177,7 @@ const type =
 const approve: Answer = pick(m.bedrockSignInSend());
 
 function vaultWith(options: { claudeSetup?: () => Promise<BedrockClaudeSetup | undefined> } = {}) {
-  return AccountVault.create(appPathsFor(scratchDir("infinitary-bedrock-address-")), {
+  return AccountVault.create(appPathsFor(scratchDir("miko-crew-bedrock-address-")), {
     pi: new PiAccountBackend({
       bedrockResolve: resolve,
       ...(options.claudeSetup ? { bedrockClaudeSetup: options.claudeSetup } : {}),
@@ -366,7 +366,7 @@ describe("every Amazon Bedrock connection", () => {
   it("trusts this computer's certificate list at AWS's own address too", async () => {
     // AWS's address over HTTP/2, as the stock stream reaches it, here a local
     // stand-in on 127.0.0.1 whose authority only the stand-in trusted list holds.
-    const aws = collectorTlsFixture(scratchDir("infinitary-bedrock-aws-tls-"));
+    const aws = collectorTlsFixture(scratchDir("miko-crew-bedrock-aws-tls-"));
     let streams = 0;
     const server = createSecureServer(
       { cert: aws.serverCert, key: aws.serverKey },
@@ -380,8 +380,8 @@ describe("every Amazon Bedrock connection", () => {
     onTestFinished(() => new Promise<void>((done) => server.close(() => done())));
     const baseUrl = `https://127.0.0.1:${(server.address() as AddressInfo).port}`;
     const runtime = await createModelRuntime({
-      authPath: join(scratchDir("infinitary-bedrock-aws-"), "auth.json"),
-      modelsPath: join(scratchDir("infinitary-bedrock-aws-models-"), "models.json"),
+      authPath: join(scratchDir("miko-crew-bedrock-aws-"), "auth.json"),
+      modelsPath: join(scratchDir("miko-crew-bedrock-aws-models-"), "models.json"),
     });
     const stock = runtime.getProvider(BEDROCK_PROVIDER_ID);
     const model = stock?.getModels().find(({ id }) => id === MODEL);

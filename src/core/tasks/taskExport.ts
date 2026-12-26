@@ -51,7 +51,7 @@ import type { SavedSpecification } from "../storage/taskSpecificationStore";
  */
 
 export const TASK_EXPORT_FORMAT = "infinitary-tasks/1";
-/** The same lines as Firstmate 3000 named them before the Infinitary rename: still imported. */
+/** The same lines as Firstmate 3000 named them before the Miko Crew rename: still imported. */
 const OLDER_TASK_EXPORT_FORMAT = "fm3000-tasks/1";
 
 const nullableNumber = z.number().nullable();

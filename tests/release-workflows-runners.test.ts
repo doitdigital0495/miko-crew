@@ -259,7 +259,7 @@ describe("each Mac job's kind", () => {
     [
       "journeys.yml",
       "affected-journeys",
-      { inputs: {}, needs: { "choose-journeys": { outputs: { "project-mac": "true" } } } },
+      { inputs: {}, matrix: { projectMac: true } },
       "journeys",
       "mini-mac-any",
     ],
@@ -503,14 +503,11 @@ describe("each Mac job's kind", () => {
               // A run of this project itself, never an outside pull request.
               github: {},
               vars,
-              matrix,
-              inputs: {},
               // A journey request's part bound for the project's Mac; any
               // other part runs on GitHub's macos-15, which needs no kind.
-              needs: {
-                ...publishing(true),
-                "choose-journeys": { outputs: { "project-mac": "true" } },
-              },
+              matrix: { projectMac: true, ...matrix },
+              inputs: {},
+              needs: publishing(true),
             });
           const before = runner({ ...today, MAC_QUEUES: "{}" });
           const configured = runner({ ...today, MAC_QUEUES: JSON.stringify(queues) });

@@ -75,7 +75,7 @@ async function ringSize(page: Page): Promise<number> {
 
 /** The core's own crew counts: the ring follows these. */
 function crewCounts(page: Page) {
-  return page.evaluate(() => window.infinitary.crew.counts());
+  return page.evaluate(() => window.mikocrew.crew.counts());
 }
 
 async function send(page: Page, text: string): Promise<void> {
@@ -103,8 +103,8 @@ async function evidence(page: Page, name: string, picture = true): Promise<void>
   const state = {
     label: await crewLabel(page),
     pixels,
-    counts: await page.evaluate(() => window.infinitary.crew.counts()),
-    tasks: (await page.evaluate(() => window.infinitary.tasks.board())).tasks,
+    counts: await page.evaluate(() => window.mikocrew.crew.counts()),
+    tasks: (await page.evaluate(() => window.mikocrew.tasks.board())).tasks,
   };
   const statePath = test.info().outputPath(`${name}.json`);
   writeFileSync(statePath, JSON.stringify(state, null, 2));
@@ -123,7 +123,7 @@ test.beforeEach(async () => {
   const { page } = launched;
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await waitForFirstmateIdle(page);
-  expect((await page.evaluate(() => window.infinitary.tasks.board())).tasks).toEqual([]);
+  expect((await page.evaluate(() => window.mikocrew.tasks.board())).tasks).toEqual([]);
   await expect.poll(() => ringSize(page)).toBe(0);
   expect((await paint(page)).count).toBe(0);
   await evidence(page, "fresh", false);

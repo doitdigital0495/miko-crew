@@ -21,7 +21,7 @@ function linkThere(sent: { channel: string; args: unknown }[] = [], firstSteer =
     callbacks: undefined,
     order: async (channel: string, args: unknown) => {
       sent.push({ channel, args });
-      return (channel === "inf:session:steer" ? { delivered: true } : { turn: 1 }) as never;
+      return (channel === "miko:session:steer" ? { delivered: true } : { turn: 1 }) as never;
     },
     inReach: () => true,
     takesIdleLetGo: () => true,
@@ -153,7 +153,7 @@ describe("a steer first, asked of a computer that runs work", () => {
     await sessionThere(linkThere(sent, true)).steerFirst("Recover the fold.");
     await sessionThere(linkThere(sent, false)).steerFirst("Recover the fold.");
     const firsts = sent
-      .filter((order) => order.channel === "inf:session:steer")
+      .filter((order) => order.channel === "miko:session:steer")
       .map((order) => (order.args as [{ first?: true; text: string }])[0]);
     expect(firsts.map((args) => [args.text, args.first])).toEqual([
       ["Recover the fold.", true],

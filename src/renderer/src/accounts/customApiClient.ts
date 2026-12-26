@@ -20,18 +20,18 @@ export type CustomApiClient = {
 };
 
 export const hereClient: CustomApiClient = {
-  profiles: () => window.infinitary.accounts.custom.profiles(),
-  address: (baseUrl) => window.infinitary.accounts.custom.address(baseUrl),
-  connect: (input) => window.infinitary.accounts.custom.connect(input),
-  check: (draftId, modelId) => window.infinitary.accounts.custom.check(draftId, modelId),
-  save: (draftId, paused) => window.infinitary.accounts.custom.save(draftId, paused),
-  cancel: (draftId) => window.infinitary.accounts.custom.cancel(draftId),
-  review: (baseUrl, mode, pem) => window.infinitary.accounts.custom.review(baseUrl, mode, pem),
+  profiles: () => window.mikocrew.accounts.custom.profiles(),
+  address: (baseUrl) => window.mikocrew.accounts.custom.address(baseUrl),
+  connect: (input) => window.mikocrew.accounts.custom.connect(input),
+  check: (draftId, modelId) => window.mikocrew.accounts.custom.check(draftId, modelId),
+  save: (draftId, paused) => window.mikocrew.accounts.custom.save(draftId, paused),
+  cancel: (draftId) => window.mikocrew.accounts.custom.cancel(draftId),
+  review: (baseUrl, mode, pem) => window.mikocrew.accounts.custom.review(baseUrl, mode, pem),
 };
 
 /** The calls the form makes on a computer that runs work: they ask it there, through the home. */
 export function deviceCustomClient(deviceId: string): CustomApiClient {
-  const custom = window.infinitary.accounts.custom;
+  const custom = window.mikocrew.accounts.custom;
   return {
     profiles: () => custom.profiles(deviceId),
     address: (baseUrl) => custom.address(baseUrl, deviceId),

@@ -16,7 +16,7 @@ export type TerminalStepRefusal = { refused: "changed" } | { refused: "words"; w
 export type TerminalStepComputer = {
   id: string;
   name: string;
-  /** False for a computer that runs work on an Infinitary from before terminal steps. */
+  /** False for a computer that runs work on a Miko Crew from before terminal steps. */
   opens: boolean;
 };
 

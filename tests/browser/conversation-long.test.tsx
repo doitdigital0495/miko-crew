@@ -56,7 +56,7 @@ test("a long conversation draws the rounds near its box and keeps Find and the r
   const bridge = fakeBridge(subscribed(await seededHome()));
   // Older pages never come, so the hundred newest stay the rounds read and most are never drawn.
   const older = new Promise<void>(() => {});
-  bridge.answer("inf:conversation:thread", async (request?: ConversationPageRequest) => {
+  bridge.answer("miko:conversation:thread", async (request?: ConversationPageRequest) => {
     const from = request?.before ? rounds.findIndex((r) => r.id === request.before?.id) + 1 : 0;
     if (from > 0) await older;
     return { rounds: rounds.slice(from, from + PAGE), more: from + PAGE < ROUNDS };

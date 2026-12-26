@@ -24,7 +24,7 @@ function input(overrides: Partial<UserDataInput> = {}): UserDataInput {
 
 const releasePackageJson = () => JSON.stringify({ name: "infinitary", version: "0.1.1" });
 const devBundlePackageJson = () =>
-  JSON.stringify({ name: "infinitary", version: "0.1.1", infinitaryBuildFlavor: "dev" });
+  JSON.stringify({ name: "infinitary", version: "0.1.1", mikoCrewBuildFlavor: "dev" });
 
 describe("chooseUserDataDir", () => {
   // The captain's ask on INF-5635's plan: pnpm dev opens the person's own saved data.
@@ -48,7 +48,7 @@ describe("chooseUserDataDir", () => {
     });
   });
 
-  it("opens the release's own folder, Infinitary's", () => {
+  it("opens the release's own folder, Miko Crew's", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: releasePackageJson })),
     ).toEqual({ kind: "flavor", flavor: "release", dir: `${appData}/infinitary` });
@@ -60,7 +60,7 @@ describe("chooseUserDataDir", () => {
         throw new Error("ENOENT");
       },
       () => "not json",
-      () => JSON.stringify({ infinitaryBuildFlavor: "something-else" }),
+      () => JSON.stringify({ mikoCrewBuildFlavor: "something-else" }),
     ]) {
       expect(chooseUserDataDir(input({ packaged: true, readAppPackageJson }))).toMatchObject({
         flavor: "release",

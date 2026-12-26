@@ -14,7 +14,7 @@ const CARD_ID = "card-settle-facts-seen";
 const TASK_ID = "settle-facts-seen";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 type Input = {
   title: string;

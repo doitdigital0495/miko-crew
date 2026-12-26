@@ -47,7 +47,7 @@ function fixture() {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);
-  const dir = scratchDir("inf-pull-comments-");
+  const dir = scratchDir("miko-pull-comments-");
   seedProject(db, {
     id: "project",
     name: "Invites",
@@ -55,7 +55,7 @@ function fixture() {
     origin: "https://github.com/octo/invites.git",
     delivery: "direct-pr",
   });
-  const repos = new RepoRegistry(db, scratchDir("inf-pull-comments-fleet-"));
+  const repos = new RepoRegistry(db, scratchDir("miko-pull-comments-fleet-"));
   seedTask(tasks, {
     id: "invite",
     title: "Expire old invites",
@@ -63,7 +63,7 @@ function fixture() {
     repoId: "project",
     repoDir: dir,
     worktreeDir: dir,
-    branch: "inf/expire-invites",
+    branch: "miko/expire-invites",
   });
   seedDelivery(tasks, "invite", {
     prNumber: 12,
@@ -233,7 +233,7 @@ describe("comments on a pull request", () => {
         title: `Change ${id}`,
         status: "idle",
         repoId: "project",
-        branch: `inf/${id}`,
+        branch: `miko/${id}`,
       });
       // The third change's conversation opened without the guidance.
       if (id !== "third") seedDelivery(h.tasks, id, { servedWakes: [PULL_REQUEST_COMMENTS_WAKE] });
@@ -243,7 +243,7 @@ describe("comments on a pull request", () => {
     h.state.comments = [TEAMMATE, PASSERBY];
     const member = (taskId: string, commit: string) => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `miko/${taskId}`,
       head: commit,
       title: taskId,
       body: "",

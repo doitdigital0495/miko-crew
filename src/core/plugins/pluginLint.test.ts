@@ -84,11 +84,11 @@ describe("refusals", () => {
     ).toHaveLength(4);
   });
 
-  it("refuses the host bridge under Infinitary's name for it as well", () => {
+  it("refuses the host bridge under Miko Crew's name for it as well", () => {
     const findings = lintPanelSources([
       {
         path: "panel.tsx",
-        text: "export default function Panel() { return window.infinitary.version; }",
+        text: "export default function Panel() { return window.mikocrew.version; }",
       },
     ]);
     expect(findings.find((finding) => finding.rule === "host-bridge")?.severity).toBe("refuse");

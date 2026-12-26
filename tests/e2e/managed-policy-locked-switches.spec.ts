@@ -29,7 +29,7 @@ async function startEndpoint() {
 }
 
 function sharing(page: Page) {
-  return page.evaluate(() => window.infinitary.settings.getSharing());
+  return page.evaluate(() => window.mikocrew.settings.getSharing());
 }
 
 function intelligence(page: Page) {
@@ -42,7 +42,7 @@ function general(page: Page) {
 
 test("Administrator policy: Diagnostics and the person's reporting connection, locked in place with their source", async () => {
   const endpoint = await startEndpoint();
-  const policyDir = scratchDir("infinitary-policy-switches-");
+  const policyDir = scratchDir("miko-crew-policy-switches-");
   const file = join(policyDir, "managed-policy.json");
   const app = await launchApp({
     env: {
@@ -60,7 +60,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
     await test.step("unmanaged, Diagnostics holds an install ID and the launch events wait", async () => {
       await page.evaluate(
         (url) =>
-          window.infinitary.settings.saveUsageConnection({
+          window.mikocrew.settings.saveUsageConnection({
             endpoint: url,
             format: "standard",
             headers: [],
@@ -96,8 +96,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       expect(view.diagnostics.installId).toBeNull();
       expect(view.diagnostics.pending).toEqual([]);
       expect(
-        (await page.evaluate(() => window.infinitary.settings.sharingPreview())).diagnostics
-          .pending,
+        (await page.evaluate(() => window.mikocrew.settings.sharingPreview())).diagnostics.pending,
       ).toEqual([]);
       for (const key of ["disableDiagnostics", "disableUsageConnection"])
         await expect(
@@ -107,7 +106,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
 
     await test.step("turning Diagnostics on is refused, naming the organization", async () => {
       const refused = await page.evaluate(() =>
-        window.infinitary.settings.setSharing("diagnostics", true).then(
+        window.mikocrew.settings.setSharing("diagnostics", true).then(
           () => "",
           (error: Error) => error.message,
         ),
@@ -131,7 +130,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       await expect(connection.locator("[data-usage-connection-remove]")).toBeVisible();
       const refused = await page.evaluate(
         (url) =>
-          window.infinitary.settings
+          window.mikocrew.settings
             .saveUsageConnection({ endpoint: url, format: "standard", headers: [] })
             .then(
               () => "",
@@ -165,7 +164,7 @@ test("Administrator policy: Diagnostics and the person's reporting connection, l
       await pressKey(confirm, "Enter");
       await expect(connection).toContainText(m.settingsUsageConnectionLockedNone());
       await expect(connection.locator("button")).toHaveCount(0);
-      expect(await page.evaluate(() => window.infinitary.settings.getUsageConnection())).toBeNull();
+      expect(await page.evaluate(() => window.mikocrew.settings.getUsageConnection())).toBeNull();
     });
 
     await test.step("a policy file that is not JSON locks both and is named", async () => {

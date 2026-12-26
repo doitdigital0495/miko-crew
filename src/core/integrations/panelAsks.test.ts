@@ -31,7 +31,7 @@ function ask(id: string, action = "count_items"): IntegrationAsk {
 
 describe("PanelAsks", () => {
   it("holds one ask per panel and action, keeps Not now, and lets Always allow take it away", () => {
-    const dir = scratchDir("infinitary-panel-asks-");
+    const dir = scratchDir("miko-crew-panel-asks-");
     const asks = new PanelAsks(dir);
     const heard = vi.fn();
     asks.subscribe(heard);
@@ -63,7 +63,7 @@ describe("PanelAsks", () => {
   });
 
   it("ignores an answer to an ask it never held and an ask with no panel", () => {
-    const asks = new PanelAsks(scratchDir("infinitary-panel-asks-none-"));
+    const asks = new PanelAsks(scratchDir("miko-crew-panel-asks-none-"));
     const { panel: _panel, ...unowned } = ask("ia3");
     asks.asking(unowned, "card-3");
     asks.answered("ia-unknown", true);

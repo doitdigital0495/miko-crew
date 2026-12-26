@@ -31,10 +31,10 @@ function task(id: string, workPosture: TaskView["workPosture"]): TaskView {
 
 function connectionWith(tasks: TaskView[], at = 0): CaptainConnection {
   const values: Record<string, unknown> = {
-    "inf:cards:list": [],
-    "inf:tasks:board": { tasks, projects: [], at },
-    "inf:crew:counts": { working: 0, idle: 0, queued: 0 },
-    "inf:quota:snapshot": { providers: [] },
+    "miko:cards:list": [],
+    "miko:tasks:board": { tasks, projects: [], at },
+    "miko:crew:counts": { working: 0, idle: 0, queued: 0 },
+    "miko:quota:snapshot": { providers: [] },
   };
   return {
     call: async (_command, _op, input) => ({

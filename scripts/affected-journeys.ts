@@ -37,7 +37,7 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  *    removes none: the region owns what that hook shows. A hub hook, one more
  *    than `JOURNEY_SELECTION_CAP` journeys read, does not select this way; or
  * 7. it, or a helper most journeys do not import, calls a
- *    `window.infinitary` method, or names a read, whose message between the
+ *    `window.mikocrew` method, or names a read, whose message between the
  *    window and the core the change edits (./window-messages.ts); or
  * 8. its changed path matches a targeted fallback row below, even when no
  *    hook, symbol or sentence changed; or
@@ -972,8 +972,8 @@ export function select({
         add(
           spec,
           channel
-            ? `calls window.infinitary.${method}, whose message ${channel} the change edits`
-            : `calls window.infinitary.${method}, which the change edits in ${PRELOAD}`,
+            ? `calls window.mikocrew.${method}, whose message ${channel} the change edits`
+            : `calls window.mikocrew.${method}, which the change edits in ${PRELOAD}`,
         );
     for (const [name, channel] of messages.reads)
       if (holdsPhrase(narrowText, name))

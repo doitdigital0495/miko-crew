@@ -28,7 +28,7 @@ describe("ViewWindows", () => {
 
   it("asks only windows that know the asks, and takes the answer from the window that was asked", async () => {
     const { windows, sent } = setup();
-    const result = windows.ask(studio, "inf:settings:appearance:get", []);
+    const result = windows.ask(studio, "miko:settings:appearance:get", []);
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ to: "studio", channel: WINDOW_ASK_LIVE, change: WINDOW_ASKS });
     const id = sent[0]?.payload.id ?? "";
@@ -45,7 +45,7 @@ describe("ViewWindows", () => {
     const { windows, sent } = setup();
     const changes = [{ field: "usageUnit", was: "tokens" }];
     const next = { ...DEFAULT_APPEARANCE, usageUnit: "usd" as const };
-    const changed = windows.ask(studio, "inf:settings:appearance:set", [next], changes);
+    const changed = windows.ask(studio, "miko:settings:appearance:set", [next], changes);
     expect(sent[0]?.payload).toMatchObject({ changes });
     windows.answered(
       sent[0]?.payload.id ?? "",
@@ -58,27 +58,27 @@ describe("ViewWindows", () => {
       { ok: true as const, result: { usageUnit: "usd" }, before: DEFAULT_APPEARANCE },
       { ok: true as const, result: next, before: { usageUnit: "tokens" } },
     ]) {
-      const asked = windows.ask(studio, "inf:settings:appearance:set", [next], changes);
+      const asked = windows.ask(studio, "miko:settings:appearance:set", [next], changes);
       windows.answered(sent.at(-1)?.payload.id ?? "", said, { kind: "captain", view: "studio" });
       await expect(asked).rejects.toThrow(WINDOW_ASK_WORDS.badAnswer("Studio"));
     }
     // A request the contract does not admit is never sent.
-    await expect(windows.ask(studio, "inf:keyboard:reminders:set", ["on"])).rejects.toThrow(
+    await expect(windows.ask(studio, "miko:keyboard:reminders:set", ["on"])).rejects.toThrow(
       "malformed request",
     );
     expect(sent).toHaveLength(3);
   });
 
   it("says plainly when no window is connected, when one does not answer, and what a refusing window said", async () => {
-    await expect(setup(false).windows.ask(studio, "inf:settings:layout:get", [])).rejects.toThrow(
+    await expect(setup(false).windows.ask(studio, "miko:settings:layout:get", [])).rejects.toThrow(
       WINDOW_ASK_WORDS.noWindow("Studio"),
     );
     const silent = setup();
-    const unanswered = silent.windows.ask(studio, "inf:settings:layout:get", []);
+    const unanswered = silent.windows.ask(studio, "miko:settings:layout:get", []);
     for (const then of silent.timers) then();
     await expect(unanswered).rejects.toThrow(WINDOW_ASK_WORDS.noAnswer("Studio"));
     const refusing = setup();
-    const refused = refusing.windows.ask(studio, "inf:update:check", []);
+    const refused = refusing.windows.ask(studio, "miko:update:check", []);
     refusing.windows.answered(
       refusing.sent[0]?.payload.id ?? "",
       { ok: false, message: "Updates are off on this Mac." },

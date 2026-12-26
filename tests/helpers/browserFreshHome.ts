@@ -51,9 +51,9 @@ export type HomeSeed = (userDataDir: string, input: never) => void | Promise<voi
  * request it sends: what Usage opens on.
  */
 const ASKED: HomeRead[] = [
-  ["inf:usage:summary", [DEFAULT_USAGE_QUERY]],
-  ["inf:usage:tasks", [{ ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }]],
-  ["inf:usage:task-costs", [{ period: DEFAULT_USAGE_QUERY.period }]],
+  ["miko:usage:summary", [DEFAULT_USAGE_QUERY]],
+  ["miko:usage:tasks", [{ ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }]],
+  ["miko:usage:task-costs", [{ period: DEFAULT_USAGE_QUERY.period }]],
 ];
 
 /**
@@ -138,8 +138,8 @@ async function bootAndRead<T>(
   asked: HomeRead[],
   play?: (core: Core) => Promise<T>,
 ): Promise<[FreshHomeAnswers, T | undefined]> {
-  const home = mkdtempSync(join(tmpdir(), "infinitary-fresh-home-"));
-  const userHome = mkdtempSync(join(tmpdir(), "infinitary-fresh-user-home-"));
+  const home = mkdtempSync(join(tmpdir(), "miko-crew-fresh-home-"));
+  const userHome = mkdtempSync(join(tmpdir(), "miko-crew-fresh-user-home-"));
   const env = bootEnv(userHome);
   const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
   Object.assign(process.env, env);
@@ -188,14 +188,16 @@ async function bootAndRead<T>(
       // Opening Subscriptions asks for any allowance read only on a press
       // (docs/antigravity-client.md, "The allowance"); a home with no such
       // account reads nothing and answers its latest snapshot.
-      answers.plain["inf:quota:opened"] = await core.dispatch("inf:quota:opened", []);
+      answers.plain["miko:quota:opened"] = await core.dispatch("miko:quota:opened", []);
       for (const [channel, request] of asked) {
         const byRequest = answers.asked[channel] ?? {};
         byRequest[JSON.stringify(request)] = await core.dispatch(channel, request as never);
         answers.asked[channel] = byRequest;
       }
-      const cards = answers.plain["inf:cards:list"] as InvokeResponse<"inf:cards:list"> | undefined;
-      if (cards) answers.plain["inf:cards:list"] = await picturesAsData(core, cards);
+      const cards = answers.plain["miko:cards:list"] as
+        | InvokeResponse<"miko:cards:list">
+        | undefined;
+      if (cards) answers.plain["miko:cards:list"] = await picturesAsData(core, cards);
       played = await play?.(core);
     } finally {
       await core.dispose();
@@ -220,20 +222,20 @@ const PICTURE_ADDRESS = new RegExp(`${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/(
  * The cards with each verified picture as data. A card body names the core's
  * copy of a picture at the shell's own scheme, which main serves and a page
  * cannot load; the reading carries the very bytes main would serve, read as
- * a view's frames read them (`inf:cards:picture`), so a card body draws its
+ * a view's frames read them (`miko:cards:picture`), so a card body draws its
  * pictures in a page with the size and markup the core gave them.
  */
 async function picturesAsData(
   core: Core,
-  cards: InvokeResponse<"inf:cards:list">,
-): Promise<InvokeResponse<"inf:cards:list">> {
+  cards: InvokeResponse<"miko:cards:list">,
+): Promise<InvokeResponse<"miko:cards:list">> {
   return Promise.all(
     cards.map(async (card) => {
       let body = card.body;
       for (const [address, name] of new Map(
         [...card.body.matchAll(PICTURE_ADDRESS)].map((found) => [found[0], found[1] ?? ""]),
       )) {
-        const { contentType, data } = await core.dispatch("inf:cards:picture", [name]);
+        const { contentType, data } = await core.dispatch("miko:cards:picture", [name]);
         body = body.replaceAll(address, `data:${contentType};base64,${data}`);
       }
       return { ...card, body };
@@ -248,7 +250,7 @@ export default async function setup(project: TestProject): Promise<void> {
 }
 
 /** The pushes that move the crew ring, as main forwards them to the window. */
-const CREW_PUSHES: readonly PushChannel[] = ["inf:event", "inf:tasks", "inf:tasks:delta"];
+const CREW_PUSHES: readonly PushChannel[] = ["miko:event", "miko:tasks", "miko:tasks:delta"];
 
 /**
  * One crewmate sent out and then cancelled, played on the fresh home's core:
@@ -269,7 +271,7 @@ async function crewStory(core: Core): Promise<CrewStory> {
   const pushedUpTo = (seq: number) =>
     new Promise<void>((done) => {
       onPush = () => {
-        if (heard.some((push) => push.channel !== "inf:event" && push.payload.seq >= seq)) done();
+        if (heard.some((push) => push.channel !== "miko:event" && push.payload.seq >= seq)) done();
       };
       onPush();
     });
@@ -277,13 +279,13 @@ async function crewStory(core: Core): Promise<CrewStory> {
   const pushesOf = async (act: () => void): Promise<[StoryPush[], TaskBoard]> => {
     heard.length = 0;
     act();
-    const board: TaskBoard = await core.dispatch("inf:tasks:board", []);
+    const board: TaskBoard = await core.dispatch("miko:tasks:board", []);
     await pushedUpTo(board.seq);
     return [[...heard], board];
   };
   try {
     const id = "crew-story";
-    const fresh: TaskBoard = await core.dispatch("inf:tasks:board", []);
+    const fresh: TaskBoard = await core.dispatch("miko:tasks:board", []);
     const [arrive, crewed] = await pushesOf(() =>
       seedTask(core.services.tasks, {
         id,

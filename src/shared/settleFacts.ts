@@ -42,10 +42,10 @@ export type SettleLevel = (typeof SETTLE_LEVELS)[number];
  * host writes the strip: a reader takes a fact's value by it, never by the
  * label beside it. The frame stylesheet gives it its look.
  */
-export const SETTLE_FACT_VALUE_CLASS = "inf-foot-v";
+export const SETTLE_FACT_VALUE_CLASS = "miko-foot-v";
 
 /** How the host opens a settle card's fact strip; its cells hold no `div`, so the next `</div>` closes it. */
-export const SETTLE_FACTS_OPEN = '<div class="inf-facts" data-facts>';
+export const SETTLE_FACTS_OPEN = '<div class="miko-facts" data-facts>';
 
 /**
  * A settle card's body without the host's fact strip, and the strip itself,
@@ -57,7 +57,7 @@ export const SETTLE_FACTS_OPEN = '<div class="inf-facts" data-facts>';
 export function splitSettleFacts(
   body: string,
 ): { body: string; facts: string; at: number } | undefined {
-  // A home on the other side of the Infinitary rename writes its own spelling.
+  // A home on the other side of the Miko Crew rename writes its own spelling.
   const at = Math.max(
     ...SPELLINGS.map((spelling) => body.lastIndexOf(`<div class="${spelling}-facts" data-facts>`)),
   );

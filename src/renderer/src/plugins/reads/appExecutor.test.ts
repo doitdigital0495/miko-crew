@@ -7,7 +7,7 @@ import type { ProjectView, TaskBoard, TaskBoardDelta, TaskPlace, TaskView } from
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
- * The app's read executor over a stand-in `window.infinitary`: however many
+ * The app's read executor over a stand-in `window.mikocrew`: however many
  * surfaces read the task board, a push crosses the bridge once, as text,
  * and every one of them gets the same parsed board (character-jank scout).
  */
@@ -36,7 +36,7 @@ function fakeWindow() {
     plugins: { read: vi.fn(async () => board(1)) },
     events: { on: () => () => {} },
   };
-  (globalThis as unknown as { window: unknown }).window = { infinitary: firstmate };
+  (globalThis as unknown as { window: unknown }).window = { mikocrew: firstmate };
   return {
     firstmate,
     pushBoard: (next: TaskBoard) => {
@@ -114,7 +114,7 @@ describe("the shell's shared task projection", () => {
     const latest = { ...older, seq: 3, tasks: [] };
     let finish: ((value: TaskBoard) => void) | undefined;
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         plugins: { read: async () => [project] },
         tasks: {
           board: () =>
@@ -212,7 +212,7 @@ describe("the project list's board", () => {
     let home = held(1, null);
     const boardReads = vi.fn(async () => home);
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         plugins: {
           read: async (name: string) => (name === "projects.list" ? [project] : home),
         },
@@ -294,7 +294,7 @@ describe("the project list's board", () => {
 /** INF-396: the read executor is what hands a panel the narrowed memory reading. */
 describe("the app read executor's computer readings", () => {
   it("hands panels the figure projection of the 11:32:53 PM MacBook reading", async () => {
-    vi.stubGlobal("window", { infinitary: {} });
+    vi.stubGlobal("window", { mikocrew: {} });
     const { firstmateReadApi } = await import("./appExecutor");
     expect(firstmateReadApi().present?.("computers.resources", macBookResourcesView)).toEqual(
       panelComputerResources(macBookResourcesView),
@@ -324,7 +324,7 @@ describe("the app read executor's quota reading", () => {
       ],
     };
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         plugins: { read: vi.fn(async () => reading) },
         events: { on: () => () => {} },
         quota: { onSnapshot: () => () => {} },
@@ -363,7 +363,7 @@ describe("the app read executor's quota reading", () => {
  */
 describe("the feed lines a peek is checked against", () => {
   it("holds the lines a panel was handed beside the Activity's", async () => {
-    vi.stubGlobal("window", { infinitary: { events: { on: () => () => {} } } });
+    vi.stubGlobal("window", { mikocrew: { events: { on: () => () => {} } } });
     const line = (account: string): FeedLine => ({
       kind: "info",
       text: `Your first mate is answering again on ${account}.`,

@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "android-base",
-      "reason": "Adds the Android app's connection to a computer, its joining screens and Home's cards; no Android build is released to anyone until the Play release workflow lands, so nobody using Infinitary can see it yet."
+      "reason": "Adds the Android app's connection to a computer, its joining screens and Home's cards; no Android build is released to anyone until the Play release workflow lands, so nobody using Miko Crew can see it yet."
     }
   ]
 }

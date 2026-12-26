@@ -290,7 +290,7 @@ describe("Secrets crossing in a move", () => {
     expect(oldSecrets.confirmation.reasons.slice(asked)).toEqual([
       HOME_MOVE_WORDS.secretsReason("Mac mini"),
     ]);
-    expect(orders.filter((order) => order === "inf:home:lock")).toEqual(["inf:home:lock"]);
+    expect(orders.filter((order) => order === "miko:home:lock")).toEqual(["miko:home:lock"]);
     // The move's lock is never one a copy is sealed to.
     expect(readStandbyLocks(to.homeData).locks).toEqual([]);
     const held = await readStandbyLock(lock);
@@ -316,7 +316,7 @@ describe("Secrets crossing in a move", () => {
     const target = {
       source: "onepassword" as const,
       vaultId: "vault-staging",
-      vaultName: "Infinitary Staging",
+      vaultName: "Miko Crew Staging",
       itemId: "item-grafana",
       itemName: "Grafana Read-Only",
       fieldId: "field-token",
@@ -360,10 +360,10 @@ describe("Secrets crossing in a move", () => {
     });
     expect(progress).toEqual([]);
     expect(orders).toEqual([
-      "inf:home:ready",
-      "inf:home:reach",
-      "inf:home:lock",
-      "inf:home:abandon",
+      "miko:home:ready",
+      "miko:home:reach",
+      "miko:home:lock",
+      "miko:home:abandon",
     ]);
     expect(await readStandbyLock(lock)).toBeUndefined();
     expect(filesUnder(join(to.homeData, "work", HOME_ARRIVING_DIR))).toEqual([]);
@@ -396,7 +396,7 @@ describe("Secrets crossing in a move", () => {
       now: () => clock,
       inReach: () => false,
       ask: async (_id, channel, args) => {
-        if (channel === "inf:home:arrive") {
+        if (channel === "miko:home:arrive") {
           arrives++;
           throw new DeviceOutOfReachError();
         }
@@ -432,7 +432,7 @@ describe("Secrets crossing in a move", () => {
     await outgoing.start("mini");
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
     expect(oldSecrets.confirmation.reasons.length).toBe(asked);
-    expect(orders).not.toContain("inf:home:lock");
+    expect(orders).not.toContain("miko:home:lock");
   });
 
   it("asks nothing of a computer whose version does not take the Secrets, or that keeps no lock, and says why they stay", async () => {
@@ -505,7 +505,7 @@ describe("Secrets crossing in a move", () => {
       text: HOME_MOVE_WORDS.startedSecretsStay("Mac mini"),
     });
     expect(headless.oldSecrets.confirmation.reasons).toEqual([]);
-    expect(headless.orders).not.toContain("inf:home:lock");
+    expect(headless.orders).not.toContain("miko:home:lock");
   });
 
   it("says in its first and last steps that the Secrets stayed when Move now could not ask for them after the Ready list said they go", async () => {
@@ -545,7 +545,7 @@ describe("Secrets crossing in a move", () => {
     });
     const answer = to.incoming.answer.bind(to.incoming);
     to.incoming.answer = (channel, args) => {
-      if (channel === "inf:home:lock") moveId = (args as [{ move: string }])[0].move;
+      if (channel === "miko:home:lock") moveId = (args as [{ move: string }])[0].move;
       return answer(channel, args);
     };
     expect((await outgoing.start("mini")).ok).toBe(true);
@@ -813,7 +813,7 @@ describe("approving devices crossing in a move", () => {
     taken.dispose();
 
     // A copy taking over from the same sealed file starts with no approving device.
-    const studioData = scratchDir("infinitary-home-move-studio-");
+    const studioData = scratchDir("miko-crew-home-move-studio-");
     writeSealedSecrets(studioData, sealed);
     const studioLock = disposableCustody();
     await studioLock.write("root", Buffer.from(JSON.stringify(studio)));
@@ -831,7 +831,7 @@ describe("approving devices crossing in a move", () => {
 describe("the protected owner's pass for a move", () => {
   it("seals only for the move the captain confirmed, once", async () => {
     const custody = disposableCustody();
-    const dir = scratchDir("infinitary-move-pass-");
+    const dir = scratchDir("miko-crew-move-pass-");
     const owner = await ProtectedSecrets.open({
       dir,
       custody,

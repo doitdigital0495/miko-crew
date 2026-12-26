@@ -24,8 +24,8 @@ const GROK_CODE: AuthNotice = {
 };
 
 test("a pending Grok browser sign-in offers Cancel, by click and by keyboard", async () => {
-  const bridge = fakeBridge({ "inf:app:open-external": undefined });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  const bridge = fakeBridge({ "miko:app:open-external": undefined });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   let cancelled = 0;
   const mount = document.createElement("div");
   document.body.append(mount);
@@ -54,7 +54,7 @@ test("a pending Grok browser sign-in offers Cancel, by click and by keyboard", a
     expect(document.activeElement).toBe(cancel);
     await userEvent.keyboard("{Enter}");
     expect(cancelled).toBe(2);
-    expect(bridge.requests("inf:app:open-external")).toEqual([]);
+    expect(bridge.requests("miko:app:open-external")).toEqual([]);
   } finally {
     root.unmount();
     mount.remove();

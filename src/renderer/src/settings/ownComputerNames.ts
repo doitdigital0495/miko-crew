@@ -17,7 +17,7 @@ export function useOwnComputerNames(
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new list, or a rename here, is the sign to read again.
   useEffect(() => {
     let live = true;
-    window.infinitary.devices.ownName().then(
+    window.mikocrew.devices.ownName().then(
       (read) => {
         if (live) setNames(read);
       },

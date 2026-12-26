@@ -17,7 +17,7 @@ export const keptWorkSchema = z.object({
   unlandedCommits: z.number().int().nonnegative(),
 });
 
-/** A git bundle waiting there to be read home (`inf:working-copy:read`). */
+/** A git bundle waiting there to be read home (`miko:working-copy:read`). */
 export const bundleSchema = z.object({
   size: z.number().int().positive(),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),

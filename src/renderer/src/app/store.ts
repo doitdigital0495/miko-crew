@@ -203,7 +203,7 @@ type ShellCore = {
    */
   linkReturns: number;
   /**
-   * Whether Settings -> Devices is offered here (`inf:devices:shown`,
+   * Whether Settings -> Devices is offered here (`miko:devices:shown`,
    * docs/devices.md): its commands are listed only then. False until read;
    * a computer that controls the first mate reads it from that computer.
    */
@@ -230,7 +230,7 @@ type ShellCore = {
    */
   firstMateRefused: { id: string; refused: ShowFirstMateRefusal } | null;
   /**
-   * Whether Settings -> Secrets is offered here (`inf:secrets:shown`,
+   * Whether Settings -> Secrets is offered here (`miko:secrets:shown`,
    * docs/secrets.md): a build without protected storage has no tab and its
    * command is not listed. False until read, and on a Mac that controls another.
    */
@@ -238,7 +238,7 @@ type ShellCore = {
   /**
    * Whether no crewmate's use that needs a new approval can be allowed here (`secretsCrewOff`,
    * docs/secrets.md, "On a computer that cannot confirm you"), as
-   * `inf:secrets:shown` answers it: Move from another tool's command is off.
+   * `miko:secrets:shown` answers it: Move from another tool's command is off.
    */
   secretsCrewOff: boolean;
   /**
@@ -290,15 +290,15 @@ export type ShellGet = StoreApi<ShellState>["getState"];
 
 /** Reads the notes the app showed; unanswered, the last known stay. */
 function readReleaseNotes(): Promise<void> {
-  return window.infinitary.releaseNotes
+  return window.mikocrew.releaseNotes
     .list()
     .then((releaseNotes) => useShellStore.setState({ releaseNotes }))
     .catch(() => {});
 }
 
-/** Whether Settings -> Devices is offered (`inf:devices:shown`); unanswered, the last known stays. */
+/** Whether Settings -> Devices is offered (`miko:devices:shown`); unanswered, the last known stays. */
 function readDevicesShown(): void {
-  void window.infinitary.devices
+  void window.mikocrew.devices
     .shown()
     .then(({ shown }) => useShellStore.setState({ devicesShown: shown }))
     .catch(() => {});
@@ -306,11 +306,11 @@ function readDevicesShown(): void {
 
 /**
  * Whether Settings -> Secrets is offered, and whether the crew's part is off
- * (`inf:secrets:shown`), at start and on each Secrets change; unanswered, the
+ * (`miko:secrets:shown`), at start and on each Secrets change; unanswered, the
  * last known stays.
  */
 function readSecretsShown(): void {
-  void window.infinitary.secrets
+  void window.mikocrew.secrets
     .shown()
     .then(({ shown, crewOff }) =>
       useShellStore.setState({ secretsShown: shown, secretsCrewOff: crewOff ?? false }),
@@ -328,7 +328,7 @@ function setBrowserPolicy(policy: import("@shared/managedPolicy").ManagedPolicy)
 }
 
 function readBrowserPolicy(): void {
-  void window.infinitary.policy
+  void window.mikocrew.policy
     ?.get()
     .then(setBrowserPolicy)
     .catch(() => {});
@@ -495,7 +495,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const reads: Promise<unknown>[] = [loadCards(get, set, () => ({ cardsSnapshotLoaded: true }))];
     for (const cardId of Object.keys(get().threads))
       reads.push(
-        window.infinitary.cards
+        window.mikocrew.cards
           .thread(cardId)
           .then((thread) => get().applyThread(thread.cardId, thread.messages))
           .catch(() => {}),
@@ -511,8 +511,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (get().initialized) return;
     set({ initialized: true });
     // What this app is: the one holding Firstmate, or a view of another Mac.
-    window.infinitary.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
-    void window.infinitary.devices
+    window.mikocrew.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
+    void window.mikocrew.devices
       .thisMac()
       .then((thisMac) => {
         if (get().thisMac) return;
@@ -522,8 +522,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       })
       .catch(() => {});
     // The first mates this computer keeps, whole after every change and check.
-    window.infinitary.devices.onFirstMates((firstMates) => set({ firstMates }));
-    void window.infinitary.devices
+    window.mikocrew.devices.onFirstMates((firstMates) => set({ firstMates }));
+    void window.mikocrew.devices
       .firstMates()
       .then((firstMates) => {
         if (!get().firstMates) set({ firstMates });
@@ -535,13 +535,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     readDevicesShown();
     // Asked once too: a build keeps protected storage or not for as long as it runs.
     readSecretsShown();
-    window.infinitary.policy?.onChange(setBrowserPolicy);
+    window.mikocrew.policy?.onChange(setBrowserPolicy);
     readBrowserPolicy();
-    window.infinitary.cards.onCards((cards) => get().applyCards(cards));
+    window.mikocrew.cards.onCards((cards) => get().applyCards(cards));
     startCardStackSync(get);
     // The project focus holds other projects' cards back (docs/project-focus.md "The card stack").
     projectFocus.subscribe(() => get().applyHold());
-    window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
+    window.mikocrew.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
     // The message box's words stay with the first mate they were typed for (./firstMateWords.ts).
@@ -550,8 +550,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or
     // in the window the click opened (src/main/notifiedCard.ts).
-    window.infinitary.cards.onNotified(() => void openNotifiedCard(get).catch(() => {}));
-    window.infinitary.events.on((event) => get().applyEvent(event));
+    window.mikocrew.cards.onNotified(() => void openNotifiedCard(get).catch(() => {}));
+    window.mikocrew.events.on((event) => get().applyEvent(event));
     // Unanswered (a Mac this one controls is out of reach): the stage stays
     // as it is, and reads again when that Mac is back (resync).
     void loadCards(get, set, () => ({
@@ -582,21 +582,21 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // The activity feed is not shell state: its rail panel reads it from
     // the core over the read catalog (feed.recent - docs/ui-plugins.md),
     // which is also where its persistence across restarts lives.
-    window.infinitary.settings.onDictation(get().applyDictation);
-    void window.infinitary.settings
+    window.mikocrew.settings.onDictation(get().applyDictation);
+    void window.mikocrew.settings
       .getDictation()
       .then(get().applyDictation)
       .catch(() => {});
     // What's new reads the notes the app showed (docs/release-notes.md).
-    window.infinitary.releaseNotes.onChange((releaseNotes) => set({ releaseNotes }));
-    window.infinitary.secrets.onChange(readSecretsShown);
+    window.mikocrew.releaseNotes.onChange((releaseNotes) => set({ releaseNotes }));
+    window.mikocrew.secrets.onChange(readSecretsShown);
     void readReleaseNotes();
     // The graphics gate: no card or adapter where the model runs means the
     // voice affordance hides entirely.
     void recognizerPlace()
       .then(detectVoiceSupport)
       .then((supported) => set({ voiceSupported: supported }));
-    void window.infinitary.voice
+    void window.mikocrew.voice
       .status()
       .then((status) => set({ voiceModelReady: status.modelReady }))
       .catch(() => {});
@@ -604,13 +604,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // push, which follows each account change (docs/first-launch.md).
     void get().loadFirstRun();
     void get().loadLastTurn();
-    window.infinitary.quota.onSnapshot(() => {
+    window.mikocrew.quota.onSnapshot(() => {
       void get().loadFirstRun();
     });
-    window.infinitary.models.onChanged(() => {
+    window.mikocrew.models.onChanged(() => {
       void get().loadFirstRun();
     });
-    window.infinitary.voice.onProgress((progress) => {
+    window.mikocrew.voice.onProgress((progress) => {
       const notice = get().voiceNotice;
       if (notice?.kind === "download") {
         set({ voiceNotice: { kind: "download", fraction: progress.fraction } });
@@ -621,7 +621,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const read = ++firstRunReads;
     if (!get().firstRunAsked) set({ firstRunAsked: true });
     try {
-      const firstRun = await window.infinitary.app.firstRun();
+      const firstRun = await window.mikocrew.app.firstRun();
       // An answer that opens the input waits at the window's fence: the core
       // publishes the welcome before it answers, and Chromium can hand the
       // window this answer ahead of that push (docs/first-launch.md).
@@ -629,7 +629,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         mainSendWaits(get()) &&
         !mainSendWaits({ firstRun, firstRunAsked: true, firstRunSettled: true })
       )
-        await window.infinitary.app.fence();
+        await window.mikocrew.app.fence();
       if (read < firstRunApplied) return;
       firstRunApplied = read;
       // In one update, so a gated profile's input never opens in between.
@@ -656,7 +656,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   loadLastTurn: async () => {
     const seq = get().lastTurnSeq;
     try {
-      const lastTurn = await window.infinitary.conversation.lastTurn();
+      const lastTurn = await window.mikocrew.conversation.lastTurn();
       if (get().lastTurnSeq === seq) set({ lastTurn });
     } catch {
       // An unreadable answer leaves the area as it is.
@@ -666,7 +666,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const seq = get().lastTurnSeq;
     const focus = conversationFocus();
     try {
-      const page = await window.infinitary.conversation.thread({
+      const page = await window.mikocrew.conversation.thread({
         limit: STRIP_ROUNDS,
         ...(focus ? { projectId: focus } : {}),
       });
@@ -683,7 +683,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     const key = word === "working" ? "workingWordAt" : "idleWordAt";
     // Taught on the stage at once, so the word never shows again while the core writes it.
     set((s) => (s.firstRun ? { firstRun: { ...s.firstRun, [key]: Date.now() } } : {}));
-    void window.infinitary.app
+    void window.mikocrew.app
       .noteCrewWord(word)
       .then((firstRun) => set({ firstRun }))
       .catch(() => {});
@@ -708,7 +708,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   clearPendingDeviceArrival: () => set({ pendingDeviceArrival: null }),
   clearPendingDeviceForgeSignIn: () => set({ pendingDeviceForgeSignIn: null }),
   applyEvent: (event) => {
-    // The shared show-card door (inf:cards:show-past): Firstmate's pointing
+    // The shared show-card door (miko:cards:show-past): Firstmate's pointing
     // and the shell's own gestures open the same held past-card entry.
     if (event.type === "past_card_shown") get().openPastCard(event.cardId);
     if (event.type === "open_card_shown") get().focusCard(event.cardId);

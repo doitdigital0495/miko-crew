@@ -55,7 +55,7 @@ export const FRAME_PICTURE_ALT_MAX = 4_096;
 export const FRAME_PICTURE_WHERE_MAX = 60;
 /**
  * How much state one part of a body hands over when it opens full screen
- * (`inf.expand`), as JSON in UTF-8 bytes: a place and a choice, never data.
+ * (`miko.expand`), as JSON in UTF-8 bytes: a place and a choice, never data.
  */
 export const FRAME_EXPAND_STATE_MAX = 4_096;
 /**
@@ -164,12 +164,12 @@ export const FRAME_DRAFT_MAX = 500;
 /**
  * The pictures a group's strip shows - the lead and five thumbnails - so
  * the first one its "+N" tile counts is at this index (the frame stylesheet's
- * `.inf-pictures` rules).
+ * `.miko-pictures` rules).
  */
 export const PICTURE_STRIP_SHOWN = 6;
 
 /**
- * The pill the app draws on a question's option marked `data-inf-current`:
+ * The pill the app draws on a question's option marked `data-miko-current`:
  * what the code does now, beside the author's Recommended (INF-3598). The
  * frame script tags the option and the frame stylesheet draws these words.
  */
@@ -241,7 +241,7 @@ export const framePictureSchema = z.object({
   width: z.number().int().nonnegative(),
   height: z.number().int().nonnegative(),
   /**
-   * Where the part the picture is in starts in the body (`data-inf-target`), when the host marked
+   * Where the part the picture is in starts in the body (`data-miko-target`), when the host marked
    * the body's parts: what a place marked in the viewer is a note on.
    */
   part: z.number().int().nonnegative().optional(),
@@ -262,7 +262,7 @@ export type FrameDemo = {
   caption: string;
   durationMs: number;
   play: boolean;
-  /** Whether the host marked the recording as keeping a sound track (`data-inf-demo-sound`); absent, silent. */
+  /** Whether the host marked the recording as keeping a sound track (`data-miko-demo-sound`); absent, silent. */
   sound?: boolean;
 };
 
@@ -472,7 +472,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     type: z.literal("link"),
     href: z.string().min(1).max(FRAME_LINK_HREF_MAX),
   }),
-  /** A press on a `data-inf-draft` control: the start of an ask, for the message box. */
+  /** A press on a `data-miko-draft` control: the start of an ask, for the message box. */
   z.object({
     fm: fmMarker,
     type: z.literal("draft"),
@@ -489,14 +489,14 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     index: z.number().int().nonnegative(),
     pictures: z.array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES),
     /**
-     * The body's own script asked for this drawing (`inf.picture`), rather
+     * The body's own script asked for this drawing (`miko.picture`), rather
      * than a press landing on it: a playable preview's drawings open only so.
      */
     asked: z.literal(true).optional(),
   }),
   /**
-   * A part of the body asked to open full screen (`inf.expand`), or, in the
-   * full-screen copy, said where it stands now: which `[data-inf-expand]`
+   * A part of the body asked to open full screen (`miko.expand`), or, in the
+   * full-screen copy, said where it stands now: which `[data-miko-expand]`
    * element it is, and its own state as JSON, handed back on close.
    */
   z.object({
@@ -510,7 +510,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({
     fm: fmMarker,
     type: z.literal("demo"),
-    /** The recording's served name, as the body's `data-inf-demo` writes it. */
+    /** The recording's served name, as the body's `data-miko-demo` writes it. */
     src: z.string().min(1).max(FRAME_DEMO_SRC_MAX),
     poster: framePictureSchema,
     caption: z.string().max(FRAME_DEMO_CAPTION_MAX),
@@ -525,17 +525,17 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({
     fm: fmMarker,
     type: z.literal("sound"),
-    /** The clip's served name, as the body's `data-inf-sound` writes it. */
+    /** The clip's served name, as the body's `data-miko-sound` writes it. */
     src: z.string().min(1).max(FRAME_DEMO_SRC_MAX),
     caption: z.string().max(FRAME_DEMO_CAPTION_MAX),
     /** The length the host wrote on the figure; the strip reads the real one. */
     durationMs: z.number().int().nonnegative(),
   }),
-  /** A press on a `data-inf-log` line: a kept proof log, for the log reader (docs/card-authoring.md "Proof logs"). */
+  /** A press on a `data-miko-log` line: a kept proof log, for the log reader (docs/card-authoring.md "Proof logs"). */
   z.object({
     fm: fmMarker,
     type: z.literal("log"),
-    /** The log's served name, as the body's `data-inf-log` writes it. */
+    /** The log's served name, as the body's `data-miko-log` writes it. */
     src: z.string().min(1).max(FRAME_LOG_SRC_MAX),
     name: z.string().max(FRAME_LOG_NAME_MAX),
     /** The size the host wrote on the line; the reader shows what it reads. */
@@ -819,7 +819,7 @@ export type HostMessage =
     }
   /**
    * The keys the host hears from this document: its pictures, and an Escape that leaves it.
-   * `expand`: the host opens a part full screen when the part asks (`inf.expand`).
+   * `expand`: the host opens a part full screen when the part asks (`miko.expand`).
    * `sound`: the host plays a sound clip in the card's strip, so the bridge draws its Listen button.
    * `addresses`: the document is a card's body, whose addresses written as words the bridge links (INF-7045).
    */
@@ -849,14 +849,14 @@ export type HostMessage =
    */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
-  /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
+  /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-miko-lit` on each split key with it (`[data-miko-key]`) and on each lone link an author wrote to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "entries"; entries: FrameEntryRef[] }
   /** The document's markup anew: the bridge rewrites only what differs, in place. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "markup"; html: string };
 
-/** What `window.inf` (and `window.fm`) looks like from inside a frame; frame scripts type against this. */
+/** What `window.miko` (and `window.fm`) looks like from inside a frame; frame scripts type against this. */
 export type FrameBridgeApi = {
   readonly version: typeof FRAME_BRIDGE_VERSION;
   readonly theme: "dark" | "light";

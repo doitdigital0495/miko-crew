@@ -507,7 +507,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     changedOn: z.string().optional(),
   }),
   /**
-   * A paired computer out of reach when Infinitary was reset came back and
+   * A paired computer out of reach when Miko Crew was reset came back and
    * heard it was removed, or stayed out of reach for the 30 days the reset
    * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
    * first mate's list named it.
@@ -615,24 +615,24 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   /**
    * A closed card was brought forward as a read-only past card (FI3-579
-   * piece 4, `inf:cards:show-past`). The shell opens its held entry; nothing
+   * piece 4, `miko:cards:show-past`). The shell opens its held entry; nothing
    * is stored and no card is raised.
    */
   z.object({ type: z.literal("past_card_shown"), cardId: z.string() }),
   /**
    * A card still on the stack was brought to its front (What's new,
-   * `inf:release-notes:show`). The shell shows it; nothing is stored.
+   * `miko:release-notes:show`). The shell shows it; nothing is stored.
    */
   z.object({ type: z.literal("open_card_shown"), cardId: z.string() }),
   /**
    * The first mate opened a task's record in the captain's window
-   * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
+   * (`show-task`, `miko:tasks:show`). The shell opens it; nothing is stored.
    * A window from before ignores a type it does not know.
    */
   z.object({ type: z.literal("task_record_shown"), taskId: z.string() }),
   /**
    * The first mate opened Settings in the captain's window on a section and
-   * what it shows (`show-settings`, `inf:settings:show`), as a panel's
+   * what it shows (`show-settings`, `miko:settings:show`), as a panel's
    * `point.openSettings` does. Nothing is stored.
    */
   z.object({
@@ -708,8 +708,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   /**
    * A task record changed (task-system P3): per-task invalidation for
    * `tasks.detail`. `seq` is the board sequence the change committed
-   * under, the same one the next board push carries (`inf:tasks` first and
-   * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
+   * under, the same one the next board push carries (`miko:tasks` first and
+   * after rows vanish, `miko:tasks:delta` otherwise). Emitted after
    * the commit, never from memory.
    */
   z.object({
@@ -846,7 +846,7 @@ const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "sett
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {
-  if (!replayed || channel !== "inf:event") return false;
+  if (!replayed || channel !== "miko:event") return false;
   const type = (payload as { type?: unknown } | null)?.type;
   return typeof type === "string" && POINTING_EVENTS.has(type);
 }

@@ -29,8 +29,8 @@ test("a repository added to a project of one keeps focus when the repository lis
   // The app's own reading of the project once the new repository joined it.
   const home = await seededHome({ project: PROJECT, added: ADDED });
   const after = {
-    repos: home["inf:repos:list"] as RepoView[],
-    projects: home["inf:projects:list"] as ProjectView[],
+    repos: home["miko:repos:list"] as RepoView[],
+    projects: home["miko:projects:list"] as ProjectView[],
   };
   const added = after.repos.find((repo) => repo.name === ADDED);
   if (!added) throw new Error(`The seeded home lists no ${ADDED}`);
@@ -49,20 +49,20 @@ test("a repository added to a project of one keeps focus when the repository lis
   let holding = false;
   const repoLists: ReturnType<typeof held<RepoView[]>>[] = [];
   const projectLists: ReturnType<typeof held<ProjectView[]>>[] = [];
-  bridge.answer("inf:repos:list", () => {
+  bridge.answer("miko:repos:list", () => {
     if (!holding) return before.repos;
     const list = held<RepoView[]>();
     repoLists.push(list);
     return list.promise;
   });
-  bridge.answer("inf:projects:list", () => {
+  bridge.answer("miko:projects:list", () => {
     if (!holding) return before.projects;
     const list = held<ProjectView[]>();
     projectLists.push(list);
     return list.promise;
   });
   const setup = held<RepoSetupResult>();
-  bridge.answer("inf:repos:setup", () => setup.promise);
+  bridge.answer("miko:repos:setup", () => setup.promise);
 
   await openSize();
   await openWindow(bridge);
@@ -83,9 +83,9 @@ test("a repository added to a project of one keeps focus when the repository lis
   );
   holding = true;
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:repos:setup").length).toBe(1);
+  await expect.poll(() => bridge.requests("miko:repos:setup").length).toBe(1);
 
-  bridge.push("inf:event", {
+  bridge.push("miko:event", {
     type: "repo_setup",
     actor: "captain",
     repoId: added.id,

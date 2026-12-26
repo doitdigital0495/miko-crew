@@ -61,8 +61,8 @@ export async function reloadTypingEarly(page: Page): Promise<void> {
 export async function committedStageGreeting(page: Page) {
   await expect(page.locator("[data-stage-greeting]")).toBeVisible({ timeout: 20_000 });
   const state = await page.evaluate(async () => ({
-    record: await window.infinitary.app.firstRun(),
-    cards: await window.infinitary.cards.list(),
+    record: await window.mikocrew.app.firstRun(),
+    cards: await window.mikocrew.cards.list(),
   }));
   expect(state.record).toMatchObject({
     gateOpen: false,
@@ -84,13 +84,13 @@ export async function committedStageGreeting(page: Page) {
 export async function putAwayFirstCrewmateNote(page: Page): Promise<void> {
   await expect
     .poll(
-      async () => (await page.evaluate(() => window.infinitary.app.firstRun())).firstCrewmateNoteId,
+      async () => (await page.evaluate(() => window.mikocrew.app.firstRun())).firstCrewmateNoteId,
     )
     .toBeTruthy();
   const note = shownCard(page, FIRST_CREWMATE_TITLE);
   const noteStillOpen = () =>
     page.evaluate(
-      async (title) => (await window.infinitary.cards.list()).some((card) => card.title === title),
+      async (title) => (await window.mikocrew.cards.list()).some((card) => card.title === title),
       FIRST_CREWMATE_TITLE,
     );
   // Wait until the broadcast draws the note or the crewmate's first card has already taken it down.

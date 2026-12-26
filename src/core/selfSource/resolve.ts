@@ -262,7 +262,7 @@ export function sourceIdentity(facts: SelfSourceFacts): SourceIdentity {
 /**
  * Steps for comparing another computer's build, placed at the top of the
  * source index (`self-map.json`) rather than repeated in every task's
- * `<infinitary_source>` block (INF-9559 piece E).
+ * `<mikocrew_source>` block (INF-9559 piece E).
  */
 // i18n-exempt: served to the agent, which reads English
 export const SOURCE_INDEX_COMPARING_BUILDS =
@@ -270,10 +270,10 @@ export const SOURCE_INDEX_COMPARING_BUILDS =
 
 export function sourceContext(local: SelfSourceFacts | undefined, home?: SourceIdentity): string {
   return [
-    "<infinitary_source>",
+    "<mikocrew_source>",
     `Executing computer's source: ${JSON.stringify(local ?? { availability: "unknown" })}`,
     `First mate's build identity (not a local path): ${JSON.stringify(home ?? null)}`,
-    "Read the executing computer's source only at the root above, starting with its index, which holds the steps for comparing another computer's build. These facts describe Infinitary, not your project's working copy. Missing facts mean unknown, never a guessed Applications path. Unavailable source does not block unrelated work.",
-    "</infinitary_source>",
+    "Read the executing computer's source only at the root above, starting with its index, which holds the steps for comparing another computer's build. These facts describe Miko Crew, not your project's working copy. Missing facts mean unknown, never a guessed Applications path. Unavailable source does not block unrelated work.",
+    "</mikocrew_source>",
   ].join("\n");
 }

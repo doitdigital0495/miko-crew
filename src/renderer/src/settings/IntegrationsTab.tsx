@@ -84,17 +84,17 @@ import "./forges.css";
  *
  * GitHub is the first kind, and its sign-in is the forge's device flow
  * (`docs/forge.md`): this tab starts it, shows the code, and follows the
- * `inf:forges` push for how it ends, as Settings -> Projects did before the
+ * `miko:forges` push for how it ends, as Settings -> Projects did before the
  * sign-in moved here (INF-775, the captain's q2). Under the connections, each
  * other computer that runs work has its own GitHub row, for its own clones
  * and pushes, with its Sign in, its code and its Sign out
  * (`DeviceForgeRows.tsx`); Settings -> Projects holds no sign-in. Google signs in in the
  * person's browser (`integrations.signIn`), after its notice: what
- * Infinitary uses from Google and where it goes, which the
+ * Miko Crew uses from Google and where it goes, which the
  * person accepts before anything is asked of Google (INF-949). While the
  * app waits for the browser to come back, an aside says so, opens the page
- * again or cancels, and the new row opens once it is back. The Infinitary
- * Inbox, Infinitary's own integration, has its own box under the
+ * again or cancels, and the new row opens once it is back. The Miko Crew
+ * Inbox, Miko Crew's own integration, has its own box under the
  * connections (the captain's reply on INF-1214, moved by INF-1474): what
  * it is and a switch, off until the person turns it on
  * (docs/integrations.md, "The inbox"); on, it shows the line a program
@@ -186,7 +186,7 @@ export function IntegrationsTab(
       return;
     }
     let live = true;
-    window.infinitary.integrations
+    window.mikocrew.integrations
       .places()
       .then((next) => live && setPlaces(next))
       // An older home has no such request; its Settings then lists no places, as it keeps none.
@@ -198,7 +198,7 @@ export function IntegrationsTab(
 
   useEffect(() => {
     let live = true;
-    void Promise.all([window.infinitary.integrations.list(), window.infinitary.forges.list()]).then(
+    void Promise.all([window.mikocrew.integrations.list(), window.mikocrew.forges.list()]).then(
       ([next, nextForges]) => {
         if (!live) return;
         setView(next);
@@ -206,8 +206,8 @@ export function IntegrationsTab(
         setLoaded(true);
       },
     );
-    const offIntegrations = window.infinitary.integrations.onChange(setView);
-    const offForges = window.infinitary.forges.onChange(setForges);
+    const offIntegrations = window.mikocrew.integrations.onChange(setView);
+    const offForges = window.mikocrew.forges.onChange(setForges);
     return () => {
       live = false;
       offIntegrations();
@@ -239,7 +239,7 @@ export function IntegrationsTab(
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.retention
+    void window.mikocrew.retention
       .scope()
       .then(({ kept }) => {
         if (live) setKept(kept ?? []);
@@ -253,7 +253,7 @@ export function IntegrationsTab(
   const signIn = useCallback(() => {
     setError(null);
     setStarting(true);
-    void window.infinitary.forges
+    void window.mikocrew.forges
       .signIn(INTEGRATIONS_SIGN_IN_HOST)
       .catch(() => undefined)
       .finally(() => setStarting(false));
@@ -266,7 +266,7 @@ export function IntegrationsTab(
       const run = ++browserRun.current;
       setError(null);
       setBrowser(kind);
-      window.infinitary.integrations
+      window.mikocrew.integrations
         .signIn(kind, consent)
         .then(({ id, view: next }) => {
           if (browserRun.current !== run) return;
@@ -358,7 +358,7 @@ export function IntegrationsTab(
   const cancelBrowser = () => {
     browserRun.current++;
     setBrowser(null);
-    void window.infinitary.integrations.cancelSignIn().then(setView);
+    void window.mikocrew.integrations.cancelSignIn().then(setView);
   };
   const openMcpForm = useCallback((preset: { server: IntegrationMcpAdd; go: boolean } | null) => {
     setError(null);
@@ -371,7 +371,7 @@ export function IntegrationsTab(
     if (typeof mcpWaitNow.current === "object") setMcpWait(null);
     const attempt = preset ? takeMcpFormAttempt() : undefined;
     if (attempt)
-      void window.infinitary.integrations.cancelSignIn({ attempt }).then(setView, () => undefined);
+      void window.mikocrew.integrations.cancelSignIn({ attempt }).then(setView, () => undefined);
     mcpForm.current++;
     setMcpPreset(preset);
     setSlackSetup(null);
@@ -400,7 +400,7 @@ export function IntegrationsTab(
   const mcpSignInAgain = (id: string) => {
     setError(null);
     setMcpWait(id);
-    window.infinitary.integrations
+    window.mikocrew.integrations
       .signInAgain(id)
       .then(setView)
       .catch((caught: unknown) =>
@@ -416,8 +416,8 @@ export function IntegrationsTab(
   const mcpSignInWait = mcpWait !== null && shown && (
     <McpSignInWait
       signingIn={shown}
-      onAgain={() => change(() => window.infinitary.integrations.openSignInPage(shownAttempt))}
-      onCancel={() => void window.infinitary.integrations.cancelSignIn(shownAttempt).then(setView)}
+      onAgain={() => change(() => window.mikocrew.integrations.openSignInPage(shownAttempt))}
+      onCancel={() => void window.mikocrew.integrations.cancelSignIn(shownAttempt).then(setView)}
     />
   );
   // A form's wait shows only its own attempt's page.
@@ -541,7 +541,7 @@ export function IntegrationsTab(
   // The inbox has nothing to wait for: it is on when the answer comes back.
   const turnOnInbox = () => {
     setError(null);
-    window.infinitary.integrations
+    window.mikocrew.integrations
       .signIn("inbox")
       .then(({ view: next }) => setView(next))
       .catch((caught: unknown) =>
@@ -557,11 +557,11 @@ export function IntegrationsTab(
       );
   };
   const configure = (id: string, patch: IntegrationSettingsPatch) =>
-    change(() => window.infinitary.integrations.configure(id, patch));
+    change(() => window.mikocrew.integrations.configure(id, patch));
   const googleRow = view.integrations.find((integration) => integration.kind === "google");
   const googleState = googleRow && googleClientState(googleRow.client, googleRow.health);
   const googleReturn = useGoogleReturnCheck(googleState, async () => {
-    if (googleRow) setView(await window.infinitary.integrations.check(googleRow.id));
+    if (googleRow) setView(await window.mikocrew.integrations.check(googleRow.id));
   });
 
   const github = forges.signIns.find((row) => row.host === INTEGRATIONS_SIGN_IN_HOST);
@@ -658,7 +658,7 @@ export function IntegrationsTab(
             (client?.next === "open" || client?.next === "turn-on") && client.link
               ? () => {
                   googleReturn.pressed();
-                  void window.infinitary.app.openExternal(client.link ?? "");
+                  void window.mikocrew.app.openExternal(client.link ?? "");
                 }
               : client?.next === "sign-in-again"
                 ? () => beginSignIn(integration.kind)
@@ -710,14 +710,14 @@ export function IntegrationsTab(
                         ? () => hostSignIn.connect(integration.host ?? "")
                         : () => beginSignIn(integration.kind)
           }
-          onCheck={() => change(() => window.infinitary.integrations.check(integration.id))}
+          onCheck={() => change(() => window.mikocrew.integrations.check(integration.id))}
           onPause={(paused) => configure(integration.id, { paused })}
           onRemove={() => {
             if (renaming?.id === integration.id) setRenaming(null);
             const outlookConfig =
               integration.kind === "mcp" ? parseOutlookRuns(integration.runs) : undefined;
             change(() =>
-              window.infinitary.integrations.remove(integration.id).then((next) => {
+              window.mikocrew.integrations.remove(integration.id).then((next) => {
                 if (outlookConfig) {
                   setOutlookRemoved({
                     name: integration.name,
@@ -770,7 +770,7 @@ export function IntegrationsTab(
           <IntegrationRename
             name={integration.name}
             onSave={async (name) => {
-              setView(await window.infinitary.integrations.configure(integration.id, { name }));
+              setView(await window.mikocrew.integrations.configure(integration.id, { name }));
             }}
             onClose={() => {
               setRenaming(null);
@@ -805,7 +805,7 @@ export function IntegrationsTab(
                 focusWithRing(editing.trigger);
               }}
               onSave={async (runs, expected) => {
-                const next = await window.infinitary.integrations.configure(integration.id, {
+                const next = await window.mikocrew.integrations.configure(integration.id, {
                   runs,
                   expected,
                 });
@@ -882,7 +882,7 @@ export function IntegrationsTab(
                 variant="ghost"
                 size="sm"
                 data-onepassword-disconnect=""
-                onClick={() => change(() => window.infinitary.integrations.remove(integration.id))}
+                onClick={() => change(() => window.mikocrew.integrations.remove(integration.id))}
               >
                 {m.integrationsOnePasswordDisconnect()}
               </Button>
@@ -905,7 +905,7 @@ export function IntegrationsTab(
             places={places}
             onForget={(action, scope) => {
               setError(null);
-              window.infinitary.integrations
+              window.mikocrew.integrations
                 .forgetPlace(integration.id, action, scope)
                 .then(setPlaces)
                 .catch((caught: unknown) =>
@@ -917,13 +917,13 @@ export function IntegrationsTab(
                 integration.actions.find((action) => action.name === name)?.tool ??
                 integration.runsRevision;
               change(() =>
-                window.infinitary.integrations.rule(integration.id, name, allowed, expected),
+                window.mikocrew.integrations.rule(integration.id, name, allowed, expected),
               );
             }}
             onRules={
               integrationGroupsSettable(thisMac)
                 ? (choice) =>
-                    change(() => window.infinitary.integrations.rules(integration.id, choice))
+                    change(() => window.mikocrew.integrations.rules(integration.id, choice))
                 : undefined
             }
             onAction={(name, enabled) => {
@@ -940,7 +940,7 @@ export function IntegrationsTab(
           integration.runs &&
           editing?.id !== integration.id && (
             // The whole command, which the row's line never draws: it can hold a key's name or a path.
-            <p className="fm-integrations-runs inf-mono" data-integration-runs={integration.id}>
+            <p className="fm-integrations-runs miko-mono" data-integration-runs={integration.id}>
               {integration.runs}
             </p>
           )}
@@ -948,7 +948,7 @@ export function IntegrationsTab(
           <IntegrationKeys
             integration={integration}
             onSave={(slot, value) =>
-              change(() => window.infinitary.integrations.secret(integration.id, slot, value))
+              change(() => window.mikocrew.integrations.secret(integration.id, slot, value))
             }
           />
         )}
@@ -1308,7 +1308,7 @@ export function IntegrationsTab(
                       variant="secondary"
                       size="sm"
                       onClick={() =>
-                        void window.infinitary.app.openExternal(outlookRemoved.revokeUrl)
+                        void window.mikocrew.app.openExternal(outlookRemoved.revokeUrl)
                       }
                     >
                       {m.integrationsOutlookRevokeOpen()}
@@ -1362,7 +1362,7 @@ export function IntegrationsTab(
           if (inbox) configure(inbox.id, { paused: !on });
           else if (on) turnOnInbox();
         }}
-        onLink={() => change(() => window.infinitary.integrations.linkInbox())}
+        onLink={() => change(() => window.mikocrew.integrations.linkInbox())}
       />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
@@ -1374,7 +1374,7 @@ export function IntegrationsTab(
           {inbox && (
             <InboxDeleteRow
               onDelete={() =>
-                window.infinitary.integrations.remove(inbox.id).then((next) => setView(next))
+                window.mikocrew.integrations.remove(inbox.id).then((next) => setView(next))
               }
             />
           )}
@@ -1398,7 +1398,7 @@ function ReturnPaste({ mac, id, name }: { mac: ViewMac; id: string; name: string
     if (!typed.trim()) return;
     setSending(true);
     setRefusal(null);
-    window.infinitary.integrations
+    window.mikocrew.integrations
       .signInReturn(id, typed.trim())
       .then(({ status }) => {
         if (status !== 200) setRefusal(RETURN_PASTE_WORDS.refused);

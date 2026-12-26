@@ -6603,33 +6603,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningAllowed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.`;
+        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Miko Crew.`;
       case "de":
-        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.`;
+        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Miko Crew es.`;
       case "es":
-        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Infinitary.`;
+        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Miko Crew.`;
       case "fr":
-        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’Infinitary l’utilise.`;
+        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi que Miko Crew l’utilise.`;
       case "ja":
-        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Infinitary はその方法で使います。`;
+        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Miko Crew はその方法で使います。`;
       case "ko":
-        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Infinitary가 이렇게 사용해요.`;
+        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Miko Crew가 이렇게 사용해요.`;
       case "pt-BR":
-        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Infinitary o usa.`;
+        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Miko Crew o usa.`;
       case "ru":
-        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Infinitary.`;
+        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Miko Crew.`;
       case "vi":
-        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Infinitary sử dụng nó.`;
+        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Miko Crew sử dụng nó.`;
       case "zh-Hans":
-        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。`;
+        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Miko Crew 就是这样使用它的。`;
       case "zh-Hant":
-        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。`;
+        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Miko Crew 就是這樣使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Îñƒîñîţáŕý ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Ṁîķö Çŕéŵ ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.‬`;
+        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Miko Crew uses it.‬`;
     }
-    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.`;
+    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Miko Crew uses it.`;
   }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
@@ -6728,33 +6728,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يستخدم Infinitary حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
+        return `يستخدم Miko Crew حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
       case "de":
-        return `Infinitary nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
+        return `Miko Crew nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
       case "es":
-        return `Infinitary usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
+        return `Miko Crew usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
       case "fr":
-        return `Infinitary utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
+        return `Miko Crew utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
       case "ja":
-        return `Infinitary は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
+        return `Miko Crew は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
       case "ko":
-        return `Infinitary는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
+        return `Miko Crew는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
       case "pt-BR":
-        return `O Infinitary usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
+        return `O Miko Crew usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
       case "ru":
-        return `Infinitary использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
+        return `Miko Crew использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
       case "vi":
-        return `Infinitary dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
+        return `Miko Crew dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
       case "zh-Hans":
-        return `Infinitary 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
+        return `Miko Crew 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
       case "zh-Hant":
-        return `Infinitary 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
+        return `Miko Crew 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
+        return `‮Miko Crew uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
-    return `Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+    return `Miko Crew uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -8596,191 +8596,191 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationMissedEvent() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان Miko Crew مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn Miko Crew geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si Miko Crew está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si Miko Crew est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `Miko Crew が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `Miko Crew가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o Miko Crew estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение Miko Crew закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu Miko Crew đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 Miko Crew 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 Miko Crew 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If Miko Crew is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If Miko Crew is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedEventThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان Miko Crew مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn Miko Crew auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si Miko Crew está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si Miko Crew est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `${where} の Miko Crew が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `${where}에서 Miko Crew가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o Miko Crew estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение Miko Crew на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu Miko Crew trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 ${where} 上的 Miko Crew 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 ${where} 上的 Miko Crew 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If Miko Crew is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If Miko Crew is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedOnce() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان Miko Crew مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح Miko Crew.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn Miko Crew zu dieser Zeit geschlossen ist, läuft es einmal, sobald Miko Crew geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si Miko Crew está cerrado a esa hora, se ejecuta en cuanto Miko Crew se abre.`;
       case "fr":
-        return `Si Infinitary est fermé à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si Miko Crew est fermé à ce moment-là, elle s’exécute dès que Miko Crew s’ouvre.`;
       case "ja":
-        return `その時刻に Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に Miko Crew が閉じていた場合は、Miko Crew が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 Miko Crew가 닫혀 있으면, Miko Crew가 열릴 때 한 번 실행해요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o Miko Crew estiver fechado nesse horário, ela roda assim que o Miko Crew abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение Miko Crew закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu Miko Crew đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Miko Crew mở lại.`;
       case "zh-Hans":
-        return `如果当时 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 Miko Crew 已关闭，它会在 Miko Crew 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 Miko Crew 已關閉，它會在 Miko Crew 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Ṁîķö Çŕéŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed at that time, it runs once Infinitary opens.‬`;
+        return `‮If Miko Crew is closed at that time, it runs once Miko Crew opens.‬`;
     }
-    return `If Infinitary is closed at that time, it runs once Infinitary opens.`;
+    return `If Miko Crew is closed at that time, it runs once Miko Crew opens.`;
   }
   function settingsAutomationMissedOnceThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان Miko Crew مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح Miko Crew.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn Miko Crew zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald Miko Crew geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si Miko Crew está cerrado en ${where} a esa hora, se ejecuta en cuanto Miko Crew se abre.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si Miko Crew est fermé sur ${where} à ce moment-là, elle s’exécute dès que Miko Crew s’ouvre.`;
       case "ja":
-        return `その時刻に ${where} の Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に ${where} の Miko Crew が閉じていた場合は、Miko Crew が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 ${where}에서 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 ${where}에서 Miko Crew가 닫혀 있으면, Miko Crew가 열릴 때 한 번 실행해요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o Miko Crew estiver fechado em ${where} nesse horário, ela roda assim que o Miko Crew abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение Miko Crew на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu Miko Crew trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Miko Crew mở lại.`;
       case "zh-Hans":
-        return `如果当时 ${where} 上的 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 ${where} 上的 Miko Crew 已关闭，它会在 Miko Crew 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 ${where} 上的 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 ${where} 上的 Miko Crew 已關閉，它會在 Miko Crew 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Ṁîķö Çŕéŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ at that time, it runs once Infinitary opens.‬`;
+        return `‮If Miko Crew is closed on ‬${where}‮ at that time, it runs once Miko Crew opens.‬`;
     }
-    return `If Infinitary is closed on ${where} at that time, it runs once Infinitary opens.`;
+    return `If Miko Crew is closed on ${where} at that time, it runs once Miko Crew opens.`;
   }
   function settingsAutomationMissedRepeats() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان Miko Crew مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn Miko Crew geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si Miko Crew está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si Miko Crew est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `Miko Crew が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `Miko Crew가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o Miko Crew estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение Miko Crew закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu Miko Crew đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 Miko Crew 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 Miko Crew 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If Miko Crew is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If Miko Crew is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedRepeatsThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان Miko Crew مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn Miko Crew auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si Miko Crew está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si Miko Crew est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `${where} の Miko Crew が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `${where}에서 Miko Crew가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o Miko Crew estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение Miko Crew на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu Miko Crew trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 ${where} 上的 Miko Crew 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 ${where} 上的 Miko Crew 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Ṁîķö Çŕéŵ îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If Miko Crew is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If Miko Crew is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedTime() {
     switch (currentLanguage()) {
@@ -9793,108 +9793,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل ${count} دقيقة.`;
           case "one":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل دقيقة.`;
           case "two":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقتين.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل ${count} دقيقتين.`;
           case "few":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقائق.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل ${count} دقائق.`;
           case "many":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل ${count} دقيقة.`;
           default:
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Miko Crew كل ${count} دقيقة.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut jede Minute nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. Miko Crew schaut jede Minute nach.`;
           default:
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut alle ${count} Minuten nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. Miko Crew schaut alle ${count} Minuten nach.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada minuto.`;
+            return `Cada vez que llegan eventos nuevos. Miko Crew revisa cada minuto.`;
           case "many":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} de minutos.`;
+            return `Cada vez que llegan eventos nuevos. Miko Crew revisa cada ${count} de minutos.`;
           default:
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} minutos.`;
+            return `Cada vez que llegan eventos nuevos. Miko Crew revisa cada ${count} minutos.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie chaque minute.`;
+            return `Chaque fois que de nouveaux événements arrivent. Miko Crew vérifie chaque minute.`;
           case "many":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. Miko Crew vérifie toutes les ${count} minutes.`;
           default:
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. Miko Crew vérifie toutes les ${count} minutes.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `新しいイベントが届くたびに実行します。Infinitary は${count}分ごとに確認します。`;
+            return `新しいイベントが届くたびに実行します。Miko Crew は${count}分ごとに確認します。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `새 이벤트가 올 때마다. Infinitary는 ${count}분마다 확인해요.`;
+            return `새 이벤트가 올 때마다. Miko Crew는 ${count}분마다 확인해요.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada minuto.`;
+            return `Sempre que chegam novos eventos. O Miko Crew verifica a cada minuto.`;
           case "many":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O Miko Crew verifica a cada ${count} minutos.`;
           default:
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O Miko Crew verifica a cada ${count} minutos.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуту.`;
+            return `Каждый раз, когда приходят новые события. Miko Crew проверяет их раз в ${count} минуту.`;
           case "few":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. Miko Crew проверяет их раз в ${count} минуты.`;
           case "many":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минут.`;
+            return `Каждый раз, когда приходят новые события. Miko Crew проверяет их раз в ${count} минут.`;
           default:
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. Miko Crew проверяет их раз в ${count} минуты.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Mỗi khi có sự kiện mới đến. Infinitary kiểm tra mỗi ${count} phút.`;
+            return `Mỗi khi có sự kiện mới đến. Miko Crew kiểm tra mỗi ${count} phút.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到达时。Infinitary 每 ${count} 分钟查看一次。`;
+            return `每次有新事件到达时。Miko Crew 每 ${count} 分钟查看一次。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到達時。Infinitary 每 ${count} 分鐘查看一次。`;
+            return `每次有新事件到達時。Miko Crew 每 ${count} 分鐘查看一次。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Ṁîķö Çŕéŵ ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Ṁîķö Çŕéŵ ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Each time new events arrive. Infinitary looks every minute.‬`;
+            return `‮Each time new events arrive. Miko Crew looks every minute.‬`;
           default:
-            return `‮Each time new events arrive. Infinitary looks every ‬${count}‮ minutes.‬`;
+            return `‮Each time new events arrive. Miko Crew looks every ‬${count}‮ minutes.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Each time new events arrive. Infinitary looks every minute.`;
+        return `Each time new events arrive. Miko Crew looks every minute.`;
       default:
-        return `Each time new events arrive. Infinitary looks every ${count} minutes.`;
+        return `Each time new events arrive. Miko Crew looks every ${count} minutes.`;
     }
   }
   function settingsAutomationStoppedWhen() {
@@ -10118,65 +10118,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationZoneNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام Infinitary مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام Miko Crew مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Infinitary geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Miko Crew geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras Infinitary está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras Miko Crew está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Infinitary est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Miko Crew est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は Infinitary が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は Miko Crew が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 Miko Crew가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o Infinitary estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o Miko Crew estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение Infinitary открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение Miko Crew открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi Infinitary đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi Miko Crew đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 Miko Crew 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Miko Crew 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Ṁîķö Çŕéŵ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Miko Crew is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Miko Crew is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام Infinitary مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام Miko Crew مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange Infinitary dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange Miko Crew dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras Infinitary está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras Miko Crew está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand Infinitary y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand Miko Crew y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで Infinitary が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで Miko Crew が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 Miko Crew가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o Infinitary estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o Miko Crew estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение Infinitary и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение Miko Crew и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi Infinitary đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi Miko Crew đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 Miko Crew 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Miko Crew 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Ṁîķö Çŕéŵ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Miko Crew is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Miko Crew is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;
@@ -10278,33 +10278,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const who = input.who;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة Infinitary الموجودة على ${home}.`;
+        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة Miko Crew الموجودة على ${home}.`;
       case "de":
-        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die Infinitary-Version von ${home}.`;
+        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die Miko-Crew-Version von ${home}.`;
       case "es":
-        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de Infinitary de ${home}.`;
+        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de Miko Crew de ${home}.`;
       case "fr":
-        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version d’Infinitary de ${home}.`;
+        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version de Miko Crew de ${home}.`;
       case "ja":
-        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの Infinitary が必要な可能性があります。`;
+        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの Miko Crew が必要な可能性があります。`;
       case "ko":
-        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Infinitary 버전이 필요할 수 있어요.`;
+        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Miko Crew 버전이 필요할 수 있어요.`;
       case "pt-BR":
-        return `${who} não disse em que está com login. Talvez precise da versão do Infinitary de ${home}.`;
+        return `${who} não disse em que está com login. Talvez precise da versão do Miko Crew de ${home}.`;
       case "ru":
-        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Infinitary, что у компьютера старпома (${home}).`;
+        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Miko Crew, что у компьютера старпома (${home}).`;
       case "vi":
-        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản Infinitary giống ${home}.`;
+        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản Miko Crew giống ${home}.`;
       case "zh-Hans":
-        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 Infinitary。`;
+        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 Miko Crew。`;
       case "zh-Hant":
-        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Infinitary。`;
+        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Miko Crew。`;
       case "en-XA":
-        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Infinitary.‬`;
+        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Miko Crew.‬`;
     }
-    return `${who} did not say what it is signed in to. It may need ${home}'s version of Infinitary.`;
+    return `${who} did not say what it is signed in to. It may need ${home}'s version of Miko Crew.`;
   }
   function settingsGeneralCustomApi() {
     switch (currentLanguage()) {
@@ -11273,33 +11273,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsBatchNoHost() {
     switch (currentLanguage()) {
       case "ar":
-        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع Infinitary فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
+        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع Miko Crew فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
       case "de":
-        return `Gebündelte Pull Requests gibt es hier nicht: Infinitary kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
+        return `Gebündelte Pull Requests gibt es hier nicht: Miko Crew kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
       case "es":
-        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: Infinitary no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
+        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: Miko Crew no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
       case "fr":
-        return `Les demandes de tirage groupées ne sont pas proposées ici : Infinitary ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
+        return `Les demandes de tirage groupées ne sont pas proposées ici : Miko Crew ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
       case "ja":
-        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、Infinitary が一括プルリクエストを開いてマージできません。`;
+        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、Miko Crew が一括プルリクエストを開いてマージできません。`;
       case "ko":
-        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 Infinitary가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
+        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 Miko Crew가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
       case "pt-BR":
-        return `Solicitações de pull em lote não são oferecidas aqui: o Infinitary não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
+        return `Solicitações de pull em lote não são oferecidas aqui: o Miko Crew não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
       case "ru":
-        return `Пакетные пул-реквесты здесь недоступны: Infinitary не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
+        return `Пакетные пул-реквесты здесь недоступны: Miko Crew не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
       case "vi":
-        return `Không hỗ trợ pull request theo lô tại đây: Infinitary không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
+        return `Không hỗ trợ pull request theo lô tại đây: Miko Crew không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
       case "zh-Hans":
-        return `这里不提供批量拉取请求：Infinitary 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
+        return `这里不提供批量拉取请求：Miko Crew 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
       case "zh-Hant":
-        return `這裡不提供批次 pull request：Infinitary 無法在這個專案所在處開啟並合併批次 pull request。`;
+        return `這裡不提供批次 pull request：Miko Crew 無法在這個專案所在處開啟並合併批次 pull request。`;
       case "en-XA":
-        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Îñƒîñîţáŕý çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Ṁîķö Çŕéŵ çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.‬`;
+        return `‮Batched pull requests are not offered here: Miko Crew cannot open and merge a batch pull request where this project lives.‬`;
     }
-    return `Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.`;
+    return `Batched pull requests are not offered here: Miko Crew cannot open and merge a batch pull request where this project lives.`;
   }
   function settingsProjectsCare() {
     switch (currentLanguage()) {
@@ -13361,33 +13361,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحوّل /feedback إلى بلاغ لصانع Infinitary تراجعه قبل نشره.`;
+        return `يحوّل /feedback إلى بلاغ لصانع Miko Crew تراجعه قبل نشره.`;
       case "de":
-        return `Macht aus /feedback ein Issue für den Hersteller von Infinitary, das du prüfst, bevor es veröffentlicht wird.`;
+        return `Macht aus /feedback ein Issue für den Hersteller von Miko Crew, das du prüfst, bevor es veröffentlicht wird.`;
       case "es":
-        return `Convierte /feedback en una incidencia para quien hace Infinitary, que revisas antes de que se publique.`;
+        return `Convierte /feedback en una incidencia para quien hace Miko Crew, que revisas antes de que se publique.`;
       case "fr":
-        return `Transforme /feedback en un ticket pour l’auteur d’Infinitary, que vous relisez avant sa publication.`;
+        return `Transforme /feedback en un ticket pour l’auteur de Miko Crew, que vous relisez avant sa publication.`;
       case "ja":
-        return `/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。`;
+        return `/feedback を Miko Crew の作り手への Issue にし、公開前にあなたが確認します。`;
       case "ko":
-        return `/feedback를 Infinitary 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
+        return `/feedback를 Miko Crew 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
       case "pt-BR":
-        return `Transforma /feedback em uma issue para quem faz o Infinitary, que você revisa antes de ser publicada.`;
+        return `Transforma /feedback em uma issue para quem faz o Miko Crew, que você revisa antes de ser publicada.`;
       case "ru":
-        return `Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.`;
+        return `Превращает /feedback в issue для создателя Miko Crew, которое вы просматриваете перед публикацией.`;
       case "vi":
-        return `Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.`;
+        return `Chuyển /feedback thành một issue gửi tới người tạo ra Miko Crew để bạn rà soát trước khi đăng.`;
       case "zh-Hans":
-        return `把 /feedback 变成发给 Infinitary 制作者的议题，发布前由你审阅。`;
+        return `把 /feedback 变成发给 Miko Crew 制作者的议题，发布前由你审阅。`;
       case "zh-Hant":
-        return `把 /feedback 變成發給 Infinitary 製作者的議題，發布前由你審閱。`;
+        return `把 /feedback 變成發給 Miko Crew 製作者的議題，發布前由你審閱。`;
       case "en-XA":
-        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ ţĥé Ṁîķö Çŕéŵ þŕöĵéçţ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turns /feedback into an issue for Infinitary's maker that you review before it is published.‬`;
+        return `‮Turns /feedback into an issue for the Miko Crew project that you review before it is published.‬`;
     }
-    return `Turns /feedback into an issue for Infinitary's maker that you review before it is published.`;
+    return `Turns /feedback into an issue for the Miko Crew project that you review before it is published.`;
   }
   function settingsRunbookFeedbackName() {
     switch (currentLanguage()) {
@@ -13485,33 +13485,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFromFirstmateDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف تنتقل مشاريع الشخص والأعمال المنتظرة والتفضيلات الدائمة من مجلد kunchenguid/firstmate إلى Infinitary، مع بقاء ذلك المجلد كما كان. يُقرأ أثناء الانتقال فقط.`;
+        return `كيف تنتقل مشاريع الشخص والأعمال المنتظرة والتفضيلات الدائمة من مجلد kunchenguid/firstmate إلى Miko Crew، مع بقاء ذلك المجلد كما كان. يُقرأ أثناء الانتقال فقط.`;
       case "de":
-        return `Wie Projekte, geplante Aufgaben und feste Vorgaben einer Person aus einem kunchenguid/firstmate-Ordner in Infinitary übernommen werden, während der Ordner unverändert bleibt. Wird nur während eines Umzugs gelesen.`;
+        return `Wie Projekte, geplante Aufgaben und feste Vorgaben einer Person aus einem kunchenguid/firstmate-Ordner in Miko Crew übernommen werden, während der Ordner unverändert bleibt. Wird nur während eines Umzugs gelesen.`;
       case "es":
-        return `Cómo pasan a Infinitary los proyectos, el trabajo en cola y las preferencias fijas desde una carpeta de kunchenguid/firstmate, dejando esa carpeta tal como estaba. Solo se lee durante una migración.`;
+        return `Cómo pasan a Miko Crew los proyectos, el trabajo en cola y las preferencias fijas desde una carpeta de kunchenguid/firstmate, dejando esa carpeta tal como estaba. Solo se lee durante una migración.`;
       case "fr":
-        return `Comment les projets, le travail en attente et les préférences permanentes d’une personne passent d’un dossier kunchenguid/firstmate à Infinitary, sans modifier ce dossier. Lu seulement pendant une migration.`;
+        return `Comment les projets, le travail en attente et les préférences permanentes d’une personne passent d’un dossier kunchenguid/firstmate à Miko Crew, sans modifier ce dossier. Lu seulement pendant une migration.`;
       case "ja":
-        return `kunchenguid/firstmate のフォルダーからプロジェクト、待機中の作業、常時の設定を Infinitary へ移し、元のフォルダーをそのまま残す方法。移行中だけ読まれます。`;
+        return `kunchenguid/firstmate のフォルダーからプロジェクト、待機中の作業、常時の設定を Miko Crew へ移し、元のフォルダーをそのまま残す方法。移行中だけ読まれます。`;
       case "ko":
-        return `kunchenguid/firstmate 폴더의 프로젝트, 대기 중인 작업, 상시 지침을 원래 폴더는 그대로 둔 채 Infinitary로 옮기는 방법. 옮기는 동안에만 읽어요.`;
+        return `kunchenguid/firstmate 폴더의 프로젝트, 대기 중인 작업, 상시 지침을 원래 폴더는 그대로 둔 채 Miko Crew로 옮기는 방법. 옮기는 동안에만 읽어요.`;
       case "pt-BR":
-        return `Como os projetos, o trabalho na fila e as preferências permanentes de uma pessoa passam de uma pasta do kunchenguid/firstmate para o Infinitary, deixando essa pasta como estava. Só é lido durante uma migração.`;
+        return `Como os projetos, o trabalho na fila e as preferências permanentes de uma pessoa passam de uma pasta do kunchenguid/firstmate para o Miko Crew, deixando essa pasta como estava. Só é lido durante uma migração.`;
       case "ru":
-        return `Как проекты человека, работа в очереди и постоянные предпочтения переносятся из папки kunchenguid/firstmate в Infinitary, а сама папка остаётся как была. Читается только во время переноса.`;
+        return `Как проекты человека, работа в очереди и постоянные предпочтения переносятся из папки kunchenguid/firstmate в Miko Crew, а сама папка остаётся как была. Читается только во время переноса.`;
       case "vi":
-        return `Cách các dự án, công việc đang xếp hàng và tùy chọn cố định được chuyển từ thư mục kunchenguid/firstmate sang Infinitary, đồng thời giữ nguyên thư mục đó. Chỉ đọc trong lúc chuyển.`;
+        return `Cách các dự án, công việc đang xếp hàng và tùy chọn cố định được chuyển từ thư mục kunchenguid/firstmate sang Miko Crew, đồng thời giữ nguyên thư mục đó. Chỉ đọc trong lúc chuyển.`;
       case "zh-Hans":
-        return `如何把 kunchenguid/firstmate 文件夹中的项目、排队中的工作和长期偏好迁入 Infinitary，同时保持原文件夹不变。只在迁移期间读取。`;
+        return `如何把 kunchenguid/firstmate 文件夹中的项目、排队中的工作和长期偏好迁入 Miko Crew，同时保持原文件夹不变。只在迁移期间读取。`;
       case "zh-Hant":
-        return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Infinitary，同時保持原資料夾不變。只在移轉期間讀取。`;
+        return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Miko Crew，同時保持原資料夾不變。只在移轉期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Ṁîķö Çŕéŵ, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.‬`;
+        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Miko Crew, with that folder left as it was. Read only during a move.‬`;
     }
-    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.`;
+    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Miko Crew, with that folder left as it was. Read only during a move.`;
   }
   function settingsRunbookFromFirstmateName() {
     switch (currentLanguage()) {
@@ -15003,33 +15003,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsClaudeOwnLogin() {
     switch (currentLanguage()) {
       case "ar":
-        return `مسجّل الدخول لـ Infinitary فقط`;
+        return `مسجّل الدخول لـ Miko Crew فقط`;
       case "de":
-        return `nur für Infinitary angemeldet`;
+        return `nur für Miko Crew angemeldet`;
       case "es":
-        return `sesión iniciada solo para Infinitary`;
+        return `sesión iniciada solo para Miko Crew`;
       case "fr":
-        return `connecté pour Infinitary uniquement`;
+        return `connecté pour Miko Crew uniquement`;
       case "ja":
-        return `Infinitary 専用にサインイン済み`;
+        return `Miko Crew 専用にサインイン済み`;
       case "ko":
-        return `Infinitary 전용으로 로그인됨`;
+        return `Miko Crew 전용으로 로그인됨`;
       case "pt-BR":
-        return `conectado só para o Infinitary`;
+        return `conectado só para o Miko Crew`;
       case "ru":
-        return `вход только для Infinitary`;
+        return `вход только для Miko Crew`;
       case "vi":
-        return `chỉ đăng nhập cho Infinitary`;
+        return `chỉ đăng nhập cho Miko Crew`;
       case "zh-Hans":
-        return `仅为 Infinitary 登录`;
+        return `仅为 Miko Crew 登录`;
       case "zh-Hant":
-        return `僅為 Infinitary 登入`;
+        return `僅為 Miko Crew 登入`;
       case "en-XA":
-        return `[šîĝñéð îñ ƒöŕ Îñƒîñîţáŕý öñļý ~~~~~~~~~~]`;
+        return `[šîĝñéð îñ ƒöŕ Ṁîķö Çŕéŵ öñļý ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮signed in for Infinitary only‬`;
+        return `‮signed in for Miko Crew only‬`;
     }
-    return `signed in for Infinitary only`;
+    return `signed in for Miko Crew only`;
   }
   function settingsSubscriptionsClaudeTerminalLogin() {
     switch (currentLanguage()) {
@@ -16065,65 +16065,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsNoReader() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `لا يقرأ Miko Crew الرصيد لدى هذا المزوّد.`;
       case "de":
-        return `Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `Miko Crew liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `Infinitary no lee la asignación de este proveedor.`;
+        return `Miko Crew no lee la asignación de este proveedor.`;
       case "fr":
-        return `Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `Miko Crew ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `Miko Crew はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `Miko Crew는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pt-BR":
-        return `O Infinitary não lê a franquia deste provedor.`;
+        return `O Miko Crew não lê a franquia deste provedor.`;
       case "ru":
-        return `Infinitary не читает лимит этого провайдера.`;
+        return `Miko Crew не читает лимит этого провайдера.`;
       case "vi":
-        return `Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `Miko Crew không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `Infinitary 不读取这个服务商的额度。`;
+        return `Miko Crew 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `Infinitary 不會讀取這個供應商的方案額度。`;
+        return `Miko Crew 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁîķö Çŕéŵ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary doesn't read the allowance for this provider.‬`;
+        return `‮Miko Crew doesn't read the allowance for this provider.‬`;
     }
-    return `Infinitary doesn't read the allowance for this provider.`;
+    return `Miko Crew doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNoReaderKey(input) {
     const apiKey = input.apiKey;
     switch (currentLanguage()) {
       case "ar":
-        return `${apiKey} مضبوط · لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `${apiKey} مضبوط · لا يقرأ Miko Crew الرصيد لدى هذا المزوّد.`;
       case "de":
-        return `${apiKey} gesetzt · Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `${apiKey} gesetzt · Miko Crew liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `${apiKey} configurada · Infinitary no lee la asignación de este proveedor.`;
+        return `${apiKey} configurada · Miko Crew no lee la asignación de este proveedor.`;
       case "fr":
-        return `${apiKey} définie · Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `${apiKey} définie · Miko Crew ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `${apiKey} 設定済み · Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `${apiKey} 設定済み · Miko Crew はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `${apiKey} 설정됨 · Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `${apiKey} 설정됨 · Miko Crew는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pt-BR":
-        return `${apiKey} definida · O Infinitary não lê a franquia deste provedor.`;
+        return `${apiKey} definida · O Miko Crew não lê a franquia deste provedor.`;
       case "ru":
-        return `${apiKey} задан · Infinitary не читает лимит этого провайдера.`;
+        return `${apiKey} задан · Miko Crew не читает лимит этого провайдера.`;
       case "vi":
-        return `Đã đặt ${apiKey} · Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `Đã đặt ${apiKey} · Miko Crew không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `${apiKey} 已设置 · Infinitary 不读取这个服务商的额度。`;
+        return `${apiKey} 已设置 · Miko Crew 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `已設定 ${apiKey} · Infinitary 不會讀取這個供應商的方案額度。`;
+        return `已設定 ${apiKey} · Miko Crew 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[${apiKey} šéţ · Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${apiKey} šéţ · Ṁîķö Çŕéŵ ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${apiKey}‮ set · Infinitary doesn't read the allowance for this provider.‬`;
+        return `${apiKey}‮ set · Miko Crew doesn't read the allowance for this provider.‬`;
     }
-    return `${apiKey} set · Infinitary doesn't read the allowance for this provider.`;
+    return `${apiKey} set · Miko Crew doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNotActive() {
     switch (currentLanguage()) {
@@ -18890,7 +18890,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).optional(),
     /**
      * A change to that file the captain did not merge, which runs only after
-     * their Apply (`inf:automation:apply` with its commit): the file's new
+     * their Apply (`miko:automation:apply` with its commit): the file's new
      * name, schedule and prompt, or `removed` when the change removed the files.
      */
     pending: union([
@@ -19298,7 +19298,7 @@ ${events}` : prompt;
      * Code the person installed (F14), so a Mac without it says so here.
      * `link` is where the person installs what is missing, drawn beside the
      * chip; `appFound` says the provider's own desktop app is there without
-     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
+     * the program Miko Crew runs (Antigravity's app or IDE without `agy`), so
      * the home can say so in its own words for another computer. A computer
      * built before either (`unavailable-install-link.md`) sends neither.
      */
@@ -19639,7 +19639,7 @@ ${events}` : prompt;
      * - `unavailable` we could not find out this time (network, timeout, a
      *   non-2xx, an unreadable store, a renewal that could not run). Transient
      *   by assumption; last-known-good survives it,
-     * - `not_measured` Infinitary does not read a usage window for this sign-in.
+     * - `not_measured` Miko Crew does not read a usage window for this sign-in.
      *   NOT a claim that the credential cannot expose one,
      * - `skipped` the account was not sensed on this pass.
      * `error` remains only so older persisted snapshots still parse.
@@ -19679,7 +19679,7 @@ ${events}` : prompt;
     /**
      * Disclosed uncertainty, in the user's words, for a row with no window.
      * The surface renders it instead of a silent blank, and it is never a
-     * substitute for a real window. It says what Infinitary did or did not do -
+     * substitute for a real window. It says what Miko Crew did or did not do -
      * never that a credential is incapable of exposing usage, which no test
      * here has established.
      */
@@ -20873,7 +20873,7 @@ ${events}` : prompt;
       holdsOnlyKnownHosts: false,
       addressExample: "github.example.com",
       // The same `repo workflow read:org` the code asks for on github.com.
-      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=Infinitary`,
+      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=Miko%20Crew`,
       batches: true
     },
     gitlab: {
@@ -20893,7 +20893,7 @@ ${events}` : prompt;
       quickActions: true,
       holdsOnlyKnownHosts: true,
       addressExample: "gitlab.com",
-      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=Infinitary&scopes=api`,
+      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=Miko%20Crew&scopes=api`,
       batches: true
     },
     /**
@@ -21108,13 +21108,13 @@ ${events}` : prompt;
     privateNetwork: literal(true).optional()
   });
   ({
-    "inf:tailscale:status": {
+    "miko:tailscale:status": {
       request: tuple([])
     },
-    "inf:tailscale:set": {
+    "miko:tailscale:set": {
       request: tuple([strictObject({ enabled: boolean() })])
     },
-    "inf:tailscale:logout": {
+    "miko:tailscale:logout": {
       request: tuple([])
     }
   });
@@ -21139,7 +21139,7 @@ ${events}` : prompt;
     /**
      * The person ticked "From now on, install updates with no password" beside
      * Install on this computer's own Version row (`linux-password-free-updates.md`):
-     * the system asks the password once to allow Infinitary's own updater,
+     * the system asks the password once to allow Miko Crew's own updater,
      * then this install and every later one runs it with none. Only this
      * computer's own window sends it; a view's install never does.
      */
@@ -21170,7 +21170,7 @@ ${events}` : prompt;
       restarts: boolean().optional()
     }).optional(),
     /**
-     * A deb or rpm whose package ships Infinitary's own updater
+     * A deb or rpm whose package ships Miko Crew's own updater
      * (docs/linux-packages.md, "Updates with no password";
      * `linux-password-free-updates.md`): `on` when this account may run it
      * with no password now, and `line`, the one command that allows it at
@@ -21405,7 +21405,7 @@ ${events}` : prompt;
        */
       linkBack: number().int().positive().optional(),
       /**
-       * The window was opened beside Infinitary started by a command, which no
+       * The window was opened beside Miko Crew started by a command, which no
        * longer runs (`./commandNotice.ts`): absent while it runs, and in a
        * window whose own program runs the first mate.
        */
@@ -21419,7 +21419,7 @@ ${events}` : prompt;
        */
       workFor: strictObject({ name: string().min(1).max(256), control: boolean() }).optional(),
       /**
-       * The window stands beside Infinitary started by a command, which runs
+       * The window stands beside Miko Crew started by a command, which runs
        * the first mate in a program of its own (docs/run.md, "Quit and Stop"):
        * quitting closes only the window, and Settings → General offers Stop.
        */
@@ -21447,14 +21447,14 @@ ${events}` : prompt;
       messagesWhileReading: literal(true).optional(),
       /**
        * The first mate there answers its own update's requests
-       * (`inf:home-update:*`, the `home-update` contract change), so Settings
+       * (`miko:home-update:*`, the `home-update` contract change), so Settings
        * → General offers its Update row (docs/view.md, "Updating the first
        * mate's computer").
        */
       homeUpdates: literal(true).optional(),
       /**
        * The first mate's computer resets itself when this Mac's Reset
-       * Infinitary row asks (`inf:home-reset:start`, the `home-reset` contract
+       * Miko Crew row asks (`miko:home-reset:start`, the `home-reset` contract
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
@@ -21564,7 +21564,7 @@ ${events}` : prompt;
       /**
        * The first mate there is too old to show a task's browser here (the
        * `browser-from-any-view` contract change), so its view says to update
-       * Infinitary there (docs/view.md, "A task's browser on a view").
+       * Miko Crew there (docs/view.md, "A task's browser on a view").
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
@@ -21597,7 +21597,7 @@ ${events}` : prompt;
       /**
        * The first mate there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update
-       * Infinitary there (docs/view.md, "Settings on a view").
+       * Miko Crew there (docs/view.md, "Settings on a view").
        */
       secretsNeedUpdateThere: literal(true).optional(),
       /**
@@ -21831,12 +21831,12 @@ ${events}` : prompt;
      */
     otherVersion: deviceOtherVersionSchema.optional(),
     /**
-     * The version of Infinitary its work runs, while connected on this
+     * The version of Miko Crew its work runs, while connected on this
      * computer's version; one on another version says it in `otherVersion`.
      */
     workVersion: string().min(1).max(64).optional(),
     /**
-     * The Infinitary app open on it now, while it controls this computer:
+     * The Miko Crew app open on it now, while it controls this computer:
      * its version, and how it compares with this computer's. Absent while no
      * app is open there, when this computer cannot tell.
      */
@@ -21910,7 +21910,7 @@ ${events}` : prompt;
     packageLine: string().min(1).max(2048).optional(),
     /**
      * `packageLine` is a guess: its hello is older than the package kind's
-     * and names none, so the line updates Infinitary's Ubuntu package, which
+     * and names none, so the line updates Miko Crew's Ubuntu package, which
      * it may not run. Sent beside `packageLine` alone.
      */
     packageLineUbuntu: literal(true).optional(),
@@ -21972,7 +21972,7 @@ ${events}` : prompt;
     earlier: array(string().min(1).max(64)).max(16).optional(),
     /**
      * Out of reach with started tasks that can move: how many the home can
-     * carry on to another computer (`inf:devices:carry-on`). An independent
+     * carry on to another computer (`miko:devices:carry-on`). An independent
      * review follows its builder, so it is not counted; Remove now stops it.
      * Absent from a home without that change.
      */
@@ -22184,7 +22184,7 @@ ${events}` : prompt;
     closedAt: number(),
     bytes: number().nonnegative()
   });
-  const KEPT_FILES_ORDER = "inf:computer:kept-files";
+  const KEPT_FILES_ORDER = "miko:computer:kept-files";
   ({
     [KEPT_FILES_ORDER]: {
       request: tuple([
@@ -22286,7 +22286,7 @@ ${events}` : prompt;
     /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
     ranMs: wholeSchema.optional()
   });
-  const LOAD_ORDER = "inf:computer:load";
+  const LOAD_ORDER = "miko:computer:load";
   ({
     [LOAD_ORDER]: {
       request: tuple([
@@ -22441,7 +22441,7 @@ ${events}` : prompt;
     ),
     kept: array(taskIdSchema)
   });
-  const LEFT_BEHIND_ORDER = "inf:computer:left-behind";
+  const LEFT_BEHIND_ORDER = "miko:computer:left-behind";
   ({
     [LEFT_BEHIND_ORDER]: {
       request: tuple([])
@@ -22487,7 +22487,7 @@ ${events}` : prompt;
     removed: boolean(),
     job: keptJobViewSchema.optional()
   });
-  const KEPT_JOB_ORDER = "inf:computer:kept-job";
+  const KEPT_JOB_ORDER = "miko:computer:kept-job";
   ({
     [KEPT_JOB_ORDER]: {
       request: tuple([
@@ -22507,8 +22507,8 @@ ${events}` : prompt;
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
-  const DISK_ORDER = "inf:computer:disk";
-  const RESOURCE_ORDER = "inf:computer:resources";
+  const DISK_ORDER = "miko:computer:disk";
+  const RESOURCE_ORDER = "miko:computer:resources";
   const bytes = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
   const macMemoryPressureSchema = _enum(["normal", "warning", "critical"]);
   const resourceMemorySchema = object({
@@ -22558,12 +22558,12 @@ ${events}` : prompt;
     cpuPercent: number().nonnegative(),
     automatic: fseventsdAutomaticSchema.optional()
   });
-  const FSEVENTSD_RESTART_ORDER = "inf:computer:fseventsd-restart";
+  const FSEVENTSD_RESTART_ORDER = "miko:computer:fseventsd-restart";
   union([
     object({ status: literal("requested"), footprintBytes: bytes }),
     _enum(["changed", "cancelled", "failed", "unknown"])
   ]);
-  const FSEVENTSD_AUTO_OFF_ORDER = "inf:computer:fseventsd-auto-off";
+  const FSEVENTSD_AUTO_OFF_ORDER = "miko:computer:fseventsd-auto-off";
   _enum(["off", "cancelled", "failed"]);
   const processShareSchema = object({
     processCount: number().int().nonnegative(),
@@ -22743,7 +22743,7 @@ ${events}` : prompt;
     budget: accountBudgetSchema.optional(),
     /**
      * Use saved resets on their own (docs/quota.md "Saved resets on their
-     * own"): with work waiting on its spent Codex allowance, Infinitary may
+     * own"): with work waiting on its spent Codex allowance, Miko Crew may
      * use one of its saved resets without a click. Absent is off.
      */
     useSavedResets: boolean().optional(),
@@ -22771,14 +22771,14 @@ ${events}` : prompt;
     organization: string().optional(),
     /**
      * Which login a Claude subscription on this computer uses: its own Claude
-     * Code folder, signed in for Infinitary only, or the Terminal's login an
+     * Code folder, signed in for Miko Crew only, or the Terminal's login an
      * account connected before each kept its own folder still uses
      * (docs/claude-client.md). Absent for other accounts.
      */
     claudeLogin: _enum(["own-folder", "terminal"]).optional(),
     /**
      * Which login an Antigravity account on this computer uses: its own folder
-     * in the vault, signed in for Infinitary only, or the Terminal's Keychain
+     * in the vault, signed in for Miko Crew only, or the Terminal's Keychain
      * sign-in an account connected before each kept its own folder still uses
      * (docs/antigravity-client.md). Absent for other accounts.
      */
@@ -22866,7 +22866,7 @@ ${events}` : prompt;
     /** A model's own `baseUrl` or `api` that differs from its connection's. */
     "model-address",
     "model-headers",
-    /** Another Pi setting Infinitary does not read, such as `promptCache`. */
+    /** Another Pi setting Miko Crew does not read, such as `promptCache`. */
     "unused",
     /** Kept history and the summary's room do not fit the model's window. */
     "compaction"
@@ -22875,7 +22875,7 @@ ${events}` : prompt;
     /** Its name is a provider Pi has built in, which it would repoint. */
     "built-in",
     "address",
-    /** No `api`, or one Infinitary does not speak. */
+    /** No `api`, or one Miko Crew does not speak. */
     "protocol",
     /** A setting has the wrong shape, such as a model without an id or one listed twice. */
     "invalid"
@@ -23108,15 +23108,15 @@ ${events}` : prompt;
     ),
     /**
      * The kinds of server it signs in to by an address there, with a key or,
-     * for GitLab, a browser code (`inf:sign-ins:forge-key`,
-     * `inf:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
+     * for GitLab, a browser code (`miko:sign-ins:forge-key`,
+     * `miko:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
      * a computer without `computer-forge-servers`, which signs in to
      * github.com alone.
      */
     servers: array(forgeServerViewSchema).optional(),
     /**
      * GitHub CLI is installed there, so its GitHub row offers "Use GitHub CLI"
-     * (`inf:sign-ins:forge-cli`). An older computer that leaves it out
+     * (`miko:sign-ins:forge-cli`). An older computer that leaves it out
      * offers the code alone; major 15 includes this capability.
      */
     githubCli: boolean().optional()
@@ -23216,7 +23216,7 @@ ${events}` : prompt;
       accountId: string().optional(),
       /**
        * What using one of the account's saved Codex resets came to
-       * (`inf:sign-ins:use-saved-reset`), on a use that ended with a clear
+       * (`miko:sign-ins:use-saved-reset`), on a use that ended with a clear
        * answer; its outcome is then `signed-in`, which an older view reads as
        * a flow that ended as asked.
        */
@@ -23226,16 +23226,16 @@ ${events}` : prompt;
     })
   ]);
   ({
-    "inf:sign-ins:list": {
+    "miko:sign-ins:list": {
       request: tuple([])
     },
     /**
      * Starts a sign-in there: a new account, or `accountId` again, with
      * `another` with another account of its provider's
      * (`computer-sign-in-another.md`). It answers
-     * once it has started; its steps and its end come as `inf:work:sign-in`.
+     * once it has started; its steps and its end come as `miko:work:sign-in`.
      */
-    "inf:sign-ins:start": {
+    "miko:sign-ins:start": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -23248,7 +23248,7 @@ ${events}` : prompt;
       ])
     },
     /** What the captain typed or chose for one prompt, sent once; `null` stops the sign-in. */
-    "inf:sign-ins:answer": {
+    "miko:sign-ins:answer": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -23257,7 +23257,7 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:cancel": {
+    "miko:sign-ins:cancel": {
       request: tuple([object({ signInId: signInIdSchema })])
     },
     /**
@@ -23267,7 +23267,7 @@ ${events}` : prompt;
      * pasted code, kept when it did not. A computer older than this answers
      * without it.
      */
-    "inf:sign-ins:remove": {
+    "miko:sign-ins:remove": {
       request: tuple([object({ accountId: string().min(1).max(256) })]),
       response: okSchema.extend({ login: machineLoginOutcomeSchema.optional() })
     },
@@ -23275,9 +23275,9 @@ ${events}` : prompt;
      * Starts the computer's own sign-in where projects live (GitHub's device
      * flow), there, from `FORGE_SIGN_INS_SINCE`. Its code to read comes as a
      * `notice` step and its end as `ended`; nothing is typed, and
-     * `inf:sign-ins:cancel` stops it.
+     * `miko:sign-ins:cancel` stops it.
      */
-    "inf:sign-ins:forge": {
+    "miko:sign-ins:forge": {
       request: tuple([object({ signInId: signInIdSchema, host: forgeHostSchema })])
     },
     /**
@@ -23287,7 +23287,7 @@ ${events}` : prompt;
      * program's path. No token crosses; the answer says only whether it was
      * kept. Offered where its forges say `githubCli`.
      */
-    "inf:sign-ins:forge-cli": {
+    "miko:sign-ins:forge-cli": {
       request: tuple([object({ host: forgeHostSchema })])
     },
     /**
@@ -23297,23 +23297,23 @@ ${events}` : prompt;
      * in that computer's store; the answer says whether the host answered for
      * it, never the key.
      */
-    "inf:sign-ins:forge-key": {
+    "miko:sign-ins:forge-key": {
       request: tuple([forgeKeySignInSchema])
     },
     /**
      * Starts GitLab's browser code sign-in there with a public application the
      * person registered on that host, from `computer-forge-servers`. Its code
      * to read comes as a `notice` step and its end as `ended`, as
-     * `inf:sign-ins:forge`'s do.
+     * `miko:sign-ins:forge`'s do.
      */
-    "inf:sign-ins:forge-browser": {
+    "miko:sign-ins:forge-browser": {
       request: tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })])
     },
-    "inf:sign-ins:commit-identity": {
+    "miko:sign-ins:commit-identity": {
       request: tuple([forgeHostSchema, commitIdentitySchema.nullable(), string().length(64)])
     },
     /** Signs that computer out where a project lives: its sign-in there is deleted. */
-    "inf:sign-ins:forge-out": {
+    "miko:sign-ins:forge-out": {
       request: tuple([object({ host: forgeHostSchema })])
     },
     /**
@@ -23321,37 +23321,37 @@ ${events}` : prompt;
      * from `CUSTOM_API_SIGN_INS_SINCE`. The address is read here, so localhost
      * is this computer. The key and headers ride once inside `custom-connect`
      * and are kept only in this computer's store. Disconnect reuses
-     * `inf:sign-ins:remove`.
+     * `miko:sign-ins:remove`.
      */
-    "inf:sign-ins:custom-address": {
+    "miko:sign-ins:custom-address": {
       request: tuple([string().max(4096)])
     },
-    "inf:sign-ins:custom-profiles": {
+    "miko:sign-ins:custom-profiles": {
       request: tuple([])
     },
-    "inf:sign-ins:custom-review": {
+    "miko:sign-ins:custom-review": {
       request: tuple([
         string().max(4096),
         customNetworkModeSchema,
         string().max(65536).optional()
       ])
     },
-    "inf:sign-ins:custom-connect": {
+    "miko:sign-ins:custom-connect": {
       request: tuple([customApiConnectInputSchema])
     },
-    "inf:sign-ins:custom-check": {
+    "miko:sign-ins:custom-check": {
       request: tuple([string().min(1).max(128), string().min(1).max(256)])
     },
-    "inf:sign-ins:custom-discover": {
+    "miko:sign-ins:custom-discover": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-cancel": {
+    "miko:sign-ins:custom-cancel": {
       request: tuple([string().min(1).max(128)])
     },
-    "inf:sign-ins:custom-save": {
+    "miko:sign-ins:custom-save": {
       request: tuple([string().min(1).max(128), boolean()])
     },
-    "inf:sign-ins:custom-recheck": {
+    "miko:sign-ins:custom-recheck": {
       request: tuple([string().min(1).max(256)])
     },
     /**
@@ -23360,7 +23360,7 @@ ${events}` : prompt;
      * `custom-connection-from-home`: whole each time, so one left out is gone
      * from the home. No key or secret header value crosses.
      */
-    "inf:sign-ins:custom-definitions": {
+    "miko:sign-ins:custom-definitions": {
       request: tuple([array(customHomeDefinitionSchema).max(32)])
     },
     /**
@@ -23369,7 +23369,7 @@ ${events}` : prompt;
      * `computer-keep-going`. Only the account id and the switch cross; its
      * rows reach the home as that computer's sign-ins, whole.
      */
-    "inf:sign-ins:keep-going": {
+    "miko:sign-ins:keep-going": {
       request: tuple([object({ accountId: string().min(1).max(256), on: boolean() })])
     },
     /**
@@ -23379,7 +23379,7 @@ ${events}` : prompt;
      * the person's Save, and its rows reach the home as that computer's
      * sign-ins, whole.
      */
-    "inf:sign-ins:allowance-reader": {
+    "miko:sign-ins:allowance-reader": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -23394,7 +23394,7 @@ ${events}` : prompt;
      * projects. Its rows reach the home as that computer's sign-ins, whole,
      * and the home's routing reads the limit from them.
      */
-    "inf:sign-ins:use-on": {
+    "miko:sign-ins:use-on": {
       request: tuple([
         object({ accountId: string().min(1).max(256), projects: useOnSchema.nullable() })
       ])
@@ -23406,11 +23406,11 @@ ${events}` : prompt;
      * crewmate's report as its provider's refusal. Its rows reach the home as
      * that computer's sign-ins, whole, so the home routes no crew work there.
      */
-    "inf:sign-ins:hold-refused": {
+    "miko:sign-ins:hold-refused": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
-    "inf:sign-ins:try-again": {
+    "miko:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
@@ -23418,11 +23418,11 @@ ${events}` : prompt;
      * own accounts: runs the command once there and answers what it read,
      * saving nothing (the contract change `allowance-reader`).
      */
-    "inf:sign-ins:allowance-reader-check": {
+    "miko:sign-ins:allowance-reader-check": {
       request: tuple([object({ command: allowanceReaderCommandSchema })])
     },
     /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
-    "inf:sign-ins:allow-new-project": {
+    "miko:sign-ins:allow-new-project": {
       request: tuple([
         strictObject({
           accountId: string().min(1).max(256),
@@ -23436,7 +23436,7 @@ ${events}` : prompt;
      * `computer-account-settings`. Its rows reach the home as that computer's
      * sign-ins, whole, so its routing there reads the same switch and pin.
      */
-    "inf:sign-ins:rename": {
+    "miko:sign-ins:rename": {
       request: tuple([
         object({
           accountId: string().min(1).max(256),
@@ -23444,11 +23444,11 @@ ${events}` : prompt;
         })
       ])
     },
-    "inf:sign-ins:set-enabled": {
+    "miko:sign-ins:set-enabled": {
       request: tuple([object({ accountId: string().min(1).max(256), enabled: boolean() })])
     },
     /** One account per provider crew work prefers there; null clears it. */
-    "inf:sign-ins:pin": {
+    "miko:sign-ins:pin": {
       request: tuple([
         object({
           providerId: string().min(1).max(256),
@@ -23460,10 +23460,10 @@ ${events}` : prompt;
      * Uses one of that computer's own Codex accounts' saved resets there
      * (docs/codex-client.md), from the contract change `use-saved-reset`. It
      * answers once it has started; with `signIn`, Codex may sign in to the
-     * account, its link and paste-back prompt coming as `inf:work:sign-in`
+     * account, its link and paste-back prompt coming as `miko:work:sign-in`
      * steps, and the end is a `signed-in` step carrying `savedReset`.
      */
-    "inf:sign-ins:use-saved-reset": {
+    "miko:sign-ins:use-saved-reset": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -23477,10 +23477,10 @@ ${events}` : prompt;
      * on or off there (docs/quota.md, "Saved resets on their own"), from the
      * contract change `auto-saved-resets`. It answers once it has started;
      * turning it on with `signIn` lets Codex sign in to the account first, its
-     * link and paste-back prompt coming as `inf:work:sign-in` steps, and the
+     * link and paste-back prompt coming as `miko:work:sign-in` steps, and the
      * end is a `signed-in` step once the switch is saved.
      */
-    "inf:sign-ins:use-saved-resets": {
+    "miko:sign-ins:use-saved-resets": {
       request: tuple([
         object({
           signInId: signInIdSchema,
@@ -23495,15 +23495,15 @@ ${events}` : prompt;
      * tick (`computer-account-settings`); the reading reaches the home as
      * that computer's sign-ins, whole, and this answers once it is read.
      */
-    "inf:sign-ins:read-allowance": {
+    "miko:sign-ins:read-allowance": {
       request: tuple([])
     }
   });
   ({
-    "inf:work:sign-in": {
+    "miko:work:sign-in": {
       request: tuple([object({ signInId: signInIdSchema, step: signInStepSchema })])
     },
-    "inf:work:sign-ins": {
+    "miko:work:sign-ins": {
       request: tuple([computerSignInsSchema])
     }
   });
@@ -24559,7 +24559,7 @@ ${events}` : prompt;
      */
     line: string().min(1).max(2048).optional(),
     /**
-     * `line` is a guess at Infinitary's Ubuntu package, for a computer whose
+     * `line` is a guess at Miko Crew's Ubuntu package, for a computer whose
      * hello names no package kind (`DeviceView.packageLineUbuntu`). Sent
      * beside `line` alone, so the two are always shown together.
      */
@@ -25054,7 +25054,7 @@ ${events}` : prompt;
       changedOn: string().optional()
     }),
     /**
-     * A paired computer out of reach when Infinitary was reset came back and
+     * A paired computer out of reach when Miko Crew was reset came back and
      * heard it was removed, or stayed out of reach for the 30 days the reset
      * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
      * first mate's list named it.
@@ -25159,24 +25159,24 @@ ${events}` : prompt;
     }),
     /**
      * A closed card was brought forward as a read-only past card (FI3-579
-     * piece 4, `inf:cards:show-past`). The shell opens its held entry; nothing
+     * piece 4, `miko:cards:show-past`). The shell opens its held entry; nothing
      * is stored and no card is raised.
      */
     object({ type: literal("past_card_shown"), cardId: string() }),
     /**
      * A card still on the stack was brought to its front (What's new,
-     * `inf:release-notes:show`). The shell shows it; nothing is stored.
+     * `miko:release-notes:show`). The shell shows it; nothing is stored.
      */
     object({ type: literal("open_card_shown"), cardId: string() }),
     /**
      * The first mate opened a task's record in the captain's window
-     * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
+     * (`show-task`, `miko:tasks:show`). The shell opens it; nothing is stored.
      * A window from before ignores a type it does not know.
      */
     object({ type: literal("task_record_shown"), taskId: string() }),
     /**
      * The first mate opened Settings in the captain's window on a section and
-     * what it shows (`show-settings`, `inf:settings:show`), as a panel's
+     * what it shows (`show-settings`, `miko:settings:show`), as a panel's
      * `point.openSettings` does. Nothing is stored.
      */
     object({
@@ -25252,8 +25252,8 @@ ${events}` : prompt;
     /**
      * A task record changed (task-system P3): per-task invalidation for
      * `tasks.detail`. `seq` is the board sequence the change committed
-     * under, the same one the next board push carries (`inf:tasks` first and
-     * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
+     * under, the same one the next board push carries (`miko:tasks` first and
+     * after rows vanish, `miko:tasks:delta` otherwise). Emitted after
      * the commit, never from memory.
      */
     object({

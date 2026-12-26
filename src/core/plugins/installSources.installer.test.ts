@@ -208,7 +208,7 @@ describe("adding under the organization's install sources", () => {
 
   // Integration budget (docs/test-cohorts.md): one npm boot, as the npm pack above.
   it("packs from the registry the policy names, whatever the person's npm settings say", async () => {
-    const work = realpathSync(scratchDir("infinitary-npm-registry-"));
+    const work = realpathSync(scratchDir("miko-crew-npm-registry-"));
     const asked = { policy: [] as string[], person: [] as string[] };
     const serve = (log: string[]) =>
       createServer((request, response) => {

@@ -83,9 +83,9 @@ describe("the width a card's body asks for", () => {
 
   it("is wide for a picture group of two or more, never for a lone picture's figure", () => {
     const group =
-      '<figure class="inf-pictures"><img src="a.png" alt="a"><img src="b.png" alt="b"></figure>';
+      '<figure class="miko-pictures"><img src="a.png" alt="a"><img src="b.png" alt="b"></figure>';
     expect(contentCardWidth(`${ANSWER}${group}`)).toBe("wide");
-    const lone = '<figure class="inf-pictures"><img src="a.png" alt="a"></figure>';
+    const lone = '<figure class="miko-pictures"><img src="a.png" alt="a"></figure>';
     expect(contentCardWidth(`${ANSWER}${lone}`)).toBe("regular");
   });
 
@@ -93,8 +93,8 @@ describe("the width a card's body asks for", () => {
   // holds old and new wording, which every reader sets side by side.
   it("is wide for old and new wording set side by side", () => {
     const wordings =
-      "<figure data-inf-wording><blockquote data-inf-before>Ask before merging.</blockquote>" +
-      "<blockquote data-inf-after>Ask before merging in docs.</blockquote></figure>";
+      "<figure data-miko-wording><blockquote data-miko-before>Ask before merging.</blockquote>" +
+      "<blockquote data-miko-after>Ask before merging in docs.</blockquote></figure>";
     expect(contentCardWidth(`${ANSWER}${wordings}`)).toBe("wide");
   });
 

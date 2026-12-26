@@ -18,8 +18,8 @@ export const batchLines = {
   "project-batch-answer": {
     area: "projects",
     tier: "judgment",
-    change: "inf:repos:batch-answer",
-    current: "inf:repos:list",
+    change: "miko:repos:batch-answer",
+    current: "miko:repos:list",
     value: z.strictObject({ repoId: z.string().min(1), answer: batchAnswerSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Try a project's held batch of the captain's approved changes again on your own judgment, with its approved fix and nothing else from the line; or send changes back from it, each by its taskId with the captain's reason, only on their own words. head is the held version.",
@@ -38,8 +38,8 @@ export const batchLines = {
   "project-batch-control": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:batch-control",
-    current: "inf:repos:list",
+    change: "miko:repos:batch-control",
+    current: "miko:repos:list",
     value: z
       .strictObject({
         repoId: z.string().min(1),

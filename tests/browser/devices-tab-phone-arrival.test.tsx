@@ -26,16 +26,16 @@ async function arrive() {
 test("the phone card opens at Get the app unless a phone is listed, and only Join makes a link", async () => {
   const bridge = fakeBridge(freshHome());
   const list: { listed: DeviceView[]; refuse: boolean } = { listed: [], refuse: false };
-  bridge.answer("inf:devices:list", () => {
-    if (list.refuse) throw refusedAs("inf:devices:list", "unavailable");
+  bridge.answer("miko:devices:list", () => {
+    if (list.refuse) throw refusedAs("miko:devices:list", "unavailable");
     return list.listed;
   });
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:devices:stop", { ok: true });
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:devices:stop", { ok: true });
   bridge.answer(
-    "inf:devices:invite",
+    "miko:devices:invite",
     (request: DeviceInviteRequest): DeviceInvite => ({
       id: "link-1",
       link: LINK,
@@ -43,7 +43,7 @@ test("the phone card opens at Get the app unless a phone is listed, and only Joi
       expiresAt: Date.now() + 30 * 60_000,
     }),
   );
-  const invites = () => bridge.requests("inf:devices:invite");
+  const invites = () => bridge.requests("miko:devices:invite");
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -73,5 +73,5 @@ test("the phone card opens at Get the app unless a phone is listed, and only Joi
   await arrive();
   await shown('[data-panel-state="app"]');
   expect(invites()).toHaveLength(1);
-  await expect.poll(() => bridge.requests("inf:devices:stop")).toEqual([["link-1"]]);
+  await expect.poll(() => bridge.requests("miko:devices:stop")).toEqual([["link-1"]]);
 });

@@ -7,7 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The plan's part android-panels (INF-10380): a panel's page reaches the computer "only through the iPhone's inf:plugins
+ * The plan's part android-panels (INF-10380): a panel's page reaches the computer "only through the iPhone's miko:plugins
  * channel list (settings:change and kept-file included)", never its own files, the panel list or the status mark's
  * buttons, which native code asks for itself (docs/ios.md, "Panels"; the iPhone's `PanelWebHost.pageAsks` and `owns`).
  *
@@ -20,9 +20,9 @@ import org.junit.Test
 class PhonePanelGateTest {
     /** Asks native code makes itself, written from docs/ios.md and the iPhone's `pageAsks`, never read from the gate. */
     private val nativeOnly = setOf(
-        "inf:plugins:files", "inf:plugins:library", "inf:plugins:retry", "inf:plugins:update", "inf:plugins:ask-again",
-        "inf:plugins:ask-firstmate", "inf:plugins:personal:list", "inf:shell:preferences", "inf:plugins:app-panels",
-        "inf:plugins:app-panel-files", "inf:plugins:kept-file",
+        "miko:plugins:files", "miko:plugins:library", "miko:plugins:retry", "miko:plugins:update", "miko:plugins:ask-again",
+        "miko:plugins:ask-firstmate", "miko:plugins:personal:list", "miko:shell:preferences", "miko:plugins:app-panels",
+        "miko:plugins:app-panel-files", "miko:plugins:kept-file",
     )
 
     private fun panel(id: String, moves: Boolean) = PhonePanel(
@@ -51,17 +51,17 @@ class PhonePanelGateTest {
         if (PhonePanelRequest.entries.none { it.raw == channel } || channel in nativeOnly) return false
         val namesOwn = shape == "own" || shape == "own then more"
         return when (channel) {
-            "inf:plugins:invoke", "inf:plugins:integrations" -> namesOwn
-            "inf:plugins:db" -> shape == "own store"
-            "inf:plugins:settings:change" -> namesOwn && granted
-            "inf:task:run", "inf:task:pin" -> moves
+            "miko:plugins:invoke", "miko:plugins:integrations" -> namesOwn
+            "miko:plugins:db" -> shape == "own store"
+            "miko:plugins:settings:change" -> namesOwn && granted
+            "miko:task:run", "miko:task:pin" -> moves
             else -> true
         }
     }
 
     @Test fun aPageAsksOnlyOnItsOwnChannelsForItsOwnPanel() {
         val channels = PhonePanelRequest.entries.map { it.raw } +
-            listOf("inf:converse", "inf:cards:file", "inf:plugins:install", "inf:plugins", "", "INF:TASKS:BOARD")
+            listOf("miko:converse", "miko:cards:file", "miko:plugins:install", "miko:plugins", "", "INF:TASKS:BOARD")
         var cases = 0
         val wrong = mutableListOf<String>()
         for (channel in channels) for ((shape, args) in argumentShapes) for (moves in listOf(true, false)) for (granted in listOf(true, false)) {

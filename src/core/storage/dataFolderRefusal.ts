@@ -5,7 +5,7 @@ import { isProfileRetired, RETIRED_PROFILE_MESSAGE, RETIRED_PROFILE_TITLE } from
 /**
  * What a refusal window says: a title, the reason, and what the captain can do
  * next. `offersReset` marks a refusal whose window also offers Reset
- * Infinitary (docs/reset.md, "Where a reset can start"); a folder a move
+ * Miko Crew (docs/reset.md, "Where a reset can start"); a folder a move
  * retired or holds never does, since its work lives on elsewhere.
  * `forGood` marks a refusal no later start of this version lifts by itself,
  * so a run ends with the code its starter does not start again
@@ -19,25 +19,25 @@ export type DataRefusal = {
   forGood?: true;
 };
 
-export const UNSAFE_FOLDER_TITLE = "Infinitary could not keep this folder private";
+export const UNSAFE_FOLDER_TITLE = "Miko Crew could not keep this folder private";
 export const UNSAFE_FOLDER_MESSAGE =
-  "Other accounts on this PC could read your saved work here, and Infinitary could not change that. Nothing here has been changed.";
+  "Other accounts on this PC could read your saved work here, and Miko Crew could not change that. Nothing here has been changed.";
 export const UNSAFE_FOLDER_NEXT =
-  "Move the folder to a drive formatted for Windows (NTFS) that your account owns, then open Infinitary again.";
-export const UNCHECKED_FOLDER_TITLE = "Infinitary could not check this folder";
+  "Move the folder to a drive formatted for Windows (NTFS) that your account owns, then open Miko Crew again.";
+export const UNCHECKED_FOLDER_TITLE = "Miko Crew could not check this folder";
 export const UNCHECKED_FOLDER_MESSAGE =
-  "Windows did not let Infinitary check who can read your saved work here, so Infinitary did not open it. Nothing here has been changed.";
+  "Windows did not let Miko Crew check who can read your saved work here, so Miko Crew did not open it. Nothing here has been changed.";
 export const UNCHECKED_FOLDER_NEXT =
-  "Open Infinitary again. If this keeps happening, ask whoever manages this PC whether Windows PowerShell is blocked: Infinitary uses it for this check.";
-export const UNFINISHED_FOLDER_TITLE = "Infinitary could not finish keeping this folder private";
+  "Open Miko Crew again. If this keeps happening, ask whoever manages this PC whether Windows PowerShell is blocked: Miko Crew uses it for this check.";
+export const UNFINISHED_FOLDER_TITLE = "Miko Crew could not finish keeping this folder private";
 export const UNFINISHED_FOLDER_MESSAGE =
-  "Infinitary started making your saved work here readable by your account alone, but Windows stopped before every file was done. Infinitary tries again each time it opens.";
+  "Miko Crew started making your saved work here readable by your account alone, but Windows stopped before every file was done. Miko Crew tries again each time it opens.";
 export const UNFINISHED_FOLDER_NEXT =
-  "Close any other program using files in this folder, then open Infinitary again.";
+  "Close any other program using files in this folder, then open Miko Crew again.";
 
 /**
  * Why this data folder is not opened, or null when it is. A folder that moved
- * to Infinitary is refused for good; one a move is working on right now is
+ * to Miko Crew is refused for good; one a move is working on right now is
  * refused until that move finishes; on Windows, a folder the app could not
  * make owner-only (`privacy`, ./ownerOnly.ts) is refused with words that say
  * whether Windows could not check it, could not finish, or the place is

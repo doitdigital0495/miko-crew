@@ -25,7 +25,7 @@ function record(id: string, name = "api") {
 }
 const archiveIdentity = "AEBD27AB15EDB3547EF82E2E8025D54BA1F849A1";
 const signing = (fingerprint: string) =>
-  `/usr/bin/codesign --force --sign ${fingerprint} --generate-entitlement-der /archive/Infinitary.app\n`;
+  `/usr/bin/codesign --force --sign ${fingerprint} --generate-entitlement-der /archive/MikoCrew.app\n`;
 function options(read: AppleRead) {
   return {
     runner: "mini-mac",

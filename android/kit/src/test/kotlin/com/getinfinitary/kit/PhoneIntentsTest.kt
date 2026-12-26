@@ -13,7 +13,7 @@ import java.io.File
  * table (`PhoneIntents.json`), so a card leaves, returns or is put aside alike on either phone.
  */
 class PhoneIntentsTest {
-    private val fixture = PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures"), "PhoneIntents.json").readText())
+    private val fixture = PhoneJson.parse(File(System.getProperty("mikocrew.iosFixtures"), "PhoneIntents.json").readText())
     private val home = PhoneCard.list(fixture["home"]!!)
 
     private fun kind(json: JsonElement): PhoneIntent.Kind {

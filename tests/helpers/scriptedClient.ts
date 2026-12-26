@@ -32,7 +32,7 @@ export async function startScriptedClient(
   grant: DeviceGrant,
   options: { speak?: string; floor?: number; contract?: string } = {},
 ): Promise<ScriptedClient & { welcome: ClientLine }> {
-  const grantFile = join(scratchDir("infinitary-scripted-client-"), "grant.json");
+  const grantFile = join(scratchDir("miko-crew-scripted-client-"), "grant.json");
   writeFileSync(grantFile, JSON.stringify(grant), { mode: 0o600 });
   const child: ChildProcessWithoutNullStreams = spawn(
     process.execPath,

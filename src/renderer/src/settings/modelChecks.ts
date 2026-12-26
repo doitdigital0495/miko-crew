@@ -75,7 +75,7 @@ export async function checkModels(account: Pick<AccountView, "id" | "providerId"
   setLine(accountId, { state: "running" });
   let done: ModelCheckLine;
   try {
-    const { outcome } = await window.infinitary.models.check(accountId);
+    const { outcome } = await window.mikocrew.models.check(accountId);
     done = { state: "done", outcome, text: checkLineText(outcome, providerName) };
   } catch (error) {
     done = {

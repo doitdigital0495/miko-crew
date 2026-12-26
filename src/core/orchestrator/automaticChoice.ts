@@ -124,7 +124,7 @@ export function recommendedPicks(
 
 // i18n-exempt: served to the crewmate, never shown to a person
 const BRIEF_RECOMMEND =
-  "When a decision card of yours reaches the user, it still waits for their press, with its recommended answers already picked, so mark data-inf-recommended only on what you would act on.";
+  "When a decision card of yours reaches the user, it still waits for their press, with its recommended answers already picked, so mark data-miko-recommended only on what you would act on.";
 // i18n-exempt: served to the crewmate, never shown to a person
 const BRIEF_CHOOSE =
   "When a decision card of yours reaches the user, the app takes its default action and every recommended answer at once, as the app's choice, never the user's, and you hear it as a card choice.";
@@ -179,7 +179,7 @@ export function automaticChoiceNote(
       body: [
         `<p>${escapeHtml(lead)}</p>`,
         picks.length ? `<ul>${picks.join("")}</ul>` : "",
-        `<p class="inf-muted">${escapeHtml(m.cardChosenAutomaticallyReply())}</p>`,
+        `<p class="miko-muted">${escapeHtml(m.cardChosenAutomaticallyReply())}</p>`,
       ].join(""),
       answeredBy: "crewmate",
       actions: [],

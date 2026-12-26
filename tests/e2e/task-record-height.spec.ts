@@ -85,7 +85,7 @@ test("a task card with a long Progress list opens to show all of it, without a s
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     for (const [id, plan] of [
       ["tall-crew-0", PLAN],
       ["tall-crew-1", LONG_PLAN],
@@ -134,7 +134,7 @@ test("a task record opened on an empty stage keeps one height from its first vis
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const key = board.tasks.find((task) => task.id === "steady-crew-0")?.key;
     if (!key) throw new Error("The seeded task steady-crew-0 is missing");
     // Every frame, the stage shell's laid-out height (the arrival's scale does
@@ -191,7 +191,7 @@ test("a task record opened on an empty stage keeps one height from its first vis
  * the card's one scroller.
  */
 test("a long Activity scrolls in the record card's one scroller, never inside its frame", async () => {
-  const userDataDir = scratchDir("infinitary-record-activity-scroll-");
+  const userDataDir = scratchDir("miko-crew-record-activity-scroll-");
   const db = openDatabase(userDataDir);
   let at = Date.now() - 60 * 60_000;
   const tasks = new TaskService({ db, strict: true, now: () => (at += 60_000) });

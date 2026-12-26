@@ -93,11 +93,11 @@ export function DiagnosticsNotice({ width }: { width: string }) {
       pending={save.saving ? action : null}
       onTurnOff={() => {
         setAction("off");
-        void save.save(() => window.infinitary.settings.setSharing("diagnostics", false));
+        void save.save(() => window.mikocrew.settings.setSharing("diagnostics", false));
       }}
       onOk={() => {
         setAction("ok");
-        void save.save(() => window.infinitary.settings.markSharingViewed("diagnostics"));
+        void save.save(() => window.mikocrew.settings.markSharingViewed("diagnostics"));
       }}
     />
   );

@@ -79,7 +79,7 @@ function useKnowledgeKept(): boolean {
   const [kept, setKept] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    void window.infinitary?.knowledge
+    void window.mikocrew?.knowledge
       ?.enabled()
       .then(({ enabled }) => {
         if (!cancelled) setKept(enabled);
@@ -149,7 +149,7 @@ export function PanelsTab() {
   const [resetArmed, setResetArmed] = useState(false);
   // The list's own remove question, drawn in its row (../plugins/RemoveQuestion.tsx).
   const removeFlow = useMemo(
-    () => createRemoveFlow((id) => window.infinitary.plugins.personal.remove(id)),
+    () => createRemoveFlow((id) => window.mikocrew.plugins.personal.remove(id)),
     [],
   );
   const question = useRemoveFlow(removeFlow);

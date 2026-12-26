@@ -320,7 +320,7 @@ export function ProviderChips({
           data-connect-install={provider.id}
           onClick={(event) => {
             event.preventDefault();
-            void window.infinitary.app.openExternal(install.url).catch(() => {});
+            void window.mikocrew.app.openExternal(install.url).catch(() => {});
           }}
         >
           {install.label}
@@ -513,7 +513,7 @@ function SignInWarningStep({
             className="fm-sign-in-warning-link"
             onClick={(event) => {
               event.preventDefault();
-              void window.infinitary.app.openExternal(link.url).catch(() => {});
+              void window.mikocrew.app.openExternal(link.url).catch(() => {});
             }}
           >
             {link.label}

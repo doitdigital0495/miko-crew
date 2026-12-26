@@ -140,12 +140,12 @@ it("refuses a physical side in a string or an HTML file under the window, its pa
 it("passes logical sides, a stated physical one and a placed coordinate in the window's strings and HTML", () => {
   const sheet = [
     "export const INSET = `",
-    "  [data-inf-inset] {",
+    "  [data-miko-inset] {",
     "    /* physical: it keeps clear of a box measured from the frame's right edge */",
     "    float: right; clear: right;",
     "  }",
     "  .wide { position: relative; inset-inline-start: 50%; translate: -50% 0; }",
-    "  [data-inf-bar] { position: absolute; left: calc(var(--space-1) - 2px); }",
+    "  [data-miko-bar] { position: absolute; left: calc(var(--space-1) - 2px); }",
     "  ul { padding-inline-start: var(--space-4); }",
     "`;",
   ].join("\n");

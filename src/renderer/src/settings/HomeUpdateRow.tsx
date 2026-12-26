@@ -24,7 +24,7 @@ export const HOME_UPDATE_ROW = "[data-home-update] button:not([disabled])";
 
 /**
  * Settings → General on a Mac that controls another (docs/view.md, "Updating
- * the first mate's computer"): Infinitary on that Mac, its version and where
+ * the first mate's computer"): Miko Crew on that Mac, its version and where
  * its update stands, with Update and Update later. Update asks first, naming
  * the running work that finishes before the restart and that nothing undoes
  * it from here. The home offers only what its own Version row offers and
@@ -44,7 +44,7 @@ export function HomeUpdateRow({ mac }: { mac: ViewMac }) {
 
   const read = useCallback(async (): Promise<HomeUpdate | null> => {
     try {
-      const next = await window.infinitary.update.home.status();
+      const next = await window.mikocrew.update.home.status();
       last.current = next;
       setUpdate(next);
       setRestartingSince(null);
@@ -131,7 +131,7 @@ export function HomeUpdateRow({ mac }: { mac: ViewMac }) {
           size="sm"
           data-home-update-confirm=""
           pending={busy}
-          onClick={() => void press(() => window.infinitary.update.home.install())}
+          onClick={() => void press(() => window.mikocrew.update.home.install())}
         >
           {m.viewHomeUpdateButton({ name })}
         </Button>
@@ -149,7 +149,7 @@ export function HomeUpdateRow({ mac }: { mac: ViewMac }) {
         variant="secondary"
         size="sm"
         pending={busy}
-        onClick={() => void press(() => window.infinitary.update.home.later())}
+        onClick={() => void press(() => window.mikocrew.update.home.later())}
       >
         {m.viewHomeUpdateLater()}
       </Button>

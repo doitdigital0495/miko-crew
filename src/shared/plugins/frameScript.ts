@@ -31,25 +31,25 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * the D-9 card-body bridge and replaces it for every frame the host opens -
  * card bodies (srcdoc) and template mounts (the app-frame vehicle) alike.
  *
- * Inside the frame it exposes exactly `window.inf` and nothing more - the
+ * Inside the frame it exposes exactly `window.miko` and nothing more - the
  * same bridge also as `window.fm`, Firstmate 3000's name for it, which a
- * card or panel written before the Infinitary rename calls:
+ * card or panel written before the Miko Crew rename calls:
  *
- * - `inf.subscribe(read, args, onValue, onError?)` - a read-catalog
+ * - `miko.subscribe(read, args, onValue, onError?)` - a read-catalog
  *   subscription. The host executes the read, pushes the first value and
  *   every later one as `data` messages (a failed re-read reaches `onError`
  *   the same way), and answers the request once the subscription is
  *   accepted. The frame never holds IPC and never composes a query: `read`
  *   must be a name the plugin declared and `args` must parse against the
  *   catalog's own schema.
- * - `inf.action(id, value?)` - a declared action, optionally with a bounded
+ * - `miko.action(id, value?)` - a declared action, optionally with a bounded
  *   value.
- * - `inf.fetch(alias, request)` - a mediated outbound request. Async and
+ * - `miko.fetch(alias, request)` - a mediated outbound request. Async and
  *   correlated from birth (proposal section 7.5): the host answers it, and
  *   until a grant is served (phase 3) the answer is a refusal.
- * - `inf.theme` / `inf.onTheme(cb)` - theme as data, not a rebuild; the bridge
+ * - `miko.theme` / `miko.onTheme(cb)` - theme as data, not a rebuild; the bridge
  *   applies `data-theme` itself so token CSS follows without template code.
- * - `inf.store(request)` / `inf.onStore(cb)` - the panel's own slice of the
+ * - `miko.store(request)` / `miko.onStore(cb)` - the panel's own slice of the
  *   extension store (one plugin vehicle, Phase A item 4: an added panel's
  *   `PanelProps.store` in the frame realm). The request names an operation
  *   and a key, never whose slice: the host binds the slice to the mount, so
@@ -62,25 +62,25 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  *   own viewBox width in px - then and whenever the document resizes - so a
  *   510-unit drawing draws at 1:1 in a wide card instead of growing with it
  *   (the captain's Q7 A of 2026-09-28). While the card is maximized the
- *   document also carries `data-inf-maximized`, `reading` or `preview` as the
+ *   document also carries `data-miko-maximized`, `reading` or `preview` as the
  *   host reads the body, the card stylesheet's mark for centering the body in
  *   a wide window.
- * - `inf.state` / `inf.onState(cb)` - VIEW state the host pushes down, the one
+ * - `miko.state` / `miko.onState(cb)` - VIEW state the host pushes down, the one
  *   channel that runs host to frame without a read behind it (the now
  *   panel's selected row, task-system P4): the shell owns which row is
  *   open, because it owns the pane docked beside it, and a panel cannot
  *   learn that from the core. It is not app data - it is never persisted,
  *   never invalidated, and a frame that ignores it loses nothing - so it
  *   rides the theme's shape rather than the read catalog's.
- *   `inf.birthState` keeps the state the host pushed at the document's
+ *   `miko.birthState` keeps the state the host pushed at the document's
  *   birth, which later pushes never replace, so a page that starts reading
  *   late can still tell what the host pushed after it was born.
- * - `inf.expand(element, state)` - a part marked `data-inf-expand` asks to
+ * - `miko.expand(element, state)` - a part marked `data-miko-expand` asks to
  *   open full screen with its state (at most FRAME_EXPAND_STATE_MAX bytes of
- *   JSON), false where the host opens none; `inf.expanded(element)` reads the
+ *   JSON), false where the host opens none; `miko.expanded(element)` reads the
  *   state back in the copy, and the part hears the last one as an
- *   `inf-expanded` event (docs/card-authoring.md, "A part full screen").
- * - `inf.stage(name, value, apply?)` - a JSON snapshot staged under a name
+ *   `miko-expanded` event (docs/card-authoring.md, "A part full screen").
+ * - `miko.stage(name, value, apply?)` - a JSON snapshot staged under a name
  *   beside the body's own form (inline decisions, contract 4.22). It joins
  *   the form's answers, the card's unsent draft included, and is submitted
  *   only with them. `apply(value)` sets the preview's own controls to a
@@ -99,7 +99,7 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * host rounds it as its layout needs (a card body up to a whole pixel, a
  * panel in the frame realm not at all, so it lays out exactly as the same
  * panel does in the app's window). `resize` and `link` are one-way notifications
- * kept from v1; `data-inf-action` clicks and `window.infAction` (and
+ * kept from v1; `data-miko-action` clicks and `window.mikoAction` (and
  * Firstmate 3000's `data-fm-action` and `window.fmAction`) stay for the
  * agent-authored card bodies that already use them. `image` is their
  * sibling (card pictures, phase 3 of the locked plan): a click on ANY
@@ -115,21 +115,21 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * figure's `::after`, laid out by the frame stylesheet beside the last
  * thumbnail or on the line under it) opens that set at the first picture
  * the strip does not show. A picture inside a control - a link, a button, a
- * summary, a label, a `data-inf-action` element - is that control's, and a
+ * summary, a label, a `data-miko-action` element - is that control's, and a
  * body script that already handled the click (`preventDefault`) keeps it.
  * `demo` is the picture's twin for a demo recording (docs/card-authoring.md
  * "Demo recordings"): the bridge draws a Play button with the recording's
- * length under each `figure[data-inf-demo]` poster the host verified, and a
+ * length under each `figure[data-miko-demo]` poster the host verified, and a
  * click on it - or on the poster, which opens it paused - posts the
  * recording's served name, the poster, the caption and whether to play, so
  * the host plays it in the picture viewer. The body itself never loads the
  * recording: its policy loads no media. `log` is the demo's sibling for a
  * kept proof log (docs/card-authoring.md "Proof logs"): a click on a
- * `data-inf-log` control - or Enter or Space on it, since it is a button -
+ * `data-miko-log` control - or Enter or Space on it, since it is a button -
  * posts the log's served name, the control's words and the size the host
  * wrote, so the host opens it in its log reader over the card; the body never
  * holds the log's text. `draft` is the link's sibling for
- * the app's own message box (FI3-1164): a click on a `data-inf-draft`
+ * the app's own message box (FI3-1164): a click on a `data-miko-draft`
  * control - a starter on the welcome - posts its words, one line, which the
  * host puts at the start of the message box, caret after them, sending
  * nothing, and only from a frame that holds the window's focus, as a link
@@ -226,7 +226,7 @@ export const FRAME_BRIDGE_SCRIPT = `(function () {
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
   var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), current: null };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
-  var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
+  var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-miko-action], [data-miko-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
   var ADDRESS_TRAILING = ${JSON.stringify(URL_TRAILING_PUNCTUATION)};
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
@@ -241,7 +241,7 @@ export const FRAME_BRIDGE_SCRIPT = `(function () {
   var listen = EventTarget.prototype.addEventListener;
   // A hook in another spelling of the app's code names - Firstmate 3000's
   // data-fm-action, fm-mono - reads as this build's own too, so a card
-  // written before the Infinitary rename works here (src/shared/codeNames.ts). Every
+  // written before the Miko Crew rename works here (src/shared/codeNames.ts). Every
   // element is read as it arrives and again as such an attribute changes; the
   // author's own attributes and classes stay as written.
   var OWN = ${JSON.stringify(OWN_SPELLING)};
@@ -394,8 +394,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       // A reader owns a keyed disclosure's open state through live refreshes.
       // A new identity (for example a changed version or evidence) resets it.
       if (name === "open" && element.tagName === "DETAILS" &&
-          element.hasAttribute("data-inf-disclosure") &&
-          element.getAttribute("data-inf-disclosure") === source.getAttribute("data-inf-disclosure")) continue;
+          element.hasAttribute("data-miko-disclosure") &&
+          element.getAttribute("data-miko-disclosure") === source.getAttribute("data-miko-disclosure")) continue;
       if (!source.hasAttribute(name)) element.removeAttribute(name);
     }
     for (i = 0; i < source.attributes.length; i++) {
@@ -541,7 +541,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var back = expandable()[data.index];
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
-      if (back) back.dispatchEvent(new CustomEvent("inf-expanded", { detail: detail }));
+      // Heard under every spelling's name, since a saved card's script listens for the one it was written with.
+      if (back) ${JSON.stringify(SPELLINGS)}.forEach(function (spelling) {
+        back.dispatchEvent(new CustomEvent(spelling + "-expanded", { detail: detail }));
+      });
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -575,9 +578,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (data.document === documentId) selectedAnnotation(true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
-      var stamp = document.querySelector("[data-inf-revision-offer]");
-      if (!stamp || stamp.getAttribute("data-inf-revision-offer") !== data.offerId) return;
-      var targets = document.querySelectorAll('[data-inf-target="' + data.start + '"]');
+      var stamp = document.querySelector("[data-miko-revision-offer]");
+      if (!stamp || stamp.getAttribute("data-miko-revision-offer") !== data.offerId) return;
+      var targets = document.querySelectorAll('[data-miko-target="' + data.start + '"]');
       var target = targets.length === 1 ? targets[0] : null;
       if (!target) { post({ type: "revealed", seq: data.seq, offerId: data.offerId }); return; }
       var ancestor = target.parentElement;
@@ -589,13 +592,13 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (data.span && !range) { post({type: "revealed", seq: data.seq, offerId: data.offerId}); return; }
         var rect = (range || target).getBoundingClientRect();
         if (!target.getClientRects().length) { post({type: "revealed", seq: data.seq, offerId: data.offerId}); return; }
-        document.querySelectorAll("[data-inf-revision-highlight]").forEach(function (el) { el.removeAttribute("data-inf-revision-highlight"); });
+        document.querySelectorAll("[data-miko-revision-highlight]").forEach(function (el) { el.removeAttribute("data-miko-revision-highlight"); });
         if (range && globalThis.CSS && CSS.highlights) {
-          CSS.highlights.set("inf-point-reveal", new Highlight(range));
-          setTimeout(function () { CSS.highlights.delete("inf-point-reveal"); }, 1000);
+          CSS.highlights.set("miko-point-reveal", new Highlight(range));
+          setTimeout(function () { CSS.highlights.delete("miko-point-reveal"); }, 1000);
         } else {
-          target.setAttribute("data-inf-revision-highlight", "");
-          setTimeout(function () { target.removeAttribute("data-inf-revision-highlight"); }, 1000);
+          target.setAttribute("data-miko-revision-highlight", "");
+          setTimeout(function () { target.removeAttribute("data-miko-revision-highlight"); }, 1000);
         }
         if (data.keyboard) { if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1"); target.focus({preventScroll: true}); }
         // A note on a place opens the viewer at its picture: the host asks which pictures that is.
@@ -620,21 +623,21 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       sized = true;
       document.documentElement.setAttribute("data-width", String(data.width));
       if (data.maximized === "reading" || data.maximized === "preview") {
-        document.documentElement.setAttribute("data-inf-maximized", data.maximized);
+        document.documentElement.setAttribute("data-miko-maximized", data.maximized);
       } else {
-        document.documentElement.removeAttribute("data-inf-maximized");
+        document.documentElement.removeAttribute("data-miko-maximized");
       }
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
-      // stylesheet's [data-inf-inset] spacer keeps the first lines clear of it.
+      // stylesheet's [data-miko-inset] spacer keeps the first lines clear of it.
       var box = document.documentElement.style;
-      box.setProperty("--inf-inset-width", Math.max(0, Number(data.width) || 0) + "px");
-      box.setProperty("--inf-inset-height", Math.max(0, Number(data.height) || 0) + "px");
+      box.setProperty("--miko-inset-width", Math.max(0, Number(data.width) || 0) + "px");
+      box.setProperty("--miko-inset-height", Math.max(0, Number(data.height) || 0) + "px");
     } else if (data.type === "text-scale") {
       // A phone's Text Size changed while this page shows: its own rule reads the factor (docs/ios.md, "Text size").
       if (typeof data.scale === "number" && isFinite(data.scale) && data.scale > 0) {
-        document.documentElement.style.setProperty("--inf-text-scale", String(data.scale));
+        document.documentElement.style.setProperty("--miko-text-scale", String(data.scale));
       }
     } else if (data.type === "press-moved") {
       // A phone's own scroller or swipe took the finger's press (FRAME_PRESS_SCRIPT).
@@ -651,10 +654,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (document.body) document.body.setAttribute("data-theme", theme);
       // The window's color theme (docs/themes.md): one sheet, last in the head, over the birth rule.
       if (typeof data.colors === "string") {
-        var sheet = document.getElementById("inf-color-theme");
+        var sheet = document.getElementById("miko-color-theme");
         if (!sheet) {
           sheet = document.createElement("style");
-          sheet.id = "inf-color-theme";
+          sheet.id = "miko-color-theme";
         }
         if (sheet.textContent !== data.colors) sheet.textContent = data.colors;
         if (document.head && sheet.parentNode !== document.head) document.head.appendChild(sheet);
@@ -734,8 +737,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     }
   };
   Object.freeze(fm);
-  // The same bridge under every spelling's name: window.inf, and window.fm
-  // for a body written before the Infinitary rename.
+  // The same bridge under every spelling's name: window.miko, and window.fm
+  // for a body written before the Miko Crew rename.
   ${SPELLINGS.map((spelling) => `window.${spelling} = fm;`).join(" ")}
   ${SPELLINGS.map(
     (spelling) =>
@@ -806,26 +809,26 @@ ${FRAME_PRESS_SCRIPT}
     // Only mouse travel counts: a held touch can move farther than this and still be a press.
     var selecting = (pressed.mouse && movedFromPress(event)) || selectionMoved(selectionEnds(getSelection()));
     var target = event.target;
-    var action = target && target.closest ? target.closest("[data-inf-action]") : null;
+    var action = target && target.closest ? target.closest("[data-miko-action]") : null;
     if (action) {
       event.preventDefault();
-      window.infAction(action.getAttribute("data-inf-action"));
+      window.mikoAction(action.getAttribute("data-miko-action"));
       return;
     }
-    var draft = target && target.closest ? target.closest("[data-inf-draft]") : null;
+    var draft = target && target.closest ? target.closest("[data-miko-draft]") : null;
     if (draft) {
       event.preventDefault();
-      post({ type: "draft", text: draft.getAttribute("data-inf-draft") });
+      post({ type: "draft", text: draft.getAttribute("data-miko-draft") });
       return;
     }
-    var log = target && target.closest ? target.closest("[data-inf-log]") : null;
+    var log = target && target.closest ? target.closest("[data-miko-log]") : null;
     if (log) {
       event.preventDefault();
       post({
         type: "log",
-        src: log.getAttribute("data-inf-log") || "",
+        src: log.getAttribute("data-miko-log") || "",
         name: (log.textContent || "").replace(/\\s+/g, " ").trim().slice(0, ${FRAME_LOG_NAME_MAX}),
-        bytes: Math.max(0, Math.round(Number(log.getAttribute("data-inf-log-bytes"))) || 0)
+        bytes: Math.max(0, Math.round(Number(log.getAttribute("data-miko-log-bytes"))) || 0)
       });
       return;
     }
@@ -851,9 +854,9 @@ ${FRAME_PRESS_SCRIPT}
       return;
     }
     if (event.defaultPrevented || !target || !target.closest) return;
-    var play = target.closest("[data-inf-demo-play]");
+    var play = target.closest("[data-miko-demo-play]");
     if (play) {
-      var playing = demoOf(play.closest("figure[data-inf-demo]"));
+      var playing = demoOf(play.closest("figure[data-miko-demo]"));
       if (playing) showDemo(playing, true);
       return;
     }
@@ -879,7 +882,7 @@ ${FRAME_PRESS_SCRIPT}
         return;
       }
     }
-    if (target.classList.contains("inf-pictures")) {
+    if (target.classList.contains("miko-pictures")) {
       var more = moreTileIndex(target, event.clientX, event.clientY);
       if (more >= 0) openPicture(groupPictures(target)[more]);
     }
@@ -1003,4 +1006,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-z0vyij5KB+8kgy09Hl2asTAvMtSSxUOlAPspNRba844=";
+export const FRAME_BRIDGE_SHA256 = "sha256-cgeDzUTaLpdJ/84KbSa3HXJ3jg19fYtFJ6/5/hGv+es=";

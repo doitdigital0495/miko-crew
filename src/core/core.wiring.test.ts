@@ -138,7 +138,7 @@ describe("the app wiring's own answers, through the booted core", () => {
 
   beforeAll(async () => {
     process.env.PI_OFFLINE = "1";
-    userDataDir = scratchDir("infinitary-core-wiring-");
+    userDataDir = scratchDir("miko-crew-core-wiring-");
     // What the last run left: a job its quit stopped, and one still running
     // when it ended without its quit; a task that owns the second; and
     // usage recorded on models of three kinds of provider.
@@ -210,7 +210,7 @@ describe("the app wiring's own answers, through the booted core", () => {
   }, 30_000);
 
   it("says once at boot which background job the last quit stopped, and which it may have left running", async () => {
-    const notes = ((await core.dispatch("inf:feed:recent", [])) as FeedLine[]).filter((line) =>
+    const notes = ((await core.dispatch("miko:feed:recent", [])) as FeedLine[]).filter((line) =>
       line.text.includes("background job"),
     );
     const key = core.services.tasks.get("build-task")?.key;
@@ -236,7 +236,7 @@ describe("the app wiring's own answers, through the booted core", () => {
   });
 
   it("lists open changes from every signed-in GitHub and GitLab host newest first, and says when a host could not be read", async () => {
-    expect(await core.dispatch("inf:forges:changes", [])).toEqual({
+    expect(await core.dispatch("miko:forges:changes", [])).toEqual({
       signedIn: false,
       reachable: true,
       changes: [],
@@ -248,7 +248,7 @@ describe("the app wiring's own answers, through the booted core", () => {
         login: "fixture",
         createdAt: 1,
       });
-    const read = await core.dispatch("inf:forges:changes", []);
+    const read = await core.dispatch("miko:forges:changes", []);
     expect(read.signedIn).toBe(true);
     expect(read.reachable).toBe(true);
     expect(read.changes.map((row) => [row.host, row.label, row.project, row.checks])).toEqual([
@@ -258,7 +258,7 @@ describe("the app wiring's own answers, through the booted core", () => {
     ]);
 
     forge.gitlabFails.now = true;
-    const partial = await core.dispatch("inf:forges:changes", []);
+    const partial = await core.dispatch("miko:forges:changes", []);
     forge.gitlabFails.now = false;
     expect(partial.reachable).toBe(false);
     expect(partial.changes.map((row) => row.label)).toEqual(["#9", "#7"]);
@@ -272,15 +272,15 @@ describe("the app wiring's own answers, through the booted core", () => {
       createdAt: 1,
     });
     expect(
-      (await core.dispatch("inf:forges:projects", ["github.com"])).map((row) => row.fullName),
+      (await core.dispatch("miko:forges:projects", ["github.com"])).map((row) => row.fullName),
     ).toEqual(["acme/newest"]);
-    await expect(core.dispatch("inf:forges:projects", ["git.example.org"])).rejects.toThrow(
+    await expect(core.dispatch("miko:forges:projects", ["git.example.org"])).rejects.toThrow(
       "This app does not know that project host yet. Ask your first mate to add it.",
     );
   });
 
   it("names each model's provider in Usage as Settings does: a custom API's by its kind, any other by its name", async () => {
-    const summary = await core.dispatch("inf:usage:summary", [{ period: "all", scope: "all" }]);
+    const summary = await core.dispatch("miko:usage:summary", [{ period: "all", scope: "all" }]);
     // The first mate's own turns on the stand-in model may add a row of their own.
     const seeded = new Set<string | null>([CUSTOM_PROVIDER, "anthropic", "nobody-knows"]);
     const names = Object.fromEntries(
@@ -305,7 +305,7 @@ describe("the app wiring's own answers, through the booted core", () => {
     await waitFor(() => core.services.tasks.get("build-task")?.activity === "idle", 10_000);
     const counts: unknown[] = [];
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event" && (payload as { type?: string }).type === "crew_counts")
+      if (channel === "miko:event" && (payload as { type?: string }).type === "crew_counts")
         counts.push(payload);
     });
     // The planned task adds one to the open work.
@@ -352,7 +352,7 @@ describe("the app wiring's own answers, through the booted core", () => {
     );
     cards.closeOut({ kind: "crewmate", taskId: "route-task" }, "report");
     const posture = async () => {
-      const board = (await core.dispatch("inf:tasks:board", [])) as TaskBoard;
+      const board = (await core.dispatch("miko:tasks:board", [])) as TaskBoard;
       return board.tasks.find((task) => task.id === "route-task")?.workPosture;
     };
     await vi.waitFor(async () =>
@@ -363,7 +363,7 @@ describe("the app wiring's own answers, through the booted core", () => {
 
     const sent: unknown[] = [];
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards") sent.push(payload);
+      if (channel === "miko:cards") sent.push(payload);
     });
     const asked = vi.spyOn(WorkPresentation.prototype, "schedule");
     const told = vi.spyOn(tasks, "invalidatePresentation");
@@ -388,7 +388,7 @@ describe("the app wiring's own answers, through the booted core", () => {
 
   it("tells the first mate each readable account's quota left in one line", async () => {
     const before = mock.requestBodies().length;
-    await core.dispatch("inf:converse", ["hello there, all well?"]);
+    await core.dispatch("miko:converse", ["hello there, all well?"]);
     let quota: unknown;
     await waitFor(() => {
       quota = mock
@@ -431,12 +431,12 @@ describe("the app wiring's own answers, through the booted core", () => {
           { id: "not-now", label: offer.decline, declines: true },
         ],
       });
-      const chosen = await core.dispatch("inf:cards:act", [cardId, "open", "chrome"]);
+      const chosen = await core.dispatch("miko:cards:act", [cardId, "open", "chrome"]);
       expect(chosen.effect).toMatchObject({ kind: "open", target: "devices", add: address });
       const before = mock.requestBodies().length;
       // The copy a test runs cannot send itself, so the add Settings -> Devices runs is refused.
       const refused = await core
-        .dispatch("inf:devices:add", [address])
+        .dispatch("miko:devices:add", [address])
         .catch((error: unknown) => error as Error);
       const lines = String((refused as Error).message).split("\n");
       expect(lines).toHaveLength(2);
@@ -461,7 +461,7 @@ describe("the core's stop", () => {
   // already closed, and failed that test file with every test passed.
   it("runs no timed pass for a task written after the core stopped", async () => {
     process.env.PI_OFFLINE = "1";
-    const userDataDir = scratchDir("infinitary-core-stop-");
+    const userDataDir = scratchDir("miko-crew-core-stop-");
     const quotaDir = quotaFixture("infinitary-core-stop-quota-");
     const db = openDatabase(userDataDir);
     seedTask(new TaskService({ db }), {
@@ -505,7 +505,7 @@ describe("stopping a copy outside the row", () => {
   // first mate's or a panel's copy-stop does, holds the same rule (docs/devices.md, "What a
   // computer can do").
   it("keeps the copy of a computer whose copy is its last switch on, and says to remove it instead", async () => {
-    const userData = scratchDir("infinitary-core-copy-last-");
+    const userData = scratchDir("miko-crew-core-copy-last-");
     const seeded = new DevicePairing({
       dir: join(userData, "devices"),
       onProblem: () => {},
@@ -539,11 +539,11 @@ describe("stopping a copy outside the row", () => {
     seeded.dispose();
     const movable = await startCore(fakeHost(userData).host, { onHomeMoved: () => {} });
     try {
-      expect(await movable.dispatch("inf:standby:name", [id, false])).toEqual({
+      expect(await movable.dispatch("miko:standby:name", [id, false])).toEqual({
         ok: false,
         text: "Build box would have nothing left to do, so it keeps its copy. Remove it instead.",
       });
-      const listed = await movable.dispatch("inf:standby:list", []);
+      const listed = await movable.dispatch("miko:standby:list", []);
       expect(listed.standbys.map((one: { deviceId: string }) => one.deviceId)).toEqual([id]);
     } finally {
       await movable.dispose();

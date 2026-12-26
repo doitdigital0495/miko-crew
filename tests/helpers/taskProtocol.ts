@@ -142,14 +142,14 @@ export function taskProtocolFixture(
     }
   };
   const boards = () =>
-    pushes.filter((push) => push.channel === "inf:tasks").map((push) => push.payload as TaskBoard);
+    pushes.filter((push) => push.channel === "miko:tasks").map((push) => push.payload as TaskBoard);
   const deltas = () =>
     pushes
-      .filter((push) => push.channel === "inf:tasks:delta")
+      .filter((push) => push.channel === "miko:tasks:delta")
       .map((push) => push.payload as TaskBoardDelta);
   const carried = () =>
     pushes
-      .filter((push) => push.channel === "inf:tasks" || push.channel === "inf:tasks:delta")
+      .filter((push) => push.channel === "miko:tasks" || push.channel === "miko:tasks:delta")
       .map((push) => ({ channel: push.channel, payload: push.payload }));
   const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
   return {

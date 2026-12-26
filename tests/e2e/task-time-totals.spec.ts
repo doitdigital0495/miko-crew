@@ -43,17 +43,17 @@ const WEEK_QUERY =
 function weekCardBody(): string {
   const rows = TASK_TIME_LANES.map(
     (lane) =>
-      `<div class="inf-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="inf-mono" data-minutes>0</span></div>`,
+      `<div class="miko-row" data-lane="${lane}"><span>${lane}</span><span data-bar style="display:inline-block;height:10px;background:var(--accent);width:0"></span><span class="miko-mono" data-minutes>0</span></div>`,
   ).join("");
   return (
     "<p>Tasks with kept time this week: <b data-tasks>0</b></p>" +
-    "<p class='inf-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
+    "<p class='miko-muted'>Answers: <span data-answers>0</span><span data-mount></span><span data-refused></span></p>" +
     `<figure aria-label="Minutes by lane">${rows}` +
     "<script>(function () {" +
     "var since = Date.now() - 7 * 24 * 60 * 60 * 1000, answers = 0;" +
     // Which mount of the frame drew it, so a redraw reads apart from a fresh mount.
     "document.querySelector('[data-mount]').dataset.mount = String(Math.random());" +
-    `inf.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
+    `miko.subscribe("sql", { sql: ${JSON.stringify(WEEK_QUERY)}, params: [since] }, function (value) {` +
     // A refused read arrives as a value, `{ refused, message }`, never as an error.
     "if (value.refused) { document.querySelector('[data-refused]').textContent = value.refused; return; }" +
     "var most = 1, tasks = 0; answers += 1;" +
@@ -194,7 +194,7 @@ type KeptRow = { lane: string; minutes: number; whole_minutes: number };
 async function keptOf(page: Page, id: string): Promise<KeptRow[]> {
   const answer = await page.evaluate(
     (taskId) =>
-      window.infinitary.plugins.read(
+      window.mikocrew.plugins.read(
         "sql",
         {
           sql: "SELECT lane, minutes, whole_minutes FROM v_task_time_v1 WHERE task_id = ? ORDER BY lane",
@@ -220,7 +220,7 @@ async function keptOf(page: Page, id: string): Promise<KeptRow[]> {
  * before keep no row, and nothing is guessed for them.
  */
 test("a task closed in the window keeps its lanes' minutes, and a card charts the week from them", async () => {
-  const userDataDir = scratchDir("infinitary-task-time-totals-");
+  const userDataDir = scratchDir("miko-crew-task-time-totals-");
   const { earlier, harbour, buoys } = seed(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {
@@ -248,7 +248,7 @@ test("a task closed in the window keeps its lanes' minutes, and a card charts th
       const yes = recordBar(page).locator("[data-record-close-done-confirm]");
       await expect(yes).toBeVisible();
       await pressKey(yes, "Enter");
-      const detail = () => page.evaluate((id) => window.infinitary.tasks.detail(id), harbour.id);
+      const detail = () => page.evaluate((id) => window.mikocrew.tasks.detail(id), harbour.id);
       await expect.poll(async () => (await detail()).status, { timeout: 20_000 }).toBe("done");
 
       const time = (await detail()).time;
@@ -281,7 +281,7 @@ test("a task closed in the window keeps its lanes' minutes, and a card charts th
       // this close happens with the card shown, so the same mount must redraw.
       const mount = await body.locator("[data-mount]").getAttribute("data-mount");
       const answers = Number(await body.locator("[data-answers]").textContent());
-      await page.evaluate((id) => window.infinitary.task.closeDone(id), buoys.id);
+      await page.evaluate((id) => window.mikocrew.task.closeDone(id), buoys.id);
       await expect(body.locator("[data-tasks]")).toHaveText("2");
       await expect(body.locator("[data-mount]")).toHaveAttribute("data-mount", mount ?? "");
       expect(Number(await body.locator("[data-answers]").textContent())).toBeGreaterThan(answers);

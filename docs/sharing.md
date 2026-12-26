@@ -5,7 +5,7 @@ Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("o
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
 Which policy applies depends on the build.
 A Miko Crew release build (the fork, `BRAND_DETACHED`) is covered by the repository's own `PRIVACY.md`, and the fork's services are named there.
-Infinitary's own policy at [getinfinitary.com/privacy/](https://getinfinitary.com/privacy/) covers the upstream Infinitary build and the upstream services the fork still uses: the phone alert relay, the GitHub sign-in app and the App Store link.
+Miko Crew's own policy at [getinfinitary.com/privacy/](https://getinfinitary.com/privacy/) covers the upstream Miko Crew build and the upstream services the fork still uses: the phone alert relay, the GitHub sign-in app and the App Store link.
 Settings → General → Sharing on the computer and Settings → General on the phone link the policy of the build they run (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`, which names the fork's `PRIVACY.md`); each policy is published in English only.
 It does not cover Contribution, which stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
@@ -23,7 +23,7 @@ Whatever the switches say, the update check an installed copy already makes carr
 The one other thing that reaches a service of ours is a card notification for a paired phone that turned them on, sealed under that phone's key so we cannot read it, through the push relay (`docs/phone-push.md`, and the draft terms' section 2).
 That relay is the one service of ours a person's work passes through, and it cannot open what it forwards.
 When built-in Tailscale is turned on in Settings → Devices (off by default), Tailscale's log upload stays off (`ts_omit_logtail`), while Tailscale's coordination server learns the device's name, addresses and online times.
-A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue in the repository of the build they run, Infinitary's own project or, in a Miko Crew build, the fork's repository (`docs/feedback.md`, `docs/fork-brand.md`, "Links").
+A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue in the repository of the build they run, Miko Crew's own project or, in a Miko Crew build, the fork's repository (`docs/feedback.md`, `docs/fork-brand.md`, "Links").
 
 ### The policy: no personal data, no user content
 
@@ -93,17 +93,17 @@ The milestone is kept on the row even while Diagnostics is off - a local fact - 
 
 ### A phone's events
 
-The captain's choice on INF-2631: the phone app (Infinitary on iPhone and iPad, `docs/ios.md`, or on an Android phone) sends nothing to the endpoint itself; it hands its `ios_*` events to the computer it is paired with, and the computer sends them under the computer's own Diagnostics switch and notice.
+The captain's choice on INF-2631: the phone app (Miko Crew on iPhone and iPad, `docs/ios.md`, or on an Android phone) sends nothing to the endpoint itself; it hands its `ios_*` events to the computer it is paired with, and the computer sends them under the computer's own Diagnostics switch and notice.
 Nothing about this shows on the phone.
 
-- The phone keeps a short queue of what happened (`PhoneDiagnosticsQueue`) and hands it over the connection on `inf:settings:sharing:phone` only when the computer runs major 14 or later, or its welcome names the older `phone-diagnostics` change, and its access is full (`PHONE_DIAGNOSTICS_SINCE`); an older computer, or a read-only one, gets nothing and the queue is dropped.
+- The phone keeps a short queue of what happened (`PhoneDiagnosticsQueue`) and hands it over the connection on `miko:settings:sharing:phone` only when the computer runs major 14 or later, or its welcome names the older `phone-diagnostics` change, and its access is full (`PHONE_DIAGNOSTICS_SINCE`); an older computer, or a read-only one, gets nothing and the queue is dropped.
 - The connection names the asking phone (`view` on the captain actor), and only a paired phone may hand one; `SharingService.recordPhone` keeps it only while Diagnostics is on, the notice was answered and the build has a destination - otherwise it is dropped, never held for later.
 - Each phone gets its own random install ID on its first event, kept on the row under `phones` by device; turning Diagnostics off drops every phone's ID, and removing a phone, or a phone leaving, drops its ID and what of it waits.
 - The phone's events are members of the event set named `ios_*` in `src/shared/diagnostics.ts`: `ios_launch` (the app started), `ios_opened` (it came to the front), `ios_ftue_joined`, `ios_ftue_first_message`, `ios_message_sent` and `ios_card_answered`; each carries only the device kind (`device`) and the app version, never the message, card or task.
 - An Android phone's events are named `ios_*` as well, with the kind `android_phone` or `android_tablet` (`PHONE_DEVICES`), and go only to a computer that lists `android-system` (`src/shared/contract-changes/android-system.md`); the kind is all that tells the two phone apps apart.
 - So far the Android app hands one event, `ios_scene_level`: the quality level its crew scene settled at (`level`: `full`, `light` or `lean`, `PHONE_SCENE_LEVELS`), once the level has held for twenty seconds, and only to a computer that also lists `phone-scene-level` (`src/shared/contract-changes/phone-scene-level.md`).
   It is the one phone event with a field besides the kind; it carries nothing about the crew, the cards or the work.
-- A phone event goes out with hostname `ios`, title `Infinitary`, the url `app://infinitary-ios/<event>`, the phone app's version and the phone's install ID; the `ios_ftue_*` steps go once per phone ID.
+- A phone event goes out with hostname `ios`, title `Miko Crew`, the url `app://infinitary-ios/<event>`, the phone app's version and the phone's install ID; the `ios_ftue_*` steps go once per phone ID.
 
 ### The administrator's policy
 
@@ -174,7 +174,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
    Setting `INFINITARY_TELEMETRY` to `0`, `false` or `off` in the app's environment (`resolveTelemetryConfig` in `src/core/telemetry.ts`) also empties the destination, so nothing is built or sent whatever the switch says; this is the opt-out for a person who wants it fixed before the first launch, and a build with no destination keeps nothing either.
    It does not stop the update check's active mark, which has no switch ("The update check's active mark").
 4. **The switch is the core's.**
-   The `sharing` settings row is written only by `SharingService` (`src/core/sharing/sharingService.ts`) and pushed whole as `inf:sharing` on every write, the way the captain's preferences travel.
+   The `sharing` settings row is written only by `SharingService` (`src/core/sharing/sharingService.ts`) and pushed whole as `miko:sharing` on every write, the way the captain's preferences travel.
    A relaunch reads the row; a fresh window profile cannot forget it.
 
 ## How it is built
@@ -186,7 +186,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
   The last `DIAGNOSTICS_SENT_KEEP` sent events stay inspectable for the session.
 - The events come from three seams, each passing no content: the first mate's `onTurnSettled` (who the turn answered and, failed, only `turnFailureReason`'s kind, classified from the raw message in `firstmateTurn.ts`); `FirstRunService`'s `onStep` (gate shown, first sign-in, first turn); and `crewMilestoneFor` on the `broadcastEvent` seam (a crewmate's `task_started`, its first `task_report`, its work task closing).
   The contribution backlog is `TaskService.decisionBacklog` (the `decided` events newer than the last send), redacted with `redactDeep` on the way to the viewer and the sender alike.
-- The channels are `inf:settings:sharing:get|set|viewed|preview|ask|phone` on the core surface (`phone` is reached only by a paired phone); the push is `inf:sharing`.
+- The channels are `miko:settings:sharing:get|set|viewed|preview|ask|phone` on the core surface (`phone` is reached only by a paired phone); the push is `miko:sharing`.
 - The window is `src/renderer/src/settings/SharingSection.tsx`: the rows, the "What would leave this computer" viewer (the install ID, what waits, what went, and every event and field the allowlist has, read from the allowlist itself), "The terms" (the file this build ships, bundled with `?raw`, shown only once `DATA_TERMS.published` is true - the draft is not in force, so an alpha build shows no terms and the row, the viewer and the alpha notice describe it), and the ask panel `SharingAsk` at the top of Settings while an ask is pending.
   The first-launch notice is `DiagnosticsNotice`, in the design skill's strip under the input (`components/voice/VoiceInput.prompt.md`, "Under the pill").
 - The ask (terms §6) is `SharingService.noteLocalModelEnabled()`: the seam the local model's own enablement calls, once, under published terms.
@@ -219,5 +219,5 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The viewer shows the install ID, what waits and went (built by the same function) and the whole allowlist.
   Contribution is the redacted `decided` backlog (`TaskService.decisionBacklog`, `redactDeep`), off, absent while `DATA_TERMS.published` is false, refused on if asked, and without a sender (`contributionSender` is the seam).
   The one-time ask (terms §6) is `noteLocalModelEnabled()`; nothing calls it today.
-  Every write pushes the whole view as `inf:sharing`; the words telemetry/analytics/Umami reach no user surface.
+  Every write pushes the whole view as `miko:sharing`; the words telemetry/analytics/Umami reach no user surface.
   `tests/e2e/sharing.spec.ts` runs the real wire client against a local stub through the whole first-run funnel and is the binding test.

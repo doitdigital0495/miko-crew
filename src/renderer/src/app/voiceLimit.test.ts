@@ -51,7 +51,7 @@ beforeEach(() => {
       handlers[type].push(handler);
     },
     removeEventListener: () => {},
-    infinitary: {
+    mikocrew: {
       voice: { micAccess: async () => ({ access: "granted" }) },
       keyboard: { onTaken: () => () => {} },
     },

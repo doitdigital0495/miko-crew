@@ -54,7 +54,7 @@ function seed(userDataDir: string): { key: string; id: string } {
             target: "the Mac mini",
             title: ACTION_TITLE,
             consequence: "Until then the Mac mini keeps the old link.",
-            instructions: ["Open Infinitary on the Mac mini.", "Choose Update now."],
+            instructions: ["Open Miko Crew on the Mac mini.", "Choose Update now."],
             criterion: "The Mac mini reports the new version.",
             prerequisites: [],
             completion: { kind: "manual", label: "I installed it" },
@@ -75,7 +75,7 @@ function seed(userDataDir: string): { key: string; id: string } {
 }
 
 test("a Waiting on you row for a deferred required action shows its card again, not the record", async () => {
-  const userDataDir = scratchDir("infinitary-required-action-row-");
+  const userDataDir = scratchDir("miko-crew-required-action-row-");
   const row = seed(userDataDir);
   const launched = await launchApp({ userDataDir });
   try {
@@ -89,8 +89,7 @@ test("a Waiting on you row for a deferred required action shows its card again, 
     expect(
       await page.evaluate(
         async (id) =>
-          (await window.infinitary.tasks.board()).tasks.find((task) => task.id === id)
-            ?.waitingCardId,
+          (await window.mikocrew.tasks.board()).tasks.find((task) => task.id === id)?.waitingCardId,
         row.id,
       ),
     ).toBeNull();
@@ -112,7 +111,7 @@ test("a Waiting on you row for a deferred required action shows its card again, 
 // Real saved action, isolated app + scripted first mate, completed by a visible
 // thread answer; no sign-in or shared device is touched (desktop lane).
 test("a failed required action sends its output to the first mate on the same card", async () => {
-  const userDataDir = scratchDir("infinitary-required-failure-");
+  const userDataDir = scratchDir("miko-crew-required-failure-");
   const row = seed(userDataDir);
   const launched = await launchApp({
     userDataDir,
@@ -145,7 +144,7 @@ test("a failed required action sends its output to the first mate on the same ca
         .locator("[data-card-reply-slot]")
         .getByRole("button", { name: /I installed it/ }),
     ).toBeVisible();
-    const tasks = await page.evaluate(() => window.infinitary.tasks.board());
+    const tasks = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(tasks.tasks.find((task) => task.id === row.id)?.status).toBe("open");
   } finally {
     await launched.close();

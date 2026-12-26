@@ -25,7 +25,7 @@ export function appVersion(): string {
 
 /** A project repository with a second branch, as a home adopts one. */
 export function projectRepository(): string {
-  const path = join(scratchDir("infinitary-home-move-code-"), "website");
+  const path = join(scratchDir("miko-crew-home-move-code-"), "website");
   mkdirSync(path, { recursive: true });
   const git = (...args: string[]) => execFileSync("git", args, { cwd: path, encoding: "utf8" });
   git("init", "-q", "-b", "main");

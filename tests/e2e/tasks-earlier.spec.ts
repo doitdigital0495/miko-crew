@@ -21,7 +21,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const OLD_TITLE = "Reconcile idle answers";
 
 test("typed filter text finds eight-day-old and dropped work and opens its record", async () => {
-  const userDataDir = scratchDir("infinitary-earlier-");
+  const userDataDir = scratchDir("miko-crew-earlier-");
   const db = openDatabase(userDataDir);
   const now = Date.now();
   let clock = now - 8 * DAY - 1;
@@ -51,10 +51,9 @@ test("typed filter text finds eight-day-old and dropped work and opens its recor
   const launched = await launchApp({ userDataDir });
   try {
     const { page } = launched;
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    const board = () => page.evaluate(() => window.mikocrew.tasks.board());
     const key = async (id: string) => {
-      const found = (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id))
-        .key;
+      const found = (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
       return found;
     };
     await expect
@@ -105,7 +104,7 @@ test("typed filter text finds eight-day-old and dropped work and opens its recor
 });
 
 test("typing a task key shows that task's row, even in a collapsed group", async () => {
-  const userDataDir = scratchDir("infinitary-keysearch-");
+  const userDataDir = scratchDir("miko-crew-keysearch-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   tasks.create({ id: "done-today", title: "Recover the next card", prompt: "p", repoId: null });
@@ -124,7 +123,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
   try {
     const { page } = launched;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(3);
     await expandDock(page, "now");
     const frame = nowFrame(page);
@@ -139,7 +138,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
     const query = frame.locator("[data-now-query]");
     await expect(query).toBeFocused();
     for (const id of ["done-today", "planned", "question"]) {
-      const key = (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      const key = (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
       for (const typed of [key, key.toLowerCase(), key.slice(key.lastIndexOf("-") + 1)]) {
         await query.fill(typed);
         await expect(nowRow(page, key), `${id} found by "${typed}"`).toBeVisible();
@@ -156,7 +155,7 @@ test("typing a task key shows that task's row, even in a collapsed group", async
 });
 
 test("a plain apostrophe or quote typed finds a title written with a curly one", async () => {
-  const userDataDir = scratchDir("infinitary-curlysearch-");
+  const userDataDir = scratchDir("miko-crew-curlysearch-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   // The startup release note's record, titled as the app writes it.
@@ -180,9 +179,9 @@ test("a plain apostrophe or quote typed finds a title written with a curly one",
   try {
     const { page } = launched;
     const key = async (id: string) =>
-      (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).key;
+      (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id)).key;
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(2);
     const noteKey = await key("note");
     const plannedKey = await key("planned");

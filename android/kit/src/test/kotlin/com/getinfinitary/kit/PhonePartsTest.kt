@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** A long frame arrives in parts the computer announces, and is read once whole (iPhone's `PhoneFrameTests`). */
 class PhonePartsTest {
-    private val frame = """{"t":"push","seq":7,"channel":"inf:tasks","payload":{"tasks":[""" +
+    private val frame = """{"t":"push","seq":7,"channel":"miko:tasks","payload":{"tasks":[""" +
         (1..400).joinToString(",") { """{"id":"t-$it","title":"Chart the buoys é😀 $it"}""" } + "]}}"
 
     @Test fun aFrameInPartsIsReadOnceWhole() {

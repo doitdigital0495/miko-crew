@@ -36,13 +36,13 @@ function record() {
 
 function weighingHome(f: ReturnType<typeof record>) {
   const dispatch = (async (channel, rawArgs) => {
-    if (channel === "inf:cards:list") return [];
-    if (channel === "inf:feed:recent")
+    if (channel === "miko:cards:list") return [];
+    if (channel === "miko:feed:recent")
       return [{ kind: "info", text: "INF-6817 planned the catch-up", at: 2000 }];
-    if (channel === "inf:tasks:board") return f.protocol.board((rawArgs as [TaskBoardRead?])[0]);
-    if (channel === "inf:conversation:last-turn") return null;
-    if (channel === "inf:conversation:state") return { busy: false };
-    if (channel === "inf:computers:presence") return [];
+    if (channel === "miko:tasks:board") return f.protocol.board((rawArgs as [TaskBoardRead?])[0]);
+    if (channel === "miko:conversation:last-turn") return null;
+    if (channel === "miko:conversation:state") return { busy: false };
+    if (channel === "miko:computers:presence") return [];
     throw new Error(`Unexpected request ${channel}`);
   }) as CoreDispatch;
   const lines: PhoneCatchUp[] = [];
@@ -67,23 +67,23 @@ function weighingHome(f: ReturnType<typeof record>) {
 
 const PHONE = { system: { system: "ios" }, appVersion: "0.21.0" } as const;
 const FIRST_READS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
+  "miko:cards:list",
+  "miko:feed:recent",
+  "miko:conversation:last-turn",
+  "miko:conversation:state",
+  "miko:computers:presence",
 ] as const;
 
 /** A phone's reload as the phone asks it (`initialReads`, `refresh`): the board last, without its closed rows. */
 async function phoneReloads(phone: ConnectionClient) {
   for (const channel of FIRST_READS) await phone.invoke(channel, []);
-  await phone.invoke("inf:tasks:board", [{ closed: false }]);
+  await phone.invoke("miko:tasks:board", [{ closed: false }]);
 }
 
 /** A computer's window that reads the whole board, as one does once its Tasks shows Done or a search. */
 async function windowReloads(window: ConnectionClient) {
   for (const channel of FIRST_READS) await window.invoke(channel, []);
-  await window.invoke("inf:tasks:board", []);
+  await window.invoke("miko:tasks:board", []);
 }
 
 /** First mate reply lines missed while away, each a numbered push. */
@@ -117,7 +117,7 @@ describe("weighing each device's re-read by the shape it reads", () => {
 
     // About half the whole board in reply lines: heavier than the phone's re-read, lighter than the window's.
     missReplies(
-      (text) => at.events.emit("inf:event", { type: "firstmate_reply", text }),
+      (text) => at.events.emit("miko:event", { type: "firstmate_reply", text }),
       Math.ceil(whole / 2 / 150),
     );
 
@@ -145,13 +145,13 @@ describe("weighing each device's re-read by the shape it reads", () => {
 
     const phone = await connectClient(grant, PHONE);
     await phoneReloads(phone);
-    at.events.emit("inf:tasks", f.protocol.board());
-    await phone.push((push) => push.channel === "inf:tasks");
+    at.events.emit("miko:tasks", f.protocol.board());
+    await phone.push((push) => push.channel === "miko:tasks");
     const cursor = phone.cursor();
     await phone.close();
 
     missReplies(
-      (text) => at.events.emit("inf:event", { type: "firstmate_reply", text }),
+      (text) => at.events.emit("miko:event", { type: "firstmate_reply", text }),
       Math.ceil(whole / 2 / 150),
     );
 

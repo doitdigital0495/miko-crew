@@ -143,7 +143,7 @@ describe("the change's base (ci.yml)", () => {
   }
 
   function scratch() {
-    const dir = scratchDir("infinitary-change-base-");
+    const dir = scratchDir("miko-crew-change-base-");
     const env = {
       PATH: pathWithOwnPython(process.env.PATH),
       HOME: dir,
@@ -307,15 +307,15 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const held = commit("change-1.txt");
     git("checkout", "-q", "main");
-    git("checkout", "-q", "-b", "inf/someone-else");
+    git("checkout", "-q", "-b", "miko/someone-else");
     commit("other.txt");
     git("checkout", "-q", "main");
     const later = commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/this-change", first);
+    git("checkout", "-q", "-b", "miko/this-change", first);
     const head = commit("change.txt");
     const checked = checkout("push");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
-      `refs/heads/inf/this-change ${head}`,
+      `refs/heads/miko/this-change ${head}`,
       `refs/remotes/origin/infinitary-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
       `refs/tags/v0.8.13 ${first}`,
@@ -337,7 +337,7 @@ describe("the change's base (ci.yml)", () => {
     const held = commit("change-2.txt");
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/repair-held", held);
+    git("checkout", "-q", "-b", "miko/repair-held", held);
     commit("repair.txt");
     const repair = { env: `CHANGE_BASE=${held}`, output: `batch=${held}` };
     expect(await changeBase()).toMatchObject(repair);
@@ -352,7 +352,7 @@ describe("the change's base (ci.yml)", () => {
     commit("change-1.txt");
     git("checkout", "-q", "-b", "infinitary-batch/newer");
     const newer = commit("change-2.txt");
-    git("checkout", "-q", "-b", "inf/repair-newer");
+    git("checkout", "-q", "-b", "miko/repair-newer");
     commit("repair.txt");
     expect(await changeBase()).toMatchObject({
       env: `CHANGE_BASE=${newer}`,
@@ -366,11 +366,11 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const version = commit("change-1.txt");
     git("checkout", "-q", "main");
-    git("checkout", "-q", "-b", "inf/ordinary");
+    git("checkout", "-q", "-b", "miko/ordinary");
     commit("ordinary.txt");
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "inf/ordinary");
+    git("checkout", "-q", "miko/ordinary");
     // The batch's runs name its version, which the branch does not hold.
     const api = await standIn({ runs: [batchRun(version)] });
     // It names no batch version, so its check runs every step.
@@ -401,7 +401,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "infinitary-batch/94722bef");
     commit("change-1.txt");
     const earlier = commit("change-2.txt");
-    git("checkout", "-q", "-b", "inf/repair-earlier");
+    git("checkout", "-q", "-b", "miko/repair-earlier");
     commit("repair.txt");
     // The app combines the batch again on main's newer version: the same
     // changes under new commits, and the earlier version is no branch's.
@@ -410,7 +410,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-B", "infinitary-batch/94722bef", later);
     commit("change-1.txt");
     const current = commit("change-2.txt");
-    git("checkout", "-q", "inf/repair-earlier");
+    git("checkout", "-q", "miko/repair-earlier");
     const api = await standIn({ runs: [batchRun(current), batchRun(earlier)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${earlier}`,
@@ -424,7 +424,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "infinitary-batch/94722bef");
     const change = commit("change-1.txt");
     git("push", "-q", "origin", "infinitary-batch/94722bef");
-    git("checkout", "-q", "-b", "inf/repair-merged");
+    git("checkout", "-q", "-b", "miko/repair-merged");
     commit("repair.txt");
     // A rebase merge writes the change again on main, and the app deletes
     // the batch branch.
@@ -433,7 +433,7 @@ describe("the change's base (ci.yml)", () => {
     git("cherry-pick", change);
     git("branch", "-q", "-D", "infinitary-batch/94722bef");
     git("push", "-q", "origin", "--delete", "infinitary-batch/94722bef");
-    git("checkout", "-q", "inf/repair-merged");
+    git("checkout", "-q", "miko/repair-merged");
     const api = await standIn({ runs: [batchRun(change)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${change}`,
@@ -446,13 +446,13 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "infinitary-batch/94722bef");
     const earlier = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-regenerated");
+    git("checkout", "-q", "-b", "miko/repair-regenerated");
     commit("repair.txt");
     // The batch's checks push the regenerated files on top with the run's
     // own token, which starts no run of its own.
     git("checkout", "-q", "infinitary-batch/94722bef");
     commit("regenerated.txt");
-    git("checkout", "-q", "inf/repair-regenerated");
+    git("checkout", "-q", "miko/repair-regenerated");
     const api = await standIn({ runs: [batchRun(earlier)] });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${earlier}`,
@@ -463,7 +463,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts only runs from this repository's own batch branches", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-others");
+    git("checkout", "-q", "-b", "miko/built-on-others");
     const fork = commit("fork-version.txt");
     const task = commit("task-version.txt");
     commit("own.txt");
@@ -472,7 +472,7 @@ describe("the change's base (ci.yml)", () => {
     const api = await standIn({
       runs: [
         batchRun(fork, { from: "contributor/infinitary-apps" }),
-        batchRun(task, { branch: "inf/copy-on-select-setting-10dc" }),
+        batchRun(task, { branch: "miko/copy-on-select-setting-10dc" }),
       ],
     });
     expect(await changeBase(api)).toMatchObject({ env: `CHANGE_BASE=${left}`, output: "" });
@@ -481,7 +481,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts no run whose batch job did not start", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-a-refused-run");
+    git("checkout", "-q", "-b", "miko/built-on-a-refused-run");
     const refused = commit("refused-version.txt");
     commit("own.txt");
     // A branch of this repository under the batch prefix whose pull request
@@ -497,7 +497,7 @@ describe("the change's base (ci.yml)", () => {
   it("counts no run cancelled before its batch workflow's jobs were listed", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/built-on-a-wrapper-run");
+    git("checkout", "-q", "-b", "miko/built-on-a-wrapper-run");
     const wrapper = commit("wrapper-version.txt");
     commit("own.txt");
     const api = await standIn({ runs: [batchRun(wrapper, { jobs: wrapperOnlyJobs })] });
@@ -513,7 +513,7 @@ describe("the change's base (ci.yml)", () => {
     const earlier = commit("change-1.txt");
     git("checkout", "-q", "-B", "infinitary-batch/94722bef", left);
     commit("change-1-again.txt");
-    git("checkout", "-q", "-b", "inf/merged-a-batch", left);
+    git("checkout", "-q", "-b", "miko/merged-a-batch", left);
     commit("own.txt");
     // The branch is built on main and merges the earlier version in, so the
     // version is its second parent's, never the branch's own line.
@@ -554,7 +554,7 @@ describe("the change's base (ci.yml)", () => {
     const practice = practiceOn(repo, left, ["change-ahead-1.txt", "change-ahead-2.txt"]);
     git("checkout", "-q", "main");
     commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/rebuilt-on-practice", practice);
+    git("checkout", "-q", "-b", "miko/rebuilt-on-practice", practice);
     commit("own.txt");
     const rebuilt = { env: `CHANGE_BASE=${practice}`, output: `batch=${practice}` };
     const result = await changeBase();
@@ -573,7 +573,7 @@ describe("the change's base (ci.yml)", () => {
     git("checkout", "-q", "-b", "infinitary-batch/f6cd5837");
     const batch = commit("change-in-batch.txt");
     const practice = practiceOn(repo, batch, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/rebuilt-over-batch", practice);
+    git("checkout", "-q", "-b", "miko/rebuilt-over-batch", practice);
     commit("own.txt");
     expect(await changeBase()).toMatchObject({
       env: `CHANGE_BASE=${practice}`,
@@ -586,7 +586,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/ordinary", left);
+    git("checkout", "-q", "-b", "miko/ordinary", left);
     commit("own.txt");
     expect(await changeBase()).toMatchObject({ env: `CHANGE_BASE=${left}`, output: "" });
   });
@@ -609,21 +609,21 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-held");
+    git("checkout", "-q", "-b", "miko/repair-held");
     const fix = commit("repair.txt");
-    git("checkout", "-q", "-b", "inf/started-on-the-fix");
+    git("checkout", "-q", "-b", "miko/started-on-the-fix");
     commit("own.txt");
     const api = await standIn({
       runs: [],
-      pushes: [pushRun(fix, "inf/repair-held")],
+      pushes: [pushRun(fix, "miko/repair-held")],
     });
     const result = await changeBase(api);
     expect(result).toMatchObject({ env: `CHANGE_BASE=${held}`, output: "" });
     expect(result.log).toContain(
-      `::notice title=Checked on its own::This branch is built on the batch version ${held}, and carries commit ${fix}, which branch inf/repair-held pushed`,
+      `::notice title=Checked on its own::This branch is built on the batch version ${held}, and carries commit ${fix}, which branch miko/repair-held pushed`,
     );
     // The fix's own branch, whose runs name only its own commits, still skips.
-    git("checkout", "-q", "inf/repair-held");
+    git("checkout", "-q", "miko/repair-held");
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${held}`,
       output: `batch=${held}`,
@@ -635,11 +635,11 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["held-change-1.txt", "held-change-2.txt"]);
-    git("checkout", "-q", "-b", "inf/repair-held", practice);
+    git("checkout", "-q", "-b", "miko/repair-held", practice);
     const fix = commit("repair.txt");
-    git("checkout", "-q", "-b", "inf/started-on-the-fix");
+    git("checkout", "-q", "-b", "miko/started-on-the-fix");
     commit("own.txt");
-    const api = await standIn({ runs: [], pushes: [pushRun(fix, "inf/repair-held")] });
+    const api = await standIn({ runs: [], pushes: [pushRun(fix, "miko/repair-held")] });
     const result = await changeBase(api);
     expect(result).toMatchObject({ env: `CHANGE_BASE=${practice}`, output: "" });
     expect(result.log).toContain(
@@ -652,12 +652,12 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-held");
+    git("checkout", "-q", "-b", "miko/repair-held");
     const first = commit("repair.txt");
     const second = commit("repair-again.txt");
     const api = await standIn({
       runs: [],
-      pushes: [pushRun(first, "inf/repair-held"), pushRun(second, "main")],
+      pushes: [pushRun(first, "miko/repair-held"), pushRun(second, "main")],
     });
     expect(await changeBase(api)).toMatchObject({
       env: `CHANGE_BASE=${held}`,
@@ -676,7 +676,7 @@ describe("the change's base (ci.yml)", () => {
     commit("main.txt");
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/repair-unread");
+    git("checkout", "-q", "-b", "miko/repair-unread");
     commit("repair.txt");
     const result = await changeBase(await standIn({ status: 403 }));
     expect(result).toMatchObject({ env: `CHANGE_BASE=${held}`, output: "" });
@@ -691,7 +691,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase, gitStandIn } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/listed-on-a-third-try", practice);
+    git("checkout", "-q", "-b", "miko/listed-on-a-third-try", practice);
     commit("own.txt");
     const github = await gitStandIn({ refuseFirst: 2 });
     const result = await changeBase(undefined, "push", "20", {
@@ -709,7 +709,7 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase, gitStandIn } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/unlisted", practice);
+    git("checkout", "-q", "-b", "miko/unlisted", practice);
     commit("own.txt");
     const github = await gitStandIn({ refuseFirst: 3 });
     const failed = await changeBase(undefined, "push", "20", {
@@ -734,12 +734,12 @@ describe("the change's base (ci.yml)", () => {
     git("tag", "phone-v0.26.0", left);
     git("checkout", "-q", "-b", "infinitary-batch/7");
     const held = commit("change-1.txt");
-    git("checkout", "-q", "-b", "inf/someone-else", left);
+    git("checkout", "-q", "-b", "miko/someone-else", left);
     const stacked = commit("other.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
     git("checkout", "-q", "main");
     const later = commit("main-later.txt");
-    git("checkout", "-q", "-b", "inf/on-practice", practice);
+    git("checkout", "-q", "-b", "miko/on-practice", practice);
     const head = commit("own.txt");
     git("push", "-q", "--force", "--all", "origin");
     git("push", "-q", "--force", "--tags", "origin");
@@ -762,14 +762,14 @@ describe("the change's base (ci.yml)", () => {
           GITHUB_SERVER_URL: repo.dir,
           GITHUB_REPOSITORY: "origin.git",
           GITHUB_SHA: head,
-          GITHUB_REF_NAME: "inf/on-practice",
+          GITHUB_REF_NAME: "miko/on-practice",
         },
         stdio: "pipe",
       });
     };
     requestCheckout("");
     expect(checkedGit("for-each-ref", "--format=%(refname) %(objectname)").split("\n")).toEqual([
-      `refs/heads/inf/on-practice ${head}`,
+      `refs/heads/miko/on-practice ${head}`,
       `refs/infinitary/practice/725b77f7 ${practice}`,
       `refs/remotes/origin/infinitary-batch/7 ${held}`,
       `refs/remotes/origin/main ${later}`,
@@ -782,8 +782,8 @@ describe("the change's base (ci.yml)", () => {
       batch: practice,
     });
     // A stacked branch's base, named by its branch, is fetched beside them.
-    requestCheckout("inf/someone-else");
-    expect(checkedGit("rev-parse", "origin/inf/someone-else")).toBe(stacked);
+    requestCheckout("miko/someone-else");
+    expect(checkedGit("rev-parse", "origin/miko/someone-else")).toBe(stacked);
   });
 
   it("never asks a pull request for practice versions, whose commits a fork may carry", async () => {
@@ -791,11 +791,11 @@ describe("the change's base (ci.yml)", () => {
     const { git, commit, changeBase } = repo;
     const left = commit("main.txt");
     const practice = practiceOn(repo, left, ["change-ahead.txt"]);
-    git("checkout", "-q", "-b", "inf/pull-request", practice);
+    git("checkout", "-q", "-b", "miko/pull-request", practice);
     commit("own.txt");
     // A pull request's merge commit, whose first parent is its base.
     git("checkout", "-q", "main");
-    git("merge", "-q", "--no-ff", "-m", "merge", "inf/pull-request");
+    git("merge", "-q", "--no-ff", "-m", "merge", "miko/pull-request");
     expect(await changeBase(undefined, "pull_request")).toMatchObject({
       env: `CHANGE_BASE=${left}`,
       output: "",
@@ -805,14 +805,14 @@ describe("the change's base (ci.yml)", () => {
   it("never asks a pull request's runs, whose commits a fork may carry", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
-    git("checkout", "-q", "-b", "inf/pull-request");
+    git("checkout", "-q", "-b", "miko/pull-request");
     const version = commit("change-1.txt");
     commit("own.txt");
     // A pull request's merge commit, whose first parent is its base.
     git("checkout", "-q", "main");
     commit("main-later.txt");
     const base = git("rev-parse", "HEAD");
-    git("merge", "-q", "--no-ff", "-m", "merge", "inf/pull-request");
+    git("merge", "-q", "--no-ff", "-m", "merge", "miko/pull-request");
     const api = await standIn({ runs: [batchRun(version)] });
     expect(await changeBase(api, "pull_request")).toMatchObject({
       env: `CHANGE_BASE=${base}`,
@@ -824,7 +824,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step when GitHub's runs cannot be read", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/unread");
+    git("checkout", "-q", "-b", "miko/unread");
     commit("own.txt");
     const api = await standIn({ status: 403 });
     const result = await changeBase(api);
@@ -837,7 +837,7 @@ describe("the change's base (ci.yml)", () => {
   it("runs every step when GitHub's answer outlasts the deadline", async () => {
     const { git, commit, changeBase } = scratch();
     const left = commit("main.txt");
-    git("checkout", "-q", "-b", "inf/slow");
+    git("checkout", "-q", "-b", "miko/slow");
     commit("own.txt");
     const api = await standIn({ slow: true });
     const started = Date.now();

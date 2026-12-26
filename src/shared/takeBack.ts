@@ -7,7 +7,7 @@ import { z } from "zod";
  */
 export const TAKE_BACK_WINDOW_MS = 60_000;
 
-/** The ask a take back names, as `inf:conversation:take-back` receives it. */
+/** The ask a take back names, as `miko:conversation:take-back` receives it. */
 export const takeBackRequestSchema = z.object({
   askId: z.string().min(1).max(128),
 });

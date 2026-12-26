@@ -187,20 +187,20 @@ export class FileReach {
     args: unknown,
   ): Promise<FileOrderResponse<C>> {
     switch (channel) {
-      case "inf:files:list": {
-        const [{ path }] = fileOrders["inf:files:list"].request.parse(args);
+      case "miko:files:list": {
+        const [{ path }] = fileOrders["miko:files:list"].request.parse(args);
         return (await this.list(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:snapshot": {
-        const [{ path }] = fileOrders["inf:files:snapshot"].request.parse(args);
+      case "miko:files:snapshot": {
+        const [{ path }] = fileOrders["miko:files:snapshot"].request.parse(args);
         return (await this.snapshot(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:read": {
-        const [{ id, offset }] = fileOrders["inf:files:read"].request.parse(args);
+      case "miko:files:read": {
+        const [{ id, offset }] = fileOrders["miko:files:read"].request.parse(args);
         return (await this.read(id, offset)) as FileOrderResponse<C>;
       }
-      case "inf:files:release": {
-        const [{ id }] = fileOrders["inf:files:release"].request.parse(args);
+      case "miko:files:release": {
+        const [{ id }] = fileOrders["miko:files:release"].request.parse(args);
         await this.release(id);
         return { ok: true } as FileOrderResponse<C>;
       }
@@ -287,7 +287,7 @@ export class FileReach {
     return copy.file;
   }
 
-  async read(id: string, offset: number): Promise<FileOrderResponse<"inf:files:read">> {
+  async read(id: string, offset: number): Promise<FileOrderResponse<"miko:files:read">> {
     const file = this.stagedPath(id);
     const handle = await open(file, "r");
     try {

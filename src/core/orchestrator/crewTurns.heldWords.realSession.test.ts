@@ -67,7 +67,7 @@ it("keeps one copy of a crewmate's words in its saved conversation through ten p
       writeAnthropicError(res, 529, { type: "overloaded_error", message: "Overloaded" });
     else answerText(request, res, "Read them all; the third part failed.");
   });
-  const root = scratchDir("infinitary-held-words-");
+  const root = scratchDir("miko-crew-held-words-");
   const store = join(root, "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");

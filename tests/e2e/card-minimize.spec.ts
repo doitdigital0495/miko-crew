@@ -40,7 +40,7 @@ const evidence = process.env.MINIMIZE_EVIDENCE;
 /** INF-476: minimizing preserves the open decision and its drafts; its task row brings it back. */
 test("minimize preserves the decision and restores it from its own task row", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-");
+  const userDataDir = scratchDir("miko-crew-minimize-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -58,7 +58,7 @@ test("minimize preserves the decision and restores it from its own task row", as
       priority: 20,
       status: "ready",
       createdAt: Date.now(),
-      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-inf-write-in> Something else</label></fieldset>',
+      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-miko-write-in> Something else</label></fieldset>',
       actions: [{ id: "go", label: "Use this window", default: true }],
     });
   } finally {
@@ -86,7 +86,7 @@ test("minimize preserves the decision and restores it from its own task row", as
       await pressWindowKey(app, "m", ["meta", "shift"]);
 
       await expect(shownCard(page, TITLE)).toBeHidden();
-      const saved = await page.evaluate(() => window.infinitary.cards.list());
+      const saved = await page.evaluate(() => window.mikocrew.cards.list());
       expect(saved.find((card) => card.id === "minimize-choice")).toMatchObject({
         status: "ready",
         minimized: true,
@@ -113,7 +113,7 @@ test("minimize preserves the decision and restores it from its own task row", as
     await expect(cardReply(page).field).toHaveValue("Keep the review beside it.");
     await shownEntry(page).getByRole("button", { name: PUT_ASIDE_LABEL, exact: true }).click();
     expect(
-      await page.evaluate(() => window.infinitary.tasks.detail("minimize-launch")),
+      await page.evaluate(() => window.mikocrew.tasks.detail("minimize-launch")),
     ).toMatchObject({
       key,
       title: "Prepare the launch checklist",
@@ -147,7 +147,7 @@ test("minimize preserves the decision and restores it from its own task row", as
 
 /** INF-476: notes on finished tasks and taskless cards have a way back; first mate restores only when asked. */
 test("legacy note-minimize requests keep the task or title row and retain visibility after restart", async () => {
-  const userDataDir = scratchDir("infinitary-minimized-notes-");
+  const userDataDir = scratchDir("miko-crew-minimized-notes-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -202,13 +202,13 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
       );
     await expect(row).not.toContainText("minimized");
     expect(
-      (await page.evaluate(() => window.infinitary.tasks.detail("finished-review"))).status,
+      (await page.evaluate(() => window.mikocrew.tasks.detail("finished-review"))).status,
     ).toBe("done");
     await pressRow(page, key);
     // Restoring both notes uses the newest card, not their stack order.
     await expect(shownCard(page, "Keep Friday for the launch")).toBeVisible();
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).filter((card) => card.minimized),
+      (await page.evaluate(() => window.mikocrew.cards.list())).filter((card) => card.minimized),
     ).toEqual([]);
     await showCard(page, "Your weekly overview");
     await minimizeForLegacyView(page, "Your weekly overview");
@@ -221,7 +221,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
     launched = await launchApp({ userDataDir, withMockProvider: true });
     page = launched.page;
     expect(
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.mikocrew.cards.list())).find(
         (card) => card.id === "week-note",
       )?.minimized,
     ).toBe(true);
@@ -245,7 +245,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
 
 /** INF-476 answer where=A: minimizing in a viewing Mac is shared, and restoring at home updates that view. */
 test("legacy minimized-note visibility is shared by Macs that show the same first mate", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-home-");
+  const userDataDir = scratchDir("miko-crew-minimize-home-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "shared-note",
@@ -262,13 +262,11 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
   const home = await launchApp({ userDataDir, withMockProvider: true });
   let view: Awaited<ReturnType<typeof launchApp>> | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     view = await launchApp();
     const viewing = view.page;
     await view.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
+      void window.mikocrew.devices.join(link);
     }, invite.link);
     await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -279,7 +277,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await home.page.evaluate(() => window.infinitary.cards.list())).find(
+          (await home.page.evaluate(() => window.mikocrew.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -292,7 +290,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
     await expect
       .poll(
         async () =>
-          (await viewing.evaluate(() => window.infinitary.cards.list())).find(
+          (await viewing.evaluate(() => window.mikocrew.cards.list())).find(
             (card) => card.id === "shared-note",
           )?.minimized,
       )
@@ -307,7 +305,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
 
 /** INF-476 assumption 5: the reading place survives a minimized card's in-session remount. */
 test("a legacy minimized-note request retains the review's reading place", async () => {
-  const userDataDir = scratchDir("infinitary-minimize-reading-");
+  const userDataDir = scratchDir("miko-crew-minimize-reading-");
   const db = openDatabase(userDataDir);
   const checks = [
     "Read the release notes against the changes people will see.",
@@ -359,7 +357,7 @@ test("a legacy minimized-note request retains the review's reading place", async
 });
 
 test("INF-1879: one minus keeps an unanswered reply open without a warning", async () => {
-  const userDataDir = scratchDir("infinitary-card-exits-");
+  const userDataDir = scratchDir("miko-crew-card-exits-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {
@@ -399,7 +397,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await putAside.click();
       await expect(shownCard(page, TITLE)).toBeHidden();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);
@@ -408,7 +406,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       await expect(shownCard(page, TITLE)).toBeVisible();
       await putAside.click();
       expect(
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (card) => card.id === "exits-choice",
         )?.minimized,
       ).toBe(true);
@@ -423,22 +421,22 @@ const PLAN = "Plan: split the large files";
 /** A plan card shaped like the one INF-2710 was found on: required questions, each with a recommendation and a Something else row. */
 const PLAN_BODY = `<p>Thirty files are over 2,000 lines. I would split each one along the jobs it already does.</p>
 <fieldset><legend>Which direction?</legend>
-<label><input type="radio" name="direction" value="owners" required data-inf-recommended> Split along owners and delete as it goes</label>
+<label><input type="radio" name="direction" value="owners" required data-miko-recommended> Split along owners and delete as it goes</label>
 <label><input type="radio" name="direction" value="mechanical" required> Split mechanically by size</label>
-<label><input type="radio" name="direction" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="direction" value="other" required data-miko-write-in> Something else</label></fieldset>
 <fieldset><legend>Do the tests split too?</legend>
-<label><input type="radio" name="scope" value="all" required data-inf-recommended> Yes: tests, journeys and stand-ins split too</label>
+<label><input type="radio" name="scope" value="all" required data-miko-recommended> Yes: tests, journeys and stand-ins split too</label>
 <label><input type="radio" name="scope" value="source" required> Only the product code</label>
-<label><input type="radio" name="scope" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="scope" value="other" required data-miko-write-in> Something else</label></fieldset>
 <fieldset><legend>Should a size check hold the line?</legend>
-<label><input type="radio" name="size_check" value="yes" required data-inf-recommended> Yes: it refuses a file over 2,000 lines</label>
+<label><input type="radio" name="size_check" value="yes" required data-miko-recommended> Yes: it refuses a file over 2,000 lines</label>
 <label><input type="radio" name="size_check" value="no" required> No check</label>
-<label><input type="radio" name="size_check" value="other" required data-inf-write-in> Something else</label></fieldset>`;
+<label><input type="radio" name="size_check" value="other" required data-miko-write-in> Something else</label></fieldset>`;
 
 /** INF-2710 (the captain: "Keep picks across restarts"): a card put aside keeps its picks when the app starts again. */
 test("INF-2710: a put-aside decision keeps its picks across a restart", async () => {
   test.setTimeout(150_000);
-  const userDataDir = scratchDir("infinitary-minimize-restart-");
+  const userDataDir = scratchDir("miko-crew-minimize-restart-");
   const db = openDatabase(userDataDir);
   let key = "";
   try {

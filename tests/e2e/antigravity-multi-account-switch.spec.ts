@@ -91,7 +91,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
   const updateScenario = (next: AgyCommandScenario) =>
     writeFileSync(agy.scenarioPath, JSON.stringify(next));
 
-  const userDataDir = scratchDir("infinitary-e2e-");
+  const userDataDir = scratchDir("miko-crew-e2e-");
   seedFirstmateAccount(userDataDir);
   const launched = await launchApp({
     withMockProvider: true,
@@ -133,13 +133,13 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.accounts.list())).filter(
+            (await page.evaluate(() => window.mikocrew.accounts.list())).filter(
               (a) => a.providerId === ANTIGRAVITY_PROVIDER_ID,
             ).length,
           { timeout: 20_000 },
         )
         .toBe(1);
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
       const first = accounts.find((a) => a.providerId === ANTIGRAVITY_PROVIDER_ID);
       if (!first) throw new Error("First Antigravity account missing.");
       personalId = first.id;
@@ -202,9 +202,9 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       await code.fill(CODE_SECOND);
       await pressKey(code, "Enter");
       await expect(chip).toBeEnabled({ timeout: 15_000 });
-      const afterMissingToken = (
-        await page.evaluate(() => window.infinitary.accounts.list())
-      ).filter((a) => a.providerId === ANTIGRAVITY_PROVIDER_ID);
+      const afterMissingToken = (await page.evaluate(() => window.mikocrew.accounts.list())).filter(
+        (a) => a.providerId === ANTIGRAVITY_PROVIDER_ID,
+      );
       expect(afterMissingToken).toHaveLength(1);
 
       // Restore normal token-writing login for connecting Work.
@@ -225,13 +225,13 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.accounts.list())).filter(
+            (await page.evaluate(() => window.mikocrew.accounts.list())).filter(
               (a) => a.providerId === ANTIGRAVITY_PROVIDER_ID,
             ).length,
           { timeout: 20_000 },
         )
         .toBe(2);
-      const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+      const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
       const second = accounts.find(
         (a) => a.providerId === ANTIGRAVITY_PROVIDER_ID && a.id !== personalId,
       );
@@ -281,7 +281,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       // crewmate tasks to Antigravity.
       await page.evaluate(
         ([agyProvider, modelId]) =>
-          window.infinitary.settings.setRouting({
+          window.mikocrew.settings.setRouting({
             dynamicRouting: true,
             pins: [{ provider: agyProvider, id: modelId }],
           }),
@@ -300,14 +300,14 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       const taskId = await expect
         .poll(
           async () =>
-            (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+            (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
               (task) => task.title === TASK_TITLE,
             )?.id,
           { timeout: 30_000 },
         )
         .toBeTruthy()
         .then(async () => {
-          const board = await page.evaluate(() => window.infinitary.tasks.board());
+          const board = await page.evaluate(() => window.mikocrew.tasks.board());
           const found = board.tasks.find((task) => task.title === TASK_TITLE);
           if (!found) throw new Error(`Task ${TASK_TITLE} not found on board.`);
           return found.id;
@@ -355,7 +355,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       await expect
         .poll(
           async () => {
-            const accounts = await page.evaluate(() => window.infinitary.accounts.list());
+            const accounts = await page.evaluate(() => window.mikocrew.accounts.list());
             return accounts.find((a) => a.id === workId)?.pinned;
           },
           { timeout: 20_000 },

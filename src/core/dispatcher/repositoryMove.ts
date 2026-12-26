@@ -20,7 +20,7 @@ function impactOf(services: Pick<MoveServices, "tasks" | "scheduler">, move: Rep
 }
 
 /**
- * `inf:repos:move` (INF-5005, docs/fleet.md "Moving a repository to another
+ * `miko:repos:move` (INF-5005, docs/fleet.md "Moving a repository to another
  * project"): repositories join another project in one write. Each keeps its
  * id, name, folder, settings and cost limit; its tasks join with their keys
  * kept; a project it empties is archived with its key reserved, and every

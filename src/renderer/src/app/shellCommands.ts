@@ -358,7 +358,7 @@ function enterBody(body: HTMLElement): void {
 export function showReleaseNote(version: string | null): void {
   const s = useShellStore.getState();
   if (s.view !== "home") s.setView("home");
-  void window.infinitary.releaseNotes.show(version).catch(() => {});
+  void window.mikocrew.releaseNotes.show(version).catch(() => {});
 }
 
 /** What had focus when command search opened: where Escape returns it. */
@@ -466,7 +466,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
   },
   "computers.previous": () => crewOrbit().setPage(crewOrbit().page - 1),
-  "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
+  "crew.browse": () => window.dispatchEvent(new Event("miko:browse-crew")),
   "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
@@ -606,18 +606,18 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "automation.pause-all": () => {
     openAutomation();
-    window.infinitary.automation.pauseAll().catch((error: unknown) => {
+    window.mikocrew.automation.pauseAll().catch((error: unknown) => {
       console.warn("[infinitary] Pause all automations did not run:", error);
     });
   },
   // The first mate's recheck: a card paused on a spent allowance says it checks.
   "allowance.recheck": () => {
-    void window.infinitary.quota.refresh().catch(() => {});
+    void window.mikocrew.quota.refresh().catch(() => {});
   },
   // The sheet opens on the first Claude Code access row, with focus on its
   // command; with no such row, Subscriptions opens on its rows.
   "allowance.reader": () => {
-    void window.infinitary.accounts.list().then(
+    void window.mikocrew.accounts.list().then(
       (accounts) => {
         const access = accounts.find(offersReader);
         if (!access) {
@@ -635,8 +635,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // on its rows.
   "allowance.budget": () => {
     void Promise.all([
-      window.infinitary.accounts.list(),
-      window.infinitary.accounts.custom.list().catch(() => []),
+      window.mikocrew.accounts.list(),
+      window.mikocrew.accounts.custom.list().catch(() => []),
     ]).then(
       ([accounts, custom]) => {
         // A custom connection's reader is kept on the connection, and a reader wins over a budget.
@@ -659,7 +659,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // opens on the first so each row's line is in view.
   "models.check": () => {
     openSettingsAt("subscriptions", "[data-account-row]");
-    void window.infinitary.accounts.list().then(
+    void window.mikocrew.accounts.list().then(
       (accounts) => {
         for (const account of accounts.filter(offersModelCheck)) void checkModels(account);
       },
@@ -670,7 +670,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // SSH is tried once more and says how it went.
   "devices.try-again": () => {
     useShellStore.setState({ view: "settings", settingsSection: "devices" });
-    void window.infinitary.devices.tryAgain().catch(() => {});
+    void window.mikocrew.devices.tryAgain().catch(() => {});
   },
   "ambient.toggle": () => {
     const s = useShellStore.getState();
@@ -923,7 +923,7 @@ export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: Comm
   if (windowCommandRefusal(id) !== null) return false;
   if (isPanelCommandId(id)) runPanelCommand(pluginHost, id, focusPanelCard);
   else if (isShellCommand(id)) SHELL_COMMANDS[id](via);
-  else void window.infinitary.keyboard.run(id).catch(() => {});
+  else void window.mikocrew.keyboard.run(id).catch(() => {});
   return true;
 }
 
@@ -939,19 +939,19 @@ export function followShellCommands(): () => void {
   // The main process names a command for its key, or for an app menu item;
   // no menu item presses a card's button (src/main/appMenu.ts), so a card's
   // press it names came from its key.
-  const stopCommands = window.infinitary.keyboard.onCommand(({ command, letter }) => {
+  const stopCommands = window.mikocrew.keyboard.onCommand(({ command, letter }) => {
     if (runWindowCommand(command, "key") && letter)
-      void window.infinitary.keyboard.letterCommandRan().catch(() => {});
+      void window.mikocrew.keyboard.letterCommandRan().catch(() => {});
   });
   // A movement command's key for a frame (docs/keyboard.md, "Moving by a key of your own").
-  const stopMoves = window.infinitary.keyboard.onMove(({ key, frame }) => {
+  const stopMoves = window.mikocrew.keyboard.onMove(({ key, frame }) => {
     if (!handleFrameCursorMove(key, frame)) moveInFrame(key, frame);
   });
   const stop = () => {
     stopCommands();
     stopMoves();
   };
-  void window.infinitary.keyboard
+  void window.mikocrew.keyboard
     .keymap()
     .then(() => {
       if (following) markWindowKeys("commands");

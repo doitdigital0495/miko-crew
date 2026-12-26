@@ -7,7 +7,7 @@ import type { RunningDeviceVersion } from "../connection/connectionTypes";
  * the captain added it at, and this computer's SSH connection to it now.
  * `state` is absent while this computer keeps no such connection, such as
  * before its connections start. `key: "infinitary"` marks a computer that
- * refused the captain's key at setup, where Infinitary let its own key in
+ * refused the captain's key at setup, where Miko Crew let its own key in
  * with the password (docs/devices.md, "The password, once"): only that key
  * reaches it, and no task's shell ever holds it.
  */
@@ -45,7 +45,7 @@ function sshFact(
 
 /**
  * Whether a task's own SSH, with the captain's key, reaches this computer:
- * it was added by its address and Infinitary did not have to let its own key
+ * it was added by its address and Miko Crew did not have to let its own key
  * in there. The fact's `key` mark and the crewmate computers note both read
  * this, so the two never disagree.
  */
@@ -65,7 +65,7 @@ export function runningComputerVersions(input: {
   home: { name: string; ownName?: string; version: string };
   devices: readonly DeviceView[];
   running: readonly RunningDeviceVersion[];
-  /** Whether Infinitary let its own key in at that address (`DevicePairing.ownKeyPlacedIn`). */
+  /** Whether Miko Crew let its own key in at that address (`DevicePairing.ownKeyPlacedIn`). */
   ownKeyAt: (address: string) => boolean;
 }): RunningComputerVersion[] {
   return [

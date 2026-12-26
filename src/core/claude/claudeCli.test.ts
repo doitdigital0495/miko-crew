@@ -32,7 +32,7 @@ import {
 beforeEach(() => resetClaudeClientCache());
 
 function tree(): string {
-  return scratchDir("infinitary-claude-cli-");
+  return scratchDir("miko-crew-claude-cli-");
 }
 
 function client(path: string, version = "2.1.278"): string {
@@ -301,7 +301,7 @@ describe("claudeEnvFor", () => {
   // INF-1627's accepted workaround for anthropics/claude-code#97074:
   // an inherited SDK or first-party identity must never win over our own.
   it.each([undefined, "", "sdk-ts", "sdk-cli", "cli", "claude-vscode", "other-app", "infinitary"])(
-    "identifies Infinitary over inherited entrypoint %j without changing the source environment",
+    "identifies Miko Crew over inherited entrypoint %j without changing the source environment",
     (entrypoint) => {
       const base = Object.freeze({
         PATH: "/usr/bin",

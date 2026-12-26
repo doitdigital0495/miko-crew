@@ -20,9 +20,9 @@ const png = (path: string) => readFileSync(join(root, path)).toString("base64");
 
 /** The captain's first line is the card's first message; its pictures are read by that line. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["fm-sent-rows"]],
-  ["inf:pictures:sent", [{ kind: "card-message", id: 1 }, 1]],
-  ["inf:pictures:sent", [{ kind: "card-message", id: 1 }, 2]],
+  ["miko:cards:thread", ["fm-sent-rows"]],
+  ["miko:pictures:sent", [{ kind: "card-message", id: 1 }, 1]],
+  ["miko:pictures:sent", [{ kind: "card-message", id: 1 }, 2]],
 ];
 
 /**

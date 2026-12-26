@@ -56,13 +56,13 @@ test("a card's unsent picks and words follow the captain between windows, sent o
       words: LEFT_WORDS,
     }),
   );
-  const saved = home["inf:cards:drafts"];
+  const saved = home["miko:cards:drafts"];
   if (!Array.isArray(saved) || !saved[0]) throw new Error("The seeded home read no draft");
   // The home as it keeps the card's draft, which the test also changes as another window.
   const drafts = draftStandIn(saved);
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:draft", drafts.change);
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:draft", drafts.change);
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);
@@ -72,19 +72,19 @@ test("a card's unsent picks and words follow the captain between windows, sent o
   await expect.poll(() => checked("south")).toBe(true);
   const field = () => inShown(`[data-card-reply="${CARD_ID}"] textarea`) as HTMLTextAreaElement;
   await expect.poll(() => field().value).toBe(LEFT_WORDS);
-  expect(bridge.requests("inf:cards:draft")).toEqual([]);
+  expect(bridge.requests("miko:cards:draft")).toEqual([]);
 
   // Section: another window's pick shows here as it arrives.
   const north = drafts.elsewhere(CARD_ID, { answers: [NORTH] });
-  bridge.push("inf:cards:draft", north);
+  bridge.push("miko:cards:draft", north);
   await expect.poll(() => checked("north")).toBe(true);
-  expect(bridge.requests("inf:cards:draft")).toEqual([]);
+  expect(bridge.requests("miko:cards:draft")).toEqual([]);
 
   // Section: a pick here goes once the captain pauses, naming the revision it saw.
   const seen = north.revision;
   await inCardBody(TITLE, () => (document.getElementById("tide") as HTMLInputElement).click());
-  await expect.poll(() => bridge.requests("inf:cards:draft").length).toBe(1);
-  const [cardId, change] = bridge.requests("inf:cards:draft")[0] ?? [];
+  await expect.poll(() => bridge.requests("miko:cards:draft").length).toBe(1);
+  const [cardId, change] = bridge.requests("miko:cards:draft")[0] ?? [];
   expect(cardId).toBe(CARD_ID);
   expect(change?.since).toBe(seen);
   expect(change?.answers?.map((answer) => answer.name)).toEqual(["tide"]);
@@ -100,17 +100,17 @@ test("a card's unsent picks and words follow the captain between windows, sent o
   for (const key of TYPED)
     if (!document.execCommand("insertText", false, key)) throw new Error("The page typed no key");
   // Sent key by key, the second request would carry only the first key.
-  await expect.poll(() => bridge.requests("inf:cards:draft").length).toBe(2);
-  expect(bridge.requests("inf:cards:draft")[1]?.[1]?.words).toBe(LEFT_WORDS + TYPED);
+  await expect.poll(() => bridge.requests("miko:cards:draft").length).toBe(2);
+  expect(bridge.requests("miko:cards:draft")[1]?.[1]?.words).toBe(LEFT_WORDS + TYPED);
 
   // Section: another window's words wait while this window's field holds focus.
   expect(document.activeElement).toBe(field());
   bridge.push(
-    "inf:cards:draft",
+    "miko:cards:draft",
     drafts.elsewhere(CARD_ID, { words: "Words from the other window" }),
   );
   // The field takes nothing while it holds focus; the next change shows that the frame was heard.
-  bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [SOUTH] }));
+  bridge.push("miko:cards:draft", drafts.elsewhere(CARD_ID, { answers: [SOUTH] }));
   await expect.poll(() => checked("south")).toBe(true);
   expect(field().value).toBe(LEFT_WORDS + TYPED);
 
@@ -127,7 +127,7 @@ test("a card's unsent picks and words follow the captain between windows, sent o
   await expect
     .poll(() =>
       bridge
-        .requests("inf:cards:draft")
+        .requests("miko:cards:draft")
         .some(([, sent]) => sent.answers?.some((answer) => answer.name === "crew_note")),
     )
     .toBe(true);
@@ -136,7 +136,7 @@ test("a card's unsent picks and words follow the captain between windows, sent o
     values: ["From the other window"],
     changed: true,
   };
-  bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [NORTH, typed] }));
+  bridge.push("miko:cards:draft", drafts.elsewhere(CARD_ID, { answers: [NORTH, typed] }));
   await expect.poll(() => checked("north")).toBe(true);
   const note = () =>
     inCardBody(TITLE, () => (document.getElementById("note") as HTMLInputElement).value);
@@ -152,7 +152,7 @@ test("a card's unsent picks and words follow the captain between windows, sent o
   expect(
     await inCardBody(TITLE, () => (document.activeElement as HTMLInputElement | null)?.value),
   ).toBe("north");
-  bridge.push("inf:cards:draft", drafts.elsewhere(CARD_ID, { answers: [SOUTH] }));
+  bridge.push("miko:cards:draft", drafts.elsewhere(CARD_ID, { answers: [SOUTH] }));
   await expect.poll(() => checked("south")).toBe(true);
   expect(bridge.unanswered).toEqual([]);
 });

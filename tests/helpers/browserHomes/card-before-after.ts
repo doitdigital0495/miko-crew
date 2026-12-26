@@ -11,7 +11,7 @@ const CARD_ID = "card-before-after";
 const TASK_ID = "before-after";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 /** One changed view's picture under Before or After, with its caption. */
 type View = { picture: SeedPicture; caption: string; fresh?: boolean };
@@ -21,7 +21,7 @@ type Words = { title: string; merge: string; before: View[]; after: View[] };
 
 /** A view as a crewmate writes it: a figure, marked new on the figure when the view is new. */
 const figure = ({ picture, caption, fresh }: View) =>
-  `<figure${fresh ? " data-inf-new" : ""}><img src="${picture.path}" alt="${picture.alt}"><figcaption>${caption}</figcaption></figure>`;
+  `<figure${fresh ? " data-miko-new" : ""}><img src="${picture.path}" alt="${picture.alt}"><figcaption>${caption}</figcaption></figure>`;
 
 /**
  * A crewmate's completion decision with two Before pictures and three After

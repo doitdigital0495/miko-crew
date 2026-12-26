@@ -13,7 +13,7 @@ import { renderAppToolMentions } from "../axi/appToolWords";
  * workspace it works in, exactly as a crewmate working on the app discovers
  * the repo's. Two kinds of skill land there:
  *
- * - `infinitary-design`, the app's OWN design skill, copied from the
+ * - `miko-crew-design`, the app's OWN design skill, copied from the
  *   self-source tree. Not a summary of it, and not a second copy maintained
  *   by hand: the same files, so the crewmate personalizing the app follows
  *   the same rules as the crewmate building it, and a change to the design
@@ -37,12 +37,12 @@ import { renderAppToolMentions } from "../axi/appToolWords";
 
 export const WORKSPACE_SKILLS_DIR = join(".claude", "skills");
 
-export const DESIGN_SKILL_ID = "infinitary-design";
+export const DESIGN_SKILL_ID = "miko-crew-design";
 const DESIGN_SKILL_SOURCE = join(".claude", "skills", DESIGN_SKILL_ID);
 
 /**
- * The design skill's folder before the Infinitary rename (step 9): an
- * app-owned copy a seed takes away, so the workspace keeps one design skill.
+ * The design skill's folder under each earlier name of the app: an app-owned
+ * copy a seed takes away, so the workspace keeps one design skill.
  */
 export const RETIRED_SKILL_IDS = retiredSkillIds as [string, ...string[]];
 

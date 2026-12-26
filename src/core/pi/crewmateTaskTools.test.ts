@@ -310,7 +310,7 @@ describe("the crewmate tool spec", () => {
     for (const spec of CREWMATE_TOOLS) {
       const call = CALLS[spec.name];
       if (!call) throw new Error(`no call for ${spec.name}`);
-      const media = scratchDir("infinitary-tool-story-");
+      const media = scratchDir("miko-crew-tool-story-");
       const piDelegate = { ...crewmateToolDelegate(), picturesDir: media, cwd: media };
       const claudeDelegate = { ...crewmateToolDelegate(), picturesDir: media, cwd: media };
       const piTool = createCrewmateTools(piDelegate).find((tool) => tool.name === spec.name);
@@ -335,7 +335,7 @@ describe("the crewmate tool spec", () => {
   // Prompt-budget trim: referring to prepare_change must not let a malformed
   // story reach the host, even though the served object no longer repeats its shape.
   it("refuses an invalid merge story before either runtime reaches the host", async () => {
-    const media = scratchDir("infinitary-invalid-merge-story-");
+    const media = scratchDir("miko-crew-invalid-merge-story-");
     for (const runtime of ["pi", "claude"] as const) {
       const delegate = { ...crewmateToolDelegate(), picturesDir: media, cwd: media };
       const params = {

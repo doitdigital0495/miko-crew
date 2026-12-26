@@ -8,8 +8,8 @@ import { scratchDir } from "../../helpers/scratchDirs";
 import { leaveProgram } from "./program";
 
 it("makes scratch state and intentionally leaves a program only when asked by the approved cleanup regression", async () => {
-  expect(scratchDir("infinitary-fixture-scratch-")).toContain(tmpdir());
-  const home = scratchDir("infinitary-fixture-home-");
+  expect(scratchDir("miko-crew-fixture-scratch-")).toContain(tmpdir());
+  const home = scratchDir("miko-crew-fixture-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: "http://127.0.0.1:9", client: process.execPath },
   });

@@ -313,9 +313,11 @@ export default defineConfig({
       "@shared": resolve(__dirname, "src/shared"),
       // The files tsconfig.web.json's paths name for the specifiers a panel
       // imports (tests/panel-contracts-aliases.test.ts).
+      "@mikocrew/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+      "@mikocrew/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-      "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+      "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
     },
   },

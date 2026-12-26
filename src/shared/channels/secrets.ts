@@ -29,14 +29,14 @@ import type { ChannelDeclaration } from "./common";
 export const secretsChannels = {
   // A phone's approvals (docs/secrets.md, "Remote decisions"): a paired view asks, and only
   // an enrolled key's signature or the captain's confirmation on the home changes anything.
-  "inf:secrets:approvals": {
+  "miko:secrets:approvals": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([secretApprovalsInputSchema]),
     response: secretApprovalsSchema,
   },
-  "inf:secrets:enroll": {
+  "miko:secrets:enroll": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -50,14 +50,14 @@ export const secretsChannels = {
    * program sends the card's one-time pass once its system confirmed the
    * person, and the home answers only the window it raised the card for.
    */
-  "inf:secrets:enroll-confirm": {
+  "miko:secrets:enroll-confirm": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([secretEnrollConfirmInputSchema]),
     response: secretEnrollConfirmSchema,
   },
-  "inf:secrets:decide": {
+  "miko:secrets:decide": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -68,7 +68,7 @@ export const secretsChannels = {
   // window that shows it, here, on another Mac or on the phone, sends the typed
   // values with the card's one-time pass. It adds or replaces only what the
   // card asked for, and never reads a value back.
-  "inf:secrets:keep": {
+  "miko:secrets:keep": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -77,9 +77,9 @@ export const secretsChannels = {
   },
   // Bring into Secrets on a bring card (docs/secrets.md, "Bringing secrets from
   // another tool"): the window that shows it sends the card's one-time pass and
-  // the ids of the ticked rows, never a value. Infinitary runs or reads the
+  // the ids of the ticked rows, never a value. Miko Crew runs or reads the
   // source itself, inside the core, and keeps only the ticked rows.
-  "inf:secrets:bring": {
+  "miko:secrets:bring": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -90,28 +90,28 @@ export const secretsChannels = {
   // tab (docs/secrets.md, "A build without protected storage"). Where it is offered, crewOff
   // (`secrets-crew-off-shown.md`) is `secretsCrewOff` of the view, read without the view: it
   // opens Secrets with no dialog and keeps no store that reads locked or unavailable.
-  "inf:secrets:shown": {
+  "miko:secrets:shown": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.object({ shown: z.boolean(), crewOff: z.boolean().optional() }),
   },
-  "inf:secrets:view": {
+  "miko:secrets:view": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: secretsViewSchema,
   },
-  "inf:secrets:entry": {
+  "miko:secrets:entry": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([secretEntryInputSchema]),
     response: secretsViewSchema,
   },
-  "inf:secrets:link": {
+  "miko:secrets:link": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -119,35 +119,35 @@ export const secretsChannels = {
     response: secretsViewSchema,
   },
   // The only value-bearing reply; never served to renderer IPC or command callers.
-  "inf:secrets:paired-copy": {
+  "miko:secrets:paired-copy": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([pairedCopyInputSchema]),
     response: pairedCopyAnswerSchema,
   },
-  "inf:secrets:action": {
+  "miko:secrets:action": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([secretActionSchema]),
     response: secretsViewSchema,
   },
-  "inf:secrets:rehearse": {
+  "miko:secrets:rehearse": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([secretRehearsalInputSchema]),
     response: secretRehearsalSchema,
   },
-  "inf:secrets:history": {
+  "miko:secrets:history": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.string().nullable(),
   },
-  "inf:secrets:export": {
+  "miko:secrets:export": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),

@@ -127,7 +127,7 @@ describe.runIf(process.platform === "darwin")(
   () => {
     let largeApp = "";
     beforeAll(() => {
-      const dir = scratchDir("infinitary-large-app-");
+      const dir = scratchDir("miko-crew-large-app-");
       largeApp = buildLargeApp(dir, {
         ...hostEnv(),
         HOME: dir,

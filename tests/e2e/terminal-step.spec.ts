@@ -75,11 +75,11 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
 }
 
 async function open(command: string, on: string[]) {
-  const userDataDir = scratchDir("infinitary-terminal-step-");
+  const userDataDir = scratchDir("miko-crew-terminal-step-");
   const row = seed(userDataDir, command, on);
   const launched = await launchApp({
     userDataDir,
-    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-")) },
+    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("miko-crew-terminal-opener-")) },
   });
   const { app, page } = launched;
   await resizeWindow(app, page, { width: 1280, height: 900 });
@@ -97,7 +97,7 @@ const stepCard = (taskId: string) => `card-fm-required-action-${taskId}`;
 
 const thread = (page: import("@playwright/test").Page, taskId: string) =>
   page.evaluate(
-    async (id) => (await window.infinitary.cards.thread(id)).messages.map((line) => line.text),
+    async (id) => (await window.mikocrew.cards.thread(id)).messages.map((line) => line.text),
     stepCard(taskId),
   );
 
@@ -133,7 +133,7 @@ test("Run in Terminal runs the step's command after Return and completes it on e
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
             (task) => task.key === row.key,
           )?.status,
       )
@@ -159,12 +159,12 @@ test("a step whose command exits 3 comes back with its output", async () => {
     // Offered again: the step's open card carries Run in Terminal once more.
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list()))
+        (await page.evaluate(() => window.mikocrew.cards.list()))
           .find((open) => open.id === stepCard(row.id))
           ?.actions.map((action) => action.id),
       )
       .toContain("run-in-terminal");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
   } finally {
     await launched.close();
@@ -179,19 +179,19 @@ test("a window in front of none of the step's computers names where to press Run
     await expect(body.locator("pre")).toHaveText("printf 'switched\\n'");
     await expect(
       body.getByText(
-        "Press Run in Terminal in Infinitary's window on build-box. Your terminal shows this command again and runs it only when you press Return.",
+        "Press Run in Terminal in Miko Crew's window on build-box. Your terminal shows this command again and runs it only when you press Return.",
       ),
     ).toBeVisible();
     // A press this window cannot see is refused before the card closes, naming where to press.
     const refused = await page.evaluate(async (id) => {
       try {
-        await window.infinitary.cards.act(id, "run-in-terminal", "chrome");
+        await window.mikocrew.cards.act(id, "run-in-terminal", "chrome");
         return "";
       } catch (error) {
         return (error as Error).message;
       }
     }, stepCard(row.id));
-    expect(refused).toContain("Press Run in Terminal in Infinitary's window on build-box.");
+    expect(refused).toContain("Press Run in Terminal in Miko Crew's window on build-box.");
     await expect(shownCard(page, "Rebuild this Mac's system")).toBeVisible();
   } finally {
     await launched.close();

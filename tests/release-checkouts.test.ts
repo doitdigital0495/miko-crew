@@ -69,12 +69,12 @@ describe("the release's narrowed checkouts", () => {
         const main = git(work, "rev-parse", "HEAD");
         // A release source may sit on a branch other than main, which the
         // checkout fetches by its commit alone.
-        git(work, "checkout", "-q", "-b", "inf/source", first);
+        git(work, "checkout", "-q", "-b", "miko/source", first);
         writeFileSync(join(work, "notes.md"), "notes\n");
         git(work, "add", "notes.md");
         git(work, "commit", "-q", "-m", "the release source");
         const source = git(work, "rev-parse", "HEAD");
-        git(work, "checkout", "-q", "-b", "inf/other", first);
+        git(work, "checkout", "-q", "-b", "miko/other", first);
         git(work, "commit", "--allow-empty", "-q", "-m", "another task");
         git(work, "push", "-q", "--all", "origin");
         git(work, "push", "-q", "--tags", "origin");

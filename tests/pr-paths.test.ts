@@ -32,9 +32,9 @@ describe("what a pull request version's build check runs", () => {
       "fix(ios): open the crewmate under a tap, not where a drag before it started",
       [
         "docs/ios.md",
-        "ios/Infinitary/InfinitaryApp/PhoneSceneTouches.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+Rest.swift",
-        "ios/Infinitary/InfinitaryUITests/PhoneJourney+TalkDrafts.swift",
+        "ios/MikoCrew/MikoCrewApp/PhoneSceneTouches.swift",
+        "ios/MikoCrew/MikoCrewUITests/PhoneJourney+Rest.swift",
+        "ios/MikoCrew/MikoCrewUITests/PhoneJourney+TalkDrafts.swift",
         "release-notes/changes/phone-tap-after-scroll-opens-tapped-crewmate.json",
       ],
     ],
@@ -69,7 +69,7 @@ describe("what a pull request version's build check runs", () => {
   });
 
   it.each([
-    ["the shared font notice alone", ["ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt"]],
+    ["the shared font notice alone", ["ios/MikoCrew/MikoCrewApp/Fonts/Font-licenses.txt"]],
     [
       "fix(devices): end a dial's late socket quietly once its link was closed",
       [

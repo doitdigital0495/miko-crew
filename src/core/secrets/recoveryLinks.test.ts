@@ -25,7 +25,7 @@ const TARGET: LinkedSecretTarget = {
   source: "onepassword",
   connection: "c-first-home",
   vaultId: "vault_abc123",
-  vaultName: "Infinitary Staging",
+  vaultName: "Miko Crew Staging",
   itemId: "item_def456",
   itemName: "Grafana Read-Only",
   fieldId: "field_ghi789",

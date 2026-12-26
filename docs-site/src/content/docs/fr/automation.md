@@ -7,15 +7,15 @@ source:
   "#make-an-automation":
     "84dbb4621596ed55"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "5001ce5c4ec0117f"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
     "efd7220e4a5e77e2"
   "#automations-from-a-projects-files":
-    "6d32cdeb12e0cfbb"
-  "#when-infinitary-is-closed":
-    "75c517d6a88b9a2d"
+    "48993142a00d0393"
+  "#when-miko-crew-is-closed":
+    "bbb82cdda11cd6d3"
   "#history":
     "2bf386bd4c89b88d"
   "#what-its-tasks-bring-you":
@@ -74,7 +74,7 @@ Rien n’est envoyé.
 - **Une fois** s’exécute à une date et une heure.
 - **Quand quelque chose se produit** s’exécute chaque fois que quelque chose de nouveau se produit, comme **Une tâche se termine**, **Le travail atteint un tag**, ou un événement venant de quelque chose que vous avez connecté dans les Réglages.
 
-**Le travail atteint un tag** se produit dès qu’un des tags de votre projet contient tout le travail fusionné des tâches que vous nommez, et il indique quel tag. Vous pouvez donner un motif de nom de tag, comme `^v[0-9]`, pour que seuls comptent les tags dont le nom correspond. Infinitary regarde toutes les 5 minutes, et un tag créé pendant que l’app était fermée compte au passage suivant.
+**Le travail atteint un tag** se produit dès qu’un des tags de votre projet contient tout le travail fusionné des tâches que vous nommez, et il indique quel tag. Vous pouvez donner un motif de nom de tag, comme `^v[0-9]`, pour que seuls comptent les tags dont le nom correspond. Miko Crew regarde toutes les 5 minutes, et un tag créé pendant que l’app était fermée compte au passage suivant.
 
 Une automatisation quotidienne ou hebdomadaire garde le **Fuseau horaire** que vous choisissez, pour s’exécuter à la même heure où que se trouve votre ordinateur.
 
@@ -115,19 +115,19 @@ Une automatisation récurrente que votre second crée de lui-même attend comme 
 
 Un projet peut garder des automatisations à côté de son code, dans un dossier `.infinitary` à la racine de son dépôt.
 Chaque automatisation tient en deux fichiers dans `.infinitary/rules` : un fichier `.json` avec son nom et le moment où elle s'exécute, et un fichier `.md` avec son message.
-Infinitary les lit sur la branche par défaut du projet et les affiche dans **Réglages → Automatisation**, avec le fichier et la version dont elles viennent.
+Miko Crew les lit sur la branche par défaut du projet et les affiche dans **Réglages → Automatisation**, avec le fichier et la version dont elles viennent.
 
 - Une nouvelle automatisation issue des fichiers d'un projet commence comme brouillon et ne s'exécute qu'une fois que vous l'activez.
 - Pour changer son nom, ses horaires ou son message, modifiez ses fichiers sur la branche par défaut.
   **Configuration** les affiche sans les modifier.
 - Une modification que vous avez fusionnée vous-même s'applique tout de suite.
   Toute autre modification attend : l'automatisation affiche **Avant**, **Après** et **Appliquer**, et continue d'exécuter ce que vous avez approuvé jusqu'à ce que vous choisissiez **Appliquer**.
-- Un fichier qu'Infinitary ne peut pas utiliser est nommé sur la page du projet dans **Réglages → Projets**, et l'automatisation qu'il déclare garde sa dernière version appliquée.
+- Un fichier que Miko Crew ne peut pas utiliser est nommé sur la page du projet dans **Réglages → Projets**, et l'automatisation qu'il déclare garde sa dernière version appliquée.
 
-## Quand Infinitary est fermé {#when-infinitary-is-closed}
+## Quand Miko Crew est fermé {#when-miko-crew-is-closed}
 
-Les automatisations ne s’exécutent que lorsqu’Infinitary est ouvert et que l’ordinateur est éveillé.
-Si une heure passe pendant qu’il est fermé, l’automatisation s’exécute une fois à la réouverture d’Infinitary, et la consigne indique combien de fois elle a été manquée.
+Les automatisations ne s’exécutent que lorsque Miko Crew est ouvert et que l’ordinateur est éveillé.
+Si une heure passe pendant qu’il est fermé, l’automatisation s’exécute une fois à la réouverture de Miko Crew, et la consigne indique combien de fois elle a été manquée.
 
 ## Historique {#history}
 

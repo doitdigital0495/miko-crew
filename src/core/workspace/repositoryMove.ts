@@ -216,7 +216,7 @@ export const STALE_MOVE_CARD =
  * One digest of everything a move card promises (INF-5005): the
  * repositories, the projects they leave and join (less the id a new
  * project would take), and the tasks and automations that go with them.
- * `inf:repos:move` compares it in the same synchronous run as its write, so
+ * `miko:repos:move` compares it in the same synchronous run as its write, so
  * a click never applies a move other than the one its card showed.
  */
 export function moveFingerprint(move: RepositoryMove, impact: MoveImpact): string {

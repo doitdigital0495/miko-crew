@@ -67,7 +67,7 @@ export async function arrangeSignin(
   { signedIn, host = "github.com", keptHere = false, githubCli, claude = false }: ArrangeOptions,
   scenarios: readonly Scenario[],
 ): Promise<ArrangedSignin> {
-  const userDataDir = scratchDir("infinitary-forge-signin-");
+  const userDataDir = scratchDir("miko-crew-forge-signin-");
   const bare = join(userDataDir, "github-meterlab.git");
   git("init", "--bare", "--initial-branch=main", bare);
   const meterlab = join(userDataDir, "meterlab");
@@ -154,7 +154,7 @@ export async function arrangeSignin(
 /** Each sign-in's host and health, off the typed surface Settings renders. */
 export function signInStates(page: Page): Promise<[string, string][]> {
   return page.evaluate(async () =>
-    (await window.infinitary.forges.list()).signIns.map((signIn): [string, string] => [
+    (await window.mikocrew.forges.list()).signIns.map((signIn): [string, string] => [
       signIn.host,
       signIn.state,
     ]),

@@ -28,7 +28,7 @@ test("after a reply under a lone card, the next reply is typed straight away", a
   answerStack(bridge, home);
   // The core records each reply and answers with the card's thread.
   const messages: CardMessage[] = [];
-  bridge.answer("inf:cards:reply", (cardId, reply): CardThread => {
+  bridge.answer("miko:cards:reply", (cardId, reply): CardThread => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
     messages.push({ id: messages.length + 1, cardId, who: "captain", text, at: Date.now() });
     return { cardId, messages: [...messages] };
@@ -67,6 +67,6 @@ test("after a reply under a lone card, the next reply is typed straight away", a
 
   await userEvent.keyboard("And the tide table?");
   await expect.poll(() => replyField().value).toBe("And the tide table?");
-  expect(bridge.requests("inf:cards:reply").map(([cardId]) => cardId)).toEqual([CARD_ID, CARD_ID]);
+  expect(bridge.requests("miko:cards:reply").map(([cardId]) => cardId)).toEqual([CARD_ID, CARD_ID]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

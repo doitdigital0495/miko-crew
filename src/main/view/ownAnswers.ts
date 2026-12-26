@@ -10,11 +10,11 @@ import type { ViewLook } from "./viewLook";
 
 /** Channels answered from this Mac's own look. */
 export const OWN_LOOK = new Set<CoreInvokeChannel>([
-  "inf:shell:preferences",
-  "inf:settings:appearance:get",
-  "inf:settings:appearance:set",
-  "inf:settings:layout:get",
-  "inf:settings:layout:set",
+  "miko:shell:preferences",
+  "miko:settings:appearance:get",
+  "miko:settings:appearance:set",
+  "miko:settings:layout:get",
+  "miko:settings:layout:set",
 ]);
 
 /**
@@ -25,19 +25,19 @@ export const OWN_LOOK = new Set<CoreInvokeChannel>([
  */
 export const WINDOW_LOOK = new Set<CoreInvokeChannel>([
   ...OWN_LOOK,
-  "inf:settings:own-list:get",
-  "inf:settings:own-list:remove",
+  "miko:settings:own-list:get",
+  "miko:settings:own-list:remove",
 ]);
 
 /** Channels about the app installed on this Mac: its update notice and release page. */
 export const OWN_APP = new Set<CoreInvokeChannel>([
-  "inf:update:status",
-  "inf:update:check",
-  "inf:update:channel",
-  "inf:update:open-release",
-  "inf:update:install",
-  "inf:update:later",
-  "inf:update:password-free-off",
+  "miko:update:status",
+  "miko:update:check",
+  "miko:update:channel",
+  "miko:update:open-release",
+  "miko:update:install",
+  "miko:update:later",
+  "miko:update:password-free-off",
 ]);
 
 export function answerOwnLook(
@@ -46,18 +46,18 @@ export function answerOwnLook(
   rawArgs: unknown[],
 ): unknown {
   switch (channel) {
-    case "inf:shell:preferences":
+    case "miko:shell:preferences":
       return look.get();
-    case "inf:settings:appearance:get":
+    case "miko:settings:appearance:get":
       return look.get().appearance;
-    case "inf:settings:layout:get":
+    case "miko:settings:layout:get":
       return look.get().layout;
-    case "inf:settings:appearance:set": {
-      const [appearance] = parseInvokeRequest("inf:settings:appearance:set", rawArgs);
+    case "miko:settings:appearance:set": {
+      const [appearance] = parseInvokeRequest("miko:settings:appearance:set", rawArgs);
       return look.setAppearance(appearance);
     }
-    case "inf:settings:layout:set": {
-      const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
+    case "miko:settings:layout:set": {
+      const [layout] = parseInvokeRequest("miko:settings:layout:set", rawArgs);
       return look.setLayout(layout);
     }
     default:
@@ -71,28 +71,28 @@ export async function answerOwnApp(
   rawArgs: unknown[],
 ): Promise<unknown> {
   switch (channel) {
-    case "inf:update:channel": {
-      const [next] = parseInvokeRequest("inf:update:channel", rawArgs);
+    case "miko:update:channel": {
+      const [next] = parseInvokeRequest("miko:update:channel", rawArgs);
       if (!updates.setChannel)
         throw new Error("This installation does not support changing its update channel here.");
       return updates.setChannel(next);
     }
-    case "inf:update:status":
+    case "miko:update:status":
       return updates.getStatus();
-    case "inf:update:check":
+    case "miko:update:check":
       return updates.checkNow();
-    case "inf:update:open-release":
+    case "miko:update:open-release":
       await updates.openReleasePage();
       return { ok: true };
-    case "inf:update:install": {
+    case "miko:update:install": {
       // An Update now from an older view waits as Update does: the checker reads only the yes to
       // updates with no password, which this computer's own window alone gives.
-      const [options] = parseInvokeRequest("inf:update:install", rawArgs);
+      const [options] = parseInvokeRequest("miko:update:install", rawArgs);
       return updates.install(options);
     }
-    case "inf:update:later":
+    case "miko:update:later":
       return updates.later?.() ?? updates.getStatus();
-    case "inf:update:password-free-off":
+    case "miko:update:password-free-off":
       return updates.passwordFreeOff?.() ?? updates.getStatus();
     default:
       throw new Error(`${channel} is not ${HERE.this}'s own.`);

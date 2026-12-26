@@ -39,7 +39,7 @@ async function constellation(page: Page): Promise<string> {
 }
 
 test("a task with parts draws its running parts as a constellation, and its ring counts every part", async () => {
-  const userDataDir = scratchDir("infinitary-program-constellation-");
+  const userDataDir = scratchDir("miko-crew-program-constellation-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const worktree = (id: string) => {
@@ -145,7 +145,7 @@ test("a task with parts draws its running parts as a constellation, and its ring
 
     // Section 2: a seated part names its program; the program's root is a mark of its own.
     const reviewKey = await page.evaluate(
-      async () => (await window.infinitary.tasks.detail("review"))?.key,
+      async () => (await window.mikocrew.tasks.detail("review"))?.key,
     );
     await pointAtCrewmate(page, "verify-a");
     await expect(crewSummary(page)).toHaveAttribute("data-crew-summary", "verify-a");
@@ -162,7 +162,7 @@ test("a task with parts draws its running parts as a constellation, and its ring
     const running = crewSummary(page).locator("[data-crew-program-running] [data-task-key]");
     const keys = await page.evaluate(async () =>
       Promise.all(
-        ["verify-a", "verify-b"].map(async (id) => (await window.infinitary.tasks.detail(id))?.key),
+        ["verify-a", "verify-b"].map(async (id) => (await window.mikocrew.tasks.detail(id))?.key),
       ),
     );
     await expect(running).toHaveText(keys.map((key) => key ?? ""));

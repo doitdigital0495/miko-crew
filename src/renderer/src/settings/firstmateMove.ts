@@ -33,7 +33,7 @@ export async function startFirstmateMove(
   if (!isView(shell.thisMac)) {
     if (isCardOverlayPage()) return { kind: "refused", text: m.cardOverlayOpensWindow() };
     try {
-      path = await window.infinitary.app.chooseFolder();
+      path = await window.mikocrew.app.chooseFolder();
     } catch {
       return { kind: "refused", text: m.settingsProjectsFolderPickerFailed() };
     }

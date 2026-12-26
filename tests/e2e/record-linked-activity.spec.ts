@@ -40,7 +40,7 @@ import { focusOn, pressKey, pressWindowKey, typeInto, untilFocused } from "./win
 const CHANGE = { number: 977, title: "fix: stop the work-posture hang", body: "The fix." };
 
 function seeded() {
-  const userDataDir = scratchDir("infinitary-linked-activity-");
+  const userDataDir = scratchDir("miko-crew-linked-activity-");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
@@ -161,7 +161,7 @@ test("a task's record lists its follow-up's drop for a replacement and that repl
   try {
     const { page } = app;
     const detail = (id: string): Promise<TaskDetail> =>
-      page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+      page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
     const [hang, fix] = [seed.followup.key, seed.fix.key];
 
     // Firstmate closes the follow-up for its replacement: done through it,
@@ -214,7 +214,7 @@ test("a task's record lists its follow-up's drop for a replacement and that repl
     // The follow-up's view stamp sends a push without moving the keyboard.
     const drawn = await key.elementHandle();
     expect(
-      await page.evaluate((taskId) => window.infinitary.tasks.opened(taskId), seed.followup.id),
+      await page.evaluate((taskId) => window.mikocrew.tasks.opened(taskId), seed.followup.id),
     ).toEqual({ opened: true });
     await expect
       .poll(() => painted.evaluate((witness) => witness.changed), {

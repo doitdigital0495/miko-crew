@@ -21,7 +21,7 @@ afterEach(() => {
   for (const pairing of made.splice(0)) pairing.dispose();
 });
 
-function pairingIn(dir = join(scratchDir("infinitary-pairing-android-"), "devices")) {
+function pairingIn(dir = join(scratchDir("miko-crew-pairing-android-"), "devices")) {
   const problems: string[] = [];
   const pairing = new DevicePairing({
     dir,

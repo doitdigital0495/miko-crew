@@ -70,7 +70,7 @@ describe("whether a skill declares hooks", () => {
 // are where a hermetic test can see them go.
 describe("the client tools a session's options name", () => {
   function staged(skill: string): { skillsPlugin: string; toolsPlugin: string } {
-    const root = scratchDir("infinitary-client-tools-");
+    const root = scratchDir("miko-crew-client-tools-");
     const folder = join(root, "skills-plugin", "skills", "rivets");
     mkdirSync(folder, { recursive: true });
     writeFileSync(join(folder, "SKILL.md"), skill);
@@ -134,7 +134,7 @@ describe("the client skills a session's options keep", () => {
   }
 
   it("collects every staged project, personal, plugin and runbook skill qualified by plugin name", async () => {
-    const home = scratchDir("infinitary-kept-skills-");
+    const home = scratchDir("miko-crew-kept-skills-");
     const cwd = join(home, "repo");
     const staged = join(home, "staged");
     writeSkill(
@@ -203,7 +203,7 @@ describe("the client skills a session's options keep", () => {
   });
 
   it("drops a refused frontmatter alias when the folder name is valid", async () => {
-    const home = scratchDir("infinitary-refused-alias-");
+    const home = scratchDir("miko-crew-refused-alias-");
     const cwd = join(home, "repo");
     writeSkill(
       join(cwd, ".claude", "skills"),
@@ -228,7 +228,7 @@ describe("the client skills a session's options keep", () => {
   });
 
   it("omits skills and logs when a staged skill's folder alias is refused by the SDK", async () => {
-    const home = scratchDir("infinitary-unkept-skill-");
+    const home = scratchDir("miko-crew-unkept-skill-");
     const cwd = join(home, "repo");
     writeSkill(
       join(cwd, ".claude", "skills"),
@@ -271,7 +271,7 @@ describe("the client skills a session's options keep", () => {
   });
 
   it("skips a plugin folder without a manifest", () => {
-    const root = scratchDir("infinitary-no-manifest-");
+    const root = scratchDir("miko-crew-no-manifest-");
     writeSkill(join(root, "skills"), "orphan", "---\nname: orphan\n---\nBody.\n");
     expect(stagedSkillNames([root])).toEqual({ kept: [], unkept: [] });
   });
@@ -282,7 +282,7 @@ describe("the client skills a session's options keep", () => {
 // and still knows a skill by a name with a comment after it.
 describe("the gate on a Skill call while hooks are on", () => {
   function plugin(skills: Record<string, string>): string {
-    const root = scratchDir("infinitary-skill-gate-");
+    const root = scratchDir("miko-crew-skill-gate-");
     for (const [folder, text] of Object.entries(skills)) {
       mkdirSync(join(root, "skills", folder), { recursive: true });
       writeFileSync(join(root, "skills", folder, "SKILL.md"), text);

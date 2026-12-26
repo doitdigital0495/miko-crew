@@ -68,7 +68,7 @@ async function hold(
   words: string[],
   options: { stubborn?: boolean } = {},
 ): Promise<Holder> {
-  const dir = scratchDir("infinitary-take-over-holder-");
+  const dir = scratchDir("miko-crew-take-over-holder-");
   const script = join(dir, "holder.cjs");
   const log = join(dir, "holder.log");
   writeFileSync(script, HOLDER);
@@ -94,8 +94,8 @@ function stillRunning(holder: Holder): boolean {
 }
 
 function olderFolder() {
-  const appData = scratchDir("infinitary-take-over-");
-  const homeDir = scratchDir("infinitary-take-over-home-");
+  const appData = scratchDir("miko-crew-take-over-");
+  const homeDir = scratchDir("miko-crew-take-over-home-");
   const from = join(appData, "firstmate-3000");
   const work = join(from, "work");
   mkdirSync(work, { recursive: true });
@@ -168,7 +168,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     const at = olderFolder();
     const holder = await started(at.from, ["work", "run"]);
     expect(
-      await takeOverOlderCopy(at.from, { ...at.deps, programs: ["Infinitary", "infinitary"] }),
+      await takeOverOlderCopy(at.from, { ...at.deps, programs: ["Miko Crew", "infinitary"] }),
     ).toEqual({ kind: "left", why: "not-ours" });
     expect(stillRunning(holder)).toBe(true);
     expect(holder.said()).toEqual(["holding"]);
@@ -267,7 +267,7 @@ describe("taking over from the older copy that holds the saved work", () => {
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("miko-crew-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: {
@@ -317,7 +317,7 @@ describe("taking over from the older copy that holds the saved work", () => {
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("miko-crew-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: { platform: process.platform, programs: PROGRAMS, runsUnder: () => false },
@@ -359,7 +359,7 @@ describe("taking over from the older copy that holds the saved work", () => {
       env: {},
       deps: {
         platform: "linux",
-        claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+        claudeConfigDir: scratchDir("miko-crew-take-over-claude-"),
         hostname: HOSTNAME,
       },
       takeOver: { platform: process.platform, programs: PROGRAMS, runsUnder: () => false },
@@ -373,7 +373,7 @@ describe("taking over from the older copy that holds the saved work", () => {
   });
 
   // The captain's choice on the review: after the window's move the background goes to the new label, as the work run's does.
-  it("hands the older background to Infinitary's label after the window's take-over and move", async () => {
+  it("hands the older background to Miko Crew's label after the window's take-over and move", async () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     mkdirSync(join(at.homeDir, "Library", "LaunchAgents"), { recursive: true });
@@ -392,7 +392,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(await holder.ended).toEqual({ code: 0, signal: null });
     const deps = {
       platform: process.platform,
-      claudeConfigDir: scratchDir("infinitary-take-over-claude-"),
+      claudeConfigDir: scratchDir("miko-crew-take-over-claude-"),
       hostname: HOSTNAME,
     };
     expect((await runMove(move, deps)).kind).toBe("moved");

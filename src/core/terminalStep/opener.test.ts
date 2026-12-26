@@ -4,7 +4,7 @@ import { openCommand, terminalEnv } from "./opener";
 // The #399 plan's openers (docs/required-actions.md, "Opening it"): each
 // system's own file opener or terminal, or none, so the card keeps Copy.
 
-const FILE = "/tmp/infinitary-step-abc/step.command";
+const FILE = "/tmp/miko-crew-step-abc/step.command";
 const found =
   (...programs: string[]) =>
   (name: string) =>
@@ -44,7 +44,7 @@ describe("the terminal a step opens in", () => {
   });
 
   it("opens PowerShell in Windows Terminal, or in a console of its own", () => {
-    const script = "C:\\Users\\sam\\AppData\\Local\\Temp\\infinitary-step-abc\\step.ps1";
+    const script = "C:\\Users\\sam\\AppData\\Local\\Temp\\miko-crew-step-abc\\step.ps1";
     const powershell = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script];
     expect(openCommand(script, "win32", {}, found("wt.exe", "powershell.exe"))).toEqual({
       program: "/usr/bin/wt.exe",

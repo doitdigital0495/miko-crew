@@ -14,7 +14,7 @@ const CHOSEN_PLAN = "The chosen plan";
 const NEXT_PREVIEW = "The next preview";
 for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"]) {
   test(`${action} leaves without waiting for the next body`, async () => {
-    const userDataDir = scratchDir("infinitary-card-departure-");
+    const userDataDir = scratchDir("miko-crew-card-departure-");
     const db = openDatabase(userDataDir);
     const cards = new CardStore(db);
     for (const [id, title, body, createdAt] of [
@@ -58,7 +58,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
       // successor the stage prepares while the chosen plan is read cannot be
       // served until this test releases it. No busy loop or clock race.
       await app.evaluate(({ ipcMain }) => {
-        const channel = "inf:frames:mount";
+        const channel = "miko:frames:mount";
         const handlers = (
           ipcMain as typeof ipcMain & {
             _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -152,7 +152,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
             }
           ).departureProbe,
       );
-      const stack = await page.evaluate(() => window.infinitary.cards.list());
+      const stack = await page.evaluate(() => window.mikocrew.cards.list());
       expect(stack.filter((card) => !card.minimized).map((card) => card.id)).toEqual([
         "next",
         "last",

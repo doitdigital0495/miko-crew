@@ -253,10 +253,10 @@ describe("a Bitbucket Data Center server", () => {
       owner: "scm/prj",
       name: "app",
       base: "main",
-      branch: "inf/fix-dates",
+      branch: "miko/fix-dates",
     };
     expect(branchComparePage({ ...where, host: "bitbucket.example.com" })).toBe(
-      "https://bitbucket.example.com/projects/PRJ/repos/app/compare/commits?sourceBranch=refs%2Fheads%2Finf%2Ffix-dates&targetBranch=refs%2Fheads%2Fmain",
+      "https://bitbucket.example.com/projects/PRJ/repos/app/compare/commits?sourceBranch=refs%2Fheads%2Fmiko%2Ffix-dates&targetBranch=refs%2Fheads%2Fmain",
     );
     expect(branchComparePage({ ...where, host: "bitbucket.org" })).not.toBeNull();
     expect(hostTakesBatches({ kind: "bitbucket", name: "bitbucket.example.com" })).toBe(true);

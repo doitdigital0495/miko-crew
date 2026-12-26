@@ -27,7 +27,7 @@ NAME="${1:-infinitary-lane}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=scripts/virtual-mac/borrow.sh
 source "$ROOT/scripts/virtual-mac/borrow.sh"
-borrow_virtual_mac "Infinitary image" "$@"
+borrow_virtual_mac "Miko Crew image" "$@"
 PIN="$ROOT/scripts/phone-pin.json"
 PIN_XCODE="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["xcode"])' "$PIN")"
 # Every device's iOS simulator build, each once, separated by spaces.

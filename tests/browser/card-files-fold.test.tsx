@@ -76,11 +76,11 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   let saved: SavedCardFiles = { files: [], batch: null };
-  bridge.answer("inf:cards:saved-files", (_cardId, ids) => ({
+  bridge.answer("miko:cards:saved-files", (_cardId, ids) => ({
     files: saved.files.filter((file) => ids.includes(file.id)),
     batch: saved.files.length === ids.length ? saved.batch : null,
   }));
-  bridge.answer("inf:cards:save-files", (_cardId, ids, name) => {
+  bridge.answer("miko:cards:save-files", (_cardId, ids, name) => {
     const batch = { savedAs: name, saved: ids.length, failed: [] };
     saved = {
       files: ids.map((id, index) => ({ id, savedAs: FILES[index]?.name ?? id, folder: name })),
@@ -88,7 +88,7 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
     };
     return { ...batch, path: `/Downloads/${name}` };
   });
-  bridge.answer("inf:cards:open-saved-file", "opened");
+  bridge.answer("miko:cards:open-saved-file", "opened");
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -142,8 +142,8 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   expect(document.activeElement).toBe(saveAll);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => count().getAttribute("data-card-files-save-state")).toBe("saved");
-  const [request] = bridge.requests("inf:cards:save-files");
-  const card = (home["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
+  const [request] = bridge.requests("miko:cards:save-files");
+  const card = (home["miko:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
   expect(request).toEqual([card.id, card.files?.map((file) => file.id), TASK_TITLE]);
   expect(count().textContent).toContain(cardFilesSavedAllWords(TASK_TITLE));
   expect(document.activeElement).toBe(saveAll);
@@ -157,17 +157,17 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
     );
   }
   await userEvent.keyboard("{Enter}");
-  expect(bridge.requests("inf:cards:open-saved-file")).toEqual([[card.id, null]]);
+  expect(bridge.requests("miko:cards:open-saved-file")).toEqual([[card.id, null]]);
 
   // Section: a revision's new list of five folds again from its own count.
   const revised = { ...card, files: card.files?.slice(0, 5) };
-  bridge.push("inf:cards", [revised]);
+  bridge.push("miko:cards", [revised]);
   await expect.poll(() => count().textContent).toContain(cardFilesMoreWords(2));
   expect(rows()).toHaveLength(3);
   expect(count().getAttribute("data-card-files-save-state")).toBe("idle");
 
   // Section: a revision whose body would scroll beside those rows folds its files to the counting row alone, naming them all.
-  bridge.push("inf:cards", [{ ...revised, body: `<p>${PARAGRAPH}</p>`.repeat(8) }]);
+  bridge.push("miko:cards", [{ ...revised, body: `<p>${PARAGRAPH}</p>`.repeat(8) }]);
   await expect
     .poll(() => shown("[data-card-files]")?.getAttribute("data-card-files"))
     .toBe("named");

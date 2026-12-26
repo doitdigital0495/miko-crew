@@ -338,7 +338,7 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
 });
 
 test("Legacy: a profile updated from before presets stays on it with its changed key", async () => {
-  const userDataDir = scratchDir("infinitary-keyboard-presets-");
+  const userDataDir = scratchDir("miko-crew-keyboard-presets-");
   // Saved as it stood just before the presets migration, wherever later migrations put it.
   const db = openDatabase(userDataDir, MIGRATIONS.indexOf(keyboardPresets));
   db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(

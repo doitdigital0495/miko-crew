@@ -163,7 +163,7 @@ export type LinuxInstallPlan = {
   /** The file an AppImage installation replaces. */
   appImage?: string;
   /**
-   * A deb or rpm: allow Infinitary's own updater first, the person's
+   * A deb or rpm: allow Miko Crew's own updater first, the person's
    * password asked once, so this install and every later one asks none
    * (`RootUpdater.allow`).
    */
@@ -344,7 +344,7 @@ export function createLinuxInstaller(
       const target = plan.appImage;
       if (!target || !existsSync(target)) {
         throw new UpdateInstallProblem(
-          "Infinitary cannot find the AppImage it runs from, so nothing was installed.",
+          "Miko Crew cannot find the AppImage it runs from, so nothing was installed.",
         );
       }
       // Beside the file it replaces, so the swap is one rename on one disk.
@@ -365,7 +365,7 @@ export function createLinuxInstaller(
       } catch {
         await rm(file, { force: true });
         throw new UpdateInstallProblem(
-          `Infinitary cannot replace ${target}. Move it to a folder you own, such as your home folder, and try again.`,
+          `Miko Crew cannot replace ${target}. Move it to a folder you own, such as your home folder, and try again.`,
         );
       }
       await rememberChannel(plan);

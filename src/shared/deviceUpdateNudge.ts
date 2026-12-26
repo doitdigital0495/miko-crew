@@ -40,7 +40,7 @@ export type DeviceUpdateNudgeFacts = {
   packageOrder?: DeviceView["packageOrder"] | undefined;
   /** The line that updates its package there by hand (`DeviceView.packageLine`). */
   packageLine?: DeviceView["packageLine"] | undefined;
-  /** That line is a guess at Infinitary's Ubuntu package (`DeviceView.packageLineUbuntu`). */
+  /** That line is a guess at Miko Crew's Ubuntu package (`DeviceView.packageLineUbuntu`). */
   packageLineUbuntu?: DeviceView["packageLineUbuntu"] | undefined;
   other: DeviceOtherVersion;
   /** This computer's Firstmate version. */
@@ -106,7 +106,7 @@ export function deviceUpdateActionId(action: string, gap: string): string {
 /**
  * Whether this computer updates that one by itself once it connects on an
  * older version, with no card to click (docs/devices.md, "Updating by
- * itself"): every computer but a Windows PC, which a newer Infinitary
+ * itself"): every computer but a Windows PC, which a newer Miko Crew
  * installed there updates, and one too old to take the update order, which
  * a new command run there updates, and one whose connection may meet its
  * system package, which waits for a click before its crew's work is saved.
@@ -120,11 +120,11 @@ export function deviceUpdatesItself(
 }
 
 function versionWords(app: string): string {
-  return /-alpha\b/.test(app) ? `alpha ${app}` : `Infinitary ${app}`;
+  return /-alpha\b/.test(app) ? `alpha ${app}` : `Miko Crew ${app}`;
 }
 
 export function deviceUpdateTitle(facts: DeviceUpdateNudgeFacts): string {
-  return `Update Infinitary on ${deviceLabel(facts)}`;
+  return `Update Miko Crew on ${deviceLabel(facts)}`;
 }
 
 export function deviceUpdateMeta(facts: DeviceUpdateNudgeFacts): string {
@@ -194,20 +194,20 @@ export function deviceUpdateHow(facts: DeviceUpdateNudgeFacts): readonly BodyWor
   if (installedThere(facts)) return [installItThereWords(deviceLabel(facts))];
   if (facts.other.updateBy === "command")
     return [
-      "Its version of Infinitary is too old to update from here, so it needs a new command. Make the command here, then run it once in Terminal there.",
+      "Its version of Miko Crew is too old to update from here, so it needs a new command. Make the command here, then run it once in Terminal there.",
     ];
   if (facts.onThisMac === true && facts.remoteLogin)
     return [remoteLoginWords.updateLocalCopyOffer(), stops];
   if (facts.onThisMac === true)
     return [
-      `Update it starts it again on ${HERE.this}'s own Infinitary${facts.user !== undefined ? `, as ${userDisplayName(facts.user)}` : ""}.`,
+      `Update it starts it again on ${HERE.this}'s own Miko Crew${facts.user !== undefined ? `, as ${userDisplayName(facts.user)}` : ""}.`,
       stops,
     ];
   const route = packageRouteSaid({ ...facts, updateBy: facts.other.updateBy });
   if (facts.other.updateBy === "remote-login")
     return facts.system === "linux" && route
       ? [
-          `Update it gets ${HERE.this}'s version of Infinitary there over Remote Login, with your own SSH key, and starts it again.`,
+          `Update it gets ${HERE.this}'s version of Miko Crew there over Remote Login, with your own SSH key, and starts it again.`,
           route,
           stops,
         ]
@@ -215,7 +215,7 @@ export function deviceUpdateHow(facts: DeviceUpdateNudgeFacts): readonly BodyWor
   if (route) return [route, stops];
   if (facts.other.downloads) return [remoteLoginWords.updateConnectionDownloadOffer(), stops];
   return [
-    `Update it sends ${HERE.this}'s Infinitary to it over your network, and it starts again.`,
+    `Update it sends ${HERE.this}'s Miko Crew to it over your network, and it starts again.`,
     stops,
   ];
 }
@@ -224,14 +224,14 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
   const label = escapeHtml(deviceLabel(facts));
   const has = facts.other.app
     ? `${label} has ${escapeHtml(versionWords(facts.other.app))}.`
-    : `${label} has an older Infinitary.`;
+    : `${label} has an older Miko Crew.`;
   const here = facts.homeApp ? ` ${HERE.This} has ${escapeHtml(versionWords(facts.homeApp))}.` : "";
   const paragraphs = [`${has}${here} ${escapeHtml(cost(facts))}`, bodyHtml(deviceUpdateHow(facts))];
   // The card carries no Copy: Devices does, beside the same line.
   if (facts.packageLine && !facts.packageOrder)
     paragraphs.push(
       // i18n-exempt: markup around catalog words and the command itself
-      `${bodyHtml([said(facts.packageLineUbuntu ? "devicesPackageLineUbuntu" : "devicesPackageLineByHand")])} <code class="inf-mono">${escapeHtml(facts.packageLine)}</code>`,
+      `${bodyHtml([said(facts.packageLineUbuntu ? "devicesPackageLineUbuntu" : "devicesPackageLineByHand")])} <code class="miko-mono">${escapeHtml(facts.packageLine)}</code>`,
     );
   if (facts.refusal && facts.refusal.length > 0)
     paragraphs.push(
@@ -283,7 +283,7 @@ export function deviceUpdateSeenLine(facts: DeviceUpdateNudgeFacts): string {
   const versions =
     facts.other.app && facts.homeApp
       ? `${label} has ${versionWords(facts.other.app)}, ${HERE.this} has ${versionWords(facts.homeApp)}.`
-      : `${label} has an older Infinitary than ${HERE.this}.`;
+      : `${label} has an older Miko Crew than ${HERE.this}.`;
   return `${versions} ${facts.other.takesWork ? "Update it to keep the two in step." : "It takes no new work until it is updated."}`;
 }
 

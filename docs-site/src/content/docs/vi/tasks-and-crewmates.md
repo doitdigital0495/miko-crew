@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "7efef94b801175d6"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -29,7 +29,7 @@ source:
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
+    "4476a2312b3ea6c7"
   "#closing-a-task":
     "7c8ffc068dacebfc"
 title: Tác vụ và thủy thủ
@@ -69,7 +69,7 @@ Hình dạng của dấu cho biết tác vụ đang ở đâu, và màu sắc c�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Kho chờ**: nó chờ bạn nhấn **Bắt đầu**.
   Một tác vụ mà thành viên thủy thủ đoàn tạo ra khi đang làm tác vụ khác sẽ cho bạn biết, khi bạn trỏ vào nó hoặc vào ô của nó trên bảng tác vụ, thuyền phó của bạn đã xem qua chưa, và sau khi đã xem, vì sao nó đang chờ bạn.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **Đang xếp hàng**: nó tự bắt đầu khi có thể.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Đang khởi chạy**: Infinitary đang chuẩn bị thủy thủ cho nó.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Đang khởi chạy**: Miko Crew đang chuẩn bị thủy thủ cho nó.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Đang làm**: một thủy thủ đang làm nó lúc này.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Đang làm, với công việc chạy nền**: một việc mà thủy thủ đã khởi chạy, chẳng hạn một lần build hoặc chạy kiểm thử dài, vẫn đang chạy.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Đang làm, chờ các kiểm tra**: thủy thủ đang chờ các kiểm tra trên thay đổi của nó chạy xong.
@@ -288,9 +288,9 @@ Nó chờ mọi tác vụ làm công việc đó, kể cả các phần được
 - Nó chỉ bắt đầu khi mỗi tác vụ đó đã gộp thay đổi của mình, hoặc đã xong mà không có gì để gộp.
 - Nếu một trong số đó bị bỏ qua, bước này không làm gì và thuyền phó sẽ báo cho bạn.
 - Nếu bạn yêu cầu bước này khi công việc đã nằm trong một bản phát hành, nó chờ cho đến khi một tag của dự án chứa công việc đó; xem [Tự động hóa](/vi/automation/#when-it-runs).
-  Infinitary tự đọc các tag của dự án mỗi 5 phút, nên bước này bắt đầu ngay sau khi một tag chứa công việc; một dự án không bao giờ gắn tag cho bản phát hành thì không có gì để bước này chờ.
+  Miko Crew tự đọc các tag của dự án mỗi 5 phút, nên bước này bắt đầu ngay sau khi một tag chứa công việc; một dự án không bao giờ gắn tag cho bản phát hành thì không có gì để bước này chờ.
 
-Infinitary không thêm lời đóng nào vào một thay đổi đã gộp, nên vấn đề được đóng thông qua tác vụ riêng của bước đó.
+Miko Crew không thêm lời đóng nào vào một thay đổi đã gộp, nên vấn đề được đóng thông qua tác vụ riêng của bước đó.
 
 ## Đóng một tác vụ {#closing-a-task}
 

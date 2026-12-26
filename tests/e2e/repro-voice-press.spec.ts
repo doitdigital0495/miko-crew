@@ -8,7 +8,7 @@ import { writeMockClaudeClient } from "./mockClaudeClient";
 test("dictation key taps toggle talking while a hold stops on release", async () => {
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-voice-claude-")) },
+    env: { INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("miko-crew-voice-claude-")) },
   });
   const { page } = launched;
   const abandon = page.getByRole("button", { name: "Abandon" });

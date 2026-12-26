@@ -39,8 +39,8 @@ describe("the state directory guard", () => {
     }
   });
 
-  // The Infinitary rename (FI3-1780 step 10): the captain's data lives under
-  // Infinitary's folders, and Firstmate 3000's stay on disk as the recovery copy.
+  // The Miko Crew rename (FI3-1780 step 10): the captain's data lives under
+  // Miko Crew's folders, and Firstmate 3000's stay on disk as the recovery copy.
   it("refuses the app's folders under both names", () => {
     expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual([
       "infinitary",

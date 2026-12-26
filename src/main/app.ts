@@ -311,7 +311,7 @@ export async function startApp(
   });
   // The one-time move (src/core/folderMove/move.ts): an app with a new
   // identity that finds an older app's folder of its flavor brings that work
-  // into its own before anything opens either: this build is Infinitary, so
+  // into its own before anything opens either: this build is Miko Crew, so
   // it moves Firstmate 3000's folder of its flavor. An isolated or switched
   // folder never moves. While a move is due, Chromium runs on a
   // throwaway profile beside the folders (./handOver.ts).
@@ -606,7 +606,7 @@ export async function startApp(
       // One app writes a data folder: pnpm dev says in its terminal why it ended.
       if (sourceOnOwnData)
         console.warn(
-          `[data folder] Infinitary is already open on ${dataDir}; quit it to run this copy on your saved data.`,
+          `[data folder] Miko Crew is already open on ${dataDir}; quit it to run this copy on your saved data.`,
         );
       app.quit();
     }
@@ -753,7 +753,7 @@ export async function startApp(
           }
           const { response } = await dialog.showMessageBox({
             type: "warning",
-            title: "Infinitary",
+            title: "Miko Crew",
             message: question.message,
             detail: question.detail,
             buttons: [STARTUP_ASK_BUTTONS.quit, STARTUP_ASK_BUTTONS.open],
@@ -777,7 +777,7 @@ export async function startApp(
         // installs its own once it starts.
         installGitStarter(
           // i18n-exempt: Electron utility process service name
-          createSetAsideProcessSpawner(join(mainDir, "gitStarterProcess.js"), "Infinitary Git"),
+          createSetAsideProcessSpawner(join(mainDir, "gitStarterProcess.js"), "Miko Crew Git"),
         );
         const setup = await ensureWindowsGit(
           windowsGitDeps(process.env, app.getPath("temp"), async (words) => {
@@ -787,7 +787,7 @@ export async function startApp(
             }
             const { response } = await dialog.showMessageBox({
               type: "question",
-              title: "Infinitary",
+              title: "Miko Crew",
               message: words.message,
               detail: words.detail,
               buttons: [...words.buttons],
@@ -804,7 +804,7 @@ export async function startApp(
           if (windowless) {
             life.exitCode = 1;
             life.end = { reason: "start-failed", exitCode: 1, lines: [setup.message] };
-          } else dialog.showErrorBox("Infinitary", setup.message);
+          } else dialog.showErrorBox("Miko Crew", setup.message);
           // Not the person's quit: this start failed, and stays counted (./reset/wiring.ts).
           app.quit();
           return;
@@ -869,7 +869,7 @@ export async function startApp(
         createSetAsideProcessSpawner(
           join(mainDir, "linuxPolkitProcess.js"),
           // i18n-exempt: Electron utility process service name
-          "Infinitary Confirmation Check",
+          "Miko Crew Confirmation Check",
         ),
       );
       const ownSecrets = nativeSecrets({
@@ -1013,9 +1013,9 @@ export async function startApp(
         : Number.NaN;
       // ...and contract changes its welcome leaves out (docs/view.md); a packaged app ignores it.
       const changes = changesWithout(isDev && settingFrom(process.env, "CONTRACT_CHANGES_WITHOUT"));
-      // ...and Infinitary's spelling of channel names, so two development
-      // runs rehearse a home and a device on two sides of the rename
-      // (docs/connection.md, "Two spellings"); a packaged app ignores it.
+      // ...and an older version's spelling of channel names, so two development
+      // runs rehearse a home and a device on two sides of a rename
+      // (docs/connection.md, "Three spellings"); a packaged app ignores it.
       const standInSpelling = isDev
         ? readSpellings([settingFrom(process.env, "WIRE_SPELLING")?.trim() ?? ""])?.[0]
         : undefined;
@@ -1232,7 +1232,7 @@ export async function startApp(
         ...(windowless ? {} : { localDoor: (core: Core) => core.paths.localDoorDir }),
         broadcast: (channel, payload) => {
           broadcast(channel, payload as never);
-          if (channel === "inf:release-notes") followReleaseNotes(payload as ReleaseNotesView);
+          if (channel === "miko:release-notes") followReleaseNotes(payload as ReleaseNotesView);
         },
         notifications: host.notifications,
         // Whether someone is at this computer, which the phone sender follows.
@@ -1282,7 +1282,7 @@ export async function startApp(
           // that first mate to save its crew's work, and holds it saved meanwhile.
           ...(besideRun && host.macUpdates
             ? {
-                work: crewWorkHeldThere((step) => shell.dispatch("inf:update:hold", [step])),
+                work: crewWorkHeldThere((step) => shell.dispatch("miko:update:hold", [step])),
               }
             : {}),
           // This computer's own policy locks the channel this copy reads
@@ -1293,7 +1293,7 @@ export async function startApp(
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));
       configurePermissions(session.defaultSession, rendererSource, () => shell.dictationEnabled());
-      // A folder that moved to Infinitary, or one a move holds, is never opened
+      // A folder that moved to Miko Crew, or one a move holds, is never opened
       // here: nothing is started on it (./savedDataRefusal.ts).
       const startOver = resets.withoutFirstMate(secrets?.authentication);
       const refusal = dataFolderRefusal(dataDir, privacy);
@@ -1318,7 +1318,7 @@ export async function startApp(
           const kept = keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(
-              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Infinitary and copy its files back into ${dataDir}.`,
+              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Miko Crew and copy its files back into ${dataDir}.`,
             );
         } catch (error) {
           console.warn(
@@ -1391,7 +1391,7 @@ export async function startApp(
       const fileViews = windowFileViews(shell, frameLib.pins);
       const reminders = new KeyReminderStore(join(app.getPath("userData"), "key-reminders.json"));
       keyReminders = reminders;
-      reminders.subscribe((value) => broadcast("inf:keyboard:reminders", value));
+      reminders.subscribe((value) => broadcast("miko:keyboard:reminders", value));
       // The card overlay (docs/card-overlay.md): a Mac's and a Windows PC's, and never a run's, which has no window.
       const overlayMarks = settingFrom(process.env, "OVERLAY_MARKS");
       const cardOverlay: CardOverlayHost = startCardOverlay({
@@ -1410,11 +1410,11 @@ export async function startApp(
         devTools: !isRelease,
         ...(overlayMarks ? { mark: (line: string) => console.info(`[card overlay] ${line}`) } : {}),
       });
-      cardOverlay.controller.subscribe((value) => broadcast("inf:overlay:settings", value));
+      cardOverlay.controller.subscribe((value) => broadcast("miko:overlay:settings", value));
       // The yes of the work this computer runs for another first mate, read and answered here.
       const workLocalYes = new WorkLocalYes({
         workDir: work.place.dataDir,
-        broadcast: (state) => broadcast("inf:local-yes:work", state),
+        broadcast: (state) => broadcast("miko:local-yes:work", state),
       });
       workLocalYes.start();
       registerIpc({

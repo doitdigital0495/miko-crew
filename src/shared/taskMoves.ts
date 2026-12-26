@@ -10,7 +10,7 @@ import { isUnstartedWork, type TaskView } from "./tasks";
  * service's guard for the board's queue and unqueue, said once here so a
  * panel that moves tasks reads the same answer the record's buttons and
  * the board give, from the task's typed fields alone. The host checks
- * again when a move runs (`inf:task:run`); this says what it would allow.
+ * again when a move runs (`miko:task:run`); this says what it would allow.
  *
  * Open, underway and dropped work has moves; a Done row, a decision, a
  * question and an ordinary operation has none. An outstanding required action

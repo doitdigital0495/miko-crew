@@ -33,7 +33,7 @@ const FIRST_DONE = "Charts are aboard";
 const BODY = `
   <fieldset><legend>Which harbour?</legend>
     <label><input type="radio" name="harbour" value="north"> North Basin</label>
-    <label><input type="radio" name="harbour" value="south" data-inf-recommended> South Basin</label>
+    <label><input type="radio" name="harbour" value="south" data-miko-recommended> South Basin</label>
   </fieldset>
   <label>Notes for the crew <textarea id="notes" name="crew_notes"></textarea></label>
   <label>One line for the log <input id="line" type="text" name="log_line"></label>
@@ -60,7 +60,7 @@ const BODY = `
   </script>`;
 
 test("the send key in a card's question sends a reply, and only the person's own press does", async () => {
-  const userDataDir = scratchDir("infinitary-card-question-send-");
+  const userDataDir = scratchDir("miko-crew-card-question-send-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);
@@ -154,7 +154,7 @@ test("the send key in a card's question sends a reply, and only the person's own
         (frame) =>
           Promise.all(
             [true, false].map((mac) =>
-              window.infinitary.keyboard.send(
+              window.mikocrew.keyboard.send(
                 {
                   key: "Enter",
                   code: "Enter",

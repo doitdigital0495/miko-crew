@@ -20,7 +20,7 @@ import {
 import { closeSite } from "./taskBrowser";
 
 /**
- * Infinitary started by a command inside a Linux desktop session (#610;
+ * Miko Crew started by a command inside a Linux desktop session (#610;
  * docs/run.md, "A display of its own on Linux"): the Linux user service
  * starts `<app> --ozone-platform=x11 run` with the desktop's DISPLAY still
  * set, and the run then draws its hidden pages on a display of its own. Its
@@ -105,7 +105,7 @@ test("a run started inside a desktop session draws its task browser without its 
   const siteUrl = `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
   const provider = await startMockProvider({ scenarios: [taskBrowser] });
   try {
-    const userDataDir = scratchDir("infinitary-run-desktop-");
+    const userDataDir = scratchDir("miko-crew-run-desktop-");
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const env = { ...(await runEnv(userDataDir)), DISPLAY: desktop.display };
     const ran = run(env, [], [OWN_DISPLAY_SWITCH, "--ignore-gpu-blocklist"]);
@@ -123,10 +123,10 @@ test("a run started inside a desktop session draws its task browser without its 
         .poll(
           () =>
             page.evaluate(async (wanted) => {
-              const row = (await window.infinitary.tasks.board()).tasks.find(
+              const row = (await window.mikocrew.tasks.board()).tasks.find(
                 (task) => task.title === wanted,
               );
-              return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+              return row ? ((await window.mikocrew.tasks.detail(row.id))?.outcome ?? "") : "";
             }, title),
           { timeout: 180_000 },
         )

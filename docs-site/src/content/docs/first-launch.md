@@ -1,15 +1,15 @@
 ---
 title: First launch
-description: What Infinitary shows the first time you open it, how to choose where your first mate lives, how to connect a subscription, and how to add your first project.
+description: What Miko Crew shows the first time you open it, how to choose where your first mate lives, how to connect a subscription, and how to add your first project.
 ---
 
 Before you start, check [what you need](/install/).
-This page walks through the first time you open Infinitary, and what changes after that.
+This page walks through the first time you open Miko Crew, and what changes after that.
 
 ## What the window shows
 
-The first time you open Infinitary, your first mate greets you in the middle of the window.
-Under it reads **Welcome aboard Infinitary, Captain**, with a line from your first mate:
+The first time you open Miko Crew, your first mate greets you in the middle of the window.
+Under it reads **Welcome aboard Miko Crew, Captain**, with a line from your first mate:
 
 > I'm your first mate.
 > I'll help you manage the rest of the crew.
@@ -52,7 +52,7 @@ A button appears for each provider your first mate can use: Codex, Grok, Claude,
 3. Wait while the window says it is connecting.
    When the subscription can answer, the welcome screen fades and the message box opens.
 
-If you use Claude, Infinitary uses the Claude Code you installed on this computer.
+If you use Claude, Miko Crew uses the Claude Code you installed on this computer.
 Without it, the Claude button says to install Claude Code first.
 
 If a subscription is connected but still cannot answer, the window reads **Set up your first mate on this computer**, opens on This computer, and says what is still missing.
@@ -67,21 +67,21 @@ The window shows **Set me up on another computer**.
    Computers on the same network are listed under **On this network**, so you can pick one.
 2. Press **Continue**.
 
-Infinitary then sets your first mate up there, one step at a time, under "Setting up your first mate on" that computer's name:
+Miko Crew then sets your first mate up there, one step at a time, under "Setting up your first mate on" that computer's name:
 
 1. **Read its SSH key**: it shows the computer's key line and asks you to confirm it before signing in.
 2. **Sign in with your SSH key**: if the computer does not take your key, it asks once for that account's password.
 3. **Check its system**.
-4. **Send Infinitary**.
+4. **Send Miko Crew**.
 5. **Start your first mate there**, so it starts again after every restart.
 6. **Connect from here**.
 7. **Connect a subscription for it**.
 
 Each finished step says what it found.
 If a step stops, it says what stopped it and what to try, with **Ask again**, **Set it up with commands** and **Back**.
-If Infinitary already runs there, it offers **Connect to it instead**.
-A Linux computer that signs you in as root is offered an ordinary account named `infinitary` for your first mate, since Infinitary does not run as root.
-**Cancel** stops at the next step; if your first mate has not started there yet, the copy of Infinitary it sent is deleted.
+If Miko Crew already runs there, it offers **Connect to it instead**.
+A Linux computer that signs you in as root is offered an ordinary account named `infinitary` for your first mate, since Miko Crew does not run as root.
+**Cancel** stops at the next step; if your first mate has not started there yet, the copy of Miko Crew it sent is deleted.
 
 Once it connects, this window shows the first mate on that computer.
 It reads **Connect a subscription to begin**: pick a provider and sign in from here, as in [Connect a subscription](#connect-a-subscription).
@@ -90,7 +90,7 @@ It reads **Connect a subscription to begin**: pick a provider and sign in from h
 
 **Set it up with commands** shows the same setup as commands to run on the other computer:
 
-1. Install Infinitary there.
+1. Install Miko Crew there.
 2. Start your first mate there:
 
    ```sh
@@ -119,13 +119,13 @@ A group reads "Your first mate is on another computer" and offers these ways in:
   Once that computer adds this one, this window opens your first mate by itself, as long as nothing was set up in it yet, such as a sign-in or a project.
 - **Paste its link**: paste a link made on the computer where your first mate lives, in Settings → Devices or by asking your first mate, then press **Continue**.
 - **Join by its address**: type the address you sign in to that computer with over SSH.
-  If Infinitary is not open there, **Set it up from here** sets your first mate up on it instead, as in [Set it up on another computer](#set-it-up-on-another-computer).
+  If Miko Crew is not open there, **Set it up from here** sets your first mate up on it instead, as in [Set it up on another computer](#set-it-up-on-another-computer).
 
-Infinitary asks once whether to control your first mate from there; press **Control it from here**.
+Miko Crew asks once whether to control your first mate from there; press **Control it from here**.
 
 A window where you already set something up keeps its own first mate: use **Paste its link** or **Join by its address** to control that first mate from here instead.
-If Infinitary was closed when that computer added this one, it opens your first mate the next time it starts, whatever was set up in it.
-A window beside an Infinitary you started yourself from Terminal keeps that one's first mate and offers neither way; stop that Infinitary first to use them.
+If Miko Crew was closed when that computer added this one, it opens your first mate the next time it starts, whatever was set up in it.
+A window beside a Miko Crew you started yourself from Terminal keeps that one's first mate and offers neither way; stop that Miko Crew first to use them.
 A Windows PC shows **Paste its link** and **Join by its address** alone.
 See [Your other computers](/your-other-computers/).
 
@@ -189,15 +189,15 @@ See [Projects](/projects/) for the choices there.
 
 ## Later launches
 
-When a subscription can answer, Infinitary opens straight to the message box.
+When a subscription can answer, Miko Crew opens straight to the message box.
 Your cards, tasks and crew are where you left them.
 
-After Infinitary updates, a card names the new version and what changed.
+After Miko Crew updates, a card names the new version and what changed.
 You can read it again later from [Settings → General](/settings/#general), under Version.
-On a Mac, the Help menu's **What’s New in Infinitary** opens it too.
+On a Mac, the Help menu's **What’s New in Miko Crew** opens it too.
 
 If your last subscription stops working, for example because you signed out, the welcome screen comes back until one can answer again.
 If your plan's allowance runs out, your first mate shows a card that says so instead, and keeps your messages until it can answer.
 See [Subscriptions and allowance](/subscriptions-and-quota/).
 
-To open Infinitary when you sign in to your computer, turn on **Start at login** in Settings → General.
+To open Miko Crew when you sign in to your computer, turn on **Start at login** in Settings → General.

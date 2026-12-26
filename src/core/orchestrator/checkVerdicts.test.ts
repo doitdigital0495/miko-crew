@@ -14,7 +14,7 @@ import {
 describe("checkVerdicts", () => {
   /** A row's open line: the verdict first, then the check's name in mono. */
   const row = (verdict: string, check: string) =>
-    `<span class="inf-check-v">${verdict}</span> <span class="inf-mono inf-check-name">${check}</span>`;
+    `<span class="miko-check-v">${verdict}</span> <span class="miko-mono miko-check-name">${check}</span>`;
   const headSha = "a".repeat(40);
   const mainSha = "b".repeat(40);
   const now = 10 * 60_000;
@@ -40,7 +40,7 @@ describe("checkVerdicts", () => {
     const html = checkVerdicts(reading(["unit-tests", "probe-tests"], ["unit-tests"]), now);
     expect(html).toContain(row(CHECK_FAILS_ON_MAIN_WORDS, "unit-tests"));
     expect(html).toContain(
-      `<p class="inf-check-outside" data-check-outside="unit-tests">${failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)}</p>`,
+      `<p class="miko-check-outside" data-check-outside="unit-tests">${failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)}</p>`,
     );
     expect(failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)).toBe(
       "Main's newest run of this check failed too, at bbbbbbb, read 5m ago, so the failure is outside this change; the app watches main's run of it.",

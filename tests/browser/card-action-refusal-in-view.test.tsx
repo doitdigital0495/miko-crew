@@ -31,9 +31,9 @@ test("a refused press shows its words in view beside the buttons with the body s
   const bridge = fakeBridge(
     subscribed(await seededHome({ title: TITLE, body: BODY, actions: ACTIONS })),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:cards:act", () =>
-    Promise.reject(new Error(`Error invoking remote method 'inf:cards:act': Error: ${REFUSAL}`)),
+  bridge.answer("miko:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:act", () =>
+    Promise.reject(new Error(`Error invoking remote method 'miko:cards:act': Error: ${REFUSAL}`)),
   );
   await openSize();
   await openWindow(bridge);

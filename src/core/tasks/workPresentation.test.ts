@@ -299,9 +299,9 @@ describe("the presentation pass (INF-1073)", () => {
       postures.set("crew-1", { state: "active", reason: "turn" });
       tasks.turns.setActivity("crew-1", "running");
       await vi.advanceTimersByTimeAsync(BOARD_PUSH_COALESCE_MS);
-      expect(pushes).toEqual(["inf:tasks:delta"]);
+      expect(pushes).toEqual(["miko:tasks:delta"]);
       await vi.advanceTimersByTimeAsync(PRESENTATION_WAIT_MS + BOARD_PUSH_COALESCE_MS);
-      expect(pushes).toEqual(["inf:tasks:delta"]);
+      expect(pushes).toEqual(["miko:tasks:delta"]);
       expect(
         changedEvents(events).map((event) =>
           event.type === "task_changed" ? [event.taskId, event.workPosture] : [],

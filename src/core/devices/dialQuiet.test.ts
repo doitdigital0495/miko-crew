@@ -46,7 +46,7 @@ afterEach(async () => {
  */
 async function quietHome(answer: (socket: TLSSocket) => void = () => {}) {
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-quiet-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-quiet-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
   });
@@ -109,7 +109,7 @@ describe("a request to a home that goes quiet ends after its quiet stretch", () 
     });
 
     await expect(fetchFirstmate(grant, sink, { timeoutMs: QUIET })).rejects.toThrow(
-      `${HOME.The} stopped sending Infinitary.`,
+      `${HOME.The} stopped sending Miko Crew.`,
     );
     expect(heard).toHaveLength(1);
     expect(heard[0]).toMatch(new RegExp(`^POST ${FETCH_APP_PATH} HTTP/1\\.1\\r\\n`));
@@ -155,7 +155,7 @@ describe("a Firstmate fetch the computer stops", () => {
     await expect.poll(() => Buffer.concat(came)).toEqual(part);
     stopping.abort();
 
-    await expect(fetched).rejects.toThrow("Infinitary stopped here before all of it came.");
+    await expect(fetched).rejects.toThrow("Miko Crew stopped here before all of it came.");
     expect(sink.writableEnded).toBe(false);
   });
 });
@@ -182,7 +182,7 @@ describe("a Linux work computer's update the computer stops", () => {
       key: device.key,
       cert: device.cert,
     });
-    const dataDir = scratchDir("infinitary-stopped-update-");
+    const dataDir = scratchDir("miko-crew-stopped-update-");
     writeInstalled(dataDir, { service: null, app: join(dataDir, "app", "infinitary.AppImage") });
     const stopping = new AbortController();
 
@@ -195,7 +195,7 @@ describe("a Linux work computer's update the computer stops", () => {
       .toBe(true);
     stopping.abort();
 
-    await expect(updating).rejects.toThrow("Infinitary stopped here before all of it came.");
+    await expect(updating).rejects.toThrow("Miko Crew stopped here before all of it came.");
     expect(readdirSync(dataDir).filter((name) => name.startsWith("update-"))).toEqual([]);
   });
 });

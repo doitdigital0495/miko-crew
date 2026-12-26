@@ -51,7 +51,7 @@ afterEach(async () => {
 const PLACES_ITSELF = 'printf "placing with hold %s\\n" "$INFINITARY_LOAD_HOLD"\nexit 5\n';
 
 async function setup(settings: object | undefined) {
-  const dir = scratchDir("infinitary-load-own-place-");
+  const dir = scratchDir("miko-crew-load-own-place-");
   mkdirSync(join(dir, ".git"));
   mkdirSync(join(dir, "scripts"));
   writeFileSync(join(dir, "scripts", "check.sh"), PLACES_ITSELF);

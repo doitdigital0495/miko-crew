@@ -350,9 +350,9 @@ export function sha256File(filePath: string): string {
 }
 
 /**
- * The files a fork release carries. A release made before the rename carries
- * the older download names (`previous`); every release since carries the
- * name setting's (packaging/brand.json).
+ * The files a release carries. A release made before the rename carries
+ * the older download names (`previous`); every release since carries
+ * those of packaging/brand.json.
  */
 export function expectedAssetNames(version: string, generation: "brand" | "previous" = "brand") {
   const downloads = generation === "brand" ? brandAssetNames(version) : previousAssetNames(version);
@@ -1319,7 +1319,7 @@ function readJsonLines<T>(path: string): T[] {
 function main() {
   const [command, ...rest] = process.argv.slice(2);
   if (command === "brand-env") {
-    // Shell assignments for a workflow step: the name setting, quoted.
+    // Shell assignments for a workflow step: packaging/brand.json's name, quoted.
     process.stdout.write(
       `BRAND_NAME='${BRAND_NAME}'\nBRAND_FILE_STEM='${BRAND_FILE_STEM}'\n`,
     );

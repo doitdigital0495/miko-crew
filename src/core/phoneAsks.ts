@@ -13,9 +13,10 @@ import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingServ
  * the local door and a Mac are refused.
  */
 export const PHONE_ASKS = {
-  "inf:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
-  "inf:devices:push": () => "Where a phone's cards are pushed is handed only by that paired phone.",
-  "inf:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
+  "miko:settings:sharing:phone": () => "A phone's usage event is handed only by a paired phone.",
+  "miko:devices:push": () =>
+    "Where a phone's cards are pushed is handed only by that paired phone.",
+  "miko:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
 } as const;
 export type PhoneAsk = keyof typeof PHONE_ASKS;
 
@@ -40,19 +41,19 @@ export async function answerPhoneAsk(
   actor: CoreActor | undefined,
 ): Promise<PhonePushAnswer | { ok: true } | null> {
   if (actor?.kind !== "captain" || !actor.view) throw new Error(PHONE_ASKS[channel]());
-  if (channel === "inf:devices:push") {
+  if (channel === "miko:devices:push") {
     // Pairing refuses a device that is not a phone.
-    const [registration] = parseInvokeRequest("inf:devices:push", rawArgs);
+    const [registration] = parseInvokeRequest("miko:devices:push", rawArgs);
     return services.devices.setPush(actor.view, registration);
   }
-  if (channel === "inf:devices:phone-tailscale") {
+  if (channel === "miko:devices:phone-tailscale") {
     // Pairing refuses a device that is not a phone.
-    const [report] = parseInvokeRequest("inf:devices:phone-tailscale", rawArgs);
+    const [report] = parseInvokeRequest("miko:devices:phone-tailscale", rawArgs);
     services.devices.setPhoneTailscale(actor.view, report);
     return { ok: true };
   }
   // A phone's usage event goes under that phone's own install ID.
-  const [event] = parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
+  const [event] = parseInvokeRequest("miko:settings:sharing:phone", rawArgs);
   services.sharing.recordPhone(
     actor.view,
     { name: event.name, data: event.data } as PhoneDiagnosticEvent,

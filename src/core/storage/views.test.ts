@@ -108,7 +108,7 @@ const MIN = 60_000;
 const T0 = 1_790_000_000_000;
 
 function tempDir(): string {
-  return scratchDir("infinitary-views-");
+  return scratchDir("miko-crew-views-");
 }
 
 function columnsOf(db: AppDatabase, view: string): string[] {

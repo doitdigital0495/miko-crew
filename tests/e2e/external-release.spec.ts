@@ -80,7 +80,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     // A note disappearing and a missing task-owned change are not a close.
     await noteDone(page).first().click();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.tasks.detail("released")))
+      .poll(() => page.evaluate(() => window.mikocrew.tasks.detail("released")))
       .toMatchObject({ status: "active" });
 
     // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
@@ -91,7 +91,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     await input.fill(`${RELEASE_PROMPT_MARKER}Publish the build`);
     await input.press("Enter");
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.tasks.detail("released")))
+      .poll(() => page.evaluate(() => window.mikocrew.tasks.detail("released")))
       .toMatchObject({ status: "done", closedReason: "released" });
     await expect
       .poll(() =>

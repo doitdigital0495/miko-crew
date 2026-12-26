@@ -35,7 +35,7 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
       id: "first-task",
       key: "METE-1",
       title: chainTask("meterlab", "first"),
-      branch: "inf/meterlab-exercise-following-the-part-under-it-9e7e",
+      branch: "miko/meterlab-exercise-following-the-part-under-it-9e7e",
       from: chain.firstApproved,
       to: chain.firstRepaired,
     });
@@ -105,7 +105,7 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
  * current.
  */
 function chainRepo() {
-  const cwd = scratchDir("infinitary-follow-base-");
+  const cwd = scratchDir("miko-crew-follow-base-");
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: "pipe" }).trim();
   const commit = (file: string, words: string, subject: string) => {

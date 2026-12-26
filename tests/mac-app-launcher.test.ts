@@ -142,7 +142,7 @@ describe.skipIf(process.platform !== "darwin")("the app's own executables on a M
     });
 
   beforeAll(() => {
-    const dir = realpathSync(scratchDir("infinitary-app-launcher-"));
+    const dir = realpathSync(scratchDir("miko-crew-app-launcher-"));
     home = join(dir, "home");
     mkdirSync(home);
     report = join(dir, "report.jsonl");

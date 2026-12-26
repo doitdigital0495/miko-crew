@@ -48,7 +48,7 @@ async function opened(
   seedProject(h.db, {
     id: "invites",
     name: "Invites",
-    path: scratchDir("inf-served-wakes-"),
+    path: scratchDir("miko-served-wakes-"),
     origin: "https://github.com/octo/invites.git",
     delivery,
   });
@@ -106,7 +106,7 @@ describe("a policy notice under the personal resources policy", () => {
     const mark = "MY-DELIVERY-NOTICE-MARK";
     const notices = await Promise.all(
       [true, false].map(async (off) => {
-        const root = join(scratchDir("inf-notice-personal-"), "runbooks");
+        const root = join(scratchDir("miko-notice-personal-"), "runbooks");
         const books = new Runbooks(
           join(process.cwd(), "resources/runbooks"),
           { getRunbookStates: () => ({}), setRunbookStates: () => {} },

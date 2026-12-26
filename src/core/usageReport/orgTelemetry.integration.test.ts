@@ -28,7 +28,7 @@ import { ORG_SPOOL_DIR, OrgTelemetry } from "./orgTelemetry";
 /**
  * The plan's part (1)-(4): an organization's managed Claude Code settings,
  * read by the Claude SDK's own settings resolver from a stand-in file, have
- * the app send `infinitary.error` events and a heartbeat to their collector,
+ * the app send `mikocrew.error` events and a heartbeat to their collector,
  * keep every batch for it on disk until it takes it, and have a computer
  * that runs work send its own. The collectors are real local HTTP servers;
  * the person's home folder is an empty scratch folder, so no Claude Code
@@ -36,7 +36,7 @@ import { ORG_SPOOL_DIR, OrgTelemetry } from "./orgTelemetry";
  */
 
 const errorsOf = (arrived: readonly Arrived[]) =>
-  records(arrived).filter((r) => r.name === "infinitary.error");
+  records(arrived).filter((r) => r.name === "mikocrew.error");
 
 /** Every gauge point that arrived, by metric name. */
 function points(arrived: readonly Arrived[], name: string): Record<string, unknown>[] {
@@ -220,31 +220,31 @@ describe("errors to an organization's managed collector", () => {
     const signedOut = errors.find((e) => e["error.kind"] === "signed_out");
     expect(signedOut).toMatchObject({
       "event.name": "error",
-      "infinitary.computer": "home",
+      "mikocrew.computer": "home",
       "host.name": "design-mac",
       "user.name": "ada",
-      "infinitary.role": "crewmate",
-      "infinitary.task.id": "task-1",
-      "infinitary.task.key": "ACME-12",
-      "infinitary.work_kind": "fix",
-      "infinitary.harness": "pi",
+      "mikocrew.role": "crewmate",
+      "mikocrew.task.id": "task-1",
+      "mikocrew.task.key": "ACME-12",
+      "mikocrew.work_kind": "fix",
+      "mikocrew.harness": "pi",
       provider: "openai-codex",
       model: "gpt-5.5",
     });
     expect(signedOut?.message).toContain("401 Unauthorized");
     const broke = errors.find((e) => e["error.kind"] === "provider_error");
     expect(broke).toMatchObject({
-      "infinitary.role": "firstmate",
-      "infinitary.harness": "pi",
+      "mikocrew.role": "firstmate",
+      "mikocrew.harness": "pi",
       provider: "xai",
       model: "grok-4",
     });
-    expect(broke).not.toHaveProperty("infinitary.task.id");
+    expect(broke).not.toHaveProperty("mikocrew.task.id");
     // The plan's limit: a message is cut at 1,000 characters.
     expect(String(broke?.message)).toHaveLength(1_000);
     expect(errors.find((e) => e["error.kind"] === "task_failed")).toMatchObject({
-      "infinitary.task.id": "task-1",
-      "infinitary.task.key": "ACME-12",
+      "mikocrew.task.id": "task-1",
+      "mikocrew.task.key": "ACME-12",
     });
     expect(errors.find((e) => e["error.kind"] === "process_gone")).toMatchObject({
       "process.type": "gpu",
@@ -297,24 +297,24 @@ describe("the heartbeat to an organization's managed collector", () => {
     org.answer.status = 200;
     const offered = org.arrived.length;
     await telemetry.flush();
-    const beats = points(org.arrived.slice(offered), "infinitary.heartbeat");
+    const beats = points(org.arrived.slice(offered), "mikocrew.heartbeat");
     expect(beats).toHaveLength(2);
     // Both beats were refused, so the spool's refused-last order may send either first.
-    const first = beats.find((beat) => beat["infinitary.policy.digest"] === "none");
+    const first = beats.find((beat) => beat["mikocrew.policy.digest"] === "none");
     const second = beats.find((beat) => beat !== first);
     expect(first).toMatchObject({
       value: 1,
-      "infinitary.version": "0.8.17",
-      "infinitary.computer": "home",
+      "mikocrew.version": "0.8.17",
+      "mikocrew.computer": "home",
       "host.name": "design-mac",
       "user.name": "ada",
-      "infinitary.policy.digest": "none",
-      "infinitary.policy.on": "",
+      "mikocrew.policy.digest": "none",
+      "mikocrew.policy.on": "",
     });
-    expect(second?.["infinitary.policy.digest"]).toMatch(/^[0-9a-f]{16}$/);
-    expect(second?.["infinitary.policy.on"]).toBe("disableBrowser");
+    expect(second?.["mikocrew.policy.digest"]).toMatch(/^[0-9a-f]{16}$/);
+    expect(second?.["mikocrew.policy.on"]).toBe("disableBrowser");
     expect(
-      points(org.arrived.slice(offered), "infinitary.report.waiting")
+      points(org.arrived.slice(offered), "mikocrew.report.waiting")
         .map((p) => p.value)
         .sort(),
     ).toEqual([0, 1]);
@@ -474,7 +474,7 @@ describe("a batch an organization's managed collector never takes", () => {
     telemetry.heard({ type: "task_finished", taskId: "task-1", status: "failed" });
     await telemetry.flush();
     expect(errorsOf(org.arrived).map((e) => e["error.kind"])).toEqual(["task_failed"]);
-    expect(points(org.arrived, "infinitary.heartbeat")).toHaveLength(1);
+    expect(points(org.arrived, "mikocrew.heartbeat")).toHaveLength(1);
     expect(telemetry.refusal()).toBeUndefined();
     expect(telemetry.spool.waiting()).toBe(1);
   });
@@ -528,8 +528,8 @@ describe("a managed collector over gRPC or OTLP/HTTP with protobuf", () => {
     await report();
     await telemetry.flush();
     expect(errorsOf(arrived()).map((e) => e["error.kind"])).toEqual(["signed_out"]);
-    expect(points(arrived(), "infinitary.heartbeat")).toEqual([
-      expect.objectContaining({ value: 1, "infinitary.version": "0.8.17" }),
+    expect(points(arrived(), "mikocrew.heartbeat")).toEqual([
+      expect.objectContaining({ value: 1, "mikocrew.version": "0.8.17" }),
     ]);
     expect(records(arrived()).some((r) => r.name === "claude_code.api_request")).toBe(true);
     expect(telemetry.spool.waiting()).toBe(0);
@@ -587,9 +587,9 @@ describe("a computer that runs work", () => {
     await ledger(home.company, home.telemetry)();
     await Promise.all([home.telemetry.flush(), work.telemetry.flush()]);
 
-    expect(points(workCollector.arrived, "infinitary.heartbeat")).toEqual([
+    expect(points(workCollector.arrived, "mikocrew.heartbeat")).toEqual([
       expect.objectContaining({
-        "infinitary.computer": "work",
+        "mikocrew.computer": "work",
         "host.name": "build-pc-7",
         "user.name": "runner",
       }),
@@ -597,19 +597,19 @@ describe("a computer that runs work", () => {
     expect(errorsOf(workCollector.arrived)).toEqual([
       expect.objectContaining({
         "error.kind": "provider_error",
-        "infinitary.computer": "work",
+        "mikocrew.computer": "work",
         "host.name": "build-pc-7",
-        "infinitary.role": "crewmate",
-        "infinitary.task.id": "task-1",
+        "mikocrew.role": "crewmate",
+        "mikocrew.task.id": "task-1",
         provider: "openai-codex",
       }),
     ]);
-    expect(errorsOf(workCollector.arrived)[0]).not.toHaveProperty("infinitary.task.key");
+    expect(errorsOf(workCollector.arrived)[0]).not.toHaveProperty("mikocrew.task.key");
     expect(records(workCollector.arrived).some((r) => r.name === "claude_code.api_request")).toBe(
       false,
     );
-    expect(points(homeCollector.arrived, "infinitary.heartbeat")).toEqual([
-      expect.objectContaining({ "infinitary.computer": "home" }),
+    expect(points(homeCollector.arrived, "mikocrew.heartbeat")).toEqual([
+      expect.objectContaining({ "mikocrew.computer": "home" }),
     ]);
     expect(records(homeCollector.arrived).some((r) => r.name === "claude_code.api_request")).toBe(
       true,
@@ -662,6 +662,6 @@ describe("a company setup in the person's own Claude Code settings", () => {
     await telemetry.flush();
     expect(own.arrived.map((a) => a.path).sort()).toEqual(["/v1/logs", "/v1/metrics"]);
     expect(errorsOf(own.arrived)).toEqual([]);
-    expect(points(own.arrived, "infinitary.heartbeat")).toEqual([]);
+    expect(points(own.arrived, "mikocrew.heartbeat")).toEqual([]);
   });
 });

@@ -102,9 +102,9 @@ describe("pacing and liveness", () => {
       at.connection.onViewDevice((contact) => heard.push(contact));
       const device = await connectClient(grant, { dial: link.dial });
       const card = heavyCard(20 * 1024);
-      at.events.emit("inf:cards", [card]);
+      at.events.emit("miko:cards", [card]);
       const push = await Promise.race([
-        device.push((received) => received.channel === "inf:cards"),
+        device.push((received) => received.channel === "miko:cards"),
         device.closed.then((code) => {
           throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
@@ -135,10 +135,10 @@ describe("pacing and liveness", () => {
     });
     const [readsBefore, namedBefore, olderBefore] = [reads.joined, named.joined, older.joined];
     const card = heavyCard(96 * 1024);
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("miko:cards", [card]);
     for (const device of [reads, named, older]) {
       const push = await Promise.race([
-        device.push((received) => received.channel === "inf:cards"),
+        device.push((received) => received.channel === "miko:cards"),
         device.closed.then((code) => {
           throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
@@ -162,7 +162,7 @@ describe("pacing and liveness", () => {
     let reads = 0;
     const core = standInCore();
     const dispatch = (async (channel, args, actor) => {
-      if (channel !== "inf:cards:list") return core.dispatch(channel, args, actor);
+      if (channel !== "miko:cards:list") return core.dispatch(channel, args, actor);
       reads++;
       return reads === 1 ? [long] : [];
     }) as CoreDispatch;
@@ -174,12 +174,12 @@ describe("pacing and liveness", () => {
     try {
       const device = await connectClient(grant, { dial: link.dial });
       const arrived: string[] = [];
-      at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
-      const pushed = device.push((received) => received.channel === "inf:cards");
-      const longRead = device.invoke("inf:cards:list", []).then((cards) => {
+      at.events.emit("miko:cards", [heavyCard(96 * 1024)]);
+      const pushed = device.push((received) => received.channel === "miko:cards");
+      const longRead = device.invoke("miko:cards:list", []).then((cards) => {
         arrived.push(`read of ${cards.length} card`);
       });
-      const shortRead = device.invoke("inf:cards:list", []).then((cards) => {
+      const shortRead = device.invoke("miko:cards:list", []).then((cards) => {
         arrived.push(`read of ${cards.length} cards`);
       });
       await pushed.then(() => arrived.push("card list pushed"));
@@ -198,7 +198,7 @@ describe("pacing and liveness", () => {
     at.connection.onViewDevice((contact) => heard.push(contact));
     const frozen = await pausedDevice(grant);
     await expect.poll(() => heard.at(-1)?.contact).toBe("in-reach");
-    at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
+    at.events.emit("miko:cards", [heavyCard(96 * 1024)]);
     await expect.poll(() => heard.at(-1)?.contact, { timeout: 2_000 }).toBe("gone");
     frozen.ws.resume();
     await frozen.closed;

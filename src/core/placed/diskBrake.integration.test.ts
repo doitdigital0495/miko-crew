@@ -51,7 +51,7 @@ const FILE_FOLLOWER = `
 test.skipIf(!runsHere)(
   "pauses only a corroborated native writer, rearms after continuation, and closes through TERM",
   async () => {
-    const dir = scratchDir("infinitary-disk-brake-");
+    const dir = scratchDir("miko-crew-disk-brake-");
     const root = join(dir, "task");
     const temp = join(root, "temp");
     mkdirSync(temp, { recursive: true });
@@ -241,7 +241,7 @@ test.skipIf(!runsHere)(
 
 // INF-7973: descriptor checks run on 15-second deadlines, not 15 seconds after discovery finishes.
 test("brake deadlines do not drift with discovery latency", async () => {
-  const dir = scratchDir("infinitary-disk-brake-clock-");
+  const dir = scratchDir("miko-crew-disk-brake-clock-");
   // A computer with no task active here and no pause to reconcile reads nothing for a scan.
   const task = {
     taskId: "build-task",
@@ -305,7 +305,7 @@ const signalsTo = (pid: number, sent: { mock: { calls: readonly (readonly unknow
 test.skipIf(!runsHere)(
   "close leaves alone a program that holds a paused writer's process number",
   async () => {
-    const dir = scratchDir("infinitary-disk-pause-number-");
+    const dir = scratchDir("miko-crew-disk-pause-number-");
     const temp = join(dir, "task", "temp");
     mkdirSync(temp, { recursive: true });
     const other = await follower(join(temp, "package.log"), temp);
@@ -346,7 +346,7 @@ test.skipIf(!runsHere)(
 test.skipIf(!runsHere)(
   "a paused writer the close cannot verify is reported and stays recorded",
   async () => {
-    const dir = scratchDir("infinitary-disk-pause-unread-");
+    const dir = scratchDir("miko-crew-disk-pause-unread-");
     const root = join(dir, "task");
     const temp = join(root, "temp");
     mkdirSync(temp, { recursive: true });
@@ -453,7 +453,7 @@ describe.skipIf(!runsHere)("a log its holders share", { timeout: 30_000 }, () =>
   }, 60_000);
 
   async function sharedLog(mode: "reads" | "writes", protect: boolean) {
-    const dir = scratchDir("infinitary-disk-shared-");
+    const dir = scratchDir("miko-crew-disk-shared-");
     const root = join(dir, "task");
     const temp = join(root, "temp");
     mkdirSync(temp, { recursive: true });

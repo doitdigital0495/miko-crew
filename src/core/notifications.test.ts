@@ -360,7 +360,7 @@ describe("CardNotifier", () => {
           ],
         },
       );
-      expect(strip).toContain("data-inf-plan-parts");
+      expect(strip).toContain("data-miko-plan-parts");
       const steps = planStepsPanel([
         {
           id: "google-request",

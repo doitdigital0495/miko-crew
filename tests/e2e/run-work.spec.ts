@@ -58,7 +58,7 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
     const version = work(["version"], me.env);
     expect(await version.exited, version.error()).toBe(0);
     expect(version.lines()).toEqual([
-      expect.stringMatching(/^Infinitary \d+\.\d+\.\d+ · contract /),
+      expect.stringMatching(/^Miko Crew \d+\.\d+\.\d+ · contract /),
     ]);
   });
 
@@ -254,7 +254,7 @@ test("an installed build runs the work mode: it answers its version and that it 
   const me = user();
   const version = work(["version"], me.env, "", true);
   expect(await version.exited, version.error()).toBe(0);
-  expect(version.lines()).toEqual([expect.stringMatching(/^Infinitary \S+ · contract \S+$/)]);
+  expect(version.lines()).toEqual([expect.stringMatching(/^Miko Crew \S+ · contract \S+$/)]);
   const status = work(["status"], me.env, "", true);
   expect(await status.exited, status.error()).toBe(0);
   expect(status.lines()).toEqual(helperWords.notJoined);
@@ -342,7 +342,7 @@ for (const removal of ["from-home", "in-reach"] as const) {
         expect(existsSync(agent)).toBe(true);
         const status = work(["status"], me.env);
         expect(await status.exited, status.error()).toBe(0);
-        expect(status.lines()).toEqual(helperWords.left(`Infinitary on ${HERE.this}`, [clean.dir]));
+        expect(status.lines()).toEqual(helperWords.left(`Miko Crew on ${HERE.this}`, [clean.dir]));
       });
     } finally {
       chmodSync(copies.worktreesDir, 0o755);
@@ -358,7 +358,7 @@ for (const removal of ["from-home", "in-reach"] as const) {
       expect(me.managerAsked().slice(-me.background.removed.length)).toEqual(me.background.removed);
       const status = work(["status"], me.env);
       expect(await status.exited, status.error()).toBe(0);
-      expect(status.lines()).toEqual(helperWords.left(`Infinitary on ${HERE.this}`));
+      expect(status.lines()).toEqual(helperWords.left(`Miko Crew on ${HERE.this}`));
     });
   });
 }

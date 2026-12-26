@@ -2,7 +2,7 @@ import { type EffectivePolicy, type ManagedPolicy, strictestPolicy } from "@shar
 
 /**
  * What each computer that runs work last said of its administrator's policy
- * (`inf:work:policy`, docs/managed-policy.md "On every computer"), kept in
+ * (`miko:work:policy`, docs/managed-policy.md "On every computer"), kept in
  * memory at the home: a computer says it whole each time it reaches the
  * home and each time it changes there, so nothing here is saved.
  */

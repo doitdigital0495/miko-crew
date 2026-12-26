@@ -32,7 +32,7 @@ import { INFINITARY_COMMAND } from "../commandWords";
  * Since `infinitary-axi` (INF-1894) the inbox is that command's switch and
  * its notes: a program drops an event with `infinitary-axi note`, which
  * enters through the connection's local door like every other verb
- * (docs/axi-commands.md, "Infinitary from your terminal"), and the inbox
+ * (docs/axi-commands.md, "Miko Crew from your terminal"), and the inbox
  * answers it through `door`.
  *
  * Its folder, `userData/integrations/inbox/` (0700), holds the mark that it
@@ -129,7 +129,7 @@ export type OldNameWarning = Pick<Card, "id" | "title" | "meta" | "body" | "acti
 export function oldNameWarning(run: { at: number; cwd: string }): OldNameWarning {
   const words = INBOX_WORDS.oldNameWarning;
   const when = formatDateTime(run.at, { dateStyle: "medium", timeStyle: "short" });
-  const mono = (text: string) => `<span class="inf-mono">${escapeHtml(text)}</span>`;
+  const mono = (text: string) => `<span class="miko-mono">${escapeHtml(text)}</span>`;
   const folder = createHash("sha256").update(run.cwd).digest("hex").slice(0, 16);
   return {
     id: `card-old-command-name-${folder}`,
@@ -310,7 +310,7 @@ export class Inbox {
     if (view.link.state === "linked") return;
     if (view.link.state === "taken")
       throw new Error(
-        `${view.link.path} is already something else, so Infinitary left it as it is.`,
+        `${view.link.path} is already something else, so Miko Crew left it as it is.`,
       );
     if (view.link.state === "unwritable")
       throw new Error(

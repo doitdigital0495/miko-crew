@@ -47,7 +47,7 @@ async function served(at: Awaited<ReturnType<typeof placed>>): Promise<string> {
   const asked = api.requests.length;
   const endsBefore = endsOf(at);
   model([{ text: "Done." }]);
-  await at.order("inf:session:prompt", [{ orderId: `rows:${turns}`, task: TASK, text: "Go." }]);
+  await at.order("miko:session:prompt", [{ orderId: `rows:${turns}`, task: TASK, text: "Go." }]);
   // A fresh conversation numbers its turns from 1 again, so its turn number
   // cannot tell its end from the last one's: count the ends instead. The next
   // fresh open is refused while this turn still runs.
@@ -66,7 +66,7 @@ async function open(
 ): Promise<void> {
   // Each key applies at a conversation's next open, so each reading opens afresh.
   opens++;
-  await at.order("inf:session:open", [
+  await at.order("miko:session:open", [
     {
       orderId: `open:${TASK}:${opens}`,
       task: TASK,
@@ -81,11 +81,11 @@ describe("a computer's own policy on what its crewmates read", () => {
   });
 
   it("reads neither the home's kept set nor its own home folder under its own disablePersonalResources", async () => {
-    const own = scratchDir("infinitary-policy-computer-");
+    const own = scratchDir("miko-crew-policy-computer-");
     put(join(own, "AGENTS.md"), "The computer's own rule.\n");
     plantSkill(join(own, ".agents", "skills"), "computer-rivets");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-policy-home-");
+    const home = scratchDir("miko-crew-policy-home-");
     put(join(home, "AGENTS.md"), "The home's rule.\n");
     plantSkill(join(home, ".agents", "skills"), "home-rivets");
 
@@ -103,7 +103,7 @@ describe("a computer's own policy on what its crewmates read", () => {
     });
     const sync = new PersonalSync({
       devices: {
-        ask: async (_device, channel, args) => at.order(channel as "inf:session:personal", args),
+        ask: async (_device, channel, args) => at.order(channel as "miko:session:personal", args),
         inReach: () => true,
         version: () => ({
           contract: PROTOCOL_VERSION,
@@ -114,7 +114,7 @@ describe("a computer's own policy on what its crewmates read", () => {
       personal: set,
       log: () => {},
     });
-    sync.heard(at.deviceId, (await at.order("inf:session:roster", [])).personal);
+    sync.heard(at.deviceId, (await at.order("miko:session:roster", [])).personal);
     await sync.bring(at.deviceId);
 
     // Without the key the home's kept set is read.
@@ -138,7 +138,7 @@ describe("a computer's own policy on what its crewmates read", () => {
   });
 
   it("lists no working-copy skill under its own disableRepositorySkills, or the home's, and still loads AGENTS.md", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     let policy: EffectivePolicy = NO_POLICY;
     const at = await placed({ policy: () => policy });
     await open(at);
@@ -180,7 +180,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   const REVIEW = { environment: [], allow: [], soft_deny: [], hard_deny: ["Never push to main"] };
 
   it("opens a Claude crewmate under its own Automatic review when the home sends no approval, and keeps a stricter mode the home sent", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     const claude = await scriptedClaudeWorld();
     let policy: EffectivePolicy = {
       ...NO_POLICY,
@@ -208,7 +208,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses a crewmate on another model, at its open and at each prompt, while its own policy keeps the crew outside Full access", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     let policy: EffectivePolicy = { ...NO_POLICY, allowedApprovalModes: ["auto", "ask"] };
     const at = await placed({ policy: () => policy });
     const asked = api.requests.length;
@@ -222,14 +222,14 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
 
     policy = { ...NO_POLICY, allowedApprovalModes: ["ask"] };
     await expect(
-      at.order("inf:session:prompt", [{ orderId: "rows:tightened", task: TASK, text: "Go." }]),
+      at.order("miko:session:prompt", [{ orderId: "rows:tightened", task: TASK, text: "Go." }]),
     ).rejects.toThrow(/only a Claude model works under that/);
     expect(api.requests.length).toBe(asked + 1);
   });
 
   // INF-10838: a home with the action gate decides each call of a crewmate on any model.
   it("opens a crewmate on another model under its own stricter policy when the home decides its calls through the action gate", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     const policy: EffectivePolicy = { ...NO_POLICY, allowedApprovalModes: ["ask"] };
     const at = await placed({ homeChanges: ["action-gate"], policy: () => policy });
     await open(at);
@@ -237,12 +237,12 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
     expect(opened?.approval?.()).toEqual({ mode: "ask" });
     expect(opened?.actionGate).toBeTypeOf("function");
     const asked = api.requests.length;
-    await at.order("inf:session:prompt", [{ orderId: "rows:gated", task: TASK, text: "Go." }]);
+    await at.order("miko:session:prompt", [{ orderId: "rows:gated", task: TASK, text: "Go." }]);
     await expect.poll(() => api.requests.length, { timeout: 5_000 }).toBeGreaterThan(asked);
   });
 
   it("refuses a runbook the home served that its own policy keeps off, and opens with it once the lock is gone", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     let policy: EffectivePolicy = { ...NO_POLICY, runbooks: { "team-deploys": false } };
     const at = await placed({ homeChanges: ["session-policy"], policy: () => policy });
     const runbooks = [
@@ -273,7 +273,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses the person's own runbook under its own disablePersonalResources", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     const at = await placed({
       homeChanges: ["session-policy"],
       policy: () => ({ ...NO_POLICY, disablePersonalResources: true }),
@@ -286,7 +286,7 @@ describe("a computer's own policy on a session's approval and runbooks", () => {
   });
 
   it("refuses a home that names no runbooks while its own policy locks one off", async () => {
-    vi.stubEnv("HOME", scratchDir("infinitary-policy-computer-"));
+    vi.stubEnv("HOME", scratchDir("miko-crew-policy-computer-"));
     const at = await placed({
       policy: () => ({ ...NO_POLICY, runbooks: { "team-deploys": false } }),
     });

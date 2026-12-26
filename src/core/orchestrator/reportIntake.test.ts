@@ -37,7 +37,7 @@ async function builder(delivery: "direct-pr" | "local-only" = "direct-pr") {
   seedProject(h.db, {
     id: "meter",
     name: "meter",
-    path: scratchDir("infinitary-meter-"),
+    path: scratchDir("miko-crew-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery,
   });

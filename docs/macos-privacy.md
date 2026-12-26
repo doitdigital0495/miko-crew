@@ -1,8 +1,8 @@
 # macOS's question about other apps' data
 
 macOS protects the folders where other apps keep their private data.
-When a process the app started reads one, macOS asks a person "Infinitary would like to access data from other apps."
-It names Infinitary because Infinitary started the crewmate, and the crewmate never sees the dialog: its command waits until a person answers.
+When a process the app started reads one, macOS asks a person "Miko Crew would like to access data from other apps."
+It names Miko Crew because Miko Crew started the crewmate, and the crewmate never sees the dialog: its command waits until a person answers.
 A crewmate's search of the whole disk or the home folder is what walks into those folders (INF-1217).
 
 ## Fewer searches

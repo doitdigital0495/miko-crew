@@ -6,7 +6,7 @@
  * A card's page is born HELD (FI3-871; docs/renderer.md, "Held
  * preparation"), so the stage can prepare the next card before it is shown
  * without any of the card's own behavior starting unseen. Its builder marks
- * the document (`data-inf-held`, which the bridge reads and removes); the
+ * the document (`data-miko-held`, which the bridge reads and removes); the
  * markup, styles, fonts and pictures load as ever, while every `<script>`
  * the parser inserts is held before it can run (its `type` changed in a
  * mutation record, which the parser delivers before it runs a script), CSS
@@ -23,10 +23,10 @@
  */
 export const FRAME_HOLD_SCRIPT = `  var BRIDGE = document.currentScript;
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var hold = document.documentElement.hasAttribute("data-inf-held")
+  var hold = document.documentElement.hasAttribute("data-miko-held")
     ? { scripts: [], seen: new WeakSet(), timelines: [], watch: null, style: null, form: false, waiting: false }
     : null;
-  document.documentElement.removeAttribute("data-inf-held");
+  document.documentElement.removeAttribute("data-miko-held");
   var loaded = false;
   var settling = false;
   window.addEventListener("load", function () { loaded = true; });
@@ -47,7 +47,7 @@ export const FRAME_HOLD_SCRIPT = `  var BRIDGE = document.currentScript;
         if (element === BRIDGE || hold.seen.has(element)) return;
         hold.seen.add(element);
         hold.scripts.push({ element: element, type: element.getAttribute("type") });
-        element.setAttribute("type", "text/inf-held");
+        element.setAttribute("type", "text/miko-held");
       });
     }
   }

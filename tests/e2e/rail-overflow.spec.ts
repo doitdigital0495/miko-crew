@@ -30,7 +30,7 @@ const cities = [
  * Shared resources: none beyond the default serial desktop lane.
  */
 test("crowded rails fold, own expand pins, and a More pick survives relaunch on either rail", async () => {
-  const userDataDir = scratchDir("infinitary-rail-room-");
+  const userDataDir = scratchDir("miko-crew-rail-room-");
   seedClockPanels(userDataDir, cities);
   let launched: LaunchedApp = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -39,7 +39,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
       timeout: 30_000,
     });
     await page.evaluate(() =>
-      window.infinitary.settings.setLayout({
+      window.mikocrew.settings.setLayout({
         collapsedPanels: {},
         hiddenPanels: { activity: true, now: true },
         placements: {},
@@ -55,7 +55,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
     await expect(sydney.locator("[data-side-panel-body]")).toBeHidden();
     await pressKey(sydney.getByRole("button", { name: /Expand/ }), "Enter");
     await expect(sydney.locator("[data-side-panel-body]")).toBeVisible();
-    const pinned = await page.evaluate(() => window.infinitary.settings.getLayout());
+    const pinned = await page.evaluate(() => window.mikocrew.settings.getLayout());
     expect(pinned.collapsedPanels["clock-3"]).toBe(false);
     await resizeWindow(app, page, { width: 1280, height: 320 });
     const more = page.locator('[data-rail="left"] [data-rail-more]');
@@ -75,7 +75,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
     await expect(page.getByRole("menu").getByRole("menuitem").nth(1)).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(more.getByRole("button")).toBeFocused();
-    const beforePick = await page.evaluate(() => window.infinitary.settings.getLayout());
+    const beforePick = await page.evaluate(() => window.mikocrew.settings.getLayout());
     expect(beforePick).toEqual(pinned); // Room never writes personal collapse/hide.
     await pressKey(more.getByRole("button"), "Enter");
     const menu = page.getByRole("menu");
@@ -92,7 +92,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
     // where you can see it." The pick is saved, and the panel sits at its
     // slot's end at the window's edge.
     const picked = async (on: typeof page) => {
-      const layout = await on.evaluate(() => window.infinitary.settings.getLayout());
+      const layout = await on.evaluate(() => window.mikocrew.settings.getLayout());
       const at = layout.arrangement && panelSlot(layout.arrangement, chosen);
       const ids = at && layout.arrangement ? layout.arrangement[at.slot.x][at.slot.y] : [];
       return {
@@ -145,7 +145,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
  * none beyond the default serial desktop lane.
  */
 test("the first mate hears which panels a short rail folded for room and which it gathered into More", async () => {
-  const userDataDir = scratchDir("infinitary-rail-room-said-");
+  const userDataDir = scratchDir("miko-crew-rail-room-said-");
   seedClockPanels(userDataDir, cities);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -155,7 +155,7 @@ test("the first mate hears which panels a short rail folded for room and which i
       timeout: 30_000,
     });
     await page.evaluate(() =>
-      window.infinitary.settings.setLayout({
+      window.mikocrew.settings.setLayout({
         collapsedPanels: {},
         hiddenPanels: { activity: true, now: true },
         placements: {},

@@ -86,7 +86,7 @@ function task(id: string): TaskRecord {
 }
 
 function setup(current?: (task: TaskRecord) => string | null) {
-  const root = scratchDir("infinitary-crew-actions-");
+  const root = scratchDir("miko-crew-crew-actions-");
   const dirOf = (taskId: string) => join(root, taskId, "sessions");
   const reader = new CrewActions({
     recordDirOf: dirOf,
@@ -115,7 +115,7 @@ describe("a crewmate's actions, read from its kept session", () => {
           description: "Read the failing journey's log",
         }),
         claudeCall(2, "Read", { file_path: `${WORKTREE}/tests/e2e/knowledge.spec.ts` }),
-        claudeCall(3, "mcp__infinitary__note_progress", { text: "The panel opens too early." }),
+        claudeCall(3, "mcp__mikocrew__note_progress", { text: "The panel opens too early." }),
         claudeCall(4, "Grep", { pattern: "openKnowledge", path: `${WORKTREE}/src` }),
         claudeCall(5, "Edit", {
           file_path: `${WORKTREE}/tests/e2e/knowledge.spec.ts`,
@@ -123,7 +123,7 @@ describe("a crewmate's actions, read from its kept session", () => {
           new_string: "b",
         }),
         claudeCall(6, "Bash", { command: "pnpm test\nsecond line" }),
-        claudeCall(7, "mcp__infinitary__report", { text: "Done." }),
+        claudeCall(7, "mcp__mikocrew__report", { text: "Done." }),
         claudeCall(8, "ToolSearch", { query: "select:Monitor" }),
       ]),
     );
@@ -243,7 +243,7 @@ describe("a crewmate's actions, read from its kept session", () => {
       `${SESSION}.jsonl`,
       jsonl([
         CLAUDE_HEAD,
-        claudeCall(1, "mcp__infinitary__web_search", { query: "electron showInactive" }),
+        claudeCall(1, "mcp__mikocrew__web_search", { query: "electron showInactive" }),
         {
           type: "user",
           sessionId: SESSION,
@@ -348,7 +348,7 @@ describe("a crewmate's actions, read from its kept session", () => {
   // INA-484: opening a task held each of its sessions as one string beside its
   // bytes, two bytes a character once a single one is outside Latin-1.
   it("holds a long session's bytes and no copy of its text while it first reads it", async () => {
-    const dir = scratchDir("infinitary-actions-long-");
+    const dir = scratchDir("miko-crew-actions-long-");
     const file = join(dir, `${SESSION}.jsonl`);
     writeFileSync(file, longSession(60) + jsonl([claudeText(1, "Fixed — the panel waits.")]));
     // A text over 1 MB lives outside the heap, as a file's bytes do.
@@ -372,7 +372,7 @@ describe("a crewmate's actions, read from its kept session", () => {
   });
 
   it("reads the session the crewmate runs now where it is further along than the copy", () => {
-    const client = join(scratchDir("infinitary-crew-actions-client-"), `${SESSION}.jsonl`);
+    const client = join(scratchDir("miko-crew-crew-actions-client-"), `${SESSION}.jsonl`);
     const { reader, write } = setup(() => client);
     const lines = [
       CLAUDE_HEAD,
@@ -483,7 +483,7 @@ describe("a crewmate's actions, read from its kept session", () => {
 // says the picture was written.
 describe("a crewmate's pictures in its actions", () => {
   it("names each picture made once its answer says so, and never one refused or still running", () => {
-    const root = scratchDir("infinitary-crew-pictures-");
+    const root = scratchDir("miko-crew-crew-pictures-");
     const dirOf = (taskId: string) => join(root, taskId, "sessions");
     const reader = new CrewActions({ recordDirOf: dirOf, appTools: crewmateAppTools() });
     mkdirSync(dirOf("t1"), { recursive: true });

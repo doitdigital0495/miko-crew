@@ -18,7 +18,7 @@ const git = (cwd: string, ...args: string[]) =>
 
 /** A project cloned from an origin holding main, staging and hotfix. */
 function project(workingBranch?: string): RepoView {
-  const root = scratchDir("infinitary-task-into-");
+  const root = scratchDir("miko-crew-task-into-");
   const bare = join(root, "origin.git");
   const folder = join(root, "meter");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });

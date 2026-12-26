@@ -94,6 +94,22 @@ describe("a computer that cannot run the person's hooks", () => {
     expect(hooksRefusal({}, "work-mac", () => false)).toBe(undefined);
     expect(hooksRefusal(spec, "work-mac", (change) => change === PERSONAL_HOOKS)).toBe(undefined);
   });
+
+  // The rename's plan keeps computers on an older version working; one serves the app's tools under
+  // their older name alone, so a hook naming them by today's name would guard nothing there.
+  it("is refused while a hook names the app's tools by today's name, until none does or it reads that name", () => {
+    let on: HookRun[] = [{ ...GUARD, matcher: "mcp__mikocrew__report" }];
+    const spec = { hooks: { runs: () => on, context: { copies: undefined, owner: "t" } } };
+    const older = (change: string) => change !== "miko-crew-names";
+    const refusal = hooksRefusal(spec, "work-mac", older);
+    expect(refusal?.change).toBe("miko-crew-names");
+    expect(refusal?.stillRequired?.()).toBe(true);
+    expect(hooksRefusal(spec, "work-mac", () => true)).toBe(undefined);
+    // An older name is the one that computer matches, and a rule for other tools reads alike everywhere.
+    on = [GUARD, { ...GUARD, matcher: "mcp__infinitary__report" }];
+    expect(refusal?.stillRequired?.()).toBe(false);
+    expect(hooksRefusal(spec, "work-mac", older)).toBe(undefined);
+  });
 });
 
 /**

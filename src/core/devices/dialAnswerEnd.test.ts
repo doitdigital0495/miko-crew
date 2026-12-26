@@ -16,7 +16,7 @@ import { DevicePairing } from "./pairing";
 
 /**
  * A Firstmate fetch reads the home's answer to its end whatever its sink
- * does (docs/devices.md, "Getting Infinitary by its own key"). The Mac's tar
+ * does (docs/devices.md, "Getting Miko Crew by its own key"). The Mac's tar
  * stops reading once it has the whole app - at the archive's end marker,
  * before the zero padding that fills the archive's last block - and its
  * input closes when it exits, while the rest of the answer may still be on
@@ -37,7 +37,7 @@ afterEach(async () => {
 
 async function home(answer: (socket: TLSSocket) => void) {
   const pairing = new DevicePairing({
-    dir: join(scratchDir("infinitary-answer-end-home-"), "devices"),
+    dir: join(scratchDir("miko-crew-answer-end-home-"), "devices"),
     onProblem: () => {},
     interfaces: () => ({}),
   });

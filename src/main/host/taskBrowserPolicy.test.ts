@@ -23,7 +23,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
         for (const worker of [false, true]) {
           const installed = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
           const builtIn = vi.fn(async (input: HostBrowserOpen) => new FakePage(input));
-          const dir = scratchDir("infinitary-policy-browser-");
+          const dir = scratchDir("miko-crew-policy-browser-");
           const policyFile = join(dir, "managed-policy.json");
           const policy = await createManagedPolicy({ standIns: { policyDir: dir } });
           const computer = await ComputerBrowsers.open({
@@ -48,9 +48,9 @@ describe("the enterprise controls plan: neither task computer can loosen disable
             },
             // A current home whose own policy leaves the built-in engine on (docs/managed-policy.md).
             tell: async (channel) =>
-              channel === "inf:work:private-sites"
+              channel === "miko:work:private-sites"
                 ? { sites: [] }
-                : channel === "inf:work:browser-policy"
+                : channel === "miko:work:browser-policy"
                   ? { installedOnly: false }
                   : undefined,
             homeChanges: () => ["managed-browser-engine"],
@@ -62,9 +62,11 @@ describe("the enterprise controls plan: neither task computer can loosen disable
             expect(command).toBeDefined();
             writeFileSync(policyFile, JSON.stringify({ disableBrowser: worker }));
             await policy.refresh();
-            expect(await computer.answer("inf:task-browser:policy", [{ disabled: home }])).toEqual({
-              ok: true,
-            });
+            expect(await computer.answer("miko:task-browser:policy", [{ disabled: home }])).toEqual(
+              {
+                ok: true,
+              },
+            );
             const result = await command?.navigate({ url: site });
             if (home || worker) {
               expect(result).toEqual({ text: disabledWords, refused: "refused" });
@@ -72,14 +74,14 @@ describe("the enterprise controls plan: neither task computer can loosen disable
               expect(builtIn).not.toHaveBeenCalled();
               writeFileSync(policyFile, '{"disableBrowser":false}');
               await policy.refresh();
-              await computer.answer("inf:task-browser:policy", [{ disabled: false }]);
+              await computer.answer("miko:task-browser:policy", [{ disabled: false }]);
               await command?.navigate({ url: site });
             }
             const [expected, other] =
               engine === "built-in" ? [builtIn, installed] : [installed, builtIn];
             expect(expected).toHaveBeenCalledOnce();
             expect(other).not.toHaveBeenCalled();
-            expect(await computer.answer("inf:task-browser:facts", [])).toMatchObject({
+            expect(await computer.answer("miko:task-browser:facts", [])).toMatchObject({
               facts: [{ task: "task", fact: { state: "open", url: site } }],
             });
           } finally {
@@ -103,7 +105,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
         },
       },
       disabled: () => disabled,
-      evidenceDir: () => scratchDir("infinitary-policy-browser-"),
+      evidenceDir: () => scratchDir("miko-crew-policy-browser-"),
     });
     try {
       const navigation = browsers.forTask("task").navigate({ url: site });
@@ -129,7 +131,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
     const browsers = new TaskBrowsers({
       host: { open: async (input) => (page = new FakePage(input)) },
       disabled: () => disabled,
-      evidenceDir: () => scratchDir("infinitary-policy-browser-"),
+      evidenceDir: () => scratchDir("miko-crew-policy-browser-"),
       onReturned: returned,
     });
     try {
@@ -156,7 +158,7 @@ describe("the enterprise controls plan: neither task computer can loosen disable
 });
 
 it("the enterprise controls plan closes a project server that finishes after policy revoked its page", async () => {
-  const dir = scratchDir("infinitary-policy-project-");
+  const dir = scratchDir("miko-crew-policy-project-");
   const serving = deferred<void>();
   const ready = deferred<{ origin: string; folder: string; close: () => void }>();
   let disabled = false;
@@ -199,7 +201,7 @@ it("the enterprise controls plan cannot publish a reopen after its task closes",
         return opened.promise;
       },
     },
-    evidenceDir: () => scratchDir("infinitary-policy-reopen-"),
+    evidenceDir: () => scratchDir("miko-crew-policy-reopen-"),
   });
   try {
     await browsers.forTask("website-review").navigate({ url: site });

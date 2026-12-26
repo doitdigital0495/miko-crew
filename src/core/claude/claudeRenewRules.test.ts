@@ -77,7 +77,7 @@ describe("the idle renewal's rules, every case", () => {
     for (const before of ["same", "absent", "unreadable"] as const) {
       for (const after of STORES) {
         for (const step of STEPS) {
-          const dir = scratchDir("infinitary-renew-rule-");
+          const dir = scratchDir("miko-crew-renew-rule-");
           let current = read(before);
           let steps = 0;
           const backend = new ClaudeAuthBackend({
@@ -112,7 +112,7 @@ describe("the idle renewal's rules, every case", () => {
           for (const busy of [false, true]) {
             for (const saved of [true, false]) {
               resetStoreLeasesForTest();
-              const dir = scratchDir("infinitary-renew-gate-");
+              const dir = scratchDir("miko-crew-renew-gate-");
               let steps = 0;
               const backend = new ClaudeAuthBackend({
                 available: () => true,

@@ -485,7 +485,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("resolves the account's own store, reads the vendor, and renders real meters", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     stub = await startStubUsage(["live-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -512,7 +512,7 @@ test.describe("the real quota sensor, end to end", () => {
     const { page } = app;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.id),
+        (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.id),
       )
       .toContain(claudeOwnFolderCardId(CLAUDE_PERSONAL));
   });
@@ -521,7 +521,7 @@ test.describe("the real quota sensor, end to end", () => {
   // and an unreadable store is stale, never a sign-out. File-backed on both
   // platforms; a local usage server and isolated client/home are its only resources.
   test("a Claude account swap updates the next reading and an unreadable store stays stale", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-claude-swap-");
+    const userDataDir = scratchDir("miko-crew-e2e-claude-swap-");
     stub = await startStubUsage(["first-token", "second-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -574,7 +574,7 @@ test.describe("the real quota sensor, end to end", () => {
     // The switch made outside the app needs no reconnect: the row still says
     // it follows the Terminal's login.
     await expect(row).toContainText(m.settingsSubscriptionsClaudeTerminalLogin());
-    const current = await app.page.evaluate(() => window.infinitary.accounts.list());
+    const current = await app.page.evaluate(() => window.mikocrew.accounts.list());
     expect(current).toContainEqual(
       expect.objectContaining({
         id: CLAUDE_PERSONAL,
@@ -604,7 +604,7 @@ test.describe("the real quota sensor, end to end", () => {
     await pressKey(refresh, "Enter");
     await expect
       .poll(async () =>
-        (await app?.page.evaluate(() => window.infinitary.quota.snapshot()))?.providers.find(
+        (await app?.page.evaluate(() => window.mikocrew.quota.snapshot()))?.providers.find(
           (provider) => provider.accountId === CLAUDE_PERSONAL,
         ),
       )
@@ -622,7 +622,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("an idle rejected token recovers through the account's own client, with no sign-in", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     // Let startup finish under the saved sign-in, then reject it while idle.
     stub = await startStubUsage(["expired-token", "renewed-token"]);
     seedAccounts(userDataDir);
@@ -697,7 +697,7 @@ test.describe("the real quota sensor, end to end", () => {
 
   test("INF-2317: a passed refresh date still reads the allowance without a sign-in", async () => {
     // Captain's approved expiry fix: Anthropic, not the saved date, decides.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     stub = await startStubUsage(["lapsed-token"]);
     seedAccounts(userDataDir);
     app = await launchApp({
@@ -726,7 +726,7 @@ test.describe("the real quota sensor, end to end", () => {
     expect(readNewestSnapshotRow(userDataDir, "claude")).toMatchObject({ status: "ok" });
     expect(
       await app.page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title),
+        (await window.mikocrew.cards.list()).map((card) => card.title),
       ),
     ).not.toContain(needsReauthCopy("Claude", "Personal"));
   });
@@ -737,7 +737,7 @@ test.describe("the real quota sensor, end to end", () => {
   // File-backed on both platforms; a local usage server and an isolated
   // client and home are its only resources.
   test("INF-2319: Sign in after Anthropic refuses runs Claude's own login, and the new sign-in reads", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-claude-sign-in-");
+    const userDataDir = scratchDir("miko-crew-e2e-claude-sign-in-");
     stub = await startStubUsage(["refused-token", "fresh-token"]);
     seedAccounts(userDataDir);
     const binDir = join(userDataDir, "bin");
@@ -765,12 +765,12 @@ test.describe("the real quota sensor, end to end", () => {
     const signIn = row.getByRole("button", { name: "Sign in", exact: true });
     await expect(row.getByText(EMPTY_QUOTA_TEXT.signInAgain)).toBeVisible({ timeout: 20_000 });
     expect(stub.seen).toContain("refused-token");
-    const label = (await app.page.evaluate(() => window.infinitary.accounts.list())).find(
+    const label = (await app.page.evaluate(() => window.mikocrew.accounts.list())).find(
       (account) => account.id === CLAUDE_PERSONAL,
     )?.label;
     const cardTitles = async () =>
       (await app?.page.evaluate(async () =>
-        (await window.infinitary.cards.list()).map((card) => card.title),
+        (await window.mikocrew.cards.list()).map((card) => card.title),
       )) ?? [];
     expect(await cardTitles()).toContain(needsReauthCopy("Claude", label ?? "account"));
 
@@ -787,7 +787,7 @@ test.describe("the real quota sensor, end to end", () => {
   });
 
   test("a vendor that stays down never invents a reading and never claims a sign-out", async () => {
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     // Nothing is accepted, and the client renews nothing: every attempt fails.
     stub = await startStubUsage([]);
     seedAccounts(userDataDir);
@@ -817,7 +817,7 @@ test.describe("the real quota sensor, end to end", () => {
     expect(claudeRow?.reason).toMatch(/^renewal_/);
     expect(claudeRow?.reason).not.toBe("renewal_succeeded");
     const titles = await app.page.evaluate(async () =>
-      (await window.infinitary.cards.list()).map((card) => card.title),
+      (await window.mikocrew.cards.list()).map((card) => card.title),
     );
     // The re-auth words after the composer's provider and account holes, so
     // a sign-out claim for any account or provider is caught.
@@ -835,7 +835,7 @@ test.describe("the real quota sensor, end to end", () => {
     // store, the sensor POSTs the gRPC-web request, the reader decodes the
     // framed config, and Settings renders the windows the way Codex and
     // Claude already do.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     meter = await startStubMeter(["grok-live-token"]);
     seedGrokAccount(userDataDir, { accessToken: "grok-live-token" });
     app = await launchApp({ userDataDir, env: { INFINITARY_GROK_USAGE_URL: meter.url } });
@@ -867,7 +867,7 @@ test.describe("the real quota sensor, end to end", () => {
     // because only the OAuth meter's address could be redirected. The key
     // read now takes its own dev/e2e address (INFINITARY_GROK_KEY_URL),
     // which launch.ts points at a closed port for every other journey.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     keyRead = await startStubKeyRead(["xai-live-key"]);
     seedGrokAccount(userDataDir, { key: "xai-live-key" });
     app = await launchApp({ userDataDir, env: { INFINITARY_GROK_KEY_URL: keyRead.url } });
@@ -888,7 +888,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560: Kimi Code is a subscription with an allowance meter. The
     // vault resolves the account's own Pi store, the sensor asks the usages
     // endpoint with that bearer, and the row shows its windows and plan.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     kimi = await startStubKimi(["kimi-live-token"]);
     seedKimiAccount(userDataDir, "kimi-live-token", Date.now() + 30 * 24 * 3600 * 1000);
     app = await launchApp({ userDataDir, env: { INFINITARY_KIMI_USAGE_URL: kimi.url } });
@@ -909,7 +909,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560, the captain's answer: "Load them, and let the row say sign
     // in again when the token has lapsed". Pi's own refresh asks the sign-in
     // server, which refuses the lapsed refresh token; the meter is never asked.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     kimi = await startStubKimi([]);
     seedKimiAccount(userDataDir, "kimi-old-token", Date.parse("2026-08-02T00:00:00Z"));
     app = await launchApp({
@@ -920,7 +920,7 @@ test.describe("the real quota sensor, end to end", () => {
     await expect
       .poll(async () =>
         app?.page.evaluate(async () =>
-          (await window.infinitary.cards.list()).map((card) => card.title),
+          (await window.mikocrew.cards.list()).map((card) => card.title),
         ),
       )
       .toContain(needsReauthCopy("Kimi Code", "Personal"));
@@ -940,7 +940,7 @@ test.describe("the real quota sensor, end to end", () => {
     // INF-560, the captain's answers: Copilot comes back through Pi, and
     // accounts stored before load again, their row saying to sign in again
     // once the token has lapsed.
-    const userDataDir = scratchDir("infinitary-e2e-");
+    const userDataDir = scratchDir("miko-crew-e2e-");
     copilot = await startStubCopilot("gho_live");
     seedCopilotAccounts(userDataDir, {
       [COPILOT_LIVE]: "gho_live",

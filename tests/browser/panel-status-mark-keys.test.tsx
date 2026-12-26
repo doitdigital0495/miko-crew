@@ -62,9 +62,9 @@ test("a panel's status mark opens, closes and presses from the keyboard", async 
   const home = subscribed(freshHome());
   const bridge = fakeBridge({
     ...home,
-    "inf:plugins:personal:list": { extensions: [GROWTH] },
-    "inf:plugins:retry": true,
-    "inf:plugins:ask-firstmate": true,
+    "miko:plugins:personal:list": { extensions: [GROWTH] },
+    "miko:plugins:retry": true,
+    "miko:plugins:ask-firstmate": true,
   });
   await openSize();
   await openWindow(bridge);
@@ -102,6 +102,6 @@ test("a panel's status mark opens, closes and presses from the keyboard", async 
   await userEvent.keyboard("{Tab}");
   expect(document.activeElement?.textContent).toBe(FAILING_ASK);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:plugins:ask-firstmate")).toEqual([["growth"]]);
-  expect(bridge.requests("inf:plugins:retry")).toEqual([]);
+  await expect.poll(() => bridge.requests("miko:plugins:ask-firstmate")).toEqual([["growth"]]);
+  expect(bridge.requests("miko:plugins:retry")).toEqual([]);
 });

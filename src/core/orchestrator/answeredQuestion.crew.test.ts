@@ -26,7 +26,7 @@ fakeCrewTimersEachTest();
 // The incident's question: a reviewer asked it again under a new card id.
 const QUESTION = {
   title: "Review of INF-6521: one question waits",
-  body: `<p>The change keeps words the captain placed.</p><fieldset><legend>Keep the words?</legend><label><input type="radio" name="placed-kept-words" value="fix-now" data-inf-recommended> Fix the words now</label><label><input type="radio" name="placed-kept-words" value="leave"> Leave as built</label><label><input type="radio" name="placed-kept-words" value="other" data-inf-write-in> Something else</label></fieldset>`,
+  body: `<p>The change keeps words the captain placed.</p><fieldset><legend>Keep the words?</legend><label><input type="radio" name="placed-kept-words" value="fix-now" data-miko-recommended> Fix the words now</label><label><input type="radio" name="placed-kept-words" value="leave"> Leave as built</label><label><input type="radio" name="placed-kept-words" value="other" data-miko-write-in> Something else</label></fieldset>`,
   actions: [
     { id: "send", label: "Send my answer", default: true },
     { id: "not-now", label: "Not now", declines: true as const },

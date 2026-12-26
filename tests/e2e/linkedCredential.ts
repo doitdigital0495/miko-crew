@@ -22,7 +22,7 @@ export const LINKED = {
   target: {
     source: "onepassword" as const,
     vaultId: "vault-staging",
-    vaultName: "Infinitary Staging",
+    vaultName: "Miko Crew Staging",
     itemId: "item-grafana",
     itemName: "Grafana Read-Only",
     fieldId: "field-token",
@@ -31,7 +31,7 @@ export const LINKED = {
 };
 
 export function linkedAccount(): string {
-  const path = join(scratchDir("infinitary-linked-account-"), "onepassword.json");
+  const path = join(scratchDir("miko-crew-linked-account-"), "onepassword.json");
   const data: StandInOnePasswordData = {
     token: LINKED.token,
     vaults: [
@@ -58,7 +58,7 @@ export function linkedAccount(): string {
 /** Connects the invented account through the window's own call. */
 export async function connectAccount(home: LaunchedApp): Promise<void> {
   await home.page.evaluate(
-    (token) => window.infinitary.integrations.onepassword.connect({ token }),
+    (token) => window.mikocrew.integrations.onepassword.connect({ token }),
     LINKED.token,
   );
 }
@@ -66,7 +66,7 @@ export async function connectAccount(home: LaunchedApp): Promise<void> {
 /** Links the credential on a home that has the account connected; gives its reference. */
 export async function linkCredential(home: LaunchedApp): Promise<string> {
   const ref = await home.page.evaluate(async ({ label, environment, target }) => {
-    const view = await window.infinitary.secrets.link({ label, environment, target });
+    const view = await window.mikocrew.secrets.link({ label, environment, target });
     return view.saved?.ref;
   }, LINKED);
   if (!ref) throw new Error("The credential was not linked.");
@@ -79,7 +79,7 @@ export async function linkCredential(home: LaunchedApp): Promise<string> {
  * holds the value 1Password has, so the value itself never reaches the test.
  */
 export async function runWithLinked(home: LaunchedApp, ref: string, id: string) {
-  const cwd = realpathSync(scratchDir("infinitary-linked-use-"));
+  const cwd = realpathSync(scratchDir("miko-crew-linked-use-"));
   const script = join(cwd, "check-linked.sh");
   writeFileSync(
     script,
@@ -105,8 +105,7 @@ export async function runWithLinked(home: LaunchedApp, ref: string, id: string) 
   await expect
     .poll(() =>
       home.page.evaluate(
-        async (title) =>
-          (await window.infinitary.cards.list()).some((open) => open.title === title),
+        async (title) => (await window.mikocrew.cards.list()).some((open) => open.title === title),
         title,
       ),
     )

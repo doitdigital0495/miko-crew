@@ -278,11 +278,11 @@ export async function filterDirections(page: Page, scope: string): Promise<void>
 
 /** The knowledge references a card body's frame linked, in the order the body writes them. */
 export function linkedReferences(frame: FrameLocator): Locator {
-  return frame.locator("a[data-inf-entry]");
+  return frame.locator("a[data-miko-entry]");
 }
 
 export function reference(frame: FrameLocator, id: string): Locator {
-  return frame.locator(`a[data-inf-entry="${id}"]`);
+  return frame.locator(`a[data-miko-entry="${id}"]`);
 }
 
 export function askAboutThis(page: Page): Locator {

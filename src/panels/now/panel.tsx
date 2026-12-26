@@ -1,4 +1,4 @@
-import type { PanelAskVia, PanelProps, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
+import type { PanelAskVia, PanelProps, PanelTaskBoard, PanelTaskRow } from "@mikocrew/contracts";
 import {
   DEPENDENCY_VISUAL,
   focusWithRing,
@@ -8,7 +8,7 @@ import {
   stepMenuFocus,
   taskPriorityGroupWords,
   usePopoverPresence,
-} from "@infinitary/ui";
+} from "@mikocrew/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   useCallback,

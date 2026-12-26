@@ -64,7 +64,7 @@ const HOLDS =
   "const b=Buffer.alloc(300*1024*1024,7);console.log('holding');setTimeout(()=>{console.log('done',b[0]);process.exit(3)},3000)";
 
 async function setup(readings: boolean) {
-  const dir = scratchDir("infinitary-load-peak-");
+  const dir = scratchDir("miko-crew-load-peak-");
   const line = new LoadLine({
     stateFile: join(dir, "load.json"),
     now: stillClock,

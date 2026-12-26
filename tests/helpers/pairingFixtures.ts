@@ -37,7 +37,7 @@ export function pairingFixture() {
   });
 
   function pairingAt(
-    dir = join(scratchDir("infinitary-pairing-"), "devices"),
+    dir = join(scratchDir("miko-crew-pairing-"), "devices"),
     clock = manualClock(),
     options: Partial<DevicePairingOptions> = {},
   ) {

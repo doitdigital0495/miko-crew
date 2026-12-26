@@ -1,4 +1,4 @@
-import type { PanelFeedLine } from "@infinitary/contracts";
+import type { PanelFeedLine } from "@mikocrew/contracts";
 import { describe, expect, it } from "vitest";
 import { feedKeysOf, focusedKeyOf, leadingDrop, linesInFocus, semanticKind } from "./feedRows";
 

@@ -35,7 +35,7 @@ export function EboekhoudenSetup({
     setBusy(true);
     setError(null);
     try {
-      const view = await window.infinitary.integrations.eboekhouden.connect({
+      const view = await window.mikocrew.integrations.eboekhouden.connect({
         token,
         ...(replace ? { replace } : {}),
       });

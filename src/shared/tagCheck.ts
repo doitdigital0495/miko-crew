@@ -55,7 +55,7 @@ export const tagCheckReadSchema = z.strictObject({
 });
 export type TagCheckRead = z.infer<typeof tagCheckReadSchema>;
 
-/** Start or stop a project's check (`inf:projects:tag-check`), Settings' and the first mate's alike. */
+/** Start or stop a project's check (`miko:projects:tag-check`), Settings' and the first mate's alike. */
 export const tagCheckChangeSchema = z.discriminatedUnion("op", [
   z.strictObject({
     op: z.literal("start"),

@@ -109,11 +109,11 @@ function rangeLine(input: NoteInput): string {
       : input.from === null
         ? `A first installation of ${versionName(input.to)}`
         : `From ${versionName(input.from)} to ${versionName(input.to)}`;
-  return `<p class="inf-mono inf-muted" aria-label="${escapeHtml(label)}">${start} <span aria-hidden="true">→</span> <span style="color:var(--accent)">${end}</span></p>`;
+  return `<p class="miko-mono miko-muted" aria-label="${escapeHtml(label)}">${start} <span aria-hidden="true">→</span> <span style="color:var(--accent)">${end}</span></p>`;
 }
 
 const warning = (text: string) =>
-  `<p class="inf-panel" style="border-color:var(--warn)">${text}</p>`;
+  `<p class="miko-panel" style="border-color:var(--warn)">${text}</p>`;
 
 const areaLabel = (area: NoteArea) => NOTE_AREAS.find((item) => item.id === area)?.label ?? area;
 
@@ -132,7 +132,7 @@ function heroPair(picture: HeroPicture, style: string): string {
   return (["dark", "light"] as const)
     .map((theme) => {
       const shown = picture[theme];
-      return `<img src="${escapeHtml(shown.src)}" alt="${escapeHtml(picture.alt)}" width="${shown.width}" height="${shown.height}" data-inf-theme="${theme}" style="${style}">`;
+      return `<img src="${escapeHtml(shown.src)}" alt="${escapeHtml(picture.alt)}" width="${shown.width}" height="${shown.height}" data-miko-theme="${theme}" style="${style}">`;
     })
     .join("");
 }
@@ -155,7 +155,7 @@ function highlightsBlock(
   if (!lead) return "";
   return `<section aria-label="Highlights" style="border-block:1px solid var(--line-1);padding-top:var(--space-3);margin-bottom:var(--space-3)">${highlight(lead, 0, pictures?.get(lead.id))}${
     rest.length > 0
-      ? `<div class="inf-grid" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));column-gap:var(--space-4)">${rest
+      ? `<div class="miko-grid" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));column-gap:var(--space-4)">${rest
           .map((entry, index) => highlight(entry, index + 1, pictures?.get(entry.id)))
           .join("")}</div>`
       : ""
@@ -163,13 +163,13 @@ function highlightsBlock(
 }
 
 function changeItem(entry: NoteEntry): string {
-  return `<li><strong>${escapeHtml(entry.title)}</strong> <small class="inf-mono inf-muted">${KIND_LABEL[entry.kind]}</small>${
+  return `<li><strong>${escapeHtml(entry.title)}</strong> <small class="miko-mono miko-muted">${KIND_LABEL[entry.kind]}</small>${
     entry.body ? `<br>${escapeHtml(entry.body)}` : ""
   }</li>`;
 }
 
 function group(heading: string, entries: NoteEntry[]): string {
-  return `<details open><summary>${heading} <span class="inf-muted">· ${count(entries.length, "change", "changes")}</span></summary><ul>${entries
+  return `<details open><summary>${heading} <span class="miko-muted">· ${count(entries.length, "change", "changes")}</span></summary><ul>${entries
     .map(changeItem)
     .join("")}</ul></details>`;
 }
@@ -204,7 +204,7 @@ function allChanges(selection: Selection, open: boolean): string {
     areaGroups(selection.releases.flatMap((release) => release.entries)),
     ...selection.recovered.map(
       (gap) =>
-        `<details open><summary>Earlier, now verified: ${escapeHtml(gap.from ? versionName(gap.from) : "an earlier version")} to ${escapeHtml(versionName(gap.to))} <span class="inf-muted">· ${count(gap.entries.length, "change", "changes")}</span></summary>${areaGroups(gap.entries)}</details>`,
+        `<details open><summary>Earlier, now verified: ${escapeHtml(gap.from ? versionName(gap.from) : "an earlier version")} to ${escapeHtml(versionName(gap.to))} <span class="miko-muted">· ${count(gap.entries.length, "change", "changes")}</span></summary>${areaGroups(gap.entries)}</details>`,
     ),
   ];
   return `<details${open ? " open" : ""}><summary>All ${count(total, "change", "changes")}</summary>${groups.join("")}</details>`;
@@ -220,7 +220,7 @@ const STAR_GLYPH =
  * in its own language (docs/i18n.md, "Saved facts").
  */
 function starAskPanel(): string {
-  return `<div class="inf-panel" data-star-ask="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)"><div style="flex:1 1 18rem;min-width:0">${saidMark(said("starAskLabel"), "h6", 'style="margin:0 0 var(--space-1)"')}${saidMark(said("starAskWords"), "p", 'style="margin:0"')}</div><a href="${STAR_PAGE_URL}" style="display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--fg-1);font-weight:500;line-height:1;text-decoration:none;border:1px solid var(--line-2);border-radius:var(--radius-m);padding:9px 16px">${STAR_GLYPH}${saidMark(said("starAskButton"))}</a></div>`;
+  return `<div class="miko-panel" data-star-ask="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)"><div style="flex:1 1 18rem;min-width:0">${saidMark(said("starAskLabel"), "h6", 'style="margin:0 0 var(--space-1)"')}${saidMark(said("starAskWords"), "p", 'style="margin:0"')}</div><a href="${STAR_PAGE_URL}" style="display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--fg-1);font-weight:500;line-height:1;text-decoration:none;border:1px solid var(--line-2);border-radius:var(--radius-m);padding:9px 16px">${STAR_GLYPH}${saidMark(said("starAskButton"))}</a></div>`;
 }
 
 /**
@@ -263,7 +263,7 @@ export function renderNote(input: NoteInput): NoteText {
         `The notes this version carries could not be read, so I cannot show what changed${previous ? ` since ${previous}` : ""}.`,
       ),
       "<p>The app is ready to use. Closing this note keeps it closed.</p>",
-      `<p class="inf-muted">Incomplete history · your work remains available</p>`,
+      `<p class="miko-muted">Incomplete history · your work remains available</p>`,
     );
     return { title: "Your app is updated", body: parts.join("") };
   }
@@ -283,7 +283,7 @@ export function renderNote(input: NoteInput): NoteText {
     );
   if (selection.diverged)
     parts.push(
-      `<p class="inf-muted">${capitalized(previous)} had changes this version does not include. Only the changes in this version are listed.</p>`,
+      `<p class="miko-muted">${capitalized(previous)} had changes this version does not include. Only the changes in this version are listed.</p>`,
     );
 
   if (listed.length === 0) {
@@ -292,12 +292,12 @@ export function renderNote(input: NoteInput): NoteText {
       promoted
         ? "<p>The same changes you had in alpha, now released as stable.</p>"
         : "<p>Nothing in this version is new to you.</p>",
-      `<div class="inf-panel"><h3>No new changes</h3><p>${
+      `<div class="miko-panel"><h3>No new changes</h3><p>${
         promoted
           ? "This promotion does not repeat your alpha’s notes."
           : "Every change it carries was in the version you last opened or in an earlier note."
       }</p></div>`,
-      `<p class="inf-muted">${
+      `<p class="miko-muted">${
         selection.coverage === "complete"
           ? `Verified ${promoted ? "promotion" : "update"} · no repeated changes`
           : "Incomplete history · your work remains available"
@@ -315,7 +315,7 @@ export function renderNote(input: NoteInput): NoteText {
     highlightsBlock(top, input.pictures),
     input.starAsk ? starAskPanel() : "",
     allChanges(selection, top.length === 0),
-    `<p class="inf-muted">${
+    `<p class="miko-muted">${
       selection.coverage === "complete"
         ? "Notes carried in this version · available offline"
         : "Incomplete history · available offline"

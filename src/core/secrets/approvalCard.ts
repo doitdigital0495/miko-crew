@@ -221,16 +221,16 @@ export function brokerCheckedFacts(
  * The rule a window adds to a use card to leave out the lines for allows it
  * does not offer: the lasting ones but Allow for this task where it signs
  * that too, every lasting one where it allows one use, every one where it
- * allows none. Each outranks the card's own `dl.inf-asks-buttons` rules
+ * allows none. Each outranks the card's own `dl.miko-asks-buttons` rules
  * (0,2,1 and 0,2,2), whatever order the window adds it in.
  */
 export function secretAllowLinesHidden(offers: "task" | "once" | "none"): string {
   const hidden =
     offers === "task"
-      ? '.secret-request dl.inf-asks-buttons > [data-secret-allow="lasting"]:not([data-secret-task])'
+      ? '.secret-request dl.miko-asks-buttons > [data-secret-allow="lasting"]:not([data-secret-task])'
       : offers === "once"
-        ? '.secret-request dl.inf-asks-buttons > [data-secret-allow="lasting"]'
-        : ".secret-request dl.inf-asks-buttons[aria-label]";
+        ? '.secret-request dl.miko-asks-buttons > [data-secret-allow="lasting"]'
+        : ".secret-request dl.miko-asks-buttons[aria-label]";
   return `${hidden} { display:none; }`;
 }
 
@@ -345,11 +345,11 @@ export function secretApprovalBody(
     .secret-request-deep dd { font-size:var(--text-sm); color:var(--fg-2); }
     .secret-request-deep code { color:var(--fg-2); }
     .secret-request-deep + p { margin:8px 0 0; font-size:var(--text-sm); color:var(--fg-2); }
-    .secret-request dl.inf-asks-buttons { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:var(--space-1); margin:var(--space-4) 0 var(--space-2); }
-    .secret-request dl.inf-asks-buttons > div { display:contents; }
+    .secret-request dl.miko-asks-buttons { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:var(--space-1); margin:var(--space-4) 0 var(--space-2); }
+    .secret-request dl.miko-asks-buttons > div { display:contents; }
     .secret-request-none { margin:var(--space-4) 0 var(--space-2); }
-    .secret-request dl.inf-asks-buttons dt { font-size:var(--text-sm); font-weight:500; color:var(--fg-1); }
-    .secret-request dl.inf-asks-buttons dd { font-size:var(--text-sm); color:var(--fg-2); }
+    .secret-request dl.miko-asks-buttons dt { font-size:var(--text-sm); font-weight:500; color:var(--fg-1); }
+    .secret-request dl.miko-asks-buttons dd { font-size:var(--text-sm); color:var(--fg-2); }
     @media (max-width:480px) {
       .secret-request dl > div { grid-template-columns:minmax(0,1fr); row-gap:2px; }
       .secret-request-as { display:block; margin-inline-start:0; }
@@ -369,8 +369,8 @@ export function secretApprovalBody(
     ${
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm)}</p>`
-        : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+        : `<dl class="miko-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
+    <p class="miko-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }
@@ -389,7 +389,7 @@ export function secretNotStartedBody(
   const rows = uses.map((use) => {
     const where = use.computer ? ` · ${text(SECRET_ROWS_WORDS.on(use.computer))}` : "";
     const names = use.secrets.map((ref) => text(secretName(identities, ref))).join(", ");
-    return `<li data-secret-row="${text(use.request)}"><b>${names}</b> · <code>${text(secretProgramName(use.program))}</code>${where}<br><span class="inf-muted">“${text(use.reason)}”</span></li>`;
+    return `<li data-secret-row="${text(use.request)}"><b>${names}</b> · <code>${text(secretProgramName(use.program))}</code>${where}<br><span class="miko-muted">“${text(use.reason)}”</span></li>`;
   });
   return `<p>${text(says)}</p><ul aria-label="${text(SECRET_APPROVAL_CARD_WORDS.listRequest)}">${rows.join("")}</ul>`;
 }
@@ -442,7 +442,7 @@ export type SecretRow = { use: Use; ask: SecretAsk; joined: boolean };
  * first, each with what runs and where, the secrets and the variables they go
  * in as, the crewmate's reason and its task, and an Allow box ticked as the
  * card comes; every checked fact one click deeper on its row; the tally under
- * the rows counts the ticked ones (`.inf-asks` in the frame stylesheet). One
+ * the rows counts the ticked ones (`.miko-asks` in the frame stylesheet). One
  * line beside each button's name says what it does to the rows, then one
  * muted line on the one confirmation. `buttons` names the lasting buttons the
  * card offers, each only when every row offers it.
@@ -481,15 +481,15 @@ export function secretRowsBody(
       ),
     ].join("");
     return [
-      `<li class="inf-ask" data-secret-row="${text(use.request)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<code class="inf-ask-name inf-ask-call">${text(runWords(run))}</code>`,
-      joined ? `<span class="inf-ask-joined">${text(words.joined)}</span>` : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(secretRowField(use.request))}" value="${SECRET_ROW_VALUE}" checked> ${text(words.allow)}</label>`,
+      `<li class="miko-ask" data-secret-row="${text(use.request)}">`,
+      '<div class="miko-ask-head">',
+      `<span class="miko-ask-n">${index + 1}</span>`,
+      `<code class="miko-ask-name miko-ask-call">${text(runWords(run))}</code>`,
+      joined ? `<span class="miko-ask-joined">${text(words.joined)}</span>` : "",
+      `<label class="miko-ask-out"><input type="checkbox" name="${text(secretRowField(use.request))}" value="${SECRET_ROW_VALUE}" checked> ${text(words.allow)}</label>`,
       "</div>",
       `<ul class="secret-row-secrets" aria-label="${text(card.listSecrets)}">${secrets}</ul>`,
-      `<p class="inf-ask-why">“${text(use.reason)}”</p>`,
+      `<p class="miko-ask-why">“${text(use.reason)}”</p>`,
       `<p class="secret-row-task">${text(ask.task ? words.askedBy(ask.task) : card.askedApp)}${run.kind === "program" && run.computer ? ` · ${text(words.on(run.computer))}` : ""}</p>`,
       `<details class="secret-row-checked"><summary>${text(card.checked)}</summary><dl class="secret-request-deep" aria-label="${text(card.listChecked)}">${checked}</dl></details>`,
       "</li>",
@@ -511,7 +511,7 @@ export function secretRowsBody(
     .secret-request [role="status"] { margin:0 0 var(--space-3); color:var(--fg-1); }
     .secret-request b { font-weight:500; color:var(--fg-1); }
     .secret-request code { font-family:var(--font-mono); font-size:var(--text-sm); color:var(--fg-1); }
-    .secret-request .inf-ask-call { white-space:normal; overflow-wrap:anywhere; }
+    .secret-request .miko-ask-call { white-space:normal; overflow-wrap:anywhere; }
     .secret-row-secrets { list-style:none; margin:var(--space-1) 0 0; padding:0; display:grid; row-gap:2px; font-size:var(--text-sm); }
     .secret-request-as { margin-inline-start:6px; color:var(--fg-3); }
     .secret-row-task { margin:var(--space-1) 0 0; font-size:var(--text-sm); color:var(--fg-3); }
@@ -521,7 +521,7 @@ export function secretRowsBody(
     .secret-request-deep > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); column-gap:var(--space-4); align-items:baseline; }
     .secret-request-deep dt { font-size:var(--text-sm); color:var(--fg-3); }
     .secret-request-deep dd { margin:0; min-width:0; font-size:var(--text-sm); color:var(--fg-2); overflow-wrap:anywhere; }
-    .secret-request dl.inf-asks-buttons { margin:var(--space-3) 0 var(--space-2); }
+    .secret-request dl.miko-asks-buttons { margin:var(--space-3) 0 var(--space-2); }
     .secret-request-none { margin:var(--space-4) 0 var(--space-2); }
     @media (max-width:480px) {
       .secret-request-deep > div { grid-template-columns:minmax(0,1fr); row-gap:2px; }
@@ -531,13 +531,13 @@ export function secretRowsBody(
   <div class="secret-request secret-rows">
     ${notice ? `<p role="status">${text(notice)}</p>` : ""}
     <p>${text(words.lead)}</p>
-    <ol class="inf-asks" aria-label="${text(card.listRequest)}">${drawn.join("")}<li class="inf-asks-tally" data-of="${text(words.of)}" data-ticked="${text(words.ticked)}"></li></ol>
-    <p class="inf-muted">${text(card.never)}</p>
+    <ol class="miko-asks" aria-label="${text(card.listRequest)}">${drawn.join("")}<li class="miko-asks-tally" data-of="${text(words.of)}" data-ticked="${text(words.ticked)}"></li></ol>
+    <p class="miko-muted">${text(card.never)}</p>
     ${
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm)}</p>`
-        : `<dl class="inf-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="inf-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+        : `<dl class="miko-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
+    <p class="miko-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

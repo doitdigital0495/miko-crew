@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "subscriptions",
       "title": "Custom connections check up to four models at once",
-      "body": "Saving a Custom API connection with many models is faster: Infinitary checks up to four models at once, and the line beside Save counts finished models, such as Checking 14 of 40. A server on this computer still gets one check at a time. If the server says it has too many requests, Infinitary slows to one model at a time, waits as long as it asks, up to a minute, and tries that model again. A model that took too long beside others is tried once more on its own. Checking a saved connection again works the same way.",
+      "body": "Saving a Custom API connection with many models is faster: Miko Crew checks up to four models at once, and the line beside Save counts finished models, such as Checking 14 of 40. A server on this computer still gets one check at a time. If the server says it has too many requests, Miko Crew slows to one model at a time, waits as long as it asks, up to a minute, and tries that model again. A model that took too long beside others is tried once more on its own. Checking a saved connection again works the same way.",
       "picture": {
         "dark": "custom-checks-several-at-once-dark.webp",
         "light": "custom-checks-several-at-once-light.webp",

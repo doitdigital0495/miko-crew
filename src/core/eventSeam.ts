@@ -87,7 +87,7 @@ export function createEventSeam(options: {
     observeEvent(event);
     hearUsageReport(event);
     crewLive.apply(event);
-    emit("inf:event", event);
+    emit("miko:event", event);
     // After the start reached every window, so its note follows the crewmate.
     if (event.type === "task_started") crewmateStarted(event.taskId);
   };

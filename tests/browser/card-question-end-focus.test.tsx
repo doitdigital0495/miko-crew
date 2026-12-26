@@ -41,8 +41,8 @@ test("only the person's own Enter past a card's last question moves focus onto i
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const saved = home["inf:cards:drafts"];
-  bridge.answer("inf:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
+  const saved = home["miko:cards:drafts"];
+  bridge.answer("miko:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
   await openSize();
   await openWindow(bridge);
   const frame = await bodyDrawn(TITLE);

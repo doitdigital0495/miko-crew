@@ -1,3 +1,4 @@
+import { SPELLINGS } from "@shared/codeNames";
 import { isSafeCardHref } from "@shared/linkify";
 import { ElementType, parseDocument } from "htmlparser2";
 
@@ -5,7 +6,7 @@ import { ElementType, parseDocument } from "htmlparser2";
  * The "How to get it" part of an ask to keep a secret (docs/secrets.md,
  * "Asking to keep a secret"; INF-5516's plan with the captain's write-in):
  * an HTML fragment the asker designs, such as numbered steps, a table of
- * scopes or a folded section, drawn on Infinitary's own card. The asker
+ * scopes or a folded section, drawn on Miko Crew's own card. The asker
  * chooses its shape; the host only checks closed facts about it and draws
  * it again from its parsed elements, never the asker's own string:
  *
@@ -71,7 +72,11 @@ const ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   figcaption: [],
 };
 /** The frame stylesheet's layout classes (`frameStylesheet.ts`); none of them draws a host line. */
-const CLASSES = new Set(["inf-mono", "inf-muted", "inf-row", "inf-grid", "inf-panel"]);
+const CLASSES = new Set(
+  SPELLINGS.flatMap((spelling) =>
+    ["mono", "muted", "row", "grid", "panel"].map((name) => `${spelling}-${name}`),
+  ),
+);
 const VOID = new Set(["br", "hr"]);
 /** Attributes whose value is a small whole number, or none at all. */
 const NUMBERED = new Set(["colspan", "rowspan"]);

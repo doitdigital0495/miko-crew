@@ -43,7 +43,7 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
   let workspace: string;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-cards-");
+    const userDataDir = scratchDir("miko-crew-e2e-panel-cards-");
     workspace = join(userDataDir, "fleet", "personal");
     mkdirSync(workspace, { recursive: true });
     cpSync(FIXTURE, join(workspace, PANEL), { recursive: true });
@@ -193,7 +193,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
   let source: string;
 
   test.beforeEach(async () => {
-    source = join(scratchDir("infinitary-e2e-panel-cards-source-"), PANEL);
+    source = join(scratchDir("miko-crew-e2e-panel-cards-source-"), PANEL);
     cpSync(FIXTURE, source, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(source, "manifest.json"), "utf8"));
     writeFileSync(
@@ -250,7 +250,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
       await expect(promptInput(page)).toBeFocused();
       await page.evaluate(
         (extensionId) =>
-          window.infinitary.plugins.db.request({
+          window.mikocrew.plugins.db.request({
             op: "set",
             extensionId,
             key: "raise",

@@ -55,18 +55,18 @@ test("Outlook setup validates single tenant and client ID, submits without clien
     integrations: [],
     addable: [{ kind: "mcp", name: "MCP server" }],
   };
-  bridge.answer("inf:integrations:list", () => view);
-  bridge.answer("inf:integrations:add", () => {
+  bridge.answer("miko:integrations:list", () => view);
+  bridge.answer("miko:integrations:add", () => {
     view = { ...view, integrations: [OUTLOOK_ROW] };
-    bridge.push("inf:integrations", view);
+    bridge.push("miko:integrations", view);
     return { id: OUTLOOK_ROW.id, view };
   });
-  bridge.answer("inf:integrations:remove", () => {
+  bridge.answer("miko:integrations:remove", () => {
     view = { ...view, integrations: [] };
-    bridge.push("inf:integrations", view);
+    bridge.push("miko:integrations", view);
     return view;
   });
-  bridge.answer("inf:app:open-external", () => ({ ok: true }));
+  bridge.answer("miko:app:open-external", () => ({ ok: true }));
 
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -96,7 +96,7 @@ test("Outlook setup validates single tenant and client ID, submits without clien
   await expect.element(form.getByText(/keeps your Microsoft sign-in in Secrets/i)).toBeVisible();
   expect((form.element() as HTMLElement).innerText).not.toMatch(/\btoken\b/i);
   await userEvent.click(form.getByRole("button", { name: "Open Microsoft Entra", exact: true }));
-  expect(bridge.requests("inf:app:open-external")).toContainEqual([OUTLOOK_ENTRA_REGISTER_PAGE]);
+  expect(bridge.requests("miko:app:open-external")).toContainEqual([OUTLOOK_ENTRA_REGISTER_PAGE]);
   const connectBtn = form.getByRole("button", { name: "Connect", exact: true });
   await expect.element(connectBtn).toBeDisabled();
 
@@ -140,8 +140,8 @@ test("Outlook setup validates single tenant and client ID, submits without clien
   await expect.element(connectBtn).toBeEnabled();
   await userEvent.click(connectBtn);
 
-  await expect.poll(() => bridge.requests("inf:integrations:add").length).toBe(1);
-  const [serverArg, howArg] = bridge.requests("inf:integrations:add")[0] as [
+  await expect.poll(() => bridge.requests("miko:integrations:add").length).toBe(1);
+  const [serverArg, howArg] = bridge.requests("miko:integrations:add")[0] as [
     { name: string; runs: string },
     { signIn?: boolean; app?: { clientId?: string; clientSecret?: string } },
   ];
@@ -161,10 +161,10 @@ test("Outlook setup validates single tenant and client ID, submits without clien
   // Removing Outlook surfaces the Microsoft consent revocation notice and opens revocation link.
   await userEvent.click(page.getByRole("button", { name: "Outlook actions" }));
   await userEvent.click(page.getByRole("menuitem", { name: "Remove" }));
-  await expect.poll(() => bridge.requests("inf:integrations:remove").length).toBe(1);
+  await expect.poll(() => bridge.requests("miko:integrations:remove").length).toBe(1);
 
   const revokeBtn = page.getByRole("button", { name: "Open Microsoft consent settings" });
   await expect.element(revokeBtn).toBeVisible();
   await userEvent.click(revokeBtn);
-  expect(bridge.requests("inf:app:open-external")).toContainEqual([OUTLOOK_WORK_REVOKE_PAGE]);
+  expect(bridge.requests("miko:app:open-external")).toContainEqual([OUTLOOK_WORK_REVOKE_PAGE]);
 });

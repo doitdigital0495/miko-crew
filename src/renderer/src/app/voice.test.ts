@@ -15,7 +15,7 @@ describe('microphone access lines under the input (docs/composer.md, "Voice")', 
   beforeEach(() => {
     access = "granted";
     micAccess = vi.fn(async () => ({ access }));
-    vi.stubGlobal("window", { infinitary: { voice: { micAccess } } });
+    vi.stubGlobal("window", { mikocrew: { voice: { micAccess } } });
     start = vi.spyOn(voiceController, "start").mockImplementation(
       () =>
         new Promise<void>((resolve, reject) => {

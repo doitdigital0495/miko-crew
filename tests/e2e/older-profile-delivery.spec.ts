@@ -458,7 +458,7 @@ async function deliveryAsRead(
   keys: Record<keyof typeof DELIVERY_FIELDS, string>,
 ) {
   const details = await app.page.evaluate(
-    (ids) => Promise.all(ids.map((id) => window.infinitary.tasks.detail(id))),
+    (ids) => Promise.all(ids.map((id) => window.mikocrew.tasks.detail(id))),
     [DELIVERED.merged, DELIVERED.held],
   );
   const shown = Object.fromEntries(
@@ -509,7 +509,7 @@ async function deliveryAsRead(
  * Prerequisites: the hermetic launcher and local git. Shared resources: none.
  */
 test("change evidence and permissions an older release saved read the same after the upgrade, and no kept merge is sent twice", async () => {
-  const userDataDir = scratchDir("infinitary-upgraded-delivery-");
+  const userDataDir = scratchDir("miko-crew-upgraded-delivery-");
   const project = seedChartProject(userDataDir);
   const github = await startGitHubStub();
   for (const [role, number] of Object.entries(CHART_PULLS)) {
@@ -589,7 +589,7 @@ test("change evidence and permissions an older release saved read the same after
 
     await test.step("upgrade: the unanswered merge is read back, never sent again", async () => {
       const task = () =>
-        app?.page.evaluate((id) => window.infinitary.tasks.detail(id), DELIVERED.unanswered);
+        app?.page.evaluate((id) => window.mikocrew.tasks.detail(id), DELIVERED.unanswered);
       await expect.poll(task).toMatchObject({ status: "done", closedReason: "merged" });
       expect(mergesOf("unanswered")).toEqual([]);
       expect(
@@ -603,9 +603,7 @@ test("change evidence and permissions an older release saved read the same after
       await expect.poll(() => mergesOf("pending").length).toBe(1);
       expect(mergesOf("pending")[0]?.sha).toBe(project.branches.pending.head);
       await expect
-        .poll(() =>
-          app?.page.evaluate((id) => window.infinitary.tasks.detail(id), DELIVERED.pending),
-        )
+        .poll(() => app?.page.evaluate((id) => window.mikocrew.tasks.detail(id), DELIVERED.pending))
         .toMatchObject({ status: "done", closedReason: "merged" });
       await expect
         .poll(

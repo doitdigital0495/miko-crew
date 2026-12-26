@@ -63,7 +63,7 @@ describe("the Briefing of an upgrade", () => {
 
   it("is titled with the version it covers and opens on the range, the current version lit", () => {
     expect(title).toBe("What’s new in stable 0.1.27");
-    expect(body.startsWith('<p class="inf-mono inf-muted"')).toBe(true);
+    expect(body.startsWith('<p class="miko-mono miko-muted"')).toBe(true);
     const range = all(body, "p")[0];
     expect(range).toBe("Stable 0.1.25 → Stable 0.1.27");
     expect(body).toContain('<span style="color:var(--accent)">Stable 0.1.27</span>');
@@ -79,7 +79,7 @@ describe("the Briefing of an upgrade", () => {
     const section = highlightsOf(body);
     expect(all(section, "h6")).toEqual(["01 / Added · Cards", "02 / Fixed · Tasks"]);
     expect(all(section, "h3")).toEqual(["Change change-d", "Change change-c"]);
-    const [lead, grid] = section.split('<div class="inf-grid"');
+    const [lead, grid] = section.split('<div class="miko-grid"');
     expect(all(lead ?? "", "h3")).toEqual(["Change change-d"]);
     expect(all(grid ?? "", "h3")).toEqual(["Change change-c"]);
   });
@@ -111,7 +111,7 @@ describe("the Briefing of an upgrade", () => {
     expect(all(body, "p").slice(-3)).toEqual([
       "Notes carried in this version · available offline",
       "You can read this again from What’s New in the Help menu.",
-      "Infinitary is on X: follow @getinfinitary for news between releases.",
+      "Miko Crew is on X: follow @getinfinitary for news between releases.",
     ]);
   });
 
@@ -228,11 +228,11 @@ describe("hero pictures", () => {
     ["change-c", pair("c", "The c view")],
   ]);
   const section = highlightsOf(note("0.1.25", "0.1.27", {}, pictures).body);
-  const [lead = "", side = ""] = section.split('<div class="inf-grid"');
+  const [lead = "", side = ""] = section.split('<div class="miko-grid"');
   const images = (html: string) => [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
 
   it("rides the note as both themes' pictures, each marked with its theme, sized from its header", () => {
-    expect(images(lead).map((tag) => /data-inf-theme="(\w+)"/.exec(tag)?.[1])).toEqual([
+    expect(images(lead).map((tag) => /data-miko-theme="(\w+)"/.exec(tag)?.[1])).toEqual([
       "dark",
       "light",
     ]);
@@ -313,9 +313,9 @@ describe("the star ask", () => {
   it("sits between the highlights and the full list, its button a link to the project's page", () => {
     const body = withAsk("0.1.25", "0.1.27", true);
     const panel =
-      /<div class="inf-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
+      /<div class="miko-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
     expect(text(panel)).toBe(
-      "Open sourceInfinitary is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
+      "Open sourceMiko Crew is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
     expect(panel).toContain('<a href="https://github.com/infinitary-labs/infinitary-apps"');
     const at = body.indexOf(panel);
@@ -335,14 +335,14 @@ describe("the line about the account on X", () => {
   it("links only the account's handle, the words around it in the reader's language", () => {
     const { body } = note("0.1.25", "0.1.27");
     const line =
-      /<p>(<span data-inf-said[^>]*>[^<]*<\/span>)<a href="([^"]*)">([^<]*)<\/a>(<span data-inf-said[^>]*>[^<]*<\/span>)<\/p>$/.exec(
+      /<p>(<span data-miko-said[^>]*>[^<]*<\/span>)<a href="([^"]*)">([^<]*)<\/a>(<span data-miko-said[^>]*>[^<]*<\/span>)<\/p>$/.exec(
         body,
       );
     expect(line?.[2]).toBe("https://x.com/getinfinitary");
     expect(line?.[3]).toBe("@getinfinitary");
     const german = inLanguage("de", () => wordSaidMarks(line?.[0] ?? ""));
     expect(text(german)).toBe(
-      "Infinitary ist auf X: Folge @getinfinitary für Neuigkeiten zwischen den Releases.",
+      "Miko Crew ist auf X: Folge @getinfinitary für Neuigkeiten zwischen den Releases.",
     );
   });
 

@@ -43,7 +43,7 @@ import { cardReply, shownCard, shownEntry } from "./stack";
 // Shared resources: none beyond its own scratch folders.
 test("words typed beside Merge reach the first mate once, and the task it starts names the card", async () => {
   test.setTimeout(3 * 60_000);
-  const userDataDir = scratchDir("infinitary-merge-words-");
+  const userDataDir = scratchDir("miko-crew-merge-words-");
   const dir = join(userDataDir, "meterlab");
   // The seed's git reads none of this computer's settings: no system, global or inherited -c ones.
   const git = (...args: string[]) =>
@@ -85,7 +85,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
       await expect(shown).toBeVisible({ timeout: 60_000 });
       await shown.locator("[data-card-title]").click();
     });
-    const listed = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const listed = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (one) => one.title === RETURNING_MERGE_TITLE,
     );
     const merge = listed?.actions.find((action) => action.effect?.kind === "merge");
@@ -116,7 +116,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
 
     await test.step("the first mate's start names the merge card, with the Merge choice and the words", async () => {
       const started = async () =>
-        (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+        (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
           (row) => row.title === MERGE_WORDS_TASK_TITLE,
         );
       await expect.poll(started, { timeout: 60_000 }).toBeDefined();
@@ -151,7 +151,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
             raw.includes(MERGE_WORDS_ASK),
         );
       expect(crewHeard).toEqual([]);
-      const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+      const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
       expect(
         detail.events.filter(
           (event) => event.kind === "steered" && event.text.includes(MERGE_WORDS_ASK),

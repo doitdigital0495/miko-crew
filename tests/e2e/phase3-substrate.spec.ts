@@ -70,7 +70,7 @@ let launched: LaunchedApp;
 let registeredRepo: string;
 
 function initGitRepo(): string {
-  const dir = scratchDir("infinitary-repo-");
+  const dir = scratchDir("miko-crew-repo-");
   const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
   git("init", "--initial-branch=main");
   git("config", "user.name", "Test");
@@ -158,7 +158,7 @@ test("creates and clones projects inside the app-owned fleet root", async () => 
   await addFromSetupCard(page, basename(origin));
   await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(before + 2);
 
-  const repos = await page.evaluate(() => window.infinitary.repos.list());
+  const repos = await page.evaluate(() => window.mikocrew.repos.list());
   expect(repos.find((repo) => repo.name === "zephyr")).toMatchObject({
     setupKind: "init",
     delivery: "local-only",
@@ -176,7 +176,7 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
   test.setTimeout(3 * 60_000);
   // A project of its own, set up the way Settings' "Folder on this Mac" does.
   const repo = initGitRepo();
-  await page.evaluate((path) => window.infinitary.repos.setup({ kind: "adopt", path }), repo);
+  await page.evaluate((path) => window.mikocrew.repos.setup({ kind: "adopt", path }), repo);
   const repoName = repo.split("/").at(-1) as string;
 
   await test.step("two commissioned tasks on the project get separate worktrees", async () => {
@@ -262,10 +262,10 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
       .poll(
         async () =>
           await page.evaluate(async (name) => {
-            const repos = await window.infinitary.repos.list();
+            const repos = await window.mikocrew.repos.list();
             const id = repos.find((repo) => repo.name === name)?.id ?? "";
-            await window.infinitary.repos.configure(id, { autonomy: true });
-            return (await window.infinitary.repos.list()).find((repo) => repo.id === id)?.autonomy;
+            await window.mikocrew.repos.configure(id, { autonomy: true });
+            return (await window.mikocrew.repos.list()).find((repo) => repo.id === id)?.autonomy;
           }, repoName),
         { timeout: 10_000 },
       )

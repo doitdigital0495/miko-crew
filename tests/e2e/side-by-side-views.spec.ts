@@ -87,7 +87,7 @@ const stepView = (app: ElectronApplication, page: Page, side: "left" | "right") 
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("a wide window walks the list, the card and the conversation as columns, and Esc goes back the way it came", async ({}) => {
-  const userDataDir = scratchDir("infinitary-side-by-side-");
+  const userDataDir = scratchDir("miko-crew-side-by-side-");
   seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -149,7 +149,7 @@ test("a wide window walks the list, the card and the conversation as columns, an
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("a wider window stands all three columns, a maximized card covers them, and the switch in Appearance keeps one view", async ({}) => {
-  const userDataDir = scratchDir("infinitary-side-by-side-three-");
+  const userDataDir = scratchDir("miko-crew-side-by-side-three-");
   seed(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -236,7 +236,7 @@ test("a wider window stands all three columns, a maximized card covers them, and
     await expect
       .poll(
         async () =>
-          (await page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .sideBySideViews,
       )
       .toBe(false);

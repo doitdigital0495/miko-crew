@@ -118,15 +118,15 @@ async function barrier(page: Page, text: string): Promise<void> {
 }
 
 const cardTitles = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+  (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
 const notices = async (page: Page) =>
-  (await page.evaluate(() => window.infinitary.cards.list())).filter((card) =>
+  (await page.evaluate(() => window.mikocrew.cards.list())).filter((card) =>
     card.id.startsWith("card-ask-"),
   );
 
 /** One journey's app, its read-only view of the task record, and its kept turn order. */
 async function launch(name: string) {
-  const userDataDir = scratchDir(`infinitary-asked-answer-${name}-`);
+  const userDataDir = scratchDir(`miko-crew-asked-answer-${name}-`);
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor: build it only before launch.
   const tasks = new TaskService({ db });
@@ -252,7 +252,7 @@ test("a question the reader never answers keeps the message waiting until the re
     await waitForFirstmateIdle(page);
     expect(retriesFor(app, words)).toEqual([]);
     expect(await notices(page)).toEqual([]);
-    const note = (await page.evaluate(() => window.infinitary.cards.list())).find(
+    const note = (await page.evaluate(() => window.mikocrew.cards.list())).find(
       (card) => card.title === noteTitle,
     );
     // The captain's Got it on that note accepts it as the message's answer.

@@ -6,9 +6,9 @@ import { NPM_REGISTRY, parseInstallEntry } from "./installSources";
 // "Install sources", spells them; an entry this version cannot read allows nothing.
 describe("an install source entry as an administrator writes it", () => {
   it("reads each kind the page spells", () => {
-    expect(parseInstallEntry("folder:/Library/Infinitary/Approved")).toEqual({
+    expect(parseInstallEntry("folder:/Library/MikoCrew/Approved")).toEqual({
       kind: "folder",
-      path: "/Library/Infinitary/Approved",
+      path: "/Library/MikoCrew/Approved",
     });
     expect(parseInstallEntry("folder:C:\\ProgramData\\Infinitary\\Approved")).toEqual({
       kind: "folder",

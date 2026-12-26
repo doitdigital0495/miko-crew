@@ -41,7 +41,7 @@ beforeEach(() => {
   minimize = vi.fn(async () => ({ ok: true }));
   list = vi.fn(async () => stackThere);
   reply = vi.fn(async (cardId: string) => ({ cardId, messages: [] }));
-  vi.stubGlobal("window", { infinitary: { cards: { minimize, list, reply } } });
+  vi.stubGlobal("window", { mikocrew: { cards: { minimize, list, reply } } });
 });
 
 afterEach(() => {

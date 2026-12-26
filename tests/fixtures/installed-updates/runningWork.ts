@@ -8,7 +8,7 @@ import {
   sendCustomStream,
 } from "../../helpers/customApiDialect";
 
-const prompt = "Keep working on the installation guide while I update Infinitary.";
+const prompt = "Keep working on the installation guide while I update Miko Crew.";
 const modelId = "installer-verification";
 
 /** The phase the fixture reaches once the app has taken its active-work message. */
@@ -77,7 +77,7 @@ export async function runningWorkFixture(
             (
               window as unknown as { __installerWorkPhase: (next: string) => Promise<void> }
             ).__installerWorkPhase(next);
-          const api = window.infinitary;
+          const api = window.mikocrew;
           await checkpoint("Reviewing the local connection");
           const review = await api.accounts.custom.review(baseUrl, "local");
           await checkpoint("Preparing the local connection");

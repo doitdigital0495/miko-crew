@@ -26,14 +26,14 @@ const WORDS = {
 
 test("a Spanish thread's author labels stay clear of their words", async () => {
   const seeded = subscribed(await seededHome(WORDS));
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
+    "miko:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
   };
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("miko:cards:seen-update", { ok: true });
   await page.viewport(1280, 820);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

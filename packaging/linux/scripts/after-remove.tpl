@@ -54,7 +54,7 @@ case "$1" in
         for RULE in /etc/sudoers.d/infinitary-*; do
             [ -f "$RULE" ] || continue
             case "$(head -n 1 "$RULE")" in
-                '# Infinitary: updates with no password for '*) rm -f "$RULE" ;;
+                '# Miko Crew: updates with no password for '*) rm -f "$RULE" ;;
             esac
         done
         ;;

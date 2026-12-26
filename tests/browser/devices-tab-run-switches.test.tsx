@@ -48,11 +48,11 @@ function switchOf(id: string, role: string): HTMLElement | null {
 
 async function opened() {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:list", [BOX, LEAVING]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:standby:list", {
+  bridge.answer("miko:devices:list", [BOX, LEAVING]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:standby:list", {
     standbys: [
       { deviceId: "box", state: "in-sync", copyAt: LISTED_AT },
       { deviceId: "leaving", state: "away", copyAt: LISTED_AT },
@@ -79,7 +79,7 @@ test("a computer that only keeps a copy says so and asks to be removed, and one 
   expect(asked.textContent).toContain(
     m.settingsDevicesLastAbilityAsk({ device: deviceLabel(BOX) }),
   );
-  expect(bridge.requests("inf:standby:name")).toEqual([]);
+  expect(bridge.requests("miko:standby:name")).toEqual([]);
 
   // Section: a computer being removed keeps Can run and Runs off and fixed, and opens no move.
   await userEvent.keyboard("{Escape}");
@@ -94,5 +94,5 @@ test("a computer that only keeps a copy says so and asks to be removed, and one 
   (switchOf("leaving", "runs") as HTMLElement).focus();
   await userEvent.keyboard(" ");
   expect(document.querySelector('[data-home-move="leaving"]')).toBeNull();
-  expect(bridge.requests("inf:home-move:ready")).toEqual([]);
+  expect(bridge.requests("miko:home-move:ready")).toEqual([]);
 });

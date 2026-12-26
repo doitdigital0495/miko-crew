@@ -96,7 +96,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
       dispatched = true;
     });
     reader.receive({
-      processImagePath: "/Applications/Infinitary.app/Infinitary",
+      processImagePath: "/Applications/Infinitary.app/MikoCrew",
       eventMessage:
         "flushing changes: {\n    contentsMask: 0x8; keyCommandsRegistrations: [environment: keyboardFocus; token: 0x187EFC0B; keyCommands: 33];\n}",
     });
@@ -792,7 +792,7 @@ const springBoard =
 const bridge =
   "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/usr/libexec/CoreSimulatorBridge";
 const phoneApp =
-  "/Users/example/Library/Developer/CoreSimulator/Devices/5D169FC6-C093-46B6-A7D6-B5B9043FD9C3/data/Containers/Bundle/Application/132FC910-FF03-4A0B-9A29-3FD38EB989E2/Infinitary.app/Infinitary";
+  "/Users/example/Library/Developer/CoreSimulator/Devices/5D169FC6-C093-46B6-A7D6-B5B9043FD9C3/data/Containers/Bundle/Application/132FC910-FF03-4A0B-9A29-3FD38EB989E2/MikoCrew.app/MikoCrew";
 const iphoneLargestSaved = {
   processImagePath: bridge,
   timestamp: "2026-10-28 23:58:42.292000+0000",
@@ -1361,7 +1361,7 @@ describe.skipIf(GRADES_BUDGETS)(
 // (INF-1786); a split of PhoneJourney may move it into any of the journey's files, and it stays the one value.
 describe("the journey's display request budget", () => {
   it("is the budget PhoneJourney gives its display requests", () => {
-    const journey = "ios/Infinitary/InfinitaryUITests";
+    const journey = "ios/MikoCrew/MikoCrewUITests";
     const budgets = readdirSync(journey)
       .filter((file) => file.endsWith(".swift"))
       .flatMap((file) => [

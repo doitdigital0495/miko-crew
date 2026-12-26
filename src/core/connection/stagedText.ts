@@ -75,13 +75,13 @@ export function packInvokeFrames(
  * files, and a window's answer that carries a panel's picture. Any other request is read as it came, whatever its arguments hold.
  */
 export const STAGED_CHANNELS: ReadonlySet<string> = new Set([
-  "inf:converse",
-  "inf:cards:reply",
-  "inf:cards:act",
-  "inf:cards:note-done",
-  "inf:task:steer",
+  "miko:converse",
+  "miko:cards:reply",
+  "miko:cards:act",
+  "miko:cards:note-done",
+  "miko:task:steer",
   // A panel's picture the window took for its first mate (`window-panel-capture.md`).
-  "inf:own-window:answer",
+  "miko:own-window:answer",
 ]);
 
 /** The `stage` frame a view sends ahead of its request, naming that request's id. */

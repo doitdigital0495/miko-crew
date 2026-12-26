@@ -8,14 +8,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** A computer announcing Infinitary on this network: the name it announces and the address it answers at. */
+/** A computer announcing Miko Crew on this network: the name it announces and the address it answers at. */
 data class NearbyComputer(val name: String, val address: String, val port: Int = 0) {
     /** The host part of the address, brackets kept off an IPv6 address. */
     val host: String get() = address.substringBeforeLast(':').removePrefix("[").removeSuffix("]")
 }
 
 /**
- * Computers that announce Infinitary (`_infinitary._tcp`) on this network, found through Android's network service
+ * Computers that announce Miko Crew (`_infinitary._tcp`) on this network, found through Android's network service
  * discovery while the joining screen shows. An announcement says where to try, never who to trust: picking one opens the
  * scanner, and only the pin in the computer's code says which computer answered.
  */

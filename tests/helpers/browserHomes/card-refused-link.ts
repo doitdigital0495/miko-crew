@@ -4,7 +4,7 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "card-refused-link";
 
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["miko:cards:thread", [CARD_ID]]];
 
 type LinkEntry = { name: string; href: string };
 type Input = { title: string; links: LinkEntry[] };

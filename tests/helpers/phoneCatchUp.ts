@@ -18,9 +18,9 @@ const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value) ?? "nu
  * this home; `closeCatchUpBoard` closes them, so a later check's light board again holds only its own open work.
  */
 export async function openCatchUpBoard(core: Core, opened: string[]) {
-  const target = 4 * bytes(await core.dispatch("inf:cards:list", [])) + 64_000;
-  const light = async () => bytes(await core.dispatch("inf:tasks:board", [{ closed: false }]));
-  const rows = async () => (await core.dispatch("inf:tasks:board", [])).tasks.length;
+  const target = 4 * bytes(await core.dispatch("miko:cards:list", [])) + 64_000;
+  const light = async () => bytes(await core.dispatch("miko:tasks:board", [{ closed: false }]));
+  const rows = async () => (await core.dispatch("miko:tasks:board", [])).tasks.length;
   while ((await light()) < target)
     for (let i = 0; i < 25; i++)
       opened.push(
@@ -49,13 +49,13 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
   const cardsPushed = new Set<string>();
   const stopWatching = core.events.subscribe((channel, payload) => {
     const rows =
-      channel === "inf:tasks:delta"
+      channel === "miko:tasks:delta"
         ? (payload as { upserts: { id: string }[] }).upserts
-        : channel === "inf:tasks"
+        : channel === "miko:tasks"
           ? (payload as { tasks: { id: string }[] }).tasks
           : [];
     for (const row of rows) pushed.add(row.id);
-    if (channel === "inf:cards")
+    if (channel === "miko:cards")
       for (const card of payload as { id: string }[]) cardsPushed.add(card.id);
   });
   const ids: string[] = [];
@@ -86,6 +86,6 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
   } finally {
     stopWatching();
   }
-  core.events.emit("inf:event", { type: "firstmate_emote", emote: "salute" });
+  core.events.emit("miko:event", { type: "firstmate_emote", emote: "salute" });
   return { ids, cards };
 }

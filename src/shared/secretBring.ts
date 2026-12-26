@@ -56,8 +56,8 @@ export function secretBringRows(card: {
 }
 
 /**
- * The window's Bring on a bring card (`inf:secrets:bring`): its pass and the
- * ids of the rows the captain ticked. It carries no value; Infinitary runs
+ * The window's Bring on a bring card (`miko:secrets:bring`): its pass and the
+ * ids of the rows the captain ticked. It carries no value; Miko Crew runs
  * or reads the source itself and keeps only the ticked rows.
  */
 export const secretBringInputSchema = z.strictObject({
@@ -66,7 +66,7 @@ export const secretBringInputSchema = z.strictObject({
   /**
    * A bring that hands kept keys to its program, pressed in a paired view: the
    * Allow an enrolled phone, Mac or Windows PC signed with its approval key over the
-   * challenge `inf:secrets:approvals` lists for it (`brings`), in place of
+   * challenge `miko:secrets:approvals` lists for it (`brings`), in place of
    * the first mate's computer's own confirmation (`secrets-bring-signed.md`).
    */
   decision: z
@@ -121,18 +121,18 @@ export const SECRET_BRING_CARD_WORDS = {
   unlockOnce:
     "If you bring these secrets, the computer, phone, Mac or Windows PC where you press Bring asks you to confirm giving these keys to this program for this run only.",
   confirmUnlock: "Allow this program to use your kept keys once to bring secrets.",
-  /** Before a read: the names appear once Infinitary has read the source. */
+  /** Before a read: the names appear once Miko Crew has read the source. */
   readFirst:
-    "Infinitary reads it first and then lists the names it found here. Nothing is kept until you tick names and press Bring into Secrets.",
+    "Miko Crew reads it first and then lists the names it found here. Nothing is kept until you tick names and press Bring into Secrets.",
   found: (count: number) =>
     count === 0
-      ? "Infinitary read it and found no secrets."
-      : `Infinitary read it and found ${count === 1 ? "1 name" : `${count} names`}. Tick the ones to keep.`,
+      ? "Miko Crew read it and found no secrets."
+      : `Miko Crew read it and found ${count === 1 ? "1 name" : `${count} names`}. Tick the ones to keep.`,
   /** What the crewmate never gets; the window's rows say what the press does. */
   fine: "The crewmate gets names and references, never a value, and the copy in the other tool stays as it is.",
   /** Shown only where the tick boxes cannot draw: a phone or window from before them. */
   elsewhere:
-    "To pick the secrets to bring, answer this card in Infinitary's window on the first mate's computer.",
+    "To pick the secrets to bring, answer this card in Miko Crew's window on the first mate's computer.",
   bring: "Bring into Secrets",
   read: "Read it",
   dontBring: "Don't bring",

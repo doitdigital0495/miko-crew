@@ -275,7 +275,7 @@ const RECORDED_CLAUDE_SESSION = fileURLToPath(
 );
 
 function fixture(): string {
-  root = scratchDir("infinitary-footprint-");
+  root = scratchDir("miko-crew-footprint-");
   const db = openDatabase(root);
   const closedAt = NOW - 40 * DAY;
   let now = closedAt - 1_000;
@@ -437,7 +437,7 @@ describe("measure-session-footprint (task-system P5)", () => {
   });
 
   it("runs without a database and reports statuses unknown", () => {
-    root = scratchDir("infinitary-footprint-nodb-");
+    root = scratchDir("miko-crew-footprint-nodb-");
     const dir = join(root, "crewmates", "x", "sessions");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "s.jsonl"), crewmateSession());
@@ -451,7 +451,7 @@ describe("measure-session-footprint (task-system P5)", () => {
   it.each([false, true])(
     "counts Firstmate Claude copies and sidecars without changing files (other sessions: %s)",
     async (withOtherSessions) => {
-      const dir = withOtherSessions ? fixture() : scratchDir("infinitary-footprint-claude-");
+      const dir = withOtherSessions ? fixture() : scratchDir("miko-crew-footprint-claude-");
       root = dir;
       if (withOtherSessions) {
         const supervision = join(dir, "supervision", "sessions");

@@ -74,8 +74,8 @@ async function language(page: Page, choice: (typeof LANGUAGES)[number]) {
   await page.mouse.move(20, 50);
   await page.evaluate(
     async (language) =>
-      window.infinitary.settings.setAppearance({
-        ...(await window.infinitary.settings.getAppearance()),
+      window.mikocrew.settings.setAppearance({
+        ...(await window.mikocrew.settings.getAppearance()),
         language,
       }),
     choice,
@@ -317,7 +317,7 @@ test("crewmate summaries clear both rails in both text directions", async () => 
       }
       // The same physical CSS also places the normal Tasks-row summary.
       await page.mouse.move(20, 50);
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       const task = board.tasks.find((task) => task.status === "active");
       if (!task) throw new Error("No live task to inspect from Tasks");
       await restOnRow(page, task.key);
@@ -423,7 +423,7 @@ test("a tall summary stays above sidebars only when the smallest window leaves n
     // Task-key summaries share the physical positioning rule, too. The
     // record's activity contains its actual dependency-link events; Info's
     // dependency keys are window-drawn facts, not part of the body frame.
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const task = board.tasks.find((task) => task.status === "active");
     if (!task) throw new Error("No live task with dependency keys");
     const target = page.locator(`[data-crew-model-name="${task.id}"]`);

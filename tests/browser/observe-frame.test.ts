@@ -1,9 +1,9 @@
 import { beforeEach, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import colors from "../../.claude/skills/infinitary-design/tokens/colors.css?raw";
-import effects from "../../.claude/skills/infinitary-design/tokens/effects.css?raw";
-import spacing from "../../.claude/skills/infinitary-design/tokens/spacing.css?raw";
-import typography from "../../.claude/skills/infinitary-design/tokens/typography.css?raw";
+import colors from "../../.claude/skills/miko-crew-design/tokens/colors.css?raw";
+import effects from "../../.claude/skills/miko-crew-design/tokens/effects.css?raw";
+import spacing from "../../.claude/skills/miko-crew-design/tokens/spacing.css?raw";
+import typography from "../../.claude/skills/miko-crew-design/tokens/typography.css?raw";
 import script from "../../src/renderer/src/plugins/builtin/observe/observe.frame.js?raw";
 import html from "../../src/renderer/src/plugins/builtin/observe/observe.html?raw";
 import {
@@ -72,7 +72,7 @@ const detailOf = (session: ObserveSessionSummary, of: ObserveTurn[]): ObserveSes
 type Callback = (value: unknown) => void;
 /** The frame's world as this test plays the host: each read's newest callback, and the one it replaced for a session. */
 type ObserveWindow = Window & {
-  inf: unknown;
+  miko: unknown;
   callbacks: Record<string, Callback>;
   oldDetail: Callback | undefined;
 };
@@ -140,7 +140,7 @@ beforeEach(async () => {
   await loaded;
   const win = view();
   win.callbacks = {};
-  win.inf = {
+  win.miko = {
     subscribe(read: string, _args: unknown, onNext: Callback) {
       if (read === "observe.session") win.oldDetail = win.callbacks[read];
       win.callbacks[read] = onNext;

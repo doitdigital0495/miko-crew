@@ -16,7 +16,7 @@ export async function openSize(): Promise<void> {
  */
 export async function openWindow(bridge: FakeBridge): Promise<void> {
   const api = Object.freeze(bridge.api);
-  Object.defineProperty(window, "infinitary", { value: api, configurable: false });
+  Object.defineProperty(window, "mikocrew", { value: api, configurable: false });
   Object.defineProperty(window, "firstmate", { value: api, configurable: false });
   const root = document.createElement("div");
   root.id = "root";

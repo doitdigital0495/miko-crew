@@ -246,7 +246,7 @@ describe("FirstmateAgent start held by its own open card", () => {
             host: "github.com",
             owner: "example",
             name: "nimbus-api",
-            branch: `inf/${id}-a1b2`,
+            branch: `miko/${id}-a1b2`,
             delivery: "direct-pr",
             method: "squash",
           },

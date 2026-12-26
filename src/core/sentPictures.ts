@@ -6,7 +6,7 @@ import { sentPictureRefs } from "./storage/sentPictureRead";
 /**
  * Pictures you sent (docs/composer.md, "Pictures you sent"): one picture a
  * captain's record sent, read back from its kept copy for a view
- * (`inf:pictures:sent`). The reference comes from the record itself, never
+ * (`miko:pictures:sent`). The reference comes from the record itself, never
  * from the view, so a view can name only a picture the captain sent, and no
  * view learns where a copy lives.
  */

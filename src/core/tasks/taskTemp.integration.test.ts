@@ -29,7 +29,7 @@ function installedAsar(): string {
 
 /** A closed task on a computer that runs work, with Electron's archive in `parts`. */
 function closedTaskHolding(...parts: string[]): { dataDir: string; root: string; bytes: number } {
-  const dataDir = scratchDir("infinitary-task-temp-electron-");
+  const dataDir = scratchDir("miko-crew-task-temp-electron-");
   const tasks = new PlacedTasks(dataDir);
   const folders = tasks.ensure("task");
   tasks.writeState("task", { ...tasks.state("task"), closed: true });

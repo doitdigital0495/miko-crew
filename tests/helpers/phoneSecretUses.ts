@@ -4,7 +4,7 @@ import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 
 /**
- * The home's side of the phone check's secret uses (ios/Infinitary/InfinitaryUITests/PhoneJourney.swift,
+ * The home's side of the phone check's secret uses (ios/MikoCrew/MikoCrewUITests/PhoneJourney.swift,
  * `testSecretsApprovals`): the home's task reads the kept calendar sign-in through the calendar broker, and, for
  * INF-10968's plan, part 2 (docs/secrets.md, "Uses that wait together"), three tasks each run a script with it at once,
  * so their uses share one Secrets card. Each run notes its row once it has the key; `rows` lists the rows that ran.
@@ -32,7 +32,7 @@ export function phoneSecretUses(
   let reads = 0;
   let rows: string[] = [];
   const cardTitle = async (request: string) =>
-    (await core.dispatch("inf:cards:list", [])).find(
+    (await core.dispatch("miko:cards:list", [])).find(
       (card) => card.id === `card-secrets-use-${request}`,
     )?.title ?? null;
   const endedAll = async (requests: string[]) => {
@@ -48,7 +48,7 @@ export function phoneSecretUses(
     let stop = () => {};
     const all = new Promise<void>((resolve) => {
       stop = core.events.subscribe((channel) => {
-        if (channel === "inf:secrets:changed")
+        if (channel === "miko:secrets:changed")
           void endedAll(requests).then((done) => done && resolve());
       });
     });
@@ -118,7 +118,7 @@ export function phoneSecretUses(
         startPolicy: "on-request",
       });
       const receipt = await runSeries(1);
-      const card = (await core.dispatch("inf:cards:list", [])).find(
+      const card = (await core.dispatch("miko:cards:list", [])).find(
         (one) => one.id === `card-secrets-use-${receipt.request}`,
       );
       const pass = card?.actions.find((one) => String(one.id).startsWith("allow-task:"))?.id;

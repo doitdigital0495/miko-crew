@@ -233,7 +233,7 @@ export async function startGoogleStandIn() {
     afterTaking: [] as ("drop" | 500)[],
     /** The Gmail address the person signs in as on the consent page. */
     account: STAND_IN_ACCOUNT,
-    /** The clients Google knows, by id, with their secrets: Infinitary's and the person's own. */
+    /** The clients Google knows, by id, with their secrets: Miko Crew's and the person's own. */
     clients: new Map([
       [STAND_IN_CLIENT_ID, STAND_IN_CLIENT_SECRET],
       [OWN_CLIENT_ID, OWN_CLIENT_SECRET],

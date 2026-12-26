@@ -10,7 +10,7 @@ import { scratchDir } from "./scratchDirs";
  */
 export async function bundleGitStarter(): Promise<string> {
   const root = resolve(__dirname, "../..");
-  const outDir = scratchDir("infinitary-git-starter-");
+  const outDir = scratchDir("miko-crew-git-starter-");
   await build({
     configFile: false,
     logLevel: "silent",
@@ -31,7 +31,7 @@ export async function bundleGitStarter(): Promise<string> {
 
 /** The program that holds each git back (scripts/git-gate.c), built for this computer. */
 export function buildTestGitGate(): string {
-  const out = join(scratchDir("infinitary-git-gate-"), "infinitary-git-gate");
+  const out = join(scratchDir("miko-crew-git-gate-"), "miko-crew-git-gate");
   // Windows holds a git back with a job, never this program.
   if (process.platform !== "win32") compileGitGate(out);
   return out;

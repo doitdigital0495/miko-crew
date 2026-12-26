@@ -36,7 +36,7 @@ const PROJECT = "meterlab";
 
 test("batched pull requests appear in a project's settings only once their runbook is turned on by keys", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-batches-runbook-");
+  const userDataDir = scratchDir("miko-crew-batches-runbook-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
   seedGitHubSignIn(userDataDir);
@@ -143,7 +143,7 @@ test("batched pull requests appear in a project's settings only once their runbo
       offerInUse(BATCHED_PULL_REQUESTS_OFFER, [PROJECT]),
     );
     await expect(again).toHaveAttribute("aria-checked", "true");
-    const saved = await page.evaluate(() => window.infinitary.settings.getRunbooks());
+    const saved = await page.evaluate(() => window.mikocrew.settings.getRunbooks());
     expect(saved.find((book) => book.id === "batches")?.enabled).toBe(true);
     expect(await delivery()).toBe("queue-pr");
   } finally {

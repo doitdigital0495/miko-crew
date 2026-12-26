@@ -24,14 +24,14 @@ import { openSize, openWindow } from "./window";
 test("a move shows one panel with one bar, a row per step and the time left, read at once by a tab opened mid-move", async () => {
   const bridge = fakeBridge(freshHome());
   const label = deviceLabel(MINI);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:cancel", { ok: true, text: "" });
+  bridge.answer("miko:devices:list", [AIR, MINI]);
+  bridge.answer("miko:devices:addresses", ADDRESSES);
+  bridge.answer("miko:devices:sign-ins", []);
+  bridge.answer("miko:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("miko:home-move:cancel", { ok: true, text: "" });
   // Section: a tab opened mid-move reads where the move stands, with no push.
   bridge.answer(
-    "inf:home-move:now",
+    "miko:home-move:now",
     push(label, {
       move: { startedAt: STARTED, steps: copying(), rate: Math.round(1.1 * GB), secretsStay: true },
     }),
@@ -95,7 +95,7 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
   // Section: the destination drops out: the copy row waits, and the move's own words say so.
   const away = `${label} is out of reach, so the copy waits for it. It carries on where it stopped once ${label} is back.`;
   bridge.push(
-    "inf:home-move:progress",
+    "miko:home-move:progress",
     push(label, {
       text: away,
       move: { startedAt: STARTED, steps: copying({ state: "waiting" }) },
@@ -116,5 +116,5 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
   // Section: Cancel the move from the keyboard.
   button(panel, m.settingsDevicesMoveCancel()).focus();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:home-move:cancel")).toHaveLength(1);
+  await expect.poll(() => bridge.requests("miko:home-move:cancel")).toHaveLength(1);
 });

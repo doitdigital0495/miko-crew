@@ -439,13 +439,13 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     expect(prompt).not.toContain("Merge PR");
     // Questions are named form controls a footer click sends (contract
     // 4.22), and a playable preview's settings ride the same click.
-    expect(prompt).toContain("Never call inf.action from a control");
+    expect(prompt).toContain("Never call miko.action from a control");
     // Contract 4.56 (FI3-517 direction A): choices arrive unpicked with the
     // recommendation marked, never checked for the captain.
     expect(prompt).toContain("Radio, checkbox and select answers arrive unpicked");
     expect(prompt).toContain('Open selects on <option value="">Choose</option>');
     expect(prompt).toContain(
-      "mark recommended inputs or options data-inf-recommended, tagging them without picking them",
+      "mark recommended inputs or options data-miko-recommended, tagging them without picking them",
     );
     expect(prompt).toContain("Text fields keep prefilled text.");
     // INF-2715: each question sits in the section it is about, and a new
@@ -462,7 +462,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     expect(renderAnswerShapeSection()).toContain(
       "Controls update only the preview and the card's unsent draft, never an author turn",
     );
-    expect(prompt).not.toContain('inf.action("use-settings"');
+    expect(prompt).not.toContain('miko.action("use-settings"');
     expect(prompt).not.toMatch(/explain.more/i);
   });
 
@@ -488,8 +488,8 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       );
       expect(prompt).not.toContain("a picture only where one exists");
       expect(prompt).toContain("each result picture beside the sentence it describes");
-      expect(prompt).toContain("data-inf-new");
-      expect(prompt).toContain("data-inf-no-picture");
+      expect(prompt).toContain("data-miko-new");
+      expect(prompt).toContain("data-miko-no-picture");
       expect(prompt).toContain("what is left folds in <details>");
       expect(prompt).toContain("answer cards, previews included, keep their own shape");
     }
@@ -825,7 +825,7 @@ describe("an Antigravity crewmate's opening", () => {
     const prompt = buildCrewmateSystemPrompt("antigravity");
     const opening = prompt.slice(0, prompt.indexOf("\n"));
     expect(opening).toBe(
-      "Here is a task to carry out in the background for the first mate, the calm desktop first officer of Infinitary's captain, the person you work for. You report to the first mate through the app's tools.",
+      "Here is a task to carry out in the background for the first mate, the calm desktop first officer of Miko Crew's captain, the person you work for. You report to the first mate through the app's tools.",
     );
     expect(prompt).not.toMatch(/\bYou are\b/);
   });
@@ -833,7 +833,7 @@ describe("an Antigravity crewmate's opening", () => {
   it("keeps the identity line on the backends whose system prompt is the app's", () => {
     for (const backend of [undefined, "pi", "claude"] as const) {
       expect(buildCrewmateSystemPrompt(backend)).toMatch(
-        /^You are a crewmate: a background worker aboard Infinitary/,
+        /^You are a crewmate: a background worker aboard Miko Crew/,
       );
     }
   });

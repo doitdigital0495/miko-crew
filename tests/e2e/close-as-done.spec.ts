@@ -28,7 +28,7 @@ const PULL = 55;
  * reads are real; no model turn runs and no account or shared data is used.
  */
 test("Close as done on a started task's record asks once, closes it on the captain's word and shows how it was delivered", async () => {
-  const userDataDir = scratchDir("infinitary-close-as-done-");
+  const userDataDir = scratchDir("miko-crew-close-as-done-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
   const branch = "fm/task-meter";
@@ -80,7 +80,7 @@ test("Close as done on a started task's record asks once, closes it on the capta
   const launched = await launchApp({ userDataDir, withMockProvider: true, env: github.env });
   try {
     const { app, page } = launched;
-    const detail = () => page.evaluate(() => window.infinitary.tasks.detail("meter"));
+    const detail = () => page.evaluate(() => window.mikocrew.tasks.detail("meter"));
     const key = (await detail()).key as string;
 
     await pressRow(page, key);

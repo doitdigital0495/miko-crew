@@ -17,7 +17,7 @@ import org.junit.Test
 class PhonePanelCardsTest {
     @Before fun words() = EnglishWords.use()
 
-    /** A panel as the computer lists it (`inf:plugins:personal:list`), with the manifest keys a desk panel declares. */
+    /** A panel as the computer lists it (`miko:plugins:personal:list`), with the manifest keys a desk panel declares. */
     private fun desk(): PhonePanel = PhonePanelList.decode(json(mapOf("extensions" to listOf(mapOf(
         "id" to "desk", "source" to "personal", "by" to null, "title" to "Desk",
         "placement" to mapOf("x" to "right", "y" to "top"), "order" to 100, "size" to "content", "present" to true, "ownPresence" to false,

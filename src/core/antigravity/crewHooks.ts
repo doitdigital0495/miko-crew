@@ -93,7 +93,7 @@ const APP_SERVER_PREFIXES = [`${CLAUDE_SEAT_TOOL_SERVER}/`, `mcp_${CLAUDE_SEAT_T
  * Whether a permission question's call is one of the session's own app
  * tools. Only the tool's name counts, which the program sets (`run_command`,
  * `write_file`), bare or after the app's server (`report`,
- * `infinitary/report`, `mcp_infinitary_report`): the title and the
+ * `mikocrew/report`, `mcp_mikocrew_report`): the title and the
  * arguments are written from what the model sent, so a call could shape
  * either to read as an app tool.
  */

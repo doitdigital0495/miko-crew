@@ -67,7 +67,7 @@ describe("parsePluginManifest", () => {
   });
 
   it("refuses an unknown capability name loudly, naming it", () => {
-    const raw = { ...minimal, capabilities: { ipc: { channels: ["inf:cards:list"] } } };
+    const raw = { ...minimal, capabilities: { ipc: { channels: ["miko:cards:list"] } } };
     expect(() => parsePluginManifest(raw)).toThrow(/plugin "jira-board"/);
     expect(() => parsePluginManifest(raw)).toThrow(/capabilities.*ipc/);
   });

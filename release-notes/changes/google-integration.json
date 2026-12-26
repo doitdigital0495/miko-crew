@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "google-integration",
-      "reason": "Internal until Infinitary has its own Google client: a released build offers no Google sign-in until Infinitary registers its client with Google and passes Google's verification and security assessment, so nobody can use Gmail through the app yet; the release that turns it on carries the note."
+      "reason": "Internal until Miko Crew has its own Google client: a released build offers no Google sign-in until Miko Crew registers its client with Google and passes Google's verification and security assessment, so nobody can use Gmail through the app yet; the release that turns it on carries the note."
     },
     {
       "id": "integration-change-dropped",

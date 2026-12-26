@@ -70,7 +70,7 @@ const INTAKE = "Outside intake";
 const PLAN_WORDS = builtinOffer("plan").words.en as ReaderOfferWords;
 
 test("the first mate sets a rule's standing answers to offers to start work, and a Settings save of the rule keeps them", async () => {
-  const userDataDir = scratchDir("infinitary-automation-standing-");
+  const userDataDir = scratchDir("miko-crew-automation-standing-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
@@ -89,7 +89,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
     const { page } = app;
     const saved = () =>
       page.evaluate(async (id) => {
-        const list = await window.infinitary.automation.list();
+        const list = await window.mikocrew.automation.list();
         const one = list.rules.find((each) => each.id === id);
         return { name: one?.name, standingStarts: one?.standingStarts ?? {} };
       }, rule.id);
@@ -135,7 +135,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
 const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
 
 async function taskTitled(page: Page, title: string) {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
     (one) => one.title === title,
   );
 }
@@ -239,7 +239,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     // answers as the reader's row of the rule's run card (docs/automation.md,
     // "A run's card").
     const title = m.cardReaderOffersTitle({ place: "GitHub" });
-    const cards = () => page.evaluate(() => window.infinitary.cards.list());
+    const cards = () => page.evaluate(() => window.mikocrew.cards.list());
     await expect
       .poll(async () => (await cards()).some((one) => one.id === `card-run-${rule.id}`), {
         timeout: 60_000,
@@ -248,10 +248,10 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const runTitle = (await cards()).find((one) => one.id === `card-run-${rule.id}`)?.title ?? "";
     await showCard(page, runTitle);
     const readerRow = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-miko-run-row]")
       .filter({ hasText: title });
     await expect(readerRow).toHaveCount(1, { timeout: 45_000 });
-    const rows = readerRow.locator("[data-inf-build-row]");
+    const rows = readerRow.locator("[data-miko-build-row]");
     await expect(rows).toHaveCount(1, { timeout: 45_000 });
     await expect(rows).toContainText(STANDING_PLAN.title);
     await expect(rows).not.toContainText(STANDING_REPRODUCE.title);
@@ -266,7 +266,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
     if (evidence) {
       await page.screenshot({ path: join(evidence, "standing-run-reader-card.png") });
-      const board = await page.evaluate(() => window.infinitary.tasks.board());
+      const board = await page.evaluate(() => window.mikocrew.tasks.board());
       writeFileSync(
         join(evidence, "standing-run-board.txt"),
         board.tasks.map((one) => `${one.title}: ${one.status}`).join("\n"),
@@ -301,7 +301,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
       .poll(() =>
         page.evaluate(
           async (id) =>
-            (await window.infinitary.automation.list()).rules.find((one) => one.id === id)
+            (await window.mikocrew.automation.list()).rules.find((one) => one.id === id)
               ?.standingStarts,
           rule.id,
         ),
@@ -331,7 +331,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     })?.text;
     await expect
       .poll(async () =>
-        (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text),
+        (await page.evaluate(() => window.mikocrew.feed.recent())).map((line) => line.text),
       )
       .toContain(keptLine);
     // Told its plan was filed, the reader offers one more plan: the kept answer
@@ -360,7 +360,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     ).length;
     expect(pendingRows).toBe(0);
     const shownRows = (await cards()).filter((one) =>
-      one.body.includes("data-inf-build-row"),
+      one.body.includes("data-miko-build-row"),
     ).length;
     expect(shownRows).toBe(0);
     if (evidence) {
@@ -370,7 +370,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
           `rule answers: ${JSON.stringify(
             await page.evaluate(
               async (id) =>
-                (await window.infinitary.automation.list()).rules.find((one) => one.id === id)
+                (await window.mikocrew.automation.list()).rules.find((one) => one.id === id)
                   ?.standingStarts,
               rule.id,
             ),
@@ -401,7 +401,7 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
     const offered: string[] = PAIR_ROUND.readers.flatMap((_, reader) =>
       Array.from({ length: PAIR_ROUND.plansEach }, (_, n) => pairPlan(reader, n + 1).title),
     );
-    const board = async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+    const board = async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
     const title = m.cardReaderOffersTitle({ place: "GitHub" });
     const readers = async () =>
       (await board()).filter((task) =>
@@ -434,16 +434,16 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
     expect(left).toHaveLength(offered.length - WRITE_ASK_CAP);
     // The offers left ask as offer rows on the readers' rows of the rule's run card.
     const runCard = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (await page.evaluate(() => window.mikocrew.cards.list())).find(
         (one) => one.id === `card-run-${rule.id}`,
       );
     await expect.poll(async () => (await runCard()) !== undefined, { timeout: 45_000 }).toBe(true);
     const runTitle = (await runCard())?.title ?? "";
     await showCard(page, runTitle);
     const asking = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-miko-run-row]")
       .filter({ hasText: title })
-      .locator("[data-inf-build-row]");
+      .locator("[data-miko-build-row]");
     await expect(asking).toHaveCount(left.length, { timeout: 45_000 });
     for (const ask of left) await expect(asking.filter({ hasText: ask.title })).toHaveCount(1);
     // The first mate hears each filing from the host, kept for later.

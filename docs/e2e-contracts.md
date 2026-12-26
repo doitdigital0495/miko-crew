@@ -114,7 +114,7 @@ The exact subject belongs to the unit tests that compose it (`panelInstructions.
 ## Scripted first mate turns
 
 The served frame carries each segment's kind, origin and body, never a card choice's typed facts, so the mock never recovers a choice from its words.
-A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.infinitary.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
+A spec that needs the first mate to answer a known input scripts it ahead: it reads the card and its action off `window.mikocrew.cards.list()`, renders the expected segment with `captainCardChoice` (the product's own `renderWake` and `frameServedInput`, `tests/e2e/providerRequest.ts`), and registers it with the calls to answer with (`scriptFirstmateTurn`).
 The mock decodes each request's newest served input in every dialect it serves (`latestServedTurn`: chat completions, Anthropic messages, Responses input) and answers only a segment equal in kind, origin and body.
 History, a same-titled card on another task, and a wake that carries the captain's words never match.
 The outcome is the spec's checkpoint (`armed`, `answered`, `closed`), and a miss prints the inputs the first mate was served instead.
@@ -202,7 +202,7 @@ So `focusOn(target)` and `pressKey(target, key)` (`tests/e2e/windowKeys.ts`) foc
 Playwright's keyboard reaches a frame through Chromium's debugger, which answers a key only once the frame it went to has handled it, and a frame removed first never answers.
 A key whose command takes its own frame away, as Settings takes the cards and the side panels, therefore goes through `pressKeyTakingFrame(target, key)`: the key goes down, and comes up only once the frame is gone.
 A `pressKey` there releases the key at once, and a release still on its way when the frame goes leaves the press waiting until the test times out (`tests/e2e/not-typing-keys.spec.ts`).
-A key whose command ends the app, as Try again on the screen shown when Infinitary could not start does, goes through `pressKeyEndingApp(app, target, key)`: the app can quit before the release reaches its window, which fails a plain press with "has been closed", so the helper lets only that failure pass and returns once the app's process ended (`tests/e2e/reset-screens.spec.ts`).
+A key whose command ends the app, as Try again on the screen shown when Miko Crew could not start does, goes through `pressKeyEndingApp(app, target, key)`: the app can quit before the release reaches its window, which fails a plain press with "has been closed", so the helper lets only that failure pass and returns once the app's process ended (`tests/e2e/reset-screens.spec.ts`).
 For a pointer activation dispatched inside a hidden frame, `focusOn(target, { focusVisible: false, preventScroll: true })` preserves pointer modality without revealing the target; the journey then dispatches its in-frame click.
 Hover alone does not change Chromium's focus-visible modality, so scripted default focus is not evidence of pointer focus.
 A `fill` moves focus the same way, so a window key a journey presses after filling a field inside a frame (`pressWindowKey`) waits on `focusOn(field)` first: a key that reaches the window before it hears focus moved finds the window's focus where it was before, and command search opened then gives focus back there (INF-1132).
@@ -229,7 +229,7 @@ A journey whose subject is someone else's write says so with `// e2e-writer-ok: 
 Such a write takes the write lock before it reads, as `seedDelivery` (`tests/helpers/taskDelivery.ts`) does with `BEGIN IMMEDIATE`.
 A transaction that reads first and then writes is refused at once, with no busy wait, whenever the running app holds the write lock at that moment.
 The check-refresh journey lost an alpha run to "database is locked" that way.
-`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.infinitary.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
+`closeOpenCards` (`tests/e2e/stack.ts`) puts the stack away through the core's shared leave call, `window.mikocrew.cards.close`, and waits for the stage to agree, instead of pressing the minus on a drawing that may be leaving: the window's drawing always lags the core's state by a push, and a cleanup that reads the drawing fails whenever the card leaves between its read and its press.
 
 ## A probe in the main process
 
@@ -291,7 +291,7 @@ The runner's timeout slots accumulate wall elapsed time separately from their lo
 `tests/load-clock.test.ts` runs the real runner over a fixture and freezes its whole process group: a writer frozen 7 s past its 5 s budget still passes, a frozen after-hook writer also passes, both durations include the freeze, a missing file fails at its budget on a quiet run and by the cap under a frozen runner, and a graded run fails the frozen writer at its budget.
 
 Unit tests run their limits and waits on the same clock and cap, through a clock of their own in each vitest worker (`docs/test-cohorts.md`, "Budgets").
-The native phone gate mirrors the clock and cap in `PhoneLoadClock/PhoneWaitDeadline.swift`, read by `InfinitaryUITests/PhoneWaits.swift` and the app-hosted display samples, and explicitly starts the Node clock for its own failure timers (`docs/ios.md`, "Disposable verification").
+The native phone gate mirrors the clock and cap in `PhoneLoadClock/PhoneWaitDeadline.swift`, read by `MikoCrewUITests/PhoneWaits.swift` and the app-hosted display samples, and explicitly starts the Node clock for its own failure timers (`docs/ios.md`, "Disposable verification").
 Native predicate reads happen directly, so a short polling interval cannot time out before evaluating the predicate.
 
 ## A crashed page
@@ -350,7 +350,7 @@ A session runs turns when it names a session (`--session-id=`, `--resume=`) or a
   Windows keeps the existing forwarding wrapper.
   `tests/mockClaudeClient.test.ts` checks arguments, stdin, exit status, literal quoted paths, boxed credentials and the unchanged process identity through the executable interface.
 - **One script, two dialects.**
-  The mock provider serves a scripted call under `mcp__infinitary__<name>` when the request declares the tool that way, so one marker drives a Pi turn and a Claude turn.
+  The mock provider serves a scripted call under `mcp__mikocrew__<name>` when the request declares the tool that way, so one marker drives a Pi turn and a Claude turn.
   A scripted `bash` goes out as the client's own `Bash` where the request declares that tool.
   The client returns tool results as `tool_result` blocks in a user message, often beside a `<system-reminder>` note of its own; the mock reads such a message as a step of the running turn, so a script that counts its steps (`sinceLastUser`) drives both backends.
   `settle-effects.spec.ts` runs the kept-merge journey this way on a Pi crewmate and on a Claude one.

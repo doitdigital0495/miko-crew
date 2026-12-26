@@ -733,7 +733,7 @@ describe("the route a held batch's fix is published on", () => {
   ])(
     "confirms the story of the fix %s on its branch measured from the held version, and measures a pull request of its own from the default branch",
     async (_declared, repair) => {
-      const dir = scratchDir("infinitary-held-fix-");
+      const dir = scratchDir("miko-crew-held-fix-");
       const run = (...args: string[]) =>
         execFileSync("git", ["-C", dir, "-c", "user.name=T", "-c", "user.email=t@l", ...args])
           .toString()

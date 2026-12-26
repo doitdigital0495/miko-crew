@@ -35,8 +35,8 @@ const ANTIGRAVITY: ProviderView = {
 };
 
 test("an Antigravity chip shows Google's terms first, and only Sign in with Google starts the sign-in", async () => {
-  const bridge = fakeBridge({ "inf:app:open-external": undefined });
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  const bridge = fakeBridge({ "miko:app:open-external": undefined });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const picks: string[] = [];
   let cancelled = 0;
   const mount = document.createElement("div");
@@ -71,7 +71,7 @@ test("an Antigravity chip shows Google's terms first, and only Sign in with Goog
     await userEvent.click(step.querySelectorAll("a")[1] as HTMLAnchorElement);
     await userEvent.click(step.querySelectorAll("a")[2] as HTMLAnchorElement);
     await expect
-      .poll(() => bridge.requests("inf:app:open-external"))
+      .poll(() => bridge.requests("miko:app:open-external"))
       .toEqual([[ANTIGRAVITY_TERMS_URL], [ANTIGRAVITY_FAQ_URL], [ANTIGRAVITY_TERMS_REPLY_URL]]);
     expect(picks).toEqual([]);
 
@@ -97,7 +97,7 @@ test("an Antigravity chip shows Google's terms first, and only Sign in with Goog
 // keeps the chip disabled.
 test("Add account offers Antigravity again here when one account is connected, and disables it on older work computers", async () => {
   const bridge = fakeBridge({});
-  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  Object.defineProperty(window, "mikocrew", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "electron-vite";
 import type { Plugin } from "vite";
 import { asciiSourcePlugin } from "./scripts/ascii-source";
-import { brandPlugin } from "./scripts/brand-vite";
 import {
   buildFseventsdRestartHelper,
   buildGitGate,
@@ -142,11 +141,10 @@ export default defineConfig({
       bundledPackagesPlugin(__dirname),
       frameLibPlugin(__dirname, resolve(__dirname, "out/frame-lib")),
       asciiSourcePlugin(),
-      brandPlugin(__dirname),
     ],
   },
   preload: {
-    plugins: [asciiSourcePlugin(), brandPlugin(__dirname)],
+    plugins: [asciiSourcePlugin()],
     build: {
       outDir: "out/preload",
       // The preload runs sandboxed, where require() only resolves electron
@@ -191,18 +189,20 @@ export default defineConfig({
     resolve: {
       alias: {
         "@shared": resolve(__dirname, "src/shared"),
-        // The specifiers a panel imports, under Infinitary's names and
+        // The specifiers a panel imports, under Miko Crew's names and
         // Firstmate 3000's, resolve to the files tsconfig.web.json's paths
         // name (tests/panel-contracts-aliases.test.ts). A panel never reaches
         // them through this build: the panel compiler
         // (src/core/personal/compiler.ts) rewrites `ui` to the frame realm's
         // host module and admits `contracts` for types only.
+        "@mikocrew/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+        "@mikocrew/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
         "@infinitary/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
-        "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
         "@firstmate/ui": resolve(__dirname, "src/renderer/src/design/index.ts"),
+        "@infinitary/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
         "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       },
     },
-    plugins: [react(), cspMetaPlugin(), asciiSourcePlugin(), brandPlugin(__dirname)],
+    plugins: [react(), cspMetaPlugin(), asciiSourcePlugin()],
   },
 });

@@ -3,8 +3,8 @@ import type {
   PanelKnowledgeDirectionRow,
   PanelKnowledgeDirections,
   PanelProps,
-} from "@infinitary/contracts";
-import { Empty, focusWithRing, useOverflowTitle, useRestLabel } from "@infinitary/ui";
+} from "@mikocrew/contracts";
+import { Empty, focusWithRing, useOverflowTitle, useRestLabel } from "@mikocrew/ui";
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import * as m from "./messages.generated";
 import styles from "./panel.css";

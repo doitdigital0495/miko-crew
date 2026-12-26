@@ -34,7 +34,7 @@ async function running(
   crewmate: FakeCrewmate = fakeCrewmate(),
 ) {
   const h = setup(crewmate, { ...extras, programProcess });
-  const dir = scratchDir("infinitary-program-");
+  const dir = scratchDir("miko-crew-program-");
   execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
   const { repo } = await h.repos.setup({ kind: "adopt", path: dir, name: "meterlab" });
   const program = h.supervisor.intake.plan({

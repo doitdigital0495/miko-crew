@@ -419,7 +419,7 @@ describe("who has a held batch's next step", () => {
   it("finds the repair: the recorded task, or a held batch of one's own change", () => {
     const member = {
       taskId: "t-parser",
-      branch: "inf/parser",
+      branch: "miko/parser",
       head: "4444444444444444444444444444444444444444",
       title: "fix(parser): read dates with a time zone",
       body: "",

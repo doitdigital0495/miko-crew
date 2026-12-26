@@ -91,14 +91,14 @@ function savedSignInFiles(): SavedSignInFile[] {
 /** A task's record by its title, or nothing before it is filed. */
 function detailTitled(title: string): Promise<TaskDetail | null> {
   return launched.page.evaluate(async (wanted) => {
-    const row = (await window.infinitary.tasks.board()).tasks.find((task) => task.title === wanted);
-    return row ? window.infinitary.tasks.detail(row.id) : null;
+    const row = (await window.mikocrew.tasks.board()).tasks.find((task) => task.title === wanted);
+    return row ? window.mikocrew.tasks.detail(row.id) : null;
   }, title);
 }
 
 /** A task's request to sign in to the club page, as the card stack holds it. */
 async function savedCardOf(taskId: string) {
-  return (await launched.page.evaluate(() => window.infinitary.cards.list())).find(
+  return (await launched.page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.title === MOCK_SAVED_CARD_TITLE && card.taskId === taskId,
   );
 }
@@ -222,7 +222,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
           MOCK_SAVED_ACTION,
           DECLINE_LABEL, // The app's Decline beside the crewmate's choices (INF-3108).
         ]);
-        expect(await page.evaluate(() => window.infinitary.browser.signIns())).toEqual({
+        expect(await page.evaluate(() => window.mikocrew.browser.signIns())).toEqual({
           available: true,
           signIns: [],
         });
@@ -290,7 +290,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         [],
       );
       expect(filesHolding(launched.userDataDir, PASSWORD)).toEqual([]);
-      const listed = await page.evaluate(() => window.infinitary.browser.signIns());
+      const listed = await page.evaluate(() => window.mikocrew.browser.signIns());
       expect(listed.signIns).toEqual([
         { site, savedAt: expect.any(Number), id: expect.any(String) },
       ]);
@@ -303,7 +303,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       await expect(row.getByRole("combobox")).toHaveValue("ask");
       await shoot(section, "settings-website-sign-ins-dark.png");
       await closeSettings();
-      expect(await page.evaluate((id) => window.infinitary.browser.stop(id), a.id)).toEqual({
+      expect(await page.evaluate((id) => window.mikocrew.browser.stop(id), a.id)).toEqual({
         ok: true,
       });
       await expect.poll(async () => (await detailTitled(first))?.browser?.state).toBe("stopped");
@@ -383,7 +383,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       expect(current.events.map((event) => event.text)).toContain(
         `your sign-in at ${site} was removed, and its browser signed out of it`,
       );
-      expect(await page.evaluate((id) => window.infinitary.browser.stop(id), b.id)).toEqual({
+      expect(await page.evaluate((id) => window.mikocrew.browser.stop(id), b.id)).toEqual({
         ok: true,
       });
       await expect.poll(async () => (await detailTitled(second))?.browser?.state).toBe("stopped");
@@ -503,7 +503,7 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
 
     const b =
       await test.step("a later task's browser opens the site signed in without a card, by the rule", async () => {
-        expect(await page.evaluate((id) => window.infinitary.browser.stop(id), a.id)).toEqual({
+        expect(await page.evaluate((id) => window.mikocrew.browser.stop(id), a.id)).toEqual({
           ok: true,
         });
         await expect.poll(async () => (await detailTitled(first))?.browser?.state).toBe("stopped");
@@ -539,7 +539,7 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
       await expect.poll(pageStorage).toEqual({});
       expect((await detailTitled(second))?.browser).not.toHaveProperty("kept");
       await expect.poll(() => pageSays(app, clubUrl, "state")).toBe("Not signed in");
-      expect(await page.evaluate((id) => window.infinitary.browser.stop(id), b.id)).toEqual({
+      expect(await page.evaluate((id) => window.mikocrew.browser.stop(id), b.id)).toEqual({
         ok: true,
       });
       await expect.poll(async () => (await detailTitled(second))?.browser?.state).toBe("stopped");
@@ -585,13 +585,13 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
   const site = new URL(clubUrl).host;
   const titled = (who: string) => `${TASK_BROWSER_SAVED_MARKER}${clubUrl} as ${who}`;
   const stop = async (title: string, id: string): Promise<void> => {
-    expect(await page.evaluate((task) => window.infinitary.browser.stop(task), id)).toEqual({
+    expect(await page.evaluate((task) => window.mikocrew.browser.stop(task), id)).toEqual({
       ok: true,
     });
     await expect.poll(async () => (await detailTitled(title))?.browser?.state).toBe("stopped");
   };
   const buttons = async (title: string, taskId: string) =>
-    (await page.evaluate(() => window.infinitary.cards.list()))
+    (await page.evaluate(() => window.mikocrew.cards.list()))
       .find((card) => card.title === title && card.taskId === taskId)
       ?.actions.map((action) => ({ label: action.label, default: action.default === true }));
   try {
@@ -692,7 +692,7 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
       await stop(second, b.id);
     });
   } finally {
-    await page.evaluate((named) => window.infinitary.browser.removeSignIn(named), site);
+    await page.evaluate((named) => window.mikocrew.browser.removeSignIn(named), site);
     await closeSite(club);
   }
 });

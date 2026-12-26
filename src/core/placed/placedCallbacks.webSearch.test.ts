@@ -54,9 +54,9 @@ function home(choice: WebSearchChoice, lists: (change: string) => boolean = () =
   const reach = { host: () => undefined } as unknown as CallbackReach;
   const ask = (
     channel:
-      | "inf:work:web-search-choice"
-      | "inf:work:web-search-usage"
-      | "inf:work:web-search-service",
+      | "miko:work:web-search-choice"
+      | "miko:work:web-search-usage"
+      | "miko:work:web-search-service",
     request: object,
   ) => answerCall(reach, placed, channel, { callId: "call-1", ...request });
   return { ask, booked, sent };
@@ -66,12 +66,12 @@ describe("the home's answers to a search run on a computer that runs work", () =
   it("answers the list as it stands when asked, and the model a plan row searches with", async () => {
     const choice: WebSearchChoice = {};
     const { ask } = home(choice);
-    expect(await ask("inf:work:web-search-choice", {})).toEqual({
+    expect(await ask("miko:work:web-search-choice", {})).toEqual({
       choice: {},
       models: { codex: MINI },
     });
     choice.exa = false;
-    expect(await ask("inf:work:web-search-choice", {})).toEqual({
+    expect(await ask("miko:work:web-search-choice", {})).toEqual({
       choice: { exa: false },
       models: { codex: MINI },
     });
@@ -81,7 +81,7 @@ describe("the home's answers to a search run on a computer that runs work", () =
     const { ask, booked } = home({});
     const usage = { input: 1200, output: 80, cacheRead: 0, cacheWrite: 0, totalTokens: 1280 };
     expect(
-      await ask("inf:work:web-search-usage", {
+      await ask("miko:work:web-search-usage", {
         accountId: "acct-there",
         model: CODEX_MODEL,
         usage,
@@ -101,7 +101,7 @@ describe("the home's answers to a search run on a computer that runs work", () =
     };
     const reach = { host: () => undefined } as unknown as CallbackReach;
     expect(
-      await answerCall(reach, placed, "inf:work:web-search-choice", { callId: "call-2" }),
+      await answerCall(reach, placed, "miko:work:web-search-choice", { callId: "call-2" }),
     ).toEqual({ choice: { codex: false, claude: false, exa: false }, models: {} });
   });
 
@@ -110,24 +110,24 @@ describe("the home's answers to a search run on a computer that runs work", () =
     const choice: WebSearchChoice = { added: ["brave"] };
     const { ask, sent } = home(choice);
     const brave = { service: "brave", query: "electron showInactive" };
-    expect(await ask("inf:work:web-search-service", brave)).toMatchObject({
+    expect(await ask("miko:work:web-search-service", brave)).toMatchObject({
       searched: true,
       sources: [{ url: "https://www.electronjs.org/docs" }],
     });
-    expect(await ask("inf:work:web-search-service", { ...brave, service: "exa-key" })).toEqual({
+    expect(await ask("miko:work:web-search-service", { ...brave, service: "exa-key" })).toEqual({
       searched: false,
       sources: [],
       failure: "it is off in Settings",
     });
     choice.brave = false;
-    expect(await ask("inf:work:web-search-service", brave)).toMatchObject({ searched: false });
+    expect(await ask("miko:work:web-search-service", brave)).toMatchObject({ searched: false });
     expect(sent).toEqual([brave]);
   });
 
   it("sends none for a computer that does not list the added services", async () => {
     const { ask, sent } = home({ added: ["brave"] }, (change) => change !== "web-search-services");
     expect(
-      await ask("inf:work:web-search-service", { service: "brave", query: "electron" }),
+      await ask("miko:work:web-search-service", { service: "brave", query: "electron" }),
     ).toMatchObject({ searched: false });
     expect(sent).toEqual([]);
   });

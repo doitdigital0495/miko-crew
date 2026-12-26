@@ -25,13 +25,13 @@ const SIZE = { width: 1280, height: 860 };
 
 /** What the app told the asking crewmate, each steer whole, as its task's record keeps it. */
 async function steersHeard(page: Page): Promise<string[]> {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), TASK.id);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), TASK.id);
   return detail.events.filter((event) => event.kind === "steered").map((event) => event.text);
 }
 
 /** An open card's id or title, as the core lists it. */
 async function listedCard(page: Page, match: { id?: string; title?: string }) {
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (one) => one.id === match.id || one.title === match.title,
   );
   if (!card) throw new Error("No such open card.");

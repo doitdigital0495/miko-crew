@@ -1,5 +1,5 @@
-import type { PanelKeptFile, PanelProps } from "@infinitary/contracts";
-import { Button, Row } from "@infinitary/ui";
+import type { PanelKeptFile, PanelProps } from "@mikocrew/contracts";
+import { Button, Row } from "@mikocrew/ui";
 import { useEffect, useState } from "react";
 import { asKept } from "./kept";
 

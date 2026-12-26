@@ -23,17 +23,17 @@ A pull request adds a release note under `release-notes/changes/` when people us
 - Before merge, finish the smallest relevant proof for the current version; `docs/testing.md` says what each change runs and where.
 - Weakening, skipping or deleting a test that was there before the change requires the captain's approval.
 - Passing checks never grants merge permission.
-- All UI work follows the design skill under `.claude/skills/infinitary-design/`.
+- All UI work follows the design skill under `.claude/skills/miko-crew-design/`.
 - Commit subjects and pull request titles use `type(scope): summary` or `type: summary`, optionally with `!` and a `BREAKING CHANGE` footer. Types are `feat`, `fix`, `chore`, `test`, `refactor`, `docs`, and `perf`; scopes are open-ended. `feat`, `fix` and breaking changes drive release versions, so do not call a fix a feature to force a release.
 - A pull request says why it is needed, what changed, what stood before and after, how it was verified, its risks, required actions and unfinished work.
-  Infinitary-authored new pull and merge requests share the completion card's saved story (`docs/forge.md`, "Saved change stories"): public GitHub and GitLab carry native attachments, while other description hosts carry text and keep media on the card.
+  New pull and merge requests written by the app share the completion card's saved story (`docs/forge.md`, "Saved change stories"): public GitHub and GitLab carry native attachments, while other description hosts carry text and keep media on the card.
   Plain branches and local-only changes keep the same story on their completion card; existing PRs that predate stories keep the five-heading format.
   Evidence files are never committed; release-note hero pictures remain part of the change.
 
 ## Translations
 
 The maintainers' crew writes every catalog language for each change that adds or rewords English, in the app catalog and on the docs site (`docs/i18n.md`, "Translating").
-Native speakers are welcome to send corrections as pull requests touching only their language's lines (under `src/shared/i18n/messages/<tag>/` or `docs-site/src/content/docs/<tag>/`) and its glossary (`.claude/skills/infinitary-design/copy/glossary/<tag>.md`).
+Native speakers are welcome to send corrections as pull requests touching only their language's lines (under `src/shared/i18n/messages/<tag>/` or `docs-site/src/content/docs/<tag>/`) and its glossary (`.claude/skills/miko-crew-design/copy/glossary/<tag>.md`).
 When a correction changes a term in the glossary, update every place that uses that term in the same pull request so the wording stays consistent.
 A new language is welcome as one pull request once its issue is accepted: its catalog folder, its docs site pages and words, its phone strings and its glossary (`docs/i18n.md`, "Adding a language").
 The maintainers' crew keeps that pull request up to date with `main`, writing your language for whatever `main` added meanwhile, and writes it in every later change once it merges (`docs/outside-intake.md`, "Carrying it to the merge").

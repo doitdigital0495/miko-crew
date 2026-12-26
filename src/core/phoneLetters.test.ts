@@ -29,7 +29,7 @@ const FIXTURE = phonePushLettersFixture();
 function phonePushLettersFixture() {
   const path = fileURLToPath(
     new URL(
-      "../../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePushLetters.json",
+      "../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhonePushLetters.json",
       import.meta.url,
     ),
   );

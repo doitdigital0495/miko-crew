@@ -35,7 +35,7 @@ export const STORE_PICTURES: Readonly<Record<string, StoreWords>> = {
   rigor: { no: "No diffs to review.", headline: "The crew presents risks, proof and architecture." },
   vendor: { no: "No vendor lock-in.", headline: "Your computers. Your AI subscriptions." },
   automation: { headline: "Automate repetitive work.", under: "Give your chores to your first mate and watch it get done." },
-  panels: { headline: "Make it personal.", under: "Custom widgets that turn Infinitary into exactly what you need." },
+  panels: { headline: "Make it personal.", under: "Custom widgets that turn Miko Crew into exactly what you need." },
   close: { headline: "Free and open source.", under: "macOS, Linux, Windows and mobile." },
 };
 
@@ -102,7 +102,7 @@ export const STORE_LAYOUTS: Readonly<Record<"iphone" | "ipad", StoreLayout>> = {
     window: { left: 165.1, top: 200, scale: 0.76, radius: 22 } },
 };
 
-const FONTS = join(ROOT, ".claude/skills/infinitary-design/assets/fonts");
+const FONTS = join(ROOT, ".claude/skills/miko-crew-design/assets/fonts");
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** One picture's page: the launch video's background, its soft cyan glow, the words, and the screen in a window with a

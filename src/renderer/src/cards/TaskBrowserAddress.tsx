@@ -94,7 +94,7 @@ export function TaskBrowserAddress({
     onRefusal(null);
     let refusal: AddressRefusal | null = null;
     try {
-      const answer = await window.infinitary.browser.input(taskId, { kind: "open", url: typed });
+      const answer = await window.mikocrew.browser.input(taskId, { kind: "open", url: typed });
       if (!answer.ok)
         refusal = { text: answer.text, typed, ...(answer.http ? { http: typed } : {}) };
     } catch (caught) {

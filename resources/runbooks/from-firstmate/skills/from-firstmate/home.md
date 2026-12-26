@@ -29,7 +29,7 @@ A line with `host:` is a whole home on another computer, reached over SSH: you c
 Name it in your report with its id, host alias and scope; the first mate decides whether a task on that computer surveys it.
 Survey each local home exactly as you survey the first, and read its own `data/secondmates.md` once; never follow the same path twice.
 A second mate's `scope:` is the routing rule the captain wrote for it, and its `data/charter.md` holds its standing rules: both are preferences to carry (`mapping.md`, "Second mates").
-`projects:` is the list of clones in that home, not ownership: the same project may be cloned in two homes, and it is one project in Infinitary.
+`projects:` is the list of clones in that home, not ownership: the same project may be cloned in two homes, and it is one project in Miko Crew.
 
 ## What each folder holds
 

@@ -56,7 +56,7 @@ function fromChild(folder: string, body: unknown): Promise<unknown> {
 
 describe("the door to the yes at this computer", () => {
   it("refuses a program the running process started and takes one it did not", async () => {
-    const folder = scratchDir("infinitary-local-yes-door-");
+    const folder = scratchDir("miko-crew-local-yes-door-");
     const yes = createLocalYes({ folder, required: () => true, computer: () => "Build Mac" });
     const door = new LocalYesDoorServer({ folder, yes });
     await door.open();
@@ -95,7 +95,7 @@ describe("the door to the yes at this computer", () => {
     children.push(run);
     const runPid = run.pid ?? 0;
     const open = async (crewShell?: LocalYesDoorOptions["crewShell"]) => {
-      const folder = scratchDir("infinitary-local-yes-door-");
+      const folder = scratchDir("miko-crew-local-yes-door-");
       const yes = createLocalYes({ folder, required: () => true, computer: () => "Build Mac" });
       const door = new LocalYesDoorServer({
         folder,

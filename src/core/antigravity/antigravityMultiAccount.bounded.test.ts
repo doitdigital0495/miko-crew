@@ -158,7 +158,7 @@ describe("bounded formal verification: Antigravity multi-account read isolation"
       for (const accounts of states) {
         for (const activePin of pins) {
           cases += 1;
-          const accountsDir = join(scratchDir("infinitary-fv-home-"), "accounts");
+          const accountsDir = join(scratchDir("miko-crew-fv-home-"), "accounts");
           mkdirSync(accountsDir, { recursive: true });
           writeFileSync(
             join(accountsDir, "registry.json"),

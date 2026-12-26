@@ -213,7 +213,7 @@ export function leftoversLine(report: LeftoversReport): string {
 }
 
 /**
- * What `inf:session:close` carries for a task's leftovers
+ * What `miko:session:close` carries for a task's leftovers
  * (docs/leftover-programs.md): the task on the same computer that carries
  * its work on and takes its stops (`carriedTo`), and the report of what
  * the close did there (`leftovers`), which the home writes on the task's
@@ -309,7 +309,7 @@ export function leftAnything(left: LeftBehind): boolean {
 }
 
 /** The order the home asks a computer that runs work for its list (`leftBehindSchema`). */
-export const LEFT_BEHIND_ORDER = "inf:computer:left-behind";
+export const LEFT_BEHIND_ORDER = "miko:computer:left-behind";
 export const leftBehindOrders = {
   [LEFT_BEHIND_ORDER]: {
     effect: "read",

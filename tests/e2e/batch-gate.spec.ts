@@ -25,7 +25,7 @@ const BLOCKER = "The map needs a review before publication.";
 const CHECKS = "The pull request checks are still running.";
 
 function fixture(): string {
-  const userDataDir = scratchDir("infinitary-wait-reason-");
+  const userDataDir = scratchDir("miko-crew-wait-reason-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const cards = new CardStore(db);
@@ -139,7 +139,7 @@ test("batch waiting, running and paused stay distinct from own checks in the sta
     await resizeWindow(app.app, page, { width: 1280, height: 800 });
     await minimizeForLegacyView(page, "Which map should we use?");
     await expandDock(page, "now");
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     for (const [id, batch] of [
       ["batch-waiting", "waiting"],
       ["batch-running", "in-batch"],

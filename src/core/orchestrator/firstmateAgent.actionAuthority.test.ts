@@ -99,7 +99,7 @@ describe("relayed words and a click keep their own authority beside another sour
       seedTasks: [{ id: "t1", title: "Find the Acme MCP address", status: "idle" }],
     });
     f.agent.bindAppDispatch(
-      async (channel) => (channel === "inf:integrations:list" ? view : true) as never,
+      async (channel) => (channel === "miko:integrations:list" ? view : true) as never,
     );
     const inbox = new InboxStore(f.db);
     inbox.enqueueWake(FIRSTMATE_RECIPIENT, relayedReport(), "crewmate-report", "t1");
@@ -139,7 +139,7 @@ describe("relayed words and a click keep their own authority beside another sour
       seedTasks: [{ id: "t1", title: "Find the Acme MCP address", status: "idle" }],
     });
     f.agent.bindAppDispatch(
-      async (channel) => (channel === "inf:integrations:list" ? view : true) as never,
+      async (channel) => (channel === "miko:integrations:list" ? view : true) as never,
     );
     const earlierWords = "keep the integration list tidy";
     await f.agent.converse(earlierWords);
@@ -217,7 +217,7 @@ describe("relayed words and a click keep their own authority beside another sour
       )?.content[0]?.text ?? "";
     const wakes = () =>
       calls
-        .filter((call) => call[0] === "inf:settings:notifications:set")
+        .filter((call) => call[0] === "miko:settings:notifications:set")
         .map((call) => (call[2] as { wake?: string }).wake);
     // Left to the turn beside the captain's message, the host refuses before the change runs.
     await expect(change({})).rejects.toThrow("name the one this action answers");

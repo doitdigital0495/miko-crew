@@ -60,7 +60,7 @@ const RECORD: BatchRecord = {
   line: [
     {
       taskId: "t-legend",
-      branch: "inf/legend",
+      branch: "miko/legend",
       head: "3333333333333333333333333333333333333333",
       title: "fix(chart): keep the legend inside the chart",
       body: "",
@@ -78,7 +78,7 @@ const RECORD: BatchRecord = {
     members: [
       {
         taskId: "t-parser",
-        branch: "inf/parser",
+        branch: "miko/parser",
         head: "4444444444444444444444444444444444444444",
         title: "fix(parser): read dates with a time zone",
         body: "",
@@ -203,7 +203,7 @@ describe("batches.list", () => {
     const open = RECORD.open as NonNullable<BatchRecord["open"]>;
     const fix = {
       taskId: "t-repair",
-      branch: "inf/repair",
+      branch: "miko/repair",
       head: "7777777777777777777777777777777777777777",
       title: "fix(build): repair the held batch",
       body: "",
@@ -426,7 +426,7 @@ describe("batches.list", () => {
     // An approved fix waiting in line joins the held batch at the next pass.
     const fixInLine = {
       taskId: "t-repair",
-      branch: "inf/repair",
+      branch: "miko/repair",
       head: "7777777777777777777777777777777777777777",
       title: "test(chart): wait for the legend to draw",
       body: "",
@@ -462,7 +462,7 @@ describe("batches.list", () => {
   it("names the declared fix a held batch's checks run with before approval, until that run fails", () => {
     const fix = {
       taskId: "t-repair",
-      branch: "inf/repair",
+      branch: "miko/repair",
       head: HEAD,
       title: "Repair",
       body: "",
@@ -513,7 +513,7 @@ describe("batches.list", () => {
   it("names the early run with a held batch's fix while it stands, failed or passed, with its push time", () => {
     const fix = {
       taskId: "t-repair",
-      branch: "inf/repair",
+      branch: "miko/repair",
       head: HEAD,
       title: "Repair",
       body: "",

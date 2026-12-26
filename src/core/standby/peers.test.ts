@@ -86,7 +86,7 @@ async function computer(
   phone?: StandbyPeersOptions["phone"],
   access = new CopyAccess(),
 ): Promise<Computer> {
-  const workDir = scratchDir("infinitary-copy-peers-");
+  const workDir = scratchDir("miko-crew-copy-peers-");
   const own = createKeyIdentity("Firstmate device");
   const deviceId = randomUUID();
   const port = await claimedPort();
@@ -359,7 +359,7 @@ describe("copies that reach each other", () => {
     // As os.networkInterfaces() throws when the system cannot list them.
     let failing = true;
     const peers = new StandbyPeers({
-      workDir: scratchDir("infinitary-copy-peers-"),
+      workDir: scratchDir("miko-crew-copy-peers-"),
       own: { deviceId: randomUUID(), key: own.key, cert: own.cert },
       hosts: () => {
         if (failing)

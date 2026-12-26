@@ -10,7 +10,7 @@ import { pressKey } from "./windowKeys";
 
 /** Decode actual output pixels, not just the media header or manifest. */
 async function pixels(file: string, crop?: string): Promise<Buffer> {
-  const raw = join(scratchDir("infinitary-demo-pixels-"), "frame.rgb");
+  const raw = join(scratchDir("miko-crew-demo-pixels-"), "frame.rgb");
   runEncoder(await demoEncoder(), [
     "-i",
     file,
@@ -48,7 +48,7 @@ test("a still view held past the old recorder's keyframe interval shows no one-f
       name: "still",
       format: "mp4",
     });
-    const stats = join(scratchDir("infinitary-demo-luma-"), "luma.txt");
+    const stats = join(scratchDir("miko-crew-demo-luma-"), "luma.txt");
     runEncoder(await demoEncoder(), [
       ...["-i", files.recording],
       ...["-vf", `signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=${stats}`],
@@ -140,7 +140,7 @@ for (const format of ["mp4", "gif"] as const) {
         expect(near(sample(x, y), [...baseline.subarray(at, at + 3)])).toBe(true);
       }
       // The recording itself must contain both intermediate results, not just a valid poster.
-      const frames = join(scratchDir("infinitary-demo-states-"), "states.rgb");
+      const frames = join(scratchDir("miko-crew-demo-states-"), "states.rgb");
       runEncoder(await demoEncoder(), [
         "-i",
         files.recording,

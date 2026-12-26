@@ -55,7 +55,7 @@ export const providerViewSchema = z.object({
    * Code the person installed (F14), so a Mac without it says so here.
    * `link` is where the person installs what is missing, drawn beside the
    * chip; `appFound` says the provider's own desktop app is there without
-   * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
+   * the program Miko Crew runs (Antigravity's app or IDE without `agy`), so
    * the home can say so in its own words for another computer. A computer
    * built before either (`unavailable-install-link.md`) sends neither.
    */
@@ -357,9 +357,9 @@ let antigravityMultiAccountRuns = false;
 
 /**
  * Whether Antigravity may hold more than one account on a computer, each
- * with a sign-in Infinitary saves in a folder of its own (docs/antigravity-client.md,
+ * with a sign-in Miko Crew saves in a folder of its own (docs/antigravity-client.md,
  * "One account on agy's own sign-in"). Off in every build: Google asked that
- * the integration use the sign-in the agy program keeps and that Infinitary
+ * the integration use the sign-in the agy program keeps and that Miko Crew
  * manage no sign-in of its own (docs/architecture.md §16.1). The
  * per-account folder, second-account and Make active code stays behind it
  * for a later answer, and stays tested: every test process turns it on
@@ -412,7 +412,7 @@ export const COPILOT_PROVIDER_ID = "github-copilot";
  * after the GitHub sign-in in Settings -> Integrations.
  */
 export const CODE_STEP_WORDS = {
-  /** GitHub names the app it asks to approve after VS Code's Copilot, never Infinitary. */
+  /** GitHub names the app it asks to approve after VS Code's Copilot, never Miko Crew. */
   approve: "GitHub will ask you to approve a GitHub Copilot app. That is this sign-in.",
   useEnterprise: "Use GitHub Enterprise",
   useGitHubCom: "Use github.com",

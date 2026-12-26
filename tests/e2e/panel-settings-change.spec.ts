@@ -26,11 +26,11 @@ const PANEL = "look";
 const CHANGE_NOT_ASKED = englishOf(said("panelChangeNotAsked"));
 const FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-settings", PANEL);
 
-const appearance = (page: Page) => page.evaluate(() => window.infinitary.settings.getAppearance());
+const appearance = (page: Page) => page.evaluate(() => window.mikocrew.settings.getAppearance());
 
 /** Activity's lines as the core keeps them, oldest first. */
 async function activityLines(page: Page): Promise<string[]> {
-  return (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text);
+  return (await page.evaluate(() => window.mikocrew.feed.recent())).map((line) => line.text);
 }
 
 /** The panel's click changes the theme, names the panel, and nothing else gets through. */
@@ -91,7 +91,7 @@ test.describe("a panel of the captain's own changes the settings it names", () =
   let launched: LaunchedApp;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-settings-");
+    const userDataDir = scratchDir("miko-crew-e2e-panel-settings-");
     seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
     launched = await launchApp({ userDataDir, withMockProvider: true });
     await resizeWindow(launched.app, launched.page, { width: 1400, height: 900 });
@@ -112,8 +112,8 @@ test.describe("a panel from elsewhere changes settings only after the captain ag
   let source: string;
 
   test.beforeEach(async () => {
-    const userDataDir = scratchDir("infinitary-e2e-panel-settings-added-");
-    source = join(scratchDir("infinitary-e2e-panel-settings-source-"), PANEL);
+    const userDataDir = scratchDir("miko-crew-e2e-panel-settings-added-");
+    source = join(scratchDir("miko-crew-e2e-panel-settings-source-"), PANEL);
     cpSync(FIXTURE, source, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(source, "manifest.json"), "utf8"));
     writeFileSync(

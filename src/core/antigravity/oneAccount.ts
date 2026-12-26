@@ -13,7 +13,7 @@ import {
 /**
  * Antigravity on one account, on agy's own sign-in (docs/antigravity-client.md,
  * "One account on agy's own sign-in"): Google asked that the integration use
- * the sign-in the agy program keeps and that Infinitary manage none of its
+ * the sign-in the agy program keeps and that Miko Crew manage none of its
  * own. While `keepsOneAccount` holds, each computer keeps one Antigravity
  * account, and a saved setup from a version with several accounts or folder
  * sign-ins moves once, at start (`settleAntigravityAccounts`).
@@ -26,7 +26,7 @@ export type KeeperCandidate = {
   createdAt: number;
   /** The provider's active account (its pin, `accountMode: "one_active"`). */
   active: boolean;
-  /** Already on agy's own sign-in: no folder sign-in of Infinitary's. */
+  /** Already on agy's own sign-in: no folder sign-in of Miko Crew's. */
   onAgySignIn: boolean;
 };
 

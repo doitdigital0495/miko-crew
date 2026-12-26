@@ -83,7 +83,7 @@ type Computer = {
 /** A computer that runs work for the home, with a stand-in lock and confirmation of its own. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
   const dataDir = join(scratchDir("infinitary-standby-secrets-computer-"), "work");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir,

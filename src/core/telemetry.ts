@@ -32,7 +32,7 @@ const DEFAULT_APP = "firstmate-3000";
  */
 export const PHONE_DIAGNOSTIC_NAMES = {
   hostname: "ios",
-  title: "Infinitary",
+  title: "Miko Crew",
   app: "infinitary-ios",
 } as const;
 const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;

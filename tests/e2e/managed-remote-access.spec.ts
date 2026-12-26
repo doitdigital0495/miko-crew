@@ -31,18 +31,18 @@ test("a managed startup keeps the local window and refuses remote commands and t
   });
   try {
     const { page, userDataDir, homeDir, connectionPort } = app;
-    expect(await page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await page.evaluate(() => window.mikocrew.app.healthcheck())).toMatchObject({
       ok: true,
     });
     expect(await answersAt(connectionPort)).toBe(false);
     expect(existsSync(appPathsFor(userDataDir).phoneDoorDir)).toBe(false);
     const { link } = await other.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
+      window.mikocrew.devices.invite({ kind: "mac" }),
     );
     for (const request of [
-      () => page.evaluate((text) => window.infinitary.devices.join(text), link),
-      () => page.evaluate(() => window.infinitary.devices.setLocalTailscale(true)),
-      () => page.evaluate(() => window.infinitary.devices.setTailscale(true)),
+      () => page.evaluate((text) => window.mikocrew.devices.join(text), link),
+      () => page.evaluate(() => window.mikocrew.devices.setLocalTailscale(true)),
+      () => page.evaluate(() => window.mikocrew.devices.setTailscale(true)),
     ])
       await expect(request()).rejects.toThrow(REMOTE_ACCESS_DISABLED);
     const env = {
@@ -71,7 +71,7 @@ test("a managed startup keeps the local window and refuses remote commands and t
 });
 
 // The approved enterprise controls plan (docs/devices.md): closing remote
-// access while Infinitary runs suspends listed peers, not the local window.
+// access while Miko Crew runs suspends listed peers, not the local window.
 test("the organization suspends a paired computer and its controls until the policy lifts", async () => {
   const folder = scratchDir("remote-access-policy-");
   const file = join(folder, "managed-policy.json");
@@ -80,7 +80,7 @@ test("the organization suspends a paired computer and its controls until the pol
   try {
     const { page } = app;
     const phoneDoor = appPathsFor(app.userDataDir).phoneDoorDir;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const device = await claimLink(link, {
       kind: "mac",
       name: "Studio Mac",
@@ -108,11 +108,11 @@ test("the organization suspends a paired computer and its controls until the pol
     await expect(page.locator("[data-device-add]")).toHaveCount(0);
     expect(await peer.closed).toBe(1006);
     expect(existsSync(phoneDoor)).toBe(false);
-    expect(await page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await page.evaluate(() => window.mikocrew.app.healthcheck())).toMatchObject({
       ok: true,
     });
     await expect(
-      page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" })),
+      page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" })),
     ).rejects.toThrow(REMOTE_ACCESS_DISABLED);
     await atRest(notice);
     await notice.scrollIntoViewIfNeeded();

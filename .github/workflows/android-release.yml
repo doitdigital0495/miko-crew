@@ -1,5 +1,5 @@
-name: Infinitary to Google Play
-run-name: Infinitary for Android ${{ inputs.version }}${{ inputs.move != 'none' && format(' — move build {0} to {1}', inputs.build, inputs.move) || (inputs.hand_upload && ' — build for a hand upload' || ' — internal track') }}
+name: Miko Crew to Google Play
+run-name: Miko Crew for Android ${{ inputs.version }}${{ inputs.move != 'none' && format(' — move build {0} to {1}', inputs.build, inputs.move) || (inputs.hand_upload && ' — build for a hand upload' || ' — internal track') }}
 
 # Part android-release of INF-10335's approved plan (docs/android.md, "Releases on Google Play").
 # Only a deliberate dispatch on main releases. Every job runs on GitHub's free hosted Ubuntu; none takes a Mac.
@@ -137,7 +137,7 @@ jobs:
           echo "INFINITARY_UPLOAD_KEYSTORE=$work/upload.p12" >> "$GITHUB_ENV"
       - name: Build the signed bundle
         working-directory: android
-        run: ./gradlew --stacktrace :app:bundleRelease "-Pinfinitary.versionCode=$VERSION_CODE" "-Pinfinitary.versionName=$ANDROID_VERSION"
+        run: ./gradlew --stacktrace :app:bundleRelease "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$ANDROID_VERSION"
       - name: Check the bundle's signature, R8 mapping and Baseline Profile
         run: node scripts/android-release.ts check-bundle android/app/build/outputs/bundle/release/app-release.aab
       - name: Upload the bundle to Play's internal track
@@ -145,7 +145,7 @@ jobs:
         working-directory: android
         env:
           ANDROID_PUBLISHER_CREDENTIALS: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: ./gradlew --stacktrace :app:publishReleaseBundle --artifact-dir app/build/outputs/bundle/release "-Pinfinitary.versionCode=$VERSION_CODE" "-Pinfinitary.versionName=$ANDROID_VERSION"
+        run: ./gradlew --stacktrace :app:publishReleaseBundle --artifact-dir app/build/outputs/bundle/release "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$ANDROID_VERSION"
       - name: Remove the upload key
         if: always()
         run: |

@@ -25,12 +25,12 @@ test("a Windows PC keeps the two chips, with no set up from the first mate's com
     lineAt: null,
     opensSharing: false,
   };
-  const bridge = fakeBridge({ ...home, "inf:devices:set-up-here": windows });
+  const bridge = fakeBridge({ ...home, "miko:devices:set-up-here": windows });
   await openSize();
   await openWindow(bridge);
   await chooseAtWelcome("running");
   const group = await shown('[data-join-another-mac="closed"]');
-  await expect.poll(() => bridge.requests("inf:devices:set-up-here").length).toBeGreaterThan(0);
+  await expect.poll(() => bridge.requests("miko:devices:set-up-here").length).toBeGreaterThan(0);
   const chips = [...group.querySelectorAll<HTMLButtonElement>(".fm-connect-chip")];
   expect(chips.map((chip) => chip.textContent)).toEqual([
     m.devicesJoinPasteChip(),

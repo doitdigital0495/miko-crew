@@ -5,7 +5,7 @@ export const NOTE_DISMISSAL_WITNESS = "first-crewmate-note-dismissal";
 
 export async function watchFirstCrewmateDismissal(app: ElectronApplication, page: Page) {
   const readDismissals = await app.evaluateHandle(({ ipcMain }) => {
-    const channel = "inf:cards:note-done";
+    const channel = "miko:cards:note-done";
     // Electron exposes registration but not lookup. Forward to the registered handler so the
     // witness sees validation and the real host result, not just the renderer's intent.
     const handler = (
@@ -88,7 +88,7 @@ export async function watchFirstCrewmateDismissal(app: ElectronApplication, page
       info &&
         page.evaluate(
           async (title) =>
-            (await window.infinitary.cards.list())
+            (await window.mikocrew.cards.list())
               .filter((card) => card.title === title)
               .map(({ id, status }) => ({ id, status })),
           FIRST_CREWMATE_TITLE,

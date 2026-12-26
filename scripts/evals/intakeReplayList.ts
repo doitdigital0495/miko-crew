@@ -10,7 +10,7 @@ import { type IntakeCase, intakeCase, intakeHost } from "./intakeHost.ts";
  */
 
 const CREW_LINE =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
+  "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._";
 
 const makeUntriaged = (number: number, dayOffset: number): Issue => ({
   number,

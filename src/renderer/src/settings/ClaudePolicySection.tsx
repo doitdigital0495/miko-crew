@@ -7,7 +7,7 @@ import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel, SettingRow } f
  * Settings -> General's rows on a Claude Code policy (docs/harness-policies.md,
  * "In Settings"): the mode such a policy on the first mate's computer leaves
  * Claude crewmates and a Claude first mate there. Shown only when the policy
- * turns permission bypass off, as read-only rows: Infinitary works within the
+ * turns permission bypass off, as read-only rows: Miko Crew works within the
  * policy and never loosens it, so a person changes nothing here.
  */
 
@@ -27,7 +27,7 @@ export function ClaudePolicySection() {
 
   useEffect(() => {
     let live = true;
-    void window.infinitary.claudePolicy
+    void window.mikocrew.claudePolicy
       .get()
       .then((read) => {
         if (live) setMode(read);

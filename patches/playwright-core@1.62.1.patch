@@ -6,7 +6,7 @@ index d9041dd0f009072511a7d808dec83121ff29e127..9061919c5d232a797e4749a244807ade
  function monotonicTime() {
    return Math.floor((performance.now() + _timeShift) * 1e3) / 1e3;
  }
-+// Infinitary (INF-1083): on an ordinary run, tests/helpers/budgets.ts installs a
++// Miko Crew (INF-1083): on an ordinary run, tests/helpers/budgets.ts installs a
 +// load clock in each test worker, and every wait deadline reads it here: it counts
 +// only the time the worker got to run, and each timer ends by its wall cap. Without
 +// it (a graded run, or the runner's own process), deadlines read the wall clock.
@@ -159,7 +159,7 @@ index d9041dd0f009072511a7d808dec83121ff29e127..9061919c5d232a797e4749a244807ade
  });
  
  // packages/playwright-core/src/server/chromium/crExecutionContext.ts
-+// Infinitary: the V8 15.0 inspector in Electron's main process holds a call's
++// Miko Crew: the V8 15.0 inspector in Electron's main process holds a call's
 +// awaited result only weakly, and its reaction runs only when the main-process
 +// turn the call interrupted ends, so a full collection later in that turn lost
 +// the answer with "Promise was collected" (V8 15.2 holds it strongly). Calls

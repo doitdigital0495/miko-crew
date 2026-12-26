@@ -152,7 +152,7 @@ export const openEffectSchema = z.object({
   make: deviceMakeSchema.optional(),
   remove: z.string().min(1).max(64).optional(),
   // The address, as the line's own value schema read it (`remoteLoginAddressSchema`);
-  // `inf:devices:add` reads it again before anything is reached.
+  // `miko:devices:add` reads it again before anything is reached.
   add: z.string().min(1).max(255).optional(),
   // + A computer's address form, for a computer the captain names there
   // (docs/devices.md, "Asking the first mate").
@@ -230,7 +230,7 @@ export const dropTaskReviewSchema = z.object({
 export type DropTaskReview = z.infer<typeof dropTaskReviewSchema>;
 
 /**
- * Where a move on `inf:task:run` came from when a panel made it on the
+ * Where a move on `miko:task:run` came from when a panel made it on the
  * captain's click or key (docs/ui-plugins.md, "A panel's cards"): the
  * panel's title, which the task's record names beside the move. Absent for
  * the task record's own buttons and the task board.

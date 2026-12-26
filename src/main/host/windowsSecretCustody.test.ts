@@ -78,7 +78,7 @@ describe("Windows Credential Manager custody", () => {
     expect(await throwing.remove?.("root")).toBe("unavailable");
   });
 
-  // Intent: Reset Infinitary clears its Secrets credentials, or Secrets would
+  // Intent: Reset Miko Crew clears its Secrets credentials, or Secrets would
   // open as tampered beside the fresh folder (docs/reset.md, "Outside the folder").
   it("removes one slot's credential, says when none was there, and never calls a refusal removed", async () => {
     const { api, items } = credentials();

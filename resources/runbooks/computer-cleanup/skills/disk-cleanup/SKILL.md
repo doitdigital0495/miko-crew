@@ -77,8 +77,8 @@ Show what is never offered separately, as information, so the captain sees where
 Use short plain labels and a compact table or still figure; follow the app’s card and design rules, not a new screen.
 
 Give every candidate a stable checkbox value and an associated label, all under a fieldset whose legend asks what to delete.
-Leave every checkbox unchecked; mark finished tasks’ leftovers data-inf-recommended, and never mark anything of the other kinds recommended.
-This is a closed list of measured candidates, so use data-inf-options-only.
+Leave every checkbox unchecked; mark finished tasks’ leftovers data-miko-recommended, and never mark anything of the other kinds recommended.
+This is a closed list of measured candidates, so use data-miko-options-only.
 The footer offers Delete selected and Leave everything; the body’s controls send nothing and delete nothing.
 Mark Delete selected with allows, naming the offered items and what deleting them costs, and that the permission covers only the captain’s explicit picks for the rest of this task.
 An empty selection deletes nothing.

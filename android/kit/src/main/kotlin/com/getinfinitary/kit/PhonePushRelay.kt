@@ -9,7 +9,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
 
 /**
- * The phone's one ask of Infinitary's push relay (docs/phone-push.md): a JSON post beside the address computers post
+ * The phone's one ask of Miko Crew's push relay (docs/phone-push.md): a JSON post beside the address computers post
  * cards to, with no cookies, no cache and no redirect followed, as the iPhone's `PhonePushRelay` asks.
  */
 class PhonePushRelay(private val base: String = PhoneContract.pushRelay.substringBeforeLast('/') + "/") {

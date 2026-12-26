@@ -36,7 +36,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
     vaults: [
       {
         id: "vault-staging",
-        name: "Infinitary Staging",
+        name: "Miko Crew Staging",
         items: [
           {
             id: "item-grafana",
@@ -50,7 +50,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
   };
   writeFileSync(fixturePath, JSON.stringify(opData));
 
-  const userDataDir = scratchDir("infinitary-secret-always-");
+  const userDataDir = scratchDir("miko-crew-secret-always-");
   const worktrees = join(userDataDir, "worktrees");
   const db = openDatabase(userDataDir);
   const now = Date.now();
@@ -124,7 +124,7 @@ test("Always allowed on a linked credential covers one project's working copy, k
     }, value);
   try {
     // The computer shows under the name its owner chose, as a person can in Settings, Computers.
-    await page.evaluate(() => window.infinitary.devices.rename("this", "Studio"));
+    await page.evaluate(() => window.mikocrew.devices.rename("this", "Studio"));
 
     // Connect the stand-in 1Password and link one credential, as a person does.
     await runFromSearch(app, page, "settings.integrations");

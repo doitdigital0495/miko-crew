@@ -142,14 +142,14 @@ export const usePanel = create<PanelStore>((set, get) => ({
   stopListening: null,
   show: (invite, make, copied = false) => {
     get().stopListening?.();
-    const stopListening = window.infinitary.events.on((event) => {
+    const stopListening = window.mikocrew.events.on((event) => {
       if (event.type !== "device_joined") return;
       const { panel } = get();
       if (panel?.state !== "open") return;
       get().stopListening?.();
       const joined = joinedPanel(event);
       const hearSignIn = joined.awaitingSignIn
-        ? window.infinitary.events.on((later) => {
+        ? window.mikocrew.events.on((later) => {
             if (later.type === "device_signed_in" && later.deviceId === event.deviceId)
               get().clear();
           })
@@ -228,7 +228,7 @@ export const useSetups = create<SetupStore>((set, get) => {
   };
   const hear = () => {
     if (get().stopListening) return;
-    const stopListening = window.infinitary.events.on((event) => {
+    const stopListening = window.mikocrew.events.on((event) => {
       if (event.type === "device_update") {
         updateSaid(event.deviceId, event.stage, event.copy);
         return;
@@ -381,7 +381,7 @@ export type Busy = "link" | "remove" | "carry" | null;
  */
 export type CarryAsk = { row: string; from: string; to?: string };
 
-/** A line that updates a package by hand, kept with whether it guesses Infinitary's Ubuntu package. */
+/** A line that updates a package by hand, kept with whether it guesses Miko Crew's Ubuntu package. */
 export type PackageLineShown = { line: string; ubuntu?: true };
 
 export type DevicesTabViewProps = {
@@ -499,7 +499,7 @@ export type DevicesTabViewProps = {
    */
   onUpdateLater?: (deviceId: string) => void;
   /**
-   * Restart Infinitary on a computer that runs work (docs/devices.md,
+   * Restart Miko Crew on a computer that runs work (docs/devices.md,
    * "Restarting"); absent where it cannot be asked.
    */
   onRestart?: (deviceId: string) => void;

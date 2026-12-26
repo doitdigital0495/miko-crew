@@ -56,7 +56,7 @@ for (const { scenario, marker, repair } of CASES) {
   for (const phase of ["commit", "repair"] as const) {
     for (const background of [false, true]) {
       test(`${marker}: ${phase} resumes from ${background ? "the job exit" : "the inline output"}`, async () => {
-        const cwd = scratchDir("infinitary-merge-shell-");
+        const cwd = scratchDir("miko-crew-merge-shell-");
         const git = (...args: string[]) =>
           execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: "pipe" }).trim();
         git("init", "--initial-branch=main");

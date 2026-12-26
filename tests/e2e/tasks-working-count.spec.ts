@@ -16,7 +16,7 @@ import { dockSummaryParts, expandDock, nowFrame } from "./rails";
 // journey checks that the own-state count reaches the header the panel
 // says while collapsed, while the live tree remains visible.
 test("Tasks counts working tasks without counting their contextual tree", async () => {
-  const userDataDir = scratchDir("infinitary-working-count-");
+  const userDataDir = scratchDir("miko-crew-working-count-");
   const repo = join(userDataDir, "project");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" });
   git("init", "--initial-branch=main", repo);
@@ -75,9 +75,9 @@ test("Tasks counts working tasks without counting their contextual tree", async 
   try {
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await expect
-      .poll(async () => (await page.evaluate(() => window.infinitary.tasks.board())).tasks.length)
+      .poll(async () => (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.length)
       .toBe(4);
-    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    const board = await page.evaluate(() => window.mikocrew.tasks.board());
     const panel = page.locator('[data-side-panel="now"]');
     await expect(panel).toBeVisible();
     console.log(

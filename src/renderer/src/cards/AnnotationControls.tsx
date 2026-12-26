@@ -130,7 +130,7 @@ export function QueuedNotes({ cardId }: { cardId: string }) {
     <>
       {notes.map((note, at) => (
         <div
-          className="inf-queued-note"
+          className="miko-queued-note"
           key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
         >
           <NoteAnchor cardId={cardId} note={note} mark={marks[at]} />
@@ -141,7 +141,7 @@ export function QueuedNotes({ cardId }: { cardId: string }) {
               {editFailure.result === "missing" ? m.cardNoteStale() : m.cardNoteEditUnavailable()}
             </span>
           )}
-          <div className="inf-annotation-actions">
+          <div className="miko-annotation-actions">
             <span>{m.cardNoteNotSent()}</span>
             <Button
               variant="ghost"
@@ -192,7 +192,7 @@ function MarkedCopy({ cardId, note, mark }: { cardId: string; note: CardNote; ma
   const copy = smallCopy(size, MARKED_COPY.width, MARKED_COPY.height);
   return (
     <span
-      className="inf-marked-copy"
+      className="miko-marked-copy"
       role="img"
       aria-label={m.cardNoteMarkedPicture()}
       data-marked-copy={mark}
@@ -232,13 +232,13 @@ export function NoteAnchor({
   // A note on a running page points at no part of a card: its label is its whole anchor.
   if (note.page)
     return (
-      <div className="inf-note-anchor" data-page-note="">
+      <div className="miko-note-anchor" data-page-note="">
         <span>{noteLabel(note, mark)}</span>
       </div>
     );
   const stale = missing || result === "missing";
   return (
-    <div className="inf-note-anchor">
+    <div className="miko-note-anchor">
       <button
         type="button"
         onClick={async () => setResult(await revealNote(cardId, note, false, mark))}
@@ -288,7 +288,7 @@ function AnnotateOffer({ cardId }: { cardId: string }) {
     // biome-ignore lint/a11y/noStaticElementInteractions: it only keeps focus where it is; its buttons take the keys
     <div
       ref={own}
-      className="inf-annotate-offer"
+      className="miko-annotate-offer"
       style={{ left, top }}
       onMouseDown={(event) => event.preventDefault()}
     >
@@ -333,7 +333,7 @@ const COPIED_MS = 1500;
 async function copySelection(frame: Element | null): Promise<void> {
   if (frame instanceof HTMLIFrameElement && frame.isConnected && document.activeElement !== frame)
     frame.focus({ preventScroll: true });
-  await window.infinitary.app.copy();
+  await window.mikocrew.app.copy();
 }
 
 /** The key Annotate shows: Enter (or Tab) in the card opens the editor on the selected words. */
@@ -417,7 +417,7 @@ export function AnnotationPopover({
   return createPortal(
     <div
       ref={pop}
-      className="inf-annotation-popover"
+      className="miko-annotation-popover"
       // A note on a place is written over the picture viewer or the Browser tab.
       data-note-place={pick.note.place ? "" : undefined}
       role="dialog"
@@ -461,7 +461,7 @@ export function AnnotationPopover({
       </strong>
       <blockquote>{pick.note.excerpt}</blockquote>
       {pagePicture && (
-        <figure className="inf-annotation-picture" data-note-page-picture="">
+        <figure className="miko-annotation-picture" data-note-page-picture="">
           <MarkedCopy cardId={cardId} note={pick.note} mark={mark} />
           <figcaption>
             {m.cardNotePagePicture()}
@@ -493,7 +493,7 @@ export function AnnotationPopover({
         }}
         onAccept={() => useShellStore.getState().acceptRecording()}
       />
-      <p className="inf-annotation-hint" role="status">
+      <p className="miko-annotation-hint" role="status">
         <span>
           {over
             ? m.composerTooLongShorten()
@@ -504,7 +504,7 @@ export function AnnotationPopover({
         <ComposerCount length={pick.note.comment.length} max={CARD_REPLY_MAX_CHARS} />
       </p>
       <VoiceNotice width="100%" field={dictation.field} />
-      <div className="inf-annotation-actions">
+      <div className="miko-annotation-actions">
         {queued && (
           // Remove sits apart at the row's start, away from Cancel and Queue.
           <Button

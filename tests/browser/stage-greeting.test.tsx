@@ -24,7 +24,7 @@ import { openSize, openWindow } from "./window";
  */
 test("stage greeting renders, drafts outcome and migration starters, fits smallest window, and leaves on first turn", async () => {
   const home = subscribed(await freshHome());
-  home["inf:app:first-run"] = {
+  home["miko:app:first-run"] = {
     welcomedAt: 1000,
     firstTurnAt: null,
     welcomeState: "consumed",
@@ -37,12 +37,12 @@ test("stage greeting renders, drafts outcome and migration starters, fits smalle
   const addedPaths: string[] = [];
   const bridge = fakeBridge({
     ...home,
-    "inf:converse": () => ({ ok: true }),
-    "inf:app:choose-folder": () => {
+    "miko:converse": () => ({ ok: true }),
+    "miko:app:choose-folder": () => {
       pickerCalls += 1;
       return chosenFolder;
     },
-    "inf:repos:setup": (req) => {
+    "miko:repos:setup": (req) => {
       if (refuseSetup) throw new Error(refuseSetup);
       if (req.kind === "adopt") addedPaths.push(req.path);
       return {
@@ -136,12 +136,12 @@ test("stage greeting renders, drafts outcome and migration starters, fits smalle
     .toContain("Folder is not readable");
   expect(document.querySelector("[data-stage-greeting]")).not.toBeNull();
   expect(input.value).toBe("");
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
   refuseSetup = null;
 
   // On a view of another computer, folder and firstmate starters draft words alone without opening the picker.
   pickerCalls = 0;
-  bridge.push("inf:devices:this-mac", {
+  bridge.push("miko:devices:this-mac", {
     role: "view",
     name: "Mac mini",
     address: "192.168.1.30",
@@ -157,7 +157,7 @@ test("stage greeting renders, drafts outcome and migration starters, fits smalle
   await userEvent.click(greeting.querySelector('[data-stage-starter="firstmate"]') as HTMLElement);
   await expect.poll(() => input.value).toBe(WELCOME_FIRSTMATE_STARTER.words);
   expect(pickerCalls).toBe(0);
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
 
   // While the message box is held (mainMessageRefusal), starter presses do nothing.
   await userEvent.clear(messageBoxLocator());
@@ -165,7 +165,7 @@ test("stage greeting renders, drafts outcome and migration starters, fits smalle
   await userEvent.click(greeting.querySelector('[data-stage-starter="build"]') as HTMLElement);
   await userEvent.click(greeting.querySelector('[data-stage-starter="firstmate"]') as HTMLElement);
   expect(input.value).toBe("");
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  expect(bridge.requests("miko:converse")).toHaveLength(0);
   useShellStore.setState({ recording: false });
   await userEvent.click(greeting.querySelector('[data-stage-starter="build"]') as HTMLElement);
   expect(input.value).toBe("Build me ");

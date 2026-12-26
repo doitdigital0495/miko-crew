@@ -31,10 +31,10 @@ test("the organization's list keeps each kind of remote connection open or close
   try {
     const { page, connectionPort } = app;
     const phoneDoor = appPathsFor(app.userDataDir).phoneDoorDir;
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    const { link } = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const mac = await claimLink(link, { kind: "mac", name: "Studio Mac", user: ANOTHER_USER });
     const forPhone = await page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac", phone: true }),
+      window.mikocrew.devices.invite({ kind: "mac", phone: true }),
     );
     const phone = await claimLink(forPhone.link, {
       kind: "mac",
@@ -44,7 +44,7 @@ test("the organization's list keeps each kind of remote connection open or close
     const asPhone = { system: { system: "ios", chip: "arm64" } };
     // A connection still open answers what it asks.
     const answers = (client: Awaited<ReturnType<typeof connectClient>>) =>
-      client.invoke("inf:cards:list", []);
+      client.invoke("miko:cards:list", []);
     const view = await connectClient(mac, { as: "view" });
     const work = await connectClient(mac, { as: "work" });
     const firstPhone = await connectClient(phone, asPhone);
@@ -66,7 +66,7 @@ test("the organization's list keeps each kind of remote connection open or close
     expect(await firstPhone.closed).toBe(1006);
     await expect(connectClient(phone, asPhone)).rejects.toThrow("refused: 401");
     // Work asks only work's own channels; its refusal of a window's request is still an answer.
-    await expect(answers(work)).rejects.toThrow("inf:cards:list is answered only on");
+    await expect(answers(work)).rejects.toThrow("miko:cards:list is answered only on");
     await expect(add("mac")).toBeVisible();
     await expect(add("phone")).toHaveCount(0);
     await expect(add("user")).toHaveCount(0);
@@ -103,7 +103,7 @@ test("the organization's list keeps each kind of remote connection open or close
     await expect(add("mac")).toHaveCount(0);
     expect(existsSync(phoneDoor)).toBe(true);
     await expect(
-      page.evaluate(() => window.infinitary.devices.invite({ kind: "work" })),
+      page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" })),
     ).rejects.toThrow(REMOTE_KIND_NOT_ALLOWED);
     await expect(connectClient(mac, { as: "view" })).rejects.toThrow("refused: 401");
     rmSync(dropIns, { recursive: true });
@@ -166,12 +166,12 @@ test("the list leaves this app no window into another first mate while windows a
   });
   try {
     const { link } = await other.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "mac" }),
+      window.mikocrew.devices.invite({ kind: "mac" }),
     );
     await expect(
-      app.page.evaluate((text) => window.infinitary.devices.join(text), link),
+      app.page.evaluate((text) => window.mikocrew.devices.join(text), link),
     ).rejects.toThrow(REMOTE_KIND_NOT_ALLOWED);
-    expect(await app.page.evaluate(() => window.infinitary.app.healthcheck())).toMatchObject({
+    expect(await app.page.evaluate(() => window.mikocrew.app.healthcheck())).toMatchObject({
       ok: true,
     });
   } finally {

@@ -26,7 +26,7 @@ export function electronBinary(): string {
 export async function bundleForElectron(
   entry: string,
 ): Promise<(...args: string[]) => SpawnSyncReturns<string>> {
-  const outDir = scratchDir("infinitary-electron-bundle-");
+  const outDir = scratchDir("miko-crew-electron-bundle-");
   const name = `${basename(entry, ".ts")}.mjs`;
   await build({
     configFile: false,

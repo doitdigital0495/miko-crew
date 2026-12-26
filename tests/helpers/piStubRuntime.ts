@@ -33,7 +33,7 @@ export async function piStubRuntime(
   model: { provider: string; id: string; input?: ("text" | "image")[]; limits?: StubLimits },
   others: readonly string[] = [],
 ): Promise<ModelRuntime> {
-  const store = join(scratchDir("infinitary-pi-stub-store-"), "store");
+  const store = join(scratchDir("miko-crew-pi-stub-store-"), "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");
   writeFileSync(

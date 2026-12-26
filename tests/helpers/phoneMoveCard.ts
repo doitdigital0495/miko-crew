@@ -34,7 +34,7 @@ export async function raiseMoveCard(
   // titles below are worded in every asked language at once, so all load first.
   await loadEveryLanguage();
   const setup = async (name: string, key: string) =>
-    (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo;
+    (await core.dispatch("miko:repos:setup", [{ kind: "init", name, key }])).repo;
   await setup(TARGET, "HBC");
   const moved = await setup(MOVED, "HBT");
   await core.services.projectChanges.request(
@@ -66,5 +66,5 @@ export async function raiseMoveCard(
 
 /** Opens the answered move card again, as its notice does. */
 export function showMoveCardPast(core: Core): Promise<unknown> {
-  return core.dispatch("inf:cards:show-past", [moveCardId(core)]);
+  return core.dispatch("miko:cards:show-past", [moveCardId(core)]);
 }

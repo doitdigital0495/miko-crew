@@ -40,7 +40,7 @@ function counted(): { spawner: HostChildSpawner; started: () => number } {
 
 describe("keeping a file through the process a file is set aside in", () => {
   it("copies a PDF whole there, and refuses a database it copied there with nothing left", async () => {
-    const folder = scratchDir("infinitary-panel-kept-apart-");
+    const folder = scratchDir("miko-crew-panel-kept-apart-");
     const { spawner, started } = counted();
     const store = new PanelKeptFiles({
       root: join(folder, "panel-files"),

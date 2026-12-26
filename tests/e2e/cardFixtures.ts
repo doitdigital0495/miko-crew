@@ -31,7 +31,7 @@ export async function keepCardData(
   file: string,
   data: string,
 ): Promise<string> {
-  const worktree = scratchDir("infinitary-card-data-");
+  const worktree = scratchDir("miko-crew-card-data-");
   writeFileSync(join(worktree, file), data);
   const dir = seedCardMediaDirectory(userDataDir, taskId);
   return (await verifyCardImages(body, { worktree, dir, taskId })).body;

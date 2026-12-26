@@ -228,7 +228,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
       const base = tasks.create({ id: "base", title: "Add the export", prompt: "p", repoId: null });
       tasks.placement.setBuiltOn(builderId, {
         task: base.key,
-        branch: "inf/export",
+        branch: "miko/export",
         head: APPROVED,
       });
       tasks.close(base.id, { status: "done", reason: "merged", actor: "host" });
@@ -746,7 +746,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       await tick();
       const body = h.cards().find((entry) => entry.id === cardId)?.body ?? "";
       expect(body).toContain(
-        `<span class="inf-foot-k">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}">${REVIEW_EARLIER_WORDS}</span>`,
+        `<span class="miko-foot-k">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}">${REVIEW_EARLIER_WORDS}</span>`,
       );
       expect(body).toContain(
         `Passed ${OLD.slice(0, 7)} · risk low. It does not cover ${NEW.slice(0, 7)}, the version on offer.`,

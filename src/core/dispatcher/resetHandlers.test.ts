@@ -46,7 +46,7 @@ function setup(
   } as unknown as CoreServices;
   const handlers = resetHandlers(services, {
     resetForController: async () => {
-      if (!accepts) throw new Error("Infinitary is still starting.");
+      if (!accepts) throw new Error("Miko Crew is still starting.");
       asked += 1;
     },
   });
@@ -57,26 +57,26 @@ const laptop = { id: "laptop", kind: "view", system: "macos" } as const;
 
 describe("a reset asked by a controlling computer", () => {
   it("is served only to the program, never the window's page or the command", () => {
-    expect(PROGRAM_ONLY_CHANNELS.has("inf:home-reset:start")).toBe(true);
+    expect(PROGRAM_ONLY_CHANNELS.has("miko:home-reset:start")).toBe(true);
   });
 
   it("resets this computer and leaves the asking computer paired until it resets itself", async () => {
     const phone = { id: "phone", kind: "view", system: "ios" } as const;
     const { handlers, removed, asked } = setup([laptop, phone]);
-    expect(await asAView(() => handlers["inf:home-reset:start"](), { view: "laptop" })).toEqual({
+    expect(await asAView(() => handlers["miko:home-reset:start"](), { view: "laptop" })).toEqual({
       ok: true,
     });
     expect(asked()).toBe(1);
-    await handlers["inf:app:reset-prepare"]();
+    await handlers["miko:app:reset-prepare"]();
     expect(removed).toEqual(["phone"]);
   });
 
   it("keeps no asking computer from an ask this computer did not accept", async () => {
     const { handlers, removed } = setup([laptop], false);
     await expect(
-      asAView(() => handlers["inf:home-reset:start"](), { view: "laptop" }),
-    ).rejects.toThrow("Infinitary is still starting.");
-    await handlers["inf:app:reset-prepare"]();
+      asAView(() => handlers["miko:home-reset:start"](), { view: "laptop" }),
+    ).rejects.toThrow("Miko Crew is still starting.");
+    await handlers["miko:app:reset-prepare"]();
     expect(removed).toEqual(["laptop"]);
   });
 
@@ -86,11 +86,11 @@ describe("a reset asked by a controlling computer", () => {
       { id: "runner", kind: "work", system: "linux" },
     ]);
     for (const view of ["phone", "runner", "stranger"]) {
-      await expect(asAView(() => handlers["inf:home-reset:start"](), { view })).rejects.toThrow(
+      await expect(asAView(() => handlers["miko:home-reset:start"](), { view })).rejects.toThrow(
         "Only a computer that controls this first mate can reset it.",
       );
     }
-    await expect(handlers["inf:home-reset:start"]()).rejects.toThrow();
+    await expect(handlers["miko:home-reset:start"]()).rejects.toThrow();
     expect(asked()).toBe(0);
   });
 
@@ -98,8 +98,8 @@ describe("a reset asked by a controlling computer", () => {
     const services = { devices: { list: () => [laptop] } } as unknown as CoreServices;
     const handlers = resetHandlers(services, {});
     await expect(
-      asAView(() => handlers["inf:home-reset:start"](), { view: "laptop" }),
-    ).rejects.toThrow("Infinitary cannot reset this computer from another one.");
+      asAView(() => handlers["miko:home-reset:start"](), { view: "laptop" }),
+    ).rejects.toThrow("Miko Crew cannot reset this computer from another one.");
   });
 });
 
@@ -123,15 +123,15 @@ describe("a reset's computers out of reach", () => {
       true,
       { inReach: ["runner"], controlling: ["air"], versions: ["mini"] },
     );
-    await handlers["inf:app:reset-prepare"]();
+    await handlers["miko:app:reset-prepare"]();
     expect(kept).toEqual([{ ids: ["studio", "pro"], removedBefore: 0 }]);
     expect(removed).toEqual(["phone", "runner", "studio", "air", "mini", "pro"]);
   });
 
   it("keeps none for the computer that asked the reset", async () => {
     const { handlers, kept } = setup([laptop]);
-    await asAView(() => handlers["inf:home-reset:start"](), { view: "laptop" });
-    await handlers["inf:app:reset-prepare"]();
+    await asAView(() => handlers["miko:home-reset:start"](), { view: "laptop" });
+    await handlers["miko:app:reset-prepare"]();
     expect(kept).toEqual([]);
   });
 });

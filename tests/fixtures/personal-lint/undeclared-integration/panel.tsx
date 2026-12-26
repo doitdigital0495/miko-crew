@@ -1,4 +1,4 @@
-import type { PanelProps } from "@infinitary/contracts";
+import type { PanelProps } from "@mikocrew/contracts";
 import { useEffect, useState } from "react";
 
 export default function Panel({ integrations }: PanelProps) {

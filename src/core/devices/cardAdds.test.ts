@@ -12,7 +12,7 @@ import { CardAdds } from "./cardAdds";
  * (INF-6043's change 4: a user pressed the card's Add it, the add was refused
  * at the key read, and the first mate never heard). The home is
  * `tests/helpers/remoteLoginHome.ts`: the real add over this computer's own
- * ssh against a real SSH server, and a stand-in Infinitary it sends.
+ * ssh against a real SSH server, and a stand-in Miko Crew it sends.
  */
 
 // Real processes: sshd, ssh, tar and curl (docs/test-cohorts.md "Budgets").
@@ -32,7 +32,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("the first mate hears how an add its card b
     adds.attach((wake) => told.push(wake));
     const at = await home({
       ssh: sshd.ssh(),
-      bundle: standInBundle(`${scratchDir("infinitary-card-add-")}/started`),
+      bundle: standInBundle(`${scratchDir("miko-crew-card-add-")}/started`),
       hears: (event) => adds.heard(event),
     });
     const add = (options = {}) =>
@@ -79,7 +79,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("the first mate hears how an add its card b
     adds.attach((wake) => told.push(wake));
     const at = await home({
       ssh: sshd.ssh(),
-      bundle: standInBundle(`${scratchDir("infinitary-card-add-")}/started`),
+      bundle: standInBundle(`${scratchDir("miko-crew-card-add-")}/started`),
       hears: (event) => adds.heard(event),
     });
     const address = "sam@no-such-mac.invalid";

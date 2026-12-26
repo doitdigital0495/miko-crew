@@ -164,13 +164,13 @@ describe("PersonalExtensions", () => {
 
       h.pushes.length = 0;
       h.store.set("prs", "items", [1]);
-      expect(h.pushes.map((p) => p.channel)).toEqual(["inf:plugins:db", "inf:plugins:personal"]);
+      expect(h.pushes.map((p) => p.channel)).toEqual(["miko:plugins:db", "miko:plugins:personal"]);
       expect(h.pushes[0]?.payload).toEqual({ extensionId: "prs", key: "items" });
       expect(service.snapshot().extensions[1]?.present).toBe(true);
       h.pushes.length = 0;
       h.store.set("prs", "other", "x");
       // A key the presence rule does not read changes nothing on the snapshot.
-      expect(h.pushes.map((p) => p.channel)).toEqual(["inf:plugins:db"]);
+      expect(h.pushes.map((p) => p.channel)).toEqual(["miko:plugins:db"]);
       h.store.set("prs", "items", []);
       expect(service.snapshot().extensions[1]?.present).toBe(false);
     } finally {
@@ -189,7 +189,7 @@ describe("PersonalExtensions", () => {
       expect(bad?.error).toEqual({
         stage: "panel",
         message:
-          'bad/panel.tsx imports "lodash", which a panel cannot use (react, @infinitary/ui, and files inside bad/)',
+          'bad/panel.tsx imports "lodash", which a panel cannot use (react, @mikocrew/ui, and files inside bad/)',
       });
       expect(service.errors()).toEqual([{ id: "bad", error: bad?.error }]);
       h.write("bad/panel.tsx", PANEL);
@@ -295,7 +295,7 @@ describe("PersonalExtensions", () => {
       h.pushes.length = 0;
       h.tasks.close("t-1", { status: "done", reason: "finished", actor: "host" });
       expect(service.snapshot().extensions[0]?.running).toBe(false);
-      expect(h.pushes.some((p) => p.channel === "inf:plugins:personal")).toBe(true);
+      expect(h.pushes.some((p) => p.channel === "miko:plugins:personal")).toBe(true);
 
       h.write("clock/panel.tsx", `${PANEL}\n// edited`);
       await service.refresh();
@@ -346,7 +346,7 @@ describe("PersonalExtensions", () => {
     const logs: string[] = [];
     const asks: unknown[] = [];
     const older = [
-      'import type { ServerContext } from "@infinitary/contracts";',
+      'import type { ServerContext } from "@mikocrew/contracts";',
       "export const actions = {",
       "  count: (_input: unknown, context: ServerContext) => {",
       '    const n = (context.db.get("n") as unknown as number | undefined) ?? 0;',
@@ -391,7 +391,7 @@ describe("PersonalExtensions", () => {
       h.write(
         "counter/server.ts",
         [
-          'import type { ServerContext } from "@infinitary/contracts";',
+          'import type { ServerContext } from "@mikocrew/contracts";',
           "export const actions = {",
           "  count: async (_input: unknown, context: ServerContext) => {",
           '    const n = ((await context.db.get("n")) as number | undefined) ?? 0;',
@@ -1015,7 +1015,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         draft: true,
       });
       expect(h.pushes).toContainEqual({
-        channel: "inf:plugins:db",
+        channel: "miko:plugins:db",
         payload: { extensionId: "clock", key: "note", draft: true },
       });
       expect(h.store.get("clock", "note")).toBe("the captain's");
@@ -1031,7 +1031,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
       const draftVersion = service.snapshot().drafts?.[0]?.frame?.version;
       // Every push while the build went on drew the rails' panel as it was.
       const railVersions = h.pushes
-        .filter((push) => push.channel === "inf:plugins:personal")
+        .filter((push) => push.channel === "miko:plugins:personal")
         .map((push) => (push.payload as PersonalSnapshot).extensions[0]?.frame?.version);
       expect(new Set(railVersions)).toEqual(new Set([before?.frame?.version]));
 
@@ -1059,7 +1059,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         }),
       ).toThrow(/not being built/);
       const lastRail = h.pushes
-        .filter((push) => push.channel === "inf:plugins:personal")
+        .filter((push) => push.channel === "miko:plugins:personal")
         .map((push) => (push.payload as PersonalSnapshot).extensions[0]?.frame?.version);
       expect(lastRail.at(-1)).toBe(draftVersion);
     } finally {
@@ -1206,7 +1206,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "miko:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       capture: {
         capturePanel: async (input) => {
@@ -1286,7 +1286,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "miko:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       // The rail holds the app's Activity under that id, which the window
       // would photograph if it were asked.
@@ -1342,7 +1342,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "miko:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       // The window has no box for a panel gathered into More, as for any
       // panel it does not show.
@@ -1400,7 +1400,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       mounts: window.mounts,
       emit: (channel, payload) => {
         h.emit(channel, payload);
-        if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
+        if (channel === "miko:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       capture: {
         capturePanel: async () =>
@@ -1496,7 +1496,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
 
       h.pushes.length = 0;
       await service.setEnabled(false);
-      expect(h.pushes).toEqual([{ channel: "inf:plugins:personal", payload: { extensions: [] } }]);
+      expect(h.pushes).toEqual([{ channel: "miko:plugins:personal", payload: { extensions: [] } }]);
       expect(service.isEnabled).toBe(false);
       expect(service.snapshot()).toEqual({ extensions: [] });
       // The server module is gone, not merely hidden: its action is
@@ -1529,7 +1529,7 @@ describe("PersonalExtensions and the host-owned switch (Step 5)", () => {
     try {
       h.pushes.length = 0;
       await service.refresh();
-      expect(h.pushes.filter((p) => p.channel === "inf:plugins:personal")).toEqual([]);
+      expect(h.pushes.filter((p) => p.channel === "miko:plugins:personal")).toEqual([]);
     } finally {
       service.dispose();
       rmSync(join(h.workspaceDir, ".."), { recursive: true, force: true });

@@ -61,7 +61,7 @@ function rows(text: DecisionConsentText | readonly string[]) {
 
 /**
  * The Decisions group (`docs/decision-models.md`): the answerer row on top,
- * and under it the Uses list, one switch per way Infinitary asks a decision
+ * and under it the Uses list, one switch per way Miko Crew asks a decision
  * model, drawn from the home's view of `src/shared/decisionUses.ts` alone.
  * Every approval goes through the one `ConsentDialog`: turning Jev on (its
  * key field inside), picking a provider's model not yet approved, and the

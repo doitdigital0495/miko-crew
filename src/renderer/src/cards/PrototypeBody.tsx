@@ -87,8 +87,8 @@ import { type TaskLinks, taskKeyGesture, useTaskLinks } from "./taskLinks";
 const MIN_BODY_HEIGHT = 48;
 
 /**
- * A part of a body asked to open full screen (`inf.expand`;
- * docs/card-authoring.md, "A part full screen"): which `[data-inf-expand]`
+ * A part of a body asked to open full screen (`miko.expand`;
+ * docs/card-authoring.md, "A part full screen"): which `[data-miko-expand]`
  * part, its state as JSON, the body it is a part of, and the way to hand the
  * part its state back when the full-screen copy closes.
  */
@@ -141,7 +141,7 @@ type BodyProps = {
   /**
    * The live reads and views the open card declared (`Card.reads`,
    * `Card.sql`; docs/ui-plugins.md "A card's reads"): what this body's own
-   * script may subscribe to through `inf.subscribe`, granted as a panel's
+   * script may subscribe to through `miko.subscribe`, granted as a panel's
    * manifest is. Absent on a past card, a closed one and a copy, which stay
    * as their author wrote them.
    */
@@ -149,14 +149,14 @@ type BodyProps = {
   sql?: readonly string[];
   /** The size the card is shown at: the document's `data-width`. */
   width?: CardWidth;
-  /** The card is maximized: the document's `data-inf-maximized` (docs/renderer.md, "Maximized cards"). */
+  /** The card is maximized: the document's `data-miko-maximized` (docs/renderer.md, "Maximized cards"). */
   maximized?: boolean;
   /**
    * Where each part new since the captain last saw the card starts in
    * `body` (`Card.changes.marks`): each gets a change bar.
    */
   marks?: readonly number[];
-  /** Settles with the action's outcome, which the bridge hands back to the body's `inf.action`. */
+  /** Settles with the action's outcome, which the bridge hands back to the body's `miko.action`. */
   onAction: (actionId: string, value?: unknown) => Promise<void>;
   /**
    * A picture in the body was clicked (card pictures, phase 3): its group's
@@ -244,7 +244,7 @@ type BodyProps = {
   /** A link in the body was accepted by the browser, clearing any earlier refusal notice. */
   onOpenedLink?: () => void;
   /**
-   * A starter in the body was pressed (`data-inf-draft`): the words to start
+   * A starter in the body was pressed (`data-miko-draft`): the words to start
    * the message box with. Only the captain's own press reaches it - the
    * card on screen, its frame holding the window's focus. Absent, a press
    * does nothing.
@@ -423,7 +423,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   const given: BodyProps = navigation?.offerId
     ? {
         ...input,
-        body: `${cardBodyHtml(input.body)}<i hidden data-inf-revision-offer="${navigation.offerId}"></i>`, // i18n-exempt: not shown (markup)
+        body: `${cardBodyHtml(input.body)}<i hidden data-miko-revision-offer="${navigation.offerId}"></i>`, // i18n-exempt: not shown (markup)
         revision: {
           offerId: navigation.offerId,
           body: navigation.body,
@@ -516,7 +516,7 @@ function useWordedBody(
 /** The line over a body whose drawings are off, as markup in the body's own frame. */
 function drawingsOffLine(): string {
   // i18n-exempt: not shown (markup); its words are the catalog's
-  return `<p data-inf-drawings-off="" style="margin-top:0;color:var(--fg-3);font-size:var(--text-sm)">${escapeHtml(CARD_BODY_WORDS.drawingsOff)}</p>`;
+  return `<p data-miko-drawings-off="" style="margin-top:0;color:var(--fg-3);font-size:var(--text-sm)">${escapeHtml(CARD_BODY_WORDS.drawingsOff)}</p>`;
 }
 
 /**
@@ -646,7 +646,7 @@ function cardFrameSpec(
         whenFocused: (then, otherwise) =>
           whenFrameHoldsFocus(() => frameRef.current, then, GESTURE_FOCUS_FRAMES, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
-        open: (address) => window.infinitary.app.openExternal(address),
+        open: (address) => window.mikocrew.app.openExternal(address),
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
@@ -655,7 +655,7 @@ function cardFrameSpec(
     onDraft: (text) => fromCaptain(() => props.onDraft?.(text)),
     onImage: (index, pictures, _frame, asked) => {
       // A playable preview's drawings are its own controls' (INF-3107): a press opens
-      // nothing from them, only the body's own script asking (`inf.picture`).
+      // nothing from them, only the body's own script asking (`miko.picture`).
       const set = admitted()
         ? viewablePictures(index, pictures, asked === true || !isPlayableBody(props.body))
         : undefined;
@@ -1144,7 +1144,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     setState({ phase: "pending" });
     setDrawn(false);
     setHeldDrawn(false);
-    void window.infinitary.plugins
+    void window.mikocrew.plugins
       .mountFrame({
         kind: "card",
         // A longer title is shortened to what the mount takes (INF-3887).
@@ -1166,7 +1166,7 @@ function ScriptedCardBody(props: SrcdocProps) {
           mountIdRef.current = mount.mountId;
           setState({ phase: "mounted", mount });
         } else {
-          void window.infinitary.plugins.unmountFrame(mount.mountId).catch(() => {});
+          void window.mikocrew.plugins.unmountFrame(mount.mountId).catch(() => {});
         }
       })
       .catch(() => {
@@ -1178,7 +1178,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     return () => {
       current = false;
       if (mountIdRef.current === mountId) mountIdRef.current = null;
-      if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+      if (mountId) void window.mikocrew.plugins.unmountFrame(mountId).catch(() => {});
     };
   }, [title, template, attempt, fontsDrawn]);
 
@@ -1196,7 +1196,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         // its dedicated process. The served document goes with it.
         const mountId = mountIdRef.current;
         mountIdRef.current = null;
-        if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+        if (mountId) void window.mikocrew.plugins.unmountFrame(mountId).catch(() => {});
         failed("stopped");
       },
       (held) => {

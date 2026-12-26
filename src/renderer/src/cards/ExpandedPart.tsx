@@ -9,7 +9,7 @@ import { HtmlCardBody } from "./PrototypeBody";
 /**
  * A part of a card's body full screen (docs/card-authoring.md, "A part full
  * screen"; the design skill's PictureViewer, "A part full screen"): the
- * part's own body asked (`inf.expand`), and the same body opens again,
+ * part's own body asked (`miko.expand`), and the same body opens again,
  * live, in a frame of its own on the viewers' shared overlay, stamped with
  * which part and the state it opens at. The copy says where it stands as it
  * moves; Close or Escape hands the last of it back to the part in the card

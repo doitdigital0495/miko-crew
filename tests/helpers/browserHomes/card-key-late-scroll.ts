@@ -17,9 +17,9 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
  * the task's record, which the key's summary reads.
  */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
-  ["inf:tasks:detail", [TASK_ID]],
+  ["miko:cards:thread", [CARD_ID]],
+  ["miko:tasks:keys", [[KEY]]],
+  ["miko:tasks:detail", [TASK_ID]],
 ];
 
 /** What the card-key-late-scroll test's story reads back: the card's title. */

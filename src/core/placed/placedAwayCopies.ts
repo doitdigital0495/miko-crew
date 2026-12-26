@@ -53,12 +53,12 @@ export async function keepAwayCopy(
   const record = host.options.tasks.get(taskId);
   if (!record) return;
   await host.options.closeThere(deviceId, taskId, `left-close:${taskId}:${left.at}`);
-  const status = await host.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+  const status = await host.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
   const kept: NonNullable<AwayCopy["kept"]> = { at: host.options.now() };
   if (status.present) {
     if (folder) kept.folder = folder;
     const saved = (
-      await host.ask(deviceId, "inf:working-copy:keep", [
+      await host.ask(deviceId, "miko:working-copy:keep", [
         { orderId: `left-keep:${taskId}:${left.at}`, task: taskId },
       ])
     ).kept;
@@ -117,12 +117,12 @@ export async function dropAwayCopy(
   const kept = leftNow()?.kept;
   if (!kept) throw new Error("what it left there is not saved here yet");
   await host.options.copyRecordThere(deviceId, taskId);
-  const status = await host.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+  const status = await host.ask(deviceId, "miko:working-copy:status", [{ task: taskId }]);
   if (status.present)
-    await host.ask(deviceId, "inf:working-copy:retire", [
+    await host.ask(deviceId, "miko:working-copy:retire", [
       { orderId: `left-retire:${taskId}:${left.at}`, task: taskId, kept: kept.sha ?? null },
     ]);
-  await host.ask(deviceId, "inf:session:remove", [
+  await host.ask(deviceId, "miko:session:remove", [
     { orderId: `left-remove:${taskId}:${left.at}`, task: taskId },
   ]);
   const entries = host.options.tasks.get(taskId)?.shape?.away_copies ?? [];

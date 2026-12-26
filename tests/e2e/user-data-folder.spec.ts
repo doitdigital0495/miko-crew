@@ -30,7 +30,7 @@ test.skip(process.platform !== "darwin", "CFFIXED_USER_HOME is macOS's");
 test("an unpackaged run opens the installed app's <appData>/infinitary, keeping a copy of its record first", {
   tag: MAC_ONLY_TAG,
 }, async () => {
-  const home = realpathSync(scratchDir("infinitary-flavor-home-"));
+  const home = realpathSync(scratchDir("miko-crew-flavor-home-"));
   const appSupport = join(home, "Library", "Application Support");
   const own = join(appSupport, RELEASE_USER_DATA_FOLDER);
   // The record the installed app left, with one task, and a development folder an earlier pnpm dev left.
@@ -49,7 +49,7 @@ test("an unpackaged run opens the installed app's <appData>/infinitary, keeping 
   const inherited = { ...(process.env as Record<string, string>) };
   delete inherited.INFINITARY_USER_DATA_DIR;
   const app = await electron.launch({
-    artifactsDir: scratchDir("infinitary-pw-artifacts-"),
+    artifactsDir: scratchDir("miko-crew-pw-artifacts-"),
     args: [builtAppDir(), "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
     env: {
       ...inherited,
@@ -65,7 +65,7 @@ test("an unpackaged run opens the installed app's <appData>/infinitary, keeping 
   try {
     const page = await app.firstWindow();
     await expect
-      .poll(() => page.evaluate(() => window.infinitary.app.healthcheck()))
+      .poll(() => page.evaluate(() => window.mikocrew.app.healthcheck()))
       .toMatchObject({ ok: true });
 
     const userData = await app.evaluate(({ app }) => app.getPath("userData"));

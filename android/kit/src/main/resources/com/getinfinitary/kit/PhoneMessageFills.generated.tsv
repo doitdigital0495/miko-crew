@@ -3881,7 +3881,7 @@ phoneJoinConfirmLine
 phoneJoinConfirmNamed	computer	
 phoneJoinConfirmTitle		
 phoneJoinConfirmTitleNamed	computer	
-phoneJoinGetInfinitary		
+phoneJoinGetMikoCrew		
 phoneJoinInvalidReply		
 phoneJoinJoining		
 phoneJoinLinkDamaged		
@@ -4799,7 +4799,7 @@ refuseEachNewCardWasAlreadyShown
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
-refuseInfinitaryCouldNotConfirmHowThisCopy		
+refuseMikoCrewCouldNotConfirmHowThisCopy		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		

@@ -1,4 +1,5 @@
 import { COMPLETION_CARD_HEADINGS } from "@shared/cardHeadings";
+import { SPELLINGS } from "@shared/codeNames";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { describe, expect, it } from "vitest";
@@ -231,7 +232,10 @@ describe("lintCardShape (both boundaries)", () => {
     for (const body of [
       '<p>Ship it?</p><label>Notes <textarea name="anything_else"></textarea></label>',
       '<p>Ship it?</p><input type="text" name="anything_else">',
-      '<div data-inf-preview><script>inf.stage("anything_else", "{}")</script></div>',
+      ...SPELLINGS.map(
+        (name) =>
+          `<div data-${name}-preview><script>${name}.stage("anything_else", "{}")</script></div>`,
+      ),
     ]) {
       expect(lintCardShape(decision({ body })), body).toContain(ANYTHING_ELSE_TAKEN_WORDS);
     }
@@ -321,7 +325,7 @@ describe("lintCardShape (both boundaries)", () => {
       // FI3-409's motion question: a radio question and a lone "Save this answer".
       const refusal = lintCardShape(
         decision({
-          body: '<p>Reduced motion needs one answer.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-inf-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
+          body: '<p>Reduced motion needs one answer.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-miko-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
           actions: [{ id: "save-answer", label: "Save this answer", default: true }],
         }),
       );
@@ -348,7 +352,7 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("holds a preview that offers a choice to it too", () => {
-      const preview = "<style>.x{}</style><button data-inf-action='choice-1'>Pick</button>";
+      const preview = "<style>.x{}</style><button data-miko-action='choice-1'>Pick</button>";
       expect(lintCardShape(decision({ body: preview, actions: actions(1) }))).toContain(
         "this one gives 1",
       );
@@ -446,7 +450,7 @@ describe("lintCardShape (both boundaries)", () => {
   it("holds a preview body to the question rules and the action rules (INF-8777)", () => {
     const prototype: EmittedCard = {
       title: "Course preview",
-      body: "<button data-inf-action='hold'>Hold</button><script>document.querySelector('button').focus();</script>",
+      body: "<button data-miko-action='hold'>Hold</button><script>document.querySelector('button').focus();</script>",
       actions: [
         { id: "hold", label: "Hold", default: true },
         { id: "turn", label: "Turn back" },
@@ -460,7 +464,7 @@ describe("lintCardShape (both boundaries)", () => {
     );
     // Its own settings stay out of the question rules: a hidden field and a staged value.
     const settings =
-      '<input type="hidden" name="course" value="north"><script>inf.stage("speed", { knots: 12 });</script>';
+      '<input type="hidden" name="course" value="north"><script>miko.stage("speed", { knots: 12 });</script>';
     expect(lintCardShape({ ...prototype, body: `${prototype.body}${settings}` })).toBeUndefined();
     // The decision rules still do - a preview that offers a choice marks one.
     expect(
@@ -526,10 +530,10 @@ describe("lintCardShape (both boundaries)", () => {
       });
     const UNPICKED = [
       '<fieldset><legend>Who can see it?</legend><label><input type="radio" name="audience" value="me" required> Only me</label>',
-      '<label><input type="radio" name="audience" value="project" data-inf-recommended> The whole project</label>',
-      '<label><input type="radio" name="audience" value="other" data-inf-write-in> Something else</label></fieldset>',
-      '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary" required data-inf-recommended> Summary</label></fieldset>',
-      '<label for="often">How often?</label><select id="often" name="often" required><option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option><option value="other" data-inf-write-in>Something else</option></select>',
+      '<label><input type="radio" name="audience" value="project" data-miko-recommended> The whole project</label>',
+      '<label><input type="radio" name="audience" value="other" data-miko-write-in> Something else</label></fieldset>',
+      '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary" required data-miko-recommended> Summary</label></fieldset>',
+      '<label for="often">How often?</label><select id="often" name="often" required><option value="">Choose</option><option value="weekly" data-miko-recommended>Weekly</option><option value="other" data-miko-write-in>Something else</option></select>',
     ].join("");
 
     it("passes required questions left unpicked with their recommendations marked", () => {
@@ -539,11 +543,13 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required radio or checkbox written checked, naming the question and the fix", () => {
       const radio = lintCardShape(
-        asking(UNPICKED.replace('value="project" data-inf-recommended', 'value="project" checked')),
+        asking(
+          UNPICKED.replace('value="project" data-miko-recommended', 'value="project" checked'),
+        ),
       );
       expect(radio).toContain('the required question "audience" arrives already answered');
       expect(radio).toContain('"project" is checked');
-      expect(radio).toContain("data-inf-recommended");
+      expect(radio).toContain("data-miko-recommended");
       expect(
         lintCardShape(
           asking(UNPICKED.replace('value="summary" required', 'value="summary" required checked')),
@@ -555,7 +561,7 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required select that opens on a value, marked or by default", () => {
       const marked = lintCardShape(
-        asking(UNPICKED.replace('value="weekly" data-inf-recommended', 'value="weekly" selected')),
+        asking(UNPICKED.replace('value="weekly" data-miko-recommended', 'value="weekly" selected')),
       );
       expect(marked).toContain(
         'the required question "often" arrives already answered ("weekly" is selected)',
@@ -581,7 +587,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCardShape(
           asking(
             UNPICKED.replace(
-              '<option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option>',
+              '<option value="">Choose</option><option value="weekly" data-miko-recommended>Weekly</option>',
               "<option>Weekly </option>",
             ),
           ),
@@ -598,7 +604,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCardShape(asking(`${UNPICKED}${optional}${text}${disabled}${blank}`)),
       ).toBeUndefined();
       const preanswered = UNPICKED.replace(
-        'value="project" data-inf-recommended',
+        'value="project" data-miko-recommended',
         'value="project" checked',
       );
       // A note sends nothing, so nothing it shows can be sent unread.
@@ -618,11 +624,11 @@ describe("lintCardShape (both boundaries)", () => {
     const body = [
       "<p>One choice on which pages stay signed in.</p>",
       "<fieldset><legend>Which pages should stay signed in?</legend>",
-      '<label><input type="radio" name="via" value="as-built" data-inf-current> Keep every page you open</label>',
-      '<label><input type="radio" name="via" value="redirects-only" data-inf-recommended> Keep only pages the site sent you through</label>',
-      '<label><input type="radio" name="via" value="other" data-inf-write-in> Something else</label>',
-      "<table data-inf-tradeoff><tr><th></th><th>Security</th><th>Ship fast</th></tr>",
-      '<tr data-inf-option="redirects-only"><th>Only pages the site sent you through</th><td data-inf-level="high">your mail stays yours</td><td data-inf-level="medium">a medium change</td></tr>',
+      '<label><input type="radio" name="via" value="as-built" data-miko-current> Keep every page you open</label>',
+      '<label><input type="radio" name="via" value="redirects-only" data-miko-recommended> Keep only pages the site sent you through</label>',
+      '<label><input type="radio" name="via" value="other" data-miko-write-in> Something else</label>',
+      "<table data-miko-tradeoff><tr><th></th><th>Security</th><th>Ship fast</th></tr>",
+      '<tr data-miko-option="redirects-only"><th>Only pages the site sent you through</th><td data-miko-level="high">your mail stays yours</td><td data-miko-level="medium">a medium change</td></tr>',
       "</table></fieldset>",
     ].join("");
     const card = decision({
@@ -634,7 +640,7 @@ describe("lintCardShape (both boundaries)", () => {
     });
     expect(lintCardShape(card)).toContain("has no row for what the code does now");
     const asBuilt =
-      '<tr data-inf-option="as-built"><th>Keep every page</th><td data-inf-level="low">later tasks open your mail</td><td data-inf-level="high">ready now</td></tr>';
+      '<tr data-miko-option="as-built"><th>Keep every page</th><td data-miko-level="low">later tasks open your mail</td><td data-miko-level="high">ready now</td></tr>';
     expect(
       lintCardShape({ ...card, body: body.replace("</table>", `${asBuilt}</table>`) }),
     ).toBeUndefined();
@@ -652,15 +658,15 @@ describe("lintCardShape (both boundaries)", () => {
         ],
       });
     const ROW = (type: string, name: string) =>
-      `<label><input type="${type}" name="${name}" value="other" data-inf-write-in> Something else</label>`;
-    const OPTION = '<option value="other" data-inf-write-in>Something else</option>';
+      `<label><input type="${type}" name="${name}" value="other" data-miko-write-in> Something else</label>`;
+    const OPTION = '<option value="other" data-miko-write-in>Something else</option>';
     const radio = (row: string) =>
       [
-        '<fieldset><legend>Which tasks can write?</legend><label><input type="radio" name="writes" value="shipping" data-inf-recommended> Tasks that ship a change</label>',
+        '<fieldset><legend>Which tasks can write?</legend><label><input type="radio" name="writes" value="shipping" data-miko-recommended> Tasks that ship a change</label>',
         `<label><input type="radio" name="writes" value="any"> Any task</label>${row}</fieldset>`,
       ].join("");
     const select = (option: string) =>
-      `<label for="often">How often?</label><select id="often" name="often"><option value="">Choose</option><option value="weekly" data-inf-recommended>Weekly</option>${option}</select>`;
+      `<label for="often">How often?</label><select id="often" name="often"><option value="">Choose</option><option value="weekly" data-miko-recommended>Weekly</option>${option}</select>`;
     const checkboxes = (row: string) =>
       [
         '<fieldset><legend>What should it include?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label>',
@@ -678,7 +684,7 @@ describe("lintCardShape (both boundaries)", () => {
       const refusal = lintCardShape(asking(radio("")));
       expect(refusal).toContain('the question "writes" offers options with no Something else row');
       expect(refusal).toContain(ROW("radio", "writes"));
-      expect(refusal).toContain("data-inf-options-only");
+      expect(refusal).toContain("data-miko-options-only");
       const dropdown = lintCardShape(asking(select("")));
       expect(dropdown).toContain('the question "often" offers options with no Something else row');
       expect(dropdown).toContain(OPTION);
@@ -691,17 +697,17 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("passes a question its author marks as options only, on its fieldset or its select", () => {
-      const marked = radio("").replace("<fieldset>", "<fieldset data-inf-options-only>");
-      const dropdown = select("").replace("<select ", "<select data-inf-options-only ");
+      const marked = radio("").replace("<fieldset>", "<fieldset data-miko-options-only>");
+      const dropdown = select("").replace("<select ", "<select data-miko-options-only ");
       expect(lintCardShape(asking(`${marked}${dropdown}`))).toBeUndefined();
       // The mark belongs to the question: on another element it opts nothing out.
-      expect(writeInGaps(`<p data-inf-options-only>Pick one.</p>${radio("")}`)).toMatchObject([
+      expect(writeInGaps(`<p data-miko-options-only>Pick one.</p>${radio("")}`)).toMatchObject([
         { name: "writes", control: "radio" },
       ]);
     });
 
     it("reads the marks in Firstmate 3000's spelling too, as a crewmate told them before the rename writes them", () => {
-      const older = (body: string) => body.replaceAll("data-inf-", "data-fm-");
+      const older = (body: string) => body.replaceAll("data-miko-", "data-fm-");
       expect(writeInGaps(older(ASKED))).toEqual([]);
       const marked = radio("").replace("<fieldset>", "<fieldset data-fm-options-only>");
       expect(lintCardShape(asking(marked))).toBeUndefined();
@@ -732,14 +738,14 @@ describe("lintCardShape (both boundaries)", () => {
       });
     const width = (mark: string, required = "") =>
       [
-        `<fieldset data-inf-options-only><legend>How wide is the table?</legend><label><input type="radio" name="width" value="wide"${mark}${required}> Wide</label>`,
+        `<fieldset data-miko-options-only><legend>How wide is the table?</legend><label><input type="radio" name="width" value="wide"${mark}${required}> Wide</label>`,
         '<label><input type="radio" name="width" value="narrow"> Narrow</label></fieldset>',
       ].join("");
     const send = (mark: string) =>
-      `<label for="send">When does it go out?</label><select id="send" name="send" data-inf-options-only><option value="">Choose</option><option value="friday"${mark}>Friday</option><option value="monday">Monday</option></select>`;
+      `<label for="send">When does it go out?</label><select id="send" name="send" data-miko-options-only><option value="">Choose</option><option value="friday"${mark}>Friday</option><option value="monday">Monday</option></select>`;
 
     it("passes skippable radio and select questions that mark an option", () => {
-      const body = `${width(" data-inf-recommended")}${send(" data-inf-recommended")}`;
+      const body = `${width(" data-miko-recommended")}${send(" data-miko-recommended")}`;
       expect(unmarkedSkippableQuestions(body)).toEqual([]);
       expect(lintCardShape(asking(body))).toBeUndefined();
     });
@@ -747,7 +753,7 @@ describe("lintCardShape (both boundaries)", () => {
     it("refuses a skippable radio or select question that marks none, naming both fixes", () => {
       const refusal = lintCardShape(asking(width("")));
       expect(refusal).toContain(`the question "width" ${UNMARKED_SKIP_WORDS}`);
-      expect(refusal).toContain("put data-inf-recommended on the option");
+      expect(refusal).toContain("put data-miko-recommended on the option");
       expect(refusal).toContain("add required to the question");
       expect(lintCardShape(asking(send("")))).toContain(
         `the question "send" ${UNMARKED_SKIP_WORDS}`,
@@ -759,7 +765,7 @@ describe("lintCardShape (both boundaries)", () => {
       const answered = width(" checked");
       const opensOnAnOption = send("").replace('<option value="">Choose</option>', "");
       const checkboxes =
-        '<fieldset data-inf-options-only><legend>What goes in?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label><label><input type="checkbox" name="include" value="charts"> Charts</label></fieldset>';
+        '<fieldset data-miko-options-only><legend>What goes in?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label><label><input type="checkbox" name="include" value="charts"> Charts</label></fieldset>';
       expect(unmarkedSkippableQuestions(`${required}${opensOnAnOption}${checkboxes}`)).toEqual([]);
       expect(unmarkedSkippableQuestions(answered)).toEqual([]);
       expect(lintCardShape(note({ body: `${LEAD}${width("")}` }))).toBeUndefined();
@@ -802,14 +808,14 @@ describe("lintCardShape (both boundaries)", () => {
       [
         "<fieldset><legend>How does the list lay out?</legend>",
         `<label><input type="radio" name="layout" value="grid"${mark}> Grid</label>`,
-        '<label><input type="radio" name="layout" value="rows" data-inf-recommended> Rows</label>',
+        '<label><input type="radio" name="layout" value="rows" data-miko-recommended> Rows</label>',
         writeIn
-          ? '<label><input type="radio" name="layout" value="other" data-inf-write-in> Something else</label>'
+          ? '<label><input type="radio" name="layout" value="other" data-miko-write-in> Something else</label>'
           : "",
         "</fieldset>",
       ].join("");
     const SETTINGS =
-      '<input type="hidden" name="density" value="compact"><script>inf.stage("columns", { count: 2 });</script>';
+      '<input type="hidden" name="density" value="compact"><script>miko.stage("columns", { count: 2 });</script>';
 
     for (const { shape, around } of SHAPES) {
       it(`holds a body with ${shape} to the question rules`, () => {
@@ -821,7 +827,7 @@ describe("lintCardShape (both boundaries)", () => {
           `the question "layout" ${WRITE_IN_GAP_WORDS}`,
         );
         expect(
-          lintCardShape(asking(around(layout("").replaceAll(" data-inf-recommended", "")))),
+          lintCardShape(asking(around(layout("").replaceAll(" data-miko-recommended", "")))),
         ).toContain(`the question "layout" ${UNMARKED_SKIP_WORDS}`);
         expect(lintCardShape(asking(around(SETTINGS)))).toBeUndefined();
       });
@@ -1000,7 +1006,7 @@ describe("lintCrewmateCard", () => {
         heading("Before", before) +
         heading("After", after) +
         extra;
-      const MARKED = `<figure data-inf-new>${PICTURE}</figure>`;
+      const MARKED = `<figure data-miko-new>${PICTURE}</figure>`;
 
       it("passes pictures in both sections, one or several in each", () => {
         expect(lintCrewmateCard(completion(body(PICTURE, PICTURE)))).toBeUndefined();
@@ -1024,15 +1030,15 @@ describe("lintCrewmateCard", () => {
 
       it("passes the mark on any element that holds the picture and can draw the New tag", () => {
         for (const holder of ["picture", "div", "p", "a"]) {
-          const marked = `<${holder} data-inf-new>${PICTURE}</${holder}>`;
+          const marked = `<${holder} data-miko-new>${PICTURE}</${holder}>`;
           expect(lintCrewmateCard(completion(body("", marked))), holder).toBeUndefined();
         }
-        const group = `<figure class="fm-pictures" data-inf-new>${PICTURE}${PICTURE}</figure>`;
+        const group = `<figure class="fm-pictures" data-miko-new>${PICTURE}${PICTURE}</figure>`;
         expect(lintCrewmateCard(completion(body("", group)))).toBeUndefined();
       });
 
       it("refuses the mark on the picture itself, where no New tag can be drawn, and names the figure", () => {
-        const onPicture = `<figure><img data-inf-new src="x.png" alt="new"></figure>`;
+        const onPicture = `<figure><img data-miko-new src="x.png" alt="new"></figure>`;
         expect(lintCrewmateCard(completion(body("", onPicture)))).toBe(
           untaggedNewMarkRefusal("img"),
         );
@@ -1042,7 +1048,7 @@ describe("lintCrewmateCard", () => {
         );
         expect(untaggedNewMarkRefusal("img")).toContain("<figure>");
         for (const element of ["svg", "video", "canvas"]) {
-          const drawing = `<figure><${element} data-inf-new width="100" height="40"></${element}></figure>`;
+          const drawing = `<figure><${element} data-miko-new width="100" height="40"></${element}></figure>`;
           expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + drawing))), element).toBe(
             untaggedNewMarkRefusal(element),
           );
@@ -1050,13 +1056,13 @@ describe("lintCrewmateCard", () => {
       });
 
       it("refuses the mark on the picture itself on every crewmate card, at every rigor level", () => {
-        const misplaced = body("", `<img data-inf-new src="x.png" alt="new">`);
+        const misplaced = body("", `<img data-miko-new src="x.png" alt="new">`);
         expect(lintCrewmateCard(completion(misplaced), { rigor: "quick" })).toBe(
           untaggedNewMarkRefusal("img"),
         );
         expect(lintCrewmateCard(note({ body: misplaced }))).toBe(untaggedNewMarkRefusal("img"));
         expect(
-          lintCrewmateCard(note({ body: body("", `<template><img data-inf-new></template>`) })),
+          lintCrewmateCard(note({ body: body("", `<template><img data-miko-new></template>`) })),
         ).toBeUndefined();
       });
 
@@ -1081,18 +1087,18 @@ describe("lintCrewmateCard", () => {
         );
       });
 
-      it("takes one sentence with words in an element marked data-inf-no-picture", () => {
-        const reason = "<p data-inf-no-picture>Only a macOS notification changed.</p>";
+      it("takes one sentence with words in an element marked data-miko-no-picture", () => {
+        const reason = "<p data-miko-no-picture>Only a macOS notification changed.</p>";
         expect(lintCrewmateCard(completion(body("", reason)))).toBeUndefined();
-        expect(lintCrewmateCard(completion(body("", "<p data-inf-no-picture> </p>")))).toBe(
+        expect(lintCrewmateCard(completion(body("", "<p data-miko-no-picture> </p>")))).toBe(
           COMPLETION_PICTURES_REFUSAL,
         );
       });
 
       it("names all three ways in the one refusal", () => {
         expect(COMPLETION_PICTURES_REFUSAL).toContain("Before");
-        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-new");
-        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-no-picture");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-miko-new");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("data-miko-no-picture");
       });
 
       it("does not run for a Quick task, and does run for the other tiers or an unstamped task", () => {
@@ -1158,7 +1164,7 @@ describe("lintFirstmateCard", () => {
     // note is held to attach-first; the retired prototype kind was too.
     const prototype: EmittedCard = {
       title: "Course preview",
-      body: "<button data-inf-action='hold'>Hold</button><script>wire();</script>",
+      body: "<button data-miko-action='hold'>Hold</button><script>wire();</script>",
       actions: [
         { id: "hold", label: "Hold", default: true },
         { id: "turn", label: "Turn back" },
@@ -1461,14 +1467,14 @@ describe("recommendedAnswers", () => {
   it("takes each question's marked option over one written picked, a select's marked option and a text field's prefill", () => {
     const body = `<fieldset><legend>Store</legend>
 <label><input type="radio" name="store" value="json" checked> JSON files</label>
-<label><input type="radio" name="store" value="sqlite" data-inf-recommended> SQLite file</label></fieldset>
+<label><input type="radio" name="store" value="sqlite" data-miko-recommended> SQLite file</label></fieldset>
 <label for="when">When</label><select id="when" name="when"><option value="">Choose</option>
-<option value="now">Now</option><option value="later" data-inf-recommended>Later</option></select>
-<label>Branch name <input type="text" name="branch" value="inf/store-readings"></label>`;
+<option value="now">Now</option><option value="later" data-miko-recommended>Later</option></select>
+<label>Branch name <input type="text" name="branch" value="miko/store-readings"></label>`;
     expect(recommendedAnswers(body)).toEqual([
       { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
       { name: "when", values: ["later"], labels: ["Later"], changed: false },
-      { name: "branch", values: ["inf/store-readings"], changed: false },
+      { name: "branch", values: ["miko/store-readings"], changed: false },
     ]);
   });
 
@@ -1477,7 +1483,7 @@ describe("recommendedAnswers", () => {
     expect(recommendedAnswers(optional)).toEqual([]);
     const required = `<label><input type="radio" name="store" value="json" required> JSON</label>
 <label><input type="radio" name="store" value="sqlite" required> SQLite</label>
-<label><input type="radio" name="store" value="other" data-inf-write-in> Something else</label>`;
+<label><input type="radio" name="store" value="other" data-miko-write-in> Something else</label>`;
     expect(recommendedAnswers(required)).toBeUndefined();
     const emptyText = `<label>Why <textarea name="why" required></textarea></label>`;
     expect(recommendedAnswers(emptyText)).toBeUndefined();

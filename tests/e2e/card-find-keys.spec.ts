@@ -29,7 +29,7 @@ const findCount = (page: Page) => shownEntry(page).locator("[data-card-find-coun
 const count = (current: number) => m.uiCardFindCount({ current: `${current}`, total: "4" });
 
 test("Vim's / opens Find, Enter leaves for the card, and n and ⇧N step", async () => {
-  const userDataDir = scratchDir("infinitary-card-find-keys-");
+  const userDataDir = scratchDir("miko-crew-card-find-keys-");
   const db = openDatabase(userDataDir);
   try {
     const store = new CardStore(db);

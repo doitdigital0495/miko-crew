@@ -14,7 +14,7 @@ import { runbookIdSchema } from "./runbooks";
 import { parseUrlFilter } from "./urlFilters";
 
 /**
- * An administrator's policy for Infinitary on one computer
+ * An administrator's policy for Miko Crew on one computer
  * (docs/managed-policy.md): keys a person and a repository cannot loosen,
  * read from places only an administrator writes.
  */
@@ -153,7 +153,7 @@ export const POLICY_HOOK_MATCHER_MAX = 1024;
 /**
  * One hook as Claude Code's settings write it: its type, its command for
  * a `command` hook, its time limit in seconds, and the arguments Claude
- * Code adds to the command, which Infinitary does not run (docs/hooks.md,
+ * Code adds to the command, which Miko Crew does not run (docs/hooks.md,
  * "An organization's hooks").
  */
 export const policyHookSchema = z.object({
@@ -161,7 +161,7 @@ export const policyHookSchema = z.object({
   command: z.string().max(HOOK_COMMAND_MAX).optional(),
   timeout: z.number().optional(),
   args: z.array(z.string().max(HOOK_COMMAND_MAX)).max(POLICY_HOOKS_MAX).optional(),
-  /** Claude Code's permission-rule filter, kept to be shown: Infinitary does not read it. */
+  /** Claude Code's permission-rule filter, kept to be shown: Miko Crew does not read it. */
   if: z.string().max(HOOK_COMMAND_MAX).optional(),
 });
 export type PolicyHook = z.infer<typeof policyHookSchema>;
@@ -691,7 +691,7 @@ export const UNMANAGED: ManagedPolicy = { sources: [], effective: NO_POLICY };
 
 /**
  * The keys that limit the crew's browser, which a home answers a computer
- * that runs its work (`inf:work:browser-policy`, `home-browser-rules.md`),
+ * that runs its work (`miko:work:browser-policy`, `home-browser-rules.md`),
  * each by its own rule.
  */
 const BROWSER_RULE_KEYS = {
@@ -705,7 +705,7 @@ export type BrowserRuleValues = EffectiveOf<typeof BROWSER_RULE_KEYS>;
 export const browserRuleValuesSchema = policySchemasFor(BROWSER_RULE_KEYS).effective;
 
 /**
- * The home's answer to `inf:work:browser-policy`: its own
+ * The home's answer to `miko:work:browser-policy`: its own
  * disableBuiltInBrowserEngine, and from a home that lists
  * `home-browser-rules` its five browser keys, which the computer that runs
  * work joins with its own, the strictest winning (docs/managed-policy.md,

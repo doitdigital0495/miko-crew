@@ -15,7 +15,7 @@ import okhttp3.tls.HeldCertificate
 
 /** A join trusts the computer's link and the pin of its key, never an untrusted address or certificate envelope (iPhone's `TrustTests`). */
 class TrustTest {
-    private val home = PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures"), "home.json").readText())
+    private val home = PhoneJson.parse(File(System.getProperty("mikocrew.iosFixtures"), "home.json").readText())
     private val link = home["link"].text!!
     private val pin = home["pin"].text!!
 

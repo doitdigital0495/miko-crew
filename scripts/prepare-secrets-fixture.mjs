@@ -20,7 +20,7 @@ const entitlements = resolve(root, original.mac.entitlements);
 const config = {
   ...original,
   appId: "com.getinfinitary.infinitary.secrets-check",
-  productName: "Infinitary Secrets Check",
+  productName: "Miko Crew Secrets Check",
   directories: { ...original.directories, output: join(output, "unsigned"), buildResources: resolve(root, original.directories.buildResources) },
   npmRebuild: false,
   forceCodeSigning: false,

@@ -53,10 +53,10 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
   const { page } = launched;
   const probe = await page.evaluate(() => {
     const win = window as unknown as Record<string, unknown>;
-    // The bridge under Infinitary's name, and under Firstmate 3000's beside
-    // it: the same keys, and neither can be swapped out.
+    // The bridge under Miko Crew's name, and under the app's older ones beside
+    // it: the same keys, and none can be swapped out.
     let reassigned = false;
-    for (const name of ["infinitary", "firstmate"]) {
+    for (const name of ["mikocrew", "infinitary", "firstmate"]) {
       try {
         win[name] = null;
         reassigned ||= win[name] === null;
@@ -67,12 +67,12 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     return {
       processAbsent: typeof win.process === "undefined",
       requireAbsent: typeof win.require === "undefined",
-      apiKeys: Object.keys(window.infinitary ?? {}),
+      apiKeys: Object.keys(window.mikocrew ?? {}),
       olderKeys: Object.keys(window.firstmate ?? {}),
-      repoKeys: Object.keys(window.infinitary.repos),
-      deviceKeys: Object.keys(window.infinitary.devices),
-      forgeKeys: Object.keys(window.infinitary.forges),
-      customApiKeys: Object.keys(window.infinitary.accounts.custom),
+      repoKeys: Object.keys(window.mikocrew.repos),
+      deviceKeys: Object.keys(window.mikocrew.devices),
+      forgeKeys: Object.keys(window.mikocrew.forges),
+      customApiKeys: Object.keys(window.mikocrew.accounts.custom),
       reassigned,
     };
   });
@@ -242,16 +242,16 @@ test("accepts no device while nothing is paired", async () => {
   // the launch claimed it for this worker, so no other process in the run
   // can be listening there (INF-267).
   const { page, connectionPort } = launched;
-  const health = await page.evaluate(() => window.infinitary.app.healthcheck());
+  const health = await page.evaluate(() => window.mikocrew.app.healthcheck());
   expect(health.capabilities).toContain("connection");
   expect(await answers(connectionPort)).toBe(false);
   // Pairing writes nothing, not even the home's key, until the first link.
   expect(existsSync(join(launched.userDataDir, "devices"))).toBe(false);
   // A link makes this app listen where the probe dialed, so the silence was its own.
-  const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const invite = await page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
   expect(parsePairingLink(invite.link).at).toBe(`127.0.0.1:${connectionPort}`);
   await expect.poll(() => answers(connectionPort)).toBe(true);
-  await page.evaluate((id) => window.infinitary.devices.stop(id), invite.id);
+  await page.evaluate((id) => window.mikocrew.devices.stop(id), invite.id);
 });
 
 test("the release launch gate reads the version the running app reports", async () => {
@@ -264,7 +264,7 @@ test("the release launch gate reads the version the running app reports", async 
     "scripts/app-runtime-version.mjs",
     launched.userDataDir,
   ]);
-  const health = await launched.page.evaluate(() => window.infinitary.app.healthcheck());
+  const health = await launched.page.evaluate(() => window.mikocrew.app.healthcheck());
   expect(probe.stdout.trim()).toBe(health.version);
   expect(health.version).toBe(JSON.parse(readFileSync("package.json", "utf8")).version);
 });

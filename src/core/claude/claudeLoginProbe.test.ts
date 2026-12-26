@@ -16,7 +16,7 @@ import { claudeEnvFor, extractAuthUrl, resolveClaudeExecutable } from "./claudeC
  *    is scoped too. It is: the client derives its Keychain service name from
  *    the config directory, so two directories are two items, and a fresh
  *    directory cannot see the machine's everyday sign-in.
- * 2. The login runs with no controlling terminal. Infinitary spawns from
+ * 2. The login runs with no controlling terminal. Miko Crew spawns from
  *    Electron's main process, where there is no PTY to hand it.
  * 3. The authorize URL is machine-readable, so the app can tell the user
  *    what is happening instead of leaving a silent process running.
@@ -50,7 +50,7 @@ const itWhenLoginProbeRequested =
 const PROBE_TIMEOUT_MS = 90_000;
 
 function freshConfigDir(): string {
-  return scratchDir("infinitary-claude-probe-");
+  return scratchDir("miko-crew-claude-probe-");
 }
 
 /**
@@ -60,7 +60,7 @@ function freshConfigDir(): string {
  * really reached the browser-handoff step.
  */
 function browserStub(): { dir: string; opened: () => string } {
-  const dir = scratchDir("infinitary-claude-opener-");
+  const dir = scratchDir("miko-crew-claude-opener-");
   const log = join(dir, "opened.log");
   for (const name of ["open", "xdg-open", "sensible-browser", "www-browser"]) {
     const script = join(dir, name);
@@ -99,7 +99,7 @@ function runTtyLess(
     // the captain's credential. Production Claude runs leave this unset.
     env.CLAUDE_CONFIG_DIR = configDir;
     // The client's own scratch, which it never removes, goes with the test.
-    env.CLAUDE_CODE_TMPDIR = scratchDir("infinitary-claude-probe-tmp-");
+    env.CLAUDE_CODE_TMPDIR = scratchDir("miko-crew-claude-probe-tmp-");
     if (options.pathPrefix) {
       // Every route to a real browser is closed: the stubs shadow the system
       // openers on PATH, and BROWSER names a stub outright.

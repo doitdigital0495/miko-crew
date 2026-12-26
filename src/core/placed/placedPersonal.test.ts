@@ -45,10 +45,10 @@ function served(): string {
 describe("the home's personal set on a computer that runs work", () => {
   it("is sent once per version by the home's own triggers, never with a task, and its crew reads it and none of the computer's own", async () => {
     // The computer's own home folder, which the home's crew must never read.
-    const own = scratchDir("infinitary-personal-computer-");
+    const own = scratchDir("miko-crew-personal-computer-");
     put(join(own, "AGENTS.md"), "The computer's own rule.\n");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("miko-crew-personal-home-");
     put(join(home, "AGENTS.md"), "The home's first rule.\n");
     put(
       join(home, ".agents", "skills", "home-rivets", "SKILL.md"),
@@ -56,7 +56,7 @@ describe("the home's personal set on a computer that runs work", () => {
     );
 
     const at = await world(undefined, { personal: { home } });
-    const sends = () => at.ordered.filter((channel) => channel === "inf:session:personal").length;
+    const sends = () => at.ordered.filter((channel) => channel === "miko:session:personal").length;
     const kept = () => personalFingerprintOf(join(at.dataDir, "personal", "current"));
     const home_ = () => personalFingerprint(personalSetFiles(home, undefined).files);
 
@@ -93,14 +93,14 @@ describe("the home's personal set on a computer that runs work", () => {
   // The captain's feature request: the skills of turned-on Claude Code
   // plugins reach every computer, follow plugin updates, need no links.
   it("carries the home's turned-on plugin skills there, and a plugin update once", async () => {
-    const own = scratchDir("infinitary-personal-computer-");
+    const own = scratchDir("miko-crew-personal-computer-");
     vi.stubEnv("HOME", own);
-    const home = scratchDir("infinitary-personal-home-");
+    const home = scratchDir("miko-crew-personal-home-");
     const plugin = installClaudePlugin(home, { name: "claude-security", version: "0.12.0" });
     const plugins = () => readEnabledClaudePlugins(pluginSettings({ [plugin.id]: true }));
 
     const at = await world(undefined, { personal: { home, plugins } });
-    const sends = () => at.ordered.filter((channel) => channel === "inf:session:personal").length;
+    const sends = () => at.ordered.filter((channel) => channel === "miko:session:personal").length;
     const keptPlugin = join(at.dataDir, "personal", "current", ".claude", "plugins", plugin.id);
     await expect.poll(sends).toBe(1);
 

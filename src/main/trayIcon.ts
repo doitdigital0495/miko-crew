@@ -9,7 +9,7 @@ import trayIconPath from "./assets/trayIcon.png?asset";
  * Closing the window keeps Firstmate working on a desktop with no Dock
  * (design skill readme, "Linux desktop conventions"): the app's icon stays
  * in the desktop's top bar while Firstmate runs, and pressing it opens the
- * window again. Its menu holds Open Infinitary and Quit Infinitary, worded
+ * window again. Its menu holds Open Miko Crew and Quit Miko Crew, worded
  * in the app's language and again when it changes.
  * The mark is the app icon's, rendered by scripts/render-tray-icon.mjs.
  *
@@ -22,7 +22,7 @@ let shown: Tray | null = null;
 export function showTrayIcon(open: () => void): void {
   if (shown) return;
   const tray = new Tray(nativeImage.createFromPath(trayIconPath));
-  tray.setToolTip("Infinitary");
+  tray.setToolTip("Miko Crew");
   const worded = () =>
     tray.setContextMenu(
       Menu.buildFromTemplate([

@@ -43,7 +43,7 @@ test.afterEach(async () => {
 });
 
 function projectWithBranches(): string {
-  const root = scratchDir("infinitary-e2e-task-own-branch-");
+  const root = scratchDir("miko-crew-e2e-task-own-branch-");
   const origin = join(root, "origin.git");
   const git = (cwd: string, args: string[]) => execFileSync("git", args, { cwd });
   git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
@@ -110,12 +110,12 @@ test("the first mate keeps a task's own branch, refuses one it cannot use, and t
   apps.push(app);
   const { page } = app;
   const repo = await page.evaluate(async (path) => {
-    const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "meter" });
-    await window.infinitary.devices.runsOn(result.repo.id, null);
-    return window.infinitary.repos.configure(result.repo.id, { workingBranch: "staging" });
+    const result = await window.mikocrew.repos.setup({ kind: "adopt", path, name: "meter" });
+    await window.mikocrew.devices.runsOn(result.repo.id, null);
+    return window.mikocrew.repos.configure(result.repo.id, { workingBranch: "staging" });
   }, projectWithBranches());
   const titles = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.board())).tasks.map((task) => task.title);
+    (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.map((task) => task.title);
 
   const refusals = await ask(app, "File the meter fixes on their branches.", [
     filing("Fix the meter on release", repo.id, "release"),
@@ -155,7 +155,7 @@ test("the first mate keeps a task's own branch, refuses one it cannot use, and t
   const follows = planned(followsFiled);
   const same = planned(sameFiled);
   expect(sameFiled).toContain("staging is already meter's branch");
-  const detail = (id: string) => page.evaluate((task) => window.infinitary.tasks.detail(task), id);
+  const detail = (id: string) => page.evaluate((task) => window.mikocrew.tasks.detail(task), id);
   expect((await detail(hotfix.id)).repo?.into).toBe("hotfix");
   expect((await detail(follows.id)).repo?.into).toBeUndefined();
   expect((await detail(same.id)).repo?.into).toBeUndefined();
@@ -196,7 +196,7 @@ function mergeCard(taskId: string, title: string): Card {
 }
 
 test("a merge card's fact strip names the branch its change goes into", async () => {
-  const userDataDir = scratchDir("infinitary-e2e-task-own-branch-strip-");
+  const userDataDir = scratchDir("miko-crew-e2e-task-own-branch-strip-");
   const { repoDir } = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
   const cards = [

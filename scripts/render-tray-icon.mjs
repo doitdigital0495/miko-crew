@@ -13,7 +13,7 @@ import { app, BrowserWindow } from "electron";
 
 const SIZE = 64;
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const svgPath = join(root, ".claude", "skills", "infinitary-design", "assets", "app-icon.svg");
+const svgPath = join(root, ".claude", "skills", "miko-crew-design", "assets", "app-icon.svg");
 const outPath = join(root, "src", "main", "assets", "trayIcon.png");
 
 app.whenReady().then(async () => {

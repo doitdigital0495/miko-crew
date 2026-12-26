@@ -118,7 +118,7 @@ function recorder(inner: HostKeychain): HostKeychain & { calls: string[] } {
 beforeAll(async () => {
   if (!enabled) return;
   helperPath = await bundleKeychainProcess(scratchKeychainReaderSource);
-  dir = scratchDir("infinitary-kc-");
+  dir = scratchDir("miko-crew-kc-");
   home = join(dir, "home");
   mkdirSync(join(home, "Library", "Preferences"), { recursive: true });
   mkdirSync(join(home, "Library", "Keychains"), { recursive: true });

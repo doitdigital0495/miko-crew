@@ -243,7 +243,7 @@ async function counted(read: string, work: () => void | Promise<void>): Promise<
 }
 
 async function buildRecord() {
-  const paths = appPathsFor(scratchDir("infinitary-scale-check-"));
+  const paths = appPathsFor(scratchDir("miko-crew-scale-check-"));
   const db = freshDatabase();
   const now = () => Date.now();
   const repos = new RepoRegistry(db, paths.fleetDir);
@@ -557,7 +557,7 @@ async function buildRecord() {
   let contact: (heard: { deviceId: string; contact: "in-reach" | "gone" }) => void = () => {};
   devices.attach({
     ask: async (_deviceId, channel) => {
-      if (channel !== "inf:session:roster") throw new Error(`${channel} is not asked here`);
+      if (channel !== "miko:session:roster") throw new Error(`${channel} is not asked here`);
       // A connection's answer arrives in a later event-loop turn than its ask.
       await new Promise((resolve) => setImmediate(resolve));
       return {
@@ -706,7 +706,7 @@ const REQUIRED_ACTION = {
   target: "the work computer",
   title: "Install the new version on the work computer",
   consequence: "Until then the work computer runs the old version.",
-  instructions: ["Open Infinitary on the work computer.", "Choose Update now."],
+  instructions: ["Open Miko Crew on the work computer.", "Choose Update now."],
   criterion: "The work computer reports the new version.",
   prerequisites: [],
   completion: { kind: "manual" as const, label: "I installed it" },

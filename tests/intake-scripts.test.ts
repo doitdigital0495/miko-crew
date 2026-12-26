@@ -310,7 +310,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
 
   it("reads crewmate line, alpha sentence and templates directly from docs/outside-intake.md", () => {
     expect(templates.crewmateLine).toBe(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a Miko Crew crewmate, an AI agent working for this project's maintainer._",
     );
     expect(templates.alphaSentence).toBe(
       "That is an alpha release; an alpha release is usually promoted to stable within a day.",
@@ -506,7 +506,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     const misquote = [
       templates.crewmateLine,
       "",
-      'Thank you, @contributor-184. This aligns with STRATEGY.md ("Infinitary hosts every workspace in the cloud.").',
+      'Thank you, @contributor-184. This aligns with STRATEGY.md ("Miko Crew hosts every workspace in the cloud.").',
       "",
       "<!-- infinitary-triage v1 disposition=accepted -->",
     ].join("\n");
@@ -522,7 +522,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       {
         check: "strategy-quote",
         message:
-          'Quoted STRATEGY.md line is not present verbatim on HEAD: "Infinitary hosts every workspace in the cloud."',
+          'Quoted STRATEGY.md line is not present verbatim on HEAD: "Miko Crew hosts every workspace in the cloud."',
       },
     ]);
 

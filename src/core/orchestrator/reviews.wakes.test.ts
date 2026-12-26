@@ -652,7 +652,7 @@ describe("a review of plan-built work", () => {
       await tick();
       await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec).run({
         title: "Plan: type a price for each custom model",
-        body: '<p>Editing a name or price never re-runs the check.</p><fieldset data-inf-options-only><legend>Review</legend><label><input type="radio" name="careful" value="part-1" data-inf-recommended> Part 1</label></fieldset>',
+        body: '<p>Editing a name or price never re-runs the check.</p><fieldset data-miko-options-only><legend>Review</legend><label><input type="radio" name="careful" value="part-1" data-miko-recommended> Part 1</label></fieldset>',
         actions: [
           { id: "build", label: "Approve and build", default: true },
           { id: "defer", label: "Save and defer" },

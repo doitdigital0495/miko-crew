@@ -92,7 +92,7 @@ const savedChoice = (userDataDir: string) =>
   readSavedData(userDataDir, (db) => new SettingsStore(db).getWebSearch());
 
 test("the Web search list shows connected plans and Exa Free, and a switch turned off by keyboard stays off", async () => {
-  const userDataDir = scratchDir("infinitary-web-search-list-");
+  const userDataDir = scratchDir("miko-crew-web-search-list-");
   seedPlans(userDataDir);
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { homeDir } = launched;

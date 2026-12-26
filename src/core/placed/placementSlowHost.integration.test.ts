@@ -76,7 +76,7 @@ afterAll(async () => {
 
 /** A project in a plain Git folder, whose listing answers at once. */
 function answeringOrigin(): string {
-  const bare = join(scratchDir("infinitary-slow-host-origin-"), "ledger.git");
+  const bare = join(scratchDir("miko-crew-slow-host-origin-"), "ledger.git");
   execFileSync("git", ["init", "--bare", "--quiet", bare]);
   return bare;
 }
@@ -126,7 +126,7 @@ function ledgerAt(origin: string): RepoView {
   return {
     id: "repo-ledger",
     name: "ledger",
-    path: scratchDir("infinitary-slow-host-"),
+    path: scratchDir("miko-crew-slow-host-"),
     setupKind: "clone",
     kind: "project",
     origin,
@@ -273,7 +273,7 @@ const signedInThere: ComputerSignIns = {
 describe("Automatic placement on a computer that runs work, short of memory, whose project host is slow", () => {
   it("waits for that computer's memory, as its answer says the read only ran out of time", async () => {
     const ledger = ledgerAt(slowOrigin);
-    const there = scratchDir("infinitary-slow-host-there-");
+    const there = scratchDir("miko-crew-slow-host-there-");
     let sequence = 0;
     // Each order and answer crosses the network between the two computers
     // as JSON; the Mac mini answers with the code its work mode runs.

@@ -10,7 +10,7 @@ import { dropViews } from "./views";
 
 describe("migration 73 retires saved keep-open choices", () => {
   it("upgrades open cards and pending messages without touching history, and keeps exact undo rows", () => {
-    const dir = scratchDir("infinitary-retire-keep-open-");
+    const dir = scratchDir("miko-crew-retire-keep-open-");
     // Seed through today's writer, then restore the actual pre-73 saved format.
     const before = openDatabase(dir);
     const cards = new CardStore(before);

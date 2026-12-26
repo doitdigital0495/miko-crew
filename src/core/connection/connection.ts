@@ -67,6 +67,7 @@ import {
 import { HOME_GOODBYE_LIVE, HOME_ROUTES_LIVE } from "@shared/standby";
 import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
+import { askSpelled, WINDOW_ASK_LIVE } from "@shared/windowAsks";
 import { WebSocket, WebSocketServer } from "ws";
 import type { BrowserViewer } from "../browser/browserViews";
 import { createKeyIdentity } from "../devices/identity";
@@ -83,6 +84,7 @@ import {
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
+  cardBodiesFor,
   cardPushFor,
   carriesFileKinds,
   decisionsFor,
@@ -150,16 +152,16 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:secrets:shown",
-  "inf:secrets:view",
-  "inf:secrets:entry",
-  "inf:secrets:link",
-  "inf:secrets:action",
-  "inf:secrets:history",
+  "miko:secrets:shown",
+  "miko:secrets:view",
+  "miko:secrets:entry",
+  "miko:secrets:link",
+  "miko:secrets:action",
+  "miko:secrets:history",
 ]);
 
 /** The name on the local door's own certificate. */
-const LOCAL_DOOR_NAME = "Infinitary local door";
+const LOCAL_DOOR_NAME = "Miko Crew local door";
 
 import { resultText } from "./heldAnswers";
 import { type FrameAbout, Outbox } from "./outbox";
@@ -190,7 +192,7 @@ export type {
 export type { HomeSource } from "./homeSource";
 
 /** The push the computers' readings ride (`COMPUTER_READINGS_LIVE`). */
-const READINGS_CHANNEL = "inf:computers:resources";
+const READINGS_CHANNEL = "miko:computers:resources";
 
 /**
  * The push a card's draft rides (`CARD_DRAFTS_CHANGE`): a window reads every
@@ -198,7 +200,7 @@ const READINGS_CHANNEL = "inf:computers:resources";
  * replayed, and a stream of picks and words never pushes a dropped view's
  * place out of the journal.
  */
-const DRAFTS_CHANNEL = "inf:cards:draft";
+const DRAFTS_CHANNEL = "miko:cards:draft";
 
 /**
  * Who a client the local door admitted is (docs/connection.md, "The local
@@ -210,7 +212,7 @@ const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 /** Each local door connection's two loopback ports, which name the program at its other end. */
 const doorEnds = new WeakMap<object, LoopbackEnds>();
 // i18n-exempt: an error for a program, never shown.
-const CREW_AT_DOOR_UNREAD = "Infinitary could not tell which program asked, so nothing changed.";
+const CREW_AT_DOOR_UNREAD = "Miko Crew could not tell which program asked, so nothing changed.";
 
 /**
  * The computers a window stands in front of, for Run in Terminal
@@ -255,7 +257,7 @@ function askerOf(
   phone: boolean,
 ): CoreActor | null {
   if (
-    channel === "inf:secrets:paired-copy" &&
+    channel === "miko:secrets:paired-copy" &&
     (role !== "view" ||
       device === LOCAL_DEVICE ||
       phone ||
@@ -312,19 +314,19 @@ const CORE_CHANNELS = new Set<string>(CORE_INVOKE_CHANNELS);
  * state and the computers in reach. A computer's window reads more besides.
  */
 export const RELOAD_READS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:tasks:board",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
+  "miko:cards:list",
+  "miko:feed:recent",
+  "miko:tasks:board",
+  "miko:conversation:last-turn",
+  "miko:conversation:state",
+  "miko:computers:presence",
 ] as const satisfies CoreInvokeChannel[];
 const RELOAD_READ_SET: ReadonlySet<string> = new Set(RELOAD_READS);
 
 /** The read of a reload whose answer a whole list's push is, as it would be read now. */
 const WHOLE_LIST_READS: Partial<Record<string, (typeof RELOAD_READS)[number]>> = {
-  "inf:cards": "inf:cards:list",
-  "inf:tasks": "inf:tasks:board",
+  "miko:cards": "miko:cards:list",
+  "miko:tasks": "miko:tasks:board",
 };
 
 /** Whether a board read asks for it without its closed rows, as a phone's reload does (`tasks.board` in src/shared/reads.ts). */
@@ -627,7 +629,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     // leave every device with a hole it cannot see, so they all start over.
     const detach = events.subscribe((channel, payload) => {
       const unnumbered =
-        channel === "inf:event" && isStreamedEvent(payload as FmEvent)
+        channel === "miko:event" && isStreamedEvent(payload as FmEvent)
           ? (client: Client) => client.streamed
           : channel === READINGS_CHANNEL
             ? (client: Client) => client.readings
@@ -697,7 +699,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.pictures.set(frame.taskId, slot);
       const text = JSON.stringify({
         t: "live",
-        channel: channelIn("inf:browser:frame", client.spelling),
+        channel: channelIn("miko:browser:frame", client.spelling),
         payload: frame,
       });
       client.out.live(text, () => {
@@ -745,7 +747,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       let total = 0;
       for (const channel of RELOAD_READS) {
         const bytes =
-          phone && channel === "inf:tasks:board" ? lightBoardWeight : reloadWeights.get(channel);
+          phone && channel === "miko:tasks:board" ? lightBoardWeight : reloadWeights.get(channel);
         if (bytes === undefined) return undefined;
         total += bytes;
       }
@@ -970,7 +972,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         }
         if (outcome.ok && RELOAD_READ_SET.has(frame.channel))
           reloadWeights.set(frame.channel, wholeBytes);
-        if (outcome.ok && frame.channel === "inf:tasks:board" && asksLightBoard(frame.args))
+        if (outcome.ok && frame.channel === "miko:tasks:board" && asksLightBoard(frame.args))
           lightBoardWeight = wholeBytes;
         send(client, text, "result");
         if (client.catchUp?.answered(frame.channel, text)) settleCatchUp(client);
@@ -1046,7 +1048,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         );
         const looked = lookFor(
           channel,
-          channel.startsWith("inf:cards")
+          channel.startsWith("miko:cards")
             ? withoutUnreadActions(answered, client.actionReads)
             : automationFor(
                 channel,
@@ -1073,14 +1075,21 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client.changes,
         );
         const read =
-          channel === "inf:cards:list"
+          channel === "miko:cards:list"
             ? legacyCardSnapshot(value, client.cardReads)
             : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
         const kinds =
           client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read);
         reply({
           ok: true,
-          value: client.role === "view" ? terminalStepFor(kinds, terminalReadsOf(client)) : kinds,
+          value:
+            client.role === "view"
+              ? cardBodiesFor(
+                  channel,
+                  terminalStepFor(kinds, terminalReadsOf(client)),
+                  client.spelling,
+                )
+              : kinds,
         });
       } catch (error) {
         reply({ ok: false, error: error instanceof Error ? error.message : String(error) });
@@ -1206,7 +1215,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         if (client.welcomed && client.role === "view" && !client.local) {
           if (!stillViewing) tellView({ deviceId: client.device.id, contact: "gone" });
           else if (listsChange(client.changes, SIGNED_SECRET_REMOVALS))
-            events.emit("inf:secrets:changed", {});
+            events.emit("miko:secrets:changed", {});
         }
         // What it said of its version holds while any connection of it does.
         if (client.welcomed && client.role === "work" && !client.nameOnly) {
@@ -1349,7 +1358,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       if (!door.open?.admits(request) || !run)
         return refuse(
           401,
-          "This key opens nothing now: Infinitary started again since it was read.",
+          "This key opens nothing now: Miko Crew started again since it was read.",
         );
       options.command?.(request, response);
     };
@@ -1699,7 +1708,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       const windows = windowAsked.sendTo(run?.clients, args);
       for (const client of windows)
         client.out.live(
-          JSON.stringify({ t: "live", channel: channelIn(channel, client.spelling), payload }),
+          JSON.stringify({
+            t: "live",
+            channel: channelIn(channel, client.spelling),
+            payload: channel === WINDOW_ASK_LIVE ? askSpelled(payload, client.spelling) : payload,
+          }),
         );
       return windows.length > 0;
     },

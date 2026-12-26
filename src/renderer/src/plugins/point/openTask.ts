@@ -69,20 +69,20 @@ export async function openTask(value: OpenTaskValue, since = pressesSoFar()): Pr
   let detail =
     boardOnScreen()?.tasks.find((task) => task.id === value.taskId) ??
     searchedTask(value.taskId) ??
-    (await window.infinitary.tasks.detail(value.taskId));
+    (await window.mikocrew.tasks.detail(value.taskId));
   const cards = useShellStore.getState().cards;
   const minimized = cards.filter(
     (card) => card.minimized && (card.taskId === detail.id || card.id === detail.waitingCardId),
   );
   if (minimized.length) {
-    await Promise.all(minimized.map((card) => window.infinitary.cards.minimize(card.id, false)));
+    await Promise.all(minimized.map((card) => window.mikocrew.cards.minimize(card.id, false)));
     await readCardsAgain(useShellStore.getState);
   }
   let { waitingCardId } = presentTask(detail, useShellStore.getState().cards);
   if (!waitingCardId && showableRequiredAction(detail)) {
-    const shown = await window.infinitary.task.run(value.taskId, "show-card");
+    const shown = await window.mikocrew.task.run(value.taskId, "show-card");
     if (shown.ok) {
-      detail = await window.infinitary.tasks.detail(value.taskId);
+      detail = await window.mikocrew.tasks.detail(value.taskId);
       waitingCardId = presentTask(detail, useShellStore.getState().cards).waitingCardId;
     }
   }

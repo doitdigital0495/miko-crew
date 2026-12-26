@@ -67,25 +67,25 @@ export const ownWindowAnswerSchema = z.discriminatedUnion("kind", [
 ]);
 export type OwnWindowAnswer = z.infer<typeof ownWindowAnswerSchema>;
 
-/** One ask on its way to the window (`inf:own-window:ask`); the answer names its id. */
+/** One ask on its way to the window (`miko:own-window:ask`); the answer names its id. */
 export const ownWindowAskedSchema = z.strictObject({
   id: z.string().min(1).max(64),
   ask: ownWindowAskSchema,
 });
 export type OwnWindowAsked = z.infer<typeof ownWindowAskedSchema>;
 
-/** A paired view started this computer's own update: the window says so and follows it (`inf:update:asked`). */
+/** A paired view started this computer's own update: the window says so and follows it (`miko:update:asked`). */
 export const updateAskedSchema = z.strictObject({ from: z.string().min(1).max(200) });
 export type UpdateAsked = z.infer<typeof updateAskedSchema>;
 
-/** Show in Dock as the first mate keeps it, for this computer's window to apply (`inf:presence:dock`). */
+/** Show in Dock as the first mate keeps it, for this computer's window to apply (`miko:presence:dock`). */
 export const dockPresenceSchema = z.strictObject({ showInDock: z.boolean() });
 
 export const OWN_WINDOW_WORDS = {
   /** Something asked of the window while none is open beside a first mate a command started. */
-  noWindow: "Infinitary's window is not open on this computer. Open it, then try again.",
+  noWindow: "Miko Crew's window is not open on this computer. Open it, then try again.",
   noWindowForLogin:
-    "Start at login is this computer's own setting, and only Infinitary's window can read or change it. Open Infinitary on this computer, then ask again.",
+    "Start at login is this computer's own setting, and only Miko Crew's window can read or change it. Open Miko Crew on this computer, then ask again.",
   windowLeft:
-    "Infinitary's window on this computer closed before it answered. Open it, then try again.",
+    "Miko Crew's window on this computer closed before it answered. Open it, then try again.",
 } as const;

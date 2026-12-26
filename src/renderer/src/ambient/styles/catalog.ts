@@ -1,5 +1,5 @@
 // The ambient music's styles by name (docs/ambient-music.md): the ten the
-// captain kept from the prototypes, Infinitary first heard.
+// captain kept from the prototypes, Miko Crew first heard.
 
 import type { AmbientStyle } from "@shared/preferences";
 import type { Style } from "../player";

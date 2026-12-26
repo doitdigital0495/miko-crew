@@ -44,7 +44,7 @@ const SYSTEMD = process.platform !== "linux" || existsSync("/run/systemd/system"
 async function setUp(boot = 0, hears?: (event: DeviceSetupEvent) => void) {
   const sshd = await server();
   const them = otherUser();
-  const record = join(scratchDir("infinitary-home-record-"), "started");
+  const record = join(scratchDir("miko-crew-home-record-"), "started");
   const bundle =
     boot === 0
       ? standInBundle(record)
@@ -121,9 +121,9 @@ describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)(
       expect(existsSync(record)).toBe(false);
     });
 
-    it("offers to connect where Infinitary already runs for that account, sending nothing", async () => {
+    it("offers to connect where Miko Crew already runs for that account, sending nothing", async () => {
       const sshd = await server();
-      const data = join(scratchDir("infinitary-far-home-"), "data");
+      const data = join(scratchDir("miko-crew-far-home-"), "data");
       const pairing = new DevicePairing({ dir: join(data, "devices"), interfaces: () => ({}) });
       pairings.push(pairing);
       doors.push(
@@ -134,7 +134,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && SYSTEMD)(
         }),
       );
       const them = otherUser({ INFINITARY_USER_DATA_DIR: data });
-      const record = join(scratchDir("infinitary-home-record-"), "started");
+      const record = join(scratchDir("miko-crew-home-record-"), "started");
       const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle: standInBundle(record) });
       const asked = await at.remote.homeAt(sshd.address);
       if (!("asks" in asked) || asked.asks !== "confirm") throw new Error("No key line.");
@@ -188,7 +188,7 @@ describe("a root sign-in on a Linux computer", () => {
 
   /** An ssh that makes the account, and drops the connection at the start step. */
   function standInSsh(): SshProgram {
-    const script = join(scratchDir("infinitary-home-ssh-"), "ssh.mjs");
+    const script = join(scratchDir("miko-crew-home-ssh-"), "ssh.mjs");
     writeFileSync(
       script,
       [

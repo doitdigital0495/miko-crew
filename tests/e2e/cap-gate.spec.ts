@@ -11,7 +11,7 @@ import { launchApp } from "./launch";
 // Accepted INF-1177 piece 0: historical count fields never hold current work.
 // Real saved delivery and gate state, read through the board after a fresh launch.
 test("legacy repair and review caps no longer hold work after launch", async () => {
-  const userDataDir = scratchDir("infinitary-retired-caps-");
+  const userDataDir = scratchDir("miko-crew-retired-caps-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   for (const id of ["ci-history", "review-history"]) {
@@ -39,12 +39,12 @@ test("legacy repair and review caps no longer hold work after launch", async () 
     for (const id of ["ci-history", "review-history"]) {
       await expect
         .poll(async () => {
-          const board = await launched.page.evaluate(() => window.infinitary.tasks.board());
+          const board = await launched.page.evaluate(() => window.mikocrew.tasks.board());
           return board.tasks.find((task) => task.id === id)?.flags;
         })
         .toMatchObject({ held: false, needsYou: false });
     }
-    expect(await launched.page.evaluate(() => window.infinitary.cards.list())).toEqual([]);
+    expect(await launched.page.evaluate(() => window.mikocrew.cards.list())).toEqual([]);
   } finally {
     await launched.close();
   }

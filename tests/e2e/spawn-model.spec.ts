@@ -53,11 +53,11 @@ async function ask(page: Page, words: string): Promise<void> {
 }
 
 async function board(page: Page): Promise<TaskView[]> {
-  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+  return (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
 }
 
 function detail(page: Page, id: string): Promise<TaskDetail> {
-  return page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+  return page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), id);
 }
 
 /** The slice of a chat-completions request this spec reads. */

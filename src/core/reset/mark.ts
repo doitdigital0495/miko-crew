@@ -4,7 +4,7 @@ import { z } from "zod";
 
 /**
  * The reset mark (docs/reset.md): a file beside the data folder, never in it,
- * that says the person reset Infinitary and the next start wipes the folder
+ * that says the person reset Miko Crew and the next start wipes the folder
  * before anything opens it. Beside, because the wipe renames the folder and
  * nothing inside it may be held while it does.
  *

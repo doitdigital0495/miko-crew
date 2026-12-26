@@ -31,7 +31,7 @@ async function send(page: Page, text: string) {
 }
 
 test("records page one per task beside the cards, and the character returns when the stack is empty", async () => {
-  const userDataDir = scratchDir("infinitary-record-stack-");
+  const userDataDir = scratchDir("miko-crew-record-stack-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const chart = seedTask(tasks, {
@@ -112,7 +112,7 @@ test("records page one per task beside the cards, and the character returns when
     await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     await page.screenshot({ path: test.info().outputPath("long-record-scrolled.png") });
     // Records are views of tasks: the only card kept is the answer.
-    const persisted = await page.evaluate(() => window.infinitary.cards.list());
+    const persisted = await page.evaluate(() => window.mikocrew.cards.list());
     expect(persisted.map((card) => card.title)).toEqual([MOCK_ANSWER_TITLE]);
 
     // Escape hides the record only once it has come forward (docs/keyboard.md).

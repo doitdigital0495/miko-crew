@@ -604,8 +604,8 @@ class CardsMediaJourney : Journey() {
         const val MOST_SCROLLS = 16
         const val INK_GAP = 0.5
 
-        const val ACT = "inf:cards:act"
-        const val MINIMIZE = "inf:cards:minimize"
+        const val ACT = "miko:cards:act"
+        const val MINIMIZE = "miko:cards:minimize"
         const val TEXT_VIEW = "android.widget.TextView"
 
         const val PICTURE = "Blue harbour survey"

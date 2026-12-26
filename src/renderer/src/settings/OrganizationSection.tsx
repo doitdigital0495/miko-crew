@@ -389,7 +389,7 @@ function useRunbooksNamed(names: boolean): readonly RunbookView[] | null {
   useEffect(() => {
     if (!names) return;
     let live = true;
-    void window.infinitary.settings
+    void window.mikocrew.settings
       .getRunbooks()
       .then((read) => {
         if (live) setBooks(read);
@@ -576,7 +576,7 @@ function LocalYesRows() {
   const yeses = [...(home?.yeses ?? []), ...(work?.state?.yeses ?? [])];
   if (yeses.length === 0) return null;
   const endAll = () => {
-    const api = window.infinitary.localYes;
+    const api = window.mikocrew.localYes;
     if (home?.required) void api.end().then(setHome, () => undefined);
     if (work?.state?.required) void api.work.end().then(setWork, () => undefined);
   };

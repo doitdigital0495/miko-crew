@@ -25,7 +25,7 @@ export type PolicyLink = {
 };
 
 /**
- * A computer that runs work tells its home its policy (`inf:work:policy`):
+ * A computer that runs work tells its home its policy (`miko:work:policy`):
  * whole each time it reaches the home, since the home keeps it only in
  * memory, and at once on each change, whichever way it goes.
  */

@@ -219,8 +219,8 @@ export type ConnectionOptions = {
   changes?: readonly string[];
   /**
    * The spelling of channel names this home writes to a device that reads
-   * it (docs/connection.md, "Two spellings"). Defaults to this build's own;
-   * a test stands in Infinitary's with it.
+   * it (docs/connection.md, "Three spellings"). Defaults to this build's own;
+   * a test stands in Miko Crew's with it.
    */
   speaks?: Spelling;
   journal?: JournalLimits;
@@ -273,7 +273,7 @@ export type ConnectionOptions = {
   localDoorRun?: LocalDoorRun;
   /**
    * The captain's own command at the local door (docs/axi-commands.md,
-   * "Infinitary from your terminal"): a POST on `COMMAND_PATH` carrying the
+   * "Miko Crew from your terminal"): a POST on `COMMAND_PATH` carrying the
    * door's key goes to it, answered as the command prints it. Absent, that
    * path is 404 as any other.
    */
@@ -306,7 +306,7 @@ export type ConnectionOptions = {
   app?: () => string | null;
   /**
    * The Firstmate for a computer that names its system and chip at
-   * `FETCH_APP_PATH` (docs/devices.md, "Infinitary for another system"): this
+   * `FETCH_APP_PATH` (docs/devices.md, "Miko Crew for another system"): this
    * home's own when it suits, else the one published for them, got and
    * checked; null when there is none to send.
    */
@@ -415,20 +415,20 @@ export type HomeConnection = {
   hold(why: string | null): void;
   /**
    * The move finished: every welcomed device is told, as a live frame
-   * (`inf:home:moved`), where the new home answers and its number.
+   * (`miko:home:moved`), where the new home answers and its number.
    * Resolves once each was sent or a short wait passed; the connection ends
    * with the old home's process.
    */
   moved(payload: unknown): Promise<void>;
   /**
    * This computer is going to sleep: every welcomed device is told, as a
-   * live frame (`inf:home:goodbye`), so a computer that keeps a copy says so
+   * live frame (`miko:home:goodbye`), so a computer that keeps a copy says so
    * beside Take over (docs/devices.md, "Taking over"). Resolves as `moved` does.
    */
   goodbye(): Promise<void>;
   /**
    * Where this home's copies would answer changed: every welcomed device is
-   * told the welcome's addresses again, as a live frame (`inf:home:routes`),
+   * told the welcome's addresses again, as a live frame (`miko:home:routes`),
    * so one connected before a copy was kept follows a takeover there
    * (docs/devices.md, "Taking over"). Resolves as `moved` does.
    */

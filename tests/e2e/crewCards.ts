@@ -62,7 +62,7 @@ export function demoCardCall(recording: string, title = DEMO_CARD_TITLE): Script
         "<p>A box could not be moved by dragging.</p>",
         "<p>Dragging the box moves it to its new place.</p>",
         `<p>The box stayed where it was.</p><figure><img src="${before.path}" alt="${before.alt}"><figcaption>The box</figcaption></figure>`,
-        `<p>The box slides to where it is dropped.</p><figure data-inf-demo="${recording}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
+        `<p>The box slides to where it is dropped.</p><figure data-miko-demo="${recording}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
       ),
       actions: [
         {

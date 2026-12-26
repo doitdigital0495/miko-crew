@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "b6bc5f5a6c9284e0"
+    "5a177f6b3206d320"
   "#ask-a-question-or-report-a-problem":
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
-    "58ebcfa3f4b193ef"
+    "340e6b454c89e34b"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
     "6adb789ec362dad8"
 title: ヘルプ
-description: Infinitary について質問したり、問題やセキュリティ上の問題を報告したりする方法です。
+description: Miko Crew について質問したり、問題やセキュリティ上の問題を報告したりする方法です。
 ---
 
 ## 質問する、問題を報告する {#ask-a-question-or-report-a-problem}
@@ -24,17 +24,17 @@ description: Infinitary について質問したり、問題やセキュリテ�
 
 ## アプリからフィードバックを送る {#send-feedback-from-the-app}
 
-アプリを離れずに、Infinitary の開発者に問題やアイデアを伝えられます。
+アプリを離れずに、Miko Crew の開発者に問題やアイデアを伝えられます。
 
 1. どのメッセージ欄でも、`/feedback` に続けて短い説明を入力して送信します。
    「ヘルプ」メニューの **フィードバックを送信…** や、コマンド検索の **フィードバックを送信** からも始められます。
-2. 乗組員が、GitHub にある Infinitary の公開プロジェクト向けの Issue を下書きし、カードを届けます。
+2. 乗組員が、GitHub にある Miko Crew の公開プロジェクト向けの Issue を下書きし、カードを届けます。
    カードには、Issue の内容がそのまま表示されます。
 3. 読んでから、**フィードバックを送信** を押します。
 
 あなたのクリックで、Issue はあなた自身の GitHub アカウントで、一度だけ公開されます。
 クリックするまでは、何も公開されません。
-Infinitary に GitHub のサインインがない場合、カードには代わりにリンクが表示されます。
+Miko Crew に GitHub のサインインがない場合、カードには代わりにリンクが表示されます。
 リンクを開くと、報告が入力済みの GitHub の Issue フォームが開き、そこであなたが公開できます。
 
 報告には、あなたの名前、フォルダ、プロジェクト、サインインは含まれません。

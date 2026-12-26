@@ -13,7 +13,7 @@ const crewId = (index: number) => `orbit-crew-${index}`;
 
 /** Each crewmate's task record, read when the pointer opens its summary. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:tasks:detail",
+  "miko:tasks:detail",
   [crewId(i)],
 ]);
 

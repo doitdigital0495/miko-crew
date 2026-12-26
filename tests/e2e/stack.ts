@@ -41,7 +41,7 @@ export async function expectUpdateSeen(page: Page, cardId: string): Promise<void
     .poll(() =>
       page.evaluate(
         async (id) =>
-          (await window.infinitary.cards.list()).find((card) => card.id === id)?.currentUpdateSeen,
+          (await window.mikocrew.cards.list()).find((card) => card.id === id)?.currentUpdateSeen,
         cardId,
       ),
     )
@@ -60,7 +60,7 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
       () =>
         page.evaluate(
           async (wanted) =>
-            (await window.infinitary.cards.list()).find((card) => card.title === wanted)?.seen,
+            (await window.mikocrew.cards.list()).find((card) => card.title === wanted)?.seen,
           title,
         ),
       { message: `the card titled "${title}" was seen` },
@@ -70,7 +70,7 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
 
 /**
  * Pushes a card list to the window as the host's card stack does when it
- * refreshes its cards (`CardService`'s broadcast on the core's `inf:cards`
+ * refreshes its cards (`CardService`'s broadcast on the core's `miko:cards`
  * push), so a journey can land a refresh at a moment it holds, such as
  * while a press is down. The channel and the list's shape are the push
  * contract's (`src/shared/ipc.ts`), so a renamed channel or a changed card
@@ -79,9 +79,9 @@ export async function expectCardSeen(page: Page, title: string): Promise<void> {
  */
 export async function pushCards(
   app: ElectronApplication,
-  cards: PushPayload<"inf:cards">,
+  cards: PushPayload<"miko:cards">,
 ): Promise<void> {
-  const channel: PushChannel = "inf:cards";
+  const channel: PushChannel = "miko:cards";
   await app.evaluate(
     ({ BrowserWindow }, { channel, cards }) => {
       BrowserWindow.getAllWindows()[0]?.webContents.send(channel, cards);
@@ -172,7 +172,7 @@ export async function expectNoCard(
       () =>
         page.evaluate(
           async (wanted) =>
-            (await window.infinitary.cards.list()).some((card) => card.title === wanted),
+            (await window.mikocrew.cards.list()).some((card) => card.title === wanted),
           title,
         ),
       { message: `no open card is titled "${title}"`, ...options },
@@ -319,7 +319,7 @@ export const revisedLine = (page: Page) => page.locator(`${SHOWN_ENTRY} [data-ca
  * since the captain last saw the card, drawn by the frame stylesheet.
  */
 export function changeMarks(frame: FrameLocator): { parts: Locator; bars: Locator } {
-  return { parts: frame.locator("[data-inf-changed]"), bars: frame.locator("[data-inf-bar]") };
+  return { parts: frame.locator("[data-miko-changed]"), bars: frame.locator("[data-miko-bar]") };
 }
 
 /** The outer body scroll surface, shared by lone cards and the card column of a thread. */
@@ -390,7 +390,7 @@ export function cardReply(page: Page): {
  */
 export async function completionAction(page: Page, title: string): Promise<Locator> {
   const label = await page.evaluate(async (wanted) => {
-    const card = (await window.infinitary.cards.list()).find((card) => card.title === wanted);
+    const card = (await window.mikocrew.cards.list()).find((card) => card.title === wanted);
     return card?.actions.find((action) => !action.passes && action.effect?.kind === "merge")?.label;
   }, title);
   if (!label) throw new Error(`Card "${title}" has no completion action`);
@@ -447,11 +447,11 @@ export function factsStrip(frame: FrameLocator): FactsStrip {
 /**
  * A card body's first element its author wrote. A merge card's body starts
  * with the app's own spacer for the risk chart beside the headline
- * (`data-inf-inset`, docs/card-authoring.md "The risk chart"), which is not
+ * (`data-miko-inset`, docs/card-authoring.md "The risk chart"), which is not
  * the author's.
  */
 export const authoredFirst = (frame: FrameLocator) =>
-  frame.locator("body > :not([data-inf-inset])").first();
+  frame.locator("body > :not([data-miko-inset])").first();
 
 /** A merge card's risk chart, as the shown card's chrome draws it. */
 export type RiskChartReader = {
@@ -511,7 +511,7 @@ export async function expectEndedCard(
       () =>
         page.evaluate(
           async (wanted) =>
-            (await window.infinitary.cards.list()).some(
+            (await window.mikocrew.cards.list()).some(
               (card) => card.title === wanted && card.ended !== undefined,
             ),
           title,
@@ -539,7 +539,7 @@ export const cardAnswersLine = (page: Page) => shownEntry(page).locator("[data-c
 
 /** Put a decision away and restore it through the same saved-visibility door its Tasks row uses. */
 export async function putAwayAndRestore(page: Page, title: string): Promise<void> {
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.title === title,
   );
   if (!card) throw new Error(`No open card titled ${title}`);
@@ -548,22 +548,22 @@ export async function putAwayAndRestore(page: Page, title: string): Promise<void
   await expect
     .poll(
       async () =>
-        (await page.evaluate(() => window.infinitary.cards.list())).find(
+        (await page.evaluate(() => window.mikocrew.cards.list())).find(
           (entry) => entry.id === card.id,
         )?.minimized,
     )
     .toBe(true);
-  await page.evaluate((id) => window.infinitary.cards.minimize(id, false), card.id);
+  await page.evaluate((id) => window.mikocrew.cards.minimize(id, false), card.id);
   await showCard(page, title);
 }
 
 /** The safe saved-visibility request retained for older views; the current note corner puts aside too. */
 export async function minimizeForLegacyView(page: Page, title: string): Promise<void> {
-  const card = (await page.evaluate(() => window.infinitary.cards.list())).find(
+  const card = (await page.evaluate(() => window.mikocrew.cards.list())).find(
     (card) => card.title === title,
   );
   if (!card) throw new Error(`No open card titled ${title}`);
-  await page.evaluate((id) => window.infinitary.cards.minimize(id, true), card.id);
+  await page.evaluate((id) => window.mikocrew.cards.minimize(id, true), card.id);
   await expect(shownCard(page, title)).toBeHidden();
 }
 
@@ -587,12 +587,12 @@ export async function closeOpenCards(page: Page): Promise<void> {
     .poll(
       async () =>
         page.evaluate(async () => {
-          const open = await window.infinitary.cards.list();
+          const open = await window.mikocrew.cards.list();
           await Promise.all(
             open.map((card) =>
               card.noteDone && !card.noteDone.closesTask
-                ? window.infinitary.cards.noteDone(card.id)
-                : window.infinitary.cards.close(card.id),
+                ? window.mikocrew.cards.noteDone(card.id)
+                : window.mikocrew.cards.close(card.id),
             ),
           );
           return open.filter((card) => !card.minimized).length;

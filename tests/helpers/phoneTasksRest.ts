@@ -61,7 +61,7 @@ export async function seedRestingTasks(core: Core) {
   supervisor.cards.closeOut({ kind: "crewmate", taskId: you.id }, "idle");
   supervisor.cardActions.act(card, "later");
   supervisor.cards.flushBroadcast();
-  const board = await core.dispatch("inf:tasks:board", []);
+  const board = await core.dispatch("miko:tasks:board", []);
   const postures = Object.fromEntries(
     board.tasks
       .filter((task) => task.id.startsWith("tasks-rest-"))

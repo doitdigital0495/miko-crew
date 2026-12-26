@@ -22,7 +22,7 @@ for (const initialized of [true, false]) {
       const launched = await launchApp({ scenarios: [projectSetup], withMockProvider: true });
       try {
         const { page, homeDir } = launched;
-        const dir = scratchDir("infinitary-project-safety-");
+        const dir = scratchDir("miko-crew-project-safety-");
         const git = (...args: string[]) =>
           execFileSync("git", ["-C", dir, ...args], {
             encoding: "utf8",
@@ -55,12 +55,12 @@ for (const initialized of [true, false]) {
           .poll(
             () =>
               page.evaluate(async (path) => {
-                return (await window.infinitary.repos.list()).find((repo) => repo.path === path);
+                return (await window.mikocrew.repos.list()).find((repo) => repo.path === path);
               }, dir),
             { timeout: 30_000 },
           )
           .toBeTruthy();
-        const repos = await page.evaluate(() => window.infinitary.repos.list());
+        const repos = await page.evaluate(() => window.mikocrew.repos.list());
         const repo = repos.find((row) => row.path === dir);
         if (!repo) throw new Error("The added project must be registered");
         expect(repo).toMatchObject({ setupKind: "adopt", delivery: "local-only", autonomy: false });
@@ -85,7 +85,7 @@ for (const initialized of [true, false]) {
         expect(git("rev-parse", "HEAD")).toBe(head);
         expect(git("ls-files", "--stage")).toBe(before.staged);
         expect(
-          (await page.evaluate(() => window.infinitary.repos.list())).filter(
+          (await page.evaluate(() => window.mikocrew.repos.list())).filter(
             (row) => row.path === dir,
           ),
         ).toHaveLength(1);

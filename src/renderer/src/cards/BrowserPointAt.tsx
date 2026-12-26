@@ -46,7 +46,7 @@ import { markedGroups, markedSource, rememberMarked } from "./markedPictures";
  *
  * Nothing leaves the window before the captain sends: the held picture is one
  * this window already has, and the page's outline is read once, when the
- * picture is held, through the read every view may ask (`inf:browser:places`).
+ * picture is held, through the read every view may ask (`miko:browser:places`).
  */
 
 /** The page's pictures as the view paints them, and the hold Point at puts on them. */
@@ -106,7 +106,7 @@ export function usePagePointAt(taskId: string, watch: WatchedPage): PagePointAt 
         page: { url: site.slice(0, 2_048), title: "" },
       };
       setHeld(first);
-      const read = window.infinitary.browser
+      const read = window.mikocrew.browser
         .places(taskId)
         .then((answer): HeldPage => {
           if (!answer.ok) return first;

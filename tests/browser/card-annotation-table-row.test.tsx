@@ -21,7 +21,7 @@ const readTable = () =>
       const first = row.firstElementChild;
       const bar = first && getComputedStyle(first, "::before");
       return {
-        waiting: row.hasAttribute("data-inf-point-queued"),
+        waiting: row.hasAttribute("data-miko-point-queued"),
         left: row.getBoundingClientRect().left,
         cells: [...row.children].map((cell) => {
           const { left, right } = cell.getBoundingClientRect();

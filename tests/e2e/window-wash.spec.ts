@@ -12,7 +12,7 @@ test.skip(!THIS_DESKTOP.material, "the window wash is the Mac's");
 test("saved 0% becomes the 40% default once, and a later 0% or 20% survives relaunch", {
   tag: MAC_ONLY_TAG,
 }, async () => {
-  const userDataDir = scratchDir("infinitary-wash-migration-");
+  const userDataDir = scratchDir("miko-crew-wash-migration-");
   const db = openDatabase(userDataDir);
   const write = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
   write.run("appearance", JSON.stringify({ theme: "dark", washStrength: 0 }));
@@ -25,7 +25,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     const slider = app.page.getByRole("slider", { name: "Window wash" });
     await expect(slider).toHaveValue("40");
     expect(
-      (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+      (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
         .washStrength,
     ).toBe(40);
     await app.page.screenshot({ path: test.info().outputPath("migrated-forty.png") });
@@ -33,7 +33,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .washStrength,
       )
       .toBe(0);
@@ -49,7 +49,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await expect
       .poll(
         async () =>
-          (await app.page.evaluate(() => window.infinitary.settings.getPreferences())).appearance
+          (await app.page.evaluate(() => window.mikocrew.settings.getPreferences())).appearance
             .washStrength,
       )
       .toBe(20);

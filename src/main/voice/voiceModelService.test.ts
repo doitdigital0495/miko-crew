@@ -22,7 +22,7 @@ function fakeFetch(bytes = 8): { fetchImpl: (url: string) => Promise<Response>; 
 
 describe("VoiceModelService", () => {
   it("downloads exactly the pinned manifest from the pinned revision", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("miko-crew-voice-");
     const { fetchImpl, urls } = fakeFetch();
     const service = new VoiceModelService(dir, { fetchImpl });
     expect(await service.modelReady()).toBe(false);
@@ -39,7 +39,7 @@ describe("VoiceModelService", () => {
   });
 
   it("never leaves a partial file behind on failure", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("miko-crew-voice-");
     let calls = 0;
     const service = new VoiceModelService(dir, {
       fetchImpl: async () => {
@@ -55,7 +55,7 @@ describe("VoiceModelService", () => {
   });
 
   it("resolves protocol paths inside the models dir only", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("miko-crew-voice-");
     const service = new VoiceModelService(dir, fakeFetch());
     expect(service.resolveModelFile("/whisper-large-v3-turbo/config.json")).toBe(
       join(dir, "whisper-large-v3-turbo/config.json"),
@@ -65,7 +65,7 @@ describe("VoiceModelService", () => {
   });
 
   it("writes only manifest files - no audio ever lands on disk (D-13)", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("miko-crew-voice-");
     const service = new VoiceModelService(dir, fakeFetch());
     await service.ensureModel();
     const entries = (await readdir(dir, { recursive: true })) as string[];
@@ -83,7 +83,7 @@ describe("VoiceModelService", () => {
   });
 
   it("single-flights concurrent downloads", async () => {
-    const dir = scratchDir("infinitary-voice-");
+    const dir = scratchDir("miko-crew-voice-");
     const fetchImpl = vi.fn(async () => new Response(new Uint8Array(4).fill(1), { status: 200 }));
     const service = new VoiceModelService(dir, { fetchImpl });
     await Promise.all([service.ensureModel(), service.ensureModel()]);

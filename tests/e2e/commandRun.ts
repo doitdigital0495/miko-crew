@@ -7,7 +7,7 @@ import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 
 /**
- * Infinitary started by a command, as a journey starts it (docs/run.md):
+ * Miko Crew started by a command, as a journey starts it (docs/run.md):
  * the built app as `<app> run`, the way a boot entry, a login or a terminal
  * starts it, in the hermetic environment `launchApp` uses. On Linux each
  * command has no display of the person's, so it draws on its own (Xvfb,
@@ -29,7 +29,7 @@ function noScreen(env: Record<string, string>): Record<string, string> {
 }
 
 export async function runEnv(userDataDir: string, extra: Record<string, string> = {}) {
-  const homeDir = scratchDir("infinitary-run-command-home-");
+  const homeDir = scratchDir("miko-crew-run-command-home-");
   return noScreen({
     ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(await claimedPort()) }),
     INFINITARY_CLAUDE_CLI: writeMockClaudeClient(defaultClaudeStubDir(userDataDir)),
@@ -47,7 +47,7 @@ export function run(env: Record<string, string>, args: string[] = [], switches: 
     [builtAppDir(), ...switches, "run", ...args],
     {
       env,
-      cwd: scratchDir("infinitary-run-command-cwd-"),
+      cwd: scratchDir("miko-crew-run-command-cwd-"),
     },
   );
   children.push(child);

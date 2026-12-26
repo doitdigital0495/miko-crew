@@ -24,7 +24,7 @@ describe("submit visible card id", () => {
   it("passes only the shown record task, then only the shown card", async () => {
     const send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { conversation: { send } },
+      mikocrew: { conversation: { send } },
     });
     useShellStore.setState({
       cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
@@ -71,7 +71,7 @@ describe("the project filter on a message", () => {
   function send(words: string) {
     const sent = vi.fn(async (_turn: unknown) => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { conversation: { send: sent }, settings: { setLayout: async () => ({}) } },
+      mikocrew: { conversation: { send: sent }, settings: { setLayout: async () => ({}) } },
     });
     useShellStore.setState({ cards: [], records: [], inputText: words, attachments: [] });
     useShellStore.getState().submit();
@@ -123,7 +123,7 @@ describe("a view reading only", () => {
 
   it("sends plain words to a first mate that hears them, and keeps a turn with pictures", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({
       thisMac: { ...reading, messagesWhileReading: true },
       cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
@@ -145,7 +145,7 @@ describe("a view reading only", () => {
 
   it("sends nothing to a first mate that does not hear them", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ thisMac: reading, inputText: "merge it", attachments: [] });
     useShellStore.getState().submit();
     expect(send).not.toHaveBeenCalled();
@@ -162,7 +162,7 @@ describe("never lose a draft", () => {
 
   it("puts a rejected turn's words and pictures back in an empty composer", async () => {
     const send = vi.fn(async () => Promise.reject(new Error("malformed request")));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "look at this", attachments: [picture("a")] });
 
     useShellStore.getState().submit();
@@ -179,10 +179,10 @@ describe("never lose a draft", () => {
   it("puts back a turn the link refused as too long for one frame, saying why", async () => {
     const send = vi.fn(async () =>
       Promise.reject(
-        new Error(`Error invoking remote method 'inf:converse': Error: ${FRAME_REFUSAL}`),
+        new Error(`Error invoking remote method 'miko:converse': Error: ${FRAME_REFUSAL}`),
       ),
     );
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "every screen", attachments: [picture("a")] });
 
     useShellStore.getState().submit();
@@ -203,7 +203,7 @@ describe("never lose a draft", () => {
           reject = rejectSend;
         }),
     );
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "first thought", attachments: [picture("a")] });
 
     useShellStore.getState().submit();
@@ -220,7 +220,7 @@ describe("never lose a draft", () => {
 
   it("keeps an over-limit draft and sends nothing", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     const draft = "x".repeat(CONVERSE_TEXT_MAX_CHARS + 1);
     useShellStore.setState({ inputText: draft, attachments: [picture("a")] });
 
@@ -235,7 +235,7 @@ describe("never lose a draft", () => {
 
   it("sends a draft exactly at the limit and clears the notice", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     const draft = "x".repeat(CONVERSE_TEXT_MAX_CHARS);
     useShellStore.setState({ inputText: `\n\n${draft}  \n`, composerNotice: "too-long" });
 
@@ -276,7 +276,7 @@ describe("never lose a draft", () => {
 
   it("keeps a message whose home stopped taking a whole set, with its pictures and words", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ thisMac: { ...viewOfOlderHome.thisMac, pictureSets: true } });
     useShellStore.getState().attachImages(Array.from({ length: 5 }, (_, i) => picture(`p${i}`)));
     // The link came back to an older home before the send.
@@ -294,7 +294,7 @@ describe("never lose a draft", () => {
   // pictures and four long pasted files past it are kept in the box with the reason, not sent.
   it("keeps a message past one frame to an older home whole, saying why", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState(viewOfOlderHome);
     const four = Array.from({ length: 4 }, (_, i) => weighing(`p${i}`, 5));
     useShellStore.getState().attachImages(four);
@@ -348,7 +348,7 @@ describe("the multi-line composer", () => {
 
   it("sends the typed words with their line breaks, then each pasted text after a blank line", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "\n  why does this fail?\n\nsee below\n" });
     useShellStore.getState().attachPastedText(log);
 
@@ -367,7 +367,7 @@ describe("the multi-line composer", () => {
 
   it("sends a large paste as a file without counting its text against the typed limit", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "look" });
     const text = "x".repeat(78438);
     useShellStore.getState().attachPastedText(text);
@@ -377,7 +377,7 @@ describe("the multi-line composer", () => {
   });
   it("sends a dropped text file by name, and a picture with its name", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({
       inputText: "see these",
       attachments: [{ ...picture("a"), name: "a.png" }],
@@ -395,7 +395,7 @@ describe("the multi-line composer", () => {
 
   it("holds a send while a file is still being prepared, and keeps the draft", async () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useIntakeStore.setState({ pending: { [MAIN_FILES_KEY]: [{ id: "f1", name: "big.csv" }] } });
     try {
       useShellStore.setState({ inputText: "look at big.csv" });
@@ -420,7 +420,7 @@ describe("the multi-line composer", () => {
 
   it("brings the last sent turn back, words and chips, only into an empty composer", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "first\nsecond", attachments: [picture("a")] });
     useShellStore.getState().attachPastedText(log);
     useShellStore.getState().submit();
@@ -449,7 +449,7 @@ describe("the multi-line composer", () => {
 
   it("puts a rejected turn's pasted text back with its words", async () => {
     const send = vi.fn(async () => Promise.reject(new Error("the core refused it")));
-    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    vi.stubGlobal("window", { mikocrew: { conversation: { send } } });
     useShellStore.setState({ inputText: "look at this" });
     useShellStore.getState().attachPastedText(log);
 
@@ -536,7 +536,7 @@ describe("the main input before the first read of the gate (docs/first-launch.md
     fence = vi.fn(async () => {});
     send = vi.fn(async (_turn: unknown) => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: {
+      mikocrew: {
         app: { firstRun, fence },
         voice: { micAccess },
         conversation: { send, lastTurn: async () => null },
@@ -692,7 +692,7 @@ describe("replacing the last message", () => {
     ...overrides,
   });
   const sendFirst = async (c: ReturnType<typeof conversation>) => {
-    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    vi.stubGlobal("window", { mikocrew: { conversation: c } });
     useShellStore.setState({ inputText: "rename the release channel" });
     useShellStore.getState().submit();
     await vi.waitFor(() => expect(useShellStore.getState().lastSent?.askId).toBe("ask-1"));
@@ -782,7 +782,7 @@ describe("replacing the last message", () => {
 
   it("marks nothing for a send the core refused", async () => {
     const c = conversation({ send: vi.fn(async () => Promise.reject(new Error("refused"))) });
-    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    vi.stubGlobal("window", { mikocrew: { conversation: c } });
     useShellStore.setState({ lastTurn: await c.lastTurn() });
     useShellStore.setState({ inputText: "rename the beta channel" });
     state().submit();

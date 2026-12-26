@@ -121,7 +121,7 @@ function alwaysParagraph(ask: IntegrationAsk): string {
   const text = escapeCardText;
   if (ask.always === "none") return "";
   if (ask.always === "place" && ask.scope)
-    return `<dl class="inf-asks-buttons" data-inf-ask-reach><dt>${text(INTEGRATION_ASK_WORDS.alwaysHere)}</dt><dd>${text(INTEGRATION_ASK_WORDS.alwaysPlaceLine(placeWords(ask.scope)))}</dd></dl>`;
+    return `<dl class="miko-asks-buttons" data-miko-ask-reach><dt>${text(INTEGRATION_ASK_WORDS.alwaysHere)}</dt><dd>${text(INTEGRATION_ASK_WORDS.alwaysPlaceLine(placeWords(ask.scope)))}</dd></dl>`;
   return `<p>Always allow lasts until you change it in Settings, replace the connection, or the action changes.</p>`;
 }
 
@@ -132,7 +132,7 @@ function alwaysParagraph(ask: IntegrationAsk): string {
  */
 export function moreWaitingFold(more: number | undefined): string {
   if (!more) return "";
-  return `<details class="inf-asks-more" data-inf-asks-more="${more}"><summary>${escapeCardText(m.cardAsksMoreWaiting({ count: more }))}</summary><p>${escapeCardText(m.cardAsksMoreHow())}</p></details>`;
+  return `<details class="miko-asks-more" data-miko-asks-more="${more}"><summary>${escapeCardText(m.cardAsksMoreWaiting({ count: more }))}</summary><p>${escapeCardText(m.cardAsksMoreHow())}</p></details>`;
 }
 
 /**
@@ -153,7 +153,7 @@ function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
     ? action
     : [
         action,
-        '<br><span class="inf-muted">',
+        '<br><span class="miko-muted">',
         forge.size === "project"
           ? text(forge.removes ? words.removeProject : words.changeProject)
           : withMono(forge.removes ? words.remove : words.addOrChange, forge.path),
@@ -172,18 +172,18 @@ function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
             : words.taskExact,
       );
   return [
-    '<dl class="inf-grants" data-inf-ask-facts>',
+    '<dl class="miko-grants" data-miko-ask-facts>',
     forge?.project
-      ? `<dt>${text(words.project)}</dt><dd><span class="inf-mono">${text(forge.project)}</span></dd>`
+      ? `<dt>${text(words.project)}</dt><dd><span class="miko-mono">${text(forge.project)}</span></dd>`
       : "",
     `<dt>${text(words.request)}</dt><dd>${request}`,
-    `<details class="inf-grants-more" data-inf-ask-whole><summary>${text(words.whole)}</summary>`,
+    `<details class="miko-grants-more" data-miko-ask-whole><summary>${text(words.whole)}</summary>`,
     ask.description ? `<p>${text(ask.description)}</p>` : "",
     writeAskStrip(ask),
     "</details></dd>",
     ask.reason ? `<dt>${text(words.reason)}</dt><dd>${text(ask.reason)}</dd>` : "",
     "</dl>",
-    '<dl class="inf-asks-buttons" data-inf-ask-reach>',
+    '<dl class="miko-asks-buttons" data-miko-ask-reach>',
     `<dt>${text(integrationApprovalLabel("once"))}</dt><dd>${text(words.onceLine)}</dd>`,
     `<dt>${text(integrationApprovalLabel("task"))}</dt><dd>${reach}</dd>`,
     ask.always === "none"
@@ -192,7 +192,7 @@ function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
         ? `<dt>${text(words.alwaysHere)}</dt><dd>${text(words.alwaysHereLine)}</dd>`
         : `<dt>${text(integrationApprovalLabel("always"))}</dt><dd>${text(words.alwaysLine)}</dd>`,
     "</dl>",
-    `<p class="inf-grants-note" data-inf-ask-still>${text(screenedWords(words.stillElse, [scope]))}</p>`,
+    `<p class="miko-grants-note" data-miko-ask-still>${text(screenedWords(words.stillElse, [scope]))}</p>`,
   ].join("");
 }
 
@@ -235,7 +235,7 @@ const FILL = "\u0000fill\u0000";
 export function withMono(sentence: (fill: string) => string, value: string): string {
   return escapeCardText(sentence(FILL))
     .split(FILL)
-    .join(`<span class="inf-mono">${escapeCardText(value)}</span>`);
+    .join(`<span class="miko-mono">${escapeCardText(value)}</span>`);
 }
 
 /**
@@ -243,7 +243,7 @@ export function withMono(sentence: (fill: string) => string, value: string): str
  * ask that arrived while the card waited joined it as a row. A row leads
  * with its action and the exact input it runs, then the crewmate's reason;
  * its Allow box comes ticked, an unticked row is struck through, and the tally
- * under the rows counts both as the captain ticks (`.inf-asks` in the frame
+ * under the rows counts both as the captain ticks (`.miko-asks` in the frame
  * stylesheet). A legend says what each button does to the rows.
  */
 function integrationApprovalsCard(
@@ -280,17 +280,17 @@ function integrationApprovalsCard(
   );
   const rows = listed.map((ask, index) =>
     [
-      `<li class="inf-ask" data-inf-ask-row="${text(ask.id)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name">${text(ask.label ?? ask.action)}</span>`,
+      `<li class="miko-ask" data-miko-ask-row="${text(ask.id)}">`,
+      '<div class="miko-ask-head">',
+      `<span class="miko-ask-n">${index + 1}</span>`,
+      `<span class="miko-ask-name">${text(ask.label ?? ask.action)}</span>`,
       options.joined?.has(ask.id)
-        ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>`
+        ? `<span class="miko-ask-joined">${ASK_ROW_WORDS.joined}</span>`
         : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
+      `<label class="miko-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
       inputLines(ask.input),
-      ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
+      ask.reason ? `<p class="miko-ask-why">${text(ask.reason)}</p>` : "",
       "</li>",
     ].join(""),
   );
@@ -311,9 +311,9 @@ function integrationApprovalsCard(
     body: [
       `<p>The crewmate on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
       `<p>Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
-      `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
+      `<ol class="miko-asks">${rows.join("")}<li class="miko-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),
-      '<dl class="inf-asks-buttons">',
+      '<dl class="miko-asks-buttons">',
       ...legend.map(
         ({ choice, words }) =>
           `<dt>${escapeCardText(choiceLabel(choice, here ? "place" : undefined))}</dt><dd>${words}</dd>`,
@@ -321,7 +321,7 @@ function integrationApprovalsCard(
       "</dl>",
       ...(scoped
         ? [
-            `<p class="inf-grants-note" data-inf-ask-still>${text(
+            `<p class="miko-grants-note" data-miko-ask-still>${text(
               screenedWords(
                 INTEGRATION_ASK_WORDS.stillElse,
                 listed.map((ask) => ask.scope),
@@ -329,7 +329,7 @@ function integrationApprovalsCard(
             )}</p>`,
           ]
         : []),
-      `<p class="inf-muted">Calls run oldest first, each once, with your ${place} sign-in.</p>`,
+      `<p class="miko-muted">Calls run oldest first, each once, with your ${place} sign-in.</p>`,
     ].join(""),
     actions: choices.map((choice) => ({
       id: choice,
@@ -354,17 +354,17 @@ export function inputLines(input: string): string {
   try {
     parsed = JSON.parse(input);
   } catch {
-    return `<pre class="inf-ask-input" data-inf-call-body>${text(input)}</pre>`;
+    return `<pre class="miko-ask-input" data-miko-call-body>${text(input)}</pre>`;
   }
   if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
     const fields = Object.entries(parsed as Record<string, unknown>);
     if (fields.length > 0)
-      return `<dl class="inf-ask-input" data-inf-call-body>${fields
+      return `<dl class="miko-ask-input" data-miko-call-body>${fields
         .map(
           ([name, value]) =>
             `<dt>${text(name)}</dt><dd>${text(typeof value === "string" ? value : JSON.stringify(value))}</dd>`,
         )
         .join("")}</dl>`;
   }
-  return `<pre class="inf-ask-input" data-inf-call-body>${text(JSON.stringify(parsed))}</pre>`;
+  return `<pre class="miko-ask-input" data-miko-call-body>${text(JSON.stringify(parsed))}</pre>`;
 }

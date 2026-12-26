@@ -1,3 +1,4 @@
+import { namesAppTool } from "@shared/codeNames";
 import type { FoundHook, HookNotRun, HookState, OrganizationHookProblem } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 
@@ -30,7 +31,7 @@ function callWords(name: string): string {
     case "WebSearch":
       return m.settingsHooksCallsWeb();
     default:
-      return name.startsWith("mcp__infinitary__") ? m.settingsHooksCallsApp() : name;
+      return namesAppTool(name) ? m.settingsHooksCallsApp() : name;
   }
 }
 

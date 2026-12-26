@@ -79,23 +79,23 @@ describe("refusal-counts", () => {
   it("scans Claude sessions for refused app-tool calls, read-before-retry, and refused retries", () => {
     const lines = [
       // Refused report -> reads tasks -> retries report and succeeds
-      claudeToolUse("c1", "mcp__infinitary__report", "2026-12-03T10:00:00Z"),
+      claudeToolUse("c1", "mcp__mikocrew__report", "2026-12-03T10:00:00Z"),
       claudeToolResult(
         "c1",
         "Live validation refused: Read the current scenario revision before changing it.",
         true,
         "2026-12-03T10:00:01Z",
       ),
-      claudeToolUse("c2", "mcp__infinitary__tasks", "2026-12-03T10:00:05Z"),
+      claudeToolUse("c2", "mcp__mikocrew__tasks", "2026-12-03T10:00:05Z"),
       claudeToolResult("c2", "task details", false, "2026-12-03T10:00:06Z"),
-      claudeToolUse("c3", "mcp__infinitary__report", "2026-12-03T10:00:10Z"),
+      claudeToolUse("c3", "mcp__mikocrew__report", "2026-12-03T10:00:10Z"),
       claudeToolResult("c3", "Recorded.", false, "2026-12-03T10:00:11Z"),
       // Refused emit_card -> retries immediately -> refused again
-      claudeToolUse("c4", "mcp__infinitary__emit_card", "2026-12-03T10:01:00Z"),
+      claudeToolUse("c4", "mcp__mikocrew__emit_card", "2026-12-03T10:01:00Z"),
       claudeToolResult("c4", "Unknown card card-abc123.", true, "2026-12-03T10:01:01Z"),
-      claudeToolUse("c5", "mcp__infinitary__emit_card", "2026-12-03T10:01:05Z"),
+      claudeToolUse("c5", "mcp__mikocrew__emit_card", "2026-12-03T10:01:05Z"),
       claudeToolResult("c5", "Unknown card card-def456.", true, "2026-12-03T10:01:06Z"),
-      // Built-in and non-Infinitary MCP tool errors are ignored
+      // Built-in and non-Miko Crew MCP tool errors are ignored
       claudeToolUse("c6", "Bash", "2026-12-03T10:02:00Z"),
       claudeToolResult("c6", "exit code 1", true, "2026-12-03T10:02:01Z"),
       claudeToolUse("c7", "mcp__other__query", "2026-12-03T10:02:05Z"),
@@ -186,19 +186,19 @@ describe("refusal-counts", () => {
     writeFileSync(
       join(claudeDir, "session.jsonl"),
       [
-        claudeToolUse("a1", "mcp__infinitary__report", "2026-12-04T12:00:00Z"),
+        claudeToolUse("a1", "mcp__mikocrew__report", "2026-12-04T12:00:00Z"),
         claudeToolResult(
           "a1",
           "Live validation refused: Read the current scenario revision before changing it.",
           true,
           "2026-12-04T12:00:01Z",
         ),
-        claudeToolUse("a2", "mcp__infinitary__tasks", "2026-12-04T12:00:02Z"),
+        claudeToolUse("a2", "mcp__mikocrew__tasks", "2026-12-04T12:00:02Z"),
         claudeToolResult("a2", "ok", false, "2026-12-04T12:00:03Z"),
-        claudeToolUse("a3", "mcp__infinitary__report", "2026-12-04T12:00:04Z"),
+        claudeToolUse("a3", "mcp__mikocrew__report", "2026-12-04T12:00:04Z"),
         claudeToolResult("a3", "ok", false, "2026-12-04T12:00:05Z"),
         // Non-app transport refusal should be excluded from ranking
-        claudeToolUse("a4", "mcp__infinitary__emit_card", "2026-12-04T12:00:06Z"),
+        claudeToolUse("a4", "mcp__mikocrew__emit_card", "2026-12-04T12:00:06Z"),
         claudeToolResult("a4", "Tool call interrupted", true, "2026-12-04T12:00:07Z"),
       ].join("\n"),
     );

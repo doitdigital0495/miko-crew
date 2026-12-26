@@ -3,41 +3,41 @@ source:
   start:
     "1f791b6a915fd394"
   "#the-computer-where-your-first-mate-lives":
-    "4b2f3b5445024d6a"
+    "6bc5784b6b1d6427"
   "#add-a-computer":
-    "4c6a82734bedff90"
+    "1989020ca2475108"
   "#control-your-first-mate-from-another-computer":
-    "c2534d300cf2cdb3"
+    "0bbe006f1c494a79"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
-    "b1feef273d5da84f"
+    "4930903e90aaafe6"
   "#choose-what-a-computer-can-do":
-    "43c4df03c159b3ad"
+    "98abe64c5cd27583"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "356750b387362295"
+    "ea17864ebb002097"
   "#disk-space-on-a-computer-that-runs-work":
-    "3f75e051c41b4c21"
+    "5e3a6379b4364831"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "d6dacdbbaf42d7ea"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "adf2a95955ba4012"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
-    "cab0d4fde406a671"
+    "c484b21db73feb28"
   "#reach-your-first-mate-at-another-address":
-    "a353ca76b8c6dcc7"
+    "f85dc9811e3e4648"
   "#built-in-tailscale":
-    "63ac9f52dd4d636a"
+    "431eca9ecb4ee610"
 title: Vos autres ordinateurs
 description: Ajoutez vos autres ordinateurs pour piloter votre second depuis n’importe lequel d’entre eux, leur confier le travail de vos projets et garder une copie capable de prendre le relais.
 ---
@@ -54,13 +54,13 @@ Ouvrez les Réglages avec ⌘, (Ctrl+, sous Linux et Windows).
 ## L’ordinateur où vit votre second {#the-computer-where-your-first-mate-lives}
 
 Choisissez un ordinateur qui reste allumé le plus possible.
-Vos autres ordinateurs et votre téléphone ont besoin qu’il soit éveillé, avec Infinitary ouvert.
+Vos autres ordinateurs et votre téléphone ont besoin qu’il soit éveillé, avec Miko Crew ouvert.
 
 Pendant qu’il est en veille ou hors de portée :
 
 - Un autre ordinateur affiche ce qu’il a vu en dernier, et indique « Les modifications sont désactivées ».
   Un message que vous y tapez n’est pas envoyé, et vos mots restent dans la zone de message jusqu’au retour de cet ordinateur.
-- Automatisation ne s’exécute que lorsqu’Infinitary y est ouvert et que l’ordinateur est éveillé.
+- Automatisation ne s’exécute que lorsque Miko Crew y est ouvert et que l’ordinateur est éveillé.
   Une exécution manquée entre-temps a lieu une fois à son retour.
 
 ## Ajouter un ordinateur {#add-a-computer}
@@ -75,24 +75,24 @@ Session à distance doit y être activée ; sous Linux, son serveur SSH.
 Les ordinateurs du même réseau sont listés sous **Sur ce réseau**, pour que vous puissiez en choisir un.
 Vous pouvez aussi demander à votre second d’ajouter un ordinateur, et il recommande l’adresse.
 
-Sur un nouveau Mac ou un nouvel ordinateur Linux x64 ou ARM64, le premier lancement d’Infinitary affiche l’adresse à taper : choisissez **Configurer depuis l’ordinateur de votre second**.
+Sur un nouveau Mac ou un nouvel ordinateur Linux x64 ou ARM64, le premier lancement de Miko Crew affiche l’adresse à taper : choisissez **Configurer depuis l’ordinateur de votre second**.
 Il affiche d’abord l’adresse de cet ordinateur sur le réseau privé, comme celle de Tailscale, puis son adresse sur le réseau local, chacune avec **Copier**.
 Une fois que l’ordinateur où vit votre second l’a ajouté, cette fenêtre ouvre votre second d’elle-même, tant que rien n’y a encore été configuré.
-Une fenêtre où vous vous êtes déjà connecté, avez ajouté un projet ou parlé à son second garde son propre second, tout comme une fenêtre à côté d’un Infinitary que vous avez lancé vous-même depuis Terminal.
-Si Infinitary était fermé sur cet ordinateur quand il a été ajouté, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
+Une fenêtre où vous vous êtes déjà connecté, avez ajouté un projet ou parlé à son second garde son propre second, tout comme une fenêtre à côté d’un Miko Crew que vous avez lancé vous-même depuis Terminal.
+Si Miko Crew était fermé sur cet ordinateur quand il a été ajouté, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
 Un PC Windows rejoint plutôt avec **Coller son lien**.
 
 Sous l’adresse, **Impossible d’y activer la Session à distance ?** propose deux autres façons.
 Chacune ajoute un ordinateur qui peut faire ce que disent les interrupteurs au-dessus (voir [Ajouter un ordinateur qui ne fait que prendre du travail](#add-a-computer-that-only-takes-work)).
 
-**Coller un lien dans Infinitary là-bas**, quand vous êtes devant cet ordinateur, ou que c’est un PC Windows.
-Copiez le lien, puis ouvrez Infinitary pour la première fois sur l’autre ordinateur.
+**Coller un lien dans Miko Crew là-bas**, quand vous êtes devant cet ordinateur, ou que c’est un PC Windows.
+Copiez le lien, puis ouvrez Miko Crew pour la première fois sur l’autre ordinateur.
 Sous **Votre second est sur un autre ordinateur**, choisissez **Coller son lien**, collez-le et appuyez sur **Continuer**.
-Infinitary demande une fois s’il faut piloter votre second depuis là ; appuyez sur **Le contrôler d’ici**.
+Miko Crew demande une fois s’il faut piloter votre second depuis là ; appuyez sur **Le contrôler d’ici**.
 
 **Exécuter une commande là-bas**, quand vous pouvez taper dans Terminal là-bas mais que Session à distance est désactivée.
 Copiez la commande et exécutez-la une fois dans Terminal sur l’autre ordinateur, sous l’utilisateur qui doit exécuter son travail.
-Elle récupère Infinitary depuis cet ordinateur, les deux doivent donc être sur le même réseau.
+Elle récupère Miko Crew depuis cet ordinateur, les deux doivent donc être sur le même réseau.
 
 Quand votre second vit sur un PC Windows, **+ Un ordinateur** ne propose que le lien et la commande.
 
@@ -101,7 +101,7 @@ Vous pouvez aussi rejoindre depuis l’autre ordinateur : à son premier lancem
 
 ## Piloter votre second depuis un autre ordinateur {#control-your-first-mate-from-another-computer}
 
-Une fois qu’un ordinateur a rejoint, ouvrir Infinitary dessus affiche votre second.
+Une fois qu’un ordinateur a rejoint, ouvrir Miko Crew dessus affiche votre second.
 Le haut de la fenêtre affiche le nom de cet ordinateur après un point ; laissez le pointeur sur le point, ou atteignez-le avec Tab, pour lire « Contrôle de » suivi de ce nom.
 Vos cartes, vos tâches et votre conversation restent sur l’ordinateur où vit votre second.
 
@@ -135,14 +135,14 @@ Quitter celui qui est montré affiche celui que vous montriez avant.
 
 Chaque ordinateur que vous ajoutez, votre téléphone et l’ordinateur où vit votre second peuvent porter un nom que vous choisissez.
 Ouvrez le menu de sa ligne, les trois points, et choisissez **Renommer**, ou demandez à votre second de le renommer.
-Tapez le nom et appuyez sur Entrée : partout dans Infinitary, ce nom s’affiche, et son propre nom le désigne toujours quand vous le demandez.
+Tapez le nom et appuyez sur Entrée : partout dans Miko Crew, ce nom s’affiche, et son propre nom le désigne toujours quand vous le demandez.
 Laissez le nom vide pour revenir à son propre nom.
 Un nom qu’un autre de vos appareils affiche déjà est refusé.
 
 ## Choisir ce qu'un ordinateur peut faire {#choose-what-a-computer-can-do}
 
 Chaque ordinateur de votre liste a des interrupteurs sous **Ce qu’il peut faire**, sur sa ligne dans Réglages → Appareils.
-**Peut contrôler votre second** : Infinitary ouvert là-bas affiche votre second et ses cartes.
+**Peut contrôler votre second** : Miko Crew ouvert là-bas affiche votre second et ses cartes.
 Désactivez-le, et les fenêtres de cet ordinateur sont coupées aussitôt ; il reste dans votre liste et continue à exécuter du travail.
 **Peut prendre du travail** : de nouvelles tâches peuvent y démarrer.
 Désactivez-le, et les tâches déjà là-bas s'y terminent, aucune nouvelle tâche n'y démarre, et ses projets s'exécutent sur l'ordinateur où vit votre second.
@@ -187,18 +187,18 @@ Appuyez sur **+ Sous un autre utilisateur** pour créer sa commande.
 
 Retirer un ordinateur qui exécute le travail ramène d’abord son travail non fusionné.
 
-**Redémarrer Infinitary** sur la ligne d’un ordinateur relance Infinitary là-bas, comme le quitter et le rouvrir, sans rien y changer.
+**Redémarrer Miko Crew** sur la ligne d’un ordinateur relance Miko Crew là-bas, comme le quitter et le rouvrir, sans rien y changer.
 Le travail de son équipage est d’abord enregistré, pendant une minute au plus, et **Redémarrer plus tard** abandonne le redémarrage pendant l’enregistrement.
-Un ordinateur ajouté par son adresse redémarre par votre SSH, ce qui fonctionne même quand Infinitary y est bloqué.
+Un ordinateur ajouté par son adresse redémarre par votre SSH, ce qui fonctionne même quand Miko Crew y est bloqué.
 Votre second peut aussi en redémarrer un quand vous le lui demandez.
 
 Votre second sait quels ordinateurs il joint avec votre clé SSH : ceux que vous avez ajoutés par leur adresse.
-Un ordinateur où Infinitary a dû faire entrer sa propre clé avec un mot de passe n’en fait pas partie.
+Un ordinateur où Miko Crew a dû faire entrer sa propre clé avec un mot de passe n’en fait pas partie.
 Sur l’un d’eux, il utilise d’abord les actions des Réglages, comme la mise à jour ou le redémarrage.
 Pour une étape qu’aucune action ne couvre, comme lire un journal là-bas, il lance une tâche sur l’ordinateur où il vit, qui fait cette seule étape par votre SSH et laisse tout le reste là-bas tel quel.
 
-Un ordinateur Linux associé qui exécute Infinitary depuis un paquet peut se mettre à jour seul s’il peut exécuter une copie sans désactiver le bac à sable.
-Appareils indique alors qu’il exécute sa propre copie d’Infinitary.
+Un ordinateur Linux associé qui exécute Miko Crew depuis un paquet peut se mettre à jour seul s’il peut exécuter une copie sans désactiver le bac à sable.
+Appareils indique alors qu’il exécute sa propre copie de Miko Crew.
 Le paquet et la commande `infinitary` restent à la version installée. Retirer l’ordinateur supprime la copie, mais conserve le paquet.
 Si l’ordinateur ne peut pas garder sa propre copie, la mise à jour du paquet Ubuntu exige toujours un clic et le mot de passe du compte.
 
@@ -207,9 +207,9 @@ Si l’ordinateur ne peut pas garder sa propre copie, la mise à jour du paquet 
 L’activité vous avertit une fois si un disque risque d’être plein dans les deux heures ou s’il reste moins de 20 Gio, même lorsque l’équipage ne travaille pas.
 Votre second contacte le membre d’équipage dont la tâche écrit le fichier, ou s’adresse à vous si l’équipage ne peut pas intervenir.
 Un avertissement n’empêche pas le démarrage de nouvelles tâches.
-S’il reste moins de 10 Gio sur un Mac, Infinitary peut mettre en pause un programme de tâche dont le fichier continue de grossir et remplirait le disque en 30 minutes.
+S’il reste moins de 10 Gio sur un Mac, Miko Crew peut mettre en pause un programme de tâche dont le fichier continue de grossir et remplirait le disque en 30 minutes.
 L’activité et le dossier de la tâche nomment le programme. Les autres tâches continuent, et un espace libre faible mais stable ne déclenche aucune pause.
-Le membre d’équipage peut arrêter ou reprendre le programme. Infinitary ne le reprend jamais automatiquement.
+Le membre d’équipage peut arrêter ou reprendre le programme. Miko Crew ne le reprend jamais automatiquement.
 
 ## Déplacer une tâche vers un autre ordinateur {#move-a-task-to-another-computer}
 
@@ -233,7 +233,7 @@ Si Tailscale intégré y est activé, il écoute aussi sur Tailscale, et cet ord
 Quand aucune ne répond, la liste nomme chaque adresse et la raison, et **Déplacer maintenant** reste désactivé ; si le pare-feu de cet ordinateur peut bloquer vos appareils, la liste montre la commande qui les laisse entrer.
 Si vous connaissez une autre adresse pour cet ordinateur, par exemple un port redirigé, choisissez **Indiquer une autre adresse**, saisissez-la, puis sélectionnez **Vérifier**.
 Si le nouvel ordinateur répond à cette adresse, vos appareils l’essaient en premier après le déplacement.
-Sur un Mac où macOS n’a pas laissé Infinitary utiliser votre réseau local, la liste le dit et nomme où l’autoriser : Réglages Système › Confidentialité et sécurité › Réseau local.
+Sur un Mac où macOS n’a pas laissé Miko Crew utiliser votre réseau local, la liste le dit et nomme où l’autoriser : Réglages Système › Confidentialité et sécurité › Réseau local.
 Vos autres ordinateurs, fenêtres et téléphones connectés l’appellent aussi, chacun par son propre Tailscale intégré lorsqu’il est activé, et la liste nomme ceux qui l’ont joint ; un appareil qui n’a pas pu apparaît en avertissement avec chaque adresse essayée, et **Déplacer maintenant** reste possible, car vous joindrez peut-être votre second autrement après le déplacement.
 Une fois qu’il y tourne, cet ordinateur peut contrôler et faire tourner votre second.
 L’ordinateur qu’il a quitté continue à prendre du travail, et garde **Peut contrôler votre second** et **Peut faire tourner votre second** activés, sauf si vous avez désactivé l’un d’eux pour lancer le déplacement.
@@ -276,10 +276,10 @@ Un ordinateur qui prend le relais sait alors ce qui a déjà été fait, et ne l
 Pendant que l’ordinateur qui fait tourner votre second est hors de portée, un ordinateur qui peut faire tourner votre second peut prendre le relais : votre second y démarre à partir de sa copie.
 Rien ne prend le relais de soi-même, et aucun minuteur n’en décide : seul votre clic le fait.
 
-Ouvrez Infinitary sur un ordinateur qui peut faire tourner votre second, et ouvrez Réglages → **Appareils**.
+Ouvrez Miko Crew sur un ordinateur qui peut faire tourner votre second, et ouvrez Réglages → **Appareils**.
 Si cet ordinateur ne peut pas contrôler votre second, **Prendre le relais** s’affiche plutôt au milieu de sa fenêtre.
 Si sa fenêtre affiche plutôt un autre second, **Prendre le relais** s’affiche sur la ligne du second qu’il ne peut pas contrôler, dans le menu en haut de la fenêtre et dans Réglages → **Appareils**.
-Sous **Contrôle**, **Prendre le relais** indique de quand date cette copie, et si l’ordinateur de votre second a signalé qu’il allait se mettre en veille ou qu’Infinitary y avait quitté.
+Sous **Contrôle**, **Prendre le relais** indique de quand date cette copie, et si l’ordinateur de votre second a signalé qu’il allait se mettre en veille ou que Miko Crew y avait quitté.
 Il liste aussi chaque autre copie, marquée **peut-être plus récente** quand elle peut contenir plus de changements.
 Si une copie plus récente est à portée, cet ordinateur la récupère d’abord.
 
@@ -307,7 +307,7 @@ Les fusions, les envois et les utilisations de secret attendent votre choix, et 
 ## Comment les ordinateurs se trouvent {#how-computers-find-each-other}
 
 Réglages → **Appareils** affiche **Comment les autres appareils trouvent cet ordinateur** : **Sur ce réseau** et **Sur votre réseau privé**.
-**Par Internet** indique « Jamais. Infinitary n’ouvre pas cet ordinateur à Internet. »
+**Par Internet** indique « Jamais. Miko Crew n’ouvre pas cet ordinateur à Internet. »
 Pour piloter votre second depuis ailleurs, placez les deux ordinateurs sur le même réseau privé.
 
 ### Joindre votre second à une autre adresse {#reach-your-first-mate-at-another-address}
@@ -316,17 +316,17 @@ Un ordinateur peut transmettre l’un de ses ports à un autre, comme un PC Wind
 Votre second répond alors à une adresse que son propre ordinateur ne connaît pas.
 Sur un ordinateur qui le contrôle, pendant qu’il est hors de portée, ouvrez Réglages → **Appareils** et appuyez sur **Joindre … à une autre adresse** sous sa ligne.
 Saisissez l’adresse, ou l’adresse et le port, puis appuyez sur **Essayer**.
-Infinitary garde l’adresse seulement si votre second y répond avec sa propre clé, puis s’y connecte.
+Miko Crew garde l’adresse seulement si votre second y répond avec sa propre clé, puis s’y connecte.
 Votre second propose ensuite cette adresse à vos autres appareils après les siennes, sous **Adresses données par vos appareils**, où **Retirer** la retire.
 
 ## Tailscale intégré {#built-in-tailscale}
 
-Vous pouvez aussi connecter directement à votre réseau Tailscale un ordinateur exécutant Infinitary sans installer l’application Tailscale séparée dessus. Ouvrez **Réglages → Appareils**, activez **Tailscale**, puis connectez-vous sur la page de Tailscale. Depuis l’ordinateur où vit votre second ou tout ordinateur de contrôle, vous pouvez aussi activer Tailscale intégré, le connecter et le déconnecter depuis la ligne de chaque ordinateur connecté dans **Réglages → Appareils**.
+Vous pouvez aussi connecter directement à votre réseau Tailscale un ordinateur exécutant Miko Crew sans installer l’application Tailscale séparée dessus. Ouvrez **Réglages → Appareils**, activez **Tailscale**, puis connectez-vous sur la page de Tailscale. Depuis l’ordinateur où vit votre second ou tout ordinateur de contrôle, vous pouvez aussi activer Tailscale intégré, le connecter et le déconnecter depuis la ligne de chaque ordinateur connecté dans **Réglages → Appareils**.
 Sur un ordinateur qui contrôle votre second, l’interrupteur de cet ordinateur se trouve sur sa propre ligne dans **Vos appareils**, sous le titre **Tailscale sur cet ordinateur**. Il y reste tant que l’ordinateur de votre second est hors de portée, sur la seule ligne de cet ordinateur.
 
-**Vos appareils** montre lesquels de vos appareils sont sur Tailscale. Chaque ligne entre deux appareils indique **Sans Tailscale** en orange quand l’un des deux bouts n’est pas sur Tailscale, et la barre compte combien de vos appareils y sont. Un ordinateur qui n’y est pas indique sur sa ligne que, depuis un autre réseau, il ne peut pas joindre l’ordinateur où vit votre second. Un ordinateur avec l’application Tailscale séparée compte comme connecté. Un iPhone ou un iPad indique s’il est sur Tailscale, dans Infinitary ou via l’application Tailscale, et celui qui n’y est pas indique sur sa ligne de l’activer là-bas dans Infinitary, dans **Réglages → Appareils**. Un téléphone avec une version plus ancienne d’Infinitary n’avertit jamais de lui-même.
+**Vos appareils** montre lesquels de vos appareils sont sur Tailscale. Chaque ligne entre deux appareils indique **Sans Tailscale** en orange quand l’un des deux bouts n’est pas sur Tailscale, et la barre compte combien de vos appareils y sont. Un ordinateur qui n’y est pas indique sur sa ligne que, depuis un autre réseau, il ne peut pas joindre l’ordinateur où vit votre second. Un ordinateur avec l’application Tailscale séparée compte comme connecté. Un iPhone ou un iPad indique s’il est sur Tailscale, dans Miko Crew ou via l’application Tailscale, et celui qui n’y est pas indique sur sa ligne de l’activer là-bas dans Miko Crew, dans **Réglages → Appareils**. Un téléphone avec une version plus ancienne de Miko Crew n’avertit jamais de lui-même.
 
-Lorsque Tailscale intégré est activé, cet ordinateur apparaît dans votre tailnet sous `infinitary-<computer>`, les nouveaux liens d’association incluent son adresse Tailscale et un ordinateur de contrôle ou de travail doté de Tailscale intégré s’y connecte directement via son propre appareil lorsque les adresses locales ne répondent pas. L’accès exige toujours l’association Infinitary et les clés épinglées ; le nom Tailscale n’est affiché qu’à titre indicatif.
+Lorsque Tailscale intégré est activé, cet ordinateur apparaît dans votre tailnet sous `infinitary-<computer>`, les nouveaux liens d’association incluent son adresse Tailscale et un ordinateur de contrôle ou de travail doté de Tailscale intégré s’y connecte directement via son propre appareil lorsque les adresses locales ne répondent pas. L’accès exige toujours l’association Miko Crew et les clés épinglées ; le nom Tailscale n’est affiché qu’à titre indicatif.
 
 Tailscale voit uniquement que cet ordinateur est en ligne sur votre tailnet et relaie des paquets WireGuard chiffrés lorsqu’une connexion directe échoue ; il ne voit jamais vos tâches, messages, fichiers ou clés, et l’envoi de journaux Tailscale est exclu à la compilation.
 

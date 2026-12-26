@@ -70,7 +70,7 @@ export async function refreshUpdateStatus(): Promise<void> {
   if (pressed) return;
   const own = ++reading;
   try {
-    const status = await window.infinitary.update.status();
+    const status = await window.mikocrew.update.status();
     if (own !== reading) return;
     const before = useUpdateState.getState().status;
     useUpdateState.setState({ status });
@@ -89,7 +89,7 @@ export function checkForUpdates(): Promise<void> {
   pressed = (async () => {
     const own = ++reading;
     try {
-      const status = await window.infinitary.update.check();
+      const status = await window.mikocrew.update.check();
       if (own === reading) useUpdateState.setState({ status });
     } catch {
       // An unanswered check never invents an offer, nor says the copy is up to date.
@@ -131,7 +131,7 @@ export async function chooseUpdateChannel(channel: UpdateChannel): Promise<void>
       : null,
   });
   try {
-    const status = await window.infinitary.update.setChannel(channel);
+    const status = await window.mikocrew.update.setChannel(channel);
     if (own === subscription) useUpdateState.setState({ status, busy: false });
   } catch {
     if (own === subscription) {
@@ -155,7 +155,7 @@ export async function installOfferedUpdate(): Promise<void> {
     // The tick goes with an install only while it still asks for a password.
     const { allowPasswordFree, status } = useUpdateState.getState();
     const allow = allowPasswordFree && status?.passwordFree?.on === false;
-    const result = await window.infinitary.update.install(
+    const result = await window.mikocrew.update.install(
       allow ? { allowPasswordFree: true } : undefined,
     );
     if (own === subscription && !result.ok)
@@ -180,7 +180,7 @@ export async function installOfferedUpdate(): Promise<void> {
  */
 export async function updateLater(): Promise<void> {
   try {
-    const status = await window.infinitary.update.later();
+    const status = await window.mikocrew.update.later();
     useUpdateState.setState({ status });
   } catch {
     // The update goes on; the next reading says where it stands.
@@ -191,7 +191,7 @@ export async function updateLater(): Promise<void> {
 let following: ReturnType<typeof setInterval> | null = null;
 
 /**
- * A paired phone or Mac started this computer's update (`inf:update:asked`,
+ * A paired phone or Mac started this computer's update (`miko:update:asked`,
  * docs/view.md, "Updating the first mate's computer"): the notice opens and
  * follows it, saying who asked, so someone here can still choose Update
  * later. It reads until the update under way no longer names that view.
@@ -217,7 +217,7 @@ export function followAskedUpdate(): void {
 export async function turnOffPasswordFree(): Promise<void> {
   useUpdateState.setState({ passwordFreeProblem: null });
   try {
-    const status = await window.infinitary.update.passwordFreeOff();
+    const status = await window.mikocrew.update.passwordFreeOff();
     useUpdateState.setState({ status, allowPasswordFree: false });
   } catch (caught) {
     useUpdateState.setState({

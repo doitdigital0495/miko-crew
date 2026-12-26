@@ -183,16 +183,16 @@ describe("action permissions and channel parity", () => {
       decline: "今はしない",
     });
   });
-  // INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends".
-  it("integration-add's Connect card for Google says Google asks before reads and changes and Infinitary before each send", () => {
+  // INF-10361, the captain's answer "Reads and changes: Miko Crew asks only before sends".
+  it("integration-add's Connect card for Google says Google asks before reads and changes and Miko Crew before each send", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
     expect(add.offer?.({ kind: "google" }, view, { platform: "darwin" })?.paragraphs).toEqual([
-      "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
+      "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Miko Crew asks you on a card before each message they send.",
       "Open Integrations to sign in to Google.",
     ]);
   });
-  it("INF-5348: integration-add for the inbox opens the Infinitary command's switch, never a server key form", () => {
+  it("INF-5348: integration-add for the inbox opens the Miko Crew command's switch, never a server key form", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [] };
     const offer = add.offer?.({ kind: "inbox" }, view, { platform: "darwin" });
@@ -363,8 +363,8 @@ describe("action permissions and channel parity", () => {
     const action = ACTIONS["personal-resources"];
     expect(action.tier).toBe("asked");
     expect(action.area).toBe("intelligence");
-    expect(action.change).toBe("inf:settings:personal-resources:set");
-    expect(action.current).toBe("inf:settings:personal-resources:get");
+    expect(action.change).toBe("miko:settings:personal-resources:set");
+    expect(action.current).toBe("miko:settings:personal-resources:get");
     for (const enabled of [true, false]) {
       const value = { enabled };
       expect(action.value.parse(value)).toEqual(value);
@@ -436,7 +436,7 @@ describe("action permissions and channel parity", () => {
     const login = "sam@mini.local";
     const runs = "npx -y @acme/notes-server --token-file /Users/sam/.notes-token";
     const views: Partial<Record<CoreInvokeChannel, unknown>> = {
-      "inf:settings:sharing:get": {
+      "miko:settings:sharing:get": {
         diagnostics: { enabled: true, installId, milestones: [], pending: [] },
         contribution: { enabled: false },
         termsPublished: false,
@@ -444,7 +444,7 @@ describe("action permissions and channel parity", () => {
         diagnosticsDestination: null,
         askPending: false,
       },
-      "inf:forges:list": {
+      "miko:forges:list": {
         signIns: [
           {
             host: "github.com",
@@ -464,10 +464,10 @@ describe("action permissions and channel parity", () => {
         },
         ended: null,
       },
-      "inf:devices:list": [
+      "miko:devices:list": [
         { id: "mini", kind: "mac", name: "Mac mini", remoteLogin: login, inReach: true },
       ],
-      "inf:integrations:list": {
+      "miko:integrations:list": {
         integrations: [
           {
             id: "notes",
@@ -543,8 +543,12 @@ describe("action permissions and channel parity", () => {
     expect(unaccountedChanges(changing, claimed, HOST_ACTION_EXCEPTIONS)).toEqual([]);
     // A new window request that changes something is refused until it has its ground.
     expect(
-      unaccountedChanges([...changing, "inf:window:uncatalogued"], claimed, HOST_ACTION_EXCEPTIONS),
-    ).toEqual(["inf:window:uncatalogued"]);
+      unaccountedChanges(
+        [...changing, "miko:window:uncatalogued"],
+        claimed,
+        HOST_ACTION_EXCEPTIONS,
+      ),
+    ).toEqual(["miko:window:uncatalogued"]);
   });
   it("names each excuse's ground from the closed set", () => {
     const fields = Object.values(ACTION_FIELD_EXCEPTIONS).flatMap((each) =>
@@ -555,18 +559,18 @@ describe("action permissions and channel parity", () => {
     // "The captain's click" alone is no ground (INF-5354).
     expect(
       groundlessExcuses({
-        "inf:app:quit": ["the captain's click", "Ends the window's program"],
-        "inf:app:start-here": ["destructive", " "],
+        "miko:app:quit": ["the captain's click", "Ends the window's program"],
+        "miko:app:start-here": ["destructive", " "],
       }),
-    ).toEqual(["inf:app:quit", "inf:app:start-here"]);
+    ).toEqual(["miko:app:quit", "miko:app:start-here"]);
   });
   it("rejects a new setting in every shared object channel until catalogued or named as an exception", () => {
     for (const channel of [
-      "inf:settings:appearance:set",
-      "inf:settings:layout:set",
-      "inf:presence:set",
-      "inf:settings:routing:set",
-      "inf:settings:decisions:set",
+      "miko:settings:appearance:set",
+      "miko:settings:layout:set",
+      "miko:presence:set",
+      "miko:settings:routing:set",
+      "miko:settings:decisions:set",
     ] as const) {
       const request = invokeContract[channel].request;
       const extended = request.def.items[0].extend({ uncatalogued: z.boolean() });
@@ -586,7 +590,7 @@ describe("action permissions and channel parity", () => {
     }
   });
   it("refuses a new variant of a claimed union request until it has a line or a ground", () => {
-    const channel = "inf:secrets:action";
+    const channel = "miko:secrets:action";
     const claimed = ACTIONS["secret-end-read"].fields ?? [];
     const exceptions = ACTION_FIELD_EXCEPTIONS[channel];
     const extended = z.discriminatedUnion("kind", [
@@ -599,10 +603,10 @@ describe("action permissions and channel parity", () => {
     ]);
   });
   it("rejects an uncatalogued sharing choice on the existing selector channel", () => {
-    const selector = invokeContract["inf:settings:sharing:set"].request.def.items[0];
+    const selector = invokeContract["miko:settings:sharing:set"].request.def.items[0];
     const request = z.tuple([z.enum([...selector.options, "uncatalogued"]), z.boolean()]);
     const claimed = ACTION_NAMES.filter(
-      (name) => ACTIONS[name].change === "inf:settings:sharing:set",
+      (name) => ACTIONS[name].change === "miko:settings:sharing:set",
     ).flatMap((name) => ACTIONS[name].fields ?? []);
     expect(uncoveredSettings(settingFields(request), claimed)).toEqual(["uncatalogued"]);
   });
@@ -685,7 +689,7 @@ it("offers counted downloads for another Mac and the local copy for another user
   );
   expect(here.paragraphs[0]).toBe(remoteLoginWords.updateLocalCopyOffer());
   expect(here.paragraphs[0]).toBe(
-    "This computer copies its own Infinitary there over Remote Login, with your own SSH key, and starts it again.",
+    "This computer copies its own Miko Crew there over Remote Login, with your own SSH key, and starts it again.",
   );
   expect(here.arrival).toEqual({ update: device.id });
   const nudge = deviceUpdateBody({
@@ -752,7 +756,7 @@ it("offers a counted download to a Mac a command added that takes it, and the se
     platform: "darwin",
   });
   expect(sends.paragraphs[0]).toBe(
-    "I send this computer's Infinitary to it over your network, and it starts again.",
+    "I send this computer's Miko Crew to it over your network, and it starts again.",
   );
   expect(deviceUpdateBody({ ...device, deviceId: device.id, other })).not.toContain(
     remoteLoginWords.updateConnectionDownloadOffer(),

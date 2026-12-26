@@ -30,7 +30,7 @@ const env = (extra: Record<string, string>): NodeJS.ProcessEnv => {
 };
 
 it("names a failed journey's file and reason in an error line inside GitHub Actions", () => {
-  const dir = scratchDir("infinitary-annotations-journey-");
+  const dir = scratchDir("miko-crew-annotations-journey-");
   writeFileSync(join(dir, "package.json"), JSON.stringify({ type: "module" }));
   const testModule = join(process.cwd(), "node_modules/@playwright/test/index.mjs");
   // Named after an application suite, so the real lanes place it.
@@ -64,7 +64,7 @@ test('shows the card', () => expect('closed').toBe('open'));\n`,
 });
 
 it("names a failed unit test's file and reason in an error line when the run also writes its timing file", () => {
-  const dir = scratchDir("infinitary-annotations-unit-");
+  const dir = scratchDir("miko-crew-annotations-unit-");
   const file = join(dir, "sum.test.ts");
   writeFileSync(
     file,
@@ -93,7 +93,7 @@ it("adds two numbers", () => expect(2 + 2).toBe(5));\n`,
 
 it("names a generated file out of step and the command that refreshes it, in the real generator's check", () => {
   // The runbook fallback's generator and what it reads, at their places in a scratch tree.
-  const dir = scratchDir("infinitary-annotations-generated-");
+  const dir = scratchDir("miko-crew-annotations-generated-");
   for (const file of [
     "scripts/generate-runbook-fallback.ts",
     "scripts/github-errors.ts",

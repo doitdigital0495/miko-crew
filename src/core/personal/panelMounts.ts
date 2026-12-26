@@ -3,7 +3,7 @@ import type { PanelMount, PanelMountKind, PanelMounts } from "@shared/personal/m
 /**
  * The window's newest answer about its panels (docs/personal-panels.md,
  * "Placed on the rail"): which it drew, which it refused, and why. The
- * window sends it whenever it changes (`inf:plugins:personal:mounts`); a
+ * window sends it whenever it changes (`miko:plugins:personal:mounts`); a
  * crewmate's `place_panel` waits on it and the Firstmate's surfaces list
  * reads it. Null until a window has answered, which every reader says as
  * "no word from the window", never as drawn. A plain module, so an e2e

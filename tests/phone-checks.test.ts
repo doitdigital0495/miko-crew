@@ -26,8 +26,8 @@ describe("diagnostic failures preserve the native result", () => {
     mkdirSync(path);
     const nativeOutput =
       outcome === "failed"
-        ? "Test Case '-[InfinitaryUITests.PhoneJourney testCards]' failed (353.667 seconds).\n"
-        : "Test Case '-[InfinitaryUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
+        ? "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' failed (353.667 seconds).\n"
+        : "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
     const nativeError = Object.assign(new Error("xcodebuild failed (65)"), {
       output: nativeOutput,
     });
@@ -102,10 +102,9 @@ describe("required phone check finalization", () => {
       const root = scratchDir("phone-required-recording-");
       const raw = join(root, "conversation.mp4");
       const nativeOutput =
-        "Test Case '-[InfinitaryUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
+        "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
       const nativeError = Object.assign(new Error("xcodebuild failed (65)"), {
-        output:
-          "Test Case '-[InfinitaryUITests.PhoneJourney testCards]' failed (353.667 seconds).\n",
+        output: "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' failed (353.667 seconds).\n",
       });
       const report = vi.spyOn(console, "log").mockImplementation(() => {});
       const recording = phoneRecording("raw", async () => {
@@ -137,7 +136,7 @@ describe("required phone check finalization", () => {
       finish = resolve;
     });
     const nativeOutput =
-      "Test Case '-[InfinitaryUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
+      "Test Case '-[MikoCrewUITests.PhoneJourney testCards]' passed (679.147 seconds).\n";
     let completed = false;
     const result = finishPhoneCheck(Promise.resolve(nativeOutput), () => pending).then((output) => {
       completed = true;

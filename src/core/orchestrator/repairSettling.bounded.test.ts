@@ -73,7 +73,7 @@ function authorization(): MergeAuthorization {
       host: "github.com",
       owner: "example",
       name: "meter",
-      branch: "inf/meter",
+      branch: "miko/meter",
       delivery: "direct-pr",
       method: "squash",
     },

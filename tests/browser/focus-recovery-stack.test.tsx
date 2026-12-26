@@ -37,18 +37,18 @@ test("a control that becomes unavailable returns focus to the main message", asy
   // arrows go round past either end (INF-4541), so an arrow goes only with the
   // pager, when the stack falls to one card.
   {
-    const listed = home["inf:cards:list"];
+    const listed = home["miko:cards:list"];
     if (!Array.isArray(listed)) throw new Error("The seeded home read no cards");
     for (const name of ["Next card", "Previous card"]) {
-      bridge.push("inf:cards", listed);
+      bridge.push("miko:cards", listed);
       const arrow = page.getByRole("button", { name, exact: true });
       await userEvent.click(arrow);
       await expect.poll(() => document.activeElement === arrow.element()).toBe(true);
-      bridge.push("inf:cards", listed.slice(0, 1));
+      bridge.push("miko:cards", listed.slice(0, 1));
       await expect.element(arrow).not.toBeInTheDocument();
       await expect.poll(mainMessageFocused).toBe(true);
     }
-    bridge.push("inf:cards", listed);
+    bridge.push("miko:cards", listed);
   }
 
   // Section: removing a picture from the main input returns focus to the main input.

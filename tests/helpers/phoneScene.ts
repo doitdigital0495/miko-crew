@@ -80,9 +80,9 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
         return { closed: closing };
       }
       // The phone names a project group by the board's project id, which is not the repository's id.
-      const board = await core.dispatch("inf:tasks:board", []);
+      const board = await core.dispatch("miko:tasks:board", []);
       return {
-        ...(await core.dispatch("inf:settings:crew-grouping:get", [])),
+        ...(await core.dispatch("miko:settings:crew-grouping:get", [])),
         projects: Object.fromEntries(board.projects.map((project) => [project.name, project.id])),
       };
     },
@@ -91,14 +91,14 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
         tasks.close(id, { status: "done", reason: "answered", actor: "host" });
       liveParts = [];
       return {
-        board: await core.dispatch("inf:tasks:board", []),
-        computers: await core.dispatch("inf:computers:presence", []),
+        board: await core.dispatch("miko:tasks:board", []),
+        computers: await core.dispatch("miko:computers:presence", []),
       };
     },
     async create(batch?: "waiting" | "in-batch" | "paused") {
       cleanup();
       const prefix = `phone-scene-${++generation}`;
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("miko:devices:invite", [{ kind: "mac" }]);
       await ready();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -108,7 +108,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
       computer = grant.deviceId;
       // Pairing really raises its setup card. This fixture explicitly defers it so the empty stage is visible.
       const deferredSetup = deviceSetupCardId(computer);
-      const deferred = await core.dispatch("inf:cards:act", [
+      const deferred = await core.dispatch("miko:cards:act", [
         deferredSetup,
         DEVICE_SETUP_ACTIONS.notNow,
         "chrome",
@@ -119,7 +119,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
       // per home: a later fixture finds them by name.
       const project = async (name: string, key: string) =>
         core.services.repos.list().find((repo) => repo.name === name)?.id ??
-        (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo.id;
+        (await core.dispatch("miko:repos:setup", [{ kind: "init", name, key }])).repo.id;
       const harbour = await project("harbour-charts", "HBC");
       const offshore = await project("offshore-survey", "OFS");
       const ledgerDB = openDatabase(userData);
@@ -282,7 +282,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           // A real task event delivers the latest public view to already-joined clients.
           tasks.noteProgress(id, "Ready for the native scene review.");
         }
-        const board = await core.dispatch("inf:tasks:board", []);
+        const board = await core.dispatch("miko:tasks:board", []);
         const progress = programProgress(board.tasks, program);
         liveParts = progress.running.map((task) => task.id);
         const reading = programsOf(board.tasks).find((reading) => reading.id === program);
@@ -305,7 +305,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
         const summaries: Record<string, Record<string, unknown>> = {};
         for (const id of [ordinary[0], checks, waiting, second, program, remote]) {
           if (!id) continue;
-          const detail = await core.dispatch("inf:tasks:detail", [id]);
+          const detail = await core.dispatch("miko:tasks:detail", [id]);
           const row = board.tasks.find((task) => task.id === id);
           if (!detail || !row) throw new Error(`The scene has no record for ${id}`);
           const facts = taskFactsOf(
@@ -368,8 +368,8 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           ordinary,
           computer,
           board,
-          computers: await core.dispatch("inf:computers:presence", []),
-          conversation: await core.dispatch("inf:conversation:state", []),
+          computers: await core.dispatch("miko:computers:presence", []),
+          conversation: await core.dispatch("miko:conversation:state", []),
         };
       } finally {
         ledgerDB.close();

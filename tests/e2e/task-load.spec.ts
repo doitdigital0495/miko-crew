@@ -42,7 +42,7 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await expect
       .poll(async () => {
         const view = await page.evaluate(() =>
-          window.infinitary.plugins.read("computers.resources", {}),
+          window.mikocrew.plugins.read("computers.resources", {}),
         );
         return view.computers.find((computer) => computer.computerId === null)?.reading.status;
       })
@@ -50,13 +50,13 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
     await promptInput(page).press("Enter");
     const key = await taskKey(page, LOAD_RUN_MARKER);
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (task) => task.key === key,
     );
     if (!task) throw new Error("Missing declared-run task");
     const ownRun = async () => {
       const view = await page.evaluate(() =>
-        window.infinitary.plugins.read("computers.resources", {}),
+        window.mikocrew.plugins.read("computers.resources", {}),
       );
       return view.computers
         .find((computer) => computer.computerId === null)

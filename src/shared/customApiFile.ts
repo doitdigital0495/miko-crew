@@ -8,7 +8,7 @@ import {
 } from "./customApi";
 
 /**
- * Something in a connection file Infinitary reads but never uses, said
+ * Something in a connection file Miko Crew reads but never uses, said
  * beside its connection or model. A key, sign-in, environment name or
  * command stays out of every request: each computer keeps its own key.
  */
@@ -24,7 +24,7 @@ export const customFileWarningSchema = z.enum([
   /** A model's own `baseUrl` or `api` that differs from its connection's. */
   "model-address",
   "model-headers",
-  /** Another Pi setting Infinitary does not read, such as `promptCache`. */
+  /** Another Pi setting Miko Crew does not read, such as `promptCache`. */
   "unused",
   /** Kept history and the summary's room do not fit the model's window. */
   "compaction",
@@ -36,7 +36,7 @@ export const customFileRefusalSchema = z.enum([
   /** Its name is a provider Pi has built in, which it would repoint. */
   "built-in",
   "address",
-  /** No `api`, or one Infinitary does not speak. */
+  /** No `api`, or one Miko Crew does not speak. */
   "protocol",
   /** A setting has the wrong shape, such as a model without an id or one listed twice. */
   "invalid",

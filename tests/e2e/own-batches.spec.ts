@@ -80,7 +80,7 @@ const FAILED = [
  */
 test("approved changes of a batched project merge in batches of the captain's own, and a failed batch holds until Settings sends one change back by keys", async () => {
   test.setTimeout(6 * 60_000);
-  const userDataDir = scratchDir("infinitary-own-batches-");
+  const userDataDir = scratchDir("miko-crew-own-batches-");
   const { repoDir } = seedRepo(userDataDir);
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" })
@@ -125,11 +125,11 @@ test("approved changes of a batched project merge in batches of the captain's ow
   try {
     const { page } = launched;
     const meterlab = async () =>
-      (await page.evaluate(() => window.infinitary.repos.list())).find(
+      (await page.evaluate(() => window.mikocrew.repos.list())).find(
         (repo) => repo.id === "repo-meterlab",
       );
     const cardTitles = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).map((card) => card.title);
+      (await page.evaluate(() => window.mikocrew.cards.list())).map((card) => card.title);
 
     // Five crewmates each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
@@ -138,7 +138,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
     await expect
       .poll(async () => (await cardTitles()).sort(), { timeout: 120_000 })
       .toEqual(changes.map(ownBatchTitle).sort());
-    const board = (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+    const board = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks;
     const idOf = (change: Change) =>
       board.find((task) => task.title === ownBatchTask("meterlab", change))?.id ?? "";
     const saved = (change: Change) =>

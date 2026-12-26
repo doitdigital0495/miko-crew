@@ -103,7 +103,7 @@ function claude(call: string, args: unknown, content: unknown, isError = false) 
   ];
 }
 function environment() {
-  const dir = scratchDir("infinitary-repetition-");
+  const dir = scratchDir("miko-crew-repetition-");
   const path = join(dir, "conversation.jsonl");
   writeFileSync(path, "");
   const journal = join(dir, "completions.sqlite");
@@ -493,7 +493,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("first activation is fresh, while later restarts process only the uncheckpointed suffix", () => {
-    const dir = scratchDir("infinitary-repetition-activation-");
+    const dir = scratchDir("miko-crew-repetition-activation-");
     const path = join(dir, "source.jsonl");
     const journal = join(dir, "completions.sqlite");
     const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
@@ -678,7 +678,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("session owners emit compact facts while activity continues; a placed copy is never fingerprinted again", async () => {
-    const dir = scratchDir("infinitary-repetition-follow-");
+    const dir = scratchDir("miko-crew-repetition-follow-");
     const path = join(dir, "source.jsonl");
     writeFileSync(path, "");
     const session = fakeSession({ recordPath: path });
@@ -736,7 +736,7 @@ describe("incremental completed-operation repetition", () => {
 
   // INF-2248: asynchronous transcript discovery must neither overlap scans nor lose the final completion.
   it("drains an in-flight refresh and the final completion before closing its index", async () => {
-    const dir = scratchDir("infinitary-repetition-refresh-");
+    const dir = scratchDir("miko-crew-repetition-refresh-");
     const path = join(dir, "source.jsonl");
     writeFileSync(path, "");
     const session = fakeSession({ recordPath: path });
@@ -827,7 +827,7 @@ describe("incremental completed-operation repetition", () => {
   });
 
   it("task state and notice once-identity survive a real database close and reopen", () => {
-    const dir = scratchDir("infinitary-repetition-home-");
+    const dir = scratchDir("miko-crew-repetition-home-");
     let db = openDatabase(dir);
     seedTask(new TaskService({ db }), {
       id: "task",

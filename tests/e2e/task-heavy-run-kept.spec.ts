@@ -53,7 +53,7 @@ type Kept = { joined: number; admitted: number; ended: number };
 
 /** Whether the task's time read covers the kept run's wait and its run in their lanes. */
 async function readsKeptRun(page: Page, taskId: string, run: Kept) {
-  const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
+  const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), taskId);
   const covers = (name: string, from: number, to: number) =>
     detail.time?.lanes
       .find((each) => each.lane === name)
@@ -73,7 +73,7 @@ async function openTimeline(page: Page, key: string) {
 
 test("a run on the first mate's computer is kept on its task once, read as Checks and Waiting in line, and stays after a restart", async () => {
   test.setTimeout(180_000);
-  const userDataDir = scratchDir("infinitary-e2e-heavy-run-kept-");
+  const userDataDir = scratchDir("miko-crew-e2e-heavy-run-kept-");
   let app = await launchApp({ userDataDir, scenarios: [loadRun], withMockProvider: true });
   let work: string | undefined;
   try {
@@ -89,14 +89,12 @@ test("a run on the first mate's computer is kept on its task once, read as Check
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
     await promptInput(page).press("Enter");
     const key = await taskKey(page, LOAD_RUN_MARKER);
-    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+    const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
       (each) => each.key === key,
     );
     if (!task) throw new Error("Missing declared-run task");
     const runs = async () =>
-      (
-        await page.evaluate(() => window.infinitary.plugins.read("computers.resources", {}))
-      ).computers
+      (await page.evaluate(() => window.mikocrew.plugins.read("computers.resources", {}))).computers
         .find((computer) => computer.computerId === null)
         ?.load?.runs.filter((run) => run.taskId === task.id) ?? [];
     await expect.poll(async () => (await runs())[0]?.state).toBe("waiting");
@@ -139,7 +137,7 @@ test("a run on the first mate's computer is kept on its task once, read as Check
       expect(kept.admitted).toBeLessThan(kept.ended);
       expect(row?.data).not.toContain("node");
       expect(row?.data).not.toContain(LOAD_RUN_RELEASE);
-      const detail = await page.evaluate((id) => window.infinitary.tasks.detail(id), task.id);
+      const detail = await page.evaluate((id) => window.mikocrew.tasks.detail(id), task.id);
       expect(JSON.stringify(detail.activityLog)).not.toContain(row?.text ?? "");
     });
 
@@ -192,7 +190,7 @@ const rows =
 
 test("a run that ended on a joined computer before its app started is kept on its task once it is in reach", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("infinitary-e2e-heavy-run-kept-home-");
+  const userDataDir = scratchDir("miko-crew-e2e-heavy-run-kept-home-");
   const db = openDatabase(userDataDir);
   const task = seedTask(new TaskService({ db, strict: true }), {
     id: "chart-harbour",
@@ -204,10 +202,8 @@ test("a run that ended on a joined computer before its app started is kept on it
   const app = await launchApp({ userDataDir, withMockProvider: true });
   let helper: HelperRun | undefined;
   try {
-    const invite = await app.page.evaluate(() =>
-      window.infinitary.devices.invite({ kind: "work" }),
-    );
-    const dataDir = scratchDir("infinitary-e2e-heavy-run-kept-computer-");
+    const invite = await app.page.evaluate(() => window.mikocrew.devices.invite({ kind: "work" }));
+    const dataDir = scratchDir("miko-crew-e2e-heavy-run-kept-computer-");
     const joined = await joinHome({
       text: invite.link,
       dataDir,

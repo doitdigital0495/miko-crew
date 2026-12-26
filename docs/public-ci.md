@@ -207,18 +207,18 @@ It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the
 
 ### The Careful review check
 
-An outside pull request is raised with Infinitary at the Careful rigor level: an independent review and live validation that the review accepted, of its newest version (`CONTRIBUTING.md`, "Infinitary's Careful review").
-Infinitary then writes a record at the end of the pull request's story, hidden from its page in HTML comments: no-mistakes' signature line and its v1 attestation, with `producer` set to `infinitary` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
-Infinitary writes that record only for a project whose default branch's check files name it, so `careful-review-check.yml` names `no-mistakes-pipeline-attestation` in its opening comment (`docs/forge.md`, "No-mistakes' attestation").
-`careful-review-check.yml` sets the commit status "PR raised with Infinitary's Careful review" on each pull request's newest commit (`scripts/careful-review-check.mjs`):
+An outside pull request is raised with Miko Crew at the Careful rigor level: an independent review and live validation that the review accepted, of its newest version (`CONTRIBUTING.md`, "Miko Crew's Careful review").
+Miko Crew then writes a record at the end of the pull request's story, hidden from its page in HTML comments: no-mistakes' signature line and its v1 attestation, with `producer` set to `infinitary` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
+Miko Crew writes that record only for a project whose default branch's check files name it, so `careful-review-check.yml` names `no-mistakes-pipeline-attestation` in its opening comment (`docs/forge.md`, "No-mistakes' attestation").
+`careful-review-check.yml` sets the commit status "PR raised with Miko Crew's Careful review" on each pull request's newest commit (`scripts/careful-review-check.mjs`):
 
 - a pull request from one of the project's own branches, a task's or a batch's, passes at once;
 - an outside one passes when its description carries the signature line and its first record parses, has `producer` `infinitary` with a `live_validation` verdict and counts, names the pull request's newest version, and marks review, test and document completed;
 - it also passes a record naming an earlier version when the maintainer's crew brought that version up to date to the newest one: comments from accounts that can write, judged by GitHub's collaborator permission, carry crew-update marks leading from the record's version to the newest (`<!-- infinitary-crew-update v1 from=<version> to=<version> -->`, "Carrying it to the merge" in `docs/outside-intake.md`); commit authorship is never read, since a contributor can write any name on a commit;
-- otherwise it fails and keeps one comment, edited in place, saying why and how to raise the pull request with Infinitary; once a later version passes, the comment says so.
+- otherwise it fails and keeps one comment, edited in place, saying why and how to raise the pull request with Miko Crew; once a later version passes, the comment says so.
 
 The status names the live validation's verdict and counts on a pass and the reason on a failure.
-A record written by no-mistakes alone fails, since only Infinitary's Careful record counts here.
+A record written by no-mistakes alone fails, since only Miko Crew's Careful record counts here.
 The check reads the description and newest version live from GitHub's API, never from the event, because a rerun replays its first event's payload.
 
 The record is words in the description, and the author can type it by hand, so the check tells contributors what the project expects and never proves that a review happened.
@@ -279,7 +279,7 @@ GitHub's own security updates stay off and the repository has no `dependabot.yml
 
 Fix tasks go through the swept batch like any change, never as a pull request merged alone:
 
-1. The first mate starts one fix task, branch `inf/fix-security-alerts`, for alerts no open task names.
+1. The first mate starts one fix task, branch `miko/fix-security-alerts`, for alerts no open task names.
    If an open fix task has not pushed yet, it steers that task instead.
    Only one fix task is open at a time.
 2. Every severity runs on the same daily cadence.
@@ -304,7 +304,7 @@ Dependabot raises no alert when Electron ships a patch release carrying Chromium
 2. It lists Electron's release tags of that major through the GitHub sign-in (`GET /repos/electron/electron/git/matching-refs/tags/v43.`).
    Every stable Electron release is tagged there and published to npm under the same version; the first mate reaches GitHub, not npm.
 3. It keeps the stable tags, skipping `-alpha`, `-beta` and `-nightly`, and takes the highest by numeric minor and patch.
-4. When `package.json` is behind that version and no open task already updates Electron, it files one task, branch `inf/update-electron`, to move Electron to it.
+4. When `package.json` is behind that version and no open task already updates Electron, it files one task, branch `miko/update-electron`, to move Electron to it.
    When an open Electron update task has not pushed yet, it steers that task to the newer version instead.
 
 The Electron update is its own task, never folded into the security alert fix, because a new `electron` version changes the shipped app and runs the signed installer check (`docs/alpha.md`, `signedInstallerChanges`).

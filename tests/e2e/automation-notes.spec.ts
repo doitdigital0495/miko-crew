@@ -39,7 +39,7 @@ function writer(words: (values: { version: string; date: string }) => string): s
 }
 
 test("a rule's notes are edited, saved, read back and cleared in Settings by keys", async () => {
-  const userDataDir = scratchDir("infinitary-automation-notes-");
+  const userDataDir = scratchDir("miko-crew-automation-notes-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),

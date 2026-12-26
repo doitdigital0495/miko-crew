@@ -21,18 +21,20 @@
       "@shared/*": ["./src/shared/*"],
       // The app's panels and the e2e fixture panels (tests/fixtures/personal)
       // type-check against the real contracts and the real design library -
-      // the `@infinitary/ui` boundary is src/renderer/src/design/index.ts
-      // (src/renderer/src/frameRealm/entries/ui.ts). A fixture written before the Infinitary rename
+      // the `@mikocrew/ui` boundary is src/renderer/src/design/index.ts
+      // (src/renderer/src/frameRealm/entries/ui.ts). A fixture written before the Miko Crew rename
       // names them `@firstmate/`, which the compiler reads as the same.
+      "@mikocrew/contracts": ["./src/shared/personal/contracts.ts"],
+      "@mikocrew/ui": ["./src/renderer/src/design/index.ts"],
       "@infinitary/contracts": ["./src/shared/personal/contracts.ts"],
-      "@infinitary/ui": ["./src/renderer/src/design/index.ts"],
       "@firstmate/contracts": ["./src/shared/personal/contracts.ts"],
+      "@infinitary/ui": ["./src/renderer/src/design/index.ts"],
       "@firstmate/ui": ["./src/renderer/src/design/index.ts"]
     }
   },
   "include": [
-    "ios/Infinitary/CardRuntime/**/*.ts",
-    "ios/Infinitary/SettingsRuntime/**/*.ts",
+    "ios/MikoCrew/CardRuntime/**/*.ts",
+    "ios/MikoCrew/SettingsRuntime/**/*.ts",
     "src/renderer/**/*.ts",
     "src/renderer/**/*.tsx",
     // The app's own panel folders (docs/ui-plugins.md, "The app's own panels

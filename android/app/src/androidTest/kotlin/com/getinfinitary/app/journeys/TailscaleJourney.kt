@@ -62,7 +62,7 @@ class TailscaleJourney : Journey() {
         picture("tailscale-settings-on")
         tap(By.res("tailscale-toggle"))
         requireVisible(By.res("tailscale-signup"), "Off, it offers a free Tailscale account")
-        says("tailscale-state", "Join your Tailscale network inside Infinitary", "Off, it says what it does")
+        says("tailscale-state", "Join your Tailscale network inside Miko Crew", "Off, it says what it does")
         picture("tailscale-settings-off")
         tap(By.res("tailscale-toggle"))
         says("tailscale-state", "100.64.0.42", "On again, it names the device's address")

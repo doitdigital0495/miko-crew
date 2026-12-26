@@ -36,10 +36,10 @@ export type DeviceTailscaleHubOptions = {
  *
  * Routing order for a connected computer:
  * 1. Connected controlling window that lists `computer-tailnet`, via
- *    `ViewWindows` (`inf:devices:local-tailscale:*`), since an open window owns
+ *    `ViewWindows` (`miko:devices:local-tailscale:*`), since an open window owns
  *    `<userData>/tailscale` via `owner.json`.
  * 2. Connected work helper that lists `computer-tailnet`, via `WorkDevices.ask`
- *    (`inf:tailscale:*`), used for headless work computers or Macs whose window
+ *    (`miko:tailscale:*`), used for headless work computers or Macs whose window
  *    is closed.
  */
 export class DeviceTailscaleHub {
@@ -151,9 +151,9 @@ export class DeviceTailscaleHub {
     }
     return this.runOnDevice(
       target,
-      "inf:devices:local-tailscale:set",
+      "miko:devices:local-tailscale:set",
       [{ enabled }],
-      "inf:tailscale:set",
+      "miko:tailscale:set",
       [{ enabled }],
     );
   }
@@ -165,16 +165,16 @@ export class DeviceTailscaleHub {
     }
     return this.runOnDevice(
       target,
-      "inf:devices:local-tailscale:logout",
+      "miko:devices:local-tailscale:logout",
       [],
-      "inf:tailscale:logout",
+      "miko:tailscale:logout",
       [],
     );
   }
 
   private async refreshWorkStatus(deviceId: string): Promise<void> {
     try {
-      const raw = await this.options.work.ask(deviceId, "inf:tailscale:status", []);
+      const raw = await this.options.work.ask(deviceId, "miko:tailscale:status", []);
       if (this.options.hasView(deviceId)) return;
       this.record(deviceId, raw);
     } catch {
@@ -184,9 +184,9 @@ export class DeviceTailscaleHub {
 
   private async runOnDevice(
     deviceId: string,
-    windowChannel: "inf:devices:local-tailscale:set" | "inf:devices:local-tailscale:logout",
+    windowChannel: "miko:devices:local-tailscale:set" | "miko:devices:local-tailscale:logout",
     windowArgs: readonly unknown[],
-    workChannel: "inf:tailscale:set" | "inf:tailscale:logout",
+    workChannel: "miko:tailscale:set" | "miko:tailscale:logout",
     workArgs: readonly unknown[],
   ): Promise<TailscaleStatus> {
     const device = this.options.devices().find((d) => d.id === deviceId);
@@ -219,7 +219,7 @@ export class DeviceTailscaleHub {
 
     if (this.options.hasView(deviceId) || this.options.work.inReach(deviceId)) {
       throw new Error(
-        `${device.name} needs an Infinitary update to manage built-in Tailscale from here.`,
+        `${device.name} needs a Miko Crew update to manage built-in Tailscale from here.`,
       );
     }
 
@@ -238,6 +238,6 @@ export class DeviceTailscaleHub {
     const serialized = JSON.stringify(next);
     if (serialized === this.lastEmitted) return;
     this.lastEmitted = serialized;
-    this.options.emit("inf:devices:tailscale:devices", next);
+    this.options.emit("miko:devices:tailscale:devices", next);
   }
 }

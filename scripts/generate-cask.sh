@@ -1,5 +1,5 @@
 #!/bin/bash
-# generate-cask.sh - writes one channel's Infinitary Homebrew cask (decision
+# generate-cask.sh - writes one channel's Miko Crew Homebrew cask (decision
 # D-15; docs/alpha.md "Casks and update targets") to stdout.
 #
 # CHANNEL picks the cask: stable (the default, `infinitary`) or alpha
@@ -20,7 +20,7 @@
 # paragraph.
 #
 # NAMES=firstmate writes Firstmate 3000's cask of the channel instead, as the
-# old-cask switch publishes it: it installs Infinitary for the people who
+# old-cask switch publishes it: it installs Miko Crew for the people who
 # installed Firstmate 3000 (docs/alpha.md "The old-cask switch").
 #
 # The typed producer is src/core/update/tapPublication.ts, run through

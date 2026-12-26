@@ -34,15 +34,15 @@ export async function openIntelligence(listed: AccountView[], refusePin = false)
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   let accounts = listed;
   const bridge = fakeBridge(severalAntigravityAccounts(freshHome()));
-  bridge.answer("inf:accounts:list", () => accounts);
-  bridge.answer("inf:accounts:pin", (providerId, id) => {
+  bridge.answer("miko:accounts:list", () => accounts);
+  bridge.answer("miko:accounts:pin", (providerId, id) => {
     if (refusePin) throw new Error("Antigravity could not switch accounts");
     accounts = accounts.map((row) =>
       row.providerId === providerId ? { ...row, pinned: row.id === id } : row,
     );
     return { ok: true };
   });
-  bridge.answer("inf:accounts:set-enabled", (id, enabled) => {
+  bridge.answer("miko:accounts:set-enabled", (id, enabled) => {
     accounts = accounts.map((row) => (row.id === id ? { ...row, enabled } : row));
     return { ok: true };
   });

@@ -31,7 +31,7 @@ vi.setConfig({ testTimeout: 40_000 });
 
 describe("finding A: the actual background record reader", () => {
   it("answers placement and the agents' and window's searches on a long record while the parent's event loop continues", async () => {
-    const dir = scratchDir("infinitary-record-reader-");
+    const dir = scratchDir("miko-crew-record-reader-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     let progress: ReturnType<typeof setImmediate> | undefined;
@@ -159,7 +159,7 @@ describe("finding A: the actual background record reader", () => {
   // every board update and model reply; on the core's thread each held the
   // window for 15 to 200 ms on a long record.
   it("answers Settings → Usage's reads in the record process, with usage the core recorded since the last read", async () => {
-    const dir = scratchDir("infinitary-record-usage-");
+    const dir = scratchDir("miko-crew-record-usage-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -232,7 +232,7 @@ describe("finding A: the actual background record reader", () => {
   });
 
   it("orders Recent tasks by cost before the limit in the record process", async () => {
-    const dir = scratchDir("infinitary-record-usage-sort-");
+    const dir = scratchDir("miko-crew-record-usage-sort-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -328,7 +328,7 @@ describe("finding A: the actual background record reader", () => {
     }
 
     it("counts them in the record process, with usage the core recorded since the last read", async () => {
-      const dir = scratchDir("infinitary-record-cost-limit-");
+      const dir = scratchDir("miko-crew-record-cost-limit-");
       const { db, spend } = costLedger(dir);
       const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
       const now = vi.spyOn(Date, "now").mockReturnValue(AT);
@@ -374,7 +374,7 @@ describe("finding A: the actual background record reader", () => {
     });
 
     it("counts them on the core's thread when the record process cannot answer", async () => {
-      const dir = scratchDir("infinitary-record-cost-limit-failed-");
+      const dir = scratchDir("miko-crew-record-cost-limit-failed-");
       const { db } = costLedger(dir);
       // A record the process cannot open: its read fails as a stopped process's would.
       const reader = new RecordReader(forkChildProcess(entry), join(dir, "missing.db"));
@@ -396,7 +396,7 @@ describe("finding A: the actual background record reader", () => {
   });
 
   it("rejects pending reads on shutdown instead of running them on the parent's thread", async () => {
-    const dir = scratchDir("infinitary-record-shutdown-");
+    const dir = scratchDir("miko-crew-record-shutdown-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
     const read = reader.tasks({ limit: 1, skip: 0 });

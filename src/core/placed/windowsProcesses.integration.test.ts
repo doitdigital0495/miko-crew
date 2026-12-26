@@ -323,7 +323,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   it("refuses the crew a program its Git Bash shell left running after the shell ended", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-crew-");
+    const dir = scratchDir("miko-crew-windows-crew-");
     const server = await listen();
     const program = join(dir, "left.js");
     writeFileSync(program, `${connect(server.port)}setInterval(()=>{},1000);`);
@@ -364,7 +364,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     // its Windows number and the app makes it lead a job before the command runs.
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-claude-");
+    const dir = scratchDir("miko-crew-windows-claude-");
     const shells = new ShellGroups();
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(await bundleAxiProcess()),
@@ -415,7 +415,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("keeps a Pi shell's programs hidden, and stopping its command ends every program it started", async () => {
-    const dir = scratchDir("infinitary-windows-stop-");
+    const dir = scratchDir("miko-crew-windows-stop-");
     writeProbe(dir);
     const jobs = new JobManager({ onExit: () => {} });
     const node = process.execPath.replace(/\\/g, "/");
@@ -444,7 +444,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("keeps a program a Pi shell left running after the app that started it exits, until a stop ends it", async () => {
-    const dir = scratchDir("infinitary-windows-outlive-");
+    const dir = scratchDir("miko-crew-windows-outlive-");
     writeProbe(dir);
     const app = await bundleStandInApp(dir);
     const node = process.execPath.replace(/\\/g, "/");
@@ -494,7 +494,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
   });
 
   it("finds and ends a program working in a closed task's folder", async () => {
-    const dir = scratchDir("infinitary-windows-holder-");
+    const dir = scratchDir("miko-crew-windows-holder-");
     const { child, first } = start(`console.log(process.pid);${HOLD}`, dir);
     const pid = Number(await first);
     expect(pid).toBe(child.pid);
@@ -559,7 +559,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
     async ({ file, text, command }) => {
       const bash = windowsBash();
       expect(bash).toBeDefined();
-      const dir = scratchDir("infinitary-windows-load-");
+      const dir = scratchDir("miko-crew-windows-load-");
       const line = new LoadLine({ stateFile: join(dir, "load.json") });
       line.observe(reading, null);
       // The app reads resources again every few seconds, and the line refuses a
@@ -656,7 +656,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
   it("takes a waiting run out of the line once the command that asked was stopped", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("infinitary-windows-wait-");
+    const dir = scratchDir("miko-crew-windows-wait-");
     const stateFile = join(dir, "load.json");
     const line = new LoadLine({ stateFile });
     // Memory under pressure: the line admits nothing, so the run waits.

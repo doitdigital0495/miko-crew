@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "9049a0f0cef107e9"
+    "b99df468e9ce2766"
   "#a":
     "b26f416c8da4462a"
   "#activity":
@@ -27,13 +27,13 @@ source:
   "#checks":
     "e542e50d6aa8029f"
   "#command-search":
-    "001dfbc63854a9cf"
+    "afa507efb72ae8e7"
   "#computer-that-runs-work":
     "82b7a5cbc6db7522"
   "#computer-where-your-first-mate-lives":
-    "83a7f690d4e71aa8"
+    "467090044c19a51e"
   "#controlling":
-    "25ff0e7c86001454"
+    "61c517baefc8252e"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -49,7 +49,7 @@ source:
   "#f":
     "ee8f8ab2a8017f06"
   "#first-mate":
-    "1842816336fe15b9"
+    "c8a187bd9911f62d"
   "#focus":
     "40779bbd8e3a0ab7"
   "#h":
@@ -79,7 +79,7 @@ source:
   "#o":
     "3a90b48b16f0c6f5"
   "#out-of-reach":
-    "bc6e8109702271f6"
+    "cee580ffd46b8b40"
   "#p":
     "6c66242a52eda500"
   "#panel":
@@ -113,7 +113,7 @@ source:
   "#s":
     "d29b2c95197d1c92"
   "#secret":
-    "ed678cca56a51457"
+    "6feecf28ccbf1429"
   "#signed-in-sites":
     "2351c3627608cfc8"
   "#standing-direction":
@@ -139,10 +139,10 @@ source:
   "#working-copy":
     "bea8f1f732cf43c1"
 title: Glossar
-description: Die Wörter, die Infinitary mit einer eigenen Bedeutung verwendet, jedes in ein oder zwei Sätzen, mit einem Link zur Seite, die es erklärt.
+description: Die Wörter, die Miko Crew mit einer eigenen Bedeutung verwendet, jedes in ein oder zwei Sätzen, mit einem Link zur Seite, die es erklärt.
 ---
 
-Das sind die Wörter, die Infinitary mit einer eigenen Bedeutung verwendet, in der alphabetischen Reihenfolge der englischen Begriffe.
+Das sind die Wörter, die Miko Crew mit einer eigenen Bedeutung verwendet, in der alphabetischen Reihenfolge der englischen Begriffe.
 Jedes verlinkt auf die Seite, die es ausführlich erklärt.
 
 ## A {#a}
@@ -205,7 +205,7 @@ Siehe [Deine erste Aufgabe](/de/your-first-task/#5-merge-it).
 
 ### Befehlssuche {#command-search}
 
-Ein Suchfeld, das jeden Befehl in Infinitary findet und seine Tasten zeigt.
+Ein Suchfeld, das jeden Befehl in Miko Crew findet und seine Tasten zeigt.
 Drück ⌘K auf einem Mac oder Ctrl+K unter Linux und Windows.
 Siehe [Tastatur](/de/keyboard/#command-search).
 
@@ -218,12 +218,12 @@ Siehe [Deine anderen Computer](/de/your-other-computers/#a-computer-that-runs-wo
 ### Computer, auf dem dein erster Offizier lebt {#computer-where-your-first-mate-lives}
 
 Der eine Computer, der deinen ersten Offizier mit seinen Aufgaben, Karten und seiner Unterhaltung behält.
-Deine anderen Computer und dein Telefon erreichen deinen ersten Offizier dort, deshalb muss er wach bleiben und Infinitary muss offen sein.
+Deine anderen Computer und dein Telefon erreichen deinen ersten Offizier dort, deshalb muss er wach bleiben und Miko Crew muss offen sein.
 Siehe [Deine anderen Computer](/de/your-other-computers/#the-computer-where-your-first-mate-lives).
 
 ### Steuert {#controlling}
 
-Was ein weiterer Computer, den du hinzugefügt hast, tut, solange Infinitary dort offen ist: Er zeigt deinen ersten Offizier von dem Computer aus, auf dem er lebt.
+Was ein weiterer Computer, den du hinzugefügt hast, tut, solange Miko Crew dort offen ist: Er zeigt deinen ersten Offizier von dem Computer aus, auf dem er lebt.
 Oben in seinem Fenster steht der Name dieses Computers hinter einem Punkt; bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um zu lesen, dass dieser Computer gesteuert wird.
 Siehe [Deine anderen Computer](/de/your-other-computers/#control-your-first-mate-from-another-computer).
 
@@ -262,7 +262,7 @@ Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics
 
 ### Erster Offizier {#first-mate}
 
-Der, mit dem du in Infinitary sprichst, in der Mitte des Fensters dargestellt.
+Der, mit dem du in Miko Crew sprichst, in der Mitte des Fensters dargestellt.
 Er antwortet dir, macht aus Arbeit Aufgaben, startet für jede ein Crewmitglied und bringt dir Karten, und er bearbeitet nie selbst deine Dateien.
 Siehe [Der erste Offizier](/de/the-first-mate/).
 
@@ -326,7 +326,7 @@ Siehe [Karten und Entscheidungen](/de/cards-and-decisions/#notes-and-decisions).
 
 ### Außer Reichweite {#out-of-reach}
 
-Sagt man von einem Computer oder Telefon, das Infinitary gerade nicht erreichen kann, etwa weil es schläft, Infinitary dort geschlossen ist oder es in einem anderen Netzwerk ist.
+Sagt man von einem Computer oder Telefon, das Miko Crew gerade nicht erreichen kann, etwa weil es schläft, Miko Crew dort geschlossen ist oder es in einem anderen Netzwerk ist.
 Arbeit, die es braucht, wartet, bis es wieder da ist.
 Siehe [Fehlerbehebung](/de/troubleshooting/#another-computer-is-out-of-reach).
 
@@ -410,7 +410,7 @@ Siehe [Leitfäden](/de/runbooks/).
 ### Geheimnis {#secret}
 
 Ein Passwort oder Schlüssel, den deine Crew unter seinem Namen nutzt, erst wenn du diese Nutzung erlaubst.
-Infinitary zeigt den Wert nie wieder, und weder dein erster Offizier noch deine Crew bekommt ihn.
+Miko Crew zeigt den Wert nie wieder, und weder dein erster Offizier noch deine Crew bekommt ihn.
 Siehe [Geheimnisse](/de/secrets/).
 
 ### Angemeldete Websites {#signed-in-sites}

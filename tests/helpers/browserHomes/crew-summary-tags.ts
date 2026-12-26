@@ -11,7 +11,7 @@ type Input = { tags: readonly string[] };
 const CREW = "summary-tags-crew";
 
 /** The crewmate's task record, read when the pointer opens its summary. */
-export const asked: HomeRead[] = [["inf:tasks:detail", [CREW]]];
+export const asked: HomeRead[] = [["miko:tasks:detail", [CREW]]];
 
 /**
  * One idle crewmate on this computer, in a project kept on this computer

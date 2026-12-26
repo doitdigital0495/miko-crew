@@ -68,7 +68,7 @@ type Call = {
 
 /** One generated history of both computers, and what each job's end must come to. */
 class World {
-  readonly dir = scratchDir("infinitary-job-ends-");
+  readonly dir = scratchDir("miko-crew-job-ends-");
   clock = 1_000;
   /** Jobs each crewmate's end is owed for (1), or none, since its client said it ended (0). */
   readonly owed = new Map<string, number>();

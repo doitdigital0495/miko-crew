@@ -46,15 +46,15 @@ Forget removes it from the computer where your first mate lives, but it does not
 ### When a crewmate needs one you have not kept
 
 A crewmate that needs a secret you have not kept asks for it by name, never for its value.
-Infinitary then puts up its own card, such as "Add Website deployment secret to Secrets?", with the crewmate's reason in its own words.
+Miko Crew then puts up its own card, such as "Add Website deployment secret to Secrets?", with the crewmate's reason in its own words.
 When you have to make or find the secret yourself, the card also shows **How to get it**: the steps, names or places the crewmate laid out for this case, and a line saying who wrote them.
 Check each address it shows before you sign in there.
 
-Type or paste each value into the hidden field Infinitary draws on the card, then choose **Save secret**.
+Type or paste each value into the hidden field Miko Crew draws on the card, then choose **Save secret**.
 **Don't save** saves nothing.
 The crewmate gets the secret's name, never its value, and each use still asks you.
 
-Type a secret only into a field Infinitary draws, never into a card's reply field or your message box.
+Type a secret only into a field Miko Crew draws, never into a card's reply field or your message box.
 
 ## Copy a value
 
@@ -67,7 +67,7 @@ On a Mac and on Windows, it does not travel to your other devices.
 On Linux, a clipboard history tool may still keep it, and the row says so.
 
 The row then says "Copied. It leaves the clipboard at" a time, 90 seconds after the copy.
-Infinitary clears it then, or when you choose **Clear now**, or when you quit Infinitary.
+Miko Crew clears it then, or when you choose **Clear now**, or when you quit Miko Crew.
 If you have copied something else since, it leaves your clipboard alone.
 
 At the first mate’s computer, the secret's row and [Use history](#use-history-and-backups) say **Copied by you**. For a linked Mac, the row records when you authorized the copy, and Use history names the Mac that authorized it, not whether the value reached its clipboard.
@@ -78,19 +78,19 @@ Ask it for one, and it brings you a card, such as "Open Website deployment in Se
 
 ## Allow a use
 
-When a crewmate wants to use a secret, Infinitary puts up a card, such as "Give the App Store Connect key to python3?", with the task that asked above the title.
+When a crewmate wants to use a secret, Miko Crew puts up a card, such as "Give the App Store Connect key to python3?", with the task that asked above the title.
 The card says exactly what would receive it:
 
 - **Secret**: each secret, and the name the program gets it under.
 - **Runs**: the exact command.
 - **Crewmate's reason**: the crewmate's reason, in its own words.
 
-**Everything that was checked** lists what Infinitary checked about the program, and what it could not check.
+**Everything that was checked** lists what Miko Crew checked about the program, and what it could not check.
 Then choose:
 
 - **Only this time** gives the secret to this run only.
 - **Allow for this task** gives it to this run, and lets the same program, such as python3, use the same secret again for that task with any arguments or script.
-  It lasts until the task closes, Infinitary restarts, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
+  It lasts until the task closes, Miko Crew restarts, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
   It is offered only for a crewmate's task, and never for a secret set to ask every time.
   You can also choose it on a phone, Mac or Windows PC that approves secret uses, so a task's series of runs of one script asks you once.
   When the program runs on another computer that runs work, it covers that program's runs from that task on that computer only, and the line beside the button names the computer.
@@ -110,9 +110,9 @@ What receives a secret can keep it.
 Allowing never approves a separate action, such as deploying or sending something.
 The crewmate hears when its program starts, so it carries on, and whether the run finished, never what it printed.
 A request waits for you as long as its task is open, so you can answer it hours later.
-If anything it would use changed meanwhile, such as the program or the secret, Infinitary runs nothing and the crewmate asks again.
+If anything it would use changed meanwhile, such as the program or the secret, Miko Crew runs nothing and the crewmate asks again.
 A crewmate that asks again for the same program and the same secrets updates its waiting run instead of adding one.
-If Infinitary closes while a request waits or its program runs, the crewmate hears how it ended when Infinitary opens again.
+If Miko Crew closes while a request waits or its program runs, the crewmate hears how it ended when Miko Crew opens again.
 
 While a request waits, Settings → Secrets shows it at the top, with **Review request** to open its card.
 
@@ -123,9 +123,9 @@ Every row comes ticked, and the count above the buttons says how many you are al
 One confirmation allows every ticked run, each exactly as its row shows it, and an unticked run is refused, which its crewmate hears.
 **Allow for each task** and **Always allow** appear only when every run on the card could have them, and each run keeps its own.
 A run that asks while the card is up joins it, and a press on the card as it was before does nothing, so read it again and choose.
-A request Infinitary makes for itself, not for a crewmate, keeps a card of its own.
+A request Miko Crew makes for itself, not for a crewmate, keeps a card of its own.
 A phone, Mac or Windows PC that approves for this computer allows every ticked run with one press and one confirmation there, such as Face ID, Touch ID or Windows Hello, for this time or for each task.
-One whose Infinitary is older allows one ticked run per press.
+One whose Miko Crew is older allows one ticked run per press.
 
 ## Saved decisions
 
@@ -156,7 +156,7 @@ Always allowed covers any program the crew runs there, not one exact run, so pic
 You can allow a use from your iPhone or iPad while you are away from your computer.
 
 1. In Settings → **Devices**, turn on **Approves secret uses** on your phone's row.
-2. Open Infinitary on the phone, which then shows its code.
+2. Open Miko Crew on the phone, which then shows its code.
 3. Choose **Compare codes**, and check that the code on your computer's card matches the one in the phone's Settings.
 4. Choose **Confirm and allow** on your computer, which asks you to confirm.
 
@@ -178,25 +178,25 @@ If you keep secrets in another tool, such as Automic Vault, a .env file or your 
 3. The crewmate puts up a card, such as "Bring 3 secrets from Automic Vault?", naming the command it runs or the file it reads, and why.
 4. Tick each secret to keep, then choose **Bring into Secrets**, or **Don't bring**.
 
-Infinitary runs the command or reads the file itself, and keeps only what you tick.
+Miko Crew runs the command or reads the file itself, and keeps only what you tick.
 For a file such as a .env file, **Read it** first lists the names it holds.
 The crewmate gets names, never a value, and the copy in the other tool stays as it is.
-You can pick them in Infinitary's window on the computer where your first mate lives, or on the card on your iPhone or iPad.
+You can pick them in Miko Crew's window on the computer where your first mate lives, or on the card on your iPhone or iPad.
 When the command needs a key Secrets keeps, such as your vault's unlock key, **Bring into Secrets** asks you to confirm where you choose it, as an Allow does: a phone, Mac or Windows PC needs **Approves secret uses** turned on first.
 
 When the tool is on another of your computers that runs work, name that computer in your request, and a crewmate working there brings from it.
 The card still appears on the computer where your first mate lives, with an **On computer** line naming the computer the command runs on.
 When you choose **Bring into Secrets**, that computer runs the command and sends only the secrets you ticked, once, over the connection between your computers.
 **Read it** sends every value the file holds once, so the card can list their names, and Secrets still keeps only what you tick.
-When that command needs a key Secrets keeps, you confirm it the same way, and Infinitary sends the key to that computer for that one run only.
+When that command needs a key Secrets keeps, you confirm it the same way, and Miko Crew sends the key to that computer for that one run only.
 
 ## Keys for your integrations
 
-When you sign in to Google or to an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Infinitary keeps those keys in Secrets.
+When you sign in to Google or to an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Miko Crew keeps those keys in Secrets.
 It keeps the secret of the Google client you set up there too.
 Secrets lists them with **Manage in Integrations** in place of Replace and Forget.
 A server's key also offers **Copy value**; a sign-in's entry does not.
-Infinitary uses them without asking, because signing in, or adding the server with its keys, was your consent.
+Miko Crew uses them without asking, because signing in, or adding the server with its keys, was your consent.
 Your crew cannot see them or ask to use them.
 Sign out, or remove the server, in Integrations to forget them.
 See [Integrations](/integrations/).
@@ -245,7 +245,7 @@ Where that store is GNOME Keyring, open **Settings**, then **Secrets** on the co
 The password goes to the computer with no screen once and is kept nowhere.
 With another secret store, Secrets says that only that computer's own screen opens it.
 
-If Infinitary can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
+If Miko Crew can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
 **Recovery options** opens **Backup and restore**, to restore from a backup.
 **Start over** clears your stored secrets, saved decisions, phone approvals and temporary access, and it cannot be undone.
 On a computer that cannot confirm it is you, **Restore from backup** and **Start over** are off, and the notice says what to change so that computer can confirm you.
@@ -277,14 +277,14 @@ See also [Your other computers](/your-other-computers/#move-your-first-mate) and
 
 ## Link from 1Password
 
-Once you connect 1Password in **Settings**, then **Integrations**, with a service account, you can link items straight from 1Password without copying their values into Infinitary.
+Once you connect 1Password in **Settings**, then **Integrations**, with a service account, you can link items straight from 1Password without copying their values into Miko Crew.
 
 1. Choose **Link from 1Password** in **Settings**, then **Secrets**, or choose **Choose from 1Password** on a crewmate's ask card.
 2. Pick a vault, item and field by name, or paste a 1Password secret reference (`op://Vault/Item/field`).
 3. Give the link a **Name** and an optional **Place**, then choose **Link credential**.
 
 New links start at **Asks you**.
-Each time you allow a run, Infinitary reads the current value live from 1Password, hands it only to the approved program, and clears it from memory with no caching.
+Each time you allow a run, Miko Crew reads the current value live from 1Password, hands it only to the approved program, and clears it from memory with no caching.
 **Use history** records the vault and item names, their IDs and the item's last-edited time.
 Open a linked row and choose **Stop sharing** to remove the link; the item stays in 1Password.
 Your links are part of an encrypted backup, and they go along when your first mate moves or starts from a copy that keeps your secrets; the linked values stay in 1Password.

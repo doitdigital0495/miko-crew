@@ -100,7 +100,7 @@ class PhonePushes(private val effects: PhonePushEffects) {
     }
 
     /**
-     * A computer's welcome: `hand` asks `inf:devices:push` on that connection. Only a computer whose hello lists
+     * A computer's welcome: `hand` asks `miko:devices:push` on that connection. Only a computer whose hello lists
      * `phone-push-fcm` takes an Android phone's registration; another is named for an update and gets none.
      */
     suspend fun reached(computer: String, takesPushes: Boolean, takesWithdrawals: Boolean, hand: suspend (PhonePushRegistration?) -> Boolean) {

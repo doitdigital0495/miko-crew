@@ -10,11 +10,11 @@ import type { Answers } from "./bridge";
  * as the window reads only that field.
  */
 export function severalAntigravityAccounts(home: Answers): Answers {
-  const listed = home["inf:auth:providers"];
+  const listed = home["miko:auth:providers"];
   if (!Array.isArray(listed)) throw new Error("The fresh home gave no provider list.");
   return {
     ...home,
-    "inf:auth:providers": listed.map((provider) => {
+    "miko:auth:providers": listed.map((provider) => {
       if (provider.id !== ANTIGRAVITY_PROVIDER_ID) return provider;
       const { oneAccount: _kept, ...several } = provider;
       return several;

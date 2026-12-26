@@ -12,7 +12,7 @@ import { commands } from "vitest/browser";
  * host hear an action. The test plays the host the way FrameController does:
  * it answers `ready` with the `form` and `initialize` messages and records
  * every message the frame posts. The body keeps Firstmate 3000's hooks
- * (`data-fm-*`), as a card saved before the Infinitary rename does, and
+ * (`data-fm-*`), as a card saved before the Miko Crew rename does, and
  * still answers (FI3-1780 step 8).
  */
 

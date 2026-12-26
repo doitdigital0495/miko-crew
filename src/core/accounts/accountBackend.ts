@@ -13,7 +13,7 @@ import type { CredentialHealth, RenewalOutcome, RenewReason } from "./credential
  * and renewal, and reading back whether that store currently holds a usable
  * credential. `status()` is a projection of `health()`.
  *
- * Infinitary never reads, parses, or forwards a credential through this seam.
+ * Miko Crew never reads, parses, or forwards a credential through this seam.
  * The only value that crosses back out is an AccountBinding: locations, and
  * never a secret.
  *

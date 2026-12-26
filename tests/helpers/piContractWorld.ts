@@ -46,7 +46,7 @@ export const PI_CONTRACT_MODEL = { provider: "fm-contract", id: "stub-1" } as co
 
 /** The stub's one provider, as a Pi models file names it, for a runtime the caller builds. */
 export function piContractModels(api: StubApi): string {
-  const store = join(scratchDir("infinitary-pi-contract-store-"), "store");
+  const store = join(scratchDir("miko-crew-pi-contract-store-"), "store");
   mkdirSync(store, { recursive: true, mode: 0o700 });
   const modelsPath = join(store, "models.json");
   writeFileSync(
@@ -68,7 +68,7 @@ export function piContractModels(api: StubApi): string {
 
 /** One case's world on a runtime the caller built over `piContractModels`. */
 export async function piContractWorld(api: StubApi, runtime: ModelRuntime): Promise<ContractWorld> {
-  const root = scratchDir("infinitary-pi-contract-");
+  const root = scratchDir("miko-crew-pi-contract-");
   const homeDir = join(root, "home");
   mkdirSync(homeDir, { recursive: true });
   const sessionsDir = join(root, "sessions");

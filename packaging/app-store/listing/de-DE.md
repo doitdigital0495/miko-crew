@@ -1,10 +1,10 @@
-# Infinitary im App Store
+# Miko Crew im App Store
 
 Der freigegebene deutsche Eintrag, der dem englischen Eintrag `en-US.md` entspricht.
 
 ## App name
 
-Infinitary
+Miko Crew
 
 ## Subtitle
 
@@ -20,7 +20,7 @@ ki,agenten,programmieren,assistent,aufgaben,entwickler,automatisierung,fernzugri
 
 ## Description
 
-Infinitary für iPhone und iPad hält dich mit Infinitary auf deinem Computer in Verbindung. Dort arbeiten ein erster Offizier und eine Crew aus KI-Agenten mit deinen eigenen Modell-Abos an deinen Projekten.
+Miko Crew für iPhone und iPad hält dich mit Miko Crew auf deinem Computer in Verbindung. Dort arbeiten ein erster Offizier und eine Crew aus KI-Agenten mit deinen eigenen Modell-Abos an deinen Projekten.
 
 Auf deinem Telefon kannst du:
 - Die Karten beantworten, die dir dein erster Offizier vorlegt: eine Auswahl, einen Plan zum Freigeben, eine Änderung zum Zusammenführen.
@@ -28,9 +28,9 @@ Auf deinem Telefon kannst du:
 - Jede Aufgabe sehen und was jedes Crewmitglied gerade tut, und die Aktivität deines Computers live verfolgen.
 - Mehrere Computer behalten, etwa einen zu Hause und einen bei der Arbeit, und zwischen ihnen wechseln.
 
-Deine Arbeit bleibt deine. Deine Nachrichten und Antworten gehen nur an deinen eigenen Computer, über eine verschlüsselte Verbindung, die nur dem Schlüssel deines Computers vertraut. Damit dich die Karten deines Computers auch bei geschlossener App erreichen, meldet sich das Telefon außerdem beim Benachrichtigungs-Relay von Infinitary an, das versiegelte Karten weiterleitet, die es nicht lesen kann. Es sendet nichts an KI-Anbieter, braucht kein Konto und zeigt keine Werbung.
+Deine Arbeit bleibt deine. Deine Nachrichten und Antworten gehen nur an deinen eigenen Computer, über eine verschlüsselte Verbindung, die nur dem Schlüssel deines Computers vertraut. Damit dich die Karten deines Computers auch bei geschlossener App erreichen, meldet sich das Telefon außerdem beim Benachrichtigungs-Relay von Miko Crew an, das versiegelte Karten weiterleitet, die es nicht lesen kann. Es sendet nichts an KI-Anbieter, braucht kein Konto und zeigt keine Werbung.
 
-So startest du: Installiere Infinitary auf deinem Mac-, Windows- oder Linux-Computer von getinfinitary.com, öffne dann Einstellungen, Geräte, Ein Telefon und scanne den Code mit dieser App.
+So startest du: Installiere Miko Crew auf deinem Mac-, Windows- oder Linux-Computer von getinfinitary.com, öffne dann Einstellungen, Geräte, Ein Telefon und scanne den Code mit dieser App.
 
 Noch kein Computer? Tippe auf Ein Beispiel ansehen, um die App mit erfundener Arbeit auszuprobieren.
 
@@ -46,7 +46,7 @@ Noch kein Computer? Tippe auf Ein Beispiel ansehen, um die App mit erfundener Ar
 - Die App spricht jetzt Russisch und Vietnamesisch und zeigt vietnamesische, polnische, tschechische und türkische Buchstaben in ihrer eigenen Schrift.
 - Lange Tabs „Crewmitglied“ öffnen sich sofort, und Aufgaben und Karten bleiben auch über eine langsame Verbindung schnell.
 
-Manches davon braucht die neueste Version von Infinitary auf deinem Computer.
+Manches davon braucht die neueste Version von Miko Crew auf deinem Computer.
 
 ## URLs
 

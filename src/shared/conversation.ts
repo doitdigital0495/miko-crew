@@ -69,7 +69,7 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     takenBack: z.literal(true).optional(),
     /** The words of the message this one replaced, which the captain took back to send it. */
     replaces: z.string().optional(),
-    /** The pictures the message sent, each read with `inf:pictures:sent`. */
+    /** The pictures the message sent, each read with `miko:pictures:sent`. */
     sent: sentPicturesSchema.optional(),
     ...sentFilesFields,
   }),
