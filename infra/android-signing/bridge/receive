@@ -1,0 +1,4 @@
+#!/usr/bin/python3 -IB
+import runpy
+
+runpy.run_path("/usr/local/libexec/miko-android-signing/entry.py")["main"]("receive")

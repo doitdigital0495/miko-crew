@@ -1,0 +1,3 @@
+Cmnd_Alias MIKO_ANDROID_SIGNER_BRIDGE = /usr/local/libexec/miko-android-signing/receive "", /usr/local/libexec/miko-android-signing/sign ""
+Defaults!MIKO_ANDROID_SIGNER_BRIDGE env_reset, !setenv, !use_pty, !requiretty, !log_input, !log_stdin, !log_ttyin, !closefrom_override, closefrom=3, fdexec=always
+agent ALL=(miko-android-signer:miko-android-signer) NOPASSWD: NOSETENV: MIKO_ANDROID_SIGNER_BRIDGE
