@@ -141,7 +141,7 @@ it("builds and keeps unsigned phone proof only beside an opt-in emulator run on 
     event_name: "workflow_dispatch",
     repository: "doitdigital0495/miko-crew",
     ref_type: "branch",
-    ref: "refs/heads/inf/android-alerts",
+    ref: "refs/heads/miko/android-alerts",
   };
   const optedIn = { hosted_preflight: true, journeys: false, unsigned_proof_head: SHA };
   const active = (
