@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journey-double-tap-times",
+      "reason": "Give the Android card journey's double-tap its own event times, so a busy emulator cannot split it into two single taps; a test-only change with no app behavior."
+    }
+  ]
+}
