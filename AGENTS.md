@@ -1,7 +1,6 @@
 # Project agent memory
 
 This file holds the captain's principles, the rules no check will stop you from breaking, and where the ground truth lives.
-How a feature behaves is in its code and its page under `docs/`.
 
 ## What this project is
 
@@ -22,7 +21,7 @@ Product vision and interaction model: `.claude/skills/miko-crew-design/readme.md
 - **A test runs on the Mac only when it needs a Mac.**
 - **Integrations reach every surface the same way** (`docs/integrations.md`).
 - **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/helper.md`, "A new feature").
-- **The home computer updates first, only on a click; every other computer and app catches up to that version and never starts its own update** (`docs/principles.md`).
+- **The home computer updates first, on a click; others only catch up to it** (`docs/principles.md`).
 - **The captain decides and the fleet does the work** (`docs/required-actions.md`).
 
 ## Rules no check will stop you from breaking
@@ -32,25 +31,25 @@ Product vision and interaction model: `.claude/skills/miko-crew-design/readme.md
 - **Tests.** Weakening, skipping or deleting a test that was there before the change waits for the captain's approval. Never run the full journey suite locally. Never call a test your change edited a flake.
 - **Pictures.** Photograph each changed view before the first edit and again after it, and show each reworded rule's old and new wording side by side (`docs/testing.md`, "Capturing pictures of a change").
 - **Architecture.** It is decided (`docs/architecture.md` §14): if reality contradicts a recorded decision, escalate with `needs-decision` instead of improvising.
-- **Vision.** `STRATEGY.md` holds the captain's approved vision, which says what a change should align with or resist: never change that file without the captain's deliberate ask or approval.
+- **Vision.** `STRATEGY.md`, the captain's approved vision, says what changes align with or resist; never change it without the captain's deliberate ask or approval.
 - **Served text.** What the app serves to every user's first mate and crew, and what the host does on its own, speaks for every project, never for this repository's own setup (`docs/orchestrator-contract.md`, "What the served text may name").
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
 - **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
-- **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
+- **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`).
 - **One writer.** Each store has one writer; find it on its page before writing to its files (`primitives/`, `docs/architecture.md`).
-- **Docs.** `docs/` holds how the project works now, in the present tense. A record of what happened (a run, a measurement, an incident, a status, an executed plan, evidence, a prototype) is never committed; it goes in the change's Verified section or the task's report, and git history keeps how a rule got there.
+- **Docs.** Never commit a record of what happened (`docs/README.md`).
 
 ## Every change
 
 1. UI follows the `miko-crew-design` skill: consume its tokens, and extend the skill before inventing a rule.
-2. Every word a person reads follows the vocabulary and goes in the catalog in every catalog language in the same change (`docs/i18n.md`, "Translating"). Text served to a model stays English.
-3. A change a person notices adds a note under `release-notes/changes/`, and a feature, improvement or removal names the docs site page it updated or says why none needs to; internal work adds an exclusion with a reason (`docs/release-notes.md`).
+2. Every word a person reads follows the vocabulary and goes in every catalog language in the same change (`docs/i18n.md`, "Translating"). Text served to a model stays English.
+3. Every change adds a release note or an exclusion under `release-notes/changes/` (`docs/release-notes.md`).
 4. Regenerate a generated file with its script; never hand-edit one (`*.generated.ts`, the phone's message files, `docs/contract.json`, `CHANGELOG.md`).
-5. Run `pnpm check:changed` bare (it takes its own load place) after the final file change and before every push; any later change makes that proof stale, and after a rebase that brings in only others' changes it re-checks only what the rebase changed, which is the push's proof (`docs/testing.md`, "After a rebase"); a declared conflict repair runs focused tests on the clashing files and its branch checks instead (`docs/testing.md`, "A conflict repair's gate").
-6. An edited test file needs three passing runs with no retries: unit files locally, journeys and phone parts through the requests in `docs/testing.md`, "What a task branch requests", made once at the final version.
-7. This project merges in batches: a change is a task's pushed branch with no pull request of its own (`docs/testing.md`, "The swept batch").
+5. Run `pnpm check:changed` bare after the final file change and before every push (`docs/testing.md`, "After a rebase"), except in a declared conflict repair (`docs/testing.md`, "A conflict repair's gate").
+6. An edited test file needs three passing runs with no retries: unit files locally, journeys and phone parts by request, once at the final version (`docs/testing.md`, "What a task branch requests").
+7. This project merges in batches, with no pull request per change (`docs/testing.md`, "The swept batch").
 8. Commit subjects are `type(scope): summary` (`CONTRIBUTING.md`). Final reports carry Intent, What changed, Verified, Risk, Not done (`docs/delivery-rigor.md`).
-9. When proposing changes (plans, merge cards, reports), label each piece plainly as a repo rule (only how we work in our own repositories) or an app change (exposed to all Miko Crew users).
+9. In plans, merge cards and reports, label each piece a repo rule (only how we work here) or an app change (every Miko Crew user meets it).
    Work grown from an outside issue or pull request opens its reports, plans and merge cards with the outside request (`docs/outside-intake.md`, "The outside request first").
 
 ## Where the ground truth lives
@@ -77,6 +76,6 @@ Product vision and interaction model: `.claude/skills/miko-crew-design/readme.md
 ## Maintaining this file
 
 A line belongs here only if it is a captain's principle, a pointer to ground truth, or a rule that costs something real before any check or page would stop the mistake.
-How a feature behaves, what a check enforces and what CI runs belong in the code, its page and the failing check's message: change those and leave this file alone.
+How a feature behaves, what a check enforces and what CI runs belong in the code and its page, not here.
 Say each thing once, in one sentence, and replace a line before adding one.
-Past 1,200 words a `main` run starts a trim task; `pnpm check` refuses past 1,500 (`docs/testing.md`, "The size check on AGENTS.md").
+Keep it under its word limits (`docs/testing.md`, "The size check on AGENTS.md").

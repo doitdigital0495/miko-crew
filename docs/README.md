@@ -4,6 +4,8 @@ This folder is how Miko Crew is built, checked and decided, for crewmates and co
 
 One line per page under `docs/`, saying what the page owns.
 Each page holds how the project works now, in the present tense; `primitives/README.md` lists the reusable contracts these pages compose.
+A record of what happened (a run, a measurement, an incident, a status, an executed plan, evidence, a prototype) is never committed.
+It goes in the change's Verified section or the task's report, and git history keeps how a rule got there.
 Markdown in `docs/`, `primitives/` and the design skill is one sentence per line, so two edits to different sentences of a paragraph merge (`node scripts/reflow-docs.ts --write`).
 `pnpm check` runs `node scripts/agent-memory.ts`, which refuses a page this index does not list and a listed page that does not exist.
 
