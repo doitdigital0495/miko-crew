@@ -22,7 +22,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
-const PACKAGE = "com.getinfinitary.app";
+const PACKAGE = "com.mikocrew.app";
+const hostedPreflight = process.env.ANDROID_HOSTED_PREFLIGHT === "true";
 
 /**
  * The ports an `infinitary://join` link and a control address name, which the emulator must reach at 127.0.0.1: the
@@ -113,7 +114,8 @@ function gradle(testClass: string, link: string, control: string): Promise<numbe
   const prefix = "-Pandroid.testInstrumentationRunnerArguments";
   const child = spawn(
     "./gradlew",
-    ["--stacktrace", ":app:connectedDebugAndroidTest", `${prefix}.class=${testClass}`, `${prefix}.joinLink=${link}`, `${prefix}.control=${control}`],
+    ["--stacktrace", ":app:connectedDebugAndroidTest", `${prefix}.class=${testClass}`, `${prefix}.joinLink=${link}`, `${prefix}.control=${control}`,
+      ...(hostedPreflight ? [`${prefix}.hostedPreflight=true`] : [])],
     { cwd: join(REPO, "android"), stdio: "inherit" },
   );
   return new Promise((done) => {
@@ -145,6 +147,13 @@ async function forwardStandby(control: string, running: Promise<number>) {
 async function main() {
   const classes = (process.argv[2] ?? "").split(",").filter(Boolean);
   if (classes.length === 0) throw new Error("usage: node scripts/android-journeys.ts <class>[,<class>...]");
+  if (hostedPreflight) {
+    if (adb("shell", "getprop", "sys.boot_completed").trim() !== "1") {
+      throw new Error("Android did not report boot completion.");
+    }
+    console.log("Android emulator reported boot completion.");
+    adb("logcat", "-c");
+  }
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   const times: Record<string, number> = {};
   const failed: string[] = [];
@@ -175,6 +184,16 @@ async function main() {
       const running = gradle(testClass, link, control);
       if (row?.standby) await forwardStandby(control, running);
       const code = await running;
+      if (hostedPreflight) {
+        const installed = adb("shell", "pm", "path", PACKAGE).trim();
+        if (!installed.startsWith("package:")) throw new Error(`The emulator did not install ${PACKAGE}.`);
+        console.log(`The package manager lists ${PACKAGE}.`);
+        const status = adb("logcat", "-d", "-s", "MikoHostedPreflight:I");
+        console.log(status.trim());
+        if (!status.includes("Google Play services availability: SUCCESS")) {
+          throw new Error("The installed app did not confirm Google Play services availability.");
+        }
+      }
       const judged = judgeResults(resultFiles());
       if (code !== 0) failed.push(testClass);
       else if (!judged.passed) {

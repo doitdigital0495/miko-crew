@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "adb87bda3fb81720"
+    "a5068cc8e3a43efa"
   "#on-a-mac":
     "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
     "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
+  "#on-android":
+    "1c48a3f0687b7ddf"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
     "d2ffca160c1f3265"
 title: Cài đặt
-description: Tải về Miko Crew bản ổn định cho Mac, Linux hoặc Windows, hoặc tải cho iPhone và iPad trên App Store.
+description: Cài Miko Crew trên Mac, Linux, Windows hoặc Android.
 ---
 
 Tải về bản phát hành ổn định của Miko Crew cho [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) hoặc [Windows](https://getinfinitary.com/downloads/#windows).
@@ -51,11 +51,9 @@ Vui lòng giữ Smart App Control ở trạng thái bật và chờ bản dựng
 Trình cài đặt cài Miko Crew chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
 Nếu PC của bạn chưa có Git for Windows, Miko Crew sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
 
-## Trên iPhone và iPad {#on-iphone-and-ipad}
+## Trên Android {#on-android}
 
-Tải Miko Crew cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi thư đến help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
-Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tính của bạn.
+[Miko Crew trên Android](/vi/iphone-and-ipad/)
 
 ## Những gì bạn cần {#what-you-need}
 

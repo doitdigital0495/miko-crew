@@ -196,6 +196,7 @@ class PhoneHome(
         _kept.value.shown?.let { open(it) }
         alerts?.let { alerts ->
             alerts.inFront = ::inFront
+            alerts.relayProxy = { tailscale.activeProxy() }
             // Each kept computer has its own sealing key; one left or forgotten gets a stop letter before its key goes.
             scope.launch { _kept.collect { kept -> alerts.pushes.kept(kept.all.map { it.pin to it.name }) } }
         }

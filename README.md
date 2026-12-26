@@ -38,11 +38,11 @@ What you need:
 - At least one AI subscription or API key. For Claude, install Claude Code first; the app uses your copy.
 - Ideally a computer that stays on. The first mate works while that computer is awake, and your other devices reach it there.
 
-The iPhone and iPad app on the [App Store](https://apps.apple.com/app/infinitary/id6838484382) is Infinitary's, made by Infinitary Labs.
+To install the Android app, connect your phone to the home’s tailnet, then scan the download code in **Settings → Devices → Add a phone**. This fork does not support joining from an iPhone or iPad.
 
 ## What leaves your computer
 
-Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Your work does not pass through this project; only a feedback report you review and publish reaches it. The [privacy statement](PRIVACY.md) has the rest, including what still runs on Infinitary's side: phone notifications, the GitHub sign-in and a daily read of the starter model list.
+Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Your work does not pass through this project; only a feedback report you review and publish reaches it. The [privacy statement](PRIVACY.md) has the rest, including what still runs on Infinitary's side: the GitHub sign-in and a daily read of the starter model list.
 
 ## Feedback and help
 

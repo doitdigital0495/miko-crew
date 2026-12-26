@@ -4495,7 +4495,6 @@
     <string name="phoneSessionRequestRefused">你的電腦拒絕了這項要求。</string>
     <string name="phoneSessionUpdateComputer">請更新你電腦上的 Miko Crew 才能進行變更。</string>
     <string name="phoneSessionUpdatePhone">請更新這支手機上的 Miko Crew 才能進行變更。</string>
-    <string name="phoneSettingsAppStore">App Store 上的 Miko Crew</string>
     <string name="phoneSettingsAppearance">外觀</string>
     <string name="phoneSettingsApprovalCode">代碼 %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">如果代碼不同，請在那裡選擇「暫時不要」。</string>
@@ -6283,10 +6282,8 @@
     <string name="settingsDevicesPanelCopyCommand">複製指令</string>
     <string name="settingsDevicesPanelCopyLink">複製連結</string>
     <string name="settingsDevicesPanelLinkLabel">新連結</string>
-    <string name="settingsDevicesPanelPhoneAppScan">用 iPhone 或 iPad 的相機掃描這個條碼，從 App Store 取得 Miko Crew。</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">用手機相機掃描條碼取得 Miko Crew：iPhone 或 iPad 用 App Store，Android 手機用 Google Play。</string>
-    <string name="settingsDevicesPanelPhoneAppStore">在 App Store 取得 iPhone 和 iPad 版 Miko Crew。</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">在 Google Play 取得 Android 手機版 Miko Crew。</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">下載 Android 版 Miko Crew。</string>
+    <string name="settingsDevicesPanelPhoneAppScan">用 Android 手機的相機掃描此 QR 碼，下載 Miko Crew。</string>
     <string name="settingsDevicesPanelPhoneHaveApp">我已有 App</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">如果手機上已經有 Miko Crew，請按「我已有 App」。</string>
     <string name="settingsDevicesPanelPhoneLabel">新連結 · 手機</string>
@@ -6298,9 +6295,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">以要執行工作的使用者身分登入 Windows，在該使用者下安裝 Miko Crew，然後在 PowerShell 中執行一次。</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">等它顯示已加入後再切換回來。</string>
     <string name="settingsDevicesPanelWorkOnly">它會加入一台只接工作、無法控制你的大副的電腦。</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">用手機相機掃描這個條碼，在 App Store 開啟 Miko Crew</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">掃描此 QR 碼，下載 Android 版 Miko Crew</string>
     <string name="settingsDevicesPhoneCodeLabel">在手機上的 Miko Crew 中掃描這個條碼</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">用手機相機掃描這個條碼，在 Google Play 開啟 Miko Crew</string>
     <string name="settingsDevicesPreferredAddress">優先位址</string>
     <string name="settingsDevicesReachedTailscaleAs">透過 Tailscale 以 %1$s 連線</string>
     <string name="settingsDevicesRemoveAway">要移除 %1$s 嗎？它目前 %2$s。</string>

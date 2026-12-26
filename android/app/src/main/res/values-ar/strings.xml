@@ -5190,7 +5190,6 @@
     <string name="phoneSessionRequestRefused">رفض حاسوبك هذا الطلب.</string>
     <string name="phoneSessionUpdateComputer">حدّث Miko Crew على حاسوبك لإجراء التغييرات.</string>
     <string name="phoneSessionUpdatePhone">حدّث Miko Crew على هذا الهاتف لإجراء التغييرات.</string>
-    <string name="phoneSettingsAppStore">Miko Crew على App Store</string>
     <string name="phoneSettingsAppearance">المظهر</string>
     <string name="phoneSettingsApprovalCode">الرمز %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">إذا اختلف الرمزان، فاختر «ليس الآن» هناك.</string>
@@ -7278,10 +7277,8 @@
     <string name="settingsDevicesPanelCopyCommand">نسخ الأمر</string>
     <string name="settingsDevicesPanelCopyLink">نسخ الرابط</string>
     <string name="settingsDevicesPanelLinkLabel">رابط جديد</string>
-    <string name="settingsDevicesPanelPhoneAppScan">امسح هذا الرمز بكاميرا iPhone أو iPad للحصول على Miko Crew من App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">امسح رمزًا بكاميرا هاتفك للحصول على Miko Crew: من App Store لـ iPhone أو iPad، ومن Google Play لهاتف Android.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">احصل على Miko Crew لـ iPhone وiPad من App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">احصل على Miko Crew لهواتف Android من Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">تنزيل Miko Crew لنظام Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">امسح هذا الرمز بكاميرا هاتف Android لتنزيل Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">لدي التطبيق</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">إذا كان Miko Crew على هاتفك بالفعل، فاضغط «لدي التطبيق».</string>
     <string name="settingsDevicesPanelPhoneLabel">رابط جديد · هاتف</string>
@@ -7293,9 +7290,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">سجّل الدخول إلى Windows باسم المستخدم الذي يجب أن يشغّل العمل، وثبّت Miko Crew له، ثم شغّل هذا مرة واحدة في PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">عُد عندما يظهر أنه انضم.</string>
     <string name="settingsDevicesPanelWorkOnly">يضيف حاسوبًا يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">امسح هذا الرمز لتنزيل Miko Crew لنظام Android</string>
     <string name="settingsDevicesPhoneCodeLabel">امسح هذا الرمز داخل Miko Crew على هاتفك</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على Google Play</string>
     <string name="settingsDevicesPreferredAddress">العنوان المفضل</string>
     <string name="settingsDevicesReachedTailscaleAs">متصل عبر Tailscale باسم %1$s</string>
     <string name="settingsDevicesRemoveAway">إزالة %1$s؟ حالته: %2$s.</string>

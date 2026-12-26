@@ -4495,7 +4495,6 @@
     <string name="phoneSessionRequestRefused">コンピューターはこのリクエストを拒否しました。</string>
     <string name="phoneSessionUpdateComputer">変更を行うには、コンピューターの Miko Crew をアップデートしてください。</string>
     <string name="phoneSessionUpdatePhone">変更を行うには、このスマートフォンの Miko Crew をアップデートしてください。</string>
-    <string name="phoneSettingsAppStore">App Store の Miko Crew</string>
     <string name="phoneSettingsAppearance">外観</string>
     <string name="phoneSettingsApprovalCode">コード %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">コードが異なる場合は、そこで「今はしない」を選んでください。</string>
@@ -6283,10 +6282,8 @@
     <string name="settingsDevicesPanelCopyCommand">コマンドをコピー</string>
     <string name="settingsDevicesPanelCopyLink">リンクをコピー</string>
     <string name="settingsDevicesPanelLinkLabel">新しいリンク</string>
-    <string name="settingsDevicesPanelPhoneAppScan">iPhone・iPad のカメラでこのコードを読み取ると、App Store で Miko Crew を入手できます。</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">スマートフォンのカメラでコードを読み取ると Miko Crew を入手できます。iPhone・iPad は App Store、Android スマートフォンは Google Play です。</string>
-    <string name="settingsDevicesPanelPhoneAppStore">iPhone・iPad 版の Miko Crew は App Store で入手できます。</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Android スマートフォン版の Miko Crew は Google Play で入手できます。</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Android 用の Miko Crew をダウンロードします。</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Android スマートフォンのカメラでこのコードを読み取り、Miko Crew をダウンロードします。</string>
     <string name="settingsDevicesPanelPhoneHaveApp">アプリを入手済み</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">スマートフォンに Miko Crew がすでに入っている場合は、「アプリを入手済み」を押してください。</string>
     <string name="settingsDevicesPanelPhoneLabel">新しいリンク · スマートフォン</string>
@@ -6298,9 +6295,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">作業を実行するユーザーで Windows にサインインし、そこで Miko Crew をインストールしてから、PowerShell でこれを一度だけ実行してください。</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">参加したと表示されたら、元のユーザーに戻ってください。</string>
     <string name="settingsDevicesPanelWorkOnly">作業を引き受けるだけで、一等航海士は操作できないコンピューターを追加します。</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">スマートフォンのカメラでこのコードを読み取ると、App Store の Miko Crew が開きます</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">このコードを読み取って Android 用の Miko Crew をダウンロード</string>
     <string name="settingsDevicesPhoneCodeLabel">スマートフォンの Miko Crew でこのコードを読み取ってください</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">スマートフォンのカメラでこのコードを読み取ると、Google Play の Miko Crew が開きます</string>
     <string name="settingsDevicesPreferredAddress">優先アドレス</string>
     <string name="settingsDevicesReachedTailscaleAs">Tailscale 経由で %1$s として接続</string>
     <string name="settingsDevicesRemoveAway">%1$s を削除しますか？現在 %2$s です。</string>

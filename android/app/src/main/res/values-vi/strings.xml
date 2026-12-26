@@ -4495,7 +4495,6 @@
     <string name="phoneSessionRequestRefused">Máy tính của bạn đã từ chối yêu cầu này.</string>
     <string name="phoneSessionUpdateComputer">Cập nhật Miko Crew trên máy tính của bạn để thực hiện thay đổi.</string>
     <string name="phoneSessionUpdatePhone">Cập nhật Miko Crew trên điện thoại này để thực hiện thay đổi.</string>
-    <string name="phoneSettingsAppStore">Miko Crew trên App Store</string>
     <string name="phoneSettingsAppearance">Giao diện</string>
     <string name="phoneSettingsApprovalCode">Mã %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">Nếu hai mã khác nhau, hãy chọn Để sau ở đó.</string>
@@ -6283,10 +6282,8 @@
     <string name="settingsDevicesPanelCopyCommand">Sao chép lệnh</string>
     <string name="settingsDevicesPanelCopyLink">Sao chép liên kết</string>
     <string name="settingsDevicesPanelLinkLabel">Liên kết mới</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Quét mã này bằng camera của iPhone hoặc iPad để tải Miko Crew từ App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Quét một mã bằng camera điện thoại để tải Miko Crew: App Store cho iPhone hoặc iPad, Google Play cho điện thoại Android.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Tải Miko Crew cho iPhone và iPad trên App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Tải Miko Crew cho điện thoại Android trên Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Tải Miko Crew cho Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Quét mã này bằng camera điện thoại Android để tải Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">Tôi đã có ứng dụng</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">Nếu điện thoại đã có Miko Crew, hãy nhấn Tôi đã có ứng dụng.</string>
     <string name="settingsDevicesPanelPhoneLabel">Liên kết mới · một điện thoại</string>
@@ -6298,9 +6295,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Đăng nhập Windows dưới tên người dùng sẽ chạy công việc, cài Miko Crew ở đó, rồi chạy lệnh này một lần trong PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Chuyển lại khi màn hình báo đã tham gia.</string>
     <string name="settingsDevicesPanelWorkOnly">Thao tác này thêm một máy tính chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Quét mã này bằng camera điện thoại để mở Miko Crew trên App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Quét mã này để tải Miko Crew cho Android</string>
     <string name="settingsDevicesPhoneCodeLabel">Quét mã này bên trong Miko Crew trên điện thoại của bạn</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Quét mã này bằng camera điện thoại để mở Miko Crew trên Google Play</string>
     <string name="settingsDevicesPreferredAddress">Địa chỉ ưu tiên</string>
     <string name="settingsDevicesReachedTailscaleAs">đã kết nối qua Tailscale với tên %1$s</string>
     <string name="settingsDevicesRemoveAway">Gỡ bỏ %1$s? Máy hiện %2$s.</string>

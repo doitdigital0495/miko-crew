@@ -31,6 +31,10 @@ on:
         description: Run the emulator journeys; off runs only the build, JVM tests and pictures
         type: boolean
         default: true
+      hosted_preflight:
+        description: Check emulator boot, APK installation, and Google Play services before the isolated push journey
+        type: boolean
+        default: false
       base:
         description: Comparison ref for an affected request
         type: string
@@ -59,7 +63,7 @@ permissions:
 
 # A request on a branch cancels the same branch's older request of the same selection; a call runs in its own group.
 concurrency:
-  group: ${{ github.workflow == 'android' && format('android-{0}-{1}-{2}-{3}', github.ref, inputs.affected, inputs.parts, inputs.journeys) || format('android-{0}', github.run_id) }}
+  group: ${{ github.workflow == 'android' && format('android-{0}-{1}-{2}-{3}-{4}', github.ref, inputs.affected, inputs.parts, inputs.journeys, inputs.hosted_preflight) || format('android-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.workflow == 'android' && github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -138,7 +142,7 @@ jobs:
       # run. Only a request started on this fork's own android workflow keeps it: github.workflow is the caller's name
       # in a called run, so the cache fill, batch checks, contributor checks and Play release checks keep nothing.
       # The hash is written beside it so a copy can be checked after download. android/app/debug.keystore signs it,
-      # the certificate the app's card alerts depend on.
+      # not the private release certificate. This artifact cannot update the released app.
       - name: Keep the installable app and its SHA-256
         if: ${{ github.workflow == 'android' && github.event_name == 'workflow_dispatch' && github.repository == 'doitdigital0495/miko-crew' }}
         run: |
@@ -195,7 +199,7 @@ jobs:
           if-no-files-found: ignore
 
   request:
-    if: ${{ inputs.journeys }}
+    if: ${{ inputs.journeys || inputs.hosted_preflight }}
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -281,8 +285,8 @@ jobs:
       - id: choose
         env:
           BASE: ${{ inputs.base || 'origin/main' }}
-          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected }}
-          PARTS: ${{ github.event_name == 'workflow_dispatch' && inputs.parts || '' }}
+          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && !inputs.hosted_preflight }}
+          PARTS: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted_preflight && 'push') || (github.event_name == 'workflow_dispatch' && inputs.parts) || '' }}
         run: |
           if [ "$AFFECTED" = "true" ]; then
             node scripts/affected-android.ts --base "$BASE" --affected --parts "$PARTS"
@@ -345,6 +349,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         env:
           CLASSES: ${{ matrix.classes }}
+          ANDROID_HOSTED_PREFLIGHT: ${{ github.event_name == 'workflow_dispatch' && inputs.hosted_preflight }}
         with:
           api-level: ${{ matrix.api || 36 }}
           target: google_apis

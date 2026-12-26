@@ -4773,7 +4773,6 @@
     <string name="phoneSessionRequestRefused">Tu computadora rechazó esta solicitud.</string>
     <string name="phoneSessionUpdateComputer">Actualiza Miko Crew en tu computadora para hacer cambios.</string>
     <string name="phoneSessionUpdatePhone">Actualiza Miko Crew en este teléfono para hacer cambios.</string>
-    <string name="phoneSettingsAppStore">Miko Crew en el App Store</string>
     <string name="phoneSettingsAppearance">Apariencia</string>
     <string name="phoneSettingsApprovalCode">Código %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">Si los códigos no coinciden, elige Ahora no allí.</string>
@@ -6681,10 +6680,8 @@
     <string name="settingsDevicesPanelCopyCommand">Copiar comando</string>
     <string name="settingsDevicesPanelCopyLink">Copiar enlace</string>
     <string name="settingsDevicesPanelLinkLabel">Enlace nuevo</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Escanea este código con la cámara de un iPhone o iPad para conseguir Miko Crew en el App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Escanea un código con la cámara de tu teléfono para conseguir Miko Crew: en el App Store para un iPhone o iPad, en Google Play para un teléfono Android.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Consigue Miko Crew para iPhone y iPad en el App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Consigue Miko Crew para teléfonos Android en Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Descarga Miko Crew para Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Escanea este código con la cámara de tu teléfono Android para descargar Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">Ya tengo la app</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">Si ya tienes Miko Crew en tu teléfono, pulsa Ya tengo la app.</string>
     <string name="settingsDevicesPanelPhoneLabel">Enlace nuevo · un teléfono</string>
@@ -6696,9 +6693,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Inicia sesión en Windows con el usuario que debe ejecutar el trabajo, instala Miko Crew allí y ejecuta esto una vez en PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Vuelve a tu usuario cuando diga que se unió.</string>
     <string name="settingsDevicesPanelWorkOnly">Agrega una computadora que solo acepta trabajo y no puede controlar a tu primer oficial.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Escanea este código con la cámara de tu teléfono para abrir Miko Crew en el App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Escanea este código para descargar Miko Crew para Android</string>
     <string name="settingsDevicesPhoneCodeLabel">Escanea este código dentro de Miko Crew en tu teléfono</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Escanea este código con la cámara de tu teléfono para abrir Miko Crew en Google Play</string>
     <string name="settingsDevicesPreferredAddress">Dirección preferida</string>
     <string name="settingsDevicesReachedTailscaleAs">conectado por Tailscale como %1$s</string>
     <string name="settingsDevicesRemoveAway">¿Quitar %1$s? Está %2$s.</string>

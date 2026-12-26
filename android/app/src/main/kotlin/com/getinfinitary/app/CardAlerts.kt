@@ -22,9 +22,11 @@ import com.getinfinitary.kit.PhonePushRelay
 import com.getinfinitary.kit.PhonePushSeal
 import com.getinfinitary.kit.PhonePushShown
 import com.getinfinitary.kit.PhonePushes
+import com.getinfinitary.kit.PhoneTailscaleProxy
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight
 import com.google.android.gms.tasks.Task
+import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -39,6 +41,7 @@ class CardAlerts(private val context: Context) {
     private val answers = context.getSharedPreferences("card-alerts", Context.MODE_PRIVATE)
     private val store = CardAlertStore(context.noBackupFilesDir)
     private val relay = PhonePushRelay()
+    var relayProxy: suspend () -> PhoneTailscaleProxy? = { null }
 
     /** Android 13's own question, which only a window can ask; MainActivity sets it while it is created. */
     var asker: (suspend () -> Boolean)? = null
@@ -53,7 +56,7 @@ class CardAlerts(private val context: Context) {
             else -> PhonePushPermission.Off
         }
 
-        override fun available(): Boolean = standIn != null || !isolated &&
+        override fun available(): Boolean = standIn != null || !isolated && FirebaseApp.getApps(context).isNotEmpty() &&
             GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS
 
         override suspend fun askPermission(): Boolean {
@@ -74,13 +77,17 @@ class CardAlerts(private val context: Context) {
         }
 
         override suspend fun dropToken() {
-            if (standIn != null || isolated) return
+            if (standIn != null || !available()) return
             val messaging = FirebaseMessaging.getInstance()
             messaging.isAutoInitEnabled = false
             messaging.deleteToken().awaited()
         }
 
-        override suspend fun post(path: String, body: String): Int? = standIn?.post?.invoke(path, body) ?: relay.post(path, body)
+        override suspend fun post(path: String, body: String): Int? {
+            standIn?.let { return it.post(path, body) }
+            if (isolated) return null
+            return relay.post(path, body, relayProxy())
+        }
 
         override fun load(): PhonePushHeld? = store.read()
 

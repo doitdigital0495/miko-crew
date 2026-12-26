@@ -645,7 +645,6 @@
   "phoneSessionRequestRefused": "Tu computadora rechazó esta solicitud.",
   "phoneSessionUpdateComputer": "Actualiza Miko Crew en tu computadora para hacer cambios.",
   "phoneSessionUpdatePhone": "Actualiza Miko Crew en este teléfono para hacer cambios.",
-  "phoneSettingsAppStore": "Miko Crew en el App Store",
   "phoneSettingsAppearance": "Apariencia",
   "phoneSettingsApprovalCode": "Código {code}",
   "phoneSettingsApprovalCodesDiffer": "Si los códigos no coinciden, elige Ahora no allí.",

@@ -352,8 +352,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   /** Whether the policy still admits a device's connection, in its role once welcomed. */
   const admitted = (client: Client): boolean => {
     if (client.local) return true;
-    const phone = isPhone({ system: devices.systemOf(client.device.id) ?? client.helloSystem });
-    const device = { phone, onThisMac: client.device.onThisMac };
+    const system = devices.systemOf(client.device.id) ?? client.helloSystem;
+    if (options.androidOnly && (system === "ios" || client.helloSystem === "ios")) return false;
+    const device = { phone: isPhone({ system }), onThisMac: client.device.onThisMac };
     return client.role
       ? allowListAdmits(allows, { ...device, role: client.role, route: client.reached })
       : remoteMayConnect(allows, { ...device, kind: client.device.kind }, client.reached);

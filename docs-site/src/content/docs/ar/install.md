@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "adb87bda3fb81720"
+    "a5068cc8e3a43efa"
   "#on-a-mac":
     "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
     "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
+  "#on-android":
+    "1c48a3f0687b7ddf"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
     "d2ffca160c1f3265"
 title: التثبيت
-description: نزّل الإصدار المستقر من Miko Crew لـ Mac أو Linux أو Windows، أو احصل عليه لـ iPhone وiPad من App Store.
+description: ثبّت Miko Crew على Mac أو Linux أو Windows أو Android.
 ---
 
 نزّل الإصدار المستقر من Miko Crew لـ [Mac](https://getinfinitary.com/downloads/#macos) أو [Linux](https://getinfinitary.com/downloads/#linux) أو [Windows](https://getinfinitary.com/downloads/#windows).
@@ -51,11 +51,9 @@ Miko Crew لـ Windows إصدار تجريبي.
 يثبّت المثبّت Miko Crew لك وحدك، ويضيفه إلى قائمة ابدأ ويفتحه.
 إذا لم يكن على حاسوبك Git for Windows، يعرض Miko Crew تثبيته عند أول تشغيل، لأن طاقمك يحتاج إليه.
 
-## على iPhone وiPad {#on-iphone-and-ipad}
+## على Android {#on-android}
 
-احصل على Miko Crew لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
-انظر [iPhone وiPad](/ar/iphone-and-ipad/) لتعرف كيف تنضم إلى حاسوبك.
+[Miko Crew على Android](/ar/iphone-and-ipad/)
 
 ## ما تحتاج إليه {#what-you-need}
 

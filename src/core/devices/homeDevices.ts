@@ -417,6 +417,8 @@ export async function startHomeDevices(options: {
   const firewall = ownFirewallLook();
   const devices = new DevicePairing({
     dir: paths.devicesDir,
+    // Existing iOS compatibility journeys use an isolated home and a stand-in relay.
+    androidOnly: !(standIns.isolatedResources && standIns.pushRelayUrl),
     remoteAccessDisabled,
     remoteAllows,
     computer,

@@ -76,10 +76,8 @@ extension PhoneJourney {
         XCTAssertFalse(app.buttons["phone-settings-integrations"].exists, "The sample shows only this phone's own pages")
         tapOnPhone(general)
         XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-7401's approved plan, piece 6: General links the live App Store listing in the phone's words.
-        let appStore = app.links["app-store"]
-        XCTAssertTrue(appStore.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(appStore.label, "Miko Crew on the App Store")
+        // The fork no longer offers the upstream iPhone app.
+        XCTAssertFalse(app.links["app-store"].exists)
         picture("sample-settings-general")
         // The approved plan: every control works from the keyboard. With no update offered, Return on General opens the
         // privacy policy in the browser, with nothing focused first. That visits the public policy page, which only an

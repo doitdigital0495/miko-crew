@@ -59,7 +59,7 @@ jobs:
   resolve:
     name: Manual request · Resolve fork release inputs
     # A publish builds nothing: every job behind this one is skipped with it.
-    if: ${{ inputs.mode != 'publish' }}
+    if: ${{ inputs.mode == 'dry-run' || (inputs.mode == 'build' && github.ref == 'refs/heads/main' && github.repository == 'doitdigital0495/miko-crew') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -252,11 +252,7 @@ jobs:
       # passes no release version.
       update_check: true
 
-  # The Android app (docs/android.md, "Fork releases"): the release build, not
-  # debuggable and shrunk by R8, versioned from the release and signed with the
-  # public debug key every debug build carries, so a phone that joined with the
-  # first file keeps its join and its card alerts when it updates. The checks
-  # run the workflow's own tooling on the built file, never the source's copy.
+  # Hosted runners compile and test the app, but never receive the release key.
   android:
     name: Manual request · Build and check the Android release app
     needs: [resolve]
@@ -281,7 +277,6 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            android/app/debug.keystore
             scripts/android-alignment.ts
             scripts/fork-release.ts
             scripts/name-rules.ts
@@ -322,48 +317,61 @@ jobs:
         name: Work out the version code
         run: echo "version_code=$(node .release-tooling/scripts/fork-release.ts android-version-code --version "$VERSION")" >> "$GITHUB_OUTPUT"
 
+      - name: Require Firebase configuration for a release
+        if: ${{ needs.resolve.outputs.mode == 'build' }}
+        run: |
+          set -euo pipefail
+          resources=android/app/src/main/res/values/firebase.xml
+          for name in google_app_id google_api_key project_id gcm_defaultSenderId; do
+            grep -q "name=\"$name\"[^>]*>[^<][^<]*</string>" "$resources" || {
+              echo "The release has no Firebase resource $name." >&2
+              exit 1
+            }
+          done
+          if grep -q '<string name="project_id"[^>]*>infinitary-9707c</string>' "$resources"; then
+            echo 'The release must use the fork Firebase project.' >&2
+            exit 1
+          fi
+
       - name: Build the release app
         working-directory: android
         env:
           VERSION_CODE: ${{ steps.code.outputs.version_code }}
-        run: ./gradlew --stacktrace :app:assembleRelease "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$VERSION" -Pmikocrew.signWith=debug
+        run: ./gradlew --stacktrace :app:assembleRelease "-Pmikocrew.versionCode=$VERSION_CODE" "-Pmikocrew.versionName=$VERSION"
 
       - name: Check the built file
         run: |
           set -euo pipefail
-          node .release-tooling/scripts/fork-release.ts check-android \
-            --apk android/app/build/outputs/apk/release/app-release.apk \
-            --version "$VERSION" \
-            --keystore .release-tooling/android/app/debug.keystore \
-            --mapping android/app/build/outputs/mapping/release/mapping.txt
-          node .release-tooling/scripts/android-alignment.ts android/app/build/outputs/apk/release/app-release.apk
+          node .release-tooling/scripts/android-alignment.ts android/app/build/outputs/apk/release/app-release-unsigned.apk
           # An old name nobody allowed fails the build (docs/fork-brand.md, "The packed check").
-          node .release-tooling/scripts/packed-names.ts android/app/build/outputs/apk/release/app-release.apk
+          node .release-tooling/scripts/packed-names.ts android/app/build/outputs/apk/release/app-release-unsigned.apk
 
       - id: keep
-        name: Name the file for the release
+        name: Keep the unsigned APK and R8 mapping
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/fork-android"
-          cp android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/fork-android/infinitary-${VERSION}-android.apk"
-          echo "sha256=$(sha256sum "$RUNNER_TEMP/fork-android/infinitary-${VERSION}-android.apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          out="$RUNNER_TEMP/fork-android-unsigned"
+          mkdir -p "$out"
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk "$out/unsigned.apk"
+          cp android/app/build/outputs/mapping/release/mapping.txt "$out/mapping.txt"
+          echo "sha256=$(sha256sum "$out/unsigned.apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload the Android release app
+      - name: Upload unsigned Android release inputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: android-release-app
-          path: ${{ runner.temp }}/fork-android/
+          name: android-release-unsigned
+          path: ${{ runner.temp }}/fork-android-unsigned/
           if-no-files-found: error
           retention-days: 3
 
-  # The phone that joined with the first file keeps its join when this release's
-  # file installs over it, on an emulator (docs/android.md, "Fork releases").
-  # The file checked is the one the release ships, downloaded from the build job.
+  # The update journey signs the actual unsigned release bytes and the first APK with a disposable key.
   android-update:
     name: Manual request · Update the Android app from the first file (emulator)
     needs: [resolve, android]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      sha256: ${{ steps.test-sign.outputs.sha256 }}
     env:
       VERSION: ${{ needs.resolve.outputs.version }}
     steps:
@@ -414,16 +422,40 @@ jobs:
           mkdir -p "$home"
           HOME="$home" pnpm install --frozen-lockfile --store-dir "$(pnpm store path --silent)"
 
-      # The first file is the debug app with version code 1, which android.yml also keeps.
+      - name: Make a disposable update test key
+        run: |
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/android-test.p12" \
+            -storepass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Miko Crew update test'
+
       - name: Build the first file and its journey tests
         working-directory: android
+        env:
+          MIKO_ANDROID_TEST_KEYSTORE: ${{ runner.temp }}/android-test.p12
         run: ./gradlew --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
 
-      - name: Fetch the Android release app
+      - name: Fetch unsigned Android release inputs
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: android-release-app
-          path: ${{ runner.temp }}/fork-android
+          name: android-release-unsigned
+          path: ${{ runner.temp }}/fork-android-unsigned
+
+      - id: test-sign
+        name: Sign and check the isolated update candidate
+        env:
+          UNSIGNED_SHA256: ${{ needs.android.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/fork-android-unsigned"
+          (cd "$inputs" && printf '%s  unsigned.apk\n' "$UNSIGNED_SHA256" | sha256sum -c -)
+          tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          out="$RUNNER_TEMP/fork-android"
+          mkdir -p "$out"
+          apk="$out/miko-crew-$VERSION-android.apk"
+          key="$RUNNER_TEMP/android-test.p12"
+          "$tool" sign --ks "$key" --ks-pass pass:android --out "$apk" "$inputs/unsigned.apk"
+          cert=$(keytool -exportcert -keystore "$key" -storepass android -alias androiddebugkey | sha256sum | cut -d' ' -f1)
+          node scripts/fork-release.ts check-android --apk "$apk" --version "$VERSION" --certificate "$cert" --mapping "$inputs/mapping.txt"
+          echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Join with the first file, then update to the release app
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
@@ -432,7 +464,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: node scripts/android-update-check.ts --first android/app/build/outputs/apk/debug/app-debug.apk --tests android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk --release "$RUNNER_TEMP/fork-android/infinitary-$VERSION-android.apk" --version "$VERSION" --pictures "$RUNNER_TEMP/android-update-pictures"
+          script: node scripts/android-update-check.ts --first android/app/build/outputs/apk/debug/app-debug.apk --tests android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk --release "$RUNNER_TEMP/fork-android/miko-crew-$VERSION-android.apk" --version "$VERSION" --pictures "$RUNNER_TEMP/android-update-pictures"
 
       - name: Keep the pictures of the updated app
         if: ${{ !cancelled() }}
@@ -442,6 +474,80 @@ jobs:
           path: ${{ runner.temp }}/android-update-pictures/
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Keep the dry-run Android APK
+        if: ${{ needs.resolve.outputs.mode == 'dry-run' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-release-app
+          path: ${{ runner.temp }}/fork-android/
+          retention-days: 3
+          if-no-files-found: error
+
+  android-sign:
+    name: Manual request · Verify the privately signed Android release app
+    needs: [resolve, android, android-update, android-checks]
+    if: ${{ needs.resolve.outputs.mode == 'build' && github.ref == 'refs/heads/main' && github.repository == 'doitdigital0495/miko-crew' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha256: ${{ steps.verify.outputs.sha256 }}
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+
+      - name: Fetch checked unsigned Android release inputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: android-release-unsigned
+          path: ${{ runner.temp }}/fork-android-unsigned
+
+      - id: verify
+        name: Match the offline-signed APK to this build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_COMMIT: ${{ needs.resolve.outputs.source_commit }}
+          UNSIGNED_SHA256: ${{ needs.android.outputs.sha256 }}
+          EXPECTED_CERTIFICATE: ${{ vars.MIKO_ANDROID_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/fork-android-unsigned"
+          (cd "$inputs" && printf '%s  unsigned.apk\n' "$UNSIGNED_SHA256" | sha256sum -c -)
+          [[ "$EXPECTED_CERTIFICATE" =~ ^[0-9a-f]{64}$ ]]
+          public_debug=$(keytool -exportcert -keystore android/app/debug.keystore -storepass android -alias androiddebugkey | sha256sum | cut -d' ' -f1)
+          if [[ "$EXPECTED_CERTIFICATE" == "$public_debug" ]]; then
+            echo 'The release certificate cannot be the public debug certificate.' >&2
+            exit 1
+          fi
+          out="$RUNNER_TEMP/fork-android"
+          mkdir -p "$out"
+          name="miko-crew-$VERSION-android.apk"
+          # A staging draft is not a release. No job in this workflow can reach the private signer.
+          asset=$(gh api --paginate "repos/$REPOSITORY/releases?per_page=100" | jq -ser \
+            --arg tag "android-input-$VERSION" --arg commit "$SOURCE_COMMIT" --arg name "$name" \
+            '[.[][] | select(.tag_name == $tag and .draft and .target_commitish == $commit) | .assets[] | select(.name == $name and .state == "uploaded") | .id] | if length == 1 then .[0] else error("No single offline-signed draft asset for this source and version") end')
+          apk="$out/$name"
+          gh api -H 'Accept: application/octet-stream' "repos/$REPOSITORY/releases/assets/$asset" > "$apk"
+          node scripts/fork-release.ts check-android --apk "$apk" --version "$VERSION" --certificate "$EXPECTED_CERTIFICATE" --mapping "$inputs/mapping.txt"
+          python3 infra/android-signing/compare-apks.py "$inputs/unsigned.apk" "$apk"
+          echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the checked offline-signed APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-release-app
+          path: ${{ runner.temp }}/fork-android/
+          retention-days: 3
+          if-no-files-found: error
 
   # Every part of the Android check at the release's source, journeys included,
   # as the Play release's lane runs them.
@@ -458,10 +564,10 @@ jobs:
 
   assemble:
     name: Manual request · Assemble fork release bundle
-    needs: [resolve, linux, windows, windows-update, android, android-update, android-checks]
+    needs: [resolve, linux, windows, windows-update, android, android-update, android-checks, android-sign]
     # The update check is skipped, not failed, while the fork has no clean
     # Windows 11 runner; a skipped need would otherwise skip this job too.
-    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.android-update.result == 'success' && needs.android-checks.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.windows-update.result) }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.android-update.result == 'success' && needs.android-checks.result == 'success' && (needs.android-sign.result == 'success' || (needs.resolve.outputs.mode == 'dry-run' && needs.android-sign.result == 'skipped')) && contains(fromJSON('["success","skipped"]'), needs.windows-update.result) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -531,10 +637,10 @@ jobs:
       - name: Verify downloaded Android app against the build job's SHA-256
         env:
           VERSION: ${{ needs.resolve.outputs.version }}
-          ANDROID_SHA256: ${{ needs.android.outputs.sha256 }}
+          ANDROID_SHA256: ${{ (needs.resolve.outputs.mode == 'build' && needs.android-sign.outputs.sha256) || needs.android-update.outputs.sha256 }}
         run: |
           set -euo pipefail
-          (cd "$RUNNER_TEMP/fork-android" && printf '%s  %s\n' "$ANDROID_SHA256" "infinitary-${VERSION}-android.apk" | sha256sum -c -)
+          (cd "$RUNNER_TEMP/fork-android" && printf '%s  %s\n' "$ANDROID_SHA256" "miko-crew-${VERSION}-android.apk" | sha256sum -c -)
 
       - name: Assemble downloads tree, feed, manifest, and SHA256SUMS
         env:
@@ -566,7 +672,7 @@ jobs:
             --appimage "$RUNNER_TEMP/fork-linux-packages/infinitary-${VERSION}-linux-x86_64.AppImage" \
             --windows-exe "$RUNNER_TEMP/fork-windows-installer/Infinitary-${VERSION}-windows-x64-setup.exe" \
             --windows-zip "$RUNNER_TEMP/fork-windows-installer/Infinitary-${VERSION}-windows-x64.zip" \
-            --android-apk "$RUNNER_TEMP/fork-android/infinitary-${VERSION}-android.apk" \
+            --android-apk "$RUNNER_TEMP/fork-android/miko-crew-${VERSION}-android.apk" \
             --fork-commits-file "$RUNNER_TEMP/fork-release-commits/fork-commits.txt" \
             --build-run-id "$BUILD_RUN_ID" \
             --build-run-attempt "$BUILD_RUN_ATTEMPT" \
@@ -646,7 +752,7 @@ jobs:
             "$OUT/infinitary-${VERSION}-linux-x86_64.AppImage" \
             "$OUT/${BRAND_FILE_STEM}-${VERSION}-windows-x64-setup.exe" \
             "$OUT/${BRAND_FILE_STEM}-${VERSION}-windows-x64.zip" \
-            "$OUT/infinitary-${VERSION}-android.apk" \
+            "$OUT/miko-crew-${VERSION}-android.apk" \
             "$OUT/infinitary-${VERSION}-downloads.tar.gz" \
             "$OUT/infinitary-builds.json" \
             "$OUT/fork-release-manifest.json" \

@@ -1,13 +1,13 @@
 # Miko Crew on Android
 
-The Android app is the second phone app beside the iPhone and iPad app (`docs/ios.md`), built from INF-10335's approved plan.
+Android is the fork's supported phone app. The retained iOS source serves compatibility work and isolated tests, not the fork's live phone route.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
 The parity ledger at the end of this page names, for every part of the iPhone's check, its Android journey or the phase that builds it.
 
 Each piece of this work is either an app change, which every Miko Crew user meets, or a repo rule, which changes only how this project is built, checked and released.
 The Android app, the desktop's knowledge of an Android phone and the phone generators' Android outputs are app changes.
-The written rules, the Android lane in CI and the Play release workflow are repo rules.
+The written rules, the Android lane in CI and the private signing workflow are repo rules.
 
 ## The rules both phone apps keep
 
@@ -330,9 +330,11 @@ Update asks first, naming the running work that finishes before the restart; a p
 
 ### Card alerts
 
-A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed end to end as the iPhone's card pushes are (`docs/phone-push.md`, "An Android phone"; `docs/ios.md`, "Card pushes").
+A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed for that phone (`docs/phone-push.md`, "An Android phone").
 The app carries `firebase-messaging` alone, with no Analytics: its public Firebase config is in `res/values/firebase.xml`, as the google-services plugin would write it, so Firebase starts with no network call, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
-The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
+Before cutting a release, restrict the API key to package `com.mikocrew.app`, the private release signing certificate and the Firebase Installations and FCM registration APIs.
+The home relay is private to the tailnet; a phone using in-app Tailscale reaches it through its existing SOCKS socket and still verifies HTTPS.
+A development APK with no owned Firebase configuration can join but does not register for alerts.
 
 - **The ask.**
   The first welcome from a computer that takes alerts shows one sentence, naming Google as the relay's way to the phone; Turn on then asks Android's own question on Android 13 and later, once.
@@ -467,82 +469,25 @@ It takes no time from the phone Macs, and Android jobs never go to their queues.
 `android/**` stays out of the desktop's branch check and `main`'s full check, as `ios/**` does.
 The swept batch runs the logic tests and pictures when a batch member changes `android/` or a phone generator; journeys stay on request.
 How a task requests it and how its journeys are chosen is `docs/testing.md`'s, "The Android check on request".
-
-## Releases on Google Play
-
-`.github/workflows/android-release.yml` is dispatched from merged `main` with a numeric Android `version`, such as `0.1.0`; a dispatch from a branch is refused before anything is built.
-Every job runs on GitHub's free `ubuntu-24.04` runners and checks out the commit the dispatch recorded; none takes a Mac.
-The version code is the workflow's run number, so every upload has a new one, and Play refuses a version code it already holds.
-A rerun of an upload is refused, as `ios-release.yml` refuses one, by the bundle job itself before it lays out the upload key, since rerunning failed jobs keeps the first attempt's request checks.
-An upload whose outcome is unknown is never sent again: Play Console's internal track shows what it holds, and a new request uploads under a new version code.
-`scripts/android-release.ts` runs each step.
-
-An upload runs four jobs in order, each only after the one before passed:
-
-1. **Android checks.**
-   The whole Android lane, `android.yml`, at the recorded commit, with every emulator journey part.
-2. **The bundle.**
-   `:app:bundleRelease` builds the release app bundle with R8 in full mode and resource shrinking, and with the Baseline Profiles the libraries ship, such as Compose's, and the app's own once it writes one.
-   The build signs it with the upload key, and a check refuses a bundle that `jarsigner` does not verify, or one without a Baseline Profile or the R8 mapping Play needs to read its crash reports.
-   Gradle Play Publisher then uploads it to Play's internal track through the service account.
-   The signed bundle is kept as the run's artifact for 14 days; it holds no secret.
-3. **The internal track.**
-   The job reads Play's internal track back and passes only when it holds the build's version code in a completed release.
-   Play offers no API for the pre-launch report, so the run's summary says where to read it: Play Console, Test and release, Pre-launch report, about an hour after the upload.
-4. **The tag.**
-   The build's source commit is tagged `android-v<version>`, apart from the desktop's `v<version>` and the iPhone's `phone-v<version>`, as "The phone's tag" in `docs/ios.md` says; it is the only job whose token may write.
-
-Play App Signing holds the key the installed app is signed with, so the upload key only proves that an upload came from this project, and Google can replace a lost one.
-The upload key and the service account's key are kept in Miko Crew's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, internal track and move jobs name it, and the bundle job reads `main`'s Gradle cache without writing one.
-
-A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
-Each move asks the captain first, as TestFlight's external groups and the App Store do.
-The move job checks the listing, publishes it from `packaging/play-store/` and moves the build in one committed edit; Play reviews the build before testers or people get it.
-The closed test's testers are the people from issue #201, as a Google Group the crew makes and adds to the closed track in Play Console in the task's browser, after the captain signs in and on their yes.
-
-A view-breaking desktop release waits for the Android build as well as the iPhone's (`docs/alpha.md`, "The phone goes first").
-
-### The one-time Play setup
-
-The crew does the setup after merge; the captain gives only the sign-ins and the consents each step names.
-
-1. The captain signs in to Play Console and Google Cloud in the task's browser.
-2. In Play Console, the crew creates the app **Miko Crew** with the package `com.getinfinitary.app`, and accepts Play App Signing on the captain's yes.
-3. The crew makes the upload key, a PKCS #12 keystore whose one key has the alias `upload` and the same password as the store, inside an `infinitary-secrets-axi bring` run, which keeps the keystore and its password in Miko Crew's Secrets without any agent seeing them.
-4. In Google Cloud, the crew makes a service account and keeps its JSON key in Secrets the same way, then invites it in Play Console's Users and permissions for this app only, allowed to release to testing tracks and production and to manage the store presence, since a move publishes the listing.
-5. On the repository, the crew creates the `android-release` environment through GitHub's API, allows deployments only from `main`, and sets `ANDROID_UPLOAD_KEYSTORE` (the keystore in base64), `ANDROID_UPLOAD_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON` from Secrets with `infinitary-secrets-axi inject`.
-6. Play takes a new app's first bundle only from Play Console: the crew dispatches with `hand_upload`, which builds, checks and keeps the signed bundle without sending it, and uploads that bundle to the internal track in the task's browser.
-   Every later upload goes through the workflow.
-7. Once Play App Signing holds the app's signing key, the crew downloads its certificates from Play Console's App signing page and adds each one's SHA-1, beside the debug certificate's, to the Firebase Android API key's Android app restriction in Google Cloud's Credentials page, so builds Play signs get FCM tokens ("Card alerts").
-   A quantum-ready signing key brings more than one: the deployment certificate, which the Digital Asset Links snippet names, and the hybrid key's classical and post-quantum certificates.
-
-### The listing
-
-`packaging/play-store/` keeps the store listing in the layout Gradle Play Publisher reads: each catalog language's title, short description and full description, and the icon and feature graphic.
-`packaging/play-store/README.md` says where each part comes from.
-A move refuses a listing with fewer than two phone screenshots; they join the listing with the Phase 1 screens.
-Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
+For a no-secret hosted preflight, manually dispatch `android.yml` with `hosted_preflight` on. It verifies boot, installation and the installed app's Google Play services status before running the push journey against its local stand-in. The hosted runner does not join the tailnet or reach the real relay; only a phone on that network can prove real FCM delivery, withdrawal and notification after a relay restart.
 
 ## Fork releases
 
-This fork carries the app in every release (`docs/alpha.md`, "Fork releases"; repo rule, fork only: no other Miko Crew user's app or release changes).
-Each build's `android` job runs the release type, not debuggable and shrunk by R8, from the release's source commit on `ubuntu-24.04`.
-Its version name is the release's version, such as `0.8.19-alpha.9001`.
-Its version code is `androidVersionCode` in `scripts/fork-release.ts`: major, minor, patch and the fork alpha's place in its range worked into one number, so it rises with every release, 0.8.19-alpha.9001 being 8019001, and stays above the 1 of the first file, which `android.yml` builds.
-Android installs an update only over a lower version code, and the number stays below Google Play's ceiling of 2,100,000,000 up to version 20.99.999.
-The build passes `-Pmikocrew.signWith=debug`, which signs the release type with `android/app/debug.keystore`, the public key every debug build carries, so a phone that joined with the first file updates over it without removing the app, keeps its join and keeps its card alerts, whose API key accepts that one certificate ("Card alerts").
-The cost is that the key is public: anyone could sign an app that installs over this one, so an update comes only from the home's own address.
-A private key of our own would need the phone to remove the app and join again once, and would stop card alerts until the API key lists it.
-Play's upload key signs nothing here, and the file is never uploaded to Play.
+**App change.** The home feed serves the privately signed APK at `/android/miko-crew.apk` over the tailnet. The Android package is `com.mikocrew.app`.
+It installs beside the older app; join again once in the new app. Later APKs install over the new app and keep its join when their package and certificate match and the version code increases.
+Settings → Devices and `infinitary link --phone` offer the same APK. The fork does not offer an iPhone join or an App Store link.
 
-Before the file joins the release, the workflow's own copy of `scripts/fork-release.ts check-android` reads it with the SDK's `aapt2` and `apksigner` and the JDK's `keytool`: the package, the version code and name, no `application-debuggable`, one signer whose certificate is the keystore's, and the R8 mapping the build kept.
-`scripts/android-alignment.ts` then checks every native library loads on 16 KB pages.
-`android-checks` calls `android.yml` at the same commit with every journey, so a release that fails the Android check never assembles.
-The journeys run inside the app's own process and call its classes, so they cannot run against the shrunk, non-debuggable release build; `android-update` runs `scripts/android-update-check.ts` instead: it joins a test home with the first file, installs the release build over it, then reads the screen from outside (`uiautomator dump`) for the home and tasks tabs and checks the test home still lists one device.
-The push journey has no release-build run.
-`assemble` adds `infinitary-<version>-android.apk` to `SHA256SUMS`, the manifest and the draft, outside the downloads archive; `infra/home-feed/` serves it at `/android/infinitary.apk`.
+**Repo rule.** The Play workflow is reserved for the upstream repository. The fork never supplies a Play upload key.
+`fork-release.yml` builds an unsigned, non-debuggable R8 release APK on a hosted runner.
+`androidVersionCode` makes the Android version increase with the fork release version (`0.8.19-alpha.9001` is 8019001).
+The workflow checks native 16 KB alignment, runs the Android checks and exercises an in-place update on an emulator.
+The update job signs the unsigned release bytes and the version-1 debug test app with the same disposable certificate. It then joins the test home, installs the release APK over the first and checks that Home and Tasks still open without joining again.
+Dry-run bundles contain only the disposable-signed APK and cannot be published.
+After the Android checks and update pass in a dry run, the release operator uses the dedicated offline signer on its unsigned artifact (`infra/android-signing/README.md`). The build from `main` accepts the result only when its certificate and ZIP payload match the expected release certificate and its own checked unsigned APK.
+The release workflow verifies the unsigned input digest, the signed output's package, version, certificate and non-debuggable flag, and that the unsigned build kept its R8 mapping.
+Assembly verifies the signed APK digest, then lists `miko-crew-<version>-android.apk` in the manifest and `SHA256SUMS`, outside the downloads archive. The home mirror verifies both before replacing the served file.
 
-The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check"): without it a shrunk build dropped its connection when a task waited with a saved reason.
+The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check").
 
 ## The parity ledger
 

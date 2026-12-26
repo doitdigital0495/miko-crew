@@ -308,9 +308,7 @@ test("A phone opens its code by keyboard, joins read-only and can stop an unused
       page.getByRole("tab", { name: m.settingsDevicesPanelPhoneStepApp(), exact: true }),
       true,
     );
-    // INF-7401's approved plan, piece 6, the captain's pick of two steps: with
-    // no phone yet, the panel first shows the App Store code, and I have the
-    // app moves on to joining, by keyboard too.
+    // INA-553 keeps the two keyboard-accessible steps and replaces the store code with the Android APK.
     const getApp = page.locator('[data-panel-state="app"]');
     await expect(
       getApp.getByRole("img", { name: m.settingsDevicesPhoneAppCodeLabel(), exact: true }),
@@ -323,16 +321,16 @@ test("A phone opens its code by keyboard, joins read-only and can stop an unused
     await expect(panel).toContainText(PANEL_WORDS.phone.say.join(" "));
     await expect(panel.locator("[data-phone-code]")).toBeVisible();
     const link = await panel.locator("[data-device-link]").innerText();
-    const phone = await claimLink(link, { kind: "mac", name: "Test iPhone", system: "ios" });
+    const phone = await claimLink(link, { kind: "mac", name: "Test Pixel", system: "android" });
     expect(phone.kind).toBe("view");
-    await expect(page.locator('[data-panel-state="joined"]')).toContainText("Test iPhone");
+    await expect(page.locator('[data-panel-state="joined"]')).toContainText("Test Pixel");
     await pressKey(
       page
         .locator('[data-panel-state="joined"]')
         .getByRole("button", { name: "Done", exact: true }),
       "Enter",
     );
-    // With Test iPhone listed, the panel opens at joining: that person has the app.
+    // With Test Pixel listed, the panel opens at joining: that person has the app.
     await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
     await expect(panel.locator("[data-phone-code]")).toBeVisible();
     await pressKey(panel.getByRole("button", { name: "Stop it", exact: true }), "Enter");

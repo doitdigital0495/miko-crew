@@ -214,6 +214,7 @@ export class DevicePairing implements PairedDevices {
   /** Addresses windows gave this home (docs/devices.md, "An address a window gave"). */
   private readonly added: PairingAdded;
   private home: KeyIdentity | null = null;
+  readonly androidOnly: boolean;
   private readonly remoteAccessDisabled: () => boolean;
   private readonly remoteAllowsKind: (kind: RemoteKind) => boolean;
   /** Whether the organization's policy leaves a kind of remote connection open now. */
@@ -222,6 +223,7 @@ export class DevicePairing implements PairedDevices {
 
   constructor(options: DevicePairingOptions) {
     this.dir = options.dir;
+    this.androidOnly = options.androidOnly ?? false;
     this.remoteAccessDisabled = options.remoteAccessDisabled ?? (() => false);
     this.remoteAllowsKind = options.remoteAllows ?? (() => true);
     this.now = options.now ?? Date.now;
@@ -575,6 +577,7 @@ export class DevicePairing implements PairedDevices {
       throw new Error("No device with that id is on the list.");
     if (!isPhone({ system: this.systems.get(deviceId)?.system }))
       throw new Error("Only a paired phone has its cards pushed.");
+    if (this.androidOnly && registration && registration.service !== "fcm") return { kept: false };
     return this.phonePushRecords.set(deviceId, registration);
   }
 
@@ -590,18 +593,26 @@ export class DevicePairing implements PairedDevices {
   pushTargets(): PhonePushTarget[] {
     return !this.allows("phones") || this.unreadable
       ? []
-      : this.phonePushRecords.targets(this.entries);
+      : this.phonePushRecords
+          .targets(this.alertEntries())
+          .filter(({ registration }) => !this.androidOnly || registration.service === "fcm");
   }
 
   forgetPush(deviceId: string, grant: string): void {
     this.phonePushRecords.forget(deviceId, grant);
   }
 
+  private alertEntries(): Entry[] {
+    return this.androidOnly
+      ? this.entries.filter(({ id }) => this.systemOf(id) === "android")
+      : this.entries;
+  }
+
   /** Each paired phone whose box of letters is read (docs/phone-push.md, "Letters"). */
   letterBoxes(): PhoneLetterBox[] {
     return !this.allows("phones") || this.unreadable
       ? []
-      : this.phonePushRecords.letterBoxes(this.entries);
+      : this.phonePushRecords.letterBoxes(this.alertEntries());
   }
 
   noteLetterRead(deviceId: string, at: number): void {
@@ -609,6 +620,12 @@ export class DevicePairing implements PairedDevices {
   }
 
   takeLetter(deviceId: string, key: string, letter: PhonePushLetter): LetterTaken {
+    if (
+      this.androidOnly &&
+      (this.systemOf(deviceId) !== "android" ||
+        (letter.kind === "renew" && letter.service !== "fcm"))
+    )
+      return "ignored";
     return this.phonePushRecords.takeLetter(deviceId, key, letter);
   }
 
@@ -948,7 +965,8 @@ export class DevicePairing implements PairedDevices {
     if (request.data.window && link.kind === "work") return refuse("kind");
     // A phone controls and runs nothing, so a link made for another user here is not for it.
     const { system } = request.data;
-    if (isPhone({ system }) && link.kind === "work") return refuse("kind");
+    if ((this.androidOnly && system === "ios") || (isPhone({ system }) && link.kind === "work"))
+      return refuse("kind");
     if (this.unreadable) return refuse("unknown");
     const { user } = request.data;
     // A device that may run work says which macOS user it runs as.
@@ -1053,6 +1071,8 @@ export class DevicePairing implements PairedDevices {
       if (this.farewells.heard(devicePin)) this.changed();
       return { ok: false, refused: "removed", reason: REASONS.removed };
     }
+    if (this.androidOnly && this.systemOf(listed.id) === "ios")
+      return { ok: false, refused: "kind", reason: REASONS.kind };
     // A computer keeps its kind when it finds this Mac again: one that runs
     // work may use any link that adds one, and gains nothing by it.
     // A phone, a view, finds it again with the link for a Mac it joined by.

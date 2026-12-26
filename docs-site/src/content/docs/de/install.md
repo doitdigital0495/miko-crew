@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "adb87bda3fb81720"
+    "a5068cc8e3a43efa"
   "#on-a-mac":
     "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
     "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
+  "#on-android":
+    "1c48a3f0687b7ddf"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
     "d2ffca160c1f3265"
 title: Installieren
-description: Lade die stabile Version von Miko Crew für Mac, Linux oder Windows herunter oder hol sie dir für iPhone und iPad im App Store.
+description: Installiere Miko Crew auf Mac, Linux, Windows oder Android.
 ---
 
 Lade die stabile Version von Miko Crew für [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) oder [Windows](https://getinfinitary.com/downloads/#windows) herunter.
@@ -51,11 +51,9 @@ Lass die intelligente App-Steuerung bitte aktiviert und warte auf den signierten
 Der Installer installiert Miko Crew nur für dich, fügt es dem Startmenü hinzu und öffnet es.
 Hat dein PC kein Git for Windows, bietet Miko Crew beim ersten Start an, es zu installieren, denn deine Crew braucht es.
 
-## Auf iPhone und iPad {#on-iphone-and-ipad}
+## Auf Android {#on-android}
 
-Hol dir Miko Crew für iPhone und iPad im [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Um neue Versionen früher auszuprobieren, [schreib eine E-Mail an help@getinfinitary.com, um bei TestFlight mitzumachen](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
-Unter [iPhone und iPad](/de/iphone-and-ipad/) steht, wie du dich mit deinem Computer verbindest.
+[Miko Crew auf Android](/de/iphone-and-ipad/)
 
 ## Was du brauchst {#what-you-need}
 

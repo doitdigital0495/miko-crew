@@ -6,17 +6,12 @@ plugins {
     alias(libs.plugins.baselineprofile)
 }
 
-// android-release.yml hands the release build its version and Play's upload key (docs/android.md, "Releases on
-// Google Play"); fork-release.yml hands it the same version and `mikocrew.signWith=debug`, which signs the fork's release app with the public debug key; every other build keeps the placeholders and stays unsigned for release. Play App Signing holds the
-// key the installed app is signed with, so this key only proves an upload came from us.
+// A fork release APK leaves Gradle unsigned. Only the upstream Play workflow supplies an upload key.
 val releaseVersionCode = providers.gradleProperty("mikocrew.versionCode").map(String::toInt)
 val releaseVersionName = providers.gradleProperty("mikocrew.versionName")
+val testKeystore = providers.environmentVariable("MIKO_ANDROID_TEST_KEYSTORE")
 val uploadKeystore = providers.environmentVariable("INFINITARY_UPLOAD_KEYSTORE")
 val uploadKeyPassword = providers.environmentVariable("INFINITARY_UPLOAD_KEY_PASSWORD")
-// fork-release.yml builds the release app for the fork's own home with -Pmikocrew.signWith=debug: the same public key
-// every debug build carries, so a phone that joined with the first file keeps its join and its card alerts when it
-// updates (docs/android.md, "Fork releases"). No other build sets it.
-val signReleaseWithDebugKey = providers.gradleProperty("mikocrew.signWith").map { it == "debug" }.orElse(false)
 
 android {
     namespace = "com.getinfinitary.app"
@@ -26,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.getinfinitary.app"
+        applicationId = if (uploadKeystore.isPresent) "com.getinfinitary.app" else "com.mikocrew.app"
         minSdk = 29
         // Play requires apps to target API level 36 from August 31, 2026.
         targetSdk = 36
@@ -38,11 +33,9 @@ android {
     buildFeatures { compose = true }
 
     signingConfigs {
-        // Every debug build, on any computer or runner, signs with this one public debug key, so the Firebase API key's
-        // restriction to the app's signing certificates names one debug certificate (docs/android.md, "Card alerts").
-        // It signs no Play release (Play App Signing holds that key); it does sign the fork's own release app.
+        // The fork's update journey uses a disposable signer for both APKs, not the release certificate.
         getByName("debug") {
-            storeFile = file("debug.keystore")
+            storeFile = testKeystore.orNull?.let { file(it) } ?: file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
@@ -51,7 +44,6 @@ android {
             create("upload") {
                 storeFile = file(uploadKeystore.get())
                 storeType = "pkcs12"
-                // A PKCS #12 store has one password for the store and its key.
                 storePassword = uploadKeyPassword.get()
                 keyAlias = "upload"
                 keyPassword = uploadKeyPassword.get()
@@ -72,8 +64,8 @@ android {
             // libraries ship, such as Compose's, and the app's own under src/main/generated/baselineProfiles.
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("upload")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = if (signReleaseWithDebugKey.get()) signingConfigs.getByName("debug") else signingConfigs.findByName("upload")
         }
     }
 
@@ -126,7 +118,6 @@ tasks.configureEach {
     if (name.startsWith("merge") && name.endsWith("JniLibFolders")) dependsOn(tailscaleLibrary)
 }
 
-// Credentials come from ANDROID_PUBLISHER_CREDENTIALS, which only android-release.yml's Play jobs set.
 play {
     track.set("internal")
     defaultToAppBundles.set(true)

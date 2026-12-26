@@ -4495,7 +4495,6 @@
     <string name="phoneSessionRequestRefused">컴퓨터가 이 요청을 거부했어요.</string>
     <string name="phoneSessionUpdateComputer">변경하려면 컴퓨터의 Miko Crew를 업데이트하세요.</string>
     <string name="phoneSessionUpdatePhone">변경하려면 이 휴대폰의 Miko Crew를 업데이트하세요.</string>
-    <string name="phoneSettingsAppStore">App Store의 Miko Crew</string>
     <string name="phoneSettingsAppearance">모양</string>
     <string name="phoneSettingsApprovalCode">코드 %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">코드가 다르면 그곳에서 나중에를 선택하세요.</string>
@@ -6283,10 +6282,8 @@
     <string name="settingsDevicesPanelCopyCommand">명령 복사</string>
     <string name="settingsDevicesPanelCopyLink">링크 복사</string>
     <string name="settingsDevicesPanelLinkLabel">새 링크</string>
-    <string name="settingsDevicesPanelPhoneAppScan">iPhone이나 iPad 카메라로 이 코드를 스캔해 App Store에서 Miko Crew를 받으세요.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">휴대폰 카메라로 코드를 스캔해 Miko Crew를 받으세요. iPhone이나 iPad는 App Store, Android 휴대폰은 Google Play예요.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">iPhone 및 iPad용 Miko Crew는 App Store에서 받을 수 있어요.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Android 휴대폰용 Miko Crew는 Google Play에서 받을 수 있어요.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Android용 Miko Crew를 다운로드하세요.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Android 휴대전화 카메라로 이 코드를 스캔하여 Miko Crew를 다운로드하세요.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">앱이 있어요</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">휴대폰에 이미 Miko Crew가 있다면 앱이 있어요를 누르세요.</string>
     <string name="settingsDevicesPanelPhoneLabel">새 링크 · 휴대폰</string>
@@ -6298,9 +6295,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">작업을 실행할 사용자로 Windows에 로그인하고 그 사용자로 Miko Crew를 설치한 뒤 PowerShell에서 이 명령을 한 번 실행하세요.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">참여했다는 메시지가 나오면 다시 돌아오세요.</string>
     <string name="settingsDevicesPanelWorkOnly">작업만 맡고 일등항해사는 조작할 수 없는 컴퓨터를 추가해요.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">휴대폰 카메라로 이 코드를 스캔해 App Store의 Miko Crew를 여세요</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">이 코드를 스캔하여 Android용 Miko Crew 다운로드</string>
     <string name="settingsDevicesPhoneCodeLabel">휴대폰의 Miko Crew에서 이 코드를 스캔하세요</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">휴대폰 카메라로 이 코드를 스캔해 Google Play의 Miko Crew를 여세요</string>
     <string name="settingsDevicesPreferredAddress">선호 주소</string>
     <string name="settingsDevicesReachedTailscaleAs">Tailscale에서 %1$s(으)로 연결됨</string>
     <string name="settingsDevicesRemoveAway">%1$s을(를) 제거할까요? 지금 상태: %2$s.</string>
