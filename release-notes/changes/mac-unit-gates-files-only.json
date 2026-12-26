@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-unit-gates-files-only",
+      "reason": "Makes the check of Mac-only test cases read files only, so a leftover screenshot folder no longer fails it; only how the project is checked changes."
+    }
+  ]
+}
