@@ -1514,6 +1514,8 @@ describe("the release just before and after publishing", () => {
 describe("the Android release app in a fork release", () => {
   type Step = { name?: string; uses?: string; run?: string; with?: Record<string, unknown> };
   type Job = {
+    if?: string;
+    name?: string;
     needs?: string[];
     "runs-on"?: string;
     uses?: string;
@@ -1550,7 +1552,7 @@ describe("the Android release app in a fork release", () => {
     expect(code?.run).toContain(".release-tooling/scripts/fork-release.ts");
   });
 
-  it("keeps the private signer off hosted runners and requires its result for a draft", () => {
+  it("requires hosted verification of the offline-signed APK before assembling a draft", () => {
     const sign = jobs["android-sign"];
     expect(sign?.["runs-on"]).toBe("ubuntu-24.04");
     expect(sign?.if).toContain("github.ref == 'refs/heads/main'");
