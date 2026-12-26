@@ -2,13 +2,17 @@ import base64
 from contextlib import ExitStack
 import errno
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import secrets
 import subprocess
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import entry
 
@@ -111,6 +115,91 @@ print("probe errors must not leave the broker", file=sys.stderr)
                 entry.publish(outside, output, output_fd)
             self.assertEqual(outside.read_bytes(), b"not a staging slot")
             self.assertEqual(sorted(path.name for path in private.iterdir()), [entry.KEY])
+
+    def test_fixed_slots_reject_linked_oversize_and_writable_files(self):
+        for name in ("hard link", "oversize file", "world-writable file", "named pipe"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory(dir=self.root) as scratch:
+                folder = Path(scratch)
+                apk = folder / entry.UNSIGNED
+                if name == "named pipe":
+                    os.mkfifo(apk, 0o600)
+                else:
+                    apk.touch(mode=0o600)
+                    if name == "hard link":
+                        os.link(apk, folder / "other.apk")
+                    elif name == "oversize file":
+                        with apk.open("r+b") as file:
+                            file.truncate(entry.APK_LIMIT + 1)
+                    elif name == "world-writable file":
+                        apk.chmod(0o606)
+                with entry.directory(folder) as incoming:
+                    with self.assertRaisesRegex(ValueError, "file metadata"):
+                        with entry.regular(incoming, entry.UNSIGNED, entry.APK_LIMIT):
+                            pass
+
+    def test_kept_bundle_requires_the_signer_owner_and_a_private_mode(self):
+        with tempfile.TemporaryDirectory(dir=self.root) as scratch:
+            folder = Path(scratch)
+            with entry.directory(folder) as private:
+                entry.receive(folder, private, self.bundle)
+                with entry.regular(private, entry.KEY, entry.BUNDLE_LIMIT, owner=os.geteuid()) as source:
+                    self.assertEqual(source.read(), self.bundle)
+                with self.assertRaisesRegex(ValueError, "file metadata"):
+                    with entry.regular(private, entry.KEY, entry.BUNDLE_LIMIT, owner=os.geteuid() + 1):
+                        pass
+                (folder / entry.KEY).chmod(0o640)
+                with self.assertRaisesRegex(ValueError, "file metadata"):
+                    with entry.regular(private, entry.KEY, entry.BUNDLE_LIMIT, owner=os.geteuid()):
+                        pass
+
+    def test_receive_checks_directory_metadata_arguments_and_pipe(self):
+        with tempfile.TemporaryDirectory(dir=self.root) as scratch, ExitStack() as stack:
+            folder = Path(scratch)
+            folder.chmod(0o755)
+            private = folder / "private"
+            private.mkdir(mode=0o700)
+            root_inode = folder.stat().st_ino
+            fstat = os.fstat
+            root_owner = 0
+
+            def stat_with_admin_owner(fd):
+                info = fstat(fd)
+                if info.st_ino == root_inode and info.st_dev == folder.stat().st_dev:
+                    # Stand in for a root-owned staging parent without changing real account ownership.
+                    return SimpleNamespace(st_uid=root_owner, st_gid=0, st_mode=info.st_mode)
+                return info
+
+            read_fd, write_fd = os.pipe()
+            read = stack.enter_context(os.fdopen(read_fd, "rb"))
+            with os.fdopen(write_fd, "wb") as writer:
+                writer.write(self.bundle)
+            pipe = io.TextIOWrapper(read)
+            file_stdin = stack.enter_context(tempfile.TemporaryFile(dir=folder))
+            file_stdin.write(self.bundle)
+            file_stdin.seek(0)
+            regular_stdin = io.TextIOWrapper(file_stdin)
+            identity = SimpleNamespace(pw_uid=os.geteuid(), pw_gid=os.getegid())
+            stack.enter_context(patch.object(entry, "ROOT", folder))
+            stack.enter_context(patch.object(entry.pwd, "getpwnam", return_value=identity))
+            stack.enter_context(patch.object(entry.os, "fstat", side_effect=stat_with_admin_owner))
+            stack.enter_context(patch.object(entry.resource, "setrlimit"))
+            stack.enter_context(patch.object(entry.os, "umask"))
+            for label, owner, mode, argv, stdin, diagnostic in (
+                ("owner", 1, 0o755, ["receive"], pipe, "directory metadata"),
+                ("mode", 0, 0o775, ["receive"], pipe, "directory metadata"),
+                ("argument", 0, 0o755, ["receive", "key.json"], pipe, "operator boundary"),
+                ("not a pipe", 0, 0o755, ["receive"], regular_stdin, "credential needs a pipe"),
+            ):
+                with self.subTest(label=label):
+                    root_owner = owner
+                    folder.chmod(mode)
+                    with patch.object(sys, "argv", argv), patch.object(sys, "stdin", stdin):
+                        with self.assertRaisesRegex(ValueError, diagnostic):
+                            entry.perform("receive")
+                    self.assertFalse((private / entry.KEY).exists())
+            with patch.object(sys, "argv", ["receive"]), patch.object(sys, "stdin", pipe):
+                entry.perform("receive")
+            self.assertEqual((private / entry.KEY).read_bytes(), self.bundle)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,9 @@ Call `infinitary-secrets-axi check --env '<JSON mapping MIKO_ANDROID_SIGNING_KEY
 Use an exact approval, not a grant for other programs or for a project.
 The protected launcher gives the bridge its input in one environment variable; that is the ingress supported by Secrets, not a variable supplied in the operator shell.
 The static broker disables dumps, clears the original credential bytes and its environment, and crosses the account boundary over stdin, never through an argument, a child environment or a shell.
-The one process-image ingress is not a guarantee against a privileged debugger or a compromised Secrets launcher.
+Before the broker disables dumps and clears its starting environment, another process running as `agent` may be able to read the bundle.
+Keep unrelated `agent` workloads idle during each intake and use the exact Secrets recipient, not a shell.
+The bridge does not protect against a privileged debugger or a compromised Secrets launcher.
 The recipient requires a pipe; the exact sudo rule switches to the signer with no PTY or input I/O logging.
 The signer uses apksigner's stdin password input, hides tool output and verifies the signed APK before placing it in the fixed output slot.
 
@@ -17,54 +19,47 @@ The independent release workflow still verifies that the uploaded APK matches th
 
 ## Administrator provisioning
 
-Run this only after review, on the Linux signing host, starting in a root-owned checkout of the exact reviewed version and its `infra/android-signing/bridge` directory.
-Verify that `agent` has its own primary group, that the signer user and staging paths do not already exist, and that no runner user belongs to the operator group or can become the signer.
-Install distribution Python 3 and Java and a supported Android Build Tools `apksigner.jar` from trusted sources; their executable and library trees must be administrator-owned and not writable by operators or runners.
-The Android Build Tools archive supplies `lib/apksigner.jar`; below, `APK_SIGNER_JAR` is its verified absolute path.
-Do not use a file from a user-writable SDK as the live signer.
+Run only after review and administrator approval for the exact published fork commit.
+The commands below assume Windows PowerShell, an active tailnet connection and administrator access on the Ubuntu 24.04 signing host.
+Use the full approved commit wherever `REVIEWED_COMMIT` appears.
 
-Build the broker from the reviewed source and check the proposed sudoers file without installing either:
+1. From PowerShell, connect to the signing host:
 
-```sh
-cc -O2 -Wall -Wextra -Werror -static -o miko-android-key-broker broker.c
-/usr/sbin/visudo -c -f sudoers
-```
+   ```powershell
+   ssh agent@infinitary-vm.tail1dbb2d.ts.net
+   ```
 
-As administrator, provision only these paths and the non-login account:
+2. In that SSH session, check out the exact fork commit into a new root-owned directory:
 
-```sh
-operator_group=$(id -gn agent)
-useradd --system --user-group --no-create-home --home-dir /var/lib/miko-android-signing/private --shell /usr/sbin/nologin miko-android-signer
-install -d -o root -g root -m 0755 /usr/local/libexec/miko-android-signing /var/lib/miko-android-signing
-install -d -o root -g "$operator_group" -m 2775 /var/lib/miko-android-signing/in
-install -d -o miko-android-signer -g "$operator_group" -m 2750 /var/lib/miko-android-signing/out
-install -d -o miko-android-signer -g miko-android-signer -m 0700 /var/lib/miko-android-signing/private
-install -o root -g root -m 0755 miko-android-key-broker receive sign /usr/local/libexec/miko-android-signing/
-install -o root -g root -m 0644 entry.py /usr/local/libexec/miko-android-signing/entry.py
-install -o root -g root -m 0644 "$APK_SIGNER_JAR" /usr/local/libexec/miko-android-signing/apksigner.jar
-install -o root -g root -m 0440 sudoers /etc/sudoers.d/.miko-android-signing.new
-/usr/sbin/visudo -c -f /etc/sudoers.d/.miko-android-signing.new
-mv -T /etc/sudoers.d/.miko-android-signing.new /etc/sudoers.d/miko-android-signing
-/usr/sbin/visudo -c
-```
+   ```sh
+   sudo -H /bin/bash -ec '[[ $1 =~ ^[0-9a-f]{40}$ ]]; umask 022; dest=/usr/local/src/miko-android-signing; [[ ! -e $dest && ! -L $dest ]]; work=$(mktemp -d /usr/local/src/.miko-android-signing.XXXXXXXX); cleanup() { rm -rf -- "$work"; }; trap cleanup EXIT; chmod 0755 "$work"; git init -q "$work"; git -C "$work" fetch --depth=1 --no-tags https://github.com/doitdigital0495/miko-crew.git "$1"; test "$(git -C "$work" rev-parse FETCH_HEAD)" = "$1"; git -C "$work" checkout --detach "$1"; mv -nT -- "$work" "$dest"; test ! -d "$work"' -- REVIEWED_COMMIT
+   ```
+
+3. Install from that checkout:
+
+   ```sh
+   sudo -H /bin/bash /usr/local/src/miko-android-signing/infra/android-signing/bridge/install.sh REVIEWED_COMMIT
+   ```
+
+The installer checks the dedicated account names and fixed paths, the operator and runner groups, and the proposed rule before it makes changes.
+It uses Ubuntu's configured repositories for missing GCC, C headers, Java and apksigner packages; review the package transaction at the apt prompt.
+The installer refuses a transaction that would upgrade or remove installed packages and records which new packages the setup adds.
+It copies Ubuntu's `/usr/share/java/apksigner.jar` only, not a JAR from a user-writable SDK.
+It builds the static broker in the root-owned checkout, verifies the copied JAR under the signer account and puts the syntax-checked rule in place last.
+If the effective policy checks fail, it removes the new rule before it exits.
+Run removal if the setup stops partway through and leaves files or packages behind.
 
 ## Policy proof that needs an administrator
 
 Parsing the file as an ordinary account does not prove the installed policy, account permissions, or absence of wider allowances and input logging on the signing host.
-Before handing over the real key, check the installed rules and fixed path ownership as administrator:
+Run the installer in read-only verification mode from the same SSH session before any intake:
 
 ```sh
-/usr/sbin/visudo -c
-/usr/bin/sudo -ll -U agent
-namei -l /usr/local/libexec/miko-android-signing/{miko-android-key-broker,receive,sign,entry.py,apksigner.jar}
-stat -c '%U:%G %a %n' /var/lib/miko-android-signing/{,in,out,private}
-/usr/bin/sudo -l -U agent -u miko-android-signer -g miko-android-signer -- /usr/local/libexec/miko-android-signing/receive
-/usr/bin/sudo -l -U agent -u miko-android-signer -g miko-android-signer -- /usr/local/libexec/miko-android-signing/sign
-! /usr/bin/sudo -l -U agent -u miko-android-signer -g miko-android-signer -- /usr/local/libexec/miko-android-signing/sign /tmp/other.apk
-! /usr/bin/sudo -l -U agent -u miko-android-signer -g miko-android-signer -- /usr/bin/true
+sudo -H /bin/bash /usr/local/src/miko-android-signing/infra/android-signing/bridge/install.sh REVIEWED_COMMIT --verify
 ```
 
-Run the same `sudo -l` check for `receive` with the actual runner account after `-U`; it must fail.
+The verification prints the whole `agent` sudo policy and file ownership, then checks the two allowed entry points and refuses extra arguments, unrelated executables and the dedicated GitHub runner's access.
+The administrator checks that the program paths and Java files are root-owned and not group- or world-writable, and that only the signer account has access to the private slot.
 An operator with another administrative grant may be able to do more after separate authentication; this rule must add no such grant and must not coexist with a broader noninteractive grant that defeats the isolation.
 As `agent`, exercise the installed broker once with a disposable bundle through Secrets, then stage a disposable unsigned APK and run the fixed signing command.
 A successful intake proves the recipient received a pipe rather than a terminal; the full policy listing must also show input logging disabled for the two commands.
@@ -72,23 +67,26 @@ Review the command audit entries for the path and result only; do not dump input
 Before using the real key, the administrator removes the disposable bundle and both test APKs by their fixed names:
 
 ```sh
-rm -- /var/lib/miko-android-signing/private/key.json /var/lib/miko-android-signing/in/unsigned.apk /var/lib/miko-android-signing/out/signed.apk
+sudo /usr/bin/rm -- /var/lib/miko-android-signing/private/key.json /var/lib/miko-android-signing/in/unsigned.apk /var/lib/miko-android-signing/out/signed.apk
 ```
 
 ## Remove access and the account
 
 Stop signing requests, confirm the production key is backed up in Secrets, and end any retained permission for the broker.
-As administrator, remove the rule before the programs or account:
+From PowerShell reconnect to the same host if the setup session is closed:
 
-```sh
-rm -- /etc/sudoers.d/miko-android-signing
-/usr/sbin/visudo -c
-rm -r -- /usr/local/libexec/miko-android-signing /var/lib/miko-android-signing
-userdel miko-android-signer
+```powershell
+ssh agent@infinitary-vm.tail1dbb2d.ts.net
 ```
 
-The dedicated account has no home outside the named signing tree.
-If the platform leaves its private group after `userdel`, remove that group with `groupdel miko-android-signer`; do not change the operator's group.
+In that SSH session, use the same reviewed checkout to remove the rule, the signer programs and slots, then the signer account and group:
+
+```sh
+sudo -H /bin/bash /usr/local/src/miko-android-signing/infra/android-signing/bridge/remove.sh REVIEWED_COMMIT
+```
+
+The removal script refuses to remove packages that setup did not add and leaves the checkout and package manifest if package removal cannot safely proceed.
+After a successful removal it also deletes the root-owned checkout and the built broker stored there.
 Removing these files is not secure erasure or revocation and does not change installed APKs.
 A replacement signer must use the same release certificate to update those APKs.
 
