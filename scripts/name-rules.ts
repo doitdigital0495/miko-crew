@@ -457,9 +457,9 @@ const SHORT: readonly RegExp[] = [
 /** Files whose short names are records of what older versions sent or of a library's own. */
 const KEPT_SHORT: readonly RegExp[] = [/^patches\//, /^pnpm-lock\.yaml$/];
 
-/** Where the docs and a test of an older window name an older spelling, by the phrase around it. */
+/** Where the docs, a test of an older window and a phone's test of an ask any version reads name an older spelling, by the phrase around it. */
 const OLDER_SPELLING =
-  /Infinitary's `inf:cards`|`window\.inf` and `window\.fm`|an older hook - `data-inf-action`|an `inf-mono` class|as string\) === "inf:cards"|"inf:cards:close" as|data-inf-action="go" class="inf-row"/g;
+  /Infinitary's `inf:cards`|`window\.inf` and `window\.fm`|an older hook - `data-inf-action`|an `inf-mono` class|as string\) === "inf:cards"|"inf:cards:close" as|"channel" to "inf:standby:take-over"|data-inf-action="go" class="inf-row"/g;
 
 /**
  * The names of a card's form fields, `until` old-versions-gone: a card opened
