@@ -1361,6 +1361,7 @@ describe("the Android release app in a fork release", () => {
     if?: string;
     name?: string;
     needs?: string[];
+    permissions?: Record<string, string>;
     "runs-on"?: string;
     uses?: string;
     with?: Record<string, unknown>;
@@ -1399,6 +1400,15 @@ describe("the Android release app in a fork release", () => {
   it("requires hosted verification of the offline-signed APK before assembling a draft", () => {
     const sign = jobs["android-sign"];
     expect(sign?.["runs-on"]).toBe("ubuntu-24.04");
+    expect(sign?.permissions).toEqual({ contents: "write" });
+    const verify = sign?.steps?.find(
+      (step) => step.name === "Match the offline-signed APK to this build",
+    );
+    expect(verify?.run).toContain(
+      'check-android --apk "$apk" --version "$VERSION" --certificate "$EXPECTED_CERTIFICATE"',
+    );
+    expect(verify?.run).toContain('android-alignment.ts "$apk"');
+    expect(verify?.run).toContain('compare-apks.py "$inputs/unsigned.apk" "$apk"');
     expect(sign?.if).toContain("github.ref == 'refs/heads/main'");
     expect(sign?.if).toContain("needs.resolve.outputs.mode == 'build'");
     expect(sign?.needs).toEqual(expect.arrayContaining(["android-update", "android-checks"]));

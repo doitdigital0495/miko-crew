@@ -14,7 +14,8 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
 - **Local-only.**
   No SaaS, no hosted backend, no account system of ours.
   The share service carries sealed cards only when the person shares a card as a link (`docs/card-links.md`).
-  The private home relay forwards sealed card alerts to the fork's Firebase project for paired Android phones that asked for notifications. The relay and Firebase cannot read the cards (`docs/phone-push.md`).
+  The private home relay forwards sealed card alerts to the fork's Firebase project for paired Android phones that asked for notifications.
+  The relay and Firebase cannot read the cards (`docs/phone-push.md`).
   Outbound network is limited to:
   the vendor’s installer and its downloads on the person’s Install Claude Code or Install Codex CLI click (`docs/subscriptions-tab.md`),
   first-party provider APIs (via Pi,
