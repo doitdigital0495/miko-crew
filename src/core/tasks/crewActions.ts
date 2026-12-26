@@ -4,22 +4,23 @@ import * as m from "@shared/i18n/messages.generated";
 import type { TaskActionLine } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { ROUTED_SEARCH, WEB_SEARCH_SOURCE_NAMES } from "@shared/webSearch";
-import { runsTaskCommand } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME, runsTaskCommand } from "../axi/names";
 import { CLAUDE_WEB_SEARCH_TOOL, WEB_SEARCH_OFF_REFUSAL } from "../claude/claudeClientTools";
 import { redactObserveText } from "../observe/redact";
 import { QUIET_LOOK_OPENING } from "../orchestrator/quietLook";
 import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
 import {
   bareToolName,
+  nextLines,
   type SessionAssistantLine,
   type SessionDialect,
   type SessionToolCall,
   sessionAssistantLines,
   sessionDialectAt,
   sessionFilesIn,
-  wholeLinesBetween,
 } from "../storage/sessionReader";
 import type { TaskRecord } from "../storage/taskRecords";
+import { atOnce, type Parts } from "../turnParts";
 
 export type CrewActionsOptions = {
   /** Where the app keeps a task's sessions (`crewmates/<task>/sessions/`). */
@@ -81,7 +82,7 @@ export class CrewActions {
   constructor(private readonly options: CrewActionsOptions) {}
 
   of(task: TaskRecord): TaskActionLine[] {
-    const actions = this.files(task).flatMap((file) => this.read(file, task.worktreeDir));
+    const actions = this.files(task).flatMap((file) => this.read(file, task)?.actions ?? []);
     return actions.sort((a, b) => a.at - b.at);
   }
 
@@ -93,7 +94,7 @@ export class CrewActions {
    */
   sourced(task: TaskRecord): SourcedAction[] {
     return this.files(task).flatMap((file) =>
-      this.read(file, task.worktreeDir).map((action, index) => ({
+      (this.read(file, task)?.actions ?? []).map((action, index) => ({
         ...action,
         file: basename(file),
         index,
@@ -108,8 +109,7 @@ export class CrewActions {
   said(task: TaskRecord): TaskActionLine | null {
     let newest: TaskActionLine | null = null;
     for (const file of this.files(task)) {
-      this.read(file, task.worktreeDir);
-      const said = this.followed.get(file)?.said ?? null;
+      const said = this.read(file, task)?.said ?? null;
       if (said && (!newest || said.at >= newest.at)) newest = said;
     }
     return newest;
@@ -123,50 +123,67 @@ export class CrewActions {
     return [...files.filter((file) => basename(file) !== basename(current)), current];
   }
 
-  private read(path: string, worktree: string): TaskActionLine[] {
-    let size: number;
-    let ino: number;
-    try {
-      ({ size, ino } = statSync(path));
-    } catch {
-      return [];
+  /** Reads each of the task's sessions as far as it goes, a piece per part, so the reads after it find little left. */
+  *ahead(task: TaskRecord): Parts<void> {
+    for (const file of this.files(task)) {
+      yield* this.follow(file, task);
+      yield;
     }
+  }
+
+  private read(path: string, task: TaskRecord): Followed | null {
+    return atOnce(this.follow(path, task));
+  }
+
+  /** A session read as far as it goes, resting between pieces; null when it cannot be read. */
+  private *follow(path: string, task: TaskRecord): Parts<Followed | null> {
+    const worktree = task.worktreeDir;
+    // Held here too: another task's reads may let the file go between two pieces.
     let held = this.followed.get(path);
-    // A file shorter than what was read, one written again whole
-    // (`SavedOutsideData`), or a task now in another working copy, is read
-    // again from the start.
-    if (held && (size < held.offset || held.ino !== ino || held.worktree !== worktree)) {
-      held = undefined;
-    }
-    if (!held) {
-      const dialect = sessionDialectAt(path);
-      if (!dialect) return [];
-      held = {
-        dialect,
-        worktree,
-        offset: 0,
-        ino,
-        lastAt: 0,
-        actions: [],
-        searches: [],
-        clientSearches: [],
-        pictures: [],
-        said: null,
-        looking: false,
-      };
-    }
-    this.followed.delete(path);
-    this.followed.set(path, held);
-    if (this.followed.size > FOLLOWED_MAX) {
-      const oldest = this.followed.keys().next().value;
-      if (oldest !== undefined) this.followed.delete(oldest);
-    }
-    if (size > held.offset) {
-      const { lines, bytes } = wholeLinesBetween(path, held.offset, size);
+    for (;;) {
+      let size: number;
+      let ino: number;
+      try {
+        ({ size, ino } = statSync(path));
+      } catch {
+        return null;
+      }
+      // A file shorter than what was read, one written again whole
+      // (`SavedOutsideData`), or a task now in another working copy, is read
+      // again from the start.
+      if (held && (size < held.offset || held.ino !== ino || held.worktree !== worktree)) {
+        held = undefined;
+      }
+      if (!held) {
+        const dialect = sessionDialectAt(path);
+        if (!dialect) return null;
+        held = {
+          dialect,
+          worktree,
+          offset: 0,
+          ino,
+          lastAt: 0,
+          actions: [],
+          searches: [],
+          clientSearches: [],
+          pictures: [],
+          said: null,
+          looking: false,
+        };
+      }
+      this.followed.delete(path);
+      this.followed.set(path, held);
+      if (this.followed.size > FOLLOWED_MAX) {
+        const oldest = this.followed.keys().next().value;
+        if (oldest !== undefined) this.followed.delete(oldest);
+      }
+      const { lines, bytes } = nextLines(path, held.offset, size);
       held.offset += bytes;
       for (const line of lines) this.take(line, held);
+      // Nothing whole is left: a torn last line waits for the next read.
+      if (bytes === 0 || held.offset >= size) return held;
+      yield;
     }
-    return held.actions;
   }
 
   /** One line of a session: its calls and words, or the answer an earlier line's call waits for. */
@@ -334,8 +351,13 @@ function textsOf(parts: unknown[]): string[] {
   );
 }
 
-/** A shell call that runs one of the app's own task commands, such as `infinitary-browser-axi`. */
+/**
+ * A shell call that runs one of the app's own task commands, such as
+ * `infinitary-browser-axi`, or a call of the tool that carries them where no
+ * shell reaches the app (`crewCommandTool.ts`).
+ */
 function isAppCommand(call: SessionToolCall): boolean {
+  if (bareToolName(call.name) === APP_COMMAND_TOOL_NAME) return true;
   const command = call.arguments.command;
   return (
     call.name.toLowerCase() === "bash" && typeof command === "string" && runsTaskCommand(command)

@@ -25,9 +25,9 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import {
   backWords,
   changesOffWords,
-  JOIN_CONFIRM_WORDS,
-  JOIN_RUNS_WORK,
+  joinConfirmWords,
   joinRefusalWords,
+  joinRunsWorkWords,
   leftLine,
   notSentWords,
   pillWords,
@@ -38,13 +38,9 @@ import {
 import { builtinManifest } from "../../src/renderer/src/plugins/builtin/manifest";
 import type { Card } from "../../src/shared/cards";
 import { needsReauthCopy } from "../../src/shared/credentialHealth";
+import { deviceJoinedLine } from "../../src/shared/deviceJoined";
 import { COMPUTER, hereAs } from "../../src/shared/deviceNames";
-import {
-  type DeviceView,
-  deviceJoinedLine,
-  PAIRING_LINK_PREFIX,
-  sharedVersion,
-} from "../../src/shared/devices";
+import { type DeviceView, PAIRING_LINK_PREFIX, sharedVersion } from "../../src/shared/devices";
 import { feedLineFrom } from "../../src/shared/feed";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { RETURN_CONTROL_LABEL, TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
@@ -100,7 +96,7 @@ const INVITE_CARD = "Connect your iMac";
 /** The host's sign-in card for the home's Claude account, in the host's own words. */
 const SIGN_IN_CARD = needsReauthCopy("Claude", "Work");
 /** Settings sections that stay on the Mac where Firstmate lives, by id. */
-const HOME_ONLY_SECTIONS = ["secrets", "observe"] as const;
+const HOME_ONLY_SECTIONS = ["observe"] as const;
 
 function sectionLabel(id: string): string {
   const section = builtinManifest.contributes.settingsSections.find((entry) => entry.id === id);
@@ -342,7 +338,8 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await field.fill(invite.link);
       await page.getByRole("button", { name: "Continue" }).click();
       await expect(page.locator('[data-join-another-mac="confirm"]')).toContainText(
-        JOIN_CONFIRM_WORDS.before,
+        // The question's words before the address the link names.
+        joinConfirmWords("\n", false).split("\n")[0] ?? "",
       );
       await page.getByRole("button", { name: "Control it from here" }).click();
       // The window starts over as the other Mac's.
@@ -507,6 +504,12 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       // The other Mac's own settings stay there (docs/view.md, "Settings on a view").
       for (const id of HOME_ONLY_SECTIONS)
         await expect(page.getByRole("tab", { name: sectionLabel(id), exact: true })).toHaveCount(0);
+      // Secrets is that Mac's, offered here as there: it keeps no protected storage in this
+      // run but keeps task browsers, so its Signed-in sites alone (docs/secrets.md, "A build
+      // without protected storage").
+      await expect(
+        page.getByRole("tab", { name: sectionLabel("secrets"), exact: true }),
+      ).toHaveCount(1);
       await page.getByRole("tab", { name: sectionLabel("devices"), exact: true }).click();
       await page.getByRole("button", { name: "Leave MacBook Pro" }).click();
       await page.getByRole("button", { name: "Leave", exact: true }).click();
@@ -683,7 +686,9 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       await page.locator("[data-join-chip]").click();
       await page.getByLabel(`The link from your other ${COMPUTER.one}`).fill(invite.link);
       await page.getByRole("button", { name: "Continue" }).click();
-      await expect(page.locator('[data-join-another-mac="confirm"]')).toContainText(JOIN_RUNS_WORK);
+      await expect(page.locator('[data-join-another-mac="confirm"]')).toContainText(
+        joinRunsWorkWords(),
+      );
       await page.getByRole("button", { name: "Control it from here" }).click();
       await expect(topLine(page)).toHaveAttribute("data-remote-control", "in-reach");
       await expect

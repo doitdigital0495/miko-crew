@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "ca27a0c9a88bb490"
-  "#the-apps-own-panels":
-    "011824a4765d3f8c"
-  "#arrange-your-panels":
-    "03bec221a1bf3117"
-  "#show-a-panel-only-in-some-projects":
-    "64037fac2732e70e"
-  "#remove-a-panel":
-    "3ad64529cf551ffe"
-  "#use-the-keyboard":
-    "8f105bc859d03d84"
-  "#panels-your-first-mate-builds-for-you":
-    "5bb6716ab3e0a9ab"
-  "#files-a-panel-shows":
-    "f26874d02e038ffb"
-  "#turn-your-panels-off":
-    "754c2f8e75eb84c3"
 title: Paneles
 description: Los paneles están a los lados izquierdo y derecho de la ventana y muestran tus tareas, la actividad de tu tripulación y cualquier otra cosa que pidas a tu primer oficial que construya.
 ---
@@ -118,6 +99,9 @@ Puedes pedir un panel propio.
 Dile a tu primer oficial lo que debe mostrar, como «Hazme un panel que muestre el tiempo en Tokio».
 Un tripulante lo construye con las propias piezas de la app, así que se ve como el resto de Miko Crew.
 
+Puede que alguien ya lo haya hecho: pide a tu primer oficial que busque entre los paneles que la gente comparte.
+La tarjeta de uno de ellos nombra la cuenta de GitHub de su autor y lo que lee el panel, y no se agrega nada hasta que pulsas **Agregar**.
+
 Cuando tu tripulación ha terminado tres tareas, aparece un recuadro vacío **Crea tu propio panel** en la parte superior de la barra izquierda.
 Haz clic en él para empezar el pedido en el cuadro de mensaje.
 Haz clic en su **Ocultar** para retirarlo para siempre.
@@ -140,11 +124,31 @@ Pasa las páginas y haz zoom en un PDF con las flechas y + o -, reproduce un vid
 **Guardar** copia el archivo en tu carpeta Descargas.
 El panel guarda su propia copia de cada archivo, hasta 2 GB, y suelta primero las más antiguas.
 Sus copias se van cuando quitas el panel.
+Si el panel leyó tu contenido de Google o de X, cada copia también se va 30 días después de que el panel la guardó por última vez, o en cuanto eliminas ese contenido en Configuración → **Integraciones**.
 En tu iPhone o iPad, el archivo se abre en el visor de tu teléfono, como [los archivos de una tarjeta](/es/iphone-and-ipad/#open-a-cards-files).
+
+## Lo que un panel puede leer {#what-a-panel-can-read}
+
+Un panel lee solo lo que su tarjeta nombró cuando lo agregaste, como tus tareas o los tokens que usó cada tarea.
+Un panel también puede leer tus tarjetas y lo que elegiste en ellas, tus respuestas en las tarjetas, los hilos de tus tarjetas y tus mensajes a tu primer oficial.
+Su tarjeta nombra cada uno de estos antes de que elijas **Agregar**, y una versión más nueva que quiera uno vuelve a preguntar.
+Un panel nunca lee el texto completo de una tarjeta ni tus ajustes.
+
+## Paneles de tus proyectos {#panels-from-your-projects}
+
+Un repositorio puede traer paneles propios, en su carpeta `.infinitary/panels` (consulta [Archivos del proyecto](/es/project-files/#panels)).
+Un panel así llega desactivado.
+Abre **Configuración**, luego **Paneles**, y búscalo en **De tus proyectos**, por su proyecto.
+Activa su interruptor y elige **Agregar** en la tarjeta que dice qué lee y qué hace.
+Desde entonces se muestra solo en su propio proyecto, con el nombre del proyecto en su cabecera.
+
+Cuando una versión más nueva pide leer o hacer más, la versión que agregaste se sigue mostrando y aparece un pequeño punto junto a su nombre.
+Pulsa el punto y luego **Permitir** para ver la nueva tarjeta; **Agregar** muestra la versión más nueva.
+Quitar el repositorio de Miko Crew se lleva sus paneles con sus datos guardados.
 
 ## Desactivar tus paneles {#turn-your-panels-off}
 
-**Configuración**, **General**, **Tus paneles** desactiva de una vez todos los paneles que tu primer oficial construyó para ti.
+**Configuración**, **General**, **Tus paneles** desactiva de una vez todos los paneles que tu primer oficial construyó para ti, incluidos los paneles de tus proyectos.
 Los paneles propios de la app se quedan.
 Vuelve a activar el interruptor para recuperar tus paneles.
 
@@ -155,9 +159,9 @@ Vuelve a activarlos cuando estés listo.
 Si uno de tus paneles deja de funcionar, el panel lo dice, y el resto de la ventana sigue adelante.
 
 Cuando uno de tus paneles necesita que lo mires, aparece un pequeño punto junto a su nombre.
-El punto aparece cuando el trabajo de fondo del panel se detuvo o está en pausa, cuando espera tu OK para llegar a un servicio, o cuando sus lecturas en segundo plano siguen fallando.
+El punto aparece cuando el trabajo de fondo del panel se detuvo o está en pausa, cuando espera tu OK para llegar a un servicio, cuando sus lecturas en segundo plano siguen fallando, o cuando una versión más nueva de tu proyecto pide más.
 Deja el puntero sobre el punto, o llega a él con Tab, para ver una línea sobre él.
-Pulsa el punto, o pulsa Enter, para abrir sus detalles, y usa el botón que hay ahí: **Reintentar**, **Actualizar el panel**, **Volver a preguntar** o **Preguntar al primer oficial**.
+Pulsa el punto, o pulsa Enter, para abrir sus detalles, y usa el botón que hay ahí: **Reintentar**, **Actualizar el panel**, **Permitir**, **Volver a preguntar** o **Preguntar al primer oficial**.
 Pulsa Esc para cerrar los detalles.
 La app Miko Crew en tu iPhone o iPad muestra el mismo punto; tócalo para leer los detalles.
 

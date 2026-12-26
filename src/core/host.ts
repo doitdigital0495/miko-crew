@@ -100,6 +100,8 @@ export type HostNotifications = {
 
 /** Login item and dock: presence the shell owns and the core only toggles. */
 export type HostPresence = {
+  /** A command owns its start entry even with no desktop session to answer it. */
+  commandLogin?: { get: () => boolean; set: (enabled: boolean) => void | Promise<void> };
   getStartAtLogin: () => boolean;
   setStartAtLogin: (enabled: boolean) => void;
   setShowInDock: (visible: boolean) => void;
@@ -178,7 +180,8 @@ export type HostPanelShot = { png: Buffer; width: number; height: number };
  * The live window's theme is not changed. Null when the window draws no such
  * panel; `no-window` when there is no window to look in, such as a first mate
  * a command started with no window open beside it. An effect, not a policy:
- * what to capture and when is the core's.
+ * what to capture and when is the core's. The signal is the caller's stop:
+ * once it aborts, the capture rejects with its reason at once.
  */
 export type HostPanelCapture = {
   capturePanel: (
@@ -220,8 +223,12 @@ export type HostBrowserNetwork =
  * each second page's that a page opened.
  */
 export type HostPageEvents = {
-  /** The top frame committed a new document (a link, a redirect, a script). */
-  onNavigated: (url: string) => void;
+  /**
+   * The top frame committed a new document (a link, a redirect, a script),
+   * or with `sameDocument` only its address changed (a fragment, the site's
+   * own history), so what the page showed may still be there.
+   */
+  onNavigated: (url: string, sameDocument?: true) => void;
   /**
    * The top frame's load of `url` failed, and the page now shows the
    * browser's own error page at that address, such as its refusal of an
@@ -229,8 +236,12 @@ export type HostPageEvents = {
    * refused address"). It is no new document of the site's.
    */
   onLoadFailed: (url: string) => void;
-  /** The page raised a dialog; the host dismissed it. */
-  onDialog: (kind: string, message: string) => void;
+  /**
+   * The page raised a dialog (docs/task-browser.md, "A page's dialog"): the
+   * host holds the page's call until the core answers, then answers the
+   * dialog in the frame that raised it.
+   */
+  onDialog: (dialog: HostPageDialog) => Promise<HostDialogAnswer>;
   /**
    * The page asked for a file (docs/task-browser.md, "A page that asks for
    * a file"): the host took the request, so no picker of the Mac's opens on
@@ -264,6 +275,23 @@ export type HostPageEvents = {
    */
   onAsk: (ask: HostBrowserAsk) => Promise<boolean>;
 };
+
+/**
+ * A page's dialog (`HostPageEvents.onDialog`): its kind as the engine names
+ * it (`alert`, `confirm`, `prompt` or `beforeunload`), its message, the
+ * address of the frame that raised it, a prompt's own filled-in answer, and
+ * `ended`, which settles once the dialog is gone however it closed.
+ */
+export type HostPageDialog = {
+  kind: string;
+  message: string;
+  url: string;
+  text: string;
+  ended: Promise<void>;
+};
+
+/** The core's answer to a page's dialog: OK (`accept`) or Cancel, and a prompt's answer. */
+export type HostDialogAnswer = { accept: boolean; text?: string };
 
 /** What a page may ask for that needs a yes (`HostPageEvents.onAsk`). */
 export const HOST_ASK_KINDS = [
@@ -578,6 +606,14 @@ export type HostChromeFallback =
   | "extension-missing";
 export type InstalledBrowser = "chrome" | "edge";
 
+/**
+ * The folder under the app's data where the desktop host makes each
+ * browser's own installed browser profile under the organization's policy,
+ * one `<browser>-<id>` folder per browser while it runs (docs/task-browser.md,
+ * "Under the organization's policy"). The files command refuses it.
+ */
+export const FRESH_PROFILES_FOLDER = "task-browser-profiles";
+
 /** The selected engine, or the built-in engine with the last typed refusal if any. */
 export type HostBrowserEngine =
   | { kind: InstalledBrowser; version: string }
@@ -636,10 +672,10 @@ export type HostPageStorage = {
   clear: (origin: string) => Promise<void>;
 };
 
-/** The captain's input as the host sends it to a page: the shared shape, less navigation and page picks. */
+/** The captain's input as the host sends it to a page: the shared shape, less navigation, page picks and dialog answers. */
 export type HostBrowserInput = Exclude<
   TaskBrowserInput,
-  { kind: "go" } | { kind: "page" } | { kind: "open" } | { kind: "http" }
+  { kind: "go" } | { kind: "page" } | { kind: "open" } | { kind: "http" } | { kind: "dialog" }
 >;
 
 /** What the captain's input did that his view acts on (`HostBrowserPage.input`). */
@@ -660,17 +696,52 @@ export type HostTaskBrowser = {
   chooseFiles?: (options: { multiple: boolean }) => Promise<string[]>;
   /** The kept profiles; absent on a host that keeps none, where no browser opens in one. */
   kept?: HostKeptProfiles;
+  /**
+   * Opens an app link a task's page moved to, such as `msauth:` or
+   * `com-okta-authenticator:`, in the app the system gives it, on the
+   * captain's Allow once (docs/task-browser.md, "A program on the browser's
+   * computer"). Absent on a host that cannot, where the page is only told no.
+   */
+  openApp?: (url: string) => Promise<void>;
 };
 
-/** Private native file choices. Contents and paths never cross renderer or task channels. */
+/** The archive's and the key's files, as a recovery's pickers chose them. */
+export type RecoveryPaths = { archive: string; key: string };
+
+/**
+ * Why no picker opened: `no-window` when no window of the app's is open on
+ * this computer to show one over, `old-window` when the window beside a
+ * first mate a command started is from before it could show them
+ * (`window-secret-recovery.md`).
+ */
+export type RecoveryNoPicker = "no-window" | "old-window";
+
+type RecoveryWriter = (
+  files: import("./secrets/recoveryArchive").RecoveryFiles,
+) => Promise<import("./secrets/protected").RecoverySave>;
+
+/**
+ * Private native file choices. Contents never cross renderer, task or general
+ * IPC channels; paths cross only from the window beside a first mate a
+ * command started, on its own connection (docs/secrets.md, "Recovery boundary").
+ * `undefined` is the person closing a picker.
+ */
 export type HostSecretsRecovery = {
-  chooseSave: () => Promise<
-    | ((
-        files: import("./secrets/recoveryArchive").RecoveryFiles,
-      ) => Promise<import("./secrets/protected").RecoverySave>)
-    | undefined
+  chooseSave: () => Promise<RecoveryWriter | RecoveryNoPicker | undefined>;
+  chooseRestore: () => Promise<
+    import("./secrets/recoveryArchive").RecoveryFiles | RecoveryNoPicker | undefined
   >;
-  chooseRestore: () => Promise<import("./secrets/recoveryArchive").RecoveryFiles | undefined>;
+  /**
+   * The same private file owner, for paths another program's pickers chose:
+   * a first mate a command started has no window, so the window beside it
+   * chooses and this program writes and reads (docs/run.md, "What only a
+   * window can do"). Absent where the host keeps no such owner.
+   */
+  atPaths?: {
+    save: (paths: RecoveryPaths) => RecoveryWriter;
+    /** Rejects when the chosen files cannot be read as a recovery pair. */
+    read: (paths: RecoveryPaths) => Promise<import("./secrets/recoveryArchive").RecoveryFiles>;
+  };
 };
 
 /** A process of the app's own that ended, as the host reports it. */
@@ -732,6 +803,8 @@ export type HostCapabilities = {
    * Resolves once the reset is set to start. Absent where no program can.
    */
   resetForController?: () => Promise<void>;
+  /** A Linux start entry for this account still needs linger, as loginctl reports now. */
+  needsLinger?: () => Promise<boolean>;
   /** Signed Mac update effects; absent outside an installed release. */
   macUpdates?: MacUpdateDriver;
   readonly notifications: HostNotifications;
@@ -827,6 +900,12 @@ export type HostCapabilities = {
    */
   readonly resourceMemory?: (gate?: ResourceMemoryGate) => Promise<ResourceMemory | null>;
   /**
+   * Whether someone is using this computer now: no away reason holds and the
+   * keyboard or mouse was touched in the last five minutes. Undefined, or
+   * absent, where the system cannot tell: Linux and an isolated run.
+   */
+  readonly someoneUsing?: () => boolean | undefined;
+  /**
    * This process's physical footprint in bytes, compressed and swapped memory
    * included (docs/freeze-recorder.md, "The memory reading"); absent or null
    * is unknown, never zero.
@@ -878,9 +957,14 @@ export type HostCapabilities = {
    */
   readonly selfSourceWorkerPath?: string;
   /**
-   * Starts a process that runs task commands (`infinitary-browser-axi`,
-   * src/core/axi/axiProcess.ts) one at a time: axi-sdk-js writes
-   * `process.exitCode`, so none runs in the app's own. Electron spawns a utility
+   * This computer's own way to stay awake while its crew works (docs/helper.md,
+   * "Staying awake while it works"); absent where nothing holds, as in a test.
+   */
+  readonly awake?: import("./placed/stayAwake").AwakePort;
+  /**
+   * Starts the process that runs one task command (`infinitary-browser-axi`,
+   * src/core/axi/axiProcess.ts): axi-sdk-js writes `process.exitCode`, so
+   * each command runs in a process of its own. Electron spawns a utility
    * process; a test forks the same entry with Node. Absent, no task is
    * given a command, and so no crewmate has a browser.
    */

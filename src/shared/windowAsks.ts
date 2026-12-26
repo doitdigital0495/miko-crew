@@ -1,15 +1,30 @@
 import { z } from "zod";
+import { browserFileRequest } from "./browserFiles";
 import { channelIn, OWN_SPELLING, type Spelling } from "./codeNames";
+
+/** The window may be asked to manage dictation, never to open or record the microphone. */
+export const WINDOW_DICTATION_CHANNELS = [
+  "miko:settings:dictation:get",
+  "miko:settings:dictation:set",
+  "miko:voice:status",
+  "miko:voice:ensure-model",
+] as const;
+export type WindowDictationChannel = (typeof WINDOW_DICTATION_CHANNELS)[number];
+
+export function isWindowDictation(channel: string): channel is WindowDictationChannel {
+  return WINDOW_DICTATION_CHANNELS.some((ask) => ask === channel);
+}
 
 /**
  * What the first mate asks of a window's own computer (docs/view.md, "What
- * the first mate asks of a window"): the look, the panels' layout, the
- * update and the key reminder are each computer's own, so a change the
+ * the first mate asks of a window"): the look, the panels' layout,
+ * dictation, the update and the key reminder are each computer's own, so a change the
  * captain asks for on a Mac that controls this one, or a key reminder on
  * any computer, is asked of that computer's window over its connection, and
  * the window answers it as its own Settings would.
  */
 export const WINDOW_CHANNELS = [
+  ...WINDOW_DICTATION_CHANNELS,
   "miko:settings:appearance:get",
   "miko:settings:appearance:set",
   "miko:settings:layout:get",
@@ -22,7 +37,10 @@ export const WINDOW_CHANNELS = [
   "miko:devices:local-tailscale:get",
   "miko:devices:local-tailscale:set",
   "miko:devices:local-tailscale:logout",
+  "miko:devices:browser-files",
   "miko:devices:reach",
+  "miko:devices:confirm-move",
+  "miko:devices:secret-recovery",
 ] as const;
 export type WindowChannel = (typeof WINDOW_CHANNELS)[number];
 
@@ -37,7 +55,10 @@ export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
   "miko:devices:local-tailscale:get",
   "miko:devices:local-tailscale:set",
   "miko:devices:local-tailscale:logout",
+  "miko:devices:browser-files",
   "miko:devices:reach",
+  "miko:devices:confirm-move",
+  "miko:devices:secret-recovery",
 ]);
 
 /** The live frame that carries one ask to the window of one computer. */
@@ -89,6 +110,17 @@ export function askSpelled(payload: unknown, spelling: Spelling): unknown {
 /** How long the first mate waits for a window's answer before saying it did not come. */
 export const WINDOW_ANSWER_WAIT_MS = 30_000;
 
+/** The sender and the connection holding the reply must both give the person time to use the picker. */
+export function windowAnswerWait(payload: unknown): number {
+  const ask = windowAskSchema.safeParse(payload).data;
+  if (
+    ask?.channel === "miko:devices:browser-files" &&
+    browserFileRequest.safeParse(ask.args[0]).data?.kind === "choose"
+  )
+    return 5 * 60_000;
+  return WINDOW_ANSWER_WAIT_MS;
+}
+
 // i18n-exempt: the first mate's tool answers, served to a model, never shown
 export const WINDOW_ASK_WORDS = {
   noWindow: (name: string) =>
@@ -106,4 +138,5 @@ export const WINDOW_ASK_WORDS = {
 export const WINDOW_VALUE_OF: Partial<Record<WindowChannel, WindowChannel>> = {
   "miko:settings:appearance:set": "miko:settings:appearance:get",
   "miko:settings:layout:set": "miko:settings:layout:get",
+  "miko:settings:dictation:set": "miko:settings:dictation:get",
 };

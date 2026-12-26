@@ -1,13 +1,4 @@
 ---
-source:
-  start:
-    "108ff08e617910a7"
-  "#how-a-task-goes":
-    "d7909d8012fdfc1e"
-  "#your-own":
-    "f11ba510fa4740db"
-  "#next":
-    "a3c8a6199586efae"
 title: ما هو Miko Crew
 description: Miko Crew هو استوديو الذكاء الاصطناعي الخاص بك، تطبيق لسطح المكتب يتولى فيه نائب القبطان وطاقم من أفراد الذكاء الاصطناعي العمل على حاسوبك.
 ---

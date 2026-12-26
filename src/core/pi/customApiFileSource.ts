@@ -1,7 +1,7 @@
-import { type FSWatcher, watch } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute } from "node:path";
 import type { CustomApiFileView, CustomFileConnection } from "@shared/customApiFile";
+import { type FolderWatcher, watchFolder } from "../folderWatch";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountVault } from "./accountVault";
 import { readCustomApiFile } from "./customApiFile";
@@ -35,7 +35,7 @@ export class CustomApiFileSource {
   /** The text now applied whole; none after an apply that threw, so the next read applies whatever it finds. */
   private appliedText?: string;
   private failure?: CustomApiFileView["failure"];
-  private watcher?: FSWatcher;
+  private watcher?: FolderWatcher;
   private timer?: ReturnType<typeof setTimeout>;
   private retry?: ReturnType<typeof setTimeout>;
   /** Set from the first read of an unwatched folder until a watch is taken, during a read too. */
@@ -126,7 +126,7 @@ export class CustomApiFileSource {
     };
     try {
       // The folder, not the file: editors and sync apps replace a file, which ends a watch on it.
-      this.watcher = watch(dirname(path), (_event, name) => {
+      this.watcher = watchFolder(dirname(path), {}, (_event, name) => {
         if (name !== null && name !== basename(path)) return;
         clearTimeout(this.timer);
         this.timer = setTimeout(() => void this.read(path, generation), SETTLE_MS);

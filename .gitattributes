@@ -17,9 +17,17 @@ android/app/src/main/res/xml/locales_config.xml linguist-generated
 android/app/src/main/assets/cards/** linguist-generated
 android/app/src/main/assets/licenses/tailscale-NOTICE.txt linguist-generated
 src/shared/appParts.generated.json linguist-generated
+scripts/phone-card-modules.generated.json linguist-generated
 docs/contract.json linguist-generated
+src/core/axi/seatTemplates.generated.txt linguist-generated
+src/core/storage/migrationOrder.generated.ts linguist-generated
+# The fingerprints of text a person re-read (docs/testing/review-fingerprints.md); the records beside them stay unmarked.
+docs-site/fingerprints/**/*.generated.json linguist-generated
+src/core/prompts/wording.generated.json linguist-generated
 resources/runbooks/architecture/skills/advanced-architecture/parts/map.html linguist-generated
 resources/runbooks/architecture/skills/advanced-architecture/parts/map-page.html linguist-generated
+# The stand-ins of release.yml and batch-checks.yml (docs/testing/job-order.md).
+.github/workflows/*.generated.yml linguist-generated
 
 # wsl.yml runs this script in Linux from its checkout on Windows, where git
 # can write the CRLF line endings bash refuses.
@@ -43,3 +51,8 @@ release-notes/releases/*.json -text
 # (`?raw`), so a Windows checkout would put CRLF into what the app serves.
 src/renderer/src/plugins/builtin/**/*.js text eol=lf
 src/renderer/src/plugins/builtin/**/*.html text eol=lf
+
+# The reproduce lab reads these on Windows from a checkout there, where bash and the method's
+# section reader refuse CRLF (docs/outside-intake.md, "Reproduced on GitHub").
+scripts/intake/** text=auto eol=lf
+docs/outside-intake.md text eol=lf

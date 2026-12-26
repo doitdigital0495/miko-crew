@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "1eab4abce4dbb0d5"
-  "#what-you-need":
-    "8a4ec5806dbd47cf"
-  "#1-install-miko-crew":
-    "937ecafc7e22e138"
-  "#2-start-it":
-    "f7fd95cbba35a988"
-  "#3-let-your-other-computer-in":
-    "bdd5e363563f9d38"
-  "#4-make-a-link":
-    "12446cf254b63911"
-  "#5-join-from-your-other-computer":
-    "a4d710db84eab6a7"
-  "#6-connect-a-subscription":
-    "303332e2e33e7a8c"
-  "#if-your-other-computer-already-has-a-first-mate":
-    "41015fc5fef7876c"
-  "#update-it":
-    "fd638df3f68f6b61"
-  "#stop-it":
-    "9c9f3a2f0e88f3e6"
-  "#when-something-goes-wrong":
-    "42d6c23ccb892030"
 title: Máy tính không có màn hình
 description: Khởi động Miko Crew bằng một lệnh trên máy chủ Linux hoặc một máy tính khác không có ai ngồi trước, để thuyền phó của bạn sống ở đó, và điều khiển thuyền phó từ máy Mac, máy tính Linux hoặc PC Windows của bạn.
 ---
@@ -41,6 +16,11 @@ Việc này gồm bốn bước trên máy tính không có màn hình, rồi ha
 5. Dán liên kết vào Miko Crew trên máy tính kia của bạn.
 6. Kết nối một gói đăng ký từ máy tính kia của bạn.
 
+Miko Crew cũng có thể tự làm việc thiết lập này cho bạn.
+Ở lần mở đầu tiên trên máy tính kia của bạn, chọn **Máy tính khác** và gõ địa chỉ bạn dùng với SSH cho máy tính không có màn hình, chẳng hạn `you@vps`.
+Xem [Thiết lập trên máy tính khác](/vi/first-launch/#set-it-up-on-another-computer).
+Trang này làm cùng việc thiết lập đó bằng tay, với các lệnh.
+
 ## Những gì bạn cần {#what-you-need}
 
 - **Một máy tính Linux có bộ xử lý x64 hoặc ARM64 và systemd**, chẳng hạn Ubuntu hoặc Fedora.
@@ -54,7 +34,7 @@ Việc này gồm bốn bước trên máy tính không có màn hình, rồi ha
   Nếu bạn đã thiết lập một thuyền phó ở đó, xem [Nếu máy tính kia của bạn đã có thuyền phó](#if-your-other-computer-already-has-a-first-mate).
 - **Một gói đăng ký AI.**
   Bạn đăng nhập vào gói đó từ máy tính kia của bạn ở bước cuối.
-  Nếu bạn dùng Claude, hãy cài Claude Code trên máy tính không có màn hình trước.
+  Bạn có thể cài Claude Code từ máy tính kia trong Cài đặt → Trí tuệ.
 
 ## 1. Cài Miko Crew {#1-install-miko-crew}
 
@@ -91,7 +71,9 @@ Lệnh này cho biết nơi đọc những gì Miko Crew ghi ra.
 sudo loginctl enable-linger <your account>
 ```
 
-Hãy chạy dòng đó nếu nó xuất hiện.
+Sau khi kết nối, bạn cũng có thể tìm thấy lệnh này trong **Cài đặt → Thiết bị** nếu máy tính vẫn cần quyền khởi động trước khi bạn đăng nhập.
+Chọn **Chạy qua SSH** để chạy từ cửa sổ của bạn bằng khóa SSH của chính bạn.
+
 Để kiểm tra Miko Crew có đang chạy không, dùng `infinitary status`.
 
 Nếu Miko Crew báo cần Xvfb, hãy cài Xvfb bằng phần mềm của hệ thống, rồi chạy lại lệnh.
@@ -126,14 +108,16 @@ Chạy lại lệnh để có liên kết mới.
 ## 5. Tham gia từ máy tính kia của bạn {#5-join-from-your-other-computer}
 
 1. Mở Miko Crew trên máy tính kia của bạn lần đầu tiên.
-2. Chọn **Dán liên kết**, dán liên kết và nhấn **Tiếp tục**.
-3. Miko Crew hỏi một lần có điều khiển thuyền phó của bạn từ đó không.
+   Thuyền phó của bạn hỏi nên hoạt động ở đâu.
+2. Chọn **Máy đang chạy sẵn**.
+3. Chọn **Dán liên kết**, dán liên kết và nhấn **Tiếp tục**.
+4. Miko Crew hỏi một lần có điều khiển thuyền phó của bạn từ đó không.
    Nhấn **Điều khiển từ đây**.
 
 Máy tính kia của bạn giờ hiển thị thuyền phó của bạn.
 Các thẻ, tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên máy tính không có màn hình.
 
-Thay vì dùng liên kết, bạn có thể chọn **Tham gia bằng địa chỉ** và gõ địa chỉ bạn dùng để đăng nhập vào máy tính đó qua SSH, chẳng hạn `you@vps`.
+Thay vì dùng liên kết, bạn có thể chọn **Tham gia bằng địa chỉ**, cũng dưới **Máy đang chạy sẵn**, và gõ địa chỉ bạn dùng để đăng nhập vào máy tính đó qua SSH, chẳng hạn `you@vps`.
 Khi đó Miko Crew tự xin một liên kết từ Miko Crew đang chạy ở đó.
 Từ một PC Windows, máy tính đó phải cho khóa SSH của bạn vào, vì PC Windows không hỏi mật khẩu.
 
@@ -146,8 +130,11 @@ Xem [Lần mở đầu tiên](/vi/first-launch/#connect-a-subscription).
 
 ## Nếu máy tính kia của bạn đã có thuyền phó {#if-your-other-computer-already-has-a-first-mate}
 
-Khi một gói đăng ký đã trả lời trên một máy tính, máy đó không còn hiển thị lần mở đầu tiên nữa, nên không thể dán liên kết.
-Thay vào đó, hãy giữ thuyền phó đó và chuyển nó sang máy tính không có màn hình:
+Khi một gói đăng ký đã trả lời trên một máy tính, máy đó không còn hiển thị lần mở đầu tiên nữa.
+Để giữ thuyền phó đó và điều khiển cả thuyền phó trên máy tính không có màn hình, mở Cài đặt → **Thiết bị** và, dưới **Thêm một thuyền phó khác**, chọn **Dán liên kết** hoặc **Tham gia bằng địa chỉ**.
+Xem [Giữ nhiều thuyền phó](/vi/your-other-computers/#keep-several-first-mates).
+
+Để chỉ có một thuyền phó, hãy chuyển thuyền phó bạn đang có sang máy tính không có màn hình:
 
 1. Thêm máy tính không có màn hình vào thuyền phó đó, như trong [Thêm một máy tính](/vi/your-other-computers/#add-a-computer).
 2. Trên hàng của máy tính đó, bật [Chạy thuyền phó của bạn](/vi/your-other-computers/#move-your-first-mate).
@@ -160,7 +147,9 @@ Bạn đăng nhập lại vào các gói đăng ký của mình ở đó, và [B
 Cài gói mới theo cùng cách như ở bước 1.
 Miko Crew ở đó nhận ra phiên bản mới, dừng lại, và tự khởi động lại trên phiên bản đó.
 
-Để cập nhật gói Ubuntu hoặc Fedora từ máy tính khác của bạn mà không cần mật khẩu, hãy chạy lệnh này một lần tại máy đó:
+Để cho phép cập nhật gói Ubuntu hoặc Fedora mà không cần mật khẩu, chọn **Chạy qua SSH** cạnh lệnh trên hàng cập nhật của máy tính chạy thuyền phó.
+Kiểm tra tài khoản, địa chỉ và lệnh, nhập mật khẩu quản trị viên rồi chọn **Chạy lệnh**.
+Bạn cũng có thể chạy lệnh sau một lần trên máy tính đó:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +168,12 @@ Lệnh này dừng Miko Crew ở đó và ngăn nó khởi động lại.
 Công việc đã lưu của thuyền phó vẫn ở trên máy tính đó.
 
 ## Khi có trục trặc {#when-something-goes-wrong}
+
+Nếu Bí mật vẫn bị khóa khi thuyền phó khởi động trên Linux, một thẻ sẽ xuất hiện trong mỗi cửa sổ.
+Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.
+Với GNOME Keyring, hãy nhập mật khẩu chuỗi khóa trên thẻ, kể cả từ máy tính khác.
+Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
+Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
 
 - **`infinitary link` báo “Miko Crew is not running here, as this user.”**
   Khởi động nó như ở bước 2, dưới cùng tài khoản, rồi tạo lại liên kết.

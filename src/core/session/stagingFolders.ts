@@ -94,19 +94,7 @@ export async function claimStagingFolder(recordDir: string): Promise<StagingFold
   const dir = join(root, randomUUID());
   const key = resolve(dir);
   held.add(key);
-  const rootStat = await lstat(root).catch(() => undefined);
-  const unheldStaged: string[] = [];
-  if (rootStat && !rootStat.isSymbolicLink() && rootStat.isDirectory()) {
-    const names = await readdir(root).catch(() => [] as string[]);
-    for (const name of names) {
-      const candidate = join(root, name);
-      if (!held.has(resolve(candidate))) unheldStaged.push(candidate);
-    }
-  }
-  await Promise.all([
-    ...unheldStaged.map((path) => removeRealDir(path)),
-    ...SHARED_STAGING.map((name) => removeRealDir(join(recordDir, name))),
-  ]);
+  await removeStaging(recordDir);
   let released = false;
   return {
     dir,
@@ -122,6 +110,31 @@ export async function claimStagingFolder(recordDir: string): Promise<StagingFold
       }
     },
   };
+}
+
+/**
+ * Removes the staged skills in a record folder that no open session of this
+ * process holds, and the shared ones earlier versions left. Nothing reads
+ * staged skills once their session ended, so a closed task's go at its
+ * week-long pass on every computer, and a home's copy of a work computer's
+ * record keeps none (#1997). Links are never followed. A folder that is not
+ * removed now is removed by a later call.
+ */
+export async function removeStaging(recordDir: string): Promise<void> {
+  const root = join(recordDir, STAGED_FOLDER);
+  const rootStat = await lstat(root).catch(() => undefined);
+  const unheldStaged: string[] = [];
+  if (rootStat && !rootStat.isSymbolicLink() && rootStat.isDirectory()) {
+    const names = await readdir(root).catch(() => [] as string[]);
+    for (const name of names) {
+      const candidate = join(root, name);
+      if (!held.has(resolve(candidate))) unheldStaged.push(candidate);
+    }
+  }
+  await Promise.all([
+    ...unheldStaged.map((path) => removeRealDir(path)),
+    ...SHARED_STAGING.map((name) => removeRealDir(join(recordDir, name))),
+  ]);
 }
 
 /**

@@ -1,8 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, open, rm } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { type ApprovalDevice, ProtectedAuthority } from "./authority";
-import { type CustodySlot, canonical, RootKeys, type SecretCustody } from "./custody";
+import {
+  type CustodySlot,
+  canonical,
+  RootKeys,
+  type SecretCustody,
+  syncDirectory,
+} from "./custody";
 import { type JournalSnapshot, UseJournal } from "./journal";
 import { SecretLinks } from "./links";
 import type { RecoveryContents } from "./recoveryArchive";
@@ -20,15 +26,6 @@ export type StagedRecovery = {
   commit: (native: SecretCustody, expected: HomeWitness) => Promise<HomeCommit>;
   dispose: () => Promise<void>;
 };
-
-async function sync(path: string): Promise<void> {
-  const handle = await open(path, "r");
-  try {
-    await handle.sync();
-  } finally {
-    await handle.close();
-  }
-}
 
 /**
  * Build and verify a fresh sealed generation before touching native custody.
@@ -95,6 +92,7 @@ export async function stageRecovery(
           environment: entry.environment,
           ...(entry.forProgram ? { forProgram: true as const } : {}),
           ...(entry.consumer ? { consumer: entry.consumer } : {}),
+          ...(entry.source ? { source: entry.source } : {}),
         });
         const read = await vault.open(entry.ref);
         try {
@@ -135,11 +133,11 @@ export async function stageRecovery(
         })),
       },
     );
-    if ((contents?.values.length ?? 0) > 0) await sync(join(dir, "values"));
-    if ((contents?.links?.length ?? 0) > 0) await sync(join(dir, "links"));
-    await sync(dir);
-    await sync(parent);
-    await sync(base);
+    if ((contents?.values.length ?? 0) > 0) await syncDirectory(join(dir, "values"), "required");
+    if ((contents?.links?.length ?? 0) > 0) await syncDirectory(join(dir, "links"), "required");
+    await syncDirectory(dir, "required");
+    await syncDirectory(parent, "required");
+    await syncDirectory(base, "required");
     return {
       commit: async (native, expected) => {
         if (spent) return "invalid";

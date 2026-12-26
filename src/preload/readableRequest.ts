@@ -1,4 +1,4 @@
-import { COMPUTER, HERE } from "@shared/deviceNames";
+import { COMPUTER, HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { ZodError } from "zod";
 
@@ -25,18 +25,26 @@ const PROJECT_CHANGE = {
   prefix: "",
 } as const;
 
+const UPDATE_CHANNEL = {
+  fallback: "Could not save the update channel. Please try again.",
+  prefix: "",
+} as const;
+
+const REASONING_SAVE = {
+  fallback: "Could not save reasoning. Please try again.",
+  prefix: "",
+} as const;
+
 // Only requests whose caught rejection is shown directly to the captain.
 // Other channels retain their existing error contract.
 export const REQUEST_COPY = {
-  "miko:update:channel": {
-    fallback: "Could not save the update channel. Please try again.",
-    prefix: "",
-  },
+  "miko:update:channel": UPDATE_CHANNEL,
+  // The first mate's computer's channel, changed from a window that controls it.
+  "miko:home-update:channel": UPDATE_CHANNEL,
   "miko:models:speed:set": { fallback: "Could not save crew speed. Please try again.", prefix: "" },
-  "miko:models:reasoning:set": {
-    fallback: "Could not save reasoning. Please try again.",
-    prefix: "",
-  },
+  "miko:models:reasoning:set": REASONING_SAVE,
+  // Persistent is a reasoning choice too, saved on its own channel.
+  "miko:models:reasoning:persistent:set": REASONING_SAVE,
   "miko:automation:save": {
     fallback: "Could not save this automation. Please try again.",
     prefix: "",
@@ -70,6 +78,8 @@ export const REQUEST_COPY = {
     fallback: "Could not review this server address. Please try again.",
     prefix: "Could not review this server address: ",
   },
+  // Fetch from server and Save show the refusal itself, such as a computer out of reach.
+  "miko:accounts:custom:address": { fallback: m.accountsCustomApiFetchFailed(), prefix: "" },
   "miko:accounts:custom:connect": {
     fallback: "Could not reach this server. Please try again.",
     prefix: "Could not reach this server: ",
@@ -139,6 +149,7 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   "miko:devices:rename": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:devices:set-hours": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:devices:add": {
     fallback: `Could not add this ${COMPUTER.one}. Please try again.`,
     prefix: "",
@@ -162,7 +173,7 @@ export const REQUEST_COPY = {
   },
   "miko:devices:reach-at": { fallback: m.settingsControllingReachFailed(), prefix: "" },
   "miko:devices:address:set": {
-    fallback: `Could not change where devices find ${HERE.this}. Please try again.`,
+    fallback: `Could not change where devices find ${HOME.the}. Please try again.`,
     prefix: "",
   },
   "miko:repos:folder:set": {
@@ -228,6 +239,9 @@ export const REQUEST_COPY = {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",
   },
+  "miko:settings:runbooks:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "miko:settings:project-panels:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "miko:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "miko:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:settings:personal-resources:set": {
     fallback: "Could not save your instructions and skills setting. Please try again.",
@@ -292,7 +306,9 @@ export const REQUEST_COPY = {
   },
   "miko:integrations:configure": { fallback: m.settingsSaveFailed(), prefix: "" },
   "miko:integrations:sign-in": INTEGRATION_SIGN_IN,
+  "miko:integrations:other-account": INTEGRATION_SIGN_IN,
   "miko:integrations:sign-in-again": INTEGRATION_SIGN_IN,
+  "miko:integrations:discord": INTEGRATION_SIGN_IN,
 } as const;
 
 type ReadableRequestChannel = keyof typeof REQUEST_COPY;

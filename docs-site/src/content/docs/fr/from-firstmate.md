@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "2ba7ba3bab09d40b"
-  "#how-a-move-works":
-    "1f9a9b446c09305c"
-  "#what-comes-over":
-    "0829cfda17c5cae8"
-  "#what-stays-behind":
-    "18956a1fd45e465d"
-  "#turning-the-runbook-off":
-    "d002a2c2bec3efe5"
 title: Migrer depuis kunchenguid/firstmate
 description: Importez vos projets, tâches en attente, préférences permanentes et fichiers de secrets depuis un dossier kunchenguid/firstmate vers Miko Crew sans modifier ce dossier.
 ---

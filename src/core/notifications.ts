@@ -22,7 +22,8 @@ import { ElementType, parseDocument } from "htmlparser2";
  * Native notifications (capability-gap P2): exactly the events that already
  * raise cards reach Notification Center, and only while the window is not
  * focused. The card/feed split is the noise filter - feed lines never
- * notify. The notifier diffs card snapshots at the broadcast seam, so the
+ * notify - and a note Miko Crew wrote from its own copy (`Card.appNote`)
+ * makes none when it arrives, only for an answer to a reply under it. The notifier diffs card snapshots at the broadcast seam, so the
  * supervisor stays notification-free and every card producer is covered by
  * one observer.
  */
@@ -127,9 +128,13 @@ export class CardNotifier {
       const becameReady =
         before === undefined || (before.waiting && card.awaiting === undefined) || newlyGuarded;
       if (!becameReady) continue;
-      if (!this.options.enabled() || this.options.focused()) continue;
+      // Miko Crew's own note asks nothing of the person when it arrives
+      // (#656), though the first mate's answer to a reply under it does:
+      // every surface reads these moments, so skipping it here quiets them all.
       const kind =
         newlyGuarded || (before === undefined && !this.away.has(card.id)) ? "card" : "reply";
+      if (card.appNote && kind === "card") continue;
+      if (!this.options.enabled() || this.options.focused()) continue;
       this.options.show(noticeFor(card, kind, this.options.facts));
     }
     for (const id of this.seen.keys()) {

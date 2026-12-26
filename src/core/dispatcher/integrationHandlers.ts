@@ -10,7 +10,10 @@ type IntegrationHandlers = {
 
 /** The core dispatcher validates requests and authority before these calls. */
 export function integrationHandlers(
-  services: Pick<CoreServices, "integrations" | "integrationInbox" | "onepassword">,
+  services: Pick<
+    CoreServices,
+    "integrations" | "integrationInbox" | "onepassword" | "integrationDiscord"
+  >,
   signInReturns: SignInReturns | undefined,
   say: (text: string) => void,
 ): IntegrationHandlers {
@@ -19,10 +22,18 @@ export function integrationHandlers(
     "miko:integrations:list": () => services.integrations.view(),
     "miko:integrations:add": (server, how) =>
       services.integrations.add("mcp", server, how?.signIn === true, how?.attempt, how?.app),
+    "miko:integrations:discord": async (request) => {
+      if (request.ask === "add")
+        return services.integrations.add("discord", { token: request.token });
+      if (request.ask === "token")
+        await services.integrationDiscord.replaceToken(request.id, request.token);
+      else await services.integrationDiscord.chooseYou(request.id, request.member);
+      return { view: services.integrations.changed() };
+    },
     "miko:integrations:sign-in-again": (id) => services.integrations.signInAgain(id),
     "miko:integrations:sign-in-page": (only) => services.integrations.openSignInPage(only?.attempt),
-    "miko:integrations:sign-in": async (kind, consent) => {
-      const signedIn = await services.integrations.signIn(kind, consent);
+    "miko:integrations:sign-in": async (kind, consent, target) => {
+      const signedIn = await services.integrations.signIn(kind, consent, target);
       // Adding the inbox turns its rule on with it (docs/integrations.md, "The inbox").
       if (kind === "inbox") services.integrationInbox.added(say);
       return signedIn;
@@ -49,6 +60,8 @@ export function integrationHandlers(
     "miko:integrations:rule": (id, action, allowed, expected) =>
       services.integrations.setRule(id, action, allowed, expected),
     "miko:integrations:rules": (id, choice) => services.integrations.setRules(id, choice),
+    "miko:integrations:group-rule": (id, effect, allowed, expected) =>
+      services.integrations.setGroupRule(id, effect, allowed, expected),
     "miko:integrations:places": () => services.integrations.places(),
     "miko:integrations:forget-place": (id, action, scope) =>
       services.integrations.forgetPlace(id, action, scope),
@@ -56,7 +69,8 @@ export function integrationHandlers(
     "miko:integrations:check": (id) => services.integrations.check(id),
     "miko:integrations:secret": (id, slot, value) =>
       services.integrations.setSecret(id, slot, value),
-    "miko:integrations:client": (kind, file) => services.integrations.keepClient(kind, file),
+    "miko:integrations:client": (kind, file, target) =>
+      services.integrations.keepClient(kind, file, target),
     "miko:integrations:bank:prepare": () => services.integrations.bank.prepare(),
     "miko:integrations:bank:app": (input) => services.integrations.bank.saveApp(input),
     "miko:integrations:bank:aspsps": (country) => services.integrations.bank.aspsps(country),
@@ -94,5 +108,7 @@ export function integrationHandlers(
       services.onepassword.getItemFields(vaultId, itemId),
     "miko:integrations:onepassword:resolve": ({ reference }) =>
       services.onepassword.resolveReference(reference),
+    "miko:integrations:other-account": (kind, { add }) =>
+      services.integrations.answerOtherAccount(kind, add),
   };
 }

@@ -24,6 +24,7 @@ import {
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { backlogLeftLine } from "../orchestrator/hostOps";
+import { restartStanding, rowsWithStanding } from "../orchestrator/restartStanding";
 import { renderWake } from "../orchestrator/wakes";
 import { crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { PlacedLedger } from "./placedLedger";
@@ -105,7 +106,7 @@ describe("recovery after a work computer quits mid-turn", () => {
         // The work computer asks the model again without waiting for the home
         // to take in that message's end, so the home keeps its place after.
         await expect.poll(() => ledger.place().kept).toBeGreaterThan(endedBefore);
-        expect(ledger.reports().some((line) => line.report?.text === reported)).toBe(true);
+        expect((await ledger.lines()).some((line) => line.report?.text === reported)).toBe(true);
         await at.home().drop();
         await at.stopComputer();
         // Both sides return only after the worker has written its interrupted
@@ -276,7 +277,10 @@ describe("reopening after a work computer restarts, when the task's model left e
     const from = home.tasks.get(taskId)?.sessionFile as string;
     home.supervisor.placedLetGo(taskId);
 
-    await home.supervisor.sessions.resumeTask(taskId, undefined, { from, changed: "context" });
+    await home.supervisor.sessions.resumeTask(taskId, "lane-resume", undefined, {
+      from,
+      changed: "context",
+    });
     const now = home.tasks.get(taskId)?.sessionFile;
     expect(now).toBeTruthy();
     expect(now).not.toBe(from);
@@ -300,7 +304,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const requests = api.requests.length;
 
     await expect(
-      home.supervisor.sessions.resumeTask(taskId, undefined, {
+      home.supervisor.sessions.resumeTask(taskId, "lane-resume", undefined, {
         from: from as string,
         changed: "context",
       }),
@@ -320,7 +324,7 @@ describe("reopening after a work computer restarts, when the task's model left e
       passOver: vi.fn(),
     });
     await expect(
-      home.supervisor.sessions.resumeTask(taskId, undefined, {
+      home.supervisor.sessions.resumeTask(taskId, "lane-resume", undefined, {
         from: from as string,
         changed: "context",
       }),
@@ -474,8 +478,11 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(home.inbox.get(saved.id)).toBeUndefined();
     const sent = api.requests.slice(requests);
     expect(sent).toHaveLength(1);
-    // The new conversation carries the saved restart guidance exactly once.
-    const guidance = JSON.stringify(renderWake(saved)).slice(1, -1);
+    // The new conversation carries the saved restart guidance exactly once,
+    // with the task's Already allowed list and policies as they stand (#1523).
+    const [served] = rowsWithStanding([saved], restartStanding(home.tasks, home.tasks.get(taskId)));
+    if (!served) throw new Error("The restart has no served form.");
+    const guidance = JSON.stringify(renderWake(served)).slice(1, -1);
     expect(guidance.length).toBeGreaterThan(0);
     expect(said(sent[0]).split(guidance)).toHaveLength(2);
     // A new conversation: the filled one's words are not carried.
@@ -1185,7 +1192,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
 
-    expect(await home.placed.deleteOutside(record, DUE)).toBe("unasked");
+    expect(await home.placed.deleteOutside(record, DUE)).toBe("waiting");
     expect(asked.map((entry) => entry.channel)).not.toContain("miko:session:delete-outside");
     answer.open();
     await steered;
@@ -1282,7 +1289,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(said(sent[0])).toContain(DUE_NOTE);
     expect(said(sent[0])).not.toContain(SECRET);
 
-    await expect.poll(() => home.placed.deleteOutside(record, DUE)).not.toBe("unasked");
+    await expect.poll(() => home.placed.deleteOutside(record, DUE)).not.toBe("waiting");
     expect(filesHolding(here, SECRET)).toEqual([]);
   });
 
@@ -1431,7 +1438,7 @@ describe("reopening after a work computer restarts, when the task's model left e
     if (!record) throw new Error("no task record");
     const letGo = vi.spyOn(home.supervisor, "placedLetGo");
     const streaming = vi.spyOn(PlacedSession.prototype, "isStreaming").mockReturnValue(false);
-    expect(await home.placed.deleteOutside(record, DUE)).toBe("unasked");
+    expect(await home.placed.deleteOutside(record, DUE)).toBe("waiting");
     streaming.mockRestore();
     expect(home.placed.refusedHeld(taskId)).toBe(false);
     const requests = api.requests.length;
@@ -1542,7 +1549,13 @@ describe("reopening after a work computer restarts, when the task's model left e
     const record = home.tasks.get(taskId);
     if (!record) throw new Error("no task record");
 
-    expect(await home.placed.deleteOutside(record, DUE)).toBe("unasked");
+    expect(await home.placed.deleteOutside(record, DUE)).toBe("waiting");
+    // INF-17555: a saved attachment that computer was not asked to remove stays to be tried again.
+    const attachment = "0123456789abcdef-invoice-2214.pdf";
+    expect(await home.placed.deleteOutside(record, DUE, [attachment])).toEqual({
+      visit: "waiting",
+      stays: [attachment],
+    });
     expect(letGo).not.toHaveBeenCalled();
     expect(api.requests.length).toBe(requests);
     checked.open();

@@ -51,10 +51,11 @@ describe("e2e Electron launch guard", () => {
 });
 
 /**
- * The hermetic launch's rule that no journey sends a seeded credential or
- * copied phone push to a real service (docs/e2e-contracts.md, INF-9451):
- * without an explicit stand-in, allowance reads and phone pushes go to a
- * loopback port nothing listens on (9, discard).
+ * The hermetic launch's rule that no journey sends a copied phone push to a
+ * real service (docs/e2e-contracts.md, INF-9451): without an explicit
+ * stand-in, phone pushes go to a loopback port nothing listens on (9,
+ * discard). Every other address is held closed by the network fence
+ * (tests/helpers/networkFence.test.ts).
  */
 describe("the hermetic environment", () => {
   it("sends a seeded Claude login's allowance read to a port nothing listens on", () => {

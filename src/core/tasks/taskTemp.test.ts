@@ -1,18 +1,27 @@
 import {
   chmodSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  readlinkSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { rm } from "node:fs/promises";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { describe, expect, it, onTestFinished } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { tableRowsReadSettled } from "../../../tests/helpers/tableRowsRead";
-import { appPathsFor } from "../paths";
+import {
+  ANTIGRAVITY_TOKEN_FILE_NAME,
+  ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME,
+  applyAntigravityLink,
+} from "../antigravity/antigravityFolder";
+import { antigravityCrewHome } from "../antigravity/antigravityHomes";
+import { appPathsFor, crewmateSessionsDir } from "../paths";
 import { ANTIGRAVITY_FOLDER, claimAntigravityHome, STAGED_FOLDER } from "../session/stagingFolders";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
@@ -301,5 +310,106 @@ describe("closed tasks' ephemeral session folders", () => {
       '{"type":"message"}\n',
     );
     expect(readFileSync(externalToken, "utf8")).toBe("real-token");
+  });
+});
+
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((name) => !lstatSync(join(dir, name)).isDirectory())
+    .map((name) => name.split(sep).join("/"))
+    .sort();
+}
+
+/** An account's token file, outside every task's folder, as an account's own folder keeps it. */
+function accountToken(): string {
+  const folder = join(scratchDir("miko-crew-task-temp-account-"), "antigravity-cli");
+  mkdirSync(folder);
+  writeFileSync(join(folder, ANTIGRAVITY_TOKEN_FILE_NAME), "fake-token-of-the-account");
+  return join(folder, ANTIGRAVITY_TOKEN_FILE_NAME);
+}
+
+function closedTemp(paths: ReturnType<typeof appPathsFor>, tasks: TaskService): TaskTempFiles {
+  return new TaskTempFiles({
+    paths,
+    tasks,
+    deleteInBackground: () => {},
+    now: () => 2_000,
+    removePlaced: async () => ({ status: "absent", bytes: 0 }),
+  });
+}
+
+/**
+ * A work computer's copy of a placed Antigravity task's record brought the
+ * account's sign-in home as a plain file, before that computer's copy left
+ * it out, and this Mac kept it in the record for good: nothing removed it.
+ * The close removes it once the task's programs have ended; a run still
+ * going in an open task keeps its sign-in.
+ */
+describe("the Antigravity sign-in in a closed task's record", () => {
+  it("removes the sign-in a work computer's copy brought home and keeps the transcript", async () => {
+    const paths = appPathsFor(scratchDir("miko-crew-task-temp-sign-in-"));
+    const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
+    seedTask(tasks, { id: "placed", title: "placed", status: "cancelled", deviceId: "mini" });
+    const record = crewmateSessionsDir(paths, "placed");
+    const program = join(await antigravityCrewHome(record), "antigravity-cli");
+    mkdirSync(join(program, "conversations"), { recursive: true });
+    writeFileSync(join(program, ANTIGRAVITY_TOKEN_FILE_NAME), "fake-token-copied-home");
+    writeFileSync(join(program, ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME), "fake-token-copied-home");
+    writeFileSync(join(program, "conversations", "c1.pb"), "conversation");
+    writeFileSync(join(record, "session-1.jsonl"), '{"type":"user"}\n');
+
+    await closedTemp(paths, tasks).sweep();
+
+    // The close removes the whole sessions/antigravity folder, the conversation cache with it.
+    expect(filesUnder(record)).toEqual(["session-1.jsonl"]);
+  });
+
+  it.each([
+    { kind: "a symbolic link", platform: "linux" },
+    { kind: "a hard link", platform: "win32" },
+  ] as const)(
+    "keeps an open task's sign-in linked as $kind and takes a closed task's link down without following it",
+    async ({ platform }) => {
+      const paths = appPathsFor(scratchDir("miko-crew-task-temp-sign-in-links-"));
+      const tasks = new TaskService({
+        db: openInMemoryDatabase(),
+        now: () => 1_000,
+        strict: true,
+      });
+      seedTask(tasks, { id: "running", title: "running", status: "running" });
+      seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
+      const account = accountToken();
+      const link = async (task: string) => {
+        const home = await antigravityCrewHome(crewmateSessionsDir(paths, task));
+        const from = join(home, "antigravity-cli", ANTIGRAVITY_TOKEN_FILE_NAME);
+        applyAntigravityLink({ from, to: account }, platform);
+        return from;
+      };
+      const running = await link("running");
+      const closed = await link("closed");
+
+      await closedTemp(paths, tasks).sweep();
+
+      // The closed task's whole sign-in folder goes, the link with it.
+      expect(() => lstatSync(closed)).toThrow("ENOENT");
+      if (platform === "win32") expect(statSync(running).ino).toBe(statSync(account).ino);
+      else expect(readlinkSync(running)).toBe(account);
+      expect(readFileSync(account, "utf8")).toBe("fake-token-of-the-account");
+    },
+  );
+
+  // Earlier versions linked the whole program folder to the account's own,
+  // so a name inside it is the account's sign-in itself.
+  it("never reaches the account's sign-in through a program folder an earlier version linked", async () => {
+    const paths = appPathsFor(scratchDir("miko-crew-task-temp-sign-in-folder-"));
+    const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
+    seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
+    const account = accountToken();
+    const home = await antigravityCrewHome(crewmateSessionsDir(paths, "closed"));
+    symlinkSync(join(account, ".."), join(home, "antigravity-cli"), "dir");
+
+    await closedTemp(paths, tasks).sweep();
+
+    expect(readFileSync(account, "utf8")).toBe("fake-token-of-the-account");
   });
 });

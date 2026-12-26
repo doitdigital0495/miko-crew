@@ -31,6 +31,7 @@ export default function Panel({ reads, settings, tasks }: PanelProps) {
   // child is removed but not when one is inserted, so a Queue button added under a grid an accessibility walk already
   // read never reaches the tree the Android journey presses it through. The key swaps the whole grid when the button
   // comes or goes, and the old grid's removal clears its parent's list.
+  const later = board?.tasks.some((task) => task.id === "phone-desk-later");
   return (
     <div key={queueable ? "queue" : "no-queue"} style={{ display: "grid", gap: "var(--space-2)" }}>
       <p style={{ margin: 0 }}>{settings ? "Settings granted" : "No settings"}</p>
@@ -45,6 +46,10 @@ export default function Panel({ reads, settings, tasks }: PanelProps) {
         </Button>
       )}
       <p style={{ margin: 0 }}>{`Queued: ${queued}`}</p>
+      {/* A line whose words change: Android's WebView can leave an added line out of what a journey reads (docs/android.md, "Home"). */}
+      <p style={{ margin: 0 }}>
+        {later ? "Later work is on the board" : "Later work is not made yet"}
+      </p>
     </div>
   );
 }

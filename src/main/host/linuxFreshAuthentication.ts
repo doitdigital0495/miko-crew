@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import type { HostChildSpawner } from "@core/host";
 import type { SecretsDesktop } from "@shared/secrets";
 import { hostPlatform } from "../../core/platform";
@@ -11,6 +12,7 @@ import {
   type PolkitPrograms,
   runPolkit,
   systemPolkit,
+  trustedProgram,
 } from "./linuxPolkitProbe";
 
 /**
@@ -30,6 +32,20 @@ import {
  */
 
 export { POLKIT_ACTION };
+
+/** Where distributions install system commands: most in /usr/bin, NixOS in its system profile. */
+const SYSTEM_FOLDERS = ["/usr/bin", "/run/current-system/sw/bin"];
+
+/** A system command found at one of those places, only as the system installed it. */
+export async function trustedSystemProgram(
+  program: "busctl" | "systemd-creds" | "systemd-detect-virt",
+): Promise<string | undefined> {
+  for (const folder of SYSTEM_FOLDERS) {
+    const path = await trustedProgram(join(folder, program));
+    if (path) return path;
+  }
+  return undefined;
+}
 
 /** Long enough to serve the reads of one view or card, short enough that a person who starts an agent sees it at once. */
 export const READING_KEPT_MS = 5_000;

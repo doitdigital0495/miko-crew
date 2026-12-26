@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { join } from "node:path";
 import type { LocalDoorRun } from "@core/connection/localDoor";
+import { agentRunExit } from "@core/helper/background";
 import { forgetRunAgentFiles, restartOwnJob } from "@core/helper/runAgent";
 import { type RunPipes, watchRunForce } from "@core/helper/runForce";
 import { userUnitsDir } from "@core/helper/serviceLifecycle";
@@ -9,13 +10,23 @@ import { watchRunStop } from "@core/helper/windowsTask";
 import { configureSettingsPath } from "@core/hostEnv";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
 import { restClock } from "@core/restClock";
+import type { StartsAgain } from "@core/silence/messages";
+import {
+  guardLogOf,
+  type ServerGuard,
+  silenceGuardHost,
+  startServerGuard,
+} from "@core/silence/serverSide";
 import { clearPrivateTemp, type DataFolderPrivacy } from "@core/storage/ownerOnly";
 import { computerTrustSettled } from "@core/trustedRoots";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
+import type { FmEvent } from "@shared/events";
 import { app } from "electron";
 import { hostPlatform } from "../core/platform";
 import { readElectronKeychainStatus } from "./host/electronKeychain";
+import { keepServerUnpaused } from "./host/macPauseMark";
+import { createSilenceGuardSpawner } from "./host/silenceGuardProcess";
 import {
   followInstalledProgram,
   markRunning,
@@ -43,14 +54,24 @@ const PROGRAM_READ_EVERY_MS = 60_000;
 let leaveRun: (end?: RunEnd) => void = () => {};
 
 /**
+ * The code a run exits with for an end with `code`: `code` itself until
+ * `RunLife.hold` reads whether its own agent started it (`agentRunExit`).
+ */
+let exitOf: (code: number) => number = (code) => code;
+
+/**
  * Ends a run that cannot go on: its lines reach whoever reads its output
- * before the process ends, with its code.
+ * before the process ends, with `code`, which its record keeps too. A run a
+ * Mac's own agent started ends a refusal only a person clears with 0
+ * instead, so launchd does not start it again ten seconds later
+ * (`agentRunExit`).
  */
 export function endRun(code: number, lines: readonly string[]): void {
-  leaveRun({ reason: "start-failed", exitCode: code, lines: [...lines] });
+  const exit = exitOf(code);
+  leaveRun({ reason: "start-failed", exitCode: exit, lines: [...lines] });
   // An exit while the certificate list's reading thread starts crashes Electron on Linux.
   process.stderr.write(`${lines.join("\n")}\n`, () => {
-    void computerTrustSettled().finally(() => app.exit(code));
+    void computerTrustSettled().finally(() => app.exit(exit));
   });
 }
 
@@ -82,6 +103,7 @@ export type RunHold = {
 export class RunLife {
   /** This run as its record names it, for its local door to name it too; none without a command. */
   ownRun: LocalDoorRun | undefined;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
   /** Asks the run to stop: nothing until it holds the folder (`hold`). */
   stop: () => void = () => {};
   /** Whether the run was asked to stop, which then alone ends it (`stop`). */
@@ -97,7 +119,15 @@ export class RunLife {
    */
   private agent: Parameters<typeof forgetRunAgentFiles>[0] | null = null;
 
+  /** The guard outside this run (docs/run.md, "When the system pauses it"), once its saved data is accepted. */
+  private guard: ServerGuard | undefined;
+
   constructor(private readonly resets: { forgetRunEntries: () => void }) {}
+
+  /** Whether this app's own agent started the run, read once it holds the folder. */
+  get startedByAgent(): boolean {
+    return this.agent !== null;
+  }
 
   // The installed program was replaced, by its package or by this run's
   // own updater: the run stops its crew as a quit does and ends with the
@@ -193,6 +223,9 @@ export class RunLife {
           unitsDir: userUnitsDir(process.env, homedir()),
         }
       : null;
+    // Read before the settings file below, which a run can end on.
+    const agentManager = byAgent ? work.serviceManager : null;
+    exitOf = (code) => agentRunExit(code, agentManager);
     // Restart it is offered over this run only while a force stop can end it (`watchRunForce`):
     // on Windows only with the birth a wake goes through, without which a frozen run stays frozen.
     const birth = byAgent && hostPlatform() === "win32" ? ownWindowsBirth() : null;
@@ -216,6 +249,9 @@ export class RunLife {
             noteRecovers = note;
           }
         : undefined,
+      (record) => {
+        this.progress = record;
+      },
     );
     leaveRun = (end) => {
       try {
@@ -237,6 +273,7 @@ export class RunLife {
       }
       configureSettingsPath(reading.settings.path);
     }
+    keepServerUnpaused(app.whenReady());
     // Electron quits on the first of these; a module loaded later that
     // listens itself (Pi's sign-in store, through signal-exit) would
     // otherwise take the signal and end the process before the core
@@ -304,6 +341,20 @@ export class RunLife {
           restClock.every,
         );
       });
+    const guardHost = silenceGuardHost(
+      createSilenceGuardSpawner(join(mainDir, "silenceGuardProcess.js")),
+      { packaged: !isDev, setting: settingFrom(process.env, "SILENCE_GUARD") },
+    );
+    if (guardHost)
+      readers.push(() => {
+        this.guard = startServerGuard({
+          host: guardHost,
+          dataDir: app.getPath("userData"),
+          run: runStartedAt.toISOString(),
+          startsAgain: byAgent ? homeStartsAgain(work) : null,
+          log: guardLogOf(app.getPath("userData")),
+        });
+      });
     // The last line once the core stopped, then the process ends with its code.
     let ended = false;
     app.on("will-quit", (event) => {
@@ -311,6 +362,7 @@ export class RunLife {
       ended = true;
       event.preventDefault();
       stopForceWatch();
+      this.guard?.stop();
       leaveRun(this.end);
       const manager = work.serviceManager;
       process.stdout.write(`${RUN_WORDS.stopped}\n`, () => {
@@ -327,6 +379,14 @@ export class RunLife {
       });
     });
     return true;
+  }
+
+  /** Once its core started: Activity hears each wake and restart its guard made. */
+  guardTells(broadcastEvent: (event: FmEvent) => void): void {
+    this.guard?.tells(({ outcome, silentMs }) => {
+      broadcastEvent({ type: "server_silent", outcome, silentMs });
+      return true;
+    });
   }
 
   /** Once its first mate started: follows its installed program and says it started. */
@@ -346,4 +406,17 @@ export class RunLife {
     });
     process.stdout.write(`${RUN_WORDS.started}\n`);
   }
+}
+
+/**
+ * How the agent's run starts again once its guard ended it: launchd and
+ * systemd start one that did not end cleanly by themselves, and Task
+ * Scheduler only when asked. Null where nothing would.
+ */
+function homeStartsAgain(work: WorkContext): StartsAgain | null {
+  const manager = work.serviceManager;
+  if (!manager) return null;
+  if (!("schtasks" in manager)) return { by: "itself" };
+  const program = manager.schtasks.program;
+  return program ? { by: "asked", schtasks: program, label: runLabelOf(work.place.flavor) } : null;
 }

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
-import { HERE } from "@shared/deviceNames";
+import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { computerMoveLine } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -188,7 +188,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
       REAL_GIT_WAIT,
     );
-    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId);
+    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId, expect.any(Number));
     expect(existsSync(h.there)).toBe(false);
     expect(h.tasks.get(h.taskId)).toMatchObject({ deviceId: null, worktreeDir: h.cwd });
     expect(readFileSync(join(h.cwd, "meter.ts"), "utf8")).toBe("export const unit = 'mWh';\n");
@@ -219,13 +219,22 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
       REAL_GIT_WAIT,
     );
-    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId);
+    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId, expect.any(Number));
     expect(existsSync(h.there)).toBe(false);
     expect(h.tasks.get(h.taskId)).toMatchObject({ deviceId: null, worktreeDir: h.cwd });
     expect(readFileSync(join(h.cwd, "meter.ts"), "utf8")).toBe("export const unit = 'mWh';\n");
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
       `its move to Kun's Mac mini did not finish: Miko Crew stopped while its work moved. It stays on ${HERE.this}`,
     );
+    // INF-17558: Activity words why in the window's language, inside the line.
+    expect(h.tasks.timeline(h.taskId).map((event) => event.data?.said)).toContainEqual({
+      m: "crewmateMoveNotFinished",
+      a: {
+        to: { m: "recordMoveNamedComputer", a: { computer: "Kun's Mac mini" } },
+        reason: { m: "crewmateMoveInterrupted" },
+        from: PLACE_SAID.this,
+      },
+    });
     await fresh.disposeAll();
   });
 
@@ -390,6 +399,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its independent review finishes"],
+        waitingForSaid: [{ m: "crewmateMoveReviewFinishes" }],
         messages: "reach",
       },
     });
@@ -494,6 +504,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its independent review reads its live validation"],
+        waitingForSaid: [{ m: "crewmateMoveReviewReadsValidation" }],
         messages: "reach",
       },
     });
@@ -531,6 +542,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its browser is closed"],
+        waitingForSaid: [{ m: "crewmateMovePageCloses" }],
         messages: "reach",
       },
     });

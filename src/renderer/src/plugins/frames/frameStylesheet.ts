@@ -67,8 +67,14 @@ export const FRAME_BASE_STYLE = `
   /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
   blockquote.miko-lit {
-    padding: var(--space-2) var(--space-3); border-inline-start: 2px solid var(--accent);
-    background: var(--accent-dim); border-radius: var(--radius-s); color: var(--fg-1);
+    position: relative; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px);
+    border: 0; background: var(--accent-dim); border-radius: var(--radius-s); color: var(--fg-1);
+  }
+  /* An accent edge on a rounded box is a straight bar that stops a corner's radius short of each
+     end, so the corners never bend it (design skill readme, "Accent edges"). */
+  blockquote.miko-lit::before {
+    content: ""; position: absolute; inset-block: var(--radius-s); inset-inline-start: 0; width: 2px;
+    background: var(--accent);
   }
   .miko-quote-k { display: block; font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: 2px; }
   /* Old and new wording of one passage (src/shared/wordingMarks.ts): side by side while each
@@ -162,6 +168,73 @@ export const FRAME_BASE_STYLE = `
     cursor: zoom-in;
   }
   .miko-pictures > figcaption { order: 1; flex: 0 0 100%; margin: 0 0 var(--space-2); }
+  /* A Before and After pair (docs/card-authoring.md "Before and After
+     pictures"): the bridge draws a marked pair as one picture split by a
+     line, under a header of Before, its Slider and Side by side switch and
+     After. Its words are drawn from data-miko-word, so the body's text holds
+     none of them. One value, --miko-compare-split, moves the line: Before's
+     clip and the line's transform read it, so a move lays nothing out. */
+  .miko-compare { box-sizing: border-box; min-width: 0; margin: 0 0 var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-m); overflow: hidden; }
+  [data-miko-compare-cell] { padding: 0; }
+  [data-miko-compare-cell] > .miko-compare { margin: 0; border: 0; border-radius: 0; }
+  .miko-compare-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2);
+    padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line-1); color: var(--fg-1); font-weight: 500;
+  }
+  [data-miko-compare-label]::before, .miko-compare-switch [data-miko-word]::before, .miko-compare-ends::before { content: attr(data-miko-word); }
+  [data-miko-compare-label="after"] { justify-self: end; }
+  .miko-compare-switch {
+    display: inline-flex; gap: var(--space-1); padding: 2px;
+    background: var(--bg-0); border: 1px solid var(--line-1); border-radius: var(--radius-pill);
+  }
+  .miko-compare-switch button {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 var(--space-2); border-color: var(--line-1);
+    border-radius: var(--radius-pill); font-size: var(--text-xs); line-height: 1; color: var(--fg-3); white-space: nowrap;
+  }
+  .miko-compare-switch button[aria-checked="true"] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent); }
+  .miko-compare-stage {
+    --miko-compare-split: 50%;
+    position: relative; margin: 0 auto; max-width: 100%; overflow: hidden; background: var(--bg-1);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .miko-compare-stage[hidden], .miko-compare-columns[hidden], .miko-compare-ends[hidden] { display: none; }
+  .miko-compare-stage:focus-visible { box-shadow: var(--focus-ring-inset); }
+  /* Where one picture is shorter, a hatch shows the rest of its side, and its words say where it ends. */
+  .miko-compare-layer { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--line-1) 7px 8px), var(--bg-1); }
+  .miko-compare-layer[data-miko-compare-side="before"] { z-index: 2; clip-path: inset(0 calc(100% - var(--miko-compare-split)) 0 0); }
+  .miko-compare-layer[data-miko-compare-side="before"]:dir(rtl) { clip-path: inset(0 0 0 calc(100% - var(--miko-compare-split))); }
+  .miko-compare-layer[data-miko-compare-side="after"] { z-index: 1; }
+  .miko-compare-layer > img {
+    position: absolute; top: 0; inset-inline-start: 0; max-width: none; max-height: none; margin: 0;
+    background: none; pointer-events: none; -webkit-user-drag: none;
+  }
+  .miko-compare-ends {
+    position: absolute; inset-inline-start: var(--space-2); margin-top: var(--space-1);
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap;
+  }
+  .miko-compare-layer[data-miko-compare-side="after"] > .miko-compare-ends { inset-inline-start: auto; inset-inline-end: var(--space-2); }
+  .miko-compare-line { position: absolute; inset: 0; z-index: 3; transform: translateX(var(--miko-compare-split)); pointer-events: none; }
+  .miko-compare-line:dir(rtl) { transform: translateX(calc(var(--miko-compare-split) * -1)); }
+  .miko-compare-line::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px;
+    background: var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .miko-compare-line:dir(rtl)::before { left: auto; right: -1px; }
+  .miko-compare-grip {
+    position: absolute; top: 50%; left: -14px; width: 28px; height: 28px; margin-top: -14px; box-sizing: border-box;
+    border-radius: 50%; background: var(--bg-2); border: 1.5px solid var(--accent); box-shadow: var(--shadow-1);
+  }
+  .miko-compare-line:dir(rtl) .miko-compare-grip { left: auto; right: -14px; }
+  .miko-compare-grip::before, .miko-compare-grip::after {
+    content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -3.5px;
+    border: solid var(--accent); border-width: 0 0 1.5px 1.5px;
+  }
+  .miko-compare-grip::before { left: 6px; transform: rotate(45deg); }
+  .miko-compare-grip::after { right: 6px; transform: rotate(-135deg); }
+  .miko-compare-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .miko-compare-columns > div { min-width: 0; padding: var(--space-2); }
+  .miko-compare-columns > div + div { border-inline-start: 1px solid var(--line-1); }
+  .miko-compare-columns img { margin: 0; }
   /* A demo (docs/card-authoring.md "Demo recordings"): its poster shows like
      any picture, and the bridge draws one Play button under it, with the
      recording's length, which opens the viewer playing it. Nothing in the
@@ -190,6 +263,33 @@ export const FRAME_BASE_STYLE = `
     border-style: solid; border-width: 5px 0 5px 8px;
     border-color: transparent transparent transparent currentColor;
   }
+  /* Text to take out of the app as written (docs/card-authoring.md "Text to
+     take out"): a block marked data-miko-copy sits in a box, and the bridge
+     floats one Copy into its top-right corner, ahead of its text, so the text
+     wraps beside it and never under it. The word is the button's ::before,
+     never its text, so the block's own text holds no Copy. */
+  [data-miko-copy]:not(button) {
+    display: flow-root; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3);
+    background: var(--bg-1); border: 1px solid var(--line-1); border-radius: var(--radius-m);
+  }
+  /* Authors also write a marked block as raw lines with no paragraphs or
+     breaks (a <div> holding an email as typed); its line breaks are the text's
+     own, so it keeps them as a <pre> does, and Copy, which copies what shows,
+     keeps them too. A block built from paragraphs, <br> or other blocks keeps
+     normal whitespace, or the newlines between its tags would show as extra
+     lines. */
+  [data-miko-copy]:not(button, pre):not(:has(> :is(p, div, pre, br, ul, ol, dl, table, blockquote, figure, details, h1, h2, h3, h4, h5, h6, hr, section))) {
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  [data-miko-copy]:not(button) > :first-child + * { margin-top: 0; }
+  [data-miko-copy]:not(button) > :last-child { margin-bottom: 0; }
+  [data-miko-copy-button] {
+    float: inline-end; margin-block: 0 var(--space-1); margin-inline: var(--space-2) calc(-1 * var(--space-1));
+    padding: 1px var(--space-2); font-size: var(--text-xs); color: var(--fg-2); background: var(--bg-2);
+    border-color: var(--line-1); user-select: none; -webkit-user-select: none;
+  }
+  [data-miko-copy-button]::before { content: attr(data-miko-word); }
+  [data-miko-copy-button][data-miko-copied] { color: var(--ok); }
   /* Something new (card pictures, contract v4.69): a figure marked
      data-miko-new carries a mono New tag over its first corner, so a picture
      with no before reads as new, never as an omission. */
@@ -370,6 +470,8 @@ export const FRAME_BASE_STYLE = `
   .miko-plan-parts .miko-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
   .miko-plan-parts .miko-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
   .miko-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
+  /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
+  .miko-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
   /* The rounds a cap counts, after a cell's words (factRoundsSvg), and the word held once the cap stands. */
   .miko-fact-rounds { vertical-align: -1px; margin-inline-start: var(--space-2); }
   .miko-fact-held { color: var(--danger); margin-inline-start: var(--space-1); }
@@ -391,9 +493,15 @@ export const FRAME_BASE_STYLE = `
      comes; an unticked row loses its bar and is struck through, and a tally under the
      rows counts the ticked ones as boxes change. */
   .miko-asks { list-style: none; margin: var(--space-3) 0; padding: 0; counter-reset: miko-runs miko-out miko-all; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .miko-ask { counter-increment: miko-runs miko-all; margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-inline-start: 3px solid var(--ok); border-radius: var(--radius-m); background: var(--bg-1); transition: opacity var(--dur-med) ease, border-color var(--dur-med) ease; }
-  .miko-ask:has(input:not(:checked)) { counter-increment: miko-out miko-all; border-inline-start-color: var(--line-2); background: transparent; }
-  .miko-ask-removes { border-inline-start-color: var(--warn); }
+  .miko-ask { --miko-ask-edge: var(--ok); position: relative; counter-increment: miko-runs miko-all; margin: 0; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px); border: 1px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-1); transition: opacity var(--dur-med) ease; }
+  /* The row's 3px edge lies over its hairline along the straight part of its leading side and stops where
+     the corners begin, so it never bends (design skill readme, "Accent edges"). */
+  .miko-ask::before, .miko-build::before {
+    content: ""; position: absolute; inset-block: calc(var(--radius-m) - 1px); inset-inline-start: -1px; width: 3px;
+    background: var(--miko-ask-edge); transition: background-color var(--dur-med) ease;
+  }
+  .miko-ask:has(input:not(:checked)) { --miko-ask-edge: var(--line-2); counter-increment: miko-out miko-all; background: transparent; }
+  .miko-ask-removes { --miko-ask-edge: var(--warn); }
   .miko-ask-removes .miko-ask-name { color: var(--warn); }
   /* A grid, not a one-line flex row: the joined tag and the Allow box cannot shrink, so beside them on one line
      the request took the whole shortfall and drew one character per line on a phone. The tag sits under the
@@ -434,7 +542,7 @@ export const FRAME_BASE_STYLE = `
   .miko-asks-tally::before { content: counter(miko-runs) attr(data-of) counter(miko-all) attr(data-ticked); white-space: pre; }
   /* A reader's Build row: the task it would file from an open issue, its brief whole and
      one choice of when to start it, outside the tally since it has no tick. */
-  .miko-build { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-inline-start: 3px solid var(--accent); border-radius: var(--radius-m); background: var(--bg-1); }
+  .miko-build { --miko-ask-edge: var(--accent); position: relative; margin: 0; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px); border: 1px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-1); }
   .miko-build-facts { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--fg-2); }
   .miko-build-choice { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-2) 0 0; }
   .miko-build-choice legend { font-size: var(--text-sm); }
@@ -629,12 +737,23 @@ export const FRAME_BASE_STYLE = `
   }
   textarea[data-miko-write-in-field="select"] { margin-inline-start: 0; width: 100%; }
   textarea[data-miko-write-in-field][hidden] { display: none; }
+  textarea[data-miko-write-in-field][aria-invalid="true"] { border-color: var(--warn); }
+  /* Its count from 80% of the limit, above the field at its end edge; past the limit, the warning. */
+  [data-miko-write-in-count] {
+    display: block; margin: var(--space-1) 0 0; text-align: end; line-height: var(--leading-body);
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3);
+  }
+  [data-miko-write-in-count][data-miko-band="over"] { color: var(--warn); }
+  [data-miko-write-in-count][hidden] { display: none; }
   button, [data-miko-action] {
     font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 500;
     color: var(--fg-1); background: transparent; border: 1px solid var(--line-2);
     border-radius: var(--radius-m); padding: var(--space-1) var(--space-3); cursor: pointer;
     transition: background var(--dur-fast) var(--ease-out);
   }
+  /* A tab takes no corners from the button above: an author's underline under its words
+     would bend up at both ends (design skill readme, "Accent edges"). */
+  [role="tab"] { border-radius: 0; }
   /* A disabled button, such as one in a past card's body, dims as the
      card's disabled footer buttons do and takes no hover. :where keeps the
      hover rule's specificity, so an author's own hover still wins. */

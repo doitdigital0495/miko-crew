@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "2ba7ba3bab09d40b"
-  "#how-a-move-works":
-    "1f9a9b446c09305c"
-  "#what-comes-over":
-    "0829cfda17c5cae8"
-  "#what-stays-behind":
-    "18956a1fd45e465d"
-  "#turning-the-runbook-off":
-    "d002a2c2bec3efe5"
 title: Von kunchenguid/firstmate umziehen
 description: Übernimm Projekte, geplante Aufgaben, feste Vorgaben und Geheimnisdateien aus einem kunchenguid/firstmate-Ordner in Miko Crew, ohne diesen Ordner zu verändern.
 ---

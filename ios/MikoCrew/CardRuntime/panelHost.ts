@@ -1,3 +1,4 @@
+import { setCurrentLanguage } from "../../../src/shared/i18n/current";
 import {
   INSTALLED_PLUGIN_PREFIX,
   PERSONAL_PLUGIN_PREFIX,
@@ -32,6 +33,7 @@ import { FrameController } from "../../../src/renderer/src/plugins/frames/frameC
 import { panelStylesheet } from "../../../src/renderer/src/plugins/frames/frameStylesheet";
 import { FRAME_BRIDGE_VERSION } from "../../../src/shared/plugins/bridge";
 import { changesSettings, panelPageActions, type PhonePagePanel, phonePanelChanges } from "./panelActions";
+import { pageScheme } from "./pageScheme";
 import { phonePanelStore, phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { phoneTextRule, textScale } from "./textSize";
@@ -73,6 +75,7 @@ declare global {
 
 /** What native code hands the page: the panel as the computer lists it, and the pins of every file it may load. */
 type Input = {
+  language?: string;
   mount: string;
   theme: FrameTheme;
   /** The phone's color theme on that base (`phoneThemeRule`). */
@@ -98,6 +101,11 @@ type Input = {
    * imports by its `app-frame://` address is mapped there. Unset, the page uses the desktop's scheme as the iPhone serves it.
    */
   site?: string;
+  /**
+   * Set on Android, whose WebView can keep an element as an accessibility service first read it, still empty: the
+   * panel's document has its accessibility tree rebuilt as it fills (docs/android/words-drawn-after-an-empty-read.md).
+   */
+  rebuildsAccessibility?: boolean;
 };
 
 /** An `app-frame://<host>/` address where [site] serves it, or unchanged with no site. */
@@ -289,6 +297,7 @@ window.addEventListener("message", (event: MessageEvent) => {
 
 window.phonePanel = {
   async mount(value) {
+    setCurrentLanguage(value.language ?? "en");
     input = value;
     changes = phonePanelChanges(value.panel, tapped, ask);
     focusedProjectId = value.focusedProjectId ?? null;
@@ -332,8 +341,7 @@ window.phonePanel = {
     const body = site ? built.replace(boots, `src="${at(frameLibUrl(FRAME_LIB_BOOT))}"`) : built;
     await native({ type: "document", body, csp });
     state = { collapsed: value.collapsed, shown: true, asks: {} };
-    // INF-3830: WebKit gives a frame whose color-scheme differs from its page a black backing.
-    document.documentElement.style.colorScheme = value.theme;
+    pageScheme(value.theme);
     const store = phonePanelStore(ask, reads);
     frame = document.createElement("iframe");
     frame.title = card ? card.title : panel.title;
@@ -357,6 +365,7 @@ window.phonePanel = {
         onSteady: () => { void native({ type: "steady" }).catch(() => {}); },
         store: { extensionId: panel.id },
         state: viewState() as never,
+        rebuildsAccessibility: value.rebuildsAccessibility,
       },
       value.theme,
       {
@@ -375,7 +384,7 @@ window.phonePanel = {
     document.body.replaceChildren(frame);
   },
   theme(value, colorTheme) {
-    document.documentElement.style.colorScheme = value;
+    pageScheme(value);
     controller?.setTheme(value, phoneThemeRule(value, colorTheme));
   },
   state(value) {

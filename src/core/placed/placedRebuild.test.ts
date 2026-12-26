@@ -267,7 +267,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     expect(home.tasks.changeFor("t-rbb")?.head.branch).toBe(REBUILT);
     expect(home.tasks.get("t-rbb")?.delivery?.headSha).toBe(tip);
     // The turn's end brought the rebuilt branch home under its own name, and the old one
-    // home holds is its own tip, not the rebuild.
+    // home holds stays as its first turn's end brought it.
     await expect.poll(() => git(project.home, ["rev-parse", `refs/heads/${REBUILT}`])).toBe(tip);
     await expect.poll(() => home.tasks.get("t-rbb")?.shape?.home_copy?.sha).toBe(tip);
     expect(

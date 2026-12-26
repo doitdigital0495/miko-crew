@@ -294,6 +294,8 @@ export async function serveNotesHttp(
   guard?: (request: IncomingMessage, reply: ServerResponse) => boolean,
   offered: () => readonly string[] = () => [NOTES_URI],
   paced?: number,
+  /** Sees each request's parsed body after `guard` passed it, and answers it itself when it returns true. */
+  bodyGuard?: (reply: ServerResponse, body: unknown, bearer: string | undefined) => boolean,
 ): Promise<NotesHttpServer> {
   const book: NotesBook = { notes: [...SAMPLE_NOTES], ...(paced !== undefined ? { paced } : {}) };
   let tell: () => void;
@@ -381,6 +383,8 @@ export async function serveNotesHttp(
     request.on("end", () => {
       const text = Buffer.concat(chunks).toString("utf8");
       const body = text ? JSON.parse(text) : undefined;
+      const bearer = /^Bearer (.+)$/.exec(request.headers.authorization ?? "")?.[1];
+      if (bodyGuard?.(reply, body, bearer)) return;
       const call = body as {
         method?: string;
         params?: { name?: string; arguments?: { text?: string } };

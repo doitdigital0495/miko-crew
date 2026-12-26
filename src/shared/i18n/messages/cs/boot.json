@@ -1,0 +1,5 @@
+{
+  "bootOffRunAgain": "Dalším spuštěním tohoto příkazu ho zastavíte.",
+  "bootOffStopRefusedLinux": "Aplikace Miko Crew se už nespouští při startu počítače jako {user}, ale systemd nezastavil právě probíhající běh: {reason}",
+  "bootOffStopRefusedMac": "launchd nezastavil běh aplikace Miko Crew, takže se stále spouští při startu počítače jako {user}: {reason}"
+}

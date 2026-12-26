@@ -14,7 +14,7 @@ export function compareInLine(a: InLine, b: InLine): number {
 
 /**
  * The memory each task's running runs hold: for each, the larger of its
- * declaration and the 90th percentile of the resident memory readings taken
+ * declaration and the 90th percentile of its memory readings (`memoryHeld`) taken
  * since it started (INF-11418, the captain's "P90 of all memory usage reads so
  * far"). A reading with no process table adds nothing. Once a run has ten
  * readings no single high reading sets its holding; before its tenth, the
@@ -50,4 +50,19 @@ export function addReading(sorted: number[], bytes: number): void {
     else high = middle;
   }
   sorted.splice(low, 0, bytes);
+}
+
+/** What a waiting wrapper shows of its run, less the room, free disk and minutes that change with every reading. */
+export function shown(run: {
+  state: string;
+  ahead: number;
+  reason?: string;
+  diskFreeBytes?: number;
+}): string {
+  return `${run.state}:${run.ahead}:${run.reason ?? ""}:${run.diskFreeBytes === undefined ? "" : "disk"}`;
+}
+
+/** Processors to two decimal places. */
+export function round(value: number): number {
+  return Math.round(value * 100) / 100;
 }

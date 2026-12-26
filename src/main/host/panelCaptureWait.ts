@@ -31,31 +31,48 @@ export class CaptureDeadline {
 
   constructor(
     private readonly waitMs = CAPTURE_WAIT_MS,
+    private readonly now: () => number = Date.now,
+    /** The caller's stop, such as the crewmate's turn being stopped: it ends the step waiting then. */
     private readonly signal?: AbortSignal,
   ) {
     this.ends = Date.now() + waitMs;
   }
 
-  /** `work`'s answer, or a refusal naming `step` once the picture's deadline passes. */
-  async step<T>(step: CaptureStep, work: Promise<T>): Promise<T> {
-    this.signal?.throwIfAborted();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let abort: (() => void) | undefined;
-    try {
-      return await Promise.race([
-        work,
-        new Promise<never>((_, reject) => {
-          timer = setTimeout(
-            () => reject(new Error(captureStopped(step, this.waitMs))),
-            Math.max(0, this.ends - Date.now()),
-          );
-          abort = () => reject(this.signal?.reason ?? new Error("Panel capture was stopped"));
-          this.signal?.addEventListener("abort", abort, { once: true });
-        }),
-      ]);
-    } finally {
-      clearTimeout(timer);
-      if (abort) this.signal?.removeEventListener("abort", abort);
-    }
+  /**
+   * `work`'s answer, or a refusal naming `step` once the picture's deadline
+   * passes, or the stop's reason once the caller stops.
+   */
+  step<T>(step: CaptureStep, work: Promise<T>): Promise<T> {
+    const left = Math.max(0, this.ends - this.now());
+    const signal = this.signal;
+    return new Promise<T>((resolve, reject) => {
+      if (signal?.aborted) {
+        reject(signal.reason);
+        return;
+      }
+      const stopped = () => {
+        clearTimeout(timer);
+        reject(signal?.reason);
+      };
+      const settle = () => {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", stopped);
+      };
+      const timer = setTimeout(() => {
+        settle();
+        reject(new Error(captureStopped(step, this.waitMs)));
+      }, left);
+      signal?.addEventListener("abort", stopped, { once: true });
+      work.then(
+        (value) => {
+          settle();
+          resolve(value);
+        },
+        (error: unknown) => {
+          settle();
+          reject(error);
+        },
+      );
+    });
   }
 }

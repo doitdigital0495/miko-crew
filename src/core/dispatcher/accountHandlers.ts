@@ -1,5 +1,6 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import { isOneActiveProvider } from "@shared/providers";
+import { clientSetup } from "../accounts/clientSetup";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
 import { accountKeyOn } from "../placed/placedAccounts";
@@ -7,6 +8,8 @@ import { accountKeyOn } from "../placed/placedAccounts";
 type AccountHandlers = {
   [C in Extract<
     CoreInvokeChannel,
+    | "miko:auth:missing-clients"
+    | "miko:auth:install-client"
     | "miko:accounts:remove"
     | "miko:accounts:rename"
     | "miko:accounts:set-enabled"
@@ -37,6 +40,7 @@ export const CHANGES_THERE: Partial<Record<string, number>> = {
   "miko:accounts:set-enabled": 2,
   "miko:accounts:pin": 2,
   "miko:accounts:remove": 1,
+  "miko:models:check": 1,
   "miko:forges:commit-identity": 3,
   "miko:forges:sign-out": 1,
 };
@@ -49,9 +53,15 @@ export const CHANGES_THERE: Partial<Record<string, number>> = {
  */
 export function accountHandlers(services: CoreServices): AccountHandlers {
   const at = (deviceId: string | undefined) => services.computerPort.at(deviceId ?? null).signIns;
+  const setupClients = clientSetup(services);
   return {
+    "miko:auth:missing-clients": setupClients.missing,
+    "miko:auth:install-client": setupClients.install,
     "miko:accounts:remove": async (accountId, deviceId) => {
+      const change = await services.moveBeforeDisconnect(accountKeyOn(deviceId ?? null, accountId));
       await at(deviceId).set({ kind: "remove", accountId });
+      if (change)
+        services.firstmate.notifyOp({ facts: { kind: "claude-disconnected", ...change } }, "agent");
       return { ok: true as const };
     },
     "miko:accounts:rename": async (accountId, label, deviceId) => {

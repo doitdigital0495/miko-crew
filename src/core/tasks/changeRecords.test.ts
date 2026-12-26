@@ -13,7 +13,7 @@ import {
   PLAIN,
   REPAIRED,
   setup,
-} from "../../../tests/helpers/changeRecords";
+} from "../../../tests/helpers/changeRecordFixtures";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { taskPullRequestsOf } from "../storage/changeProjection";
 import { openDatabase } from "../storage/db";
@@ -320,11 +320,15 @@ describe("the change a task carries after the upgrade", () => {
     const closed = tasks.get("fresh");
     expect(closed?.status).toBe("done");
     change = store.changes.forTask("fresh");
+    // Read merged on the host with no merge the app sent: not approved
+    // (INF-15113).
     expect(change?.receipt).toEqual({
       outcome: "merged",
+      origin: "found",
       reason: "merged",
       head: second,
       sha: BASE,
+      approved: false,
       at: closed?.closedAt,
     });
     expect(change?.versions).toHaveLength(2);

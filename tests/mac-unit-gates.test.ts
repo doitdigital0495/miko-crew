@@ -1,7 +1,8 @@
-import { globSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
+import { unitFiles } from "../scripts/unit-files.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
 
@@ -15,23 +16,15 @@ import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
  * `remoteLogin.test.ts`'s macOS-only download cases into a file of their own.
  */
 
-/** Every file Vitest's Node projects and browser project collect, as `vitest.config.ts` includes them. */
-function testFiles(root = "."): string[] {
-  return (
-    globSync(["src/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"], {
-      cwd: root,
-      exclude: (path) => path.includes("node_modules"),
-    })
-      // A failed browser test leaves a git-ignored screenshot folder named after its file.
-      .filter((path) => statSync(join(root, path)).isFile())
-      .sort()
-  );
-}
-
 describe("Mac-only cases", () => {
   it("sit in files the Mac lane runs", () => {
     const listed = new Set<string>(MAC_UNIT_FILES);
-    const unlisted = [...macOnlyFiles(testFiles()).keys()].filter((file) => !listed.has(file));
+    // Every file Vitest collects, and only files: a failed browser test leaves
+    // its picture in a git-ignored folder named like its test file
+    // (tests/browser/__screenshots__/<file>/), which a match by name alone
+    // would hand to readFileSync, failing this check with EISDIR.
+    const files = unitFiles(process.cwd());
+    const unlisted = [...macOnlyFiles(files).keys()].filter((file) => !listed.has(file));
     expect(unlisted).toEqual([]);
   });
 
@@ -39,7 +32,8 @@ describe("Mac-only cases", () => {
     const root = scratchDir("mac-unit-gates-");
     mkdirSync(join(root, "tests/browser/__screenshots__/any.test.tsx"), { recursive: true });
     writeFileSync(join(root, "tests/browser/any.test.tsx"), "");
-    expect(testFiles(root)).toEqual(["tests/browser/any.test.tsx"]);
+    mkdirSync(join(root, "src"));
+    expect(unitFiles(root)).toEqual(["tests/browser/any.test.tsx"]);
   });
 
   it("read each gate as Linux and macOS see it", () => {

@@ -7,7 +7,7 @@ import {
   savedCardSectionSchema,
   stagedCardSectionSchema,
 } from "./cardSections";
-import { cardPictureSchema, riskDeclarationSchema } from "./cards";
+import { cardPictureSchema, RISK_WHY_MAX, riskDeclarationSchema } from "./cards";
 import { liveValidationSummarySchema } from "./liveValidationSummary";
 import {
   type HostedPresentationDestination,
@@ -183,7 +183,9 @@ export const changePresentationDraftSchema = z
     /** Public words only; the host fills results from the validation record. */
     validationRows: validationRows.optional(),
     verification: z.array(words).max(20),
-    risk: riskDeclarationSchema,
+    // The served shape leaves every length out (`zodParameter`), so the one a writer plans around is said.
+    // i18n-exempt: served to the crew in English
+    risk: riskDeclarationSchema.describe(`Each why: at most ${RISK_WHY_MAX} characters.`),
     requiredActions: newRequiredActionsSchema,
     /** Work the crew starts once the merge goes through (INF-2796); optional, never published. */
     afterMerge: afterMergeStepsSchema.optional(),
@@ -239,15 +241,29 @@ const savedPresentationShape = z.strictObject({
       caption: z.string(),
       kind: z.enum(["changed", "new"]),
       layout: z.literal("adjacent").optional(),
-      /** The map's data block as the map part reads a packed one: deflated raw, in base64. */
+      /** The map's data block packed as `mapPacking` names, in base64. */
       map: z
         .string()
         .regex(/^[A-Za-z0-9+/]+={0,2}$/)
         .optional(),
+      /**
+       * Brotli, whose window reaches a map file's second copy in a comparison
+       * (`story-map-packing.md`); absent, deflated raw, as the map part reads
+       * a packed block and as stories saved before it were packed.
+       */
+      mapPacking: z.literal("brotli").optional(),
       before: z.array(retainedPresentationMediaSchema),
       after: z.array(retainedPresentationMediaSchema),
     }),
   ),
+  /**
+   * The app's one note for every After picture with no applicability of its
+   * own, written when it moves the story to a later version (`atVersion`).
+   * Said once rather than per picture, and left out of the story's size
+   * limit, so an approved story that fitted is never refused for the app's
+   * own words; its author cannot set it.
+   */
+  afterApplicability: words.optional(),
   noPicture: words.optional(),
   /** Kept on the merge card only, never uploaded where the project lives. */
   files: z.array(presentationFileSchema).max(50).optional(),
@@ -281,6 +297,7 @@ export const stagedChangePresentationSchema = savedPresentationShape
     destination: true,
     revision: true,
     cardSections: true,
+    afterApplicability: true,
   })
   .extend({
     sections: z.array(stagedCardSectionSchema).max(CARD_SECTIONS_MAX).optional(),
@@ -404,6 +421,12 @@ export type PresentationPublication = {
   /** A deliberate opening retry was requested after a read found no open PR. */
   retryOpening?: true;
   number?: number;
+  /**
+   * The base the request was opened onto, or was on when this was written (#354): what tells an
+   * opening with no number yet from another from the same branch. A publication saved before
+   * then names none, and the host may since have moved the request.
+   */
+  base?: string;
 };
 /** A branch/local story is retained for completion, never called a published description. */
 export type PresentationCompletion = {
@@ -419,8 +442,9 @@ export type PresentationCompletion = {
 export type ChangePresentationRecord = {
   /**
    * The branch of the change this ledger is for (INF-2490): each change of a
-   * task keeps its own story. A ledger saved before then names none and is
-   * the task's own branch's.
+   * task keeps its own story, two open requests from one branch included
+   * (#354). A ledger saved before then names none and is the task's own
+   * branch's.
    */
   branch?: string;
   /** A fork may use the same branch name as another change. */
@@ -470,6 +494,7 @@ function evidenceRelations(
     base: string;
     head: string;
     noPicture?: string;
+    afterApplicability?: string;
     views: {
       id: string;
       kind: "changed" | "new";
@@ -529,7 +554,7 @@ function evidenceRelations(
       }
     }
     for (const [mediaIndex, media] of view.after.entries()) {
-      if (media.captureHead !== draft.head && !media.applicability) {
+      if (media.captureHead !== draft.head && !media.applicability && !draft.afterApplicability) {
         const picture = media.path ?? media.asset ?? `after[${mediaIndex}]`;
         issue(
           `After picture ${picture} in view ${view.id} was taken at ${media.captureHead}, and the story's head is ${draft.head}. Retake it at ${draft.head}, or set applicability explaining why it still applies.`,
@@ -540,7 +565,8 @@ function evidenceRelations(
   }
   // Keep the existing whole-story storage/publication guard, not a work-item count.
   // String.length measures serialized UTF-16 code units, including JSON punctuation.
-  if (JSON.stringify(draft).length > 60000)
+  // The app's note on a moved story is left out, so the move never refuses an approved story.
+  if (JSON.stringify({ ...draft, afterApplicability: undefined }).length > 60000)
     issue(
       "The story exceeds 60,000 UTF-16 code units of JSON, including its after-merge work and any packed map. Shorten descriptions, map fewer folders, or file the work as tasks first and list their keys instead; keep every authorized task and dependency.",
       [],

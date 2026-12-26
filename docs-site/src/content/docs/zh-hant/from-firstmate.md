@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "2ba7ba3bab09d40b"
-  "#how-a-move-works":
-    "1f9a9b446c09305c"
-  "#what-comes-over":
-    "0829cfda17c5cae8"
-  "#what-stays-behind":
-    "18956a1fd45e465d"
-  "#turning-the-runbook-off":
-    "d002a2c2bec3efe5"
 title: 從 kunchenguid/firstmate 移轉
 description: 在不動到原資料夾的前提下，將 kunchenguid/firstmate 資料夾中的專案、排隊中的任務、長期偏好與機密檔案移入 Miko Crew。
 ---

@@ -1,32 +1,42 @@
 import { appendFileSync } from "node:fs";
-import { hostname, tmpdir } from "node:os";
+import { homedir, hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { runCli } from "@core/helper/cli";
 import { buildIdentityOf } from "@core/helper/sourceBuild";
-import { watchRunStop } from "@core/helper/windowsTask";
+import { watchWorkRunStop } from "@core/helper/windowsTask";
 import { helperWords } from "@core/helper/words";
 import type { HostKeychain } from "@core/host";
+import { hostEnv } from "@core/hostEnv";
 import { fseventsdHelperPath } from "@core/placed/fseventsdAutoRestart";
+import { silenceGuardHost } from "@core/silence/serverSide";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
 import { keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
 import { gitGateLocation, installGitStarter } from "@core/workspace/gitProcess";
 import { settingFrom } from "@shared/envSettings";
-import { app } from "electron";
+import { app, powerMonitor, powerSaveBlocker } from "electron";
 import { hostPlatform } from "../core/platform";
 import { readSelfSourceOffThread } from "../core/selfSource/offThreadRead";
 import { readSelfSourceIdentity } from "../core/selfSource/resolve";
+import { electronAwakePort } from "./awakeHold";
+import { chooseChromiumPasswordStore } from "./chromiumPasswordStore";
+import { keepCrashFile } from "./crashFile";
+import { watchThroughShippedProgram } from "./folderWatchProgram";
 import { registerFrameScheme } from "./frames/frameScheme";
 import { askNotification } from "./host/askNotification";
 import { createAxiProcessSpawner } from "./host/axiProcess";
 import { diskDiscovery } from "./host/diskDiscovery";
 import { hostProbes } from "./host/hostProbes";
 import { installPolkitHelper } from "./host/linuxFreshAuthentication";
+import { keepServerUnpaused } from "./host/macPauseMark";
 import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
+import { createSilenceGuardSpawner } from "./host/silenceGuardProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
 import { startOwnDisplay, xvfbFailedWords } from "./ownDisplay";
+import { choosePresenceReading } from "./presence";
+import { errorText } from "./processErrors";
 import { followProcessesGone } from "./processesGone";
 import { openWindowOnReopen } from "./runReopen";
 import { onStopSignals } from "./stopSignals";
@@ -177,11 +187,17 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
   app.disableHardwareAcceleration();
   app.commandLine.appendSwitch("in-process-gpu");
   app.commandLine.appendSwitch("enable-features", "NetworkServiceInProcess2");
+  // A work computer is often a Linux server with no display, where a locked
+  // keyring's prompt can hold the task browser's kept profile forever
+  // (./chromiumPasswordStore.ts).
+  chooseChromiumPasswordStore(app.commandLine);
   const { place, launcher, serviceManager, backgroundEnv } = workContext();
   // Chromium's own files, which Electron makes even with no window, go in
   // the work folder, never in the app's own userData: the folder the work is
   // in now, whose `chromium/` the one-time move leaves behind.
   app.setPath("userData", join(place.dataDir, "chromium"));
+  watchThroughShippedProgram();
+  const letGoOfCrashFiles = args[0] === "run" ? keepCrashFile() : undefined;
   // Terminal shows only what the work mode says to its person; the notes
   // its parts leave go to the folder's own log, in the folder the work is
   // in now: an older spelling's until the one-time move brings it over.
@@ -217,7 +233,9 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
   // so its Task Scheduler entry's removal and pause ask through the folder
   // instead (`requestRunStop`, @core/helper/windowsTask), as `<app> run` is asked.
   if (hostPlatform() === "win32" && args[0] === "run")
-    watchRunStop(place.dataDir, new Date(), () => stop());
+    watchWorkRunStop(place.dataDir, new Date(), () => stop());
+
+  if (args[0] === "run") keepServerUnpaused(app.whenReady());
 
   const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
   installPolkitHelper(
@@ -238,6 +256,8 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     }),
   );
 
+  // A run a test isolated reads nobody's presence, as an isolated app does.
+  choosePresenceReading(isolated);
   const standbyLock = isolated
     ? undefined
     : nativeStandbyLock({
@@ -245,6 +265,10 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
         flavor: place.flavor,
       });
 
+  const guardHost = silenceGuardHost(
+    createSilenceGuardSpawner(join(mainDir, "silenceGuardProcess.js")),
+    { packaged: app.isPackaged, setting: settingFrom(process.env, "SILENCE_GUARD") },
+  );
   // The yes at this computer asks its person with a notification while the work runs here.
   const ask = askNotification({ isolated, packaged: app.isPackaged });
   // The process that starts git can be made only once Electron is ready. A run
@@ -267,6 +291,7 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
   }
   void runCli(args, {
     version: app.getVersion(),
+    ...(letGoOfCrashFiles ? { letGoOfFolder: letGoOfCrashFiles } : {}),
     ...(ask ? { notifications: { ask } } : {}),
     processesGone: (hear) => {
       followProcessesGone(app, hear);
@@ -302,11 +327,12 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     // installed app itself, or Electron with the checkout's folder.
     launcher,
     serviceManager,
+    homeDir: homedir(),
     backgroundEnv,
     // The app's own git helper, outside the archive in a packaged app.
-    gitAskpass: app.isPackaged
-      ? join(process.resourcesPath, "git-askpass")
-      : join(app.getAppPath(), "resources", "git-askpass"),
+    gitHelper: app.isPackaged
+      ? join(process.resourcesPath, "git-credential-infinitary")
+      : join(app.getAppPath(), "resources", "git-credential-infinitary"),
     ...(hostPlatform() === "darwin"
       ? {
           fseventsdHelper: fseventsdHelperPath({
@@ -330,6 +356,16 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     // (docs/devices.md, "Secrets on a computer that keeps a copy"), never in
     // a run a test isolated, which keeps no Secrets of the person's.
     ...(standbyLock ? { standbyLock } : {}),
+    // Its own turns keep it awake as the home's rule says (docs/helper.md, "Staying awake while it works").
+    awake: electronAwakePort({
+      electron: { powerSaveBlocker, powerMonitor },
+      platform: hostPlatform(),
+      packaged: app.isPackaged,
+      env: process.env,
+      childEnv: () => hostEnv(),
+      ready: app.whenReady(),
+      log: (line) => console.warn(`[awake] ${line}`),
+    }),
     // A card's demo recording and a preview's project font are read here
     // before the card goes to the home, as they are on the home.
     ...hostProbes(),
@@ -347,6 +383,7 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     // own, so the copy never drops this process's locks (docs/files.md).
     diskDiscovery: diskDiscovery(join(mainDir, "diskVolumeProcess.js")),
     setAsideProcess: createSetAsideProcessSpawner(join(mainDir, "setAsideProcess.js")),
+    ...(guardHost ? { silenceGuard: { ...guardHost, ready: app.whenReady() } } : {}),
     env: process.env,
     stdin: hostPlatform() === "win32" ? windowsStdin() : process.stdin,
     stdout: process.stdout,
@@ -356,9 +393,7 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     },
   })
     .catch((error: unknown) => {
-      process.stderr.write(
-        `${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`,
-      );
+      process.stderr.write(`${errorText(error)}\n`);
       return 1;
     })
     .then((code) => {

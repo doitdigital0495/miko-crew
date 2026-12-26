@@ -1,15 +1,18 @@
 import * as m from "@shared/i18n/messages.generated";
 import { parseInvokeRequest } from "@shared/ipc";
+import type { OutputReportAnswer, OutputReportPreview } from "@shared/outputReport";
 import type { PhonePushAnswer } from "@shared/phonePush";
 import type { DevicePairing } from "./devices/pairing";
 import type { CoreActor } from "./dispatcher";
+import type { OutputReports } from "./sharing/outputReport";
 import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingService";
 
 /**
  * A paired phone's own word, which only that phone hands, named by the
  * connection: its usage events (docs/sharing.md, "A phone's events"),
- * where its cards are pushed (docs/phone-push.md) and its own Tailscale
- * (docs/devices.md, "Who is on Tailscale"). The computer's window,
+ * where its cards are pushed (docs/phone-push.md), its own Tailscale
+ * (docs/devices.md, "Who is on Tailscale") and a report of a model's words
+ * (docs/sharing.md, "A report of a model's words"). The computer's window,
  * the local door and a Mac are refused.
  */
 export const PHONE_ASKS = {
@@ -17,6 +20,8 @@ export const PHONE_ASKS = {
   "miko:devices:push": () =>
     "Where a phone's cards are pushed is handed only by that paired phone.",
   "miko:devices:phone-tailscale": () => m.devicesPhoneTailscaleOnlyPhone(),
+  "miko:settings:sharing:report-preview": () => m.settingsSharingReportOnlyPhone(),
+  "miko:settings:sharing:report": () => m.settingsSharingReportOnlyPhone(),
 } as const;
 export type PhoneAsk = keyof typeof PHONE_ASKS;
 
@@ -35,12 +40,21 @@ export async function answerPhoneAsk(
   services: {
     sharing: Pick<SharingService, "recordPhone">;
     devices: Pick<DevicePairing, "setPush" | "setPhoneTailscale">;
+    reports: Pick<OutputReports, "preview" | "send">;
   },
   channel: PhoneAsk,
   rawArgs: unknown,
   actor: CoreActor | undefined,
-): Promise<PhonePushAnswer | { ok: true } | null> {
+): Promise<PhonePushAnswer | OutputReportPreview | OutputReportAnswer | { ok: true } | null> {
   if (actor?.kind !== "captain" || !actor.view) throw new Error(PHONE_ASKS[channel]());
+  if (channel === "miko:settings:sharing:report-preview") {
+    const [target] = parseInvokeRequest("miko:settings:sharing:report-preview", rawArgs);
+    return services.reports.preview(target);
+  }
+  if (channel === "miko:settings:sharing:report") {
+    const [request] = parseInvokeRequest("miko:settings:sharing:report", rawArgs);
+    return services.reports.send(request);
+  }
   if (channel === "miko:devices:push") {
     // Pairing refuses a device that is not a phone.
     const [registration] = parseInvokeRequest("miko:devices:push", rawArgs);

@@ -16,6 +16,7 @@ import {
 } from "../../../tests/helpers/anthropicDialect";
 import { startClassifierTestClock } from "../../../tests/helpers/classifierClock";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { ACTION_REVIEW_QUESTION, reviewAction } from "../decisions/actionReview";
 import { AdaptedDecisionModel, DecisionModels } from "../decisions/decisionModel";
 import { eventScreen } from "../decisions/eventScreen";
 import { CLASSIFIER_MAX_OUTPUT_TOKENS } from "../orchestrator/seat";
@@ -40,7 +41,9 @@ import { createClaudeSessionFactory } from "./session";
  * instruction and no tools, that hidden thinking has room before the
  * one-word answer (INF-1451),
  * that an answer the cap cut short is read and the client's own re-asking
- * stopped, and that the call leaves no transcript. A cancel and a 401 or
+ * stopped, and that the call leaves no transcript; and, for issue #2123,
+ * that the action reviewer's request marks its prompt cache for five
+ * minutes while the kind question keeps the client's one-hour marks. A cancel and a 401 or
  * 403 refusal on this same client are the session contract's question cases
  * (`claudeSession.contract.integration.test.ts`); how a cut-off reaches the
  * account is `decisionKindClassifier.test.ts`'s.
@@ -76,7 +79,10 @@ type StubRequest = {
 };
 type Reply = (request: StubRequest, res: ServerResponse) => void;
 
-/** A local Anthropic API; only the classifier's own requests are scripted and kept. */
+/** The words that tell the action reviewer's request from the client's own housekeeping. */
+const REVIEWER_WORDS = "You review one action";
+
+/** A local Anthropic API; only the decision questions' own requests are scripted and kept. */
 type StubApi = {
   url: string;
   requests: StubRequest[];
@@ -104,10 +110,14 @@ async function startStubApi(): Promise<StubApi> {
       } catch {
         // Not a messages request.
       }
-      // A decision's request is the one serving the kind or event screen
-      // instruction; anything else is the client's own housekeeping.
+      // The classifier's request is the one serving the kind or event screen
+      // instruction, and the reviewer's the one serving its own; anything else
+      // is the client's own housekeeping.
       const system = JSON.stringify(body.system ?? "");
-      const ours = system.includes("kinds") || system.includes("An automation wakes an assistant");
+      const ours =
+        system.includes("kinds") ||
+        system.includes("An automation wakes an assistant") ||
+        system.includes(REVIEWER_WORDS);
       if (!req.url?.includes("/messages") || !ours) {
         answerText({ n: 0 }, res, "ok");
         return;
@@ -228,8 +238,19 @@ function decisionsOn(
   });
 }
 
-function classifierOn(b: Box, model?: string, maxOutputTokens?: number) {
+/** The app's classifier path, from the kind question down, with only Claude to answer. */
+function classifierOn(b: Box, model = MODEL, maxOutputTokens?: number) {
   return new DecisionKindClassifier(decisionsOn(b, model, maxOutputTokens));
+}
+
+/** Every `cache_control` mark in a request's bytes, as the provider reads them. */
+function cacheMarks(raw: string): { type: string; ttl?: string }[] {
+  const marks: { type: string; ttl?: string }[] = [];
+  JSON.parse(raw, (key, value) => {
+    if (key === "cache_control") marks.push(value as { type: string; ttl?: string });
+    return value;
+  });
+  return marks;
 }
 
 const WORK = {
@@ -270,10 +291,39 @@ describe("the kind classifier on the real Claude client", () => {
       JSON.stringify(INSTRUCTION).slice(1, -1),
     );
     expect(served[0]?.body.tools ?? []).toEqual([]);
+    // Issue #2123: a question that does not ask for five minutes keeps the
+    // client's own one-hour marks, which it writes on a subscription.
+    expect(cacheMarks(served[0]?.raw ?? "{}").some((mark) => mark.ttl === "1h")).toBe(true);
     // The answered client exits on its own and hands the store back; what it
     // left behind is final from then on.
     await vi.waitFor(() => expect(hasActiveSession(b.configDir)).toBe(false));
     expect(transcripts(b)).toEqual([]);
+  });
+
+  // Issue #2123: each review's facts are new, so only its instruction is read
+  // back, by the next review seconds later; a one-hour write pays twice the
+  // input rate for nothing.
+  it("marks the action reviewer's request for five minutes, never one hour", async () => {
+    expect(ACTION_REVIEW_QUESTION.promptCache).toBe("5m");
+    const b = box();
+    api.answer((request, res) => answerText(request, res, "allow"));
+    const first = api.requests.length;
+    const answer = await reviewAction(decisionsOn(b), "task-1", {
+      tool: "Bash",
+      input: JSON.stringify({ command: "pnpm vitest run src/core/decisions/actionReview.test.ts" }),
+      goal: "Make the action reviewer's Claude session write its prompt cache for five minutes.",
+      captain: "Build part 1 with a careful review",
+      transcript: "Ran the options test; it passed.",
+      trusted: ["github.com/infinitary-labs/infinitary-apps"],
+      rules: { environment: [], allow: [], soft_deny: [], hard_deny: [] },
+    });
+    expect(answer.verdict).toBe("allow");
+    const served = api.requests.slice(first);
+    expect(served).toHaveLength(1);
+    const marks = cacheMarks(served[0]?.raw ?? "{}");
+    expect(marks.length).toBeGreaterThan(0);
+    expect(marks.filter((mark) => mark.ttl === "1h")).toEqual([]);
+    await vi.waitFor(() => expect(hasActiveSession(b.configDir)).toBe(false));
   });
 
   // Explicit session caps remain supported; INF-1451 removes only the

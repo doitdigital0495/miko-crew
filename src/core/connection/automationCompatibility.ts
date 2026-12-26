@@ -28,7 +28,27 @@ export const AUTOMATION_PROJECT_FILES = contractChange("project-file-rules");
  */
 export const AUTOMATION_LABELS = contractChange("automation-labels");
 
+/**
+ * Which stop a waiting event rule has (`integration-use-on.md`): an older
+ * view reads a rule strictly, so it gets the rule without `stoppedBy`.
+ */
+export const AUTOMATION_STOPPED_BY = contractChange("integration-use-on");
+
+/** The answers that carry rules: the list, and the one rule a save, a state change or an Apply answers. */
+const RULE_ANSWERS = new Set([
+  "miko:automation:list",
+  "miko:automation:save",
+  "miko:automation:state",
+  "miko:automation:apply",
+]);
+
 type Listed = { rules?: readonly { id?: unknown; spec?: object; source?: unknown }[] };
+
+function withoutStoppedBy(rule: unknown): unknown {
+  if (!rule || typeof rule !== "object" || !("stoppedBy" in rule)) return rule;
+  const { stoppedBy: _by, ...rest } = rule as Record<string, unknown>;
+  return rest;
+}
 
 const severalTimes = (rule: { spec?: object }) =>
   rule.spec !== undefined && "alsoAt" in rule.spec && rule.spec.alsoAt !== undefined;
@@ -38,28 +58,28 @@ function withoutLabels<T extends object>(rule: T): T {
   return rest as T;
 }
 
-/** The requests that answer with the one rule they changed (null when an Apply retires it). */
-const RULE_ANSWERS = new Set([
-  "miko:automation:save",
-  "miko:automation:state",
-  "miko:automation:apply",
-]);
-
 /** The automation list without the rules a view from before the change cannot read. */
 export function automationFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
 ): unknown {
-  if (RULE_ANSWERS.has(channel)) {
-    if (listsChange(changes, AUTOMATION_LABELS) || typeof value !== "object" || value === null)
-      return value;
+  if (!RULE_ANSWERS.has(channel)) return value;
+  if (!listsChange(changes, AUTOMATION_STOPPED_BY)) {
+    const list = value as Listed;
+    value =
+      list && Array.isArray(list.rules)
+        ? { ...list, rules: list.rules.map(withoutStoppedBy) }
+        : withoutStoppedBy(value);
+  }
+  const labelled = listsChange(changes, AUTOMATION_LABELS);
+  if (channel !== "miko:automation:list") {
+    // The one rule a save, a state change or an Apply answered (null when it retired it).
+    if (labelled || typeof value !== "object" || value === null) return value;
     return withoutLabels(value);
   }
-  if (channel !== "miko:automation:list") return value;
   const times = listsChange(changes, AUTOMATION_SEVERAL_TIMES);
   const files = listsChange(changes, AUTOMATION_PROJECT_FILES);
-  const labelled = listsChange(changes, AUTOMATION_LABELS);
   if (times && files && labelled) return value;
   const list = value as Listed & { files?: unknown };
   if (!list || !Array.isArray(list.rules)) return value;

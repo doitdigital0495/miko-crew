@@ -1,3 +1,4 @@
+import type { PanelComputerResources } from "./computerContracts";
 import type {
   PanelKnowledgeCollections,
   PanelKnowledgeConcepts,
@@ -7,6 +8,7 @@ import type {
   PanelKnowledgeFindings,
   PanelKnowledgeGraph,
 } from "./knowledgeContracts";
+import type { PanelBatches } from "./projectBatchContracts";
 
 // --- the shared store ------------------------------------------------------
 
@@ -76,6 +78,7 @@ export type PanelReadName =
   | "tasks.board"
   | "tasks.detail"
   | "tasks.search"
+  | "tasks.asks"
   | "feed.recent"
   | "forge.changes"
   | "automation.list"
@@ -90,78 +93,7 @@ export type PanelReadName =
   | "knowledge.direction"
   | "settings.current";
 
-/**
- * Physical-system observations, not task limits or available scheduling capacity.
- * A panel sees installed memory, the one memory-used figure and Mac pressure,
- * Linux's I/O wait share and the disk holding the app's own data.
- * It does not see the raw counts, so it cannot compute its own RAM used.
- * Unknown never means zero usage. A missing figure is unknown, never zero.
- * Ages come from the home's receiver, not a computer's wall clock.
- * Live readings stay in memory and are not history.
- */
-export type PanelComputerResourceReading =
-  | {
-      status: "fresh";
-      ageMs: number;
-      /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
-      memoryUsedBytes?: number;
-      /**
-       * The disk holding the app's own data folder, in bytes: used as df's Used,
-       * free as df's Avail (what a program can still write) and the disk's size.
-       * Used plus free can fall short of total by the space the file system
-       * reserves. Absent means unknown, never zero.
-       */
-      disk?: { usedBytes: number; freeBytes: number; totalBytes: number };
-      observation: {
-        status: "sampled";
-        epoch: string;
-        sequence: number;
-        sampleMs: number;
-        cpu: {
-          logicalCpus: number;
-          idleFraction: number;
-          /**
-           * Linux only: the share of all processor time spent waiting on I/O, 0 to 1.
-           * `idleFraction` leaves that time out of its own count, so never add or
-           * subtract the two. Absent means unknown.
-           */
-          ioWaitFraction?: number;
-        };
-        memory: {
-          totalBytes: number;
-          /** Absent when this reading did not carry a Mac pressure level. */
-          memoryPressure?: "normal" | "warning" | "critical";
-        };
-      };
-    }
-  | {
-      status: "unknown";
-      reason:
-        | "missing"
-        | "stale"
-        | "out-of-reach"
-        | "unsupported"
-        | "unavailable"
-        | "invalid"
-        | "timeout";
-      /**
-       * Linux only, 0 to 1: the share of all processor time spent waiting on I/O
-       * in a window whose per-processor times refused the sample, as when a
-       * processor waited on the disk the whole time. It is the only figure an
-       * unknown reading carries: CPU idle, RAM and disk stay unavailable.
-       * Absent means unknown.
-       */
-      ioWaitFraction?: number;
-    };
-
-/** computers.resources: the home (null) and each paired work computer. */
-export type PanelComputerResources = {
-  computers: {
-    computerId: string | null;
-    label: string;
-    reading: PanelComputerResourceReading;
-  }[];
-};
+export type * from "./computerContracts";
 
 /** One window of one account's quota, as the app's own sensor reads it. */
 export type PanelQuotaWindow = {
@@ -277,6 +209,10 @@ export type PanelTaskRow = {
    * and on an older home: the title's first three words stand in for it.
    */
   shortTitle?: string;
+  /**
+   * The goal text: null on a board, search or key row, whole on `tasks.detail`;
+   * an older home sends it on every row.
+   */
   goal: string | null;
   /** 0 urgent .. 3 low. */
   priority: number;
@@ -320,8 +256,16 @@ export type PanelTaskRow = {
    * state. Absent while it is not pinned, and on an older home.
    */
   pinnedAt?: number;
-  /** Its parts: how many, how many are closed, and the closed ones' ids in the order they closed, oldest first (absent on an older home). */
-  children: { total: number; closed: number; closedIds?: string[] };
+  /**
+   * Its parts: how many, how many are closed, and the closed ones' ids in the order they closed, oldest first (absent on an older home).
+   * `tree` counts every task under it at any depth the same way, on a board row one of whose parts has parts of its own.
+   */
+  children: {
+    total: number;
+    closed: number;
+    closedIds?: string[];
+    tree?: { total: number; closed: number; closedIds: string[] };
+  };
   /** Reachable shown ready decision, null on hidden/working/closed tasks. */
   waitingCardId: string | null;
   /** A saved marked answer waits for the captain’s Done, even after it is read. */
@@ -561,139 +505,9 @@ export type PanelKeptJob = {
 /** `automation.kept`'s answer: every kept job, oldest first. */
 export type PanelKeptJobs = { jobs: PanelKeptJob[] };
 
-/** A task in a project's batch: its key (null for a task no longer recorded) and title. */
-export type PanelBatchTask = { taskId: string; key: string | null; title: string };
-
-/**
- * The open batch's checks as the app's last pass read them, at its
- * version: counted by state, with the failed ones' names. Kept in memory,
- * so it is null after a restart until the next pass reads it.
- */
-export type PanelBatchChecks = {
-  head: string;
-  at: number;
-  passed: number;
-  failed: number;
-  /** Queued or running. */
-  running: number;
-  failedNames: string[];
-};
-
-/**
- * One project on batched pull requests, as `batches.list` gives it
- * (docs/forge.md, "The Batches panel"). Times are epoch milliseconds.
- */
-export type PanelBatchRepo = {
-  repoId: string;
-  name: string;
-  /** The project it belongs to, as `view.focusedProjectId` names it. */
-  projectId: string | null;
-  /** Where the project lives, in the host's own name (GitHub), or null. */
-  place: string | null;
-  /** The batch gap in minutes, or null for none. */
-  gap: number | null;
-  /** When the next batch may form under the gap, or null for at once. */
-  nextBatchAt: number | null;
-  /** When the captain paused new batches, or null while they form; absent from a home before batch controls. */
-  paused?: number | null;
-  /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
-  practiceOnHeld?: boolean;
-  /** Waiting-line practice ran against the early run's commit of the stale held batch ahead. */
-  practiceOnTrial?: boolean;
-  /** The approved changes waiting, in approval order. */
-  line: (PanelBatchTask & {
-    at: number;
-    afterKey: string | null;
-    fix: boolean;
-    practice?: "fits" | "rebuilding" | "waiting-repair";
-    practiceAheadKey?: string | null;
-    /** Key of the unmerged change practice skipped it for, with no `practice` result of its own. */
-    practiceWaitsKey?: string;
-    /** It clashes on the early run's commit, with no `practice` result of its own. */
-    practiceClashes?: boolean;
-    /** No reading: the open batch ahead is stale with no early run to count on. */
-    practiceWaitsBatch?: boolean;
-  })[];
-  open: {
-    number: number | null;
-    url: string | null;
-    /** Its version, which `project-batch-control`'s stop names. */
-    head?: string;
-    since: number;
-    members: PanelBatchTask[];
-    hold: {
-      reason: "checks" | "merge-way" | "rules";
-      at: number;
-      checks: string[];
-      detail: string | null;
-    } | null;
-    /** In the host's own merge queue. */
-    queued: boolean;
-    /** Its members changed: it is combined again. */
-    stale: boolean;
-    /** The declared fixes for its hold, by key. */
-    fixKeys: string[];
-    /**
-     * Ready to merge, the members whose crewmates have not yet answered your newer words, each
-     * since the batch first waited for it; absent with none, and from an older home.
-     */
-    waits?: (PanelBatchTask & { since: number })[];
-    checks: PanelBatchChecks | null;
-    /**
-     * The task repairing its hold: the one recorded as its repair, or a held batch of one's own
-     * change (`own`); `fixing` when it declared it the hold's fix. Null with neither, or unheld.
-     */
-    repair:
-      | (PanelBatchTask & {
-          own: boolean;
-          fixing: boolean;
-          /** The open review, or repair assessment, of its task; absent from an older home. */
-          review?: PanelBatchTask | null;
-        })
-      | null;
-    /** It waits for its repair's fix after changes were sent back. */
-    awaitsFix: boolean;
-    /** Its repair declared that a rerun passed the failed checks at its version. */
-    passed: boolean;
-    /** The failed checks that declaration names; absent with none, or from an older home. */
-    passedChecks?: string[];
-    /** A declared fix joins it at the next pass; absent from an older home. */
-    fixJoins?: boolean;
-    checkingFix: PanelBatchTask | null; // the declared fix its checks run with before approval
-    /**
-     * The early run with a declared fix while it stands, failed or passed included: when its
-     * commit was pushed and how its checks last read; absent from an older home.
-     */
-    fixRun?: (PanelBatchTask & { since: number; outcome: "running" | "failed" | "passed" }) | null;
-  } | null;
-  /** The changes left out: why, the change ahead each clashes with, and what says its next step. */
-  leftOut: (PanelBatchTask & {
-    reason: string;
-    aheadKey: string | null;
-    /** The open review, or repair assessment, of its task. */
-    review: PanelBatchTask | null;
-    /** Its kept approval covers a newer version, which goes in line once its checks pass. */
-    rejoins: boolean;
-    /** An outside pull request its kept approval merges alone. */
-    alone: boolean;
-  })[];
-  /** The batches that ended in the last day, oldest first. */
-  finished: {
-    number: number;
-    url: string | null;
-    formed: number;
-    ended: number;
-    outcome: "merged" | "closed";
-    /** Closed by the captain's Stop. */
-    stopped?: boolean;
-    /** How many times it was held. */
-    holds: number;
-    members: PanelBatchTask[];
-  }[];
-};
-
-/** `batches.list`'s answer: each project on batched pull requests, or whose record still holds a batch. */
-export type PanelBatches = { repos: PanelBatchRepo[] };
+// The batches read's types live in their own file, rendered here as the
+// knowledge reads' are below.
+export type * from "./projectBatchContracts";
 
 /**
  * `tasks.search` (`reads.subscribe("tasks.search", { query }, listener)`): closed work the board no
@@ -702,6 +516,44 @@ export type PanelBatches = { repos: PanelBatchRepo[] };
  * is read for empty words.
  */
 export type PanelTaskSearch = PanelTaskRow[];
+
+/**
+ * Where a merged or landed task stands in a release. `build`: the project's history holds the
+ * commit the first mate's computer runs, so `holds` says whether that build holds the merge,
+ * `version` is its version and `lacking` names each connected computer whose build lacks it.
+ * `tag`: the earliest tag holding the merge, or null while none does.
+ */
+export type PanelReleaseFact =
+  | { kind: "build"; holds: boolean; version: string; lacking: string[] }
+  | { kind: "tag"; tag: string | null };
+
+/** One of your messages that started work: when you sent it, its words and its own work's tasks. */
+export type PanelTaskAsk = {
+  id: string;
+  at: number;
+  /** Its words, cut at 280 characters. */
+  words: string;
+  /** Present when `words` was cut. */
+  cut?: true;
+  /** Its own work's task ids: the board's rows, or `PanelTaskAsks.tasks`' for kept work the board no longer lists. */
+  taskIds: string[];
+};
+
+/**
+ * `tasks.asks` (`reads.subscribe("tasks.asks", listener)`): each followed message of yours whose
+ * own work holds a task the board lists, newest first, at most 200, with each merged task's
+ * release fact. A message stays until seven days after its work is closed and in effect.
+ */
+export type PanelTaskAsks = {
+  /** Moves each time the answer says something new; a lower one is stale. */
+  seq: number;
+  at: number;
+  asks: PanelTaskAsk[];
+  /** Rows of kept merged work the board no longer lists. */
+  tasks: PanelTaskRow[];
+  /** Each merged or landed task's release fact, by id; none while its tags are unread. */
+  releases: Record<string, PanelReleaseFact>;
+};
 
 // The knowledge reads' types live in their own file, which the generator
 // renders here, in this order (scripts/generate-personal-env.ts).
@@ -752,31 +604,33 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
         ? PanelTaskDetail
         : N extends "tasks.search"
           ? PanelTaskSearch
-          : N extends "forge.changes"
-            ? PanelForgeChanges
-            : N extends "automation.list"
-              ? PanelAutomationRules
-              : N extends "automation.kept"
-                ? PanelKeptJobs
-                : N extends "batches.list"
-                  ? PanelBatches
-                  : N extends "knowledge.collections"
-                    ? PanelKnowledgeCollections
-                    : N extends "knowledge.graph"
-                      ? PanelKnowledgeGraph
-                      : N extends "knowledge.concepts"
-                        ? PanelKnowledgeConcepts
-                        : N extends "knowledge.findings"
-                          ? PanelKnowledgeFindings
-                          : N extends "knowledge.entry"
-                            ? PanelKnowledgeEntryRead
-                            : N extends "knowledge.directions"
-                              ? PanelKnowledgeDirections
-                              : N extends "knowledge.direction"
-                                ? PanelKnowledgeDirectionRead
-                                : N extends "settings.current"
-                                  ? PanelSettings
-                                  : PanelFeedLine[];
+          : N extends "tasks.asks"
+            ? PanelTaskAsks
+            : N extends "forge.changes"
+              ? PanelForgeChanges
+              : N extends "automation.list"
+                ? PanelAutomationRules
+                : N extends "automation.kept"
+                  ? PanelKeptJobs
+                  : N extends "batches.list"
+                    ? PanelBatches
+                    : N extends "knowledge.collections"
+                      ? PanelKnowledgeCollections
+                      : N extends "knowledge.graph"
+                        ? PanelKnowledgeGraph
+                        : N extends "knowledge.concepts"
+                          ? PanelKnowledgeConcepts
+                          : N extends "knowledge.findings"
+                            ? PanelKnowledgeFindings
+                            : N extends "knowledge.entry"
+                              ? PanelKnowledgeEntryRead
+                              : N extends "knowledge.directions"
+                                ? PanelKnowledgeDirections
+                                : N extends "knowledge.direction"
+                                  ? PanelKnowledgeDirectionRead
+                                  : N extends "settings.current"
+                                    ? PanelSettings
+                                    : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 
@@ -798,7 +652,13 @@ export type SqlViewName =
   | "v_placements_v1"
   | "v_projects_v1"
   | "v_repos_v1"
-  | "v_task_time_v1";
+  | "v_task_time_v1"
+  | "v_task_links_v1"
+  | "v_task_tags_v1"
+  | "v_cards_v1"
+  | "v_card_answers_v1"
+  | "v_card_threads_v1"
+  | "v_captain_messages_v1";
 
 /** A value bound to a `?` in the query, in order. */
 export type SqlParam = string | number | null;
@@ -1220,6 +1080,7 @@ export type PanelChangeSetting =
   | "automation-pause-all"
   | "automation-state"
   | "card-size"
+  | "card-view"
   | "copy-stop"
   | "cost-limit"
   | "crew-grouping"
@@ -1233,6 +1094,7 @@ export type PanelChangeSetting =
   | "decision-model"
   | "decision-use-off"
   | "device-fix-work"
+  | "device-hours"
   | "device-keep"
   | "device-rename"
   | "device-try-again"
@@ -1246,6 +1108,7 @@ export type PanelChangeSetting =
   | "integration-settings"
   | "kept-job-check"
   | "language"
+  | "live-voice-style"
   | "model-pins"
   | "models-check"
   | "notifications"
@@ -1302,7 +1165,15 @@ export type PanelSettingChanges = {
  */
 export type PanelSummaryPart =
   | { text: string; strong?: boolean; onRest?: boolean }
+  | PanelSummaryAge
   | PanelSummaryLine;
+
+/**
+ * How long ago something happened, from its time in milliseconds since 1970
+ * (`Date.now()`): the app draws it as the feed draws a line's age (now, 3m,
+ * 2h, 1d) and keeps it current while the panel's page is let go.
+ */
+export type PanelSummaryAge = { since: number };
 
 /**
  * The newest thing a collapsed panel holds, as one line that takes its
@@ -1325,16 +1196,32 @@ export type PanelSummaryLine = {
 /**
  * The panel on its rail, from its own code: its page keeps running while
  * it is collapsed, so it can say what it holds, and - with `presence`
- * `{ "code": true }` - whether it shows at all.
+ * `{ "code": true }` - whether it shows at all. A page out of sight for a
+ * minute while nobody touches the window may be let go and born again when
+ * it shows or what it reads changes; `kept` hands the new page its place.
  */
 export type PanelRail = {
-  /** It is collapsed now: its page runs on, out of sight. */
+  /** It is collapsed now: its page runs on, out of sight, until it is let go. */
   collapsed: boolean;
+  /**
+   * What this panel last kept (`keep`) as this page was born, or null: its
+   * place, such as an open group, a search or the focused row.
+   */
+  kept: StoreValue;
+  /**
+   * Keeps the panel's place for the next page of it, at most 4,096 bytes of JSON, held by the app's
+   * window until it closes: a page born again after it was let go starts from it, so a person finds
+   * the panel as they left it. A later keep replaces it; it is never this page's state. Where the
+   * place cannot be kept, such as on the phone, the keep is logged and settles.
+   */
+  keep: (value: StoreValue) => Promise<void>;
   /**
    * What it holds, drawn by the app in its header while it is collapsed: at most four parts of at
    * most 32 characters, such as `[{ text: "2 waiting", strong: true }, { text: "1 working" }]`. One
    * of them may be a line instead (`PanelSummaryLine`), such as `[{ line: "merged", lead: "FI3-12",
-   * tone: "ok" }, { text: "now" }]`: it takes the title's place while it shows. Null clears it.
+   * tone: "ok" }, { text: "now" }]`: it takes the title's place while it shows. A part may be an
+   * age instead (`PanelSummaryAge`, such as `{ since: line.at }`), which the app keeps current. Null
+   * clears it.
    */
   summarize: (parts: PanelSummaryPart[] | null) => void;
   /**
@@ -1438,8 +1325,8 @@ export type PanelKeptFile = {
  * Keeping a file for the panel's pages to show (docs/personal-panels.md,
  * "Files a panel shows"). `keep` copies the file at an absolute path on
  * this computer into the panel's own kept files and answers what to show
- * it by. It rejects with words saying why for a link, a folder, the app's
- * own sign-ins or keys, an empty file, a file over 1 GB, a PDF over 256 MB
+ * it by. It rejects with words saying why for a link, a folder, a file in
+ * a place closed to the files command, an empty file, a file over 1 GB, a PDF over 256 MB
  * or a kind the viewer does not show, judged by the file's own bytes,
  * never its name. A panel keeps at most 2 GB: a keep past that lets its
  * oldest files go first. Keeping the same bytes again names them anew and

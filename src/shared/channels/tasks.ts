@@ -13,6 +13,7 @@ import {
   privateSiteSchema,
   privateSitesViewSchema,
 } from "../privateSites";
+import { taskAsksSchema } from "../taskAsks";
 import {
   savedSignInsViewSchema,
   TASK_BROWSER_ASK_ANSWERS,
@@ -24,17 +25,17 @@ import {
   taskBrowserReturnSchema,
   taskBrowserSizeSchema,
 } from "../taskBrowser";
-import { taskBoardReadSchema, taskBoardSchema, taskDetailSchema, taskViewSchema } from "../tasks";
+import {
+  TASK_KEYS_PER_READ,
+  taskBoardReadSchema,
+  taskBoardSchema,
+  taskDetailSchema,
+  taskSearchReadSchema,
+  taskViewSchema,
+} from "../tasks";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** The feed, the crew's counts, the task board and records, and a task's browser. */
-/**
- * How many keys one exact-key lookup carries (`miko:tasks:keys`): a bound on
- * the request's size, well above the keys a window draws at once; a window
- * with more sends several.
- */
-export const TASK_KEYS_PER_READ = 500;
-
 export const taskChannels = {
   // `{ panel: true }` reads it as a panel or a card is handed it, each
   // Claude sign-in email written as its account's name (`panel-read-names.md`).
@@ -123,11 +124,12 @@ export const taskChannels = {
   },
   // Closed work the board no longer lists, found by typed text (FI3-579
   // piece 3): the Tasks filter's "earlier" group. Empty text finds nothing.
+  // `{ board: true }` lists the board's rows whose goal holds it first.
   "miko:tasks:search": {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().max(200)]),
+    request: z.tuple([z.string().max(200), taskSearchReadSchema.optional()]),
     response: z.array(taskViewSchema),
   },
   // The recorded tasks with exactly these keys, live or closed at any age
@@ -139,6 +141,17 @@ export const taskChannels = {
     reach: "views",
     request: z.tuple([z.array(z.string().min(1).max(64)).min(1).max(TASK_KEYS_PER_READ)]),
     response: z.array(taskViewSchema),
+  },
+  // Your asks (docs/task-board.md, "Your asks"): each followed message of the
+  // captain's whose own work holds a task the board lists, newest first, with
+  // its work's ids and each merged task's release fact. `task_asks` says it
+  // moved when no board push does, as a release fact coming in.
+  "miko:tasks:asks": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: taskAsksSchema,
   },
   // Opening a filing clears its new mark (quiet ledger). Not a verdict.
   "miko:tasks:opened": {

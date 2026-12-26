@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "minify-main-code",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Miko Crew's window and background run use less memory",
+      "body": "Miko Crew now ships its own code in a smaller form, so the window, the work running in the background and each helper process hold less of it in memory. Error reports still name the parts of Miko Crew that failed.",
+      "noPicture": "No screen changes: the same window and work hold less memory.",
+      "noDocsSite": "The docs site describes what Miko Crew does, which is unchanged; this change only ships its code smaller.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

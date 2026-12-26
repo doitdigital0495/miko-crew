@@ -20,9 +20,9 @@ import org.junit.Test
 class PhonePanelGateTest {
     /** Asks native code makes itself, written from docs/ios.md and the iPhone's `pageAsks`, never read from the gate. */
     private val nativeOnly = setOf(
-        "miko:plugins:files", "miko:plugins:library", "miko:plugins:retry", "miko:plugins:update", "miko:plugins:ask-again",
+        "miko:plugins:files", "miko:plugins:library", "miko:plugins:retry", "miko:plugins:update", "miko:plugins:allow", "miko:plugins:ask-again",
         "miko:plugins:ask-firstmate", "miko:plugins:personal:list", "miko:shell:preferences", "miko:plugins:app-panels",
-        "miko:plugins:app-panel-files", "miko:plugins:kept-file",
+        "miko:plugins:app-panel-files", "miko:plugins:kept-file", "miko:plugins:pressed",
     )
 
     private fun panel(id: String, moves: Boolean) = PhonePanel(

@@ -1,7 +1,9 @@
 import type { IntegrationAnswer } from "./binding";
 import type { IntegrationConnectionNames, IntegrationRow } from "./connectionNames";
-import { CONNECTION_REF } from "./connectionRows";
 import { IntegrationRefusal } from "./serviceTypes";
+
+/** A connection's reference as `reconcileRows` gives it. */
+export const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** Two holders never share a name: a name is how the crew and the first mate reach one. */
 export function assertNameFree(
@@ -39,9 +41,11 @@ export function unknownName(
   rows: IntegrationRow[],
 ): IntegrationAnswer {
   const connected = rows.map((row) => names.rowName(row));
-  const text =
-    connected.length > 0
-      ? `No integration named "${name}". Connected: ${connected.join(", ")}.`
-      : `No integration named "${name}": nothing is connected. The captain connects one in Settings → Integrations.`;
-  return { text, refused: "invalid" };
+  return {
+    text:
+      connected.length > 0
+        ? `No integration named "${name}". Connected: ${connected.join(", ")}.`
+        : `No integration named "${name}": nothing is connected. The captain connects one in Settings → Integrations.`,
+    refused: "invalid",
+  };
 }

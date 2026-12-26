@@ -82,9 +82,9 @@ import type { CarefulReviewOwed, UnstartedReview } from "./carefulReview";
  *     close the sweep turns into its steer: the CREWMATE's turn. No wake;
  *     its next report runs this rule again.
  *  4. The task is held for the captain by its gate and no card is up (a
- *     round cap before the Firstmate's card, or a wait its crewmate
- *     declared with nothing on his screen to answer): the FIRSTMATE's turn,
- *     which owes that card. Wake. Never the crewmate's - it cannot act.
+ *     wait its crewmate declared with nothing on his screen to answer): the
+ *     FIRSTMATE's turn, which owes that card. Wake. Never the crewmate's -
+ *     it cannot act.
  *  4r. The turn left a typed work stall or read-only recovery findings
  *     (INF-1550), and no witness above owns the wait: the FIRSTMATE's
  *     turn, which takes the next consent-free way. Wake. A check-back
@@ -194,6 +194,14 @@ export type Witnesses = {
    * (`browserWithCaptain`).
    */
   decisionCardOpen: boolean;
+  /**
+   * Every card behind `decisionCardOpen` is a merge card whose Merge the host
+   * holds behind its change (`mergeHeldOn`): its crewmate's next card brings
+   * the Merge back, so the captain has nothing to act on and the task's
+   * posture never reads it as theirs. The sort and the ladder still read
+   * `decisionCardOpen` as before.
+   */
+  mergeHeldOnly?: boolean;
   /** An explicit choice or acknowledgement still owed on a card the captain put aside. */
   captainAside?: boolean;
   /** The saved marked answer still offers Done in its record (INF-1879), even with no live card. */
@@ -242,8 +250,7 @@ export type Witnesses = {
   browserWithCaptain?: boolean;
   /**
    * The task's gate holds it for the captain and no card is behind it: the
-   * Firstmate owes the card (a round cap before its decision card, or a
-   * wait its crewmate declared with no card up).
+   * Firstmate owes the card (a wait its crewmate declared with no card up).
    */
   captainGateOwed: boolean;
   /**
@@ -259,7 +266,7 @@ export type Witnesses = {
   /** A timed wait on the task's gate (`at-time`): the sweep clears it into a steer. */
   timedWait: boolean;
   /**
-   * The host is watching checks or a named run (`ciWatch` / `runWatches`):
+   * The host is watching checks or a named run (`checksFollowed` / `runWatches`):
    * its next named wake is the crewmate's next turn (docs/forge.md).
    */
   checksWatched: boolean;
@@ -331,8 +338,10 @@ export type Witnesses = {
   /**
    * Careful work is committed at the version its last report read, no
    * passed review covers it and no review of the task is open (INF-7116
-   * fix 3; `IdleLadder.carefulUnreviewed`). Only the Firstmate starts the
-   * review; the report's sort reads it.
+   * fix 3; `IdleLadder.carefulUnreviewed`), or an exact effect asked at its
+   * version waits for a review there to clear it, which a carried pass
+   * never does (INF-15068). Only the Firstmate starts the review; the
+   * report's sort reads it.
    */
   carefulUnreviewed?: CarefulReviewOwed;
   /**
@@ -496,8 +505,9 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "captain",
       wake: true,
       // i18n-exempt: the sort's record for the first mate and the replay scorer
-      reason:
-        "its Careful work is committed with no review open and no pass covering it; the first mate starts its review.",
+      reason: facts.carefulUnreviewed.effects?.length
+        ? "its Careful work asks an exact effect no review at its version cleared, and no review of it is open; the first mate starts its review."
+        : "its Careful work is committed with no review open and no pass covering it; the first mate starts its review.",
     };
   }
   // A finished answer still waits on the captain, but its first mate reads

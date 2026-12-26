@@ -1,42 +1,150 @@
-import type { PanelIntegrationUse } from "@shared/personal/contracts";
-import { undeclaredIntegrationMessage } from "@shared/personal/manifest";
-import type { IntegrationAnswer, PanelCaller } from "./binding";
+import type { IntegrationAnswer, IntegrationCaller, IntegrationLook, PanelCaller } from "./binding";
 import type { IntegrationRow as Row } from "./connectionNames";
+import type { PanelGrants } from "./panelGrants";
+import {
+  IntegrationRefusal,
+  isIntegrationAnswer,
+  type PanelIntegrationsReach,
+} from "./serviceTypes";
 import { namedActions } from "./splitActions";
 
+/** What a panel's reach asks of the integrations service, its one door. */
+export type PanelDoor = {
+  rows: () => Row[];
+  grants: PanelGrants;
+  rosterEntry: (row: Row, only: ReadonlySet<string>) => Record<string, unknown>;
+  show: (
+    name: string,
+    action: string | undefined,
+    only: ReadonlySet<string>,
+  ) => Record<string, unknown> | IntegrationAnswer;
+  call: (
+    caller: IntegrationCaller,
+    name: string,
+    action: string,
+    input: unknown,
+  ) => Promise<IntegrationAnswer>;
+  look: (
+    row: Row,
+    event: string,
+    cursor: string | null,
+    caller: IntegrationCaller,
+  ) => Promise<IntegrationLook>;
+  rowName: (row: Row) => string;
+  redact: (text: string) => string;
+};
+
 /**
- * The entry of a panel's manifest that names this row: the connection it
- * names by name, id or reference is the row's (docs/integrations.md,
- * "Names"), so a rename in Settings never strands it. `named` finds a name's
- * row, as the service does.
+ * `PanelGrants.refusal`, with an old broad name in the manifest standing for
+ * the actions it was split into.
  */
-export function panelUseOf(
+export function panelRefusalOf(
+  grants: PanelGrants,
   panel: PanelCaller,
   row: Row,
-  named: (name: string) => Row | IntegrationAnswer,
-): PanelIntegrationUse | undefined {
-  return panel.uses.find((use) => {
-    const found = named(use.integration);
-    return "connection" in found && found.connection.id === row.connection.id;
-  });
+  rows: Row[],
+  what?: { action: string } | { event: string },
+): IntegrationAnswer | undefined {
+  if (what && "action" in what) {
+    const use = grants.entryOf(panel, row, rows);
+    if (use && namedActions(row.connection, use.actions ?? []).has(what.action)) return undefined;
+  }
+  return grants.refusal(panel, row, rows, what);
 }
 
 /**
- * Why a panel may not reach this row, action or event: its manifest names
- * neither. Undefined when it does. One wording, the lint's too.
+ * One panel's reach (docs/integrations.md, "Panels"): the connections its
+ * manifest names, with only the actions and events it names, the same
+ * answers every caller gets, and its calls under each action's own rule.
  */
-export function panelRefusalOf(
-  panel: PanelCaller,
-  row: Row,
-  name: string,
-  named: (name: string) => Row | IntegrationAnswer,
-  what?: { action: string } | { event: string },
-): IntegrationAnswer | undefined {
-  const use = panelUseOf(panel, row, named);
-  if (!use) return { text: undeclaredIntegrationMessage(name), refused: "refused" };
-  if (what && "action" in what && !namedActions(row.connection, use.actions ?? []).has(what.action))
-    return { text: undeclaredIntegrationMessage(name, what), refused: "refused" };
-  if (what && "event" in what && !use.events?.includes(what.event))
-    return { text: undeclaredIntegrationMessage(name, what), refused: "refused" };
-  return undefined;
+export function panelReach(panel: PanelCaller, door: PanelDoor): PanelIntegrationsReach {
+  const caller: IntegrationCaller = { kind: "panel", panel };
+  const narrowed = (row: Row, rows: Row[]) => {
+    const use = door.grants.entryOf(panel, row, rows);
+    return use
+      ? {
+          actions: namedActions(row.connection, use.actions ?? []),
+          events: new Set(use.events ?? []),
+        }
+      : undefined;
+  };
+  return {
+    list: () => {
+      const rows = door.rows();
+      return rows.flatMap((row) => {
+        const use = narrowed(row, rows);
+        if (!use) return [];
+        const entry = door.rosterEntry(row, use.actions);
+        return [
+          {
+            ...entry,
+            ...(entry.events
+              ? { events: (entry.events as string[]).filter((event) => use.events.has(event)) }
+              : {}),
+          },
+        ];
+      });
+    },
+    show: (name, action) => {
+      const rows = door.rows();
+      const row = door.grants.find(panel, name, rows);
+      if (!("connection" in row)) return row;
+      const what = action === undefined ? undefined : { action };
+      const unnamed = panelRefusalOf(door.grants, panel, row, rows, what);
+      if (unnamed) return unnamed;
+      const use = narrowed(row, rows);
+      const shown = door.show(row.ref, action, use?.actions ?? new Set());
+      if (isIntegrationAnswer(shown) || !use) return shown;
+      const { keys: _keys, ...rest } = shown;
+      return {
+        ...rest,
+        ...(shown.events
+          ? {
+              events: (shown.events as { name: string; listen?: string }[])
+                .filter((event) => use.events.has(event.name))
+                .map(({ listen: _listen, ...event }) => event),
+            }
+          : {}),
+      };
+    },
+    call: (name, action, input) => door.call(caller, name, action, input),
+    look: async (name, event, cursor) => {
+      const rows = door.rows();
+      const row = door.grants.find(panel, name, rows);
+      if (!("connection" in row)) return row;
+      const unnamed = door.grants.refusal(panel, row, rows, { event });
+      if (unnamed) return unnamed;
+      const read = (failure: string | null) =>
+        panel.reads?.(
+          {
+            kind: "event",
+            integration: row.connection.id,
+            place: door.rowName(row),
+            event,
+          },
+          failure,
+          (row.connection.events?.find((spec) => spec.name === event)?.every ?? 0) * 60_000,
+        );
+      try {
+        const look = await door.look(row, event, cursor, caller);
+        read(null);
+        return look;
+      } catch (error) {
+        // The app's own refusal - paused, removed, no such event - is no failed read.
+        if (!(error instanceof IntegrationRefusal))
+          read(door.redact(error instanceof Error ? error.message : String(error)));
+        return {
+          text: door.redact(error instanceof Error ? error.message : String(error)),
+          refused: "refused",
+        };
+      }
+    },
+    every: (name, event) => {
+      const rows = door.rows();
+      const row = door.grants.find(panel, name, rows);
+      if (!("connection" in row) || door.grants.refusal(panel, row, rows, { event }))
+        return undefined;
+      return row.connection.events?.find((spec) => spec.name === event)?.every;
+    },
+  };
 }

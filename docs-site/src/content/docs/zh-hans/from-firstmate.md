@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "2ba7ba3bab09d40b"
-  "#how-a-move-works":
-    "1f9a9b446c09305c"
-  "#what-comes-over":
-    "0829cfda17c5cae8"
-  "#what-stays-behind":
-    "18956a1fd45e465d"
-  "#turning-the-runbook-off":
-    "d002a2c2bec3efe5"
 title: 从 kunchenguid/firstmate 迁移
 description: 在不改动原文件夹的前提下，把 kunchenguid/firstmate 文件夹中的项目、排队中的任务、长期偏好和机密文件迁入 Miko Crew。
 ---

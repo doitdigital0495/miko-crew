@@ -13,9 +13,11 @@ import {
   integrationApprovalTitle,
   placeWords,
 } from "@shared/integrations";
-import type { IntegrationAsk, IntegrationScope } from "@shared/writeAsk";
+import { placeOf } from "@shared/placeFacts";
+import type { IntegrationAsk, SavedScope } from "@shared/writeAsk";
 import { WHOLE_ACTION } from "../integrations/scopes";
 import { escapeCardText } from "./cardText";
+import { STANDING_YES_ACTION_ID, standingStrip } from "./cardYeses";
 import { HOST_CARD_PRIORITY } from "./hostCards";
 import { integrationConfirmCard } from "./integrationConfirmCard";
 import { writeAskStrip } from "./requestStrips";
@@ -60,22 +62,28 @@ export function integrationApprovalCard(
   // Always allow draws it between Only this time and Always allow.
   const scope = task && ask.by === undefined ? ask.scope : undefined;
   // Always allow keeps what `ask.always` says: a place, nothing, or the whole action.
+  // An ask kept under Ask first offers Only this time alone.
   const choices = (["deny", "once", "always", "task"] as const).filter(
-    (choice) => (choice !== "always" || ask.always !== "none") && (choice !== "task" || scope),
+    (choice) =>
+      (choice !== "always" || (ask.always !== "none" && !ask.once)) &&
+      (choice !== "task" || (scope && !ask.once)),
   );
   const words = task
     ? "the crewmate's words"
     : panel
       ? "the panel's manifest"
       : "your first mate's words";
-  const forge = scope?.forge;
+  const place = placeOf(scope);
+  // A kept github_write that offered words to make standing (docs/forge.md,
+  // "A write that asks"): the same send, and the words the first mate keeps.
+  const standing = task && ask.by === undefined && !ask.once ? ask.standing : undefined;
   return {
     id: options.id ?? `integration-ask-${ask.id}`,
     ...(task ? { taskId: task.id } : {}),
     author: "host",
     priority: HOST_CARD_PRIORITY,
-    title: forge
-      ? forge.removes
+    title: place
+      ? place.removes
         ? INTEGRATION_ASK_WORDS.removalTitle(ask.place)
         : INTEGRATION_ASK_WORDS.changeTitle(ask.place)
       : integrationApprovalTitle(ask.label ?? ask.action, ask.place),
@@ -88,18 +96,38 @@ export function integrationApprovalCard(
         ? scopedAskBody(ask, scope)
         : [
             `<p>${asker} wants to use this action. ${effect}</p>`,
+            accountLine(ask),
             `<p>${text(ask.description ?? "")}</p>`,
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
-            alwaysParagraph(ask),
+            ask.once ? askFirstParagraph() : alwaysParagraph(ask),
             writeAskStrip(ask),
-          ].join("")) + moreWaitingFold(options.more),
-    actions: choices.map((choice) => ({
-      id: choice,
-      label: choiceLabel(choice, ask.always),
-      variant: choice === preferred ? "primary" : "secondary",
-      default: choice === preferred,
-      effect: { kind: "request_write", ask: ask.id, integration: choice },
-    })),
+          ].join("")) +
+      (standing ? standingStrip(standing) : "") +
+      moreWaitingFold(options.more),
+    actions: [
+      ...choices.map((choice) => ({
+        id: choice,
+        label: choiceLabel(choice, ask.always),
+        variant: choice === preferred ? ("primary" as const) : ("secondary" as const),
+        default: choice === preferred,
+        effect: { kind: "request_write" as const, ask: ask.id, integration: choice },
+      })),
+      ...(standing
+        ? [
+            {
+              id: STANDING_YES_ACTION_ID,
+              label: m.cardStandingYes(),
+              variant: "secondary" as const,
+              effect: {
+                kind: "request_write" as const,
+                ask: ask.id,
+                integration: "once" as const,
+                standing,
+              },
+            },
+          ]
+        : []),
+    ],
     status: "ready",
     createdAt: ask.at,
   };
@@ -110,6 +138,11 @@ function choiceLabel(choice: IntegrationApprovalChoice, always: IntegrationAsk["
   return choice === "always" && always === "place"
     ? INTEGRATION_ASK_WORDS.alwaysHere
     : integrationApprovalLabel(choice);
+}
+
+/** Why a card kept under Ask first offers Only this time alone. */
+function askFirstParagraph(): string {
+  return `<p class="miko-grants-note" data-miko-ask-first>${escapeCardText(INTEGRATION_ASK_WORDS.askFirst)}</p>`;
 }
 
 /**
@@ -123,6 +156,19 @@ function alwaysParagraph(ask: IntegrationAsk): string {
   if (ask.always === "place" && ask.scope)
     return `<dl class="miko-asks-buttons" data-miko-ask-reach><dt>${text(INTEGRATION_ASK_WORDS.alwaysHere)}</dt><dd>${text(INTEGRATION_ASK_WORDS.alwaysPlaceLine(placeWords(ask.scope)))}</dd></dl>`;
   return `<p>Always allow lasts until you change it in Settings, replace the connection, or the action changes.</p>`;
+}
+
+/**
+ * Which account would act, said once another connection reaches the same
+ * service (`IntegrationAsk.account`, docs/integrations.md "Several
+ * accounts"); empty on a service with one connection, or one whose place
+ * says nobody is signed in, whose name alone tells it apart. A grouped
+ * card's asks share one connection, so its first ask's account is theirs.
+ */
+function accountLine(ask: IntegrationAsk): string {
+  return ask.account
+    ? `<p data-miko-ask-account>${withMono((account) => m.cardIntegrationAskAccount({ account }), ask.account)}</p>`
+    : "";
 }
 
 /**
@@ -144,37 +190,38 @@ export function moreWaitingFold(more: number | undefined): string {
  * task's yes leaves asking. No method or path text shows until the fold
  * opens, except the path inside the plain words.
  */
-function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
+function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
   const text = escapeCardText;
   const words = INTEGRATION_ASK_WORDS;
-  const forge = scope.forge;
+  const place = placeOf(scope);
   const action = text(ask.label ?? ask.action);
-  const request = !forge
+  const request = !place
     ? action
     : [
         action,
         '<br><span class="miko-muted">',
-        forge.size === "project"
-          ? text(forge.removes ? words.removeProject : words.changeProject)
-          : withMono(forge.removes ? words.remove : words.addOrChange, forge.path),
+        place.size === "container"
+          ? text(place.removes ? words.removeProject : words.changeProject)
+          : withMono(place.removes ? words.remove : words.addOrChange, place.path),
         "</span>",
       ].join("");
-  const reach = !forge
+  const reach = !place
     ? // New files in My Drive share the whole action's empty key, not its words.
       scope.key === WHOLE_ACTION.key && scope.words === WHOLE_ACTION.words
       ? text(words.taskWhole)
       : text(words.taskFor(scope.words))
     : text(
-        forge.size === "changes" || forge.size === "removals"
+        place.size === "changes" || place.size === "removals"
           ? words.taskInProject
-          : forge.size === "project"
+          : place.size === "container"
             ? words.taskProject
             : words.taskExact,
       );
   return [
+    accountLine(ask),
     '<dl class="miko-grants" data-miko-ask-facts>',
-    forge?.project
-      ? `<dt>${text(words.project)}</dt><dd><span class="miko-mono">${text(forge.project)}</span></dd>`
+    place?.container
+      ? `<dt>${text(words.project)}</dt><dd><span class="miko-mono">${text(place.container)}</span></dd>`
       : "",
     `<dt>${text(words.request)}</dt><dd>${request}`,
     `<details class="miko-grants-more" data-miko-ask-whole><summary>${text(words.whole)}</summary>`,
@@ -185,6 +232,15 @@ function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
     "</dl>",
     '<dl class="miko-asks-buttons" data-miko-ask-reach>',
     `<dt>${text(integrationApprovalLabel("once"))}</dt><dd>${text(words.onceLine)}</dd>`,
+    ...(ask.once ? ["</dl>", askFirstParagraph()] : [onceLater(ask, reach)]),
+  ].join("");
+}
+
+/** The lasting yeses' lines on a scoped ask's card, and what its task yes leaves asking. */
+function onceLater(ask: IntegrationAsk, reach: string): string {
+  const text = escapeCardText;
+  const words = INTEGRATION_ASK_WORDS;
+  return [
     `<dt>${text(integrationApprovalLabel("task"))}</dt><dd>${reach}</dd>`,
     ask.always === "none"
       ? ""
@@ -192,22 +248,19 @@ function scopedAskBody(ask: IntegrationAsk, scope: IntegrationScope): string {
         ? `<dt>${text(words.alwaysHere)}</dt><dd>${text(words.alwaysHereLine)}</dd>`
         : `<dt>${text(integrationApprovalLabel("always"))}</dt><dd>${text(words.alwaysLine)}</dd>`,
     "</dl>",
-    `<p class="miko-grants-note" data-miko-ask-still>${text(screenedWords(words.stillElse, [scope]))}</p>`,
+    `<p class="miko-grants-note" data-miko-ask-still>${text(screenedWords(words.stillElse, [ask.scope]))}</p>`,
   ].join("");
 }
 
 /**
- * A promise that what the yes leaves still asks, qualified on a forge's asks,
- * the only ones a decision model screens (docs/integrations.md, "Inside a job
- * you allowed"). The qualification names the switch it depends on, so a card
+ * A promise that what the yes leaves still asks, qualified on asks that
+ * declare a place, the only ones whose yes a decision model screens against
+ * (docs/integrations.md, "Inside a job you allowed"). The qualification names the switch it depends on, so a card
  * that waits while the captain turns Screen approval requests on or off stays
  * true either way.
  */
-export function screenedWords(
-  still: string,
-  scopes: readonly (IntegrationScope | undefined)[],
-): string {
-  return scopes.some((scope) => scope?.forge)
+export function screenedWords(still: string, scopes: readonly (SavedScope | undefined)[]): string {
+  return scopes.some((scope) => placeOf(scope))
     ? `${still} ${INTEGRATION_ASK_WORDS.stillScreened}`
     : still;
 }
@@ -260,8 +313,10 @@ function integrationApprovalsCard(
     : listed.some((ask) => ask.effect === "sends")
       ? "Some send something to other people."
       : "They change something outside your project.";
-  // Every row must name its scope for the rest of the task to be offered.
-  const scoped = listed.every((ask) => ask.by === undefined && ask.scope !== undefined);
+  // Every row must name its scope for the rest of the task to be offered,
+  // and a row asked under Ask first leaves the card Only this time alone.
+  const once = listed.some((ask) => ask.once);
+  const scoped = !once && listed.every((ask) => ask.by === undefined && ask.scope !== undefined);
   const covers = [
     ...new Map(
       listed.map((ask) => [
@@ -273,7 +328,7 @@ function integrationApprovalsCard(
   // Always allow is offered only when it keeps the same size for every row:
   // the whole action for each, or each row's own place (INF-7339 piece 2).
   const always = new Set(listed.map((ask) => ask.always));
-  const lasting = always.size === 1 && !always.has("none");
+  const lasting = !once && always.size === 1 && !always.has("none");
   const here = lasting && always.has("place");
   const choices = (["deny", "once", "always", "task"] as const).filter(
     (choice) => (choice !== "always" || lasting) && (choice !== "task" || scoped),
@@ -310,6 +365,7 @@ function integrationApprovalsCard(
     answeredBy: "crewmate",
     body: [
       `<p>The crewmate on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
+      accountLine(first),
       `<p>Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
       `<ol class="miko-asks">${rows.join("")}<li class="miko-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),
@@ -319,6 +375,7 @@ function integrationApprovalsCard(
           `<dt>${escapeCardText(choiceLabel(choice, here ? "place" : undefined))}</dt><dd>${words}</dd>`,
       ),
       "</dl>",
+      ...(once ? [askFirstParagraph()] : []),
       ...(scoped
         ? [
             `<p class="miko-grants-note" data-miko-ask-still>${text(

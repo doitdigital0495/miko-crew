@@ -2,7 +2,7 @@ import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
 import { currentLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
-import { wordedActivity } from "@shared/i18n/wordedActivity";
+import { wordedActivity, wordedCardEndings, wordedRunsOn } from "@shared/i18n/wordedActivity";
 import type { CorePushChannel } from "@shared/ipc";
 import type { PanelFeedLine } from "@shared/personal/contracts";
 import { panelQuotaSnapshot, type QuotaSnapshotView } from "@shared/quota";
@@ -18,7 +18,8 @@ import {
 import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting";
 import { useShellStore } from "../../app/store";
 import { type ReadApi, ReadExecutor } from "./executor";
-import { onResync } from "./resync";
+import { ReadRound } from "./oneTime";
+import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
 
 const boardPushes = sharedSubscription(
@@ -78,6 +79,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "miko:event">, ReadApi["onPush"]> 
   // (docs/task-browser.md, "The view"): no read names it; the browser view
   // subscribes directly.
   "miko:browser:frame": (_channel, listener) => window.mikocrew.browser.onFrame(listener),
+  // A call's speech goes to the window that started it (docs/live-voice.md): no read names it.
+  "miko:call:live": (_channel, listener) => window.mikocrew.voice.onCall(listener),
   // The app's own panels a phone draws (docs/view.md, "The app's own panels
   // on the phone"): a window draws them from its own build, so none hears it.
   "miko:plugins:app-panels": () => () => {},
@@ -110,6 +113,10 @@ const PUSHES: Record<Exclude<CorePushChannel, "miko:event">, ReadApi["onPush"]> 
   // section subscribes directly.
   "miko:settings:dictation": (_channel, listener) => window.mikocrew.settings.onDictation(listener),
   "miko:sharing": (_channel, listener) => window.mikocrew.settings.onSharing(listener),
+  // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
+  "miko:card-links": (_channel, listener) => window.mikocrew.cardLinks.onChange(listener),
+  // Counts of votes and notes from cards' links: no read names it; the card corner subscribes directly.
+  "miko:card-link-input": (_channel, listener) => window.mikocrew.cardLinks.onInput(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
   "miko:release-notes": (_channel, listener) => window.mikocrew.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects
@@ -188,8 +195,12 @@ function rememberFound(tasks: readonly TaskView[]): void {
  * (`major-16.md`); a home from before that change refuses the
  * argument, and is asked for the whole board instead.
  */
-export function readBoardWithoutClosed(): Promise<TaskBoard> {
-  return window.mikocrew.tasks.board({ closed: false }).catch(() => window.mikocrew.tasks.board());
+export function readBoardWithoutClosed(round = new ReadRound()): Promise<TaskBoard> {
+  return round.ask("miko:tasks:board", [{ closed: false }], () =>
+    window.mikocrew.tasks
+      .board({ closed: false })
+      .catch(() => round.ask("miko:tasks:board", [], () => window.mikocrew.tasks.board())),
+  );
 }
 
 export function firstmateReadApi(): ReadApi {
@@ -239,7 +250,7 @@ export function firstmateReadApi(): ReadApi {
     return value;
   };
   return {
-    read: async (name, args, grant, held) => {
+    read: async (name, args, grant, held, round) => {
       if (name === "tasks.board" && (args as { closed?: false }).closed === false) {
         // An older home refuses the lesser read: the whole board answers it.
         return window.mikocrew.plugins
@@ -249,7 +260,7 @@ export function firstmateReadApi(): ReadApi {
       const value = await window.mikocrew.plugins.read(name, args as never, grant, held);
       if (name === "projects.list") {
         followBoard();
-        if (!board) rememberBoard(await readBoardWithoutClosed());
+        if (!board) rememberBoard(await readBoardWithoutClosed(round));
       }
       return value;
     },
@@ -268,15 +279,19 @@ export function firstmateReadApi(): ReadApi {
         else presentedFeed = lines;
         return lines;
       }
-      if (name === "tasks.detail") return presentTask(wordedActivity(value as TaskDetail), cards);
+      if (name === "tasks.detail")
+        return presentTask(
+          wordedRunsOn(wordedCardEndings(wordedActivity(value as TaskDetail))),
+          cards,
+        );
       if (name === "tasks.search") rememberFound(value as TaskView[]);
       if (name === "projects.list" && board) {
         return presentProjects(value as ProjectView[], projectBoard(board).tasks);
       }
-      // Panels receive installed memory, the one figure, pressure, I/O wait
-      // and the app data disk's bytes. The published reading keeps the raw
-      // counts and every volume; this projection is what stops a panel from
-      // computing its own RAM used or seeing where a volume sits.
+      // Panels receive known disks, installed memory, the one figure, pressure, I/O wait, graphics
+      // use and the app data disk's bytes. The published reading keeps the raw counts and every
+      // volume; this projection is what stops a panel from computing its own RAM used or seeing
+      // where a volume sits.
       if (name === "computers.resources")
         return panelComputerResources(value as ComputerResourcesView);
       if (name === "quota.snapshot") return panelQuotaSnapshot(value as QuotaSnapshotView | null);
@@ -289,6 +304,7 @@ export function firstmateReadApi(): ReadApi {
     onEvent: (listener) => window.mikocrew.events.on(listener),
     onPush: (channel, listener) => PUSHES[channel](channel, listener),
     onResync,
+    onRetryFailed,
   };
 }
 

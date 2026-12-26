@@ -7,6 +7,7 @@ import {
   ForgeError,
   type ForgeLocation,
   ForgeWriteError,
+  type MergeAnswer,
 } from "../forge";
 
 /**
@@ -87,14 +88,17 @@ export class PlainGitForge implements Forge {
     return { items: [] };
   }
 
-  async putIn(change: ForgeChange, headSha: string): Promise<undefined> {
-    const target = await this.beforeSending(() => this.targetFor(change, headSha));
+  async putIn(change: ForgeChange, headSha: string): Promise<MergeAnswer> {
+    const { target, before } = await this.beforeSending(() => this.targetFor(change, headSha));
     await this.run(["push", "origin", `${headSha}:refs/heads/${target}`]);
-    return undefined;
+    return { sha: headSha, ...(before ? { from: before } : {}) };
   }
 
-  /** The branch `headSha` goes into, once every read before the push has passed. */
-  private async targetFor(change: ForgeChange, headSha: string): Promise<string> {
+  /** The branch `headSha` goes into and where it stood, once every read before the push has passed. */
+  private async targetFor(
+    change: ForgeChange,
+    headSha: string,
+  ): Promise<{ target: string; before: string | undefined }> {
     const current = await this.changeFor(change.branch);
     if (!current) {
       throw new ForgeError("not-found", `${change.branch} is no longer where the project lives`);
@@ -106,8 +110,13 @@ export class PlainGitForge implements Forge {
       );
     }
     const target = await resolvedWorkBranch(this.workingBranch, () => this.defaultBranch());
+    // Read before the push, which is never forced: it lands only as a
+    // fast-forward from what the host holds then, so every commit from
+    // here to the head is one the checked head carries. A push someone
+    // made in between that the head already holds is in that range too.
+    const before = (await this.changeFor(target))?.headSha;
     await this.assertWriteRoute();
-    return target;
+    return { target, before };
   }
 
   /** A failure here left nothing sent, which a merge's record must know. */

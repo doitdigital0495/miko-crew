@@ -18,8 +18,9 @@ data class PhonePanel(
     val id: String,
     /** "personal" for the captain's own, "installed" for an added plugin's, "app" for one of the app's own. */
     val source: String,
-    /** An added plugin's name, the header's owner word; null for the captain's own. */
+    /** An added plugin's name, or a project panel's project's, the header's owner word; null for the captain's own. */
     val by: String?,
+    /** The title the computer serves, its manifest's English for one of the app's own; the app shows `shownTitle`. */
     val title: String,
     val placement: Placement,
     val order: Int,
@@ -46,9 +47,19 @@ data class PhonePanel(
     val header: List<PhonePanelHeaderButton>,
     /** The settings its grant names, from the captain's panel list and the app panel list alike. */
     val actions: List<String>,
+    /** A panel from a project's own folder (docs/project-files.md, "Panels"); an older computer sends none. */
+    val project: Project? = null,
+    /** A newer version of a project's panel asks to read or do more: the mark offers Allow. */
+    val asksMore: Boolean = false,
+    /**
+     * The captain has pressed in its page before, on the computer or a phone (docs/live-prototype-security.md, "Sound"):
+     * its pages may start sound with no tap of their own. An older computer sends none.
+     */
+    val pressed: Boolean = false,
 ) {
     data class Placement(val x: String, val y: String)
     data class Paused(val asked: Boolean)
+    data class Project(val id: String, val name: String)
 
     /** An integration call that waits on the captain's approval card ("asking") or that they turned down ("declined"). */
     data class IntegrationAsk(val integration: String, val place: String, val action: String, val label: String, val state: String)
@@ -60,6 +71,9 @@ data class PhonePanel(
         val since: String, val tries: Int, val answer: String, val asked: Boolean,
     )
 
+    /** Its page can change what the phone shows while nobody sees it: it says whether it shows, or puts a card on Home. */
+    val actsOutOfSight: Boolean get() = ownPresence || cardViews.isNotEmpty()
+
     /** One of the app's own panels, whose files come from `miko:plugins:app-panel-files`. */
     val isApp: Boolean get() = source == PhoneAppPanelList.SOURCE
 
@@ -68,6 +82,12 @@ data class PhonePanel(
 
     /** The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop. */
     val owner: String? get() = if (isApp) null else by
+
+    /**
+     * Its title as the app names it: one of the app's own in the app's language, as the desktop words it
+     * (`PhonePanelWords.appTitle`), or the computer's English for one this app has no words for; any other as served.
+     */
+    val shownTitle: String get() = if (isApp) PhonePanelWords.appTitle(id) ?: title else title
 
     /** What the status mark by its name says, most urgent first, as the desktop's `panelStatusSections` orders it. */
     val statusSections: List<PhonePanelStatus>
@@ -78,9 +98,24 @@ data class PhonePanel(
             if (asking.isNotEmpty()) add(PhonePanelStatus.Asking(asking))
             // Not while a task builds it, as the desktop's `framedCode` holds it back.
             if (paused != null && running != true) add(PhonePanelStatus.Paused(paused.asked))
+            if (asksMore && project != null) add(PhonePanelStatus.More(project.name))
             val declined = integrationAsks.filter { it.state == "declined" }
             if (declined.isNotEmpty()) add(PhonePanelStatus.Declined(declined))
         }
+
+    /**
+     * Its page is drawn with sound handed down, as the desktop draws a panel the captain has pressed in
+     * (docs/live-prototype-security.md, "Sound"): only a panel of the captain's own or one added, never one of its cards on
+     * Home, which keep the tap rule on every load, as the app's own panels do.
+     */
+    fun playsUntapped(card: Boolean): Boolean = pressed && !card && !isApp
+
+    /**
+     * The captain's tap in its page goes to the computer as the panel's press (`miko:plugins:pressed`): a panel of the
+     * captain's own or one added, not pressed in yet, on a computer that keeps presses (`panel-pressed-once`). A tap in one
+     * of its cards on Home or in one of the app's own panels is no press, as on the desktop.
+     */
+    fun sendsPress(card: Boolean, kept: Boolean): Boolean = kept && !pressed && !card && !isApp
 
     /**
      * The granted settings its page is handed: those that live with the first mate (`PhonePanelRequest.sharedChanges`),
@@ -88,8 +123,14 @@ data class PhonePanel(
      */
     fun grantedChanges(on: Boolean): List<String> = if (on) actions.filter { it in PhonePanelRequest.sharedChanges } else emptyList()
 
-    /** The header's buttons: one that puts up a card in both header states, one that asks the panel only while it shows its body. */
-    fun headerButtons(folded: Boolean): List<PhonePanelHeaderButton> = header.filter { !folded || it.emits != null }
+    /**
+     * The header's buttons: one that puts up a card in both header states, one that asks the panel only while it shows its
+     * body. One of the app's own is named in the app's language, as the desktop words it (`PhonePanelWords.appHeaderLabel`),
+     * or by the computer's English for one this app has no words for; any other panel's as served.
+     */
+    fun headerButtons(folded: Boolean): List<PhonePanelHeaderButton> = header.filter { !folded || it.emits != null }.map { button ->
+        if (isApp) PhonePanelWords.appHeaderLabel(id, button.id)?.let { button.copy(label = it) } ?: button else button
+    }
 
     companion object {
         /** One panel as the computer lists it, or null when a field the phone needs is missing or of another kind. */
@@ -134,6 +175,11 @@ data class PhonePanel(
                 } ?: emptyMap(),
                 header = fields["header"].list.map { PhonePanelHeaderButton.read(it) ?: return null },
                 actions = strings(fields["actions"]) ?: emptyList(),
+                project = fields["project"]?.takeUnless { it is JsonNull }?.let {
+                    Project(it["id"].text ?: return null, it["name"].text ?: return null)
+                },
+                asksMore = fields["asksMore"].bool == true,
+                pressed = fields["pressed"].bool == true,
             )
         }
 
@@ -148,6 +194,7 @@ sealed class PhonePanelStatus(val key: String, val tone: String) {
     data class Failing(val reads: List<PhonePanel.FailingRead>) : PhonePanelStatus("failing", "warn")
     data class Asking(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("asking", "captain")
     data class Paused(val asked: Boolean) : PhonePanelStatus("paused", "idle")
+    data class More(val project: String) : PhonePanelStatus("more", "captain")
     data class Declined(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("declined", "idle")
 }
 

@@ -1,4 +1,4 @@
-import type { Card } from "@shared/cards";
+import type { Card, CardObservation } from "@shared/cards";
 import type { TaskCostView } from "@shared/costLimit";
 import type {
   CrewPicture,
@@ -21,6 +21,7 @@ import type { CoreEventSink } from "../events";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { ClosedTaskSearch, ClosedTaskSearchInput } from "../storage/taskSelection";
+import type { Parts, TurnOptions } from "../turnParts";
 import type { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
 import type { TaskWaitFacts } from "./taskWaits";
@@ -32,7 +33,7 @@ import type { TaskWaitFacts } from "./taskWaits";
  */
 export type TaskProtocolOptions = {
   tasks: TaskService;
-  timeline?: Pick<TaskTimeline, "history">;
+  timeline?: Pick<TaskTimeline, "historyParts">;
   validationEvidence?: (taskId: string, evidence: ValidationEvidence[]) => ValidationEvidence[];
   /** Repo facts the views denormalize; absent repos read as none. */
   repos: {
@@ -47,8 +48,20 @@ export type TaskProtocolOptions = {
     /** The card the views draw in this one's place, a run card listing it (`CardService.shownAs`). */
     shownAs?(cardId: string): string;
     snapshot(): Card[];
-    /** Every card a task showed, newest first (the record's Cards row); `extraIds` are ones its timeline names. */
-    forTask?(taskId: string, extraIds: readonly string[]): TaskCardRow[];
+    /**
+     * Every card a task showed, newest first (the record's Cards row); `extraIds` are ones its timeline names,
+     * `evidence` the task's card observations the read already holds.
+     */
+    forTask?(
+      taskId: string,
+      extraIds: readonly string[],
+      evidence?: readonly CardObservation[],
+    ): Parts<TaskCardRow[]>;
+    /**
+     * The task's card observations, oldest first: a record's read takes them once and hands
+     * them to its time, timeline and Cards row, which would each read them again (#2092).
+     */
+    observationsForTask?(taskId: string): Parts<readonly CardObservation[]>;
   };
   /** Live host presentation, independent of the persisted turn activity. */
   workPosture?: (record: TaskRecord) => WorkPosture;
@@ -57,6 +70,12 @@ export type TaskProtocolOptions = {
   /** The task's own browser on this Mac, as the captain reads it (docs/task-browser.md). */
   browserDisabled?: (taskId: string) => boolean;
   browser?: (taskId: string) => TaskBrowserFact | undefined;
+  /**
+   * Reads the task's kept sessions as far as they go, a slice per turn,
+   * before the record's read asks what they hold (`actions`, `said`, `time`
+   * and the timeline's), so a long session is never read whole on one turn.
+   */
+  sessionsAhead?: (record: TaskRecord, turns: TurnOptions) => Promise<void>;
   /**
    * What the task's crewmate did, oldest first, read from its kept session
    * at each read (`CrewActions`; docs/task-record.md, "A crewmate's actions").
@@ -107,8 +126,15 @@ export type TaskProtocolOptions = {
   modelReason?: (record: TaskRecord) => ModelReason | undefined;
   /** How it got that model (`TaskDetail.modelChoice`); absent when the decision saved no comparison. */
   modelChoice?: (record: TaskRecord) => ModelChoice | undefined;
-  /** Where the task's time went, read from its kept records now (docs/task-record.md, "Where a task's time went"). */
-  time?: (record: TaskRecord, events: readonly TaskEvent[]) => TaskTime | undefined;
+  /**
+   * Where the task's time went, read from its kept records now (docs/task-record.md, "Where a task's time went");
+   * `evidence` is its card observations when the read already holds them.
+   */
+  time?: (
+    record: TaskRecord,
+    events: readonly TaskEvent[],
+    evidence?: readonly CardObservation[],
+  ) => TaskTime | undefined;
   /** Live family spend through the cost-limit owner. */
   cost?: (record: TaskRecord) => TaskCostView | undefined;
   /** Where a task runs (`TaskDetail.runsOn`); absent when no other computer could run it. */
@@ -122,12 +148,16 @@ export type TaskProtocolOptions = {
    * Whether started work may move to another computer, and the move that
    * stands (`TaskView.movable`, `TaskView.computerMove`; docs/helper.md,
    * "Moving a started task"), and a switch to another model that waits or
-   * runs (`TaskView.modelSwitch`), and whether the record's model menu may
-   * switch it (`TaskView.modelSwitchable`).
+   * runs (`TaskView.modelSwitch`), whether the record's model menu may
+   * switch it (`TaskView.modelSwitchable`), and a change of its effort that
+   * waits or runs (`TaskView.effortSwitch`).
    */
   computerMove?: (
     record: TaskRecord,
-  ) => Pick<TaskView, "movable" | "computerMove" | "modelSwitch" | "modelSwitchable">;
+  ) => Pick<
+    TaskView,
+    "movable" | "computerMove" | "modelSwitch" | "modelSwitchable" | "effortSwitch"
+  >;
   /** An accepted start the board should show before the row is claimed. */
   startAttempt?: (taskId: string) => { phase: "preparing" | "checking"; since: number } | undefined;
   /** The event seam every FmEvent crosses (feed persistence, Observe, clients). */
@@ -137,10 +167,30 @@ export type TaskProtocolOptions = {
   now?: () => number;
   coalesceMs?: number;
   /**
+   * Rewords and pushes the board when the process's language changes. The
+   * language is the process's own, so only a protocol whose owner disposes
+   * it with its record listens: one left undisposed over a closed record
+   * would throw inside every later language change.
+   */
+  followLanguage?: boolean;
+  /**
    * Runs a part of a board pushed from nothing on the main thread's next
    * turn (`setImmediate` by default) and answers how to call it off.
    */
   nextTurn?: (run: () => void) => () => void;
+  /**
+   * Sends a board a push built, or answers a read of a built board, on a
+   * later turn of the main thread, one past the next due timers
+   * (`onTurnAfterTimers` by default), and answers how to call it off
+   * (`TaskProtocol.push`, `TaskProtocol.boardRead`).
+   */
+  sendTurn?: (run: () => void) => () => void;
+  /**
+   * Settles once the rows the start's first board reads are in memory
+   * (`startReadsAhead`): a board built from nothing waits for it, so none of
+   * its parts waits for the disk.
+   */
+  readAhead?: Promise<void>;
   /** How many rows a board from nothing reads or views on one turn (`BOARD_PAGE_ROWS` by default). */
   boardPage?: number;
 };

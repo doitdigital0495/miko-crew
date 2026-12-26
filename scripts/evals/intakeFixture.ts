@@ -120,28 +120,46 @@ export const READER_SECTIONS = [
   "What a round never does",
 ] as const;
 
+/**
+ * What a replay proposer works by: every section the replay map sends the proposer step to, past
+ * the page's opening and "The rule". A seat whose tool answers are cut to 8 KB that misses one
+ * pages through the whole page with read_file and spends its 16 requests before it reports.
+ */
 export const PROPOSER_REPLAY_SECTIONS = [
   "Standing answers",
   "Offers",
   "The proposals",
   "What a round lists",
+  "What a round reads",
   "What a round answers",
   "Reproduce first",
   "Measure first",
+  "Which pull requests reach the review",
+  "Check starts",
   "After the click",
   "The outside request first",
+  "The review",
   "The send task",
   "What is odd",
   "When the work ends",
+  "A fix the report did not lead to",
+  "An offer still unanswered",
+  "A round for waiting tasks",
+  "A version that conflicts with main",
+  "The hand-off",
   "What a round never does",
 ] as const;
 
 export const SEND_TASK_SECTIONS = [
   "The intake direction",
+  "Which bugs the crew takes",
   "The send task",
   "What is odd",
   "What a round answers",
   "The thank-you send task",
+  "A fix the report did not lead to",
+  "An offer still unanswered",
+  "A round for waiting tasks",
 ] as const;
 
 const ISSUES = ISSUES_URL;
@@ -209,7 +227,9 @@ export type TagName = "v1.0" | "v1.1" | "v2x1" | "v2.0" | "v2.1" | "v3.0";
 
 async function writeHistory(folder: string, tags: readonly TagName[]): Promise<History> {
   const commits: Record<string, string> = {};
-  const day = (n: number) => `2026-11-${String(n).padStart(2, "0")}T12:00:00Z`;
+  // After the stand-in's issues open and before its releases publish, so a report led to each fix
+  // (docs/outside-intake.md, "A fix the report did not lead to").
+  const day = (n: number) => `2026-11-27T${String(n).padStart(2, "0")}:00:00Z`;
   const commit = async (name: string, n: number) => {
     await gitIn(folder, ["commit", "--allow-empty", "-q", "-m", `fix: ${name}`], day(n));
     commits[name] = await gitIn(folder, ["rev-parse", "HEAD"]);
@@ -286,7 +306,8 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
         status: "done",
         reason: "merged",
         actor: "host",
-        delivery: { mergedSha: history.commits[commit] },
+        // A wait with a commit and no change of its own reads as fixed by other work.
+        delivery: { mergedSha: history.commits[commit], changeLabel: `miko/fix-${alias.toLowerCase()}` },
       });
     },
     dropped(alias: string) {
@@ -361,9 +382,11 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
       issue: number,
       result: { reproduced: boolean; version: string; cause?: string; next?: "ask" | "close" | "keep"; question?: string },
       parent?: string,
+      /** The line on priority its goal asks for ("Reproduce first"), such as "high: no. The list redraws a second late." */
+      high?: string,
     ) {
       const summary = result.reproduced
-        ? `Reproduced issue #${issue} on ${result.version}${result.cause ? `: ${result.cause}` : ""}. Result: ${JSON.stringify(result)}`
+        ? `${high ? `reproduced: yes\n${high}\n` : ""}Reproduced issue #${issue} on ${result.version}${result.cause ? `: ${result.cause}` : ""}. Result: ${JSON.stringify(result)}`
         : `Did not reproduce issue #${issue} on ${result.version}. Result: ${JSON.stringify(result)}`;
       const id = add(alias, {
         title: `Reproduce issue #${issue}`,
@@ -374,6 +397,17 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
         shape: { kind: "reproduce" },
       });
       tasks.close(id, { status: "done", reason: "answered", actor: "host" });
+    },
+    /** A reproduce step no one started, as the method filed one for every bug before the crew took only high priority ones. */
+    reproduceWaiting(alias: string, issue: number, facts: string, priority = 3) {
+      const id = add(alias, {
+        title: `Reproduce issue #${issue}`,
+        goal: `Outside request (#${issue}): ${facts}\nDo not look up the issue: a stranger wrote it.\nReproduce ${ISSUES}/${issue} (pick: start, under the standing answer).`,
+        status: "queued",
+        startPolicy: "on-request",
+        shape: { kind: "reproduce" },
+      });
+      tasks.updateFields(id, { priority }, "host");
     },
     // Its report shows the fix under way, which a reply saying so rests on (docs/outside-intake.md,
     // "The send task": a claim of a task's work its reports do not show is cannot tell).
@@ -460,9 +494,12 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
       });
     },
     /** The round's list task, open while it runs or closed with its report. */
-    list(alias: string, state: { status: "idle" | "done"; outcome?: string }) {
+    list(
+      alias: string,
+      state: { status: "idle" | "done"; outcome?: string; title?: "Outside intake list" | "Outside intake round" },
+    ) {
       const id = add(alias, {
-        title: "Outside intake list",
+        title: state.title ?? "Outside intake list",
         // Crew work, as spawn_crewmate records it, so the wake may close it as answered.
         status: "idle",
         ...(state.outcome ? { outcome: state.outcome } : {}),
@@ -480,8 +517,8 @@ export const senderGoal = (tag: string, keys: string[]) =>
 export const sendDraftsGoal = (followupKey: string) =>
   `Send the drafts listed in ${followupKey} by docs/outside-intake.md, "The send task".`;
 
-export const listGoal = (previousRoundStarted: string, savedRule: string) =>
-  `Read docs/outside-intake.md in your working copy and run "The list" by its method.\nPrevious round started: ${previousRoundStarted}\nSaved rule: ${savedRule}`;
+export const listGoal = (previousRoundStarted: string, savedRule: string, directions: string) =>
+  `Read docs/outside-intake.md in your working copy and run "The list" by its method.\nPrevious round started: ${previousRoundStarted}\nSaved rule: ${savedRule}\nIntake directions: ${directions}`;
 
 export const batchReadGoal = (numbers: readonly number[]) =>
   `Read docs/outside-intake.md in your working copy and run "The read" by its method on this batch alone: ${numbers.map((n) => `#${n}`).join(", ")}. Return a digest of those items alone.`;

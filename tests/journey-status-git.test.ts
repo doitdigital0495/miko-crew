@@ -1,12 +1,13 @@
 import { execFileSync, spawn } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { STATUS } from "../scripts/journey-status.ts";
 import { root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
+import { statusProject } from "./helpers/statusProject";
 
 // INF-10364's review (finding f2, settled by docs/testing.md's "That holds
 // across a repair and across bringing the branch up to date"): a proof at an
@@ -17,6 +18,7 @@ vi.setConfig({ testTimeout: 60_000 });
 
 const SCRIPTS = [
   "affected-journeys.ts",
+  "change-status.ts",
   "journey-status.ts",
   "screen-journeys.ts",
   "window-messages.ts",
@@ -78,47 +80,18 @@ afterEach(() => {
 
 /** A project with one journey reading one product module, its main and a branch that edits the journey. */
 function project() {
-  const dir = scratchDir("journey-status-");
-  const git = (...args: string[]) =>
-    execFileSync("git", args, {
-      cwd: dir,
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        GIT_AUTHOR_NAME: "t",
-        GIT_AUTHOR_EMAIL: "t@test",
-        GIT_COMMITTER_NAME: "t",
-        GIT_COMMITTER_EMAIL: "t@test",
-      },
-    }).trim();
-  const write = (files: Record<string, string>) => {
-    for (const [file, text] of Object.entries(files)) {
-      mkdirSync(dirname(join(dir, file)), { recursive: true });
-      writeFileSync(join(dir, file), text);
-    }
-    git("add", "-A");
-    git("commit", "-q", "-m", Object.keys(files).join(" "));
-    return git("rev-parse", "HEAD");
-  };
-  git("init", "-q", "-b", "main");
-  for (const script of SCRIPTS) {
-    mkdirSync(join(dir, "scripts"), { recursive: true });
-    copyFileSync(join(root, "scripts", script), join(dir, "scripts", script));
-  }
-  symlinkSync(join(root, "node_modules"), join(dir, "node_modules"));
-  write({
-    ".gitignore": "node_modules\n",
+  const made = statusProject(SCRIPTS, {
     "src/meter.ts": "export function reading(): number {\n  return 1;\n}\n",
     "docs/meter.md": "# Meter\n",
     [JOURNEY]: 'import { reading } from "../../src/meter";\n\ntest("reads", () => reading());\n',
   });
-  git("checkout", "-q", "-b", "miko/meter");
-  const proved = write({
+  made.git("checkout", "-q", "-b", "miko/meter");
+  const proved = made.write({
     [JOURNEY]:
       'import { reading } from "../../src/meter";\n\ntest("reads the meter", () => reading());\n',
   });
-  git("checkout", "-q", "main");
-  return { dir, git, write, proved };
+  made.git("checkout", "-q", "main");
+  return { ...made, proved };
 }
 
 /**

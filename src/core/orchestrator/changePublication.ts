@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import type { OpenChangeInput, StagedChangePresentation } from "@shared/changePresentation";
 import { contributesUpstream } from "@shared/contributions";
-import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
 import {
@@ -13,24 +12,30 @@ import { deliveryForRecord, opensPullRequest, type RepoView, reviewGateOn } from
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
+import { BatchTurnDropped } from "../batches/turns";
 import {
   AttachmentUploadError,
+  allowanceResetOf,
   CONTRIBUTION_DELIVERY_WORDS,
   changeTitle,
+  contributionCredit,
   type Forge,
   type ForgeChange,
   ForgeError,
   ForgeWriteError,
-  forkStoryForge,
   isForkReview,
   isSignInForgeFailure,
   PresentationAroundError,
   presentationLines,
+  uncreditedCommitWords,
+  whichIs,
 } from "../forge";
+import { noteStep } from "../session/requestLimit";
 import { currentChange, storyNeverSent } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { earlyPublication, unresolvedPublication } from "../tasks/liveValidation";
 import { git, gitFailure, renamedFrom } from "../workspace/git";
+import { checkLocalMergeTree, LocalMergeConflict, landingBranch } from "../workspace/localLand";
 import { checkedOutRefFor } from "../workspace/workspaceService";
 import type { ChangeChecks } from "./changeChecks";
 import {
@@ -44,6 +49,7 @@ import {
 import type { StartingCommit } from "./changePresentations";
 import type { DraftReadiness } from "./draftReadiness";
 import { mergedAheadWords, mergedStory } from "./mergedStory";
+import { asSentence, openLimitWords, refusedOpenWords } from "./openRefusalWords";
 import { publicationRepo } from "./publicationRepo";
 import { carryPassedReview, sameFilesOf, taskChangeReader } from "./reviewCarry";
 
@@ -73,6 +79,20 @@ export async function checkedOutBranch(
  * prepared and published, and the change opened - in the task's own project
  * or another the app manages - for the checks and the merge to read.
  */
+/**
+ * The steps open_change names as it goes (`noteStep`), beside a media upload's and a batch
+ * write's own, so a stall says where it is.
+ */
+// i18n-exempt: steps served to the crew
+const OPEN_STEPS = {
+  contribution: "preparing the contribution",
+  branch: "reading the branch",
+  pull: "reading the pull request",
+  confirming: "confirming the story",
+  publishing: "publishing the story",
+  opening: "opening or updating the pull request",
+} as const;
+
 /** What open_change answers for a change that joins this person's batch instead of opening a pull request. */
 export const BATCH_OPEN_WORDS = {
   confirmed: (branch: string) =>
@@ -164,6 +184,7 @@ export class ChangePublication {
         if (!this.options.presentations) return said("Saved change stories are unavailable.");
         const elsewhere = await this.localBranchElsewhere(taskId);
         if (elsewhere) return said(LOCAL_BRANCH_WORDS.prepare(elsewhere.own, elsewhere.checkedOut));
+        await this.checkLocalMerge(taskId, await this.presentationHead(taskId));
         const revision = await this.options.presentations.prepare(taskId, staged, local, how);
         const fallback = await this.options.presentations.recordFallbackWords(taskId, revision);
         return {
@@ -396,6 +417,20 @@ export class ChangePublication {
     return checkedOut && checkedOut !== own ? { own, checkedOut } : undefined;
   }
 
+  async checkLocalMerge(taskId: string, head: string): Promise<void> {
+    const record = this.options.tasks.get(taskId);
+    if (!record?.branch) return;
+    const previous = record.delivery?.localConflict;
+    if (previous?.head === head) throw new LocalMergeConflict(previous);
+    const repo = record.repoId ? this.options.repos.get(record.repoId) : undefined;
+    // presentationHead brought a placed branch home before this read.
+    const dir = this.context.projectDir(record.repoId, record.repoDir);
+    const into = await landingBranch(dir, branchWorkGoesInto(record, repo));
+    if (!into) throw new Error("Check out the landing branch before showing the merge card.");
+    const target = await git(dir, ["rev-parse", `refs/heads/${into}^{commit}`]);
+    await checkLocalMergeTree(dir, into, target, head);
+  }
+
   /**
    * The local story's committed version, checked before its merge card shows
    * and again before the local merge. The version read is the working copy's
@@ -418,6 +453,7 @@ export class ChangePublication {
     if (this.localStoryDestination(taskId)) {
       if (!this.options.presentations) throw new Error("Saved change stories are unavailable.");
       const head = await this.validateLocalStory(taskId);
+      await this.checkLocalMerge(taskId, head);
       return {
         ...(await this.options.presentations.completion(taskId, revision, head)),
         revision,
@@ -429,7 +465,7 @@ export class ChangePublication {
     const target = located.record.delivery?.checkTarget;
     const fork = target && isForkReview(target) ? target : undefined;
     const forge = fork
-      ? forkStoryForge(located.forge, fork, taskId, contributorDisclosureLine(located.repo))
+      ? this.context.contributorForge(taskId, located.forge, fork, located.repo)
       : located.forge;
     // Own changes follow the checked-out branch; a fork review stays bound to its numbered request.
     const selected = currentChange(located.record.delivery, located.branch);
@@ -446,7 +482,12 @@ export class ChangePublication {
     // A change that joins a batch of this person's own has no pull request:
     // its story is confirmed on its pushed branch (docs/forge.md, "Batches of your own").
     const change =
-      (await forge.changeFor(branch)) ??
+      (fork || selectedRequest !== undefined
+        ? await forge.changeFor(
+            branch,
+            selectedRequest !== undefined ? { number: selectedRequest } : undefined,
+          )
+        : await this.context.openRequest(forge, located.record, branch)) ??
       (!fork && branch === located.record.branch && this.context.ownBatch(taskId)
         ? await this.context.pushedBranch(
             located.forge,
@@ -496,7 +537,7 @@ export class ChangePublication {
     const current =
       shown === revision
         ? change
-        : await forge.changeFor(change.branch).then((read) => {
+        : await forge.changeFor(change.branch, whichIs(change)).then((read) => {
             if (!read || read.number !== change.number || read.headSha !== change.headSha)
               throw new Error("The pull request changed while its story was republished.");
             return read;
@@ -543,6 +584,7 @@ export class ChangePublication {
     ) {
       const located = this.context.locate(taskId, "open");
       if ("said" in located) return located.said;
+      noteStep(OPEN_STEPS.publishing);
       try {
         if (
           !this.options.presentations ||
@@ -552,12 +594,7 @@ export class ChangePublication {
           return `Prepare the contributor review story with ${appTool("prepare_change")}, then pass presentation to ${appTool("open_change")}. The contributor's description stays unchanged.`;
         if (input.base !== undefined && input.base !== selected.base)
           return "The reviewed contributor change keeps its destination branch.";
-        const forge = forkStoryForge(
-          located.forge,
-          selected,
-          taskId,
-          contributorDisclosureLine(located.repo),
-        );
+        const forge = this.context.contributorForge(taskId, located.forge, selected, located.repo);
         const change = await this.options.presentations.publish(
           taskId,
           input.presentation,
@@ -577,8 +614,10 @@ export class ChangePublication {
         return `Could not publish the contributor review story: ${caught instanceof Error ? caught.message : String(caught)}`;
       }
     }
+    noteStep(OPEN_STEPS.contribution);
     const contribution = await this.options.prepareContribution?.(taskId);
     if (contribution) return contribution;
+    noteStep(OPEN_STEPS.branch);
     const located = this.context.locate(taskId, "open", "own");
     if ("said" in located) return located.said;
     const { record, forge } = located;
@@ -624,7 +663,14 @@ export class ChangePublication {
       const read = own || !record.deviceId ? branch : await this.otherBranchHome(record, branch);
       const batched = own && !base ? this.context.ownBatch(taskId, "own") : undefined;
       const dir = this.context.projectDir(record.repoId, record.repoDir);
-      const existing = await forge.changeFor(branch);
+      // One branch can be open onto several bases (#354): a named base is that pair's request
+      // alone, and with none named the call is for the one the task already has.
+      const known =
+        selectedRequest !== undefined
+          ? { number: selectedRequest }
+          : this.context.namedRequest(record, branch);
+      noteStep(OPEN_STEPS.pull);
+      const existing = await forge.changeFor(branch, base ? { base } : known);
       if (selectedRequest !== undefined && existing?.number !== selectedRequest)
         // i18n-exempt: a tool refusal served to the crewmate
         return `The selected ${numberLabel(forge, selectedRequest)} is not the open request for ${branch}. No replacement will be opened.`;
@@ -737,10 +783,20 @@ export class ChangePublication {
           "story",
           existing?.headSha ?? (await git(dir, ["rev-parse", read])),
         );
+      // prepare_change saves no story while the branch has a request open from before saved
+      // stories, so a request onto another base takes its description as body too.
+      const beforeStories =
+        base !== undefined &&
+        !existing &&
+        !ledger &&
+        input.body !== undefined &&
+        hasChangeRequests(forge.kind) &&
+        (await forge.changeFor(branch)) !== null;
       const usesStory =
         presentations &&
         (forge.storyDestination || forge.attachments) &&
         (!hasChangeRequests(forge.kind) || !existing || ledger) &&
+        !beforeStories &&
         !storyPassed;
       if (usesStory && (input.presentation === undefined || input.body !== undefined))
         return `Prepare the current change story with ${appTool("prepare_change")}, then pass its presentation revision, not body. Native media hosts confirm every selected attachment before publication; other description hosts receive text only. A plain branch keeps its story on the merge card. To change only the words around a published story, pass around. ${softHoldWords("story", "crewmate")}`;
@@ -801,10 +857,11 @@ export class ChangePublication {
       // change that already has a pull request, targets another branch or
       // publishes a draft for its validation keeps its own.
       const batchRoute = batched && !existing && usesStory && !prerequisite;
+      noteStep(OPEN_STEPS.branch);
       // The route determines which commit range this change carries:
       // a held batch's fix from its held version only where its batch carries it as its own
       // difference; any other route opens a pull request that merges the branch whole.
-      await this.context.validateRange(
+      const range = await this.context.checkRange(
         record,
         branch,
         forge,
@@ -814,8 +871,16 @@ export class ChangePublication {
         // goes onto, so its range starts there.
         onto.base,
       );
+      // A contribution opens whatever its commits credit, as the captain chose for this
+      // check ("warn"); its card and this answer say how many credit nobody.
+      const credit =
+        contributesUpstream(current.delivery?.contribution) && range.rangeBase
+          ? await contributionCredit(range.dir, range.rangeBase, read)
+          : undefined;
       if (batchRoute) {
         if (input.around) return BATCH_OPEN_WORDS.around;
+        const before = this.options.tasks.delivery.changePresentation(taskId, branch)?.completion;
+        noteStep(OPEN_STEPS.confirming);
         const confirmed = await presentations.confirmBranch(
           taskId,
           input.presentation as number,
@@ -835,32 +900,56 @@ export class ChangePublication {
         // A story revised under a kept approval: the change keeps its
         // place in line or in its batch, which takes the story's words.
         // A held batch's declared fix also starts the batch's own checks with it.
-        const revised = await this.context.batches?.revise(
-          batched.id,
-          {
-            taskId,
-            branch,
-            head: confirmed.headSha,
-            ...presentations.batchCommit(taskId, branch, confirmed.headSha),
-          },
-          sameFilesOf(this.options.tasks.get(taskId)?.delivery),
-        );
+        const revised = await this.context.batches
+          ?.revise(
+            batched.id,
+            {
+              taskId,
+              branch,
+              head: confirmed.headSha,
+              ...presentations.batchCommit(taskId, branch, confirmed.headSha),
+            },
+            sameFilesOf(this.options.tasks.get(taskId)?.delivery),
+          )
+          .catch(async (caught: unknown) => {
+            // The batch never took the story, so it is not confirmed: the line keeps its words.
+            if (caught instanceof BatchTurnDropped)
+              await presentations.unconfirmBranch(taskId, branch, before);
+            throw caught;
+          });
         return revised?.replacedPassedTrial
           ? `${BATCH_OPEN_WORDS.confirmed(branch)}\n\n${BATCH_OPEN_WORDS.replacesPassedTrial(revised.replacedPassedTrial.head, revised.replacedPassedTrial.cause, revised.replacedPassedTrial.version)}`
           : BATCH_OPEN_WORDS.confirmed(branch);
       }
       // A project whose merges need a review gets the crew's own pull request
       // as a draft, so no teammate is asked before the captain's click
-      // (docs/forge.md, "A project whose merges need a review").
+      // (docs/forge.md, "A project whose merges need a review"). Its record is
+      // kept the moment the host answers the opening, before the story's
+      // read-back can fail. An opening whose answer never came kept no number,
+      // and an update always names one, so a draft found under such a story
+      // is this opening's and gets its record once the story is reconciled.
+      const unansweredOpening =
+        existing?.draft === true &&
+        ledger?.publication !== undefined &&
+        ledger.publication.state !== "confirmed" &&
+        ledger.publication.number === undefined &&
+        !ledger.published;
       const reviewDraft =
         own &&
-        !existing &&
+        (!existing || unansweredOpening) &&
         !prerequisite &&
         !contributesUpstream(current.delivery?.contribution) &&
         hasChangeRequests(forge.kind) &&
         (await this.reviewGated(current, located.repo, forge, base));
+      const keepReviewDraft = (opened: ForgeChange) => {
+        if (opened.number !== undefined)
+          this.options.tasks.delivery.recordChangeEvidence(taskId, {
+            reviewDraft: { number: opened.number, draft: opened.draft === true },
+          });
+      };
       let change: ForgeChange;
       let described = "";
+      noteStep(usesStory ? OPEN_STEPS.publishing : OPEN_STEPS.opening);
       if (usesStory) {
         change = await presentations.publish(
           taskId,
@@ -881,8 +970,10 @@ export class ChangePublication {
                   ...(prerequisite && !existing ? { draft: hasChangeRequests(forge.kind) } : {}),
                 }
               : {}),
-            ...(reviewDraft ? { draft: true } : {}),
+            ...(reviewDraft ? { draft: true, opened: keepReviewDraft } : {}),
             ...(selectedRequest !== undefined ? { selectedRequest } : {}),
+            ...(base ? { onto: { base, number: existing?.number } } : {}),
+            ...(known ? { known: known.number } : {}),
             base:
               input.base?.trim() ||
               (await this.context.workBranch(located.repo, forge, located.record)),
@@ -948,10 +1039,29 @@ export class ChangePublication {
           { head: validationHead ?? "" },
         );
       change = await this.readiness.readyPrerequisite(record.id, forge, change);
-      if (reviewDraft && change.number !== undefined)
+      if (reviewDraft) keepReviewDraft(change);
+      const origin = this.context.approvedOrigin(taskId);
+      if (
+        own &&
+        !prerequisite &&
+        !reviewDraft &&
+        selectedRequest === undefined &&
+        origin &&
+        !contributesUpstream(current.delivery?.contribution) &&
+        change.number !== undefined &&
+        change.url &&
+        change.branch === record.branch
+      ) {
         this.options.tasks.delivery.recordChangeEvidence(taskId, {
-          reviewDraft: { number: change.number, draft: change.draft === true },
+          ownPublishedPull: {
+            origin,
+            branch: change.branch,
+            number: change.number,
+            head: change.headSha,
+            url: change.url,
+          },
         });
+      }
       // The change it opened or answered becomes current only once it is
       // there: a refused call leaves the current change as it was (INF-3717).
       if (own && this.options.tasks.get(taskId)?.delivery?.checkTarget)
@@ -961,7 +1071,10 @@ export class ChangePublication {
         });
       else if (!own) await this.selectOpened(record, forge, change, base);
       this.checks.noteChange(record.id, { change, forge });
+      if (credit)
+        this.options.tasks.delivery.recordChangeEvidence(taskId, { contributionCredit: credit });
       const next = [
+        credit?.uncredited ? uncreditedCommitWords(credit) : "",
         contributesUpstream(current.delivery?.contribution)
           ? CONTRIBUTION_DELIVERY_WORDS
           : `Read its checks with ${appTool("check_change")}. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card after the checks pass.`,
@@ -1014,9 +1127,10 @@ export class ChangePublication {
   /**
    * Where a call that names no base measures its commits from, once a pull request is open for
    * the branch (#1176): that pull request's own base, as its merge measures it, and the call
-   * writes to that pull request. The host finds it by the branch alone and answers one of several
-   * (#354), so while the task names another one for the branch that is still open, the call stops
-   * rather than measure or write the wrong one. With none open, the branch work goes into decides.
+   * writes to that pull request. The host is asked for the one the task names (`namedRequest`)
+   * and may hold others from the same branch (#354), so where it answers another while a named
+   * one is still open, the call stops rather than measure or write the wrong one. With none
+   * open, the branch work goes into decides.
    */
   private async openRequestBase(
     record: TaskRecord,
@@ -1157,9 +1271,20 @@ export class ChangePublication {
     if (!existsSync(repo.path)) return `${repo.name}'s folder is gone; cannot open a change there.`;
     try {
       await this.validateElsewhere(record.id, repo, branch, forge);
-      const existing = await forge.changeFor(branch);
+      const base = input.base?.trim() || undefined;
+      const current = currentChange(record.delivery, record.branch);
+      noteStep(OPEN_STEPS.pull);
+      const existing = await forge.changeFor(
+        branch,
+        base
+          ? { base }
+          : current.branch === branch && current.number !== undefined
+            ? { number: current.number }
+            : undefined,
+      );
       let change: ForgeChange;
       let described = "";
+      noteStep(OPEN_STEPS.opening);
       if (existing) {
         ({ change, said: described } = await this.redescribe(forge, branch, existing, input));
       } else {
@@ -1168,7 +1293,7 @@ export class ChangePublication {
           branch,
           title: input.title,
           body: input.body,
-          base: input.base?.trim() || (await this.context.workBranch(repo, forge)),
+          base: base ?? (await this.context.workBranch(repo, forge)),
         });
       }
       await this.selectOpened(record, forge, change, input.base, repo);
@@ -1241,16 +1366,28 @@ export class ChangePublication {
     if (caught instanceof AttachmentUploadError && caught.failure !== "permission") return message;
     // INF-497: nothing was sent, or what the host shows; the words carry the current text.
     if (caught instanceof PresentationAroundError) return message;
+    // A batch's write dropped unrun says what was not recorded and to send it again; no pull
+    // request was refused.
+    if (caught instanceof BatchTurnDropped) return message;
     const place = forge.place ?? "the project's host";
-    if (caught instanceof ForgeError && caught.failure === "permission") {
+    const facts = caught instanceof ForgeWriteError ? caught.facts : undefined;
+    // Ahead of the 403 words: a sign-in held at a limit needs no write access to contribute.
+    const limited = openLimitWords(place, message, facts);
+    if (limited) return limited;
+    // A spent allowance is a wait the host named, not missing write access.
+    if (
+      caught instanceof ForgeError &&
+      caught.failure === "permission" &&
+      allowanceResetOf(caught) === undefined
+    ) {
       this.options.onNote?.(
         `${place} did not allow the change on ${repo?.name ?? record.title} - ask its owner for write access.`,
         record.id,
       );
-      return `${place} did not allow opening the change: ${message}. Report this as a blocker: the captain needs write access to the project there.`;
+      return `${place} did not allow opening the change: ${asSentence(message)} Report this as a blocker: the captain needs write access to the project there.`;
     }
     if (caught instanceof ForgeError && caught.failure === "refused") {
-      return `${place} refused to open the change: ${message}. Push your branch first (git push) if you have not, then call ${appTool("open_change")} again.`;
+      return refusedOpenWords(place, message, facts);
     }
     return `Could not open the pull request: ${message}`;
   }
@@ -1311,7 +1448,7 @@ export class ChangePublication {
     }
     let read: ForgeChange | null;
     try {
-      read = await forge.changeFor(branch);
+      read = await forge.changeFor(branch, whichIs(existing));
     } catch (caught) {
       if (isSignInForgeFailure(caught)) throw caught;
       const why = caught instanceof Error ? caught.message : String(caught);
@@ -1366,7 +1503,8 @@ export class ChangePublication {
 
   /**
    * A change open_change opened from an existing branch (INF-2184) becomes
-   * the task's current change, selected the way a named pull request is.
+   * the task's current change, selected the way a named pull request is,
+   * by a review that says the task opened it (`MergeReview.opened`).
    * A host with no pull requests keeps no selection: its branch is read by
    * name. One opened in another managed project names that project
    * (INF-2510).
@@ -1396,7 +1534,7 @@ export class ChangePublication {
         { host: origin.host, owner: origin.owner, name: origin.name },
         { ...change, number: change.number, base },
         this.context.now(),
-        elsewhere ? { repoId: elsewhere.id } : {},
+        { opened: true, ...(elsewhere ? { repoId: elsewhere.id } : {}) },
       ),
     );
   }
