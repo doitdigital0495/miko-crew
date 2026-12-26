@@ -782,6 +782,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     watch: ["batch-checks.yml:watch"],
     ci: [
       "ci.yml:unit-tests",
+      "ci.yml:browser-sweep",
       "ci.yml:integration-tests",
       "ci.yml:probe-tests",
       "replay.yml:replay-gate",
