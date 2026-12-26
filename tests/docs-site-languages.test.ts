@@ -140,7 +140,8 @@ describe("the docs site's languages check", () => {
       ...withPage(name, (text) => stamped(`${text}\n${edit(video)}\n`, english)),
       english: new Map(site.english).set(name, english),
     });
-    expect(problemsOf(withVideo((tag) => tag), name)).toEqual([]);
+    const matchingVideo = withVideo((tag) => tag);
+    expect(problemsOf(matchingVideo, name)).toEqual([]);
     for (const attribute of ["src", "poster"]) {
       const moved = withVideo((tag) =>
         tag.replace(new RegExp(`(\\s${attribute}=")[^"]*"`), '$1/videos/elsewhere"'),
