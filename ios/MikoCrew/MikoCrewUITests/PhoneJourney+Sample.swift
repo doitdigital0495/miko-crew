@@ -156,7 +156,7 @@ extension PhoneJourney {
             app.activate()
             XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
         }
-        // The privacy policy remains keyboard reachable after removing the App Store link.
+        // Tab still rings the privacy policy after the visit checks that Return works with nothing ringed.
         if pad {
             app.typeKey("\t", modifierFlags: [])
             XCTAssertTrue(app.links["privacy-policy"].isSelected, "Tab rings the privacy policy: \(app.debugDescription)")
