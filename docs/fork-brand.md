@@ -100,7 +100,7 @@ Before publication, validate the downgrade on a disposable copy of the data as d
 The weekly full sync renames upstream source on the merge branch; it is not a runtime or release dependency.
 
 `node scripts/own-addresses.ts` checks source, packaging and workflow files for upstream addresses.
-Exceptions are individual address and file pairs with a reason; the phone exceptions stay only until the relay and iPhone cutover lands.
+Exceptions are individual address and file pairs with a reason.
 
 ## Installing over an older copy
 
