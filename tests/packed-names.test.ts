@@ -92,8 +92,10 @@ it("allows the published note ids and picture names in the packed release notes,
   const released: string[] = readdirSync("release-notes/releases").flatMap(
     (file) => read(join("release-notes/releases", file)).entryIds,
   );
-  const unreleased: string[] = readdirSync("release-notes/changes").flatMap((file) =>
-    read(join("release-notes/changes", file)).entries.map((entry: { id: string }) => entry.id),
+  const unreleased: string[] = readdirSync("release-notes/changes").flatMap(
+    (file) =>
+      read(join("release-notes/changes", file)).entries?.map((entry: { id: string }) => entry.id) ??
+      [],
   );
   const pictures = readdirSync("release-notes/pictures");
   const published = [...new Set([...released, ...unreleased, ...pictures])].filter((name) =>
