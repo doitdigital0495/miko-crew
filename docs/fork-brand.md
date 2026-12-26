@@ -86,10 +86,21 @@ An upstream change to the icon arrives as a conflict that keeps this one.
 - **Keeps Infinitary's hexagons:** the iPhone app's icon, the store listings, the Mac installer's background, and the docs site's header and share pictures, none of which this repository publishes.
 - **Never takes the logo:** the first mate and crew, the marks and colors inside the window, and every app id.
 
-## The release page
+## Service addresses and rollbacks
 
-`parseBuilds` and the update targets accept the old release page (`https://github.com/doitdigital0495/infinitary-apps/releases`) and the one the setting's `repository` names, so a build made after the move reads a feed that still carries the old address.
-The feed keeps writing the old address until every computer runs a build that reads the new one.
+`packaging/release-source.json` selects the home update feed and this repository's release page.
+The app accepts the former fork page when reading a previously published feed, but new releases name the current repository.
+The home also publishes the starter model file maintained by `.infinitary/rules/starter-models.md`.
+The updater does not consult the historical Homebrew taps.
+Diagnostics has no fallback host, and a Careful pull request records its proof without a third-party link.
+
+Fork release numbering continues from the fork's own releases and reserved numbers.
+The resolver requires the previous published fork release in the new build's history and refuses rollback if saved-data schema or format files differ.
+Before publication, validate the downgrade on a disposable copy of the data as described in `docs/alpha.md`.
+The weekly full sync renames upstream source on the merge branch; it is not a runtime or release dependency.
+
+`node scripts/own-addresses.ts` checks source, packaging and workflow files for upstream addresses.
+Exceptions are individual address and file pairs with a reason; the phone exceptions stay only until the relay and iPhone cutover lands.
 
 ## Installing over an older copy
 

@@ -104,6 +104,7 @@ JOURNEY=("$NODE" "$WORKSPACE/node_modules/@playwright/test/cli.js" test --config
 # packaging/release-source.json names it, or nothing (updates with no password, below).
 STAND_IN_HOST=""
 if [[ "${RELEASE_SOURCE_UNREACHABLE:-}" == true ]]; then
+  [[ ${STAND_IN_RELEASE_TAG:-} =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]] || fail "the stand-in needs a published fork tag"
   STAND_IN_HOST="$("$NODE" -p 'new URL(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).downloadBase).hostname' "$WORKSPACE/packaging/release-source.json")"
 fi
 
@@ -408,8 +409,8 @@ fi
 echo "updater run: passed"'
 # A release source this run's machines cannot reach, as GitHub's cannot a
 # fork's address on its own tailnet, is answered for in the box by a stand-in
-# (scripts/release-source-stand-in.mjs) that relays upstream's published
-# releases under its name. The box trusts it through an authority made for
+# (scripts/release-source-stand-in.mjs) that serves the previous published
+# fork release under its name. The box trusts it through an authority made for
 # this run alone and limited by a name constraint to that one name, whose key
 # is deleted on the runner once the stand-in's certificate is made, and the
 # name points at the box. The updater keeps its own HTTPS checks.
@@ -453,7 +454,7 @@ fi
 echo "127.0.0.1 $STAND_IN_HOST" >> /etc/hosts
 # docker exec waits while anything holds its output open, so the stand-in
 # writes only to its own files.
-"$NODE" "$WORKSPACE/scripts/release-source-stand-in.mjs" "$keys/source.crt" "$keys/source.key" "$EVIDENCE/release-source-stand-in.log" "$keys/ready" < /dev/null > /dev/null 2> "$keys/stand-in.err" &
+"$NODE" "$WORKSPACE/scripts/release-source-stand-in.mjs" "$keys/source.crt" "$keys/source.key" "$EVIDENCE/release-source-stand-in.log" "$keys/ready" "$STAND_IN_RELEASE_TAG" < /dev/null > /dev/null 2> "$keys/stand-in.err" &
 for _ in $(seq 1 60); do [ -s "$keys/ready" ] && break; sleep 0.5; done
 [ -s "$keys/ready" ] || { cat "$keys/stand-in.err" >&2; echo "the stand-in for $STAND_IN_HOST did not start" >&2; exit 1; }
 echo "release source $STAND_IN_HOST: a stand-in in this box relays $(sed -n "s/^{\"relays\":\"\(.*\)\"}\$/\1/p" "$EVIDENCE/release-source-stand-in.log")"'
@@ -481,7 +482,7 @@ password_free() {
     stand_in_keys "$STAND_IN_HOST" "$keys"
     docker cp "$keys/." "$NAME:/tmp/release-source-stand-in"
     rm -rf "$keys"
-    in_box "export NODE='$NODE' WORKSPACE='$WORKSPACE' EVIDENCE='$EVIDENCE' STAND_IN_HOST='$STAND_IN_HOST'; $STAND_IN_START" | tee -a "$out" || fail "the stand-in for $STAND_IN_HOST did not start"
+    in_box "export NODE='$NODE' WORKSPACE='$WORKSPACE' EVIDENCE='$EVIDENCE' STAND_IN_HOST='$STAND_IN_HOST' STAND_IN_RELEASE_TAG='$STAND_IN_RELEASE_TAG'; $STAND_IN_START" | tee -a "$out" || fail "the stand-in for $STAND_IN_HOST did not start"
   fi
   in_box "export VERSION='$VERSION'; $UPDATER_RUN" | tee -a "$out" || fail "the updater did not run with no password: $(tail -n 1 "$out")"
   if [[ -n "$STAND_IN_HOST" ]]; then

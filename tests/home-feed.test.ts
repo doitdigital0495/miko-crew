@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -16,6 +17,7 @@ import { promisify } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { assembleForkBundle, expectedAssetNames } from "../scripts/fork-release.ts";
 import { hostEnv } from "../src/core/hostEnv";
+import { servedStartersSchema } from "../src/shared/modelSlots";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // infra/home-feed/sync.sh and check.sh against a local stand-in for GitHub's
@@ -236,6 +238,42 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       "ok:   the Android file is v0.8.19-alpha.9001's, as its SHA256SUMS lists it",
     );
     expect(check.code).toBe(0);
+  });
+
+  it("publishes the starter catalog without replacing the existing release feed", async () => {
+    const home = await standIn();
+    home.publish("0.8.19-alpha.9001");
+    expect((await home.sh("sync.sh")).code).toBe(0);
+    const releaseUrl = `${home.origin}/served/feeds/infinitary-builds.json`;
+    const startersUrl = `${home.origin}/served/feeds/miko-crew-starters.json`;
+    const existing = await (await fetch(releaseUrl)).text();
+    expect(JSON.parse(existing).channels.alpha.version).toBe("0.8.19-alpha.9001");
+    rmSync(join(home.root, "feeds", "miko-crew-starters.json"));
+    expect((await home.sh("sync.sh")).code).toBe(0);
+    expect(await (await fetch(releaseUrl)).text()).toBe(existing);
+    const starters = await fetch(startersUrl);
+    expect(starters.status).toBe(200);
+    const body = await starters.text();
+    expect(body).toBe(readFileSync(join(SCRIPTS, "miko-crew-starters.json"), "utf8"));
+    expect(servedStartersSchema.safeParse(JSON.parse(body)).success).toBe(true);
+    const health = await home.sh("check.sh", ["--url", `${home.origin}/served/`]);
+    expect(health.out).toContain("ok:   served starter catalog equals the folder's");
+    expect(health.code).toBe(0);
+
+    const publisher = scratchDir("miko-home-feed-starters-");
+    copyFileSync(join(SCRIPTS, "sync.sh"), join(publisher, "sync.sh"));
+    writeFileSync(
+      join(publisher, "miko-crew-starters.json"),
+      JSON.stringify({ schema: 1, starters: { claude: { "claude-haiku-5-5": ["standard"] } } }),
+    );
+    await expect(
+      run("bash", [join(publisher, "sync.sh")], { env: home.env }),
+    ).rejects.toMatchObject({
+      code: 1,
+      stderr: expect.stringContaining("keeping the served copy"),
+    });
+    expect(await (await fetch(startersUrl)).text()).toBe(body);
+    expect(await (await fetch(releaseUrl)).text()).toBe(existing);
   });
 
   it("mirrors a release made before the rename under its older names, and one made after under Miko Crew's", async () => {
@@ -512,7 +550,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       expect(synced.out).toContain(`infinitary-${first}-android.apk does not match SHA256SUMS`);
       expect(readFileSync(served(home), "utf8")).toBe("the first file, placed by hand");
       expect(existsSync(join(home.root, "releases", `v${first}`))).toBe(false);
-      expect(readdirSync(join(home.root, "feeds"))).toEqual([]);
+      expect(readdirSync(join(home.root, "feeds"))).toEqual(["miko-crew-starters.json"]);
       expect(readdirSync(join(home.base, "staging"))).toEqual([]);
     });
 
@@ -655,7 +693,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
     expect(synced.code).toBe(1);
     expect(synced.out).toContain("other paths");
     expect(existsSync(join(home.root, "releases/v0.8.19-alpha.9001"))).toBe(false);
-    expect(readdirSync(join(home.root, "feeds"))).toEqual([]);
+    expect(readdirSync(join(home.root, "feeds"))).toEqual(["miko-crew-starters.json"]);
   });
 
   it("refuses an archive holding a hidden folder, even re-signed", async () => {

@@ -344,6 +344,7 @@ function scratchWorld(installed: string, version: string) {
     const checker = createInstalledUpdateChecker({
       app: { packaged: true, platform: "darwin", version, userDataDir: dataRoot },
       macDriver: native,
+      testLegacyTap: true,
       openExternal: () => {},
       fetchImpl: async () => new Response(readFileSync(join(tapped, UPDATE_TARGETS_FILE), "utf8")),
     });

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { type AccountModels, ModelSlots } from "../routing/modelSlots";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
+import { releaseSource } from "../update/releaseSource";
 import { createServedStarters, STARTERS_REFRESH_MS } from "./servedStarters";
 
 afterEach(() => putServedStarters(null));
@@ -71,8 +72,11 @@ function setup(accounts: AccountModels[]) {
 describe("the served starter list", () => {
   it("seeds a first-seen model from its served level while unnamed providers keep the shipped rows", async () => {
     const { settings, slots, clock } = setup([account("openai-codex", codexIds), claude]);
-    const { fetchImpl } = feed(json(served));
+    const { calls, fetchImpl } = feed(json(served));
     await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+    expect(calls).toEqual([
+      new URL("feeds/miko-crew-starters.json", releaseSource.downloadBase).href,
+    ]);
 
     slots.reconcile();
 

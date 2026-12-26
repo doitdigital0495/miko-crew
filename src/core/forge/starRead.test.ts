@@ -45,7 +45,7 @@ describe("reading the star", () => {
   it("asks GitHub for the person's star on this project, and keeps 204 as starred", async () => {
     const f = setup(async () => ({ status: 204 }));
     expect(await f.read()).toBe("starred");
-    expect(f.asked).toEqual(["/user/starred/infinitary-labs/infinitary-apps"]);
+    expect(f.asked).toEqual(["/user/starred/doitdigital0495/miko-crew"]);
     expect(f.star()).toEqual({ starred: true, readAt: NOW });
     // A star closes the ask: nothing is asked again, even days later.
     f.later(5 * DAY);

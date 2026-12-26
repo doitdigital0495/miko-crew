@@ -7,4 +7,4 @@ Desde tu teléfono puedes:
 
 Tu trabajo sigue siendo tuyo. Tus mensajes y respuestas van solo a tu propia computadora, mediante una conexión cifrada que solo confía en la clave de tu computadora. No envía nada a proveedores de IA, no necesita cuenta y no muestra anuncios.
 
-Para empezar: instala Miko Crew en tu computadora Mac, Windows o Linux desde getinfinitary.com, abre Configuración, Dispositivos, Un teléfono, y escanea el código con esta app.
+Para empezar: instala Miko Crew en tu computadora Mac, Windows o Linux desde github.com/doitdigital0495/miko-crew/releases, abre Configuración, Dispositivos, Un teléfono, y escanea el código con esta app.

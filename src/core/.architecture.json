@@ -405,7 +405,7 @@
     },
     {
       "name": "release feeds",
-      "about": "Where new versions are published"
+      "about": "The home feed for published versions and starter model levels"
     },
     {
       "name": "connected services",
@@ -2091,6 +2091,11 @@
       "from": "models",
       "to": "model providers",
       "why": "reads model lists"
+    },
+    {
+      "from": "models",
+      "to": "release feeds",
+      "why": "reads the home feed for default model levels"
     },
     {
       "from": "update",

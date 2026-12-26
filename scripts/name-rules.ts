@@ -47,6 +47,10 @@ export const HAND_WRITTEN: readonly {
     why: "the rename itself, which names the old names to find them",
   },
   {
+    path: /^scripts\/own-addresses\.ts$/,
+    why: "the build guard matches former addresses verbatim so it can reject their use",
+  },
+  {
     path: /^src\/shared\/codeNames(\.test)?\.ts$|\/PhoneChannelTests?\.(kt|swift)$/,
     why: "every spelling of the code names, the older ones read for good",
   },

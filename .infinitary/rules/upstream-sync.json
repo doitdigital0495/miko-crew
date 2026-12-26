@@ -1,5 +1,13 @@
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-rule.schema.json",
-  "name": "Fork upstream sync and release",
-  "when": { "kind": "weekly", "days": ["monday"], "times": ["06:00"], "timeZone": "UTC" }
+  "name": "Weekly Miko Crew upstream sync",
+  "when": {
+    "kind": "weekly",
+    "days": [
+      "monday"
+    ],
+    "times": [
+      "06:00"
+    ],
+    "timeZone": "UTC"
+  }
 }

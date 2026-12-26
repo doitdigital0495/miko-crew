@@ -1,7 +1,7 @@
 name: fork-release
 
 # Builds reviewed fork releases on GitHub-hosted runners (ubuntu-24.04 and
-# windows-2025), never on upstream (docs/alpha.md, "Fork releases").
+# windows-2025), only in the Miko Crew repository (docs/alpha.md, "Fork releases").
 #
 # Dispatch-only:
 # - dry-run: validates inputs, calls linux-packages.yml (hosted: true) and
@@ -74,14 +74,14 @@ jobs:
       rollback_commit: ${{ steps.resolve.outputs.rollback_commit }}
       mode: ${{ steps.resolve.outputs.mode }}
     steps:
-      - &refuse-upstream
-        name: Refuse upstream repository
+      - &require-miko-crew
+        name: Require the Miko Crew repository
         env:
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if [[ "$REPOSITORY" == "infinitary-labs/infinitary-apps" ]]; then
-            echo "::error title=Fork release workflow refused on upstream::fork-release.yml runs only on a fork, never on infinitary-labs/infinitary-apps."
+          if [[ "$REPOSITORY" != "doitdigital0495/miko-crew" ]]; then
+            echo "::error title=Wrong release repository::fork-release.yml publishes only in the Miko Crew repository."
             exit 1
           fi
 
@@ -112,11 +112,22 @@ jobs:
             TARGET_COMMIT="$(git rev-parse refs/heads/main)"
           fi
 
-          # Fail closed if GitHub cannot be read; cover all pages on both fork and upstream.
-          FORK_RELEASES="$(gh api --paginate "repos/${REPOSITORY}/releases" --jq '.[].tag_name')"
+          if [[ ! "$TARGET_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Release source must be a full commit SHA." >&2
+            exit 1
+          fi
+          git cat-file -e "$TARGET_COMMIT:scripts/own-addresses.ts"
+          target_tree="$RUNNER_TEMP/owned-addresses-target"
+          git worktree add --quiet --detach "$target_tree" "$TARGET_COMMIT"
+          trap 'git worktree remove --force "$target_tree"' EXIT
+          node scripts/own-addresses.ts "$target_tree"
+
+          # A draft reserves its number but cannot supply a rollback installer.
+          RELEASES="$(gh api --paginate "repos/${REPOSITORY}/releases" --jq '.[] | [.tag_name, .draft] | @tsv')"
+          FORK_RELEASES="$(cut -f1 <<< "$RELEASES")"
+          PUBLISHED_TAGS="$(awk -F '\t' '$2 == "false" { print $1 }' <<< "$RELEASES")"
           FORK_TAGS="$(gh api --paginate "repos/${REPOSITORY}/tags" --jq '.[].name')"
           EXISTING_TAGS="$(printf '%s\n%s\n' "$FORK_RELEASES" "$FORK_TAGS")"
-          UPSTREAM_TAGS="$(gh api --paginate "repos/infinitary-labs/infinitary-apps/tags" --jq '.[].name')"
 
           RESOLVED_JSON="$RUNNER_TEMP/fork-release-resolved.json"
           node scripts/fork-release.ts resolve \
@@ -124,7 +135,7 @@ jobs:
             --commit "$TARGET_COMMIT" \
             --main-ref refs/heads/main \
             --existing-tags "$EXISTING_TAGS" \
-            --upstream-tags "$UPSTREAM_TAGS" \
+            --published-tags "$PUBLISHED_TAGS" \
             > "$RESOLVED_JSON"
           cat "$RESOLVED_JSON"
 
@@ -213,6 +224,7 @@ jobs:
       # The fork's download address is on its own tailnet, which GitHub's
       # machines never join (docs/alpha.md, "Fork releases").
       release_source_unreachable: true
+      stand_in_release_tag: ${{ needs.resolve.outputs.rollback_tag }}
 
   windows:
     name: Manual request · Windows installer
@@ -613,7 +625,7 @@ jobs:
             echo "Fork release \`${VERSION}\` built on GitHub-hosted runners."
             echo ""
             echo "- Source commit: \`${SOURCE_COMMIT}\`"
-            echo "- Upstream rollback target: \`${ROLLBACK_VERSION}\` (\`${ROLLBACK_TAG}\` at \`${ROLLBACK_COMMIT}\`)"
+            echo "- Previous Miko Crew release: \`${ROLLBACK_VERSION}\` (\`${ROLLBACK_TAG}\` at \`${ROLLBACK_COMMIT}\`)"
             echo "- Build run: ${RUN_URL}"
             echo "- Publishing: fork-release.yml's publish mode makes this release public only once that run passed every required check."
             echo ""
@@ -687,7 +699,7 @@ jobs:
       INPUT_COMMIT: ${{ inputs.commit }}
       TOOL: .release-tooling/scripts/fork-release.ts
     steps:
-      - *refuse-upstream
+      - *require-miko-crew
 
       # The job writes a public release, so it runs only the merged workflow:
       # a branch's copy of this file and its tooling are not reviewed code.

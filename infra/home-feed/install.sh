@@ -19,6 +19,8 @@ done
 systemctl --user show-environment >/dev/null || { echo "No systemd user manager for this account" >&2; exit 1; }
 
 mkdir -p "$BIN" "$UNITS" "$BASE/downloads/feeds" "$BASE/downloads/releases" "$BASE/state" "$BASE/staging"
+install -m 644 "$SRC/miko-crew-starters.json" "$BIN/.miko-crew-starters.json.new"
+mv -f "$BIN/.miko-crew-starters.json.new" "$BIN/miko-crew-starters.json"
 for script in sync.sh check.sh; do
   cp "$SRC/$script" "$BIN/.$script.new"
   chmod 755 "$BIN/.$script.new"

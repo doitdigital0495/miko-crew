@@ -1,3 +1,4 @@
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { formatNumber } from "@shared/i18n/format";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
@@ -104,8 +105,8 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
   },
 };
 
-/** The domain every picture names in its corner; a web address, never translated. */
-const SITE = "getinfinitary.com";
+/** The project address every picture names in its corner; a web address, never translated. */
+const SITE = BRAND_REPOSITORY_PAGE.replace(/^https:\/\//, "");
 
 type TextStyle = {
   size: number;

@@ -2,13 +2,12 @@ import { settingFrom } from "@shared/envSettings";
 // The Diagnostics wire (decision D-12, revised 2026-09-22; `docs/sharing.md`
 // is the one home). It carries only the events `src/shared/diagnostics.ts`
 // declares - each with its declared enum/boolean/number fields, the app
-// version and the anonymous install ID - to the self-hosted Umami instance
-// Infinitary Labs, Inc. operates. The body is built in one place
+// version and the anonymous install ID - to the explicitly configured Umami instance. The body is built in one place
 // (`buildDiagnosticBody`), and the client re-checks every body against the
 // same allowlist before it posts (`diagnosticBodyViolation`), so nothing
 // outside the policy can leave even through a caller that builds its own.
 //
-// Source/dev/test builds have no destination unless a website id is
+// Source/dev/test builds have no destination unless a host and website id are
 // explicitly supplied; release builds inject the host and website id at
 // build time through electron.vite.config.ts (repository variables, not
 // secrets). Pi itself reports no installs (it dropped its install report in
@@ -21,7 +20,6 @@ import {
   isPhoneDiagnosticEvent,
 } from "@shared/diagnostics";
 
-const HARDCODED_FALLBACK_HOST = "https://diagnostics.getinfinitary.com";
 const UMAMI_PATH = "/api/send";
 const DEFAULT_HOSTNAME = "app";
 const DEFAULT_TITLE = "Firstmate 3000";
@@ -95,11 +93,8 @@ export function resolveTelemetryConfig(
     return { enabled: false, host: "", websiteID: "" };
   }
 
-  const host =
-    String(settingFrom(input.env, "UMAMI_HOST") || "").trim() ||
-    input.buildHost.trim() ||
-    HARDCODED_FALLBACK_HOST;
-  return { enabled: true, host, websiteID };
+  const host = String(settingFrom(input.env, "UMAMI_HOST") || "").trim() || input.buildHost.trim();
+  return host ? { enabled: true, host, websiteID } : { enabled: false, host: "", websiteID: "" };
 }
 
 // These references are replaced at build time by electron-vite's `define`,

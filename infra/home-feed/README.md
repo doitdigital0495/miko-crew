@@ -13,9 +13,11 @@ Every 15 minutes `sync.sh`:
 5. Renames the checked Android file, then its `.sha256` sidecar, over `~/infinitary-fork/downloads/android/infinitary.apk` and `.sha256` (one rename each), only when the release is newer than every version already on disk. This takes over from the hand-placed first file, and an older release retried later never replaces a newer one. The release's `SHA256SUMS` is kept in `state/android-sums`, and `state/android-version` names the release.
 6. Renames the checked `releases/v<version>/` folder into `~/infinitary-fork/downloads/releases/` (one atomic rename), then replaces `feeds/infinitary-builds.json` by rename so it names the newest version on disk, then removes the versions beyond the newest three.
 
+On each run the installed, checked-in `miko-crew-starters.json` is copied into staging and renamed over `feeds/miko-crew-starters.json` independently of release downloads. The initial catalog matches the app’s shipped levels; providers it leaves out keep their shipped defaults. The starter model rule maintains the catalog and installs a merged update without emptying or replacing the release feed.
+
 The Android file is not in the archive, which holds only the paths above.
 
-A release that fails any check, the Android file's included, is refused with the reason in the journal; the served folder stays exactly as it was and the run exits 1. A killed or failed run leaves only staging, which the next run clears. The asset URLs come from the tag and file names, never from the API answer.
+A release that fails any check, the Android file's included, is refused with the reason in the journal; that release does not replace any served downloads and the run exits 1. A killed or failed run leaves only staging, which the next run clears. The asset URLs come from the tag and file names, never from the API answer.
 
 `~/infinitary-fork/downloads` is the folder `tailscale serve` serves; `state/` and `staging/` beside it are not served.
 
@@ -25,8 +27,8 @@ From a checkout of this folder, as the account that serves it (no sudo):
 
 ```
 bash infra/home-feed/install.sh      # installs and starts the timer, then runs one sync
-bash infra/home-feed/check.sh        # timer, last sync, feed, release folders and the Android file
-bash infra/home-feed/check.sh --url https://<home's tailnet name>/   # also reads the feed and the Android file through the served address
+bash infra/home-feed/check.sh        # timer, last sync, both feeds, release folders and the Android file
+bash infra/home-feed/check.sh --url https://<home's tailnet name>/   # also reads both feeds and the Android file through the served address
 bash infra/home-feed/remove.sh       # stops and removes the units; the served folder stays
 ```
 
@@ -35,3 +37,5 @@ The timer runs the copies `install.sh` made, so a change to these scripts reache
 `install.sh` copies the scripts to `~/.local/share/infinitary-fork-home-feed/bin`, writes `infinitary-fork-home-feed.service` and `.timer` under `~/.config/systemd/user`, and is safe to run again. Setting `HOME_FEED_REPO`, `HOME_FEED_BASE`, `HOME_FEED_API`, `HOME_FEED_DOWNLOAD_PREFIX`, `HOME_FEED_PROTO`, `HOME_FEED_UNIT` or `HOME_FEED_BIN` when installing changes the names it uses (tests and drills use scratch ones). `install.sh` and `sync.sh` refuse a base folder inside the app's data folder (`~/.config/infinitary`, or under `XDG_CONFIG_HOME` when set).
 
 `GH_TOKEN`, when set in the service environment, raises GitHub's anonymous read limit; the fork is public and 15-minute polling stays far below it.
+
+Before upgrading an existing publisher, copy its installed `sync.sh`, `check.sh` and any `miko-crew-starters.json`, plus its service and timer definitions, outside the served tree. Preserve the existing unit environment and options. Check that the release feed is nonempty before, during and after running `install.sh`, then run `check.sh --url` against the configured download base and compare the served starter file with the merged catalog. If the upgrade fails, restore the saved publisher files and units, reload the user manager and leave the served release files in place.

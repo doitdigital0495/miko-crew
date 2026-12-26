@@ -126,6 +126,13 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "reader",
+    why: "the address guard names former destinations so it can reject their use",
+    path: /^scripts\/own-addresses\.ts$/,
+    line: /"infinitary-labs\/firstmate-3000-archive"/,
+    families: ["3000"],
+  },
+  {
+    class: "reader",
     why: "the update, restart and download orders (FROZEN_CHANNELS) and the /firstmate route keep one name in every spelling",
     name: /^fm:firstmate:(update(-download|-progress)?|restart)$/,
   },

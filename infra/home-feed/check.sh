@@ -2,7 +2,7 @@
 # Checks the home feed: the timer runs, the last sync succeeded recently, and
 # the served folder holds a consistent feeds/ and releases/v<version>/ tree, and
 # android/infinitary.apk is the file its release's SHA256SUMS vouches for.
-# With --url <base>, also reads the feed and the Android file back from the served address.
+# With --url <base>, also reads the feeds and the Android file back from the served address.
 # Exits 0 when every check passes and 1 otherwise; prints one line per check.
 set -uo pipefail
 
@@ -40,6 +40,13 @@ else
 fi
 
 feed=$ROOT/feeds/infinitary-builds.json
+starters=$ROOT/feeds/miko-crew-starters.json
+catalog=$(dirname -- "${BASH_SOURCE[0]}")/miko-crew-starters.json
+if [[ -s $starters ]] && cmp -s "$starters" "$catalog"; then
+  ok "starter catalog matches the installed publisher's catalog"
+else
+  no "starter catalog is empty, missing or different from the installed publisher's catalog"
+fi
 if [[ ! -d $ROOT ]]; then
   no "no served folder at $ROOT"
 elif [[ ! -f $feed ]]; then
@@ -105,6 +112,12 @@ if [[ -n $url ]]; then
     ok "served feed equals the folder's"
   else
     no "the feed at $url differs, is empty or cannot be read"
+  fi
+  if [[ -f $starters ]] && curl --fail --silent --show-error --max-time 30 -o "$served" "${url%/}/feeds/miko-crew-starters.json" \
+    && [[ -s $served ]] && cmp -s "$served" "$starters"; then
+    ok "served starter catalog equals the folder's"
+  else
+    no "the starter catalog at $url differs, is empty or cannot be read"
   fi
   if [[ -f $apk ]] && curl --fail --silent --show-error --max-time 600 -o "$served" "${url%/}/android/infinitary.apk" \
     && [[ -s $served ]] && cmp -s "$served" "$apk"; then

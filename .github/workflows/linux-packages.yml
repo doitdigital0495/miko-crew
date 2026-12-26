@@ -26,10 +26,14 @@ on:
         required: false
         type: string
       release_source_unreachable:
-        description: These machines cannot reach the packages' release source, as GitHub's cannot a fork's tailnet-only address, so each Ubuntu and Fedora check answers for it in its container with a stand-in that relays upstream's published releases (docs/linux-packages.md, "The checks")
+        description: Use the published Miko Crew release named below for a container check that cannot reach the home feed.
         required: false
         type: boolean
         default: false
+      stand_in_release_tag:
+        description: Published Miko Crew release to serve in the container.
+        type: string
+        default: ""
   workflow_call:
     inputs:
       trigger:
@@ -55,10 +59,14 @@ on:
         type: boolean
         default: false
       release_source_unreachable:
-        description: These machines cannot reach the packages' release source, as GitHub's cannot a fork's tailnet-only address, so each Ubuntu and Fedora check answers for it in its container with a stand-in that relays upstream's published releases (docs/linux-packages.md, "The checks")
+        description: Use the published Miko Crew release named below for a container check that cannot reach the home feed.
         required: false
         type: boolean
         default: false
+      stand_in_release_tag:
+        description: Published Miko Crew release to serve in the container.
+        type: string
+        default: ""
     outputs:
       sums:
         description: >-
@@ -509,6 +517,7 @@ jobs:
           IMAGE: ${{ matrix.image }}
           NIXPKGS: https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz
           RELEASE_SOURCE_UNREACHABLE: ${{ inputs.release_source_unreachable }}
+          STAND_IN_RELEASE_TAG: ${{ inputs.stand_in_release_tag }}
           VERSION: ${{ needs.build.outputs.version }}
       - name: Keep the pictures and results
         if: always()
@@ -738,6 +747,7 @@ jobs:
           IMAGE: ${{ matrix.image }}
           NIXPKGS: https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz
           RELEASE_SOURCE_UNREACHABLE: ${{ inputs.release_source_unreachable }}
+          STAND_IN_RELEASE_TAG: ${{ inputs.stand_in_release_tag }}
           VERSION: ${{ needs.build-arm64.outputs.version }}
       - name: Keep the pictures and results
         if: always()

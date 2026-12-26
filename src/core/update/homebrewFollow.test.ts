@@ -97,6 +97,7 @@ function homebrewCopy(
     openExternal: () => {},
     env: {},
     macDriver: driver,
+    testLegacyTap: true,
     fetchImpl: (async (input: string | URL | Request) =>
       String(input) === targetsUrlOf(INFINITARY_TAP)
         ? Response.json({

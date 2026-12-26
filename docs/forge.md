@@ -2445,8 +2445,8 @@ A home without the `merge-card-files` change refuses a story with files, and a v
 ### No-mistakes' attestation
 
 A passed independent review with live proof it accepted counts as no-mistakes (INF-1793, the captain: "it's my intended design to have infinitary's careful rigor be counted as no-mistakes in those PR enforcements"), whatever the care's name (INF-1876).
-A github.com story whose records cover its version ends its own region with no-mistakes' signature line and v1 pipeline attestation (`src/core/forge/pipelineAttestation.ts`), the markers byte for byte as no-mistakes writes them, so its `require-no-mistakes` check passes the pull request.
-Both are HTML comments, so the pull request's page shows none of it (INF-9545): the checks find the signature's text anywhere in the description, and it sits in a comment of its own, since they parse the attestation comment's body as JSON.
+A github.com story whose records cover its version ends its own region with Miko Crew's hidden signature and the existing v1 pipeline attestation payload (`src/core/forge/pipelineAttestation.ts`), without linking to another project's tool.
+Both are HTML comments, so the pull request's page shows none of it (INF-9545). The fork's check accepts the former signature for existing records, and it parses the separate attestation comment as JSON.
 This is the review record, and the host writes it only where the project's checks read it (INF-7476), so a project with no such check carries no hidden record lines.
 The checks read it when a check file on the destination's default branch names `require-no-mistakes`, `git push no-mistakes` or `no-mistakes-pipeline-attestation`: every workflow under `.github/workflows` at the branch's newest version, and each workflow a rule on that branch requires, in its own project (`checksReadRecord`, `src/core/forge/providers/github/recordChecks.ts`).
 The answer is kept per project and default-branch version, so a newer version of the branch reads again; a read the sign-in is refused names nothing, and a rule added without a new version is seen at the branch's next version.

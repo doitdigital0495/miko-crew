@@ -18,12 +18,7 @@ import { brandAssetNames } from "@shared/brand";
 import type { DeviceChip } from "@shared/devices";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import { BUILDS_FILE, BUILDS_URL, parseBuilds } from "../update/releaseBuilds";
-import {
-  allowUpstreamFallback,
-  PUBLIC_RELEASE_NAMES,
-  publicBuildsUrl,
-  releaseSource,
-} from "../update/releaseSource";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "../update/releaseSource";
 import { buildDownloadUrl, INFINITARY_TAP, publicTagFor, TAP_REPO } from "../update/updateChannels";
 import { LINUX_APP_FILE } from "./farSystems";
 
@@ -60,7 +55,7 @@ export type PublishedBuild = { path: string; sha256: string };
 
 /**
  * Why no build could be had: none is published for that system, chip or
- * version (`none`), the tap could not be reached (`unreachable`), or the
+ * version (`none`), the home feed could not be reached (`unreachable`), or the
  * bytes did not match their published checksum (`mismatch`).
  */
 export class PublishedBuildError extends Error {
@@ -79,7 +74,7 @@ export type PublishedBuildsOptions = {
   /** Where the checked bytes are kept: `devices/builds/` in the app's own data. */
   dir: string;
   fetchImpl?: typeof fetch;
-  /** The builds file; the tap's own unless a test stands one in. */
+  /** The home feed's builds file unless a test stands one in. */
   buildsUrl?: string;
   maxBytes?: number;
 };
@@ -197,17 +192,13 @@ export class PublishedBuilds {
     signal?: AbortSignal,
   ): Promise<{ url: string; sha256: string } | null> {
     const { version } = this.options;
-    // Only upstream's own source can safely use historical releases from its tap.
+    // Only an explicitly injected test feed can carry the historical tap schema.
     const sources = [
       { url: this.options.buildsUrl ?? publicBuildsUrl, names: PUBLIC_RELEASE_NAMES },
-      ...(allowUpstreamFallback || this.options.buildsUrl
-        ? [{ url: this.options.buildsUrl ?? BUILDS_URL, names: INFINITARY_TAP }]
-        : []),
+      ...(this.options.buildsUrl ? [{ url: this.options.buildsUrl, names: INFINITARY_TAP }] : []),
     ];
     for (const source of sources) {
-      const allowUnreachable =
-        allowUpstreamFallback && !this.options.buildsUrl && source.url === publicBuildsUrl;
-      const builds = await this.readJson(source.url, signal, allowUnreachable);
+      const builds = await this.readJson(source.url, signal);
       const parsed = builds === null ? null : parseBuilds(builds, source.names);
       for (const entry of [parsed?.channels.stable, parsed?.channels.alpha]) {
         if (entry?.version !== version) continue;
@@ -216,7 +207,7 @@ export class PublishedBuilds {
       }
       if (!asset) continue;
       const url = buildDownloadUrl(version, asset, source.names);
-      const sidecar = await this.readText(`${url}.sha256`, signal, allowUnreachable);
+      const sidecar = await this.readText(`${url}.sha256`, signal);
       if (sidecar === null) continue;
       const sha256 = /^([0-9a-f]{64})\b/.exec(sidecar.trim())?.[1];
       if (!sha256 || !SHA256.test(sha256))
@@ -229,12 +220,8 @@ export class PublishedBuilds {
     return null;
   }
 
-  private async readJson(
-    url: string,
-    signal?: AbortSignal,
-    allowUnreachable = false,
-  ): Promise<unknown | null> {
-    const text = await this.readText(url, signal, allowUnreachable);
+  private async readJson(url: string, signal?: AbortSignal): Promise<unknown | null> {
+    const text = await this.readText(url, signal);
     if (text === null) return null;
     try {
       return JSON.parse(text) as unknown;
@@ -243,12 +230,8 @@ export class PublishedBuilds {
     }
   }
 
-  /** The text at `url`; null on a 404, a rejection when the tap could not be read. */
-  private async readText(
-    url: string,
-    signal?: AbortSignal,
-    allowUnreachable = false,
-  ): Promise<string | null> {
+  /** The text at `url`; null on a 404, a rejection when the home feed could not be read. */
+  private async readText(url: string, signal?: AbortSignal): Promise<string | null> {
     let response: Response;
     try {
       response = await this.fetchImpl(url, {
@@ -257,7 +240,6 @@ export class PublishedBuilds {
         ...(signal ? { signal } : {}),
       });
     } catch {
-      if (allowUnreachable && !signal?.aborted) return null;
       throw new PublishedBuildError("unreachable", "The release downloads could not be reached.");
     }
     if (response.status === 404) return null;

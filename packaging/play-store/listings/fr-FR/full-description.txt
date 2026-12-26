@@ -7,4 +7,4 @@ Depuis votre téléphone, vous pouvez :
 
 Votre travail reste le vôtre. Vos messages et vos réponses ne vont qu’à votre propre ordinateur, par une connexion chiffrée qui ne fait confiance qu’à la clé de votre ordinateur. Il n’envoie rien aux fournisseurs d’IA, ne demande aucun compte et n’affiche aucune publicité.
 
-Pour commencer : installez Miko Crew sur votre ordinateur Mac, Windows ou Linux depuis getinfinitary.com, ouvrez Réglages, Appareils, Un téléphone, puis scannez le code avec cette app.
+Pour commencer : installez Miko Crew sur votre ordinateur Mac, Windows ou Linux depuis github.com/doitdigital0495/miko-crew/releases, ouvrez Réglages, Appareils, Un téléphone, puis scannez le code avec cette app.
