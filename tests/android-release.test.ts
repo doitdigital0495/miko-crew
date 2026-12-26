@@ -15,6 +15,7 @@ import {
 } from "../scripts/android-release.ts";
 import { isPseudoLanguage } from "../src/shared/i18n/languages";
 import { CATALOG_LANGUAGES } from "../src/shared/i18n/messages.generated";
+import { runJobNames } from "./helpers/ciJobNames";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // Part android-release of the approved Android plan (docs/android.md, "Releases on Google Play"): only a dispatch on
@@ -341,6 +342,24 @@ describe("android-release.yml", () => {
   const { jobs } = loadYamlFile(".github/workflows/android-release.yml") as {
     jobs: Record<string, Job>;
   };
+
+  // The approved Android cutover uses the home feed for fork releases, never Google Play.
+  it("skips all Play jobs when the fork dispatches the workflow", () => {
+    const request = (repository: string) =>
+      runJobNames("android-release.yml", {
+        github: {
+          event_name: dispatch.GITHUB_EVENT_NAME,
+          ref: dispatch.GITHUB_REF,
+          sha: dispatch.GITHUB_SHA,
+          repository,
+        },
+        inputs: { version: dispatch.ANDROID_VERSION },
+      });
+    expect(request("doitdigital0495/miko-crew")).toEqual([]);
+    expect(request("infinitary-labs/infinitary-apps")).toContain(
+      "Requested Play upload · Check source and version",
+    );
+  });
 
   it("keeps Play's credentials and the upload key in jobs of the main-only android-release environment", () => {
     const holding = Object.entries(jobs)

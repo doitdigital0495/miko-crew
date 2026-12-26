@@ -6,20 +6,13 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const ADDRESS = /(?<![\w.-])(?:[a-z0-9-]+\.)*getinfinitary\.com\b|infinitary-labs[:/][a-z0-9_.-]+|kunchenguid\/(?:tap\b|homebrew-tap\b|no-mistakes\b)|id6838484382|x\.com\/getinfinitary\b/gi;
 
-type Reason = "weekly-sync" | "phone-cutover" | "legacy-read" | "disabled-upstream-tooling" | "refusal" | "test-fixture";
+type Reason = "weekly-sync" | "legacy-read" | "disabled-upstream-tooling" | "refusal" | "test-fixture";
 type Exception = readonly [path: string, address: string, reason: Reason];
 
-// A real use belongs to the weekly sync or the still-pending phone cutover.
-// Legacy literals elsewhere must be inert for the fork: guards, isolated
-// fixtures, or upstream workflows and release tools the fork does not enable.
+// Only the weekly sync uses an upstream address on the fork. The other literals belong to guards, isolated fixtures,
+// or release tools that do not run on the fork.
 const EXCEPTIONS: readonly Exception[] = [
   [".infinitary/rules/upstream-sync.md", "infinitary-labs/infinitary-apps", "weekly-sync"],
-  ["src/shared/phonePush.ts", "push.getinfinitary.com", "phone-cutover"],
-  ["src/shared/sitePages.ts", "id6838484382", "phone-cutover"],
-  ["android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneContract.generated.kt", "push.getinfinitary.com", "phone-cutover"],
-  ["android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneContract.generated.kt", "id6838484382", "phone-cutover"],
-  ["ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneContract.generated.swift", "push.getinfinitary.com", "phone-cutover"],
-  ["ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneContract.generated.swift", "id6838484382", "phone-cutover"],
   ["src/core/update/updateChannels.ts", "infinitary-labs/homebrew-tap", "legacy-read"],
   ["src/core/update/updateChannels.ts", "infinitary-labs/tap", "legacy-read"],
   ["src/core/update/updateChannels.ts", "kunchenguid/homebrew-tap", "legacy-read"],
@@ -44,6 +37,7 @@ const EXCEPTIONS: readonly Exception[] = [
   ["packaging/app-store/app-review.config.json", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   ["packaging/app-store/app-review.config.json", "docs.getinfinitary.com", "disabled-upstream-tooling"],
   ["packaging/phone-release-archive.json", "infinitary-labs/infinitary", "disabled-upstream-tooling"],
+  [".github/workflows/android-release.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store-preflight.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store-watch.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
