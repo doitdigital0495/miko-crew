@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-release-saved-data-lines",
+      "reason": "Release work: a comment and the saved-data refusal message return to the last released wording, so the release check accepts the source again."
+    }
+  ]
+}

@@ -103,6 +103,20 @@ export const KEPT: readonly KeptName[] = [
     path: /^docs\//,
   },
 
+  // Two lines of saved-data files, matched by their own words so that a built
+  // package is read by the same rules. `scripts/fork-release.ts resolve` refuses
+  // a release when either file differs from the upstream release it rolls back to.
+  {
+    match: /(?<=docs\/axi-commands\.md, ")Infinitary(?= from your terminal")/g,
+    why: "a comment in the saved-data migrations, a file the fork release compares with upstream's",
+    until: "hidden-names",
+  },
+  {
+    match: /(?<=Your saved work was opened by a newer version of )Infinitary(?=\. Keep or reinstall)/g,
+    why: "the saved-data refusal message, in a file the fork release compares with upstream's",
+    until: "hidden-names",
+  },
+
   // --- own-services: addresses and registrations other parts replace ---------
   {
     match: /[A-Za-z0-9.@-]*getinfinitary\\?\.com|(?<=["'`])getinfinitary\b|infinitary-9707c[A-Za-z0-9.-]*|infinitary-docs\b|apps\.apple\.com\/[A-Za-z0-9/._-]*infinitary[A-Za-z0-9/._-]*/g,
