@@ -1,6 +1,8 @@
-import { globSync } from "node:fs";
+import { globSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
+import { scratchDir } from "./helpers/scratchDirs";
 import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
 
 /**
@@ -14,10 +16,16 @@ import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
  */
 
 /** Every file Vitest's Node projects and browser project collect, as `vitest.config.ts` includes them. */
-function testFiles(): string[] {
-  return globSync(["src/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"], {
-    exclude: (path) => path.includes("node_modules"),
-  }).sort();
+function testFiles(root = "."): string[] {
+  return (
+    globSync(["src/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"], {
+      cwd: root,
+      exclude: (path) => path.includes("node_modules"),
+    })
+      // A failed browser test leaves a git-ignored screenshot folder named after its file.
+      .filter((path) => statSync(join(root, path)).isFile())
+      .sort()
+  );
 }
 
 describe("Mac-only cases", () => {
@@ -25,6 +33,13 @@ describe("Mac-only cases", () => {
     const listed = new Set<string>(MAC_UNIT_FILES);
     const unlisted = [...macOnlyFiles(testFiles()).keys()].filter((file) => !listed.has(file));
     expect(unlisted).toEqual([]);
+  });
+
+  it("are looked for in files, not in a folder named like a test", () => {
+    const root = scratchDir("mac-unit-gates-");
+    mkdirSync(join(root, "tests/browser/__screenshots__/any.test.tsx"), { recursive: true });
+    writeFileSync(join(root, "tests/browser/any.test.tsx"), "");
+    expect(testFiles(root)).toEqual(["tests/browser/any.test.tsx"]);
   });
 
   it("read each gate as Linux and macOS see it", () => {
