@@ -20,3 +20,6 @@ install -m 0644 "$src/miko-phone-relay.service" "$unit/miko-phone-relay.service"
 systemctl --user daemon-reload
 systemctl --user enable miko-phone-relay.service
 systemctl --user restart miko-phone-relay.service
+if [[ $(loginctl show-user "$(id -un)" -p Linger --value 2>/dev/null) != yes ]]; then
+  printf '%s\n' 'Note: lingering is off. The relay can stop at logout and may not start at boot.' >&2
+fi

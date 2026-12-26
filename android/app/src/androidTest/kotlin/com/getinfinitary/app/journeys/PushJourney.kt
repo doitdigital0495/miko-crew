@@ -25,6 +25,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.net.Socket
 import java.net.URL
 import java.security.MessageDigest
@@ -56,6 +57,10 @@ class PushJourney : CardLayoutJourney() {
     @Test fun cardAlerts() {
         // The fork's manual emulator preflight checks actual Play services before substituting the relay and messages.
         if (InstrumentationRegistry.getArguments().getString("hostedPreflight") == "true") {
+            // AGP removes the test APKs after running instrumentation, so read the installed app here.
+            assertEquals("installed package", "com.mikocrew.app", context.packageName)
+            assertTrue("installed APK", File(context.applicationInfo.sourceDir).isFile)
+            Log.i("MikoHostedPreflight", "Installed package: ${context.packageName}")
             val result = GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context)
             assertEquals("Google Play services availability", ConnectionResult.SUCCESS, result)
             Log.i("MikoHostedPreflight", "Google Play services availability: SUCCESS")

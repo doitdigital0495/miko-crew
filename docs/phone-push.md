@@ -1,7 +1,9 @@
 # Card pushes to a phone
 
-A paired Android phone hears a card while Miko Crew is closed. The computer seals it for that phone and posts it to the private home relay (`infra/phone-relay/README.md`), which sends the sealed bytes through Firebase Cloud Messaging (FCM).
-The phone alone opens the card. The fork does not route iPhone connections, App Store downloads or APNs requests.
+A paired Android phone hears a card while Miko Crew is closed.
+The computer seals it for that phone and posts it to the private home relay (`infra/phone-relay/README.md`), which sends the sealed bytes through Firebase Cloud Messaging (FCM).
+The phone alone opens the card.
+The fork does not route iPhone connections, App Store downloads or APNs requests.
 The old Apple registration shape is still readable for rollback and isolated compatibility checks; it is not eligible for live alerts or mailbox reads.
 This page describes the computer and relay protocol (`src/shared/phonePush.ts`); the Android client is described in `docs/android.md`, "Card alerts".
 
@@ -102,13 +104,17 @@ The phone opens it in its notification part and shows the title and the body as 
 ## What the relay receives
 
 The computer posts `{ "token", "environment", "grant", "sealed", "service" }` to `/v1/push` on the private home relay (`PHONE_PUSH_RELAY`), with redirects refused and ten seconds to answer.
-The relay accepts only `service: "fcm"` and `environment: "production"`. It checks that the grant names the token and has not expired, then sends the sealed text to Google using FCM HTTP v1.
+The relay accepts only `service: "fcm"` and `environment: "production"`.
+It checks that the grant names the token and has not expired, then sends the sealed text to Google using FCM HTTP v1.
 
-- 204: FCM accepted the push. 410: FCM no longer takes the token. 403: the grant is expired or does not name this token.
+- 204: FCM accepted the push.
+  410: FCM no longer takes the token.
+  403: the grant is expired or does not name this token.
   The computer forgets a refused registration, reads the phone's letters once more, and retries the card once if a new grant arrives there.
 - 429: the relay reached its request limit or FCM asked it to slow down; the computer waits a minute for this phone.
 - 503: the relay could not read or write its state; the computer waits a minute for every phone.
-- 502: Google could not authorize or send the request. The computer records the result without retrying the card.
+- 502: Google could not authorize or send the request.
+  The computer records the result without retrying the card.
 
 The relay's journal records only operation and status, never card content or any registration or mailbox field.
 
@@ -132,8 +138,10 @@ A phone that keeps several computers hears each one's withdrawals, sealed under 
 Which phones set the flag is kept in `push-withdrawals.json`, apart from `pushes.json`; a write of it that fails is one log line and never stops the registration or removal it rides on; a phone that stops taking withdrawals stops at once and the file is written again with the next change or hand-over, while one that starts takes them only once the file is saved; the file names the stamp of the registration that asked, each registration's stamp later than any handed or saved before even when the clock repeats or goes back, so a flag whose later registration came without it is not taken up after a restart.
 
 The sealed text is the JSON `{ "v": 1, "kind": "withdraw", "cards": [{ "cardId", "pushes": [...] }, ...], "glance" }` (`phonePushWithdrawalSchema`), sealed as a card push is (`sealWithdrawal`).
-The computer posts the same fields to `/v1/withdraw` (`phoneWithdrawRelay`). The relay checks the grant as it does for a push and sends a normal-priority FCM data message.
-The phone opens it with the key it holds and removes only the named notifications. Delivery is best effort; the phone also reconciles its notifications when it reaches the home.
+The computer posts the same fields to `/v1/withdraw` (`phoneWithdrawRelay`).
+The relay checks the grant as it does for a push and sends a normal-priority FCM data message.
+The phone opens it with the key it holds and removes only the named notifications.
+Delivery is best effort; the phone also reconciles its notifications when it reaches the home.
 
 A development or end-to-end run may use an isolated stand-in with `INFINITARY_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
 

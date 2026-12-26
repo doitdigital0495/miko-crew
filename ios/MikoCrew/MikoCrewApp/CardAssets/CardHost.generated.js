@@ -159567,129 +159567,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `New link`;
   }
+  function settingsDevicesPanelPhoneAndroidDownload() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنزيل Miko Crew لنظام Android.`;
+      case "de":
+        return `Miko Crew für Android herunterladen.`;
+      case "es":
+        return `Descarga Miko Crew para Android.`;
+      case "fr":
+        return `Téléchargez Miko Crew pour Android.`;
+      case "ja":
+        return `Android 用の Miko Crew をダウンロードします。`;
+      case "ko":
+        return `Android용 Miko Crew를 다운로드하세요.`;
+      case "pt-BR":
+        return `Baixe o Miko Crew para Android.`;
+      case "ru":
+        return `Скачайте Miko Crew для Android.`;
+      case "vi":
+        return `Tải Miko Crew cho Android.`;
+      case "zh-Hans":
+        return `下载 Android 版 Miko Crew。`;
+      case "zh-Hant":
+        return `下載 Android 版 Miko Crew。`;
+      case "en-XA":
+        return `[Ðöŵñļöáð Ṁîķö Çŕéŵ ƒöŕ Åñðŕöîð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Download Miko Crew for Android.‬`;
+    }
+    return `Download Miko Crew for Android.`;
+  }
   function settingsDevicesPanelPhoneAppScan() {
     switch (currentLanguage()) {
       case "ar":
-        return `امسح هذا الرمز بكاميرا iPhone أو iPad للحصول على Miko Crew من App Store.`;
+        return `امسح هذا الرمز بكاميرا هاتف Android لتنزيل Miko Crew.`;
       case "de":
-        return `Scanne diesen Code mit der Kamera eines iPhone oder iPad, um Miko Crew aus dem App Store zu holen.`;
+        return `Scanne diesen Code mit der Kamera deines Android-Smartphones, um Miko Crew herunterzuladen.`;
       case "es":
-        return `Escanea este código con la cámara de un iPhone o iPad para conseguir Miko Crew en el App Store.`;
+        return `Escanea este código con la cámara de tu teléfono Android para descargar Miko Crew.`;
       case "fr":
-        return `Scannez ce code avec l’appareil photo d’un iPhone ou d’un iPad pour obtenir Miko Crew dans l’App Store.`;
+        return `Scannez ce code avec l’appareil photo de votre téléphone Android pour télécharger Miko Crew.`;
       case "ja":
-        return `iPhone・iPad のカメラでこのコードを読み取ると、App Store で Miko Crew を入手できます。`;
+        return `Android スマートフォンのカメラでこのコードを読み取り、Miko Crew をダウンロードします。`;
       case "ko":
-        return `iPhone이나 iPad 카메라로 이 코드를 스캔해 App Store에서 Miko Crew를 받으세요.`;
+        return `Android 휴대전화 카메라로 이 코드를 스캔하여 Miko Crew를 다운로드하세요.`;
       case "pt-BR":
-        return `Escaneie este código com a câmera de um iPhone ou iPad para baixar o Miko Crew na App Store.`;
+        return `Escaneie este código com a câmera do seu celular Android para baixar o Miko Crew.`;
       case "ru":
-        return `Отсканируйте этот код камерой iPhone или iPad, чтобы установить Miko Crew из App Store.`;
+        return `Отсканируйте этот код камерой телефона Android, чтобы скачать Miko Crew.`;
       case "vi":
-        return `Quét mã này bằng camera của iPhone hoặc iPad để tải Miko Crew từ App Store.`;
+        return `Quét mã này bằng camera điện thoại Android để tải Miko Crew.`;
       case "zh-Hans":
-        return `用 iPhone 或 iPad 的相机扫描此二维码，从 App Store 获取 Miko Crew。`;
+        return `用 Android 手机的相机扫描此二维码，下载 Miko Crew。`;
       case "zh-Hant":
-        return `用 iPhone 或 iPad 的相機掃描這個條碼，從 App Store 取得 Miko Crew。`;
+        return `用 Android 手機的相機掃描此 QR 碼，下載 Miko Crew。`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ áñ îÞĥöñé’š öŕ îÞáð’š çáɱéŕá ţö ĝéţ Ṁîķö Çŕéŵ ƒŕöɱ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ Åñðŕöîð þĥöñé’š çáɱéŕá ţö ðöŵñļöáð Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.‬`;
+        return `‮Scan this code with your Android phone’s camera to download Miko Crew.‬`;
     }
-    return `Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.`;
-  }
-  function settingsDevicesPanelPhoneAppScanStores() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `امسح رمزًا بكاميرا هاتفك للحصول على Miko Crew: من App Store لـ iPhone أو iPad، ومن Google Play لهاتف Android.`;
-      case "de":
-        return `Scanne einen Code mit der Kamera deines Telefons, um Miko Crew zu holen: aus dem App Store für ein iPhone oder iPad, von Google Play für ein Android-Telefon.`;
-      case "es":
-        return `Escanea un código con la cámara de tu teléfono para conseguir Miko Crew: en el App Store para un iPhone o iPad, en Google Play para un teléfono Android.`;
-      case "fr":
-        return `Scannez un code avec l’appareil photo de votre téléphone pour obtenir Miko Crew : dans l’App Store pour un iPhone ou un iPad, sur Google Play pour un téléphone Android.`;
-      case "ja":
-        return `スマートフォンのカメラでコードを読み取ると Miko Crew を入手できます。iPhone・iPad は App Store、Android スマートフォンは Google Play です。`;
-      case "ko":
-        return `휴대폰 카메라로 코드를 스캔해 Miko Crew를 받으세요. iPhone이나 iPad는 App Store, Android 휴대폰은 Google Play예요.`;
-      case "pt-BR":
-        return `Escaneie um código com a câmera do celular para baixar o Miko Crew: na App Store para iPhone ou iPad, no Google Play para celular Android.`;
-      case "ru":
-        return `Отсканируйте код камерой телефона, чтобы установить Miko Crew: из App Store для iPhone или iPad, из Google Play для телефона Android.`;
-      case "vi":
-        return `Quét một mã bằng camera điện thoại để tải Miko Crew: App Store cho iPhone hoặc iPad, Google Play cho điện thoại Android.`;
-      case "zh-Hans":
-        return `用手机相机扫描二维码获取 Miko Crew：iPhone 或 iPad 用 App Store，Android 手机用 Google Play。`;
-      case "zh-Hant":
-        return `用手機相機掃描條碼取得 Miko Crew：iPhone 或 iPad 用 App Store，Android 手機用 Google Play。`;
-      case "en-XA":
-        return `[Šçáñ á çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö ĝéţ Ṁîķö Çŕéŵ: ţĥé Åþþ Šţöŕé ƒöŕ áñ îÞĥöñé öŕ îÞáð, Ĝööĝļé Þļáý ƒöŕ áñ Åñðŕöîð þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Scan a code with your phone’s camera to get Miko Crew: the App Store for an iPhone or iPad, Google Play for an Android phone.‬`;
-    }
-    return `Scan a code with your phone’s camera to get Miko Crew: the App Store for an iPhone or iPad, Google Play for an Android phone.`;
-  }
-  function settingsDevicesPanelPhoneAppStore() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `احصل على Miko Crew لـ iPhone وiPad من App Store.`;
-      case "de":
-        return `Hol dir Miko Crew für iPhone und iPad im App Store.`;
-      case "es":
-        return `Consigue Miko Crew para iPhone y iPad en el App Store.`;
-      case "fr":
-        return `Téléchargez Miko Crew pour iPhone et iPad dans l’App Store.`;
-      case "ja":
-        return `iPhone・iPad 版の Miko Crew は App Store で入手できます。`;
-      case "ko":
-        return `iPhone 및 iPad용 Miko Crew는 App Store에서 받을 수 있어요.`;
-      case "pt-BR":
-        return `Baixe o Miko Crew para iPhone e iPad na App Store.`;
-      case "ru":
-        return `Установите Miko Crew для iPhone и iPad из App Store.`;
-      case "vi":
-        return `Tải Miko Crew cho iPhone và iPad trên App Store.`;
-      case "zh-Hans":
-        return `在 App Store 获取 iPhone 和 iPad 版 Miko Crew。`;
-      case "zh-Hant":
-        return `在 App Store 取得 iPhone 和 iPad 版 Miko Crew。`;
-      case "en-XA":
-        return `[Ĝéţ Ṁîķö Çŕéŵ ƒöŕ îÞĥöñé áñð îÞáð öñ ţĥé Åþþ Šţöŕé. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Get Miko Crew for iPhone and iPad on the App Store.‬`;
-    }
-    return `Get Miko Crew for iPhone and iPad on the App Store.`;
-  }
-  function settingsDevicesPanelPhoneGooglePlay() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `احصل على Miko Crew لهواتف Android من Google Play.`;
-      case "de":
-        return `Hol dir Miko Crew für Android-Telefone bei Google Play.`;
-      case "es":
-        return `Consigue Miko Crew para teléfonos Android en Google Play.`;
-      case "fr":
-        return `Téléchargez Miko Crew pour téléphones Android sur Google Play.`;
-      case "ja":
-        return `Android スマートフォン版の Miko Crew は Google Play で入手できます。`;
-      case "ko":
-        return `Android 휴대폰용 Miko Crew는 Google Play에서 받을 수 있어요.`;
-      case "pt-BR":
-        return `Baixe o Miko Crew para celulares Android no Google Play.`;
-      case "ru":
-        return `Установите Miko Crew для телефонов Android из Google Play.`;
-      case "vi":
-        return `Tải Miko Crew cho điện thoại Android trên Google Play.`;
-      case "zh-Hans":
-        return `在 Google Play 获取 Android 手机版 Miko Crew。`;
-      case "zh-Hant":
-        return `在 Google Play 取得 Android 手機版 Miko Crew。`;
-      case "en-XA":
-        return `[Ĝéţ Ṁîķö Çŕéŵ ƒöŕ Åñðŕöîð þĥöñéš öñ Ĝööĝļé Þļáý. ~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Get Miko Crew for Android phones on Google Play.‬`;
-    }
-    return `Get Miko Crew for Android phones on Google Play.`;
+    return `Scan this code with your Android phone’s camera to download Miko Crew.`;
   }
   function settingsDevicesPanelPhoneHaveApp() {
     switch (currentLanguage()) {
@@ -160035,33 +159973,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDevicesPhoneAppCodeLabel() {
     switch (currentLanguage()) {
       case "ar":
-        return `امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على App Store`;
+        return `امسح هذا الرمز لتنزيل Miko Crew لنظام Android`;
       case "de":
-        return `Scanne diesen Code mit der Kamera deines Telefons, um Miko Crew im App Store zu öffnen`;
+        return `Diesen Code scannen, um Miko Crew für Android herunterzuladen`;
       case "es":
-        return `Escanea este código con la cámara de tu teléfono para abrir Miko Crew en el App Store`;
+        return `Escanea este código para descargar Miko Crew para Android`;
       case "fr":
-        return `Scannez ce code avec l’appareil photo de votre téléphone pour ouvrir Miko Crew dans l’App Store`;
+        return `Scanner ce code pour télécharger Miko Crew pour Android`;
       case "ja":
-        return `スマートフォンのカメラでこのコードを読み取ると、App Store の Miko Crew が開きます`;
+        return `このコードを読み取って Android 用の Miko Crew をダウンロード`;
       case "ko":
-        return `휴대폰 카메라로 이 코드를 스캔해 App Store의 Miko Crew를 여세요`;
+        return `이 코드를 스캔하여 Android용 Miko Crew 다운로드`;
       case "pt-BR":
-        return `Escaneie este código com a câmera do celular para abrir o Miko Crew na App Store`;
+        return `Escaneie este código para baixar o Miko Crew para Android`;
       case "ru":
-        return `Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в App Store`;
+        return `Отсканируйте этот код, чтобы скачать Miko Crew для Android`;
       case "vi":
-        return `Quét mã này bằng camera điện thoại để mở Miko Crew trên App Store`;
+        return `Quét mã này để tải Miko Crew cho Android`;
       case "zh-Hans":
-        return `用手机相机扫描此二维码，在 App Store 打开 Miko Crew`;
+        return `扫描此二维码，下载 Android 版 Miko Crew`;
       case "zh-Hant":
-        return `用手機相機掃描這個條碼，在 App Store 開啟 Miko Crew`;
+        return `掃描此 QR 碼，下載 Android 版 Miko Crew`;
       case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Ṁîķö Çŕéŵ öñ ţĥé Åþþ Šţöŕé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ ţĥîš çöðé ţö ðöŵñļöáð Ṁîķö Çŕéŵ ƒöŕ Åñðŕöîð ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Scan this code with your phone’s camera to open Miko Crew on the App Store‬`;
+        return `‮Scan this code to download Miko Crew for Android‬`;
     }
-    return `Scan this code with your phone’s camera to open Miko Crew on the App Store`;
+    return `Scan this code to download Miko Crew for Android`;
   }
   function settingsDevicesPhoneCodeLabel() {
     switch (currentLanguage()) {
@@ -160093,37 +160031,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Scan this code inside Miko Crew on your phone‬`;
     }
     return `Scan this code inside Miko Crew on your phone`;
-  }
-  function settingsDevicesPhonePlayCodeLabel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على Google Play`;
-      case "de":
-        return `Scanne diesen Code mit der Kamera deines Telefons, um Miko Crew bei Google Play zu öffnen`;
-      case "es":
-        return `Escanea este código con la cámara de tu teléfono para abrir Miko Crew en Google Play`;
-      case "fr":
-        return `Scannez ce code avec l’appareil photo de votre téléphone pour ouvrir Miko Crew sur Google Play`;
-      case "ja":
-        return `スマートフォンのカメラでこのコードを読み取ると、Google Play の Miko Crew が開きます`;
-      case "ko":
-        return `휴대폰 카메라로 이 코드를 스캔해 Google Play의 Miko Crew를 여세요`;
-      case "pt-BR":
-        return `Escaneie este código com a câmera do celular para abrir o Miko Crew no Google Play`;
-      case "ru":
-        return `Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в Google Play`;
-      case "vi":
-        return `Quét mã này bằng camera điện thoại để mở Miko Crew trên Google Play`;
-      case "zh-Hans":
-        return `用手机相机扫描此二维码，在 Google Play 打开 Miko Crew`;
-      case "zh-Hant":
-        return `用手機相機掃描這個條碼，在 Google Play 開啟 Miko Crew`;
-      case "en-XA":
-        return `[Šçáñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö öþéñ Ṁîķö Çŕéŵ öñ Ĝööĝļé Þļáý ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Scan this code with your phone’s camera to open Miko Crew on Google Play‬`;
-    }
-    return `Scan this code with your phone’s camera to open Miko Crew on Google Play`;
   }
   function settingsDevicesPreferredAddress() {
     switch (currentLanguage()) {
@@ -247741,10 +247648,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesPanelCopyCommand,
     settingsDevicesPanelCopyLink,
     settingsDevicesPanelLinkLabel,
+    settingsDevicesPanelPhoneAndroidDownload,
     settingsDevicesPanelPhoneAppScan,
-    settingsDevicesPanelPhoneAppScanStores,
-    settingsDevicesPanelPhoneAppStore,
-    settingsDevicesPanelPhoneGooglePlay,
     settingsDevicesPanelPhoneHaveApp,
     settingsDevicesPanelPhoneHaveAppSay,
     settingsDevicesPanelPhoneLabel,
@@ -247758,7 +247663,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesPanelWorkOnly,
     settingsDevicesPhoneAppCodeLabel,
     settingsDevicesPhoneCodeLabel,
-    settingsDevicesPhonePlayCodeLabel,
     settingsDevicesPreferredAddress,
     settingsDevicesReachedTailscaleAs,
     settingsDevicesRemoveAway,
@@ -254823,10 +254727,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesPanelCopyCommand": [],
     "settingsDevicesPanelCopyLink": [],
     "settingsDevicesPanelLinkLabel": [],
+    "settingsDevicesPanelPhoneAndroidDownload": [],
     "settingsDevicesPanelPhoneAppScan": [],
-    "settingsDevicesPanelPhoneAppScanStores": [],
-    "settingsDevicesPanelPhoneAppStore": [],
-    "settingsDevicesPanelPhoneGooglePlay": [],
     "settingsDevicesPanelPhoneHaveApp": [],
     "settingsDevicesPanelPhoneHaveAppSay": [],
     "settingsDevicesPanelPhoneLabel": [],
@@ -254840,7 +254742,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesPanelWorkOnly": [],
     "settingsDevicesPhoneAppCodeLabel": [],
     "settingsDevicesPhoneCodeLabel": [],
-    "settingsDevicesPhonePlayCodeLabel": [],
     "settingsDevicesPreferredAddress": [],
     "settingsDevicesReachedTailscaleAs": ["name"],
     "settingsDevicesRemoveAway": ["device", "state"],

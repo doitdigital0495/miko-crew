@@ -490,6 +490,9 @@ jobs:
     if: ${{ needs.resolve.outputs.mode == 'build' && github.ref == 'refs/heads/main' && github.repository == 'doitdigital0495/miko-crew' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      # GitHub only lists draft releases to an identity with push access.
+      contents: write
     outputs:
       sha256: ${{ steps.verify.outputs.sha256 }}
     env:
@@ -538,6 +541,8 @@ jobs:
           apk="$out/$name"
           gh api -H 'Accept: application/octet-stream' "repos/$REPOSITORY/releases/assets/$asset" > "$apk"
           node scripts/fork-release.ts check-android --apk "$apk" --version "$VERSION" --certificate "$EXPECTED_CERTIFICATE" --mapping "$inputs/mapping.txt"
+          node scripts/android-alignment.ts "$apk"
+          python3 -m unittest discover -s infra/android-signing -p test_compare_apks.py
           python3 infra/android-signing/compare-apks.py "$inputs/unsigned.apk" "$apk"
           echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 

@@ -28,7 +28,7 @@ import type { SomeoneHere } from "./someoneHere";
  * The phone sender (docs/phone-push.md): beside the Mac's own notifications,
  * a second `CardNotifier` hands it the same card-worthy moments, and it seals
  * each one for every paired phone that asked for pushes and posts it to
- * Miko Crew's relay, which wakes the phone through Apple. Only the phone's
+ * the private home relay, which sends the alert to Android through FCM. Only the phone's
  * own key opens what it posts: the relay reads a grant, a push address and
  * sealed bytes, never a card's words. To a phone that takes withdrawals it
  * also posts which of the cards it pushed were since seen or left the

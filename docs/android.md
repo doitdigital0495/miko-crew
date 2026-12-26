@@ -1,6 +1,7 @@
 # Miko Crew on Android
 
-Android is the fork's supported phone app. The retained iOS source serves compatibility work and isolated tests, not the fork's live phone route.
+Android is the fork's supported phone app.
+The retained iOS source serves compatibility work and isolated tests, not the fork's live phone route.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
 The parity ledger at the end of this page names, for every part of the iPhone's check, its Android journey or the phase that builds it.
@@ -332,7 +333,7 @@ Update asks first, naming the running work that finishes before the restart; a p
 
 A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed for that phone (`docs/phone-push.md`, "An Android phone").
 The app carries `firebase-messaging` alone, with no Analytics: its public Firebase config is in `res/values/firebase.xml`, as the google-services plugin would write it, so Firebase starts with no network call, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
-Before cutting a release, restrict the API key to package `com.mikocrew.app`, the private release signing certificate and the Firebase Installations and FCM registration APIs.
+Before cutting a release, restrict the API key to package `com.mikocrew.app`, the private release signing certificate’s SHA-1 fingerprint and the Firebase Installations and FCM Registration APIs.
 The home relay is private to the tailnet; a phone using in-app Tailscale reaches it through its existing SOCKS socket and still verifies HTTPS.
 A development APK with no owned Firebase configuration can join but does not register for alerts.
 
@@ -469,23 +470,34 @@ It takes no time from the phone Macs, and Android jobs never go to their queues.
 `android/**` stays out of the desktop's branch check and `main`'s full check, as `ios/**` does.
 The swept batch runs the logic tests and pictures when a batch member changes `android/` or a phone generator; journeys stay on request.
 How a task requests it and how its journeys are chosen is `docs/testing.md`'s, "The Android check on request".
-For a no-secret hosted preflight, manually dispatch `android.yml` with `hosted_preflight` on. It verifies boot, installation and the installed app's Google Play services status before running the push journey against its local stand-in. The hosted runner does not join the tailnet or reach the real relay; only a phone on that network can prove real FCM delivery, withdrawal and notification after a relay restart.
+For a no-secret hosted preflight, manually dispatch `android.yml` with `hosted_preflight` on.
+It verifies boot, installation and the installed app's Google Play services status before running the push journey against its local stand-in.
+The hosted runner does not join the tailnet or reach the real relay; only a phone on that network can prove real FCM delivery, withdrawal and notification after a relay restart.
 
 ## Fork releases
 
-**App change.** The home feed serves the privately signed APK at `/android/miko-crew.apk` over the tailnet. The Android package is `com.mikocrew.app`.
-It installs beside the older app; join again once in the new app. Later APKs install over the new app and keep its join when their package and certificate match and the version code increases.
-Settings → Devices and `infinitary link --phone` offer the same APK. The fork does not offer an iPhone join or an App Store link.
+**App change.**
+The home feed serves the privately signed APK at `/android/miko-crew.apk` over the tailnet.
+The Android package is `com.mikocrew.app`.
+It installs beside the older app; join again once in the new app.
+Later APKs install over the new app and keep its join when their package and certificate match and the version code increases.
+Settings → Devices and `infinitary link --phone` offer the same APK.
+The fork does not offer an iPhone join or an App Store link.
 
-**Repo rule.** The Play workflow is reserved for the upstream repository. The fork never supplies a Play upload key.
+**Repo rule.**
+The Play workflow is reserved for the upstream repository.
+The fork never supplies a Play upload key.
 `fork-release.yml` builds an unsigned, non-debuggable R8 release APK on a hosted runner.
 `androidVersionCode` makes the Android version increase with the fork release version (`0.8.19-alpha.9001` is 8019001).
 The workflow checks native 16 KB alignment, runs the Android checks and exercises an in-place update on an emulator.
-The update job signs the unsigned release bytes and the version-1 debug test app with the same disposable certificate. It then joins the test home, installs the release APK over the first and checks that Home and Tasks still open without joining again.
+The update job signs the unsigned release bytes and the version-1 debug test app with the same disposable certificate.
+It then joins the test home, installs the release APK over the first and checks that Home and Tasks still open without joining again.
 Dry-run bundles contain only the disposable-signed APK and cannot be published.
-After the Android checks and update pass in a dry run, the release operator uses the dedicated offline signer on its unsigned artifact (`infra/android-signing/README.md`). The build from `main` accepts the result only when its certificate and ZIP payload match the expected release certificate and its own checked unsigned APK.
+After the Android checks and update pass in a dry run, the release operator uses the dedicated offline signer on its unsigned artifact (`infra/android-signing/README.md`).
+The build from `main` accepts the result only when its certificate and ZIP payload match the expected release certificate and its own checked unsigned APK.
 The release workflow verifies the unsigned input digest, the signed output's package, version, certificate and non-debuggable flag, and that the unsigned build kept its R8 mapping.
-Assembly verifies the signed APK digest, then lists `miko-crew-<version>-android.apk` in the manifest and `SHA256SUMS`, outside the downloads archive. The home mirror verifies both before replacing the served file.
+Assembly verifies the signed APK digest, then lists `miko-crew-<version>-android.apk` in the manifest and `SHA256SUMS`, outside the downloads archive.
+The home mirror verifies both before replacing the served file.
 
 The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check").
 

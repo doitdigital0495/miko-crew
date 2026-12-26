@@ -5,7 +5,8 @@ Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("o
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
 Which policy applies depends on the build.
 A Miko Crew release build (the fork, `BRAND_DETACHED`) is covered by the repository's own `PRIVACY.md`, and the fork's services are named there.
-Miko Crew's own policy at [getinfinitary.com/privacy/](https://getinfinitary.com/privacy/) covers the upstream Miko Crew build and the upstream services the fork still uses: the phone alert relay, the GitHub sign-in app and the App Store link.
+The upstream [privacy policy](https://getinfinitary.com/privacy/) covers the upstream build and its GitHub sign-in app.
+The fork's Android alerts pass through its private home relay and its own Firebase project, as its `PRIVACY.md` describes.
 Settings → General → Sharing on the computer and Settings → General on the phone link the policy of the build they run (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`, which names the fork's `PRIVACY.md`); each policy is published in English only.
 It does not cover Contribution, which stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.

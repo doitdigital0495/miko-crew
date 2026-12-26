@@ -14,7 +14,7 @@ Running as another user on this computer runs work with sign-ins of its own, and
 Like every user on the computer, it can read files in the person's home folder outside private folders such as Desktop and Documents, and the tab says so (`AddAMac.prompt.md`).
 Adding a computer changes nothing by itself.
 Every computer on the list can act as the person, the same as this computer, so the person adds only their own computers.
-The iPhone and iPad app joins the same list as a phone, never runs work, and initially reads only (`PhoneView.prompt.md`).
+The Android app joins the same list as a phone, never runs work, and initially reads only (`PhoneView.prompt.md`).
 A computer added before every computer could do both keeps what it could do - only controlling, or only running work - until it is added again; its row reads as a computer that controls or as a computer that runs work.
 
 **Your first mates** (the captain's ask: "let's plan a similar functionality on desktop app", after the phone's).
@@ -65,7 +65,7 @@ A mono line too long for the row wraps between its parts; only a part wider than
 Out of reach, the status reads "out of reach since 14:02"; a user who has not logged in since a restart reads "not logged in since this computer restarted" (`RunsOn.prompt.md` has their feed lines).
 A phone or a Mac that only controls reads "seen just now" while it answers.
 The box's foot is the `ConnectChips` row shape: the micro label `ADD` and three chips, "+ A computer", "+ A phone" and "+ Running as another user".
-A phone opens the two-step scan-code panel described in `PhoneView.prompt.md`: a code for the App Store listing, beside one for Google Play once Miko Crew is listed there, then the pairing code.
+A phone opens the two-step scan-code panel described in `PhoneView.prompt.md`: one code for the private Android APK, then the separate pairing code.
 Every build shows all three chips, installed and development alike.
 
 **The row** (INF-5506's approved plan: "the calmest row, and each of these actions takes one more click to reach").

@@ -185,11 +185,11 @@ async function main() {
       if (row?.standby) await forwardStandby(control, running);
       const code = await running;
       if (hostedPreflight) {
-        const installed = adb("shell", "pm", "path", PACKAGE).trim();
-        if (!installed.startsWith("package:")) throw new Error(`The emulator did not install ${PACKAGE}.`);
-        console.log(`The package manager lists ${PACKAGE}.`);
         const status = adb("logcat", "-d", "-s", "MikoHostedPreflight:I");
         console.log(status.trim());
+        if (!status.includes(`Installed package: ${PACKAGE}`)) {
+          throw new Error(`Instrumentation did not verify the installed package ${PACKAGE}.`);
+        }
         if (!status.includes("Google Play services availability: SUCCESS")) {
           throw new Error("The installed app did not confirm Google Play services availability.");
         }
