@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "agents-md-trim-memory-check",
+      "reason": "Shorten the project's agent instructions so the size check on main passes; only the project's documents change."
+    }
+  ]
+}
