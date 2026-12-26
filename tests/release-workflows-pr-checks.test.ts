@@ -352,7 +352,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           },
         ),
       );
-      const fullSweep = ["unit-tests", "browser-sweep", "integration-tests", "probe-tests"].includes(id);
+      const fullSweep = [
+        "unit-tests",
+        "browser-sweep",
+        "integration-tests",
+        "probe-tests",
+      ].includes(id);
       // A request reaches no change's tests; its sweep runs them all.
       // journeys-list runs on an internal pull request; a batch's and an outside contributor's are skipped where that job's own condition is tested.
       const runs = fullSweep
