@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-integrations-service",
+      "reason": "The integrations service is split into smaller files along its owners; what it does is unchanged."
+    }
+  ]
+}

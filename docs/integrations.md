@@ -34,7 +34,7 @@ Discovery gives each row's reference as `connection` (the roster, `show`), and a
 ## Names
 
 A name is how the person, the first mate and the crew reach a connection, so the service is the one owner of every name and id (INF-946, piece 2; the captain's approval extends INF-882's rule to every kind).
-Within the service, `connectionNames.ts` holds pending names, repairs clashes and compares names for lookups; connection references are reconciled by `connectionRows.ts`.
+Within the service, `connectionNames.ts` holds pending names, repairs clashes and compares names for lookups; connection references are reconciled by `connectionRows.ts`, and `nameRefusals.ts` words the refusal of a taken name and the answer to an unknown one.
 Names compare ignoring case and surrounding spaces, and one compared form belongs to one holder: a row's name, a row's id, a name or id an addition or sign-in is waiting on, or a reserved identity's names while it is signed out.
 A kind with one connection declares its identity (`IntegrationBinding.identity`): GitHub and Google do, so their id, default name and saved custom name stay theirs even while signed out.
 Adding, signing in, renaming and restoring a default name all run the same check, and a new name that another holds is refused in words; so is a name shaped like a reference.
@@ -226,7 +226,7 @@ What the fence does not close, and how each way out stands, is in [Google data f
 ## A reader's integrations
 
 An unsafe data reader has no shell, so it lists and calls integrations through two typed tools served to it alone, `integrations` and `use_integration` (`src/core/pi/integrationTools.ts`), on both kinds of model session (`docs/agents-reach.md`, "An unsafe data reader").
-They reach the same service as every task (`IntegrationsService.forReader`), with the same Off switch, input check and grants, and three rules of the reader's own:
+They reach the same service as every task (`IntegrationsService.forReader`, built in `readerIntegrations.ts`), with the same Off switch, input check and grants, and three rules of the reader's own:
 
 - A read runs at once only when the captain saved it at Always allow and its connection is not an MCP server, whose read-only mark is the server's own claim.
   A place that asks itself starts its reads at allow with no choice of the captain's (Google asks), and that start runs no reader's read: only the captain's own Always allow does.

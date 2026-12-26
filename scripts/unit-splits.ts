@@ -11,7 +11,10 @@
  * that name only the file it left included.
  */
 export const SPLIT_FROM: Readonly<Record<string, string>> = {
+  "src/core/integrations/nameRefusals.ts": "src/core/integrations/service.ts",
   "src/core/integrations/panelIntegrations.ts": "src/core/integrations/service.ts",
+  "src/core/integrations/readerIntegrations.ts": "src/core/integrations/service.ts",
+  "src/core/integrations/rowFence.ts": "src/core/integrations/service.ts",
   "src/core/integrations/signInWait.ts": "src/core/integrations/service.ts",
   "src/core/integrations/providers/mcp/mcpLink.ts":
     "src/core/integrations/providers/mcp/mcpIntegration.ts",
