@@ -290,7 +290,7 @@ import PhoneTestIdentity
         let watch = Watch(session)
         session.start()
         try await inReach(session, watch, within: 30)
-        _ = try await home("hold-card-action", ["channel": PhoneCardRequest.past.rawValue])
+        _ = try await home("hold-card-action", ["channel": PhoneCardRequest.past.rawValue, "silent": true])
         let asked = watch.now
         let read = Task { try? await session.ask(.past, [.string("no-such-held-card")]) }
         _ = try await home("card-action-held")

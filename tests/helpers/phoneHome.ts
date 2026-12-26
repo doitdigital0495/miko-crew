@@ -8,6 +8,7 @@ import { type PairedDevice, RELOAD_READS, startConnection } from "@core/connecti
 import { type JournalEntry, replayBytes, replayOf } from "@core/connection/journal";
 import { claimLink } from "@core/devices/dial";
 import { createKeyIdentity } from "@core/devices/identity";
+import type { CoreEventBus, CoreEventSink } from "@core/events";
 import { absentKeychain } from "@core/host";
 import { startCore } from "@core/index";
 import type { CardService } from "@core/orchestrator/cardService";
@@ -377,6 +378,7 @@ export async function startPhoneHome(
     | {
         channel: string | string[];
         from: number;
+        silent: boolean;
         entered: ReturnType<typeof cardBarrier>;
         released: ReturnType<typeof cardBarrier>;
       }
@@ -601,6 +603,15 @@ export async function startPhoneHome(
       total += answerBytes(await core.dispatch(read, read === "miko:tasks:board" ? board : []));
     return total;
   };
+  // A silent hold keeps this computer's own news back too, in its order: its allowance reading, every five
+  // minutes, would otherwise reach a phone that a stuck computer sends nothing.
+  const phoneEvents = Object.assign(Object.create(core.events) as CoreEventBus, {
+    subscribe: (sink: CoreEventSink) =>
+      core.events.subscribe((channel, payload) => {
+        if (cardHold?.silent) void cardHold.released.promise.then(() => sink(channel, payload));
+        else sink(channel, payload);
+      }),
+  });
   const connect = (
     protocolVersion = PROTOCOL_VERSION,
     sceneSupport = true,
@@ -692,7 +703,7 @@ export async function startPhoneHome(
         if (typeof lost === "number") await new Promise((resolve) => setTimeout(resolve, lost));
         return result;
       },
-      events: core.events,
+      events: phoneEvents,
       devices,
       port,
       address: [],
@@ -2322,11 +2333,16 @@ export async function startPhoneHome(
         // INF-499 #9: hold the real request before dispatch so a competing input has an observable window.
         // INF-2553: any change channel may be held (a card choice by default), so the phone's prediction shows
         // while its request is still out. A card file's hold may start `from` an offset, its third argument.
+        // A `silent` hold is a stuck computer: it sends the phone nothing at all until the release.
         case "POST hold-card-action": {
           const said = await controlBody(request);
-          const asked = JSON.parse(said || "{}") as { channel?: string | string[]; from?: number };
-          const { channel = "miko:cards:act", from = 0 } = asked;
-          cardHold = { channel, from, entered: cardBarrier(), released: cardBarrier() };
+          const asked = JSON.parse(said || "{}") as {
+            channel?: string | string[];
+            from?: number;
+            silent?: boolean;
+          };
+          const { channel = "miko:cards:act", from = 0, silent = false } = asked;
+          cardHold = { channel, from, silent, entered: cardBarrier(), released: cardBarrier() };
           result = { ok: true };
           break;
         }
