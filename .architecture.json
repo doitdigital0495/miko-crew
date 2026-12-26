@@ -81,6 +81,12 @@
       "group": "Home services"
     },
     {
+      "name": "offline APK signer",
+      "path": "infra/android-signing/bridge",
+      "about": "A separate Linux account signs an APK from a fixed staging slot without giving release workflows the key",
+      "group": "Home services"
+    },
+    {
       "name": "runbooks",
       "path": "resources/runbooks",
       "about": "Bundled guidance the crew reads",
@@ -422,6 +428,11 @@
       "from": "push relay",
       "to": "Firebase Cloud Messaging",
       "why": "sends sealed cards, withdrawals and grants to Android"
+    },
+    {
+      "from": "core",
+      "to": "offline APK signer",
+      "why": "Secrets hands the release key to an approved broker, which crosses accounts over a pipe"
     },
     {
       "from": "android",

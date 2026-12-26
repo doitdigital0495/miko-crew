@@ -1,10 +1,35 @@
 # Android release signing
 
-Keep the private certificate on a dedicated signing account outside GitHub Actions. Do not register that account as a runner for the public repository. All jobs in the fork Android release lane are hosted; they read only the signed APK and the public certificate fingerprint. A `dry-run` signs both update journey inputs with a disposable key and never creates a release draft.
+Keep the release key in Secrets and on the dedicated Linux signing account, never in the release workflow or on a runner account.
+The signed APK and the public certificate fingerprint are the only outputs the release workflow needs.
+A `dry-run` uses a disposable key for its emulator update and never creates a release draft.
 
-1. Record the release certificate SHA-256 as the `MIKO_ANDROID_SIGNER_SHA256` repository variable, without colons and in lowercase. Never reuse the repository's public debug certificate. Restrict Firebase to the release package and certificate before the production APK is installed.
-2. Deliver a JSON bundle with the base64 PKCS #12 store (`pkcs12`, alias `release`) and its `password` to `node infra/android-signing/key.mjs store` on the isolated signing account through Secrets as `MIKO_ANDROID_SIGNING_KEY`. Back it up in Secrets; all releases keep the same certificate.
-3. Run `fork-release.yml` in `dry-run` from the exact source to be released, with the intended version. After Android checks and the emulator update pass, fetch its `android-release-unsigned` artifact and verify its recorded SHA-256. Sign `unsigned.apk` on the isolated account with `node infra/android-signing/key.mjs sign APK_SIGNER INPUT_APK OUTPUT_APK`. Use only the reviewed signer and Android SDK tools. The signed file is not sent by the signer.
-4. From an authorized release operator account, stage the output as the single `miko-crew-<version>-android.apk` asset of a **draft** `android-input-<version>` release targeting the exact source commit. Never publish this staging draft. Dispatch `build` for the same source and version. The job verifies the certificate, package and version and compares the ZIP payload to its checked unsigned build; any difference blocks the release draft. Delete the staging draft after the assembled release draft has been verified.
+## Set up the isolated signer
 
-The `publish` mode still checks the assembly run and all its required jobs. A staged APK alone does not publish a release or make the home feed move.
+The administrator provisions the exact files and account in [the signer bridge](bridge/README.md) before any key moves.
+Use a separately reviewed installation and prove the policy with a disposable key first.
+The release key bundle is JSON with the base64 PKCS #12 store (`pkcs12`, alias `release`) and its printable ASCII `password`.
+Keep the bundle in Secrets as `MIKO_ANDROID_SIGNING_KEY`; the reviewed broker is the only recipient for that value.
+Do not put the value in a command, repository, workflow, chat, shell assignment, or ordinary file transfer.
+The signer refuses another intake over an existing bundle so updates cannot silently switch certificates.
+
+Record the public certificate SHA-256 as the `MIKO_ANDROID_SIGNER_SHA256` repository variable, without colons and in lowercase.
+Never reuse the repository's public debug certificate.
+Restrict Firebase to the release package and certificate before installing a release APK.
+
+## Prepare a release
+
+1. Run `fork-release.yml` in `dry-run` from the exact source to be released, with the intended version.
+   After Android checks and the emulator update pass, fetch its `android-release-unsigned` artifact and verify its recorded SHA-256.
+2. Stage that one `unsigned.apk` in `/var/lib/miko-android-signing/in/unsigned.apk` as the authorized operator, with read access for the signer (for example mode `0644`).
+   Run `/usr/bin/sudo -n -u miko-android-signer -g miko-android-signer -- /usr/local/libexec/miko-android-signing/sign`.
+   It signs the fixed input and verifies the result before placing it at `/var/lib/miko-android-signing/out/signed.apk`.
+   Recheck the public certificate and exact payload before taking the output; an unsuccessful attempt can leave the previous output in place.
+3. As the authorized release operator, stage the output as the single `miko-crew-<version>-android.apk` asset of a **draft** `android-input-<version>` release targeting the exact source commit.
+   Never publish this staging draft.
+   Dispatch `build` for the same source and version.
+   The job verifies the certificate, package, version, alignment and ZIP payload against its checked unsigned build; any difference blocks the release draft.
+   Delete the staging draft after the assembled release draft has been verified.
+
+The `publish` mode still checks the assembly run and all its required jobs.
+A staged APK alone does not publish a release or make the home feed move.

@@ -1,4 +1,4 @@
-// The existing home collector writes to the configured Loki receiver. Deploy this alongside its other journal sources.
+// Bind to an approved Loki receiver before installing this alongside the collector's other journal sources.
 loki.source.journal "miko_phone_relay" {
   matches    = "SYSLOG_IDENTIFIER=miko-phone-relay"
   labels     = { service_name = "miko-phone-relay" }
