@@ -11,6 +11,7 @@ import {
   languageProblems,
   readSiteLanguages,
   type SiteLanguages,
+  stamped,
 } from "../scripts/docs-site-languages.ts";
 
 /**
@@ -130,11 +131,19 @@ describe("the docs site's languages check", () => {
 
   // Every language shows the English page's recording and poster (docs/docs-site.md, "Videos").
   it("refuses a page whose video names another file or poster than the English page's", () => {
-    const name = pageWith(/<video\s[^>]*poster="/);
-    expect(problemsOf(site, name)).toEqual([]);
+    // The compatibility recording remains on disk without putting the old join instructions back on the site.
+    const name = "iphone-and-ipad.md";
+    const video =
+      '<video src="/videos/join-your-computer.mp4" poster="/videos/join-your-computer.webp" controls preload="none" playsinline></video>';
+    const english = `${site.english.get(name)}\n${video}\n`;
+    const withVideo = (edit: (tag: string) => string) => ({
+      ...withPage(name, (text) => stamped(`${text}\n${edit(video)}\n`, english)),
+      english: new Map(site.english).set(name, english),
+    });
+    expect(problemsOf(withVideo((tag) => tag), name)).toEqual([]);
     for (const attribute of ["src", "poster"]) {
-      const moved = withPage(name, (text) =>
-        text.replace(new RegExp(`(<video\\b[^>]*\\s${attribute}=")[^"]*"`), '$1/videos/elsewhere"'),
+      const moved = withVideo((tag) =>
+        tag.replace(new RegExp(`(\\s${attribute}=")[^"]*"`), '$1/videos/elsewhere"'),
       );
       expect(problemsOf(moved, name).join("\n")).toContain("its pictures and videos");
     }
