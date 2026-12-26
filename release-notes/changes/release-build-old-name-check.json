@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "release-build-old-name-check",
+      "reason": "Let a release build's package check accept the published release-note ids and picture names; only how the project is built changes."
+    }
+  ]
+}

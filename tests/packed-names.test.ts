@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isMainModule, namesInPackage } from "../scripts/packed-names.ts";
@@ -84,6 +84,34 @@ it("reads a Windows program's version details, which are two bytes a letter", ()
   ]);
   const file = join(folder({ "setup.exe": details }), "setup.exe");
   expect(refused(file)).toEqual(["setup.exe: Infinitary"]);
+});
+
+// A release build's catalog lists every published note, which a pull request's build does not.
+it("allows the published note ids and picture names in the packed release notes, and only those", () => {
+  const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+  const released: string[] = readdirSync("release-notes/releases").flatMap(
+    (file) => read(join("release-notes/releases", file)).entryIds,
+  );
+  const unreleased: string[] = readdirSync("release-notes/changes").flatMap(
+    (file) =>
+      read(join("release-notes/changes", file)).entries?.map((entry: { id: string }) => entry.id) ??
+      [],
+  );
+  const pictures = readdirSync("release-notes/pictures");
+  const published = [...new Set([...released, ...unreleased, ...pictures])].filter((name) =>
+    name.includes("infinitary"),
+  );
+  expect(published).toContain("reset-infinitary");
+  const catalog = (names: string[]) =>
+    folder({ "resources/release-notes.json": JSON.stringify(names) });
+  expect(refused(catalog(published))).toEqual([]);
+
+  expect(
+    refused(catalog(["reset-infinitary-again", "reset-infinitary.jpg", "Reset Infinitary"])),
+  ).toHaveLength(3);
+  expect(
+    refused(folder({ "resources/other.json": JSON.stringify(["reset-infinitary"]) })),
+  ).toHaveLength(1);
 });
 
 // Both from a Windows package built from this source, which the check refused.
