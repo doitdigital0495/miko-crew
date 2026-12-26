@@ -13,15 +13,8 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
 - Production-quality **Electron** desktop app.
 - **Local-only.**
   No SaaS, no hosted backend, no account system of ours.
-  Two services of ours carry the person's work,
-  both sealed:
-  the share service,
-  reached only when the person shares a card as a link (INF-14427,
-  `docs/card-links.md`),
-  and the card-push relay (captain-approved 2026-11-17,
-  INF-4774's direction A):
-  reached only for a paired phone that asked for pushes,
-  it forwards cards sealed so only that phone can read them (`docs/phone-push.md`).
+  The share service carries sealed cards only when the person shares a card as a link (`docs/card-links.md`).
+  The private home relay forwards sealed card alerts to the fork's Firebase project for paired Android phones that asked for notifications. The relay and Firebase cannot read the cards (`docs/phone-push.md`).
   Outbound network is limited to:
   the vendor’s installer and its downloads on the person’s Install Claude Code or Install Codex CLI click (`docs/subscriptions-tab.md`),
   first-party provider APIs (via Pi,
@@ -97,10 +90,7 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
   or Grok Voice at `openrouter.ai/api/alpha/realtime` with the OpenRouter account's key,
   which passes it on to xAI.
   It carries the person's speech, the card in front's title, words and choices, and the first mate's replies; nothing reaches any of them on a default install.
-  Card pushes reach `push.getinfinitary.com` with a phone's push address,
-  its relay grant and the card sealed under that phone's own key,
-  only while a paired phone has asked for them,
-  which it does only while its own notification setting is on, and only while the Notifications switch is on (`docs/phone-push.md`).
+  The home sends the paired Android phone's push address, relay grant and sealed card to its own tailnet relay, only while the phone asked for alerts and the Notifications switch is on (`docs/phone-push.md`).
   While built-in Tailscale is turned on (off by default, INF-9620), each computer (Settings -> Devices, `infinitary-<computer>`) and phone (`docs/ios.md`) reaches Tailscale's coordination server, its relays (DERP), and its certificate authority for its own embedded Tailscale device, with Tailscale log upload compiled out (`ts_omit_logtail`).
   No other program's GitHub sign-in is ever read.
   A project kept on this Mac reaches no host.

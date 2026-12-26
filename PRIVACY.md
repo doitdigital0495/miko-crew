@@ -17,12 +17,12 @@ This statement covers Miko Crew's release builds from this repository. Miko Crew
 - **Diagnostics.** The app has a Diagnostics switch for anonymous usage events. Whether any leave depends on the destination the running app resolves: one set when the build was made, or one set in the app's environment at launch. With no destination, or with the `INFINITARY_TELEMETRY` setting turned off, nothing leaves. Miko Crew's own release builds are meant to have no built-in destination, and Settings, Sharing shows the one in effect. The events go to that destination's operator, who is not necessarily this project. Both a host and a site ID must be set.
 - **Reports from a phone.** **Report**, on a card or a first mate's reply on a paired Android phone, iPhone or iPad, sends what you chose: the reason, whether it was a card or a reply, whether the first mate or a crewmate wrote it, the model provider, the kind of phone or tablet and the app version, under a random ID made for that report. It never sends the words or your work. It goes to the same destination as Diagnostics, even with the Diagnostics switch off; with no destination, or with Diagnostics turned off by an administrator's policy, nothing is sent.
 - **Starter models.** At startup and about once a day the app reads the default model levels from the home feed. It sends no account, model choice or install ID with this request.
+- **Android notifications.** If you turn them on, your first mate sends sealed notification data to the private relay on the home computer. The relay uses Google Firebase Cloud Messaging to reach your Android phone. The relay and Google see the delivery token, but only your phone can open the notification.
 
 ## Services that still run on Infinitary's side
 
 For now, Miko Crew keeps using these services of Infinitary Labs, Inc.:
 
-- **Phone notifications.** If you turn them on for a paired phone, each notification is sealed under that phone's key, so the relay that forwards it cannot read it.
 - **GitHub sign-in.** The app's GitHub sign-in uses Infinitary Labs' GitHub app. Your sign-in goes between your computer and GitHub; the app's maker never receives it.
 
 ## Questions

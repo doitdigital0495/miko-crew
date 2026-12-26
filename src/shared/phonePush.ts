@@ -1,4 +1,5 @@
 import { z } from "zod";
+import releaseSource from "../../packaging/release-source.json" with { type: "json" };
 import { KEY_TEXT_PATTERN } from "./devices";
 
 /**
@@ -8,8 +9,10 @@ import { KEY_TEXT_PATTERN } from "./devices";
  * cannot read.
  */
 
-/** Where a computer posts every card push: Miko Crew's relay (docs/architecture.md §1). */
-export const PHONE_PUSH_RELAY = "https://push.getinfinitary.com/v1/push";
+/** The home feed's tailnet host serves alerts on a separate, private HTTPS listener. */
+const relayUrl = new URL("/v1/push", releaseSource.downloadBase);
+relayUrl.port = "8443";
+export const PHONE_PUSH_RELAY = relayUrl.href;
 
 /**
  * Where a computer posts a withdrawal, beside `PHONE_PUSH_RELAY` on the same

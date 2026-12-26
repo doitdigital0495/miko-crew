@@ -1,6 +1,21 @@
 ---
+source:
+  start:
+    "a5068cc8e3a43efa"
+  "#on-a-mac":
+    "528be53e1395767f"
+  "#on-linux":
+    "fde4398c6d62f791"
+  "#on-windows":
+    "225b8caebdb39382"
+  "#on-android":
+    "1c48a3f0687b7ddf"
+  "#what-you-need":
+    "d6255e0fa569bf02"
+  "#your-first-launch":
+    "d2ffca160c1f3265"
 title: Установка
-description: Скачайте стабильную версию Miko Crew для Mac, Linux или Windows или установите её на iPhone и iPad из App Store.
+description: Установите Miko Crew на Mac, Linux, Windows или Android.
 ---
 
 Скачайте стабильную версию Miko Crew для [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) или [Windows](https://getinfinitary.com/downloads/#windows).
@@ -43,10 +58,9 @@ Miko Crew для Windows — экспериментальная версия.
 Miko Crew держит команды вашего экипажа под ограничением памяти, которое оставляет место приложению и рабочему столу.
 Когда команда просит память сверх этого ограничения, Windows отказывает ей, и команда может завершиться ошибкой нехватки памяти вместо того, чтобы занять всю память компьютера; член экипажа, чья это была команда, узнаёт об этом и решает, что делать.
 
-## На iPhone и iPad {#on-iphone-and-ipad}
+## На Android {#on-android}
 
-Установите Miko Crew для iPhone и iPad из [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Как подключиться к своему компьютеру, читайте на странице [iPhone и iPad](/ru/iphone-and-ipad/).
+[Miko Crew на Android](/ru/iphone-and-ipad/)
 
 ## Что понадобится {#what-you-need}
 

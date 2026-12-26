@@ -64,7 +64,8 @@ import {
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
-const PACKAGE = "com.getinfinitary.app";
+const PACKAGE = "com.mikocrew.app";
+const hostedPreflight = process.env.ANDROID_HOSTED_PREFLIGHT === "true";
 
 /**
  * The ports an `infinitary://join` link and a control address name, which the emulator must reach at 127.0.0.1: the
@@ -454,6 +455,13 @@ export function shapeArguments(shape: AndroidShape, deviceControl: string): Reco
 async function main() {
   const classes = (process.argv[2] ?? "").split(",").filter(Boolean);
   if (classes.length === 0) throw new Error("usage: node scripts/android-journeys.ts <class>[,<class>...]");
+  if (hostedPreflight) {
+    if (adb("shell", "getprop", "sys.boot_completed").trim() !== "1") {
+      throw new Error("Android did not report boot completion.");
+    }
+    console.log("Android emulator reported boot completion.");
+    adb("logcat", "-c");
+  }
   const building = Date.now();
   const rowOf = (testClass: string): AndroidPartRow | undefined => ANDROID_PARTS.find((part) => part.test === testClass);
   const { PHONE_TEST_HOME: _, ...homeless } = process.env;
@@ -530,11 +538,24 @@ async function main() {
       const follow = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""]
         .filter(Boolean)
         .map((path) => ({ control, path }));
-      const deviceArguments = { joinLink: link, control, ...shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`) };
+      const deviceArguments = {
+        joinLink: link, control, ...shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`),
+        ...(hostedPreflight ? { hostedPreflight: "true" } : {}),
+      };
       watch = watchLink();
       const kept = classResults(testClass);
       const run = { testClass, arguments: deviceArguments, ports: [...new Set(ports)], follow };
       const code = await runOnDevice(testClass, run, watch, kept, scratch);
+      if (hostedPreflight && code === 0) {
+        const installed = await adbThroughDrop(watch, "shell", "pm", "path", PACKAGE);
+        if (!installed.trim().startsWith("package:")) throw new Error(`The emulator did not install ${PACKAGE}.`);
+        console.log(`The package manager lists ${PACKAGE}.`);
+        const status = await adbThroughDrop(watch, "logcat", "-d", "-s", "MikoHostedPreflight:I");
+        if (!status.includes("Google Play services availability: SUCCESS")) {
+          throw new Error("The installed app did not confirm Google Play services availability.");
+        }
+        console.log(status.trim());
+      }
       const watched = await watch.stop();
       recordPass(testClass, code);
       const unfinished = runUnfinished(testClass, keptReports(kept));

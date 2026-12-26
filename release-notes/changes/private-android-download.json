@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "private-android-download",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Download Miko Crew for Android from your home computer",
+      "body": "Settings and the phone link command point to the Android download on the private network. The new app installs beside the older app and needs one new join. Alerts use the home relay and stay sealed for the phone. This fork no longer joins iPhones or iPads.",
+      "picture": {
+        "dark": "private-android-download-dark.webp",
+        "light": "private-android-download-light.webp",
+        "alt": "The desktop’s Get the app step shows one Android download code, above the I have the app button."
+      },
+      "docsSite": ["install", "iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

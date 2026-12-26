@@ -34,14 +34,13 @@ object PhoneContract {
     const val phoneTailscale = "phone-tailscale"
     const val homeMoveReachPhone = "home-move-reach-phone"
     const val homeAddedAddresses = "home-added-addresses"
-    const val pushRelay = "https://push.getinfinitary.com/v1/push"
+    const val pushRelay = "https://infinitary-vm.tail1dbb2d.ts.net:8443/v1/push"
     const val privacyPolicyPage = "https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md"
     const val downloadsPage = "https://github.com/doitdigital0495/miko-crew/releases"
-    const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
+    const val androidDownloadPage = "https://infinitary-vm.tail1dbb2d.ts.net/android/miko-crew.apk"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateChecks = "home-update-check"
-    val googlePlayPage: String? = null
     const val homeUpdateFolded = 17
     const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623

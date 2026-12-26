@@ -114,10 +114,8 @@ extension PhoneJourney {
         let about = app.buttons["phone-settings-about"]
         tapOnPhone(about)
         XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-7401's approved plan, piece 6: About links the live App Store listing in the phone's words.
-        let appStore = app.links["app-store"]
-        XCTAssertTrue(appStore.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(appStore.label, "Miko Crew on the App Store")
+        // INA-553: the fork no longer offers the upstream iPhone app.
+        XCTAssertFalse(app.links["app-store"].exists)
         picture("sample-settings-about")
         // The approved plan: every control works from the keyboard. Return on About opens the
         // privacy policy in the browser, with nothing focused first. That visits the public policy page, which only an
@@ -158,14 +156,10 @@ extension PhoneJourney {
             app.activate()
             XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
         }
-        // Every control works from the keyboard: the first Tab rings the privacy policy and the second the App Store
-        // link. This follows the policy visit, whose Return must find nothing ringed.
+        // The privacy policy remains keyboard reachable after removing the App Store link.
         if pad {
             app.typeKey("\t", modifierFlags: [])
             XCTAssertTrue(app.links["privacy-policy"].isSelected, "Tab rings the privacy policy: \(app.debugDescription)")
-            app.typeKey("\t", modifierFlags: [])
-            XCTAssertTrue(appStore.isSelected, "Tab rings the App Store link: \(app.debugDescription)")
-            XCTAssertFalse(app.links["privacy-policy"].isSelected, "One link is ringed at a time")
         }
         // Back from About shows the This phone side it was opened from.
         tapOnPhone(app.buttons["phone-settings-back"])

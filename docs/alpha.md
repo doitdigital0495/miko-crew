@@ -64,13 +64,14 @@ The `go-back` job proves the way back on every build with the rollback commit's 
 it fills an invented record,
 updates it,
 goes back and compares (`scripts/prove-go-back.ts`),
-and `assemble` waits for it.
+and the Android build, Android checks and `assemble` wait for it.
 Before publishing a release that changes saved data,
 also rehearse the way back with the packaged programs on a throwaway profile (`docs/saved-data/before-update-copy.md`,
 "Rehearsing a release's way back");
 going back means restoring that copy as well as installing the previous version.
-Its `android` job builds the Android app's release type on `ubuntu-24.04` beside them, and its `android-checks` job calls `android.yml` with every emulator journey, and its `android-update` job installs the first file on an emulator, joins a test home, then updates it to the release build, so each fork release carries an app that passed the Android check and keeps a phone joined (`docs/android.md`, "Fork releases"); `assemble` waits for all three.
-`dry-run` assembles `infinitary-builds.json`, `infinitary-<version>-downloads.tar.gz` (`feeds/` and `releases/v<version>/` with `.sha256` sidecars), `infinitary-<version>-android.apk` (a file of its own, never inside the archive), `fork-release-manifest.json` (which names the run and attempt that built it), and `SHA256SUMS`, and uploads the `fork-release-bundle` artifact, keeping that `SHA256SUMS` alone as the `fork-release-sums` artifact for 90 days, without creating a release.
+The `android` job builds the unsigned release APK on `ubuntu-24.04`, `android-checks` runs every Android emulator journey, and `android-update` signs the first APK and the unsigned release bytes with a disposable key and verifies an in-place update (`docs/android.md`, "Fork releases").
+For `build`, `android-sign` verifies the APK staged by the offline release signer against the public release certificate and the checked unsigned artifact; `assemble` waits for it. In `dry-run`, assembly uses the disposable-signed APK, and no draft is created.
+`dry-run` assembles `infinitary-builds.json`, `infinitary-<version>-downloads.tar.gz` (`feeds/` and `releases/v<version>/` with `.sha256` sidecars), `miko-crew-<version>-android.apk` (a file of its own, never inside the archive), `fork-release-manifest.json` (which names the run and attempt that built it), and `SHA256SUMS`, and uploads the `fork-release-bundle` artifact, keeping that `SHA256SUMS` alone as the `fork-release-sums` artifact for 90 days, without creating a release.
 The bundle's installer and zip carry the app's name, `Miko-Crew-<version>-windows-x64-setup.exe` and `Miko-Crew-<version>-windows-x64.zip`, and the `.deb` keeps `infinitary-<version>-linux-amd64.deb` because the Linux updater builds that name, as the AppImage keeps `infinitary-<version>-linux-x86_64.AppImage`, the name an installed home asks for; a release made before the rename keeps its `Miko Crew-` Windows names, and verifying and mirroring accept both sets (`docs/fork-brand.md`).
 `build` does the same and saves a draft prerelease on the fork after checking under `contents: write` that no draft or published release already uses the tag.
 `publish` builds nothing: `resolve` and every job behind it skip, and its own `publish` job runs only from the default branch, since it writes a public release and a branch's copy of the workflow is not reviewed code.
@@ -104,7 +105,7 @@ Last, with the draft's files unchanged and no tag yet, since GitHub attaches a p
 
 The home mirrors published fork releases into the folder its Tailscale serve exposes with the `infra/home-feed/` systemd user timer (`infra/home-feed/README.md`).
 It lists the fork's published, non-draft fork-version releases every 15 minutes, checks each new release's downloads archive against its `SHA256SUMS`, unpacks `feeds/` and `releases/v<version>/` outside the served folder, renames them in (release folder first, feed last) and keeps the newest three versions, so a refused or interrupted run leaves the served folder as it was.
-When the release lists the Android file, the same run checks it against `SHA256SUMS` and the manifest, and renames it over `android/infinitary.apk` and its `.sha256`, the address a phone installs from, once the release is newer than every version on disk; the hand-placed first file is replaced that way, and a release built before the app joined the releases leaves the served file alone.
+When the release lists the Android file, the same run checks it against `SHA256SUMS` and the manifest, and renames it over `android/miko-crew.apk` and its `.sha256`, the address a phone installs from, once the release is newer than every version on disk; the hand-placed first file is replaced that way, and a release built before the app joined the releases leaves the served file alone.
 
 The fork's weekly sync is the repository rule `.infinitary/rules/upstream-sync.json` and `.md` (`docs/project-files.md`), which arrives turned off and runs once the captain turns it on or asks the first mate for a sync.
 Each Monday, and whenever the captain asks, the rule fetches upstream main without tags and uses `scripts/merge-renamed.ts` to apply the same rename to both sides before merging all upstream changes into a fork branch.
@@ -826,7 +827,8 @@ A phone build keeps changing things on a release when the release's view floor r
   Until Apple shows that a version of Miko Crew was ever released in the App Store, a stable waits for no phone.
   Once one was, a stable always waits for such a build, also while a withdrawn version leaves none live.
 - **Android.**
-  The same job waits for the Android app too (`docs/android.md`, "Releases on Google Play").
+  The fork uses its own Android release workflow, not an upstream Play build (`docs/android.md`, "Fork releases").
+  For upstream releases only, the same job waits for the Android app (`docs/android.md`, "Releases on Google Play").
   An alpha waits for such a build that an upload run's internal track job confirmed, once any Android build ever reached the internal track; until then it waits for no Android build.
   An alpha reads that from `android-release.yml`'s runs alone.
   A stable waits until every build Play has published on its production track is such a build, whatever moved it there: `android-release.yml`'s move or Play Console.

@@ -1,6 +1,21 @@
 ---
+source:
+  start:
+    "a5068cc8e3a43efa"
+  "#on-a-mac":
+    "528be53e1395767f"
+  "#on-linux":
+    "fde4398c6d62f791"
+  "#on-windows":
+    "225b8caebdb39382"
+  "#on-android":
+    "1c48a3f0687b7ddf"
+  "#what-you-need":
+    "d6255e0fa569bf02"
+  "#your-first-launch":
+    "d2ffca160c1f3265"
 title: Installieren
-description: Lade die stabile Version von Miko Crew für Mac, Linux oder Windows herunter oder hol sie dir für iPhone und iPad im App Store.
+description: Installiere Miko Crew auf Mac, Linux, Windows oder Android.
 ---
 
 Lade die stabile Version von Miko Crew für [Mac](https://getinfinitary.com/downloads/#macos), [Linux](https://getinfinitary.com/downloads/#linux) oder [Windows](https://getinfinitary.com/downloads/#windows) herunter.
@@ -43,10 +58,9 @@ Hat dein PC kein Git for Windows, bietet Miko Crew beim ersten Start an, es zu i
 Miko Crew hält die Befehle deiner Crew unter einem Speicherlimit, das Platz für die App und deinen Desktop lässt.
 Fordert ein Befehl über dieses Limit hinaus mehr Speicher an, lehnt Windows das ab, und der Befehl kann mit einem Speicherfehler scheitern, statt den Speicher deines PCs zu füllen; das Crewmitglied, dem der Befehl gehörte, erfährt davon und entscheidet, was zu tun ist.
 
-## Auf iPhone und iPad {#on-iphone-and-ipad}
+## Auf Android {#on-android}
 
-Hol dir Miko Crew für iPhone und iPad im [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Unter [iPhone und iPad](/de/iphone-and-ipad/) steht, wie du dich mit deinem Computer verbindest.
+[Miko Crew auf Android](/de/iphone-and-ipad/)
 
 ## Was du brauchst {#what-you-need}
 

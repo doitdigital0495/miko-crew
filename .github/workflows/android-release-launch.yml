@@ -106,6 +106,8 @@ jobs:
         run: node scripts/android-sdk-install.ts
       - id: emulator
         name: Install the release bundle, walk the sample and hold that the app keeps running
+        env:
+          ANDROID_LAUNCH_PACKAGE: ${{ inputs.bundle == '' && 'com.mikocrew.app' || 'com.getinfinitary.app' }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 36

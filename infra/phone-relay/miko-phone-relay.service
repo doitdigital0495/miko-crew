@@ -1,0 +1,20 @@
+[Unit]
+Description=Miko Crew Android alerts relay
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=%h/.local/share/miko-phone-relay/node %h/.local/share/miko-phone-relay/main.mjs
+LoadCredential=firebase.json:%h/.config/miko-phone-relay/firebase.json
+StateDirectory=miko-phone-relay
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=3s
+SyslogIdentifier=miko-phone-relay
+
+[Install]
+WantedBy=default.target

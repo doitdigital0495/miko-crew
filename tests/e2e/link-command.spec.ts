@@ -131,8 +131,8 @@ test("link prints a computer's link and a phone's code from a running command, e
   const phone = await link(env, ["--phone"], 0);
   const forPhone = printedLink(phone.out);
   for (const line of terminalCode(phoneCodeModules(forPhone))) expect(phone.out).toContain(line);
-  const iphone = await claimLink(forPhone, { kind: "mac", name: "Test iPhone", system: "ios" });
-  expect(iphone.kind).toBe("view");
+  const pixel = await claimLink(forPhone, { kind: "mac", name: "Test Pixel", system: "android" });
+  expect(pixel.kind).toBe("view");
 
   const json = JSON.parse((await link(env, ["--json"], 0)).out) as Record<string, unknown>;
   expect(json).toMatchObject({ schemaVersion: 1, for: "computer" });

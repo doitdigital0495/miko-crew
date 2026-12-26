@@ -1,0 +1,10 @@
+# Android release signing
+
+Keep the private certificate on a dedicated signing account outside GitHub Actions. Do not register that account as a runner for the public repository. All jobs in the fork Android release lane are hosted; they read only the signed APK and the public certificate fingerprint. A `dry-run` signs both update journey inputs with a disposable key and never creates a release draft.
+
+1. Record the release certificate SHA-256 as the `MIKO_ANDROID_SIGNER_SHA256` repository variable, without colons and in lowercase. Never reuse the repository's public debug certificate. Restrict Firebase to the release package and certificate before the production APK is installed.
+2. Deliver a JSON bundle with the base64 PKCS #12 store (`pkcs12`, alias `release`) and its `password` to `node infra/android-signing/key.mjs store` on the isolated signing account through Secrets as `MIKO_ANDROID_SIGNING_KEY`. Back it up in Secrets; all releases keep the same certificate.
+3. Run `fork-release.yml` in `dry-run` from the exact source to be released, with the intended version. After Android checks and the emulator update pass, fetch its `android-release-unsigned` artifact and verify its recorded SHA-256. Sign `unsigned.apk` on the isolated account with `node infra/android-signing/key.mjs sign APK_SIGNER INPUT_APK OUTPUT_APK`. Use only the reviewed signer and Android SDK tools. The signed file is not sent by the signer.
+4. From an authorized release operator account, stage the output as the single `miko-crew-<version>-android.apk` asset of a **draft** `android-input-<version>` release targeting the exact source commit. Never publish this staging draft. Dispatch `build` for the same source and version. The job verifies the certificate, package and version and compares the ZIP payload to its checked unsigned build; any difference blocks the release draft. Delete the staging draft after the assembled release draft has been verified.
+
+The `publish` mode still checks the assembly run and all its required jobs. A staged APK alone does not publish a release or make the home feed move.

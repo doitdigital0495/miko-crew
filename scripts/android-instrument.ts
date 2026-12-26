@@ -12,7 +12,7 @@ export const DEVICE_RUN = "/data/local/tmp/journey";
 export const DEVICE_BRIDGE_APK = "/data/local/tmp/journey-bridge.apk";
 /** The emulator's name for the computer's own loopback, where the test home and the device control listen. */
 export const COMPUTER_FROM_EMULATOR = "10.0.2.2";
-const RUNNER = "com.getinfinitary.app.test/androidx.test.runner.AndroidJUnitRunner";
+const RUNNER = "com.mikocrew.app.test/androidx.test.runner.AndroidJUnitRunner";
 const BRIDGE = "com.getinfinitary.kit.EmulatorLoopbackBridge";
 
 /** One word for the emulator's `sh`, quoted whole. */

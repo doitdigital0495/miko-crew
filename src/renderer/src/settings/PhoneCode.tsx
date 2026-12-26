@@ -4,7 +4,7 @@ import { PHONE_CODE_QUIET, phoneCodeModules } from "../../../shared/phoneCode";
 
 /**
  * A link encoded locally, neither a request nor a saved picture: the
- * one-use pairing link, or the App Store listing with its own `label`.
+ * one-use pairing link, or the Android download with its own `label`.
  */
 export function PhoneCode({ link, label }: { link: string; label?: string }) {
   const { size, path } = useMemo(() => {

@@ -35,6 +35,10 @@ on:
         description: Run the emulator journeys and the release bundle's launch; off runs only the build, JVM tests and pictures
         type: boolean
         default: true
+      hosted_preflight:
+        description: Check emulator boot, APK installation, and Google Play services before the isolated push journey
+        type: boolean
+        default: false
       base:
         description: Comparison ref for an affected request
         type: string
@@ -89,7 +93,7 @@ jobs:
           selection: ${{ toJSON(inputs) }}
 
   play-pictures:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
+    if: ${{ github.repository == 'infinitary-labs/infinitary-apps' && github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
     name: Manual request · Play listing pictures
     uses: ./.github/workflows/android-play-pictures.yml
     with:
@@ -172,7 +176,7 @@ jobs:
       # run. Only a request started on this fork's own android workflow keeps it: github.workflow is the caller's name
       # in a called run, so the cache fill, batch checks, contributor checks and Play release checks keep nothing.
       # The hash is written beside it so a copy can be checked after download. android/app/debug.keystore signs it,
-      # the certificate the app's card alerts depend on.
+      # not the private release certificate. This artifact cannot update the released app.
       - name: Keep the installable app and its SHA-256
         if: ${{ github.workflow == 'android' && github.event_name == 'workflow_dispatch' && github.repository == 'doitdigital0495/miko-crew' }}
         run: |
@@ -246,7 +250,7 @@ jobs:
       trigger: ${{ inputs.trigger || 'Manual request' }}
 
   request:
-    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
+    if: ${{ (inputs.journeys || inputs.hosted_preflight) && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -350,8 +354,8 @@ jobs:
       - id: choose
         env:
           BASE: ${{ inputs.base || 'origin/main' }}
-          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected }}
-          PARTS: ${{ github.event_name == 'workflow_dispatch' && inputs.parts || '' }}
+          AFFECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && !inputs.hosted_preflight }}
+          PARTS: ${{ (github.event_name == 'workflow_dispatch' && inputs.hosted_preflight && 'push') || (github.event_name == 'workflow_dispatch' && inputs.parts) || '' }}
         run: |
           if [ "$AFFECTED" = "true" ]; then
             node scripts/affected-android.ts --base "$BASE" --affected --parts "$PARTS"
@@ -486,6 +490,7 @@ jobs:
           CLASSES: ${{ steps.remaining.outputs.classes }}
           ANDROID_SHAPE: ${{ matrix.device }}
           ANDROID_JOURNEY_PASSES: ${{ runner.temp }}/android-journey-passes/passes.json
+          ANDROID_HOSTED_PREFLIGHT: ${{ github.event_name == 'workflow_dispatch' && inputs.hosted_preflight }}
         with:
           api-level: ${{ matrix.api || 36 }}
           target: google_apis

@@ -1,6 +1,21 @@
 ---
+source:
+  start:
+    "a5068cc8e3a43efa"
+  "#on-a-mac":
+    "528be53e1395767f"
+  "#on-linux":
+    "fde4398c6d62f791"
+  "#on-windows":
+    "225b8caebdb39382"
+  "#on-android":
+    "1c48a3f0687b7ddf"
+  "#what-you-need":
+    "d6255e0fa569bf02"
+  "#your-first-launch":
+    "d2ffca160c1f3265"
 title: インストール
-description: Mac、Linux、Windows 用の安定版 Miko Crew をダウンロードするか、iPhone と iPad 用を App Store で入手します。
+description: Mac、Linux、Windows、Android に Miko Crew をインストールできます。
 ---
 
 [Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux)、[Windows](https://getinfinitary.com/downloads/#windows) 用の Miko Crew 安定版をダウンロードしてください。
@@ -43,10 +58,9 @@ PC に Git for Windows がない場合、乗組員に必要なため、Miko Crew
 Miko Crew は、乗組員のコマンドを、アプリとデスクトップの分を残すメモリ上限の下に保ちます。
 その上限を超えてコマンドがメモリを求めると、Windows はそれを拒否します。コマンドは PC のメモリを使い切る代わりにメモリ不足のエラーで失敗することがあります。そのコマンドの担当の乗組員に知らせが届き、どうするかを決めます。
 
-## iPhone と iPad の場合 {#on-iphone-and-ipad}
+## Android の場合 {#on-android}
 
-iPhone と iPad 版の Miko Crew は [App Store](https://apps.apple.com/app/infinitary/id6838484382) で入手できます。
-コンピューターに接続する方法は、[iPhone と iPad](/ja/iphone-and-ipad/) を参照してください。
+[Android の Miko Crew](/ja/iphone-and-ipad/)
 
 ## 必要なもの {#what-you-need}
 

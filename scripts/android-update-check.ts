@@ -20,7 +20,7 @@ import { adb, portsOf, startHome, stopHome } from "./android-journeys.ts";
 import { BRAND_NAME } from "../src/shared/brand.ts";
 import { androidVersionCode } from "./fork-release.ts";
 
-const PACKAGE = "com.getinfinitary.app";
+const PACKAGE = "com.mikocrew.app";
 const JOIN_JOURNEY = "com.getinfinitary.app.journeys.JoinAndReadJourney";
 
 /** The centre of the element a `uiautomator dump` names by resource id, or null when it shows none. */
