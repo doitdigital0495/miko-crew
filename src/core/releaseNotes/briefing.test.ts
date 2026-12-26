@@ -310,6 +310,7 @@ describe("the star ask", () => {
       starAsk,
     }).body;
 
+  // The fork cutover directs release-note stars to Miko Crew, not upstream.
   it("sits between the highlights and the full list, its button a link to the project's page", () => {
     const body = withAsk("0.1.25", "0.1.27", true);
     const panel =
@@ -317,7 +318,7 @@ describe("the star ask", () => {
     expect(text(panel)).toBe(
       "Open sourceMiko Crew is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
-    expect(panel).toContain('<a href="https://github.com/infinitary-labs/infinitary-apps"');
+    expect(panel).toContain('<a href="https://github.com/doitdigital0495/miko-crew"');
     const at = body.indexOf(panel);
     expect(at).toBeGreaterThan(body.indexOf("</section>"));
     expect(at).toBeLessThan(body.indexOf("<details><summary>All "));

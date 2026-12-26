@@ -21,13 +21,10 @@ import {
 } from "./macUpdates";
 import { releaseSource } from "./releaseSource";
 import {
-  buildUpdateTarget,
   FIRSTMATE_TAP,
   INFINITARY_TAP,
   readUpdateChannelMarker,
-  targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
-  upgradeCommandFor,
 } from "./updateChannels";
 import { createInstalledUpdateChecker } from "./updateChecker";
 import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
@@ -569,29 +566,17 @@ describe("an offered update on a direct Mac copy", () => {
 });
 
 describe("per-copy Mac installation routing", () => {
+  // The fork cutover keeps an old receipt readable without treating it as permission to use a tap.
   for (const tap of [INFINITARY_TAP, FIRSTMATE_TAP]) {
     it.each(["stable", "alpha"] as const)(
-      `keeps ${tap.tap} %s updates with Homebrew`,
+      `routes a retired ${tap.tap} %s installation to the fork releases without reaching its tap`,
       async (channel) => {
         const f = fixture("0.5.0");
-        const marker = JSON.stringify({
-          schemaVersion: 1,
-          channel: channel === "stable" ? "alpha" : "stable",
-        });
+        const saved = channel === "stable" ? "alpha" : "stable";
+        const marker = JSON.stringify({ schemaVersion: 1, channel: saved });
         writeFileSync(join(f.dataRoot, UPDATE_CHANNEL_MARKER), marker);
-        const target = buildUpdateTarget(
-          {
-            version: "0.5.1",
-            assetName: "Infinitary-0.5.1-universal.zip",
-            sha256: "a".repeat(64),
-            sourceCommit: "b".repeat(40),
-          },
-          tap,
-        );
-        const fetchImpl = vi.fn<typeof fetch>(
-          async () =>
-            new Response(JSON.stringify({ schemaVersion: 1, targets: { [channel]: target } })),
-        );
+        const fetchImpl = vi.fn<typeof fetch>();
+        const openExternal = vi.fn();
         const checker = createInstalledUpdateChecker({
           app: { packaged: true, platform: "darwin", version: "0.5.0", userDataDir: f.dataRoot },
           macDriver: {
@@ -599,19 +584,20 @@ describe("per-copy Mac installation routing", () => {
             installation: parseMacInstallation(homebrewInstallationReceipt(channel, tap)),
           },
           fetchImpl,
-          openExternal: vi.fn(),
+          openExternal,
         });
-        const status = await checker.getStatus();
-        expect(status).toMatchObject({
-          channel,
-          latestVersion: target.version,
-          updateAvailable: true,
-          upgradeCommand: upgradeCommandFor(channel, tap),
+        expect(await checker.getStatus()).toMatchObject({
+          channel: saved,
+          latestVersion: null,
+          updateAvailable: false,
+          upgradeCommand: "",
         });
-        expect(fetchImpl.mock.calls[0]?.[0]).toBe(targetsUrlOf(tap));
-        expect(status.install).toBeUndefined();
-        expect(checker.setChannel).toBeUndefined();
+        await checker.checkNow();
         expect((await checker.install()).ok).toBe(false);
+        await checker.openReleasePage();
+        expect(openExternal.mock.calls).toEqual([[releaseSource.releasesUrl]]);
+        expect(fetchImpl).not.toHaveBeenCalled();
+        expect(checker.setChannel).toBeUndefined();
         expect(f.driver.check).not.toHaveBeenCalled();
         expect(f.driver.download).not.toHaveBeenCalled();
         expect(f.driver.install).not.toHaveBeenCalled();

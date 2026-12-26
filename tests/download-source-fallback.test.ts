@@ -1,104 +1,52 @@
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { PublishedBuilds } from "../src/core/devices/publishedBuilds";
-import { BUILDS_URL } from "../src/core/update/releaseBuilds";
-import { publicBuildsUrl, releaseSource } from "../src/core/update/releaseSource";
-import { buildDownloadUrl, buildUpdateTarget } from "../src/core/update/updateChannels";
+import { publicBuildsUrl } from "../src/core/update/releaseSource";
 import { createUpdateChecker } from "../src/core/update/updateChecker";
 import { scratchDir } from "./helpers/scratchDirs";
 
-vi.mock("../packaging/release-source.json", () => ({
-  default: {
-    repository: "infinitary-labs/infinitary-apps",
-    downloadBase: "https://downloads.getinfinitary.com/",
-    releasePage: "https://getinfinitary.com/alpha-downloads/",
-  },
-}));
-
-// INF-1613's approved Homebrew/Linux-only unblock must work even before the R2 domain exists.
-const version = "0.6.0";
-const sha256 = createHash("sha256")
-  .update(readFileSync(new URL("../packaging/build/icon.png", import.meta.url)))
-  .digest("hex");
-const target = buildUpdateTarget({
-  version,
-  assetName: `Infinitary-${version}-universal.zip`,
-  sha256,
-  sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
-});
-const download = {
-  url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
-  sha256,
-};
-const builds = {
-  schemaVersion: 1,
-  channels: {
-    stable: {
-      version,
-      releaseUrl: target.releaseUrl,
-      sourceCommit: target.sourceCommit,
-      systems: { linux: { x64: { deb: download } } },
-    },
-  },
-};
-
-function fixture() {
+function unreachableFeed() {
   const requests: string[] = [];
   const fetchImpl: typeof fetch = async (input) => {
-    const url = String(input);
-    requests.push(url);
-    if (url.startsWith(releaseSource.downloadBase))
-      throw new TypeError("DNS name is not yet configured");
-    if (url === BUILDS_URL) return Response.json(builds);
-    throw new Error(`Unexpected request ${url}`);
+    requests.push(String(input));
+    throw new TypeError("DNS name could not be resolved");
   };
   return { requests, fetchImpl };
 }
 
-describe("pre-storage download fallback", () => {
-  it("offers the existing tap's Linux package when the new domain cannot resolve", async () => {
-    const f = fixture();
+// The fork cutover makes a failed owned-feed read final, including on a computer that is joining.
+describe("unreachable owned release feed", () => {
+  it("leaves the Linux update unavailable and never contacts another source", async () => {
+    const { requests, fetchImpl } = unreachableFeed();
     const checker = createUpdateChecker({
-      currentVersion: "0.5.0",
-      channel: () => "stable",
+      currentVersion: "0.8.19-alpha.9008",
+      channel: () => "alpha",
       linux: { chip: "x64", package: "deb" },
-      fetchImpl: f.fetchImpl,
+      fetchImpl,
       openExternal: () => {},
     });
     expect(await checker.getStatus()).toMatchObject({
-      latestVersion: version,
-      updateAvailable: true,
-      releaseUrl: target.releaseUrl,
+      latestVersion: null,
+      updateAvailable: false,
+      releaseUrl: null,
     });
-    expect(f.requests).toEqual([publicBuildsUrl, BUILDS_URL]);
+    expect(requests).toEqual([publicBuildsUrl]);
   });
 
-  it("resolves the exact paired-computer package through the tap without trusting an absent host", async () => {
-    const f = fixture();
-    const published = new PublishedBuilds({
-      version,
-      dir: join(scratchDir("infinitary-source-fallback-"), "builds"),
-      fetchImpl: f.fetchImpl,
-    });
-    expect(await published.downloadFor({ system: "linux", chip: "x64", kind: "deb" })).toEqual(
-      download,
-    );
-    expect(f.requests.at(-1)).toBe(BUILDS_URL);
-  });
-
-  it("does not reinterpret a deliberately supplied source as permission to fall back", async () => {
-    const f = fixture();
-    const published = new PublishedBuilds({
-      version,
-      dir: join(scratchDir("infinitary-source-explicit-"), "builds"),
-      fetchImpl: f.fetchImpl,
-      buildsUrl: publicBuildsUrl,
-    });
-    await expect(
-      published.downloadFor({ system: "linux", chip: "x64", kind: "deb" }),
-    ).rejects.toThrow("could not be reached");
-    expect(f.requests).toEqual([publicBuildsUrl]);
-  });
+  it.each([undefined, publicBuildsUrl])(
+    "reports a paired-computer download failure without falling back (override %s)",
+    async (buildsUrl) => {
+      const { requests, fetchImpl } = unreachableFeed();
+      const published = new PublishedBuilds({
+        version: "0.8.19-alpha.9008",
+        dir: join(scratchDir("infinitary-source-exact-"), "builds"),
+        fetchImpl,
+        ...(buildsUrl ? { buildsUrl } : {}),
+      });
+      await expect(
+        published.downloadFor({ system: "linux", chip: "x64", kind: "deb" }),
+      ).rejects.toMatchObject({ reason: "unreachable" });
+      expect(requests).toEqual([publicBuildsUrl]);
+    },
+  );
 });

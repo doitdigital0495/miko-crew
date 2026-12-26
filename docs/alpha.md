@@ -88,7 +88,7 @@ The host enables native replacement only for an installed release Mac, not a dev
   `update-channel.json` in the data root records Stable or Alpha before the first update check.
   A valid existing choice wins; otherwise the installed logical version supplies the initial channel.
   A direct copy keeps the channel independently of the installed version and drops old cask-routing fields.
-  A Homebrew copy instead follows its per-copy installation receipt, including the tap and channel chosen by its cask; it never enters the native updater.
+  A copy with a historical Homebrew receipt offers the fork's releases page for a manual reinstall, without contacting the tap or entering the native updater.
   An Alpha subscriber remains Alpha after receiving a promoted stable.
 - **Only newer versions.**
   Stable excludes prereleases; Alpha may take a newer alpha or promoted stable.
@@ -117,7 +117,7 @@ The host enables native replacement only for an installed release Mac, not a dev
 - **An administrator's lock.**
   An organization's policy can lock the channel (`updateChannel`, `docs/managed-policy.md`, "The update channel"): every copy reads the locked channel, the person's saved choice stays saved for later, and changing the channel is refused.
   A copy on an alpha locked to Stable waits for a newer stable, never an older one, and an app open on another computer locked to Stable does not follow a home on an alpha.
-  A Homebrew copy names the cask it follows, and a Linux copy from a recipe shows its update command, beside the lock.
+  A Linux copy from a recipe shows its update command beside the lock.
 - **Switching invalidates pending work.**
   A channel change saves first, invalidates prior checks and offers, and cancels an unfinished download.
   Native staging locks the channel until restart.
@@ -127,16 +127,16 @@ The host enables native replacement only for an installed release Mac, not a dev
   The Version row and the top-right update notice draw one update part (`src/renderer/src/app/UpdateStepView.tsx`) from one ladder (`updateStep`, `src/renderer/src/app/updateStep.ts`): for every state a line that says where the update stands and, beside it, a button that takes the next step, with at most one more control.
   Up to date, a copy ahead of its channel, or no release yet: the line says so and when the release source last answered (`checkedAt`; "Up to date on Stable.
   Checked just now."), with Check for updates.
-  Check for updates reads the release source now on every copy whose installation the app knows, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `miko:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.
+  Check for updates reads the release source now on every copy that supports update checks, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `miko:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.
   A failed check with nothing found says so beside Try again and Open the releases page; it never says the copy is up to date.
-  A version available offers Update and restart (Install on Linux) or, where a package manager installs it (Homebrew, Arch, NixOS), shows its command with Copy command, each beside Check for updates, since a newer version may be out; the line says when it last checked ("Version 0.6.5 is available.
+  A version available offers Update and restart (Install on Linux) or, where a package manager installs it (Arch, NixOS), shows its command with Copy command, each beside Check for updates, since a newer version may be out; the line says when it last checked ("Version 0.6.5 is available.
   Checked 3h ago."), and the version in it opens that version's release page.
   While that check reads, the line and the next step hold still and only the button says Checking….
   A failed check keeps a version already found ("Updates could not be checked.
   Version 0.6.5 is still available."), and the quiet read keeps it without a word, on every system.
   Once an update downloads, saves work, updates or waits to restart, the row offers no check, and a check from the menu or command search changes nothing.
   While an update downloads the line shows its progress; while it saves the crew's work it says Saving work and whose running work it waits for, with Update later and when its 2-minute limit passes, when what still runs is cut, then Updating, and after the restart Resuming work until every turn the update stopped has started again.
-  A staged update whose restart did not finish offers Restart; a copy of unknown installation explains itself beside Open the releases page.
+  A staged update whose restart did not finish offers Restart; a copy with an unknown installation or a retired Homebrew receipt offers Open the releases page.
   The Update channel row shows only its own problem, a failed channel change.
   A Mac controlling another Mac changes and checks its own installed app, never the remote computer's.
   The release indicator and Settings share one renderer status store.
@@ -151,7 +151,8 @@ The builds file carries `macos` → `arm64` and `x64` → `zip` and `dmg`, `linu
 The feed writer runs the app's own builds reader on the next file and refuses one it would not accept, before the feed switches.
 Every build names a file on that version's release and its SHA-256.
 Both channels naming one version must agree on channel-neutral bytes; the Arch and Nix recipes may differ because their package names encode the channel.
-Linux and paired-device readers use the configured source; exact historical paired-device versions may still resolve through the old tap and its checksum sidecars.
+Linux and paired-device readers use the configured source without falling back to an old tap.
+Exact historical paired-device versions can use checksum sidecars from the same configured source.
 Unknown build kinds remain compatible with older readers.
 
 `node scripts/linux-recipes.ts release --version <v> --packages <dir> --out <dir>` prepares the Linux artifacts, recipes, `SHA256SUMS`, `manifest.json` and `assets.txt`.

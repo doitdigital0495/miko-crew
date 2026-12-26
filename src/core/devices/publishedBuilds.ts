@@ -26,16 +26,15 @@ import { LINUX_APP_FILE } from "./farSystems";
  * The Firstmate published for another system, at this computer's own
  * version (docs/devices.md, "Miko Crew for another system"): a Mac's
  * universal zip, a Windows x64 app zip, or Linux's AppImage or Ubuntu
- * package on x64 or arm64, from this version's release on the public tap.
- * Its SHA-256 is the one the tap's builds file names for this
+ * package on x64 or arm64, from this version's release on the configured feed.
+ * Its SHA-256 is the one the builds file names for this
  * version (`infinitary-builds.json`), written after the release fetched
  * every file back and checked it; a version the file no longer names is
  * checked against the `.sha256` its release publishes beside the file. The
  * bytes are kept only once they match, in this computer's own folder, and
  * checked again each time they are used; another version's are deleted.
  *
- * Only an installed release reads the tap. A development run reads a stand-in
- * tap a test names (`standInTapFetch`), or nothing, so it keeps link pairing.
+ * A development run reads a stand-in (`standInTapFetch`), or nothing, so it keeps link pairing.
  */
 
 export type PublishedKind = "zip" | "appimage" | "deb";
