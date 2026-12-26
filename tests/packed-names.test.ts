@@ -88,16 +88,16 @@ it("reads a Windows program's version details, which are two bytes a letter", ()
 
 // A release build's catalog lists every published note, which a pull request's build does not.
 it("allows the published note ids and picture names in the packed release notes, and only those", () => {
-  const releases = readdirSync("release-notes/releases").flatMap(
-    (file) =>
-      (
-        JSON.parse(readFileSync(join("release-notes/releases", file), "utf8")) as {
-          entryIds: string[];
-        }
-      ).entryIds,
+  const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+  const released: string[] = readdirSync("release-notes/releases").flatMap(
+    (file) => read(join("release-notes/releases", file)).entryIds,
   );
-  const published = [...new Set([...releases, ...readdirSync("release-notes/pictures")])].filter(
-    (name) => name.includes("infinitary"),
+  const unreleased: string[] = readdirSync("release-notes/changes").flatMap((file) =>
+    read(join("release-notes/changes", file)).entries.map((entry: { id: string }) => entry.id),
+  );
+  const pictures = readdirSync("release-notes/pictures");
+  const published = [...new Set([...released, ...unreleased, ...pictures])].filter((name) =>
+    name.includes("infinitary"),
   );
   expect(published).toContain("reset-infinitary");
   const catalog = (names: string[]) =>
