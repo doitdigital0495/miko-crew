@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -20,7 +20,7 @@ import {
   integrationRule,
   integrationRuleSchema,
 } from "@shared/integrations";
-import { FENCE_VALUE_BYTES, type Fence, fenced, fencedAnswer } from "@shared/outsideData";
+import { fencedAnswer } from "@shared/outsideData";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import type { WriteAskOutcome } from "@shared/writeAsk";
 import { zodRefusal } from "@shared/zodRefusal";
@@ -62,7 +62,7 @@ import { heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { type ActionLens, countedGroups, namedOnly, shownWhole } from "./listedActions";
 import { mcpPolicyFor, mcpRefusal, mcpToolDenied } from "./mcpLimits";
-import { FIRSTMATE_READER } from "./outsideReads";
+import { assertNameFree, unknownName } from "./nameRefusals";
 import { panelIntegrationsReach } from "./panelIntegrations";
 import { panelRefusalOf, panelUseOf } from "./panelReach";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
@@ -70,20 +70,19 @@ import { IntegrationPlaceKeeps } from "./placeKeeps";
 import { type BankServiceOps, createBankServiceOps } from "./providers/bank/serviceOps";
 import { type ClickUpServiceOps, createClickUpServiceOps } from "./providers/clickup/serviceOps";
 import { createEboekhoudenServiceOps } from "./providers/eboekhouden/serviceOps";
+import { readerIntegrations } from "./readerIntegrations";
 import {
   READER_INTEGRATION_ANSWER_MAX,
   READER_INTEGRATION_FENCE,
   READER_REFUSED_KINDS,
-  READER_RULES,
   READER_WORDS,
-  type ReaderRule,
 } from "./readerReach";
+import { fenceLook, freshFence } from "./rowFence";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
   type IntegrationListen,
   IntegrationRefusal,
   type IntegrationsServiceOptions,
-  isIntegrationAnswer,
   type PanelIntegrationsReach,
   type TaskIntegrations,
 } from "./serviceTypes";
@@ -922,7 +921,9 @@ export class IntegrationsService {
       const text = redact(answer.text);
       const label = reader ? readerLabel : answer.refused ? undefined : ownLabel;
       // A too-long answer is withheld, not refused: a change behind it still ran.
-      const marked = label ? fencedAnswer(text, this.fence(label, caller, noted)) : text;
+      const marked = label
+        ? fencedAnswer(text, freshFence(this.options, label, caller, noted))
+        : text;
       return { answer: { ...answer, text: served(marked) } };
     } catch (error) {
       const text = redact(
@@ -933,7 +934,9 @@ Do not repeat this call; read ${name} to check what happened first.`
       );
       return {
         answer: {
-          text: reader ? served(fencedAnswer(text, this.fence(readerLabel, caller, noted))) : text,
+          text: reader
+            ? served(fencedAnswer(text, freshFence(this.options, readerLabel, caller, noted)))
+            : text,
           refused: "refused",
         },
         ...(error instanceof IntegrationOutcomeUnknown ? { unknown: true as const } : {}),
@@ -1166,62 +1169,21 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  /**
-   * What an unsafe data reader reaches (docs/agents-reach.md, "An unsafe
-   * data reader"): every integration but those where projects live, under
-   * its task's rules (`call`), with each action's rule as it holds for the
-   * reader: allow only where the call would run without the captain's click.
-   * Neither its list nor a show names the account a connection signed in as.
-   */
+  /** What an unsafe data reader's task reaches (`readerIntegrations`). */
   forReader(taskId: string): TaskIntegrations {
-    const reach = (name: string): Row | IntegrationAnswer => {
-      const row = this.find(name);
-      if ("connection" in row && READER_REFUSED_KINDS.has(row.binding.kind))
-        return { text: READER_WORDS.forge, refused: "refused" };
-      return row;
-    };
-    const lens = (row: Row): ActionLens => {
-      const approvals = this.options.store.approvals();
-      return {
-        rule: (spec) => this.readerRule(row, spec, approvals),
-        rules: READER_RULES,
-        denied: (spec) => this.mcpDenied(row, spec),
-      };
-    };
-    return {
-      list: async () =>
-        this.rows()
-          .filter((row) => !READER_REFUSED_KINDS.has(row.binding.kind))
-          .map((row) => {
-            // The signed-in account is the captain's own, which a reader could carry off.
-            const { account: _account, ...entry } = this.rosterEntry(row, lens(row));
-            return entry;
-          }),
-      show: async (name, _signal, action) => {
-        const row = reach(name);
-        if (!("connection" in row)) return row;
-        const whole = this.show(name, action, lens);
-        if (isIntegrationAnswer(whole)) return whole;
-        const { account: _account, ...shown } = whole;
-        return shown;
-      },
+    return readerIntegrations({
+      rows: () => this.rows(),
+      find: (name) => this.find(name),
+      rosterEntry: (row, lens) => this.rosterEntry(row, lens),
+      show: (name, action, lens) => this.show(name, action, lens),
+      approvals: () => this.options.store.approvals(),
+      isEnabled: this.isEnabled,
+      runs: (row, spec, approvals) => this.runsForReader(row, spec, approvals),
+      denied: (row, spec) => this.mcpDenied(row, spec),
       call: (name, action, input, signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason, signal),
-      // A reader's task is refused there: its calls wait one at a time.
       ahead: (rows) => this.ahead(taskId, rows),
-    };
-  }
-
-  /** An action's rule as it holds for an unsafe data reader (`runsForReader`). */
-  private readerRule(
-    row: Row,
-    spec: IntegrationActionSpec,
-    approvals?: Record<string, Record<string, string>>,
-  ): ReaderRule {
-    // A file-saving action is refused for a reader (`fileRefusal`) whatever the captain set.
-    if (spec.delivers === "file") return "closed";
-    if (!this.isEnabled(row, spec)) return integrationRule(false, false);
-    return integrationRule(this.runsForReader(row, spec, approvals), true);
+    });
   }
 
   /**
@@ -1244,7 +1206,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       );
     // The name and the id are held before the place is asked, so an addition
     // or a sign-in that overlaps this one cannot take either (INF-948).
-    this.assertNameFree(input.name);
+    assertNameFree(this.names, input.name);
     const by = Symbol(kind);
     this.names.claim(input.name, kind, by);
     // Only Settings' own form signs in, in the person's browser; the first
@@ -1447,37 +1409,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (Object.keys(filter ?? {}).some((key) => !fields.some((field) => field.name === key)))
       throw new IntegrationRefusal("This event does not declare that filter.");
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
-    const label = row.connection.fence ?? row.binding.fence;
-    if (!label) return look;
-    // A rule's events reach the first mate; a panel's, that panel; a hold's
-    // rule's, its task. A rule's run also keeps a copy in Automation's
-    // history, which the first mate's pass cleans, so that is noted too.
-    if (reader.kind === "task" && look.items.length > 0 && !row.connection.fence)
-      this.options.reads?.note(FIRSTMATE_READER, (this.options.now ?? Date.now)());
-    return {
-      ...look,
-      items: look.items.map((item) => ({
-        ...item,
-        summary: fenced(item.summary, this.fence(label, reader, !row.connection.fence)),
-      })),
-    };
-  }
-
-  /**
-   * A fresh fence for one answer or summary of a kind whose words anyone
-   * can write (`IntegrationBinding.fence`): a random value nobody who wrote
-   * them could know, and the moment they were read, noted against the
-   * conversation that receives them so they go when due (`OutsideReads`).
-   * A connection's own fence keeps no days, so its reads are not `noted`:
-   * they never tie a reader to another kind's deletion.
-   */
-  private fence(label: string, reader: IntegrationCaller, noted = true): Fence {
-    const at = (this.options.now ?? Date.now)();
-    if (noted) {
-      if (reader.kind === "panel") this.options.panelReads?.(reader.panel.key, label, at);
-      else this.options.reads?.note(reader.kind === "task" ? reader.taskId : FIRSTMATE_READER, at);
-    }
-    return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
+    return fenceLook(this.options, row, look, reader);
   }
 
   /** Each fenced kind kept for a while, and for how long (`IntegrationBinding.kept`). */
@@ -1549,7 +1481,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (patch.name !== undefined) {
       // A reset is a rename to the default name, checked the same way (INF-938).
       const name = patch.name ?? this.names.defaultName(row);
-      this.assertNameFree(name, id);
+      assertNameFree(this.names, name, id);
       if (name === this.names.defaultName(row)) delete next.name;
       else next.name = name;
       delete next.renamed;
@@ -1697,31 +1629,6 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  /** Two holders never share a name: a name is how the crew and the first mate reach one. */
-  private assertNameFree(name: string, except?: string): void {
-    if (CONNECTION_REF.test(name.trim()))
-      throw new IntegrationRefusal(
-        `${name.trim()} reads as a connection's reference, which the app gives. Choose another name.`,
-      );
-    const holder = this.names.holder(name, { id: except });
-    if (!holder) return;
-    if ("row" in holder)
-      throw new IntegrationRefusal(
-        `An integration is already named ${this.viewOf(holder.row).name}. Choose another name.`,
-      );
-    if ("claim" in holder)
-      throw new IntegrationRefusal(
-        `An integration named ${name.trim()} is being added. Choose another name.`,
-      );
-    if ("app" in holder)
-      throw new IntegrationRefusal(
-        `${name.trim()} names the app's own ${holder.app} events. Choose another name.`,
-      );
-    throw new IntegrationRefusal(
-      `${name.trim()} belongs to your ${holder.reserved} connection${holder.signedOut ? ", even while signed out" : ""}. Choose another name.`,
-    );
-  }
-
   /**
    * The row a caller means (docs/integrations.md, "Names"). A connection's
    * reference reaches only that connection, and one removed or replaced is
@@ -1743,7 +1650,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       (row) => row.connection.id === key || this.names.nameKey(this.names.rowName(row)) === key,
     );
     const [only, ...more] = matches;
-    if (!only) return this.unknown(name, rows);
+    if (!only) return unknownName(this.names, name, rows);
     if (more.length === 0) return only;
     return {
       text: `"${wanted}" could mean ${matches.map((row) => `${this.viewOf(row).name} (connection ${row.ref})`).join(" or ")}. Use one's connection.`,
@@ -1765,16 +1672,7 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   private byId(id: string, rows: Row[] = this.rows()): Row {
     const row = rows.find((entry) => entry.connection.id === id);
-    if (!row) throw new IntegrationRefusal(this.unknown(id).text);
+    if (!row) throw new IntegrationRefusal(unknownName(this.names, id, this.rows()).text);
     return row;
-  }
-
-  private unknown(name: string, rows: Row[] = this.rows()): IntegrationAnswer {
-    const names = rows.map((row) => this.names.rowName(row));
-    const text =
-      names.length > 0
-        ? `No integration named "${name}". Connected: ${names.join(", ")}.`
-        : `No integration named "${name}": nothing is connected. The captain connects one in Settings → Integrations.`;
-    return { text, refused: "invalid" };
   }
 }
