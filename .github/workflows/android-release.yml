@@ -36,6 +36,8 @@ env:
 jobs:
   # Each job's name leads with what was requested (scripts/ci-job-names.mjs).
   resolve:
+    # This upstream-only workflow never takes a fork's Play credentials or its Android package.
+    if: github.repository == 'infinitary-labs/infinitary-apps'
     name: ${{ inputs.move != 'none' && 'Requested Play move · Check source and request' || 'Requested Play upload · Check source and version' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

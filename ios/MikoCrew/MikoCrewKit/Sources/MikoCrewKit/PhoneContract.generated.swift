@@ -28,10 +28,9 @@ public enum PhoneContract {
     public static let phonePush = "phone-push"
     public static let phonePushWithdraw = "phone-push-withdraw"
     public static let phoneTailscale = "phone-tailscale"
-    public static let pushRelay = "https://push.getinfinitary.com/v1/push"
+    public static let pushRelay = "https://infinitary-vm.tail1dbb2d.ts.net:8443/v1/push"
     public static let privacyPolicyPage = "https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md"
     public static let downloadsPage = "https://github.com/doitdigital0495/miko-crew/releases"
-    public static let appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
     public static let messagesWhileReading = "messages-while-reading"
     public static let homeUpdate = "home-update"
     public static let homeUpdateFolded = 17

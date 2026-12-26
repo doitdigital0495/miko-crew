@@ -31,10 +31,9 @@ object PhoneContract {
     const val phonePushWithdraw = "phone-push-withdraw"
     const val phonePushFcm = "phone-push-fcm"
     const val phoneTailscale = "phone-tailscale"
-    const val pushRelay = "https://push.getinfinitary.com/v1/push"
+    const val pushRelay = "https://infinitary-vm.tail1dbb2d.ts.net:8443/v1/push"
     const val privacyPolicyPage = "https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md"
     const val downloadsPage = "https://github.com/doitdigital0495/miko-crew/releases"
-    const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateFolded = 17

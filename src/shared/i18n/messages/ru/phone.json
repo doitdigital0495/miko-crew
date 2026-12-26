@@ -667,7 +667,6 @@
   "phoneSessionRequestRefused": "Ваш компьютер отклонил этот запрос.",
   "phoneSessionUpdateComputer": "Чтобы вносить изменения, обновите Miko Crew на вашем компьютере.",
   "phoneSessionUpdatePhone": "Чтобы вносить изменения, обновите Miko Crew на этом телефоне.",
-  "phoneSettingsAppStore": "Miko Crew в App Store",
   "phoneSettingsAppearance": "Оформление",
   "phoneSettingsApprovalCode": "Код {code}",
   "phoneSettingsApprovalCodesDiffer": "Если коды не совпадают, выберите там «Не сейчас».",

@@ -4912,7 +4912,6 @@
     <string name="phoneSessionRequestRefused">Ваш компьютер отклонил этот запрос.</string>
     <string name="phoneSessionUpdateComputer">Чтобы вносить изменения, обновите Miko Crew на вашем компьютере.</string>
     <string name="phoneSessionUpdatePhone">Чтобы вносить изменения, обновите Miko Crew на этом телефоне.</string>
-    <string name="phoneSettingsAppStore">Miko Crew в App Store</string>
     <string name="phoneSettingsAppearance">Оформление</string>
     <string name="phoneSettingsApprovalCode">Код %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">Если коды не совпадают, выберите там «Не сейчас».</string>
@@ -6880,10 +6879,8 @@
     <string name="settingsDevicesPanelCopyCommand">Скопировать команду</string>
     <string name="settingsDevicesPanelCopyLink">Скопировать ссылку</string>
     <string name="settingsDevicesPanelLinkLabel">Новая ссылка</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Отсканируйте этот код камерой iPhone или iPad, чтобы установить Miko Crew из App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Отсканируйте код камерой телефона, чтобы установить Miko Crew: из App Store для iPhone или iPad, из Google Play для телефона Android.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Установите Miko Crew для iPhone и iPad из App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Установите Miko Crew для телефонов Android из Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Скачайте Miko Crew для Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Отсканируйте этот код камерой телефона Android, чтобы скачать Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">Приложение уже установлено</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">Если Miko Crew уже есть на телефоне, нажмите «Приложение уже установлено».</string>
     <string name="settingsDevicesPanelPhoneLabel">Новая ссылка · телефон</string>
@@ -6895,9 +6892,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Войдите в Windows как пользователь, который будет выполнять работу, установите там Miko Crew и выполните это один раз в PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Когда появится сообщение о подключении, переключитесь обратно.</string>
     <string name="settingsDevicesPanelWorkOnly">Добавляет компьютер, который только берёт работу и не может управлять старпомом.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Отсканируйте этот код, чтобы скачать Miko Crew для Android</string>
     <string name="settingsDevicesPhoneCodeLabel">Отсканируйте этот код в Miko Crew на телефоне</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в Google Play</string>
     <string name="settingsDevicesPreferredAddress">Предпочтительный адрес</string>
     <string name="settingsDevicesReachedTailscaleAs">доступен через Tailscale как %1$s</string>
     <string name="settingsDevicesRemoveAway">Удалить %1$s? Состояние: %2$s.</string>

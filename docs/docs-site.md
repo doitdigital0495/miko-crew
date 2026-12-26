@@ -60,12 +60,8 @@ A page's videos are silent H.264 MP4 files under `docs-site/public/videos/`, eac
 A video shows the app as it was recorded, so one file serves both themes and every language: a translated page names the English page's file and poster ("The languages check") and words only its `aria-label` in its language.
 The site's security policy plays media only from the site's own files ("Publishing").
 
-`join-your-computer.mp4`, on the iPhone and iPad page, is the pairing video the App Store review notes send reviewers to (`docs/ios.md`, "App Store releases").
-It sets the desktop app, launched through `tests/e2e/launch.ts` with a made-up computer name and one seeded card, beside the phone app in an iOS simulator in dark appearance, on a 1920 by 1080 frame with no words of its own.
-On the desktop, **+ A phone** opens **Get the app** with the App Store code, then **I have the app** opens **Join** with the joining code.
-The phone joins through **Paste its link**, because a simulator has no camera, with the link placed on the simulator's own pasteboard, then answers the card, which leaves the computer too.
-The simulator's own recording keeps true presentation times but not decode times, so the phone's frames are set into the video by their presentation times, never by seeking that recording.
-Retake it with the same made-up names when the Devices panel, the phone's welcome or join screens, or how a card reads on either changes enough to mislead.
+`join-your-computer.mp4` is a retained iOS compatibility recording; the fork's phone page no longer embeds it.
+The live install and join instructions show the Android APK and the desktop's one-use join code.
 
 ## Languages
 
@@ -166,7 +162,7 @@ The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at b
 - Write for someone who has never opened a terminal, in the project's vocabulary (`docs/vocabulary.md` and the design skill's `copy/Vocabulary.prompt.md`), one sentence per line.
 - Check every claim against the app and the project page that owns the subject.
 - Link to the [public downloads page](https://getinfinitary.com/downloads/) for stable desktop releases, not directly to versioned files or to the private alpha page.
-- Link to the App Store listing for Miko Crew on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), offer TestFlight's early versions only by email to `help@getinfinitary.com`, and keep Discord for support, not installation.
+- Link to the private Android download from the install and phone guides; the fork offers no iPhone download or join.
 - Link to [infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) when referring to the source; it is the development and release repository.
 - Make no promise the privacy policy and terms do not make.
 - The site loads nothing from another host: no analytics, no web fonts from a service, no embeds.

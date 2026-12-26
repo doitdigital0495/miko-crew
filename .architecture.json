@@ -8,11 +8,15 @@
     },
     {
       "name": "Phone",
-      "why": "Runs on an iPhone or iPad paired with a Mac"
+      "why": "Runs on a phone paired with the desktop"
     },
     {
       "name": "Bundled files",
       "why": "Ships with the app for the crew and a crewmate's shell to read or run"
+    },
+    {
+      "name": "Home services",
+      "why": "Services deployed on the home computer"
     }
   ],
   "parts": [
@@ -61,8 +65,26 @@
     {
       "name": "ios",
       "path": "ios",
-      "about": "The phone app that reads a paired Mac",
+      "about": "Retained iPhone and iPad app source and compatibility fixtures; not a live join route for this fork",
       "group": "Phone"
+    },
+    {
+      "name": "android",
+      "path": "android",
+      "about": "The Android app that reads a paired home and displays sealed card alerts",
+      "group": "Phone"
+    },
+    {
+      "name": "push relay",
+      "path": "infra/phone-relay",
+      "about": "The home’s tailnet-only relay forwards sealed card data and keeps opaque letters",
+      "group": "Home services"
+    },
+    {
+      "name": "offline APK signer",
+      "path": "infra/android-signing/bridge",
+      "about": "A separate Linux account signs an APK from a fixed staging slot without giving release workflows the key",
+      "group": "Home services"
     },
     {
       "name": "runbooks",
@@ -129,8 +151,8 @@
       "about": "Google Chrome first, then Microsoft Edge, before the built-in engine"
     },
     {
-      "name": "push relay",
-      "about": "The relay service that hands sealed cards to Apple, which wakes the phone"
+      "name": "Firebase Cloud Messaging",
+      "about": "Google delivery of sealed card and grant data to Android phones"
     },
     {
       "name": "usage collectors",
@@ -329,18 +351,8 @@
     },
     {
       "from": "ios",
-      "to": "core",
-      "why": "reads a paired Mac over the connection, and asks a computer that keeps a copy to take over"
-    },
-    {
-      "from": "ios",
       "to": "connected services",
       "why": "shows Google's sign-in page"
-    },
-    {
-      "from": "ios",
-      "to": "push relay",
-      "why": "asks for a grant so its computer's cards reach this phone"
     },
     {
       "from": "ios",
@@ -401,6 +413,31 @@
       "from": "core",
       "to": "e-Boekhouden",
       "why": "reads and changes the person's bookkeeping records through a sign-in broker that holds the session"
+    },
+    {
+      "from": "android",
+      "to": "core",
+      "why": "joins the home, reads cards and returns answers over the paired connection"
+    },
+    {
+      "from": "android",
+      "to": "push relay",
+      "why": "registers for an FCM grant and writes sealed letters over the tailnet"
+    },
+    {
+      "from": "push relay",
+      "to": "Firebase Cloud Messaging",
+      "why": "sends sealed cards, withdrawals and grants to Android"
+    },
+    {
+      "from": "core",
+      "to": "offline APK signer",
+      "why": "Secrets hands the release key to an approved broker, which crosses accounts over a pipe"
+    },
+    {
+      "from": "android",
+      "to": "Firebase Cloud Messaging",
+      "why": "registers for a token and receives message data"
     }
   ]
 }

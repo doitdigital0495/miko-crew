@@ -264,7 +264,7 @@ abstract class Journey {
     }
 
     companion object {
-        const val PACKAGE = "com.getinfinitary.app"
+        const val PACKAGE = "com.mikocrew.app"
         const val WAIT_MS = 10_000L
         const val REACH_MS = 20_000L
         /** The phone says Out of reach only after the 20-second grace, so a wait for it allows 35, as the iPhone's does. */

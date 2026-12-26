@@ -623,7 +623,6 @@
   "phoneSessionRequestRefused": "Your computer refused this request.",
   "phoneSessionUpdateComputer": "Update Miko Crew on your computer to make changes.",
   "phoneSessionUpdatePhone": "Update Miko Crew on this phone to make changes.",
-  "phoneSettingsAppStore": "Miko Crew on the App Store",
   "phoneSettingsAppearance": "Appearance",
   "phoneSettingsApprovalCode": "Code {code}",
   "phoneSettingsApprovalCodesDiffer": "If the codes differ, choose Not now there.",

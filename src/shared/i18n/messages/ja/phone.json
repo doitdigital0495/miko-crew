@@ -601,7 +601,6 @@
   "phoneSessionRequestRefused": "コンピューターはこのリクエストを拒否しました。",
   "phoneSessionUpdateComputer": "変更を行うには、コンピューターの Miko Crew をアップデートしてください。",
   "phoneSessionUpdatePhone": "変更を行うには、このスマートフォンの Miko Crew をアップデートしてください。",
-  "phoneSettingsAppStore": "App Store の Miko Crew",
   "phoneSettingsAppearance": "外観",
   "phoneSettingsApprovalCode": "コード {code}",
   "phoneSettingsApprovalCodesDiffer": "コードが異なる場合は、そこで「今はしない」を選んでください。",

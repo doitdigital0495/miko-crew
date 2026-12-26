@@ -87,9 +87,8 @@ extension PhonePushes {
     static func live() -> PhonePushes? {
         let environment = ProcessInfo.processInfo.environment
         let isolated = environment["INFINITARY_ISOLATED_PHONE_TEST"] == "1"
-        if isolated, environment["INFINITARY_TEST_PUSH"] != "1" { return nil }
-        let relay = isolated ? standInRelay(environment) : nil
-        let address = isolated ? standInAddress(environment) : nil
+        guard isolated, environment["INFINITARY_TEST_PUSH"] == "1",
+              let relay = standInRelay(environment), let address = standInAddress(environment) else { return nil }
         let made = PhonePushesBox()
         let center = UNUserNotificationCenter.current()
         let asked = "phonePushAsked" // i18n-exempt: a saved setting's name, not shown
@@ -103,12 +102,10 @@ extension PhonePushes {
             },
             askPermission: { (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false },
             registerForPushes: {
-                UIApplication.shared.registerForRemoteNotifications()
-                if let address, let pushes = made.pushes { Task { await pushes.tokenArrived(address) } }
+                if let pushes = made.pushes { Task { await pushes.tokenArrived(address) } }
             },
-            unregisterForPushes: { UIApplication.shared.unregisterForRemoteNotifications() },
+            unregisterForPushes: {},
             post: { [relay] url, body in
-                guard let relay else { return await PhonePushRelay.post(url, body).status }
                 // A letter goes to the stand-in's own letter request beside its register request (INF-5275).
                 guard url == PhonePush.register else {
                     return await PhonePushRelay.post(relay.deletingLastPathComponent().appendingPathComponent(url.lastPathComponent), body).status

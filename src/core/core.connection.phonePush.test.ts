@@ -1,7 +1,6 @@
 import { createDecipheriv, randomBytes } from "node:crypto";
 import { cpSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { Card } from "@shared/cards";
 import { CONNECTION_CLOSE } from "@shared/connection";
 import * as m from "@shared/i18n/messages.generated";
@@ -24,6 +23,7 @@ import type { BrowserViewer } from "./browser/browserViews";
 import type { startConnection } from "./connection/connection";
 import { claimLink } from "./devices/dial";
 import { type Core, startCore } from "./index";
+import { letterBox, sealLetter } from "./phoneLetters";
 import { seedTask } from "./tasks/seedTask";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -134,20 +134,7 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
 // window is in front, and nothing once the phone is removed or leaves. The
 // relay is a stand-in on loopback; the phone opens what it was posted as
 // docs/phone-push.md says a phone does.
-/** Letters the phone's own code sealed (INF-5275), which the computer opens. */
-const LETTERS = JSON.parse(
-  readFileSync(
-    fileURLToPath(
-      new URL(
-        "../../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures/PhonePushLetters.json",
-        import.meta.url,
-      ),
-    ),
-    "utf8",
-  ),
-);
-
-describe("a phone's cards reach it sealed through the push relay", () => {
+describe("an Android phone's cards reach it sealed through the push relay", () => {
   let userDataDir: string;
   let core: Core;
   let connection: ReturnType<typeof startConnection>;
@@ -212,10 +199,11 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     rmSync(userDataDir, { recursive: true, force: true });
   });
 
-  const registration = () => ({
-    token: randomBytes(32).toString("hex"),
-    environment: "development" as const,
-    grant: `1797811200.${randomBytes(32).toString("base64url")}`,
+  const registration = (days = 30) => ({
+    service: "fcm" as const,
+    token: randomBytes(64).toString("base64url"),
+    environment: "production" as const,
+    grant: `${Math.floor(Date.now() / 1000) + days * 86_400}.${randomBytes(32).toString("base64url")}`,
     key: randomBytes(32).toString("base64url"),
   });
   const opened = (key: string, raw: string) => {
@@ -254,13 +242,13 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     }
   };
   const pushesFile = () =>
-    JSON.parse(readFileSync(join(userDataDir, "devices", "pushes.json"), "utf8")).devices;
+    JSON.parse(readFileSync(join(userDataDir, "devices", "push-fcm.json"), "utf8")).devices;
 
   it("seals each new card for the phone that asked, only while the switch is on and the window is not in front", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     const pushes = registration();
 
     // Only the phone itself hands it: not this computer's window, not a Mac.
@@ -283,7 +271,8 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const first = opened(pushes.key, posted[0] ?? "");
     expect(first.request).toMatchObject({
       token: pushes.token,
-      environment: "development",
+      service: "fcm",
+      environment: "production",
       grant: pushes.grant,
     });
     expect(first.card).toEqual({
@@ -336,8 +325,8 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   it("holds each card's push while a window in another program says someone is there, and sends the ones still unseen once that ends or its connection drops", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     const pushes = registration();
     await phone.invoke("miko:devices:push", [pushes]);
     const shown = new Map<string, Card>();
@@ -422,12 +411,12 @@ describe("a phone's cards reach it sealed through the push relay", () => {
 
   // INF-7038's question 3, the captain's yes: acting on the phone counts as
   // having left a computer, so each window's program hears when the
-  // captain's input came from a paired phone or iPad.
+  // captain's input came from a paired Android phone.
   it("tells each window when the captain's input came from a paired phone, and not when it came from a computer", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     const macGrant = await claimLink(
       (await core.dispatch("miko:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
@@ -463,36 +452,36 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const pushTo = async (name: string) => {
       const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
-      const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
-      const phone = await connectClient(grant, { system: { system: "ios" } });
+      const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name, system: "android" });
+      const phone = await connectClient(grant, { system: { system: "android" } });
       const pushes = registration();
       await phone.invoke("miko:devices:push", [pushes]);
       return { grant, phone, pushes };
     };
     const before = posted.length;
 
-    const leaving = await pushTo("iPad");
+    const leaving = await pushTo("Galaxy Tab");
     expect(Object.keys(pushesFile())).toContain(leaving.grant.deviceId);
     leaving.phone.sendRaw(JSON.stringify({ t: "leave" }));
     expect(await leaving.phone.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(Object.keys(pushesFile())).not.toContain(leaving.grant.deviceId);
 
-    const removed = await pushTo("iPhone mini");
+    const removed = await pushTo("Galaxy S24");
     await core.dispatch("miko:devices:remove", [removed.grant.deviceId]);
     expect(Object.keys(pushesFile())).not.toContain(removed.grant.deviceId);
 
     // A phone whose own notifications are off withdraws: it stays paired,
     // and its computer forgets where to push.
-    const withdrawn = await pushTo("iPad mini");
+    const withdrawn = await pushTo("Pixel Tablet");
     expect(await withdrawn.phone.invoke("miko:devices:push", [null])).toEqual({ kept: false });
     expect(Object.keys(pushesFile())).not.toContain(withdrawn.grant.deviceId);
     expect(core.services.devices.list().map((device) => device.id)).toContain(
       withdrawn.grant.deviceId,
     );
 
-    // Apple no longer takes this phone's address, so the relay says it is
+    // FCM no longer takes this phone's address, so the relay says it is
     // gone and it is forgotten.
-    const gone = await pushTo("iPhone SE");
+    const gone = await pushTo("Galaxy A55");
     expect(Object.keys(pushesFile())).toEqual([gone.grant.deviceId]);
     relayStatus = 410;
     try {
@@ -505,7 +494,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
 
     // The next card reaches only a phone that asked since: none of the
     // forgotten ones hears it.
-    const last = await pushTo("iPhone Air");
+    const last = await pushTo("Pixel 9");
     await card("card-for-the-new-phone", "Pick a venue");
     await waitFor(() => posted.length === before + 2, 10_000);
     const { request, card: sent } = opened(last.pushes.key, posted.at(-1) ?? "");
@@ -520,22 +509,28 @@ describe("a phone's cards reach it sealed through the push relay", () => {
 
   // INF-5275's plan, piece 2: a computer the phone keeps but is not showing
   // cannot hear its renewed grant, so the phone leaves it a sealed letter at
-  // the relay. Here the letter is one the phone's own code sealed
-  // (`PhonePushLetters.json`), and the phone is out of reach.
+  // the relay. phoneLetters.test.ts holds the envelope; this exercise starts
+  // with an FCM renewal waiting for a phone that is out of reach.
   it("delivers a card after its old grant was refused, through the letter the phone left in its box", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     // The grant the phone handed expires before the one its letter carries.
-    const old = {
-      ...registration(),
-      key: LETTERS.key,
-      grant: `1797000000.${randomBytes(32).toString("base64url")}`,
+    const old = registration(1);
+    const { token, grant: renewedGrant } = registration();
+    const renewal = {
+      v: 1 as const,
+      kind: "renew" as const,
+      service: "fcm" as const,
+      environment: "production" as const,
+      token,
+      grant: renewedGrant,
+      at: Date.now(),
     };
     expect(await phone.invoke("miko:devices:push", [old])).toEqual({ kept: true });
     await phone.close();
-    letters.set(LETTERS.box, LETTERS.renew.sealed);
+    letters.set(letterBox(old.key), sealLetter(old.key, renewal));
     refusedGrants.add(old.grant);
     const before = posted.length;
     try {
@@ -547,7 +542,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         posted
           .slice(before)
           .filter((raw) =>
-            [old.grant, LETTERS.renew.opens.grant].includes(
+            [old.grant, renewal.grant].includes(
               phonePushRelayRequestSchema.parse(JSON.parse(raw)).grant,
             ),
           );
@@ -555,25 +550,23 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       const [refused, again] = mine().map((raw) => opened(old.key, raw));
       expect(refused?.request.grant).toBe(old.grant);
       expect(again?.request).toMatchObject({
-        token: LETTERS.renew.opens.token,
-        grant: LETTERS.renew.opens.grant,
-        environment: LETTERS.renew.opens.environment,
+        token: renewal.token,
+        grant: renewal.grant,
+        environment: renewal.environment,
       });
       expect(again?.card.cardId).toBe("card-after-renewal");
       expect(again?.card.push).toBe(refused?.card.push);
-      // pushes.json keeps the shape an older app reads; the letter's time is
-      // kept in a file of its own.
+      // The FCM recipient and the letter timestamp belong to different records.
       expect(pushesFile()[grant.deviceId]).toEqual({
-        token: LETTERS.renew.opens.token,
-        environment: LETTERS.renew.opens.environment,
-        grant: LETTERS.renew.opens.grant,
+        token: renewal.token,
+        grant: renewal.grant,
         key: old.key,
         at: expect.any(Number),
       });
       const kept = JSON.parse(
         readFileSync(join(userDataDir, "devices", "push-letters.json"), "utf8"),
       ).devices[grant.deviceId];
-      expect(kept).toEqual({ read: expect.any(Number), at: LETTERS.renew.opens.at });
+      expect(kept).toEqual({ read: expect.any(Number), at: renewal.at });
     } finally {
       letters.clear();
       refusedGrants.clear();
@@ -588,14 +581,14 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const pushTo = async (name: string, withdrawing: boolean) => {
       const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
-      const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
-      const phone = await connectClient(grant, { system: { system: "ios" } });
+      const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name, system: "android" });
+      const phone = await connectClient(grant, { system: { system: "android" } });
       const pushes = { ...registration(), ...(withdrawing ? { withdrawals: true as const } : {}) };
       expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
       return { grant, phone, pushes };
     };
-    const newer = await pushTo("iPhone", true);
-    const older = await pushTo("iPad", false);
+    const newer = await pushTo("Pixel 8", true);
+    const older = await pushTo("Galaxy Tab", false);
     let shown: Card | undefined;
     const detach = core.events.subscribe((channel, payload) => {
       if (channel !== "miko:cards") return;
@@ -670,8 +663,8 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   it("tells the phone's widget which tasks work, from the board as each push goes", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     const pushes = registration();
     expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
     // The widget counts only work its row marks working now (INF-9261). A
@@ -708,8 +701,8 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   it("sends no push and reads no letters from a copied data folder until the phone hands its registration there", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
-    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
-    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel", system: "android" });
+    const phone = await connectClient(grant, { system: { system: "android" } });
     const pushes = registration();
     expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
     await phone.close();
@@ -762,7 +755,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       // Once the phone connects to the copied home and hands its registration there, pushes resume.
       const phoneOnCopy = await connectClient(
         { ...grant, at: copiedConnection.at },
-        { system: { system: "ios" } },
+        { system: { system: "android" } },
       );
       try {
         expect(await phoneOnCopy.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });

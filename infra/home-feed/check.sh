@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks the home feed: the timer runs, the last sync succeeded recently, and
 # the served folder holds a consistent feeds/ and releases/v<version>/ tree, and
-# android/infinitary.apk is the file its release's SHA256SUMS vouches for.
+# android/miko-crew.apk is the file its release's SHA256SUMS vouches for.
 # With --url <base>, also reads the feeds and the Android file back from the served address.
 # Exits 0 when every check passes and 1 otherwise; prints one line per check.
 set -uo pipefail
@@ -11,7 +11,7 @@ UNIT=${HOME_FEED_UNIT:-infinitary-fork-home-feed}
 MAX_AGE=${HOME_FEED_MAX_AGE:-2700}
 ROOT=$BASE/downloads
 STATE=$BASE/state
-apk=$ROOT/android/infinitary.apk
+apk=$ROOT/android/miko-crew.apk
 bad=0
 url=""
 while (( $# )); do
@@ -97,7 +97,7 @@ else
   fi
   if [[ -f $STATE/android-version && -f $STATE/android-sums ]]; then
     placed=$(cat "$STATE/android-version")
-    listed=$(awk -v n="infinitary-$placed-android.apk" '$2 == n {print $1}' "$STATE/android-sums")
+    listed=$(awk -v n="miko-crew-$placed-android.apk" '$2 == n {print $1}' "$STATE/android-sums")
     [[ -n $listed && $listed == "$digest" ]] && ok "the Android file is v$placed's, as its SHA256SUMS lists it" \
       || no "the Android file is not the one v$placed's SHA256SUMS lists"
   else
@@ -119,7 +119,7 @@ if [[ -n $url ]]; then
   else
     no "the starter catalog at $url differs, is empty or cannot be read"
   fi
-  if [[ -f $apk ]] && curl --fail --silent --show-error --max-time 600 -o "$served" "${url%/}/android/infinitary.apk" \
+  if [[ -f $apk ]] && curl --fail --silent --show-error --max-time 600 -o "$served" "${url%/}/android/miko-crew.apk" \
     && [[ -s $served ]] && cmp -s "$served" "$apk"; then
     ok "served Android file equals the folder's"
   else

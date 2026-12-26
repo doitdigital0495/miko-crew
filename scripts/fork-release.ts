@@ -16,7 +16,7 @@
  *
  * The Android app's release build (`docs/android.md`, "Fork releases"):
  *   node scripts/fork-release.ts android-version-code --version <v>
- *   node scripts/fork-release.ts check-android --apk <path> --version <v> --keystore <path> --mapping <path>
+ *   node scripts/fork-release.ts check-android --apk <path> --version <v> --certificate <sha256> --mapping <path>
  *       [--sdk <dir>]
  *
  * The publish mode's gate, each reading GitHub's own answers the job saved:
@@ -363,7 +363,7 @@ export function expectedAssetNames(version: string, generation: "brand" | "previ
     appImage: `infinitary-${version}-linux-x86_64.AppImage`,
     windowsExe: downloads.windowsExe,
     windowsZip: downloads.windowsZip,
-    androidApk: `infinitary-${version}-android.apk`,
+    androidApk: `miko-crew-${version}-android.apk`,
     downloadsArchive: `infinitary-${version}-downloads.tar.gz`,
     buildsFeed: "infinitary-builds.json",
     manifest: "fork-release-manifest.json",
@@ -413,11 +413,11 @@ export function androidVersionCode(version: string): number {
   return code;
 }
 
-export const ANDROID_PACKAGE = "com.getinfinitary.app";
+export const ANDROID_PACKAGE = "com.mikocrew.app";
 
 /**
  * What keeps a built Android file from joining a fork release, from the tools' own answers: aapt2's badging, apksigner's
- * verdict with the certificates it reads, and the SHA-256 of the certificate android/app/debug.keystore holds. The file
+ * verdict with the certificates it reads, and the SHA-256 of the expected signing certificate. The file
  * must be this version, not debuggable, signed once with that certificate (the one the app's card alerts depend on, so a
  * phone keeps its join when it updates from the first file), and built through R8, whose mapping the build kept.
  */
@@ -456,7 +456,7 @@ export function androidApkProblems(options: {
   ];
   if (certificates.length !== 1 || certificates[0] !== options.keystoreCertificate) {
     problems.push(
-      `The file is signed with certificate ${certificates.join(", ") || "none"}, not android/app/debug.keystore's ${options.keystoreCertificate}.`,
+      `The file is signed with certificate ${certificates.join(", ") || "none"}, not the expected certificate ${options.keystoreCertificate}.`,
     );
   }
   if (!options.mapping || options.mapping.size === 0) {
@@ -474,33 +474,22 @@ function androidBuildTool(sdk: string, tool: string): string {
   return join(sdk, "build-tools", newest, tool);
 }
 
-/** Runs the Android SDK's tools and the JDK's keytool on a built file; empty when it can join a release. */
+/** Runs the Android SDK's tools on a built file; empty when it can join a release. */
 export function checkAndroidApk(options: {
   apk: string;
   version: string;
-  keystore: string;
+  certificate: string;
   mapping: string;
   sdk: string;
 }): string[] {
+  if (!SHA256_RE.test(options.certificate)) throw new Error("An expected SHA-256 certificate fingerprint is required.");
   const run = (file: string, args: string[]) =>
     execFileSync(file, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  const keytool = run("keytool", [
-    "-list",
-    "-v",
-    "-keystore",
-    options.keystore,
-    "-storepass",
-    "android",
-    "-alias",
-    "androiddebugkey",
-  ]);
-  const fingerprint = /^\s*SHA256: ([0-9A-F:]{95})$/m.exec(keytool)?.[1];
-  if (!fingerprint) throw new Error("keytool printed no SHA-256 for the debug key's certificate.");
   return androidApkProblems({
     version: options.version,
     badging: run(androidBuildTool(options.sdk, "aapt2"), ["dump", "badging", options.apk]),
     apksigner: run(androidBuildTool(options.sdk, "apksigner"), ["verify", "-v", "--print-certs", options.apk]),
-    keystoreCertificate: fingerprint.replaceAll(":", "").toLowerCase(),
+    keystoreCertificate: options.certificate,
     mapping: existsSync(options.mapping) ? { size: statSync(options.mapping).size } : null,
   });
 }
@@ -900,6 +889,7 @@ export const FORK_RELEASE_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: str
   { check: "the Linux test Install and run package (Nix on Ubuntu 24.04)", job: "Manual request · Linux packages / Manual request · Install and run package (Nix on Ubuntu 24.04)" },
   { check: "the Linux test Install and run package (openSUSE Leap 16.0 container)", job: "Manual request · Linux packages / Manual request · Install and run package (openSUSE Leap 16.0 container)" },
   { check: "the Linux test Install and run package (Fedora; latest image)", job: "Manual request · Linux packages / Manual request · Install and run package (Fedora; latest image)" },
+  { check: "verification of the privately signed Android app", job: "Manual request · Verify the privately signed Android release app" },
   { check: "the Android release build", job: "Manual request · Build and check the Android release app" },
   {
     check: "the Android update from the first file",
@@ -1437,25 +1427,25 @@ function main() {
       options: {
         apk: { type: "string" },
         version: { type: "string" },
-        keystore: { type: "string" },
+        certificate: { type: "string" },
         mapping: { type: "string" },
         sdk: { type: "string" },
       },
     });
     const sdk = values.sdk || process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
-    if (!values.apk || !values.version || !values.keystore || !values.mapping || !sdk) {
-      throw new Error("check-android requires --apk, --version, --keystore, --mapping and --sdk (or ANDROID_HOME)");
+    if (!values.apk || !values.version || !values.certificate || !values.mapping || !sdk) {
+      throw new Error("check-android requires --apk, --version, --certificate, --mapping and --sdk (or ANDROID_HOME)");
     }
     const problems = checkAndroidApk({
       apk: values.apk,
       version: values.version,
-      keystore: values.keystore,
+      certificate: values.certificate,
       mapping: values.mapping,
       sdk,
     });
     if (problems.length > 0) throw new Error(`The Android file cannot join the release:\n- ${problems.join("\n- ")}`);
     process.stdout.write(
-      `The Android file is ${values.version} (version code ${androidVersionCode(values.version)}), not debuggable, signed with the debug key's certificate and shrunk by R8.\n`,
+      `The Android file is ${values.version} (version code ${androidVersionCode(values.version)}), not debuggable, signed with the expected certificate and shrunk by R8.\n`,
     );
     return;
   }

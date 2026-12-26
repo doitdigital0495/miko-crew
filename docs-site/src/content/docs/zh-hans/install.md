@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "adb87bda3fb81720"
+    "a5068cc8e3a43efa"
   "#on-a-mac":
     "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
     "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
+  "#on-android":
+    "1c48a3f0687b7ddf"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
     "d2ffca160c1f3265"
 title: 安装
-description: 下载适用于 Mac、Linux 或 Windows 的 Miko Crew 稳定版，或在 App Store 获取 iPhone 和 iPad 版。
+description: 在 Mac、Linux、Windows 或 Android 上安装 Miko Crew。
 ---
 
 下载适用于 [Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux) 或 [Windows](https://getinfinitary.com/downloads/#windows) 的 Miko Crew 稳定版。
@@ -51,11 +51,9 @@ Windows 版 Miko Crew 是实验版。
 安装程序只为你一人安装 Miko Crew，把它加到开始菜单并打开它。
 如果你的电脑没有 Git for Windows，Miko Crew 会在首次启动时提议安装它，因为你的船员需要它。
 
-## 在 iPhone 和 iPad 上 {#on-iphone-and-ipad}
+## 在 Android 上 {#on-android}
 
-在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 获取 iPhone 和 iPad 版 Miko Crew。
-想提前试用新版本，请[发邮件到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request)。
-如何连接你的电脑，请参阅 [iPhone 和 iPad](/zh-hans/iphone-and-ipad/)。
+[Android 版 Miko Crew](/zh-hans/iphone-and-ipad/)
 
 ## 你需要什么 {#what-you-need}
 

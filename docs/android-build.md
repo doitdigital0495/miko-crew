@@ -2,7 +2,7 @@
 
 The Android app lives in `android/`, a Gradle project of two modules.
 `android/kit` is a plain Kotlin module that builds and tests on any JVM without Android: the phone's wire contract, its words and the facts it reads.
-`android/app` is the Jetpack Compose app, package `com.getinfinitary.app`: whatever needs Android, such as resources, colors, Compose and the web views' assets.
+`android/app` is the Jetpack Compose app, with application ID `com.mikocrew.app` in the fork: whatever needs Android, such as resources, colors, Compose and the web views' assets.
 
 ## Versions
 
@@ -86,7 +86,7 @@ It is not AGP's own R8 run of the app, which also adds the rules libraries ship 
 Each journey joins a disposable test home, so it needs a computer: `node scripts/phone-test-home.ts <output-json-outside-the-project>` starts one (`docs/ios.md`, "Disposable verification"), its control address answers `link` with an `infinitary://join` link, and `adb reverse` gives the emulator that link's port and the control address's port at 127.0.0.1.
 The journeys read both as instrumentation arguments, `joinLink` and `control`, and skip themselves without them.
 A link joins once and `revised-scroll-card` raises its cards once, so each Gradle run takes a fresh test home and a fresh link.
-It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
+It also starts with the app uninstalled (`adb uninstall com.mikocrew.app`): an app still joined to an earlier test home opens that home out of reach without asking to join, so the first join of a run fails unless the app asks:
 
 ```sh
 ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest \

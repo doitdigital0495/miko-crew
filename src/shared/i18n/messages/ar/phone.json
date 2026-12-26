@@ -711,7 +711,6 @@
   "phoneSessionRequestRefused": "رفض حاسوبك هذا الطلب.",
   "phoneSessionUpdateComputer": "حدّث Miko Crew على حاسوبك لإجراء التغييرات.",
   "phoneSessionUpdatePhone": "حدّث Miko Crew على هذا الهاتف لإجراء التغييرات.",
-  "phoneSettingsAppStore": "Miko Crew على App Store",
   "phoneSettingsAppearance": "المظهر",
   "phoneSettingsApprovalCode": "الرمز {code}",
   "phoneSettingsApprovalCodesDiffer": "إذا اختلف الرمزان، فاختر «ليس الآن» هناك.",

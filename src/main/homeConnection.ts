@@ -20,6 +20,7 @@ export function openHomeConnection(
     dispatch: core.dispatch,
     events: core.events,
     devices: core.services.resetFarewells.answering(core.services.devices),
+    androidOnly: core.services.devices.androidOnly,
     policy: core.services.policy,
     localDoor: core.paths.localDoorDir,
     ...options,

@@ -185,6 +185,7 @@ export type ConnectionOptions = {
   dispatch: CoreDispatch;
   events: CoreEventBus;
   devices: PairedDevices;
+  androidOnly?: boolean;
   policy?: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   /**
    * This home's own app version, which its welcome tells a computer that runs

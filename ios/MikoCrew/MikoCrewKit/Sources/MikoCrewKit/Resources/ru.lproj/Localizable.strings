@@ -4075,7 +4075,6 @@
 "phoneSessionRequestRefused" = "Ваш компьютер отклонил этот запрос.";
 "phoneSessionUpdateComputer" = "Чтобы вносить изменения, обновите Miko Crew на вашем компьютере.";
 "phoneSessionUpdatePhone" = "Чтобы вносить изменения, обновите Miko Crew на этом телефоне.";
-"phoneSettingsAppStore" = "Miko Crew в App Store";
 "phoneSettingsAppearance" = "Оформление";
 "phoneSettingsApprovalCode" = "Код %1$@";
 "phoneSettingsApprovalCodesDiffer" = "Если коды не совпадают, выберите там «Не сейчас».";
@@ -5683,10 +5682,8 @@
 "settingsDevicesPanelCopyCommand" = "Скопировать команду";
 "settingsDevicesPanelCopyLink" = "Скопировать ссылку";
 "settingsDevicesPanelLinkLabel" = "Новая ссылка";
-"settingsDevicesPanelPhoneAppScan" = "Отсканируйте этот код камерой iPhone или iPad, чтобы установить Miko Crew из App Store.";
-"settingsDevicesPanelPhoneAppScanStores" = "Отсканируйте код камерой телефона, чтобы установить Miko Crew: из App Store для iPhone или iPad, из Google Play для телефона Android.";
-"settingsDevicesPanelPhoneAppStore" = "Установите Miko Crew для iPhone и iPad из App Store.";
-"settingsDevicesPanelPhoneGooglePlay" = "Установите Miko Crew для телефонов Android из Google Play.";
+"settingsDevicesPanelPhoneAndroidDownload" = "Скачайте Miko Crew для Android.";
+"settingsDevicesPanelPhoneAppScan" = "Отсканируйте этот код камерой телефона Android, чтобы скачать Miko Crew.";
 "settingsDevicesPanelPhoneHaveApp" = "Приложение уже установлено";
 "settingsDevicesPanelPhoneHaveAppSay" = "Если Miko Crew уже есть на телефоне, нажмите «Приложение уже установлено».";
 "settingsDevicesPanelPhoneLabel" = "Новая ссылка · телефон";
@@ -5698,9 +5695,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "Войдите в Windows как пользователь, который будет выполнять работу, установите там Miko Crew и выполните это один раз в PowerShell.";
 "settingsDevicesPanelUserCommandSwitchBack" = "Когда появится сообщение о подключении, переключитесь обратно.";
 "settingsDevicesPanelWorkOnly" = "Добавляет компьютер, который только берёт работу и не может управлять старпомом.";
-"settingsDevicesPhoneAppCodeLabel" = "Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в App Store";
+"settingsDevicesPhoneAppCodeLabel" = "Отсканируйте этот код, чтобы скачать Miko Crew для Android";
 "settingsDevicesPhoneCodeLabel" = "Отсканируйте этот код в Miko Crew на телефоне";
-"settingsDevicesPhonePlayCodeLabel" = "Отсканируйте этот код камерой телефона, чтобы открыть Miko Crew в Google Play";
 "settingsDevicesPreferredAddress" = "Предпочтительный адрес";
 "settingsDevicesReachedTailscaleAs" = "доступен через Tailscale как %1$@";
 "settingsDevicesRemoveAway" = "Удалить %1$@? Состояние: %2$@.";

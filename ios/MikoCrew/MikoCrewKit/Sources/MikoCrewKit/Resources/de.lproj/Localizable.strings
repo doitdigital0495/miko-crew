@@ -4075,7 +4075,6 @@
 "phoneSessionRequestRefused" = "Dein Computer hat diese Anfrage abgelehnt.";
 "phoneSessionUpdateComputer" = "Aktualisiere Miko Crew auf deinem Computer, um Änderungen vorzunehmen.";
 "phoneSessionUpdatePhone" = "Aktualisiere Miko Crew auf diesem Telefon, um Änderungen vorzunehmen.";
-"phoneSettingsAppStore" = "Miko Crew im App Store";
 "phoneSettingsAppearance" = "Erscheinungsbild";
 "phoneSettingsApprovalCode" = "Code %1$@";
 "phoneSettingsApprovalCodesDiffer" = "Wenn die Codes abweichen, wähle dort „Nicht jetzt“.";
@@ -5683,10 +5682,8 @@
 "settingsDevicesPanelCopyCommand" = "Befehl kopieren";
 "settingsDevicesPanelCopyLink" = "Link kopieren";
 "settingsDevicesPanelLinkLabel" = "Neuer Link";
-"settingsDevicesPanelPhoneAppScan" = "Scanne diesen Code mit der Kamera eines iPhone oder iPad, um Miko Crew aus dem App Store zu holen.";
-"settingsDevicesPanelPhoneAppScanStores" = "Scanne einen Code mit der Kamera deines Telefons, um Miko Crew zu holen: aus dem App Store für ein iPhone oder iPad, von Google Play für ein Android-Telefon.";
-"settingsDevicesPanelPhoneAppStore" = "Hol dir Miko Crew für iPhone und iPad im App Store.";
-"settingsDevicesPanelPhoneGooglePlay" = "Hol dir Miko Crew für Android-Telefone bei Google Play.";
+"settingsDevicesPanelPhoneAndroidDownload" = "Miko Crew für Android herunterladen.";
+"settingsDevicesPanelPhoneAppScan" = "Scanne diesen Code mit der Kamera deines Android-Smartphones, um Miko Crew herunterzuladen.";
 "settingsDevicesPanelPhoneHaveApp" = "Ich habe die App";
 "settingsDevicesPanelPhoneHaveAppSay" = "Ist Miko Crew schon auf deinem Telefon, wähle „Ich habe die App“.";
 "settingsDevicesPanelPhoneLabel" = "Neuer Link · ein Telefon";
@@ -5698,9 +5695,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "Melde dich bei Windows als der Benutzer an, der die Arbeit ausführen soll, installiere dort Miko Crew und führ dies einmal in PowerShell aus.";
 "settingsDevicesPanelUserCommandSwitchBack" = "Wechsle zurück, sobald dort steht, dass er beigetreten ist.";
 "settingsDevicesPanelWorkOnly" = "Er fügt einen Computer hinzu, der nur Arbeit übernimmt und deinen ersten Offizier nicht steuern kann.";
-"settingsDevicesPhoneAppCodeLabel" = "Scanne diesen Code mit der Kamera deines Telefons, um Miko Crew im App Store zu öffnen";
+"settingsDevicesPhoneAppCodeLabel" = "Diesen Code scannen, um Miko Crew für Android herunterzuladen";
 "settingsDevicesPhoneCodeLabel" = "Scanne diesen Code in Miko Crew auf deinem Telefon";
-"settingsDevicesPhonePlayCodeLabel" = "Scanne diesen Code mit der Kamera deines Telefons, um Miko Crew bei Google Play zu öffnen";
 "settingsDevicesPreferredAddress" = "Bevorzugte Adresse";
 "settingsDevicesReachedTailscaleAs" = "über Tailscale erreicht als %1$@";
 "settingsDevicesRemoveAway" = "%1$@ entfernen? Er ist %2$@.";

@@ -173,11 +173,14 @@ describe("fork-release.yml workflow contract", () => {
       );
     const hostedCall = (value: string) =>
       Boolean(workflowValue(String(workflow.jobs.windows?.with?.hosted), withVariable(value)));
-    const assembles = (results: Record<string, string>) =>
+    const assembles = (results: Record<string, string>, mode = "build") =>
       Boolean(
         workflowValue(String(workflow.jobs.assemble?.if), {
           needs: Object.fromEntries(
-            Object.entries(results).map(([job, result]) => [job, { result }]),
+            Object.entries(results).map(([job, result]) => [
+              job,
+              { result, ...(job === "resolve" ? { outputs: { mode } } : {}) },
+            ]),
           ),
         }),
       );
@@ -188,6 +191,7 @@ describe("fork-release.yml workflow contract", () => {
       android: "success",
       "android-update": "success",
       "android-checks": "success",
+      "android-sign": "success",
     };
 
     it("skips the desktop checks while no runner is registered and runs them once one is", () => {
@@ -200,6 +204,9 @@ describe("fork-release.yml workflow contract", () => {
     it("assembles after a skipped update check but never after a failed or missing check", () => {
       expect(assembles({ ...passed, "windows-update": "skipped" })).toBe(true);
       expect(assembles({ ...passed, "windows-update": "success" })).toBe(true);
+      const unsigned = { ...passed, "android-sign": "skipped", "windows-update": "skipped" };
+      expect(assembles(unsigned)).toBe(false);
+      expect(assembles(unsigned, "dry-run")).toBe(true);
       expect(assembles({ ...passed, "windows-update": "failure" })).toBe(false);
       expect(assembles({ ...passed, windows: "failure", "windows-update": "skipped" })).toBe(false);
       expect(assembles({ ...passed, linux: "failure", "windows-update": "success" })).toBe(false);
@@ -478,7 +485,11 @@ describe("fork-release.yml publish mode, read as GitHub does", () => {
     const starts = (job: string, mode: string) =>
       jobStarts(
         jobs[job]?.if ?? "true",
-        { inputs: { mode }, vars },
+        {
+          inputs: { mode },
+          vars,
+          github: { repository: "doitdigital0495/miko-crew", ref: "refs/heads/main" },
+        },
         {
           success: true,
           failure: false,
@@ -644,6 +655,7 @@ const androidCalled = (job: string, contexts: Record<string, unknown> = {}) =>
 const androidJobs: JobAnswer[] = [
   String(forkWorkflow.jobs.android?.name),
   String(forkWorkflow.jobs["android-update"]?.name),
+  String(forkWorkflow.jobs["android-sign"]?.name),
   androidCalled("checks"),
   androidCalled("request"),
   // The journeys' own names carry the chooser's count, which differs with every request.
@@ -785,8 +797,11 @@ describe("the publish gate on a build run's checks", () => {
     expect(FORK_RELEASE_REQUIRED_JOBS.map((required) => required.job).sort()).toEqual(real);
   });
 
-  it("passes the recorded hosted-only build of 0.8.19-alpha.9001 with the Android jobs the workflow adds, whose fresh Windows 11 checks the fork's choice left skipped", () => {
-    expect(check(realBuild.jobs)).toEqual([]);
+  it("refuses a build with no private Android signer, even when the hosted updates passed", () => {
+    const signer = String(forkRelease.jobs["android-sign"]?.name);
+    expect(check(withoutJob(realBuild.jobs, signer))).toEqual([
+      `Build run 50304474747 attempt 1 never ran verification of the privately signed Android app ("${signer}").`,
+    ]);
   });
 
   it("passes a clean-runner build once all four fresh Windows 11 checks ran and passed", () => {
@@ -1499,7 +1514,10 @@ describe("the release just before and after publishing", () => {
 describe("the Android release app in a fork release", () => {
   type Step = { name?: string; uses?: string; run?: string; with?: Record<string, unknown> };
   type Job = {
+    if?: string;
+    name?: string;
     needs?: string[];
+    permissions?: Record<string, string>;
     "runs-on"?: string;
     uses?: string;
     with?: Record<string, unknown>;
@@ -1524,44 +1542,49 @@ describe("the Android release app in a fork release", () => {
     });
   });
 
-  it("builds the release type, signed with the public debug key, named for the release and numbered by the workflow's own tooling", () => {
+  it("builds the release type, keeps the unsigned APK, named for the release and numbered by the workflow's own tooling", () => {
     const build = runs("assembleRelease");
     expect(build).toHaveLength(1);
     expect(build[0]?.run).toContain('"-Pmikocrew.versionName=$VERSION"');
     expect(build[0]?.run).toContain('"-Pmikocrew.versionCode=$VERSION_CODE"');
-    expect(build[0]?.run).toContain("-Pmikocrew.signWith=debug");
+    expect(build[0]?.run).not.toContain("signWith");
     expect(build[0]?.run).not.toMatch(/assembleDebug|bundleRelease/);
     const code = steps.find((step) => step.run?.includes("android-version-code"));
     expect(code?.run).toContain(".release-tooling/scripts/fork-release.ts");
   });
 
-  it("checks the built file with the workflow's own tooling before it is kept", () => {
-    const check = runs("check-android");
-    expect(check).toHaveLength(1);
-    expect(check[0]?.run).toContain(".release-tooling/scripts/fork-release.ts check-android");
-    expect(check[0]?.run).toContain(".release-tooling/android/app/debug.keystore");
-    expect(check[0]?.run).toContain(".release-tooling/scripts/android-alignment.ts");
-    const names = steps.map((step) => step.name);
-    expect(names.indexOf("Check the built file")).toBeLessThan(
-      names.indexOf("Name the file for the release"),
+  it("requires hosted verification of the offline-signed APK before assembling a draft", () => {
+    const sign = jobs["android-sign"];
+    expect(sign?.["runs-on"]).toBe("ubuntu-24.04");
+    expect(sign?.permissions).toEqual({ contents: "write" });
+    const verify = sign?.steps?.find(
+      (step) => step.name === "Match the offline-signed APK to this build",
     );
-    expect(names.indexOf("Name the file for the release")).toBeLessThan(
-      names.indexOf("Upload the Android release app"),
+    expect(verify?.run).toContain(
+      'check-android --apk "$apk" --version "$VERSION" --certificate "$EXPECTED_CERTIFICATE"',
     );
+    expect(verify?.run).toContain('android-alignment.ts "$apk"');
+    expect(verify?.run).toContain('compare-apks.py "$inputs/unsigned.apk" "$apk"');
+    expect(sign?.if).toContain("github.ref == 'refs/heads/main'");
+    expect(sign?.if).toContain("needs.resolve.outputs.mode == 'build'");
+    expect(sign?.needs).toEqual(expect.arrayContaining(["android-update", "android-checks"]));
+    expect(jobs.assemble?.needs).toContain("android-sign");
+    expect(jobs.assemble?.if).toContain("needs.android-sign.result == 'success'");
+    expect(FORK_RELEASE_REQUIRED_JOBS.map(({ job }) => job)).toContain(sign?.name);
   });
 
   it("updates the first file with the very release file the build job kept, on an emulator, before the bundle assembles", () => {
     const update = jobs["android-update"];
     expect(update?.needs).toEqual(["resolve", "android"]);
     const updateSteps = update?.steps ?? [];
-    const fetched = updateSteps.find((step) => step.with?.name === "android-release-app");
+    const fetched = updateSteps.find((step) => step.with?.name === "android-release-unsigned");
     expect(fetched?.uses).toMatch(/^actions\/download-artifact@/);
     const emulator = updateSteps.find((step) =>
       step.uses?.startsWith("reactivecircus/android-emulator-runner@"),
     );
     expect(emulator?.with?.script).toContain("node scripts/android-update-check.ts");
     expect(emulator?.with?.script).toContain(
-      '--release "$RUNNER_TEMP/fork-android/infinitary-$VERSION-android.apk"',
+      '--release "$RUNNER_TEMP/fork-android/miko-crew-$VERSION-android.apk"',
     );
     const names = updateSteps.map((step) => step.name ?? step.uses ?? "");
     expect(names.findIndex((name) => name.startsWith("Build the first file"))).toBeLessThan(
@@ -1577,10 +1600,10 @@ describe("the Android release app in a fork release", () => {
     );
     const assemble = assembleSteps.find((step) => step.run?.includes("fork-release.ts assemble"));
     expect(assemble?.run).toContain(
-      `--android-apk "$RUNNER_TEMP/fork-android/infinitary-\${VERSION}-android.apk"`,
+      `--android-apk "$RUNNER_TEMP/fork-android/miko-crew-\${VERSION}-android.apk"`,
     );
     const draft = assembleSteps.find((step) => step.run?.includes("gh release create"));
-    expect(draft?.run).toContain(`"$OUT/infinitary-\${VERSION}-android.apk"`);
+    expect(draft?.run).toContain(`"$OUT/miko-crew-\${VERSION}-android.apk"`);
   });
 
   it("numbers each release above the one before and above the first file's 1", () => {
@@ -1662,7 +1685,7 @@ describe("the Android release app in a fork release", () => {
         }),
       ).toEqual(["apksigner does not verify the file's signature."]);
       expect(androidApkProblems({ ...good, keystoreCertificate: "cd".repeat(32) })).toEqual([
-        `The file is signed with certificate ${certificate}, not android/app/debug.keystore's ${"cd".repeat(32)}.`,
+        `The file is signed with certificate ${certificate}, not the expected certificate ${"cd".repeat(32)}.`,
       ]);
       expect(
         androidApkProblems({
@@ -1671,7 +1694,7 @@ describe("the Android release app in a fork release", () => {
         }),
       ).toEqual([
         "The file has 2 signers, not one.",
-        `The file is signed with certificate ${certificate}, ${"cd".repeat(32)}, not android/app/debug.keystore's ${certificate}.`,
+        `The file is signed with certificate ${certificate}, ${"cd".repeat(32)}, not the expected certificate ${certificate}.`,
       ]);
       expect(androidApkProblems({ ...good, mapping: null })).toEqual([
         "The build kept no R8 mapping, so R8 did not shrink the file.",

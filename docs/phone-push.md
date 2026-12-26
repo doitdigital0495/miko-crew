@@ -1,13 +1,14 @@
 # Card pushes to a phone
 
-How a paired iPhone or iPad hears a card while Miko Crew is closed there: the computer seals each card for that phone alone and posts it to Miko Crew's relay, which wakes the phone through Apple's push service.
-An Android phone is woken the same way through Google's Firebase Cloud Messaging (FCM) ("An Android phone" below).
-Only Apple's push service wakes a closed iPhone app, and Apple takes a push for Miko Crew only from whoever holds Miko Crew's push key, which never ships inside the desktop app.
-So the relay holds the key and forwards bytes it cannot read; only the phone's own key opens them.
-This page is the computer's half and the shapes the phone and the relay build on (`src/shared/phonePush.ts`); the phone's half is `docs/ios.md`, "Card pushes".
+A paired Android phone hears a card while Miko Crew is closed.
+The computer seals it for that phone and posts it to the private home relay (`infra/phone-relay/README.md`), which sends the sealed bytes through Firebase Cloud Messaging (FCM).
+The phone alone opens the card.
+The fork does not route iPhone connections, App Store downloads or APNs requests.
+The old Apple registration shape is still readable for rollback and isolated compatibility checks; it is not eligible for live alerts or mailbox reads.
+This page describes the computer and relay protocol (`src/shared/phonePush.ts`); the Android client is described in `docs/android.md`, "Card alerts".
 
 When the administrator sets `disableRemoteAccess`, the computer closes the phone door and refuses `infinitary link`.
-It stops sending phone pushes and relay letters; a paired iPhone or iPad sees the computer as out of reach.
+It stops sending phone pushes and relay letters; a paired Android phone sees the computer as out of reach.
 An `allowRemoteAccess` list without `phones` stops the pushes and letters and refuses a phone's link and connection, while the phone door stays for a computer's link as long as another network kind is allowed (`docs/managed-policy.md`, "Remote access by kind").
 
 ## What the phone hands its computer
@@ -23,8 +24,8 @@ A paired phone asks `miko:devices:push` (contract change `phone-push`) with its 
 | `key` | The phone's sealing key for this computer: 32 random bytes in base64url, for AES-256-GCM. |
 | `withdrawals` | Optional, `true` when the phone removes the notifications a withdrawal names ("Withdrawals" below, contract change `phone-push-withdraw`). The phone sends it only to a computer that lists that change, since an older computer refuses a registration with a field it does not know. |
 
-The phone gets its grant by asking the relay's `POST /v1/register` with its token and environment: the relay answers 202 and sends the grant to that push address as a background push, never in the answer, so only the phone that owns the address can hand it to a computer.
-Each registration costs the phone one of Apple's background pushes, which Apple keeps to a few an hour, so the phone registers only when it holds no unexpired grant for its current push address and environment, when its grant nears its 30-day expiry, or when its computer answers that it did not keep the grant.
+The phone gets its grant by asking the relay's `POST /v1/register` with its token, service and environment: the relay answers 202 and sends the grant to that push address as a background push, never in the answer, so only the phone that owns the address can hand it to a computer.
+The phone registers only when it holds no unexpired grant for its current push address and environment, when its grant nears its 30-day expiry, or when its computer answers that it did not keep the grant.
 It hands the registration it holds on each welcome, which costs nothing.
 A phone that keeps several computers hands each the same token and grant but a key of its own, so no computer opens another's pushes; the phone tries each key it keeps and names the computer whose key opened a push (`docs/ios.md`, "Card pushes").
 It hands them directly only at each computer's own welcome; a computer the phone does not show learns a new grant or push address from the letter the phone leaves it at the relay ("Letters" below).
@@ -102,25 +103,20 @@ The phone opens it in its notification part and shows the title and the body as 
 
 ## What the relay receives
 
-The computer posts `{ "token", "environment", "grant", "sealed", "service" }` as JSON to `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/push`), with redirects refused and ten seconds to answer (`PhonePushes`, `src/core/phonePush.ts`).
-`service` is the registration's, `apns` for one that names none; the relay reads a request without it as Apple's, so a relay from before Android phones takes an iPhone's push as before.
-The relay reads no card's words and no key: it checks the grant names that push address and environment and has not expired, and sends the sealed text to Apple as an alert the phone opens.
-The relay's own contract is its project's push relay page; the answers mean:
+The computer posts `{ "token", "environment", "grant", "sealed", "service" }` to `/v1/push` on the private home relay (`PHONE_PUSH_RELAY`), with redirects refused and ten seconds to answer.
+The relay accepts only `service: "fcm"` and `environment: "production"`.
+It checks that the grant names the token and has not expired, then sends the sealed text to Google using FCM HTTP v1.
 
-- 204: Apple took the push.
-- 410: Apple no longer takes that push address.
-  403: the grant expired or does not name it.
-  Either way the computer forgets the registration, unless the phone handed a new grant since, and the phone hands a new one at its next welcome.
-  The computer also reads that phone's box of letters once more at once, and sends the refused card once more if a newer letter renewed the registration ("Letters" below).
-- 429: over the relay's per-minute limit, or Apple asked it to slow down.
-  That phone hears no push for a minute.
-- 503: the relay holds no Apple key yet.
-  No phone hears a push for a minute.
-- 502: Apple refused the relay or could not be reached.
-  413 or any other answer, or no answer: nothing more is done for that card.
+- 204: FCM accepted the push.
+  410: FCM no longer takes the token.
+  403: the grant is expired or does not name this token.
+  The computer forgets a refused registration, reads the phone's letters once more, and retries the card once if a new grant arrives there.
+- 429: the relay reached its request limit or FCM asked it to slow down; the computer waits a minute for this phone.
+- 503: the relay could not read or write its state; the computer waits a minute for every phone.
+- 502: Google could not authorize or send the request.
+  The computer records the result without retrying the card.
 
-Every answer but a 2xx, a 410 and a 403 is one log line naming the status, and no answer one line naming the error's kind, never a card's words.
-Nothing is tried again and a card skipped while waiting is not sent later, since Apple keeps only the newest push for an app and the card stays on the stage for when the phone opens.
+The relay's journal records only operation and status, never card content or any registration or mailbox field.
 
 ## Withdrawals
 
@@ -142,16 +138,12 @@ A phone that keeps several computers hears each one's withdrawals, sealed under 
 Which phones set the flag is kept in `push-withdrawals.json`, apart from `pushes.json`; a write of it that fails is one log line and never stops the registration or removal it rides on; a phone that stops taking withdrawals stops at once and the file is written again with the next change or hand-over, while one that starts takes them only once the file is saved; the file names the stamp of the registration that asked, each registration's stamp later than any handed or saved before even when the clock repeats or goes back, so a flag whose later registration came without it is not taken up after a restart.
 
 The sealed text is the JSON `{ "v": 1, "kind": "withdraw", "cards": [{ "cardId", "pushes": [...] }, ...], "glance" }` (`phonePushWithdrawalSchema`), sealed as a card push is (`sealWithdrawal`).
-The computer posts `{ "token", "environment", "grant", "sealed", "service" }` to the relay's withdraw request beside `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/withdraw`, `phoneWithdrawRelay`), which checks the grant as for a card push and sends Apple a background push with `content-available` and the sealed text, at the lowest priority and with expiration 0, so Apple never stores it for an offline phone in place of a card push it holds.
-The relay's answers mean what they mean for a card push: a 410 or a 403 forgets the registration, a 429 holds that phone's withdrawals and card pushes a minute and a 503 every phone's, and any other answer is one log line.
-A relay without the withdraw request answers 404, which is one log line; card pushes go on as before.
+The computer posts the same fields to `/v1/withdraw` (`phoneWithdrawRelay`).
+The relay checks the grant as it does for a push and sends a normal-priority FCM data message.
+The phone opens it with the key it holds and removes only the named notifications.
+Delivery is best effort; the phone also reconciles its notifications when it reaches the home.
 
-The phone's `PhoneAppDelegate` takes the silent push, opens it with the key it holds (`PhonePush.withdrawal`) and removes the delivered notifications whose card and push the withdrawal names (`PhonePushSeal.shown`, `PhonePushes.withdrawArrived`); the notification part never sees it, since it shows nothing.
-Apple does not promise to deliver a silent push, and delivers none to an app the person swiped away, so removal is best effort; the phone also removes notifications for cards no longer on the stage or already seen once it reaches its computer (`docs/ios.md`, "Card pushes").
-
-[Miko Crew’s privacy policy](https://getinfinitary.com/privacy) describes what the relay receives; `docs/sharing.md` explains the app’s controls.
-
-A development or end-to-end run may post to a stand-in instead with `INFINITARY_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
+A development or end-to-end run may use an isolated stand-in with `INFINITARY_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
 
 ## Letters
 
@@ -163,9 +155,9 @@ So only that computer and the phone can name the box or open its letter; the rel
 The sealed text is `{ "v": 1, "kind": "renew", "service", "token", "environment", "grant", "at" }` or `{ "v": 1, "kind": "stop", "at" }` (`phonePushLetterSchema`), where `at` is when the phone wrote it, in milliseconds, each letter later than the one before, and `service` is optional, a renew letter without it being Apple's, as in a registration.
 The phone writes a renew letter to every computer it keeps once a new grant arrives, and when it opens to each computer whose last letter it wrote under an older grant.
 It writes a stop letter to a computer it forgets, the last one included, before it lets go of that computer's key, and keeps it until the relay answers it.
-The phone posts `{ "token", "environment", "grant", "box", "sealed" }`, with `service` from an Android phone, to the relay's letter request beside `PHONE_PUSH_RELAY` (`https://push.getinfinitary.com/v1/letter`), which keeps the newest letter in each box; the phone's half is `docs/ios.md`, "Card pushes".
+The phone posts `{ "token", "environment", "grant", "box", "sealed" }`, with `service` from an Android phone, to the relay's letter request beside `PHONE_PUSH_RELAY` (`/v1/letter`), which keeps the newest letter in each box and takes at most one write per box per second.
 
-The computer posts `{ "box" }` to the relay's read request (`https://push.getinfinitary.com/v1/letter/read`, `phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for, at most once a day (`LETTER_READ_EVERY_MS`), at start and from an hourly pass, neither of which runs while the home is paused for a move, and once more right after the relay refuses that phone's grant with a 410 or a 403.
+The computer posts `{ "box" }` to the relay's read request (`/v1/letter/read`, `phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for, at most once a day (`LETTER_READ_EVERY_MS`), at start and from an hourly pass, neither of which runs while the home is paused for a move, and once more right after the relay refuses that phone's grant with a 410 or a 403.
 The relay answers 200 with `{ "sealed" }`, or 204 for an empty box; a relay without letters answers 404, which means the same.
 Any other answer is one log line, and the box is read again at the next hourly pass.
 A letter that does not open with that phone's key, or names nothing the computer knows, is one log line and changes nothing.
@@ -179,17 +171,16 @@ A registration the phone hands, null, Remove and Leave each forget a kept key, a
 
 ## An Android phone
 
-An Android phone is woken through Google's Firebase Cloud Messaging, by the same relay, with the same seal, the same answers and the same letters (contract change `phone-push-fcm`).
-What differs:
+The Android push contract is `phone-push-fcm`:
 
 - Its registration names `service: "fcm"`, its FCM registration token and `environment: "production"`; the computer refuses one with any other environment or a token outside FCM's form.
   It hands that registration only to a computer whose hello lists `phone-push-fcm`, since an older computer refuses a field it does not know; such a computer gets none, and the phone says it needs an update.
-- The relay checks the grant as for an iPhone, its signature naming the service, and sends FCM HTTP v1's `messages:send` a data-only message whose data holds only the sealed text and a format number, `{ "sealed", "v": "1" }`: a card push at high priority and a withdrawal at normal priority, each kept for a day, since FCM drops a normal message with no time to live for a phone in Doze, and a grant at normal priority kept ten minutes.
-  FCM shows nothing of a data-only message itself: opening the sealed text and showing the card is the Android app's, as the notification part's is on an iPhone.
+- The relay checks the grant against the FCM token, and sends FCM HTTP v1's `messages:send` a data-only message whose data holds only the sealed text and a format number, `{ "sealed", "v": "1" }`: a card push at high priority and a withdrawal at normal priority, each kept for a day, since FCM drops a normal message with no time to live for a phone in Doze, and a grant at normal priority kept ten minutes.
+  FCM shows nothing of a data-only message itself: opening the sealed text and showing the card is the Android app's.
 - One fitted notice goes to every phone, each sealed under its own key, so it is sized for the larger of Apple's wrapping and FCM's data (`plainRoom`), each within 4,096 bytes; FCM's data, counted as its JSON, is the smaller.
 - Withdrawals go within a minute rather than 20 minutes apart ("Withdrawals" above).
 - Its registration is kept in `push-fcm.json`, apart from `pushes.json` ("Where it is kept" above).
-- The relay's answers mean what they mean for an iPhone: 410 for a token FCM no longer takes, 429 when FCM asks to slow down, 502 when FCM or Google's sign-in for the relay failed.
+- The relay's FCM answers include 410 for a token FCM no longer takes, 429 when FCM asks to slow down, 502 when FCM or Google's sign-in for the relay failed.
 - On the phone, the app's messaging service opens each message with each kept computer's key and posts the alert itself, and FCM's word that it dropped the messages it kept starts a read of each kept computer instead (`docs/android.md`, "Card alerts").
 
 ## What the widget is told

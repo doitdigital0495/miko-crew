@@ -4213,7 +4213,6 @@ phoneSessionOutOfReach
 phoneSessionRequestRefused		
 phoneSessionUpdateComputer		
 phoneSessionUpdatePhone		
-phoneSettingsAppStore		
 phoneSettingsAppearance		
 phoneSettingsApprovalCode	code	
 phoneSettingsApprovalCodesDiffer		
@@ -5881,10 +5880,8 @@ settingsDevicesPanelControlOnly
 settingsDevicesPanelCopyCommand		
 settingsDevicesPanelCopyLink		
 settingsDevicesPanelLinkLabel		
+settingsDevicesPanelPhoneAndroidDownload		
 settingsDevicesPanelPhoneAppScan		
-settingsDevicesPanelPhoneAppScanStores		
-settingsDevicesPanelPhoneAppStore		
-settingsDevicesPanelPhoneGooglePlay		
 settingsDevicesPanelPhoneHaveApp		
 settingsDevicesPanelPhoneHaveAppSay		
 settingsDevicesPanelPhoneLabel		
@@ -5898,7 +5895,6 @@ settingsDevicesPanelUserCommandSwitchBack
 settingsDevicesPanelWorkOnly		
 settingsDevicesPhoneAppCodeLabel		
 settingsDevicesPhoneCodeLabel		
-settingsDevicesPhonePlayCodeLabel		
 settingsDevicesPreferredAddress		
 settingsDevicesReachedTailscaleAs	name	
 settingsDevicesRemoveAway	device,state	

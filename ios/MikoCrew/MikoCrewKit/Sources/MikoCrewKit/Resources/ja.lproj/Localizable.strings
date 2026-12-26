@@ -4075,7 +4075,6 @@
 "phoneSessionRequestRefused" = "コンピューターはこのリクエストを拒否しました。";
 "phoneSessionUpdateComputer" = "変更を行うには、コンピューターの Miko Crew をアップデートしてください。";
 "phoneSessionUpdatePhone" = "変更を行うには、このスマートフォンの Miko Crew をアップデートしてください。";
-"phoneSettingsAppStore" = "App Store の Miko Crew";
 "phoneSettingsAppearance" = "外観";
 "phoneSettingsApprovalCode" = "コード %1$@";
 "phoneSettingsApprovalCodesDiffer" = "コードが異なる場合は、そこで「今はしない」を選んでください。";
@@ -5683,10 +5682,8 @@
 "settingsDevicesPanelCopyCommand" = "コマンドをコピー";
 "settingsDevicesPanelCopyLink" = "リンクをコピー";
 "settingsDevicesPanelLinkLabel" = "新しいリンク";
-"settingsDevicesPanelPhoneAppScan" = "iPhone・iPad のカメラでこのコードを読み取ると、App Store で Miko Crew を入手できます。";
-"settingsDevicesPanelPhoneAppScanStores" = "スマートフォンのカメラでコードを読み取ると Miko Crew を入手できます。iPhone・iPad は App Store、Android スマートフォンは Google Play です。";
-"settingsDevicesPanelPhoneAppStore" = "iPhone・iPad 版の Miko Crew は App Store で入手できます。";
-"settingsDevicesPanelPhoneGooglePlay" = "Android スマートフォン版の Miko Crew は Google Play で入手できます。";
+"settingsDevicesPanelPhoneAndroidDownload" = "Android 用の Miko Crew をダウンロードします。";
+"settingsDevicesPanelPhoneAppScan" = "Android スマートフォンのカメラでこのコードを読み取り、Miko Crew をダウンロードします。";
 "settingsDevicesPanelPhoneHaveApp" = "アプリを入手済み";
 "settingsDevicesPanelPhoneHaveAppSay" = "スマートフォンに Miko Crew がすでに入っている場合は、「アプリを入手済み」を押してください。";
 "settingsDevicesPanelPhoneLabel" = "新しいリンク · スマートフォン";
@@ -5698,9 +5695,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "作業を実行するユーザーで Windows にサインインし、そこで Miko Crew をインストールしてから、PowerShell でこれを一度だけ実行してください。";
 "settingsDevicesPanelUserCommandSwitchBack" = "参加したと表示されたら、元のユーザーに戻ってください。";
 "settingsDevicesPanelWorkOnly" = "作業を引き受けるだけで、一等航海士は操作できないコンピューターを追加します。";
-"settingsDevicesPhoneAppCodeLabel" = "スマートフォンのカメラでこのコードを読み取ると、App Store の Miko Crew が開きます";
+"settingsDevicesPhoneAppCodeLabel" = "このコードを読み取って Android 用の Miko Crew をダウンロード";
 "settingsDevicesPhoneCodeLabel" = "スマートフォンの Miko Crew でこのコードを読み取ってください";
-"settingsDevicesPhonePlayCodeLabel" = "スマートフォンのカメラでこのコードを読み取ると、Google Play の Miko Crew が開きます";
 "settingsDevicesPreferredAddress" = "優先アドレス";
 "settingsDevicesReachedTailscaleAs" = "Tailscale 経由で %1$@ として接続";
 "settingsDevicesRemoveAway" = "%1$@ を削除しますか？現在 %2$@ です。";

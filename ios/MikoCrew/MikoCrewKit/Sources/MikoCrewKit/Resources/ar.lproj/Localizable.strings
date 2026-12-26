@@ -4075,7 +4075,6 @@
 "phoneSessionRequestRefused" = "رفض حاسوبك هذا الطلب.";
 "phoneSessionUpdateComputer" = "حدّث Miko Crew على حاسوبك لإجراء التغييرات.";
 "phoneSessionUpdatePhone" = "حدّث Miko Crew على هذا الهاتف لإجراء التغييرات.";
-"phoneSettingsAppStore" = "Miko Crew على App Store";
 "phoneSettingsAppearance" = "المظهر";
 "phoneSettingsApprovalCode" = "الرمز %1$@";
 "phoneSettingsApprovalCodesDiffer" = "إذا اختلف الرمزان، فاختر «ليس الآن» هناك.";
@@ -5683,10 +5682,8 @@
 "settingsDevicesPanelCopyCommand" = "نسخ الأمر";
 "settingsDevicesPanelCopyLink" = "نسخ الرابط";
 "settingsDevicesPanelLinkLabel" = "رابط جديد";
-"settingsDevicesPanelPhoneAppScan" = "امسح هذا الرمز بكاميرا iPhone أو iPad للحصول على Miko Crew من App Store.";
-"settingsDevicesPanelPhoneAppScanStores" = "امسح رمزًا بكاميرا هاتفك للحصول على Miko Crew: من App Store لـ iPhone أو iPad، ومن Google Play لهاتف Android.";
-"settingsDevicesPanelPhoneAppStore" = "احصل على Miko Crew لـ iPhone وiPad من App Store.";
-"settingsDevicesPanelPhoneGooglePlay" = "احصل على Miko Crew لهواتف Android من Google Play.";
+"settingsDevicesPanelPhoneAndroidDownload" = "تنزيل Miko Crew لنظام Android.";
+"settingsDevicesPanelPhoneAppScan" = "امسح هذا الرمز بكاميرا هاتف Android لتنزيل Miko Crew.";
 "settingsDevicesPanelPhoneHaveApp" = "لدي التطبيق";
 "settingsDevicesPanelPhoneHaveAppSay" = "إذا كان Miko Crew على هاتفك بالفعل، فاضغط «لدي التطبيق».";
 "settingsDevicesPanelPhoneLabel" = "رابط جديد · هاتف";
@@ -5698,9 +5695,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "سجّل الدخول إلى Windows باسم المستخدم الذي يجب أن يشغّل العمل، وثبّت Miko Crew له، ثم شغّل هذا مرة واحدة في PowerShell.";
 "settingsDevicesPanelUserCommandSwitchBack" = "عُد عندما يظهر أنه انضم.";
 "settingsDevicesPanelWorkOnly" = "يضيف حاسوبًا يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.";
-"settingsDevicesPhoneAppCodeLabel" = "امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على App Store";
+"settingsDevicesPhoneAppCodeLabel" = "امسح هذا الرمز لتنزيل Miko Crew لنظام Android";
 "settingsDevicesPhoneCodeLabel" = "امسح هذا الرمز داخل Miko Crew على هاتفك";
-"settingsDevicesPhonePlayCodeLabel" = "امسح هذا الرمز بكاميرا هاتفك لفتح Miko Crew على Google Play";
 "settingsDevicesPreferredAddress" = "العنوان المفضل";
 "settingsDevicesReachedTailscaleAs" = "متصل عبر Tailscale باسم %1$@";
 "settingsDevicesRemoveAway" = "إزالة %1$@؟ حالته: %2$@.";

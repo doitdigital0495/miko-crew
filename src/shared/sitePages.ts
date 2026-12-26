@@ -1,3 +1,4 @@
+import releaseSource from "../../packaging/release-source.json" with { type: "json" };
 import { BRAND_RELEASE_PAGE, BRAND_REPOSITORY_PAGE } from "./brand.ts";
 
 /**
@@ -8,29 +9,8 @@ import { BRAND_RELEASE_PAGE, BRAND_REPOSITORY_PAGE } from "./brand.ts";
 export const PRIVACY_POLICY_PAGE = `${BRAND_REPOSITORY_PAGE}/blob/main/PRIVACY.md`;
 /** Where a person gets the app for their computer, which the phone's first screen names. */
 export const DOWNLOADS_PAGE = BRAND_RELEASE_PAGE;
-/**
- * Miko Crew for iPhone and iPad on the App Store: the phone's General settings open it, the desktop's phone panel
- * draws it as a code for the phone's camera, and `infinitary link --phone` prints it. The address names no country, so
- * Apple sends each visitor to their own country's store.
- */
-export const APP_STORE_PAGE = "https://apps.apple.com/app/infinitary/id6838484382";
-/**
- * Miko Crew for Android phones on Google Play, which the desktop's phone panel draws beside the App Store's code and
- * `infinitary link --phone` prints. It stays null until the listing is live, since a code for an app Google Play does
- * not list opens its "not found" page; the listing's address is `https://play.google.com/store/apps/details?id=` and
- * the Android app's package name.
- */
-export const GOOGLE_PLAY_PAGE: string | null = null;
-
-/** Where each phone gets Miko Crew, in the order the phone panel and the link command show them. */
-export function phoneAppStores(
-  googlePlay: string | null = GOOGLE_PLAY_PAGE,
-): readonly { store: "app-store" | "google-play"; page: string }[] {
-  return [
-    { store: "app-store", page: APP_STORE_PAGE },
-    ...(googlePlay ? [{ store: "google-play" as const, page: googlePlay }] : []),
-  ];
-}
+export const ANDROID_DOWNLOAD_PAGE = new URL("android/miko-crew.apk", releaseSource.downloadBase)
+  .href;
 /**
  * A page of the repository's own docs folder and one of its sections. The pages are English only and name the
  * section by its heading's id.

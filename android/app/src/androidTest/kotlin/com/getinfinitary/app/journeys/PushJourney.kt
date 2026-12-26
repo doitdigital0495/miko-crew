@@ -5,11 +5,15 @@ import android.app.NotificationManager
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
+import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import com.getinfinitary.app.CardAlertStore
 import com.getinfinitary.app.CardAlerts
 import com.getinfinitary.app.PhoneApp
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailabilityLight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -21,6 +25,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.net.Socket
 import java.net.URL
 import java.security.MessageDigest
@@ -50,6 +55,16 @@ class PushJourney : CardLayoutJourney() {
     @After fun noStandIn() { CardAlerts.standIn = null }
 
     @Test fun cardAlerts() {
+        // The fork's manual emulator preflight checks actual Play services before substituting the relay and messages.
+        if (InstrumentationRegistry.getArguments().getString("hostedPreflight") == "true") {
+            // AGP removes the test APKs after running instrumentation, so read the installed app here.
+            assertEquals("installed package", "com.mikocrew.app", context.packageName)
+            assertTrue("installed APK", File(context.applicationInfo.sourceDir).isFile)
+            Log.i("MikoHostedPreflight", "Installed package: ${context.packageName}")
+            val result = GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context)
+            assertEquals("Google Play services availability", ConnectionResult.SUCCESS, result)
+            Log.i("MikoHostedPreflight", "Google Play services availability: SUCCESS")
+        }
         val relay = home("push-state", method = "GET").getString("relay").substringBeforeLast('/') + "/"
         // The app calls the stand-in from its main thread, where Android refuses a socket, as the real relay's own call does.
         CardAlerts.standIn = CardAlerts.StandIn(TOKEN) { path, body -> withContext(Dispatchers.IO) { post(relay + path, body) } }

@@ -11,7 +11,7 @@ import {
 } from "@shared/devices";
 import { formatDate, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { phoneAppStores } from "@shared/sitePages";
+import { ANDROID_DOWNLOAD_PAGE } from "@shared/sitePages";
 import { TAILSCALE_CONSOLE_DNS_URL, type TailscaleStatus } from "@shared/tailscale";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { Button, focusWithRing, Switch } from "../design";
@@ -568,8 +568,7 @@ function OpenLink(props: OpenLinkProps) {
 
 /**
  * A phone's panel (components/devices/PhoneView): two steps, one code at a
- * time. Getting the app shows a code the phone's camera opens the App Store
- * listing with; joining shows the one-use link's code. The step row stays
+ * time. Getting the app shows the Android APK download code; joining shows the one-use link's code. The step row stays
  * mounted across both, so the arrows keep focus as the step changes.
  */
 function PhonePanel({
@@ -610,7 +609,7 @@ function PhonePanel({
       <div role="tabpanel" id={id} aria-labelledby={`${id}-${step}`}>
         {panel.state === "app" ? (
           <>
-            <PhoneStores />
+            <PhoneDownload />
             <div className="fm-devices-panel-foot">
               <Button size="sm" disabled={busy === "link"} onClick={() => onPhoneStep("join")}>
                 {m.settingsDevicesPanelPhoneHaveApp()}
@@ -636,52 +635,12 @@ function PhonePanel({
   );
 }
 
-/** The name under each store's code: a product name in every language. */
-// i18n-exempt: store product names, written the same in every language
-const STORE_NAMES = { "app-store": "App Store", "google-play": "Google Play" } as const;
-
-/**
- * Get the app's codes, one per store that lists Miko Crew (`phoneAppStores`):
- * the App Store's alone says it in the step's sentence, and with Google Play
- * beside it each code carries its store's name. Each sentence names the phone
- * its code is for, and the next one sends a phone that already holds the app
- * to I have the app, since a phone app reads a store's code as a damaged link.
- */
-export function PhoneStores({
-  stores = phoneAppStores(),
-}: {
-  stores?: ReturnType<typeof phoneAppStores>;
-}) {
-  const haveApp = (
-    <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneHaveAppSay()}</div>
-  );
-  if (stores.length === 1)
-    return (
-      <>
-        <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScan()}</div>
-        {haveApp}
-        <PhoneCode link={stores[0]?.page ?? ""} label={m.settingsDevicesPhoneAppCodeLabel()} />
-      </>
-    );
+export function PhoneDownload() {
   return (
     <>
-      <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScanStores()}</div>
-      {haveApp}
-      <div className="fm-devices-stores">
-        {stores.map(({ store, page }) => (
-          <figure key={store} className="fm-devices-store" data-phone-store={store}>
-            <PhoneCode
-              link={page}
-              label={
-                store === "app-store"
-                  ? m.settingsDevicesPhoneAppCodeLabel()
-                  : m.settingsDevicesPhonePlayCodeLabel()
-              }
-            />
-            <figcaption>{STORE_NAMES[store]}</figcaption>
-          </figure>
-        ))}
-      </div>
+      <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScan()}</div>
+      <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneHaveAppSay()}</div>
+      <PhoneCode link={ANDROID_DOWNLOAD_PAGE} label={m.settingsDevicesPhoneAppCodeLabel()} />
     </>
   );
 }

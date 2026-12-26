@@ -100,7 +100,7 @@ Before publication, validate the downgrade on a disposable copy of the data as d
 The weekly full sync renames upstream source on the merge branch; it is not a runtime or release dependency.
 
 `node scripts/own-addresses.ts` checks source, packaging and workflow files for upstream addresses.
-Exceptions are individual address and file pairs with a reason; the phone exceptions stay only until the relay and iPhone cutover lands.
+Exceptions are individual address and file pairs with a reason.
 
 ## Installing over an older copy
 
@@ -124,5 +124,6 @@ Miko Crew sends feedback, help and project links to its own repository, never to
   The mark leaves only from an installed Mac or Linux copy; a Windows copy reads the feed without it, and a source or Homebrew copy sends none (`docs/sharing.md`, "The update check's active mark"), so the Settings line and `PRIVACY.md` say that and promise no more.
 - The repository's own pages (`README.md`, `NOTICE`, `CONTRIBUTING.md`, `PRIVACY.md`, `.github/ISSUE_TEMPLATE`) say the project is based on Infinitary, is MIT-licensed and is not made by Infinitary Labs; a security report goes to GitHub's private vulnerability reporting, and there is no contributor license agreement: `contributor-agreement.yml` runs only in the project it belongs to, and the fork's branch rule requires no such status; the intake scripts ask for the status only in `AGREEMENT_PROJECT` (`docs/public-ci.md`, "The contributor agreement check").
 
-Two services stay with Infinitary for now: the phone alert relay (`PHONE_PUSH_RELAY`) and the GitHub sign-in app (`src/core/forge/providers/github/oauth.ts`).
-The App Store link stays.
+The fork's Android APK and sealed-alert relay use the home feed's tailnet host (`ANDROID_DOWNLOAD_PAGE`, `PHONE_PUSH_RELAY`).
+The fork does not offer a live iPhone join or an App Store link.
+GitHub sign-in still uses the upstream app (`src/core/forge/providers/github/oauth.ts`).

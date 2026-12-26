@@ -1,21 +1,21 @@
 ---
 source:
   start:
-    "adb87bda3fb81720"
+    "a5068cc8e3a43efa"
   "#on-a-mac":
     "528be53e1395767f"
   "#on-linux":
     "fde4398c6d62f791"
   "#on-windows":
     "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
+  "#on-android":
+    "1c48a3f0687b7ddf"
   "#what-you-need":
     "d6255e0fa569bf02"
   "#your-first-launch":
     "d2ffca160c1f3265"
 title: インストール
-description: Mac、Linux、Windows 用の安定版 Miko Crew をダウンロードするか、iPhone と iPad 用を App Store で入手します。
+description: Mac、Linux、Windows、Android に Miko Crew をインストールできます。
 ---
 
 [Mac](https://getinfinitary.com/downloads/#macos)、[Linux](https://getinfinitary.com/downloads/#linux)、[Windows](https://getinfinitary.com/downloads/#windows) 用の Miko Crew 安定版をダウンロードしてください。
@@ -51,11 +51,9 @@ Intel または AMD の 64 ビットプロセッサーを搭載した Windows 11
 インストーラーは Miko Crew をあなただけのためにインストールし、スタートメニューに追加して開きます。
 PC に Git for Windows がない場合、乗組員に必要なため、Miko Crew が初回起動時にインストールを提案します。
 
-## iPhone と iPad の場合 {#on-iphone-and-ipad}
+## Android の場合 {#on-android}
 
-iPhone と iPad 版の Miko Crew は [App Store](https://apps.apple.com/app/infinitary/id6838484382) で入手できます。
-新しいバージョンをいち早く試すには、[help@getinfinitary.com にメールして TestFlight に参加してください](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request)。
-コンピューターに接続する方法は、[iPhone と iPad](/ja/iphone-and-ipad/) を参照してください。
+[Android の Miko Crew](/ja/iphone-and-ipad/)
 
 ## 必要なもの {#what-you-need}
 

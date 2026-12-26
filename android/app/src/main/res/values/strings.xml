@@ -4634,7 +4634,6 @@
     <string name="phoneSessionRequestRefused">Your computer refused this request.</string>
     <string name="phoneSessionUpdateComputer">Update Miko Crew on your computer to make changes.</string>
     <string name="phoneSessionUpdatePhone">Update Miko Crew on this phone to make changes.</string>
-    <string name="phoneSettingsAppStore">Miko Crew on the App Store</string>
     <string name="phoneSettingsAppearance">Appearance</string>
     <string name="phoneSettingsApprovalCode">Code %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">If the codes differ, choose Not now there.</string>
@@ -6482,10 +6481,8 @@
     <string name="settingsDevicesPanelCopyCommand">Copy command</string>
     <string name="settingsDevicesPanelCopyLink">Copy link</string>
     <string name="settingsDevicesPanelLinkLabel">New link</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Scan this code with an iPhone’s or iPad’s camera to get Miko Crew from the App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Scan a code with your phone’s camera to get Miko Crew: the App Store for an iPhone or iPad, Google Play for an Android phone.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Get Miko Crew for iPhone and iPad on the App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Get Miko Crew for Android phones on Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Download Miko Crew for Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Scan this code with your Android phone’s camera to download Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">I have the app</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">If Miko Crew is already on your phone, press I have the app.</string>
     <string name="settingsDevicesPanelPhoneLabel">New link · a phone</string>
@@ -6497,9 +6494,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Sign in to Windows as the user who should run the work, install Miko Crew there, and run this once in PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Switch back when it says it joined.</string>
     <string name="settingsDevicesPanelWorkOnly">It adds a computer that takes work only and cannot control your first mate.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Scan this code with your phone’s camera to open Miko Crew on the App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Scan this code to download Miko Crew for Android</string>
     <string name="settingsDevicesPhoneCodeLabel">Scan this code inside Miko Crew on your phone</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Scan this code with your phone’s camera to open Miko Crew on Google Play</string>
     <string name="settingsDevicesPreferredAddress">Preferred address</string>
     <string name="settingsDevicesReachedTailscaleAs">reached over Tailscale as %1$s</string>
     <string name="settingsDevicesRemoveAway">Remove %1$s? It is %2$s.</string>

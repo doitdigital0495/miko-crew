@@ -475,7 +475,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
     );
   });
 
-  // docs/android.md, "Fork releases": the home serves the phone app's file at android/infinitary.apk.
+  // docs/android.md, "Fork releases": the home serves the phone app's file at android/miko-crew.apk.
   describe("the Android file", () => {
     const first = "0.8.19-alpha.9001";
     const second = "0.8.19-alpha.9002";
@@ -484,13 +484,13 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
         expectedAssetNames(version).androidApk,
       ) as Buffer;
     const served = (home: Awaited<ReturnType<typeof standIn>>) =>
-      join(home.root, "android/infinitary.apk");
+      join(home.root, "android/miko-crew.apk");
     const handPlace = (home: Awaited<ReturnType<typeof standIn>>) => {
       mkdirSync(join(home.root, "android"), { recursive: true });
       writeFileSync(served(home), "the first file, placed by hand");
       writeFileSync(
         `${served(home)}.sha256`,
-        `${sha("the first file, placed by hand")}  infinitary.apk\n`,
+        `${sha("the first file, placed by hand")}  miko-crew.apk\n`,
       );
     };
     // A release built before the app joined the releases: its SHA256SUMS and manifest list no Android file.
@@ -515,7 +515,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       expect((await home.sh("sync.sh")).code).toBe(0);
       expect(readFileSync(served(home))).toEqual(apkOf(home, first));
       expect(readFileSync(`${served(home)}.sha256`, "utf8")).toBe(
-        `${sha(apkOf(home, first))}  infinitary.apk\n`,
+        `${sha(apkOf(home, first))}  miko-crew.apk\n`,
       );
       expect(statSync(served(home)).ino).not.toBe(before);
       expect(
@@ -547,7 +547,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       );
       const synced = await home.sh("sync.sh");
       expect(synced.code).toBe(1);
-      expect(synced.out).toContain(`infinitary-${first}-android.apk does not match SHA256SUMS`);
+      expect(synced.out).toContain(`miko-crew-${first}-android.apk does not match SHA256SUMS`);
       expect(readFileSync(served(home), "utf8")).toBe("the first file, placed by hand");
       expect(existsSync(join(home.root, "releases", `v${first}`))).toBe(false);
       expect(readdirSync(join(home.root, "feeds"))).toEqual(["miko-crew-starters.json"]);
@@ -567,7 +567,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       const synced = await home.sh("sync.sh");
       expect(synced.code).toBe(1);
       expect(synced.out).toContain(
-        "the manifest does not list infinitary-0.8.19-alpha.9001-android.apk",
+        "the manifest does not list miko-crew-0.8.19-alpha.9001-android.apk",
       );
       expect(existsSync(join(home.root, "releases", `v${first}`))).toBe(false);
       expect(existsSync(served(home))).toBe(false);
@@ -596,7 +596,7 @@ describe.runIf(process.platform === "linux")("home feed sync", () => {
       expect(changed.out).toContain("FAIL: the Android file does not match its sidecar");
 
       writeFileSync(served(home), "a consistent fake");
-      writeFileSync(`${served(home)}.sha256`, `${sha("a consistent fake")}  infinitary.apk\n`);
+      writeFileSync(`${served(home)}.sha256`, `${sha("a consistent fake")}  miko-crew.apk\n`);
       const fake = await home.sh("check.sh");
       expect(fake.code).toBe(1);
       expect(fake.out).toContain(
