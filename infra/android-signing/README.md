@@ -17,6 +17,13 @@ Record the public certificate SHA-256 as the `MIKO_ANDROID_SIGNER_SHA256` reposi
 Never reuse the repository's public debug certificate.
 Restrict Firebase to the release package and certificate before installing a release APK.
 
+## Prepare private phone proof before merge
+
+Use the fork's manual Android preflight with the exact branch version (`docs/testing.md`, "The Android check on request").
+It keeps two unsigned APKs with codes 2 and 3, their mapping files and SHA-256 checksums in `android-unsigned-phone-proof`, without writing a release or touching the signing key.
+Build codes 2 and 3 are below the fork's published builds, so the first published app can update either proof build when signed with the same private certificate.
+Use these files for the private phone proof only; `fork-release.yml` rebuilds from main for publication.
+
 ## Prepare a release
 
 1. Run `fork-release.yml` in `dry-run` from the exact source to be released, with the intended version.

@@ -134,6 +134,50 @@ function fetchesJourneyInputs(run: RunJob, outcome: "success" | "failure"): bool
     .map((step) => Boolean(workflowValue(String(step.if), ran)));
 }
 
+// The fork's phone proof uses one explicit branch dispatch; ordinary checks never build or keep the unsigned inputs.
+it("builds and keeps unsigned phone proof only beside an opt-in emulator run on the fork branch", () => {
+  const request = {
+    workflow: "android",
+    event_name: "workflow_dispatch",
+    repository: "doitdigital0495/miko-crew",
+    ref_type: "branch",
+    ref: "refs/heads/inf/android-alerts",
+  };
+  const optedIn = { hosted_preflight: true, journeys: false, unsigned_proof_head: SHA };
+  const active = (
+    github: Record<string, string>,
+    inputs: Record<string, unknown>,
+    called = false,
+  ) =>
+    runJobs("android.yml", { github, inputs }, called).flatMap((job) =>
+      steps(job)
+        .filter(
+          (step) =>
+            (step.id === "unsigned-proof" || step.id === "keep-unsigned-proof") &&
+            jobStarts(String(step.if), job.contexts, {
+              success: true,
+              failure: false,
+              always: true,
+              cancelled: false,
+            }),
+        )
+        .map((step) => step.id),
+    );
+  expect(active(request, optedIn)).toEqual(["unsigned-proof", "keep-unsigned-proof"]);
+  expect(active(request, { hosted_preflight: true })).toEqual([]);
+  expect(active(request, { unsigned_proof_head: SHA })).toEqual([]);
+  expect(active({ ...request, ref: "refs/heads/main" }, optedIn)).toEqual([]);
+  expect(
+    active({ ...request, ref_type: "tag", ref: "refs/tags/v0.8.19-alpha.9001" }, optedIn),
+  ).toEqual([]);
+  expect(active({ ...request, repository: "infinitary-labs/infinitary-apps" }, optedIn)).toEqual(
+    [],
+  );
+  expect(
+    active({ ...request, workflow: "Android cache", event_name: "push" }, optedIn, true),
+  ).toEqual([]);
+});
+
 describe("the Android check's caches", () => {
   const workflow = loadYamlFile(`.github/workflows/${FILE}`) as Workflow;
 

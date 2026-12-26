@@ -15,5 +15,10 @@
       "provenance": { "origin": "change" }
     }
   ],
-  "exclusions": []
+  "exclusions": [
+    {
+      "id": "android-unsigned-phone-proof",
+      "reason": "The manual Android workflow keeps unsigned artifacts for private phone testing, not a published APK."
+    }
+  ]
 }
