@@ -36,6 +36,7 @@ ROOT=$BASE/downloads
 ANDROID=$ROOT/android/infinitary.apk
 STAGING=$BASE/staging
 STATE=$BASE/state
+STARTERS=$(dirname -- "${BASH_SOURCE[0]}")/miko-crew-starters.json
 NUM='(0|[1-9][0-9]*)'
 VERSION_RE="^$NUM\\.$NUM\\.$NUM-alpha\\.$NUM\$"
 
@@ -49,6 +50,23 @@ mkdir -p "$ROOT/feeds" "$ROOT/releases" "$STAGING" "$STATE"
 exec 9>"$STATE/lock"
 flock -n 9 || { log "Another sync is running"; exit 0; }
 find "$STAGING" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
+# The committed catalog is independent of release downloads and never replaces an existing feed on failure.
+if ! jq -e '
+  .schema == 1 and (.starters | type == "object" and all(.[];
+    type == "object" and all(.[];
+      type == "array" and all(.[]; . == "premium" or . == "high" or . == "medium" or . == "low")
+    )
+  ))
+' "$STARTERS" >/dev/null; then
+  log "Refusing an invalid Miko Crew starter catalog; keeping the served copy"
+  exit 1
+fi
+if ! cmp -s "$STARTERS" "$ROOT/feeds/miko-crew-starters.json"; then
+  install -m 644 "$STARTERS" "$STAGING/starters.new"
+  mv -f "$STAGING/starters.new" "$ROOT/feeds/miko-crew-starters.json"
+  log "Published the Miko Crew starter catalog"
+fi
 
 # curl runs with the lock's descriptor closed (9>&-) so a curl that outlives a
 # killed sync cannot keep the next sync out.

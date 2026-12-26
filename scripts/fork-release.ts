@@ -6,7 +6,7 @@
  *
  * Subcommands:
  *   node scripts/fork-release.ts resolve --version <v> --commit <sha>
- *       [--main-ref <ref>] [--repo <dir>] [--existing-tags <list>] [--upstream-tags <list>]
+ *       --published-tags <list> [--main-ref <ref>] [--repo <dir>] [--existing-tags <list>]
  *   node scripts/fork-release.ts assemble --version <v> --source-commit <sha>
  *       --rollback-version <v> --rollback-tag <tag> --rollback-commit <sha>
  *       --deb <path> --appimage <path> --windows-exe <path> --windows-zip <path> --android-apk <path> --out <dir>
@@ -133,7 +133,7 @@ export function validateForkVersion(version: string): void {
   const alphaNumber = Number(parsed?.prerelease[1]);
   if (!Number.isSafeInteger(alphaNumber) || alphaNumber < MIN_FORK_ALPHA) {
     throw new Error(
-      `Fork release version "${version}" uses alpha.${alphaNumber}, below the fork range alpha.${MIN_FORK_ALPHA} reserved to avoid colliding with upstream.`,
+      `Fork release version "${version}" uses alpha.${alphaNumber}, below the fork range alpha.${MIN_FORK_ALPHA} reserved for Miko Crew.`,
     );
   }
 }
@@ -183,7 +183,7 @@ export function validateForkReleaseSource(config: unknown): ReleaseSourceConfig 
   };
 }
 
-/** Files whose changes alter saved-data schemas or format revisions and make rollback to upstream lossy. */
+/** Files whose changes alter saved-data schemas or format revisions and can make rollback to a previous release lossy. */
 export function isSavedDataSchemaPath(filePath: string): boolean {
   if (filePath.endsWith(".test.ts")) return false;
   if (
@@ -230,7 +230,7 @@ export function resolveForkRelease(options: {
   commit: string;
   mainRef?: string;
   existingTags?: string;
-  upstreamTags?: string;
+  publishedTags: string;
 }): ResolvedForkRelease {
   const { repo, version, commit } = options;
   const mainRef = options.mainRef || "refs/heads/main";
@@ -259,10 +259,6 @@ export function resolveForkRelease(options: {
   if (existing.has(tag) || existing.has(version)) {
     throw new Error(`Version ${version} (${tag}) already exists on the fork; refusing to reuse it.`);
   }
-  const upstream = parseTagList(options.upstreamTags);
-  if (upstream.has(tag) || upstream.has(version)) {
-    throw new Error(`Version ${version} (${tag}) already exists upstream; refusing to reuse it.`);
-  }
 
   if (!gitOk(repo, ["cat-file", "-e", `${commit}:scripts/fork-release.ts`])) {
     throw new Error(
@@ -278,39 +274,44 @@ export function resolveForkRelease(options: {
   }
   const releaseSource = validateForkReleaseSource(JSON.parse(rawSource));
 
-  const mergedTags = git(repo, ["tag", "--merged", commit, "--list", "v*"])
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  const upstreamAncestors: Array<{ tag: string; version: string }> = [];
-  for (const candidate of mergedTags) {
-    if (!candidate.startsWith("v")) continue;
-    const candidateVersion = candidate.slice(1);
-    const parsed = parseSemver(candidateVersion);
-    if (!parsed || parsed.build.length > 0) continue;
-    if (parsed.prerelease.length > 0) {
-      if (!isAlphaVersion(candidateVersion)) continue;
-      if (Number(parsed.prerelease[1]) >= MIN_FORK_ALPHA) continue;
-    }
-    upstreamAncestors.push({ tag: candidate, version: candidateVersion });
+  const forkTagVersions = (tags: Iterable<string>) =>
+    [...tags].flatMap((name) => {
+      const version = name.replace(/^v/, "");
+      try {
+        validateForkVersion(version);
+        return [version];
+      } catch {
+        return [];
+      }
+    });
+  const published = forkTagVersions(parseTagList(options.publishedTags));
+  published.sort((a, b) => compareSemver(b, a) ?? 0);
+  const rollbackVersion = published[0];
+  if (!rollbackVersion) {
+    throw new Error("No published fork release can be used as a rollback target.");
   }
-  if (upstreamAncestors.length === 0) {
-    throw new Error(
-      `No upstream release tag (vX.Y.Z or vX.Y.Z-alpha.N with N < ${MIN_FORK_ALPHA}) is an ancestor of ${commit}; cannot determine a rollback target.`,
-    );
+  const rollbackTag = `v${rollbackVersion}`;
+  const knownVersions = [
+    ...published,
+    ...forkTagVersions(existing),
+    ...forkTagVersions(git(repo, ["tag", "--list", "v*"]).split(/\s+/)),
+  ];
+  const ordinal = (v: string) => Number(parseSemver(v)?.prerelease[1]);
+  if (
+    compareSemver(version, rollbackVersion) !== 1 ||
+    knownVersions.some((known) => ordinal(known) >= ordinal(version))
+  ) {
+    throw new Error(`Version ${version} must be newer than the previous fork release and use a new, higher fork alpha number.`);
   }
-  upstreamAncestors.sort((a, b) => compareSemver(b.version, a.version) ?? 0);
-  const rollback = upstreamAncestors[0];
-  if (!rollback) {
-    throw new Error(`No upstream release tag found as an ancestor of ${commit}.`);
+  if (!gitOk(repo, ["merge-base", "--is-ancestor", `refs/tags/${rollbackTag}`, commit])) {
+    throw new Error(`The previous published fork release ${rollbackTag} is not in the build commit's history.`);
   }
-  const rollbackCommit = git(repo, ["rev-list", "-n", "1", rollback.tag]);
+  const rollbackCommit = git(repo, ["rev-parse", `refs/tags/${rollbackTag}^{commit}`]);
 
   const changedStorage = git(repo, [
     "diff",
     "--name-only",
-    `${rollback.tag}..${commit}`,
+    `${rollbackCommit}..${commit}`,
     "--",
     "src/core/storage/",
   ])
@@ -321,11 +322,11 @@ export function resolveForkRelease(options: {
   const migrationChanges = changedStorage.filter(isSavedDataSchemaPath);
   if (migrationChanges.length > 0) {
     throw new Error(
-      `Refusing fork release: saved-data schema or migration files changed since upstream rollback target ${rollback.tag}: ${migrationChanges.join(", ")}. Rollback to ${rollback.version} could lose data.`,
+      `Refusing fork release: saved-data schema or migration files changed since fork rollback target ${rollbackTag}: ${migrationChanges.join(", ")}. Rollback to ${rollbackVersion} could lose data.`,
     );
   }
 
-  const forkCommits = git(repo, ["log", "--format=%H %s", `${rollback.tag}..${commit}`])
+  const forkCommits = git(repo, ["log", "--format=%H %s", `${rollbackCommit}..${commit}`])
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
@@ -337,8 +338,8 @@ export function resolveForkRelease(options: {
     repository: releaseSource.repository,
     downloadBase: releaseSource.downloadBase,
     releasePage: releaseSource.releasePage,
-    rollbackTag: rollback.tag,
-    rollbackVersion: rollback.version,
+    rollbackTag,
+    rollbackVersion,
     rollbackCommit,
     forkCommitCount: forkCommits.length,
     forkCommits,
@@ -1334,7 +1335,7 @@ function main() {
         "main-ref": { type: "string" },
         repo: { type: "string" },
         "existing-tags": { type: "string" },
-        "upstream-tags": { type: "string" },
+        "published-tags": { type: "string" },
       },
     });
     if (!values.version || !values.commit) {
@@ -1346,7 +1347,7 @@ function main() {
       commit: values.commit,
       mainRef: values["main-ref"],
       existingTags: values["existing-tags"],
-      upstreamTags: values["upstream-tags"],
+      publishedTags: values["published-tags"] ?? "",
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return;

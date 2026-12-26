@@ -71,6 +71,14 @@ describe("resolveTelemetryConfig", () => {
     );
   });
 
+  it("sends no diagnostics when the fork has a site ID but no configured host", () => {
+    expect(resolveTelemetryConfig({ env: {}, buildHost: "", buildWebsiteID: "site-1" })).toEqual({
+      enabled: false,
+      host: "",
+      websiteID: "",
+    });
+  });
+
   it("enables with a build-time website id and honors the opt-out", () => {
     const enabled = resolveTelemetryConfig({
       env: {},

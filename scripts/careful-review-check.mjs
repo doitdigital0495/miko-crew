@@ -13,7 +13,7 @@
  *
  * The record is the one Miko Crew writes at the end of a pull request's
  * story once an independent review passed and live validation the review
- * accepted cover that version (src/core/forge/pipelineAttestation.ts): no-mistakes'
+ * accepted cover that version (src/core/forge/pipelineAttestation.ts): a local
  * signature line and v1 attestation, with `producer` "infinitary" and a
  * `live_validation` object. no-mistakes writes `live_validation` too but no
  * `producer`, so `producer` tells the two records apart. The author can type
@@ -33,9 +33,8 @@
  */
 
 export const STATUS = "PR raised with Miko Crew's Careful review";
-/** no-mistakes' own markers, byte for byte, as src/core/forge/pipelineAttestation.ts writes them. */
-export const SIGNATURE =
-  "Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)";
+export const SIGNATURE = "Miko Crew Careful review";
+const LEGACY_SIGNATURE = "Updates from [git push no-mistakes](";
 export const RECORD_PREFIX = "<!-- no-mistakes-pipeline-attestation:v1 ";
 const RECORD_CLOSING = " -->";
 const REQUIRED_STEPS = ["review", "test", "document"];
@@ -93,7 +92,8 @@ const PROBLEMS = {
  */
 export function readRecord(body, head) {
   const text = String(body ?? "");
-  if (!text.includes(SIGNATURE)) return { ok: false, problem: "no record" };
+  if (!text.includes(SIGNATURE) && !text.includes(LEGACY_SIGNATURE))
+    return { ok: false, problem: "no record" };
   const start = text.indexOf(RECORD_PREFIX);
   if (start < 0) return { ok: false, problem: "no record" };
   const from = start + RECORD_PREFIX.length;

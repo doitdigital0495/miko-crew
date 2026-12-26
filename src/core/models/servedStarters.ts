@@ -27,7 +27,7 @@ export type ServedStartersStore = {
 
 export type ServedStartersOptions = {
   settings: ServedStartersStore;
-  /** The served file; this build's own tap's by default. */
+  /** The served file; the home feed's by default. */
   url?: string;
   fetchImpl?: typeof fetch;
   now: () => number;
@@ -53,7 +53,10 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
   const ask = async () => {
     let response: Response;
     try {
-      response = await fetchImpl(url, { headers: { "User-Agent": "infinitary" } });
+      response = await fetchImpl(url, {
+        headers: { "User-Agent": "infinitary" },
+        redirect: "error",
+      });
     } catch {
       return;
     }

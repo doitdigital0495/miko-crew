@@ -1,51 +1,54 @@
-// A stand-in for a release source a package check's machines cannot reach, as
-// GitHub's cannot a fork's address on its own tailnet (scripts/check-linux-package.sh,
-// RELEASE_SOURCE_UNREACHABLE). It runs in the check's throwaway box, whose system
-// trusts a throwaway authority for that one name and points the name at the box, and
-// answers there with upstream's published releases: each read goes to upstream's
-// release source unchanged, and its status, body and the headers a reader uses come
-// back unchanged, a redirect included, never followed. The package's updater and the
-// check then read, refuse and install real published releases through their own
-// HTTPS checks, as they do against a reachable source.
-//
-// usage: node release-source-stand-in.mjs <certificate> <key> <log> <ready file>
-// It listens on 127.0.0.1:443, logs one JSON line a read to <log>, and writes its
-// process id to <ready file> once it listens.
+// The package test container cannot reach the tailnet. Serve the selected
+// published fork assets under the home feed's name without contacting upstream.
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
-import { createServer, request as upstreamRequest } from "node:https";
-import { UPSTREAM_DOWNLOAD_BASE } from "./fork-release.ts";
+import { createServer } from "node:https";
+import { Readable } from "node:stream";
+import { BRAND_REPOSITORY } from "../src/shared/brand.ts";
 
-const [certificate, key, log, ready] = process.argv.slice(2);
-if (!certificate || !key || !log || !ready) throw new Error("usage: release-source-stand-in.mjs <certificate> <key> <log> <ready file>");
-// The headers a reader of a release file uses; nothing else crosses.
-const KEPT = ["content-type", "content-length", "location", "last-modified", "etag"];
-const note = (line) => appendFileSync(log, `${JSON.stringify(line)}\n`);
-
-const server = createServer({ cert: readFileSync(certificate), key: readFileSync(key) }, (incoming, answer) => {
-  const path = incoming.url ?? "";
-  if ((incoming.method !== "GET" && incoming.method !== "HEAD") || !path.startsWith("/")) {
-    note({ method: incoming.method, path, status: 405 });
-    answer.writeHead(405).end();
-    return;
+const [certificate, key, log, ready, tag] = process.argv.slice(2);
+const releaseTag = /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)-alpha\.(?:[1-9]\d*)$/;
+if (!certificate || !key || !log || !ready || !tag || !releaseTag.test(tag)) {
+  throw new Error("usage: release-source-stand-in.mjs <certificate> <key> <log> <ready file> <published fork tag>");
+}
+const origin = `https://github.com/${BRAND_REPOSITORY}/releases/download/${tag}/`;
+const report = (line) => appendFileSync(log, `${JSON.stringify(line)}\n`);
+const server = createServer({ cert: readFileSync(certificate), key: readFileSync(key) }, async (request, response) => {
+  const { method, url: path } = request;
+  const asset = path === "/feeds/infinitary-builds.json" ? "infinitary-builds.json" :
+    /^\/releases\/(v[\w.-]+)\/([\w.-]+)$/.exec(path ?? "");
+  const reply = (status) => {
+    report({ method, path, status });
+    response.writeHead(status).end();
+  };
+  if (method !== "GET" && method !== "HEAD") return reply(405);
+  if (Array.isArray(asset) && asset[1] !== tag) return reply(404);
+  const name = typeof asset === "string" ? asset : asset?.[2];
+  if (!name || name === "." || name === "..") return reply(404);
+  try {
+    // The fork publishes a sums manifest, not separate GitHub asset sidecars.
+    if (name.endsWith(".sha256")) {
+      const sums = await fetch(`${origin}SHA256SUMS`, { signal: AbortSignal.timeout(60_000) });
+      if (!sums.ok) return reply(502);
+      const line = (await sums.text()).split("\n").find((row) => row.slice(66) === name.slice(0, -7));
+      if (!line || !/^[a-f0-9]{64}  /.test(line)) return reply(404);
+      report({ method, path, status: 200 });
+      response.writeHead(200).end(method === "HEAD" ? undefined : `${line}\n`);
+      return;
+    }
+    const result = await fetch(new URL(name, origin), { method, signal: AbortSignal.timeout(60_000) });
+    report({ method, path, status: result.status });
+    response.writeHead(result.status);
+    if (!result.body) response.end();
+    else Readable.fromWeb(result.body).on("error", () => response.destroy()).pipe(response);
+  } catch (error) {
+    report({ method, path, error: error.message });
+    if (response.headersSent) response.destroy();
+    else response.writeHead(502).end();
   }
-  const headers = incoming.headers["user-agent"] ? { "User-Agent": incoming.headers["user-agent"] } : {};
-  const relay = upstreamRequest(new URL(path.slice(1), UPSTREAM_DOWNLOAD_BASE), { method: incoming.method, headers, timeout: 60_000 }, (upstream) => {
-    note({ method: incoming.method, path, status: upstream.statusCode });
-    answer.writeHead(upstream.statusCode ?? 502, Object.fromEntries(KEPT.filter((name) => upstream.headers[name] !== undefined).map((name) => [name, upstream.headers[name]])));
-    upstream.pipe(answer);
-    upstream.on("error", () => answer.destroy());
-  });
-  relay.on("timeout", () => relay.destroy(new Error("upstream timed out")));
-  relay.on("error", (error) => {
-    note({ method: incoming.method, path, error: error.message });
-    if (answer.headersSent) answer.destroy();
-    else answer.writeHead(502).end();
-  });
-  relay.end();
 });
-server.on("tlsClientError", (error) => note({ tls: error.code ?? error.message }));
+server.on("tlsClientError", (error) => report({ tls: error.code ?? error.message }));
 server.listen(443, "127.0.0.1", () => {
-  note({ relays: UPSTREAM_DOWNLOAD_BASE });
+  report({ relays: origin });
   writeFileSync(ready, `${process.pid}\n`);
 });
 process.on("SIGTERM", () => {

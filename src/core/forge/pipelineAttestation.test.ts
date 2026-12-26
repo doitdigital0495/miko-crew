@@ -18,6 +18,7 @@ describe("the review record a pull request carries", () => {
       total: 2,
       rows: [],
     });
+    expect(section).not.toContain("https://github.com/kunchenguid/no-mistakes");
     const lines = section.split("\n").filter((line) => line.trim() !== "");
     for (const line of lines) expect(line).toMatch(/^<!-- .* -->$/);
     expect(lines).toEqual([

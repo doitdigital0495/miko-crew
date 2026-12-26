@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "miko-crew-owned-service-addresses",
+      "kind": "improvement",
+      "title": "Miko Crew reads starter models from its own update feed",
+      "body": "The default model levels come from the same home feed as updates. Model choices you already saved stay where you left them. Diagnostics sends nothing if only a site ID is configured, and the updater no longer checks the old Homebrew taps. Wrapped pictures show the fork's repository address.",
+      "area": "subscriptions",
+      "picture": {
+        "dark": "miko-crew-owned-service-addresses-dark.webp",
+        "light": "miko-crew-owned-service-addresses-light.webp",
+        "alt": "Usage Wrapped in Tiles mode, with the Miko Crew repository address in the picture footer and the options beside it"
+      },
+      "noDocsSite": "The docs site does not list the starter file address or the fork's update and diagnostics endpoints; the repository's model, release and privacy documentation covers them.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

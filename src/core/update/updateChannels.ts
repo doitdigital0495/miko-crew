@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { isAlphaVersion, isStableVersion } from "@shared/semver";
 import { type UpdateChannel, updateChannelSchema } from "@shared/updateChannel";
 import { z } from "zod";
+import releaseConfiguration from "../../../packaging/release-source.json" with { type: "json" };
 
 /**
  * The two update channels (docs/alpha.md "Update channels"). One app and
@@ -137,9 +138,12 @@ function rawUrlOf(tap: TapNames, file: string): string {
 
 /**
  * The starter list served beside the update feed (docs/model-lists.md,
- * "The served starter list"), read from this build's own tap.
+ * "The served starter list"), read from the same home feed.
  */
-export const STARTERS_URL = rawUrlOf(TAP, "infinitary-starters.json");
+export const STARTERS_URL = new URL(
+  "feeds/miko-crew-starters.json",
+  releaseConfiguration.downloadBase,
+).href;
 
 export function targetsUrlOf(tap: TapNames): string {
   return rawUrlOf(tap, tap.targetsFile);

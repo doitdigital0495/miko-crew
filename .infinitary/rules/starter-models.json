@@ -1,0 +1,4 @@
+{
+  "name": "Miko Crew starter model list",
+  "when": { "kind": "weekly", "days": ["tuesday"], "times": ["09:00"], "timeZone": "Europe/Amsterdam" }
+}

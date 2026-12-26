@@ -44,15 +44,9 @@ export const PUBLIC_RELEASE_NAMES: TapNames = {
   repo: releaseSource.repository,
   downloadBase: releaseSource.downloadBase,
   releasePage: releaseSource.releasesUrl,
-  // Both addresses: a feed names the old one until every computer runs a
-  // build that reads the new one (docs/fork-brand.md, "The release page").
+  // Before the repository move, published feeds named its former release page.
   alsoReleasePages: [FORMER_RELEASE_PAGE, BRAND_RELEASE_PAGE],
   stableTagPrefix: "v",
   alphaTagPrefix: "v",
 };
 export const publicBuildsUrl = new URL(PUBLIC_RELEASE_NAMES.buildsFile, releaseSource.feedUrl).href;
-
-/** Historical tap releases belong only to the upstream release source. */
-export const allowUpstreamFallback =
-  releaseSource.repository === "infinitary-labs/infinitary-apps" &&
-  releaseSource.downloadBase === "https://downloads.getinfinitary.com/";

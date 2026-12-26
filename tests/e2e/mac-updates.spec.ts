@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 import { COMPUTER_LOCALE_ATTRIBUTE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { homebrewInstallationReceipt } from "../../src/core/update/macInstallation";
-import { INFINITARY_TAP, upgradeCommandFor } from "../../src/core/update/updateChannels";
+import { releaseSource } from "../../src/core/update/releaseSource";
+import { INFINITARY_TAP } from "../../src/core/update/updateChannels";
 import {
   UPDATE_LATER,
   UPDATE_NOTICES,
@@ -330,11 +331,8 @@ test("an update saves running work first, and Update later installs nothing, by 
   }
 });
 
-// Captain's revised INF-643: Homebrew remains supported and must never use native replacement.
-// The real controller/IPC/rendered notice choose from a cask-produced receipt; effects are stood in.
-// INF-2670, the captain's answer: the command shows in the Version row and the notice, with Copy
-// command, which hands the page's clipboard the command (stood in, never the Mac's own clipboard).
-test("a Homebrew installation keeps its upgrade command and never offers native update consent", async () => {
+// The fork cutover retires Homebrew updates without offering native replacement to old cask copies.
+test("a retired Homebrew installation offers the fork releases instead of an upgrade command", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { app, page } = launched;
@@ -345,38 +343,23 @@ test("a Homebrew installation keeps its upgrade command and never offers native 
       { stable: "0.1.31" },
       homebrewInstallationReceipt("stable", INFINITARY_TAP),
     );
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "General", exact: true }).click();
+    const version = page.locator('[data-setting="version"]');
+    await expect(version).toContainText(UPDATE_PROBLEMS.unknownInstallation);
+    await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
+    await expect(version.getByRole("button", { name: UPDATE_WORDS.copy })).toHaveCount(0);
+    await expect(version.getByRole("button", { name: UPDATE_WORDS.restart })).toHaveCount(0);
+    expect((await page.evaluate(() => window.mikocrew.update.install())).ok).toBe(false);
+    await pressKey(version.getByRole("button", { name: UPDATE_WORDS.releasesPage }), "Enter");
+    await expect
+      .poll(() => app.evaluate(() => globalThis.__macUpdateFixture.opened))
+      .toEqual([releaseSource.releasesUrl]);
+    expect(await app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
+    expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
     for (const theme of ["dark", "light"] as const) {
-      await setThemeViaSettings(page, theme);
-      await runFromSearch(app, page, "updates.show");
-      const panel = page.locator("[data-update-channel]");
-      const command = upgradeCommandFor("stable", INFINITARY_TAP);
-      await expect(panel.getByText(command, { exact: true })).toBeVisible();
-      await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toHaveCount(0);
-      await page.evaluate(() => {
-        const copied: string[] = [];
-        (globalThis as { __copied?: string[] }).__copied = copied;
-        Object.defineProperty(navigator, "clipboard", {
-          configurable: true,
-          value: { writeText: async (text: string) => void copied.push(text) },
-        });
-      });
-      await pressKey(panel.getByRole("button", { name: UPDATE_WORDS.copy }), "Enter");
-      await expect(panel.getByRole("button", { name: UPDATE_WORDS.copied })).toBeVisible();
-      expect(await page.evaluate(() => (globalThis as { __copied?: string[] }).__copied)).toEqual([
-        command,
-      ]);
-      expect((await page.evaluate(() => window.mikocrew.update.install())).ok).toBe(false);
-      expect(await app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
-      expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
-      await regionShot(panel, test.info().outputPath(`homebrew-update-${theme}.png`));
-      await page.keyboard.press("Escape");
-      await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "General", exact: true }).click();
-      await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
-      const version = page.locator('[data-setting="version"]');
-      await expect(version.getByText(command, { exact: true })).toBeVisible();
-      await expect(version.getByRole("button", { name: UPDATE_WORDS.copy })).toBeVisible();
-      await page.keyboard.press("Escape");
+      await setThemeViaSettings(page, theme, { close: false });
+      await regionShot(version, test.info().outputPath(`homebrew-update-${theme}.png`));
     }
   } finally {
     await launched.close();

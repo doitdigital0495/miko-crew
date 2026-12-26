@@ -1,5 +1,5 @@
 {
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
+  "$schema": "../docs-site/public/schemas/project-settings.schema.json",
   "ownPlaceCommands": [
     "pnpm check:changed",
     "pnpm typecheck",

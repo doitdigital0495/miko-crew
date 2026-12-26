@@ -30,19 +30,8 @@ import {
   readLinuxInstallation,
 } from "./linuxInstall";
 import { createMacUpdateChecker, type MacUpdateDriver } from "./macUpdates";
-import {
-  BUILDS_URL,
-  type BuildDownload,
-  buildOfferFor,
-  parseBuilds,
-  WINDOWS_INSTALLER,
-} from "./releaseBuilds";
-import {
-  allowUpstreamFallback,
-  PUBLIC_RELEASE_NAMES,
-  publicBuildsUrl,
-  releaseSource,
-} from "./releaseSource";
+import { type BuildDownload, buildOfferFor, parseBuilds, WINDOWS_INSTALLER } from "./releaseBuilds";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
 import { createSourceUpdateChecker } from "./sourceUpdates";
 import {
@@ -234,6 +223,8 @@ export type CreateUpdateCheckerOptions = {
    * command offered moves the copy to that channel's cask.
    */
   caskChannel?: UpdateChannel;
+  /** This release source publishes no Homebrew casks. */
+  noCaskCommands?: boolean;
   /**
    * Why this copy cannot get one exact version by itself (`follow`); absent
    * when it can: an AppImage that installs its own builds (`versionDownload`)
@@ -374,13 +365,14 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       // A cask that follows another channel than the locked one moves to the
       // locked one's cask only once that cask is newer: the copy never goes
       // back to an older version, and upgrading its own cask would leave the lock.
-      upgradeCommand: readsBuilds
-        ? ""
-        : caskChannel && caskChannel !== channel
-          ? updateAvailable
-            ? caskSwitchCommand(caskChannel, channel, tap)
-            : ""
-          : upgradeCommandFor(channel, tap),
+      upgradeCommand:
+        readsBuilds || options.noCaskCommands
+          ? ""
+          : caskChannel && caskChannel !== channel
+            ? updateAvailable
+              ? caskSwitchCommand(caskChannel, channel, tap)
+              : ""
+            : upgradeCommandFor(channel, tap),
       ...(options.saveChannel ? { channelChoice: true } : {}),
       ...(lock
         ? {
@@ -426,38 +418,20 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     channel: UpdateChannel,
     where: { system: string; chip: string; kind: string },
   ): Promise<Offer | null> {
-    let response: Response;
-    let fromTap = false;
-    // The mark goes to the download server's builds file alone, never to the tap's fallback.
     const mark = options.activeMarks?.next();
-    try {
-      response = await fetchImpl(buildsUrl, {
-        headers: {
-          Accept: "application/json",
-          ...REQUEST_HEADERS,
-          ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
-        },
-      });
-      if (response.ok) mark?.answered();
-    } catch (error) {
-      // INF-1613: before the bucket/domain exists, newly released Linux copies still read the tap.
-      if (options.buildsUrl || !allowUpstreamFallback) throw error;
-      fromTap = true;
-      response = await fetchImpl(BUILDS_URL, {
-        headers: { Accept: "application/json", ...REQUEST_HEADERS },
-      });
-    }
-    // Keep historical downloads reachable before the new host's first publication.
-    if (response.status === 404 && !options.buildsUrl && !fromTap && allowUpstreamFallback)
-      response = await fetchImpl(BUILDS_URL, {
-        headers: { Accept: "application/json", ...REQUEST_HEADERS },
-      });
+    const response = await fetchImpl(buildsUrl, {
+      headers: {
+        Accept: "application/json",
+        ...REQUEST_HEADERS,
+        ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
+      },
+    });
+    if (response.ok) mark?.answered();
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`Update builds request failed: ${response.status}`);
     const data: unknown = await response.json();
     const builds =
-      parseBuilds(data, PUBLIC_RELEASE_NAMES) ??
-      (allowUpstreamFallback || options.buildsUrl ? parseBuilds(data) : null);
+      parseBuilds(data, PUBLIC_RELEASE_NAMES) ?? (options.buildsUrl ? parseBuilds(data) : null);
     if (!builds) throw new Error("Update builds are invalid");
     const offer = buildOfferFor(builds, channel, where);
     return offer
@@ -590,9 +564,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     const status = await getStatus();
     await openExternal(
       status.releaseUrl ??
-        (readsBuilds && !allowUpstreamFallback
-          ? releaseSource.releasesUrl
-          : releasesPageFor(status.channel, readsBuilds ? TAP : tapNow())),
+        (readsBuilds ? releaseSource.releasesUrl : releasesPageFor(status.channel, tapNow())),
     );
   }
 
@@ -651,9 +623,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
         version: offer.version,
         channel,
         download,
-        page:
-          offer.url ??
-          (allowUpstreamFallback ? releasesPageFor(channel, TAP) : releaseSource.releasesUrl),
+        page: offer.url ?? releaseSource.releasesUrl,
       };
       return (beforeReplace) => installWindows(plan, beforeReplace);
     }
@@ -888,6 +858,8 @@ export type InstalledUpdateCheckerOptions = {
    * default); a test stands in a scratch `brew` so the real one never runs.
    */
   runCask?: (command: string, options: CaskUpgradeOptions) => Promise<void>;
+  /** Only historical publication tests supply a tap; the fork has no cask. */
+  testLegacyTap?: boolean;
   fetchImpl?: typeof fetch;
   /**
    * The crew's work on this computer, saved before an update replaces the
@@ -962,8 +934,11 @@ export function createInstalledUpdateChecker(
       openExternal: options.openExternal,
     });
   const installation = options.macDriver?.installation;
+  const legacyTap = options.testLegacyTap === true;
   const cannotUpdate =
-    installation?.kind === "unknown" ? UPDATE_PROBLEMS.unknownInstallation : null;
+    installation?.kind === "unknown" || (installation?.kind === "homebrew" && !legacyTap)
+      ? UPDATE_PROBLEMS.unknownInstallation
+      : null;
   if (cannotUpdate) {
     const status = async (): Promise<UpdateStatus> => {
       await policy?.ready;
@@ -1092,13 +1067,28 @@ export function createInstalledUpdateChecker(
       installation?.kind === "homebrew"
         ? installation.channel
         : resolveUpdateChannel(app.userDataDir, currentVersion, linux ? resourcesDir : undefined),
-    // The running copy's receipt takes priority over another copy's saved subscription.
+    // A source run without a test feed also reads the fork, not a legacy cask or saved marker.
     tap: () =>
-      installation?.kind === "homebrew"
-        ? installation.tap
-        : resolveUpdateTap(app.userDataDir, currentVersion),
-    ...(overrides.targetsUrl ? { targetsUrl: overrides.targetsUrl } : {}),
-    ...(overrides.releasesUrl ? { releasesUrl: overrides.releasesUrl } : {}),
+      legacyTap
+        ? installation?.kind === "homebrew"
+          ? installation.tap
+          : resolveUpdateTap(app.userDataDir, currentVersion)
+        : overrides.targetsUrl
+          ? TAP
+          : PUBLIC_RELEASE_NAMES,
+    ...(overrides.targetsUrl || !legacyTap
+      ? {
+          targetsUrl: overrides.targetsUrl ?? new URL(TAP.targetsFile, releaseSource.feedUrl).href,
+        }
+      : {}),
+    ...(overrides.releasesUrl || !legacyTap
+      ? {
+          releasesUrl:
+            overrides.releasesUrl ??
+            `https://api.github.com/repos/${releaseSource.repository}/releases`,
+        }
+      : {}),
+    noCaskCommands: !legacyTap && !overrides.targetsUrl,
     ...(policy ? { policy } : {}),
     ...(installation?.kind === "homebrew" ? { caskChannel: installation.channel } : {}),
     ...following,

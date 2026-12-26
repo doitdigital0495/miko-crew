@@ -16,16 +16,14 @@ import { ACTIVE_MARK_HEADER } from "./activeMark";
 import { type ChannelPolicy, channelPolicyOf } from "./channelLock";
 import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
 import type { MacUpdateDriver } from "./macUpdates";
-import { BUILDS_URL } from "./releaseBuilds";
-import { publicBuildsUrl } from "./releaseSource";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 
 import type { RootUpdater } from "./rootUpdater";
 import {
-  buildDownloadUrl,
   buildUpdateTarget,
+  buildDownloadUrl as downloadUrlFor,
   FIRSTMATE_TAP,
   INFINITARY_TAP,
-  targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
   type UpdateTarget,
   upgradeCommandFor,
@@ -40,14 +38,6 @@ import { UpdateInstallProblem } from "./updateDownload";
 import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
 import type { WindowsInstallPlan } from "./windowsInstall";
 
-vi.mock("../../../packaging/release-source.json", () => ({
-  default: {
-    repository: "infinitary-labs/infinitary-apps",
-    downloadBase: "https://downloads.getinfinitary.com/",
-    releasePage: "https://getinfinitary.com/alpha-downloads/",
-  },
-}));
-
 const TARGETS_URL =
   "https://raw.githubusercontent.com/infinitary-labs/homebrew-tap/HEAD/infinitary-updates.json";
 const RELEASES_URL =
@@ -61,6 +51,21 @@ function target(version: string): UpdateTarget {
     sourceCommit: "c".repeat(40),
   });
 }
+
+function forkTarget(version: string): UpdateTarget {
+  return buildUpdateTarget(
+    {
+      version,
+      assetName: `Miko-Crew-${version}-universal.zip`,
+      sha256: "a".repeat(64),
+      sourceCommit: "c".repeat(40),
+    },
+    PUBLIC_RELEASE_NAMES,
+  );
+}
+
+const buildDownloadUrl = (version: string, asset: string) =>
+  downloadUrlFor(version, asset, PUBLIC_RELEASE_NAMES);
 
 type Reply = { status: number; body?: unknown } | Error;
 
@@ -438,7 +443,8 @@ describe("the installed app's checker", () => {
     const requests: string[] = [];
     const fetchImpl = (async (url: string | URL | Request) => {
       requests.push(String(url));
-      return new Response(JSON.stringify(targets({ alpha: target("0.1.25-alpha.10") }).body));
+      const alpha = (packaged ? forkTarget : target)("0.1.25-alpha.10");
+      return new Response(JSON.stringify(targets({ alpha }).body));
     }) as typeof fetch;
     const updates = createInstalledUpdateChecker({
       app: { version: "0.1.24", packaged, userDataDir: alphaRoot() },
@@ -467,7 +473,10 @@ describe("the installed app's checker", () => {
       channel: "alpha",
       latestVersion: "0.1.25-alpha.10",
     });
-    expect(requests).toEqual([TARGETS_URL]);
+    expect(requests).toEqual([
+      new URL("feeds/infinitary-updates.json", releaseSource.downloadBase).href,
+    ]);
+    expect((await updates.getStatus()).upgradeCommand).toBe("");
   });
 
   // INF-4258: an installed Windows copy reads the builds file for its
@@ -478,7 +487,7 @@ describe("the installed app's checker", () => {
     const requests: string[] = [];
     const version = "0.1.25-alpha.10";
     const chip = thisDeviceSystem("win32").chip ?? process.arch;
-    const release = target(version);
+    const release = forkTarget(version);
     const updates = createInstalledUpdateChecker({
       app: { version: "0.1.24", packaged: true, userDataDir: alphaRoot(), platform: "win32" },
       openExternal: () => {},
@@ -523,50 +532,26 @@ describe("the installed app's checker", () => {
     });
   });
 
-  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "Miko Crew
-  // must record that it came in through the old cask, so its own update
-  // notice keeps showing the same command"): an installation whose marker
-  // says so reads Firstmate 3000's tap and names that cask's command, so it
-  // is offered only what the command it uses installs.
-  it("keeps an installation that came through the old cask on Firstmate 3000's tap and command", async () => {
+  it("does not contact the former tap or offer its command for a saved old-cask marker", async () => {
     const root = scratchDir("infinitary-update-root-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
       JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
     );
-    const switched = buildUpdateTarget(
-      {
-        version: "0.4.2-alpha.3",
-        assetName: "Infinitary-0.4.2-alpha.3-universal.zip",
-        sha256: "a".repeat(64),
-        sourceCommit: "c".repeat(40),
-      },
-      FIRSTMATE_TAP,
-    );
     const requests: string[] = [];
-    const fetchImpl = (async (url: string | URL | Request) => {
-      requests.push(String(url));
-      return new Response(JSON.stringify(targets({ alpha: switched }).body));
-    }) as typeof fetch;
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.4.2-alpha.1", packaged: true, userDataDir: root },
+      app: { version: "0.4.2-alpha.1", packaged: true, userDataDir: root, platform: "darwin" },
       openExternal: () => {},
       env: {},
-      fetchImpl,
+      fetchImpl: (async (url) => {
+        requests.push(String(url));
+        return new Response(null, { status: 404 });
+      }) as typeof fetch,
     });
-    expect(await updates.getStatus()).toEqual({
-      checkedAt: expect.any(Number),
-      currentVersion: "0.4.2-alpha.1",
-      channel: "alpha",
-      latestVersion: "0.4.2-alpha.3",
-      updateAvailable: true,
-      releaseUrl:
-        "https://github.com/kunchenguid/homebrew-tap/releases/tag/firstmate-3000-alpha-v0.4.2-alpha.3",
-      upgradeCommand: upgradeCommandFor("alpha", FIRSTMATE_TAP),
-    });
-    expect(requests).toEqual([targetsUrlOf(FIRSTMATE_TAP)]);
-    // The same file names nothing Miko Crew's own tap would offer.
-    expect(requests).not.toContain(TARGETS_URL);
+    expect(await updates.getStatus()).toMatchObject({ channel: "alpha", upgradeCommand: "" });
+    expect(requests).toEqual([
+      new URL("feeds/infinitary-updates.json", releaseSource.downloadBase).href,
+    ]);
   });
 
   it("simulates the next version in a development run unless told not to", async () => {
@@ -589,7 +574,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
     url: buildDownloadUrl("0.6.3", "infinitary-0.6.3-linux-amd64.deb"),
     sha256: "b".repeat(64),
   };
-  const release = target("0.6.3");
+  const release = forkTarget("0.6.3");
   const fetchImpl = (async () =>
     Response.json({
       schemaVersion: 1,
@@ -685,7 +670,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
 describe("Install on Linux reads first", () => {
   const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
   function builds(version: string) {
-    const release = target(version);
+    const release = forkTarget(version);
     return {
       schemaVersion: 1,
       channels: {
@@ -750,7 +735,7 @@ describe("Install on Linux reads first", () => {
 // password, offers the one line that allows them with none, and Turn off.
 describe("updates with no password on a deb", () => {
   const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
-  const release = target("0.6.3");
+  const release = forkTarget("0.6.3");
   const fetchImpl = (async () =>
     Response.json({
       schemaVersion: 1,
@@ -845,8 +830,7 @@ describe("updates with no password on a deb", () => {
 // INF-4956's approved plan, piece 3: an installed copy's first answered feed
 // read of each Pacific day carries the active mark, so the download server can
 // count copies with no identifier, whatever Diagnostics says. Only a read of
-// the download server carries it: never a Homebrew copy's tap, the Linux
-// fallback to the tap, or a development run.
+// the home feed carries it, never a development run.
 describe("the update check's active mark", () => {
   type Sent = { url: string; mark: string | null };
   function linuxCopy(packaged: boolean, builds: () => Response | Error) {
@@ -889,7 +873,7 @@ describe("the update check's active mark", () => {
     ]);
   });
 
-  it("never sends the mark to the tap, and spends it only once the download server answers", async () => {
+  it("never falls back to the tap, and spends the mark only once the home feed answers", async () => {
     let builds: () => Response | Error = () => new Error("offline");
     const f = linuxCopy(true, () => builds());
     await f.updates.checkNow();
@@ -900,9 +884,7 @@ describe("the update check's active mark", () => {
     await f.updates.checkNow();
     expect(f.sent).toEqual([
       { url: publicBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
       { url: publicBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
       { url: publicBuildsUrl, mark: "day, month" },
       { url: publicBuildsUrl, mark: null },
     ]);
@@ -959,7 +941,8 @@ describe("the update check's active mark", () => {
     const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: FIRSTMATE_TAP });
     await homebrew.updates.checkNow();
     expect(homebrew.marks).toEqual([]);
-    expect(homebrew.sent).toEqual([`${targetsUrlOf(FIRSTMATE_TAP)} null`]);
+    expect(homebrew.sent).toEqual([]);
+    expect((await homebrew.updates.getStatus()).upgradeCommand).toBe("");
   });
 });
 
@@ -973,7 +956,7 @@ describe("updates on Windows", () => {
     sha256: "d".repeat(64),
   });
   function entry(version: string, withWindows = true) {
-    const release = target(version);
+    const release = forkTarget(version);
     return {
       version,
       releaseUrl: release.releaseUrl,
@@ -1052,7 +1035,7 @@ describe("updates on Windows", () => {
         version: "0.8.3-alpha.4",
         channel: "alpha",
         download: setupOf("0.8.3-alpha.4"),
-        page: target("0.8.3-alpha.4").releaseUrl,
+        page: releaseSource.releasesUrl,
       },
     ]);
   });
@@ -1066,7 +1049,7 @@ describe("updates on Windows", () => {
         version: "0.8.4",
         channel: "stable",
         download: setupOf("0.8.4"),
-        page: target("0.8.4").releaseUrl,
+        page: releaseSource.releasesUrl,
       },
     ]);
   });
@@ -1164,7 +1147,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     const linuxChip = thisDeviceSystem("linux").chip ?? process.arch;
     const channels: Record<string, unknown> = {};
     for (const [channel, version] of Object.entries(entries)) {
-      const release = target(version);
+      const release = forkTarget(version);
       channels[channel] = {
         version,
         releaseUrl: release.releaseUrl,
@@ -1211,7 +1194,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       channelChoice: true,
       latestVersion: "0.8.13",
       updateAvailable: true,
-      releaseUrl: target("0.8.13").releaseUrl,
+      releaseUrl: releaseSource.releasesUrl,
     });
     expect(savedMarker(userDataDir)).toEqual({ schemaVersion: 1, channel: "stable" });
     const restarted = createInstalledUpdateChecker({
@@ -1283,7 +1266,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
           channels: {
             alpha: {
               version: "0.8.14-alpha.106",
-              releaseUrl: target("0.8.14-alpha.106").releaseUrl,
+              releaseUrl: forkTarget("0.8.14-alpha.106").releaseUrl,
               sourceCommit: target("0.8.14-alpha.106").sourceCommit,
               systems: { windows: { x64: { exe: exeOf("0.8.14-alpha.106") } } },
             },
@@ -1315,7 +1298,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       channels: {
         alpha: {
           version: "0.8.14-alpha.106",
-          releaseUrl: target("0.8.14-alpha.106").releaseUrl,
+          releaseUrl: forkTarget("0.8.14-alpha.106").releaseUrl,
           sourceCommit: target("0.8.14-alpha.106").sourceCommit,
           systems: { windows: { x64: { exe: exeOf("0.8.14-alpha.106") } } },
         },
@@ -1401,6 +1384,7 @@ describe("a copy whose organization locks the update channel", () => {
         openExternal: () => {},
         env: {},
         policy: lockedTo("stable"),
+        testLegacyTap: true,
         macDriver: {
           installation: { kind: "homebrew", channel: "alpha", tap: INFINITARY_TAP },
           check: async () => null,
@@ -1447,7 +1431,7 @@ describe("a copy whose organization locks the update channel", () => {
     function published(entries: Record<UpdateChannel, string>) {
       const channels: Record<string, unknown> = {};
       for (const [channel, version] of Object.entries(entries)) {
-        const release = target(version);
+        const release = forkTarget(version);
         channels[channel] = {
           version,
           releaseUrl: release.releaseUrl,

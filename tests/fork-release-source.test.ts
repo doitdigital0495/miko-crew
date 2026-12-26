@@ -16,9 +16,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 describe("fork release source", () => {
   it("points builds to the fork and its tailnet feed", () => {
     expect(releaseSource.repository).toBe("doitdigital0495/miko-crew");
-    expect(releaseSource.releasesUrl).toBe(
-      "https://github.com/doitdigital0495/infinitary-apps/releases",
-    );
+    expect(releaseSource.releasesUrl).toBe("https://github.com/doitdigital0495/miko-crew/releases");
     expect(publicBuildsUrl).toBe(
       "https://infinitary-vm.tail1dbb2d.ts.net/feeds/infinitary-builds.json",
     );

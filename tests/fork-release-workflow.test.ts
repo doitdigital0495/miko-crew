@@ -105,6 +105,10 @@ function initFixtureRepo(options?: {
     writeFileSync(join(dir, "scripts/fork-release.ts"), "export {};\n");
   }
   writeFileSync(join(dir, "src/core/storage/taskEventStore.ts"), "export const v = 2;\n");
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-m", "chore(release): publish the previous fork release"]);
+  git(dir, ["tag", "v0.8.19-alpha.9008"]);
+  writeFileSync(join(dir, "src/core/storage/taskEventStore.ts"), "export const v = 3;\n");
   if (options?.addMigration) {
     writeFileSync(
       join(dir, "src/core/storage/migrations.ts"),
@@ -334,17 +338,20 @@ describe("fork release guards and rollback resolution", () => {
     expect(isSavedDataSchemaPath("src/core/storage/taskMigrations.test.ts")).toBe(false);
   });
 
-  it("resolves the upstream rollback target and fork-only commits on a clean fork checkout", () => {
+  it("uses the previous published fork release rather than upstream tags or a newer draft", () => {
     const { dir, head } = initFixtureRepo();
     const resolved = resolveForkRelease({
       repo: dir,
-      version: "0.8.19-alpha.9001",
+      version: "0.8.19-alpha.9010",
+      publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
       commit: head,
+      existingTags: "v0.8.19-alpha.9009",
     });
-    expect(resolved.version).toBe("0.8.19-alpha.9001");
-    expect(resolved.tag).toBe("v0.8.19-alpha.9001");
-    expect(resolved.rollbackTag).toBe("v0.8.19-alpha.190");
-    expect(resolved.rollbackVersion).toBe("0.8.19-alpha.190");
+    expect(resolved.version).toBe("0.8.19-alpha.9010");
+    expect(resolved.tag).toBe("v0.8.19-alpha.9010");
+    expect(resolved.rollbackTag).toBe("v0.8.19-alpha.9008");
+    expect(resolved.rollbackVersion).toBe("0.8.19-alpha.9008");
+    expect(resolved.rollbackCommit).toBe(git(dir, ["rev-parse", "v0.8.19-alpha.9008"]));
     expect(resolved.forkCommitCount).toBe(1);
     expect(resolved.forkCommits[0]).toContain("fix(updates): point fork at its own release source");
   });
@@ -354,7 +361,8 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: migrationFixture.dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: migrationFixture.head,
       }),
     ).toThrow(/saved-data schema or migration files changed.*src\/core\/storage\/migrations\.ts/);
@@ -363,7 +371,8 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: formatFixture.dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: formatFixture.head,
       }),
     ).toThrow(
@@ -376,9 +385,10 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: head,
-        existingTags: "v0.8.19-alpha.9001",
+        existingTags: "v0.8.19-alpha.9010",
       }),
     ).toThrow(/already exists on the fork/);
 
@@ -390,7 +400,8 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: sideHead,
         mainRef: "refs/heads/main",
       }),
@@ -400,7 +411,8 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: preTooling.dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: preTooling.head,
       }),
     ).toThrow(/predates scripts\/fork-release\.ts/);
@@ -409,10 +421,26 @@ describe("fork release guards and rollback resolution", () => {
     expect(() =>
       resolveForkRelease({
         repo: upstreamFixture.dir,
-        version: "0.8.19-alpha.9001",
+        version: "0.8.19-alpha.9010",
+        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
         commit: upstreamFixture.head,
       }),
     ).toThrow(/upstream/);
+  });
+
+  it("refuses an unpublished rollback and a reused fork number under a different version core", () => {
+    const { dir, head } = initFixtureRepo();
+    const build = { repo: dir, commit: head, version: "0.9.0-alpha.9009" };
+    expect(() => resolveForkRelease({ ...build, publishedTags: "v0.8.19-alpha.190" })).toThrow(
+      /No published fork release/,
+    );
+    expect(() =>
+      resolveForkRelease({
+        ...build,
+        publishedTags: "v0.8.19-alpha.9008",
+        existingTags: "v0.8.19-alpha.9009",
+      }),
+    ).toThrow(/higher fork alpha number/);
   });
 });
 
@@ -484,7 +512,7 @@ describe("fork-release.yml publish mode, read as GitHub does", () => {
     expect(jobs.publish?.["runs-on"]).toBe("ubuntu-24.04");
     expect(jobs.publish?.permissions).toEqual({ contents: "write", actions: "read" });
     expect(jobs.publish?.steps?.[0]).toEqual(jobs.resolve?.steps?.[0]);
-    expect(jobs.publish?.steps?.[0]?.name).toBe("Refuse upstream repository");
+    expect(jobs.publish?.steps?.[0]?.name).toBe("Require the Miko Crew repository");
   });
 
   it("reaches its publishing step only after every verifying step passed, the small files before the large ones", () => {
@@ -546,6 +574,12 @@ describe("fork-release.yml publish mode, read as GitHub does", () => {
   });
 });
 
+const FORK_RELEASE_REPO = "doitdigital0495/miko-crew";
+const CURRENT_RELEASE_SOURCE = {
+  repository: FORK_RELEASE_REPO,
+  downloadBase: "https://infinitary-vm.tail1dbb2d.ts.net/",
+  releasePage: `https://github.com/${FORK_RELEASE_REPO}/releases`,
+};
 const FORK_REPOSITORY = "doitdigital0495/infinitary-apps";
 // The release source the recorded 0.8.19-alpha.9001 build was cut under, as
 // packaging/release-source.json read before it moved to doitdigital0495/miko-crew.
@@ -1197,8 +1231,8 @@ describe("the publish gate on a draft's files", () => {
       releaseSource?: Record<string, string>;
       tamper?: (out: string, names: ReturnType<typeof expectedAssetNames>) => void;
     }) => {
-      const repository = options.repository ?? FORK_REPOSITORY;
-      const { out, names, release } = assembled(options.releaseSource);
+      const repository = options.repository ?? FORK_RELEASE_REPO;
+      const { out, names, release } = assembled(options.releaseSource ?? CURRENT_RELEASE_SOURCE);
       options.tamper?.(out, names);
       const stand = scratchDir("fork-stand-in-");
       const temp = scratchDir("fork-runner-temp-");
@@ -1338,35 +1372,23 @@ esac
       const run = publishRun({});
       expect(run.failedAt).toBeNull();
       expect(run.patches).toEqual([
-        `api -X PATCH repos/${FORK_REPOSITORY}/releases/487969788 -F draft=false`,
+        `api -X PATCH repos/${FORK_RELEASE_REPO}/releases/487969788 -F draft=false`,
       ]);
     });
 
-    // Synthetic: no miko-crew build or run is recorded. Its inputs are a release
-    // source naming miko-crew and a run in miko-crew, with the recorded draft's ids.
-    const MIKO_CREW = "doitdigital0495/miko-crew";
-    // The release page is the one packaging/release-source.json keeps for installed copies.
-    const MIKO_CREW_SOURCE = {
-      repository: MIKO_CREW,
-      downloadBase: BUILD_RELEASE_SOURCE.downloadBase,
-      releasePage: BUILD_RELEASE_SOURCE.releasePage,
-    };
+    it("refuses to publish from the former repository before calling GitHub", () => {
+      const run = publishRun({ repository: FORK_REPOSITORY });
+      expect(run.failedAt).toBe("Require the Miko Crew repository");
+      expect(run.calls).toEqual([]);
+    });
 
-    it("refuses a build whose release source names another repository than the run is in", () => {
-      const run = publishRun({ releaseSource: MIKO_CREW_SOURCE });
+    it("refuses a draft built for the former repository before publishing", () => {
+      const run = publishRun({ releaseSource: BUILD_RELEASE_SOURCE });
       expect(run.failedAt).toBe("Find the draft and read its build provenance");
       expect(run.stderr).toContain(
-        `The draft's manifest names ${MIKO_CREW}, not ${FORK_REPOSITORY}.`,
+        `The draft's manifest names ${FORK_REPOSITORY}, not ${FORK_RELEASE_REPO}.`,
       );
       expect(run.patches).toEqual([]);
-    });
-
-    it("publishes a build whose release source names the repository its run is in (synthetic miko-crew input)", () => {
-      const run = publishRun({ releaseSource: MIKO_CREW_SOURCE, repository: MIKO_CREW });
-      expect(run.failedAt).toBeNull();
-      expect(run.patches).toEqual([
-        `api -X PATCH repos/${MIKO_CREW}/releases/487969788 -F draft=false`,
-      ]);
     });
 
     it("refuses a run of the workflow from a branch before it calls GitHub", () => {
