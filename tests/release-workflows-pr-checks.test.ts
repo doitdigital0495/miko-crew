@@ -467,12 +467,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
             "browser-tests",
             `pnpm test --project browser --shard=${group}/3`,
           ])
-        : [
-            [
-              "unit-tests",
-              "pnpm test --project pure --project unit --project unit-isolated --project browser",
-            ],
-          ],
+        : [1, 2, 3, 4].map((group) => [
+            "unit-tests",
+            `pnpm test --project pure --project unit --project unit-isolated --project browser --shard=${group}/4`,
+          ]),
     );
     // Each job says what started it and what it checks (scripts/ci-job-names.mjs).
     const trigger = { pull_request: "Pull request", push: "Branch push" }[eventName];

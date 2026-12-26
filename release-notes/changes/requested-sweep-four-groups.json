@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "requested-sweep-four-groups",
+      "reason": "Internal CI: the test sweep requested on a branch runs its unit and integration tests in four groups each, so every group ends inside its time limit; nothing in the app changes."
+    }
+  ]
+}

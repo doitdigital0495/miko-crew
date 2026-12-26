@@ -802,10 +802,17 @@ jobs:
               description: `Request journeys.yml for the ${process.env.JOURNEYS} journeys affected-journeys.ts --request lists at this version`,
             });
 
-  # The in-memory cohorts and the browser layer (docs/test-cohorts.md).
+  # The in-memory cohorts and the browser layer (docs/test-cohorts.md), in four
+  # groups balanced by measured time (tests/helpers/timeBalancedSequencer.ts):
+  # in one job they outlast the step's limit on a hosted machine. Each group
+  # reports even when another fails.
   unit-tests:
     if: github.event_name != 'pull_request' && inputs.sweep
-    name: Manual request · Unit tests (Linux)
+    name: ${{ format('Manual request · Unit tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -822,7 +829,10 @@ jobs:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       # The browser layer (docs/testing.md, "The browser layer").
       - uses: ./.github/actions/browser-chromium
-      - run: pnpm test --project pure --project unit --project unit-isolated --project browser
+      - run: pnpm test --project pure --project unit --project unit-isolated --project browser --shard="$SHARD/$SHARDS"
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
         timeout-minutes: 30
 
   # The integration cohort, split by vitest's own --shard (a hash of each
@@ -834,7 +844,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
