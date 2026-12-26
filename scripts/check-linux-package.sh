@@ -106,6 +106,8 @@ STAND_IN_HOST=""
 if [[ "${RELEASE_SOURCE_UNREACHABLE:-}" == true ]]; then
   [[ ${STAND_IN_RELEASE_TAG:-} =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]] || fail "the stand-in needs a published fork tag"
   STAND_IN_HOST="$("$NODE" -p 'new URL(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).downloadBase).hostname' "$WORKSPACE/packaging/release-source.json")"
+else
+  STAND_IN_RELEASE_TAG=""
 fi
 
 in_box() { docker exec "$NAME" bash -euo pipefail -c "$1"; }
@@ -307,7 +309,8 @@ done'
 # shellcheck disable=SC2016 # the shell in the box expands it
 AS_TESTER='updater='"$UPDATER_DIR"'/infinitary-update
 allow='"$UPDATER_DIR"'/infinitary-allow-updates
-channel=stable; case "$VERSION" in *-alpha.*) channel=alpha ;; esac
+# The fork publishes Alpha only. A branch build can opt into that channel for the stand-in check.
+channel=stable; case "$VERSION:${STAND_IN_RELEASE_TAG:-}" in *-alpha.*) channel=alpha ;; esac
 id tester >/dev/null 2>&1 || useradd -m tester
 uid="$(id -u tester)"
 as_tester() { su tester -s /bin/bash -c "$1"; }
@@ -363,6 +366,9 @@ base="$(sed -n "s/^DOWNLOAD_BASE = \"\(https:[^\"]*\)\"$/\1/p" "$updater")"
 # The release source refuses the user agent Python names by default, so each read names this check.
 newest="$(python3 -I -c "import json, sys, urllib.request; print(json.load(urllib.request.urlopen(urllib.request.Request(sys.argv[1], headers={\"User-Agent\": \"infinitary-package-check\"}), timeout=60))[\"channels\"][sys.argv[2]][\"version\"])" "${base}feeds/infinitary-builds.json" "$channel")"
 [ -n "$newest" ] || { echo "the release source named no newest version" >&2; exit 1; }
+if [[ -n ${STAND_IN_RELEASE_TAG:-} && "v$newest" != "$STAND_IN_RELEASE_TAG" ]]; then
+  echo "the stand-in feed did not name $STAND_IN_RELEASE_TAG" >&2; exit 1
+fi
 # The version the package database holds for infinitary, X.Y.Z with any alpha number after it.
 installed_version() { { dpkg-query -W -f="\${Version}" infinitary 2>/dev/null || rpm -q --qf "%{VERSION}" infinitary; } | sed "s/[~-].*//"; }
 # A version published before the newest and newer than this package: the newest X.Y.Z or alpha number before it whose package the release published beside its SHA-256.
@@ -403,6 +409,13 @@ else
   case "$code" in
     0) grep -qx "infinitary:installed=$newest" /tmp/updater.log && echo "package database: $(installed_version)" ;;
     3) grep -q "^infinitary:current=" /tmp/updater.log ;;
+    6)
+      # The fork publishes a Debian package for x64 only, not Fedora or arm64.
+      if [[ -z ${STAND_IN_RELEASE_TAG:-} ]] || { [[ $(uname -m) == x86_64 ]] && [[ $(< /opt/infinitary/resources/package-type) == deb ]]; }; then
+        echo "the release source is missing the expected package for $newest" >&2; exit 1
+      fi
+      grep -q "^infinitary:problem=the release source publishes no " /tmp/updater.log
+      ;;
     *) echo "the updater neither installed nor found nothing newer" >&2; exit 1 ;;
   esac
 fi
@@ -484,7 +497,7 @@ password_free() {
     rm -rf "$keys"
     in_box "export NODE='$NODE' WORKSPACE='$WORKSPACE' EVIDENCE='$EVIDENCE' STAND_IN_HOST='$STAND_IN_HOST' STAND_IN_RELEASE_TAG='$STAND_IN_RELEASE_TAG'; $STAND_IN_START" | tee -a "$out" || fail "the stand-in for $STAND_IN_HOST did not start"
   fi
-  in_box "export VERSION='$VERSION'; $UPDATER_RUN" | tee -a "$out" || fail "the updater did not run with no password: $(tail -n 1 "$out")"
+  in_box "export VERSION='$VERSION' STAND_IN_RELEASE_TAG='${STAND_IN_RELEASE_TAG:-}'; $UPDATER_RUN" | tee -a "$out" || fail "the updater did not run with no password: $(tail -n 1 "$out")"
   if [[ -n "$STAND_IN_HOST" ]]; then
     in_box "export EVIDENCE='$EVIDENCE' STAND_IN_HOST='$STAND_IN_HOST'; $STAND_IN_END" | tee -a "$out" || fail "the updater did not read $STAND_IN_HOST through the stand-in"
   fi
