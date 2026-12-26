@@ -107,7 +107,7 @@ it("allows the published note ids and picture names in the packed release notes,
   expect(refused(catalog(published))).toEqual([]);
 
   expect(
-    refused(catalog(["reset-infinitary-again", "reset-infinitary.png", "Reset Infinitary"])),
+    refused(catalog(["reset-infinitary-again", "reset-infinitary.jpg", "Reset Infinitary"])),
   ).toHaveLength(3);
   expect(
     refused(folder({ "resources/other.json": JSON.stringify(["reset-infinitary"]) })),
