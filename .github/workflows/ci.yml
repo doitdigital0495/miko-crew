@@ -802,10 +802,10 @@ jobs:
               description: `Request journeys.yml for the ${process.env.JOURNEYS} journeys affected-journeys.ts --request lists at this version`,
             });
 
-  # The in-memory cohorts and the browser layer (docs/test-cohorts.md), in four
-  # groups balanced by measured time (tests/helpers/timeBalancedSequencer.ts):
-  # in one job they outlast the step's limit on a hosted machine. Each group
-  # reports even when another fails.
+  # The in-memory cohorts (docs/test-cohorts.md), in four groups balanced by
+  # measured time (tests/helpers/timeBalancedSequencer.ts): in one job they
+  # outlast the step's limit on a hosted machine. Each group reports even when
+  # another fails.
   unit-tests:
     if: github.event_name != 'pull_request' && inputs.sweep
     name: ${{ format('Manual request · Unit tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
@@ -827,9 +827,38 @@ jobs:
         # Scope Node headers to this install, never to Electron rebuilds.
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      # The browser layer (docs/testing.md, "The browser layer").
+      - run: pnpm test --project pure --project unit --project unit-isolated --shard="$SHARD/$SHARDS"
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        timeout-minutes: 30
+
+  # The browser layer (docs/testing.md, "The browser layer"), apart from the
+  # in-memory cohorts: a run of browser files alone is split by their own
+  # measured times, which a run mixed with unit files is not.
+  browser-sweep:
+    if: github.event_name != 'pull_request' && inputs.sweep
+    name: ${{ format('Manual request · Full browser tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        # Scope Node headers to this install, never to Electron rebuilds.
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       - uses: ./.github/actions/browser-chromium
-      - run: pnpm test --project pure --project unit --project unit-isolated --project browser --shard="$SHARD/$SHARDS"
+      - run: pnpm test --project browser --shard="$SHARD/$SHARDS"
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}

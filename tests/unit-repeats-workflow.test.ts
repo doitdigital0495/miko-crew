@@ -64,9 +64,8 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
     ["push", ["browser-tests", "reached-tests", "reached-tests-parts"]],
     ["workflow_dispatch", []],
   ])("preserves full ordinary cohorts on %s, without repeat jobs", (event, reached) => {
-    expect(selected(event)).toEqual(
-      ["build", "code-checks", "integration-tests", "probe-tests", ...reached, "unit-tests"].sort(),
-    );
+    const sweeps = ["browser-sweep", "integration-tests", "probe-tests", "unit-tests"];
+    expect(selected(event)).toEqual(["build", "code-checks", ...reached, ...sweeps].sort());
     expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual([1, 2, 3, 4]);
   });
 });

@@ -352,7 +352,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           },
         ),
       );
-      const fullSweep = id === "unit-tests" || id === "integration-tests" || id === "probe-tests";
+      const fullSweep = ["unit-tests", "browser-sweep", "integration-tests", "probe-tests"].includes(id);
       // A request reaches no change's tests; its sweep runs them all.
       // journeys-list runs on an internal pull request; a batch's and an outside contributor's are skipped where that job's own condition is tested.
       const runs = fullSweep
@@ -457,7 +457,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // The browser project runs once: in a change's three browser test groups,
     // which cover it (INF-9365's velocity review, the captain's pick "Split
     // the browser tests into three jobs beside the others"), and in a
-    // requested sweep's unit-tests, whose gate runs none.
+    // requested sweep's browser-sweep, whose gate runs none.
     const browserRuns = machines.flatMap(({ id, runs }) =>
       runs.filter((run) => /^pnpm test .*--project browser\b/.test(run)).map((run) => [id, run]),
     );
@@ -467,9 +467,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
             "browser-tests",
             `pnpm test --project browser --shard=${group}/3`,
           ])
-        : [1, 2, 3, 4].map((group) => [
-            "unit-tests",
-            `pnpm test --project pure --project unit --project unit-isolated --project browser --shard=${group}/4`,
+        : [1, 2, 3].map((group) => [
+            "browser-sweep",
+            `pnpm test --project browser --shard=${group}/3`,
           ]),
     );
     // Each job says what started it and what it checks (scripts/ci-job-names.mjs).
@@ -856,6 +856,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         "ci.yml:build",
         "ci.yml:journeys-list",
         "ci.yml:unit-tests",
+        "ci.yml:browser-sweep",
         "ci.yml:integration-tests",
         "ci.yml:probe-tests",
         "replay.yml:replay-gate",
