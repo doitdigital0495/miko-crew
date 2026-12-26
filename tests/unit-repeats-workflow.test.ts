@@ -67,6 +67,6 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
     expect(selected(event)).toEqual(
       ["build", "code-checks", "integration-tests", "probe-tests", ...reached, "unit-tests"].sort(),
     );
-    expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual([1, 2]);
+    expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual([1, 2, 3, 4]);
   });
 });
