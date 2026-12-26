@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { chmodSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -10,6 +11,7 @@ import {
 import { storyFixture } from "../../../tests/helpers/savedStory";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ForgeChange, ForgePull } from "../forge";
+import { ChangeContext, type ChangeDeliveryOptions } from "./changeContext";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -265,5 +267,61 @@ describe("a branch with more than one open pull request (#354)", () => {
 
     expect(said).toContain(`A pull request for ${BRANCH} is already open: pull request #30`);
     expect(forge.calls).toContain("updateChangeBody #30");
+  });
+});
+
+// Bug: a change approved while the project's own refresh brought in the batch merged before it
+// was refused, and stayed out of the line for ten minutes: git fails the second of two fetches
+// that move one ref, although the first left the ref where both wanted it.
+describe("a range read beside another fetch of the default branch", () => {
+  it("is read once the other fetch brought in the version the origin has", async () => {
+    const root = scratchDir("miko-crew-range-beside-fetch-");
+    const origin = join(root, "origin");
+    execFileSync("git", ["init", "--initial-branch=main", origin], { stdio: "pipe" });
+    const commit = (dir: string, message: string) => {
+      git(dir, "config", "user.name", "Test");
+      git(dir, "config", "user.email", "test@localhost");
+      git(dir, "commit", "--allow-empty", "-m", message);
+      return git(dir, "rev-parse", "HEAD");
+    };
+    const start = commit(origin, "chore: start");
+
+    const { tasks, repos } = setup({ realRange: true });
+    const { repo } = await repos.setup({ kind: "init", name: "pr-ab12cd34" });
+    repos.configure(repo.id, { origin });
+    insertTask(tasks, { repoId: repo.id, repoDir: repo.path, worktreeDir: repo.path });
+    git(repo.path, "remote", "add", "origin", origin);
+    git(repo.path, "fetch", "--quiet", "origin");
+    git(repo.path, "checkout", "-q", "-B", BRANCH, "origin/main");
+    const head = commit(repo.path, "fix: the work");
+    const merged = commit(origin, "feat: the batch before");
+
+    // The other fetch lands after this one read the ref's old version and before it writes the
+    // new one: the first protocol asks for commits only once the ref was read, and a reading
+    // that asks for none, as ls-remote's, sends 0000.
+    const beside = join(root, "upload-pack.sh");
+    writeFileSync(
+      beside,
+      `#!/bin/sh
+{
+  first=$(dd bs=1 count=4 2>/dev/null)
+  [ "$first" = 0000 ] || env -u GIT_DIR git -C '${repo.path}' fetch --upload-pack=git-upload-pack \\
+    --quiet --no-tags origin +refs/heads/main:refs/remotes/origin/main </dev/null >&2
+  printf %s "$first"
+  cat
+} | git-upload-pack "$@"
+`,
+    );
+    chmodSync(beside, 0o755);
+    git(repo.path, "config", "protocol.version", "0");
+    git(repo.path, "config", "remote.origin.uploadpack", beside);
+    const forge = new FakeForge();
+    forge.defaultBranch = async () => "main";
+    const context = new ChangeContext({ tasks, repos } as unknown as ChangeDeliveryOptions);
+
+    const range = await context.checkRange(tasks.get("ab12cd34"), BRANCH, forge, head);
+
+    expect(range).toEqual({ dir: repo.path, rangeBase: start });
+    expect(git(repo.path, "rev-parse", "refs/remotes/origin/main")).toBe(merged);
   });
 });

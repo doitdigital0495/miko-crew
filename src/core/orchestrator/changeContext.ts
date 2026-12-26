@@ -628,13 +628,28 @@ export class ChangeContext {
     const cached = await trackedTip(tracked);
     await assertOrigin();
     if (cached !== tip) {
-      await readOrigin(["fetch", "--quiet", "--no-tags", remote, `+refs/heads/${name}:${tracked}`]);
+      // Another fetch of this checkout, as the project's own refresh after a merge, can move the
+      // ref first: git then fails this one, though the ref is where both wanted it. So the ref
+      // answers, never the fetch's exit.
+      const failed = await readOrigin([
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        remote,
+        `+refs/heads/${name}:${tracked}`,
+      ]).then(
+        () => undefined,
+        (caught: unknown) => caught,
+      );
       await assertOrigin();
       if ((await trackedTip(tracked)) !== tip)
-        throw new Error(
-          work
-            ? `${work}, the branch this change goes onto, changed during the refresh. Try again.`
-            : "The approved project's default branch changed during the refresh. Try again.",
+        throw (
+          failed ??
+          new Error(
+            work
+              ? `${work}, the branch this change goes onto, changed during the refresh. Try again.`
+              : "The approved project's default branch changed during the refresh. Try again.",
+          )
         );
     }
     return git(dir, ["merge-base", head, tip]);

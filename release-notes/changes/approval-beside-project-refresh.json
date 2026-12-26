@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "approval-beside-project-refresh",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A change approved right after a batch merges joins the next one at once",
+      "body": "When you approved a change while the project was still bringing in the batch that had just merged, the approval could be held back for ten minutes and miss the next batch. It now joins the line straight away.",
+      "noPicture": "Only when an approved change joins the line changed; no view did.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
