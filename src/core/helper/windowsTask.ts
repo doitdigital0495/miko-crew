@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { writePrivate } from "../devices/identity";
 import { type FolderWatcher, watchFolder } from "../folderWatch";
@@ -358,7 +359,7 @@ export async function markLegacyWorkTask(
     if (await createTask(schtasks, { label: task.label, file: staged }))
       writeTaskFile(task.file, marked);
   } finally {
-    rmSync(staged, { force: true });
+    await rm(staged, { force: true });
   }
 }
 
@@ -399,7 +400,7 @@ export async function removeRunTask(
     throw new Error(
       `Task Scheduler did not take Miko Crew's task away, and could not say whether it is still registered: ${out.output}`,
     );
-  rmSync(options.file, { force: true });
+  await rm(options.file, { force: true });
   return was;
 }
 

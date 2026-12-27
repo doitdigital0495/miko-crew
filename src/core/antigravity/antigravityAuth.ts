@@ -1,6 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import {
   ANTIGRAVITY_PROVIDER_ID,
@@ -324,10 +325,10 @@ export class AntigravityAuthBackend implements AccountBackend {
       };
       if (!(await this.served(program, served, scratch))) throw new Error(ANTIGRAVITY_WORDS.old);
     } finally {
-      rmSync(scratch, { recursive: true, force: true });
+      await rm(scratch, { recursive: true, force: true });
     }
     // A tier the check read before names an earlier sign-in, perhaps another account's.
-    rmSync(join(request.dir, ANTIGRAVITY_TIER_FILE), { force: true });
+    await rm(join(request.dir, ANTIGRAVITY_TIER_FILE), { force: true });
     await this.programLogin(request, program, {
       args: [...program.args, "acp", "--login"],
       env,

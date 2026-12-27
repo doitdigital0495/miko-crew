@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type { MachineLoginOutcome } from "@shared/accounts";
 import { CLAUDE_ACCESS_IN_USE_TEXT, type ClaudeAccessSource } from "@shared/claudeAccess";
@@ -422,7 +423,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    */
   private async signInIntoOwnFolder(request: AccountLoginRequest): Promise<void> {
     const folder = ownFolderFor(this.configDir(), request.accountId);
-    mkdirSync(folder, { recursive: true, mode: 0o700 });
+    await mkdir(folder, { recursive: true, mode: 0o700 });
     try {
       await this.signInto(request, folder, true);
       if (request.formerLogin !== undefined) {
@@ -434,7 +435,7 @@ export class ClaudeAuthBackend implements AccountBackend {
         if (login !== request.formerLogin) throw new Error(m.accountsClaudeNotThisAccount());
       }
       await this.refuseRepeatedLogin(request, folder, true);
-      writeFileSync(
+      await writeFile(
         join(request.dir, CLAUDE_FOLDER_FILE),
         `${JSON.stringify({ version: 1, configDir: folder })}\n`,
         { mode: 0o600 },

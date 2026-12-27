@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdir, rm } from "node:fs/promises";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, isRecord } from "./acpConnection";
 import {
@@ -80,7 +80,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
     return { signedIn: false, why: "signed-out" };
   }
   try {
-    mkdirSync(folder, { recursive: true, mode: 0o700 });
+    await mkdir(folder, { recursive: true, mode: 0o700 });
     if (options.agyOwnSignIn && !options.ownFolder) linkAgyOwnSignIn(folder, options.env);
   } catch {
     return { signedIn: false, why: "other" };
@@ -149,7 +149,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
       // such as a helper the stopped program started or, on Windows, a
       // process working in it, stays for the next check to reuse.
       try {
-        rmSync(folder, { recursive: true, force: true });
+        await rm(folder, { recursive: true, force: true });
       } catch {}
     }
   }

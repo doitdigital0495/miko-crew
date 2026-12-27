@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RemoteLoginRefusal } from "@shared/remoteLogin";
@@ -141,12 +142,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "host-unknown" };
   }
   const nonce = randomBytes(16).toString("hex");
-  const folder = mkdtempSync(join(tmpdir(), "miko-crew-p-"));
+  const folder = await mkdtemp(join(tmpdir(), "miko-crew-p-"));
   try {
-    chmodSync(folder, 0o700);
+    await chmod(folder, 0o700);
     const askpass = join(folder, "askpass");
     // The shell's own read and printf: the password is never a process's argument.
-    writeFileSync(
+    await writeFile(
       askpass,
       [
         "#!/bin/sh",
@@ -157,7 +158,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       ].join("\n"),
       { mode: 0o700 },
     );
-    chmodSync(askpass, 0o700);
+    await chmod(askpass, 0o700);
     const args = sshArguments(
       options.ssh,
       options.address,
@@ -235,7 +236,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "failed" };
   } finally {
     password.fill(0);
-    rmSync(folder, { recursive: true, force: true });
+    await rm(folder, { recursive: true, force: true });
   }
 }
 

@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { DeviceGrant } from "@shared/devices";
 import {
@@ -177,7 +177,7 @@ export async function updateFromHome(
     kept = keepApp(fetched, dataDir);
     if (watch) beginTrial(dataDir, kept, previous);
   } catch {
-    if (kept) rmSync(kept, { recursive: true, force: true });
+    if (kept) await rm(kept, { recursive: true, force: true });
     kept = null;
   } finally {
     release();
@@ -205,7 +205,7 @@ export async function updateFromHome(
     if (!background) writeInstalled(dataDir, { service: before.service, app: kept });
     const moved = readInstalled(dataDir).app === kept;
     if (!moved) {
-      rmSync(kept, { recursive: true, force: true });
+      await rm(kept, { recursive: true, force: true });
       if (watch && before.service && background) {
         if (!disarmTrial(dataDir)) return { firstmate: "refused", reason: "not-kept" };
         putBack(aside, previous);
@@ -213,7 +213,7 @@ export async function updateFromHome(
       }
       return { firstmate: "refused", reason: "not-kept" };
     }
-    rmSync(before.app, { recursive: true, force: true });
+    await rm(before.app, { recursive: true, force: true });
   }
   // Only a copy the background started now can reach the home within the
   // trial's wait; one that starts at the next login, or not at all, is kept
@@ -228,7 +228,7 @@ export async function updateFromHome(
       },
     });
   else if (watch && disarmTrial(dataDir)) {
-    rmSync(previous, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
   }
   return { firstmate: "updated", background: backgroundAnswer(state) };
 }

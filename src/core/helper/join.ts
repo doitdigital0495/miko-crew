@@ -1,4 +1,5 @@
 import { constants, cpSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import type { NetworkInterfaceInfo } from "node:os";
 import { basename, join } from "node:path";
 import type { DeviceUser, FoundTools } from "@shared/connection";
@@ -566,7 +567,7 @@ async function joinWithLink(
       linkDial(options),
     );
   } catch (error) {
-    if (kept) rmSync(kept, { recursive: true, force: true });
+    if (kept) await rm(kept, { recursive: true, force: true });
     return linkRefused(io, error, place);
   }
   const joinedAt = (options.now ?? Date.now)();
@@ -583,7 +584,7 @@ async function joinWithLink(
   try {
     new JoinedHome(dataDir, () => {}).join(joined, joinedAt, name);
   } catch (error) {
-    if (kept) rmSync(kept, { recursive: true, force: true });
+    if (kept) await rm(kept, { recursive: true, force: true });
     return notSaved(io, place, error);
   }
   return { ok: true, grant: joined, name, kept, again: false };

@@ -3,14 +3,12 @@ import {
   createReadStream,
   createWriteStream,
   existsSync,
-  mkdirSync,
   readdirSync,
   readFileSync,
-  renameSync,
   rmSync,
   statSync,
-  writeFileSync,
 } from "node:fs";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -175,11 +173,11 @@ export class PublishedBuilds {
       );
     if (readRecorded(recorded) === published.sha256 && (await sha256Of(path)) === published.sha256)
       return { path, sha256: published.sha256 };
-    mkdirSync(folder, { recursive: true, mode: 0o700 });
-    rmSync(recorded, { force: true });
+    await mkdir(folder, { recursive: true, mode: 0o700 });
+    await rm(recorded, { force: true });
     await this.download(published.url, `${path}.part`, published.sha256);
-    renameSync(`${path}.part`, path);
-    writeFileSync(recorded, `${published.sha256}\n`, { mode: 0o600 });
+    await rename(`${path}.part`, path);
+    await writeFile(recorded, `${published.sha256}\n`, { mode: 0o600 });
     this.forgetOtherVersions();
     return { path, sha256: published.sha256 };
   }
@@ -288,11 +286,11 @@ export class PublishedBuilds {
         createWriteStream(file, { mode: 0o600 }),
       );
     } catch {
-      rmSync(file, { force: true });
+      await rm(file, { force: true });
       throw new PublishedBuildError("unreachable", "The download stopped before it finished.");
     }
     if (hash.digest("hex") !== sha256) {
-      rmSync(file, { force: true });
+      await rm(file, { force: true });
       throw new PublishedBuildError(
         "mismatch",
         "The download did not match its published checksum.",

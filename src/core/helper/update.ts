@@ -1,5 +1,6 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { chmodSync, createWriteStream, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { createWriteStream, rmSync } from "node:fs";
+import { chmod, mkdtemp, readdir, rm } from "node:fs/promises";
 import { hostname } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
@@ -188,7 +189,7 @@ export async function updateHere(options: UpdateHereOptions): Promise<UpdatedHer
   if (installed.app || first || packageCopy) {
     // Unpacked beside the folder's own copy, on the same disk, so keeping it
     // clones rather than copies; deleted whatever happens.
-    const into = mkdtempSync(join(dataDir, "update-"));
+    const into = await mkdtemp(join(dataDir, "update-"));
     try {
       // From the home the way its connection reaches it now: at the route
       // its SSH connection keeps, or the grant's address.
@@ -212,7 +213,7 @@ export async function updateHere(options: UpdateHereOptions): Promise<UpdatedHer
         ? keepFirst(first, bundle, options)
         : await keepHere(options, installed, bundle);
     } finally {
-      rmSync(into, { recursive: true, force: true });
+      await rm(into, { recursive: true, force: true });
     }
   }
   return {
@@ -439,7 +440,7 @@ export async function downloadHere(options: DownloadHereOptions): Promise<Downlo
   const first = keepsFirst(options, installed);
   if (!installed.app && !first) return { ...(await updateHere(options)), received: 0 };
   if (installed.app && !installed.app.endsWith(".app")) return { fallback: "failed", received: 0 };
-  const into = mkdtempSync(join(dataDir, "update-"));
+  const into = await mkdtemp(join(dataDir, "update-"));
   let last: DownloadCount = { received: 0 };
   try {
     const code = await runDownload(into, options, (count) => {
@@ -450,7 +451,7 @@ export async function downloadHere(options: DownloadHereOptions): Promise<Downlo
       options.log?.(`could not download Miko Crew here (${code ?? "stopped"})`);
       return { fallback: code === 7 ? "mismatch" : "failed", ...last };
     }
-    const bundle = readdirSync(into).find((entry) => entry.endsWith(".app"));
+    const bundle = (await readdir(into)).find((entry) => entry.endsWith(".app"));
     if (!bundle) return { fallback: "failed", ...last };
     options.onProgress({ ...last, state: "updating" });
     const got = join(into, bundle);
@@ -463,7 +464,7 @@ export async function downloadHere(options: DownloadHereOptions): Promise<Downlo
       ...(afterRun ? { afterRun } : {}),
     };
   } finally {
-    rmSync(into, { recursive: true, force: true });
+    await rm(into, { recursive: true, force: true });
   }
 }
 
@@ -535,7 +536,7 @@ async function keepRenamed(
   if (!installed.service || !background) {
     // Nothing starts it in the background: the next run started here is the new copy.
     writeInstalled(dataDir, { service: null, app: kept });
-    return async () => rmSync(old, { recursive: true, force: true });
+    return async () => await rm(old, { recursive: true, force: true });
   }
   const { context, env } = background;
   const launcher = fetchedLauncher(kept);
@@ -569,8 +570,8 @@ async function keepRenamed(
     if (moved.state !== "running" && moved.state !== "at-login")
       throw new Error("The background refused it.");
   } catch (error) {
-    rmSync(kept, { recursive: true, force: true });
-    rmSync(previous, { recursive: true, force: true });
+    await rm(kept, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
     throw new Error(
       `Miko Crew could not start in the background from the home's copy, so nothing changed: ${(error as Error).message}`,
     );
@@ -586,8 +587,8 @@ async function keepRenamed(
     !openTrial(dataDir, kept, previous, options.log)
   )
     return async () => {
-      rmSync(previous, { recursive: true, force: true });
-      rmSync(old, { recursive: true, force: true });
+      await rm(previous, { recursive: true, force: true });
+      await rm(old, { recursive: true, force: true });
       await moved.retire();
     };
   return async () => {
@@ -637,7 +638,7 @@ async function moveThenHandOver(
     log(
       `could not move the work into ${at.to}, so nothing changed: ${outcome.kind === "refused" ? outcome.refusal.reason : outcome.kind}`,
     );
-    rmSync(at.kept, { recursive: true, force: true });
+    await rm(at.kept, { recursive: true, force: true });
     return;
   }
   const work = join(at.to, basename(options.dataDir));
@@ -658,7 +659,7 @@ async function moveThenHandOver(
     log(`moved the work into ${at.to}, but could not start it in the background there`);
     return;
   }
-  rmSync(join(work, "app", basename(at.old)), { recursive: true, force: true });
+  await rm(join(work, "app", basename(at.old)), { recursive: true, force: true });
   await moved.retire();
 }
 
@@ -701,7 +702,7 @@ function windowsKeeps(
 async function updateWindows(keep: WindowsKeep, options: UpdateHereOptions): Promise<UpdatedHere> {
   if (!readsFetchAppSystem(options.homeProtocol ?? ""))
     throw new Error("The home cannot send Miko Crew for Windows, so nothing changed.");
-  const into = mkdtempSync(join(keep.dataDir, "update-"));
+  const into = await mkdtemp(join(keep.dataDir, "update-"));
   try {
     const zip = await getFirstmate(
       options.grant,
@@ -718,7 +719,7 @@ async function updateWindows(keep: WindowsKeep, options: UpdateHereOptions): Pro
       throw new Error("The home sent another app than Miko Crew for Windows, so nothing changed.");
     return { restarts: true, afterRun: await keepWindows(keep, zip, options) };
   } finally {
-    rmSync(into, { recursive: true, force: true });
+    await rm(into, { recursive: true, force: true });
   }
 }
 
@@ -733,7 +734,7 @@ async function downloadWindows(
   keep: WindowsKeep,
   options: DownloadHereOptions,
 ): Promise<DownloadedHere> {
-  const into = mkdtempSync(join(keep.dataDir, "update-"));
+  const into = await mkdtemp(join(keep.dataDir, "update-"));
   const zip = join(into, "Miko Crew.zip");
   let last: DownloadCount = { received: 0 };
   const idle = new AbortController();
@@ -763,7 +764,7 @@ async function downloadWindows(
     options.onProgress({ ...last, state: "updating" });
     return { restarts: true, ...last, afterRun: await keepWindows(keep, zip, options) };
   } finally {
-    rmSync(into, { recursive: true, force: true });
+    await rm(into, { recursive: true, force: true });
   }
 }
 
@@ -803,13 +804,13 @@ async function keepWindows(
     if (!(await createTask(context.schtasks, service)))
       throw new Error("Task Scheduler did not take the work's entry for the new copy.");
   } catch (error) {
-    if (exe) rmSync(dirname(exe), { recursive: true, force: true });
+    if (exe) await rm(dirname(exe), { recursive: true, force: true });
     putBack(pairs, previous);
     throw error;
   }
   const copy = exe;
   if (!watch || !openTrial(dataDir, copy, previous, options.log)) {
-    rmSync(previous, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
     return async () => {};
   }
   const restore = {
@@ -934,7 +935,7 @@ async function getFirstmate(
       throw notWhole();
     });
     const app = join(into, LINUX_APP_FILE);
-    chmodSync(app, 0o700);
+    await chmod(app, 0o700);
     return app;
   }
   if (form === "zip") {
@@ -952,10 +953,10 @@ async function getFirstmate(
       ditto.once("error", () => resolve(null));
       ditto.once("close", resolve);
     });
-    rmSync(zip, { force: true });
+    await rm(zip, { force: true });
     if (code !== 0) throw notWhole();
   } else if ((await unpacked) !== 0) throw notWhole();
-  const bundle = readdirSync(into).find((entry) => entry.endsWith(".app"));
+  const bundle = (await readdir(into)).find((entry) => entry.endsWith(".app"));
   if (!bundle) throw notWhole();
   return join(into, bundle);
 }

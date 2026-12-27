@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { writePrivate } from "../devices/identity";
 import { windowsRunHolds } from "../placed/windowsProcesses";
@@ -398,8 +399,8 @@ export async function stopRunAgent(
   const checked = options.forget || options.run === null;
   if ("launchctl" in context) {
     if (options.forget) {
-      rmSync(loginAgentFile(context), { force: true });
-      rmSync(sessionAgentFile(context), { force: true });
+      await rm(loginAgentFile(context), { force: true });
+      await rm(sessionAgentFile(context), { force: true });
     }
     const { kept, said } = await launchdOf(context).stop(context.label);
     if (checked && kept) throw new Error(`launchd did not stop the agent: ${said}`);

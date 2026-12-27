@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, rmSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { powerShellWord } from "../devices/joinCommand";
@@ -116,7 +117,7 @@ export async function unpackWindowsCopy(
     throw new Error(
       `Miko Crew could not keep its own copy in ${root}, which others may reach, so nothing changed.`,
     );
-  const into = mkdtempSync(join(root, `${markOf(dataDir)}-`));
+  const into = await mkdtemp(join(root, `${markOf(dataDir)}-`));
   try {
     const code = await new Promise<number | null>((done) => {
       const tar = spawn(copies.tar, ["-xf", zip, "-C", into], {
@@ -132,7 +133,7 @@ export async function unpackWindowsCopy(
       throw new Error("Miko Crew's Windows copy did not unpack whole, so nothing changed.");
     return exe;
   } catch (error) {
-    rmSync(into, { recursive: true, force: true });
+    await rm(into, { recursive: true, force: true });
     throw error;
   }
 }
