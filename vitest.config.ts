@@ -53,6 +53,12 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Stand in for a Node module that a module between them and the code under
+  // test uses, which another file may have loaded first with the real one.
+  "src/core/browser/taskBrowsers.downloadWait.test.ts",
+  "src/core/personal/compiler.test.ts",
+  "src/core/personal/personalExtensions.lostEvent.test.ts",
+  "src/core/pi/customApiFileSource.test.ts",
   // Turn on a held upstream behavior, which ships switched off.
   "src/core/call/voiceCardActs.bounded.test.ts",
   "src/core/helper/toolCallbacks.window.test.ts",
