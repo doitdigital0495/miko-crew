@@ -17,6 +17,10 @@ export function signingOnHome(): {
   const bin = join(home, "bin");
   mkdirSync(bin);
   const calls = join(home, "signer-calls.log");
+  // Git 2.47 leaves its SSH key file in TMPDIR when the signer refuses, so the
+  // folder goes with this HOME instead of staying in the run's.
+  const temp = join(home, "tmp");
+  mkdirSync(temp);
   const signer = join(bin, "stand-in-ssh-sign");
   writeFileSync(
     signer,
@@ -46,6 +50,7 @@ export function signingOnHome(): {
       const env: NodeJS.ProcessEnv = {
         ...base,
         HOME: home,
+        TMPDIR: temp,
         XDG_CONFIG_HOME: join(home, ".config"),
       };
       // It would read global settings from somewhere other than this HOME.
