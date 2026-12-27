@@ -17,6 +17,7 @@ import {
   NOTHING_ALREADY_ALLOWED,
 } from "@shared/captainAllowances";
 import { HERE } from "@shared/deviceNames";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
 import type { DiskGrowth, DiskPause } from "@shared/diskResources";
 import {
   directionOverrideEndedWords,
@@ -899,6 +900,13 @@ function timesWords(count: number): string {
   return count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
 }
 
+// The spawn serves these inputs only while a direction may decide merges; named
+// without them, the first mate's repair spawn is refused.
+const REPAIR_MERGING_WORDS = DIRECTIONS_DECIDE_MERGES
+  ? // i18n-exempt: a wake's words served to the first mate, never shown to a person
+    " While the merge decision use is on and a standing direction heard from the captain lets a held batch's fix merge on its own, spawn it with autonomy_ask true, passing direction with that direction's id and direction_item with its item; when none does, pass leave_merging_to_project true."
+  : "";
+
 function renderBatchHeld(facts: Extract<WakeFacts, { kind: "batch-held" }>): string {
   const members = facts.members.map((member) => `${member.task} "${member.title}"`).join(", ");
   const history = facts.members
@@ -911,7 +919,7 @@ function renderBatchHeld(facts: Extract<WakeFacts, { kind: "batch-held" }>): str
     ? ` Earlier send-backs from batches: ${history.join(". ")}. Put them in the repair's brief, with the checks that never ran there.`
     : "";
   // i18n-exempt: a wake served to the first mate, never shown to a person
-  return `${BATCH_HELD_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head} failed ${facts.checks.length ? facts.checks.join(", ") : "its checks"}. It carries, in order: ${members}.${earlier} Changes approved meanwhile wait in line behind it. ${facts.repair ? `${facts.repair} is recorded as this batch's repair and is still open: steer it with this pull request and version, and start no other task.` : `Start one task in that project now, with no card first and repairs_batch true in its shape, whose brief names the batch-repair skill, that pull request and that version: it accounts for every failed test against every change in the batch, then sends back the change or changes at fault, each with its reason, or fixes forward with a change it declares the batch's fix, or does both in one declaration, or runs the failed checks again when it judges a flake, which still gets an owner. While the merge decision use is on and a standing direction heard from the captain lets a held batch's fix merge on its own, spawn it with autonomy_ask true, passing direction with that direction's id and direction_item with its item; when none does, pass leave_merging_to_project true. If a task is already repairing this batch, start nothing.`} Put up no card about the hold: the Batches panel and Settings show who is repairing it, and Settings keeps Try again and Send back with a reason.`;
+  return `${BATCH_HELD_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head} failed ${facts.checks.length ? facts.checks.join(", ") : "its checks"}. It carries, in order: ${members}.${earlier} Changes approved meanwhile wait in line behind it. ${facts.repair ? `${facts.repair} is recorded as this batch's repair and is still open: steer it with this pull request and version, and start no other task.` : `Start one task in that project now, with no card first and repairs_batch true in its shape, whose brief names the batch-repair skill, that pull request and that version: it accounts for every failed test against every change in the batch, then sends back the change or changes at fault, each with its reason, or fixes forward with a change it declares the batch's fix, or does both in one declaration, or runs the failed checks again when it judges a flake, which still gets an owner.${REPAIR_MERGING_WORDS} If a task is already repairing this batch, start nothing.`} Put up no card about the hold: the Batches panel and Settings show who is repairing it, and Settings keeps Try again and Send back with a reason.`;
 }
 
 export const BATCH_STALLED_OPENING =

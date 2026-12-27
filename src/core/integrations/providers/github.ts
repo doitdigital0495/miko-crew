@@ -290,9 +290,14 @@ export function githubIntegration(
     call: async (connection, action, input, caller) => {
       const key = keyOf(connection);
       const call = input as ForgeActionInput;
-      const { method, path } = call;
+      const { method, path, fields } = call;
       if (method === "GET" || method === "HEAD")
-        return { text: withoutSecrets(action, await read(caller, key, { method, path })) };
+        return {
+          text: withoutSecrets(
+            action,
+            await read(caller, key, { method, path, ...(fields ? { fields } : {}) }),
+          ),
+        };
       const other = await changesOther(action, sorter.sort(call), call, (at) =>
         read(caller, key, { path: at }),
       );

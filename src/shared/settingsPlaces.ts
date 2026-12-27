@@ -63,8 +63,11 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
   "web-search-": null,
 };
 
-// These hooks do not accept a generic arrival: the section owns it or the row only reports state.
+// These hooks do not accept a generic arrival: the section owns it, the row
+// only reports state, or this build has no community address to draw it for.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
+  ...(COMMUNITY.discord ? [] : (["community-discord"] as const)),
+  ...(COMMUNITY.x ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",

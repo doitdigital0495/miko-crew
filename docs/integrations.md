@@ -637,18 +637,17 @@ GitHub sign-in, clones and pull requests never wait on an integration rename.
 A sign-in made through GitHub CLI (`docs/forge.md`, "GitHub CLI's sign-in") is the same row: it reads "GitHub · octo" over "clones and pushes · through GitHub CLI" and its count of actions, says "Sign in to GitHub CLI again, then Check now." with a Check now button when GitHub CLI's sign-in stops working, and removing it deletes the app's file only.
 Its actions are named ones over the gateway's two calls through that sign-in, whatever the caller's project is ("A forge's named actions"), each with its own rule.
 The integration service owns approval for every call, while the gateway still enforces its API limits and refuses merges and default-branch changes.
-The first mate's calls go through the same sign-in as its seat's own (`GithubGatewayService.readAsSeat` and `writeAsSeat`), count against its seat's allowance, and its write keeps the same merge and default-branch refusals.
 The first mate's calls go through the same sign-in as its seat's own (`GithubGatewayService.readAsSeat` and `writeAsSeat`),
 come from its seat's share of the calls left (`docs/forge.md`,
 "Sharing the calls that are left"),
 and its write keeps the same merge and default-branch refusals.
-Each `read` action takes an optional `fields`: the dot paths a successful answer keeps, which `keepFields` picks (`docs/forge.md`, "A read may keep only some fields").
-The action's description says to name them for any list, or a long record such as a pull request.
-GitLab's and Bitbucket's rows share the action, so they take `fields` too.
+Each action that reads takes an optional `fields`, and so does the old name `read`: the dot paths a successful answer keeps, which `keepFields` picks (`docs/forge.md`, "A read may keep only some fields").
+The input's own description says to name them for any list, or a long record such as a pull request; the action's description stays as it was, so an Always allow bound to it still holds.
+A webhook's secret and a variable's value stay out of an answer whose `fields` name them.
+GitLab's and Bitbucket's reads take `fields` too.
 An answer over the 200,000 characters the first mate takes whole is refused with its size, and the refusal names `fields` as the way.
 Served, it would arrive as a page that ends partway through its JSON; a shorter one is served whole.
 This holds for one read's own answer: a line of several commands joins their answers, and a joined answer past the limit still arrives in pages.
-The read's description before it took `fields` stays as the action's `earlier`, so an Always allow kept under it still holds.
 Pull requests, checks and merges stay the forge's and the project's.
 
 ## A forge's named actions

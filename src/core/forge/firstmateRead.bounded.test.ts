@@ -176,6 +176,19 @@ describe("the first mate's read of a long job list", () => {
     ).toEqual({ conclusion: "failure" });
   });
 
+  // A named read leaves a webhook's secret out (docs/integrations.md, "GitHub"), so naming it brings nothing.
+  it("keeps a webhook's secret out of a read that names it", async () => {
+    const { read } = firstmateOn(GITHUB, () => [
+      { id: 7, config: { url: "https://meter.example/hook", secret: "hook-secret-1" } },
+    ]);
+    const text = await read({
+      path: "/repos/octo/meter/hooks",
+      fields: ["id", "config.secret"],
+    });
+    expect(text).not.toContain("hook-secret-1");
+    expect(JSON.parse(text).body).toEqual([{ id: 7, config: {} }]);
+  });
+
   it("serves a read that names no fields and fits as it did before fields", async () => {
     const { read } = firstmateOn(GITHUB, () => ({ total_count: 1, jobs: [{ name: "Lint" }] }));
     expect(await read({ path: JOBS_PATH })).toBe(`{

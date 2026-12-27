@@ -42,6 +42,13 @@ vi.mock("./appMergesCount", () => ({
     return byApp.on;
   },
 }));
+// So does a standing direction deciding a merge, which one kind of merge here needs.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  get DIRECTIONS_DECIDE_MERGES() {
+    return byApp.on;
+  },
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 afterEach(() => {
   byApp.on = true;
 });

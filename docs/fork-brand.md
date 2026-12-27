@@ -109,7 +109,7 @@ Only the captain's decision, as a code change, turns one on.
 The pages that describe such behavior carry a "Held in Miko Crew" note.
 After a merge, check that each is still off and still read where its behavior starts.
 
-- `DIRECTIONS_DECIDE_MERGES` (`src/shared/directionsDecideMerges.ts`): no saved direction decides a merge.
+- `DIRECTIONS_DECIDE_MERGES` (`src/shared/directionsDecideMerges.ts`): no saved direction decides a merge, and the wake for a held batch names none of the inputs that would.
 - `HELD_CONTRACT_CHANGES` (`src/core/connection/contractChanges.ts`) and the matching channels' reach:
   a window that controls the first mate does not move it,
   change its computer's startup,
