@@ -197,10 +197,7 @@ describe("the line a check leaves under its row", () => {
       state: "done",
       outcome: "checked",
       text: "Checked just now as Codex 0.178.0",
-      details: [
-        "No new models.",
-        "Miko Crew's list of models it can run dates from Dec 11, 2026.",
-      ],
+      details: ["No new models.", "Miko Crew's list of models it can run dates from Dec 11, 2026."],
     });
     setComputerLocale(null);
   });

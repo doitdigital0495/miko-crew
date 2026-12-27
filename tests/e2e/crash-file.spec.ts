@@ -51,9 +51,7 @@ test("the main thread running out of memory while it answers leaves a file namin
   test.setTimeout(180_000);
   const app = await launchApp({ args: [SMALL_HEAP] });
   try {
-    const { link } = await app.page.evaluate(() =>
-      window.mikocrew.devices.invite({ kind: "mac" }),
-    );
+    const { link } = await app.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const air = await connectClient(
       await claimLink(link, {
         kind: "mac",

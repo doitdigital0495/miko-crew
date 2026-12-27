@@ -110,7 +110,12 @@ The pages that describe such behavior carry a "Held in Miko Crew" note.
 After a merge, check that each is still off and still read where its behavior starts.
 
 - `DIRECTIONS_DECIDE_MERGES` (`src/shared/directionsDecideMerges.ts`): no saved direction decides a merge.
-- `HELD_CONTRACT_CHANGES` (`src/core/connection/contractChanges.ts`) and the matching channels' reach: a window that controls the first mate does not move it, change its computer's startup, panel recovery or update channel, check it for updates, run its administrator steps or install a client there.
+- `HELD_CONTRACT_CHANGES` (`src/core/connection/contractChanges.ts`) and the matching channels' reach:
+  a window that controls the first mate does not move it,
+  change its computer's startup,
+  panel recovery or update channel,
+  check it for updates,
+  run its administrator steps or install a client there.
 - `SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`): a spoken yes approves nothing that takes a click.
 - `APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS` (`src/core/orchestrator/unnamedVersions.ts`): an approval moves onto another task's version only when the change's own record names it.
 - `APP_MERGES_COUNT` (`src/core/projectFiles/appMergesCount.ts`): a merge the app made itself applies no changed project file.
@@ -126,7 +131,14 @@ After a merge, check that each is still off and still read where its behavior st
 - `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer.
 - `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`): a kept app is not reused, and a sign-in split over two hosts, X's included, is refused.
 - `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`): set-aside folders and copies left after a move are outside the deletion of outside content.
-- `RESTING_PASS_HELD`, `WAIT_MOVES_HELD`, `LEFTOVER_REMOVAL_HELD`, `DISCONNECT_MOVES_HELD` and `DAILY_LISTING_READ_HELD`: the app clears no resting task's caches, moves no waiting work, deletes no batch branch but its own, moves no task when an account is disconnected and reads the shared list only when it is opened.
+- `RESTING_PASS_HELD`,
+  `WAIT_MOVES_HELD`,
+  `LEFTOVER_REMOVAL_HELD`,
+  `DISCONNECT_MOVES_HELD` and `DAILY_LISTING_READ_HELD`:
+  the app clears no resting task's caches,
+  moves no waiting work,
+  deletes no batch branch but its own,
+  moves no task when an account is disconnected and reads the shared list only when it is opened.
 
 ## Installing over an older copy
 

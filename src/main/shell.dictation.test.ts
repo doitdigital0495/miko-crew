@@ -56,9 +56,14 @@ describe("dictation in a view of another computer", () => {
           p.channel === "miko:voice:progress" && (p.payload as { fraction: number }).fraction === 1,
       ),
     );
-    expect(await ask("miko:voice:status")).toMatchObject({ ok: true, result: { modelReady: true } });
+    expect(await ask("miko:voice:status")).toMatchObject({
+      ok: true,
+      result: { modelReady: true },
+    });
     expect(
-      pro.asked.some((c) => c.startsWith("miko:voice:") || c.startsWith("miko:settings:dictation:")),
+      pro.asked.some(
+        (c) => c.startsWith("miko:voice:") || c.startsWith("miko:settings:dictation:"),
+      ),
     ).toBe(false);
   });
 

@@ -44,9 +44,7 @@ describe("the phone files every part owns", () => {
   });
 
   it("runs only the smoke part for the Home Screen widget, which no part draws", () => {
-    expect(chosen(["ios/MikoCrew/MikoCrewWidget/MikoCrewWidget.swift"])).toEqual([
-      "join-read",
-    ]);
+    expect(chosen(["ios/MikoCrew/MikoCrewWidget/MikoCrewWidget.swift"])).toEqual(["join-read"]);
   });
 
   it("runs the permission prompts' words on the smoke part and the Shortcuts' rest part", () => {

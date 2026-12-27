@@ -1222,8 +1222,8 @@ test("someone else's pull request reads like the captain's own, and Review caref
     await reviewCarefully.click();
     await card.getByRole("button", { name: m.cardCarefulConfirmYes(), exact: true }).click();
     await expectNoCard(page, CONTRIBUTOR_REVIEW_TITLE);
-    const reviewer = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
-      (each) => each.title.includes(CONTRIBUTOR_REVIEW_MARKER),
+    const reviewer = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((each) =>
+      each.title.includes(CONTRIBUTOR_REVIEW_MARKER),
     );
     if (!reviewer) throw new Error("The reviewing task is not on the board.");
     await expect

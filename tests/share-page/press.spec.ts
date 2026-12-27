@@ -63,7 +63,10 @@ const PRESSED: Record<string, Pressed> = {
   "a select's option": {
     sends: "vote",
     at: async ({ frame }) => frame.locator('[data-miko-vote-option="board"]'),
-    picked: ({ frame }) => [frame.locator('[data-miko-vote-option="board"][data-miko-vote-mine]'), 1],
+    picked: ({ frame }) => [
+      frame.locator('[data-miko-vote-option="board"][data-miko-vote-mine]'),
+      1,
+    ],
   },
   "a count beside an option": {
     sends: "vote",

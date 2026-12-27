@@ -64,7 +64,14 @@ describe("the branch check repeats edited tests in the jobs it already starts", 
   it.each([
     [
       "push",
-      ["browser-tests", "docs-site", "linux-secrets", "reached-tests", "reached-tests-parts", "share-page"],
+      [
+        "browser-tests",
+        "docs-site",
+        "linux-secrets",
+        "reached-tests",
+        "reached-tests-parts",
+        "share-page",
+      ],
     ],
     ["workflow_dispatch", []],
   ])("preserves full ordinary cohorts on %s, without repeat jobs", (event, reached) => {

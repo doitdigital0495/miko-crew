@@ -143,9 +143,9 @@ test("another computer holds the same call with its own card, and loses it with 
       await view.reload();
       await expect(shownCard(view, CARDS.harbour)).toBeVisible();
       expect(await microphoneOpens(view)).toBe(false);
-      expect(
-        (await pro.page.evaluate(() => window.mikocrew.settings.getDictation())).enabled,
-      ).toBe(true);
+      expect((await pro.page.evaluate(() => window.mikocrew.settings.getDictation())).enabled).toBe(
+        true,
+      );
     });
     await listen(pro.page);
     await listen(view);

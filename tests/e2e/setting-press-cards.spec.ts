@@ -110,10 +110,7 @@ test("a computer's switch and its copy change on the press, from this window, an
     });
     const { page } = run;
     const addComputer = async (kind: "work" | "mac", name: string) => {
-      const link = await page.evaluate(
-        (as) => window.mikocrew.devices.invite({ kind: as }),
-        kind,
-      );
+      const link = await page.evaluate((as) => window.mikocrew.devices.invite({ kind: as }), kind);
       const joined = await joinHome({
         text: link.link,
         dataDir: scratchDir("miko-crew-setting-press-joined-"),

@@ -108,6 +108,20 @@ function dueNames(
   return [...last.values()].filter((save) => due.includes(save)).map((save) => save.file);
 }
 
+/**
+ * The due files to remove from the first mate's own copy of the folder. A task
+ * on another computer saves there, so what stands here is an original from
+ * before its move, which no later save replaced.
+ */
+function dueInHomeFolder(
+  record: TaskRecord,
+  dueSaves: readonly OutsideFile[],
+  dueListed: readonly string[],
+): readonly string[] {
+  if (record.deviceId) return [...new Set(dueSaves.map((entry) => entry.file))];
+  return dueListed;
+}
+
 function leftKey(copy: AwayCopy, file: string): string {
   return `${copy.from}:${copy.at}:${file}`;
 }
@@ -624,7 +638,7 @@ export class SavedOutsideData {
     const dueSaves = this.dueSavesOf(this.options.reads.filesOf(reader), cutoff, label);
     const listed = () => dueNames(this.options.reads.filesOf(reader), dueSaves);
     const dir = join(crewmateTempDir(this.options.paths, record.id), HANDOVER_IN_DIR_NAME);
-    const dueHere = record.deviceId ? dueSaves.map((entry) => entry.file) : listed();
+    const dueHere = dueInHomeFolder(record, dueSaves, listed());
     // On later sweeps under the same hold, skip rereading conversations or
     // ordering the active computer once every reachable copy is already cleaned.
     if (
@@ -695,14 +709,7 @@ export class SavedOutsideData {
     const dueSaves = this.dueSavesOf(saves, cutoff, label);
     const files = dueNames(saves, dueSaves);
     // A copy left on another computer is read by its own key, and the task's own visit reads here.
-    // A task on another computer saves there, so what stands here is an original from before its
-    // move, which no later save replaced.
-    const here =
-      reader !== record.id
-        ? []
-        : record.deviceId
-          ? [...new Set(dueSaves.map((entry) => entry.file))]
-          : files;
+    const here = reader !== record.id ? [] : dueInHomeFolder(record, dueSaves, files);
     const aside =
       here.length > 0 ? ((await this.options.setAside?.deleteFiles(reader, here)) ?? []) : [];
     const dir = join(crewmateTempDir(this.options.paths, record.id), HANDOVER_IN_DIR_NAME);

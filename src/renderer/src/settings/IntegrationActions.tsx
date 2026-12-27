@@ -341,6 +341,7 @@ function Chevron({ open }: { open: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      // physical: a half turn points the chevron up, which reads the same in both directions
       style={{ transform: open ? "rotate(180deg)" : "none" }}
     >
       <path d="m6 9 6 6 6-6" />

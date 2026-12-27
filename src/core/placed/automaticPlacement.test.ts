@@ -884,11 +884,9 @@ describe("AutomaticPlacement's word on a computer a started task cannot move to"
   // a computer that stops answering while it is read says so as a fact, so
   // the home move's Ready list names that computer, never the task.
   it("says the computer did not answer when its facts ask is lost or its connection is gone, never for a computer on an older version", async () => {
-    const unread = refusalOf(
-      "Miko Crew could not read what Mac mini runs.",
-      "crewmateMoveUnread",
-      { computer: "Mac mini" },
-    );
+    const unread = refusalOf("Miko Crew could not read what Mac mini runs.", "crewmateMoveUnread", {
+      computer: "Mac mini",
+    });
     const asked = (version: { contract: string } | undefined) =>
       world(undefined, {
         work: {

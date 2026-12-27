@@ -1920,8 +1920,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   an action carrying an effect is never declared to the body's frame (`bridgeActionIds`),
   so only the captain's click on host chrome,
   or their spoken yes on a call,
-  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-  settles a task.
+  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) settles a task.
   Migration 29 stamped `cards.author` by id pattern and rewrote every OPEN card's reserved ids into effects (`migrateLegacyActions`, logged in `card_effect_backfill`; closed rows untouched); the replay engine translates recorded reserved ids the same way, and `fake_merge_buttons` counts a merge-shaped action with no settle effect.
 - Card pictures by reference (card pictures phase 2 of the locked plan `fm3000-card-images-proposal-s1`; `docs/card-authoring.md` "What contains a body" is the one home): a picture is an `<img src="<working-copy path>" alt>` in the body and `emit_card` has no `images` parameter.
   `verifyCardImages` (`src/core/pi/cardImages.ts`) verifies each (PNG, JPEG or WebP, 8 MB each, 64 MB a card, no count cap), copies it to `crewmates/<taskId>/cards/<taskId>-<32 hex>.<ext>`, rewrites only `src`/`width`/`height`, and hands `cards.pictures` (migration 41) to the row; the frame scheme's `images` host serves those names alone (`@shared/cardPictures` mints and parses them).

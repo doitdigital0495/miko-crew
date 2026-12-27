@@ -62,9 +62,7 @@ async function runLines(page: Page, words: string, lines: readonly string[]): Pr
 const shown = (page: Page) =>
   page.evaluate(async () => (await window.mikocrew.cards.list()).map((card) => card.title));
 const recorded = (page: Page) =>
-  page.evaluate(async () =>
-    (await window.mikocrew.tasks.board()).tasks.map(({ title }) => title),
-  );
+  page.evaluate(async () => (await window.mikocrew.tasks.board()).tasks.map(({ title }) => title));
 
 for (const { runtime, prefix, launch, requests } of RUNTIMES) {
   test(`a first mate on ${runtime} works through its commands, and nothing else runs`, async () => {

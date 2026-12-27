@@ -320,8 +320,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   the first mate's `project-setup` puts up the setup card above,
   and only the captain's click there,
   or their spoken yes on a call,
-  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-  adds;
+  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) adds;
   removal is the own-words `project-remove` line (`miko:repos:remove`,
   guarded by `miko:repos:removal`),
   and `unregister_repo` is retired.

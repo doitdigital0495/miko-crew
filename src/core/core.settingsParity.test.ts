@@ -175,7 +175,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const none = await asked("crew-grouping", { grouping: "none" });
     expect(await appearance()).toEqual({ ...was, crewGrouping: "none" });
     expect(none.lines).toEqual(["Crew animation not grouped"]);
-    expect(await core.dispatch("miko:settings:crew-grouping:get", [])).toEqual({ grouping: "none" });
+    expect(await core.dispatch("miko:settings:crew-grouping:get", [])).toEqual({
+      grouping: "none",
+    });
     await asked("crew-grouping", { grouping: "computer" });
   });
 

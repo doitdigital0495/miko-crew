@@ -182,7 +182,7 @@ describe("bounded check: a machine counts as at most one task's", () => {
       ];
       const caseName = ids
         .filter((_, index) => (mask >> (index * 3)) & 0b100)
-        .map((_, at, all) => `inf-${ids.indexOf(all[at] ?? "") + 1}`)
+        .map((id) => (tasks[ids.indexOf(id)]?.key ?? "").toLowerCase())
         .join("-and-");
       const named = caseName
         ? [...caseFiles.slice(1), `${CONTAINERS}/${caseName}/rootfs.ext4`]

@@ -56,7 +56,8 @@ export function deviceFolders(
       await ask("miko:files:release", [{ id }]);
     },
     find: async (name) =>
-      fileOrders["miko:files:find"].response.parse(await ask("miko:files:find", [{ name }])).folders,
+      fileOrders["miko:files:find"].response.parse(await ask("miko:files:find", [{ name }]))
+        .folders,
   };
 }
 

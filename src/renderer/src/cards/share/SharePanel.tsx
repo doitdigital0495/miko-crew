@@ -162,11 +162,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("update");
     setRefusal(null);
     try {
-      const sent = await window.mikocrew.cardLinks.update(
-        link.id,
-        choices,
-        look(preview?.digest),
-      );
+      const sent = await window.mikocrew.cardLinks.update(link.id, choices, look(preview?.digest));
       if (sent.ok) {
         setLink(sent.link);
         setDirty(false);

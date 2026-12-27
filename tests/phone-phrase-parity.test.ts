@@ -70,12 +70,9 @@ function source(path: string): string {
 it("accounts for every generated phrase used on just one phone", () => {
   const iphone = nativeUsage(
     readFileSync(PHONE_MESSAGES_PATH, "utf8"),
-    [
-      "MikoCrewApp",
-      "MikoCrewKit/Sources",
-      "MikoCrewNotifications",
-      "MikoCrewWidget",
-    ].flatMap((root) => [...sourceFiles(`${ios}/${root}`)]),
+    ["MikoCrewApp", "MikoCrewKit/Sources", "MikoCrewNotifications", "MikoCrewWidget"].flatMap(
+      (root) => [...sourceFiles(`${ios}/${root}`)],
+    ),
     "swift",
   );
   const google = nativeUsage(

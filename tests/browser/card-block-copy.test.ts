@@ -158,7 +158,9 @@ test("a press on a marked block's Copy puts its exact shown text on the clipboar
     .poll(
       () =>
         inFrame(() =>
-          document.querySelector("#email > [data-miko-copy-button]")?.getAttribute("data-miko-word"),
+          document
+            .querySelector("#email > [data-miko-copy-button]")
+            ?.getAttribute("data-miko-word"),
         ),
       { timeout: 4000 },
     )

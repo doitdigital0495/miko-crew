@@ -3,7 +3,7 @@ import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
-import { formatList } from "@shared/i18n/format";
+import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -1140,7 +1140,7 @@ export function IntegrationsTab(
                     data-onepassword-warn-multi=""
                   >
                     {m.integrationsOnePasswordWarnMultiVault({
-                      count: String(integration.onepassword.vaults.length),
+                      count: formatNumber(integration.onepassword.vaults.length),
                     })}
                   </p>
                 )}

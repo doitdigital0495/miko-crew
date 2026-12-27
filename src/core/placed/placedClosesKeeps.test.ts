@@ -135,7 +135,9 @@ function world(there: There = {}) {
     log: () => {},
   });
   const removes = () =>
-    orders.filter((entry) => entry.channel === "miko:computer:kept-job").map((entry) => entry.order);
+    orders
+      .filter((entry) => entry.channel === "miko:computer:kept-job")
+      .map((entry) => entry.order);
   /** The home started again over the same record, as after a quit. */
   const restarted = () => home(tasks, new KeptJobs(file, () => 1_000), devices, crewmatesDir);
   return { tasks, keptJobs, orders, told, closes, keptRunning, leftovers, removes, restarted };

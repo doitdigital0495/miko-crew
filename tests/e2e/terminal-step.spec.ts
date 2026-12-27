@@ -256,9 +256,7 @@ test("Run over SSH reviews the exact command by keyboard and records the remote 
       },
     });
     apps.push(home);
-    const invite = await home.page.evaluate(() =>
-      window.mikocrew.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     const view = await launchApp({
       env: {
         INFINITARY_DEVICE_NAME: "Laptop",

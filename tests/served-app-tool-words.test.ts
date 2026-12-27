@@ -732,7 +732,11 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     ownRequest: REBUILD_WORDS.ownRequest("PR #12", "miko/fix-pin"),
     changed: REBUILD_WORDS.changed(),
     bindings: REBUILD_WORDS.bindings("miko/fix-pin-2", "the folder is locked."),
-    notRestored: REBUILD_WORDS.notRestored("miko/fix-pin", "miko/fix-pin-2", "the folder is locked."),
+    notRestored: REBUILD_WORDS.notRestored(
+      "miko/fix-pin",
+      "miko/fix-pin-2",
+      "the folder is locked.",
+    ),
     approved: REBUILD_WORDS.approved("miko/fix-pin", undefined),
     moved: REBUILD_WORDS.moved("miko/fix-pin", "a".repeat(40), "miko/fix-pin-2"),
     movedLocal: REBUILD_WORDS.movedLocal("miko/fix-pin", "a".repeat(40), "miko/fix-pin-2"),

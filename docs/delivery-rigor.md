@@ -1050,8 +1050,10 @@ A failed batch still needs a repair.
   The captain's chrome click,
   or their spoken yes on a call that the voice confirmed (`docs/live-voice.md`,
   "Buttons held for the click"),
-  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-  mints `delivery.mergeAuthorization` (version 1) in the card resolution's own transaction (`CardService.resolve`'s `alongside`):
+  (Held in Miko Crew,
+  `SPOKEN_YES_APPROVES`:
+  no spoken yes approves;
+  it takes the click.) mints `delivery.mergeAuthorization` (version 1) in the card resolution's own transaction (`CardService.resolve`'s `alongside`):
   a fresh id and a generation,
   the card,
   lifecycle,
@@ -1075,8 +1077,7 @@ A failed batch still needs a repair.
   so each later run of it reads that hold again at the last look before its change goes in line;
   only the captain's own click,
   or their spoken yes on a call,
-  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-  passes the hold (`clickedByCaptain`).
+  (Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) passes the hold (`clickedByCaptain`).
   It mints from that card's offer outside any card resolution, and the app takes the card down unanswered (`CardService.takeDown`), so it reads as taken down by the app, not as a click.
 - **A card behind its change (INF-4031).**
   One reading,
@@ -1206,7 +1207,13 @@ A failed batch still needs a repair.
   INF-18671,
   INF-18695),
   since a repair is read from its new base and any other work under it would merge unnamed.
-  (Held in Miko Crew, `APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS`: of the third base below, only a version the change's own record names counts, such as the part it was built on; any other task's version is refused, so such a repair needs a new click.)
+  (Held in Miko Crew,
+  `APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS`:
+  of the third base below,
+  only a version the change's own record names counts,
+  such as the part it was built on;
+  any other task's version is refused,
+  so such a repair needs a new click.)
   That base is one of three:
   a commit of that branch,
   its newest or an older one,
@@ -1507,8 +1514,7 @@ an unsafe data reader's fence ("An unsafe data reader" in `docs/agents-reach.md`
 which keeps its writes for the captain's click whatever yes they name,
 a feedback report,
 which only the captain's click or their spoken yes on a call publishes,
-(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-and the limits ledger,
+(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) and the limits ledger,
 which counts limits and holds nothing.
 Every refusal ends with its hold's sentence.
 `softHoldWords(kind, audience)` names the override: to the first mate as the way the captain declares it, and to a crewmate as words only the captain gives, through the first mate.
@@ -1575,8 +1581,7 @@ The host refuses a mark on an action with an effect, on an action the card lacks
 The host draws a strip under the card's body saying what the click is kept as, and keeps the offer on the task beside the card's offer (`delivery.allowanceOffers`); a revision without a mark offers none.
 Only the captain's own click on that action,
 or their spoken yes on a call,
-(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-records the yes (`delivery.captainAllowances`,
+(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) records the yes (`delivery.captainAllowances`,
 `CaptainAllowance`):
 their click as words (`choiceWords`),
 what it covers and the card.

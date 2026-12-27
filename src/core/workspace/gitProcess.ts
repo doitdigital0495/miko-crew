@@ -291,10 +291,7 @@ class GitStarter {
           // Inside a promise, so a start that throws fails this run.
           new Promise<string>((done) =>
             done(startHere(file, args, rest, signal, sink, onStart).done),
-          ).then(
-            resolve,
-            reject,
-          );
+          ).then(resolve, reject);
         },
         signal,
         pid: undefined,

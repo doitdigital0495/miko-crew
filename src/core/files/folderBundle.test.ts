@@ -16,10 +16,7 @@ vi.setConfig({ testTimeout: 15_000 });
 // With no system or global settings, a copy's bytes are git's alone.
 beforeEach(() => {
   vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
-  vi.stubEnv(
-    "GIT_CONFIG_GLOBAL",
-    join(scratchDir("miko-crew-folder-bundle-config-"), "gitconfig"),
-  );
+  vi.stubEnv("GIT_CONFIG_GLOBAL", join(scratchDir("miko-crew-folder-bundle-config-"), "gitconfig"));
 });
 afterEach(() => {
   vi.unstubAllEnvs();

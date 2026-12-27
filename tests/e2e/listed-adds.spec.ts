@@ -282,9 +282,7 @@ test("a window on another computer adds a shared panel at the first mate's compu
   });
   let air: LaunchedApp | undefined;
   try {
-    const invite = await home.page.evaluate(() =>
-      window.mikocrew.devices.invite({ kind: "mac" }),
-    );
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     // Its own list address answers nothing, so what it shows is the home's.
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
     const { page } = air;
@@ -337,9 +335,7 @@ test("an organization's sources judge a shared panel as its author's GitHub repo
     // This run's git settings send the author's address to a folder here, which is judged too.
     allow(`git:github.com/${AUTHOR}`, `folder:${repo.local}`);
     await expect
-      .poll(async () =>
-        JSON.stringify(await at.page.evaluate(() => window.mikocrew.policy.get())),
-      )
+      .poll(async () => JSON.stringify(await at.page.evaluate(() => window.mikocrew.policy.get())))
       .toContain(`git:github.com/${AUTHOR}`);
     await say(at.page, ADD_LISTED_MARKER + PANEL_ID);
     await expect(shownCard(at.page, CLOCK_TITLE)).toBeVisible({ timeout: 30_000 });

@@ -16,7 +16,8 @@ export function phoneNamed(
   name: string | undefined,
 ): unknown {
   if (!client.phone || name === undefined) return value;
-  if (channel === "miko:cards" || channel === "miko:cards:list") return namedCards(value, () => name);
+  if (channel === "miko:cards" || channel === "miko:cards:list")
+    return namedCards(value, () => name);
   return PHONE_NAMED_CARD.has(channel) ? namedCard(value, () => name) : value;
 }
 

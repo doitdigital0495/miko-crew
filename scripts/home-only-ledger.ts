@@ -32,6 +32,56 @@ const olderHandover: Entry[] = [
 ];
 
 export const LEDGER: Ledger = {
+  // Held in Miko Crew at the first mate's own computer (`HELD_CONTRACT_CHANGES`, docs/fork-brand.md).
+  "miko:plugins:off-panels": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `home-settings`: it offered this to no paired view, and opening it to one is the captain's choice (docs/view.md).",
+    },
+  ],
+  "miko:settings:panels:set": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `home-settings`: it offered this to no paired view, and opening it to one is the captain's choice (docs/view.md).",
+    },
+  ],
+  "miko:home-login:set": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `home-settings`: it offered this to no paired view, and opening it to one is the captain's choice (docs/view.md).",
+    },
+  ],
+  "miko:home-update:check": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `home-update-check`: it offered this to no paired view, and opening it to one is the captain's choice (docs/view.md).",
+    },
+  ],
+  "miko:home-update:channel": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `home-update-check`: it offered this to no paired view, and opening it to one is the captain's choice (docs/view.md).",
+    },
+  ],
+  "miko:admin-step:home": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew holds `admin-steps`: no other window runs an administrator step on the first mate's computer until the captain says so (docs/required-actions.md).",
+    },
+  ],
+  "miko:auth:install-client": [
+    {
+      count: 1,
+      kind: "captain",
+      why: "Miko Crew offered installing a sign-in client to no paired view, and opening it to one is the captain's choice (docs/subscriptions-tab.md).",
+    },
+  ],
   "miko:observe:enabled": observe,
   "miko:observe:sessions": observe,
   "miko:observe:detail": observe,

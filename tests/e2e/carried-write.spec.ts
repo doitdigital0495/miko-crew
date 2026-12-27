@@ -94,8 +94,8 @@ async function taskOf(page: Page, marker: string): Promise<string> {
   let id: string | undefined;
   await expect
     .poll(async () => {
-      id = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
-        (item: TaskView) => item.title.includes(marker),
+      id = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find((item: TaskView) =>
+        item.title.includes(marker),
       )?.id;
       return id;
     })

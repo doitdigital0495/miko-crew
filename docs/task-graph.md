@@ -940,8 +940,7 @@ A step may name what it will use that needs the captain's yes (`uses`): the reso
 The merge card draws that line under the step, and the captain's own click on Merge records it as already allowed on the step's task, for the step's crewmate to read instead of asking again (`docs/delivery-rigor.md`); a merge the app makes on its own records nothing.
 The yes holds only when the merge was the captain's own click,
 or their spoken yes on a call,
-(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.)
-and the steps it filed are the ones that card showed:
+(Held in Miko Crew, `SPOKEN_YES_APPROVES`: no spoken yes approves; it takes the click.) and the steps it filed are the ones that card showed:
 a kept approval the merge spent names that card,
 and a merge with no kept approval - a local branch,
 or a host with no checks - reads the card the click recorded (`TaskDelivery.mergeClick`) when the captain's own settle closed it.

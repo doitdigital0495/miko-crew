@@ -253,7 +253,10 @@ describe("the per-version freeze tally", () => {
       "an entry that is no location",
       (list: string) => list.replace('}\n,{"frames', '}\n,null,{"frames'),
     ],
-    ["no comma between two locations", (list: string) => list.replace('}\n,{"frames', '}\n{"frames')],
+    [
+      "no comma between two locations",
+      (list: string) => list.replace('}\n,{"frames', '}\n{"frames'),
+    ],
     ["one location twice", (list: string) => list.replace(/(\{"frames.*?"late":0\})/, "$1,$1")],
     ["a version that is none", (list: string) => list.replace("[\n{", "[null,\n{")],
     ["bytes after its end", (list: string) => `${list}\0\0`],

@@ -100,7 +100,9 @@ it("leaves a connection's private commit address out of the sign-ins for a view 
 
   const save = ["github.com", null, "c".repeat(64)];
   expect(olderView.parse(await older.invoke("miko:forges:list", []))).toEqual(stripped);
-  expect(olderView.parse(await older.invoke("miko:forges:commit-identity", save))).toEqual(stripped);
+  expect(olderView.parse(await older.invoke("miko:forges:commit-identity", save))).toEqual(
+    stripped,
+  );
   expect(await current.invoke("miko:forges:list", [])).toEqual(view);
   expect(await current.invoke("miko:forges:commit-identity", save)).toEqual(view);
   at.events.emit("miko:forges", view);

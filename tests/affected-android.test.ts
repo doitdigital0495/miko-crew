@@ -371,14 +371,19 @@ describe("dealing the Android journeys by emulator level", () => {
     ).toEqual([
       { number: 1, device: "compact", parts: ["address"], api: 36 },
       { number: 2, device: "compact", parts: ["google"], api: 36 },
-      { number: 3, device: "compact", parts: ["address-android-10", "sign-in-return-android-10"], api: 29 },
+      {
+        number: 3,
+        device: "compact",
+        parts: ["address-android-10", "sign-in-return-android-10"],
+        api: 29,
+      },
     ]);
   });
 
   it("deals Android 10's parts alone when a request names only them", () => {
-    expect(dealAndroidJobs(["sign-in-return-android-10"], {}, ANDROID_JOB_BUDGET_MS, rows)).toEqual([
-      { number: 1, device: "compact", parts: ["sign-in-return-android-10"], api: 29 },
-    ]);
+    expect(dealAndroidJobs(["sign-in-return-android-10"], {}, ANDROID_JOB_BUDGET_MS, rows)).toEqual(
+      [{ number: 1, device: "compact", parts: ["sign-in-return-android-10"], api: 29 }],
+    );
     expect(dealAndroidJobs([], {}, ANDROID_JOB_BUDGET_MS, rows)).toEqual([]);
   });
 });

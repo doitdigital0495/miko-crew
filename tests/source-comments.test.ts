@@ -139,8 +139,8 @@ describe("commentOnly", () => {
         manifest.replace("5.9", "6.0"),
       ),
     ).toBe(false);
-    expect(
-      commentOnly("ios/MikoCrew/MikoCrewApp/Info.plist", "<!-- a -->\n", "<!-- b -->\n"),
-    ).toBe(false);
+    expect(commentOnly("ios/MikoCrew/MikoCrewApp/Info.plist", "<!-- a -->\n", "<!-- b -->\n")).toBe(
+      false,
+    );
   });
 });

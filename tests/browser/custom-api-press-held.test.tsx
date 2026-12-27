@@ -43,7 +43,9 @@ test("a press on Add by hand held while a refused address's answer arrives adds 
     root.render(<CustomApiForm onClose={() => root.render(null)} />);
     const address = await shown("[data-custom-api-form] input[id$='-address']");
     await userEvent.fill(address, TYPED);
-    await expect.poll(() => bridge.requests("miko:accounts:custom:address").at(-1)).toEqual([TYPED]);
+    await expect
+      .poll(() => bridge.requests("miko:accounts:custom:address").at(-1))
+      .toEqual([TYPED]);
     await commands.pressMouseOn('[data-custom-api-form] >> role=button[name="+ Add by hand"]');
     answers.at(-1)?.(REFUSED);
     await afterNextFrame();

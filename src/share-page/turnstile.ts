@@ -13,7 +13,11 @@ import { CHECK_SHELL_PATH } from "@shared/share/shareFrame";
 export type TurnstileCheck = { token: string } | { failed: boolean };
 
 function checkMessage(data: unknown): TurnstileCheck | undefined {
-  if (typeof data !== "object" || data === null || (data as { mikoCheck?: unknown }).mikoCheck !== 1)
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    (data as { mikoCheck?: unknown }).mikoCheck !== 1
+  )
     return undefined;
   const { token, failed } = data as { token?: unknown; failed?: unknown };
   if (typeof token === "string" && token.length > 0 && token.length <= 4_096) return { token };

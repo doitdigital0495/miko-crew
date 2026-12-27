@@ -38,6 +38,8 @@ test("a still press or Enter on a pair opens the viewer on After, and the line's
   await userEvent.keyboard("{Home}{ArrowRight}{Shift>}{ArrowRight}{/Shift}{Enter}");
   await expect.poll(viewerCount).toBe("4 / 6 · After");
   // Only the lone Shift reached the window's keys.
-  expect(bridge.requests("miko:keyboard:offer").map((request) => request[0].key)).toEqual(["Shift"]);
+  expect(bridge.requests("miko:keyboard:offer").map((request) => request[0].key)).toEqual([
+    "Shift",
+  ]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

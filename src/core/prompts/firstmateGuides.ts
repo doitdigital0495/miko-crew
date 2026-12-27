@@ -11,9 +11,7 @@ import {
 import { CONDITIONS_GUIDE } from "./conditionsGuide";
 import { CORRECTION_CASE_GUIDE } from "./correctionCaseGuide";
 import { HELD_MERGE_GUIDE } from "./heldMergeGuide";
-import {
-  REQUIRED_ACTIONS_GUIDE as REQUIRED_ACTION_FIELDS,
-} from "./requiredActionsGuide";
+import { REQUIRED_ACTIONS_GUIDE as REQUIRED_ACTION_FIELDS } from "./requiredActionsGuide";
 import { STEP_WAITS } from "./requiredActionWords";
 import { SCHEDULE_SOONER } from "./scheduleWords";
 import { SPAWN_FIELDS_GUIDE } from "./spawnFieldsGuide";

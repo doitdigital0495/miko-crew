@@ -54,8 +54,7 @@ async function startHeldTurn(launched: LaunchedApp, title: string): Promise<stri
   await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
   const key = await taskKey(page, title);
   const id = await page.evaluate(
-    async (wanted) =>
-      (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
+    async (wanted) => (await window.mikocrew.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
     key,
   );
   if (!id) throw new Error(`No task ${key} on the board.`);

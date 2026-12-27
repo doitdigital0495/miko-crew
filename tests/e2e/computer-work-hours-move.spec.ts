@@ -191,9 +191,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
-      window.mikocrew.tasks
-        .board()
-        .then((board) => board.tasks.find((task) => task.id === taskId)),
+      window.mikocrew.tasks.board().then((board) => board.tasks.find((task) => task.id === taskId)),
     id,
   );
 

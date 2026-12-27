@@ -244,6 +244,9 @@ A saved connection shows in the group with each model's status, Edit and Disconn
 Its checked models join the one Models board tagged with the computer, start not in use, and only a task on that computer routes to a placed one.
 While that computer runs an older Miko Crew, the chip stays and reads "update Miko Crew there first".
 In **Add account**, every desktop window offers **Install Claude Code** or **Install Codex CLI** for a missing client on the computer named by that group.
+**Held in Miko Crew.**
+Only the first mate's own window offers it: `miko:auth:install-client` reaches only that computer, so a controlling window has no Install button.
+
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
 The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched Miko Crew.

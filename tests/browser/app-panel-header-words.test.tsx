@@ -79,7 +79,9 @@ test("the app's own panels' header buttons and the cards they open read in the w
   await openSize();
   const home = freshHome();
   const prefs = home["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
-  const runbooks = home["miko:settings:runbooks:get"] as InvokeResponse<"miko:settings:runbooks:get">;
+  const runbooks = home[
+    "miko:settings:runbooks:get"
+  ] as InvokeResponse<"miko:settings:runbooks:get">;
   const automation = home["miko:automation:list"] as InvokeResponse<"miko:automation:list">;
   const language = (tag: Language) => ({
     ...prefs,

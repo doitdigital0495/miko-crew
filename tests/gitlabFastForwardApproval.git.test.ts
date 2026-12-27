@@ -41,6 +41,9 @@ import { freshDatabase } from "./helpers/database";
 import { scratchDir } from "./helpers/scratchDirs";
 import { seedDelivery } from "./helpers/taskDelivery";
 
+// What this file checks ships switched off (`appMergesCount.ts`).
+vi.mock("../src/core/projectFiles/appMergesCount", () => ({ APP_MERGES_COUNT: true }));
+
 vi.mock("../src/core/utilityQos", async (importOriginal) =>
   (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
 );
@@ -256,7 +259,13 @@ describe("a GitLab fast-forward merge's project file changes", () => {
             };
           });
           const answer = await forge.putIn(
-            { number: 23, url: null, branch: "miko/tides", headSha: head, title: "Chart the tides" },
+            {
+              number: 23,
+              url: null,
+              branch: "miko/tides",
+              headSha: head,
+              title: "Chart the tides",
+            },
             head,
             "merge",
           );

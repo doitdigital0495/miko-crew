@@ -474,7 +474,11 @@ whichever comes first (`heldAsks`,
 an answer after that reaches nothing.
 
 **Held in Miko Crew.**
-The home does not list `move-from-a-view` (`HELD_CONTRACT_CHANGES`, `src/core/connection/contractChanges.ts`), so the first mate is moved, copied or chosen at its own computer, and the other passages here about moving from a view describe the code with the hold off.
+The home does not list `move-from-a-view` (`HELD_CONTRACT_CHANGES`,
+`src/core/connection/contractChanges.ts`),
+so the first mate is moved,
+copied or chosen at its own computer,
+and the other passages here about moving from a view describe the code with the hold off.
 
 ## The first mate's own words
 
@@ -811,7 +815,9 @@ and a packaged build always uses the real installer (`tests/e2e/home-update.spec
 It stands in the window's opening beside a command's first mate with `INFINITARY_OPEN_WINDOW_STAND_IN`, a file where each ask is noted instead of asking macOS to open the app, so the journey opens the window as macOS would (`src/main/host/openWindowStandIn.ts`); a packaged build always asks macOS.
 
 **Held in Miko Crew.**
-A view cannot check the first mate's computer for updates or change its update channel (`home-update-check` is not listed, and `miko:home-update:check` and `miko:home-update:channel` reach only that computer). The status, install and later channels above are served as before.
+A view cannot check the first mate's computer for updates or change its update channel (`home-update-check` is not listed,
+and `miko:home-update:check` and `miko:home-update:channel` reach only that computer).
+The status, install and later channels above are served as before.
 
 ## Following the home's version
 
@@ -1118,7 +1124,11 @@ A first mate that gets a click from a window without that change refuses it too 
 A card for a page or a row of Secrets opens it in this window; a window or a first mate's computer without `secrets-from-a-view` keeps it to that computer as before.
 
 **Held in Miko Crew.**
-`home-settings` is not listed, and `miko:home-login:set` and `miko:settings:panels:set` reach only the first mate's computer, so a view changes neither Start at login nor panel recovery there; `miko:home-login:get` stays readable.
+`home-settings` is not listed,
+and `miko:home-login:set` and `miko:settings:panels:set` reach only the first mate's computer,
+so a view changes neither Start at login nor panel recovery there;
+it offers no removal list after safe mode either (`miko:plugins:off-panels` reaches only that computer);
+`miko:home-login:get` stays readable.
 
 ## Asking to keep a secret on a view
 

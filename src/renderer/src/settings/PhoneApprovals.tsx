@@ -55,7 +55,9 @@ function useOpenSecrets(): [SecretsView | null, (action: SecretAction) => void, 
   const [view, setView] = useState<SecretsView | null>(null);
   const read = useCallback(async (round = new ReadRound()) => {
     const secrets = window.mikocrew.secrets;
-    const offer = await round.ask("miko:secrets:shown", [], () => secrets.shown()).catch(() => null);
+    const offer = await round
+      .ask("miko:secrets:shown", [], () => secrets.shown())
+      .catch(() => null);
     if (!offer?.shown) return setView(null);
     const next = await round.ask("miko:secrets:view", [], () => secrets.view()).catch(() => null);
     setView(next?.availability === "available" ? next : null);

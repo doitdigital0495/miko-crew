@@ -34,8 +34,8 @@ import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
-import { gitGateLocation, installGitStarter } from "./workspace/gitProcess";
 import { holdCleanups } from "./workspace/git";
+import { gitGateLocation, installGitStarter } from "./workspace/gitProcess";
 import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
 /**

@@ -142,7 +142,9 @@ const GUIDE_HOMES: Record<string, Home> = {
   "an escalation spawn replaces the rejected attempt a tier up": { guide: "spawn-fields" },
   "a crewmate's card is a thread with that crewmate": { guide: "conditions" },
   "a skipped plan is declared on the direct build": { guide: "spawn-fields" },
-  "a surface removed with personalize is answered by its feed line, never a card": { guide: "conditions" },
+  "a surface removed with personalize is answered by its feed line, never a card": {
+    guide: "conditions",
+  },
   "a filing answering one of several read wakes names it": { guide: "task-fields" },
 };
 /** The rules that move itself moved. */

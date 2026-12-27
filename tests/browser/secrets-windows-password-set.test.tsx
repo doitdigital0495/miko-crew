@@ -13,7 +13,10 @@ import { openSize, openWindow } from "./window";
 test("the notice about a missing Windows password comes down on the way back from setting one", async () => {
   await openSize();
   const home = subscribed(freshHome());
-  const able = { ...(home["miko:secrets:view"] as SecretsView), availability: "available" } as const;
+  const able = {
+    ...(home["miko:secrets:view"] as SecretsView),
+    availability: "available",
+  } as const;
   const bridge = fakeBridge({
     ...home,
     "miko:secrets:shown": { shown: true, crewOff: true },

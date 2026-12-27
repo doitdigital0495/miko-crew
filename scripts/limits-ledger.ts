@@ -750,6 +750,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     JOB_REASON_MAX: physical("a yes with a longer reason is never screened against, so its call raises the ordinary card"),
   },
   "src/core/integrations/outsideDataFiles.ts": {
+    // Miko's saved-data removal rewrites a file read whole (docs/task-retention.md, "Words from outside").
+    WHOLE_READ_LIMIT: physical(
+      "a saved file of 2 GiB or more cannot be read whole and is left as it was; the person removes that conversation's file",
+    ),
     KEPT_WRITES_MAX_BYTES: physical(
       "a due file past it is read and replaced again when the pass writes it, as it was before the pass kept any",
     ),

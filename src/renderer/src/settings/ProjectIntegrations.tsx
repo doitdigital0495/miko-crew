@@ -36,9 +36,7 @@ export function ProjectIntegrations({ projectId }: { projectId: string }) {
       },
       () => {},
     );
-    const off = window.mikocrew.integrations.onChange((view) =>
-      setIntegrations(view.integrations),
-    );
+    const off = window.mikocrew.integrations.onChange((view) => setIntegrations(view.integrations));
     return () => {
       live = false;
       off();

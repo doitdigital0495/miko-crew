@@ -280,7 +280,11 @@ describe("the computers that run work, of every kind", () => {
       await settled();
       expect(asked, kind).toEqual(
         RUNS_WORK[kind]
-          ? paired.map(({ device }) => [device.id, "miko:task-browser:policy", [{ disabled: true }]])
+          ? paired.map(({ device }) => [
+              device.id,
+              "miko:task-browser:policy",
+              [{ disabled: true }],
+            ])
           : [],
       );
       stores.closeAll();

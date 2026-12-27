@@ -346,8 +346,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     if (!gaugeId) throw new Error("The gauge task never reached the board.");
     await expect
       .poll(
-        () =>
-          page.evaluate(async (id) => (await window.mikocrew.tasks.detail(id)).status, gaugeId),
+        () => page.evaluate(async (id) => (await window.mikocrew.tasks.detail(id)).status, gaugeId),
         { timeout: 30_000 },
       )
       .toBe("done");

@@ -84,7 +84,9 @@ test("the app's own panels' titles read in the window's language, and follow a l
   await openSize();
   const home = freshHome();
   const prefs = home["miko:shell:preferences"] as InvokeResponse<"miko:shell:preferences">;
-  const runbooks = home["miko:settings:runbooks:get"] as InvokeResponse<"miko:settings:runbooks:get">;
+  const runbooks = home[
+    "miko:settings:runbooks:get"
+  ] as InvokeResponse<"miko:settings:runbooks:get">;
   const language = (tag: string) => ({
     ...prefs,
     appearance: { ...prefs.appearance, language: tag },

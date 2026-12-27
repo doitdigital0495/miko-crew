@@ -125,8 +125,7 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
       await pressKey(turnOn, "Enter");
     });
 
-    const rules = () =>
-      page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
+    const rules = () => page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
     await expect
       .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
       .toEqual([["enabled", listening]]);

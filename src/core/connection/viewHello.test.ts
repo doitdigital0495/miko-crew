@@ -111,7 +111,10 @@ describe("a crew grouping sent to a view or phone that may not know No grouping"
           lookFor("miko:shell:preferences", { appearance: look, layout: {} }, unread),
           `${label} pushed`,
         ).toEqual({ appearance: heard, layout: {} });
-        for (const channel of ["miko:settings:crew-grouping:get", "miko:settings:crew-grouping:set"])
+        for (const channel of [
+          "miko:settings:crew-grouping:get",
+          "miko:settings:crew-grouping:set",
+        ])
           expect(lookFor(channel, { grouping: saved.pair }, unread), `${label} ${channel}`).toEqual(
             {
               grouping: heardPair,
