@@ -14,7 +14,6 @@ import {
   rmSync,
   writeSync,
 } from "node:fs";
-import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { Worker } from "node:worker_threads";
 import { writePrivate } from "../devices/identity";
@@ -682,8 +681,10 @@ async function ask(
 ): Promise<ForceEnd> {
   const attempt = join(dir, `${process.pid}-${randomBytes(8).toString("hex")}`);
   const until = Date.now() + waitMs;
+  // Written with no await: a turn between the caller's reading of the run and its stop lets the
+  // run end or lose its pipe unseen.
   try {
-    await mkdir(dir, { recursive: true, mode: 0o700 });
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
     writePrivate(
       `${attempt}.json`,
       `${JSON.stringify({ pid: run.pid, startedAt: run.startedAt, until })}\n`,
@@ -694,7 +695,7 @@ async function ask(
   const outcome = await settle(attempt, run, runs, until, wake);
   for (const end of ATTEMPT_ENDS)
     try {
-      await rm(`${attempt}${end}`, { force: true });
+      rmSync(`${attempt}${end}`, { force: true });
     } catch {
       // Left behind, it names a run that is gone or is past its time: it never acts.
     }
