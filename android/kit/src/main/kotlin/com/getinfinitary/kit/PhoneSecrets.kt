@@ -263,12 +263,15 @@ class PhoneSecrets(
         }
     }
 
+    /** Held in Miko Crew: a give lasts until removed, so it is confirmed on the computer. */
+    private val signsGives = false
+
     /** Which answer a choice gives, read from the start of its pass (`allow-once:<id>`, the computer's SECRET_USE_ANSWERS). */
     fun choice(pass: String?, use: PhoneApprovals.Use): Choice = when (pass?.substringBefore(':')) {
         "deny" -> Choice.Deny
         "allow-once" -> if (allows(use)) Choice.Allow else Choice.SetUpFirst
         "allow-task" if _approvals.value?.formats?.contains(PhoneDecision.taskFormat) == true -> if (allows(use)) Choice.AllowTask else Choice.SetUpFirst
-        "allow-give" -> if (allows(use)) Choice.AllowGive else Choice.SetUpFirst
+        "allow-give" if signsGives -> if (allows(use)) Choice.AllowGive else Choice.SetUpFirst
         else -> Choice.OnComputer
     }
 

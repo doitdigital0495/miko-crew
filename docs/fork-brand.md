@@ -128,6 +128,7 @@ After a merge, check that each is still off and still read where its behavior st
 - `ALLOWANCE_PASSES_STARTED_WORK` (`src/core/tasks/taskHolds.ts`): an allowance wait still stops a merge or close without a click.
 - `STALL_DIRECTION_STARTS` (`src/core/orchestrator/noticeWakes.ts`): a stall fix starts from a card, never from a direction.
 - `CREW_READS_CONVERSATION` (`src/shared/crewReads.ts`): a crewmate reads neither the person's conversation nor their presses and replies across tasks.
+- `REMOTE_SIGNS_GIVES` (`src/core/secrets/remoteDecisions.ts`), with `signsGives` in both phone kits: a secret is given to a connection only by a press on the first mate's computer.
 - `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer.
 - `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`): a kept app is not reused, and a sign-in split over two hosts, X's included, is refused.
 - `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`): set-aside folders and copies left after a move are outside the deletion of outside content.

@@ -180,7 +180,8 @@ internal fun ApprovalFoot(
                 }
             }
         }
-        secrets.note(use, computer)?.let {
+        // A give is confirmed on the computer, so no line says what allowing it here asks.
+        secrets.note(use, computer)?.takeUnless { card.actions.any { it["id"].text?.startsWith("allow-give:") == true } }?.let {
             Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("approval-note"))
         }
         for ((action, choice) in choices.filter { it.second == PhoneSecrets.Choice.OnComputer }) {

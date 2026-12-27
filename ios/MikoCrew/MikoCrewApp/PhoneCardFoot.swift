@@ -344,7 +344,8 @@ extension PhoneCardPane {
                 } else if choice == .deny && secrets.shares(card: card.id) { self.choose(action) }
                 else { decide { try await secrets.decide(choice, use, card: card.id, pass: action["id"].text, answers: host.reading["answers"].list) } } }
             PhoneCaptionLinks {
-                if let note = secrets.note(use, computer: computer) {
+                // A give is confirmed on the computer, so no line says what allowing it here asks.
+                if !card.actions.contains(where: { $0["id"].text?.hasPrefix("allow-give:") == true }), let note = secrets.note(use, computer: computer) {
                     Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("approval-note")
                 }
             } links: {

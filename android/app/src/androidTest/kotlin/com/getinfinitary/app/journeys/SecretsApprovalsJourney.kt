@@ -266,28 +266,18 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertTrue("$remote", remote.all { it.getString("device") == enrolled })
         assertEquals("A Bring approved on this phone asks for no confirmation on the computer", asked, state.getInt("confirmed"))
 
-        // A card that gives a kept secret to a connection carries one Allow, which asks for the screen lock once; the
-        // computer starts the connection's program with the secret on that signed Allow (INF-17632).
+        // A card that gives a kept secret to a connection carries one Allow, which this phone passes on to the
+        // computer: the press says where and decides nothing.
         val give = home("secrets-give")
-        val giveTitle = give.getString("title")
-        showDrawnCard(giveTitle)
+        showDrawnCard(give.getString("title"))
         assertFalse("A give is for every start, so it offers no Only this time", exists(By.res("approval-allow")))
         val allowGive = "card-action-${give.getString("pass")}"
         waitUntilEnabled(By.res(allowGive), "Allow")
         assertEquals("Allow", wordsOf(allowGive))
         picture("secrets-give-card")
         press(allowGive, "Allow")
-        answerScreenLock()
-        cardGone(giveTitle, 30_000)
-        home("secrets-request-ended")
-        val given = home("secrets-give-state", method = "GET")
-        assertEquals("$given", "given", given.getString("state"))
-        assertEquals("The program answers only with the key", "ok", given.getString("health"))
-        state = secretsState()
-        val giveEnd = ended(state, give.getString("request"))
-        assertEquals("remote", giveEnd.getString("approval"))
-        assertEquals(enrolled, giveEnd.getString("device"))
-        assertEquals("A give allowed on this phone asks for no confirmation on the computer", asked, state.getInt("confirmed"))
+        seeText(onComputer)
+        assertEquals("waiting", home("secrets-give-state", method = "GET").getString("state"))
     }
 
     /** A choice the card passes on to the computer, by its answer: its tag names the answer and the use it decides. */

@@ -250,6 +250,9 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         }
     }
 
+    /// Held in Miko Crew: a give lasts until removed, so it is confirmed on the computer.
+    private static let signsGives = false
+
     /// The phone keeps every choice the computer's card carries and reads which answer each gives from the start of
     /// its pass (`allow-once:<id>`, the computer's SECRET_USE_ANSWERS), so a choice it cannot make here stays
     /// drawn and says where to make it instead of vanishing.
@@ -259,7 +262,7 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         case "allow-once": return allows(use) ? .allow : .setUpFirst
         case "allow-task" where approvals?.formats?.contains(PhoneDecision.taskFormat) == true:
             return allows(use) ? .allowTask : .setUpFirst
-        case "allow-give": return allows(use) ? .allowGive : .setUpFirst
+        case "allow-give" where Self.signsGives: return allows(use) ? .allowGive : .setUpFirst
         default: return .onComputer
         }
     }

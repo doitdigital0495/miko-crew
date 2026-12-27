@@ -422,7 +422,8 @@ describe("handing a kept secret to a connection", () => {
     expect(JSON.stringify(question)).toContain(SECRET_GIVE_WORDS.forgetHolds(["Notes"]));
   });
 
-  it("takes one Allow signed by an approving device, with no confirmation at home", async () => {
+  // Held in Miko Crew (`REMOTE_SIGNS_GIVES`): a give is allowed on the first mate's computer alone.
+  it("takes no Allow signed by a phone or another computer", async () => {
     const h = await keyless();
     const key = await enrolled(h.f);
     const confirmed = h.f.confirms();
@@ -436,9 +437,10 @@ describe("handing a kept secret to a connection", () => {
     // A signature for Only this time, which an older phone makes, allows no give.
     const once = await signRows(h.f, key, [waiting?.request ?? ""], h.card()?.actions[0]?.id);
     expect((await h.f.settings.decideRemotely(once.input(card, []))).state).toBe("waiting");
-    await h.f.settings.decideRemotely(await signOne(h.f, key));
-    await h.ended();
-    expect(h.heard[0]?.ended.state).toBe("given");
+    const signed = await h.f.settings.decideRemotely(await signOne(h.f, key));
+    expect(signed.state).toBe("waiting");
+    expect(h.heard).toEqual([]);
+    expect(await h.copies()).toEqual([]);
     expect(h.f.confirms()).toBe(confirmed);
   });
 });

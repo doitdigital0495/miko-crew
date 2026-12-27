@@ -967,10 +967,6 @@ Forget asks first, naming the connections that still hold a copy, and leaves tho
 A secret kept later under a forgotten one's reference is another secret, so the copies stop naming that reference before it is saved (`detachCopies`).
 Editing a connection's command keeps its saved keys, the copy included.
 
-A phone,
-another Mac or a Windows PC that approves signs a give's Allow as one use of the ordinary format ("Remote decisions"),
-under a confirmation that says it is for every start;
-an Allow signed for Only this time over a list of rows allows no give.
 An app from before this answer shows the card without Allow and says where to press:
 a phone in its own words,
 and a desktop window in the card's,
@@ -979,6 +975,12 @@ A crewmate on a computer that runs work sends the same ask home in `miko:work:se
 behind the contract change `secret-gives-elsewhere`;
 with an older home the command says a give is not offered from there and asks nothing.
 `give.rule.test.ts` checks that a secret reaches only the connection and variable on the card whose Allow was pressed.
+
+**Held in Miko Crew.**
+A give lasts until removed, so only the press on the first mate's computer allows it,
+and the home refuses a signed Allow for one.
+A phone keeps the card's Allow and a press says to do it on the computer;
+a paired Mac's or Windows PC's card offers Not now alone.
 
 ### Saved decisions
 

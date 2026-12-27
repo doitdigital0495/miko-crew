@@ -69,6 +69,13 @@ export type RemoteDecisionsHost = {
 };
 
 /**
+ * Held in Miko Crew: a give lasts until removed, so only the person's press on
+ * the first mate's computer allows it, never a phone's or a paired computer's
+ * signature.
+ */
+const REMOTE_SIGNS_GIVES: boolean = false;
+
+/**
  * A phone's or a Mac's approvals (docs/secrets.md, "Remote decisions"), for
  * Settings' controller (`SecretsSettings`): what one device reads of the uses
  * waiting now and its signed Allow or its Deny; the key it offers through the
@@ -174,6 +181,8 @@ export class SecretRemoteDecisions {
       return { state: (await owner.requests.deny(input.request))?.state ?? "unavailable" };
     }
     if (input.kind === "allow-rows") return this.decideRows(owner, input);
+    if (!REMOTE_SIGNS_GIVES && owner.protected.describeBrokered(input.request)?.facts.give)
+      return { state: "waiting" };
     const decision: RemoteDecision = {
       kind: "remote",
       device: input.device,
