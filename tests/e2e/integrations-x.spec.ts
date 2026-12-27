@@ -16,6 +16,7 @@ import {
   X_DATA_KEPT_DAYS,
   X_MCP_ADDRESS,
   X_NAME,
+  X_OFFERED,
   X_SCOPES,
 } from "../../src/shared/x";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -68,6 +69,7 @@ test.afterEach(async () => {
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
 test("X connects through the person's own app from its setup by keys, and its row tells credits and removal", async () => {
+  test.skip(!X_OFFERED, "X is held: this build offers no X (docs/fork-brand.md)");
   const userDataDir = scratchDir("miko-crew-x-");
   const clientId = "TjBxV2Y3ZkRrM2pMaHNKcWVYcGo6MTpjaQ";
   const x = await serveX({ id: clientId, redirect: mcpOwnAppReturn() });

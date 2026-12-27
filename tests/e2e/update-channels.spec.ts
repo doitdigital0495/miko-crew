@@ -419,10 +419,8 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling Miko Crew on another computer, and could
-// not choose Stable there. INF-14651's plan, which the captain approved: every computer follows
-// the first mate's computer, so that window's Update channel row sets that computer's channel.
-test("a window controlling another computer chooses that computer's channel", async () => {
+// Upstream lets this window choose; Miko Crew holds that (`home-update-check`).
+test("a window controlling another computer leaves that computer's channel to be set there", async () => {
   test.skip(process.platform !== "linux", "a deb copy is a Linux installation");
   tap = await startTap();
   tap.reply.builds = {
@@ -462,19 +460,11 @@ test("a window controlling another computer chooses that computer's channel", as
     await runFromSearch(app, page, "updates.check");
     const row = page.locator('[data-setting="update-channel"]');
     await expect(row).toContainText(m.settingsUpdateChannelFollowsHome({ name: "Home computer" }));
-    const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
-    await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
-    await expect
-      .poll(() => updateStatus(home.page))
-      .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
-    expect(JSON.parse(readFileSync(join(homeData, UPDATE_CHANNEL_MARKER), "utf8"))).toEqual({
-      schemaVersion: 1,
-      channel: "stable",
-    });
-    // This computer's own copy keeps the channel it had.
-    expect(existsSync(join(viewData, UPDATE_CHANNEL_MARKER))).toBe(false);
-    expect(await updateStatus(page)).toMatchObject({ channel: "alpha" });
+    await expect(row).toContainText(m.settingsUpdateChannelSetThere({ name: "Home computer" }));
+    await expect(row.getByRole("radio")).toHaveCount(0);
+    expect(await updateStatus(home.page)).toMatchObject({ channel: "alpha" });
+    for (const data of [homeData, viewData])
+      expect(existsSync(join(data, UPDATE_CHANNEL_MARKER))).toBe(false);
     if (test.info().repeatEachIndex === 0 && test.info().retry === 0)
       await regionShot(row, `${test.info().outputPath("evidence")}/view-update-channel.png`);
   } finally {

@@ -321,7 +321,7 @@ test("Replace updates the connection and names it, and Forget names where a copy
 });
 
 // The home names only a window that reports macOS as one that approves here.
-test("an approving window on another computer gives it with its own one confirmation", {
+test("an approving window on another computer offers no Allow for a give, which the home gives", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(hostPlatform() !== "darwin", "the home lists a window that reports macOS");
@@ -378,13 +378,14 @@ test("an approving window on another computer gives it with its own one confirma
   const body = cardBody(there.page, TITLE).locator("body");
   for (const fact of [SECRET.label, NAME, NOTES_KEY_VARIABLE, SECRET_GIVE_WORDS.usedValue])
     await expect(body).toContainText(fact);
-  await expect(body.getByText(SECRET_GIVE_WORDS.noAllow(true))).toBeHidden();
-  await press(there.page, SECRET_GIVE_WORDS.allow);
-  await expect(shownCard(there.page, TITLE)).toHaveCount(0);
+  await expect(
+    shownCard(there.page, TITLE).getByRole("button", { name: SECRET_GIVE_WORDS.allow }),
+  ).toHaveCount(0);
+  await press(h.page, SECRET_GIVE_WORDS.allow);
   await h.ended("notes", "given");
   await expect.poll(() => h.heard("notes")).toBe(1);
-  expect(await confirmations(there.app)).toBe(inWindow + 1);
-  expect(await confirmations(h.app)).toBe(atHome);
+  expect(await confirmations(there.app)).toBe(inWindow);
+  expect(await confirmations(h.app)).toBe(atHome + 1);
   expect(await h.addNote()).toContain(addedNote(SAMPLE_NOTES.length + 1));
   h.leaksNothing();
   for (const { file, text } of savedText(there.userDataDir))

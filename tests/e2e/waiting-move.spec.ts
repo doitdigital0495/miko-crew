@@ -6,6 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { joinHome } from "../../src/core/helper/join";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { WAIT_MOVES_HELD } from "../../src/core/placed/waitingMoves";
 import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
@@ -292,6 +293,7 @@ const clockAhead = (app: LaunchedApp, ms: number): Promise<void> =>
   }, ms);
 
 test("a heavy run that waited half an hour in a full line moves its task to the computer with room, and one whose project names this computer stays", async () => {
+  test.skip(WAIT_MOVES_HELD, "the app moves no waiting task by itself (docs/fork-brand.md)");
   test.setTimeout(420_000);
   const evidence = process.env.INFINITARY_WAITING_MOVE_EVIDENCE;
   const { app, page, deviceId, dataDir } = await homeAndMini();
@@ -399,6 +401,7 @@ test("a heavy run that waited half an hour in a full line moves its task to the 
 });
 
 test("a move asked for a wait ends where its task is when the other computer's hours close before the turn does", async () => {
+  test.skip(WAIT_MOVES_HELD, "the app moves no waiting task by itself (docs/fork-brand.md)");
   test.setTimeout(420_000);
   const { app, page, deviceId } = await homeAndMini();
   const mock = app.mockProvider;

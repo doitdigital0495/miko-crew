@@ -13,7 +13,6 @@ import { AUTONOMY_ASK_MARKER, MERGE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from ".
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { feedLine, putInLine, taskKey } from "./rails";
-import { readSavedData } from "./savedData";
 import {
   AUTONOMY_ASKS_FIRST_MARKER,
   AUTONOMY_PROMPT_MARKER,
@@ -292,34 +291,18 @@ test("a pull request the captain merged on GitHub himself closes its task as mer
   await page.screenshot({ path: test.info().outputPath("merged-by-hand-closed.png") });
 });
 
-// The merge-offer ruling: a heard direction can approve one version without changing the task's policy or receiving a captain click.
+// Upstream lets a heard direction approve a merge; Miko Crew holds that (`DIRECTIONS_DECIDE_MERGES`).
 test.describe("direction at the merge offer", () => {
   test.use({ directedMerge: true });
-  test("keeps the project's ask-first setting and records the direction that merged this head", async () => {
+  test("leaves a heard direction's merge to the captain's click", async () => {
     await send(`${SPAWN_PROMPT_MARKER} ${HELD_TITLE}`);
-    await expect.poll(() => github.merges().length, { timeout: 30_000 }).toBe(1);
-    await expect
-      .poll(() => taskDetail(HELD_TITLE))
-      .toMatchObject({ status: "done", closedReason: "merged" });
-    const detail = await taskDetail(HELD_TITLE);
-    expect(detail?.policies?.autonomy).toMatchObject({ value: false, source: "project" });
-    expect(github.merges()).toEqual(squashAt(detail?.delivery?.headSha as string));
-    const row = readSavedData(
-      userDataDir,
-      (db) =>
-        db
-          .prepare(
-            "SELECT verdict,facts_json FROM decisions WHERE kind='merge' AND task_id=? ORDER BY id DESC LIMIT 1",
-          )
-          .get(detail?.id) as { verdict: string; facts_json: string },
-    );
-    expect(row.verdict).toBe("merge:d:d-meter");
-    expect(JSON.parse(row.facts_json)).toMatchObject({
-      head: detail?.delivery?.headSha,
-      direction: { id: "d-meter", revision: 1 },
+    const card = shownCard(launched.page, MOCK_AUTONOMY_CARD_TITLE(HELD_TITLE));
+    await expect(card.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible({
+      timeout: 30_000,
     });
-    const frame = cardBody(launched.page, MOCK_AUTONOMY_CARD_TITLE(HELD_TITLE));
-    await expect(frame.locator(`[${MERGE_LINE_MARK}]`)).toContainText(DIRECTION);
-    await launched.page.screenshot({ path: test.info().outputPath("merge-under-direction.png") });
+    const head = await checkedHead(HELD_TITLE);
+    expect(github.merges()).toEqual([]);
+    await card.getByRole("button", { name: MERGE_WORDS["merge-pr"] }).click();
+    await expect.poll(() => github.merges(), { timeout: 30_000 }).toEqual(squashAt(head));
   });
 });

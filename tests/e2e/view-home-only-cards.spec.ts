@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { changesWithout } from "../../src/core/connection/contractChanges";
+import { changesWithout, HELD_CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
 import { joinHome } from "../../src/core/helper/join";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -19,11 +19,16 @@ import { pressKey } from "./windowKeys";
  * cannot show the move controls. With support on both sides, the same keyboard
  * press opens the chosen row and leaves the decision to its switches.
  */
+// Held in Miko Crew (`HELD_CONTRACT_CHANGES`): no controlling window moves the first mate.
+const held = HELD_CONTRACT_CHANGES.includes("move-from-a-view");
+
 for (const older of [true, false]) {
   test(
     older
       ? "a move card stays up on an older pairing, even when an older window sends the click"
-      : "a controlling window opens the move card at both switches without turning either on",
+      : held
+        ? "a move card stays up on a controlling window, even when it sends the click"
+        : "a controlling window opens the move card at both switches without turning either on",
     async () => {
       test.setTimeout(120_000);
       const pro = await launchApp({
@@ -85,7 +90,7 @@ for (const older of [true, false]) {
             (card) => card.title === offer.title,
           );
 
-        if (!older) {
+        if (!older && !held) {
           const card = await handoverCard(page, offer);
           await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
           for (const role of ["run", "runs"] as const)

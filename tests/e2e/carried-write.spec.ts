@@ -14,7 +14,6 @@ import {
   APPROVE,
   carriedWrite,
   EFFECT_ID,
-  ISSUE_PATH,
   issueBody,
   KEEP_CARD,
   KEEP_MARKER,
@@ -23,7 +22,7 @@ import {
   REWORD_MARKER,
   REWORD_TITLE,
 } from "./scenarios/carriedWrite";
-import { expectNoCard, showCard, shownCard } from "./stack";
+import { showCard, shownCard } from "./stack";
 import { focusOn } from "./windowKeys";
 
 /**
@@ -123,15 +122,17 @@ async function approve(page: Page, title: string): Promise<void> {
 
 /** Waits for the builder's card and the check it reworded while the card waits. */
 async function cardAfterRewording(page: Page, title: string, marker: string): Promise<string> {
-  await expect(shownCard(page, title)).toBeVisible({ timeout: 120_000 });
   const id = await taskOf(page, marker);
   await expect
     .poll(() => stored(id)?.liveValidation?.scenarioRevision, { timeout: 60_000 })
     .toBe(2);
+  // An earlier test's card may hold the stage.
+  await showCard(page, title);
   return id;
 }
 
-test("the captain's click on a cleared write counts after a fix, and the write sends once its new version is reviewed", async () => {
+// Upstream keeps a cleared write across a fix; Miko Crew holds that (`VALIDATION_WRITES_CARRY`).
+test("the captain's click on a write cleared before a fix asks again, and nothing is sent", async () => {
   const { page } = launched;
   await start(page, KEEP_TITLE);
   const id = await cardAfterRewording(page, KEEP_CARD, KEEP_MARKER);
@@ -142,27 +143,9 @@ test("the captain's click on a cleared write counts after a fix, and the write s
   expect(fixed).not.toBe(asked);
 
   await approve(page, KEEP_CARD);
-  await expectNoCard(page, KEEP_CARD);
-  await expect.poll(() => writeAsked(id)?.answer?.action).toBe(APPROVE.id);
-
-  // The builder's first send, before any review of the fix, is refused at that version.
-  await expect
-    .poll(
-      () =>
-        (launched.mockProvider?.requestBodies() ?? []).some((body) =>
-          body.includes(
-            `The reviewer must clear the code at the current version ${fixed} before ${EFFECT_ID} starts there.`,
-          ),
-        ),
-      { timeout: 60_000 },
-    )
-    .toBe(true);
-  // Once the reviewer clears the fix, the same request sends there, once.
-  await expect.poll(() => writeAsked(id)?.state, { timeout: 120_000 }).toBe("succeeded");
-  expect(writeAsked(id)?.startHead).toBe(fixed);
-  expect(stored(id)?.liveValidation?.permissions).toHaveLength(1);
-  expect(issuesFor(KEEP_MARKER)).toEqual([{ path: ISSUE_PATH, body: issueBody(KEEP_MARKER) }]);
-  await expectNoCard(page, "This validation question needs a new answer");
+  await expect(shownCard(page, "This validation question needs a new answer")).toBeVisible();
+  await expect.poll(() => writeAsked(id)?.state).toBe("expired");
+  expect(issuesFor(KEEP_MARKER)).toEqual([]);
 });
 
 test("a rewording of the write's own check under its waiting card still asks again", async () => {

@@ -6,6 +6,7 @@ import { INTEGRATIONS_MCP_WORDS, mcpOwnAppReturn } from "@shared/integrations";
 import { fenced, fencedSpans } from "@shared/outsideData";
 import { X_DATA_FENCE, X_NAME } from "@shared/x";
 import { X_EVENTS, xMentionItem } from "../../src/core/integrations/providers/mcp/xEvents";
+import { X_OFFERED } from "../../src/shared/x";
 import { scratchDir } from "../helpers/scratchDirs";
 import { serveX } from "../helpers/xStandIn";
 import type { LaunchedApp } from "./launch";
@@ -52,6 +53,7 @@ test.afterEach(async () => {
 });
 
 test("a rule saved by keys wakes the first mate once for a mention on X from the handle it names, fenced and without the words", async () => {
+  test.skip(!X_OFFERED, "X is held: this build offers no X (docs/fork-brand.md)");
   const userDataDir = scratchDir("miko-crew-x-mentions-");
   const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
   const seen: AutomationEventsSeen = { turns: [] };
