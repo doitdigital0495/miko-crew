@@ -140,6 +140,7 @@ Un appareil dont Miko Crew est plus ancien autorise une exécution cochée par c
 Un serveur MCP qui exécute un programme peut avoir besoin d’une clé que vous gardez déjà dans Secrets.
 Demandez à votre second de la lui donner : Miko Crew affiche une carte qui nomme le secret, la connexion, son programme et la variable dans laquelle la clé arrive.
 **Autoriser** vous demande de confirmer une fois, puis la connexion reçoit la clé à chaque démarrage sans autre question.
+Appuyez dessus sur l’ordinateur où vit votre second : un téléphone ou un autre ordinateur ne peut pas l’autoriser.
 Ce que vous y aviez réglé sur Toujours autoriser reste, et vous pouvez ajouter un nouveau serveur d’une même pression.
 Si le programme ne démarre pas avec la clé, rien ne change.
 La connexion garde sa propre copie : **Remplacer** la met aussi à jour là-bas, tandis que **Oublier** l’y laisse jusqu’à ce que vous retiriez la connexion.

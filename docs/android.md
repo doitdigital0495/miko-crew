@@ -1564,7 +1564,7 @@ compares the code,
 allows one use with the emulator's screen lock PIN,
 refuses one,
 cancels the prompt,
-allows three rows with one press and gives a kept secret to a connection,
+allows three rows with one press and reads that a give's Allow sends the person to the computer,
 all against the test home's real Secrets;
 the kit's `ApprovalTest` checks the Kotlin `PhoneDecision` bytes against the iPhone's signed fixtures.
 

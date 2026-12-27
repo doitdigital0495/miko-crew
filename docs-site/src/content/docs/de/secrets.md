@@ -140,6 +140,7 @@ Ein Gerät mit einer älteren Version von Miko Crew erlaubt pro Klick einen ange
 Ein MCP-Server, der ein Programm ausführt, braucht vielleicht einen Schlüssel, den du schon in den Geheimnissen aufbewahrst.
 Bitte deinen ersten Offizier, ihn zu geben: Miko Crew zeigt eine Karte mit dem Geheimnis, der Verbindung, ihrem Programm und der Variablen, in der der Schlüssel ankommt.
 **Erlauben** lässt dich einmal bestätigen, danach bekommt die Verbindung den Schlüssel bei jedem Start ohne weitere Rückfrage.
+Drücke es auf dem Computer, auf dem dein erster Offizier lebt: Ein Telefon oder ein anderer Computer kann das nicht erlauben.
 Was du dort auf „Immer erlauben“ gestellt hast, bleibt, und mit demselben Klick kannst du einen neuen Server hinzufügen.
 Startet das Programm mit dem Schlüssel nicht, ändert sich nichts.
 Die Verbindung behält eine eigene Kopie: **Ersetzen** aktualisiert sie auch dort, während **Vergessen** sie dort lässt, bis du die Verbindung entfernst.

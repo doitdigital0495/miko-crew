@@ -1,0 +1,11 @@
+reviewed ar/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed de/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed es/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed fr/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed ja/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed ko/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed pt-br/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed ru/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed vi/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed zh-hans/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94
+reviewed zh-hant/secrets.md #when-a-connection-needs-one read=fc74676ae4f9119e lines=790e6906,91f0df63,2901a437,4ef6a72b,e35baf0c,c85697c6,1acaa5b0,22f36a94

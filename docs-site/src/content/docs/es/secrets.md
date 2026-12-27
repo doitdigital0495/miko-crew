@@ -140,6 +140,7 @@ Uno con una versión anterior de Miko Crew permite una ejecución marcada por ca
 Un servidor MCP que ejecuta un programa puede necesitar una clave que ya guardas en Secretos.
 Pide a tu primer oficial que se la dé: Miko Crew muestra una tarjeta con el secreto, la conexión, su programa y la variable en la que llega la clave.
 **Permitir** te pide confirmar una vez, y desde entonces la conexión recibe la clave en cada inicio sin más preguntas.
+Púlsalo en el ordenador donde vive tu primer oficial: un teléfono u otro ordenador no puede permitir esto.
 Lo que tenías allí en Permitir siempre se mantiene, y puedes añadir un servidor nuevo con la misma pulsación.
 Si el programa no se inicia con la clave, nada cambia.
 La conexión guarda su propia copia: **Reemplazar** la actualiza también allí, mientras que **Olvidar** la deja allí hasta que elimines la conexión.
