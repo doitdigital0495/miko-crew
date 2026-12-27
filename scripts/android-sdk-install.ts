@@ -27,6 +27,9 @@ export const EMULATOR_PACKAGES = [
   "platforms;android-36",
   "emulator",
   SYSTEM_IMAGE,
+  // The Android 10 parts' level (`OLDEST_API`, scripts/android-test-plan.ts), installed by the same action.
+  "platforms;android-29",
+  "system-images;android-29;google_apis;x86_64",
 ] as const;
 
 /** A corrupt download has come one at a time, once in a run of 20 jobs; three tries cost at most two more downloads. */

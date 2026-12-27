@@ -235,14 +235,6 @@ Ces fichiers gardent la copie du lot, le lot les réécrit, et la description de
 
 **Demander avant de fusionner** décide qui fusionne.
 Cette option est activée pour tout nouveau projet.
-Lors d’une proposition de fusion, le modèle compare la carte et la liste des fichiers modifiés à vos directives permanentes, sans lire le diff.
-Il lit aussi le dessin du risque de la carte, si bien qu’une directive peut citer ses notes, par exemple « fusionne sans demander un changement noté faible partout » ou « demande-moi d’abord pour tout changement noté élevé en Annulation » ; une note que l’équipier a omise ne compte jamais comme faible.
-Si une directive autorise ce changement, l’application fusionne la version proposée et indique la directive suivie.
-Si vous avez demandé à décider, la carte attend votre clic.
-Quand une réparation modifie un travail que vous avez déjà approuvé, comme le correctif d’un lot bloqué reconstruit sur un travail plus récent, sa nouvelle carte de fusion est comparée à vos directives de la même façon, si bien qu’un correctif qu’elles couvrent fusionne sans votre clic.
-Si aucune directive ne tranche, le réglage du projet s’applique.
-Votre second peut aussi régler une tâche pour qu’elle fusionne d’elle-même dès son démarrage, quand une de vos directives cite ce type de travail, comme le correctif d’un lot bloqué ; sa carte de fusion attend quand même votre clic quand cette directive dit de demander pour ce changement, que ses notes de risque ne respectent pas cette directive, ou que le modèle de décision n’a pas de lecture claire de cette directive ; une fois la carte affichée, un changement ultérieur de cette directive n’arrête pas la fusion.
-Si vous ajoutez ou modifiez une directive pendant qu’une fusion approuvée par l’une d’elles attend encore, le modèle relit cette même version : la fusion continue si une directive l’autorise toujours, sinon elle vous attend, et la tâche indique quelle directive a changé.
 Désactivez-le, et le travail qui réussit les vérifications peut fusionner sans vous demander.
 
 **Les fusions demandent une revue** s’active d’elle-même quand les règles du projet, ou sa première demande de tirage, montrent qu’une fusion attend la revue d’une personne, et vous pouvez aussi l’activer ou la désactiver vous-même.

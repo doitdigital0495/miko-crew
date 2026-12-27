@@ -8,6 +8,8 @@ export type GitRunOptions = {
   env: NodeJS.ProcessEnv;
   maxBuffer: number;
   timeoutMs?: number;
+  /** What git reads on its standard input, such as a list too long for its arguments. */
+  input?: string;
   /**
    * When the time limit ends, as `monotonicMs` counts: the one `timeoutMs` set
    * as the run was submitted, so no wait to be started adds to it.
@@ -150,6 +152,8 @@ export function startGit(
       child.kill("SIGTERM");
     }
   };
+  // Without a gate git reads from its start; a gated one gets it after the byte that lets it go.
+  if (gate === undefined && options.input !== undefined) child.stdin.end(options.input);
   let letGo = gate === undefined;
   const limit = (): void => stop(letGo ? undefined : timedOut(cmd));
   const go = (): void => {
@@ -158,6 +162,7 @@ export function startGit(
     else if (gate) {
       letGo = true;
       child.stdin.write("\n");
+      if (options.input !== undefined) child.stdin.end(options.input);
     }
   };
   const done = new Promise<string>((resolve, reject) => {

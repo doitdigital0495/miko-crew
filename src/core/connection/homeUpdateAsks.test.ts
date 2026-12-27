@@ -7,9 +7,15 @@ import {
   HOME_UPDATE_LATER,
   HOME_UPDATE_STATUS,
 } from "@shared/homeUpdate";
+import { invokeContract } from "@shared/ipc";
 import { expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
+
+// These channels are held at the first mate's own computer (docs/fork-brand.md); this file tests
+// what a paired view does with them, so it opens them here.
+for (const channel of ["miko:home-update:check", "miko:home-update:channel"] as const)
+  Object.assign(invokeContract[channel], { reach: "views" });
 
 const FOLLOWS = "miko:devices:app-follow";
 const CANNOT: AppFollowReport = { version: "0.9.0", step: "cannot", reason: "package-manager" };

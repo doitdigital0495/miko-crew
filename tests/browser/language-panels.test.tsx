@@ -98,6 +98,8 @@ function mount(lang: string, id: "knowledge" | "automation"): HTMLElement {
     },
     asks: { subscribe: () => () => {}, onFocus: () => () => {} },
     point: { openSettings: async () => true },
+    // Miko Crew's automation panel keeps its folded label groups in the panel's store.
+    store: { get: async () => null, set: async () => {}, subscribe: () => () => {} },
     cards: { emit: async () => "" },
   } as unknown as PanelProps;
   const Panel = id === "automation" ? AutomationPanel : KnowledgePanel;

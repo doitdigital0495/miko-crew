@@ -570,8 +570,8 @@ describe("reviewed contributor changes", () => {
   // Intent: INF-15113, filed from INF-15106's review of INF-14974: "a later
   // push to an approved pull request merged on the host can change a rule
   // prompt that runs without Apply". A reviewed pull request's merge counts
-  // as the captain's for project files only when the app sent it and the
-  // host put in the version it sent; one where the host put in a later push,
+  // as the captain's for project files only when the captain's click sent it
+  // and the host put in the version it sent; one where the host put in a later push,
   // and one found already merged, at that version or a later push, wait for
   // Apply. Bounded check: both senders and every answer the host can give,
   // through the real review merge, change record and captainMergeCommits.
@@ -587,7 +587,8 @@ describe("reviewed contributor changes", () => {
     for (const { who, guard } of senders)
       for (const answer of answers) {
         const name = `${who}, ${answer}`;
-        expected.push(`${name}: ${answer === "sent" ? "counts" : "waits"}`);
+        // Miko Crew counts only the captain's own click (`appMergesCount.ts`).
+        expected.push(`${name}: ${!guard && answer === "sent" ? "counts" : "waits"}`);
         const at = await onGitHub({ delivery_ask: "queue-pr" });
         at.host.pull = openPull({ headRepo: "contributor/y" });
         const review = await at.prepare();

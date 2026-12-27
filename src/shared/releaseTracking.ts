@@ -62,8 +62,6 @@ export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
 /** The project's account on X, which a note that lists changes closes on. */
 export const X_HANDLE = "@getinfinitary";
 export const X_PAGE_URL = "https://x.com/getinfinitary";
-/** The invite to the project's Discord server. */
-export const DISCORD_INVITE_URL = "https://discord.gg/Wsy2NpnZDu";
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;

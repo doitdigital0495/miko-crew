@@ -16,7 +16,7 @@ import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { X_CONTENT, X_DATA_FENCE } from "@shared/x";
 import Database from "better-sqlite3";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { OutsideDue } from "../integrations";
 import { draftSlice } from "../personal/draftSlices";
@@ -27,6 +27,9 @@ import { openDatabase } from "../storage/db";
 import { encodeWake, FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-18477: "Google or X content past its days, or deleted by the person,

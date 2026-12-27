@@ -36,7 +36,7 @@ export function startHomeSavedOutsideData({
   settings: Pick<SettingsStore, "getFirstmateClaudeSession" | "getFirstmateSessionFile">;
   firstmate: Pick<FirstmateAgent, "conversationBusy" | "releaseConversation" | "conversationHeld">;
   supervisor: Pick<CrewSupervisor, "sessions">;
-  placed: Pick<PlacedSessions, "deleteOutside" | "computers">;
+  placed: Pick<PlacedSessions, "deleteOutside" | "deleteLeftOutside" | "computers">;
   setAside: SavedOutsideDataOptions["setAside"];
   scheduleStore: Pick<ScheduleStore, "rewriteRuns">;
   inbox: Pick<InboxStore, "rewritePending">;
@@ -75,6 +75,7 @@ export function startHomeSavedOutsideData({
     },
     // A crewmate on a computer that runs work: replaced there, by that computer.
     placed: (record, due, files, filesOnly) => placed.deleteOutside(record, due, files, filesOnly),
+    left: (taskId, deviceId, due, files) => placed.deleteLeftOutside(taskId, deviceId, due, files),
     computers: () => placed.computers(),
     runs: { rewrite: (scrub) => scheduleStore.rewriteRuns(scrub) },
     inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },

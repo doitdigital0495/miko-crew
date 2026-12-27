@@ -238,6 +238,7 @@
   "devicesMoveProgramMissing": "Server {server} spouští program {program}, který počítač {computer} nemá. Nainstalujte ho tam, nebo po přesunu změňte příkaz serveru v Nastavení, v části Integrace.",
   "devicesMoveProject": "Váš projekt se balí a odesílá na počítač {computer}.",
   "devicesMoveProjects": "Balí se a odesílá projekt {index} z {count} na počítač {computer}.",
+  "devicesMoveQuotaNotQuiet": "Načítání stavu limitu včas neskončilo, a tak záznam nešlo bezpečně zkopírovat.",
   "devicesMoveReachAt": "Na adrese {address}: {why}.",
   "devicesMoveReachDeviceNone": "Zařízení {device} se k počítači {computer} nedostalo na žádné z adres, které by počítač předal vašim zařízením, takže se tam po přesunu možná nedostane k vašemu prvnímu důstojníkovi. „Přesunout teď“ přesun i tak spustí.",
   "devicesMoveReachDevices": "Počítač {computer} je ze zařízení {devices} dosažitelný, takže tam po přesunu bude dosažitelný i váš první důstojník.",

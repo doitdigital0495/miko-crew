@@ -50,6 +50,8 @@ export type HomeUsageFacts = {
   turnWords?(taskId: string, since: number, until: number): TurnWords | null;
   /** Takes a batch for the administrator's managed setup, kept until its collector accepts it. */
   keepReport?(signal: OtlpSignal, body: unknown): void;
+  /** The report's own tests lift the hold the app keeps (`USAGE_REPORT_NAMES_REQUESTS`). */
+  reportNamesRequests?: boolean;
   /**
    * The read-only record process the cost limit row counts its recent
    * task families in (docs/usage.md, "Off the main thread"); a host
@@ -92,6 +94,9 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
     firstmateTaskId: FIRSTMATE_USAGE_TASK_ID,
     ...(facts.turnWords ? { words: facts.turnWords } : {}),
     ...(facts.keepReport ? { keep: facts.keepReport } : {}),
+    ...(facts.reportNamesRequests === undefined
+      ? {}
+      : { namesRequests: facts.reportNamesRequests }),
   });
   // The report never costs a turn its cost limit or a window its event.
   const reporting = (run: () => void): void => {

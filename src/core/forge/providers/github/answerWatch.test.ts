@@ -547,8 +547,8 @@ describe("Preview of a watch in Settings", () => {
 
   it("refuses a read that is off, and reads nothing", async () => {
     const h = await setup();
-    h.integrations.configure("github", { actions: { read: false } });
-    await expect(preview(h, "number")).rejects.toThrow(/action read is off/);
+    h.integrations.configure("github", { actions: { list_pull_requests: false } });
+    await expect(preview(h, "number")).rejects.toThrow(/action list_pull_requests is off/);
     expect(h.reads).toHaveLength(0);
   });
 });
@@ -556,7 +556,7 @@ describe("Preview of a watch in Settings", () => {
 describe("a watch reads only what the person allows", () => {
   it("is a draft when the first mate saves a read that asks, and looks once the captain turns it on", async () => {
     const h = await setup();
-    h.integrations.setRule("github", "read", false);
+    h.integrations.setRule("github", "list_pull_requests", false);
     const saved = h.rule({}, { captainRequested: true });
     expect(saved.state).toBe("draft");
     await h.tick(3);
@@ -568,12 +568,12 @@ describe("a watch reads only what the person allows", () => {
 
   it("stops looking at a first mate's watch once its read asks, until the captain saves it", async () => {
     const h = await setup();
-    h.integrations.setRule("github", "read", true);
+    h.integrations.setRule("github", "list_pull_requests", true);
     const saved = h.rule({}, { captainRequested: true });
     expect(saved.state).toBe("enabled");
     await h.tick();
     expect(h.reads).toHaveLength(1);
-    h.integrations.setRule("github", "read", false);
+    h.integrations.setRule("github", "list_pull_requests", false);
     await h.tick(3);
     expect(h.reads).toHaveLength(1);
     // A From now on tick on a card saves the rule without showing its read.
@@ -588,8 +588,8 @@ describe("a watch reads only what the person allows", () => {
   it("refuses a watch on a read that is off, and never looks", async () => {
     const h = await setup();
     const saved = h.rule();
-    h.integrations.configure("github", { actions: { read: false } });
-    expect(() => h.rule({ fields: "number" })).toThrow(/action read is off/);
+    h.integrations.configure("github", { actions: { list_pull_requests: false } });
+    expect(() => h.rule({ fields: "number" })).toThrow(/action list_pull_requests is off/);
     await h.tick(3);
     expect(h.reads).toHaveLength(0);
     expect(h.store.get(saved.id)?.state).toBe("enabled");

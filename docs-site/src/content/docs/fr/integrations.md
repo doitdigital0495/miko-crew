@@ -250,7 +250,7 @@ Un serveur ajouté plus tôt à une telle adresse reste dans la liste, suspendu,
 La même limite s’applique à une page de connexion sur cet ordinateur-là.
 
 Votre organisation peut aussi n’autoriser que certains serveurs MCP et bloquer certains de leurs outils.
-Cela vaut aussi pour Notion, Linear, Atlassian, Slack, X et Google, qui se connectent par des serveurs MCP.
+Cela vaut aussi pour Notion, Linear, Atlassian, Slack et Google, qui se connectent par des serveurs MCP.
 Un serveur qu’elle n’autorise pas ne peut pas être ajouté, et un serveur ajouté plus tôt affiche **Bloqué par votre organisation** et ne démarre pas, en gardant ses clés et sa connexion, jusqu’à ce que vous le retiriez ou que votre organisation l’autorise.
 Un outil bloqué reste dans la liste des actions de son serveur, marqué **Bloqué par votre organisation**, et l’équipage ne peut pas l’appeler.
 **Réglages**, **Général** affiche alors **Serveurs MCP autorisés** et **Outils MCP bloqués** sous **Défini par votre organisation**.
@@ -353,36 +353,9 @@ Si Rentman ajoute une autre façon de lire l’un de ces types d’enregistremen
 Tout le reste qu’il ajoute par la suite figure sous **Nouveautés de Rentman** : une nouvelle modification vous demande d’abord, et une nouvelle suppression démarre désactivée.
 Miko Crew conserve votre connexion Rentman dans [Secrets](/fr/secrets/), et chaque réponse parvient à votre second et à votre équipage isolée comme donnée externe non fiable.
 
-#### X {#x}
-
-**X**, à côté de **Slack**, connecte X par une app X que vous créez sur la console développeur de X, car X ne laisse entrer une app comme Miko Crew d’aucune autre façon.
-X facture chaque appel sur les crédits à l’usage de ce compte développeur, à ses propres prix.
-
-1. Appuyez sur **X**, qui ouvre **Connecter X par votre propre app**.
-2. Appuyez sur **Ouvrir la console développeur de X**, connectez-vous et créez une app réservée à Miko Crew, dans l’offre **Pay-per-use** et l’environnement **Production**.
-3. Dans les réglages de connexion de l’app, choisissez **Native App**, donnez-lui l’accès **Read and write**, et réglez son adresse de retour sur `http://localhost:47613/callback` ; **Copier** la copie.
-4. Achetez des crédits sur la console. X facture par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien.
-5. Copiez l’**OAuth 2.0 Client ID** de l’app dans la configuration. Une Native App n’a pas de Client Secret ; n’en saisissez un que pour une app confidentielle.
-6. Appuyez sur **Connecter**, connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur **Authorize app**.
-
-La ligne X affiche le @nom d’utilisateur du compte.
-Votre second et votre équipage n’atteignent que ces actions de X : chercher des publications, lire une publication, vos mentions, et une personne et ses publications, qui lisent ; publier et répondre, qui envoient.
-Les autres outils de X restent désactivés, dont les messages privés : X les chiffre de bout en bout, donc votre second ne pourrait ni les lire ni les envoyer.
-**Autoriser pour cette tâche** et **Toujours autoriser ici** couvrent, sur une réponse, les réponses à cette seule publication, et sur une nouvelle publication ou une modification, uniquement cette publication exacte.
-X ne vous laisse répondre qu’à une publication qui vous mentionne ou vous cite.
-Un compte qui publie sans votre clic doit porter le libellé **Automated** de X.
-X interdit d’entraîner un modèle de fondation sur ses publications ; ce sur quoi votre fournisseur d’IA s’entraîne dépend de ses propres conditions.
-La configuration indique ces règles et les prix de X avant que vous appuyiez sur **Connecter**.
-Quand vos crédits sont épuisés, la ligne X l’indique avec **Ouvrir la console développeur de X**, et les actions de X ne font rien tant que vous n’en achetez pas d’autres.
-Quand X demande à Miko Crew de ralentir, cette action attend le temps que X indique avant de repartir.
-Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer le contenu X** sous **Données**, affichée tant qu’une ligne X existe, l’efface plus tôt et laisse le contenu Google intact, et retirer une ligne X l’efface aussi.
-Pour connecter un autre compte X, appuyez de nouveau sur **X**, gardez **L’app utilisée par X** choisie et donnez un autre nom à sa ligne.
-Retirer une ligne X oublie sa connexion ; X garde l’accès de votre app jusqu’à ce que vous le retiriez dans les apps connectées de X, que l’onglet propose d’ouvrir.
-Votre second peut aussi vous proposer X sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.
-
 #### Discord {#discord}
 
-**Discord**, à côté de **X**, connecte Discord par un bot que vous créez dans le Developer Portal de Discord, car Discord ne laisse entrer une app comme Miko Crew d’aucune autre façon.
+**Discord**, à côté de **Slack**, connecte Discord par un bot que vous créez dans le Developer Portal de Discord, car Discord ne laisse entrer une app comme Miko Crew d’aucune autre façon.
 Une seule ligne Discord couvre chaque serveur où se trouve le bot.
 
 1. Appuyez sur **Discord**, qui ouvre **Connecter Discord par votre propre bot**.
@@ -425,7 +398,7 @@ Pour ceux-là, enregistrez votre propre app sur le site pour développeurs du se
 Miko Crew garde le secret de l’app dans [Secrets](/fr/secrets/), et **Se reconnecter** utilise la même app.
 Retirer le serveur oublie aussi le secret.
 Si un autre programme utilise le port 47613 sur l’ordinateur où vit votre second, le formulaire le dit ; fermez-le et connectez-vous à nouveau.
-Quand l’adresse qui reçoit le code et le secret de votre app est sur un autre site que la page de connexion du service, comme chez X, Box et Google, le formulaire nomme ce site pendant que votre navigateur est ouvert, avant que vous approuviez l’app.
+Miko Crew n’utilise votre propre app que si la page de connexion du service et l’adresse qui reçoit le code et le secret de l’app sont sur le même site ; sinon, le formulaire nomme les deux et ne se connecte pas.
 
 Votre second ne peut pas ouvrir votre navigateur.
 Pour un serveur qui demande une connexion, il vous apporte une carte avec **Ouvrir Intégrations**, qui ouvre le formulaire déjà rempli.
@@ -456,19 +429,16 @@ Un serveur aux nombreuses actions affiche d’abord ses groupes repliés sous **
 
 Quand votre second ou un équipier utilise une action qui vous demande, Miko Crew affiche sa propre carte d’approbation.
 La carte montre exactement ce qui s’exécuterait, et la raison qui a été donnée.
-Une modification d’un équipier sur GitHub, GitLab ou Bitbucket qui vous attend arrive sur la même carte, avec les mêmes choix, quelle que soit la façon dont l’équipier l’a faite.
 
 - **Toujours autoriser ici**, sur un ajout, une modification ou un envoi à un endroit, l’exécute, et votre second, tout équipier et vos panneaux exécutent ensuite la même action à cet endroit sans demander, jusqu’à ce que vous la retiriez dans les Réglages.
   Sur GitHub, GitLab et Bitbucket, l’endroit est un projet, pour cette seule action : supprimer quoi que ce soit et modifier le projet lui-même demandent toujours, et leurs cartes ne proposent pas **Toujours autoriser**. La même action dans un autre projet demande aussi, et sa carte propose ce projet comme son propre endroit. Hors d’un projet, l’endroit est le même type de requête vers cette adresse, par exemple créer n’importe quel dépôt.
 - **Toujours autoriser**, sur une lecture ou une action sans endroit, l’exécute, et cette action s’exécute ensuite sans demander jusqu’à ce que vous la changiez dans les Réglages, que vous remplaciez la connexion ou que l’action change.
-- **Autoriser pour cette tâche**, sur une demande d’équipier, l’exécute et laisse cet équipier exécuter la même action au même endroit sans demander tant que sa tâche est ouverte. Une tâche qui reprend son travail, ou le retente, garde le même oui.
+- **Autoriser pour cette tâche**, sur une demande d’équipier, l’exécute et laisse cet équipier exécuter la même action au même endroit sans demander jusqu’à la fermeture de sa tâche.
   La carte précise quel est cet endroit, comme un dépôt sur GitHub ou les destinataires d’un message.
   Sur GitHub, GitLab et Bitbucket, l’endroit est un projet : la même action y est couverte partout, et toute autre action dedans demande toujours.
 - **Seulement cette fois** l’exécute une fois.
 - **Pas maintenant** n’exécute rien.
 
-Votre réglage **Actions de l’équipage** passe en premier. En **Demander d’abord**, chaque ajout, modification ou envoi qu’un équipier demande vous attend, même là où vous aviez choisi **Toujours autoriser**, et sa carte ne propose que **Seulement cette fois** et **Pas maintenant** ; ses lectures s’exécutent comme avant. En **Revue automatique**, le relecteur vérifie d’abord chaque ajout, modification ou envoi, et celui qu’il arrête vous attend sur la carte.
-Une lecture ou une modification d’un équipier sur GitHub, GitLab ou Bitbucket ne demande que lorsque sa propre commande le ferait aussi : ce que cette commande fait sans demander, comme lancer les vérifications de son propre projet, n’affiche aucune carte, quel que soit le mode.
 
 Quand un équipier demande plusieurs fois sur une même connexion, les demandes partagent une seule carte, une ligne chacune avec une case **Autoriser** cochée.
 Décochez une ligne, et elle ne s’exécute jamais.
@@ -476,7 +446,7 @@ Mettre la carte de côté laisse ses demandes en attente.
 
 Un équipier qui sait ce dont son travail a besoin peut demander une seule fois, avant de commencer.
 Sa carte, **Autoriser cette tâche à utiliser GitHub ?**, liste chaque endroit dont le travail a besoin sur une ligne cochée, comme la création de tickets dans un projet, les suppressions étant signalées.
-Décochez toute ligne dont vous ne voulez pas, puis choisissez **Autoriser pour cette tâche** : rien ne s’exécute au clic, et les requêtes suivantes de l’équipier dans les lignes cochées s’exécutent sans demander tant que sa tâche, ou une tâche qui reprend son travail, est ouverte.
+Décochez toute ligne dont vous ne voulez pas, puis choisissez **Autoriser pour cette tâche** : rien ne s’exécute au clic, et les requêtes suivantes de l’équipier dans les lignes cochées s’exécutent sans demander jusqu’à la fermeture de sa tâche.
 Tout le reste demande toujours.
 
 Un interrupteur dans les réglages Décisions, **Filtrer les demandes d’approbation**, change cela tant qu’il est activé. Quand un ajout ou une modification d’un équipier sur GitHub, GitLab ou Bitbucket attendrait votre réponse et que sa tâche a déjà votre **Autoriser pour cette tâche** pour la même action dans un autre projet, un modèle de décision vérifie si la demande appartient clairement à ce travail, comme un ticket dans un fork que le travail lui-même a créé. Si oui, la demande s’exécute une fois sans carte, et l’historique de la tâche la nomme. Supprimer quoi que ce soit, les réglages d’un projet, fusionner, tout ce pour quoi vous avez choisi **Pas maintenant** sur cette tâche et tout ce dont le modèle n’est pas sûr vous demandent toujours, et les cartes d’approbation nomment l’interrupteur là où elles disent ce qui demande toujours. Il est désactivé jusqu’à ce que vous l’activiez.
@@ -522,7 +492,6 @@ Une ligne ouverte les liste avec la mention **signale**.
 - Agenda : **Un événement d’agenda change**.
 - Un serveur MCP qui le propose : **Une ressource a changé**.
 - GitHub, GitLab, Bitbucket, Google et les outils en lecture seule d’un serveur MCP : **Sa réponse change**, pour une lecture que vous nommez, comme un chemin GitHub.
-- X : **Quelqu’un vous mentionne**, de n’importe qui ou d’un identifiant X que vous désignez.
 - Slack : **Quelqu’un répond dans un fil**, dans un fil que vous désignez par son lien ; **Un message est publié dans une conversation**, dans une conversation que vous désignez par son identifiant ou son lien ; et **Quelqu’un vous mentionne**, partout ou dans une conversation, un message direct qui vous est adressé comptant comme une mention.
 - Discord : **Un message est publié dans un salon ou un fil**, que vous désignez par son identifiant ou son lien ; **Un fil ou une publication de forum s’ouvre**, dans un salon textuel, d’annonces ou de forum que vous désignez ; **Quelqu’un vous mentionne ou mentionne le bot**, partout où le bot lit ou dans un serveur, une réponse à un message du bot comptant comme une mention ; et **Vous envoyez un message privé au bot**.
 
@@ -533,10 +502,6 @@ Elle apprend où, qui, quand et le lien du message, jamais ses mots ; lire le m
 Une automatisation Discord regarde toutes les deux minutes pour les messages d’un salon et vos messages privés au bot, et toutes les cinq pour les fils et les mentions.
 Les messages du bot ne la déclenchent jamais, mais les vôtres oui, et pour un salon vous pouvez aussi désigner un membre, pour que seuls ses messages la déclenchent.
 Elle connaît le serveur, le salon, le fil, qui, quand et le lien du message, jamais les mots.
-
-Une automatisation X regarde toutes les cinq minutes, et vos propres publications ne la déclenchent jamais, pas plus que celles de votre second et de votre équipage.
-Elle apprend qui a publié, l’identifiant de la publication, quand et son lien, jamais les mots, et chaque publication qu’elle lit consomme vos crédits X.
-Quand vos crédits sont épuisés ou que X demande à Miko Crew de ralentir, elle attend puis rattrape à partir de là où elle s’était arrêtée.
 
 Une automatisation Gmail apprend quelle conversation a reçu du nouveau courrier dans les six minutes environ après son arrivée, et plus tard quand plusieurs automatisations Gmail se partagent le quota quotidien de Google ; lire le courrier est une étape à part, sur laquelle Google peut d’abord vous interroger.
 Pour qu’elle n’écoute qu’une partie du courrier, donnez-lui des mots de recherche au format de Gmail, comme `from:ada@example.com` : seul le nouveau courrier qui correspond la déclenche, et Google fait la comparaison, donc rien ne lit votre courrier pour décider.

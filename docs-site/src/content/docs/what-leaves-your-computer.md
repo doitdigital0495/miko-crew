@@ -51,17 +51,6 @@ A sign-in you type for another computer goes to that computer once.
 The computer where your first mate lives keeps no copy.
 See [Your other computers](/your-other-computers/).
 
-## A card you share as a link
-
-When you press **Create link** or **Update link** in a card's Share panel, that card leaves for our share service, sealed on your computer with a key that is part of the link, so we cannot read it.
-It carries only what the panel showed you: what you hid stays hidden, and the thread, the task and attached files stay on your computer.
-Votes and notes on the page are sealed the same way, and your computer reads them back to show them on the card.
-**End link** deletes it all.
-See [Share a card as a link](/share-a-card/).
-
-A card's **⋯** menu can also ask our share service whether it takes card links, carrying nothing of the card.
-It never asks while an administrator's `disableCardSharing` policy is on; see [Manage Miko Crew in your organization](/manage-in-your-organization/).
-
 ## Integrations you connect
 
 An integration you connect in Settings → **Integrations**, such as Google, is reached with its own sign-in, which stays on the computer you signed in on.
@@ -85,8 +74,7 @@ Turn it off, or remove it, in the same place.
 
 If your Claude Code settings file or your shell sets up usage reporting for your company, as Claude Code's guide describes, Miko Crew sends the usage of all work done here to the same place.
 Claude's work goes as the records Claude Code itself would send there.
-Every other model's work goes under the same names, with its model, provider, reasoning level, tokens, estimated cost, whether your first mate or a crewmate did it, the kind of work, the `session.id` and `prompt.id` that group a turn's requests and your Claude Code sign-in's email, never your words, task titles or project names.
-A custom API's model goes under the **Provider name** in its **Name and price**, or else `anthropic` or `openai`, from the API protocol it speaks.
+Every other model's work goes under the same names, with its model, provider, tokens, estimated cost, whether your first mate or a crewmate did it, the kind of work and your Claude Code sign-in's email, never your words, task titles or project names.
 Settings → **Usage** names where it goes.
 If that place keeps turning your crew's usage away, or cannot be reached, that line says so instead.
 A setup your company's administrator manages for the whole computer reaches Claude Code directly, as it always did, and Miko Crew sends every other model's work there too, the same way.
@@ -104,7 +92,6 @@ Settings → **General** names that place under **Set by your organization**, an
 
 A reporting connection you add in Settings → **Intelligence** sends your crew's usage to the monitoring or tracing tool you name, such as Grafana, Datadog or Langfuse, once you save it.
 It sends the same records: timing, models, tokens and estimated cost, whether your first mate or a crewmate did the work and the kind of work, never task titles or project names.
-When **Which tool reads it** is **A tool that reads Claude Code’s own reports**, each request also carries its reasoning level and the `session.id` and `prompt.id` that group a turn's requests.
 Each record also carries your Claude Code sign-in email, when the computer where your first mate lives has one, so the tool can count your work per person.
 Your words go too only if you turn on **Send prompts and replies too**: the prompts your crew gets, its replies and what it gives its tools, with keys and passwords Miko Crew recognizes hidden first.
 A company's reporting setup never gets your words.
@@ -127,15 +114,15 @@ Administrators set it up as [Manage Miko Crew in your organization](/manage-in-y
 
 Miko Crew checks for a newer version every few hours, from the place its releases are published.
 That check sends no content of yours and no ID.
-The first check each day, and the first each month, also says that it is the first, so Infinitary Labs can count how many computers use Miko Crew.
-This happens whatever the **Diagnostics** switch says, and a copy installed with Homebrew does not send it.
+The first check each day, and the first each month, also says that it is the first, so the server that publishes the releases can count how many computers use Miko Crew.
+This happens whatever the **Diagnostics** switch says, and neither a Windows copy nor a copy installed with Homebrew sends it.
 It downloads a new version only when you choose to update.
 You can also press **Check for updates** yourself.
 See [Update and remove Miko Crew](/update-and-remove/).
 
 ## Shared panels and runbooks
 
-Miko Crew reads the public list of panels and runbooks people share, one file on GitHub, once a day, and again when you ask to add one.
+Miko Crew reads the public list of panels and runbooks people share, one file on GitHub, when you open it or ask to add one.
 The request is the same from every computer: it carries no account, no ID and no count, and nothing about you or your work.
 GitHub sees the internet address it comes from, as any website does.
 When you ask to add one from the list, its files come from its author's public repository on GitHub.
@@ -163,7 +150,7 @@ A Gemini key stays on your computer in [Secrets](/secrets/), and Miko Crew sends
 ## Diagnostics, the one switch that sends to us
 
 Settings → **General** → **Sharing** has the **Diagnostics** switch.
-It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, a card menu's question whether card links are open and a card you share as a link (above), and a report you send from your phone (below) reach us.
+It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, and a report you send from your phone (below) reach us.
 It is on unless you turn it off, and nothing in the app depends on it.
 
 On your first launch, a notice under the message box says what it sends, with **Turn off** and **OK**.
@@ -174,7 +161,6 @@ Diagnostics sends anonymous usage events:
 - the app opening,
 - your first mate finishing or failing a turn, with only the kind of failure,
 - how far first-time setup has come,
-- a card you share with **Create link**, with nothing of the card or the link,
 - and, from an iPhone, iPad or Android phone you added, the app opening, being set up, a message sent and a card answered.
 
 An Android phone also sends the quality level its crew scene settled at: full, light or lean.
@@ -203,7 +189,8 @@ See [Get help](/get-help/#send-feedback-from-the-app).
 
 ## A report you send from your phone
 
-On an iPhone, iPad or Android phone, **Report** tells Infinitary Labs that a model wrote something offensive or harmful.
+On an iPhone, iPad or Android phone, **Report** sends a note that a model wrote something offensive or harmful, to the same place as **Diagnostics**.
+A Miko Crew release has no such place built in, so nothing is sent unless one is set for the app.
 It sits in a card's top bar, and in the menu a long press on your first mate's reply opens.
 Before you press **Send report**, the sheet lists exactly what goes:
 

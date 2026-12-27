@@ -163,8 +163,12 @@ describe("the task hold owner across readers", () => {
       const held =
         shape.ends === "app" || shape.ends === "captain" || (shape.ends === "allowance" && open);
       const merge = held && shape.name !== "a check-back" && shape.name !== "the merge story";
-      expect(gateOwnerWords(record, () => true)?.owner, label).toBe(expectedOwner(c));
-      expect(Boolean(gateHoldWords(record, passed)), label).toBe(merge);
+      // The rule as upstream has it: the app's hold on started work is lifted here.
+      const lifted = { allowancePasses: true };
+      const closing = taskHolds(record, "close", lifted);
+      expect(gateOwnerWords(record, () => true, closing)?.owner, label).toBe(expectedOwner(c));
+      const merging = taskHolds(record, "merge", { passed, ...lifted });
+      expect(Boolean(gateHoldWords(record, passed, merging)), label).toBe(merge);
       expect(tasks.graph.flagsOf(record).held, label).toBe(held);
       expect(
         tasks.graph.listReady().some((row) => row.id === id),
@@ -191,7 +195,10 @@ describe("the task hold owner across readers", () => {
         expect(supervisor.hostOps.startRefusal(record, "tool"), label).toBeUndefined();
       }
       for (const action of ["close", "merge"] as const) {
-        const result = registered(action, taskHolds(record, action, { passed }));
+        const result = registered(
+          action,
+          taskHolds(record, action, { passed, allowancePasses: true }),
+        );
         expect(result.holds.length, label).toBe(
           Number(captainWait) + Number(action === "merge" ? merge : held),
         );
@@ -216,7 +223,7 @@ describe("the task hold owner across readers", () => {
             tasks.placement.setGate(id, shape.gate);
             seedDelivery(tasks, id, { ...record.delivery, override: undefined });
             expect(
-              taskHolds(changed, action, { passed }).holds.some(
+              taskHolds(changed, action, { passed, allowancePasses: true }).holds.some(
                 (next) => next.reason === hold.reason,
               ),
               `${label}, ${call}`,
@@ -344,6 +351,7 @@ describe("the task hold owner across readers", () => {
             registered(
               action,
               taskHolds(tasks.get(id) ?? record, action, {
+                allowancePasses: true,
                 waitingOn: () => tasks.graph.blockers(id),
               }),
             );

@@ -11,6 +11,7 @@ import {
 import type { StagedChangePresentation } from "@shared/changePresentation";
 import { wireRepairImpact } from "@shared/checkRepair";
 import { changesStoryAround, keepsCardTypefaces } from "@shared/contractFeatures";
+import { CREW_READS_CONVERSATION } from "@shared/crewReads";
 import { HOME } from "@shared/deviceNames";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { sqlRefusal } from "@shared/sql";
@@ -212,6 +213,8 @@ export function toolCallbacks(
       toolSignal,
     );
   const forwarded = forwardedCallbacks(send, asks.withDeadline);
+  // Held here too, so no home this computer is paired with can turn it on.
+  if (!CREW_READS_CONVERSATION) delete forwarded.onReadConversation;
   const media: PlacedMedia = {
     task: asks.task,
     tasks: options.tasks,
@@ -386,17 +389,24 @@ export function toolCallbacks(
         Promise.reject(new Error("tasks is not forwarded."))
       );
     },
-    onReadConversation: (input, signal) => {
-      if (!listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS))
-        // i18n-exempt: served to the crewmate as a tool error
-        throw new Error(
-          `${HOME.the} runs an older Miko Crew that cannot read the captain's conversation. Update Miko Crew there, or ask the first mate with report --needs-firstmate what the captain said.`,
-        );
-      return (
-        forwarded.onReadConversation?.(input, signal) ??
-        Promise.reject(new Error("conversation is not forwarded."))
-      );
-    },
+    ...(CREW_READS_CONVERSATION
+      ? {
+          onReadConversation: (
+            input: Parameters<NonNullable<typeof forwarded.onReadConversation>>[0],
+            signal?: AbortSignal,
+          ) => {
+            if (!listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS))
+              // i18n-exempt: served to the crewmate as a tool error
+              throw new Error(
+                `${HOME.the} runs an older Miko Crew that cannot read the captain's conversation. Update Miko Crew there, or ask the first mate with report --needs-firstmate what the captain said.`,
+              );
+            return (
+              forwarded.onReadConversation?.(input, signal) ??
+              Promise.reject(new Error("conversation is not forwarded."))
+            );
+          },
+        }
+      : {}),
     onFollowup: (input, signal) => {
       // An older home drops these fields and would file an ordinary follow-up; a newer
       // one judges them itself, refusing them from any task but an unsafe data reader.

@@ -36,7 +36,7 @@ import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
-import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
+import { RestingTaskFiles, startRestingTaskFiles } from "../tasks/restingTaskFiles";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
 import { ComputerBrowsers, type ComputerBrowsersOptions } from "./browsers";
@@ -584,8 +584,7 @@ export async function startConversations(options: {
     ...copies.restingFiles(),
     now: ticker.now,
   });
-  void restingTaskFiles.settle();
-  ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
+  startRestingTaskFiles(restingTaskFiles, ticker);
   return {
     host: held,
     ...(browsers ? { browsers } : {}),

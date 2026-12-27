@@ -4,17 +4,15 @@
       "id": "settings-community-tab",
       "kind": "feature",
       "area": "settings",
-      "title": "Settings has a Community tab with GitHub, Discord and X",
-      "body": "Community, in Settings, opens the project's GitHub page, its Discord and its account on X in your browser. The GitHub row asks for a star, which you give on GitHub yourself, and once your GitHub sign-in shows one it says so quietly. Open Community in command search takes you there.",
-      "picture": {
-        "dark": "settings-community-tab-dark.webp",
-        "light": "settings-community-tab-light.webp",
-        "alt": "Settings open on Community: three rows, Miko Crew on GitHub asking for a star, Discord and X, each with an Open button."
-      },
-      "docsSite": ["settings"],
+      "title": "Settings has a Community tab for the project on GitHub",
+      "body": "Community, in Settings, opens the project's GitHub page in your browser, where you can give it a star yourself. Open Community in command search takes you there.",
+      "docsSite": [
+        "settings"
+      ],
       "provenance": {
         "origin": "change"
-      }
+      },
+      "noPicture": "The picture taken for this change shows Discord and X rows, which this build does not show."
     }
   ],
   "exclusions": []

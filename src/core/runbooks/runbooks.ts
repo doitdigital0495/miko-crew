@@ -206,6 +206,7 @@ export class Runbooks {
   private readonly bundled: Entry[];
   /** Who hears that a switch, a copy or a turned-on built-in may have changed what is on. */
   private readonly listeners = new Set<() => void>();
+  private pressed: ReadonlySet<string> = new Set();
   /**
    * The last scan of the added and personal folders, with the added folders
    * it read, which the reads the core asks on its own answer from: the
@@ -690,7 +691,13 @@ export class Runbooks {
       if (projects.length > 0) throw new Error(offerInUse(offer, projects));
     }
     this.settings.setRunbookStates(states);
-    this.changed();
+    // The person's own switch: the press for the rules the runbook holds now.
+    this.pressed = enabled ? new Set([entry.manifest.replaces ?? id]) : new Set();
+    try {
+      this.changed();
+    } finally {
+      this.pressed = new Set();
+    }
     return this.list();
   }
   /**
@@ -1092,10 +1099,14 @@ export class Runbooks {
    */
   rules(): {
     serving: Map<string, { name: string; builtin: boolean }>;
-    rules: { id: string; runbook: string; rule: RunbookRule }[];
+    rules: { id: string; runbook: string; rule: RunbookRule; personal: boolean }[];
+    pressed: ReadonlySet<string>;
   } {
     const serving = new Map<string, { name: string; builtin: boolean }>();
-    const rules = new Map<string, { id: string; runbook: string; rule: RunbookRule }>();
+    const rules = new Map<
+      string,
+      { id: string; runbook: string; rule: RunbookRule; personal: boolean }
+    >();
     const heartbeat = this.bundled.find(({ manifest }) => manifest.id === HEARTBEAT_RULE_ID);
     for (const entry of this.enabled(true)) {
       if (entry.source !== "builtin" && entry.source !== "personal") continue;
@@ -1112,10 +1123,11 @@ export class Runbooks {
           : [];
       for (const rule of [...own, ...older]) {
         const id = runbookRuleId(lineage, rule.key);
-        if (!rules.has(id)) rules.set(id, { id, runbook: lineage, rule });
+        const personal = entry.source === "personal" && own.includes(rule);
+        if (!rules.has(id)) rules.set(id, { id, runbook: lineage, rule, personal });
       }
     }
-    return { serving, rules: [...rules.values()] };
+    return { serving, rules: [...rules.values()], pressed: this.pressed };
   }
   /**
    * Every host wake an enabled runbook asks for (docs/runbooks.md,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TaskGate } from "../storage/taskRecords";
+import { taskHolds } from "../tasks/taskHolds";
 import { gateHoldWords } from "./settleService";
 
 /**
@@ -123,10 +124,28 @@ describe("a gate on the task holds a merge the captain did not click", () => {
     const cases = STATUSES.flatMap((status) => SHAPES.map((shape) => ({ status, shape })));
     expect(cases).toHaveLength(24);
     const wrong = cases.flatMap((c) => {
-      const held = gateHoldWords(recordOf(c), new Set([STORY_NOTE]));
+      const passed = new Set([STORY_NOTE]);
+      // The rule as upstream has it: the app's hold on started work is lifted here.
+      const reading = taskHolds(recordOf(c), "merge", { passed, allowancePasses: true });
+      const held = gateHoldWords(recordOf(c), passed, reading);
       const want = expectedWords(c);
       return held === want ? [] : [`${c.status}, ${c.shape.name}: held ${held}, want ${want}`];
     });
     expect(wrong).toEqual([]);
+  });
+});
+
+describe("the hold the app keeps on started work", () => {
+  it("still holds an allowance gate saved on it, for the merge and the close", () => {
+    const record = {
+      status: "active" as const,
+      gate: { kind: "quota-reset" as const, ref: "bucket:high" },
+      delivery: null,
+    };
+    expect(gateHoldWords(record, new Set())).toBeDefined();
+    for (const action of ["merge", "close"] as const)
+      expect(taskHolds(record, action).holds).toMatchObject([
+        { kind: "decisions", endedBy: "captain", calls: ["override.decisions"] },
+      ]);
   });
 });

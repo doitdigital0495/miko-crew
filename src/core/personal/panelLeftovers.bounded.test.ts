@@ -2,13 +2,16 @@ import { cpSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs"
 import { join } from "node:path";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { X_DATA_FENCE } from "@shared/x";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openInMemoryDatabase } from "../storage/db";
 import { draftSlice } from "./draftSlices";
 import { PanelKeptFiles } from "./panelKeptFiles";
 import { PanelOutsideData } from "./panelOutsideData";
 import { PersonalStore } from "./personalStore";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-18744: "Google or X content past its days, or deleted by the person,

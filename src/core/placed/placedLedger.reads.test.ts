@@ -25,7 +25,7 @@ function largestRead(): number {
   return Math.max(0, ...sizes);
 }
 
-it("finds which calls were answered without taking the whole file in one read", () => {
+it("finds which calls were answered without taking the whole file in one read", async () => {
   const dir = scratchDir("placed-ledger-reads-");
   const calls = join(dir, "calls.jsonl");
   const line = (index: number): CallLine => ({
@@ -45,12 +45,14 @@ it("finds which calls were answered without taking the whole file in one read", 
   expect(first).toBeGreaterThan(0);
   expect(first).toBeLessThan(size / 2);
 
-  ledger.reread();
+  // As retention does after it replaced a line: the file is read again.
+  await ledger.rewriteCalls(async () => 1);
+  largestRead();
   expect(ledger.answered("read-new")).toBeUndefined();
   const again = largestRead();
   expect(again).toBeGreaterThan(0);
   expect(again).toBeLessThan(size / 2);
 
   // The first and last answer, and one that lies across two pieces, are all known.
-  for (const each of kept) expect(ledger.answered(each.callId)).toEqual(each);
+  for (const each of kept) expect(await ledger.answered(each.callId)).toEqual(each);
 });

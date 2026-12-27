@@ -215,6 +215,12 @@ jobs:
   linux:
     name: Manual request · Linux packages
     needs: [resolve, notes]
+    # A caller grants what every called job asks, its status-posting one too,
+    # which only a by-hand linux-packages run starts.
+    permissions:
+      contents: read
+      actions: read
+      statuses: write
     uses: ./.github/workflows/linux-packages.yml
     with:
       trigger: Manual request
@@ -449,8 +455,11 @@ jobs:
     name: Manual request · Android checks
     needs: [resolve]
     uses: ./.github/workflows/android.yml
+    # A caller grants what every called job asks; android.yml's request-replacing
+    # job, which asks to cancel runs, starts only in a run of its own.
     permissions:
       contents: read
+      actions: write
     with:
       trigger: Manual request
       ref: ${{ needs.resolve.outputs.source_commit }}

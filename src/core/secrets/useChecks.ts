@@ -5,6 +5,7 @@ import { secretAllowsWhere } from "./approvalCard";
 import type { Authority, Evaluation, ProtectedAuthority } from "./authority";
 import {
   copiedSlots,
+  elsewhereInCopy,
   elsewhereOperations,
   type PreparedRecipient,
   prepareRecipient,
@@ -23,6 +24,7 @@ import {
 } from "./requests";
 import type { TaskUse } from "./taskUses";
 import type { SecretVault, VaultEntry } from "./vault";
+import type { WiderTaskUse } from "./widerTaskUses";
 
 type Ready = { vault: SecretVault; authority: ProtectedAuthority };
 
@@ -54,14 +56,15 @@ export class UseChecks {
         ready: Ready,
         refs: string[],
         operations: string | readonly string[],
+        run?: { asker?: UseAsker; computer?: string; inCopy: boolean },
       ) => Evaluation;
       allowanceFor: (
         ready: Ready,
         asker: UseAsker | undefined,
         entries: VaultEntry[],
-        recipient: Pick<PreparedRecipient, "facts" | "operations">,
+        recipient: Pick<PreparedRecipient, "facts" | "operations" | "inCopy">,
         computer: string | undefined,
-      ) => TaskUse | undefined;
+      ) => TaskUse | WiderTaskUse | undefined;
     },
   ) {}
 
@@ -102,7 +105,10 @@ export class UseChecks {
       if ("refused" in recipient) return { problem: recipient.refused };
       const { facts } = recipient;
       const refs = entries.map((entry) => entry.ref);
-      const evaluated = this.host.evaluate(ready, refs, recipient.operations);
+      const evaluated = this.host.evaluate(ready, refs, recipient.operations, {
+        asker,
+        inCopy: recipient.inCopy === true,
+      });
       const saved = evaluated.effect;
       // A run the asking task's allowance covers answers allow, as its use runs with no card.
       const covered =
@@ -166,15 +172,17 @@ export class UseChecks {
     });
     if (!input) return { problem: "unavailable" };
     const refs = [...new Set(Object.values(input.env))].sort();
-    const entries: VaultEntry[] = [];
-    for (const ref of refs) {
-      const entry = await ready.vault.entry(ref);
-      if (!entry?.discoverable) return { problem: "secret" };
-      entries.push(entry);
-    }
+    // Vault values and linked credentials alike.
+    const entries = await this.host.crewEntries(ready, input.env);
+    if (!entries) return { problem: "secret" };
     const place = asker ? this.host.options.placedCopy?.(asker.task, computer.id) : undefined;
     const { operations } = elsewhereOperations(computer.id, facts, place, checkedAgain);
-    const evaluated = this.host.evaluate(ready, refs, operations);
+    const inCopy = elsewhereInCopy(facts, place);
+    const evaluated = this.host.evaluate(ready, refs, operations, {
+      asker,
+      computer: computer.id,
+      inCopy,
+    });
     const decision = evaluated.effect;
     // A run the setting allows runs in place there, where that computer binds one so.
     if (evaluated.allowedBy === "setting")
@@ -186,7 +194,7 @@ export class UseChecks {
     if (
       decision === "ask" &&
       computer.inPlace &&
-      this.host.allowanceFor(ready, asker, entries, { facts, operations }, computer.id)
+      this.host.allowanceFor(ready, asker, entries, { facts, operations, inCopy }, computer.id)
     )
       return { decision: "allow", inPlace: true, allowedBy: "task" };
     // The card offers Allow for this task as `offerUse` decides it.

@@ -8,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { invokeContract } from "@shared/ipc";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AT_FIRST_LAUNCH, fakeHost, serveConnection } from "../../tests/helpers/bootedCore";
 import { type ConnectionClient, connectClient } from "../../tests/helpers/connectionClient";
@@ -24,6 +25,15 @@ import { appPathsFor } from "./paths";
 import { folderLinkType } from "./platform";
 import { openDatabase } from "./storage/db";
 import { SettingsStore } from "./storage/settingsStore";
+
+// These channels are held at the first mate's own computer (docs/fork-brand.md); this file tests
+// what a paired view does with them, so it opens them here.
+for (const channel of [
+  "miko:home-login:set",
+  "miko:settings:panels:set",
+  "miko:plugins:off-panels",
+] as const)
+  Object.assign(invokeContract[channel], { reach: "views" });
 
 // docs/view.md, Settings on a view: the command has no window, not even for recovery.
 describe("a paired window controls the first mate's settings after a safe-mode boot", () => {

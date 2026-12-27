@@ -7,6 +7,8 @@ import { hostEnv } from "../hostEnv";
 import type { IntegrationBinding } from "./binding";
 import { INFINITARY_COMMAND } from "./commandWords";
 import {
+  bankIntegration,
+  clickupIntegration,
   discordIntegration,
   forgeHostIntegration,
   githubIntegration,
@@ -17,6 +19,9 @@ import {
   mcpIntegration,
   standInIntegration,
 } from "./index";
+import { eboekhoudenIntegration } from "./providers/eboekhouden/eboekhoudenIntegration";
+import { standInOnePasswordClient } from "./providers/onepassword/client";
+import { onePasswordIntegration } from "./providers/onepassword/onepasswordIntegration";
 
 /**
  * The repo rule of INF-14501's approved plan, part 1: a new integration
@@ -68,6 +73,36 @@ function registered(): Record<IntegrationKind, IntegrationBinding> {
       now: Date.now,
       changed: () => {},
     }),
+    bank: bankIntegration({
+      root: join(root, "integrations"),
+      keys: integrationKeys().keys,
+      baseUrl: "http://127.0.0.1:1",
+      allowLoopbackBaseUrl: true,
+      now: Date.now,
+      changed: () => {},
+    }),
+    clickup: clickupIntegration({
+      root: join(root, "integrations"),
+      keys: integrationKeys().keys,
+      now: Date.now,
+      changed: () => {},
+    }),
+    eboekhouden: eboekhoudenIntegration({
+      root: join(root, "integrations"),
+      keys: integrationKeys().keys,
+      baseUrl: "http://127.0.0.1:1",
+      allowLoopbackBaseUrl: true,
+      now: Date.now,
+      changed: () => {},
+    }),
+    onepassword: onePasswordIntegration({
+      root: join(root, "integrations"),
+      keys: integrationKeys().keys,
+      client: standInOnePasswordClient(join(root, "op.json")),
+      connectionRef: () => undefined,
+      forgetLinks: async () => [],
+      changed: () => {},
+    }),
     discord: discordIntegration({
       root: join(root, "integrations"),
       keys: integrationKeys().keys,
@@ -113,8 +148,8 @@ describe("every integration takes several accounts unless its binding says why n
     const held = Object.values(registered())
       .filter((binding) => binding.one)
       .map((binding) => binding.kind);
-    // Only the inbox and the stand-in hold one for good (the approved plan's part 1);
+    // Only the inbox, the stand-in and Miko's 1Password hold one for good;
     // Google's and GitHub's accounts each got a sign-in of their own in its parts 2 and 3.
-    expect(held.sort()).toEqual(["inbox", "stand-in"]);
+    expect(held.sort()).toEqual(["inbox", "onepassword", "stand-in"]);
   });
 });

@@ -64,6 +64,11 @@ export const HAND_WRITTEN: readonly {
     why: "recorded sessions, whose cards the hand-made labels name by a hash of their words",
     sealed: true,
   },
+  {
+    path: /^tests\/fixtures\/merge\//,
+    why: "recorded merge cases, frozen in a manifest by a hash of their words",
+    sealed: true,
+  },
 ];
 
 export const KEPT: readonly KeptName[] = [
@@ -128,7 +133,7 @@ export const KEPT: readonly KeptName[] = [
     until: "own-services",
   },
   {
-    match: /(com|app)[./]getinfinitary([./](app|infinitary|installation|debug)\b)?|Lcom\/getinfinitary\/app/g,
+    match: /(com|app)(\\.|[./])getinfinitary([./](app|infinitary|installation|debug)\b)?|Lcom\/getinfinitary\/app/g,
     why: "the app ids, and the Android package named after its id",
     until: "hidden-names",
   },

@@ -402,16 +402,25 @@ export class TaskEventStore {
    * The newest report's time and the work wait its data stored, as JSON
    * text, without its words, which run to thousands of characters. Data
    * that is not valid JSON stores no wait, as `fromRow` reads it.
+   *
+   * `batched` answers from a read of many tasks (null: never reported;
+   * undefined: not in it). It is asked only when no kept presentation read
+   * holds this task, so a pass where little changed reads no other task.
    */
-  newestReportWait(taskId: string): ReportWait | undefined {
-    return presentationRead(this.db, "task_events", taskId, "reportWait", () =>
-      prepared(
+  newestReportWait(
+    taskId: string,
+    batched?: () => ReportWait | null | undefined,
+  ): ReportWait | undefined {
+    return presentationRead(this.db, "task_events", taskId, "reportWait", () => {
+      const known = batched?.();
+      if (known !== undefined) return known ?? undefined;
+      return prepared(
         this.db,
         // i18n-exempt: a SQL statement, read by the database and never by a person
         `SELECT at, CASE WHEN json_valid(data_json) THEN data_json -> '$.workWait' END AS workWait
        FROM task_events WHERE task_id = ? AND kind = 'report' ORDER BY at DESC, id DESC LIMIT 1`,
-      ).get(taskId),
-    ) as ReportWait | undefined;
+      ).get(taskId);
+    }) as ReportWait | undefined;
   }
 
   /**

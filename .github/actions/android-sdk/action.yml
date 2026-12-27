@@ -21,7 +21,7 @@ runs:
         {
           echo "root=$ANDROID_HOME"
           echo "paths<<PATHS"
-          for folder in build-tools/37.0.0 platform-tools platforms/android-36 emulator system-images/android-36 licenses; do
+          for folder in build-tools/37.0.0 platform-tools platforms/android-36 platforms/android-29 emulator system-images/android-36 system-images/android-29 licenses; do
             echo "$ANDROID_HOME/$folder"
           done
           echo PATHS
@@ -29,7 +29,7 @@ runs:
         # The hosted image's SDK belongs to root, and the cache's tar, run as this user, cannot set the modes and times
         # of folders it does not own, which fails the restore even on a hit (run 51205859448). The folders the packages
         # install become this user's, as the packages' own install would leave them.
-        for folder in build-tools/37.0.0 platform-tools platforms/android-36 emulator system-images/android-36 licenses; do
+        for folder in build-tools/37.0.0 platform-tools platforms/android-36 platforms/android-29 emulator system-images/android-36 system-images/android-29 licenses; do
           if [ -e "$ANDROID_HOME/$folder" ]; then sudo chown -R "$(id -u):$(id -g)" "$ANDROID_HOME/$folder"; fi
         done
     - id: cached

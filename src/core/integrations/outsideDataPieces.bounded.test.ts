@@ -6,6 +6,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./outsideDataFiles";
 
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
+
 /**
  * A pass over words from outside reads a saved file a piece at a time, and a
  * visit tried again skips the files it already found clear (INF-17642: "The

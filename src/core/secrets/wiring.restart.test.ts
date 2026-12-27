@@ -262,7 +262,8 @@ describe("Secrets cards across a restart", () => {
     const decision = async (task: string) =>
       (await after.secrets.commandFor({ task }).check(use)) as unknown;
     expect(await decision("stream")).toMatchObject({ decision: "ask" });
-    expect(await decision("steady")).toMatchObject({ decision: "allow", allowedBy: "task" });
+    // Miko Crew keeps no allowance across a restart, the open task's included.
+    expect(await decision("steady")).toMatchObject({ decision: "ask" });
   });
 });
 

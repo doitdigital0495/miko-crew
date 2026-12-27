@@ -192,8 +192,8 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   expect(keptHere).toEqual(expect.arrayContaining([SECRET.ref, signIn, linked]));
   /**
    * A calendar broker that adds a meeting: not a read, so its card offers
-   * Always allow. Both homes register the same one, so the secret set to
-   * Always allowed here would cover its uses there if the move carried it.
+   * Always allow. Both homes register the same one, so a decision saved
+   * here would match its uses there.
    */
   const addingBroker = (app: LaunchedApp["app"]) =>
     app.evaluate(async (_electron, ref) => {
@@ -245,7 +245,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
       ).secretsJourney.core.services.secrets.view();
       return view.uses.find((one) => one.request === request)?.state;
     }, request);
-  // Always allow on adding a meeting sets the secret to Always allowed here, which never crosses (INF-15946's plan, part 1).
+  // A decision saved here, Always allow on adding a meeting, which never crosses.
   await addingBroker(pro.app);
   const savedHere = await brokered(pro.app, "add-before-move", "calendar-add");
   expect(savedHere.state).toBe("waiting");
@@ -258,16 +258,16 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   await runFromSearch(pro.app, pro.page, "focus.card-actions");
   await pressKey(adding.getByRole("button", { name: SECRETS_WORDS.always, exact: true }), "Enter");
   await expect.poll(() => useState(pro.app, savedHere.request)).toBe("completed");
-  // The use runs before the setting is saved, so its completion does not mean it is kept yet.
+  // The use runs before its Always allow is saved, so its completion does not mean the rule is kept yet.
   await expect
     .poll(() =>
       pro.app.evaluate(
         async () =>
           (await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view())
-            .alwaysAllowed,
+            .rules.length,
       ),
     )
-    .toEqual([SECRET.ref]);
+    .toBe(1);
 
   // A phone approves Secrets uses here, enrolled through the code card.
   await pro.app.evaluate(async (_electron, { device, label, key }) => {

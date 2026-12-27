@@ -2922,7 +2922,7 @@
     <string name="integrationsAheadExact">对 %1$s 的同类请求</string>
     <string name="integrationsAheadExample">示例请求</string>
     <string name="integrationsAheadNeeds">这项工作需要</string>
-    <string name="integrationsAheadNote">你的同意涵盖此任务及接手其工作的任何任务中已勾选的各行。其他任何操作仍会询问。</string>
+    <string name="integrationsAheadNote">你的同意涵盖已勾选的各行，直到此任务关闭。其他任何操作仍会询问。</string>
     <string name="integrationsAheadTitle">允许此任务使用 %1$s 吗？</string>
     <string name="integrationsAskAddOrChange">添加或更改 %1$s</string>
     <string name="integrationsAskAlways">始终允许</string>
@@ -3609,6 +3609,12 @@
     <string name="integrationsMcpKeyLocked">机密已锁定。请在设置 → 机密中解锁。</string>
     <string name="integrationsMcpKeyNotReady">Miko Crew 尚未完成启动。请重试。</string>
     <string name="integrationsMcpKeyUnreadable">暂时无法读取机密。请重试；如果一直这样，请打开设置 → 机密。</string>
+    <string name="integrationsMcpKeysCancelled">%1$s 没有启动：在拿到密钥之前，启动已被取消。</string>
+    <string name="integrationsMcpKeysChanged">%1$s 没有启动：等待期间某个密钥或你的决定发生了变化。请重试。</string>
+    <string name="integrationsMcpKeysDenied">你没有允许 %1$s 使用它的密钥，所以它没有启动。</string>
+    <string name="integrationsMcpKeysExpired">%1$s 没有启动：是否允许它使用密钥一直无人回答。</string>
+    <string name="integrationsMcpKeysNoSecrets">%1$s 将密钥保存在“密钥”中，此电脑不提供该功能，因此无法在这里启动。</string>
+    <string name="integrationsMcpKeysUnavailable">%1$s 无法取得密钥：%2$s</string>
     <string name="integrationsMcpLoopbackRule">你的组织的策略只通过 localhost 或 127.0.0.1 连接这台电脑上的 MCP 服务器，并且地址里要写明 1024 到 65535 之间的端口。</string>
     <string name="integrationsMcpLoopbackSignIn">服务器在 %1$s 的登录位于这台电脑上，你的组织的策略只通过 localhost 或 127.0.0.1 连接它，并且地址里要写明 1024 到 65535 之间的端口。</string>
     <string name="integrationsMcpNameTooLong">名称最多 %1$s 个字符。</string>
@@ -3624,6 +3630,7 @@
     <string name="integrationsMcpOwnAppCopy">拷贝</string>
     <string name="integrationsMcpOwnAppHint">适用于不允许应用自行注册的服务器。在那里用这个返回地址注册一个应用，然后输入它的 ID，有密钥的话也输入密钥。Miko Crew 会把密钥保存在机密中。</string>
     <string name="integrationsMcpOwnAppId">应用 ID</string>
+    <string name="integrationsMcpOwnAppOtherSite">%1$s 的登录页面在 %2$s，但它的文档会把你应用的代码和密钥发送到另一个站点 %3$s。对于跨站点的登录，Miko Crew 不使用你自己的应用。</string>
     <string name="integrationsMcpOwnAppReturn">返回地址</string>
     <string name="integrationsMcpOwnAppSecret">应用密钥（如有）</string>
     <string name="integrationsMcpOwnAppTokenAt">你应用的代码和密钥会发送到 %1$s。</string>
@@ -3809,14 +3816,14 @@
     <string name="integrationsXSetupTitle">通过你自己的应用连接 X</string>
     <string name="integrationsXSetupTraining">X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。</string>
     <string name="integrationsXSetupWhichApp">X 应用</string>
-    <string name="keptChecks">你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会再问你一次；如果没有改变，检查通过后就会合并。</string>
-    <string name="keptChecksFailed">你的合并在等待修复：检查未通过。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会用一张新卡片再问你一次；如果没有改变，检查通过后你的合并就会执行。</string>
+    <string name="keptChecks">你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并，否则它的船员会再问你一次；如果没有改变，检查通过后就会合并。</string>
+    <string name="keptChecksFailed">你的合并在等待修复：检查未通过。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并，否则它的船员会用一张新卡片再问你一次；如果没有改变，检查通过后你的合并就会执行。</string>
     <string name="keptConflict">暂时无法合并：它与项目中较新的工作有冲突。你的合并已保留，等它的船员将它更新到最新且检查通过后就会执行。</string>
     <string name="keptDraft">暂时无法合并：它的拉取请求还是草稿。你的合并已保留，等它可供审查后就会执行。</string>
     <string name="keptEndedApprovalApp">应用保留的合并批准</string>
     <string name="keptEndedApprovalYours">你保留的合并批准</string>
     <string name="keptEndedChanged">%1$s已结束：%2$s。新的合并卡片由你决定。</string>
-    <string name="keptEndedChangedDirections">%1$s已结束：%2$s。除非你的某条长期指示适用，新的合并卡片会询问你。</string>
+    <string name="keptEndedChangedDirections">%1$s已结束：%2$s。新的合并卡片由你决定。</string>
     <string name="keptEndedChangedSelf">%1$s已结束：%2$s。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。</string>
     <string name="keptEndedReasonAssessedChanged">另一名船员发现修复改变了已批准的工作</string>
     <string name="keptEndedReasonAssessedFailed">另一名船员对修复的核查没有完成</string>
@@ -3829,7 +3836,7 @@
     <string name="keptHostRemoved">暂时无法合并：%1$s 没有合并这个版本，并把它移出了你项目的合并队列。你的合并已保留。它的船员修复后的版本会再次进入队列。</string>
     <string name="keptOpenWork">暂时无法合并：%1$s。你的合并已保留，等那项工作关闭后就会执行。</string>
     <string name="keptOpenWorkChecks">暂时无法合并：%1$s，而且检查尚未全部通过。你的合并已保留，等那项工作关闭且检查通过后就会执行。</string>
-    <string name="keptOpenWorkChecksFailed">暂时无法合并：%1$s，而且检查未通过。你的合并已保留。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会用一张新卡片再问你一次；如果没有改变，等那项工作关闭且检查通过后你的合并就会执行。</string>
+    <string name="keptOpenWorkChecksFailed">暂时无法合并：%1$s，而且检查未通过。你的合并已保留。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并，否则它的船员会用一张新卡片再问你一次；如果没有改变，等那项工作关闭且检查通过后你的合并就会执行。</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="other">它的部分 %2$s 仍未完成</item>
     </plurals>
@@ -7111,9 +7118,10 @@
         <item quantity="other">允许 %1$s 分钟</item>
     </plurals>
     <string name="secretsAllowTask">在此任务中允许</string>
-    <string name="secretsApprovalAllowed">已允许。这次运行的机密现在为“始终允许”。</string>
-    <string name="secretsApprovalAlways">任何程序、任何任务、你的任何电脑，直到你在设置中关闭</string>
-    <string name="secretsApprovalAlwaysCap">“始终允许”适合设有支出上限的密钥。</string>
+    <string name="secretsApprovalAllowed">已允许。这次完全相同的运行现在是一个已保存的决定。</string>
+    <string name="secretsApprovalAlways">完全相同的这次运行，来自任何任务，直到在设置中移除</string>
+    <string name="secretsApprovalAlwaysOn">%1$s 上完全相同的这次运行，来自任何任务，直到在设置中移除</string>
+    <string name="secretsApprovalAlwaysProject">此项目中完全相同的这次运行，在你的任何一台电脑上，来自任何任务，直到在设置中移除</string>
     <string name="secretsApprovalAskedApp">由 Miko Crew 自己提出，而不是某个任务。</string>
     <string name="secretsApprovalCannotConfirm">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。在 Linux 上，.deb 或 .rpm 安装包会安装这项确认；AppImage 无法安装。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。你的 Windows 帐户没有密码：请在 Windows 设置、帐户、登录选项中设置一个。</string>
@@ -7121,7 +7129,7 @@
     <string name="secretsApprovalChecked">检查过的全部内容</string>
     <string name="secretsApprovalComputer">所在电脑</string>
     <string name="secretsApprovalConfirm">每次允许都会要求你的指纹或密码。</string>
-    <string name="secretsApprovalConfirmAlways">现在允许 Miko Crew 中显示的这次机密使用，并将其机密设为对任何程序“始终允许”。</string>
+    <string name="secretsApprovalConfirmAlways">允许 Miko Crew 中显示的这次机密使用，现在以及之后每次再被请求时。</string>
     <string name="secretsApprovalConfirmElsewhere">这台电脑无法确认是你本人，请在 %1$s 上允许。</string>
     <string name="secretsApprovalConfirmOnce">允许一次 Miko Crew 中显示的这次机密使用。</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -7142,12 +7150,12 @@
     </plurals>
     <string name="secretsApprovalNamedOne">机密 %1$s</string>
     <string name="secretsApprovalNamedTwo">机密 %1$s 和 %2$s</string>
-    <string name="secretsApprovalNever">允许会批准这次运行，以及船员理由中点名的测试（如有）；从不批准其他任何操作，例如部署或发送内容。</string>
-    <string name="secretsApprovalNotKept">这次运行已允许，但由于你的决定在运行期间有变，其机密没有设为“始终允许”。其他都没有变。</string>
-    <string name="secretsApprovalNotKeptLate">这次运行已允许，但由于运行过了太久才开始，其机密没有设为“始终允许”。</string>
-    <string name="secretsApprovalNotKeptLocked">这次运行已允许，但由于系统的机密存储已锁定，其机密没有设为“始终允许”。</string>
-    <string name="secretsApprovalNotKeptUnavailable">这次运行已允许，但由于机密无法访问其受保护的存储，其机密没有设为“始终允许”。</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">这次运行已允许，但机密无法确认其机密是否已设为“始终允许”。重启 Miko Crew 即可再次使用机密，并查看是否已设好。</string>
+    <string name="secretsApprovalNever">允许从不批准另外的操作，例如部署或发送内容。</string>
+    <string name="secretsApprovalNotKept">这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。</string>
+    <string name="secretsApprovalNotKeptLate">本次运行已获允许，但保存的决定未被保留，原因是：运行启动耗时过长。</string>
+    <string name="secretsApprovalNotKeptLocked">本次运行已获允许，但保存的决定未被保留，原因是：系统的密钥存储已锁定。</string>
+    <string name="secretsApprovalNotKeptUnavailable">本次运行已获允许，但保存的决定未被保留，原因是：“机密”无法访问其受保护的存储。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">本次运行已获允许，但“机密”无法确认保存的决定是否已保留。重新启动 Miko Crew 即可再次使用“机密”并查看。</string>
     <string name="secretsApprovalOnce">本次运行</string>
     <string name="secretsApprovalPromptOpen">系统窗口正在要求你的指纹或密码。回应或关闭它即可继续。</string>
     <plurals name="secretsApprovalRead">
@@ -7160,10 +7168,10 @@
     <string name="secretsApprovalSecret">机密</string>
     <string name="secretsApprovalSecrets">机密</string>
     <string name="secretsApprovalSends">发送到</string>
-    <string name="secretsApprovalTaskMany">此任务中的任何程序都可使用这些机密，直到任务关闭</string>
-    <string name="secretsApprovalTaskManyOn">此任务中在 %1$s 上的任何程序都可使用这些机密，直到任务关闭</string>
-    <string name="secretsApprovalTaskOne">此任务中的任何程序都可使用此机密，直到任务关闭</string>
-    <string name="secretsApprovalTaskOneOn">此任务中在 %1$s 上的任何程序都可使用此机密，直到任务关闭</string>
+    <string name="secretsApprovalTaskMany">使用这些机密的 %1$s，可运行任何脚本</string>
+    <string name="secretsApprovalTaskManyOn">%1$s 上使用这些机密的 %2$s，可运行任何脚本</string>
+    <string name="secretsApprovalTaskOne">使用此机密的 %1$s，可运行任何脚本</string>
+    <string name="secretsApprovalTaskOneOn">%1$s 上使用此机密的 %2$s，可运行任何脚本</string>
     <string name="secretsApprovalTitleApp">把 %1$s 交给 Miko Crew？</string>
     <string name="secretsApprovalTitleProgram">将 %2$s 交给 %1$s？</string>
     <string name="secretsApprovalTitleProgramOne">将 %1$s 交给 %2$s？</string>
@@ -7261,8 +7269,10 @@
     <string name="secretsGiveFailed">%1$s 未能使用 %2$s 启动并响应，或在此之前已发生变化。没有交出任何内容，它仍照常工作。</string>
     <string name="secretsGiveForgetHolds">%1$s 中仍留有副本，忘记此机密不会终止它在那里的使用。要终止，请在设置中移除该连接。</string>
     <string name="secretsGiveKeep">该连接会保留自己的副本，直到你移除该连接。</string>
+    <string name="secretsGiveLaterValues">如果你以后替换此机密，新值也会传给该连接，直到你移除该连接。</string>
     <string name="secretsGiveNoAllow">这里没有“允许”？请在大副所在电脑上的 Miko Crew 中按下，或在这台电脑上更新 Miko Crew。</string>
     <string name="secretsGiveNoAllowUpdate">这里没有“允许”？请在这台电脑上更新 Miko Crew。</string>
+    <string name="secretsGiveReplaceGoesTo">保存后，新值也会发送到 %1$s。</string>
     <string name="secretsGiveReplaces">取代</string>
     <string name="secretsGiveReplacesValue">%1$s 目前收到的密钥</string>
     <string name="secretsGiveSavedHeld">%1$s 仍保留先前的值。请让你的大副再次把此机密交到那里。</string>
@@ -7361,11 +7371,11 @@
     <string name="secretsRestartTitle">%1$s 上的机密已锁定</string>
     <string name="secretsRestartWaiting">解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。</string>
     <string name="secretsRowsAllow">允许</string>
-    <string name="secretsRowsAlways">将已勾选运行所列的每个机密设为“始终允许”：任何程序、任何任务、你的任何电脑，直到在设置中关闭</string>
+    <string name="secretsRowsAlways">完全相同的每个已勾选运行，来自任何任务，直到在设置中移除</string>
     <string name="secretsRowsAskedBy">任务：%1$s</string>
     <string name="secretsRowsConfirm">用指纹或密码确认一次，即允许所有已勾选的行。你查看之后才到的使用会再次询问。</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">现在允许 Miko Crew 中显示的这 %1$s 次机密使用，并将其机密设为对任何程序“始终允许”。</item>
+        <item quantity="other">现在以及每次再次请求时，都允许 Miko Crew 中显示的这 %1$s 次机密使用。</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">这台电脑无法确认是你本人，请在 %1$s 上允许：在那里按一次，允许所有已勾选的行。</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -7375,7 +7385,7 @@
         <item quantity="other">允许 Miko Crew 中显示的 %1$s 个程序在各自任务的剩余时间里使用其机密。</item>
     </plurals>
     <string name="secretsRowsDeny">拒绝每一行；每位船员都会收到通知</string>
-    <string name="secretsRowsEachTask">每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭</string>
+    <string name="secretsRowsEachTask">每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务</string>
     <string name="secretsRowsJoined">在此卡片等待时加入</string>
     <string name="secretsRowsLead">在这台电脑上等待，最早的在前。每一行都已勾选；不想运行的，取消勾选“允许”。</string>
     <string name="secretsRowsNoneTicked">没有勾选任何行，因此没有允许任何使用。请勾选一行，或选择“暂不”。</string>
@@ -8611,7 +8621,7 @@
     <string name="settingsGeneralModelDescription">你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。</string>
     <string name="settingsGeneralModelStranded">%1$s——无法运行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我时通知我</string>
-    <string name="settingsGeneralNotifyDescription">窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。</string>
+    <string name="settingsGeneralNotifyDescription">窗口在后台时，为决定和汇报发送一条安静的通知。</string>
     <string name="settingsGeneralPrivateDetails">显示个人信息</string>
     <string name="settingsGeneralPrivateDetailsDescription">关闭后，用灰色条遮住电子邮件地址、网络地址和密钥。</string>
     <string name="settingsGeneralPrivateDetailsNote">用于共享或录制屏幕。点按灰色条即可显示它遮住的内容。图片不会改变。</string>
@@ -8672,7 +8682,7 @@
     <string name="settingsHomeLoginLinux">若要在有人登录前启动，请为该 Linux 账户启用 linger。</string>
     <string name="settingsHomeLoginMac">若要在这台 Mac 重新启动后无人操作时也能启动大副，请在该 Mac 上开启自动登录。</string>
     <string name="settingsHomeUpdateCheckFailed">未能在 %1$s 上检查更新。</string>
-    <string name="settingsHomeUpdateChecksLater">等 %1$s 运行更新的 Miko Crew 后，就能从这里检查。</string>
+    <string name="settingsHomeUpdateChecksLater">要立即检查，请使用 %1$s。</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
         <item quantity="other">%2$s 随后会自动跟上。</item>
     </plurals>
@@ -8882,7 +8892,7 @@
     <string name="settingsIntegrationsStarting">正在启动...</string>
     <string name="settingsIntegrationsTaskYes">%1$s：%2$s</string>
     <string name="settingsIntegrationsTaskYeses">已为未关闭的任务允许</string>
-    <string name="settingsIntegrationsTaskYesesNote">每一项在其任务打开期间有效，并延续到接手其工作的任务。</string>
+    <string name="settingsIntegrationsTaskYesesNote">每一项在其任务关闭前有效。</string>
     <string name="settingsIntegrationsThroughCli">通过 GitHub CLI</string>
     <string name="settingsIntegrationsTitle">集成</string>
     <string name="settingsIntegrationsUnreachable">无法连接到它</string>
@@ -9152,7 +9162,7 @@
     <string name="settingsLiveVoiceKeysFrom">密钥可在 %1$s 获取</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceMovesAnswers">在卡片间移动并回答卡片；等待你点击的按钮仍需点击</string>
-    <string name="settingsLiveVoiceMovesFull">在卡片间移动、回答卡片，并用语音确认等待你点击的按钮</string>
+    <string name="settingsLiveVoiceMovesFull">浏览卡片并用语音回答；合并、发送写入和批准仍需点击</string>
     <string name="settingsLiveVoiceMovesTalks">只负责说话；操作由你的大副完成</string>
     <string name="settingsLiveVoiceNeedBedrock">需要一个使用 %1$s 中 AWS 配置文件的 Amazon Bedrock 登录</string>
     <string name="settingsLiveVoiceNeedGemini">需要一个 Gemini API 密钥，保存在机密中供实时语音使用</string>
@@ -9851,7 +9861,7 @@
     <string name="settingsRunbooksYours">你的</string>
     <string name="settingsRunbooksYoursEmpty">你添加的或与大副一起制作的操作手册会显示在这里。</string>
     <string name="settingsRunsOnAnotherUser">以另一个用户身份</string>
-    <string name="settingsRunsOnAutomaticDescription">为每个新任务选择一台兼容且有余量的电脑。已开始的任务会留在那里，除非那台电脑的时段结束，或任务的繁重运行排队等得太久。</string>
+    <string name="settingsRunsOnAutomaticDescription">为每个新任务选择一台兼容且有余量的电脑。已开始的任务会留在那里。</string>
     <string name="settingsRunsOnAutomatically">自动</string>
     <string name="settingsRunsOnDescription">它的任务运行的地方。那台电脑无法联系时，任务会等待，绝不会改在这台电脑上运行。</string>
     <string name="settingsRunsOnLabel">运行于</string>
@@ -9868,8 +9878,8 @@
     <string name="settingsSecretsAllowedBySetting">按你的设置允许</string>
     <string name="settingsSecretsAllowedForItsTask">已为其任务允许</string>
     <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上为其任务允许</string>
-    <string name="settingsSecretsAllowedForTaskRow">“%2$s”中的任何程序都可使用 %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">“%3$s”中在 %1$s 上的任何程序都可使用 %2$s</string>
+    <string name="settingsSecretsAllowedForTaskRow">%1$s 可在“%2$s”中使用</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在“%3$s”中使用</string>
     <string name="settingsSecretsAlwaysConfirm">将 %1$s 设为“始终允许”，让船员运行的任何程序都能使用它而无需询问你。</string>
     <string name="settingsSecretsAlwaysLabel">船员使用</string>
     <string name="settingsSecretsAlwaysNote">船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。</string>

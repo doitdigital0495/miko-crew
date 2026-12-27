@@ -1791,10 +1791,7 @@
         "on": [
           "en-XA home/card-action-feedback-accounts"
         ],
-        "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "fm-connect-chip-note text: install Antigravity CLI first"
-        ]
+        "issues": []
       },
       {
         "platform": "linux",
@@ -2109,16 +2106,21 @@
           "en-XA settings/integrations"
         ],
         "issues": [
+          "span text: 1Password",
+          "span text: 1Password",
           "span text: Atlassian",
           "span text: Bitbucket",
+          "span text: ClickUp",
           "span text: GitHub",
           "span text: GitHub Enterprise",
           "span text: GitLab",
           "span text: Google",
           "span text: Linear",
+          "span text: Mollie",
           "span text: Notion",
-          "span text: Slack",
-          "span text: X"
+          "span text: Outlook",
+          "span text: Rentman",
+          "span text: Slack"
         ]
       }
     ],
@@ -2246,10 +2248,7 @@
         "on": [
           "en-XA settings/subscriptions"
         ],
-        "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "fm-connect-chip-note text: install Antigravity CLI first"
-        ]
+        "issues": []
       }
     ]
   }

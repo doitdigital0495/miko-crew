@@ -36,9 +36,12 @@ export async function sendMerge(
     const leaving = dispatch?.prepare(() => {
       sent = true;
     });
-    answer = leaving
-      ? await forge.putIn(change, head, way, leaving)
-      : await forge.putIn(change, head, way);
+    // A merge-queue branch takes auto-merge for the approved version; absent, it is sent.
+    answer =
+      (await forge.autoMerge?.(change, head)) ??
+      (leaving
+        ? await forge.putIn(change, head, way, leaving)
+        : await forge.putIn(change, head, way));
   } catch (cause) {
     if (cause instanceof ForgeError && cause.beforeSend) sent = false;
     const unbound = cause instanceof ForgeWriteError && cause.outcome === "uncertain";

@@ -26,6 +26,9 @@ import { captainMergeCommits } from "../projectFiles/captainMerges";
 import { ChangeStore } from "../storage/changeStore";
 import type { SettleOutcome } from "./settleHost";
 
+// What this file checks ships switched off (`appMergesCount.ts`).
+vi.mock("../projectFiles/appMergesCount", () => ({ APP_MERGES_COUNT: true }));
+
 // Real git, not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),

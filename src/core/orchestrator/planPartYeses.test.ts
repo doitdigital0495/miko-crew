@@ -1,13 +1,9 @@
 /**
- * A yes the captain gave on a plan reaches the parts its approval filed
- * (INF-15656's finding 2, the captain's pick "Also the parts its approved
- * plan files"; docs/delivery-rigor.md, "What the captain already allowed").
- * On INF-15578 the captain allowed a lab copy on the plan's own consent
- * card, and the two parts its approval filed asked again for the same copy.
- * Each case approves a plan through its card and start_plan, the door the
+ * A yes the captain gave on a plan stays on the plan: Miko Crew holds
+ * upstream's carry to the parts its approval filed
+ * (`PLAN_YESES_SERVE_PARTS`, `tasks/alreadyAllowed.ts`). Each case approves a plan through its card and start_plan, the door the
  * first mate uses, and reads what a part is served and may name.
  */
-import { alreadyAllowedWords } from "@shared/captainAllowances";
 import { describe, expect, it } from "vitest";
 import { fakeCrewTimersEachTest, intentOf, tick } from "../../../tests/helpers/crewHarness";
 import { GUARD, PRIVACY, plannerWithPlanCard } from "../../../tests/helpers/planCards";
@@ -45,35 +41,20 @@ function served(h: Harness, id: string) {
 }
 
 describe("a yes on a plan", () => {
-  it("reaches each part its approval filed, labeled with the plan, and a check may name it", async () => {
+  // Held in Miko Crew (`PLAN_YESES_SERVE_PARTS`), for a new yes and for one
+  // saved before the update alike: each part asks for itself.
+  it("stays on the plan, serving no part its approval filed, so no check there may name it", async () => {
     const h = await plannerWithPlanCard(TWO_PARTS);
     allowOnPlan(h);
     const parts = await approveAndFile(h);
     expect(parts).toHaveLength(2);
-    const plan = h.tasks.get(h.taskId);
-    const planKey = plan?.key ?? "";
+    expect(served(h, h.taskId)).toEqual([{ card: CARD, from: undefined }]);
     for (const id of parts) {
-      expect(served(h, id)).toEqual([{ card: CARD, from: planKey }]);
+      expect(served(h, id)).toEqual([]);
       const record = h.tasks.get(id);
       if (!record) throw new Error(`no part ${id}`);
-      expect(
-        alreadyAllowedWords(alreadyAllowed(h.tasks, record), "crewmate", "github_write"),
-      ).toContain(
-        `- The captain's yes on ${planKey} "Plan the Gemini sign-in", whose approved plan filed this task (${CARD}): "${WORDS}". What it covers, as its card said it: "${COVERS}".`,
-      );
-      expect(keptYeses(h.tasks, record).map((yes) => yes.card)).toContain(CARD);
+      expect(keptYeses(h.tasks, record).map((yes) => yes.card)).not.toContain(CARD);
     }
-  });
-
-  it("stops serving every part once the captain takes it back through either part", async () => {
-    const h = await plannerWithPlanCard(TWO_PARTS);
-    allowOnPlan(h);
-    const [first, second] = await approveAndFile(h);
-    if (!first || !second) throw new Error("the plan filed fewer than two parts");
-    expect(h.supervisor.overrides.withdrawAllowance(first, CARD)).toMatchObject({ ok: true });
-    expect(h.tasks.get(h.taskId)?.delivery?.captainAllowances).toBeUndefined();
-    expect(served(h, first)).toEqual([]);
-    expect(served(h, second)).toEqual([]);
   });
 
   it("stays on a part it was given on, never reaching the plan or the plan's other parts", async () => {

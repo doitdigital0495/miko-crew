@@ -37,7 +37,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 | **Tích hợp** | Đăng nhập GitHub, GitLab và Bitbucket của bạn, các dịch vụ bạn kết nối như Google, và những gì mỗi thứ được làm mà không cần hỏi bạn | [Tích hợp](/vi/integrations/) |
 | **Bí mật** | Các giá trị thủy thủ đoàn dùng nhưng không bao giờ nhìn thấy, và các trang bạn đã đăng nhập trong trình duyệt của một tác vụ | [Bí mật](/vi/secrets/) |
 | **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính nơi thuyền phó của bạn sống | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
-| **Cộng đồng** | Dự án trên GitHub, Discord và X | [Bên dưới](#community) |
+| **Cộng đồng** | Dự án trên GitHub | [Bên dưới](#community) |
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, Giao diện, Bàn phím và Bảng thuộc về máy tính đó, còn các mục khác thuộc về máy tính nơi thuyền phó của bạn sống.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
@@ -47,7 +47,6 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Khởi chạy khi đăng nhập** khởi chạy thuyền phó khi bạn đăng nhập vào máy tính nơi thuyền phó sống.
 - **Hiện trên Dock**, trên máy Mac, ẩn biểu tượng trên Dock khi tắt, còn cửa sổ vẫn giữ nguyên.
 - **Thông báo khi thuyền phó cần tôi** gửi một thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở chế độ nền.
-  Tùy chọn này chỉ áp dụng cho máy tính của bạn: điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.
   Ghi chú của chính Miko Crew, như phần có gì mới sau khi cập nhật, không bao giờ gửi thông báo trên thiết bị nào khi xuất hiện; câu trả lời cho phản hồi của bạn bên dưới thì vẫn gửi.
 - **Hiện thông tin cá nhân** tắt ngay từ đầu, nên email, địa chỉ mạng và khóa hiện thành thanh xám, và bạn có thể chia sẻ, ghi hoặc phát trực tiếp màn hình mà không để lộ chúng.
   Trỏ vào một thanh để xem nó ẩn gì, rồi bấm vào nó, hoặc nhấn Return trên nó, để hiện; Esc ẩn lại.
@@ -84,8 +83,6 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Chia sẻ** chứa công tắc **Chẩn đoán**, một dòng về những gì lần kiểm tra cập nhật cho chúng tôi biết bất kể công tắc đó ở trạng thái nào, và **Những gì sẽ rời khỏi máy tính này**.
   **Chính sách quyền riêng tư** mở chính sách quyền riêng tư của chúng tôi, bằng tiếng Anh, trong trình duyệt của bạn; Cài đặt → **Điện thoại này** → **Giới thiệu** trên điện thoại cũng có mục này.
   Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Liên kết thẻ** liệt kê mọi thẻ bạn đã chia sẻ dưới dạng liên kết, kèm **Sao chép liên kết** và **Kết thúc liên kết**; **Đặt lại Miko Crew** kết thúc tất cả chúng trước tiên.
-  Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
 - **Phiên bản** nêu phiên bản bạn đang chạy, và mở lại từng ghi chú phát hành bạn đã được xem.
   Bên dưới, Miko Crew cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
   Trên một máy tính điều khiển thuyền phó của bạn, khu vực cập nhật sẽ mở ra với máy tính nơi thuyền phó của bạn ở, rồi đến từng máy tính theo phiên bản của máy đó.
@@ -169,11 +166,8 @@ Xem [Quy trình](/vi/runbooks/).
 
 ## Cộng đồng {#community}
 
-Cộng đồng có những nơi mà người dùng Miko Crew gặp nhau.
-Mỗi nút mở một trang trong trình duyệt của bạn.
+Cộng đồng có trang của dự án trên GitHub.
+Nút của mục này mở trang đó trong trình duyệt của bạn.
 
 - **Miko Crew trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
   Miko Crew không bao giờ tặng sao thay bạn.
-  Nếu bạn đã đăng nhập GitHub trong Miko Crew, ứng dụng hỏi GitHub, nhiều nhất một lần mỗi ngày, xem bạn đã tặng sao cho dự án chưa, và cho biết ở đây khi bạn đã tặng.
-- **Discord** mở lời mời vào Discord của dự án, dành cho câu hỏi và những gì mọi người xây dựng.
-- **X** mở tài khoản của dự án trên X, dành cho tin tức và bản phát hành mới.

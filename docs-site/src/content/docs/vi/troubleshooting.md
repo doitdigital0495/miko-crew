@@ -70,7 +70,7 @@ Khi các kiểm tra thất bại, thủy thủ đã tạo pull request sẽ sử
 Khi đó một thẻ gộp đề nghị **Gộp sau khi sửa các sự cố**.
 Nếu bạn nhấn nút đó, lệnh gộp của bạn được giữ lại: “Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại.”
 Lệnh gộp chạy khi các kiểm tra của bản sửa đạt, hoặc thủy thủ sẽ hỏi lại bạn trên một thẻ mới nếu bản sửa đã thay đổi công việc.
-Trên một tác vụ tự động gộp, hoặc khi một chỉ dẫn thường trực của bạn áp dụng cho bản sửa, một bản sửa đã thay đổi công việc sẽ được gộp khi các kiểm tra của nó đạt, mà không hỏi lại bạn.
+Trên một tác vụ tự động gộp, một bản sửa đã thay đổi công việc sẽ được gộp khi các kiểm tra của nó đạt, mà không hỏi lại bạn.
 
 ## Một máy tính khác ngoài tầm với {#another-computer-is-out-of-reach}
 

@@ -1,6 +1,6 @@
 import { type Card, type CardAction, cardSchema, type ShellEffect } from "@shared/cards";
 import { type CallLive, GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "@shared/liveVoice";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { throughNow } from "../askedFromTheCommand";
 import {
   CARD_ACT_REFUSALS,
@@ -16,6 +16,9 @@ import type { SpeechDetector } from "./speechDetector";
 import type { VoiceCardHost } from "./voiceCardActs";
 import type { VoiceEvents } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
+
+// The hold on a spoken yes (`spokenYes.ts`) is off here: this file tests what it keeps.
+vi.mock("../orchestrator/spokenYes", () => ({ SPOKEN_YES_APPROVES: true }));
 
 /**
  * INF-15546, part voice-held-presses of INF-15533's approved plan, with the

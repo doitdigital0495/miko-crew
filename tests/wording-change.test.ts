@@ -251,7 +251,7 @@ describe("drawCard", () => {
   it("leaves the space beside a struck word run outside its mark", () => {
     const body = drawCard(parsePorcelain(namingWords, namingLines));
     expect(body).toMatch(
-      /lowercase words <del style="[^"]*">saying what the work does, such as inf\/fix-login-timeout,<\/del> and /,
+      /lowercase words <del style="[^"]*">saying what the work does, such as miko\/fix-login-timeout,<\/del> and /,
     );
   });
 

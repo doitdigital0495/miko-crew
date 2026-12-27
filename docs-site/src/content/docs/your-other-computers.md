@@ -103,7 +103,7 @@ Your own themes and music styles are the exception: every computer shows the sam
 When you ask your first mate to change one of those settings from a computer, it reads and changes it on that computer unless you name another.
 Other Settings sections are read and changed on the computer where your first mate lives.
 A panel that changes settings, such as **Batches**, works there too: your first mate's settings change on the computer where it lives, and the look of the computer you are using changes on it.
-In Settings → **General**, change **Start at login** or turn **Your panels** back on after a crash, even if no window is open on that computer.
+Settings only the computer where your first mate lives has, such as starting at login, are left out there.
 
 To stop, open Settings → **Devices** on that computer and press **Leave**.
 To cut a computer off from the computer where your first mate lives, open its menu, the three dots on its row, and choose **Remove**.
@@ -142,7 +142,7 @@ Turn it off, and the tasks already there finish there, no new task starts there,
 Turning a switch off asks first, and turning off the last of **Can control your first mate**, **Can take work** and **Can run your first mate** (below) asks to remove the computer instead.
 A switch a computer cannot use stays off and says why: a phone only controls, for one.
 
-In any window that controls your first mate, a computer that runs work has two more switches:
+On the computer where your first mate lives, a computer that runs work has two more switches:
 
 - **Can run your first mate**: it keeps a live copy of your first mate, so it can [take over](#take-over).
 - **Runs your first mate**: your first mate runs there.
@@ -197,7 +197,7 @@ A task you start with **Start now** starts anyway.
 Settings → **Devices** quotes the direction on each computer's row, and the task's **Activity** says which direction it followed.
 A computer's hours are its own setting, described above; a direction that names hours does not set them.
 Work already running stays where it is when someone starts using its computer.
-The computer's hours can still move or pause it, and a heavy run that has waited 30 minutes in line can still move it.
+The computer's hours can still move or pause it.
 A task you placed on a computer or kept there stays, and so does one whose move you cancelled after the computer's hours ended.
 When a direction asks for something about your computers that nothing can follow, such as how many tasks one takes, your first mate tells you.
 
@@ -241,8 +241,7 @@ Runs already going keep going either way.
 After the update that added it, a computer whose crew had runs waiting or running kept it on; the others start with it off.
 
 When another computer can take that work now, it does not wait for hours.
-After a run has waited 30 minutes, the app moves its task to a computer that takes work, is inside its hours, runs no heavy run and has room for it, unless you chose or kept the task's computer or your directions say otherwise.
-It moves when its turn ends, its run keeps its place in line, and the task's **Activity** says how long it waited and where it went.
+After a run has waited 30 minutes, your first mate offers, on a card, to move its task to a computer with room.
 
 ## Disk space on a computer that runs work
 
@@ -277,8 +276,6 @@ Each copy adds one line to the task's Activity, naming the file and the computer
 
 ## Move your first mate
 
-You can move your first mate, keep a copy or choose between two first mates without opening a window on the computer where your first mate lives.
-You can move it to the computer you’re using if it runs work. Your window follows your first mate after the move.
 Turn on **Runs your first mate** on the row of a computer that runs work to move your first mate there.
 A list first shows anything that stands in the way, and only **Move now** starts the move.
 The list also checks that your other devices could reach your first mate there: that computer listens a moment at each address it would give them, and the computer where your first mate lives dials there.
@@ -288,12 +285,12 @@ If you know another address for that computer, such as a forwarded port, choose 
 If the new computer answers there, your devices try that address first after the move.
 On a Mac where macOS has not let Miko Crew use your local network, the list says so and names where to allow it: System Settings › Privacy & Security › Local Network.
 Your other computers, windows and phones that are connected dial there too, each through its own built-in Tailscale when it is on, and the list names those that reached it; one that could not is named with each address it tried, as a warning, and **Move now** still goes, since you may reach your first mate another way after the move.
-The list also offers **Start the first mate when Mac mini signs in**, with that computer's own name, and it is on unless you clear it.
-When your first mate arrives, Activity says whether it starts at sign-in there; change it later with **Start at login** in Settings → **General** in any window that controls your first mate.
+The list also offers **Start the first mate when Mac mini signs in**, with that computer's own name, and it is off until you tick it.
+When your first mate arrives, Activity says whether it starts at sign-in there; change it later with **Start at login** in Settings → **General** on that computer.
 Once it runs there, that computer can control and run your first mate.
 The computer it left keeps taking work, and keeps **Can control your first mate** and **Can run your first mate** on, unless you turned one of them off to start the move.
 It keeps the subscriptions and other sign-ins your first mate had there, so it takes work without asking you to sign in again.
-To bring your [Secrets](/secrets/#when-your-first-mate-moves), confirm on the computer your first mate leaves or on the approving Mac or Windows PC you’re using. On the new computer, sign in only to the subscriptions it lacks.
+Your [Secrets](/secrets/#when-your-first-mate-moves) go along once you confirm on the computer it leaves, and you sign in again there only to the subscriptions it lacks.
 What that computer already ran for you becomes your first mate's own: its subscriptions, its other sign-ins and its tasks, so it stays one computer in your list.
 If your first mate moved there on an earlier version, it does the same the first time it starts after an update, and Activity says so once; if it cannot, that computer's row in Settings → **Devices** says so, its work keeps running as before, and your first mate tries again after its next update.
 When the list says a computer lacks the disk space the move needs, **Look for space to free** under that line asks your first mate to look there; its card lists what can go, and nothing is deleted unless you pick it.
@@ -303,7 +300,7 @@ When the list says a computer lacks the disk space the move needs, **Look for sp
 A computer that runs work can keep a live copy of your first mate's record.
 If the computer where your first mate lives is then lost, or out of reach for long, that computer can [take over](#take-over).
 
-1. In any window that controls your first mate, open Settings → **Devices** and choose the computer that will keep the copy.
+1. On the computer where your first mate lives, open Settings → **Devices** and pick the other computer.
 2. Turn on **Can run your first mate** on its row.
 
 It takes one full copy, then each change your first mate saves.
@@ -357,7 +354,6 @@ Under **Stepped down**, its Settings → **Devices** lists what it saved after t
 It keeps that record set aside, and nothing opens it again.
 
 If two computers both say they run your first mate, Settings → **Devices** asks under **Two first mates**: **Keep this one**, or keep the other.
-In another window, both buttons name the computer you would keep.
 Merges, pushes and uses of a secret wait until you choose, and the one you do not keep stops running your first mate and keeps a copy of the other.
 
 ## How computers find each other

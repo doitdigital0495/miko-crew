@@ -314,6 +314,7 @@ export class Scheduler {
         created: (spec, prompt) => automationWords.created(false, spec, prompt),
         saved: (spec, prompt) => automationWords.saved(false, spec, prompt),
         cancelled: (prompt) => automationWords.cancelled(prompt),
+        held: (record) => automationWords.paused(record),
       },
     });
   }
@@ -1373,13 +1374,14 @@ export class Scheduler {
    * not replayed, and an interval keeps its anchor.
    */
   resume(id: string, options: SaysChange = {}): ScheduleRecord {
-    const record = this.require(id);
-    if (record.state === "enabled") return record;
+    const stored = this.require(id);
+    if (stored.state === "enabled") return stored;
+    const now = this.now();
+    const record = this.runbookKeeper.pressed(stored, now);
     if (record.state === "draft") {
       throw new Error("This automation is a draft. Review it and turn it on from its sheet.");
     }
-    const now = this.now();
-    if (record.spec.kind === "once" && record.spec.at <= now) {
+    if (record.spec.kind === "once" && record.spec.at <= now && record === stored) {
       throw new Error("That time has passed. Pick a new future date to run it again.");
     }
     // An event rule listens again from now, so the paused time is not replayed.

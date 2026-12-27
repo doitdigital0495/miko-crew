@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import {
   approvalOf,
   branchOf,
@@ -12,6 +12,12 @@ import { HEAD, settleWorld, standingApproval, TASK } from "../../../tests/helper
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { BatchesOptions } from "../batches/batches";
 import { renderWake } from "./wakes";
+
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 
 // A fresh offer at the rebuilt head must re-enter the batch; a previous instruction is not a permanent hold.
 it("admits the fresh project decision after the task was told to rebuild", async () => {

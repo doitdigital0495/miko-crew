@@ -81,6 +81,13 @@ export function singleCommandWords(line: string): string[] | undefined {
 }
 
 /**
+ * Off in Miko Crew: under Ask first a bare integrations command needs the
+ * gate's yes, and under Automatic review the reviewer reads it. Turned on, it
+ * passes the gate and only the integrations service checks its changes.
+ */
+export const INTEGRATIONS_COMMAND_PASSES_GATE: boolean = false;
+
+/**
  * Whether a command line is exactly one of the app's task commands that
  * serve its own tools, or the integrations command, named bare: a path
  * could name a program the crewmate wrote under the same name. The
@@ -93,7 +100,8 @@ export function runsAppCommand(line: string, shell = true): boolean {
   const words = singleCommandWords(line.trim());
   const program = words?.[0];
   if (!words || !program || /[\\/]/.test(program)) return false;
-  if (ownTaskCommand(program) === INTEGRATIONS_COMMAND) return true;
+  if (INTEGRATIONS_COMMAND_PASSES_GATE && ownTaskCommand(program) === INTEGRATIONS_COMMAND)
+    return true;
   // No shell holds the reader's command: there the name could only be a program the crewmate wrote.
   if (shell && ownTaskCommand(program) === APP_AXI_COMMAND) return false;
   return bridgedToolFromShellCommand(words.join(" ")) !== undefined;

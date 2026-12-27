@@ -15,7 +15,7 @@ import type { DeviceView } from "@shared/devices";
 import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ANTIGRAVITY_TOKEN_FILE_NAME } from "../antigravity/antigravityFolder";
 import { OutsideReads } from "../integrations";
@@ -26,6 +26,9 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-17476: "Google content past its 30 days, content the person deletes
@@ -112,6 +115,7 @@ function home(computers: ReturnType<typeof computer>[] = []) {
       integrations: {
         kept: () => [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
         legacyCalls: () => [],
+        bank: { clearCache: () => {}, pruneExpiredCache: () => {} },
       },
       claudeLoginFolders: () => [],
       settings: { getFirstmateClaudeSession: () => null },
@@ -127,7 +131,11 @@ function home(computers: ReturnType<typeof computer>[] = []) {
           conversationHeld: () => false,
         },
       },
-      placed: { deleteOutside: async () => "gone" },
+      placed: {
+        deleteOutside: async () => "gone",
+        deleteLeftOutside: async () => undefined,
+        computers: () => [],
+      },
       setAside: homeSetAsideWords(
         paths.userData,
         {
@@ -445,13 +453,18 @@ describe("Google content in the task folders set aside on a computer the first m
 });
 
 describe("the Antigravity sign-in in a set-aside task folder", () => {
+  /** Each token is the app's own link to an account's file: Miko Crew removes no sign-in file it did not make. */
   function signIns(homeData: string) {
+    const account = put(
+      join(scratchDir("miko-crew-set-aside-account-"), ANTIGRAVITY_TOKEN_FILE_NAME),
+      "made-up token",
+    );
     const programs = PLACES.map((place) =>
       join(homeData, "moved-away/joined-1", place, TASK, "sessions/antigravity/antigravity-cli"),
     );
     for (const program of programs) {
-      put(join(program, ANTIGRAVITY_TOKEN_FILE_NAME), "made-up token");
       put(join(program, "conversations/c1.pb"), "conversation");
+      symlinkSync(account, join(program, ANTIGRAVITY_TOKEN_FILE_NAME), "file");
     }
     return () => programs.map((program) => readdirSync(program));
   }
@@ -463,16 +476,12 @@ describe("the Antigravity sign-in in a set-aside task folder", () => {
     await expect.poll(left).toEqual(PLACES.map(() => ["conversations"]));
   });
 
-  it("goes as the work run starts on a computer the first mate left, unless a first mate lives there", async () => {
+  it("stays as the work run starts on a computer the first mate left, which knows no task as closed", async () => {
     const away = join(scratchDir("miko-crew-set-aside-computer-"), "userData");
     const left = signIns(away);
-    const lived = join(scratchDir("miko-crew-set-aside-computer-"), "userData");
-    const stays = signIns(lived);
-    put(join(lived, "firstmate.db"), "");
-    setAsideWordsOnWork(join(lived, "work"), () => {}, NO_CLIENT);
     setAsideWordsOnWork(join(away, "work"), () => {}, NO_CLIENT);
-    await expect.poll(left).toEqual(PLACES.map(() => ["conversations"]));
-    expect(stays()).toEqual(PLACES.map(() => [ANTIGRAVITY_TOKEN_FILE_NAME, "conversations"]));
+    await new Promise((done) => setTimeout(done, 500));
+    expect(left()).toEqual(PLACES.map(() => [ANTIGRAVITY_TOKEN_FILE_NAME, "conversations"]));
   });
 
   it("is never reached through a linked folder", async () => {

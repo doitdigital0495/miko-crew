@@ -12,7 +12,7 @@ Um ponto depois do nome de um computador quer dizer que uma conta lá precisa qu
 
 1. Abra os Ajustes e escolha **Inteligência**.
 2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
-   Se faltar o Claude Code ou a CLI do Codex, escolha **Instalar** ao lado do provedor para iniciar uma tarefa que executa o instalador dele no computador indicado sem direitos de administrador.
+   Se faltar o Claude Code ou a CLI do Codex, escolha **Instalar** ao lado do provedor para iniciar uma tarefa que executa o instalador dele no computador indicado sem direitos de administrador. O botão aparece no computador onde o seu imediato vive.
 3. Faça login do jeito que o provedor pedir.
    Alguns abrem seu navegador, alguns mostram um código para digitar no site deles, e alguns pedem uma chave que você cola.
 4. Quando o login terminar, a nova conta aparece na lista.
@@ -42,9 +42,6 @@ Seu imediato passa do mesmo jeito, só para uma conta em **Todos os projetos**, 
 Quando você move seu imediato para outro provedor a partir de um cartão de pausa, um cartão oferece voltar assim que a conta original puder atender de novo; toque em **Ficar em** para manter o provedor atual e parar de receber a pergunta nas próximas recuperações.
 Se nenhuma conta que o projeto pode usar tiver cota, o trabalho espera a redefinição.
 Quando seu imediato oferece num cartão mover o trabalho do Claude em espera para outra conta, o cartão conta as tarefas paradas até a redefinição separadas das ociosas, que mudam com o mesmo clique.
-
-Ao desconectar uma conta do Claude, cada tarefa iniciada mantém a conversa se o projeto puder usar outra conta do Claude com cota disponível nesse computador.
-Se a desconexão interromper um turno, o Miko Crew tentará de novo automaticamente na outra conta.
 
 ## Mais de uma assinatura do Claude {#more-than-one-claude-subscription}
 

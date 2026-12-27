@@ -28,7 +28,7 @@ import { isOutlookCommandPrefix } from "./outlook";
 import { GOOGLE_DATA_FENCE } from "./outsideData";
 import { isSlackAddress } from "./slack";
 import { withOptional } from "./withOptional";
-import { isXAddress, X_DATA_FENCE } from "./x";
+import { isXAddress, X_DATA_FENCE, X_OFFERED } from "./x";
 
 /**
  * Each server's offer goes up under its own card, so two offered in one
@@ -111,6 +111,9 @@ function mcpSignInOffer(v: Record<string, unknown>, view: IntegrationsView) {
       arrival: { section: "integrations", item: slack.length <= 128 ? slack : "slack" },
     };
   }
+  // i18n-exempt: words served to the first mate, which stay English
+  if (isXAddress(server.runs) && !X_OFFERED)
+    throw new Error("X cannot be connected in this version of the app.");
   // X signs in only with the person's own X app: its card opens X's setup by the name asked.
   if (isXAddress(server.runs)) {
     const x = `x?${new URLSearchParams({ name: server.name })}`;
@@ -196,7 +199,7 @@ export const integrationLines = {
       runs: integrationMcpAddSchema.shape.runs.optional(),
     }),
     waitsOnPerson: true,
-    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, clickup for ClickUp, eboekhouden for an e-Boekhouden administration, discord for a bot of the captain's own, inbox for the Miko Crew command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp X's https://api.x.com/mcp and Outlook's being infinitary-outlook-mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's, X's, Outlook's or Discord's setup, at the Bank, ClickUp or e-Boekhouden setup, or at the MCP form filled in. The sign-in and a bot's token are always theirs.",
+    line: `Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, bank for read-only bank accounts, clickup for ClickUp, eboekhouden for an e-Boekhouden administration, discord for a bot of the captain's own, inbox for the Miko Crew command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp${X_OFFERED ? " X's https://api.x.com/mcp" : ""} and Outlook's being infinitary-outlook-mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's,${X_OFFERED ? " X's," : ""} Outlook's or Discord's setup, at the Bank, ClickUp or e-Boekhouden setup, or at the MCP form filled in. The sign-in and a bot's token are always theirs.`,
     alwaysTrail: true,
     offer: (v, current) => {
       const kind = v.kind as keyof typeof INTEGRATION_KIND_NAMES;

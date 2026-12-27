@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CREW_READS_CONVERSATION } from "./crewReads";
 import type {
   SqlAnswer,
   SqlParam,
@@ -62,6 +63,19 @@ export const SQL_AGENT_VIEWS = SQL_VIEWS.filter(
 );
 
 export type SqlAgentViewName = (typeof SQL_AGENT_VIEWS)[number];
+
+/** The views holding what the person wrote and pressed, the first mate's alone (`CREW_READS_CONVERSATION`). */
+const CAPTAIN_WORDS_VIEWS: readonly SqlViewName[] = [
+  "v_cards_v1",
+  "v_card_answers_v1",
+  "v_card_threads_v1",
+  "v_captain_messages_v1",
+];
+
+/** The views a crewmate's `sql` may query. */
+export const SQL_CREW_VIEWS: readonly SqlAgentViewName[] = SQL_AGENT_VIEWS.filter(
+  (name) => CREW_READS_CONVERSATION || !CAPTAIN_WORDS_VIEWS.includes(name),
+);
 
 /**
  * The bits an agents' query reads for a task id (`fm_reader_hold`,

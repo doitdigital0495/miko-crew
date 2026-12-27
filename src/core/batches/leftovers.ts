@@ -15,6 +15,14 @@ export const LEFTOVER_BRANCH_AGE_MS = 24 * 60 * 60_000;
 /** How often a project's pass looks for them. */
 export const LEFTOVER_LOOK_MS = 60 * 60_000;
 
+/**
+ * Held: the app deletes only its own batch's branch, when that batch ends.
+ * Upstream also deletes old batch branches no record of this home names, which
+ * may be another person's. Only this constant turns that on: no setting,
+ * environment variable, record or message does.
+ */
+export const LEFTOVER_REMOVAL_HELD: boolean = true;
+
 const LEFTOVER_REF = "refs/infinitary/batch/leftover";
 
 export type LeftoverInput = {
@@ -86,13 +94,16 @@ export class LeftoverBranches {
 
   /** Remove batch branches no batch names, looking at most once each `LEFTOVER_LOOK_MS`. */
   async look(repo: RepoView): Promise<void> {
+    // Held, only a test's own remover runs.
+    const remove = this.options.leftovers ?? (LEFTOVER_REMOVAL_HELD ? undefined : removeLeftovers);
+    if (!remove) return;
     const now = this.options.now();
     const looked = this.looked.get(repo.id);
     if (!repo.origin || (looked !== undefined && now - looked < LEFTOVER_LOOK_MS)) return;
     this.looked.set(repo.id, now);
     const forge = this.options.forgeFor(repo);
     try {
-      const removed = await (this.options.leftovers ?? removeLeftovers)({
+      const removed = await remove({
         repoDir: repo.path,
         remote: repo.origin,
         now,

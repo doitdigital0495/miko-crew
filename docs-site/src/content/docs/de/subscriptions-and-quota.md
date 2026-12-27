@@ -12,7 +12,7 @@ Ein Punkt nach dem Namen eines Computers heißt, dass ein Konto dort deine Anmel
 
 1. Öffne die Einstellungen und wähl **Intelligenz**.
 2. Wähl am Ende von **KI-Abos** unter **Konto hinzufügen** deinen Anbieter: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter oder Amazon Bedrock.
-   Fehlt Claude Code oder die Codex CLI, starte mit **Installieren** neben dem Anbieter eine Aufgabe, die das Installationsprogramm des Anbieters auf dem genannten Computer ohne Administratorrechte ausführt.
+   Fehlt Claude Code oder die Codex CLI, starte mit **Installieren** neben dem Anbieter eine Aufgabe, die das Installationsprogramm des Anbieters auf dem genannten Computer ohne Administratorrechte ausführt. Die Schaltfläche gibt es auf dem Computer, auf dem dein erster Offizier lebt.
 3. Melde dich so an, wie der Anbieter es verlangt.
    Manche öffnen deinen Browser, manche zeigen einen Code, den du auf ihrer Seite eingibst, und manche nehmen einen Schlüssel, den du einfügst.
 4. Wenn die Anmeldung abgeschlossen ist, erscheint das neue Konto in der Liste.
@@ -42,9 +42,6 @@ Dein erster Offizier wechselt genauso, nur zu einem Konto mit **Alle Projekte**,
 Wenn du deinen ersten Offizier über eine Pause-Karte zu einem anderen Anbieter verschiebst, bietet eine Karte die Rückkehr an, sobald das ursprüngliche Konto wieder dient; wähle **Bleiben**, um beim aktuellen Anbieter zu bleiben, damit spätere Erholungen nicht erneut fragen.
 Hat kein Konto, das das Projekt nutzen darf, noch Kontingent, wartet die Arbeit auf das Zurücksetzen.
 Bietet dein erster Offizier auf einer Karte an, wartende Claude-Arbeit auf ein anderes Konto zu verschieben, zählt die Karte die bis zum Zurücksetzen angehaltenen Aufgaben getrennt von ruhenden Aufgaben, die mit demselben Klick umziehen.
-
-Wenn du ein Claude-Konto trennst, behält jede gestartete Aufgabe ihr Gespräch, sofern ein anderes Claude-Konto auf diesem Computer noch Kontingent hat und das Projekt bedienen darf.
-Unterbricht das Trennen einen Durchgang, wiederholt Miko Crew ihn dort automatisch.
 
 ## Mehr als ein Claude-Abo {#more-than-one-claude-subscription}
 

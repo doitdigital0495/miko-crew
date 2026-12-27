@@ -27,13 +27,14 @@ inputs:
   hosted-timings:
     description: "'true' where the Linux parts run on GitHub's hosted Ubuntu, so the parts are cut by the times the journeys took there"
     default: 'false'
+  hosted:
+    description: "'true' on a contributor's hosted call, which marks nothing"
+    default: 'false'
 outputs:
   count:
     value: ${{ steps.select.outputs.count }}
-  files:
-    value: ${{ steps.select.outputs.files }}
-  project-mac:
-    value: ${{ steps.select.outputs.project-mac }}
+  mac:
+    value: ${{ steps.select.outputs.mac }}
   linux-count:
     value: ${{ steps.select.outputs.linux-count }}
   linux:
@@ -307,12 +308,15 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       run: |
         node scripts/affected-journeys.ts --named "$NAMED" --json > "$RUNNER_TEMP/affected.json"
-        node scripts/journey-budget.ts --base "$REPEAT_BASE" --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY > "$RUNNER_TEMP/placement.json"
+        node scripts/journey-budget.ts --base "$REPEAT_BASE" --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY $HOSTED > "$RUNNER_TEMP/placement.json"
       env:
         NAMED: ${{ inputs.files }}
         PLATFORMS: ${{ inputs.platforms || 'linux' }}
         REPEAT_BASE: ${{ inputs.repeat-base }}
         EVERY: ${{ inputs.every-on-mac == 'true' && '--every-on-mac' || '' }}
+        # The same condition as hosted-timing-run: with no batch to read, the
+        # committed times cut the parts GitHub's hosted Ubuntu runs.
+        HOSTED: ${{ inputs.hosted-timings == 'true' && '--hosted' || '' }}
     # Whether this request's Linux files hold every journey the branch's
     # chooser lists, so journeys.yml's mark-the-change-proved can post the
     # branch check's status "Journeys the change requests" success
@@ -324,7 +328,7 @@ runs:
     # request by hand reads it from where the branch left main.
     - id: covers
       name: Read whether the request holds the change's journeys
-      if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref != 'refs/heads/main'
+      if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'pull_request') && github.ref != 'refs/heads/main' && format('{0}', inputs.hosted) != 'true'
       # A chooser that cannot read the list marks nothing, and the journeys still run.
       continue-on-error: true
       shell: bash
@@ -349,16 +353,15 @@ runs:
       shell: bash
       env:
         COUNT: ${{ steps.select.outputs.count }}
-        FILES: ${{ steps.select.outputs.files }}
-        PROJECT_MAC: ${{ steps.select.outputs.project-mac }}
+        MAC: ${{ steps.select.outputs.mac }}
         LINUX_COUNT: ${{ steps.select.outputs.linux-count }}
         LINUX: ${{ steps.select.outputs.linux }}
         PROVES: ${{ steps.covers.outputs.proves }}
         JOURNEYS: ${{ steps.covers.outputs.journeys }}
       run: |
         node -e '
-          const {COUNT, FILES, PROJECT_MAC, LINUX_COUNT, LINUX, PROVES, JOURNEYS} = process.env;
-          const placement = {count: COUNT, files: FILES, "project-mac": PROJECT_MAC, "linux-count": LINUX_COUNT, linux: LINUX, proves: PROVES, journeys: JOURNEYS};
+          const {COUNT, MAC, LINUX_COUNT, LINUX, PROVES, JOURNEYS} = process.env;
+          const placement = {count: COUNT, mac: MAC, "linux-count": LINUX_COUNT, linux: LINUX, proves: PROVES, journeys: JOURNEYS};
           require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT, `placement=${JSON.stringify(placement)}\n`);
         '
 

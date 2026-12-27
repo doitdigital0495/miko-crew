@@ -240,6 +240,7 @@ describe("fork-release.yml workflow contract", () => {
         run_attempt: "1",
       },
       steps: { reuse: { outputs: {} }, catalog: { outcome: "success" } },
+      needs: { build: { result: "success" } },
     });
     const ran = (call: keyof typeof calls, name: string): boolean => {
       const step = windows.jobs.build?.steps?.find((candidate) => candidate.name === name);

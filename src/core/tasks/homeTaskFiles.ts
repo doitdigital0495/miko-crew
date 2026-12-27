@@ -19,7 +19,7 @@ import { KeptFilesElsewhere } from "./keptFilesElsewhere";
 import { keptGoes } from "./keptFilesStore";
 import { KeptWorkingFiles, type KeptWorkingFilesOptions } from "./keptWorkingFiles";
 import type { LeftoverPrograms } from "./leftoverPrograms";
-import { RESTING_PASS_MS, type RestingTask, RestingTaskFiles } from "./restingTaskFiles";
+import { type RestingTask, RestingTaskFiles, startRestingTaskFiles } from "./restingTaskFiles";
 import type { TaskService } from "./taskService";
 import {
   TaskTempFiles,
@@ -223,8 +223,7 @@ export function startHomeTaskFiles(
     deleteInBackground: (dir) => workspace.deleteInBackground(dir),
     now: ticker.now,
   });
-  void restingTaskFiles.settle();
-  ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
+  startRestingTaskFiles(restingTaskFiles, ticker);
   // The row's counts of what each length would delete include the files
   // kept on other computers, so a shorter choice says all that goes.
   const view = (): KeptFilesView => {

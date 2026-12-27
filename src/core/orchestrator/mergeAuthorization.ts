@@ -8,6 +8,7 @@ import {
   repairImpact,
 } from "@shared/checkRepair";
 import { failsAllowed, isRedCheckState, waitsToStart } from "@shared/checkSnapshot";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
 import { hasChangeRequests } from "@shared/forge";
 import { changeHostOf, changeRequestHost, changeRequestHostAt } from "@shared/forgeKinds";
 import { englishOf, type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
@@ -634,7 +635,10 @@ export function standingAuthorization(
   delivery: TaskDelivery | null | undefined,
 ): MergeAuthorization | undefined {
   const authorization = delivery?.mergeAuthorization;
-  return authorization?.status === "standing" ? authorization : undefined;
+  if (authorization?.status !== "standing") return undefined;
+  // A saved approval a standing direction issued is refused (`directionsDecideMerges.ts`).
+  if (authorization.issuer === "direction" && !DIRECTIONS_DECIDE_MERGES) return undefined;
+  return authorization;
 }
 
 /**

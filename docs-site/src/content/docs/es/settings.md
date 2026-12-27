@@ -37,7 +37,7 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 | **Integraciones** | Tus inicios de sesión de GitHub, GitLab y Bitbucket, los servicios que conectas, como Google, y lo que cada uno puede hacer sin preguntarte | [Integraciones](/es/integrations/) |
 | **Secretos** | Valores que tu tripulación usa pero nunca ve, y los sitios en los que iniciaste sesión en el navegador de una tarea | [Secretos](/es/secrets/) |
 | **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran la computadora donde vive tu primer oficial | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
-| **Comunidad** | El proyecto en GitHub, Discord y X | [Abajo](#community) |
+| **Comunidad** | El proyecto en GitHub | [Abajo](#community) |
 
 En una computadora que controla a tu primer oficial desde otro lugar, Apariencia, Teclado y Paneles pertenecen a esa computadora, y las demás secciones a la computadora donde vive tu primer oficial.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
@@ -47,7 +47,6 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Abrir al iniciar sesión** inicia a tu primer oficial cuando inicias sesión en la computadora donde vive.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
-  Solo cubre tus computadoras: los teléfonos y las tabletas siguen su propia configuración de notificaciones.
   Las notas propias de Miko Crew, como las novedades tras una actualización, nunca envían notificaciones en ningún dispositivo al llegar; la respuesta a lo que contestes debajo de una sí.
 - **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
   Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
@@ -83,8 +82,6 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.
   **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **Este teléfono** → **Acerca de** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Enlaces de tarjetas** lista cada tarjeta que compartiste como enlace, con **Copiar enlace** y **Terminar enlace**; **Restablecer Miko Crew** los termina todos primero.
-  Consulta [Compartir una tarjeta como enlace](/es/share-a-card/).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
   Debajo, Miko Crew dice si estás al día, con un botón como **Buscar actualizaciones**.
   En una computadora que controla a tu primer oficial, la zona de actualización empieza en cambio por la computadora donde vive tu primer oficial, y luego por cada computadora que sigue su versión.
@@ -171,11 +168,8 @@ Consulta [Manuales](/es/runbooks/).
 
 ## Comunidad {#community}
 
-Comunidad reúne los lugares donde se encuentran quienes usan Miko Crew.
-Cada botón abre una página en tu navegador.
+Comunidad tiene la página del proyecto en GitHub.
+Su botón abre la página en tu navegador.
 
 - **Miko Crew en GitHub** abre la página del proyecto, donde puedes darle la estrella tú.
   Miko Crew nunca da estrellas por ti.
-  Si iniciaste sesión en GitHub en Miko Crew, le pregunta a GitHub, como máximo una vez al día, si le diste una estrella al proyecto, y lo dice aquí cuando sea así.
-- **Discord** abre una invitación al Discord del proyecto, para preguntas y lo que crea la gente.
-- **X** abre la cuenta del proyecto en X, para noticias y versiones nuevas.

@@ -83,14 +83,9 @@ Trong cuộc gọi, bạn nói chuyện thành tiếng với thuyền phó của
 Thuyền phó biết thẻ nào đang ở trước mặt bạn và làm những gì bạn yêu cầu, như với một tin nhắn gõ.
 Hỏi về thẻ đó và thuyền phó trả lời theo những gì thẻ viết; khi phần nó nghe được không nói tới, chẳng hạn một nút trên thẻ dài sẽ làm gì, nó tra thẻ trước rồi trả lời trong vài giây, thay vì nói rằng nó không biết.
 Trong cuộc gọi, thuyền phó còn chuyển giữa các thẻ ngay khi bạn yêu cầu: thẻ tiếp theo, thẻ trước hoặc thẻ mới tiếp theo, một thẻ theo tiêu đề, cuộn thẻ trước mặt, phóng to nó, chuỗi trao đổi của nó và các thẻ con của thẻ tác vụ, đặt thẻ trước mặt sang một bên hoặc đưa mọi thẻ trở lại.
-Nó cũng trả lời thẻ phía trước thay bạn: chọn tùy chọn, gõ vào các ô và ô trả lời, trả lời trong luồng của thẻ, và nhấn nút trong khi đọc tên nút.
+Nó cũng trả lời thẻ phía trước thay bạn: chọn tùy chọn, gõ vào các ô và ô trả lời, trả lời trong luồng của thẻ, và nhấn nút trong khi đọc tên nút; nút chờ bạn bấm, như hợp nhất, vẫn do bạn nhấn.
 Nó chỉ nhấn một nút hoặc chọn một tùy chọn khi bạn yêu cầu đúng điều nút hay tùy chọn đó làm.
 Khi bạn yêu cầu điều mà không nút hay tùy chọn nào làm, chẳng hạn chỉ một phần việc một nút sẽ làm, nó ghi lời bạn vào chuỗi trao đổi của thẻ, và thuyền phó hoặc thủy thủ sở hữu thẻ đó sẽ làm theo đúng lời bạn nói.
-Nút chờ bạn bấm, như hợp nhất, cần bạn đồng ý: thuyền phó làm sáng nút đó, đọc lại cho bạn và hỏi bạn có chắc không, rồi chỉ nhấn khi ngay sau đó bạn nói có.
-Bất cứ điều gì khác xen vào, như một thẻ khác lên phía trước hoặc thẻ thay đổi, sẽ tắt đèn và không nhấn gì cả.
-Một vài nút vẫn phải do chính bạn bấm: luôn cho phép hoặc biến một lần đồng ý thành lâu dài, hợp nhất vượt qua quy tắc của nhánh, một bước bạn chạy trong Terminal, lưu hoặc đưa bí mật vào, và các nút mở Cài đặt.
-Với các mô hình trực tiếp của Gemini và Nova Sonic, vốn không đánh dấu lượt nói của bạn bắt đầu ở đâu, nút chờ bạn bấm vẫn do bạn bấm.
-Trong cuộc gọi từ điện thoại, các nút mở Cài đặt, trao cho bạn trình duyệt của một tác vụ hoặc quyết định một yêu cầu về bí mật sẽ chờ bạn bấm trên máy tính.
 Thẻ bạn gọi theo tiêu đề sẽ ra phía trước dù nó đang ở đâu, kể cả khi bạn đã đặt nó sang một bên hoặc nó hiện bên trong thẻ của một tự động hóa.
 Bạn không cần nói đúng tiêu đề: hãy gọi thẻ bằng lời của bạn, theo tác vụ, mã khóa của tác vụ hoặc nơi thẻ đang ở.
 Khi lời bạn khớp với nhiều thẻ, thuyền phó hỏi bạn muốn thẻ nào, còn khi không thẻ nào khớp, thuyền phó nói vậy và nêu thẻ gần nhất.

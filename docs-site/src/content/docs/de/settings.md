@@ -37,7 +37,7 @@ Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn 
 | **Integrationen** | Deine Anmeldungen bei GitHub, GitLab und Bitbucket, Dienste, die du verbindest, etwa Google, und was jeder ohne Rückfrage darf | [Integrationen](/de/integrations/) |
 | **Geheimnisse** | Werte, die deine Crew nutzt, aber nie sieht, und die Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast | [Geheimnisse](/de/secrets/) |
 | **Geräte** | Deine anderen Computer und Telefone und wie sie den Computer finden, auf dem dein erster Offizier lebt | [Deine anderen Computer](/de/your-other-computers/), [iPhone und iPad](/de/iphone-and-ipad/) |
-| **Community** | Das Projekt auf GitHub, Discord und X | [Unten](#community) |
+| **Community** | Das Projekt auf GitHub | [Unten](#community) |
 
 Auf einem Computer, der deinen ersten Offizier von anderswo steuert, gehören Erscheinungsbild, Tastatur und Panels zu diesem Computer, die anderen Bereiche zu dem Computer, auf dem dein erster Offizier lebt.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
@@ -47,7 +47,6 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Bei Anmeldung starten** startet deinen ersten Offizier, wenn du dich am Computer anmeldest, auf dem er lebt.
 - **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
-  Er gilt nur für deine Computer: Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.
   Miko Crews eigene Notizen, etwa „Neu in Miko Crew“ nach einem Update, benachrichtigen beim Erscheinen auf keinem Gerät; eine Antwort auf deine Rückmeldung darunter schon.
 - **Persönliche Angaben zeigen** ist von Anfang an aus, also erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, und du kannst deinen Bildschirm teilen, aufnehmen oder streamen, ohne sie zu zeigen.
   Zeig auf einen Balken, um zu sehen, was er verbirgt, und klick darauf oder drück darauf Return, um ihn zu zeigen; Esc verbirgt ihn wieder.
@@ -83,8 +82,6 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Dieses Telefon** → **Über** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Kartenlinks** listet jede Karte auf, die du als Link geteilt hast, mit **Link kopieren** und **Link beenden**; **Miko Crew zurücksetzen** beendet sie alle zuerst.
-  Siehe [Eine Karte als Link teilen](/de/share-a-card/).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
   Darunter sagt Miko Crew, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
   Auf einem Computer, der deinen ersten Offizier steuert, beginnt der Update-Bereich stattdessen mit dem Computer, auf dem dein erster Offizier lebt, und zeigt danach jeden Computer, der seiner Version folgt.
@@ -171,11 +168,8 @@ Siehe [Leitfäden](/de/runbooks/).
 
 ## Community {#community}
 
-Community enthält die Orte, an denen sich Menschen treffen, die Miko Crew nutzen.
-Jede Schaltfläche öffnet eine Seite in deinem Browser.
+Community enthält die Seite des Projekts auf GitHub.
+Die Schaltfläche öffnet die Seite in deinem Browser.
 
 - **Miko Crew auf GitHub** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
   Miko Crew vergibt nie einen Stern für dich.
-  Wenn du in Miko Crew bei GitHub angemeldet bist, fragt es GitHub höchstens einmal am Tag, ob du das Projekt mit einem Stern markiert hast, und sagt es hier, sobald das so ist.
-- **Discord** öffnet eine Einladung zum Discord des Projekts, für Fragen und das, was andere bauen.
-- **X** öffnet das Konto des Projekts auf X, für Neuigkeiten und neue Versionen.

@@ -34,7 +34,7 @@ Trang này làm cùng việc thiết lập đó bằng tay, với các lệnh.
   Nếu bạn đã thiết lập một thuyền phó ở đó, xem [Nếu máy tính kia của bạn đã có thuyền phó](#if-your-other-computer-already-has-a-first-mate).
 - **Một gói đăng ký AI.**
   Bạn đăng nhập vào gói đó từ máy tính kia của bạn ở bước cuối.
-  Bạn có thể cài Claude Code từ máy tính kia trong Cài đặt → Trí tuệ.
+  Nếu bạn dùng Claude, hãy cài Claude Code trên máy tính không có màn hình trước.
 
 ## 1. Cài Miko Crew {#1-install-miko-crew}
 
@@ -71,9 +71,7 @@ Lệnh này cho biết nơi đọc những gì Miko Crew ghi ra.
 sudo loginctl enable-linger <your account>
 ```
 
-Sau khi kết nối, bạn cũng có thể tìm thấy lệnh này trong **Cài đặt → Thiết bị** nếu máy tính vẫn cần quyền khởi động trước khi bạn đăng nhập.
-Chọn **Chạy qua SSH** để chạy từ cửa sổ của bạn bằng khóa SSH của chính bạn.
-
+Hãy chạy dòng đó nếu nó xuất hiện.
 Để kiểm tra Miko Crew có đang chạy không, dùng `infinitary status`.
 
 Nếu Miko Crew báo cần Xvfb, hãy cài Xvfb bằng phần mềm của hệ thống, rồi chạy lại lệnh.
@@ -147,9 +145,7 @@ Bạn đăng nhập lại vào các gói đăng ký của mình ở đó, và [B
 Cài gói mới theo cùng cách như ở bước 1.
 Miko Crew ở đó nhận ra phiên bản mới, dừng lại, và tự khởi động lại trên phiên bản đó.
 
-Để cho phép cập nhật gói Ubuntu hoặc Fedora mà không cần mật khẩu, chọn **Chạy qua SSH** cạnh lệnh trên hàng cập nhật của máy tính chạy thuyền phó.
-Kiểm tra tài khoản, địa chỉ và lệnh, nhập mật khẩu quản trị viên rồi chọn **Chạy lệnh**.
-Bạn cũng có thể chạy lệnh sau một lần trên máy tính đó:
+Để cập nhật gói Ubuntu hoặc Fedora từ máy tính khác của bạn mà không cần mật khẩu, hãy chạy lệnh này một lần tại máy đó:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

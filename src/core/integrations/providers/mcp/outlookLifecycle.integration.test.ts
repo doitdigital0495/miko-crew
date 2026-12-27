@@ -22,8 +22,8 @@ import { hostEnv } from "../../../hostEnv";
 import { integrationApprovalCard } from "../../../orchestrator/integrationApprovalCard";
 import { forkChildProcess } from "../../../sql/forkChildProcess";
 import { atUtilityQos } from "../../../utilityQos";
+import { NO_LASTING_YES, NO_TASK_YES } from "../../../yeses/integrationYeses";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
-import { NO_LASTING_YES, NO_TASK_YES } from "../../yeses";
 import { mcpIntegration } from "./mcpIntegration";
 import { OutlookChildTransport } from "./outlookTransport";
 

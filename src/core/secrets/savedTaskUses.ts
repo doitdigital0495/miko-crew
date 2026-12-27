@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { CustodyRead, RootKeys, SecretCustody } from "./custody";
 import { canonical, sha256, writePrivateFile } from "./custody";
-import type { TaskUse } from "./taskUses";
+import type { WiderTaskUse as TaskUse } from "./widerTaskUses";
 
 const taskUseSchema = z.strictObject({
   id: z.uuid(),

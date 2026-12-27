@@ -30,7 +30,7 @@ describe("the placement the branch check hands journeys.yml", () => {
   type Job = {
     if?: string;
     "runs-on"?: string;
-    strategy?: { matrix?: string };
+    strategy?: { matrix?: string & { include?: string } };
     outputs?: Record<string, string>;
     steps?: Step[];
   };
@@ -116,7 +116,14 @@ describe("the placement the branch check hands journeys.yml", () => {
       const inputs = Object.fromEntries(
         Object.entries(call?.with ?? {}).map(([name, value]) => [
           name,
-          value.includes("${{") ? workflowValue(value, { needs }) : value,
+          value.includes("${{")
+            ? workflowValue(value, {
+                needs,
+                github: { event_name: "pull_request" },
+                inputs: {},
+                vars,
+              })
+            : value,
         ]),
       );
       const inCall = chooserInputs(journeys.jobs["choose-journeys"], { inputs, vars });
@@ -158,16 +165,28 @@ describe("the placement the branch check hands journeys.yml", () => {
       "affected-journeys": { result: "success" },
     };
     const mac = journeys.jobs["affected-journeys"];
+    // Each Mac part is a matrix row, which names its files and whether it needs the project's Mac.
+    const macParts =
+      contexts.needs["choose-journeys"].result === "success" || contexts.inputs.placement
+        ? (workflowValue(mac?.strategy?.matrix?.include ?? "", contexts) as { files: string }[])
+        : [];
     return {
       chooses: workflowValue(journeys.jobs["choose-journeys"]?.if ?? "", contexts),
       linux: workflowValue(journeys.jobs["linux-overflow"]?.if ?? "", contexts, status),
       parts: workflowValue(journeys.jobs["linux-overflow"]?.strategy?.matrix ?? "", contexts),
       mac: workflowValue(mac?.if ?? "", contexts, status),
-      macRunner: workflowValue(mac?.["runs-on"] ?? "", contexts),
-      macFiles: workflowString(
-        mac?.steps?.find((step) => step.id === "e2e")?.env?.FILES ?? "",
-        contexts,
+      macRunners: macParts.map((part) =>
+        workflowValue(mac?.["runs-on"] ?? "", { ...contexts, matrix: part }),
       ),
+      macFiles: macParts
+        .map((part) =>
+          workflowString(mac?.steps?.find((step) => step.id === "e2e")?.env?.FILES ?? "", {
+            ...contexts,
+            matrix: part,
+          }),
+        )
+        .join(" ")
+        .trim(),
       marks: workflowValue(
         journeys.jobs["mark-the-change-proved"]?.if ?? "",
         { ...contexts, needs: finished },
@@ -197,7 +216,7 @@ describe("the placement the branch check hands journeys.yml", () => {
     );
     expect(fromList.macFiles.split(" ").toSorted()).toEqual(listed.files.split(" ").toSorted());
     expect([fromList.linux, fromList.mac, fromList.marks]).toEqual([true, true, true]);
-    expect(fromList.macRunner).toBe("q-journeys");
+    expect(fromList.macRunners).toContain("q-journeys");
   });
 
   it("starts no journey job from a failed chooser, and none for an empty side of a handed placement", () => {
@@ -212,7 +231,7 @@ describe("the placement the branch check hands journeys.yml", () => {
       false,
     ]);
     const { outputs } = choose();
-    const linuxOnly = JSON.stringify({ ...outputs, count: "0", files: "" });
+    const linuxOnly = JSON.stringify({ ...outputs, count: "0", mac: "[]" });
     const handed = {
       inputs: { placement: linuxOnly },
       needs: { "choose-journeys": { result: "skipped", outputs: {} } },
@@ -240,12 +259,11 @@ describe("the placement the branch check hands journeys.yml", () => {
     let cases = 0;
     for (const mac of ["", "tests/e2e/quiet-messages.spec.ts tests/e2e/devices.spec.ts"])
       for (const linux of [false, true])
-        for (const projectMac of ["true", "false"])
+        for (const projectMac of [true, false])
           for (const proves of ["true", "false", ""]) {
             const outputs = {
               count: String(mac ? mac.split(" ").length : 0),
-              files: mac,
-              "project-mac": projectMac,
+              mac: JSON.stringify([{ part: "", files: mac, projectMac }]),
               "linux-count": linux ? "1" : "0",
               linux: linux ? linuxParts : JSON.stringify({ include: [] }),
               proves,

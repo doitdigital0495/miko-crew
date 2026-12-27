@@ -21,6 +21,8 @@ export type Offer = {
   place: "card" | "settings" | "keep" | "controller";
   kind?: SecretUseAnswer;
   ask?: string;
+  /** Puts a card's answers back with the same passes, for a press that could not answer it. */
+  again?: () => void;
   /** A Settings question's window (`askingWindow`): only that window spends its passes. */
   window?: string;
 };
@@ -113,17 +115,10 @@ export class SecretOffers {
       ...action,
       id: action.kind ? `${action.kind}:${randomUUID()}` : randomUUID(),
     }));
-    for (const action of offered)
-      this.passes.set(action.id, {
-        group,
-        run: action.run,
-        place: "card",
-        ...(action.kind ? { kind: action.kind } : {}),
-      });
     // A use a task asked for is its crewmate's to talk over: a reply under
     // the card reaches it, and the head names its task.
     const asker = taskId ? this.host.options.taskTitle?.(taskId) : undefined;
-    this.host.options.raise({
+    const card: Parameters<OffersHost["options"]["raise"]>[0] = {
       id: `card-secrets-${group}`,
       title,
       body,
@@ -138,7 +133,16 @@ export class SecretOffers {
           : { variant: "ghost" as const }),
         effect: { kind: "host" as const, op: "secrets-decision" as const, arg: action.id },
       })),
-    });
+    };
+    for (const action of offered)
+      this.passes.set(action.id, {
+        group,
+        run: action.run,
+        place: "card",
+        ...(action.kind ? { kind: action.kind } : {}),
+        again: () => this.host.options.raise(card),
+      });
+    this.host.options.raise(card);
   }
 
   /** Keeps a pass only the program of the window `window` spends (`miko:secrets:enroll-confirm`). */
@@ -169,6 +173,8 @@ export class SecretOffers {
       keep: string;
       removal?: Question["removal"];
       handedOff?: true;
+      /** The question changes standing grants (`SecretsView.question.grant`). */
+      grant?: true;
       onKeep?: Offer["run"];
     },
     window = askingWindow(),
@@ -199,6 +205,7 @@ export class SecretOffers {
       keep: { label: answers.keep, pass: keep },
       ...(answers.removal ? { removal: answers.removal } : {}),
       ...(answers.handedOff ? { handedOff: true } : {}),
+      ...(answers.grant ? { grant: true } : {}),
     });
   }
 
@@ -226,8 +233,12 @@ export class SecretOffers {
     if (offer.window !== undefined && offer.window !== askingWindow()) return;
     // An Allow pressed in a window on another computer needs that computer's
     // own key and confirmation (`miko:secrets:decide`), never this computer's:
-    // the pass stays unspent and the use keeps waiting.
-    if (offer.kind && offer.kind !== "deny" && askingView()) return;
+    // the pass stays unspent, the card the press took down comes back and the
+    // use keeps waiting.
+    if (offer.kind && offer.kind !== "deny" && askingView()) {
+      offer.again?.();
+      return;
+    }
     this.drop(offer.group);
     if (this.questions.get(askingWindow())?.group === offer.group)
       this.questions.delete(askingWindow());

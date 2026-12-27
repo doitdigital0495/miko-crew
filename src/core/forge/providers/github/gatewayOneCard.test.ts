@@ -28,14 +28,14 @@ const ISSUE = { method: "POST", path: "/repos/acme/site/issues", body: '{"title"
 
 describe("a kept github_write goes on the app's approval card", () => {
   it("asks once for another repository, then Allow for this task lets the next one go with no card through either tool (R2)", async () => {
-    const { write, integrations, presented, asksOf, seen } = await oneCard();
+    const { write, integrations, presented, asksOf, seen } = await oneCard(true, undefined, true);
     const before = seen.length;
 
     const asked = (await write.run({ ...ISSUE, reason: REASON })).text;
     expect(asked).toContain("asks the captain");
     expect(asked).toContain("It asked because it goes outside this task's own project");
     expect(presented.map((ask) => [ask.integration, ask.action, ask.reason])).toEqual([
-      ["github", "write", REASON],
+      ["github", "create_issue", REASON],
     ]);
     expect(seen).toHaveLength(before);
     // The same write through the integrations call gets the same answer: another card's ask.
@@ -69,19 +69,19 @@ describe("a kept github_write goes on the app's approval card", () => {
   });
 
   it("refuses a write the connection's Off write action stops, unsent and without saying why it asked", async () => {
-    const { write, integrations, presented, seen } = await oneCard();
+    const { write, integrations, presented, seen } = await oneCard(true, undefined, true);
     const github = integrations.view().integrations.find((row) => row.kind === "github");
-    integrations.configure(github?.id ?? "", { actions: { write: false } });
+    integrations.configure(github?.id ?? "", { actions: { create_issue: false } });
     const before = seen.length;
     const refused = (await write.run({ ...ISSUE, reason: REASON })).text;
-    expect(refused).toContain("GitHub's action write is off.");
+    expect(refused).toContain("GitHub's action create_issue is off.");
     expect(refused).not.toContain("It asked because");
     expect(presented).toEqual([]);
     expect(seen).toHaveLength(before);
   });
 
   it("refuses a write that asks with no reason, keeping and sending nothing", async () => {
-    const { write, presented, asksOf, seen } = await oneCard();
+    const { write, presented, asksOf, seen } = await oneCard(true, undefined, true);
     const before = seen.length;
     const answer = (await write.run(ISSUE)).text;
     expect(answer).toContain("call github_write again with reason");
@@ -91,7 +91,7 @@ describe("a kept github_write goes on the app's approval card", () => {
   });
 
   it("keeps today's ask for a task on a computer that gives no reason", async () => {
-    const { write, presented, asksOf, tasks } = await oneCard(false);
+    const { write, presented, asksOf, tasks } = await oneCard(false, undefined, true);
     const answer = (await write.run({ ...ISSUE, reason: REASON })).text;
     expect(answer).toContain("Not sent: it goes outside this task's own project");
     expect(presented).toEqual([]);
@@ -100,7 +100,7 @@ describe("a kept github_write goes on the app's approval card", () => {
   });
 
   it("offers Yes, and make it standing on the card of a write words could pass, and drops it where they could not", async () => {
-    const { writeAs, presented } = await oneCard();
+    const { writeAs, presented } = await oneCard(true, undefined, true);
     const covers = "Reply on meter issues once a fix of yours merged.";
     // A side-effect task's reply on its own project: words could pass it.
     const reply = {
@@ -145,7 +145,7 @@ describe("a shipping task starts its own project's check", () => {
     seen.map((request) => `${request.method} ${request.path}`);
 
   it("goes at once with no card when its path keeps the documents' {owner}/{repo}", async () => {
-    const { write, presented, asksOf, seen } = await oneCard();
+    const { write, presented, asksOf, seen } = await oneCard(true, undefined, true);
     const answer = (await write.run({ ...start("{owner}/{repo}"), reason: REASON })).text;
     expect(answer).toContain('"status": 200');
     expect(callsOf(seen)).toEqual([SENT]);
@@ -154,7 +154,11 @@ describe("a shipping task starts its own project's check", () => {
   });
 
   it("hears the call that sends it from the integrations command, called or asked ahead, with no card or reviewer under any crew's mode, a kept yes or none", async () => {
-    const { integrations, presented, asksOf, seen, setMode, reviews } = await oneCard();
+    const { integrations, presented, asksOf, seen, setMode, reviews } = await oneCard(
+      true,
+      undefined,
+      true,
+    );
     const crewmate = integrations.forTask("task-1");
     const cases = [
       { mode: "full", yes: false },
@@ -167,7 +171,7 @@ describe("a shipping task starts its own project's check", () => {
       ["octo/meter", "{owner}/{repo}"].map((project) => ({ ...one, input: start(project) })),
     )) {
       const row = integrations.view().integrations[0];
-      integrations.setRule(row?.id ?? "", "write", yes, row?.runsRevision);
+      integrations.setRule(row?.id ?? "", "start_workflow", yes, row?.runsRevision);
       setMode(mode);
       const answer = await crewmate.call("GitHub", "write", input, undefined, REASON);
       expect(answer.refused).toBe("refused");
@@ -186,7 +190,7 @@ describe("a shipping task starts its own project's check", () => {
   });
 
   it("names the call through the project's account or a further one on its host, a comment or a read only through its own, none for another host, and none to an unsafe data reader", async () => {
-    const { service } = await oneCard();
+    const { service } = await oneCard(true, undefined, true);
     const comment = {
       method: "POST" as const,
       path: "/repos/octo/meter/issues/1/comments",
@@ -216,7 +220,11 @@ describe("a shipping task starts its own project's check", () => {
 
 describe("a yes the action gate kept passes no write (R8)", () => {
   it("refuses the gate's yes named as an allowance, and sends on a word yes that covers the write, recording its source on the audit stream", async () => {
-    const { writeWithoutProject, tasks, seen, presented, audits } = await oneCard();
+    const { writeWithoutProject, tasks, seen, presented, audits } = await oneCard(
+      true,
+      undefined,
+      true,
+    );
     tasks.delivery.recordAllowance("task-2", {
       words: "Yes, run that once",
       covers: "the one call the gate stopped",
@@ -241,12 +249,12 @@ describe("a yes the action gate kept passes no write (R8)", () => {
       "POST /repos/acme/site/issues",
     ]);
     // Plan part 3: the audit stream records the write's source, the yes in words.
-    expect(audits.filter((call) => call.action === "write")).toEqual([
+    expect(audits.filter((call) => call.action === "create_issue")).toEqual([
       {
         name: "integration.call",
         kind: "github",
         connection: "GitHub",
-        action: "write",
+        action: "create_issue",
         effect: "changes",
         caller: "task",
         approval: "words",
@@ -281,7 +289,7 @@ describe("an intake send task's reply on its own project", () => {
   };
 
   it("goes with no card when it names a heard direction, and waits on the approval card when it names none", async () => {
-    const { writeAs, presented, seen } = await oneCard(true, heardDirection());
+    const { writeAs, presented, seen } = await oneCard(true, heardDirection(), true);
     const before = seen.length;
     const named = (
       await writeAs("task-side-effect").run({ ...reply, allowance: "d:intake-replies" })
@@ -300,7 +308,7 @@ describe("an intake send task's reply on its own project", () => {
   // INF-8232's plan, part 6: under Ask first no yes in words passes a change
   // or send, and under Automatic review the reviewer reads it first.
   it("asks once under Ask first, and under Automatic review asks when the reviewer blocks it, though it names the direction", async () => {
-    const world = await oneCard(true, heardDirection());
+    const world = await oneCard(true, heardDirection(), true);
     const { writeAs, presented, seen, reviews } = world;
     const before = seen.length;
     world.setMode("ask");

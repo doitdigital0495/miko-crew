@@ -8,7 +8,7 @@ CI のランナーが少ないと、こうした実行がたまり、互いを�
 Miko Crew は独自の上限を持ちません。上限はプロジェクトの CI ファイルにあり、CI が人も含めた全員に適用します。
 このページでは、GitHub Actions、GitLab CI、Bitbucket Pipelines 用の行を紹介します。
 
-## Miko Crew が待機中の実行をどう読むか {#how-infinitary-reads-a-waiting-run}
+## Miko Crew が待機中の実行をどう読むか {#how-miko-crew-reads-a-waiting-run}
 
 別の実行が終わるまで CI が待たせている実行は、実行中ではなく、CI のキューで待機中として読まれます。
 タスクのチェックの行、マージカードのチェック、一括プルリクエスト パネル、そして乗組員が読む内容のすべてが、「CI のキューで 40分 待機中」のように、待った時間とともにそう伝えます。

@@ -4,7 +4,7 @@ import type { PanelMount } from "@shared/personal/mounts";
 import { describe, expect, it } from "vitest";
 import type { HostPanelCapture } from "../host";
 import { renderCaptureText } from "../pi/panelTools";
-import { PanelBuildTools } from "./panelBuildTools";
+import { CAPTURE_STOPPED_REASON, PanelBuildTools } from "./panelBuildTools";
 import { PanelMountsHolder } from "./panelMounts";
 
 type View = PersonalSnapshot["extensions"][number];
@@ -93,7 +93,7 @@ describe("capture_panel's words when the capture finds no picture", () => {
     controller.abort(new Error("capture stopped"));
     await expect(result).resolves.toMatchObject({
       ok: false,
-      reason: expect.stringContaining("capture stopped"),
+      reason: CAPTURE_STOPPED_REASON,
     });
   });
 

@@ -1402,8 +1402,8 @@ describe("the alpha (roadmap 1.2)", () => {
       "The public home for Miko Crew’s source code and releases is https://github.com/doitdigital0495/miko-crew.",
     );
     expect(notice).toContain("https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md");
-    // Only a site ID set with no host still reaches the other project's diagnostics host, and the notice says so.
-    expect(notice).toContain("a site ID set without a host sends them to Infinitary Labs");
+    // A site ID without a host sends nothing (`resolveTelemetryConfig`), so the notice names no other host.
+    expect(notice).not.toContain("Infinitary Labs");
     expect(notice).not.toMatch(/getinfinitary\.com|discord|infinitary-labs/);
     expect(notice).toContain("no warranty");
     // Diagnostics is disclosed - the events, the install ID and its reset -

@@ -77,7 +77,7 @@ async function saveAsk(f: ReturnType<typeof fixture>) {
 
 describe("a secret set to Always allowed", () => {
   it("is turned on from its row under fresh confirmation, then any run uses it in place with no card, and the crew hears why", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     const w = await folder(f);
     const command = f.settings.commandFor({ task: "deploy-task" });
@@ -119,7 +119,7 @@ describe("a secret set to Always allowed", () => {
   // confirmation": the page no longer warns under Asks you, so the row's
   // question states the whole risk before the system confirms.
   it("states the risk on its row before anything is confirmed or saved, and Not now leaves it at Asks you", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     const before = f.confirms();
     const asked = await f.settings.action({ kind: "always-on", ref: REF });
@@ -139,7 +139,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("saves nothing when the administrator's policy turns it off while its question waits", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     const before = f.confirms();
     await f.settings.action({ kind: "always-on", ref: REF });
@@ -154,7 +154,7 @@ describe("a secret set to Always allowed", () => {
   // The served rule and the crew's answer say "every key is Always allowed":
   // a run whose other key only a decision saved earlier covers is no such run.
   it("is not named as why a run is allowed when another key it names is allowed only by a decision saved earlier", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     await f.settings.put({ ...KEY, ref: "map-key", label: "Map key" });
     const w = await folder(f);
@@ -183,7 +183,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("lets a service use that names it run with no card, marked as allowed by the setting in Use history", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(INPUT);
     await turnOn(f, INPUT.ref);
     const cards = f.cards.length;
@@ -198,7 +198,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("stays at Asks you when the confirmation to turn it on fails", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     f.confirmation(false);
     const view = await turnOn(f);
@@ -210,7 +210,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("outranks and drops a saved Ask on that secret when the card's Always allow sets it", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     await saveAsk(f);
     const w = await folder(f);
@@ -225,7 +225,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("starts a newly added secret at Always allowed when Add secret asks for it, and at Asks you when its confirmation fails", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     const added = await f.settings.put({ ...KEY, alwaysAllowed: true });
     expect(added.alwaysAllowed).toEqual([REF]);
     expect(added.saved).toMatchObject({ ref: REF, version: 1 });
@@ -243,7 +243,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("keeps the setting on Replace and drops it on Forget, and a secret added again by name asks", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     await turnOn(f);
     const [entry] = (await f.settings.view()).entries;
@@ -269,7 +269,7 @@ describe("a secret set to Always allowed", () => {
   });
 
   it("stops applying while the administrator's policy turns it off, and applies again once the policy is lifted", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     await turnOn(f);
     const w = await folder(f);
@@ -297,7 +297,7 @@ describe("a secret set to Always allowed", () => {
   // docs/secrets.md, "Always allowed": the policy takes Always allow off the
   // Secrets card, one that several waiting runs share included.
   it("is not offered on a card several runs share while the administrator's policy turns it off", async () => {
-    const f = fixture();
+    const f = fixture({ widerApprovals: true });
     await f.settings.put(KEY);
     const w = await folder(f);
     f.policy(true);

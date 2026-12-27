@@ -417,7 +417,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     // (docs/card-authoring.md: miko.onTheme fires when it changes).
     await body.evaluate((element) => {
       const page = element.ownerDocument.defaultView as unknown as Window & {
-        inf: { onTheme: (listener: () => void) => void };
+        miko: { onTheme: (listener: () => void) => void };
         themeHeard?: number;
       };
       page.themeHeard = 0;

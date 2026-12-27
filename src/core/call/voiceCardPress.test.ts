@@ -20,6 +20,9 @@ import { cardVersionOf } from "./cardNote";
 import { homeVoiceCardHost } from "./homeCardActs";
 import { voiceCardAct } from "./voiceCardActs";
 
+// The hold on a spoken yes (`spokenYes.ts`) is off here: this file tests what it keeps.
+vi.mock("../orchestrator/spokenYes", () => ({ SPOKEN_YES_APPROVES: true }));
+
 /**
  * INF-15545, part voice-picks-buttons of INF-15533's approved plan: on a
  * desktop call the voice answers the card in front the way the captain's

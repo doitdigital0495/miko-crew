@@ -60,7 +60,7 @@ it("limits the GitHub problem form to the startup facts", () => {
     log: process.cwd(),
   } as const;
   const draft = new URL(startDetails(reading, "0.8.19", "macOS 15", "arm64").url);
-  expect(draft.pathname).toBe("/infinitary-labs/infinitary-apps/issues/new");
+  expect(draft.pathname).toBe("/doitdigital0495/miko-crew/issues/new");
   expect(Object.fromEntries(draft.searchParams)).toEqual({
     template: "bug.yml",
     title: "Miko Crew startup: personal-workspace",

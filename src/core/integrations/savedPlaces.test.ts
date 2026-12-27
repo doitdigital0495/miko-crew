@@ -74,8 +74,8 @@ describe("yeses saved with forge place facts read as before", () => {
   });
 
   it("names a saved yes's place in Settings by its project", () => {
-    expect(placeWords(SAVED_CHANGES)).toBe("Any add or change in octo/meterlab");
-    expect(placeWords(SAVED_REMOVALS)).toBe("Any removal in octo/meterlab");
+    expect(placeWords(SAVED_CHANGES)).toBe("This action in octo/meterlab");
+    expect(placeWords(SAVED_REMOVALS)).toBe("This action in octo/meterlab");
   });
 
   it("draws a saved ask to change the repository itself as a change to the project's own settings", () => {

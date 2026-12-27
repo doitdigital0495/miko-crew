@@ -691,6 +691,13 @@ function runBackedBy(state: LiveValidation, permission: ValidationPermission) {
 }
 
 /**
+ * Off in Miko Crew: a check that declares resources or cost needs its own
+ * approval, also after its exact action was approved and run. Turned on, the
+ * action's approval covers the one run it started (`effectRunApproval`).
+ */
+export const ACTION_APPROVAL_COVERS_CHECK_RUN: boolean = false;
+
+/**
  * INF-15072: the captain's approval of one exact action, reviewed and run
  * once at this version with its outcome recorded, covers the run of the
  * check it started, so the run that observed it needs no check approval as
@@ -708,6 +715,7 @@ function effectRunApproval(
   head: string,
   failed: boolean,
 ): ValidationPermission | undefined {
+  if (!ACTION_APPROVAL_COVERS_CHECK_RUN) return undefined;
   const ran = failed ? ["started", "unknown", "succeeded", "failed"] : ["succeeded", "failed"];
   return checkEffects(state, scenario, head).find(
     (permission) =>
@@ -724,7 +732,8 @@ function unapprovedCheckRun(
 ): string {
   // i18n-exempt: served only to the crewmate as its report tool's refusal
   const ask = `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the captain still keeps. Name a covering direction heard from the captain by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the captain's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`;
-  const effect = checkEffects(state, scenario, head).findLast((permission) =>
+  const actions = ACTION_APPROVAL_COVERS_CHECK_RUN ? checkEffects(state, scenario, head) : [];
+  const effect = actions.findLast((permission) =>
     ["approved", "started", "unknown", "succeeded", "failed"].includes(permission.state),
   );
   const id = effect?.request.id;
@@ -742,7 +751,10 @@ function unapprovedCheckRun(
     // i18n-exempt: served only to the crewmate as its report tool's refusal
     return `The one run of the captain's approved action ${id} is already observed in run ${backed.revision}. Carry that observation as {"scenario": "${scenario.id}", "carriedFrom": ${backed.revision}}; a new live observation of the check needs a new approval. ${ask}`;
   // i18n-exempt: served only to the crewmate as its report tool's refusal
-  return `${ask} An exact action the captain approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`;
+  return ACTION_APPROVAL_COVERS_CHECK_RUN
+    ? // i18n-exempt: served only to the crewmate as its report tool's refusal
+      `${ask} An exact action the captain approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`
+    : ask;
 }
 
 /**

@@ -313,10 +313,9 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).toBeUndefined();
   });
 
-  // INF-16179: an approved write's yes carries to later versions, and it starts at one only once a
-  // review of that version clears the code. The pass carried to the new commit records no review
-  // there, and the review that cleared the write read only the version before it.
-  it("wakes the first mate for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
+  // Held in Miko Crew (`VALIDATION_WRITES_CARRY`): a write approved at an earlier version waits at no
+  // later one, so it asks for no review there, a record saved before the update included.
+  it("asks no review for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
     const b = await builder();
     b.commit();
     seedDelivery(b.h.tasks, b.taskId, {
@@ -328,14 +327,9 @@ describe("Careful work committed with no review open", () => {
       liveValidation: environmentWriteApproved(NEWER, Date.now() - 2 * HOUR),
     });
     await b.report();
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
-    expect(b.wake()).toContain(
-      `whose exact effect effect-env-create-1 waits at ${HEAD.slice(0, 7)} for a review at that version to clear it`,
-    );
-    expect(b.wake()).toContain(START_NOW);
-    expect(b.review()).toBe(
-      `waiting for its Careful review: exact effect effect-env-create-1 waiting at ${HEAD.slice(0, 7)}, which only a review at that version clears, and no review open`,
-    );
+    expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
+    expect(b.wake() ?? "").not.toContain("effect-env-create-1");
+    expect(b.review() ?? "").not.toContain("effect-env-create-1");
   });
 
   // INF-16179, the review's finding carried-write-review-loop: a review recorded at the version an

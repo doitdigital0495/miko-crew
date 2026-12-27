@@ -32,6 +32,7 @@ import {
   type Told,
 } from "../session/conversationRules";
 import { type ModelSession, type SessionEvent, StoppedBeforeStartError } from "../session/session";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
@@ -636,7 +637,12 @@ export class SessionHost {
     if (asked.files?.length) await this.options.copies?.clearMovePack(held.task);
     const [first] = stays;
     // An older home takes any answer for a removal and never asks for the file again.
-    if (first && !listsChange(this.options.homeChanges?.(), OUTSIDE_FILES_STAY)) throw first.error;
+    // With the switch off, a file that stays holds its words too.
+    if (
+      first &&
+      (!WIDER_OUTSIDE_DELETION || !listsChange(this.options.homeChanges?.(), OUTSIDE_FILES_STAY))
+    )
+      throw first.error;
     // i18n-exempt: a line in this computer's own log, read in English like its others
     for (const { error } of stays)
       this.log(`${held.task}'s file from outside stays: ${messageOf(error)}`);

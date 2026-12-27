@@ -22,13 +22,19 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedTasks } from "../helper/placedTasks";
 import { hostEnv } from "../hostEnv";
 import { appPathsFor } from "../paths";
+import { crewmateTempNote } from "../pi/piResources";
 import { openInMemoryDatabase } from "../storage/db";
 import { git } from "../workspace/git";
 import { unsharedBytes } from "../workspace/macFiles";
 import { cleanFiles, shareFiles } from "../workspace/sharedFiles";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { homeLastWorked, homeRestingTasks } from "./homeTaskFiles";
-import { REST_MS, RestingTaskFiles, type RestingTaskFilesOptions } from "./restingTaskFiles";
+import {
+  REST_MS,
+  RestingTaskFiles,
+  type RestingTaskFilesOptions,
+  startRestingTaskFiles,
+} from "./restingTaskFiles";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
@@ -163,6 +169,24 @@ describe("a resting task's marked caches", () => {
     symlinkSync(outside, join(temp, "linked"));
     await files.sweep();
     expect(existsSync(join(built, "debug", "app.o"))).toBe(true);
+  });
+});
+
+describe("the hold on the pass", () => {
+  it("settles at the start and starts no pass, on the home or a computer that runs work", () => {
+    const calls: string[] = [];
+    startRestingTaskFiles(
+      {
+        settle: async () => void calls.push("settle"),
+        sweep: async () => void calls.push("sweep"),
+      },
+      { register: (name) => calls.push(`register ${name}`) as never },
+    );
+    expect(calls).toEqual(["settle"]);
+  });
+
+  it("tells a crewmate of no cache the app would clear", () => {
+    expect(crewmateTempNote("/tmp/task")).not.toContain("rebuildable");
   });
 });
 

@@ -40,7 +40,7 @@ import {
   MOVING_REFUSAL,
 } from "./loadClaims";
 import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
-import { LoadFront, PASSING_WINDOW_MS } from "./loadFront";
+import { LARGE_MEMORY_PASSING_WINDOW_MS, LoadFront, PASSING_WINDOW_MS } from "./loadFront";
 import { type LoadJobs, loadGroupExists, programExited, stopLoadGroup } from "./loadGroup";
 import { JOURNAL_FILE, LoadJournal } from "./loadJournal";
 import { addReading, compareInLine, type InLine, round, taskHoldings } from "./loadOrder";
@@ -77,18 +77,9 @@ import { RunTree, runMeasure } from "./runTree";
 import type { LoadClaim, LoadClaimAnswer, LoadLarge } from "./taskLoad";
 import { windowsJobs } from "./windowsProcesses";
 
-export { PASSING_WINDOW_MS } from "./loadFront";
+export { LARGE_MEMORY_PASSING_WINDOW_MS, PASSING_WINDOW_MS } from "./loadFront";
 export { JOURNAL_FILE, JOURNAL_MAX_BYTES } from "./loadJournal";
 export { KEPT_PLACE_MS, MOVED_PLACE_MS } from "./loadPlaces";
-
-/**
- * Extended passing window for a front run whose memory ask exceeds a quarter of
- * what this computer gives one run with nothing else running: smaller runs (at most
- * a quarter of empty memory) keep passing past `PASSING_WINDOW_MS` up to this bound
- * so one large ask does not freeze the line after 5 minutes while still
- * preventing unbounded starvation.
- */
-export const LARGE_MEMORY_PASSING_WINDOW_MS = 15 * 60_000;
 
 /** Passing window for a front run: 15 minutes when its memory ask exceeds a quarter of empty memory, else 5 minutes. */
 export function passingWindowMs(memoryBytes: number, emptyMemoryBytes: number): number {
@@ -573,6 +564,26 @@ export class LoadLine {
   }
 
   /**
+   * A hold this process number already has may be a departed wrapper's: before a
+   * claim reuses or is granted it, the process table is listed again, since the
+   * sampler's can still show the earlier program. An unchanged plain wait keeps
+   * the sampler's (INF-8835).
+   */
+  private async readAgain(held: Held | undefined, input: LoadClaim): Promise<void> {
+    if (!held || input.parent) return;
+    const stale =
+      held.kind !== undefined ||
+      held.kind !== input.kind ||
+      (held.state === "running" && this.granted.has(held.id)) ||
+      held.demand.cpu !== input.demand?.cpu ||
+      (input.caller !== undefined && held.caller !== undefined && held.caller.pid !== input.caller);
+    if (!stale) return;
+    const at = this.now();
+    const rows = await (this.options.processes ?? readProcesses)();
+    this.table = rows ? { rows, at } : undefined;
+  }
+
+  /**
    * A claim whose ask a run kind may name: its demand is settled here, from the
    * learned suggestion or the declaration, and the line's claims (`LoadClaims`)
    * then judge it as any other. The kind and where the ask came from stay on the
@@ -584,6 +595,7 @@ export class LoadLine {
     hold?: ClaimHold,
   ): Promise<LoadClaimAnswer> {
     const byPid = () => this.held.find((held) => held.pid === input?.pid && held.taskId === taskId);
+    await this.readAgain(byPid(), input);
     let resolved: ReturnType<typeof resolveClaimDemand> | undefined;
     if (input?.kind !== undefined) {
       try {
@@ -596,6 +608,8 @@ export class LoadLine {
           existing = byPid();
           if (row && existing?.started !== row.started) existing = undefined;
         }
+        // A moving or closing task is refused even while its ask waits for capacity.
+        if (!input.parent) this.claims.refuseLeaving(taskId, input.pid);
         resolved = resolveClaimDemand(
           input,
           existing,

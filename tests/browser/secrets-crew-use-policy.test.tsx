@@ -7,15 +7,13 @@ import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-// Intent: INF-17770's review, on the captain's pick "the warning appears only
-// for Always allowed": while the administrator's disableSecretsWithoutAsking
-// holds, every use asks (docs/secrets.md, "Always allowed"), so a secret saved
-// at Always allowed earlier must not warn that programs use it with no card.
-// Data: the view the controller sends for one such secret under that policy.
-// The warning with no policy is tests/e2e/secrets-settings.spec.ts's.
+// Upstream's per-secret "Always allowed" switch is not offered in Miko Crew, so
+// a secret whose saved record says it (a data folder upstream wrote) shows no
+// such state and no control for it (docs/secrets.md, "Always allowed"). That
+// the record grants nothing is the home's to prove (src/core/secrets).
 const ADDED_AT = Date.UTC(2026, 11, 14, 12);
 
-test("a secret saved at Always allowed shows no warning while the policy turns that off", async () => {
+test("a secret saved at Always allowed shows no such state or control", async () => {
   await openSize();
   const home = freshHome();
   const view: SecretsView = {
@@ -33,7 +31,6 @@ test("a secret saved at Always allowed shows no warning while the policy turns t
       },
     ],
     alwaysAllowed: ["map-tiles"],
-    alwaysOff: true,
   };
   await openWindow(
     fakeBridge({ ...home, "miko:secrets:shown": { shown: true }, "miko:secrets:view": view }),
@@ -42,11 +39,10 @@ test("a secret saved at Always allowed shows no warning while the policy turns t
   await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
   await userEvent.click(page.getByText("Map tiles", { exact: true }));
 
-  const saved = page.getByRole("radio", { name: INTEGRATION_RULE_WORDS.allow, exact: true });
-  await expect.element(saved).toBeVisible();
-  await expect.element(saved).toBeChecked();
+  await expect.element(page.getByRole("button", { name: "Forget", exact: true })).toBeVisible();
+
+  const wide = page.getByRole("radio", { name: INTEGRATION_RULE_WORDS.allow, exact: true });
+  expect(wide.elements()).toHaveLength(0);
+  expect(page.getByText(INTEGRATION_RULE_WORDS.allow, { exact: true }).elements()).toHaveLength(0);
   expect(page.getByText(m.settingsSecretsAlwaysNote(), { exact: true }).elements()).toHaveLength(0);
-  await expect
-    .element(saved)
-    .toHaveAttribute("aria-description", m.settingsSecretsAlwaysPolicyOff());
 });

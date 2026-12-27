@@ -133,8 +133,8 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
 
 // INF-4774's plan, approved by the captain: a paired phone gets the cards the
 // Mac's own notifications show, sealed under its own key through Miko Crew's
-// relay, quiet while this computer's window is in front, and nothing once the
-// phone is removed or leaves. The
+// relay, quiet while the Notifications switch is off or this computer's
+// window is in front, and nothing once the phone is removed or leaves. The
 // relay is a stand-in on loopback; the phone opens what it was posted as
 // docs/phone-push.md says a phone does.
 /** Letters the phone's own code sealed (INF-5275), which the computer opens. */
@@ -269,7 +269,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   const pushesFile = () =>
     JSON.parse(readFileSync(join(userDataDir, "devices", "pushes.json"), "utf8")).devices;
 
-  it("seals each new card for the phone that asked, only while the window is not in front", async () => {
+  it("seals each new card for the phone that asked, only while the switch is on and the window is not in front", async () => {
     const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
@@ -321,6 +321,9 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     });
     for (const word of ["launch", "Three dates", pushes.key]) expect(posted[0]).not.toContain(word);
 
+    await core.dispatch("miko:settings:notifications:set", [false]);
+    await card("card-while-off", "Sent while off");
+    await core.dispatch("miko:settings:notifications:set", [true]);
     focused = true;
     await card("card-while-focused", "Sent while in front");
     focused = false;
@@ -802,28 +805,15 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     }
   }, 60_000);
 
-  // The captain's ask: "ever since i moved first mate to the mac mini, my
-  // phone app's push notifications stopped working"; the cause was the
-  // Notifications switch, and their answer to that finding: a phone follows
-  // only its own notification setting, and the switch covers computers only.
-  // A phone whose own setting is off hands null, so nothing goes to it; the
-  // hold while someone is at a computer stays.
-  it("pushes to the phone with the Notifications switch off, while the computer shows nothing, and withdraws and holds as before", async () => {
-    const pair = async (name: string) => {
-      const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
-      await connection.settled();
-      const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
-      const phone = await connectClient(grant, { system: { system: "ios" } });
-      return { grant, phone };
-    };
-    const iphone = await pair("iPhone");
-    const ipad = await pair("iPad mini");
+  // Upstream lets a phone follow its own setting alone. Miko Crew holds that: a
+  // person who turned the Notifications switch off hears nothing on any phone.
+  it("sends a phone nothing while the Notifications switch is off: no card, no held card and no withdrawal", async () => {
+    const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
+    await connection.settled();
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
+    const phone = await connectClient(grant, { system: { system: "ios" } });
     const pushes = { ...registration(), withdrawals: true as const };
-    const ipadPushes = registration();
-    expect(await iphone.phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
-    expect(await ipad.phone.invoke("miko:devices:push", [ipadPushes])).toEqual({ kept: true });
-    // The iPad's own notifications are turned off: it hands null.
-    expect(await ipad.phone.invoke("miko:devices:push", [null])).toEqual({ kept: false });
+    expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
     const macGrant = await claimLink(
       (await core.dispatch("miko:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
@@ -836,8 +826,6 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     });
     const before = posted.length;
     const withdrawnBefore = withdrawals.length;
-    const tokens = () =>
-      posted.slice(before).map((raw) => phonePushRelayRequestSchema.parse(JSON.parse(raw)).token);
     const toIphone = () =>
       posted
         .slice(before)
@@ -845,82 +833,34 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         .map((raw) => opened(pushes.key, raw).card.cardId);
     macShows = true;
     try {
+      await card("card-switch-before", "Sent with the switch on");
+      await waitFor(() => toIphone().length === 1, 10_000);
+
       await core.dispatch("miko:settings:notifications:set", [false]);
       await card("card-switch-off", "Sent with the switch off");
-      await card("card-switch-off-next", "Sent next with the switch off");
-      await waitFor(() => toIphone().length === 2, 10_000);
-      expect(toIphone()).toEqual(["card-switch-off", "card-switch-off-next"]);
-      expect(tokens()).not.toContain(ipadPushes.token);
-      expect(macShown).toEqual([]);
-
-      // Seen on a computer with the switch off: the withdrawal still goes.
-      const seen = shown.get("card-switch-off");
+      const seen = shown.get("card-switch-before");
       if (!seen?.lifecycleId || !seen.currentUpdateId) throw new Error("the card has an update");
       await mac.invoke("miko:cards:seen-update", [seen.id, seen.lifecycleId, seen.currentUpdateId]);
-      await waitFor(() => withdrawals.length === withdrawnBefore + 1, 10_000);
-      const withdrawal = phonePushRelayRequestSchema.parse(
-        JSON.parse(withdrawals[withdrawnBefore] ?? ""),
-      );
-      expect(withdrawal.token).toBe(pushes.token);
-      const bytes = Buffer.from(withdrawal.sealed, "base64url");
-      const decipher = createDecipheriv(
-        "aes-256-gcm",
-        Buffer.from(pushes.key, "base64url"),
-        bytes.subarray(0, 12),
-      );
-      decipher.setAuthTag(bytes.subarray(bytes.length - 16));
-      const text = Buffer.concat([
-        decipher.update(bytes.subarray(12, bytes.length - 16)),
-        decipher.final(),
-      ]).toString("utf8");
-      expect(phonePushWithdrawalSchema.parse(JSON.parse(text)).cards).toEqual([
-        { cardId: "card-switch-off", pushes: [expect.any(String)] },
-      ]);
-
-      // Someone at a computer still holds the phone's push with the switch off:
-      // a card seen there meanwhile never reaches the phone, so a push that
-      // went while they were there shows up in the list.
+      await waitFor(() => shown.get("card-switch-before")?.currentUpdateSeen === true, 10_000);
       await mac.invoke("miko:window:someone-here", [true]);
       await card("card-switch-off-held", "Held while someone is here");
-      await card("card-switch-off-held-seen", "Seen while someone is here");
-      const heldSeen = shown.get("card-switch-off-held-seen");
-      if (!heldSeen?.lifecycleId || !heldSeen.currentUpdateId)
-        throw new Error("the card has an update");
-      await mac.invoke("miko:cards:seen-update", [
-        heldSeen.id,
-        heldSeen.lifecycleId,
-        heldSeen.currentUpdateId,
-      ]);
-      await waitFor(
-        () => shown.get("card-switch-off-held-seen")?.currentUpdateSeen === true,
-        10_000,
-      );
       await mac.invoke("miko:window:someone-here", [false]);
-      await waitFor(() => toIphone().length >= 3, 10_000);
-      expect(toIphone().slice(2)).toEqual(["card-switch-off-held"]);
-      expect(tokens()).not.toContain(ipadPushes.token);
-      expect(macShown).toEqual([]);
+      expect(withdrawals.length).toBe(withdrawnBefore);
 
-      // The switch on again: this computer shows its own notifications.
+      // The switch on again: the held withdrawal goes, and new cards are pushed.
       await core.dispatch("miko:settings:notifications:set", [true]);
+      await waitFor(() => withdrawals.length === withdrawnBefore + 1, 10_000);
       await card("card-switch-on", "Shown here with the switch on");
       await waitFor(() => toIphone().includes("card-switch-on"), 10_000);
-      expect(toIphone()).toEqual([
-        "card-switch-off",
-        "card-switch-off-next",
-        "card-switch-off-held",
-        "card-switch-on",
-      ]);
-      expect(macShown).toEqual(["card-switch-on"]);
+      expect(toIphone()).toEqual(["card-switch-before", "card-switch-on"]);
+      expect(macShown).toEqual(["card-switch-before", "card-switch-on"]);
     } finally {
       macShows = false;
       detach();
       await core.dispatch("miko:settings:notifications:set", [true]);
       await mac.close();
-      await iphone.phone.close();
-      await ipad.phone.close();
-      await core.dispatch("miko:devices:remove", [iphone.grant.deviceId]);
-      await core.dispatch("miko:devices:remove", [ipad.grant.deviceId]);
+      await phone.close();
+      await core.dispatch("miko:devices:remove", [grant.deviceId]);
       await core.dispatch("miko:devices:remove", [macGrant.deviceId]);
     }
   }, 60_000);

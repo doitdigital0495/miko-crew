@@ -1,7 +1,10 @@
 import { fencedAnswer } from "@shared/outsideData";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { dueRule } from "../integrations/outsideDataFiles";
 import { JsonLineScrub } from "./outsideDataScrub";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("./widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * A second delete finds nothing left in a conversation the first one cleaned

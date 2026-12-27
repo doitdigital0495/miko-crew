@@ -9,8 +9,13 @@ import { z } from "zod";
  * live address carry the votes and sealed notes people left (docs/card-links.md, "What came in from the link").
  */
 
-/** The share service and the page at one address, as `share.getinfinitary.com` serves both. */
-export const SHARE_SERVICE_ADDRESS = "https://share.getinfinitary.com";
+/**
+ * The share service and the page at one address. This project runs none, and a
+ * card must not go to the service of the project it was made from
+ * (docs/fork-brand.md, "Service addresses and rollbacks"), so every build reads
+ * sharing as closed and sends nothing.
+ */
+export const SHARE_SERVICE_ADDRESS: string | undefined = undefined;
 
 /** How long one request may take before the app says the service could not be reached. */
 const REQUEST_MS = 30_000;
@@ -53,9 +58,14 @@ function refusalOf(status: number, error: string | undefined): CardLinkRefusal {
 
 export class ShareServiceClient {
   constructor(
-    private readonly address: string,
+    private readonly address: string | undefined,
     private readonly fetcher: typeof fetch,
   ) {}
+
+  /** Whether this build has a service at all; without one sharing reads as turned off everywhere. */
+  get offered(): boolean {
+    return this.address !== undefined;
+  }
 
   /** The page's address for a link: its id in the path, its key after `#`, which no browser sends. */
   linkUrl(id: string, linkKey: string): string {
@@ -66,6 +76,7 @@ export class ShareServiceClient {
     path: string,
     init: RequestInit,
   ): Promise<{ ok: true; response: Response } | { ok: false; refusal: CardLinkRefusal }> {
+    if (!this.address) return { ok: false, refusal: "closed" };
     let response: Response;
     try {
       response = await this.fetcher(`${this.address}${path}`, {

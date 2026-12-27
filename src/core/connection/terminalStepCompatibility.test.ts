@@ -139,12 +139,12 @@ describe("a push's terminal steps for each window", () => {
     const write = vi.spyOn(JSON, "stringify");
     try {
       const pushed = terminalStepFrames(entry, { payload: board });
-      expect(pushed(entry.frame, "inf", reads)).toBe(entry.frame);
-      expect(pushed(entry.frame, "inf", { reads: true, here: ["dev-1", "this-mac"] })).toBe(
+      expect(pushed(entry.frame, "miko", reads)).toBe(entry.frame);
+      expect(pushed(entry.frame, "miko", { reads: true, here: ["dev-1", "this-mac"] })).toBe(
         entry.frame,
       );
       // A window catching up with reads a pushed window already had is not parsed either.
-      expect(terminalStepFrames(entry)(entry.frame, "inf", reads)).toBe(entry.frame);
+      expect(terminalStepFrames(entry)(entry.frame, "miko", reads)).toBe(entry.frame);
       expect(parse).not.toHaveBeenCalled();
       expect(write).not.toHaveBeenCalledWith(expect.objectContaining({ payload: board }));
       expect(write).not.toHaveBeenCalledWith(expect.objectContaining({ t: "push" }));
@@ -220,7 +220,7 @@ describe("formal verification: every window reads a push as if its frame were re
   // stamped push is checked too: a rewrite that dropped it would leave a phone
   // with Activity it never reads again.
   const stamps: { changesFeed?: true }[] = [{}, { changesFeed: true }];
-  it("bounded: every run of up to 2 of 24 windows, each payload, stamped or not, pushed then caught up and the other way round", () => {
+  it("bounded: every run of up to 2 of 36 windows, each payload, stamped or not, pushed then caught up and the other way round", () => {
     const runs: Window[][] = [];
     for (const a of windows) {
       runs.push([a]);
@@ -275,6 +275,6 @@ describe("formal verification: every window reads a push as if its frame were re
             });
           cases++;
         }
-    expect(cases).toBe(payloads.length * stamps.length * (24 + 24 ** 2));
+    expect(cases).toBe(payloads.length * stamps.length * (36 + 36 ** 2));
   });
 });

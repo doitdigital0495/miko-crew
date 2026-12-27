@@ -9,16 +9,14 @@ import { runFromSearch } from "./windowKeys";
 
 /**
  * Settings → Community (INF-17153's approved plan; docs/release-notes.md
- * "The star ask"): GitHub, Discord and X, each opening its page in the
- * browser, and the star's two states. The addresses are typed here, the one
- * place that checks where each button takes the person.
+ * "The star ask"): GitHub alone, since Miko Crew has no Discord or X account
+ * of its own (src/shared/community.ts), opening its page in the browser. This
+ * build stands apart (`BRAND_DETACHED`): it reads no star, so the row asks
+ * for none and thanks nobody, and only offers the page. The address is typed here, the
+ * one place that checks where the button takes the person.
  */
-const STAR_READ = "GET /user/starred/infinitary-labs/infinitary-apps";
-const PAGES = [
-  ["community-github", "https://github.com/infinitary-labs/infinitary-apps"],
-  ["community-discord", "https://discord.gg/Wsy2NpnZDu"],
-  ["community-x", "https://x.com/getinfinitary"],
-] as const;
+const STAR_READ = "GET /user/starred/doitdigital0495/miko-crew";
+const PAGES = [["community-github", "https://github.com/doitdigital0495/miko-crew"]] as const;
 
 /** The system browser, replaced by a recorder: nothing here opens a page. */
 async function recordOpened(app: ElectronApplication): Promise<() => Promise<string[]>> {
@@ -39,6 +37,13 @@ async function expectOpenButtons(page: Page): Promise<void> {
 
 const rows = (page: Page) => page.locator("[data-community] [data-setting]");
 const row = (page: Page, id: string) => page.locator(`[data-setting="${id}"]`);
+
+/** The row names the project and offers its page, with no ask and no thanks. */
+async function expectNoAsk(star: ReturnType<typeof row>): Promise<void> {
+  await expect(star).toContainText(m.settingsCommunityGitHub());
+  await expect(star).not.toContainText(m.settingsCommunityGitHubAsk());
+  await expect(star).not.toContainText(m.settingsCommunityGitHubStarred());
+}
 
 const starReads = (github: GitHubStub) =>
   github.signedRequests().filter((entry) => entry.request === STAR_READ).length;
@@ -70,16 +75,16 @@ async function signedInApp(starred: readonly string[], env: Record<string, strin
   }
 }
 
-test("Community opens from command search, and each row opens its page by keyboard", async () => {
+test("Community opens from command search, and its one row opens the page by keyboard", async () => {
   const { github, launched } = await signedInApp([]);
   try {
     const { app, page } = launched;
     const opened = await recordOpened(app);
     await runFromSearch(app, page, "settings.community");
-    await expect(rows(page)).toHaveCount(3);
+    await expect(rows(page)).toHaveCount(PAGES.length);
     const star = row(page, "community-github");
-    await expect(star).toContainText(m.settingsCommunityGitHubAsk());
-    // The command leaves the first button focused, so Enter and Tab reach every page.
+    await expectNoAsk(star);
+    // The command leaves the button focused, so Enter reaches the page.
     await expect(
       star.getByRole("button", { name: m.settingsCommunityGitHubOpen(), exact: true }),
     ).toBeFocused();
@@ -91,37 +96,38 @@ test("Community opens from command search, and each row opens its page by keyboa
       await expect.poll(async () => (await opened()).length).toBe(index + 1);
     }
     expect(await opened()).toEqual(PAGES.map(([, url]) => url));
-    // Opening the page stars nothing: GitHub was only ever asked, and once.
-    await expect.poll(() => starReads(github)).toBe(1);
+    // GitHub is asked nothing about the star, and opening the page stars nothing.
+    expect(starReads(github)).toBe(0);
     expect(
       github.signedRequests().filter((entry) => /^(PUT|POST) .*starred/.test(entry.request)),
     ).toEqual([]);
-    await expect(star).toContainText(m.settingsCommunityGitHubAsk());
+    await expectNoAsk(star);
   } finally {
     await launched.close();
     await github.close();
   }
 });
 
-test("Community says the person starred the project, there and from a window controlling that computer", async () => {
+test("Community reads no star, there or from a window controlling that computer", async () => {
   test.setTimeout(120_000);
   const {
     github,
     launched: pro,
     userDataDir,
-  } = await signedInApp(["infinitary-labs/infinitary-apps"], {
+  } = await signedInApp(["doitdigital0495/miko-crew"], {
     INFINITARY_DEVICE_NAME: "MacBook Pro",
     INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
   });
   let air: LaunchedApp | undefined;
   try {
     await runFromSearch(pro.app, pro.page, "settings.community");
-    const starred = async (page: Page) => {
+    const unread = async (page: Page) => {
       const star = row(page, "community-github");
-      await expect(star).toContainText(m.settingsCommunityGitHubStarred());
+      await expect(rows(page)).toHaveCount(PAGES.length);
+      await expectNoAsk(star);
       await expectOpenButtons(page);
     };
-    await starred(pro.page);
+    await unread(pro.page);
 
     const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
@@ -136,9 +142,10 @@ test("Community says the person starred the project, there and from a window con
     );
     const opened = await recordOpened(app);
     await runFromSearch(app, page, "settings.community");
-    await starred(page);
+    await unread(page);
     for (const [id] of PAGES) await row(page, id).getByRole("button").click();
     await expect.poll(opened).toEqual(PAGES.map(([, url]) => url));
+    expect(starReads(github)).toBe(0);
     // The visit is kept where the first mate lives, though only this window opened the page.
     await expect.poll(() => visitedAt(userDataDir)).toEqual(expect.any(Number));
   } finally {

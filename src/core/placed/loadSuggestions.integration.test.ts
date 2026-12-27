@@ -434,7 +434,7 @@ place.close();
     expect(endedBuild?.demand.memoryBytes).toBe(4800 * MIB);
 
     // 1b. Cold/unlearned `rerun` against the current line (`typecheck` has no suggestion yet):
-    //     falls back to fixed 2048 MiB declared while recording kind "typecheck".
+    //     falls back to fixed 4096 MiB declared while recording kind "typecheck".
     const coldScript = join(dir, "run-typecheck.mjs");
     writeFileSync(
       coldScript,
@@ -445,9 +445,9 @@ place.close();
 `,
     );
     const coldRan = await exec(process.execPath, [coldScript], { cwd: dir, env: pinnedEnv });
-    expect(JSON.parse(coldRan.stdout.trim())).toEqual({ processors: 2, memoryMib: 2048 });
+    expect(JSON.parse(coldRan.stdout.trim())).toEqual({ processors: 2, memoryMib: 4096 });
     const endedTypecheck = line.endedRuns().find((r) => r.kind === "typecheck");
-    expect(endedTypecheck?.demand.memoryBytes).toBe(2048 * MIB);
+    expect(endedTypecheck?.demand.memoryBytes).toBe(4096 * MIB);
 
     // 2. Placeholder hold (`journeys`, no `rerun`): never passes `--kind` (stays unnamed) and keeps fixed 3584 MiB.
     const placeholder = await takeHeavyRunPlace("journeys", {

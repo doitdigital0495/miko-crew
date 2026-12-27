@@ -22,8 +22,10 @@ const ALLOWANCE = {
   card: "integration-ask-ia1",
 };
 
-describe("a task's Allow for this task carries to the same work", () => {
-  it("reaches a takeover and a stronger-model retry once the task it was given on closes, never a follow-up", () => {
+// Held in Miko Crew (`ALLOWANCES_FOLLOW_WORK`), for an allowance saved before
+// the update too.
+describe("a task's Allow for this task stays with that task", () => {
+  it("reaches no takeover, stronger-model retry or follow-up once the task it was given on closes", () => {
     let now = 50_000;
     const tasks = new TaskService({
       db: openInMemoryDatabase(),
@@ -49,8 +51,8 @@ describe("a task's Allow for this task carries to the same work", () => {
     tasks.graph.link(followUp.id, given.id, "discovered-from", "crewmate");
 
     const scopes = (id: string) => sameWorkAllowances(tasks, id).map((kept) => kept.scope);
-    expect(scopes(takeover.id)).toEqual(["POST /repos/octo/meterbox"]);
-    expect(scopes(retry.id)).toEqual(["POST /repos/octo/meterbox"]);
+    expect(scopes(takeover.id)).toEqual([]);
+    expect(scopes(retry.id)).toEqual([]);
     expect(scopes(followUp.id)).toEqual([]);
     expect(scopes(given.id)).toEqual([]);
   });

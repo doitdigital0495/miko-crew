@@ -5,6 +5,7 @@ import { contributorDisclosureSchema } from "./contributorDisclosure";
 import { costLimitSchema } from "./costLimit";
 import { decisionCardsSchema } from "./decisionCards";
 import { HERE, PLACE_SAID } from "./deviceNames";
+import { DIRECTIONS_DECIDE_MERGES } from "./directionsDecideMerges";
 import { type ForgeKind, hasChangeRequests } from "./forge";
 import { changeRequestHost, serverFactsAt } from "./forgeKinds";
 import { englishOf, type Said, type SaidPart, said } from "./i18n/said";
@@ -232,6 +233,32 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
   };
 }
 
+type AutonomyShape = {
+  autonomy_ask?: boolean;
+  autonomy_direction?: unknown;
+  policies?: { autonomy?: boolean | null; autonomyDirection?: unknown };
+};
+
+/**
+ * The task's own autonomy asks as they count: an "on" a standing direction
+ * gave counts as never asked while no direction decides merging
+ * (`directionsDecideMerges.ts`), a record saved before included.
+ */
+export function autonomyAsksOf(shape: AutonomyShape | null | undefined): {
+  edit: boolean | null | undefined;
+  original: boolean | undefined;
+} {
+  const held = (value: unknown, direction: unknown) =>
+    !DIRECTIONS_DECIDE_MERGES && value === true && direction != null;
+  const edit = shape?.policies?.autonomy;
+  return {
+    edit: held(edit, shape?.policies?.autonomyDirection) ? undefined : edit,
+    original: held(shape?.autonomy_ask, shape?.autonomy_direction)
+      ? undefined
+      : shape?.autonomy_ask,
+  };
+}
+
 /**
  * The autonomy a stored task ships at: its ask, else the repo. Derived
  * live, exactly like `deliveryForRecord` - the shape's stamped `autonomy`
@@ -239,15 +266,13 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
  * so flipping a repository's default reaches work already in flight.
  */
 export function autonomyForRecord(
-  record: { shape?: { autonomy_ask?: boolean; policies?: { autonomy?: boolean | null } } | null },
+  record: { shape?: AutonomyShape | null },
   repo?: boolean,
 ): boolean {
+  const asks = autonomyAsksOf(record.shape);
   return autonomyFor({
     ...(repo !== undefined ? { repo } : {}),
-    ask:
-      record.shape?.policies?.autonomy === undefined
-        ? record.shape?.autonomy_ask
-        : (record.shape.policies.autonomy ?? undefined),
+    ask: asks.edit === undefined ? asks.original : (asks.edit ?? undefined),
   }).autonomy;
 }
 

@@ -13,7 +13,7 @@
  * kept approval's merge at every version the host may put in; and a GitLab
  * fast-forward merge read back merged (INF-15659).
  */
-import { expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
 import {
   HEAD as SETTLE_HEAD,
@@ -33,6 +33,18 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { captainMergeCommits } from "./captainMerges";
+
+// The app's own merges counting ships switched off (`appMergesCount.ts`); the
+// tests of that run with it on, and the captain's-click one with it off.
+const byApp = vi.hoisted(() => ({ on: true }));
+vi.mock("./appMergesCount", () => ({
+  get APP_MERGES_COUNT() {
+    return byApp.on;
+  },
+}));
+afterEach(() => {
+  byApp.on = true;
+});
 
 const CAPTAIN_SHA = "1".repeat(40);
 const AUTONOMY_SHA = "2".repeat(40);
@@ -512,4 +524,41 @@ it("counts a kept approval's merge only when the app sent it and the host put in
         }
   expect(actual).toEqual(expected);
   expect(actual).toHaveLength(40);
+});
+
+it("counts only merges the captain's click made, never the app's merge under autonomy or an unmerged change", () => {
+  byApp.on = false;
+  const db = openInMemoryDatabase();
+  db.prepare(
+    "INSERT INTO repos (id, path, name, added_at, setup_kind, origin, forge_kind, forge_host, delivery, autonomy, kind) VALUES ('harbour', '/fleet/harbour', 'harbour', 1, 'clone', 'https://github.com/octo/harbour.git', 'github', 'github.com', 'direct-pr', 0, 'project')",
+  ).run();
+  let now = 10_000;
+  const tasks = new TaskService({ db, strict: true, now: () => (now += 1_000) });
+  const seeded = [
+    { id: "clicked", number: 11, merge: approval("captain", 11, CAPTAIN_SHA) },
+    { id: "autonomous", number: 12, merge: approval("autonomy", 12, AUTONOMY_SHA) },
+    { id: "discarded", number: 13 },
+  ];
+  for (const one of seeded) {
+    seedTask(tasks, {
+      id: one.id,
+      title: `Change ${one.number}`,
+      status: "idle",
+      repoId: "harbour",
+      branch: `miko/task-${one.number}`,
+    });
+    seedDelivery(tasks, one.id, {
+      ...delivery(one.number),
+      ...(one.merge ? { mergeAuthorization: one.merge } : {}),
+    });
+  }
+  tasks.close("discarded", { status: "dropped", reason: "discarded", actor: "captain" });
+  const changes = new ChangeStore(db).list();
+  expect(changes.map((change) => change.receipt?.outcome ?? null).sort()).toEqual([
+    "discarded",
+    "merged",
+    "merged",
+  ]);
+  expect(captainMergeCommits(changes, "harbour").map((merge) => merge.sha)).toEqual([CAPTAIN_SHA]);
+  expect(captainMergeCommits(changes, "lighthouse")).toEqual([]);
 });

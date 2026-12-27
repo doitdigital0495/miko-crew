@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "settings",
       "title": "Emails that look partly like a key are hidden whole",
-      "body": "An email address such as xai-team@example.com now sits whole under its gray bar on screen, reads as dots in a card you share, and is refused whole in a feedback report. Before, the part that looked like a key was hidden and the rest, such as @example.com, stayed readable.",
+      "body": "An email address such as xai-team@example.com now sits whole under its gray bar on screen, and is refused whole in a feedback report. Before, the part that looked like a key was hidden and the rest, such as @example.com, stayed readable.",
       "picture": {
         "dark": "key-like-emails-hidden-whole-dark.webp",
         "light": "key-like-emails-hidden-whole-light.webp",

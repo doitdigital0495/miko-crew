@@ -14,7 +14,7 @@ import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { SET_ASIDE_WORDS_ORDER, setAsideWordsOrders } from "@shared/outsideWordsSetAside";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import Database from "better-sqlite3";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { OutsideDue } from "../integrations";
 import { openDatabase } from "../storage/db";
@@ -22,6 +22,9 @@ import { encodeWake, FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-17483: "Google or X content past its days, or deleted by the person,
@@ -181,7 +184,8 @@ const RUNS = {
           },
           currentSession: () => lives.currentSession ?? null,
         },
-        () => (lives.runsOn === undefined ? undefined : { deviceId: lives.runsOn }),
+        () =>
+          lives.runsOn === undefined ? undefined : { status: "active", deviceId: lives.runsOn },
       ).delete(due(until))),
     ].sort(),
   "a computer that runs work": async (at: Computer, until: number, lives: Lives = {}) =>

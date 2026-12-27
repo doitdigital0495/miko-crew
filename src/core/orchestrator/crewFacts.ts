@@ -426,7 +426,7 @@ export class CrewFacts {
   }
 
   /** The rows of `rows` a turn would serve, or none when none may start or join one. */
-  private served<R extends Pick<InboxRow, "facts">>(taskId: string, rows: R[]): R[] {
+  private served<R extends Pick<InboxRow, "id" | "facts">>(taskId: string, rows: R[]): R[] {
     const task = this.core.tasks.get(taskId);
     const running = task !== undefined && task.turn.busy;
     // A renewed conversation's reason rides the next full turn (`runTurn`),

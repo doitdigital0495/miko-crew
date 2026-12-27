@@ -389,7 +389,7 @@ export function eboekhoudenIntegration(
 
   const binding: EboekhoudenIntegrationBinding = {
     kind: "eboekhouden",
-    many: true,
+    plainNames: true,
     fence: EBOEKHOUDEN_DATA_FENCE,
     kept: EBOEKHOUDEN_DATA_KEPT,
     connect,

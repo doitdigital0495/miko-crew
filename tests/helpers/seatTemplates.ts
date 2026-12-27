@@ -1,7 +1,9 @@
 import type { TemplateDrop } from "../../src/core/axi/appToolCommands";
 import { appCommandLines, splitAppCommands } from "../../src/core/axi/appToolSwitch";
 import { seatCommandsNote } from "../../src/core/axi/seatCommands";
+import { CONVERSATION_TOOL_NAME } from "../../src/core/pi/conversationTool";
 import { crewmateToolsFor } from "../../src/core/pi/crewmateTaskTools";
+import { CREW_READS_CONVERSATION } from "../../src/shared/crewReads";
 import { firstmateTools } from "./firstmateTools";
 
 /** The file the list is written to, from the repository's root. */
@@ -16,7 +18,11 @@ export const SEAT_TEMPLATES_FILE = "src/core/axi/seatTemplates.generated.txt";
  */
 export async function seatTemplates(): Promise<{ text: string; drops: TemplateDrop[] }> {
   const drops: TemplateDrop[] = [];
-  const crew = splitAppCommands(crewmateToolsFor("commands")).commands;
+  // No crewmate is handed the conversation read while it is held (`crewReads`).
+  const served = crewmateToolsFor("commands").filter(
+    (tool) => CREW_READS_CONVERSATION || tool.name !== CONVERSATION_TOOL_NAME,
+  );
+  const crew = splitAppCommands(served).commands;
   const sections = [
     ["crewmate, every runtime, commands in its shell", appCommandLines(crew, true, drops)],
     ["crewmate reader, every runtime, commands through a tool", appCommandLines(crew, false, [])],

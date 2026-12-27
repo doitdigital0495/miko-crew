@@ -103,7 +103,7 @@ Seus próprios temas e estilos de música são a exceção: todos os computadore
 Quando você pede ao seu imediato para mudar um desses ajustes a partir de um computador, ele lê e muda nesse computador, a menos que você cite outro.
 As outras seções dos Ajustes são lidas e alteradas no computador onde seu imediato mora.
 Um painel que muda ajustes, como **Lotes**, também funciona lá: os ajustes do seu imediato mudam no computador onde ele mora, e a aparência do computador que você está usando muda nele.
-Em Ajustes → **Geral**, você pode mudar **Abrir ao fazer login** ou reativar **Seus painéis** após um travamento, mesmo sem uma janela aberta nesse computador.
+Ajustes que só o computador onde seu imediato mora tem, como abrir ao iniciar a sessão, ficam de fora lá.
 
 Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sair**.
 Para desligar um computador do computador onde seu imediato mora, abra o menu dele, os três pontos na linha dele, e escolha **Remover**.
@@ -142,7 +142,7 @@ Desative, e as tarefas que já estão lá terminam lá, nenhuma tarefa nova come
 Desativar um interruptor pergunta antes, e desativar o último que restar de **Pode controlar seu imediato**, **Pode aceitar trabalho** e **Pode executar seu imediato** (abaixo) pergunta se você quer remover o computador.
 Um interruptor que um computador não pode usar fica desativado e diz por quê: um celular só controla, por exemplo.
 
-Em qualquer janela que controla seu imediato, um computador que roda trabalho tem mais dois interruptores:
+No computador onde seu imediato mora, um computador que roda trabalho tem mais dois interruptores:
 
 - **Pode executar seu imediato**: ele mantém uma cópia ao vivo do seu imediato, para poder [assumir](#take-over).
 - **Executa seu imediato**: seu imediato roda lá.
@@ -197,7 +197,7 @@ Uma tarefa que você começa com **Começar agora** começa mesmo assim.
 Ajustes → **Dispositivos** cita a diretriz na linha de cada computador, e a **Atividade** da tarefa diz qual diretriz ela seguiu.
 O horário de um computador é um ajuste próprio dele, descrito acima; uma diretriz que cita horas não o define.
 O trabalho que já está rodando fica onde está quando alguém começa a usar o computador dele.
-O horário do computador ainda pode mudá-lo ou pausá-lo, e uma execução pesada que esperou 30 minutos na fila ainda pode mudá-lo.
+O horário do computador ainda pode mudá-lo ou pausá-lo.
 Uma tarefa que você colocou em um computador ou manteve nele fica, e também uma cuja mudança você cancelou depois que o horário do computador terminou.
 Quando uma diretriz pede algo sobre seus computadores que nada consegue seguir, como quantas tarefas um deles pega, seu imediato avisa você.
 
@@ -241,8 +241,7 @@ As execuções já em andamento continuam de qualquer forma.
 Depois da atualização que o trouxe, um computador cuja tripulação tinha execuções esperando ou rodando o manteve ativado; os outros começam com ele desativado.
 
 Quando outro computador pode pegar esse trabalho agora, ele não espera por horas.
-Quando uma execução já esperou 30 minutos, o app passa a tarefa dela para um computador que aceita trabalho, está dentro do seu horário, não tem nenhuma execução pesada e tem espaço para ela, a menos que você tenha escolhido ou mantido o computador da tarefa ou que suas diretrizes digam outra coisa.
-Ela se muda no fim do turno, sua execução mantém o lugar na fila, e a **Atividade** da tarefa diz quanto tempo ela esperou e para onde foi.
+Quando uma execução já esperou 30 minutos, seu imediato oferece, em um cartão, passar a tarefa dela para um computador com espaço.
 
 ## Espaço em disco em um computador que executa tarefas {#disk-space-on-a-computer-that-runs-work}
 
@@ -277,8 +276,6 @@ Cada cópia acrescenta uma linha à Atividade da tarefa, com o nome do arquivo e
 
 ## Mudar seu imediato de computador {#move-your-first-mate}
 
-Você pode mudar seu imediato, manter uma cópia ou escolher entre dois imediatos sem abrir uma janela no computador onde seu imediato mora.
-Se o computador que você usa roda trabalho, você pode mudar seu imediato para ele. A janela acompanha seu imediato após a mudança.
 Ative **Executa seu imediato** na linha de um computador que roda trabalho para levar seu imediato para lá.
 Uma lista mostra antes qualquer coisa que esteja no caminho, e só **Mudar agora** começa a mudança.
 A lista também verifica se seus outros dispositivos alcançariam seu imediato lá: aquele computador escuta por um momento em cada endereço que daria a eles, e o computador onde seu imediato mora o chama lá.
@@ -289,11 +286,11 @@ Se o novo computador responder nesse endereço, seus dispositivos o tentam prime
 Num Mac em que o macOS não deixou o Miko Crew usar sua rede local, a lista diz isso e nomeia onde permitir: Ajustes do Sistema › Privacidade e Segurança › Rede Local.
 Seus outros computadores, janelas e celulares conectados também o chamam, cada um pelo próprio Tailscale integrado quando ligado, e a lista nomeia os que chegaram; um que não conseguiu aparece como aviso com cada endereço que tentou, e **Mudar agora** continua disponível, já que você talvez alcance seu imediato de outro jeito depois da mudança.
 A lista também oferece **Iniciar o imediato ao fazer login em Mac mini**, com o nome desse computador, e a opção fica ativada a menos que você a desmarque.
-Quando seu imediato chega, Atividade diz se ele inicia lá ao fazer login; você pode mudar isso depois com **Abrir ao fazer login** em Ajustes → **Geral** em qualquer janela que controle seu imediato.
+Quando seu imediato chega, Atividade diz se ele inicia lá ao fazer login; você pode mudar isso depois com **Abrir ao fazer login** em Ajustes → **Geral** nesse computador.
 Quando ele roda lá, esse computador pode controlar e executar seu imediato.
 O computador que ele deixou continua aceitando trabalho, e mantém **Pode controlar seu imediato** e **Pode executar seu imediato** ativados, a menos que você tenha desativado um deles para começar a mudança.
 Ele mantém as assinaturas e os outros logins que seu imediato tinha ali, então aceita trabalho sem pedir que você entre de novo.
-Para levar seus [Segredos](/pt-br/secrets/#when-your-first-mate-moves), confirme no computador que seu imediato deixa ou no Mac ou PC com Windows que você usa se ele puder aprovar. No novo computador, entre apenas nas assinaturas que faltam.
+Seus [Segredos](/pt-br/secrets/#when-your-first-mate-moves) vão junto quando você confirma no computador que ele deixa, e você faz login de novo lá só nas assinaturas que faltam nele.
 O que esse computador já executava para você passa a ser do seu imediato: as assinaturas, os outros logins e as tarefas dele, então ele continua sendo um só computador na sua lista.
 Se o seu imediato se mudou para lá numa versão anterior, ele faz o mesmo na primeira vez que inicia depois de uma atualização, e Atividade avisa uma vez; se não conseguir, a linha desse computador em Ajustes → **Dispositivos** diz isso, o trabalho dele continua rodando como antes e o seu imediato tenta de novo depois da próxima atualização.
 Quando falta a um computador o espaço em disco de que a mudança precisa, **Procurar espaço para liberar** abaixo dessa linha pede ao seu imediato que verifique lá; o cartão dele lista o que pode sair, e nada é apagado sem a sua escolha.
@@ -303,7 +300,7 @@ Quando falta a um computador o espaço em disco de que a mudança precisa, **Pro
 Um computador que roda trabalho pode manter uma cópia ao vivo do registro do seu imediato.
 Se o computador onde seu imediato mora se perder, ou ficar fora de alcance por muito tempo, esse computador pode [assumir](#take-over).
 
-1. Em qualquer janela que controle seu imediato, abra Ajustes → **Dispositivos** e escolha o computador que vai guardar a cópia.
+1. No computador onde seu imediato mora, abra Ajustes → **Dispositivos** e escolha o outro computador.
 2. Ative **Pode executar seu imediato** na linha dele.
 
 Ele faz uma cópia completa e depois recebe cada mudança que seu imediato salva.
@@ -357,7 +354,6 @@ Em **Passou o posto**, os Ajustes → **Dispositivos** dele listam o que ele sal
 Ele guarda esse registro à parte, e nada o abre de novo.
 
 Se dois computadores disserem que executam seu imediato, Ajustes → **Dispositivos** pergunta em **Dois imediatos**: **Manter este**, ou manter o outro.
-Em outra janela, cada botão mostra o nome do computador que você vai manter.
 Mesclagens, pushes e usos de um segredo esperam até você escolher, e aquele que você não mantém deixa de executar seu imediato e passa a manter uma cópia do outro.
 
 ## Como os computadores se encontram {#how-computers-find-each-other}

@@ -521,7 +521,7 @@ describe("the approved comparison's paired score", () => {
     const call = infinitary?.calls[0];
     if (!infinitary || !plain || !call) throw new Error("Expected a matched fixture");
     const result = scoreComparison([
-      { ...mikocrew, calls: [{ ...call, cacheWrite1h: null }] },
+      { ...infinitary, calls: [{ ...call, cacheWrite1h: null }] },
       plain,
       ...recordedPair("t02", false),
     ]);
@@ -538,7 +538,7 @@ describe("the approved comparison's paired score", () => {
         const second = recordedPair("t02", false);
         const [infinitary, plain] = first;
         if (!infinitary || !plain) throw new Error("Expected a matched fixture");
-        const result = scoreComparison([{ ...mikocrew, ending, acceptance }, plain, ...second]);
+        const result = scoreComparison([{ ...infinitary, ending, acceptance }, plain, ...second]);
         const solves = ending === "complete" && acceptance === "pass" ? 2 : 1;
         expect(result.infinitary.solves).toBe(solves);
         expect(result.infinitary.costPerSolved).toBeCloseTo(0.0514284 / solves, 10);
@@ -933,7 +933,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   expect(score, JSON.stringify(diagnostics)).toMatchObject({
     verdict: "inconclusive",
     scheduledPairs: 6,
-    mikocrew: { solves: 1 },
+    infinitary: { solves: 1 },
     plain: { solves: 0 },
     trials: [
       { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
@@ -981,7 +981,7 @@ it("keeps both sides of a boxed pair going while a builder's journeys run in the
     (_seat, finished) => writeFileSync(finished, ""),
   );
   expect(score, JSON.stringify(diagnostics)).toMatchObject({
-    mikocrew: { solves: 1 },
+    infinitary: { solves: 1 },
     plain: { solves: 1 },
     trials: [
       { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
@@ -1028,7 +1028,7 @@ it("ends both sides of a boxed pair at the time limit when their background work
       () => reachLimit(),
     );
     expect(score, JSON.stringify(diagnostics)).toMatchObject({
-      mikocrew: { solves: 0 },
+      infinitary: { solves: 0 },
       plain: { solves: 0 },
       trials: [
         { side: "infinitary", ending: "capped", usageComplete: true },

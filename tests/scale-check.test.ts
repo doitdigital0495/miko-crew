@@ -110,8 +110,11 @@ it("bounds repeated work per shown row as closed history and live work grow inde
   // ones, so their closed parts grow with the history.
   const base = await sample(false, CLOSED_TASKS, CLOSED_PARTS);
   const history = await sample(false, 4 * CLOSED_TASKS, 4 * CLOSED_PARTS);
-  const live = await sample(true, CLOSED_TASKS, CLOSED_PARTS);
-  expect({ history: growth(base, history), live: growth(base, live, liveDebt) }).toEqual({
+  // One shared read projection saves the small sample more rows per shown task than the large
+  // one, though both read fewer, so only this comparison of live work runs without it.
+  const few = await sample(false, CLOSED_TASKS, CLOSED_PARTS, false);
+  const live = await sample(true, CLOSED_TASKS, CLOSED_PARTS, false);
+  expect({ history: growth(base, history), live: growth(few, live, liveDebt) }).toEqual({
     history: {},
     live: {},
   });
@@ -131,7 +134,7 @@ it("keeps the batch code's work within the line's growth, with a crewmate's writ
   }).toEqual({ passesAheadOfCrewWrite: [0, 0], growth: {} });
 });
 
-async function sample(large: boolean, closed: number, closedParts: number) {
+async function sample(large: boolean, closed: number, closedParts: number, sharedReads = true) {
   const paths = appPathsFor(scratchDir("miko-crew-scale-check-"));
   const db = freshDatabase();
   const now = () => Date.now();
@@ -143,7 +146,7 @@ async function sample(large: boolean, closed: number, closedParts: number) {
     repos,
     strict: true,
     now,
-    readFacts: (read) => inbox.readProjection(read),
+    ...(sharedReads ? { readFacts: (read) => inbox.readProjection(read) } : {}),
   });
   const cardStore = new CardStore(db);
   const settings = new SettingsStore(db);
@@ -281,7 +284,8 @@ async function sample(large: boolean, closed: number, closedParts: number) {
     });
   const active = large ? LONG.active : RUNNING + quiet.length;
   const queued = large ? LONG.live - active - ROUND_QUEUED - 2 : QUEUED;
-  const live = active + queued + ROUND_QUEUED + 2;
+  // Each running parent and its one live part are live work too.
+  const live = active + queued + ROUND_QUEUED + 2 + 2 * RUNNING_PARENTS;
   const openCards = large ? LONG.openCards : OPEN_CHAINS;
   const heldClosed = large ? LONG.held - LONG.live : QUEUED;
   for (let start = 0; start < queued; start += SEED_BATCH) {
@@ -335,6 +339,8 @@ async function sample(large: boolean, closed: number, closedParts: number) {
       parentId: id,
     });
   }
+  // Closed long ago, as closed history is: a part closed today is a board row of its own.
+  vi.setSystemTime(NOW - 10 * DAY);
   seedOutsideCensus(
     db,
     db.transaction(() => {

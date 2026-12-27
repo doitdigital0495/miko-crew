@@ -38,7 +38,7 @@ afterEach(async () => {
   for (const close of closing.splice(0).reverse()) await close();
 });
 
-async function xWorld(secret?: string) {
+async function xWorld(secret?: string, { reuseKeptApps = false, splitTokenHosts = true } = {}) {
   const port = await claimedPort();
   const root = scratchDir("mcp-x-");
   const secrets = integrationKeys();
@@ -49,6 +49,7 @@ async function xWorld(secret?: string) {
   });
   let clock = Date.parse("2026-12-16T18:00:00Z");
   let browsed: Promise<string> | undefined;
+  const pages: string[] = [];
   let service: IntegrationsService | undefined;
   const kept = new Map<string, IntegrationAsk>();
   const allowances = new Map<string, IntegrationAllowance[]>();
@@ -63,11 +64,14 @@ async function xWorld(secret?: string) {
     changed: () => service?.changed(),
     keys: secrets.keys,
     open: async (page) => {
+      pages.push(page);
       browsed = x.browse(page);
     },
     ownAppPort: port,
     now: () => clock,
     xReach: x.url,
+    ...(reuseKeptApps ? { reuseKeptApps: true } : {}),
+    ...(splitTokenHosts ? { splitTokenHosts: true } : {}),
   });
   const integrations = new IntegrationsService({
     bindings: [binding],
@@ -105,6 +109,7 @@ async function xWorld(secret?: string) {
   return {
     service: integrations,
     x,
+    pages,
     secrets,
     kept,
     notes,
@@ -290,7 +295,7 @@ describe("X through the person's own app", () => {
   });
 
   it("signs a second account in with the app the first kept, and names each @handle", async () => {
-    const world = await xWorld();
+    const world = await xWorld(undefined, { reuseKeptApps: true });
     const first = await world.add("X", X_MCP_ADDRESS);
     world.x.notes.me = { username: "second_person", id: "1600000000000000002" };
     await world.add("X work", X_MCP_ADDRESS, { keptFrom: first.id });
@@ -303,8 +308,29 @@ describe("X through the person's own app", () => {
     );
   });
 
-  it("reuses a confidential app's kept secret for a second account, which still renews once the first row is gone", async () => {
+  // C7: no press names what a second account would keep, so the shipped build reuses nothing.
+  it("refuses a sign-in started directly, before the browser opens", async () => {
+    const world = await xWorld(undefined, { splitTokenHosts: false });
+    await expect(world.add("X", X_MCP_ADDRESS)).rejects.toThrow(
+      "Miko Crew does not use an app of your own with a sign-in split across sites.",
+    );
+    expect(world.pages).toEqual([]);
+    expect(world.row("X")).toBeUndefined();
+  });
+
+  it("refuses another row's kept app, saves no row and sends its secret nowhere", async () => {
     const world = await xWorld("x-app-secret-5be1f0");
+    const first = await world.add("X", X_MCP_ADDRESS);
+    const sent = [...world.x.tokenHosts];
+    await expect(world.add("X work", X_MCP_ADDRESS, { keptFrom: first.id })).rejects.toThrow(
+      "That app is not kept here for this server.",
+    );
+    expect(world.row("X work")).toBeUndefined();
+    expect(world.x.tokenHosts).toEqual(sent);
+  });
+
+  it("reuses a confidential app's kept secret for a second account, which still renews once the first row is gone", async () => {
+    const world = await xWorld("x-app-secret-5be1f0", { reuseKeptApps: true });
     const first = await world.add("X", X_MCP_ADDRESS);
     world.x.notes.me = { username: "second_person", id: "1600000000000000002" };
     // No secret is pasted: the stand-in refuses a trade without the app's secret as Basic.

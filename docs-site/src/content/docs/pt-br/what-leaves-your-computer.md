@@ -51,17 +51,6 @@ Um login que você digita para outro computador vai para esse computador uma vez
 O computador onde seu imediato mora não guarda nenhuma cópia.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
-## Um cartão que você compartilha como link {#a-card-you-share-as-a-link}
-
-Quando você pressiona **Criar link** ou **Atualizar link** no painel de compartilhamento de um cartão, esse cartão vai para o nosso serviço de compartilhamento, lacrado no seu computador com uma chave que faz parte do link, então não conseguimos lê-lo.
-Ele leva só o que o painel mostrou a você: o que você ocultou continua oculto, e a conversa, a tarefa e os arquivos anexados ficam no seu computador.
-Os votos e as notas na página são lacrados do mesmo jeito, e o seu computador os lê de volta para mostrá-los no cartão.
-**Encerrar link** apaga tudo isso.
-Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
-
-O menu **⋯** de um cartão também pode perguntar ao nosso serviço de compartilhamento se ele aceita links de cartões, sem levar nada do cartão.
-Ele nunca pergunta enquanto a política `disableCardSharing` de um administrador estiver ativa; veja [Gerenciar o Miko Crew na sua organização](/pt-br/manage-in-your-organization/).
-
 ## Integrações que você conecta {#integrations-you-connect}
 
 Uma integração que você conecta em Ajustes → **Integrações**, como o Google, é alcançada com o próprio login, que fica no computador em que você fez login.
@@ -85,8 +74,7 @@ Desative-o ou remova-o no mesmo lugar.
 
 Se o seu arquivo de ajustes do Claude Code ou o seu shell configura relatórios de uso para a sua empresa, como o guia do Claude Code descreve, o Miko Crew envia o uso de todo o trabalho feito aqui para o mesmo lugar.
 O trabalho do Claude vai como os registros que o próprio Claude Code enviaria para lá.
-O trabalho de qualquer outro modelo vai com os mesmos nomes, com o modelo, o provedor, o nível de raciocínio, os tokens, o custo estimado, se o seu imediato ou um tripulante o fez, o tipo de trabalho, o `session.id` e o `prompt.id` que agrupam as solicitações de um turno e o e-mail do seu login do Claude Code, nunca as suas palavras, os títulos das tarefas nem os nomes dos projetos.
-Para o modelo de uma API personalizada, o provedor é o que estiver em **Nome do provedor**, dentro de **Nome e preço**, ou então `anthropic` ou `openai`, conforme o protocolo de API.
+O trabalho de qualquer outro modelo vai com os mesmos nomes, com o modelo, o provedor, os tokens, o custo estimado, se o seu imediato ou um tripulante o fez, o tipo de trabalho e o e-mail do seu login do Claude Code, nunca as suas palavras, os títulos das tarefas nem os nomes dos projetos.
 Ajustes → **Uso** diz para onde ele vai.
 Se esse lugar continuar recusando o uso da sua tripulação, ou não puder ser alcançado, essa linha diz isso no lugar.
 Uma configuração que o administrador da sua empresa gerencia para o computador inteiro chega ao Claude Code diretamente, como sempre, e o Miko Crew também envia para lá o trabalho de qualquer outro modelo, do mesmo jeito.
@@ -104,7 +92,6 @@ Ajustes → **Geral** mostra esse lugar em **Definido pela sua organização**, 
 
 Uma conexão de relatórios que você adiciona em Ajustes → **Inteligência** envia o uso da sua tripulação para a ferramenta de monitoramento ou rastreamento que você indicar, como Grafana, Datadog ou Langfuse, assim que você salva.
 Ela envia os mesmos registros: tempos, modelos, tokens e custo estimado, se o trabalho foi do seu imediato ou de um tripulante e o tipo de trabalho, nunca títulos de tarefas ou nomes de projetos.
-Quando **Qual ferramenta o lê** é **Uma ferramenta que lê os relatórios do próprio Claude Code**, cada solicitação leva também o nível de raciocínio e o `session.id` e o `prompt.id` que agrupam as solicitações de um turno.
 Cada registro leva também o e-mail do seu login no Claude Code, quando o computador onde seu imediato mora tem um, para que a ferramenta conte o seu trabalho por pessoa.
 Suas palavras só vão junto se você ligar **Enviar também prompts e respostas**: os prompts que sua tripulação recebe, as respostas dela e o que ela passa às ferramentas, com as chaves e senhas que o Miko Crew reconhece ocultadas antes.
 A configuração de relatórios de uma empresa nunca recebe suas palavras.
@@ -127,15 +114,15 @@ Os administradores configuram isso como descrito em [Gerenciar o Miko Crew na su
 
 O Miko Crew verifica se há uma versão mais nova a cada poucas horas, no lugar onde as versões dele são publicadas.
 Essa verificação não envia nenhum conteúdo seu e nenhum ID.
-A primeira verificação de cada dia, e a primeira de cada mês, também diz que é a primeira, para que a Infinitary Labs possa contar quantos computadores usam o Miko Crew.
-Isso acontece seja qual for a posição do botão **Diagnóstico**, e uma cópia instalada com o Homebrew não envia esse aviso.
+A primeira verificação de cada dia, e a primeira de cada mês, também diz que é a primeira, para que o servidor que publica as versões possa contar quantos computadores usam o Miko Crew.
+Isso acontece seja qual for a posição do botão **Diagnóstico**, e nem uma cópia para Windows nem uma instalada com o Homebrew envia esse aviso.
 Ele só baixa uma nova versão quando você escolhe atualizar.
 Você também pode pressionar **Verificar atualizações** por conta própria.
 Veja [Atualizar e remover o Miko Crew](/pt-br/update-and-remove/).
 
 ## Painéis e manuais compartilhados {#shared-panels-and-runbooks}
 
-O Miko Crew lê uma vez por dia a lista pública de painéis e manuais que as pessoas compartilham, um único arquivo no GitHub, e lê de novo quando você pede para adicionar um.
+O Miko Crew lê a lista pública de painéis e manuais que as pessoas compartilham, um único arquivo no GitHub, quando você a abre ou pede para adicionar um.
 A solicitação é igual em todos os computadores: não leva conta, ID nem contagem, nem nada sobre você ou seu trabalho.
 O GitHub vê o endereço de internet de onde ela vem, como qualquer site.
 Quando você pede para adicionar um da lista, os arquivos vêm do repositório público do autor no GitHub.
@@ -163,7 +150,7 @@ Uma chave do Gemini fica no seu computador, em [Segredos](/pt-br/secrets/), e o 
 ## Diagnóstico, o único botão que envia para nós {#diagnostics-the-one-switch-that-sends-to-us}
 
 Ajustes → **Geral** → **Compartilhamento** tem o botão **Diagnóstico**.
-É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, a pergunta do menu de um cartão sobre se os links de cartões estão abertos e um cartão que você compartilha como link (acima) e uma denúncia que você envia do seu celular (abaixo).
+É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, e uma denúncia que você envia do seu celular (abaixo).
 Ele fica ligado a menos que você o desligue, e nada no app depende dele.
 
 Na sua primeira abertura, um aviso abaixo da caixa de mensagem diz o que ele envia, com **Desativar** e **OK**.
@@ -174,7 +161,6 @@ O Diagnóstico envia eventos de uso anônimos:
 - o app sendo aberto,
 - seu imediato terminando ou falhando uma rodada, com apenas o tipo de falha,
 - até onde chegou a configuração da primeira vez,
-- um cartão que você compartilha com **Criar link**, sem nada do cartão nem do link,
 - e, de um iPhone, iPad ou celular Android que você adicionou, o app sendo aberto, sendo configurado, uma mensagem enviada e um cartão respondido.
 
 Um celular Android também envia o nível de qualidade em que a cena da tripulação se estabilizou: completo, leve ou econômico.
@@ -203,7 +189,8 @@ Veja [Obter ajuda](/pt-br/get-help/#send-feedback-from-the-app).
 
 ## Uma denúncia que você envia do seu celular {#a-report-you-send-from-your-phone}
 
-Em um iPhone, iPad ou celular Android, **Denunciar** avisa à Infinitary Labs que um modelo escreveu algo ofensivo ou prejudicial.
+Em um iPhone, iPad ou telefone Android, **Denunciar** envia um aviso de que um modelo escreveu algo ofensivo ou prejudicial para o mesmo destino de **Diagnósticos**.
+Uma versão do Miko Crew não traz nenhum destino assim, então nada é enviado, a menos que um seja configurado para o app.
 Ele fica na barra superior de um cartão e no menu que se abre com um toque longo em uma resposta do seu imediato.
 Antes de você pressionar **Enviar denúncia**, o painel lista exatamente o que vai:
 

@@ -5,6 +5,7 @@ import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
 import type { DecisionAnswer } from "@shared/decisions";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
 import { inLanguage } from "@shared/i18n/current";
 import { formatList } from "@shared/i18n/format";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
@@ -217,7 +218,7 @@ export class MergeDirections {
     return this.reads.out();
   }
   enabled() {
-    return this.input.models.allowsUse("merge");
+    return DIRECTIONS_DECIDE_MERGES && this.input.models.allowsUse("merge");
   }
 
   /**

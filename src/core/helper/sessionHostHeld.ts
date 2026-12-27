@@ -111,6 +111,7 @@ export function heldFrom(tasks: PlacedTasks, task: string, now: () => number): H
     sending: false,
     refused: false,
     flushes: [],
+    syncs: [],
     chain: Promise.resolve(),
     turnOver: undefined,
     copying: new Map(),

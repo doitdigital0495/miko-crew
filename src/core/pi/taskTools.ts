@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import type { CostLimit } from "@shared/costLimit";
 import { HOME } from "@shared/deviceNames";
+import { DIRECTIONS_DECIDE_MERGES, withoutDirectionInputs } from "@shared/directionsDecideMerges";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
 import { type ReasoningPick, reasoningPickSchema } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -472,291 +473,299 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       "Explicit captain requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
       "Local Careful = Default; keep request. No silent PR close or fallback without access. Ask only unclear task/scope/consent; refusals name blockers.",
     ].join(" "),
-    parameters: Type.Object({
-      task: Type.String({ description: "The task id or key" }),
-      title: Type.Optional(Type.String({ description: "As create_task's." })),
-      short_title: Type.Optional(
-        Type.String({
-          description: "As create_task's; a new title without one drops it.",
-        }),
-      ),
-      goal: Type.Optional(Type.String({ description: "New goal, one sentence" })),
-      priority: Type.Optional(
-        Type.Integer({ minimum: 0, maximum: 3, description: "As create_task's." }),
-      ),
-      // What each policy means is said once, on create_task's start_policy.
-      start_policy: Type.Optional(
-        stringEnum(START_POLICY_VALUES, {
-          description:
-            "As create_task's. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a captain-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
-        }),
-      ),
-      captain_part: Type.Optional(
-        stringEnum(CAPTAIN_GIVES, {
-          description:
-            "On standing work you were woken about: what only the captain gives, recorded once a decision card asks them, as its wake says.",
-        }),
-      ),
-      // What it records is said on start_policy, so it is served bare.
-      captain_stop: Type.Optional(Type.Boolean()),
-      // What [] declares is said once, on create_task's blocked_by.
-      blocked_by: Type.Optional(
-        Type.Array(Type.String(), {
-          description: "As create_task's blocked_by. Adds any not yet linked; never removes.",
-        }),
-      ),
-      parent: Type.Optional(Type.String({ description: "Parent id/key; empty clears" })),
-      project: Type.Optional(
-        Type.String({
-          description: "Destination project key: backlog, or tasks with projects",
-        }),
-      ),
-      repository: Type.Optional(
-        Type.String({
-          description: "With project: repository name if several. Alone: same-project move.",
-        }),
-      ),
-      basis: Type.Optional(
-        Type.String({
-          description: "Set plan/spec task (key or id) on unstarted open work; empty clears it.",
-        }),
-      ),
-      internal_step: Type.Optional(
-        Type.Boolean({
-          description:
-            "As spawn_crewmate's shape.internal_step, on open work before start (e.g. unasked filing).",
-        }),
-      ),
-      result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
-      branch_from: Type.Optional(Type.String()),
-      merge_from: Type.Optional(Type.Array(Type.String())),
-      branch: Type.Optional(
-        Type.String({
-          description: "As spawn_crewmate's, pre-start; empty clears.",
-        }),
-      ),
-      into: Type.Optional(
-        Type.String({ description: "As spawn_crewmate's, pre-start; empty clears." }),
-      ),
-      start_at_approval: Type.Optional(
-        Type.String({
-          description: "As create_task's, before start; empty clears it.",
-        }),
-      ),
-      needs_merge: Type.Optional(
-        Type.Array(Type.String(), {
-          description: "As create_task's, before start; replaces the list, empty clears.",
-        }),
-      ),
-      side_effect: Type.Optional(Type.Boolean({ description: "As create_task's, before start." })),
-      moment: Type.Optional(
-        stringEnum(["tag", "merge"], {
-          description: "As create_task's, before start.",
-        }),
-      ),
-      moment_tag: Type.Optional(
-        Type.String({ description: "As create_task's, before start; empty clears it." }),
-      ),
-      program_bound: Type.Optional(Type.Integer()),
-      crew_speed: Type.Optional(
-        Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
-          description: "Captain-only crew/summary speed next request; null inherits Models.",
-        }),
-      ),
-      override_model_id: Type.Optional(
-        Type.String({
-          description: "As spawn_crewmate.shape.override_model_id.",
-        }),
-      ),
-      unstick: Type.Optional(
-        stringEnum(["restart", "move"], {
-          description:
-            "Recovers a stuck task; its two ways are in the conditions guide, read first.",
-        }),
-      ),
-      refusal: Type.Optional(
-        Type.String({
-          maxLength: 2000,
-          description:
-            "With unstick move, on any started task whose report you read as its provider refusing the account (a suspension, a disabled service): the provider's words, quoted. What it holds: the delivery guide.",
-        }),
-      ),
-      reasoning: Type.Optional(
-        Type.Union([stringEnum(reasoningPickSchema.options), Type.Null()], {
-          description:
-            "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
-        }),
-      ),
-      delivery: Type.Optional(
-        stringEnum(["direct-pr", "local-only", "project"], {
-          description: "The captain's requested delivery",
-        }),
-      ),
-      autonomy: Type.Optional(
-        stringEnum(["on", "off", "project"], {
-          description: "on: the captain permits self-merging; off: asks first",
-        }),
-      ),
-      decision_cards: Type.Optional(
-        stringEnum(["ask", "recommend", "choose", "project"], {
-          description: "Its rule is in the task-fields guide, read before setting it.",
-        }),
-      ),
-      rigor: Type.Optional(
-        stringEnum(["quick", "standard", "reviewed", "project"], {
-          description: "The captain's requested care",
-        }),
-      ),
-      placement_requirements: Type.Optional(
-        Type.Union([Type.Object({}, { additionalProperties: true }), Type.Null()], {
-          description: "As create_task's; null resets.",
-        }),
-      ),
-      runs_on: Type.Optional(
-        Type.String({
-          description:
-            "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Name a computer only when the captain names one for this task or crew reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on. Never pin for a computer's hours: set its device-hours.",
-        }),
-      ),
-      direction: Type.Optional(
-        Type.String({
-          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the captain that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`,
-        }),
-      ),
-      direction_item: Type.Optional(
-        Type.String({
-          maxLength: 20,
-          description: "The number of direction's item naming this task's kind.",
-        }),
-      ),
-      // What start_again and start_now do is said once, in the description above.
-      start_again: Type.Optional(Type.Boolean()),
-      start_now: Type.Optional(Type.Boolean()),
-      from: Type.Optional(
-        Type.String({
-          description: "Its rule is in the task-fields guide, read before setting it.",
-        }),
-      ),
-      // The description says how to drop a task (drop true with reason), and the
-      // refusal says a drop needs its reason, so drop is served bare.
-      drop: Type.Optional(Type.Boolean()),
-      correct_required_action: Type.Optional(
-        Type.Boolean({
-          description:
-            "Captain reports a mistaken confirmation: reopen its operation. Cancel unneeded actions with drop and reason; never confirm them.",
-        }),
-      ),
-      // The prompt's GUIDES line has the start-plan guide read before any start_plan, and the guide
-      // says what it takes, so it is served bare.
-      start_plan: Type.Optional(
-        Type.Object({
-          // The served schema stays open; the host parses each change (`planChangesSchema`).
-          changes: Type.Optional(
-            Type.Unsafe<PlanChange[]>({
-              type: "array",
-              items: { type: "object", additionalProperties: true },
-            }),
-          ),
-          careful: Type.Optional(Type.Array(Type.String())),
-        }),
-      ),
-      revise_required_action: Type.Optional(
-        Type.Object(
-          {
-            source: Type.String(),
-            action_id: Type.String(),
-            expected_generation: Type.Integer({ minimum: 0 }),
-            patch: Type.Object({
-              title: Type.Optional(Type.String()),
-              consequence: Type.Optional(Type.String()),
-              instructions: Type.Optional(Type.Array(Type.String())),
-              criterion: Type.Optional(Type.String()),
-            }),
-            reason: Type.String(),
-            operation_id: Type.String(),
-            same_action: Type.Boolean(),
-          },
-          {
-            description: "Correct a required action's verified-wrong words; it reopens nothing.",
-          },
+    // Held: a direction's item is read only to turn autonomy on.
+    parameters: withoutDirectionInputs(
+      Type.Object({
+        task: Type.String({ description: "The task id or key" }),
+        title: Type.Optional(Type.String({ description: "As create_task's." })),
+        short_title: Type.Optional(
+          Type.String({
+            description: "As create_task's; a new title without one drops it.",
+          }),
         ),
-      ),
-      cost_limit: Type.Optional(
-        Type.String({
-          description: "Captain's words only.",
-        }),
-      ),
-      // The captain's pin (INF-3127), served bare: the name says it, and the
-      // refusal says it goes alone.
-      pinned: Type.Optional(Type.Boolean()),
-      tags: Type.Optional(described(TAGS_PARAM, "As create_task's.")),
-      markers: Type.Optional(
-        Type.Array(Type.String(), {
-          description: "As create_task's markers: exactly these, an empty list none.",
-        }),
-      ),
-      withdraw_merge: Type.Optional(
-        Type.Boolean({
-          description: "Only on the captain's words: withdraw their merge click; keep work.",
-        }),
-      ),
-      raise_put_off: Type.Optional(
-        Type.Boolean({
-          description: "Captain's words: raise the put-off card now.",
-        }),
-      ),
-      // The delivery guide spells the object's fields and the run below refuses
-      // a missing one by name, so the served schema stays open.
-      hold: Type.Optional(
-        Type.Unsafe<HoldParam | null>({
-          anyOf: [{ type: "object", additionalProperties: true }, { type: "null" }],
-          description:
-            "Hold started idle work for time, an outside event or an app update no message can speed.",
-        }),
-      ),
-      take_back_yes: Type.Optional(
-        Type.String({
-          description: "Captain's words: card id of an allowed yes",
-        }),
-      ),
-      override: Type.Optional(
-        Type.Object(
-          {
-            // Every kind, so one the override cannot pass is refused in its
-            // own words below rather than by the schema (INF-762).
-            holds: Type.Array(stringEnum(HOLD_KINDS)),
-            until: stringEnum(["version", "task"]),
-            from: Type.Optional(Type.String()),
-          },
-          {
+        goal: Type.Optional(Type.String({ description: "New goal, one sentence" })),
+        priority: Type.Optional(
+          Type.Integer({ minimum: 0, maximum: 3, description: "As create_task's." }),
+        ),
+        // What each policy means is said once, on create_task's start_policy.
+        start_policy: Type.Optional(
+          stringEnum(START_POLICY_VALUES, {
             description:
-              "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
-          },
+              "As create_task's. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a captain-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
+          }),
         ),
-      ),
-      reason: Type.Optional(
-        Type.String({
-          description:
-            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or, when policies end the captain's merge click on a card, why, written in that card's thread as your line.",
-        }),
-      ),
-      confirm: Type.Optional(
-        Type.Boolean({
-          description: "After the captain chooses, required to drop a parent with open children",
-        }),
-      ),
-      replaced_by: Type.Optional(
-        Type.String({
-          description: "With drop: task (key or id) doing its work",
-        }),
-      ),
-      verdict: Type.Optional(
-        Type.String({
-          description:
-            "One line for a filing left for the captain's Start: why it waits for their Start and what waiting costs. The captain reads it on its Backlog row. Empty clears.",
-        }),
-      ),
-    }),
+        captain_part: Type.Optional(
+          stringEnum(CAPTAIN_GIVES, {
+            description:
+              "On standing work you were woken about: what only the captain gives, recorded once a decision card asks them, as its wake says.",
+          }),
+        ),
+        // What it records is said on start_policy, so it is served bare.
+        captain_stop: Type.Optional(Type.Boolean()),
+        // What [] declares is said once, on create_task's blocked_by.
+        blocked_by: Type.Optional(
+          Type.Array(Type.String(), {
+            description: "As create_task's blocked_by. Adds any not yet linked; never removes.",
+          }),
+        ),
+        parent: Type.Optional(Type.String({ description: "Parent id/key; empty clears" })),
+        project: Type.Optional(
+          Type.String({
+            description: "Destination project key: backlog, or tasks with projects",
+          }),
+        ),
+        repository: Type.Optional(
+          Type.String({
+            description: "With project: repository name if several. Alone: same-project move.",
+          }),
+        ),
+        basis: Type.Optional(
+          Type.String({
+            description: "Set plan/spec task (key or id) on unstarted open work; empty clears it.",
+          }),
+        ),
+        internal_step: Type.Optional(
+          Type.Boolean({
+            description:
+              "As spawn_crewmate's shape.internal_step, on open work before start (e.g. unasked filing).",
+          }),
+        ),
+        result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
+        branch_from: Type.Optional(Type.String()),
+        merge_from: Type.Optional(Type.Array(Type.String())),
+        branch: Type.Optional(
+          Type.String({
+            description: "As spawn_crewmate's, pre-start; empty clears.",
+          }),
+        ),
+        into: Type.Optional(
+          Type.String({ description: "As spawn_crewmate's, pre-start; empty clears." }),
+        ),
+        start_at_approval: Type.Optional(
+          Type.String({
+            description: "As create_task's, before start; empty clears it.",
+          }),
+        ),
+        needs_merge: Type.Optional(
+          Type.Array(Type.String(), {
+            description: "As create_task's, before start; replaces the list, empty clears.",
+          }),
+        ),
+        side_effect: Type.Optional(
+          Type.Boolean({ description: "As create_task's, before start." }),
+        ),
+        moment: Type.Optional(
+          stringEnum(["tag", "merge"], {
+            description: "As create_task's, before start.",
+          }),
+        ),
+        moment_tag: Type.Optional(
+          Type.String({ description: "As create_task's, before start; empty clears it." }),
+        ),
+        program_bound: Type.Optional(Type.Integer()),
+        crew_speed: Type.Optional(
+          Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
+            description: "Captain-only crew/summary speed next request; null inherits Models.",
+          }),
+        ),
+        override_model_id: Type.Optional(
+          Type.String({
+            description: "As spawn_crewmate.shape.override_model_id.",
+          }),
+        ),
+        unstick: Type.Optional(
+          stringEnum(["restart", "move"], {
+            description:
+              "Recovers a stuck task; its two ways are in the conditions guide, read first.",
+          }),
+        ),
+        refusal: Type.Optional(
+          Type.String({
+            maxLength: 2000,
+            description:
+              "With unstick move, on any started task whose report you read as its provider refusing the account (a suspension, a disabled service): the provider's words, quoted. What it holds: the delivery guide.",
+          }),
+        ),
+        reasoning: Type.Optional(
+          Type.Union([stringEnum(reasoningPickSchema.options), Type.Null()], {
+            description:
+              "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
+          }),
+        ),
+        delivery: Type.Optional(
+          stringEnum(["direct-pr", "local-only", "project"], {
+            description: "The captain's requested delivery",
+          }),
+        ),
+        autonomy: Type.Optional(
+          stringEnum(["on", "off", "project"], {
+            description: "on: the captain permits self-merging; off: asks first",
+          }),
+        ),
+        decision_cards: Type.Optional(
+          stringEnum(["ask", "recommend", "choose", "project"], {
+            description: "Its rule is in the task-fields guide, read before setting it.",
+          }),
+        ),
+        rigor: Type.Optional(
+          stringEnum(["quick", "standard", "reviewed", "project"], {
+            description: "The captain's requested care",
+          }),
+        ),
+        placement_requirements: Type.Optional(
+          Type.Union([Type.Object({}, { additionalProperties: true }), Type.Null()], {
+            description: "As create_task's; null resets.",
+          }),
+        ),
+        runs_on: Type.Optional(
+          Type.String({
+            description:
+              "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Name a computer only when the captain names one for this task or crew reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on. Never pin for a computer's hours: set its device-hours.",
+          }),
+        ),
+        direction: Type.Optional(
+          Type.String({
+            description: DIRECTIONS_DECIDE_MERGES
+              ? `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the captain that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`
+              : "Record the standing direction id (d:...) behind this edit.",
+          }),
+        ),
+        direction_item: Type.Optional(
+          Type.String({
+            maxLength: 20,
+            description: "The number of direction's item naming this task's kind.",
+          }),
+        ),
+        // What start_again and start_now do is said once, in the description above.
+        start_again: Type.Optional(Type.Boolean()),
+        start_now: Type.Optional(Type.Boolean()),
+        from: Type.Optional(
+          Type.String({
+            description: "Its rule is in the task-fields guide, read before setting it.",
+          }),
+        ),
+        // The description says how to drop a task (drop true with reason), and the
+        // refusal says a drop needs its reason, so drop is served bare.
+        drop: Type.Optional(Type.Boolean()),
+        correct_required_action: Type.Optional(
+          Type.Boolean({
+            description:
+              "Captain reports a mistaken confirmation: reopen its operation. Cancel unneeded actions with drop and reason; never confirm them.",
+          }),
+        ),
+        // The prompt's GUIDES line has the start-plan guide read before any start_plan, and the guide
+        // says what it takes, so it is served bare.
+        start_plan: Type.Optional(
+          Type.Object({
+            // The served schema stays open; the host parses each change (`planChangesSchema`).
+            changes: Type.Optional(
+              Type.Unsafe<PlanChange[]>({
+                type: "array",
+                items: { type: "object", additionalProperties: true },
+              }),
+            ),
+            careful: Type.Optional(Type.Array(Type.String())),
+          }),
+        ),
+        revise_required_action: Type.Optional(
+          Type.Object(
+            {
+              source: Type.String(),
+              action_id: Type.String(),
+              expected_generation: Type.Integer({ minimum: 0 }),
+              patch: Type.Object({
+                title: Type.Optional(Type.String()),
+                consequence: Type.Optional(Type.String()),
+                instructions: Type.Optional(Type.Array(Type.String())),
+                criterion: Type.Optional(Type.String()),
+              }),
+              reason: Type.String(),
+              operation_id: Type.String(),
+              same_action: Type.Boolean(),
+            },
+            {
+              description: "Correct a required action's verified-wrong words; it reopens nothing.",
+            },
+          ),
+        ),
+        cost_limit: Type.Optional(
+          Type.String({
+            description: "Captain's words only.",
+          }),
+        ),
+        // The captain's pin (INF-3127), served bare: the name says it, and the
+        // refusal says it goes alone.
+        pinned: Type.Optional(Type.Boolean()),
+        tags: Type.Optional(described(TAGS_PARAM, "As create_task's.")),
+        markers: Type.Optional(
+          Type.Array(Type.String(), {
+            description: "As create_task's markers: exactly these, an empty list none.",
+          }),
+        ),
+        withdraw_merge: Type.Optional(
+          Type.Boolean({
+            description: "Only on the captain's words: withdraw their merge click; keep work.",
+          }),
+        ),
+        raise_put_off: Type.Optional(
+          Type.Boolean({
+            description: "Captain's words: raise the put-off card now.",
+          }),
+        ),
+        // The delivery guide spells the object's fields and the run below refuses
+        // a missing one by name, so the served schema stays open.
+        hold: Type.Optional(
+          Type.Unsafe<HoldParam | null>({
+            anyOf: [{ type: "object", additionalProperties: true }, { type: "null" }],
+            description:
+              "Hold started idle work for time, an outside event or an app update no message can speed.",
+          }),
+        ),
+        take_back_yes: Type.Optional(
+          Type.String({
+            description: "Captain's words: card id of an allowed yes",
+          }),
+        ),
+        override: Type.Optional(
+          Type.Object(
+            {
+              // Every kind, so one the override cannot pass is refused in its
+              // own words below rather than by the schema (INF-762).
+              holds: Type.Array(stringEnum(HOLD_KINDS)),
+              until: stringEnum(["version", "task"]),
+              from: Type.Optional(Type.String()),
+            },
+            {
+              description:
+                "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
+            },
+          ),
+        ),
+        reason: Type.Optional(
+          Type.String({
+            description:
+              "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or, when policies end the captain's merge click on a card, why, written in that card's thread as your line.",
+          }),
+        ),
+        confirm: Type.Optional(
+          Type.Boolean({
+            description: "After the captain chooses, required to drop a parent with open children",
+          }),
+        ),
+        replaced_by: Type.Optional(
+          Type.String({
+            description: "With drop: task (key or id) doing its work",
+          }),
+        ),
+        verdict: Type.Optional(
+          Type.String({
+            description:
+              "One line for a filing left for the captain's Start: why it waits for their Start and what waiting costs. The captain reads it on its Backlog row. Empty clears.",
+          }),
+        ),
+      }),
+      ["direction_item"],
+    ),
     run: async (params) => {
       // INF-188: an update must not bypass automatic creation's declaration gate.
       if (params.start_policy === "when-ready" && params.blocked_by === undefined)
@@ -937,6 +946,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           ? { decisionCards: params.decision_cards === "project" ? null : params.decision_cards }
           : {}),
       };
+      if (!DIRECTIONS_DECIDE_MERGES && params.direction_item !== undefined)
+        return { text: "Nothing changed. direction_item is not an input of this tool." };
       const into = await checkInto(delegate.checkInto, {
         into: params.into ?? "",
         task: params.task,

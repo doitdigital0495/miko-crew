@@ -1,7 +1,13 @@
 import { z } from "zod";
 import { decisionCardsSchema } from "./decisionCards";
 import * as m from "./i18n/messages.generated.ts";
-import { autonomyForRecord, deliveryForRecord, type RepoView, repoDeliverySchema } from "./repos";
+import {
+  autonomyAsksOf,
+  autonomyForRecord,
+  deliveryForRecord,
+  type RepoView,
+  repoDeliverySchema,
+} from "./repos";
 import { rigorFor, rigorSchema } from "./rigor";
 
 /** Live edits are separate from dispatch stamps and published delivery facts.
@@ -137,7 +143,8 @@ export function effectiveTaskPolicies(
   const ask = <T>(edit: T | null | undefined, original: T | undefined): T | undefined =>
     edit === undefined ? original : (edit ?? undefined);
   const deliveryAsk = ask(edits?.delivery, shape?.delivery_ask);
-  const autonomyAsk = ask(edits?.autonomy, shape?.autonomy_ask);
+  const asked = autonomyAsksOf(shape);
+  const autonomyAsk = ask(asked.edit, asked.original);
   const rigorAsk = ask(
     edits?.rigor,
     shape?.rigor_ask ?? (shape?.kind_source === "legacy-judgment" ? "quick" : undefined),

@@ -128,6 +128,8 @@ describe("Always allowed in the saved decisions' order", () => {
           use.map((state) => state.ref),
           RUN,
           standing,
+          standing,
+          true,
         );
         const label = `${use.map((state) => state.ref).join(" + ")} ${standing ? "" : "(policy off)"}`;
         expect(evaluation.effect, label).toBe(effect);

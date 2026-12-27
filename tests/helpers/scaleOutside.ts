@@ -100,7 +100,9 @@ export async function measureTracker(
     await measure("crew integration list", async () => {
       const list = await service.forTask("running-0").list();
       const tracker = list.find((row) => row.name === "Tracker");
-      expect(tracker?.actions).toHaveLength(tools.length);
+      // The roster counts each group's actions rather than naming them.
+      const groups = (tracker?.groups ?? []) as { actions: number }[];
+      expect(groups.reduce((sum, group) => sum + group.actions, 0)).toBe(tools.length);
       catalogs(builds.mock.calls.length);
       payload(list);
       return tools.length;
@@ -161,6 +163,7 @@ export async function measureLogins(
     firstmateClaudeSessions: () => sessions,
     conversations: { busy: () => false, release: async () => true, held: () => false },
     placed: async () => "gone",
+    left: async () => undefined,
     runs: { rewrite: () => 0 },
     inbox: { rewrite: () => 0 },
     now: () => Date.now(),

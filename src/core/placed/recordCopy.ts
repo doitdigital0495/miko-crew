@@ -1,14 +1,14 @@
 import { type Dirent, readdirSync, rmSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { speaksRecordRefresh } from "@shared/contractFeatures";
-import { SESSION_COPY_FROM_MAX, type WorkOrderResponse } from "@shared/work";
+import { SESSION_COPY_FROM_MAX } from "@shared/work";
 import { CREW_HOME_NAME, isCrewSignIn } from "../antigravity/antigravityHomes";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { moveInside, plainFiles, writeInside } from "../files/noFollow";
 import { dueIn, rewriteOutsideData, textFilesUnder } from "../integrations";
 import { errorText } from "../personal/errorText";
 import { lstat } from "../plainFs";
-import { removeStaging, SHARED_STAGING, STAGED_FOLDER } from "../session/stagingFolders";
+import { isStagedRecordPath, removeStaging } from "../session/stagingFolders";
 import { claudeCallsBetween } from "../storage/sessionReader";
 import type { WorkDevices } from "./workDevices";
 
@@ -20,11 +20,12 @@ import type { WorkDevices } from "./workDevices";
  * (`WorkDevices.askCopy`, #1958), with live copies during a turn coalesced
  * to at most one start per second, and a file that computer wrote again
  * shorter copied whole. A copy that fails stops the live copies until a
- * copy that is not live brings the record home, and a copy too large for
- * one order forgets the staged skills that computer no longer holds
- * (INF-4240). A computer whose copy leaves staged skills out
- * (`record-copy-leaves-staged.md`) has this Mac's staged copies removed
- * instead, and none named (#1997).
+ * copy that is not live brings the record home (INF-4240). Staged skill
+ * folders are never written or named here; if an older computer still sends
+ * them, their offsets are kept in memory only, long enough for the copy to
+ * finish. A computer whose copy leaves them out
+ * (`record-copy-leaves-staged.md`) also has this Mac's earlier staged copies
+ * removed (#1997).
  */
 
 /** Computers whose copy leaves staged skills out (`record-copy-leaves-staged.md`, #1997). */
@@ -33,8 +34,8 @@ const RECORD_COPY_LEAVES_STAGED = contractChange("record-copy-leaves-staged");
 /** Live copies share at most one start per second; a turn's end always flushes. */
 const LIVE_COPY_MS = 1_000;
 
-/** A file of this Mac's copy, with where it ends and the staged skills it belongs to, if any. */
-type HeldFile = { name: string; offset: number; set: string | undefined };
+/** A file of this Mac's copy, with where it ends. */
+type HeldFile = { name: string; offset: number };
 
 function scheduleCopy(ms: number, run: () => void): () => void {
   const timer = setTimeout(run, ms);
@@ -67,20 +68,16 @@ export class RecordCopy {
   private live: Promise<void> | undefined;
   private pending = false;
   private copiedAt = Number.NEGATIVE_INFINITY;
+  /**
+   * Where each staged file an older work computer sent ends, per copy folder,
+   * kept across copies so it is not sent again; none is written here.
+   */
+  private skippedStaged: { dir: string; offsets: Map<string, number> } | undefined;
   /** How far each file of the copy was read for its calls, by its path. */
   private readonly callsReadTo = new Map<string, number>();
   /** The Claude calls the copy holds, and those whose results it holds. */
   private readonly calls = new Set<string>();
   private readonly results = new Set<string>();
-  /**
-   * What this Mac's copy holds of each session's staged skills, by the
-   * session's folder under `staged`: walked once when the folder is first
-   * seen, then kept up to date from what each copy writes, since only the
-   * copy writes there. A copy then walks the record's own files and lists
-   * `staged` once, never every skill file in it (INF-4224: staged skills were
-   * 97% of what each walk read, and dozens of walks in one turn stalled the app).
-   */
-  private staged: { dir: string; folders: Map<string, Map<string, number>> } | undefined;
   /**
    * The last copy failed: live copies wait until a copy that is not live - a
    * turn's end, a reconnect or the session's release - brings the record
@@ -163,8 +160,12 @@ export class RecordCopy {
     if (this.droppedStaged === dir) return true;
     await removeStaging(dir);
     this.droppedStaged = dir;
-    if (this.staged?.dir === dir) this.staged = undefined;
     return true;
+  }
+
+  private skippedFor(dir: string): Map<string, number> {
+    if (this.skippedStaged?.dir !== dir) this.skippedStaged = { dir, offsets: new Map() };
+    return this.skippedStaged.offsets;
   }
 
   /** Coalesced copies outside the event lane, repeated while a call's transcript can still grow. */
@@ -211,30 +212,38 @@ export class RecordCopy {
       this.copiedAt = this.options.now();
       const withoutStaged = await this.dropStaged(recordDir);
       let refresh = speaksRecordRefresh(devices.version(deviceId)?.contract ?? "");
-      const naming = new CopyNames();
+      const naming = new CopyNames(this.skippedFor(recordDir));
       try {
         let more = true;
         while (more) {
-          const answer = await devices.askCopy(deviceId, async () => [
-            {
-              task,
-              from: naming.from(await this.held(recordDir)),
-              ...(refresh ? { refresh: true } : {}),
-              ...(withoutStaged ? { withoutStaged: true as const } : {}),
-            },
-          ]);
-          for (const file of answer.files)
-            if (!(await this.write(recordDir, file))) naming.refuse(file);
-          naming.took(answer);
+          let named = 0;
+          const answer = await devices.askCopy(deviceId, async () => {
+            const from = naming.from(await this.held(recordDir));
+            named = from.length;
+            return [
+              {
+                task,
+                from,
+                ...(refresh ? { refresh: true } : {}),
+                ...(withoutStaged ? { withoutStaged: true as const } : {}),
+              },
+            ];
+          });
+          let nonStaged = false;
+          for (const file of answer.files) {
+            if (naming.skipStaged(file)) continue;
+            nonStaged = true;
+            if (!(await writeAt(recordDir, file))) naming.refuse(file);
+          }
           refresh = false;
-          more = answer.more && answer.files.length > 0;
+          more =
+            answer.more && answer.files.length > 0 && (nonStaged || named < SESSION_COPY_FROM_MAX);
         }
       } catch (caught) {
         this.failed = true;
         throw caught;
       }
       this.failed = false;
-      this.forget(recordDir, naming.gone());
     });
     this.copying = run.catch((caught: unknown) =>
       this.options.log(`could not copy ${task}'s record home: ${errorText(caught)}`),
@@ -252,7 +261,7 @@ export class RecordCopy {
   async copyAgain(): Promise<void> {
     const names = textFilesUnder(this.dir)
       .map((file) => relative(this.dir, file).split(sep).join("/"))
-      .filter((name) => ![STAGED_FOLDER, CREW_HOME_NAME].includes(name.split("/")[0] ?? ""));
+      .filter((name) => !isStagedRecordPath(name) && name.split("/")[0] !== CREW_HOME_NAME);
     if (names.length > 0) {
       const { short } = await this.copyWhole(names);
       // i18n-exempt: kept in this Mac's log until the next contact tries again
@@ -302,25 +311,27 @@ export class RecordCopy {
     const run = this.copying.then(async () => {
       rmSync(staging, { recursive: true, force: true });
       const withoutStaged = await this.dropStaged(recordDir);
-      const naming = new CopyNames();
+      const naming = new CopyNames(this.skippedFor(recordDir));
       try {
         let more = true;
         while (more) {
-          const answer = await devices.askCopy(deviceId, async () => [
-            {
-              task,
-              ...(withoutStaged ? { withoutStaged: true as const } : {}),
-              from: naming.from(
-                (await this.held(recordDir)).filter((file) => !wanted.has(file.name)),
-                [...wanted]
-                  .filter(([name]) => !whole.has(name) && !naming.refused(name))
-                  .map(([name, offset]) => ({ name, offset })),
-              ),
-            },
-          ]);
+          let named = 0;
+          const answer = await devices.askCopy(deviceId, async () => {
+            const from = naming.from(
+              (await this.held(recordDir)).filter((file) => !wanted.has(file.name)),
+              [...wanted]
+                .filter(([name]) => !whole.has(name) && !naming.refused(name))
+                .map(([name, offset]) => ({ name, offset })),
+            );
+            named = from.length;
+            return [{ task, from, ...(withoutStaged ? { withoutStaged: true as const } : {}) }];
+          });
+          let nonStaged = false;
           for (const file of answer.files) {
+            if (naming.skipStaged(file)) continue;
+            nonStaged = true;
             if (!wanted.has(file.name)) {
-              if (!(await this.write(recordDir, file))) naming.refuse(file);
+              if (!(await writeAt(recordDir, file))) naming.refuse(file);
               continue;
             }
             if (whole.has(file.name)) continue;
@@ -336,13 +347,11 @@ export class RecordCopy {
               naming.refuse(file);
               continue;
             }
-            this.wrote(recordDir, file.name, end);
             whole.add(file.name);
           }
-          naming.took(answer);
-          more = answer.more && answer.files.length > 0;
+          more =
+            answer.more && answer.files.length > 0 && (nonStaged || named < SESSION_COPY_FROM_MAX);
         }
-        this.forget(recordDir, naming.gone());
       } finally {
         rmSync(staging, { recursive: true, force: true });
       }
@@ -359,121 +368,52 @@ export class RecordCopy {
     return run;
   }
 
-  /**
-   * Every file of this Mac's copy, by its path under the record's folder,
-   * with where it ends: the record's own files walked, and the staged skills
-   * from what the copy already knows it holds of each session's folder.
-   */
-  private async held(dir: string): Promise<HeldFile[]> {
-    if (this.droppedStaged === dir)
-      return (await copiedFiles(dir, STAGED_FOLDER))
-        .filter((file) => stagedSet(file.name) === undefined)
-        .map((file) => ({ ...file, set: undefined }));
-    if (this.staged?.dir !== dir) this.staged = { dir, folders: new Map() };
-    const known = this.staged.folders;
-    const stagedDir = join(dir, STAGED_FOLDER);
-    let present: Dirent[];
-    try {
-      present = readdirSync(stagedDir, { withFileTypes: true });
-    } catch {
-      present = [];
-    }
-    const names = new Set(present.map((entry) => entry.name));
-    // A session's folder removed here is forgotten; one first seen is walked once.
-    for (const name of [...known.keys()]) if (!names.has(name)) known.delete(name);
-    for (const entry of present) {
-      if (known.has(entry.name)) continue;
-      const prefix = `${STAGED_FOLDER}/${entry.name}`;
-      const path = join(stagedDir, entry.name);
-      known.set(
-        entry.name,
-        new Map(
-          entry.isDirectory()
-            ? (await copiedFiles(path)).map((file) => [`${prefix}/${file.name}`, file.offset])
-            : (await fileEnd(path)).map((offset) => [prefix, offset]),
-        ),
-      );
-    }
-    return [
-      ...(await copiedFiles(dir, STAGED_FOLDER)).map((file) => ({
-        ...file,
-        set: stagedSet(file.name),
-      })),
-      ...[...known].flatMap(([folder, files]) =>
-        [...files].map(([name, offset]) => ({ name, offset, set: `${STAGED_FOLDER}/${folder}` })),
-      ),
-    ];
-  }
-
-  /** These staged skills, which that computer no longer holds, leave this Mac's copy. */
-  private forget(dir: string, sets: readonly string[]): void {
-    for (const set of sets) {
-      rmSync(join(dir, ...set.split("/")), { recursive: true, force: true });
-      const [top, folder] = set.split("/");
-      if (top === STAGED_FOLDER && folder && this.staged?.dir === dir)
-        this.staged.folders.delete(folder);
-    }
-  }
-
-  private async write(
-    dir: string,
-    file: { name: string; size: number; offset: number; data: string },
-  ): Promise<boolean> {
-    if (!(await writeAt(dir, file))) return false;
-    this.wrote(dir, file.name, file.offset + Buffer.byteLength(file.data, "base64"));
-    return true;
-  }
-
-  private wrote(dir: string, name: string, end: number): void {
-    const [top, folder] = name.split("/");
-    if (top !== STAGED_FOLDER || !folder || this.staged?.dir !== dir) return;
-    const files = this.staged.folders.get(folder);
-    if (files) files.set(name, end);
-    else this.staged.folders.set(folder, new Map([[name, end]]));
+  /** Every non-staged file of this Mac's copy, by its path under the record's folder. */
+  private held(dir: string): Promise<HeldFile[]> {
+    return copiedFiles(dir);
   }
 }
 
 /**
- * What one copy names in `from`, order by order. While every file of this
- * Mac's copy fits in one order, it names them all. Past that, it names the
- * record's own files and only the staged skills that came back in this copy,
- * so that computer sends whole each session's skills it still holds; once
- * such a copy runs to its end, the staged skills that never came back are
- * the ones that computer removed (INF-4240: a home's copy kept every earlier
- * session's skills and passed the most one order may name).
+ * What one copy names in `from`, order by order: every file of this Mac's
+ * copy, the files it refused, and, while one order has room, the staged files
+ * an older computer sent, so it does not send them again.
  */
 class CopyNames {
-  private past = false;
-  private complete = false;
-  /** The staged skills this Mac's copy held at the last order. */
-  private sets = new Set<string>();
-  /** The staged skills that came back in this copy. */
-  private readonly back = new Set<string>();
   /**
    * The files this Mac refused to write in this copy, at the size that
    * computer sent: named as held whole, so it sends them no more and a piece
    * that filled an order's budget never comes back in every order.
    */
   private readonly refusals = new Map<string, number>();
+  /** `skipped`: where each staged file that computer sent ends (`RecordCopy.skippedFor`). */
+  private readonly skipped: Map<string, number>;
+
+  constructor(skipped: Map<string, number>) {
+    this.skipped = skipped;
+  }
 
   from(
     held: readonly HeldFile[],
     also: readonly { name: string; offset: number }[] = [],
   ): { name: string; offset: number }[] {
-    const heldNames = new Set(held.map((file) => file.name));
-    const refusedOnly = [...this.refusals.keys()].filter((name) => !heldNames.has(name)).length;
-    this.past ||= held.length + refusedOnly + also.length > SESSION_COPY_FROM_MAX;
-    this.sets = new Set(held.flatMap((file) => (file.set === undefined ? [] : [file.set])));
-    const named = this.past
-      ? held.filter((file) => file.set === undefined || this.back.has(file.set))
-      : held;
-    return [
-      ...named
-        .filter((file) => !this.refusals.has(file.name))
-        .map(({ name, offset }) => ({ name, offset })),
+    const base = [
+      ...held.filter((file) => !this.refusals.has(file.name)),
       ...[...this.refusals].map(([name, offset]) => ({ name, offset })),
       ...also,
     ];
+    const room = Math.max(0, SESSION_COPY_FROM_MAX - base.length);
+    return [
+      ...base,
+      ...[...this.skipped].slice(0, room).map(([name, offset]) => ({ name, offset })),
+    ].slice(0, SESSION_COPY_FROM_MAX);
+  }
+
+  /** Whether `file` is a staged one, which is noted and left unwritten. */
+  skipStaged(file: { name: string; offset: number; data: string }): boolean {
+    if (!isStagedRecordPath(file.name)) return false;
+    this.skipped.set(file.name, file.offset + Buffer.byteLength(file.data, "base64"));
+    return true;
   }
 
   refuse(file: { name: string; size: number }): void {
@@ -483,34 +423,6 @@ class CopyNames {
   refused(name: string): boolean {
     return this.refusals.has(name);
   }
-
-  took(answer: WorkOrderResponse<"miko:session:copy">): void {
-    for (const file of answer.files) {
-      const set = stagedSet(file.name);
-      if (set !== undefined) this.back.add(set);
-    }
-    this.complete = !answer.more;
-  }
-
-  /**
-   * The staged skills this Mac's copy holds and that computer no longer
-   * does: known only from a copy past the limit that ran to its end.
-   */
-  gone(): string[] {
-    if (!this.past || !this.complete) return [];
-    return [...this.sets].filter((set) => !this.back.has(set));
-  }
-}
-
-/**
- * The staged skills a file of the record belongs to, by their folder's path
- * there: one session's under `staged`, or what earlier versions staged at
- * the record's top. None for the record's own files.
- */
-function stagedSet(name: string): string | undefined {
-  const [top = "", folder] = name.split("/");
-  if (top === STAGED_FOLDER) return folder ? `${STAGED_FOLDER}/${folder}` : undefined;
-  return SHARED_STAGING.includes(top) ? top : undefined;
 }
 
 function transcripts(dir: string): { path: string; offset: number }[] {
@@ -532,17 +444,14 @@ function transcripts(dir: string): { path: string; offset: number }[] {
 }
 
 /**
- * Every plain file under `dir`, by its path there, with where it ends; a
- * folder at its top named `skip` is left out. A link is none of this Mac's
- * copy: the computer sends the file anew, `writeAt` refuses it, and the copy
- * names it from then on at the size sent (`CopyNames.refuse`).
+ * Every plain non-staged file under `dir`, by its path there, with where it
+ * ends. A link is none of this Mac's copy: the computer sends the file anew,
+ * `writeAt` refuses it, and the copy names it from then on at the size sent
+ * (`CopyNames.refuse`).
  */
-async function copiedFiles(
-  dir: string,
-  skip?: string,
-): Promise<{ name: string; offset: number }[]> {
-  const names = await plainFiles(dir, (name) => name === skip);
-  const files: { name: string; offset: number }[] = [];
+async function copiedFiles(dir: string): Promise<HeldFile[]> {
+  const names = await plainFiles(dir, isStagedRecordPath);
+  const files: HeldFile[] = [];
   for (const name of names)
     for (const offset of await fileEnd(join(dir, ...name.split("/")))) files.push({ name, offset });
   return files;

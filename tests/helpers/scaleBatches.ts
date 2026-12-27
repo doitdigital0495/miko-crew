@@ -240,7 +240,7 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     const record = repos.recordBatch.bind(repos);
     const saves = vi.spyOn(repos, "recordBatch").mockImplementation((repoId, next) => {
       if (next.open?.repair === "repair") ahead ??= passes.mock.calls.length - startedAtAsk;
-      record(repoId, next);
+      return record(repoId, next);
     });
     request = { step: () => {}, signal: new AbortController().signal };
     asked.push(batches.markRepair(REPO, "repair"));

@@ -1,8 +1,11 @@
 import {
+  closeSync,
   constants,
   existsSync,
   mkdirSync,
+  openSync,
   readFileSync,
+  readSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -459,7 +462,7 @@ export class PlacedLedger {
 
   private read(): Map<string, KeptCall | undefined> {
     for (const log of this.unread) {
-      log.scan(callLineOf, (call, spot) => {
+      scanCalls(log.file, (call, spot) => {
         this.calls.set(call.callId, keptCall(log, spot, call));
       });
       // Not before: a file that could not be read is tried again at the next use.
@@ -468,6 +471,54 @@ export class PlacedLedger {
       for (const callId of this.keeping) this.calls.set(callId, undefined);
     }
     return this.calls;
+  }
+}
+
+const PIECE_BYTES = 1024 * 1024;
+
+/**
+ * As `AppendLog.scan`, but read a piece at a time: a long task's answers in one
+ * read could run the app out of memory (INA-545).
+ */
+function scanCalls(file: string, visit: (call: CallLine, spot: LineSpot) => void): void {
+  let fd: number;
+  try {
+    fd = openSync(file, "r");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
+    throw error;
+  }
+  try {
+    const piece = Buffer.allocUnsafe(PIECE_BYTES);
+    // The pieces of the line not ended yet, and where it starts.
+    let parts: Buffer[] = [];
+    let at = 0;
+    const end = (last: Buffer) => {
+      const line = parts.length ? Buffer.concat([...parts, last]) : last;
+      parts = [];
+      try {
+        const call = callLineOf(JSON.parse(line.toString("utf8")));
+        if (call) visit(call, { at, bytes: line.length });
+      } catch {
+        // A line a stop cut short: read as absent.
+      }
+      at += line.length + 1;
+    };
+    for (;;) {
+      const bytes = piece.subarray(0, readSync(fd, piece, 0, piece.length, null));
+      if (bytes.length === 0) break;
+      let start = 0;
+      for (let newline = bytes.indexOf(0x0a); newline >= 0; newline = bytes.indexOf(0x0a, start)) {
+        end(bytes.subarray(start, newline));
+        start = newline + 1;
+      }
+      // Copied: the next read writes over the piece.
+      if (start < bytes.length) parts.push(Buffer.from(bytes.subarray(start)));
+    }
+    // The last line counts without its newline too: a stop can cut that alone.
+    if (parts.length) end(Buffer.alloc(0));
+  } finally {
+    closeSync(fd);
   }
 }
 

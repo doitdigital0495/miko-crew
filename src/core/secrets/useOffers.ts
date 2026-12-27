@@ -21,6 +21,7 @@ import {
 } from "./approvalCard";
 import { secretGiveBody } from "./giveCard";
 import type { SecretOffers } from "./offers";
+import type { SecretPrompting, SecretPrompts } from "./prompts";
 import type { ProtectedSecrets } from "./protected";
 import { receiptView } from "./receiptView";
 import type { SecretUseConsent, UseRequesters } from "./requesters";
@@ -54,6 +55,8 @@ export type UseOffersHost = {
   offers: SecretOffers;
   /** Which tasks asked for each use. */
   requesters: UseRequesters;
+  /** The system prompts a card's answers open, each with its waiting card. */
+  prompts: SecretPrompts;
 };
 
 /**
@@ -129,6 +132,15 @@ export class SecretUseOffers {
       left.card,
       receipt.state === "invalidated" ? SECRET_APPROVAL_CARD_WORDS.changed : NO_LONGER_WAITING,
     );
+  }
+
+  /**
+   * Asks the person for a card's answer: the press took the card down, so a
+   * card says where the password is awaited until the system answers.
+   */
+  private prompting(owner: Owner): SecretPrompting {
+    return async (requests, confirm) =>
+      this.host.prompts.ask(requests, confirm, await owner.protected.canConfirm());
   }
 
   /** Takes down a use card an earlier run left on the stack, whose passes only that run held. */
@@ -223,22 +235,21 @@ export class SecretUseOffers {
    * one-use card, its title naming the secrets and the program, or who asks
    * for a service's use, with its answers in `answersForUse`; several draw the
    * rows card (`secretRowsBody`, `answersForRows`). `joined` marks the row that
-   * joined in this drawing. `pressing` draws only Not now, while an allow
-   * pressed on the card is still being answered.
+   * joined in this drawing.
    */
   private async drawCard(
     owner: Owner,
     card: string,
     notice?: string,
     joined?: string,
-    pressing = false,
   ): Promise<void> {
     const { now, options, requesters, say } = this.host;
-    const rows = this.cards.on(card).filter((one) => owner.requests.pending(one));
-    if (rows.length === 0) return;
+    const waiting = () => this.cards.on(card).filter((one) => owner.requests.pending(one));
+    if (waiting().length === 0) return;
     const saved = await savedIdentities(owner);
     const available = await secretAllowsWhere(owner.protected);
     const where =
+      owner.protected.widerApprovals &&
       available === "elsewhere" &&
       owner.protected
         .approvers()
@@ -246,6 +257,9 @@ export class SecretUseOffers {
         ? ("computer" as const)
         : available;
     const noPassword = where === "nowhere" && (await owner.protected.lacksPassword());
+    // Read after the waits: a use that ended meanwhile is not drawn.
+    const rows = waiting();
+    if (rows.length === 0) return;
     const tasks = new Set(rows.map((one) => requesters.first(one)));
     const taskId = tasks.size === 1 ? [...tasks][0] : undefined;
     if (rows.length > 1) {
@@ -273,7 +287,7 @@ export class SecretUseOffers {
         now,
         say,
         settle: (message) => this.settleCard(owner, card, rows, message),
-        pressing: (message) => this.drawCard(owner, card, message, undefined, true),
+        prompting: this.prompting(owner),
         offers,
       });
       this.raise(
@@ -288,7 +302,7 @@ export class SecretUseOffers {
           { task: offers.forTask, always: offers.always },
           noPassword,
         ),
-        pressing ? actions.filter(({ kind }) => kind === "deny") : actions,
+        actions,
         taskId,
       );
       return;
@@ -316,8 +330,7 @@ export class SecretUseOffers {
       now,
       say,
       reoffer: (message) => this.drawCard(owner, card, message),
-      pressing: (message) => this.drawCard(owner, card, message, undefined, true),
-      settle: () => this.settleCard(owner, card, [request]),
+      prompting: this.prompting(owner),
       offers: {
         where,
         short: use.shortReadEligible,
@@ -326,7 +339,6 @@ export class SecretUseOffers {
         give: !!give,
       },
     });
-    const offered = pressing ? actions.filter(({ kind }) => kind === "deny") : actions;
     if (give) {
       this.raise(
         card,
@@ -341,7 +353,7 @@ export class SecretUseOffers {
           secretApprovers(owner.protected),
           noPassword,
         ),
-        offered,
+        actions,
         requesters.first(request),
       );
       return;
@@ -362,7 +374,7 @@ export class SecretUseOffers {
         noPassword,
         !options.alwaysOff?.(),
       ),
-      offered,
+      actions,
       requesters.first(request),
     );
   }
@@ -429,13 +441,14 @@ export class SecretUseOffers {
    * a run a saved decision or the task's allowance started gives none.
    */
   consentOf(
-    owner: Pick<ProtectedSecrets, "describe">,
+    owner: Pick<ProtectedSecrets, "describe" | "widerApprovals">,
     request: string,
   ): SecretUseConsent | undefined {
     const use = owner.describe(request);
     const drawn = this.drawnOn.get(request);
     this.drawnOn.delete(request);
-    if (!use || !drawn) return undefined;
+    // Allowing a run approves no separate action, a test the reason names included.
+    if (!use || !drawn || !owner.widerApprovals) return undefined;
     return { ...drawn, reason: use.reason };
   }
 }

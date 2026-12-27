@@ -50,9 +50,13 @@ const SETTLE_MS = 200;
 /**
  * How long a source whose reads get no answer keeps its last answered
  * reading, from the end of the first read that got none (docs/managed-policy.md,
- * "When a read gets no answer").
+ * "When a read gets no answer"). Held at 0: it keeps none, so it reads as
+ * unreadable at once. Upstream's is `UPSTREAM_POLICY_HOLD_MS`. Only this
+ * constant turns it on: no setting, environment variable, record or message
+ * does.
  */
-export const POLICY_HOLD_MS = 60_000;
+export const POLICY_HOLD_MS: number = 0;
+export const UPSTREAM_POLICY_HOLD_MS = 60_000;
 
 type Listener = (policy: ManagedPolicy) => void;
 
@@ -132,6 +136,8 @@ export type PolicyAddressOptions = {
   userAgent: string;
   fetch?: AddressFetch;
   now?: () => number;
+  /** The rule's own tests lift the hold the app keeps (`POLICY_HOLD_MS`). */
+  holdMs?: number;
 };
 
 /**
@@ -183,6 +189,10 @@ export class ManagedPolicyOwner {
     return this.watched.io;
   }
 
+  private get holdMs(): number {
+    return this.addressOptions.holdMs ?? POLICY_HOLD_MS;
+  }
+
   private now(): number {
     return (this.addressOptions.now ?? Date.now)();
   }
@@ -211,7 +221,7 @@ export class ManagedPolicyOwner {
       silent.add(place);
       const was = prior.get(place);
       // No place is absent from a taken read but one that read found no source at.
-      if (first || this.holds.has(place) || (was && was.state !== "read")) continue;
+      if (!this.holdMs || first || this.holds.has(place) || (was && was.state !== "read")) continue;
       this.hold(place, was ?? null, at);
     }
     for (const place of [...this.holds.keys()]) if (!silent.has(place)) this.release(place);
@@ -220,14 +230,14 @@ export class ManagedPolicyOwner {
   }
 
   private hold(place: string, was: PolicySource | null, at: number): void {
-    const timer = setTimeout(() => void this.expire(place), POLICY_HOLD_MS);
+    const timer = setTimeout(() => void this.expire(place), this.holdMs);
     timer.unref();
     let reading: PolicySource | null = null;
     if (was) {
       const { notAnsweringSince: _since, heldUntil: _until, ...answered } = was;
       reading = answered;
     }
-    this.holds.set(place, { reading, since: at, until: at + POLICY_HOLD_MS, timer });
+    this.holds.set(place, { reading, since: at, until: at + this.holdMs, timer });
   }
 
   private release(place: string): void {

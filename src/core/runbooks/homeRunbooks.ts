@@ -42,7 +42,7 @@ export async function startHomeRunbooks({
 }) {
   const settings = new SettingsStore(db, desktopConventions(host.app.platform).dictationKey);
   const pluginRecords = new PluginRecords(db, Date.now, () => policy.current());
-  const runbooks = new Runbooks(
+  const runbooks: Runbooks = new Runbooks(
     join(runbookSource, "resources/runbooks"),
     settings,
     () => pluginRecords.installedDirs("runbook", paths.pluginsDir),
@@ -98,7 +98,7 @@ export async function startHomeRunbooks({
   runbooks.bindProjects(projectRunbooks, () => !policy.current().effective.disableRepositorySkills);
   policy.subscribe(() => runbooks.policyChanged());
   startTimings.mark("settings-runbooks");
-  const repos = new RepoRegistry(db, paths.fleetDir, {
+  const repos: RepoRegistry = new RepoRegistry(db, paths.fleetDir, {
     settings,
     appDataDir: paths.userData,
     knownHosts,

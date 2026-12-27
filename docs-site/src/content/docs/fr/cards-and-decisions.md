@@ -244,12 +244,6 @@ Le bouton affiche **Copié** un instant.
 Rien n'est envoyé : vous collez le texte où vous voulez.
 **Copier** fonctionne de la même façon sur votre ordinateur, dans une fenêtre d'un autre ordinateur, sur votre iPhone, iPad et téléphone Android, et sur une carte passée.
 
-## Partager une carte {#sharing-a-card}
-
-Choisissez **Partager…** dans le menu **⋯** de la carte, ou appuyez sur ⇧⌘S (Ctrl+Shift+S sous Linux et Windows), pour envoyer la carte sous forme de page web que toute personne qui a le lien peut lire, où elle peut voter et laisser des notes.
-Une carte partagée affiche combien de votes et de notes sont arrivés, juste avant son menu **⋯**.
-Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
-
 ## Cartes de fusion {#merge-cards}
 
 Quand un changement est prêt, son équipier apporte une carte de fusion.
@@ -269,7 +263,6 @@ En haut à droite de la carte, un petit dessin évalue le changement sur sept po
 Chacun est faible, moyen ou élevé, et la forme s’étire vers les plus élevés.
 Laissez le pointeur sur un point pour lire la raison de l’équipier.
 Il n’y a pas de note globale.
-Vos consignes permanentes peuvent citer ces notes pour régler le [Soin](/fr/tasks-and-crewmates/#rigor) d’une tâche ou [qui fusionne](/fr/projects/).
 
 **Fichiers à enregistrer.**
 Un changement peut apporter des fichiers à conserver, comme un document qu’il modifie ou une image créée à partir de lui.
@@ -344,12 +337,7 @@ Une étape qui demande des droits d’administrateur, comme reconstruire le syst
 Dans la fenêtre de Miko Crew sur un ordinateur que l’étape nomme, **Exécuter dans Terminal** ouvre la commande dans votre propre terminal sur place.
 Votre terminal affiche à nouveau la commande et ne l’exécute que lorsque vous appuyez sur Retour ; fermer la fenêtre n’exécute rien.
 Son issue revient dans le fil de la carte avec la fin de sa sortie, et une étape terminée par la réussite de sa commande se termine d’elle-même.
-Si l’étape indique le Mac ou l’ordinateur Linux de votre second, vous pouvez aussi choisir **Exécuter via SSH** dans une fenêtre sur un autre ordinateur.
-Vérifiez l’ordinateur, le compte et la commande, saisissez le mot de passe administrateur si nécessaire, puis choisissez **Exécuter la commande**.
-Seul sudo reçoit ce mot de passe, pas la commande ni votre second.
-La carte sait si la commande a réussi, mais ne reçoit pas sa sortie.
-Il vous faut une clé SSH qui vous permet de vous connecter depuis cet ordinateur et la Session à distance sur le Mac ou un serveur SSH sous Linux.
-Si l’ordinateur cible tourne sous Windows, si vous êtes sur votre téléphone ou si vous n’avez pas SSH, choisissez **Copier** et exécutez la commande vous-même.
+Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, la carte indique où appuyer sur **Exécuter dans Terminal**.
 Si vous avez exécuté la commande vous-même, choisissez **Je l’ai exécutée moi-même** sur la carte, dans n’importe quelle fenêtre ou sur votre téléphone, et l’étape se termine sur votre parole.
 Quand un équipier a besoin d’une telle étape avant toute approbation, comme un rapport du disque que seul un administrateur peut lancer, la carte propre à l’étape s’affiche aussitôt, et la carte de l’équipier indique qu’elle est affichée.
 

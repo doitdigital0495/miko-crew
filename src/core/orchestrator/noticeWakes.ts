@@ -697,11 +697,21 @@ function freezeRate(rate: NonNullable<SavedFreezeFacts["sinceStart"]>): string {
 type FreezeFacts = Extract<WakeFacts, { kind: "freeze-recorded" }>;
 type SavedFreezeFacts = Exclude<FreezeFacts, { summary: VersionSummary }>;
 
+/**
+ * Held: the first mate offers a stall diagnosis on a card and starts nothing
+ * itself. Upstream lets a standing direction start it with no card. Only this
+ * constant turns that on: no setting, environment variable, record or message
+ * does.
+ */
+export const STALL_DIRECTION_STARTS: boolean = false;
+
 // i18n-exempt: a wake served to the first mate, never shown to a person
-const FREEZE_GUIDANCE =
-  "Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile. If it is, first judge whether a standing direction already says what to do with this app's stalls: if one says to start diagnosis, start a fix task in that project now whose first work is diagnosis, not a targeted repair, cite that direction's d: id, and show no card. If an open task already investigates these stalls, hand it this notice instead. Otherwise tell the captain once and offer that fix task on a decision card.";
-const FREEZE_REPAIR =
-  "Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. Unless a direction already answered, file or start nothing before their choice.";
+const FREEZE_GUIDANCE = STALL_DIRECTION_STARTS
+  ? "Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile. If it is, first judge whether a standing direction already says what to do with this app's stalls: if one says to start diagnosis, start a fix task in that project now whose first work is diagnosis, not a targeted repair, cite that direction's d: id, and show no card. If an open task already investigates these stalls, hand it this notice instead. Otherwise tell the captain once and offer that fix task on a decision card."
+  : "Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile; if it is, tell the captain once and offer a fix task in that project on a decision card whose first work is diagnosis, not a targeted repair.";
+const FREEZE_REPAIR = STALL_DIRECTION_STARTS
+  ? "Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. Unless a direction already answered, file or start nothing before their choice."
+  : "Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. File or start nothing before their choice.";
 
 function freezeLocationLine(location: FreezeLocation, place: number): string {
   const path = location.frames.length
@@ -755,7 +765,10 @@ function renderFreezeSummary(
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const listed = others
     ? `The ${summary.locations.length} captured locations with the most time, of ${summary.locations.length + others.locations}, most time first (the other ${others.locations} hold ${others.stalls} stalls, ${others.stallMs} ms in all, ${others.cpuMs} ms processor time, and are not kept one by one)`
-    : "Every captured location, most time first";
+    : summary.dropped
+      ? // A wake saved before `otherLocations` says only what its record dropped.
+        `The captured locations with the most time, most time first; to keep the record small the others were dropped, with ${summary.dropped.stalls} stalls, ${summary.dropped.stallMs} ms in all, ${summary.dropped.cpuMs} ms processor time that only the version's totals count, so a listed location may have stopped it more often than its line says`
+      : "Every captured location, most time first";
   const locations = summary.locations.length
     ? ` ${listed}; each is one captured JavaScript call path, innermost first, not a cause or per-function timing ("waited": the main thread spent under half that stall on its own processor, so it was likely waiting outside JavaScript and the names may come from code that ran after the wait; "late": the names were read only after that stall had ended):\n${capWithOverflow(summary.locations.map((location, index) => freezeLocationLine(location, index + 1)).join("\n"), "freeze-locations")}\n`
     : " The recorder captured no completed stall, so no location is known. ";

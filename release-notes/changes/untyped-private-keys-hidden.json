@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "settings",
       "title": "Private keys that name no type are hidden too",
-      "body": "A private key that starts with only BEGIN PRIVATE KEY now shows as a gray bar on screen, reads as dots in a card you share, and is kept out of feedback reports and diagnostics. Before, only a key whose first line named a type, such as BEGIN RSA PRIVATE KEY, was hidden, so this common form stayed readable.",
+      "body": "A private key that starts with only BEGIN PRIVATE KEY now shows as a gray bar on screen, and is kept out of feedback reports and diagnostics. Before, only a key whose first line named a type, such as BEGIN RSA PRIVATE KEY, was hidden, so this common form stayed readable.",
       "picture": {
         "dark": "untyped-private-keys-hidden-dark.webp",
         "light": "untyped-private-keys-hidden-light.webp",

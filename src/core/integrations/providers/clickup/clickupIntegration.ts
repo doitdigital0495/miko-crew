@@ -279,7 +279,7 @@ export function clickupIntegration(options: ClickUpIntegrationOptions): ClickUpI
 
   return {
     kind: "clickup",
-    many: true,
+    plainNames: true,
     fence: CLICKUP_DATA_FENCE,
     kept: CLICKUP_DATA_KEPT,
 

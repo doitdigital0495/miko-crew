@@ -26,6 +26,7 @@ export type Answers = { name: string; values: string[] }[];
 export function fixture(
   options: {
     canConfirm?: boolean;
+    widerApprovals?: boolean;
     /** What a test joins to the controller, such as the connections a give reaches. */
     joined?: Partial<SecretsSettingsOptions>;
   } = {},
@@ -47,6 +48,7 @@ export function fixture(
           custody,
           initialize,
           environment: () => ({}),
+          ...(options.widerApprovals ? { widerApprovals: true } : {}),
           authentication: {
             available: async () => options.canConfirm !== false,
             confirm: async (reason) => {
@@ -128,6 +130,12 @@ export function fixture(
     heard,
     reasons,
     confirms: () => confirms,
+    dir,
+    /** The protected owner the controller opened last. */
+    owner: () => {
+      if (!owner) throw new Error("Secrets did not open.");
+      return owner;
+    },
     /** Every kept entry's metadata, the crew's hidden ones included; never a value. */
     entries: async () => {
       await settings.view();

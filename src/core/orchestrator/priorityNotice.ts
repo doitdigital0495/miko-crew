@@ -93,11 +93,11 @@ export function foldPriorityNotices(inbox: NoticeLane, taskId: string, now: numb
  * the later one off again, and the earlier one then still has a turn to get.
  * Its row also keeps what the lane counts on it, such as a crash hold.
  */
-export function withoutOlderNotices(
+export function withoutOlderNotices<R extends Pick<InboxRow, "id" | "facts">>(
   inbox: Pick<InboxStore, "allFor" | "inFlight">,
   taskId: string,
-  rows: InboxRow[],
-): InboxRow[] {
+  rows: R[],
+): R[] {
   if (!rows.some(isPriorityNotice)) return rows;
   const newest = Math.max(
     ...[...inbox.allFor(taskId), ...inbox.inFlight(taskId)]

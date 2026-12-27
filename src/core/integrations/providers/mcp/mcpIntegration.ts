@@ -31,7 +31,7 @@ import {
 import { isRentmanAddress } from "@shared/rentman";
 import { isSlackAddress } from "@shared/slack";
 import { cutTextEnd } from "@shared/textCut";
-import { isXAddress, X_DATA_FENCE, X_NAME } from "@shared/x";
+import { isXAddress, X_DATA_FENCE, X_NAME, X_OFFERED } from "@shared/x";
 import { seatTool } from "../../../axi/appToolWords";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
 import type { KeyUnavailable, UseState } from "../../../secrets/requests";
@@ -297,6 +297,7 @@ export function mcpIntegration(
     server: Pick<McpSavedServer, "id" | "runs" | "network">,
     link: Link,
     heard?: (challenge: McpChallenge) => void,
+    pending = false,
   ): Transport => {
     if (isOutlookRuns(server.runs)) return outlook.createTransport(server.id, server.runs);
     const runs = parseRuns(server.runs);
@@ -331,9 +332,10 @@ export function mcpIntegration(
           fetch: listening,
         });
       }
+      const signIn = pending ? pendingSignIns.get(server.id) : committedSignInOf(server.id);
       return new StreamableHTTPClientTransport(new URL(destination.baseUrl), {
         fetch: guarded,
-        ...(signInOf(server.id) ? { authProvider: authOf(server.id) } : {}),
+        ...(signIn ? { authProvider: authOf(server.id, pending) } : {}),
       });
     }
     const env = { ...hostEnv(), ...runs.env };
@@ -371,8 +373,11 @@ export function mcpIntegration(
     link: Link,
     transport: () => Transport,
     id?: string,
+    pending = false,
   ): Promise<Link> => {
-    link.auth = id ? signInAuthKey(signInOf(id)) : undefined;
+    link.auth = id
+      ? signInAuthKey(pending ? pendingSignIns.get(id) : committedSignInOf(id))
+      : undefined;
     let made: Transport;
     try {
       made = transport();
@@ -396,7 +401,7 @@ export function mcpIntegration(
     } catch (error) {
       await link.client.close().catch(() => undefined);
       throw (
-        (id ? signedOutByLink(id, error, link.auth) : undefined) ??
+        (id ? signedOutBy(id, error, link.auth) : undefined) ??
         new McpConnectError(connectWords(error, link))
       );
     }
@@ -417,7 +422,8 @@ export function mcpIntegration(
     signIns,
     signInsReadWhole,
     saveSignIns,
-    signInOf,
+    committedSignInOf,
+    commitPending,
     pendingSignIns,
     access,
     signedOut,
@@ -436,6 +442,8 @@ export function mcpIntegration(
     restrict,
     now,
     ownAppPort,
+    reuseKeptApps: options.reuseKeptApps === true,
+    splitTokenHosts: options.splitTokenHosts === true,
   });
 
   /** An Outlook row's sign-in is the bridge's own, so its ending is said here. */
@@ -468,20 +476,6 @@ export function mcpIntegration(
     error instanceof OutlookSignInError || error instanceof OutlookGraphError
       ? error.message
       : wordsOf(error, link);
-
-  /** A 401 on a link made before Sign in again never signs out the sign-in that replaced it. */
-  const signedOutByLink = (id: string, error: unknown, auth: string | undefined) => {
-    if (
-      auth !== undefined &&
-      signInAuthKey(signInOf(id)) !== auth &&
-      SdkHttpError.isInstance(error) &&
-      error.status === 401
-    )
-      return new McpSignedOutError(
-        `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`,
-      );
-    return signedOutBy(id, error);
-  };
 
   let registered = false;
   /**
@@ -571,6 +565,7 @@ export function mcpIntegration(
   const connect = async (
     server: Pick<McpSavedServer, "id" | "name" | "runs" | "network">,
     heard?: (challenge: McpChallenge) => void,
+    pending = false,
   ): Promise<Link> => {
     // Every start - an addition, an edit's candidate, a sign-in's probe, a
     // call's or a look's link - is held to the allowlist here once more.
@@ -585,7 +580,12 @@ export function mcpIntegration(
     if (runs.kind === "program" && Object.keys(runs.keys).length > 0)
       return startKept(server, runs);
     const link = newLink();
-    return connectOver(link, () => transportOf(server, link, heard), heard ? undefined : server.id);
+    return connectOver(
+      link,
+      () => transportOf(server, link, heard, pending),
+      heard ? undefined : server.id,
+      pending,
+    );
   };
 
   /** Reach a server with the sign-in just made: a refusal now is the server's, not an ended sign-in. */
@@ -593,7 +593,7 @@ export function mcpIntegration(
     server: Pick<McpSavedServer, "id" | "name" | "runs" | "network">,
   ): Promise<Link> => {
     try {
-      return await connect(server);
+      return await connect(server, undefined, true);
     } catch (error) {
       if (!(error instanceof McpSignedOutError)) throw error;
       throw new McpConnectError(
@@ -622,7 +622,7 @@ export function mcpIntegration(
     const outlookSignIn = outlook.signInOf(id);
     if (
       server.health === "needs_reauth" &&
-      (signInOf(id) || outlookSignIn || isAddress(server.runs))
+      (committedSignInOf(id) || outlookSignIn || isAddress(server.runs))
     ) {
       await stop(id);
       throw outlookSignIn ? outlookSignedOut(id) : signedOut(id);
@@ -748,7 +748,8 @@ export function mcpIntegration(
     signedOut,
     network: networkOf,
     account: (id) => signIns().find((entry) => entry.id === id)?.account,
-    auth: (id) => (signInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined),
+    auth: (id) =>
+      committedSignInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined,
     credits,
   });
 
@@ -949,6 +950,9 @@ export function mcpIntegration(
           // Only the first mate's add comes here (Settings passes signIn), so
           // the words name its passing call with the values it holds: a
           // refusal carries what passes (docs/principles.md).
+          // No offer to name for a server this build offers nobody.
+          if (!signIn && isXAddress(address) && !X_OFFERED)
+            throw new McpConnectError(`${name} cannot be connected in this version of the app.`);
           if (!signIn)
             throw new McpConnectError(
               `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
@@ -969,9 +973,7 @@ export function mcpIntegration(
           // limit) while the server answered is never saved.
           if (pendingSignIns.has(id)) signIn?.signal.throwIfAborted();
           // The sign-in first: one left without its server is forgotten at the next start.
-          const made = pendingSignIns.get(id);
-          if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made]);
-          pendingSignIns.delete(id);
+          commitPending(id);
           save([
             ...servers,
             {
@@ -1080,7 +1082,6 @@ export function mcpIntegration(
       await probe?.client.close().catch(() => undefined);
       // A later Sign in again may have signed in while the server answered.
       handle.signal.throwIfAborted();
-      access.delete(id);
       let mine: PendingSignIn | undefined;
       try {
         mine = await signInFor(id, server.name, url, network, challenge, handle, earlier);
@@ -1090,9 +1091,7 @@ export function mcpIntegration(
           // Listed first: a server that cannot list its tools replaces no sign-in.
           const lists = takeLists(link, await listed(link.client), serverOf(id));
           handle.signal.throwIfAborted();
-          const made = pendingSignIns.get(id);
-          if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made]);
-          pendingSignIns.delete(id);
+          commitPending(id);
           update(id, { health: "ok", ...lists });
           installLink(id, link);
         } catch (error) {
@@ -1205,7 +1204,7 @@ export function mcpIntegration(
               : link.client.readResource({ uri })),
           );
         } catch (error) {
-          throw signedOutByLink(id, error, link.auth) ?? error;
+          throw signedOutBy(id, error, link.auth) ?? error;
         }
       }
       const service = serviceOf(server);
@@ -1260,7 +1259,7 @@ export function mcpIntegration(
         const refusedUnrun = thrown instanceof HeadersRefusedError;
         const error = refusedUnrun ? thrown.cause : thrown;
         // A key the server refused, or one that could not be renewed, never reached the tool.
-        const out = signedOutByLink(id, error, auth);
+        const out = signedOutBy(id, error, auth);
         if (out) throw out;
         if (error instanceof McpConnectError) throw error;
         // Slack or X refused the call for its rate: the tool did not run, and waits out its Retry-After.
@@ -1366,16 +1365,16 @@ function keptWords(
 ): string {
   switch (state) {
     case "denied":
-      return `You did not allow ${name} its keys, so it did not start.`;
+      return m.integrationsMcpKeysDenied({ name });
     case "cancelled":
-      return `${name} did not start: its start was cancelled before it had its keys.`;
+      return m.integrationsMcpKeysCancelled({ name });
     case "expired":
-      return `${name} did not start: nobody answered whether it may have its keys.`;
+      return m.integrationsMcpKeysExpired({ name });
     case "unavailable":
       return keys.shown()
-        ? `${name} could not get its keys: ${unavailableWords(why, name, "remove")}`
-        : `${name} keeps its keys in Secrets, which this computer does not offer, so it cannot start here.`;
+        ? m.integrationsMcpKeysUnavailable({ name, reason: unavailableWords(why, name, "remove") })
+        : m.integrationsMcpKeysNoSecrets({ name });
     default:
-      return `${name} did not start: a key or your decisions changed while it waited. Try again.`;
+      return m.integrationsMcpKeysChanged({ name });
   }
 }

@@ -55,6 +55,8 @@ export function waitingWorld(options: {
   record?: ReturnType<typeof worldRecord>;
   hoursOf?: (computerId: string | null) => WorkHours | undefined;
   overrides?: Partial<WaitingMovesHost>;
+  /** The rule's own tests lift the hold the app keeps (`WAIT_MOVES_HELD`). */
+  held?: boolean;
 }) {
   const { clock, tasks } = options.record ?? worldRecord();
   clock.now = options.start;
@@ -133,7 +135,7 @@ export function waitingWorld(options: {
     },
     ...options.overrides,
   };
-  const sweep = new WaitingMoves(host);
+  const sweep = new WaitingMoves(host, options.held ?? false);
   return {
     clock,
     tasks,

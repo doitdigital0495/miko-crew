@@ -437,7 +437,7 @@ class PanelsTabJourney : TalkJourney() {
     private fun verifyEscapeOnPanels() {
         panelsOverTheRecord()
         device.pressKeyCode(KeyEvent.KEYCODE_ESCAPE)
-        device.waitForIdle()
+        CardNodes.staysTrue(ESCAPE_STILL_MS, "Escape on Panels left Panels") { selected(PANELS_TAB) }
         tab("tasks")
         requireWords(By.res("task-record-title"), "Check the phone connection", "Escape on Panels left the record open under Tasks")
     }
@@ -579,5 +579,8 @@ class PanelsTabJourney : TalkJourney() {
     companion object {
         /** The tab strip and the system bar under the column. */
         private const val BOTTOM_ROOM = 320
+
+        /** How long a key that should change nothing is watched. */
+        private const val ESCAPE_STILL_MS = 1_000L
     }
 }

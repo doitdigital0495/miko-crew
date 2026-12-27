@@ -378,6 +378,13 @@ type CarriedWriteRequest = EffectRequest & {
 };
 
 /**
+ * Off in Miko Crew: a yes on an exact outside write holds for the one version
+ * it was asked at, and a new commit or plan revision asks again. Turned on,
+ * it holds for later versions too (INF-16179, below).
+ */
+export const VALIDATION_WRITES_CARRY: boolean = false;
+
+/**
  * INF-16179: a validation write, bound to the exact call the forge gateway
  * checks when it sends (host, method, path and body digest), that is not a
  * prerequisite publication, a pre-change reproduction or a diagnostic,
@@ -390,6 +397,7 @@ type CarriedWriteRequest = EffectRequest & {
  */
 export function carriedWrite(request: ValidationRequest): request is CarriedWriteRequest {
   return (
+    VALIDATION_WRITES_CARRY &&
     request.kind === "effect" &&
     request.forgeWrite !== undefined &&
     !request.prerequisitePublication &&

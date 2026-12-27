@@ -13,12 +13,14 @@ import {
   LinkedSecretUnavailable,
 } from "./linkedSource";
 import type { LinkEntry, SecretLinks } from "./links";
-import type { ProtectedSecretsOptions, UseDescription } from "./protectedTypes";
+import type { ProtectedSecretsOptions } from "./protected";
+import type { UseDescription } from "./protectedTypes";
 import {
   elsewhereInCopy,
   elsewhereOperations,
   type PreparedRecipient,
   prepareRecipient,
+  type RecipientRefusal,
 } from "./recipient";
 import {
   type ElsewhereUse,
@@ -28,10 +30,13 @@ import {
   type Prepared,
   type UseAsker,
   type UseComputer,
+  type UseFailure,
   type UseState,
 } from "./requests";
+import type { SecretWrites } from "./secretWrites";
 import type { TaskUse, TaskUseSecret, TaskUses } from "./taskUses";
 import { preparedSecret, type SecretVault, type VaultEntry } from "./vault";
+import { type WiderTaskUse, WiderTaskUses } from "./widerTaskUses";
 
 type Ready = {
   vault: SecretVault;
@@ -60,10 +65,23 @@ export class CrewUses {
       current: () => Promise<boolean>;
       described: Map<string, UseDescription>;
       forTaskRecords: Map<string, TaskUseSecret[]>;
-      secretWrites: ReadonlyMap<string, number>;
-      taskUses: TaskUses;
+      firstInPlace: ReadonlySet<string>;
+      secretWrites: SecretWrites;
+      taskUses: TaskUses | WiderTaskUses;
       linkedSources: ReadonlyMap<string, LinkedSecretSource>;
       anyEntry: (ready: Ready, ref: string) => Promise<VaultEntry | LinkEntry | undefined>;
+      /** The saved decisions a use meets, with Always allowed only while the policy lets it apply. */
+      evaluate: (
+        ready: Ready,
+        refs: string[],
+        operations: string | readonly string[],
+        place?: RunPlace,
+      ) => Evaluation;
+      setForEvery: (ready: Ready, refs: readonly string[]) => boolean;
+      boundInPlace: (
+        shown: PreparedRecipient,
+        bind: () => Promise<PreparedRecipient | RecipientRefusal | undefined>,
+      ) => Promise<PreparedRecipient | undefined>;
       canConfirm: () => Promise<boolean>;
       approvers: () => Authority["devices"];
     },
@@ -83,17 +101,24 @@ export class CrewUses {
     const runDir = join(this.options.dir, "runs", request);
     const base = this.options.environment();
     const place = asker ? this.options.workingCopy?.(asker.task) : undefined;
-    const recipientFor = (inPlace: boolean) =>
+    const commands = this.options.commandFolders?.() ?? [];
+    const recipientFor = (inPlace: boolean, dir = runDir) =>
       prepareRecipient(
-        { argv: input.argv, cwd: input.cwd as string, env: input.env, ...(place ? { place } : {}) },
-        runDir,
+        {
+          argv: input.argv,
+          cwd: input.cwd as string,
+          env: input.env,
+          ...(place ? { place } : {}),
+          commands,
+        },
+        dir,
         base.PATH ?? "",
         capture,
         inPlace,
       ).catch(() => undefined);
-    // A task holding an allowance for these secrets runs in place when the
-    // allowance covers the program; otherwise the run is prepared again as an
-    // exact run, from private copies.
+    // A task whose allowance names these secrets runs in place when it covers
+    // their records and no saved decision meets the run; otherwise the run is
+    // prepared again as an exact run, from private copies.
     const holds =
       !capture &&
       !!asker &&
@@ -101,10 +126,27 @@ export class CrewUses {
         asker.task,
         entries.map((entry) => entry.ref),
       );
-    let recipient = await recipientFor(holds);
-    let allowance: TaskUse | undefined;
-    if (holds && recipient && !("refused" in recipient)) {
-      allowance = this.allowanceFor(ready, asker, entries, recipient, undefined);
+    // A run whose every secret is set to Always allowed starts where it is too,
+    // as its facts and keys are the exact run's (docs/secrets.md, "Always
+    // allowed"); one a saved Never refuses is prepared again as an exact run.
+    const refs = entries.map((entry) => entry.ref);
+    const always = !capture && this.host.setForEvery(ready, refs);
+    let recipient = await recipientFor(holds || always);
+    let allowance: TaskUse | WiderTaskUse | undefined;
+    const bySetting =
+      always &&
+      !!recipient &&
+      !("refused" in recipient) &&
+      this.host.evaluate(
+        ready,
+        refs,
+        recipient.operations,
+        this.placeOf(asker, undefined, recipient.inCopy === true),
+      ).allowedBy === "setting";
+    if ((holds || always) && !bySetting && recipient && !("refused" in recipient)) {
+      allowance = holds
+        ? this.allowanceFor(ready, asker, entries, recipient, undefined)
+        : undefined;
       if (!allowance) {
         await recipient.dispose().catch(() => undefined);
         recipient = await recipientFor(false);
@@ -125,6 +167,7 @@ export class CrewUses {
       !!capture,
       asker,
       allowance,
+      () => recipientFor(true, `${runDir}-in-place`),
     );
   }
 
@@ -138,8 +181,9 @@ export class CrewUses {
   /**
    * The task allowance that covers this run (docs/secrets.md, "Allow for this
    * task"): the asking task's, on the computer the program runs on (absent
-   * for this one), for the program that runs and these exact secrets, and
-   * only where no saved decision covers the run, so Never and Ask still win.
+   * for this one), naming every secret the run names at its exact record,
+   * whatever program runs, and only where no saved decision covers the run,
+   * so Never and Ask still win.
    */
   allowanceFor(
     ready: Ready,
@@ -147,21 +191,20 @@ export class CrewUses {
     entries: VaultEntry[],
     recipient: Pick<PreparedRecipient, "facts" | "operations" | "inCopy">,
     computer: string | undefined,
-  ): TaskUse | undefined {
+  ): TaskUse | WiderTaskUse | undefined {
     if (!asker) return undefined;
-    const saved = ready.authority.evaluate(
+    const saved = this.host.evaluate(
+      ready,
       entries.map((entry) => entry.ref),
       recipient.operations,
       this.placeOf(asker, computer, recipient.inCopy === true),
     );
     if (saved.effect !== "ask" || saved.matched.length > 0) return undefined;
+    const held = this.host.taskUses;
+    const records = entries.map(({ ref, version, revision }) => ({ ref, version, revision }));
+    if (held instanceof WiderTaskUses) return held.find(asker.task, computer, records);
     const program = recipient.facts.interpreter ?? recipient.facts.executable;
-    return this.host.taskUses.find(
-      asker.task,
-      computer,
-      { path: program.path, sha256: program.sha256 },
-      entries.map(({ ref, version, revision }) => ({ ref, version, revision })),
-    );
+    return held.find(asker.task, computer, program, records);
   }
 
   /**
@@ -191,7 +234,8 @@ export class CrewUses {
     const place = asker ? this.options.placedCopy?.(asker.task, use.computer.id) : undefined;
     const recipient: PreparedRecipient = {
       facts,
-      ...elsewhereOperations(use.computer.id, facts, place),
+      ...elsewhereOperations(use.computer.id, facts, place, use.checkedAgain),
+      ...(use.checkedAgain?.length ? { checkedAgain: [...use.checkedAgain] } : {}),
       inCopy: elsewhereInCopy(facts, place),
       // That computer checks its bound files again right before the start.
       check: async () => true,
@@ -236,7 +280,8 @@ export class CrewUses {
     const facts = structuredClone(use.facts);
     const recipient: PreparedRecipient = {
       facts,
-      ...elsewhereOperations(use.computer.id, facts, undefined),
+      ...elsewhereOperations(use.computer.id, facts, undefined, use.checkedAgain),
+      ...(use.checkedAgain?.length ? { checkedAgain: [...use.checkedAgain] } : {}),
       inCopy: false,
       // That computer checks its bound files again right before the start.
       check: async () => true,
@@ -276,12 +321,13 @@ export class CrewUses {
     computer?: UseComputer,
     freshOnly = false,
     asker?: UseAsker,
-    allowance?: TaskUse,
+    allowance?: TaskUse | WiderTaskUse,
+    inPlace?: () => Promise<PreparedRecipient | RecipientRefusal | undefined>,
   ): Promise<Prepared> {
     const refs = entries.map((entry) => entry.ref);
     const authority = ready.authority.authority;
     const place = this.placeOf(asker, computer?.id, recipient.inCopy === true);
-    const saved = ready.authority.evaluate(refs, recipient.operations, place);
+    const saved = this.host.evaluate(ready, refs, recipient.operations, place);
     // Only a run that no saved decision covers can be allowed for its task:
     // here, or on a computer that binds a covered run again in place. One
     // without that change keeps today's card, since it would run the next
@@ -353,6 +399,7 @@ export class CrewUses {
         ...(computer ? { computer: computer.label } : {}),
         ...(covered ? { forTask: true as const } : {}),
         ...(saved.grant && !freshOnly ? { grant: saved.grant } : {}),
+        ...(evaluation.allowedBy === "setting" ? { bySetting: true as const } : {}),
         ...(requestedLinked.length ? { linked: requestedLinked } : {}),
       });
       if (evaluation.effect === "allow" && !covered)
@@ -366,6 +413,7 @@ export class CrewUses {
       request,
       operation: recipient.operation,
       operations: [...recipient.operations],
+      ...(recipient.follows ? { follows: true as const } : {}),
       facts: recipient.facts,
       ...(computer ? { computer: { id: computer.id, label: computer.label } } : {}),
       secrets: entries.map(preparedSecret),
@@ -373,31 +421,38 @@ export class CrewUses {
       evaluation,
       ...(forTask && !covered ? { forTask } : {}),
       ...(covered ? { allowance: covered.id } : {}),
+      ...(recipient.checkedAgain?.length ? { checkedAgain: [...recipient.checkedAgain] } : {}),
     });
 
     if (forTask && !covered) this.host.forTaskRecords.set(request, versions);
 
     let recorded = false;
-    const end = async (state: Ended) => {
+    const end = async (
+      state: Ended,
+      removed: { filesRemoved?: number; failure?: UseFailure } = {},
+    ) => {
       if (recorded) return;
       recorded = true;
-      await ready.journal.append({ kind: "ended", request, state }).catch(() => {});
+      await ready.journal.append({ kind: "ended", request, state, ...removed }).catch(() => {});
     };
     // A waiting use is bound to its own facts only (INF-7339's plan, piece 4,
     // the captain's answer): its secrets' records, checked in `current`, and
     // the saved decisions that meet this run, evaluated again here, so another
     // secret's write or a rule for another run leaves it waiting. A restore or
     // start-over retires this owner. A run under a task allowance stops if that
-    // allowance ended before it started.
+    // allowance ended, or no longer names one of its secrets, before it started.
     const decided = canonical(saved);
-    const writes = () => refs.map((ref) => this.host.secretWrites.get(ref) ?? 0).join();
+    const writes = () => this.host.secretWrites.of(refs);
     const written = writes();
     const authorized = () =>
       !this.host.stopped() &&
       this.ready === ready &&
       writes() === written &&
-      canonical(ready.authority.evaluate(refs, recipient.operations, place)) === decided &&
-      (!covered || this.host.taskUses.has(covered.id));
+      canonical(this.host.evaluate(ready, refs, recipient.operations, place)) === decided &&
+      (!covered || this.host.taskUses.stillCovers(covered.id, versions));
+    // The run that starts: the card's, or the same run bound again in place
+    // once its task's allowance was granted on that card.
+    let running = recipient;
     const current = async (): Promise<boolean> => {
       if (!(await this.host.current()) || !authorized()) return false;
       for (const { ref, version, revision } of versions) {
@@ -410,12 +465,13 @@ export class CrewUses {
         )
           return false;
       }
-      return (await recipient.check()) && authorized();
+      return (await running.check()) && authorized();
     };
 
     return {
       digest,
       rule: evaluation.effect,
+      ...(evaluation.allowedBy === "setting" ? { allowedBy: "setting" as const } : {}),
       current,
       execute: async (began) => {
         try {
@@ -494,11 +550,19 @@ export class CrewUses {
               ...(live.itemUpdatedAt !== undefined ? { itemUpdatedAt: live.itemUpdatedAt } : {}),
             });
           }
+          if (this.host.firstInPlace.has(request) && inPlace) {
+            const placed = await this.host.boundInPlace(recipient, inPlace);
+            if (!placed) {
+              await end("invalidated");
+              return { state: "invalidated" };
+            }
+            running = placed;
+          }
           if (!(await current())) {
             await end("invalidated");
             return { state: "invalidated" };
           }
-          const launched = await recipient
+          const launched = await running
             .launch(values, base, authorized, began)
             .catch(() => "failed" as const);
           if (launched === "changed") {
@@ -509,9 +573,24 @@ export class CrewUses {
             await end("unavailable");
             return { state: "unavailable" };
           }
-          if (launched === "failed" || "signal" in launched) {
+          if (launched === "failed") {
             await end("unknown");
             return { state: "unknown" };
+          }
+          // The system refused the start, so nothing ran and the run may be
+          // asked again (docs/secrets.md, "Why a run failed").
+          if ("notStarted" in launched) {
+            const failure = { reason: "not-started", code: launched.notStarted } as const;
+            await end("unavailable", { failure });
+            return { state: "unavailable", failure };
+          }
+          const removed = {
+            ...(launched.filesRemoved !== undefined ? { filesRemoved: launched.filesRemoved } : {}),
+            ...(launched.failure ? { failure: launched.failure } : {}),
+          };
+          if ("signal" in launched) {
+            await end("unknown", removed);
+            return { state: "unknown", ...removed };
           }
           recorded = true;
           await ready.journal
@@ -519,12 +598,13 @@ export class CrewUses {
               kind: "completed",
               request,
               exitCode: launched.exitCode,
+              ...removed,
               ...(completedLinked.length ? { linked: completedLinked } : {}),
             })
             .catch(() => {
               // The effect happened; the next open reads this use as unknown, which is honest.
             });
-          return { exitCode: launched.exitCode };
+          return { exitCode: launched.exitCode, ...removed };
         } finally {
           for (const value of Object.values(values)) value.fill(0);
         }
@@ -534,6 +614,7 @@ export class CrewUses {
         this.host.forTaskRecords.delete(request);
         ready.remote.forget(request);
         try {
+          if (running !== recipient) await running.dispose();
           await recipient.dispose();
         } catch (failure) {
           await end("unknown");

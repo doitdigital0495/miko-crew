@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { describe, expect, it, vi } from "vitest";
 import {
+  buildNeeds,
   checkChangedLanes,
   checkChangedNeeds,
   ciJourneyWorkers,
@@ -13,10 +14,9 @@ import {
   heavyRunWords,
   journeyRunNeeds,
   LOCAL_RUN_MAX_PROCESSORS,
-  passOwnPlace,
-  buildNeeds,
   localMacJourneyNeeds,
   oneRunMostMib,
+  passOwnPlace,
   takeHeavyRunPlace,
   vitestRunNeeds,
   wholeCoreFiles,
@@ -309,8 +309,13 @@ console.log(JSON.stringify({ journeys: "admitted", covered, round, smaller, phon
 process.stdin.resume();
 process.stdin.once("end", () => journeys.close());
 `;
-    const { processors, memoryMib } = HEAVY_RUN_NEEDS.journeys;
-    // The person declared the journeys' needs for the whole run.
+    // The person declared the journeys' needs for the whole run, with room for one Mac-sized Vitest
+    // file, whose measured estimate is above the journeys' own.
+    const { processors } = HEAVY_RUN_NEEDS.journeys;
+    const memoryMib = Math.max(
+      HEAVY_RUN_NEEDS.journeys.memoryMib,
+      vitestRunNeeds(1, undefined, undefined, undefined, "darwin").needs.memoryMib,
+    );
     const outer = start(
       join(axiBin, LOAD_COMMAND),
       [
@@ -336,7 +341,13 @@ process.stdin.once("end", () => journeys.close());
       expect(answer.smaller).toContain("outer run declared less");
       expect(answer.round).toContain("outer run declared less");
       // The gate inside added no place of its own.
-      expect(runs()).toEqual([{ taskId: "outer", state: "running", demand: declared("journeys") }]);
+      expect(runs()).toEqual([
+        {
+          taskId: "outer",
+          state: "running",
+          demand: { ...declared("journeys"), memoryBytes: memoryMib * 1024 ** 2 },
+        },
+      ]);
       outer.child.stdin.end();
       expect(await outer.exited).toBe(0);
       await expect.poll(runs).toEqual([]);

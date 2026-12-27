@@ -148,7 +148,7 @@ describe("the phone release's dealt call", () => {
     await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
     const dir = mkdtempSync(join(tmpdir(), "phone-release-"));
     const deal = workflow.jobs.request!.steps.find((step) => step.id === RELEASE_SELECT)!;
-    const context = { inputs: { source_commit: commit }, github: { token: "token" } };
+    const context = { inputs: { source_commit: commit }, github: { token: "token" }, vars: {} };
     const select = async () => {
       const output = join(dir, "output");
       writeFileSync(output, "");

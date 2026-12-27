@@ -1,16 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "reviewed-change-on-approved-base",
-      "kind": "fix",
-      "area": "projects",
-      "title": "A carefully reviewed change keeps your approval when it moves onto another approved change",
-      "body": "When a crewmate moved a carefully reviewed change onto another task's change you had already approved, the app could refuse to carry your approval over, even though nothing in the change was different. The change then waited for the other one to merge or needed a second click. Your approval now carries over, with no second click.",
-      "noPicture": "Nothing on screen changes: the app carries the approval over instead of refusing it.",
-      "provenance": {
-        "origin": "change"
-      }
+      "reason": "Miko Crew holds this off: an approval does not move, without a new click, onto a version of another task that the change's own record does not name."
     }
-  ],
-  "exclusions": []
+  ]
 }

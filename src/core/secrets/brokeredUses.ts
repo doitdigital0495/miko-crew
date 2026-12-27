@@ -68,6 +68,8 @@ export class BrokeredUses {
       authorizationCurrent: (authorityRevision: number) => boolean;
       /** Whether Always allowed applies now (`ProtectedSecretsOptions.standing`). */
       standing: () => boolean;
+      /** `ProtectedSecretsOptions.widerApprovals`. */
+      wider: () => boolean;
     },
   ) {}
 
@@ -151,7 +153,14 @@ export class BrokeredUses {
         : adapter.givenWithProgram === true && entries.every((entry) => entry.forProgram === true)
           ? "given"
           : undefined;
-    const evaluate = () => ready.authority.evaluate(refs, operation, this.host.standing());
+    const evaluate = () =>
+      ready.authority.evaluate(
+        refs,
+        operation,
+        this.host.standing(),
+        this.host.standing(),
+        this.host.wider(),
+      );
     const saved: Evaluation = consent ? { effect: "allow", matched: [] } : evaluate();
     // Always allowed lets a secret into runs of the crew's, never into a connection for good.
     const evaluation: Evaluation =

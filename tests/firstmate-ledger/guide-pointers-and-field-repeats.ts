@@ -4,10 +4,17 @@ export default [
   // The trim after the spawn citations and review-window reads took out of tool text what the
   // core's GUIDES line, a guide, a wake or another parameter already says, and moved a create_task
   // sentence and a required action's first check into the guide whose moment they belong to.
+  // Miko serves no `direction` on spawn_crewmate (`directionsDecideMerges.ts`), so a new task's
+  // asks come from the person's own words alone.
   {
-    rule: "a rigor or delivery ask may come from a standing direction cited in direction",
-    home: { tool: "spawn_crewmate", parameter: "direction" },
-    says: "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words",
+    rule: "a new task's rigor ask comes only from the person's words",
+    home: { tool: "spawn_crewmate", parameter: "shape" },
+    says: "Only when the user said in words how careful to be.",
+  },
+  {
+    rule: "a new task's delivery ask comes only from the person's words",
+    home: { tool: "spawn_crewmate", parameter: "shape" },
+    says: "Only when the user asked in words for this task to ship as a pull request or stay local.",
   },
   {
     rule: "the start-plan guide is read before any start_plan",
@@ -57,7 +64,9 @@ export default [
   {
     rule: "the delivery guide is read for a hold, a review or a branch the captain names",
     home: "core",
-    says: "delivery - a hold, a review, a blocker, a missing required document, a circular-wait refusal or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work;",
+    // Miko keeps a missing document and a circular wait in the conditions guide, which the GUIDES
+    // line names for both; its delivery moments are the card asking to merge and the merge with no task.
+    says: "delivery - a hold, a review, a blocker, a crewmate's card asking to merge, a merge with no task, or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work;",
   },
   {
     rule: "the outside-actions guide is read for a side_effect task and its moment",

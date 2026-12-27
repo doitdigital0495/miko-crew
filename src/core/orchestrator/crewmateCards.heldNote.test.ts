@@ -17,6 +17,12 @@ import {
 } from "../../../tests/helpers/mergeCardHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 fakeCrewTimersEachTest();
 
 describe("a held story note while another approval stands in the ended one's place (INF-17474)", () => {

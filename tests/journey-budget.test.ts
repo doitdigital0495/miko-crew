@@ -729,6 +729,7 @@ describe("a wide request with no batch to read", () => {
       false,
       "linux",
       [],
+      [],
       recorded,
     );
 

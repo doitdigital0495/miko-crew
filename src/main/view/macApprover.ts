@@ -5,10 +5,8 @@ import * as m from "@shared/i18n/messages.generated";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { ReadDrain } from "@shared/readOrder";
 import type { SecretBringAnswer, SecretBringInput } from "@shared/secretBring";
-import { SECRET_GIVE_WORDS } from "@shared/secretGive";
 import {
   pairedCopyAnswerSchema,
-  SECRET_APPROVAL_CARD_WORDS,
   SECRET_COPY_WORDS,
   SECRET_DEVICE_WORDS,
   SECRET_MAC_WORDS,
@@ -31,9 +29,7 @@ import {
   decisionMessage,
   type FreshAuthentication,
   type RemoteDecision,
-  ROWS_DECISION_ALWAYS,
   ROWS_DECISION_FORMAT,
-  ROWS_DECISION_SHORT,
   ROWS_DECISION_TASK,
   type RowsDecisionKind,
   rowsDecisionMessage,
@@ -150,7 +146,6 @@ export class MacApprover {
   private approves = false;
   /** Whether the home reads Allow for this task signed here (`ROWS_DECISION_TASK`), as its last read answered. */
   private signsTask = false;
-  private signsSettings = false;
   /** The use cards this window last drew with Allow for this task, so a lasting press there names it as this window's other answer. */
   private taskCards = new Set<string>();
   /** The cards of the home's waiting brings that hand kept keys to their program, as its last read answered. */
@@ -181,12 +176,10 @@ export class MacApprover {
     return this.signing;
   }
 
-  /** Never fall back to a password for Copy value. */
-  private copySigner(): ApproverSigner | undefined {
+  /** Copy value's signer: a Mac's own key behind Touch ID alone; none on a Windows PC. */
+  private touchIdSigner(): ApproverSigner | undefined {
     const host = this.approver();
-    if (!host) return undefined;
-    if ("signer" in host) return host.signer.kind === "windows-hello" ? host.signer : undefined;
-    if (!host.touchId) return undefined;
+    if (!host || "signer" in host || !host.touchId) return undefined;
     this.touchIdSigning ??= softwareSigner(host.custody, host.touchId);
     return this.touchIdSigning;
   }
@@ -241,8 +234,6 @@ export class MacApprover {
       this.standing(
         !!existing && approvals.device?.key === existing.publicKey,
         approvals.formats?.includes(ROWS_DECISION_TASK) === true,
-        approvals.formats?.includes(ROWS_DECISION_ALWAYS) === true &&
-          approvals.formats.includes(ROWS_DECISION_SHORT),
       );
       const lacks = existing ? undefined : await this.signer()?.needs?.();
       if (lacks !== this.lacks) {
@@ -307,26 +298,20 @@ export class MacApprover {
     this.options.changed?.();
   }
 
-  private standing(approves: boolean, signsTask: boolean, signsSettings: boolean): void {
-    if (
-      approves === this.approves &&
-      signsTask === this.signsTask &&
-      signsSettings === this.signsSettings
-    )
-      return;
+  private standing(approves: boolean, signsTask: boolean): void {
+    if (approves === this.approves && signsTask === this.signsTask) return;
     this.approves = approves;
     this.signsTask = signsTask;
-    this.signsSettings = signsSettings;
     this.options.changed?.();
   }
 
   /**
    * The home's own cards as this Mac's window shows them, as a phone shows
    * them: a use card offers Only this time, Allow for this task where the
-   * card and the home offer it, a give's one Allow, and Not now while this Mac approves, and
+   * card and the home offer it, and Not now while this Mac approves, and
    * only Not now with where to set it up while it does not, or where to
-   * answer where no approver can exist here. Only a home listing both lasting
-   * formats can take a signed setting or short read. A bring that hands kept keys to its
+   * answer where no approver can exist here; Always allow and Allow for 10
+   * minutes stay the home's. A bring that hands kept keys to its
    * program says, while this Mac does not approve, where to set it up or
    * where to answer. Its enrollment card for this Mac carries the code this
    * Mac computes from its own key.
@@ -381,11 +366,8 @@ export class MacApprover {
         const answer = typeof action.id === "string" ? secretUseAnswerOf(action.id) : undefined;
         return (
           answer === "deny" ||
-          ((answer === "allow-once" || answer === "allow-give") && this.approves) ||
-          (answer === "allow-task" && this.approves && this.signsTask) ||
-          ((answer === "allow-short" || answer === "allow-always") &&
-            this.approves &&
-            this.signsSettings)
+          (answer === "allow-once" && this.approves) ||
+          (answer === "allow-task" && this.approves && this.signsTask)
         );
       });
       const task = offered.some(
@@ -409,12 +391,11 @@ export class MacApprover {
    * What this window adds under a use card: the card's lines for allows it
    * does not offer are left out (`task`: it offers Allow for this task), and
    * one line in the card's own fine print says where the rest is answered -
-   * Always allow and Allow for 10 minutes on an older home while this Mac
+   * Always allow and Allow for 10 minutes on the home while this Mac
    * approves, and otherwise where to set it up or where to answer.
    */
   private noteUnderUse(task: boolean): string {
     const home = this.options.home();
-    if (this.approves && this.signsSettings) return "";
     const hidden = secretAllowLinesHidden(this.approves ? (task ? "task" : "once") : "none");
     const words = this.approves
       ? this.approvers
@@ -462,16 +443,15 @@ export class MacApprover {
     card: string,
     action: string,
     value?: unknown,
-  ): Promise<{ refusal?: string; reason?: "older" } | undefined> {
+  ): Promise<{ refusal?: string } | undefined> {
     if (action.startsWith(`${CONFIRM_HERE}:`)) return this.confirmSetUp(card, action);
     if (!card.startsWith(SECRET_USE_CARD)) return undefined;
     const answer = secretUseAnswerOf(action);
     if (!answer || answer === "deny") return undefined;
     const home = this.options.home();
-    const lasting = answer === "allow-short" || answer === "allow-always";
-    if (lasting && !this.signsSettings)
+    // A lasting allowance is given on the home alone; a paired computer signs none.
+    if (answer !== "allow-once" && answer !== "allow-task")
       return {
-        reason: "older",
         refusal: this.taskCards.has(card)
           ? this.words().saveOnHomeTask(home)
           : this.words().saveOnHome(home),
@@ -488,25 +468,16 @@ export class MacApprover {
     const rows = approvals.waiting.filter((use) => use.card === card);
     // Allow for this task is signed here only for a home that reads it, over
     // every ticked row of the card, one or several (INF-10968's plan, part 3).
-    if (lasting || answer === "allow-task") {
-      const kind = answer === "allow-task" ? "task" : answer === "allow-short" ? "short" : "always";
-      if (
-        !approvals.formats?.includes(
-          kind === "task"
-            ? ROWS_DECISION_TASK
-            : kind === "short"
-              ? ROWS_DECISION_SHORT
-              : ROWS_DECISION_ALWAYS,
-        )
-      )
-        return { reason: "older", refusal: this.words().saveOnHome(home) };
+    if (answer === "allow-task") {
+      if (!approvals.formats?.includes(ROWS_DECISION_TASK))
+        return { refusal: this.words().saveOnHome(home) };
       return this.allowRows(
         held,
         { home: approvals.home, generation: approvals.device.generation },
         { card, pass: action },
         rows,
         answers,
-        kind,
+        "task",
       );
     }
     // A home that checks one signature over several uses gets one for every
@@ -546,8 +517,7 @@ export class MacApprover {
         nonce: waiting.nonce,
         expires: waiting.expires,
       },
-      // A give's one Allow is for good, so its confirmation says so.
-      answer === "allow-give" ? SECRET_GIVE_WORDS.confirm : SECRET_MAC_WORDS.confirm(home),
+      SECRET_MAC_WORDS.confirm(home),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
     const decision = (await this.options.invoke("miko:secrets:decide", [
@@ -582,7 +552,7 @@ export class MacApprover {
     { card, pass }: { card: string; pass: string },
     rows: SecretApprovals["waiting"],
     answers: ReturnType<typeof rowAnswers>,
-    kind: RowsDecisionKind,
+    kind: Extract<RowsDecisionKind, "once" | "task">,
   ): Promise<{ refusal?: string }> {
     const home = this.options.home();
     const read = rows.map((use) => ({ use, reading: secretRowReading(answers, use.request) }));
@@ -613,13 +583,9 @@ export class MacApprover {
         uses,
         kind,
       }),
-      kind === "always"
-        ? SECRET_MAC_WORDS.confirmAlways(home, uses.length)
-        : kind === "short"
-          ? SECRET_MAC_WORDS.confirmShort(home)
-          : kind === "task"
-            ? SECRET_MAC_WORDS.confirmTask(home, uses.length)
-            : SECRET_MAC_WORDS.confirmRows(home, uses.length),
+      kind === "task"
+        ? SECRET_MAC_WORDS.confirmTask(home, uses.length)
+        : SECRET_MAC_WORDS.confirmRows(home, uses.length),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
     const decision = (await this.options.invoke("miko:secrets:decide", [
@@ -635,7 +601,6 @@ export class MacApprover {
         ...(kind !== "once" ? { allows: kind } : {}),
       },
     ])) as SecretDecision;
-    if (decision.notKept) return { refusal: SECRET_APPROVAL_CARD_WORDS.notKept(decision.notKept) };
     return decision.state === "executing" || decision.state === "completed"
       ? {}
       : { refusal: SECRET_MAC_WORDS.refused(home) };
@@ -869,7 +834,7 @@ export class MacApprover {
   }
 
   async canCopy(view: SecretsView, paired: string): Promise<boolean> {
-    const signer = this.copySigner();
+    const signer = this.touchIdSigner();
     if (!signer || view.availability !== "available" || !this.approves) return false;
     const held = await this.key(false).catch(() => undefined);
     return (
@@ -885,7 +850,7 @@ export class MacApprover {
     paired: string,
     write: (value: Buffer) => Promise<string | null>,
   ): Promise<string | null> {
-    const signer = this.copySigner();
+    const signer = this.touchIdSigner();
     const held = await this.key(false).catch(() => undefined);
     const device = view.devices.find(
       ({ device, paired: from }) => device === held?.device && from === paired,

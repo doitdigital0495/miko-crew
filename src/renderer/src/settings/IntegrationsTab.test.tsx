@@ -176,3 +176,18 @@ describe("IntegrationsTab e-Boekhouden chip", () => {
     expect(html).not.toContain("data-eboekhouden-setup");
   });
 });
+
+describe("IntegrationsTab offers no X", () => {
+  it("draws no X chip on the home computer or a paired view whose home knows X", () => {
+    for (const thisMac of [
+      { role: "home" as const, left: null },
+      { ...pairedThisMac(), xIntegration: true as const },
+    ]) {
+      const html = renderToStaticMarkup(
+        <IntegrationsTab initialView={BASE_VIEW} thisMac={thisMac} />,
+      );
+      expect(html).toContain("fm-connect-chip");
+      expect(html).not.toContain("data-integration-x");
+    }
+  });
+});

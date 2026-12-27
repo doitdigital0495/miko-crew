@@ -26,7 +26,7 @@ const DISPATCHES = "POST /repos/{owner}/{repo}/actions/workflows";
  * docs/testing.md, "A push's proof"), so the route names no local command.
  */
 const PULL_REQUEST_CHECKS =
-  "open your pull request: its check \"Pull request · Code checks (Linux)\" (ci.yml's code-checks job) runs it. " +
+  "open your pull request: its check \"Pull request · Code checks (Linux)\" (ci.yml's code-checks job) runs it, and that run is the push's proof. " +
   `Before a pull request exists, start ci.yml on your branch: ${DISPATCHES}/ci.yml/dispatches with {"ref":"<branch>"}.`;
 const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   journeys: {

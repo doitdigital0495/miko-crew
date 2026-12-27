@@ -14,7 +14,7 @@ import type { Card, CardAction, ShellEffect } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { VoiceCardAct } from "@shared/voiceMoves";
 import type { CardClickHolds } from "../orchestrator/automaticChoice";
-import { clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
+import { approvalLeftToTheClick, clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardButtonsOf, cardVersionOf } from "./cardNote";
 import type { VoicePressArgs } from "./voiceSession";
@@ -120,6 +120,7 @@ export function voiceHoldOf(
 ): VoiceHold | undefined {
   if (clickOnlyForVoice(action, holds.skippingReviews, answers)) return "click";
   if (fromPhone && leftToTheComputer(action)) return "click";
+  if (approvalLeftToTheClick(action, holds)) return "click";
   return heldForVoice(action, holds) ? "yes" : undefined;
 }
 

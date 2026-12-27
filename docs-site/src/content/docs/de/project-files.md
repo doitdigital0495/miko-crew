@@ -136,7 +136,7 @@ Wie es angezeigt wird, steht unter [Panels aus deinen Projekten](/de/panels/#pan
 
 ## Wann eine Änderung gilt {#when-a-change-takes-effect}
 
-- Eine Änderung, die Miko Crew zusammengeführt hat, gilt, sobald sie auf dem Standard-Branch ist, ob du auf ihre Karte zum Zusammenführen geklickt hast oder sie von selbst zusammengeführt wurde, wie es die Einstellungen deines Projekts oder eine Vorgabe erlauben.
+- Eine Änderung, die Miko Crew zusammengeführt hat, gilt, sobald sie auf dem Standard-Branch ist, ob du auf ihre Karte zum Zusammenführen geklickt hast oder sie von selbst zusammengeführt wurde, wie es die Einstellungen deines Projekts erlauben.
   Kommt sie vom Arbeitsbranch in einem einzigen zusammengefassten Commit dorthin, wartet sie stattdessen auf **Übernehmen**.
   Sie wartet auch auf **Übernehmen**, wenn der Host des Projekts einen Push zusammengeführt hat, der nach der Freigabe des Zusammenführens kam.
 - Jede andere Änderung wartet, etwa eine, die jemand anderes außerhalb von Miko Crew zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.

@@ -5,9 +5,11 @@ import { type ContractChangeName, contractChange } from "../connection/contractC
 import {
   dueRule,
   type OutsideDue,
+  type OutsideLater,
   type PlacedOutsideVisit,
   rewriteOutsideData,
 } from "../integrations";
+import { errorText } from "../personal/errorText";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type PlacedHost, REATTACH_ONLY_OPEN } from "./crewMachines";
 import type { PlacedSession } from "./placedSession";
@@ -33,6 +35,9 @@ export type OutsideReach = {
   knowsComputers(): boolean;
   nameOf(deviceId: string): string;
   takesOutsideFiles(deviceId: string): boolean;
+  /** Whether that computer has said what it holds since it last came back. */
+  answered(deviceId: string): boolean;
+  log(line: string): void;
   listsChange(deviceId: string, change: ContractChangeName): boolean;
   /** Whether a conversation held here is refused there until accepted again (`PlacedLedger.refused`). */
   refusedHeld(taskId: string): boolean;
@@ -158,6 +163,48 @@ export async function deleteOutside(
   if (copied.short) return staying("waiting", answer.stays);
   const changed = answer.status === "changed" || answers > 0 || copied.any;
   return staying(changed ? "changed" : "unchanged", answer.stays);
+}
+
+/**
+ * The files from outside due in the hand-over folder a task left on a
+ * computer it moved off while that computer was out of reach (docs/helper.md,
+ * "Moving a task off a computer that is out of reach"). That computer removes
+ * them before it looks at the conversation, so any answer means they are
+ * gone. Nothing opens that conversation again: it is closed there for good
+ * once the computer is back (`keepAwayCopy`). One that has not said what it
+ * holds since it came back may answer nothing at all, so it is not asked.
+ */
+export async function deleteLeftOutside(
+  reach: OutsideReach,
+  taskId: string,
+  deviceId: string,
+  due: OutsideDue,
+  files: readonly string[],
+): Promise<OutsideLater | undefined> {
+  const computer = reach.nameOf(deviceId);
+  if (!reach.devices.inReach(deviceId) || !reach.answered(deviceId))
+    return { computer, until: "reach" };
+  if (!reach.takesOutsideFiles(deviceId)) return { computer, until: "update" };
+  try {
+    workOrders["miko:session:delete-outside"].response.parse(
+      await reach.devices.ask(deviceId, "miko:session:delete-outside", [
+        {
+          orderId: `delete-outside:${taskId}:${reach.now()}`,
+          task: taskId,
+          kinds: due.kinds,
+          legacy: due.legacy,
+          ...(files.length > 0 ? { files: [...files] } : {}),
+          ...(reach.listsChange(deviceId, REATTACH_ONLY_OPEN) ? { holdReopen: true } : {}),
+        },
+      ]),
+    );
+    return undefined;
+  } catch (caught) {
+    if (!(caught instanceof DeviceOutOfReachError))
+      // i18n-exempt: a line of the app's own log, which no view shows.
+      reach.log(`could not delete what ${taskId} left there yet: ${errorText(caught)}`);
+    return { computer, until: "reach" };
+  }
 }
 
 /** A visit's answer, naming the due files still in the hand-over folder there when any is. */

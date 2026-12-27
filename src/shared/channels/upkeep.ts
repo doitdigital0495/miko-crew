@@ -29,7 +29,8 @@ export const upkeepChannels = {
   "miko:admin-step:home": {
     effect: "change",
     surface: "core",
-    reach: "views",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
+    reach: "home",
     request: z.tuple([adminRequestSchema]),
     response: adminAnswerSchema,
   },
@@ -196,14 +197,16 @@ export const upkeepChannels = {
   "miko:home-update:check": {
     effect: "change",
     surface: "core",
-    reach: "views",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
+    reach: "home",
     request: z.tuple([]),
     response: homeUpdateSchema,
   },
   "miko:home-update:channel": {
     effect: "change",
     surface: "core",
-    reach: "views",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
+    reach: "home",
     request: z.tuple([updateChannelSchema]),
     response: homeUpdateSchema,
   },
@@ -257,7 +260,8 @@ export const upkeepChannels = {
   "miko:home-login:set": {
     effect: "change",
     surface: "core",
-    reach: "views",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
+    reach: "home",
     request: z.tuple([z.boolean()]),
     response: homeLoginSchema,
   },

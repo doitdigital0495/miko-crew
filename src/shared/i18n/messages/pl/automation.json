@@ -32,6 +32,7 @@
   "automationPanelKeptHeading": "Nadal działają",
   "automationPanelKeptRow": "{label} · {computer} · Otwórz w Ustawieniach",
   "automationPanelListLabel": "Automatyzacje",
+  "automationPanelNoLabel": "Bez etykiety",
   "automationPanelPausedCount": {
     "plural": "count",
     "one": "{count} na pauzie",

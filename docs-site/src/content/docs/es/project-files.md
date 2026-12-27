@@ -136,7 +136,7 @@ Consulta [Paneles de tus proyectos](/es/panels/#panels-from-your-projects) para 
 
 ## Cuándo surte efecto un cambio {#when-a-change-takes-effect}
 
-- Un cambio que fusionó Miko Crew surte efecto en cuanto está en la rama predeterminada, tanto si pulsaste su tarjeta de fusión como si se fusionó solo, según lo permitan los ajustes de tu proyecto o una directriz.
+- Un cambio que fusionó Miko Crew surte efecto en cuanto está en la rama predeterminada, tanto si pulsaste su tarjeta de fusión como si se fusionó solo, según lo permitan los ajustes de tu proyecto.
   Si llega a la rama predeterminada desde tu rama de trabajo en una sola confirmación combinada, espera a **Aplicar** en su lugar.
   También espera a **Aplicar** si el servicio del proyecto fusionó un envío hecho después de aprobarse la fusión.
 - Cualquier otro cambio espera, como uno que fusionó otra persona fuera de Miko Crew, o uno enviado directamente a la rama predeterminada.

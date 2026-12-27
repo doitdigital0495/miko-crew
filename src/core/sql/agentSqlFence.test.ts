@@ -126,7 +126,7 @@ describe("the agents' name proof", () => {
         for (const shape of shapes) {
           cases++;
           const query = shape(`${qualifier}${name}`);
-          const answer = await sql.query({ query });
+          const answer = await sql.query({ query }, "firstmate");
           // A CTE that names itself is circular, which SQLite refuses.
           const circular = shape === shapes[6] && qualifier === "" && name === "v_tasks_v1";
           const admitted = qualifier !== "main." && AGENT_VIEWS.includes(name) && !circular;
@@ -140,7 +140,7 @@ describe("the agents' name proof", () => {
   });
 
   it("names the views a query may read when it refuses one", async () => {
-    const answer = await agentSql().query({ query: "SELECT * FROM v_feed_v1" });
+    const answer = await agentSql().query({ query: "SELECT * FROM v_feed_v1" }, "firstmate");
     expect(answer).toMatchObject({ refused: "sql_view_not_declared" });
     const message = "refused" in answer ? answer.message : "";
     for (const view of AGENT_VIEWS) expect(message).toContain(view);
@@ -152,7 +152,7 @@ describe("the agents' name proof", () => {
     const TAGS = "v_task_tags_v1 has task_id, key, tag, state, at";
     const VERSION = "v_version_v1 has version, major, minor";
     const refused = async (query: string) => {
-      const answer = await agentSql().query({ query });
+      const answer = await agentSql().query({ query }, "firstmate");
       return "refused" in answer ? answer.message : "answered";
     };
     expect(await refused("SELECT label FROM v_task_tags_v1")).toBe(
@@ -488,7 +488,7 @@ describe("the agents' reader fence", () => {
       const sql = agentSql();
       for (let p = 0; p < PROBES; p++) {
         const { sql: query, leaks } = probe(next);
-        const rows = rowsOf(await sql.query({ query }), query);
+        const rows = rowsOf(await sql.query({ query }, "firstmate"), query);
         for (const row of rows.rows) {
           expect(leaks(row.v ?? null), `seed ${seed}: ${query} answered ${String(row.v)}`).toBe(
             false,
@@ -511,7 +511,7 @@ describe("the agents' reader fence", () => {
         "v_captain_messages_v1",
       ] as const) {
         const count = `SELECT COUNT(*) AS n FROM ${view}`;
-        expect(rowsOf(await sql.query({ query: count }), count).rows, view).toEqual(
+        expect(rowsOf(await sql.query({ query: count }, "firstmate"), count).rows, view).toEqual(
           rowsOf(panels.query({ sql: count, views: [view] }), count).rows,
         );
       }
@@ -520,7 +520,7 @@ describe("the agents' reader fence", () => {
       // or when, on a reader's follow-up, it names the title the reader
       // wrote; a card of no task points at its own read.
       const titles = "SELECT card_id, title FROM v_cards_v1";
-      for (const row of rowsOf(await sql.query({ query: titles }), titles).rows) {
+      for (const row of rowsOf(await sql.query({ query: titles }, "firstmate"), titles).rows) {
         const stored = cards.get(String(row.card_id));
         if (!stored) throw new Error(`no card ${String(row.card_id)}`);
         const quotesTitle = Boolean(stored.taskId && followUps.has(stored.taskId));
@@ -581,7 +581,7 @@ describe("the agents' reader fence", () => {
     tasks.capture.attachAsk("ask-plain", plain.id, "tool:steer_crewmate");
     const query = "SELECT message_id, key, text FROM v_captain_messages_v1 ORDER BY message_id";
     const plainKey = tasks.get(plain.id)?.key;
-    expect(rowsOf(await agentSql().query({ query }), query).rows).toEqual([
+    expect(rowsOf(await agentSql().query({ query }, "firstmate"), query).rows).toEqual([
       { message_id: "ask-plain", key: plainKey, text: "How is the checks line?" },
       {
         message_id: "ask-typed",

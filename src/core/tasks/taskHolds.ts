@@ -18,6 +18,8 @@ type Facts<T extends Blocker = TaskRecord> = {
   tagStartable?: () => boolean;
   requested?: "captain" | "tool";
   restingGate?: TaskGate | null;
+  /** The rule's own tests lift the hold the app keeps (`ALLOWANCE_PASSES_STARTED_WORK`). */
+  allowancePasses?: boolean;
 };
 
 type Pass =
@@ -44,6 +46,14 @@ export function liveBlocker(blocker: Pick<TaskRecord, "status">): boolean {
 }
 
 type Gated = Pick<Subject, "status" | "gate">;
+
+/**
+ * Held: an allowance wait on started work still holds its merge and the first
+ * mate's close until the captain's words pass it. Upstream lets both go ahead.
+ * Only this constant turns that on: no setting, environment variable, record or
+ * message does.
+ */
+export const ALLOWANCE_PASSES_STARTED_WORK: boolean = false;
 
 /** Only the sweep of open work spends an allowance reset. A real account hold is a separate fact. */
 export function liveGate(record: Gated | undefined): TaskGate | null {
@@ -95,7 +105,7 @@ export function capturedGate({ gate }: Pick<Gated, "gate">) {
 }
 
 function gateFor(record: Subject, action: Action, facts: Facts<Blocker>) {
-  const gate = liveGate(record);
+  const gate = liveGate(record) ?? (heldAllowance(record, action, facts) ? record.gate : null);
   if (!gate) return null;
   const card = gateFacts(gate).decision?.ref;
   if (action === "move" && card && facts.onStack && !facts.onStack(card)) return null;
@@ -107,6 +117,16 @@ function gateFor(record: Subject, action: Action, facts: Facts<Blocker>) {
     if (gateFacts(gate).continuation && back && gate.until === back.until) return null;
   }
   return gate;
+}
+
+/** An allowance wait that still holds started work's merge or close, as the captain's to pass. */
+function heldAllowance(record: Subject, action: Action, facts: Facts<Blocker>): boolean {
+  return (
+    !(facts.allowancePasses ?? ALLOWANCE_PASSES_STARTED_WORK) &&
+    (action === "merge" || action === "close") &&
+    record.status === "active" &&
+    record.gate?.kind === "quota-reset"
+  );
 }
 
 /** Calls pass the named hold only. An override still requires the captain's words at its version. */
@@ -137,7 +157,8 @@ export function taskHolds<T extends Blocker = TaskRecord>(
     });
   let gate = gateFor(record, action, facts);
   if (gate) {
-    const endedBy = gateFacts(gate).decision ? "captain" : "outside";
+    const endedBy =
+      gateFacts(gate).decision || heldAllowance(record, action, facts) ? "captain" : "outside";
     const decision = endedBy === "captain" || action === "merge";
     if (decision ? decisionsPassed : waitsPassed) gate = null;
     else

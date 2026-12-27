@@ -97,7 +97,8 @@ export const signInChannels = {
   "miko:auth:install-client": {
     effect: "change",
     surface: "core",
-    reach: "views",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
+    reach: "home",
     request: z.tuple([setupClient, DEVICE]),
     response: z.boolean(),
   },

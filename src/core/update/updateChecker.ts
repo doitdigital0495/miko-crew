@@ -317,6 +317,13 @@ function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
   return `${nextPatch}-alpha.1`;
 }
 
+/**
+ * Held: a Windows copy sends no daily and monthly mark, as PRIVACY.md says,
+ * and reads the builds file at the address it always did. Only this constant
+ * turns it on: no setting, environment variable, record or message does.
+ */
+const WINDOWS_SENDS_MARK: boolean = false;
+
 export function createUpdateChecker(options: CreateUpdateCheckerOptions): UpdateChecker {
   const tapNow = options.tap ?? (() => TAP);
   const targetsUrlFor = (tap: TapNames) => options.targetsUrl ?? targetsUrlOf(tap);
@@ -452,7 +459,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     where: { system: string; chip: string; kind: string },
   ): Promise<Offer | null> {
     const mark = options.activeMarks?.next();
-    const url = where.system === "windows" ? windowsBuildsUrl : buildsUrl;
+    const url = where.system === "windows" && WINDOWS_SENDS_MARK ? windowsBuildsUrl : buildsUrl;
     const response = await fetchImpl(url, {
       headers: {
         Accept: "application/json",
@@ -1211,7 +1218,7 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...((linux || windows) && app.packaged
+    ...((linux || (windows && WINDOWS_SENDS_MARK)) && app.packaged
       ? { activeMarks: createActiveMarks(app.userDataDir) }
       : {}),
     // A copy that takes its channel's newest from its own window offers

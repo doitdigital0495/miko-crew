@@ -11,6 +11,15 @@ import type { Held } from "./loadRunCalls";
  */
 export const PASSING_WINDOW_MS = 5 * 60_000;
 
+/**
+ * Extended passing window for a front run whose memory ask exceeds a quarter of
+ * what this computer gives one run with nothing else running: smaller runs (at most
+ * a quarter of empty memory) keep passing past `PASSING_WINDOW_MS` up to this bound
+ * so one large ask does not freeze the line after 5 minutes while still
+ * preventing unbounded starvation.
+ */
+export const LARGE_MEMORY_PASSING_WINDOW_MS = 15 * 60_000;
+
 /** What the line's front reads of its line, and the window time it shares with it. */
 type FrontLine = {
   now: () => number;
@@ -82,13 +91,6 @@ export class LoadFront {
     this.mark();
   }
 
-  /** Whether the run first in line may still be passed by smaller runs (`PASSING_WINDOW_MS`). */
-  passing(id: string): boolean {
-    return this.first?.id === id
-      ? this.line.now() - this.first.since < PASSING_WINDOW_MS
-      : (this.line.used.get(id) ?? 0) < PASSING_WINDOW_MS;
-  }
-
   /** When a run's passing window started, as of `now`, for the place it leaves behind. */
   since(id: string, now: number): number | undefined {
     const usedBefore = this.line.used.get(id);
@@ -103,7 +105,10 @@ export class LoadFront {
   windowUsed(held: Held): number | undefined {
     const used =
       this.first?.id === held.id ? this.line.now() - this.first.since : this.line.used.get(held.id);
-    return used === undefined ? undefined : Math.min(Math.max(0, used), PASSING_WINDOW_MS);
+    // The longest window, so a spent one reads as used up for a large ask too.
+    return used === undefined
+      ? undefined
+      : Math.min(Math.max(0, used), LARGE_MEMORY_PASSING_WINDOW_MS);
   }
 
   /**

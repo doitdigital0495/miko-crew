@@ -8,7 +8,7 @@ Quand votre CI a peu d’exécuteurs, ces exécutions peuvent s’accumuler et s
 Miko Crew ne fixe aucune limite de son côté : la limite se trouve dans les fichiers de CI de votre projet, où votre CI l’applique à tout le monde, humains compris.
 Cette page donne les lignes pour GitHub Actions, GitLab CI et Bitbucket Pipelines.
 
-## Comment Miko Crew lit une exécution en attente {#how-infinitary-reads-a-waiting-run}
+## Comment Miko Crew lit une exécution en attente {#how-miko-crew-reads-a-waiting-run}
 
 Une exécution que votre CI retient jusqu’à la fin d’une autre se lit comme en attente dans la file de sa CI, et non comme en cours.
 La ligne des vérifications de la tâche, les Vérifications de la carte de fusion, le panneau Lots et ce que lit l’équipage le disent tous, avec la durée d’attente, par exemple « en attente dans la file de sa CI depuis 40 min ».

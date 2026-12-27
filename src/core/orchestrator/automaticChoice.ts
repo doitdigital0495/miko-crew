@@ -65,6 +65,8 @@ export type CardClickHolds = {
   validationDecision: boolean;
   stepCard: boolean;
   skippingReviews: string[];
+  /** The card a plan declared its parts or steps on, whose choice approves them. */
+  planCard?: true;
 };
 
 export function cardClickHolds(
@@ -77,6 +79,7 @@ export function cardClickHolds(
       .map((offer) => offer.action),
     validationDecision: cardConsents(delivery, card.id).validationDecision,
     stepCard: Boolean(card.taskId && delivery?.captainAction),
+    ...(delivery?.requiredActionOffer?.cardId === card.id ? { planCard: true as const } : {}),
     skippingReviews: (delivery?.mergeReviews ?? []).flatMap((review) =>
       review.skips ? [review.id] : [],
     ),

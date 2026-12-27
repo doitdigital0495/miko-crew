@@ -103,7 +103,13 @@ describe("public CI admission", () => {
       for (const [key, declared] of Object.entries(matrix)) {
         const value =
           typeof declared === "string" && declared.includes("${{")
-            ? workflowValue(declared, { github, inputs, vars: ownMachines })
+            ? workflowValue(declared, {
+                github,
+                inputs,
+                vars: ownMachines,
+                // The chooser's Mac matrix, with a part that would take the project's Mac.
+                needs: { "choose-journeys": { outputs: { mac: '[{"projectMac":true}]' } } },
+              })
             : declared;
         if (!Array.isArray(value)) continue;
         if (key === "include") rows.push(...value);
@@ -205,7 +211,7 @@ describe("public CI admission", () => {
     // The edited journeys' rounds reached hosted Ubuntu and GitHub's Mac, and
     // the request-replacing job, which only a request needs, took none.
     expect(reached).toContain(".github/workflows/journeys.yml:choose-journeys ubuntu-24.04");
-    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys macos-15");
+    expect(reached).toContain(".github/workflows/journeys.yml:affected-journeys true macos-15");
     expect(reached.some((line) => line.includes("replace-older-request"))).toBe(false);
     expect(reached).toContain(".github/workflows/linux-startup.yml:runtime-facts ubuntu-24.04");
     expect(reached).toContain(".github/workflows/windows.yml:build windows-2025");
@@ -280,7 +286,13 @@ describe("public CI admission", () => {
   });
 
   it("keeps the ordinary and swept internal PR routes, and starts no contributor job", () => {
-    expect(admitted(repository, "miko/ordinary")).toEqual([STARTED, ["build-and-check"], [], []]);
+    // The fork's journeys run from the pull request, so its list job starts there too.
+    expect(admitted(repository, "miko/ordinary")).toEqual([
+      [...STARTED, "journeys-list"],
+      ["build-and-check"],
+      [],
+      [],
+    ]);
     expect(admitted(repository, "infinitary-batch/reviewed")).toEqual([
       [],
       ["build-and-check"],

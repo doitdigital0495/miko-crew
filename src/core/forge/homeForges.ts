@@ -177,7 +177,7 @@ export function startHomeForges(options: {
       );
   };
   const projectsOnForge = (key: string) => projectsServedBy(key).length;
-  const forgeSignIns = new ForgeSignIns({
+  const forgeSignIns: ForgeSignIns = new ForgeSignIns({
     store: signInStore,
     providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: githubReads }),
     servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),

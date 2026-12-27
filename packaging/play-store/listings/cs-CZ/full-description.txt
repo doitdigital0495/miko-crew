@@ -10,6 +10,6 @@ Widget na ploše ukáže, co na vás čeká. Podržením ikony aplikace můžete
 
 Vaše práce zůstává vaše. Vaše zprávy a odpovědi jdou jen do vašeho vlastního počítače, přes šifrované spojení, které důvěřuje jen klíči vašeho počítače. Aby k vám karty z počítače docházely i při zavřené aplikaci, telefon se také zaregistruje u přenosové služby Miko Crew pro upozornění, která předává zapečetěné karty, aniž by je mohla přečíst. Aplikace nic neposílá poskytovatelům AI, nepotřebuje žádný účet a nezobrazuje reklamy.
 
-Jak začít: nainstalujte Miko Crew z webu getinfinitary.com na svůj počítač Mac, s Windows nebo s Linuxem, pak otevřete Nastavení, Zařízení, „Telefon“ a naskenujte kód touto aplikací.
+Jak začít: nainstalujte Miko Crew z webu github.com/doitdigital0495/miko-crew/releases na svůj počítač Mac, s Windows nebo s Linuxem, pak otevřete Nastavení, Zařízení, „Telefon“ a naskenujte kód touto aplikací.
 
 Ještě nemáte počítač? Klepněte na „Prohlédnout si ukázku“ a vyzkoušejte aplikaci na smyšlené práci.

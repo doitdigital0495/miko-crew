@@ -13,7 +13,7 @@ import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
 // INF-7970, signed removals: only current, single-use approval of an exact removal may change authority.
-async function setup() {
+async function setup(widerApprovals = false) {
   let now = Date.now();
   let canConfirm = true;
   const keys = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
@@ -31,6 +31,7 @@ async function setup() {
     dir,
     custody,
     initialize: true,
+    ...(widerApprovals ? { widerApprovals: true } : {}),
     environment: hostEnv,
     authentication: { available: async () => canConfirm, confirm: async () => true },
     now: () => now,
@@ -267,7 +268,7 @@ it("binds additions and removals to the current key, proposed revision, nonce an
       "expired",
       "superseded",
     ]) {
-      const f = await setup();
+      const f = await setup(true);
       const add = () =>
         f.backend.proposeAuthorityAddition(
           f.rule.secret,
@@ -313,7 +314,7 @@ it("binds additions and removals to the current key, proposed revision, nonce an
 
 // A signed key switch prunes hidden sign-in decisions just like a local confirmation.
 it("drops a hidden key and its rules when another key becomes Always allowed", async () => {
-  const f = await setup();
+  const f = await setup(true);
   const hidden = "calendar-sign-in";
   await f.localSave(
     [f.rule, { ...f.rule, id: "calendar-rule", secret: hidden }],

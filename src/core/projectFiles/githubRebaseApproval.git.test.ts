@@ -41,6 +41,9 @@ import { captainMergeCommits } from "./captainMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { commitsLanded } from "./readFolder";
 
+// What this file checks ships switched off (`appMergesCount.ts`).
+vi.mock("./appMergesCount", () => ({ APP_MERGES_COUNT: true }));
+
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
@@ -303,7 +306,13 @@ describe("a GitHub rebase merge's project file changes", () => {
             [],
           );
           const answer = await forge.putIn(
-            { number: 23, url: null, branch: "miko/tides", headSha: head, title: "Chart the tides" },
+            {
+              number: 23,
+              url: null,
+              branch: "miko/tides",
+              headSha: head,
+              title: "Chart the tides",
+            },
             head,
             "rebase",
           );

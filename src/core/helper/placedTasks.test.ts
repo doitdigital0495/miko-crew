@@ -231,6 +231,13 @@ describe("PlacedTasks session copy and close-time session cleanup", () => {
         devices: {
           inReach: () => true,
           version: () => ({ contract: "8.0.0" }),
+          async askCopy(
+            this: { ask: (device: string, channel: string, args: unknown[]) => unknown },
+            device: string,
+            order: () => Promise<unknown[]>,
+          ) {
+            return this.ask(device, "miko:session:copy", await order());
+          },
           ask: async (_device: string, _channel: string, args: unknown[]) => {
             const [{ from }] = args as [{ from: { name: string; offset: number }[] }];
             receivedFrom.push(from);

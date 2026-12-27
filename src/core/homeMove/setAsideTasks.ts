@@ -56,11 +56,14 @@ export async function setAsideTasks(homeData: string): Promise<SetAsideTask[]> {
 }
 
 /**
- * Removes the Antigravity sign-in from every set-aside task folder, an open
- * task's too: no run opens the folder where it is, and one a move puts back
- * makes its link anew when its task runs.
+ * Removes the Antigravity sign-in links the app made (`removeCrewSignIns`)
+ * from the set-aside folders of closed tasks. An open task's folder, and one
+ * of a task nothing here knows as closed, stays as it is.
  */
-export async function removeSetAsideSignIns(homeData: string): Promise<void> {
-  for (const { dir } of await setAsideTasks(homeData))
-    await removeCrewSignIns(join(dir, "sessions"));
+export async function removeSetAsideSignIns(
+  homeData: string,
+  closed: (taskId: string) => boolean,
+): Promise<void> {
+  for (const { dir, taskId } of await setAsideTasks(homeData))
+    if (closed(taskId)) await removeCrewSignIns(join(dir, "sessions"));
 }

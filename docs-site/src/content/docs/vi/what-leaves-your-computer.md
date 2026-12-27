@@ -51,17 +51,6 @@ Thông tin đăng nhập bạn nhập cho một máy tính khác được gửi 
 Máy tính nơi thuyền phó của bạn ở không giữ bản sao nào.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
-## Một thẻ bạn chia sẻ dưới dạng liên kết {#a-card-you-share-as-a-link}
-
-Khi bạn nhấn **Tạo liên kết** hoặc **Cập nhật liên kết** trong bảng Chia sẻ của một thẻ, thẻ đó được gửi đến dịch vụ chia sẻ của chúng tôi, được niêm phong trên máy tính của bạn bằng một khóa là một phần của liên kết, nên chúng tôi không đọc được.
-Nó chỉ mang theo những gì bảng đã hiện cho bạn: những gì bạn đã ẩn vẫn được ẩn, còn chuỗi trao đổi, tác vụ và tệp đính kèm ở lại trên máy tính của bạn.
-Các phiếu và ghi chú trên trang được niêm phong theo cùng cách, và máy tính của bạn đọc lại chúng để hiện trên thẻ.
-**Kết thúc liên kết** xóa tất cả.
-Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
-
-Menu **⋯** của thẻ cũng có thể hỏi dịch vụ chia sẻ của chúng tôi xem nó có nhận liên kết thẻ không, mà không mang theo gì của thẻ.
-Nó không bao giờ hỏi khi chính sách `disableCardSharing` của quản trị viên đang bật; xem [Quản lý Miko Crew trong tổ chức của bạn](/vi/manage-in-your-organization/).
-
 ## Các tích hợp bạn kết nối {#integrations-you-connect}
 
 Một tích hợp bạn kết nối trong Cài đặt → **Tích hợp**, chẳng hạn Google, được truy cập bằng thông tin đăng nhập riêng của nó, và thông tin đó ở lại trên máy tính bạn đã đăng nhập.
@@ -85,8 +74,7 @@ Tắt hoặc gỡ nó ngay tại cùng chỗ đó.
 
 Nếu tệp cài đặt Claude Code hoặc shell của bạn thiết lập báo cáo mức sử dụng cho công ty bạn, như hướng dẫn của Claude Code mô tả, Miko Crew gửi mức sử dụng của mọi công việc làm tại đây đến cùng nơi đó.
 Công việc của Claude được gửi dưới dạng các bản ghi mà chính Claude Code sẽ gửi đến đó.
-Công việc của mọi mô hình khác được gửi dưới cùng các tên đó, kèm mô hình, nhà cung cấp, mức suy luận, token, chi phí ước tính, việc thuyền phó hay thủy thủ đã làm, loại công việc, `session.id` và `prompt.id` gom các yêu cầu của một lượt, và email đăng nhập Claude Code của bạn, không bao giờ kèm lời của bạn, tiêu đề tác vụ hay tên dự án.
-Với mô hình của một API tùy chỉnh, nhà cung cấp là tên trong **Tên nhà cung cấp** ở phần **Tên và giá**, nếu để trống thì là `anthropic` hoặc `openai` theo giao thức API.
+Công việc của mọi mô hình khác được gửi dưới cùng các tên đó, kèm mô hình, nhà cung cấp, token, chi phí ước tính, việc thuyền phó hay thủy thủ đã làm, loại công việc và email đăng nhập Claude Code của bạn, không bao giờ kèm lời của bạn, tiêu đề tác vụ hay tên dự án.
 Cài đặt → **Sử dụng** nêu nơi dữ liệu được gửi đến.
 Nếu nơi đó liên tục từ chối mức sử dụng của thủy thủ đoàn, hoặc không thể liên lạc được, dòng đó sẽ cho biết thay vào đó.
 Một thiết lập do quản trị viên của công ty bạn quản lý cho cả máy tính sẽ đến thẳng Claude Code, như trước nay vẫn vậy, và Miko Crew cũng gửi công việc của mọi mô hình khác đến đó, theo cùng cách.
@@ -104,7 +92,6 @@ Cài đặt → **Chung** nêu nơi đó dưới **Do tổ chức của bạn đ
 
 Một kết nối báo cáo bạn thêm trong Cài đặt → **Trí tuệ** sẽ gửi mức sử dụng của thủy thủ đoàn đến công cụ giám sát hoặc truy vết bạn chỉ định, chẳng hạn Grafana, Datadog hoặc Langfuse, khi bạn lưu nó.
 Kết nối gửi cùng các bản ghi đó: thời gian, mô hình, token và chi phí ước tính, việc thuyền phó hay thủy thủ đã làm công việc và loại công việc, không bao giờ kèm tiêu đề tác vụ hay tên dự án.
-Khi **Công cụ nào đọc dữ liệu này** là **Công cụ đọc báo cáo riêng của Claude Code**, mỗi yêu cầu còn kèm mức suy luận cùng `session.id` và `prompt.id` gom các yêu cầu của một lượt.
 Mỗi bản ghi cũng mang email đăng nhập Claude Code của bạn, khi máy tính nơi thuyền phó của bạn sống có, để công cụ có thể đếm công việc của bạn theo từng người.
 Lời của bạn chỉ được gửi kèm nếu bạn bật **Gửi cả yêu cầu và câu trả lời**: các yêu cầu thủy thủ đoàn nhận được, các câu trả lời của thủy thủ đoàn và những gì thủy thủ đoàn đưa cho công cụ của mình, với các khóa và mật khẩu mà Miko Crew nhận ra được ẩn đi trước.
 Thiết lập báo cáo của công ty không bao giờ nhận lời của bạn.
@@ -127,15 +114,15 @@ Quản trị viên thiết lập nó như [Quản lý Miko Crew trong tổ chứ
 
 Miko Crew kiểm tra phiên bản mới hơn vài giờ một lần, từ nơi các bản phát hành của ứng dụng được công bố.
 Lần kiểm tra đó không gửi nội dung nào của bạn và không gửi ID nào.
-Lần kiểm tra đầu tiên mỗi ngày, và lần đầu tiên mỗi tháng, cũng cho biết đó là lần đầu tiên, để Infinitary Labs có thể đếm số máy tính dùng Miko Crew.
-Việc này diễn ra bất kể công tắc **Chẩn đoán** đang thế nào, và bản cài bằng Homebrew không gửi thông tin này.
+Lần kiểm tra đầu tiên mỗi ngày, và lần đầu tiên mỗi tháng, cũng cho biết đó là lần đầu tiên, để máy chủ phát hành các phiên bản có thể đếm số máy tính dùng Miko Crew.
+Việc này diễn ra bất kể công tắc **Chẩn đoán** đang thế nào, và bản Windows cũng như bản cài bằng Homebrew không gửi thông tin này.
 Ứng dụng chỉ tải phiên bản mới xuống khi bạn chọn cập nhật.
 Bạn cũng có thể tự nhấn **Kiểm tra bản cập nhật**.
 Xem [Cập nhật và gỡ bỏ Miko Crew](/vi/update-and-remove/).
 
 ## Bảng và quy trình được chia sẻ {#shared-panels-and-runbooks}
 
-Mỗi ngày một lần, Miko Crew đọc danh sách công khai các bảng và quy trình mà mọi người chia sẻ, một tệp duy nhất trên GitHub, và đọc lại khi bạn yêu cầu thêm một mục.
+Miko Crew đọc danh sách công khai các bảng điều khiển và runbook mà mọi người chia sẻ, một tệp duy nhất trên GitHub, khi bạn mở danh sách hoặc yêu cầu thêm một mục.
 Yêu cầu này giống nhau trên mọi máy tính: không mang theo tài khoản, ID hay số đếm nào, cũng không có gì về bạn hay công việc của bạn.
 GitHub thấy địa chỉ internet nơi yêu cầu được gửi đi, như mọi trang web khác.
 Khi bạn yêu cầu thêm một mục trong danh sách, các tệp của nó đến từ kho công khai của tác giả trên GitHub.
@@ -163,7 +150,7 @@ Khóa Gemini ở lại trên máy tính của bạn, trong [Bí mật](/vi/secre
 ## Chẩn đoán, công tắc duy nhất gửi đến chúng tôi {#diagnostics-the-one-switch-that-sends-to-us}
 
 Cài đặt → **Chung** → **Chia sẻ** có công tắc **Chẩn đoán**.
-Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, câu hỏi của menu thẻ về việc liên kết thẻ có đang mở không và một thẻ bạn chia sẻ dưới dạng liên kết (ở trên), cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
+Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
 Công tắc này bật trừ khi bạn tắt, và không có gì trong ứng dụng phụ thuộc vào nó.
 
 Ở lần khởi chạy đầu tiên, một thông báo dưới ô tin nhắn cho biết công tắc này gửi những gì, kèm **Tắt** và **OK**.
@@ -174,7 +161,6 @@ Chẩn đoán gửi các sự kiện sử dụng ẩn danh:
 - việc mở ứng dụng,
 - thuyền phó của bạn hoàn tất hoặc thất bại một lượt, chỉ kèm loại thất bại,
 - tiến độ của lần thiết lập đầu tiên,
-- việc bạn chia sẻ một thẻ bằng **Tạo liên kết**, không kèm gì của thẻ hay liên kết,
 - và, từ iPhone, iPad hoặc điện thoại Android bạn đã thêm, việc mở ứng dụng, việc thiết lập, một tin nhắn được gửi và một thẻ được trả lời.
 
 Điện thoại Android còn gửi mức chất lượng mà cảnh thủy thủ đoàn đã ổn định: đầy đủ, nhẹ hoặc tiết kiệm.
@@ -203,7 +189,8 @@ Xem [Nhận trợ giúp](/vi/get-help/#send-feedback-from-the-app).
 
 ## Báo cáo bạn gửi từ điện thoại {#a-report-you-send-from-your-phone}
 
-Trên iPhone, iPad hoặc điện thoại Android, **Báo cáo** cho Infinitary Labs biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.
+Trên iPhone, iPad hoặc điện thoại Android, **Báo cáo** gửi thông báo rằng một mô hình đã viết nội dung xúc phạm hoặc gây hại đến cùng nơi với **Chẩn đoán**.
+Bản phát hành Miko Crew không tích hợp sẵn nơi nhận nào, nên không có gì được gửi trừ khi bạn đặt một nơi nhận cho ứng dụng.
 Nút này nằm trên thanh trên cùng của một thẻ, và trong menu mở ra khi bạn nhấn giữ một câu trả lời của thuyền phó.
 Trước khi bạn nhấn **Gửi báo cáo**, bảng hiện ra liệt kê chính xác những gì được gửi:
 

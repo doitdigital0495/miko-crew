@@ -1,6 +1,6 @@
 import type { DecisionAnswer } from "@shared/decisions";
 import { englishOf } from "@shared/i18n/said";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ComputerCopiesSide } from "../computers/copies";
@@ -10,6 +10,12 @@ import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { MergeDirections, unreadableDirectionLine } from "./mergeDirections";
+
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 
 const HEAD = "5d41402abc4b2a76b9719d911017c592ae0b7d21";
 

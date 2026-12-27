@@ -17,6 +17,14 @@ export type OtlpSignal = "metrics" | "logs" | "traces";
 export type UsageRole = "firstmate" | "crewmate" | "other";
 
 /** A ledger row with the grouping the report adds; never a title, project or words. */
+/**
+ * Held: a report names no session, turn or reasoning level, and no custom
+ * connection's provider name. Upstream adds them to what leaves the computer,
+ * which nobody here has agreed to. Only this constant turns it on: no setting,
+ * environment variable, record or message does.
+ */
+export const USAGE_REPORT_NAMES_REQUESTS: boolean = false;
+
 export type ReportedRow = UsageRow & {
   role: UsageRole;
   workKind: UsageWorkKind | null;
@@ -253,18 +261,20 @@ export function claudeCodeBodies(
   person: Record<string, string> = {},
   withClaude = false,
   words: readonly ReportedWords[] = [],
+  named = USAGE_REPORT_NAMES_REQUESTS,
 ): OtlpBodies {
   const reported = withClaude ? [...rows] : rows.filter((row) => !isClaudeClientRow(row));
   const wordsRecords = claudeCodeWordsRecords(
     withClaude ? words : words.filter((turn) => !turn.words.claude),
     person,
+    named,
   );
   if (reported.length === 0 && wordsRecords.length === 0) return {};
   const labels = (row: ReportedRow) => ({
     ...person,
     model: row.model ?? "unknown",
     provider: row.providerName ?? row.provider ?? "unknown",
-    effort: claudeCodeEffort(row),
+    effort: named ? claudeCodeEffort(row) : null,
     ...grouping(row),
   });
   const cost = reported.flatMap((row) =>
@@ -308,11 +318,10 @@ export function claudeCodeBodies(
       ...person,
       "event.name": "api_request",
       "event.timestamp": new Date(row.at).toISOString(),
-      "session.id": row.sessionId,
-      "prompt.id": row.promptId,
+      ...(named ? { "session.id": row.sessionId, "prompt.id": row.promptId } : {}),
       model: row.model ?? "unknown",
       provider: row.providerName ?? row.provider ?? "unknown",
-      effort: claudeCodeEffort(row),
+      effort: named ? claudeCodeEffort(row) : null,
       cost_usd: row.cost,
       input_tokens: row.input,
       output_tokens: row.output,
@@ -367,13 +376,16 @@ function claudeCodeEvent(
  * with `tool_input`, and `success` and `duration_ms` when the turn heard
  * that call run.
  */
-function claudeCodeWordsRecords(turns: readonly ReportedWords[], person: Record<string, string>) {
+function claudeCodeWordsRecords(
+  turns: readonly ReportedWords[],
+  person: Record<string, string>,
+  named: boolean,
+) {
   return turns.flatMap((turn) =>
     turn.words.messages.flatMap((message) => {
       const labels = {
         ...person,
-        "session.id": turn.sessionId,
-        "prompt.id": turn.promptId,
+        ...(named ? { "session.id": turn.sessionId, "prompt.id": turn.promptId } : {}),
         ...grouping(turn),
       };
       const text = message.parts

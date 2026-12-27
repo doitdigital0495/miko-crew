@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { tmpUserData } from "../../../tests/helpers/migrations";
 import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
@@ -14,6 +14,9 @@ import { openDatabase, openInMemoryDatabase } from "./db";
 import { changeOutcome, type MergeResult, mergeResult } from "./mergeReceipt";
 import { MERGE_RECEIPTS, MIGRATIONS } from "./migrations";
 import { TaskStore } from "./taskRecords";
+
+// What this file checks ships switched off (`appMergesCount.ts`).
+vi.mock("../projectFiles/appMergesCount", () => ({ APP_MERGES_COUNT: true }));
 
 // Approved merge-outcome plan, docs/project-files.md, “Which text runs”. The
 // versions come from the four repairs cited by the plan. Only a matching send

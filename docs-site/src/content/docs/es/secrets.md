@@ -7,8 +7,8 @@ Secretos guarda las contraseñas y claves que tu tripulación necesita para su t
 Un tripulante usa un secreto por su nombre, y solo después de que permites ese uso.
 Cada valor va directamente a Secretos en tu computadora: ni el primer oficial ni la tripulación lo reciben, y se queda oculto salvo que lo copies tú mismo.
 
-<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Configuración, sección Secretos: tres secretos protegidos, la clave de correo del boletín para Production, la contraseña de la base de datos de la tienda para Staging y la clave del servicio del tiempo para Personal, ninguno usado todavía, la fila de la contraseña de la base de datos de la tienda abierta en Uso por la tripulación, con Te pregunta elegida junto a Siempre permitida, y en Copy value, Replace y Forget, con Search secrets, Add secret, Move from another tool y Access, history &amp; recovery, y una lista Signed-in sites vacía debajo." width="1186" height="667" />
-<img class="picture-light" src="/pictures/secrets-light.webp" alt="Configuración, sección Secretos: tres secretos protegidos, la clave de correo del boletín para Production, la contraseña de la base de datos de la tienda para Staging y la clave del servicio del tiempo para Personal, ninguno usado todavía, la fila de la contraseña de la base de datos de la tienda abierta en Uso por la tripulación, con Te pregunta elegida junto a Siempre permitida, y en Copy value, Replace y Forget, con Search secrets, Add secret, Move from another tool y Access, history &amp; recovery, y una lista Signed-in sites vacía debajo." width="1186" height="667" />
+<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Configuración, sección Secretos: tres secretos protegidos, la clave de correo del boletín para Production, la contraseña de la base de datos de la tienda para Staging y la clave del servicio del tiempo para Personal, ninguno usado todavía, la fila de la contraseña de la base de datos de la tienda abierta en Copy value, Replace y Forget, con Search secrets, Add secret, Move from another tool y Access, history &amp; recovery, y una lista Signed-in sites vacía debajo." width="1164" height="596" />
+<img class="picture-light" src="/pictures/secrets-light.webp" alt="Configuración, sección Secretos: tres secretos protegidos, la clave de correo del boletín para Production, la contraseña de la base de datos de la tienda para Staging y la clave del servicio del tiempo para Personal, ninguno usado todavía, la fila de la contraseña de la base de datos de la tienda abierta en Copy value, Replace y Forget, con Search secrets, Add secret, Move from another tool y Access, history &amp; recovery, y una lista Signed-in sites vacía debajo." width="1164" height="596" />
 
 ## Dónde viven tus secretos {#where-your-secrets-live}
 
@@ -44,8 +44,7 @@ Los cambios en secretos, accesos e historial de uso aparecen en **Actividad** co
 2. Dale un **Nombre**, como «Despliegue del sitio web».
 3. Pega el valor en **Valor del secreto**.
 4. Si guardas dos secretos con el mismo nombre, distínguelos con **Lugar (opcional)**, como staging o production.
-5. Deja **Uso por la tripulación** en **Te pregunta**, o elige **Siempre permitida** para que la tripulación pueda usarlo sin tarjeta ([Siempre permitida](#always-allowed)).
-6. Elige **Guardar secreto**.
+5. Elige **Guardar secreto**.
 
 El valor se queda oculto después de guardarlo.
 Solo lo recibe un uso que permitas, salvo que lo copies tú mismo.
@@ -98,13 +97,14 @@ La tarjeta dice exactamente qué lo recibiría:
 Luego elige:
 
 - **Solo esta vez** da el secreto solo a esta ejecución.
-- **Permitir para esta tarea** lo da a esta ejecución, y deja que cualquier programa de esa tarea vuelva a usar los mismos secretos hasta que la tarea se cierre, con cualquier argumento o script.
-  Se mantiene aunque Miko Crew se reinicie, hasta que la tarea se cierra, reemplazas el secreto o pulsas **Terminar acceso** en la fila del secreto en Configuración → Secretos.
+- **Permitir para esta tarea** lo da a esta ejecución, y deja que el mismo programa, como python3, vuelva a usar el mismo secreto en esa tarea con cualquier argumento o script.
+  Dura hasta que la tarea se cierra, Miko Crew se reinicia, reemplazas el secreto o pulsas **Terminar acceso** en la fila del secreto en Configuración → Secretos.
   Solo se ofrece para la tarea de un tripulante, y nunca para un secreto configurado para preguntar cada vez.
-  También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de una tarea te pregunte una sola vez.
-  Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
-- **Permitir siempre** lo da a esta ejecución y pone cada secreto de la tarjeta en [Siempre permitida](#always-allowed): cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración.
-  Solo se ofrece en Miko Crew en la computadora donde vive tu primer oficial.
+  También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de un mismo script en una tarea te pregunte una sola vez.
+  Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de ese programa desde esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
+- **Permitir siempre** lo da a esta ejecución y guarda esta ejecución exacta, para cualquier tarea: el mismo programa, archivos, argumentos y carpeta.
+  Una ejecución dentro de la copia de trabajo de una tarea se guarda por su lugar en el proyecto, así que otra tarea del mismo proyecto puede ejecutarla sin cambios, en esta computadora o en cualquier computadora que ejecute tu trabajo.
+  Cualquier diferencia vuelve a preguntar.
 - **Ahora no** lo rechaza, y la próxima ejecución vuelve a preguntar.
 
 Una línea encima de los botones dice hasta dónde llega cada uno.
@@ -115,8 +115,7 @@ Mientras tu ordenador espera tu contraseña, una tarjeta lo dice.
 La espera termina como máximo a los 5 minutos y, si la solicitud sigue esperando, su tarjeta vuelve.
 En Linux, además, el aviso se cierra.
 Lo que recibe un secreto puede guardarlo.
-Cuando el motivo del tripulante nombra una prueba, como probar una llamada de voz, permitir también le da a esa tarea tu sí para la prueba hasta que la tarea termine, así que el tripulante te pregunta solo en esta tarjeta.
-Permitir nunca aprueba nada más, como desplegar o enviar algo.
+Permitir nunca aprueba una acción aparte, como desplegar o enviar algo.
 El tripulante se entera de cuándo empieza su programa, para seguir trabajando, y de si la ejecución terminó, nunca de lo que imprimió.
 Una petición te espera mientras su tarea siga abierta, así que puedes responderla horas después.
 Si mientras tanto cambió algo que usaría, como el programa o el secreto, Miko Crew no ejecuta nada y el tripulante vuelve a preguntar.
@@ -130,8 +129,7 @@ Mientras una petición espera, Configuración → Secretos la muestra arriba, co
 Cuando los tripulantes piden varias ejecuciones a la vez, de una tarea o de muchas, una sola tarjeta muestra cada ejecución en una fila, con la tarea que la pidió.
 Cada fila viene marcada, y el número encima de los botones dice cuántas estás permitiendo; desmarca la ejecución que no quieras.
 Una sola confirmación permite cada ejecución marcada, cada una exactamente como la muestra su fila, y una ejecución desmarcada se rechaza, y su tripulante se entera.
-**Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos.
-**Permitir siempre** pone en Siempre permitida cada secreto que nombran las ejecuciones marcadas.
+**Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos, y cada ejecución conserva el suyo.
 Una ejecución que pide mientras la tarjeta está a la vista se suma a ella, y pulsar la tarjeta tal como estaba antes no hace nada, así que vuelve a leerla y elige.
 Una petición que Miko Crew hace para sí mismo, no para un tripulante, conserva una tarjeta propia.
 Un teléfono, una Mac o una PC con Windows que aprueba por la computadora donde vive tu primer oficial permite todas las ejecuciones marcadas con una pulsación y una confirmación en ella, como Face ID, Touch ID o Windows Hello, para esta vez o para cada tarea.
@@ -149,30 +147,17 @@ La conexión guarda su propia copia: **Reemplazar** la actualiza también allí,
 ## Decisiones guardadas {#saved-decisions}
 
 Abre **Acceso, historial y recuperación** debajo de la lista de secretos, y luego **Decisiones guardadas**.
-Cada decisión que guardaste con **Permitir siempre** en una versión anterior de Miko Crew aparece como una frase, y sigue cubriendo solo esa ejecución exacta.
-**Permitir siempre** ya no guarda decisiones nuevas: pone los secretos en [Siempre permitida](#always-allowed).
+Cada decisión que guardaste con **Permitir siempre** aparece como una frase.
+
+Solo guardas una decisión en la tarjeta de una petición.
 Aquí puedes **Quitar** una: tu computadora te pide confirmar, y la tripulación vuelve a preguntarte antes de su próximo uso.
 
-## Siempre permitida {#always-allowed}
+## Siempre permitido {#always-allowed}
 
-Cada secreto está en **Te pregunta**, como empieza, o en **Siempre permitida**.
-Un secreto en **Siempre permitida** lo usa sin tarjeta cualquier programa que ejecute tu tripulación, en cualquier tarea y en cualquiera de tus computadoras.
-Conviene para una clave cuyo proveedor limita lo que puede gastar, como una clave de API con un límite de uso, donde aprobar cada uso solo te frena.
-Lo que la recibe puede guardarla o enviarla, así que elige esto solo para una clave con límite de gasto en su proveedor.
+Cada secreto que la tripulación puede ver tiene un interruptor en su fila: **Te pregunta** o **Siempre permitido**.
+Los secretos nuevos empiezan en **Te pregunta**, que muestra una tarjeta salvo que una decisión guardada o un permiso de tarea cubra el uso.
 
-Abre la fila del secreto en Configuración → **Secretos** y pulsa **Siempre permitida** junto a **Uso por la tripulación**: la fila dice qué riesgo supone, y cuando eliges **Permitir siempre** tu computadora te pide confirmar.
-Su fila muestra entonces «Siempre permitida» antes de su último uso y mantiene esa advertencia bajo la opción.
-Pulsa **Te pregunta** para volver atrás: la fila pregunta «¿Preguntar antes de usarlo?», y luego tu computadora te pide confirmar.
-En un Mac o PC con Windows vinculado que aprueba usos de secretos también puedes activar o desactivar esta opción, quitar una decisión guardada o detener las aprobaciones.
-
-Un uso con varios secretos se ejecuta sin tarjeta solo cuando todos están en Siempre permitida.
-Siempre permitida es tu sí a que la tripulación use el secreto y a lo que gaste; cualquier otra cosa que haga la ejecución, como enviar, desplegar o publicar, sigue preguntando.
-**Historial de uso** marca cada uso así con «Permitido por tu configuración».
-**Copiar valor** sigue pidiéndote confirmar cada vez.
-Reemplazar el secreto mantiene la opción, y olvidarlo la quita.
-Tu organización puede desactivar Siempre permitida; entonces cada secreto vuelve a preguntar, y la opción regresa cuando se levanta la política ([Administrar Miko Crew en tu organización](/es/manage-in-your-organization/)).
-
-Para permitir un secreto solo en algunos proyectos y en algunas computadoras, elige en su lugar **Siempre permitido** en **Cuando la tripulación lo usa** en su fila, y marca los proyectos y las computadoras que cubre.
+Elige **Siempre permitido** y marca los proyectos y las computadoras que cubre.
 Elige al menos un proyecto y al menos una computadora; la computadora del primer oficial ya viene marcada.
 La tripulación usa entonces el secreto sin tarjeta cuando un programa se ejecuta dentro de la copia de trabajo de una tarea de un proyecto elegido, en una computadora elegida.
 Todo secreto que nombra una ejecución debe permitirlo, y una decisión guardada de **Nunca** o **Preguntar** sigue ganando.
@@ -194,7 +179,7 @@ Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu comput
 
 A partir de entonces, la tarjeta de una petición en el teléfono ofrece **Solo esta vez** y **Ahora no**, y **Permitir para esta tarea** cuando la tarjeta lo ofrece.
 Cada permiso pide Face ID, Touch ID o el código del teléfono.
-Puedes permitir el uso siempre o durante 10 minutos y confirmar en el Mac o PC con Windows que aprueba los usos, aunque la computadora de tu primer oficial no tenga pantalla.
+Una decisión que siempre permite una ejecución, o que la permite durante 10 minutos, solo se toma en tu computadora.
 Una Mac que controla a tu primer oficial desde otro lugar también puede aprobar usos, configurada de la misma forma desde su fila.
 También puede hacerlo una PC con Windows, con Windows Hello en cada permiso.
 Si Windows Hello no está configurado en esa PC, su fila indica que primero lo configures allí; tu contraseña de Windows nunca aprueba en su lugar.
@@ -267,9 +252,8 @@ En una computadora Linux con el paquete .deb, .rpm o Arch que no tiene escritori
 En una PC con Windows así, el aviso indica poner una contraseña en Configuración de Windows, en Cuentas → Opciones de inicio de sesión, donde también puedes configurar Windows Hello.
 Después de cada inicio de Miko Crew, aparece cuando pulsas Aceptar en Seguridad de Windows sin escribir una contraseña.
 **Agregar secreto** y **Traer de otra herramienta** quedan desactivados, y también **Aprueba usos de secretos** en Configuración → **Dispositivos** en esa computadora, **Quitar** en **Decisiones guardadas** y **Dejar de aprobar**.
-Un uso que cubre una decisión guardada, o cuyos secretos están todos en Siempre permitida, sigue ejecutándose.
+Un uso que guardaste con **Permitir siempre** sigue ejecutándose.
 Si un teléfono, Mac o PC con Windows ya aprueba usos de secretos, la sección lo nombra, y también cada uso en espera: permite cada uso desde allí, una vez o para su tarea, y **Agregar secreto** y **Traer de otra herramienta** siguen activados.
-En una Mac o PC con Windows configurada para aprobar, también puedes elegir **Permitir siempre** o **Permitir durante 10 minutos** cuando aparezcan, o activar o desactivar **Siempre permitida** para una clave.
 Si una ventana enlazada de Mac o de PC con Windows ya puede aprobar, Quitar y Dejar de aprobar vuelven a estar disponibles en Secretos del primer oficial.
 Responde la pregunta allí y abre Secretos en la computadora indicada para confirmar con su Touch ID, contraseña o Windows Hello.
 
@@ -326,13 +310,12 @@ Consulta [El navegador de la tripulación](/es/the-crews-browser/#signed-in-site
 
 ## Cuando tu primer oficial se muda {#when-your-first-mate-moves}
 
-Antes de la mudanza, revisa si tus Secretos se van con él. Al pulsar **Mudar ahora**, confirma una vez en la computadora que usas.
-Puede ser la computadora que deja tu primer oficial o una Mac o PC con Windows configurada para aprobar el uso de secretos. Usa Touch ID o tu contraseña en Mac, Windows Hello en Windows o tu contraseña en la computadora con Linux que deja tu primer oficial.
-También puedes mudar a tu primer oficial desde otra ventana sin permiso para aprobar. Tus Secretos se quedan donde están, salvo que la nueva computadora ya los guarde con su copia.
-Cuando confirmas, los secretos pasan sellados para que solo la nueva computadora pueda abrirlos.
+Cuando tu primer oficial se muda a otra computadora, tus secretos se van con él.
+Pulsa **Mudar ahora** y confirma una vez en la computadora que deja: en una Mac con Touch ID o tu contraseña, en Linux con tu contraseña, y en Windows con Windows Hello o tu contraseña de Windows.
+Pasan sellados para que solo la nueva computadora pueda abrirlos, y ahí no se pregunta nada.
 Si el llavero de esa computadora está bloqueado cuando tu primer oficial arranca ahí, una tarjeta ahí te pide desbloquearlo y pulsar **Volver a intentar**.
 Tus dispositivos que aprueban se mudan también, y una Mac que deja tu primer oficial pasa a ser uno de ellos.
-Las decisiones guardadas empiezan vacías en la nueva computadora, y cada secreto vuelve a preguntar hasta que lo pongas ahí en Siempre permitida.
+Las decisiones guardadas empiezan vacías en la nueva computadora.
 Si no confirmas, tu primer oficial se queda donde está.
 Una computadora más antigua, o una que no puede guardarlos, no recibe ninguno: tus secretos se quedan entonces en la computadora que deja tu primer oficial, y vuelves a agregarlos en la nueva.
 

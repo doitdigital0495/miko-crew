@@ -148,6 +148,15 @@ describe("handing a kept secret to a connection", () => {
       }),
     ])
       expect(body).toContain(fact);
+    // Nothing is copied before the person's own press, and the card says how long the copy lasts.
+    expect(body).toContain(SECRET_GIVE_WORDS.keep);
+    // And, in the open, that a later value of this secret goes there too.
+    expect(wordsOf((card?.body ?? "").split("<details>")[0] ?? "")).toContain(
+      SECRET_GIVE_WORDS.later,
+    );
+    expect(await h.copies()).toEqual([]);
+    expect(h.row()?.runs).toBe(h.program);
+    expect(h.f.confirms()).toBe(0);
 
     await h.f.click(SECRET_GIVE_WORDS.allow, card);
     await h.ended();
@@ -335,6 +344,51 @@ describe("handing a kept secret to a connection", () => {
     await h.service.add("mcp", { name: "Notes", runs: h.program });
     expect(await h.give()).toMatchObject({ state: "unavailable", refused: "cannot-confirm" });
     expect(h.f.cards).toEqual([]);
+  });
+
+  it("writes a replaced value only into connections given that secret", async () => {
+    const h = await keyless();
+    await h.give();
+    await h.f.click(SECRET_GIVE_WORDS.allow, h.card());
+    await h.ended();
+    // Another connection, given another secret, and one given nothing.
+    await h.f.put("other-key");
+    const program = (book: string) =>
+      `'${process.execPath}' '${STAND_IN}' stdio modern '${join(h.root, book)}'`;
+    publishNotes(join(h.root, "other.json"), { notes: [] });
+    await h.give({
+      id: "other",
+      secret: "other-key",
+      to: { connection: "Other", variable: NOTES_KEY_VARIABLE, runs: program("other.json") },
+    });
+    await h.f.click(SECRET_GIVE_WORDS.allow, h.card());
+    await vi.waitFor(() => expect(h.heard).toHaveLength(2), { timeout: 10_000 });
+    publishNotes(join(h.root, "bare.json"), { notes: [] });
+    await h.service.add("mcp", { name: "Bare", runs: program("bare.json") });
+
+    const before = await h.f.settings.view();
+    const listed = (ref: string) => before.entries.find((entry) => entry.ref === ref);
+    expect(listed(SECRET)?.connections).toEqual(["Notes"]);
+    expect(listed("other-key")?.connections).toEqual(["Other"]);
+
+    h.serveNotes("renewed-notes-key");
+    const view = await h.f.settings.put({
+      ref: SECRET,
+      label: SECRET,
+      value: "renewed-notes-key",
+      expectedVersion: listed(SECRET)?.version ?? 0,
+      expectedRevision: listed(SECRET)?.revision ?? null,
+      environment: "",
+    });
+    expect(view.message).toBe(SECRET_GIVE_WORDS.saved(["Notes"], [], SECRETS_WORDS.saved));
+    expect((await h.copies()).map((copy) => copy.source)).toEqual(
+      expect.arrayContaining([
+        { ref: SECRET, version: 2 },
+        { ref: "other-key", version: 1 },
+      ]),
+    );
+    expect(await h.copies()).toHaveLength(2);
+    expect(h.row("Bare")?.runs).toBe(program("bare.json"));
   });
 
   it("updates its connections on Replace and names them on Forget", async () => {

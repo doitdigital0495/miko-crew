@@ -235,14 +235,6 @@ Diese Dateien behalten die Fassung des Bündels, das Bündel schreibt sie neu, u
 
 **Vor dem Zusammenführen fragen** entscheidet, wer zusammenführt.
 In neuen Projekten ist die Einstellung aktiviert.
-Bei einem Merge-Angebot vergleicht das Entscheidungsmodell die Karte und die Liste geänderter Dateien mit deinen dauerhaften Anweisungen, ohne den Diff zu lesen.
-Es liest auch die Risikozeichnung der Karte, sodass eine Anweisung deren Bewertungen nennen kann, etwa „führe eine Änderung, die überall niedrig bewertet ist, ohne Rückfrage zusammen“ oder „frag mich zuerst bei jeder Änderung, die bei Rückgängig hoch bewertet ist“; eine Bewertung, die das Crewmitglied ausgelassen hat, zählt nie als niedrig.
-Erlaubt eine deiner Anweisungen die Änderung, führt die App die angebotene Version zusammen und nennt die Anweisung.
-Hast du die Entscheidung dir selbst vorbehalten, wartet die Karte auf deinen Klick.
-Ändert eine Reparatur Arbeit, die du schon bestätigt hast, etwa die Reparatur eines angehaltenen Bündels, die auf neuere Arbeit neu aufgebaut wurde, wird ihre neue Karte zum Zusammenführen genauso mit deinen Anweisungen verglichen, sodass eine Reparatur, die sie abdecken, ohne deinen Klick zusammengeführt wird.
-Entscheidet keine Anweisung, gilt die Projekteinstellung.
-Dein erster Offizier kann eine Aufgabe auch beim Start selbst zusammenführen lassen, wenn eine deiner Anweisungen diese Art Arbeit nennt, etwa die Reparatur eines angehaltenen Bündels; ihre Karte zum Zusammenführen wartet trotzdem auf deinen Klick, wenn diese Anweisung sagt, bei der Änderung zu fragen, ihre Risikobewertungen diese Anweisung nicht erfüllen oder das Entscheidungsmodell diese Anweisung nicht eindeutig lesen kann; sobald die Karte angezeigt wird, stoppt eine spätere Änderung dieser Anweisung die Zusammenführung nicht mehr.
-Fügst du eine Anweisung hinzu oder änderst sie, während eine von einer deiner Anweisungen erlaubte Zusammenführung noch wartet, liest das Entscheidungsmodell dieselbe Version erneut: Erlaubt eine Anweisung sie weiterhin, geht die Zusammenführung weiter, sonst wartet sie auf dich, und die Aufgabe nennt die geänderte Anweisung.
 Schalte es aus, und Arbeit, die die Überprüfungen besteht, darf ohne Rückfrage zusammengeführt werden.
 
 **Zusammenführen braucht ein Review** schaltet sich von selbst ein, wenn die Regeln des Projekts oder sein erster Pull Request zeigen, dass ein Zusammenführen auf das Review einer Person wartet, und du kannst es auch selbst ein- oder ausschalten.

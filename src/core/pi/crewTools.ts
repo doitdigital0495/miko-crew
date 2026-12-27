@@ -1,5 +1,6 @@
 import { formatUsd } from "@shared/costLimit";
 import { DONE_WHYS, type DoneWhy } from "@shared/deliveryFacts";
+import { DIRECTIONS_DECIDE_MERGES, withoutDirectionInputs } from "@shared/directionsDecideMerges";
 import { softHoldWords } from "@shared/holds";
 import { type ReasoningPick, reasoningPickSchema, savedPick } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -18,6 +19,10 @@ import { boundTool, stringEnum } from "../session/tools";
 import type { CardRefusalReason } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { crewStatusLines } from "./crewStatusLines";
+
+/** i18n-exempt: tool result, read by the first mate. */
+const SPAWN_TAKES_NO_DIRECTION =
+  "direction is not an input of this tool: rigor_ask, delivery_ask, runs_on_ask and autonomy_ask come from the captain's words.";
 
 export const PLACEMENT_REQUIREMENTS_PARAM = Type.Object(
   {
@@ -696,115 +701,119 @@ export function createCrewTools(delegate: CrewDelegate) {
       "Returns the task id immediately;",
       "the crewmate's results arrive later as [fm-op] messages, so end your turn.",
     ].join(" "),
-    parameters: Type.Object({
-      title: Type.String({ description: "As create_task's." }),
-      short_title: Type.Optional(Type.String({ description: "As create_task's." })),
-      direction: Type.Optional(
-        Type.String({
+    // Held: no direction stands in for the words a new task's asks come from.
+    parameters: withoutDirectionInputs(
+      Type.Object({
+        title: Type.String({ description: "As create_task's." }),
+        short_title: Type.Optional(Type.String({ description: "As create_task's." })),
+        direction: Type.Optional(
+          Type.String({
+            description:
+              "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.",
+          }),
+        ),
+        direction_item: Type.Optional(
+          Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
+        ),
+        leave_merging_to_project: Type.Optional(
+          Type.Boolean({
+            description:
+              "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
+          }),
+        ),
+        goal: Type.String({
           description:
-            "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.",
+            "One plain sentence: only the asked-for change. Preserve via constraints: “leave ... as it is”, not how it works now.",
         }),
-      ),
-      direction_item: Type.Optional(
-        Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
-      ),
-      leave_merging_to_project: Type.Optional(
-        Type.Boolean({
-          description:
-            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
-        }),
-      ),
-      goal: Type.String({
-        description:
-          "One plain sentence: only the asked-for change. Preserve via constraints: “leave ... as it is”, not how it works now.",
+        user_words: Type.Optional(
+          Type.String({
+            description:
+              "The captain's verbatim words for this task or the ask it is a step of; outrank every elaboration downstream; else omit",
+          }),
+        ),
+        repo_id: Type.Optional(
+          Type.String({ description: "A registered repo id from the context block" }),
+        ),
+        personal_ui: Type.Optional(
+          Type.Boolean({ description: "As above; never for a new game or app" }),
+        ),
+        constraints: CONSTRAINTS_PARAM,
+        delivery_note: DELIVERY_NOTE_PARAM,
+        parent: Type.Optional(
+          Type.String({
+            description: "Parent task id or key; this work inherits its project",
+          }),
+        ),
+        blocked_by: Type.Optional(
+          Type.Array(Type.String(), {
+            description:
+              "Task ids or keys that must close before this work starts; queues it instead of starting now",
+          }),
+        ),
+        priority: Type.Optional(
+          Type.Integer({ minimum: 0, maximum: 3, description: "As create_task's." }),
+        ),
+        shape: Type.Optional(
+          Type.Object(
+            {
+              ongoing: Type.Optional(Type.Boolean()),
+              intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
+              kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
+              delivery_ask: Type.Optional(stringEnum(["direct-pr", "local-only"])),
+              basis: Type.Optional(Type.String()),
+              premium_ask: Type.Optional(Type.Boolean()),
+              override_model_id: Type.Optional(Type.String()),
+              override_speed: Type.Optional(stringEnum(["standard", "fast", "ultrafast"])),
+              override_reasoning: Type.Optional(stringEnum(reasoningPickSchema.options)),
+              escalate_from: Type.Optional(Type.String()),
+              rigor_ask: Type.Optional(stringEnum(["quick", "standard", "reviewed"])),
+              autonomy_ask: Type.Optional(Type.Boolean()),
+              runs_on_ask: Type.Optional(Type.String()),
+              internal_step: Type.Optional(Type.Boolean()),
+              unsafe_data_reader: Type.Optional(Type.Boolean()),
+              in_folder: Type.Optional(Type.Boolean()),
+              skipped_plan_because: Type.Optional(Type.String()),
+              review_of: Type.Optional(Type.String()),
+              repairs_batch: Type.Optional(Type.Boolean()),
+            },
+            { description: SHAPE_GROUP_DESCRIPTION },
+          ),
+        ),
+        placement_requirements: Type.Optional(
+          Type.Object(
+            {},
+            {
+              additionalProperties: true,
+              description: "As create_task's.",
+            },
+          ),
+        ),
+        result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
+        branch_from: Type.Optional(
+          Type.String({
+            description:
+              "Start from this task’s last commit, held here; for work on another computer, name its pushed version in the brief.",
+          }),
+        ),
+        // Its rule is said once, in the served sequences guide, as branch_from's (INF-799).
+        merge_from: Type.Optional(Type.Array(Type.String())),
+        branch: Type.Optional(BRANCH_PARAM),
+        into: Type.Optional(INTO_PARAM),
+        start_after: Type.Optional(
+          Type.Object(
+            {
+              after_task: Type.Optional(Type.String()),
+              when_quota_resets: Type.Optional(Type.String()),
+              at_time: Type.Optional(Type.String()),
+              reason: Type.Optional(Type.String()),
+            },
+            { description: START_AFTER_GROUP_DESCRIPTION },
+          ),
+        ),
+        from_card: Type.Optional(Type.String({ description: FROM_CARD_DESCRIPTION })),
       }),
-      user_words: Type.Optional(
-        Type.String({
-          description:
-            "The captain's verbatim words for this task or the ask it is a step of; outrank every elaboration downstream; else omit",
-        }),
-      ),
-      repo_id: Type.Optional(
-        Type.String({ description: "A registered repo id from the context block" }),
-      ),
-      personal_ui: Type.Optional(
-        Type.Boolean({ description: "As above; never for a new game or app" }),
-      ),
-      constraints: CONSTRAINTS_PARAM,
-      delivery_note: DELIVERY_NOTE_PARAM,
-      parent: Type.Optional(
-        Type.String({
-          description: "Parent task id or key; this work inherits its project",
-        }),
-      ),
-      blocked_by: Type.Optional(
-        Type.Array(Type.String(), {
-          description:
-            "Task ids or keys that must close before this work starts; queues it instead of starting now",
-        }),
-      ),
-      priority: Type.Optional(
-        Type.Integer({ minimum: 0, maximum: 3, description: "As create_task's." }),
-      ),
-      shape: Type.Optional(
-        Type.Object(
-          {
-            ongoing: Type.Optional(Type.Boolean()),
-            intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
-            kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
-            delivery_ask: Type.Optional(stringEnum(["direct-pr", "local-only"])),
-            basis: Type.Optional(Type.String()),
-            premium_ask: Type.Optional(Type.Boolean()),
-            override_model_id: Type.Optional(Type.String()),
-            override_speed: Type.Optional(stringEnum(["standard", "fast", "ultrafast"])),
-            override_reasoning: Type.Optional(stringEnum(reasoningPickSchema.options)),
-            escalate_from: Type.Optional(Type.String()),
-            rigor_ask: Type.Optional(stringEnum(["quick", "standard", "reviewed"])),
-            autonomy_ask: Type.Optional(Type.Boolean()),
-            runs_on_ask: Type.Optional(Type.String()),
-            internal_step: Type.Optional(Type.Boolean()),
-            unsafe_data_reader: Type.Optional(Type.Boolean()),
-            in_folder: Type.Optional(Type.Boolean()),
-            skipped_plan_because: Type.Optional(Type.String()),
-            review_of: Type.Optional(Type.String()),
-            repairs_batch: Type.Optional(Type.Boolean()),
-          },
-          { description: SHAPE_GROUP_DESCRIPTION },
-        ),
-      ),
-      placement_requirements: Type.Optional(
-        Type.Object(
-          {},
-          {
-            additionalProperties: true,
-            description: "As create_task's.",
-          },
-        ),
-      ),
-      result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
-      branch_from: Type.Optional(
-        Type.String({
-          description:
-            "Start from this task’s last commit, held here; for work on another computer, name its pushed version in the brief.",
-        }),
-      ),
-      // Its rule is said once, in the served sequences guide, as branch_from's (INF-799).
-      merge_from: Type.Optional(Type.Array(Type.String())),
-      branch: Type.Optional(BRANCH_PARAM),
-      into: Type.Optional(INTO_PARAM),
-      start_after: Type.Optional(
-        Type.Object(
-          {
-            after_task: Type.Optional(Type.String()),
-            when_quota_resets: Type.Optional(Type.String()),
-            at_time: Type.Optional(Type.String()),
-            reason: Type.Optional(Type.String()),
-          },
-          { description: START_AFTER_GROUP_DESCRIPTION },
-        ),
-      ),
-      from_card: Type.Optional(Type.String({ description: FROM_CARD_DESCRIPTION })),
-    }),
+      ["direction", "direction_item", "leave_merging_to_project"],
+    ),
     run: async (raw) => {
       // Grouped since v4.12; a flat call from before it reads the same.
       const params = groupSpawnArgs(raw as Record<string, unknown>) as typeof raw;
@@ -834,6 +843,12 @@ export function createCrewTools(delegate: CrewDelegate) {
         };
         return { text: renderHold(hold) };
       }
+      // A call may still send one the schema no longer serves.
+      if (
+        !DIRECTIONS_DECIDE_MERGES &&
+        (params.direction !== undefined || params.direction_item !== undefined)
+      )
+        return { text: `${NOTHING_SPAWNED} ${SPAWN_TAKES_NO_DIRECTION}` };
       const into = await checkInto(delegate.checkInto, {
         into: params.into ?? "",
         ...(params.repo_id ? { repoId: params.repo_id } : {}),

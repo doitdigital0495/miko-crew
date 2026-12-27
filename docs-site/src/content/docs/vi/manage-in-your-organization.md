@@ -16,13 +16,13 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | `disableBrowser` | Trình duyệt của thủy thủ đoàn. Không tác vụ nào mở trang web trong trình duyệt riêng của nó, và tác vụ không có thẻ mục **Trình duyệt**. Trình duyệt đang mở sẽ đóng lại. |
 | `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính được quản lý tới được thuyền phó của nó. |
 | `disableDiagnostics` | Chẩn đoán. Miko Crew không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
-| `disableCardSharing` | Chia sẻ thẻ dưới dạng liên kết. Không thẻ nào có **Chia sẻ**, và các liên kết đang mở vẫn được liệt kê trong Cài đặt để sao chép hoặc kết thúc. |
+| `disableCardSharing` | Chia sẻ thẻ dưới dạng liên kết, tính năng Miko Crew không cung cấp. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
 | `disableSecretsWithoutAsking` | **Luôn cho phép** cho các bí mật được giữ. Cài đặt → **Bí mật** hiện lựa chọn này ở trạng thái tắt, thẻ của bí mật không có **Luôn cho phép**, và mọi bí mật ở Luôn cho phép lại hỏi trước mỗi lần dùng. Cài đặt vẫn được lưu và áp dụng lại khi chính sách được gỡ. |
 
 Mỗi máy tính đọc chính sách của riêng nó.
 Khi một tác vụ chạy trên một máy tính khác của cùng người đó, nó tuân theo chính sách nghiêm ngặt hơn trong hai máy, nên chính sách trên máy tính nơi thuyền phó ở cũng áp dụng cho công việc nó gửi đi nơi khác.
-Chẩn đoán, kết nối báo cáo mức sử dụng và các thẻ được chia sẻ chỉ gửi từ máy tính nơi thuyền phó ở, nên `disableDiagnostics`, `disableUsageConnection` và `disableCardSharing` áp dụng tại đó.
+Chẩn đoán và kết nối báo cáo mức sử dụng chỉ gửi từ máy tính nơi thuyền phó ở, nên `disableDiagnostics` và `disableUsageConnection` áp dụng tại đó.
 Bí mật cũng quyết định mọi lần dùng trên máy tính đó, nên `disableSecretsWithoutAsking` áp dụng tại đó.
 
 Phiên bản Miko Crew không biết một khóa sẽ liệt kê khóa đó trong Cài đặt và không tắt gì vì nó.
@@ -80,7 +80,6 @@ Mỗi người chọn **Thao tác của thủy thủ đoàn** trong Cài đặt 
 
 Việc đọc tệp, và chỉnh sửa bên trong bản sao dự án riêng của thủy thủ, đều chạy ở mọi chế độ.
 Chế độ áp dụng cho mọi mô hình thủy thủ đoàn dùng, bất kể nhà cung cấp nào chạy mô hình đó.
-Các lệnh gọi của tích hợp và thao tác ghi lên GitHub tuân theo chế độ bên trong bước kiểm tra đồng ý của chính ứng dụng: thao tác đọc chạy ở mọi chế độ, ở **Rà soát tự động** trình rà soát kiểm tra từng thay đổi hoặc gửi đi trước khi một lần đồng ý trước đó cho nó chạy, và ở **Hỏi trước** mỗi thay đổi hoặc gửi đi chỉ chạy sau khi người dùng đồng ý trên thẻ riêng của nó, một lần.
 Ở mọi chế độ, một nhiệm vụ đang bàn giao công việc của mình vẫn ghi vào dự án riêng của nó trên GitHub mà không cần thẻ và không qua rà soát.
 
 Khi chưa nơi nào đặt `allowedApprovalModes`, mọi chế độ đều được phép và **Toàn quyền** là mặc định.
@@ -446,7 +445,6 @@ Cài đặt → **Chung** hiển thị **Do tổ chức của bạn đặt**, ch
 Không có gì ở đó có thể thay đổi trong ứng dụng.
 Một nơi không đọc được, và các khóa hay giá trị mà phiên bản này không biết, đều có một hàng riêng.
 Hàng của một nơi không đọc được cũng cho biết lý do, chẳng hạn không có phản hồi trong 10 giây hoặc một khóa có giá trị sai kiểu, và từ khi nào.
-Khi một hồ sơ hoặc khóa registry đã đọc được một lần không phản hồi trong 10 giây, lần đọc gần nhất của nó vẫn áp dụng tối đa 60 giây, và một hàng cho biết nó không phản hồi từ khi nào và lần đọc đó áp dụng đến khi nào; sau đó nó được tính là một nơi không đọc được.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Miko Crew và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Cài đặt, Chung, với Do tổ chức của bạn đặt nằm giữa Đặt lại Miko Crew và Chia sẻ: Trình duyệt tác vụ và Kết nối từ thiết bị khác đều hiển thị Tắt, từ hồ sơ cấu hình." width="984" height="492" />

@@ -102,6 +102,14 @@ type ClaudeAccountsAt = {
 export type ClaudeDisconnect = { label: string; moving: string[]; remaining: string[] };
 
 /**
+ * Held: disconnecting an account moves none of its tasks to another one; each
+ * stops and asks for the sign-in that was removed. Upstream moves them, which
+ * the disconnect press never said. Only this constant turns it on: no setting,
+ * environment variable, record or message does.
+ */
+export const DISCONNECT_MOVES_HELD: boolean = true;
+
+/**
  * The Claude accounts' own cards and moves on every computer
  * (docs/claude-client.md), one `ClaudeAccountCards` and one
  * `ClaudeRunoutMoves` for the home and for each computer that runs work,
@@ -146,6 +154,8 @@ export function startClaudeAccountCards(deps: {
    * (`TaskService.readProjection`); absent, each read goes to its store.
    */
   readFacts?: <T>(read: () => T) => T;
+  /** The move's own tests lift the hold the app keeps (`DISCONNECT_MOVES_HELD`). */
+  movesOnDisconnect?: boolean;
 }): {
   disconnect: ClaudeAccountsAt["disconnect"];
   sync: () => void;
@@ -274,6 +284,7 @@ export function startClaudeAccountCards(deps: {
       },
     });
     const disconnect: ClaudeAccountsAt["disconnect"] = async (key, noteDisconnect) => {
+      if (!(deps.movesOnDisconnect ?? !DISCONNECT_MOVES_HELD)) return;
       const from = claudeAccounts().find((row) => row.id === key);
       if (!from) return;
       const tasks = startedOn(key);

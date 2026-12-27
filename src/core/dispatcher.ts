@@ -28,13 +28,7 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import {
-  asAView,
-  askedFromAView,
-  askingView,
-  askingViewActor,
-  askingViewLists,
-} from "./askedFromAView";
+import { asAView, askedFromAView, askingViewLists } from "./askedFromAView";
 import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
@@ -1202,13 +1196,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:card-link-input:card": (cardId) => services.cardLinkInput.input(cardId),
 
-    "miko:card-link-input:remove": (cardId, noteId) => services.cardLinkInput.remove(cardId, noteId),
+    "miko:card-link-input:remove": (cardId, noteId) =>
+      services.cardLinkInput.remove(cardId, noteId),
 
     ...plainSettingsChannels(services),
     "miko:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "miko:settings:notifications:set": (enabled) => {
       services.settings.setNotificationsEnabled(enabled);
+      services.notificationsSwitched?.();
       return services.settings.getNotificationsEnabled();
     },
 

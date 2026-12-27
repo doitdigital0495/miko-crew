@@ -3,6 +3,12 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/firstmateHarness";
 import { DecisionStore } from "../storage/decisionStore";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 fakeClockEachTest();
 
 // The approved merge-offer rule moves direction-based autonomy off both Start tools, but leaves the person's instructions for a specific task in force.

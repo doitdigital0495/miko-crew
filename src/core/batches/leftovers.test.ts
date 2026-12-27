@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
+import type { RepoView } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import { host, run, write } from "../../../tests/helpers/combineHost";
-import { LEFTOVER_BRANCH_AGE_MS, removeLeftovers } from "./leftovers";
+import { LEFTOVER_BRANCH_AGE_MS, LeftoverBranches, removeLeftovers } from "./leftovers";
 
 // This file runs real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -55,5 +56,34 @@ describe("removing leftover batch branches", () => {
     expect(
       run(at.bare, "for-each-ref", "--format=%(refname:short)", "refs/heads").split("\n").sort(),
     ).toEqual(kept.sort());
+  });
+});
+
+describe("the hold on removing leftover batch branches", () => {
+  it("leaves an old batch branch this home does not name, which may be another person's", async () => {
+    const at = host();
+    const date = new Date(NOW - 7 * LEFTOVER_BRANCH_AGE_MS).toISOString();
+    write(at.work, "src/theirs.ts", "export const theirs = 1;\n");
+    run(at.work, "add", "-A");
+    execFileSync("git", ["-C", at.work, "commit", "--quiet", "-m", "chore: theirs"], {
+      env: { ...process.env, GIT_COMMITTER_DATE: date },
+    });
+    run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/infinitary-batch/theirs");
+    const pass = new LeftoverBranches(
+      {
+        repos: { list: () => [] },
+        now: () => NOW,
+        forgeFor: () => ({ changeFor: async () => null }),
+      } as unknown as ConstructorParameters<typeof LeftoverBranches>[0],
+      (_, caught) => {
+        throw caught;
+      },
+    );
+
+    await pass.look({ id: "repo", path: at.home, origin: "origin" } as RepoView);
+
+    expect(run(at.bare, "for-each-ref", "--format=%(refname:short)", "refs/heads")).toContain(
+      "infinitary-batch/theirs",
+    );
   });
 });

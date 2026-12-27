@@ -77,13 +77,13 @@ async function start(
     const row = (await window.mikocrew.integrations.list()).integrations.find(
       (one) => one.name === "GitHub",
     );
-    await window.mikocrew.integrations.rule(row?.id ?? "", "read", true, row?.runsRevision);
+    await window.mikocrew.integrations.rule(row?.id ?? "", "get_issue", true, row?.runsRevision);
     const after = (await window.mikocrew.integrations.list()).integrations.find(
       (one) => one.id === row?.id,
     );
     const view = await window.mikocrew.integrations.rule(
       row?.id ?? "",
-      "write",
+      "create_issue",
       true,
       after?.runsRevision,
     );
@@ -93,8 +93,8 @@ async function start(
   });
   expect(rules).toEqual(
     expect.arrayContaining([
-      ["read", "allow"],
-      ["write", "allow"],
+      ["get_issue", "allow"],
+      ["create_issue", "allow"],
     ]),
   );
   const input = promptInput(page);
@@ -164,7 +164,7 @@ test("under Automatic review the reviewer reads a crewmate's GitHub change, not 
   expect(reviewed).toHaveLength(1);
   expect(JSON.parse(reviewed[0] ?? "{}")).toMatchObject({
     name: "GitHub",
-    action: "write",
+    action: "create_issue",
     input: { method: WRITE.method, path: WRITE.path },
   });
   // Its block asks on the ordinary card, which keeps the task's yes.

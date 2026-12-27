@@ -37,7 +37,7 @@ Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o
 | **Integrações** | Seus logins do GitHub, do GitLab e do Bitbucket, serviços que você conecta, como o Google, e o que cada um pode fazer sem perguntar a você | [Integrações](/pt-br/integrations/) |
 | **Segredos** | Valores que sua tripulação usa mas nunca vê, e os sites em que você fez login no navegador de uma tarefa | [Segredos](/pt-br/secrets/) |
 | **Dispositivos** | Seus outros computadores e celulares, e como eles encontram o computador onde seu imediato mora | [Seus outros computadores](/pt-br/your-other-computers/), [iPhone e iPad](/pt-br/iphone-and-ipad/) |
-| **Comunidade** | O projeto no GitHub, no Discord e no X | [Abaixo](#community) |
+| **Comunidade** | O projeto no GitHub | [Abaixo](#community) |
 
 Em um computador que controla seu imediato de outro lugar, Aparência, Teclado e Painéis pertencem a esse computador, e as outras seções ao computador em que seu imediato vive.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
@@ -47,7 +47,6 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Abrir ao fazer login** inicia seu imediato quando você faz login no computador onde ele mora.
 - **Mostrar no Dock**, no Mac, esconde o ícone do Dock quando está desligado, e a janela continua.
 - **Avisar quando meu imediato precisar de mim** manda um aviso discreto para decisões e relatórios enquanto a janela está em segundo plano.
-  Vale só para seus computadores: celulares e tablets seguem os próprios ajustes de notificação.
   As notas do próprio Miko Crew, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
 - **Mostrar dados pessoais** fica desligado desde o início, então e-mails, endereços de rede e chaves aparecem como barras cinza, e você pode compartilhar, gravar ou transmitir a tela sem mostrá-los.
   Aponte para uma barra para ver o que ela oculta e clique nela, ou pressione Return sobre ela, para mostrá-la; Esc a oculta de novo.
@@ -83,8 +82,6 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Compartilhamento** contém o interruptor **Diagnóstico**, uma linha sobre o que a verificação de atualizações nos informa seja qual for a posição desse interruptor, e **O que sairia deste computador**.
   **Política de privacidade** abre nossa política de privacidade, que está em inglês, no seu navegador; os Ajustes do celular → **Este celular** → **Sobre** também a têm.
   Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Links de cartões** lista cada cartão que você compartilhou como link, com **Copiar link** e **Encerrar link**; **Redefinir o Miko Crew** encerra todos eles antes.
-  Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
 - **Versão** diz a versão que você usa e abre de novo cada nota de versão que já foi mostrada a você.
   Embaixo dela, o Miko Crew diz se você está com a versão mais recente, com um botão como **Verificar atualizações**.
   Em um computador que controla o seu imediato, a área de atualização abre com o computador onde fica o seu imediato, e depois com cada computador que segue a versão dele.
@@ -171,11 +168,8 @@ Veja [Manuais](/pt-br/runbooks/).
 
 ## Comunidade {#community}
 
-Comunidade reúne os lugares onde se encontra quem usa o Miko Crew.
-Cada botão abre uma página no seu navegador.
+Comunidade tem a página do projeto no GitHub.
+O botão abre a página no seu navegador.
 
 - **Miko Crew no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
   O Miko Crew nunca dá estrelas por você.
-  Se você entrou no GitHub pelo Miko Crew, ele pergunta ao GitHub, no máximo uma vez por dia, se você deu uma estrela ao projeto, e avisa aqui quando for o caso.
-- **Discord** abre um convite para o Discord do projeto, para perguntas e o que as pessoas criam.
-- **X** abre a conta do projeto no X, para novidades e novas versões.

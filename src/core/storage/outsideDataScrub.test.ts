@@ -2,10 +2,21 @@ import { readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fenced, fencedAnswer, fenceReminder } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PIECE_BYTES, rewrite } from "../integrations/outsideDataFiles";
 import { type LegacyCalls, type ScrubRule, scrubText } from "./outsideDataScrub";
+
+// The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).
+const wider = vi.hoisted(() => ({ on: false }));
+vi.mock("./widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = false;
+});
 
 /**
  * INF-952: "Google-derived content is not kept indefinitely", and the
@@ -265,6 +276,7 @@ describe("replacing words from outside in a saved record", () => {
     it.each(places)(
       "loses its due words and keeps what came before them, $where",
       async ({ after, by }) => {
+        wider.on = true;
         const line = piResult("call-1", `exit 0\n${fencedAnswer(MESSAGE, fence(READ))}`, READ);
         const done = await scrubLines(`${call}\n${cutLine(line)}${after}`, { at: NOW }, by);
         expect(done.replaced).toBe(1);
@@ -278,6 +290,7 @@ describe("replacing words from outside in a saved record", () => {
     it.each(places)(
       "goes whole when cut in an answer from before the fence, dated by its own line, $where",
       async ({ after, by }) => {
+        wider.on = true;
         const legacy = [{ label: "google-data", names: ["google"] }];
         const cut = (id: string, at: number) =>
           `${call}\n${cutLine(piResult(id, MESSAGE, at))}${after}`;
@@ -302,6 +315,7 @@ describe("replacing words from outside in a saved record", () => {
   });
 
   it("reads a last line that only lacks its newline as any other, once nothing writes the record", async () => {
+    wider.on = true;
     const line = piResult("call-1", fencedAnswer(MESSAGE, fence(READ)), READ);
     const content = `${piCall("call-1", CALL, READ)}\n${line}`;
     const done = await scrubLines(content, { at: NOW }, { ...rule, noWriter: true });

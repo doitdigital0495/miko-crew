@@ -15,6 +15,14 @@ import type { IntegrationKeys } from "../../secrets";
 import { guardedSignInFetch } from "./guardedFetch";
 import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 import { McpConnectError, McpSignedOutError, unavailableWords } from "./mcpRefusals";
+import {
+  applyMcpRenewal,
+  boundAuthProvider,
+  mollieSavedGrantAllowed,
+  mollieSignInOptions,
+  signedOutByAuth,
+  signInAuthKey,
+} from "./mollie";
 import { addClient, exchangeForm, keptAppSignIn, ownAppOf } from "./ownApp";
 import { parseRuns } from "./runs";
 import {
@@ -52,6 +60,10 @@ type SignInWays = {
   restrict: () => boolean;
   now: () => number;
   ownAppPort: number;
+  /** Tests only (`mcpIntegration`'s `reuseKeptApps`). */
+  reuseKeptApps: boolean;
+  /** Tests only (`mcpIntegration`'s `splitTokenHosts`). */
+  splitTokenHosts: boolean;
 };
 
 /**
@@ -62,7 +74,18 @@ type SignInWays = {
  */
 export function mcpSignIns(
   options: Pick<McpIntegrationOptions, "root" | "keys" | "open" | "resolve">,
-  { servers, nameOf, networkOf, setHealth, reachOf, restrict, now, ownAppPort }: SignInWays,
+  {
+    servers,
+    nameOf,
+    networkOf,
+    setHealth,
+    reachOf,
+    restrict,
+    now,
+    ownAppPort,
+    reuseKeptApps,
+    splitTokenHosts,
+  }: SignInWays,
 ) {
   const signInStore = new McpSignInStore(options.root);
   // Undefined when the file is there but not a list of sign-ins: then no
@@ -73,8 +96,10 @@ export function mcpSignIns(
   let leftUnreadable = false;
   /** A sign-in just made, before its server is saved or it replaces the one before it. */
   const pendingSignIns = new Map<string, McpSavedSignIn>();
+  /** An attempt's access key, apart until its sign-in is committed. */
+  const pendingAccess = new Map<string, { token: string; expiresAt?: number; auth?: string }>();
   /** Each signed-in server's access key, in the app's memory only. */
-  const access = new Map<string, { token: string; expiresAt?: number }>();
+  const access = new Map<string, { token: string; expiresAt?: number; auth?: string }>();
   const renewing = new Map<string, Promise<void>>();
   /**
    * Sign-ins just removed or replaced, whose lasting key the broker revokes
@@ -106,9 +131,26 @@ export function mcpSignIns(
       console.warn("[integrations] the MCP sign-ins file could not be read; leaving it as it is");
     }
   };
+  const committedSignInOf = (id: string): McpSavedSignIn | undefined =>
+    signIns.find((entry) => entry.id === id);
   const signInOf = (id: string): McpSavedSignIn | undefined =>
-    pendingSignIns.get(id) ?? signIns.find((entry) => entry.id === id);
+    pendingSignIns.get(id) ?? committedSignInOf(id);
+  /** A candidate that reached its server replaces the saved sign-in and its access key. */
+  const commitPending = (id: string) => {
+    const made = pendingSignIns.get(id);
+    if (made) saveSignIns([...signIns.filter((entry) => entry.id !== id), made]);
+    const token = pendingAccess.get(id);
+    if (token) access.set(id, token);
+    pendingSignIns.delete(id);
+    pendingAccess.delete(id);
+  };
 
+  const signedOutError = (id: string): McpSignedOutError =>
+    new McpSignedOutError(
+      signInOf(id)
+        ? `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`
+        : `${nameOf(id)} asks for a sign-in. Sign in to it in Settings → Integrations.`,
+    );
   /**
    * The sign-in ended, or a web server never signed in to asked for one:
    * the row says so, and every request refuses until the person signs in.
@@ -116,11 +158,7 @@ export function mcpSignIns(
   const signedOut = (id: string): McpSignedOutError => {
     access.delete(id);
     setHealth(id, "needs_reauth");
-    return new McpSignedOutError(
-      signInOf(id)
-        ? `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`
-        : `${nameOf(id)} asks for a sign-in. Sign in to it in Settings → Integrations.`,
-    );
+    return signedOutError(id);
   };
 
   /** A saved web server that has not signed in: one whose request is refused for want of a key asks for a sign-in (#1613). */
@@ -134,16 +172,22 @@ export function mcpSignIns(
    * just renewed, or from a saved web server that has no sign-in. Either
    * way the request never reached the tool.
    */
-  const signedOutBy = (id: string, error: unknown): McpSignedOutError | undefined => {
-    if (error instanceof McpSignedOutError) return error;
-    if (!signInOf(id) && !signsInFirst(id)) return undefined;
-    if (
-      error instanceof UnauthorizedError ||
-      (SdkHttpError.isInstance(error) && error.status === 401)
-    )
-      return signedOut(id);
-    return undefined;
-  };
+  const signedOutBy = (
+    id: string,
+    error: unknown,
+    expectedAuth?: string,
+  ): McpSignedOutError | undefined =>
+    error instanceof McpSignedOutError
+      ? error
+      : signedOutByAuth(
+          error instanceof UnauthorizedError ||
+            (SdkHttpError.isInstance(error) && error.status === 401),
+          Boolean(committedSignInOf(id) || pendingSignIns.has(id)) || signsInFirst(id),
+          signInAuthKey(committedSignInOf(id)),
+          expectedAuth,
+          () => signedOutError(id),
+          () => signedOut(id),
+        );
 
   /** Two servers sending to one sign-in address under different classes: the strictest. */
   const sendsUnder = (url: string, network: NonNullable<McpSavedServer["network"]>) => {
@@ -174,13 +218,15 @@ export function mcpSignIns(
         signIn: true,
         resolve: (input) => {
           if (!input || typeof input !== "object" || Array.isArray(input)) return undefined;
-          const { server: id, op } = input;
+          const { server: id, op, auth } = input;
           if (typeof id !== "string") return undefined;
           if (op === "exchange") return exchangeRequest(id, input.form);
           if (op !== "renew" && op !== "revoke") return undefined;
           // Only a sign-in this binding holds; never a reference a caller made up.
           const held = forgetting.get(id);
-          const signIn = op === "renew" ? signInOf(id) : held?.signIn;
+          const signIn = op === "renew" ? committedSignInOf(id) : held?.signIn;
+          if (op === "renew" && typeof auth === "string" && signInAuthKey(signIn) !== auth)
+            return undefined;
           const url = op === "renew" ? signIn?.token : signIn?.revoke;
           if (!signIn?.key || !url) return undefined;
           const name = op === "renew" ? nameOf(id) : (held?.name ?? nameOf(id));
@@ -292,14 +338,22 @@ export function mcpSignIns(
     }
   };
 
-  /** Trade a server's lasting key for a new access key, inside Secrets; one renewal at a time. */
-  const renew = (id: string): Promise<void> => {
-    const running = renewing.get(id);
+  /** Trade a server's lasting key for a new access key, inside Secrets; one renewal per authorization. */
+  const renew = (id: string, expectedAuth?: string): Promise<void> => {
+    const signIn = committedSignInOf(id);
+    const authKey = signInAuthKey(signIn);
+    if (expectedAuth !== undefined && authKey !== expectedAuth) return Promise.resolve();
+    const renewKey = `${id}:${authKey ?? ""}`;
+    const running = renewing.get(renewKey);
     if (running) return running;
+    const isCurrent = () => signInAuthKey(committedSignInOf(id)) === authKey;
     const made = (async () => {
-      const signIn = signInOf(id);
       const name = nameOf(id);
-      if (!signIn?.key) throw signedOut(id);
+      if (
+        !signIn?.key ||
+        !mollieSavedGrantAllowed(servers().find((e) => e.id === id)?.runs, signIn)
+      )
+        throw signedOut(id);
       const keys = options.keys;
       if (!keys?.shown())
         throw new McpConnectError(
@@ -310,8 +364,9 @@ export function mcpSignIns(
         id: randomUUID(),
         reason: m.integrationsMcpRenewReason({ name }),
         broker: SIGN_IN_BROKER,
-        input: { server: id, op: "renew" },
+        input: { server: id, op: "renew", ...(authKey ? { auth: authKey } : {}) },
       });
+      if (!isCurrent()) return;
       if (used.state === "unavailable") {
         setHealth(id, "unavailable");
         throw new McpConnectError(
@@ -323,48 +378,48 @@ export function mcpSignIns(
         setHealth(id, "unavailable");
         throw new McpConnectError(`Could not reach ${name}'s sign-in to renew it.`);
       }
-      const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
-      const token =
-        typeof body.access_token === "string" && body.access_token ? body.access_token : undefined;
-      if (!response.ok || !token) {
-        // The sign-in refused the lasting key or the client itself: signed out there, or revoked.
-        if (response.status === 400 || response.status === 401) throw signedOut(id);
-        setHealth(id, "unavailable");
-        throw new McpConnectError(`${name}'s sign-in did not renew (status ${response.status}).`);
-      }
-      const expiresAt = expiryOf(body.expires_in, now());
-      access.set(id, { token, ...(expiresAt !== undefined ? { expiresAt } : {}) });
-      // A new lasting key replaces the old one in place, under its reference.
-      if (typeof body.refresh_token === "string" && body.refresh_token)
-        await keys.keepHidden({
-          ref: signIn.key,
-          label: `${name} sign-in`,
-          value: Buffer.from(body.refresh_token, "utf8"),
-        });
-    })().finally(() => {
-      renewing.delete(id);
-    });
-    renewing.set(id, made);
+      await applyMcpRenewal({
+        runs: servers().find((e) => e.id === id)?.runs,
+        name,
+        signIn: { ...signIn, key: signIn.key },
+        authKey,
+        response,
+        isCurrent,
+        expiryOf: (v) => expiryOf(v, now()),
+        setAccess: (entry) => access.set(id, entry),
+        keepRefresh: (ref, label, value) => keys.keepHidden({ ref, label, value }),
+        signedOut: () => signedOut(id),
+        signedOutWith: (msg) => new McpSignedOutError(msg),
+        unavailable: (status) => {
+          setHealth(id, "unavailable");
+          return new McpConnectError(`${name}'s sign-in did not renew (status ${status}).`);
+        },
+      });
+    })().finally(() => renewing.delete(renewKey));
+    renewing.set(renewKey, made);
     return made;
   };
 
   /**
    * The key a signed-in server's requests carry: renewed before it runs
-   * out, and once more when the server refuses it; a refusal after that is
-   * the transport's, which `signedOutBy` reads as signed out.
+   * out, and once more when the server refuses it; a provider made for one
+   * authorization does nothing to the one that replaced it.
    */
-  const authOf = (id: string): AuthProvider => ({
-    token: async () => {
-      const held = access.get(id);
-      if (!held || (held.expiresAt !== undefined && held.expiresAt - now() < RENEW_EARLY_MS))
-        await renew(id);
-      return access.get(id)?.token;
-    },
-    onUnauthorized: async () => {
-      access.delete(id);
-      await renew(id);
-    },
-  });
+  const authOf = (id: string, pending = false): AuthProvider => {
+    const boundAuth = signInAuthKey(pending ? pendingSignIns.get(id) : committedSignInOf(id));
+    const isPending = () => pending && signInAuthKey(pendingSignIns.get(id)) === boundAuth;
+    return boundAuthProvider({
+      boundAuth,
+      currentSignIn: () => (isPending() ? pendingSignIns.get(id) : committedSignInOf(id)),
+      runs: () => servers().find((e) => e.id === id)?.runs,
+      signedOut: () => (isPending() ? signedOutError(id) : signedOut(id)),
+      getAccess: () => (isPending() ? pendingAccess.get(id) : access.get(id)),
+      clearAccess: () => (isPending() ? pendingAccess.delete(id) : access.delete(id)),
+      now,
+      renewEarlyMs: () => (isPending() ? 0 : RENEW_EARLY_MS),
+      renew: (auth) => (isPending() ? Promise.reject(signedOutError(id)) : renew(id, auth)),
+    });
+  };
 
   /**
    * Tell the server's sign-in to forget a sign-in, as far as it offers and
@@ -434,7 +489,9 @@ export function mcpSignIns(
 
   /** Another row's kept app, which only a server at the same address may use again. */
   const keptAppAt = (from: string, url: string): McpSavedSignIn => {
-    const signIn = keptAppSignIn(from, url, signIns, servers());
+    // Refused: the press that asks for this names neither the app's details nor how long the
+    // new connection keeps them.
+    const signIn = reuseKeptApps ? keptAppSignIn(from, url, signIns, servers()) : undefined;
     if (signIn) return signIn;
     throw new McpConnectError(
       "That app is not kept here for this server. Paste the app's Client ID instead.",
@@ -485,11 +542,13 @@ export function mcpSignIns(
       restrictLoopback: restrict(),
       ...(app ? { app } : {}),
       appPort: ownAppPort,
+      ...(splitTokenHosts ? { splitTokenHosts } : {}),
       ...(isSlackAddress(url)
         ? { declared: SLACK_USER_SCOPES }
         : isXAddress(url)
           ? { declared: X_SCOPES }
           : {}),
+      ...mollieSignInOptions(url),
       open: async (page, to, tokenHost) => {
         await open(page, to);
         handle.opened({ page, ...(tokenHost ? { tokenHost } : {}), again: () => open(page, to) });
@@ -542,8 +601,9 @@ export function mcpSignIns(
       handle.signal.throwIfAborted();
     }
     pendingSignIns.set(id, record);
-    access.set(id, {
+    pendingAccess.set(id, {
       token: issued.accessToken,
+      auth: signInAuthKey(record),
       ...(issued.expiresAt !== undefined ? { expiresAt: issued.expiresAt } : {}),
     });
     return { record, token: issued.accessToken };
@@ -562,7 +622,7 @@ export function mcpSignIns(
   ) => {
     if (!mine || signIns.includes(mine.record)) return;
     if (pendingSignIns.get(id) === mine.record) pendingSignIns.delete(id);
-    if (access.get(id)?.token === mine.token) access.delete(id);
+    if (pendingAccess.get(id)?.token === mine.token) pendingAccess.delete(id);
     await forgetSignIn(mine.record, network, mine.token);
   };
 
@@ -571,6 +631,8 @@ export function mcpSignIns(
     signInsReadWhole: launchedSignIns !== undefined,
     saveSignIns,
     signInOf,
+    committedSignInOf,
+    commitPending,
     pendingSignIns,
     access,
     signedOut,

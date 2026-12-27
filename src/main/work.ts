@@ -235,7 +235,10 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
   if (hostPlatform() === "win32" && args[0] === "run")
     watchWorkRunStop(place.dataDir, new Date(), () => stop());
 
-  if (args[0] === "run") keepServerUnpaused(app.whenReady());
+  // Electron's readiness is asked for only by the commands that outlive
+  // Chromium's start: a quick command neither asks for it nor waits.
+  const ready = DRAWING_COMMANDS.has(args[0] ?? "") ? app.whenReady() : undefined;
+  if (args[0] === "run" && ready) keepServerUnpaused(ready);
 
   const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
   installPolkitHelper(
@@ -277,7 +280,7 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
   // run waits on a Mac: it starts in its user's login session, while a command
   // over Remote Login may come with nobody logged in at the screen.
   const windowsDrawing = hostPlatform() === "win32" && DRAWING_COMMANDS.has(args[0] ?? "");
-  if (args[0] === "run" || windowsDrawing) await app.whenReady();
+  if (args[0] === "run" || windowsDrawing) await ready;
   // On Windows, the Git for Windows the window found or installed runs the
   // work's commands and git (src/core/windowsGit.ts).
   if (windowsDrawing) {
@@ -357,15 +360,19 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     // a run a test isolated, which keeps no Secrets of the person's.
     ...(standbyLock ? { standbyLock } : {}),
     // Its own turns keep it awake as the home's rule says (docs/helper.md, "Staying awake while it works").
-    awake: electronAwakePort({
-      electron: { powerSaveBlocker, powerMonitor },
-      platform: hostPlatform(),
-      packaged: app.isPackaged,
-      env: process.env,
-      childEnv: () => hostEnv(),
-      ready: app.whenReady(),
-      log: (line) => console.warn(`[awake] ${line}`),
-    }),
+    ...(ready
+      ? {
+          awake: electronAwakePort({
+            electron: { powerSaveBlocker, powerMonitor },
+            platform: hostPlatform(),
+            packaged: app.isPackaged,
+            env: process.env,
+            childEnv: () => hostEnv(),
+            ready,
+            log: (line) => console.warn(`[awake] ${line}`),
+          }),
+        }
+      : {}),
     // A card's demo recording and a preview's project font are read here
     // before the card goes to the home, as they are on the home.
     ...hostProbes(),
@@ -383,7 +390,7 @@ export async function runWorkMode(args: readonly string[], mainDir: string): Pro
     // own, so the copy never drops this process's locks (docs/files.md).
     diskDiscovery: diskDiscovery(join(mainDir, "diskVolumeProcess.js")),
     setAsideProcess: createSetAsideProcessSpawner(join(mainDir, "setAsideProcess.js")),
-    ...(guardHost ? { silenceGuard: { ...guardHost, ready: app.whenReady() } } : {}),
+    ...(guardHost && ready ? { silenceGuard: { ...guardHost, ready } } : {}),
     env: process.env,
     stdin: hostPlatform() === "win32" ? windowsStdin() : process.stdin,
     stdout: process.stdout,

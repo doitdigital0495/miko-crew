@@ -34,7 +34,9 @@ export const CALENDAR = secretsNamed([INPUT.label]);
  * `authentication` replaces the counting confirmation, as with the real
  * Windows adapter over a stand-in for Windows Hello.
  */
-export function fixture(options: { authentication?: FreshAuthentication } = {}) {
+export function fixture(
+  options: { authentication?: FreshAuthentication; widerApprovals?: boolean } = {},
+) {
   const custody = disposableCustody();
   const dir = scratchDir("secrets-settings-");
   const cards: Raised[] = [];
@@ -82,6 +84,7 @@ export function fixture(options: { authentication?: FreshAuthentication } = {}) 
       environment: () => ({}),
       now: () => now,
       standing: () => !alwaysOff,
+      ...(options.widerApprovals ? { widerApprovals: true } : {}),
       authentication: options.authentication ?? {
         available: async () => canConfirm,
         confirm: async () => {

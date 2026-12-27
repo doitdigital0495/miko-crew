@@ -87,6 +87,9 @@ type Planned =
 const FIELD_REFERENCE =
   /^(?<label>[a-z_]+: )?As (?<tool>[a-z_]+)(?:'s |\.| )(?<path>[a-z_]+(?:\.[a-z_]+)*)(?<rest>.*)$/gm;
 
+/** A pointer that names only the tool, as the typed list's shortest form does. */
+const SAME_FIELD_REFERENCE = /\bAs ([a-z_]+)'s(?=[.,;])/g;
+
 /** The rule of the field at `path` of `tool`: its own description, or its line in its group's. */
 function fieldRule(tool: DescribedTool | undefined, path: string): string | undefined {
   type Described = { description?: string; properties?: Record<string, Described> };
@@ -104,14 +107,22 @@ function fieldRule(tool: DescribedTool | undefined, path: string): string | unde
 function wholeRules(
   description: string,
   held: ReadonlyMap<string, DescribedTool>,
+  field: readonly string[],
   seen: readonly string[] = [],
 ): string {
-  return description.replace(FIELD_REFERENCE, (line: string, ...match) => {
+  // "As create_task's." points at the field of the same name, at its depth or at the top.
+  const named = description.replace(SAME_FIELD_REFERENCE, (line: string, tool: string) => {
+    const path = [field.join("."), field.at(-1) ?? ""].find((each) =>
+      fieldRule(held.get(tool), each),
+    );
+    return path ? `${line} ${path}` : line;
+  });
+  return named.replace(FIELD_REFERENCE, (line: string, ...match) => {
     const { label = "", tool, path, rest } = match.at(-1) as Record<string, string>;
     const at = `${tool}.${path}`;
     const found = seen.includes(at) ? undefined : fieldRule(held.get(tool ?? ""), path ?? "");
     if (!found) return line;
-    const rule = wholeRules(found, held, [...seen, at]);
+    const rule = wholeRules(found, held, (path ?? "").split("."), [...seen, at]);
     // i18n-exempt: served to the first mate in English
     return rest === "." ? `${label}${rule}` : `${line} That field: ${rule}`;
   });
@@ -144,15 +155,22 @@ function seatDescription(tool: Pick<BoundTool, "name" | "description">): string 
  * commands and, for a field that points at another tool's in `held`, whole.
  */
 export function seatToolSpec(tool: DescribedTool, held: ReadonlyMap<string, DescribedTool>) {
-  const reworded = (value: unknown): unknown => {
-    if (Array.isArray(value)) return value.map(reworded);
+  const reworded = (value: unknown, field: readonly string[] = []): unknown => {
+    if (Array.isArray(value)) return value.map((each) => reworded(each, field));
     if (value === null || typeof value !== "object") return value;
     return Object.fromEntries(
       Object.entries(value).map(([key, child]) => [
         key,
         key === "description" && typeof child === "string"
-          ? inSeatCommands(wholeRules(child, held))
-          : reworded(child),
+          ? inSeatCommands(wholeRules(child, held, field))
+          : key === "properties" && child !== null && typeof child === "object"
+            ? Object.fromEntries(
+                Object.entries(child).map(([name, each]) => [
+                  name,
+                  reworded(each, [...field, name]),
+                ]),
+              )
+            : reworded(child, field),
       ]),
     );
   };

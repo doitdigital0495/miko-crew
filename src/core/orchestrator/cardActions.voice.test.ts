@@ -50,6 +50,9 @@ import type { CrewmateSpec } from "./crewSession";
 import { integrationApprovalCard } from "./integrationApprovalCard";
 import { REQUIRED_ACTION_TERMINAL } from "./requiredActionCard";
 
+// The hold on a spoken yes (`spokenYes.ts`) is off here: this file tests what it keeps.
+vi.mock("./spokenYes", () => ({ SPOKEN_YES_APPROVES: true }));
+
 fakeCrewTimersEachTest();
 
 type Supervisor = ReturnType<typeof setup>["supervisor"];

@@ -23,6 +23,9 @@ export function CardLinksSection() {
   const [ending, setEnding] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   if (!view) return null;
+  // Off with no policy behind it: this build has no share service, so there is nothing to say here.
+  if (view.disabled && !policy?.effective.disableCardSharing && view.links.length === 0)
+    return null;
   const end = async (link: CardLinkView) => {
     setEnding(link.id);
     setError(null);

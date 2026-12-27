@@ -91,6 +91,7 @@ function home(
   destinations: () => readonly UsageReportDestination[],
   sessionFiles: (taskId: string) => readonly string[] = () => [],
   keepReport?: (signal: OtlpSignal, body: unknown) => void,
+  reportNamesRequests?: boolean,
 ) {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db });
@@ -113,6 +114,7 @@ function home(
     reportDestinations: destinations,
     turnWords: (taskId, since, until) => words.between(taskId, since, until),
     ...(keepReport ? { keepReport } : {}),
+    ...(reportNamesRequests === undefined ? {} : { reportNamesRequests }),
   });
   return { usage, hear: (event: FmEvent) => hear(event) };
 }
@@ -266,7 +268,13 @@ describe("UsageReporter", () => {
   // and who served it, as Claude Code's own client does; a custom connection's model by its provider name.
   it("names each request's session, turn, level and provider as Claude Code does", async () => {
     const { url, received } = await collector();
-    const { usage, hear } = home(() => [destination(url, "claude-code", "company")]);
+    // The formats as upstream has them: the app's hold on these names is lifted here.
+    const { usage, hear } = home(
+      () => [destination(url, "claude-code", "company")],
+      undefined,
+      undefined,
+      true,
+    );
     const gateway = (id: string, usageOf: Record<string, unknown>) => ({
       taskId: "task-1",
       accountId: "acct-gateway",
@@ -354,7 +362,12 @@ describe("UsageReporter", () => {
   // standard format too.
   it("names a custom connection's model by its provider name in the standard names", async () => {
     const { url, received } = await collector();
-    const { usage } = home(() => [destination(url, "standard", "tool")]);
+    const { usage } = home(
+      () => [destination(url, "standard", "tool")],
+      undefined,
+      undefined,
+      true,
+    );
     usage.recordUsage({
       taskId: "task-1",
       accountId: "acct-gateway",
@@ -383,6 +396,35 @@ describe("UsageReporter", () => {
       ...spans.map((span: any) => attrs(span)["gen_ai.provider.name"]),
     ]).toEqual(["baseten", "baseten", "baseten", "baseten"]);
     expect(JSON.stringify(received)).not.toContain("fm-custom-");
+  });
+
+  // Held (`USAGE_REPORT_NAMES_REQUESTS`): none of these leaves the computer.
+  it("names no session, turn, level or custom connection's provider name in either format", async () => {
+    const { url, received } = await collector();
+    const { usage } = home(() => [
+      destination(url, "claude-code", "company"),
+      destination(url, "standard", "tool"),
+    ]);
+    usage.recordUsage({
+      taskId: "task-1",
+      accountId: "acct-gateway",
+      model: { provider: "fm-custom-0123456789abcdef", id: "deepseek/deepseek-v4-pro" },
+      usage: {
+        costSource: "listed-prices" as const,
+        input: 3200,
+        output: 410,
+        cost: 0.0009,
+        effort: "max",
+        providerName: "baseten",
+      },
+      sessionId: CREW_SESSION,
+    });
+    await usage.usageReporter.flush();
+
+    const sent = JSON.stringify(received);
+    expect(sent).toContain("deepseek/deepseek-v4-pro");
+    for (const held of ["session.id", "prompt.id", '"effort"', "baseten", CREW_SESSION])
+      expect(sent).not.toContain(held);
   });
 
   it("reports all work, Claude's included, in the standard names with one trace per settled turn", async () => {
@@ -790,7 +832,6 @@ describe("a turn's prompts and replies", () => {
       toolName: "read",
       isError: false,
     });
-    usage.recordUsage({ ...CODEX_CALL, sessionId: CREW_SESSION });
     vi.setSystemTime(start + 500);
     hear({
       type: "task_changed",
@@ -810,17 +851,8 @@ describe("a turn's prompts and replies", () => {
       .filter((entry) => entry.path === "/mine/v1/logs")
       .flatMap((entry) => entry.body.resourceLogs[0].scopeLogs[0].logRecords)
       .map((record: any) => [record.body.stringValue, attrs(record)]);
-    // Claude Code ties a prompt's events to its requests by `prompt.id` (a UUID v4) in one `session.id`.
-    const [request, ...words] = events;
-    expect(request?.[0]).toBe("claude_code.api_request");
-    expect(request?.[1]["prompt.id"]).toMatch(UUID_V4);
-    const grouping = {
-      "session.id": CREW_SESSION,
-      "prompt.id": request?.[1]["prompt.id"],
-      "mikocrew.role": "crewmate",
-      "mikocrew.work_kind": "fix",
-    };
-    expect(words).toEqual([
+    const grouping = { "mikocrew.role": "crewmate", "mikocrew.work_kind": "fix" };
+    expect(events).toEqual([
       [
         "claude_code.user_prompt",
         {

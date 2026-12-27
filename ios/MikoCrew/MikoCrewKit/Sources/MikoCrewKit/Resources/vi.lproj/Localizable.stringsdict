@@ -3374,7 +3374,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Cho phép %1$ld lần dùng Bí mật đang hiển thị trong Miko Crew ngay bây giờ, và đặt các bí mật của chúng thành “Luôn cho phép” cho mọi chương trình.</string>
+      <string>Cho phép đúng %1$ld lần dùng Bí mật đang hiển thị trong Miko Crew, ngay bây giờ và mỗi khi được hỏi lại.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

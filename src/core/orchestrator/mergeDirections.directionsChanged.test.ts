@@ -1,10 +1,16 @@
 import type { DecisionAnswer, DecisionState } from "@shared/decisions";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
 import { READING_VOTES } from "../decisions/mergeReadings";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import { DecisionStore } from "../storage/decisionStore";
+
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
 
 fakeClockEachTest();
 

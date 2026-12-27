@@ -4743,6 +4743,26 @@
       <string>Dodać %1$ld sekretu?</string>
     </dict>
   </dict>
+  <key>secretsCutOffBody</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nic nie uruchomiono i tej prośby nie można już rozpocząć.</string>
+      <key>few</key>
+      <string>Nic nie uruchomiono i tych %1$ld próśb nie można już rozpocząć.</string>
+      <key>many</key>
+      <string>Nic nie uruchomiono i tych %1$ld próśb nie można już rozpocząć.</string>
+      <key>other</key>
+      <string>Nic nie uruchomiono i tych %1$ld próśb nie można już rozpocząć.</string>
+    </dict>
+  </dict>
   <key>secretsMacConfirmRows</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4794,13 +4814,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól teraz na %1$ld użycie sekretów pokazane w Miko Crew i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól na dokładnie %1$ld użycie Sekretów pokazane w Miko Crew, teraz i za każdym razem, gdy ktoś poprosi o nie ponownie.</string>
       <key>few</key>
-      <string>Zezwól teraz na %1$ld użycia sekretów pokazane w Miko Crew i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól na dokładnie %1$ld użycia Sekretów pokazane w Miko Crew, teraz i za każdym razem, gdy ktoś poprosi o któreś ponownie.</string>
       <key>many</key>
-      <string>Zezwól teraz na %1$ld użyć sekretów pokazanych w Miko Crew i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól na dokładnie %1$ld użyć Sekretów pokazanych w Miko Crew, teraz i za każdym razem, gdy ktoś poprosi o któreś ponownie.</string>
       <key>other</key>
-      <string>Zezwól teraz na %1$ld użycia sekretów pokazanego w Miko Crew i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól na dokładnie %1$ld użycia Sekretów pokazanego w Miko Crew, teraz i za każdym razem, gdy ktoś poprosi o któreś ponownie.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -5581,6 +5601,46 @@
       <string>%1$ld niszczących zachowuje własne reguły</string>
       <key>other</key>
       <string>%1$ld niszczącego zachowuje własne reguły</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsGroupLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld działanie</string>
+      <key>few</key>
+      <string>%2$@, %1$ld działania</string>
+      <key>many</key>
+      <string>%2$@, %1$ld działań</string>
+      <key>other</key>
+      <string>%2$@, %1$ld działania</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsGroupOff</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld wyłączone</string>
+      <key>few</key>
+      <string>%1$ld wyłączone</string>
+      <key>many</key>
+      <string>%1$ld wyłączonych</string>
+      <key>other</key>
+      <string>%1$ld wyłączonego</string>
     </dict>
   </dict>
   <key>settingsIntegrationsHomeLine</key>

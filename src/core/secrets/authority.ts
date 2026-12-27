@@ -427,6 +427,8 @@ export class ProtectedAuthority {
     operation: string | readonly string[],
     placeOrStanding?: RunPlace | boolean,
     standing = placeOrStanding !== false,
+    /** `ProtectedSecretsOptions.widerApprovals`: the per-secret Always allowed list applies only then. */
+    wider = false,
   ): Evaluation {
     const place = typeof placeOrStanding === "object" ? placeOrStanding : undefined;
     return evaluateRules(
@@ -435,7 +437,7 @@ export class ProtectedAuthority {
       operation,
       standing ? this.current.grants : [],
       place,
-      standing ? (this.current.alwaysAllowed ?? []) : [],
+      standing && wider ? (this.current.alwaysAllowed ?? []) : [],
     );
   }
 

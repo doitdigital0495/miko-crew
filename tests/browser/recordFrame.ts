@@ -38,7 +38,7 @@ export async function drawRecord(
   const view = frame.contentWindow as RecordWindow;
   const doc = frame.contentDocument as Document;
   let publish: (value: TaskDetail) => void = () => {};
-  view.inf = {
+  view.miko = {
     state: { view: tab },
     onState: () => () => {},
     action: () => Promise.resolve(),

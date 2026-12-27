@@ -213,7 +213,6 @@ Antes que seu imediato se mude para outro computador, seu celular também verifi
 
 Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Miko Crew fechado nele.
 As notificações são criptografadas de ponta a ponta, então só o seu celular consegue lê-las: a Infinitary Labs e a Apple podem ver que uma chegou, mas nunca o que ela diz.
-Seu celular segue só o próprio ajuste de notificação: **Avisar quando meu imediato precisar de mim** nos ajustes do seu computador vale só para seus computadores.
 Enquanto você está em um computador que mostra seu imediato, seu celular fica em silêncio; os cartões que chegaram nesse meio-tempo chegam a ele assim que você sai, depois de cinco minutos sem teclado ou mouse ou assim que a tela bloqueia, e um cartão que você já viu lá nunca chega.
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.
 Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Miko Crew sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.

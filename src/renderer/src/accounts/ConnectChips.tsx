@@ -17,9 +17,11 @@ import {
 } from "@shared/providers";
 import type React from "react";
 import { Fragment, useEffect, useId, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { isView } from "../devices/viewWords";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
 import "./connectChips.css";
 
@@ -204,7 +206,9 @@ export function ProviderChips({
   const [installing, setInstalling] = useState<SetupClient>();
   const [failed, setFailed] = useState<SetupClient>();
   const deviceId = clientSetup?.deviceId;
-  const canInstall = !!clientSetup && !signInOff && providers.some(installerFor);
+  // Installing a client stays at the first mate's own computer (`miko:auth:install-client`).
+  const inView = useShellStore((s) => isView(s.thisMac));
+  const canInstall = !!clientSetup && !signInOff && !inView && providers.some(installerFor);
   useEffect(() => {
     let live = true;
     setMissing([]);

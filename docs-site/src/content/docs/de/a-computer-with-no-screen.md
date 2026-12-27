@@ -34,7 +34,7 @@ Diese Seite zeigt dieselbe Einrichtung von Hand, mit Befehlen.
   Wenn du dort schon einen ersten Offizier eingerichtet hast, siehe [Wenn dein anderer Computer schon einen ersten Offizier hat](#if-your-other-computer-already-has-a-first-mate).
 - **Ein KI-Abo.**
   Du meldest dich am Ende von deinem anderen Computer aus dabei an.
-  Du kannst Claude Code auf deinem anderen Computer unter Einstellungen → Intelligenz installieren lassen.
+  Wenn du Claude nutzt, installier zuerst Claude Code auf dem Computer ohne Bildschirm.
 
 ## 1. Miko Crew installieren {#1-install-miko-crew}
 
@@ -71,9 +71,7 @@ Damit es nach dem Abmelden weiterläuft und bei jedem Start des Computers starte
 sudo loginctl enable-linger <your account>
 ```
 
-Nach dem Verbinden findest du diesen Befehl auch unter **Einstellungen → Geräte**, falls der Computer noch die Erlaubnis braucht, vor der Anmeldung zu starten.
-Wähle **Über SSH ausführen**, um ihn mit deinem eigenen SSH-Schlüssel in deinem Fenster auszuführen.
-
+Führ diese Zeile aus, wenn sie erscheint.
 Ob Miko Crew läuft, prüfst du mit `infinitary status`.
 
 Wenn Miko Crew sagt, dass es Xvfb braucht, installier Xvfb mit der Software deines Systems und führ den Befehl dann erneut aus.
@@ -147,9 +145,7 @@ Du meldest dich dort erneut bei deinen Abos an, und [Geheimnisse](/de/secrets/) 
 Installier das neue Paket genauso wie in Schritt 1.
 Miko Crew dort bemerkt die neue Version, stoppt und startet von selbst mit ihr neu.
 
-Um Updates eines Ubuntu- oder Fedora-Pakets ohne Passwort zu erlauben, wähle **Über SSH ausführen** neben dem Befehl in der Updatezeile für den Computer deines ersten Offiziers.
-Prüfe Konto, Adresse und Befehl, gib das Administratorpasswort ein und wähle **Befehl ausführen**.
-Du kannst auch einmal diesen Befehl auf dem betreffenden Computer ausführen:
+Um ein Ubuntu- oder Fedora-Paket von deinem anderen Computer aus ohne Passwort zu aktualisieren, führ dies einmal dort aus:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

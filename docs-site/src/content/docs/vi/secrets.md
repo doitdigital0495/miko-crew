@@ -7,8 +7,8 @@ Bí mật giữ các mật khẩu và khóa mà thủy thủ đoàn của bạn 
 Một thủy thủ dùng một bí mật theo tên của nó, và chỉ sau khi bạn cho phép lần dùng đó.
 Mỗi giá trị đi thẳng vào Bí mật trên máy tính của bạn: cả thuyền phó lẫn thủy thủ đoàn đều không nhận được nó, và nó luôn được ẩn trừ khi chính bạn sao chép.
 
-<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Cài đặt, mục Bí mật: ba bí mật được bảo vệ, khóa thư của bản tin cho Production, mật khẩu cơ sở dữ liệu cửa hàng cho Staging và khóa dịch vụ thời tiết cho Personal, chưa cái nào được dùng, hàng mật khẩu cơ sở dữ liệu cửa hàng đang mở với Quyền dùng của thủy thủ đoàn, trong đó Hỏi bạn được chọn bên cạnh Luôn cho phép, và với Sao chép giá trị, Thay thế và Quên, cùng Tìm bí mật, Thêm bí mật, Chuyển từ công cụ khác và Quyền truy cập, lịch sử &amp; khôi phục, và một danh sách Trang đã đăng nhập trống bên dưới." width="1186" height="667" />
-<img class="picture-light" src="/pictures/secrets-light.webp" alt="Cài đặt, mục Bí mật: ba bí mật được bảo vệ, khóa thư của bản tin cho Production, mật khẩu cơ sở dữ liệu cửa hàng cho Staging và khóa dịch vụ thời tiết cho Personal, chưa cái nào được dùng, hàng mật khẩu cơ sở dữ liệu cửa hàng đang mở với Quyền dùng của thủy thủ đoàn, trong đó Hỏi bạn được chọn bên cạnh Luôn cho phép, và với Sao chép giá trị, Thay thế và Quên, cùng Tìm bí mật, Thêm bí mật, Chuyển từ công cụ khác và Quyền truy cập, lịch sử &amp; khôi phục, và một danh sách Trang đã đăng nhập trống bên dưới." width="1186" height="667" />
+<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Cài đặt, mục Bí mật: ba bí mật được bảo vệ, khóa thư của bản tin cho Production, mật khẩu cơ sở dữ liệu cửa hàng cho Staging và khóa dịch vụ thời tiết cho Personal, chưa cái nào được dùng, hàng mật khẩu cơ sở dữ liệu cửa hàng đang mở với Sao chép giá trị, Thay thế và Quên, cùng Tìm bí mật, Thêm bí mật, Chuyển từ công cụ khác và Quyền truy cập, lịch sử &amp; khôi phục, và một danh sách Trang đã đăng nhập trống bên dưới." width="1164" height="596" />
+<img class="picture-light" src="/pictures/secrets-light.webp" alt="Cài đặt, mục Bí mật: ba bí mật được bảo vệ, khóa thư của bản tin cho Production, mật khẩu cơ sở dữ liệu cửa hàng cho Staging và khóa dịch vụ thời tiết cho Personal, chưa cái nào được dùng, hàng mật khẩu cơ sở dữ liệu cửa hàng đang mở với Sao chép giá trị, Thay thế và Quên, cùng Tìm bí mật, Thêm bí mật, Chuyển từ công cụ khác và Quyền truy cập, lịch sử &amp; khôi phục, và một danh sách Trang đã đăng nhập trống bên dưới." width="1164" height="596" />
 
 ## Nơi giữ các bí mật của bạn {#where-your-secrets-live}
 
@@ -44,8 +44,7 @@ Những thay đổi về bí mật, quyền truy cập và lịch sử dùng t�
 2. Đặt cho nó một **Tên**, chẳng hạn “Triển khai trang web”.
 3. Dán giá trị vào **Giá trị bí mật**.
 4. Nếu bạn giữ hai bí mật cùng tên, hãy phân biệt chúng bằng **Nơi dùng (không bắt buộc)**, chẳng hạn staging hoặc production.
-5. Để **Quyền dùng của thủy thủ đoàn** ở **Hỏi bạn**, hoặc chọn **Luôn cho phép** để thủy thủ đoàn dùng nó mà không cần thẻ ([Luôn cho phép](#always-allowed)).
-6. Chọn **Lưu bí mật**.
+5. Chọn **Lưu bí mật**.
 
 Giá trị luôn được ẩn sau khi lưu.
 Chỉ một lần dùng mà bạn cho phép mới nhận được nó, trừ khi chính bạn sao chép.
@@ -98,13 +97,14 @@ Thẻ cho biết chính xác cái gì sẽ nhận được bí mật:
 Sau đó hãy chọn:
 
 - **Chỉ lần này** chỉ cấp bí mật cho lần chạy này.
-- **Cho phép trong tác vụ này** cấp bí mật cho lần chạy này, và cho phép mọi chương trình trong tác vụ đó dùng lại cùng các bí mật cho đến khi tác vụ đóng, với bất kỳ đối số hay tập lệnh nào.
-  Quyền này vẫn giữ nguyên khi Miko Crew khởi động lại, và kéo dài cho đến khi tác vụ đóng, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
+- **Cho phép trong tác vụ này** cấp bí mật cho lần chạy này, và cho phép cùng chương trình đó, chẳng hạn python3, dùng lại cùng bí mật cho tác vụ đó với bất kỳ đối số hay tập lệnh nào.
+  Quyền này kéo dài cho đến khi tác vụ đóng, Miko Crew khởi động lại, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
   Lựa chọn này chỉ có cho tác vụ của một thủy thủ, và không bao giờ có với một bí mật được đặt để hỏi mỗi lần.
-  Bạn cũng có thể chọn nó trên một điện thoại, máy Mac hoặc PC Windows duyệt việc dùng bí mật, để một loạt lần chạy trong một tác vụ chỉ hỏi bạn một lần.
-  Khi chương trình chạy trên một máy tính khác đang chạy công việc, quyền này chỉ áp dụng cho các lần chạy của tác vụ đó trên máy tính đó, và dòng bên cạnh nút ghi tên máy tính.
-- **Luôn cho phép** cấp bí mật cho lần chạy này và đặt mọi bí mật trên thẻ thành [Luôn cho phép](#always-allowed): mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt trong Cài đặt.
-  Nút này chỉ có trong Miko Crew trên máy tính nơi thuyền phó của bạn ở.
+  Bạn cũng có thể chọn nó trên một điện thoại, máy Mac hoặc PC Windows duyệt việc dùng bí mật, để một loạt lần chạy của cùng một tập lệnh trong một tác vụ chỉ hỏi bạn một lần.
+  Khi chương trình chạy trên một máy tính khác đang chạy công việc, quyền này chỉ áp dụng cho các lần chạy chương trình đó từ tác vụ đó trên máy tính đó, và dòng bên cạnh nút ghi tên máy tính.
+- **Luôn cho phép** cấp bí mật cho lần chạy này và lưu lại lần chạy chính xác này, cho mọi tác vụ: cùng chương trình, tệp, đối số và thư mục.
+  Một lần chạy bên trong bản sao làm việc của một tác vụ được lưu theo vị trí của nó trong dự án, nên một tác vụ khác của cùng dự án có thể chạy nó mà không cần thay đổi, trên máy tính này hoặc trên bất kỳ máy tính nào chạy công việc của bạn.
+  Bất cứ điều gì khác đi sẽ hỏi lại.
 - **Để sau** từ chối, và lần chạy tiếp theo sẽ hỏi lại.
 
 Một dòng phía trên các nút cho biết mỗi nút có phạm vi đến đâu.
@@ -115,8 +115,7 @@ Trong khi máy tính chờ mật khẩu của bạn, một thẻ sẽ cho biết
 Việc chờ kết thúc sau tối đa 5 phút, và nếu yêu cầu vẫn đang chờ, thẻ của yêu cầu sẽ quay lại.
 Trên Linux, hộp thoại cũng đóng lại.
 Thứ nhận được một bí mật có thể giữ lại nó.
-Khi lý do của thủy thủ nêu một bài thử, như thử một cuộc gọi thoại, việc cho phép cũng trao cho tác vụ đó sự đồng ý của bạn với bài thử cho đến khi tác vụ kết thúc, nên thủy thủ chỉ hỏi bạn trên thẻ này.
-Việc cho phép không bao giờ duyệt điều gì khác, như triển khai hay gửi đi một thứ gì đó.
+Việc cho phép không bao giờ duyệt một hành động riêng biệt, như triển khai hay gửi đi một thứ gì đó.
 Thủy thủ được báo khi chương trình của nó bắt đầu, để nó tiếp tục công việc, và được báo lần chạy có hoàn tất hay không, không bao giờ được biết chương trình đã in ra gì.
 Một yêu cầu chờ bạn chừng nào tác vụ của nó còn mở, nên bạn có thể trả lời sau nhiều giờ.
 Nếu trong lúc đó có bất cứ thứ gì nó sẽ dùng đã thay đổi, chẳng hạn chương trình hay bí mật, Miko Crew không chạy gì cả và thủy thủ sẽ hỏi lại.
@@ -130,8 +129,7 @@ Trong khi một yêu cầu đang chờ, Cài đặt → Bí mật hiển thị n
 Khi các thủy thủ cùng lúc xin nhiều lần chạy, từ một tác vụ hay từ nhiều tác vụ, một thẻ duy nhất liệt kê mỗi lần chạy thành một hàng, kèm tác vụ đã xin.
 Mọi hàng đều được đánh dấu sẵn, và con số phía trên các nút cho biết bạn đang cho phép bao nhiêu lần chạy; bỏ dấu lần chạy bạn không muốn.
 Một lần xác nhận cho phép mọi lần chạy được đánh dấu, mỗi lần đúng như hàng của nó hiển thị, còn lần chạy bị bỏ dấu sẽ bị từ chối, và thủy thủ của nó được báo.
-**Cho phép trong từng tác vụ** và **Luôn cho phép** chỉ xuất hiện khi mọi lần chạy trên thẻ đều có thể nhận chúng.
-**Luôn cho phép** đặt mọi bí mật mà các lần chạy được đánh dấu nêu tên thành Luôn cho phép.
+**Cho phép trong từng tác vụ** và **Luôn cho phép** chỉ xuất hiện khi mọi lần chạy trên thẻ đều có thể nhận chúng, và mỗi lần chạy giữ quyền của riêng nó.
 Một lần chạy xin trong lúc thẻ đang hiện sẽ được thêm vào thẻ, và bấm vào thẻ như nó trước đó sẽ không làm gì cả, nên hãy đọc lại rồi chọn.
 Một yêu cầu Miko Crew tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
 Một điện thoại, máy Mac hoặc PC Windows duyệt thay cho máy tính nơi thuyền phó của bạn sống cho phép mọi lần chạy được đánh dấu chỉ với một lần bấm và một lần xác nhận ở đó, chẳng hạn Face ID, Touch ID hoặc Windows Hello, cho lần này hoặc cho từng tác vụ.
@@ -149,30 +147,17 @@ Kết nối giữ bản sao riêng: **Thay thế** cũng cập nhật bản sao 
 ## Quyết định đã lưu {#saved-decisions}
 
 Mở **Quyền truy cập, lịch sử & khôi phục** bên dưới danh sách bí mật, rồi **Quyết định đã lưu**.
-Mỗi quyết định bạn đã lưu bằng **Luôn cho phép** trong một phiên bản Miko Crew cũ hơn được liệt kê thành một câu, và vẫn chỉ áp dụng cho đúng lần chạy đó.
-**Luôn cho phép** không còn lưu quyết định mới: nó đặt các bí mật thành [Luôn cho phép](#always-allowed).
+Mỗi quyết định bạn đã lưu bằng **Luôn cho phép** được liệt kê thành một câu.
+
+Bạn chỉ lưu một quyết định trên thẻ của một yêu cầu.
 Tại đây bạn có thể **Gỡ bỏ** một quyết định: máy tính của bạn yêu cầu bạn xác nhận, và thủy thủ đoàn sẽ hỏi lại bạn trước lần dùng tiếp theo.
 
 ## Luôn cho phép {#always-allowed}
 
-Mỗi bí mật ở **Hỏi bạn**, như lúc đầu, hoặc **Luôn cho phép**.
-Một bí mật ở **Luôn cho phép** được mọi chương trình thủy thủ đoàn của bạn chạy dùng mà không cần thẻ, trong mọi tác vụ, trên mọi máy tính của bạn.
-Nó hợp với một khóa mà nhà cung cấp giới hạn số tiền có thể tiêu, chẳng hạn khóa API có hạn mức sử dụng, khi việc duyệt từng lần dùng chỉ làm bạn chậm lại.
-Bên nhận nó có thể giữ lại hoặc gửi đi, nên chỉ chọn điều này cho khóa có hạn mức chi tiêu ở nhà cung cấp.
+Mỗi bí mật mà thủy thủ đoàn nhìn thấy có một công tắc trên dòng của nó: **Hỏi bạn** hoặc **Luôn cho phép**.
+Bí mật mới bắt đầu ở **Hỏi bạn**, nên hiện một thẻ trừ khi quyết định đã lưu hoặc quyền cho tác vụ bao phủ lần dùng đó.
 
-Mở dòng của bí mật trong Cài đặt → **Bí mật** và bấm **Luôn cho phép** bên cạnh **Quyền dùng của thủy thủ đoàn**: dòng đó nói rõ rủi ro, và khi bạn chọn **Luôn cho phép** lần nữa, máy tính của bạn yêu cầu bạn xác nhận.
-Dòng đó sau đó hiện “Luôn cho phép” trước lần dùng gần nhất và giữ cảnh báo ấy dưới lựa chọn.
-Bấm **Hỏi bạn** để chuyển lại: dòng đó hỏi “Hỏi trước khi dùng?”, rồi máy tính của bạn yêu cầu bạn xác nhận.
-Trên máy Mac hoặc PC Windows đã liên kết và thiết lập để duyệt việc dùng bí mật, bạn cũng có thể bật hoặc tắt tùy chọn này, gỡ bỏ quyết định đã lưu hoặc ngừng duyệt.
-
-Một lần dùng có nhiều bí mật chỉ chạy mà không cần thẻ khi mọi bí mật đều ở Luôn cho phép.
-Luôn cho phép là sự đồng ý của bạn để thủy thủ đoàn dùng bí mật và tiêu tiền qua nó; mọi việc khác lần chạy làm, như gửi, triển khai hay xuất bản, vẫn hỏi bạn.
-**Lịch sử dùng** đánh dấu mỗi lần dùng như vậy là “Được cho phép theo cài đặt của bạn”.
-**Sao chép giá trị** vẫn yêu cầu xác nhận mỗi lần.
-Thay thế bí mật giữ nguyên cài đặt, còn quên bí mật thì bỏ cài đặt.
-Tổ chức của bạn có thể tắt Luôn cho phép; khi đó mọi bí mật lại hỏi, và cài đặt quay lại khi chính sách được gỡ ([Quản lý Miko Crew trong tổ chức của bạn](/vi/manage-in-your-organization/)).
-
-Để chỉ cho phép một bí mật trong một số dự án và trên một số máy tính, thay vào đó hãy chọn **Luôn cho phép** ở mục **Khi thủy thủ đoàn dùng** trên dòng của nó, rồi đánh dấu các dự án và máy tính mà nó áp dụng.
+Chọn **Luôn cho phép**, rồi đánh dấu các dự án và máy tính mà nó áp dụng.
 Bạn chọn ít nhất một dự án và ít nhất một máy tính; máy tính của thuyền phó được đánh dấu sẵn.
 Khi đó thủy thủ đoàn dùng bí mật mà không cần thẻ nếu một chương trình chạy trong bản sao làm việc của tác vụ thuộc dự án đã chọn, trên máy tính đã chọn.
 Mọi bí mật mà một lần chạy nêu tên đều phải cho phép, và quyết định đã lưu là **Không bao giờ** hoặc **Hỏi** vẫn được ưu tiên.
@@ -194,7 +179,7 @@ Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn kh
 
 Từ đó trở đi, thẻ của một yêu cầu trên điện thoại sẽ có **Chỉ lần này** và **Để sau**, và **Cho phép trong tác vụ này** khi thẻ có lựa chọn đó.
 Mỗi lần Cho phép đều yêu cầu Face ID, Touch ID hoặc mật mã của điện thoại.
-Bạn có thể luôn cho phép hoặc cho phép trong 10 phút và xác nhận trên máy Mac hoặc PC Windows dùng để duyệt, ngay cả khi máy tính của thuyền phó không có màn hình.
+Quyết định luôn cho phép một lần chạy, hoặc cho phép nó trong 10 phút, chỉ được đưa ra trên máy tính của bạn.
 Một máy Mac điều khiển thuyền phó của bạn từ nơi khác cũng có thể duyệt các lần dùng, được thiết lập theo cùng cách từ hàng của nó.
 Một PC Windows cũng vậy, với Windows Hello cho mỗi lần Cho phép.
 Nếu Windows Hello chưa được thiết lập trên PC đó, hàng của nó sẽ bảo bạn thiết lập ở đó trước; mật khẩu Windows của bạn không bao giờ duyệt thay cho nó.
@@ -267,9 +252,8 @@ Trên máy tính Linux cài gói .deb, .rpm hoặc gói Arch mà không có màn
 Trên máy tính Windows như vậy, thông báo hướng dẫn đặt mật khẩu trong Cài đặt Windows, mục Tài khoản → Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.
 Sau mỗi lần khởi động Miko Crew, thông báo xuất hiện khi bạn bấm OK trong Bảo mật Windows mà không nhập mật khẩu.
 **Thêm bí mật** và **Chuyển từ công cụ khác** bị tắt, cũng như **Duyệt việc dùng bí mật** trong Cài đặt → **Thiết bị** trên máy tính đó, **Gỡ bỏ** trong **Quyết định đã lưu** và **Dừng duyệt**.
-Một lần dùng được một quyết định đã lưu bao gồm, hoặc có mọi bí mật đều ở Luôn cho phép, vẫn chạy.
+Một lần dùng bạn đã lưu bằng **Luôn cho phép** vẫn chạy.
 Nếu một điện thoại, máy Mac hoặc PC Windows đã duyệt việc dùng bí mật, mục này và từng lần dùng đang chờ đều nêu tên thiết bị đó: hãy cho phép từng lần dùng từ đó, một lần hoặc cho tác vụ của nó, và **Thêm bí mật** cùng **Chuyển từ công cụ khác** vẫn bật.
-Trên máy Mac hoặc PC Windows đã thiết lập để duyệt, bạn cũng có thể chọn **Luôn cho phép** hoặc **Cho phép trong 10 phút** khi thẻ có các lựa chọn đó, hoặc bật hay tắt **Luôn cho phép** cho từng khóa.
 Nếu một cửa sổ Mac hoặc PC Windows đã liên kết đã được thiết lập để duyệt, **Gỡ bỏ** và **Dừng duyệt** lại dùng được trong phần cài đặt **Bí mật** của thuyền phó.
 Sau khi trả lời câu hỏi ở đó, hãy mở **Bí mật** trên máy tính được nêu tên và xác nhận bằng Touch ID, mật khẩu hoặc Windows Hello của chính máy đó.
 
@@ -326,13 +310,12 @@ Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#signed-in-
 
 ## Khi thuyền phó của bạn chuyển đi {#when-your-first-mate-moves}
 
-Trước khi chuyển, hãy kiểm tra xem Bí mật có đi cùng không. Khi nhấn **Chuyển ngay**, hãy xác nhận một lần trên máy tính bạn đang dùng.
-Đó có thể là máy tính cũ hoặc máy Mac hay PC Windows đã thiết lập để duyệt việc dùng bí mật. Dùng Touch ID hoặc mật khẩu trên máy Mac, Windows Hello trên Windows hoặc mật khẩu trên máy tính Linux cũ.
-Bạn vẫn có thể chuyển thuyền phó từ một cửa sổ khác không có quyền duyệt. Bí mật sẽ ở lại, trừ khi máy tính mới đã giữ chúng cùng bản sao.
-Khi bạn xác nhận, các bí mật được chuyển đi ở dạng niêm phong để chỉ máy tính mới mở được.
+Khi thuyền phó của bạn chuyển sang một máy tính khác, các bí mật của bạn đi cùng.
+Nhấn **Chuyển ngay** và xác nhận một lần trên máy tính nó rời đi: trên Mac bằng Touch ID hoặc mật khẩu của bạn, trên Linux bằng mật khẩu của bạn, và trên Windows bằng Windows Hello hoặc mật khẩu Windows của bạn.
+Chúng được chuyển đi ở dạng niêm phong để chỉ máy tính mới mở được, và ở đó không có gì được hỏi.
 Nếu chuỗi khóa của máy tính đó đang khóa khi thuyền phó của bạn khởi động ở đó, một thẻ ở đó sẽ yêu cầu bạn mở khóa và nhấn **Thử lại**.
 Các thiết bị duyệt của bạn cũng đi cùng, và máy Mac mà thuyền phó rời đi sẽ trở thành một trong số đó.
-Các lựa chọn đã lưu bắt đầu trống trên máy tính mới, và mọi bí mật lại hỏi cho đến khi bạn đặt nó thành Luôn cho phép ở đó.
+Các lựa chọn đã lưu bắt đầu trống trên máy tính mới.
 Nếu bạn không xác nhận, thuyền phó của bạn ở lại chỗ cũ.
 Một máy tính cũ hơn, hoặc một máy không thể giữ chúng, sẽ không nhận được gì: khi đó các bí mật của bạn ở lại trên máy tính mà thuyền phó rời đi, và bạn thêm lại chúng trên máy mới.
 

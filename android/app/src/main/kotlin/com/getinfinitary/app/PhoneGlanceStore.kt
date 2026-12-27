@@ -53,7 +53,7 @@ class PhoneGlanceStore(private val folder: File, private val seal: Seal = Keysto
     }
 
     companion object {
-        const val ALIAS = "infinitary-glance"
+        const val ALIAS = "miko-crew-glance"
         /** One lock for every store in the process: the app's writes and the widget's reads hold separate stores. */
         private val lock = Any()
     }

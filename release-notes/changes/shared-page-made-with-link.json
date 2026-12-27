@@ -1,14 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "shared-page-made-with-link",
-      "kind": "fix",
-      "area": "cards",
-      "title": "Made with Miko Crew on a shared card's page opens the website",
-      "body": "At the foot of the web page a shared card's link opens, Made with Miko Crew now opens Miko Crew's website in a new window; before, pressing it did nothing. The card's page stays open, and the website is not told which page you came from.",
-      "noPicture": "The words look as before, only a little darker; what changed is that pressing them opens the website, which a still picture cannot show.",
-      "provenance": { "origin": "change" }
+      "reason": "This build offers no cards as links, so there is nothing for What's new to announce."
     }
-  ],
-  "exclusions": []
+  ]
 }

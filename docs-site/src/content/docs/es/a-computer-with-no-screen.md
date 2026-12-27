@@ -34,7 +34,7 @@ Esta página hace la misma configuración a mano, con comandos.
   Si ya configuraste un primer oficial ahí, consulta [Si tu otra computadora ya tiene un primer oficial](#if-your-other-computer-already-has-a-first-mate).
 - **Una suscripción de IA.**
   Inicias sesión en ella desde tu otra computadora al final.
-  Puedes instalar Claude Code desde tu otra computadora en Configuración → Inteligencia.
+  Si usas Claude, instala primero Claude Code en la computadora sin pantalla.
 
 ## 1. Instalar Miko Crew {#1-install-miko-crew}
 
@@ -71,9 +71,7 @@ Para que siga ejecutándose después de cerrar sesión, y para que se inicie cad
 sudo loginctl enable-linger <your account>
 ```
 
-Al conectarte, también encontrarás este comando en **Configuración → Dispositivos** si el equipo aún necesita permiso para arrancar antes de que inicies sesión.
-Elige **Ejecutar por SSH** para ejecutarlo desde tu ventana con tu propia clave SSH.
-
+Ejecuta esa línea si aparece.
 Para comprobar que Miko Crew se está ejecutando, usa `infinitary status`.
 
 Si Miko Crew dice que necesita Xvfb, instala Xvfb con el software de tu sistema y luego vuelve a ejecutar el comando.
@@ -147,9 +145,7 @@ Vuelves a iniciar sesión ahí en tus suscripciones, y los [Secretos](/es/secret
 Instala el paquete nuevo de la misma forma que en el paso 1.
 Miko Crew ahí nota la versión nueva, se detiene y vuelve a iniciarse con ella por sí solo.
 
-Para permitir que un paquete de Ubuntu o Fedora se actualice sin contraseña, elige **Ejecutar por SSH** junto al comando en la fila de actualización del equipo de tu primer oficial.
-Revisa la cuenta, la dirección y el comando, introduce la contraseña de administrador y elige **Ejecutar comando**.
-También puedes ejecutar esto una vez en ese equipo:
+Para actualizar un paquete de Ubuntu o Fedora desde tu otra computadora sin contraseña, ejecuta esto una vez ahí:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

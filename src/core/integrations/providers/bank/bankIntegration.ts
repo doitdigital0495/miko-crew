@@ -1101,7 +1101,7 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
 
   return {
     kind: "bank",
-    many: true,
+    plainNames: true,
     fence: BANK_DATA_FENCE,
     kept: BANK_DATA_KEPT,
 

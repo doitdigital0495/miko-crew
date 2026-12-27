@@ -1,3 +1,5 @@
+import { ACTIONS } from "@shared/actions";
+import { X_MCP_ADDRESS } from "@shared/x";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeClockEachTest,
@@ -246,6 +248,7 @@ describe("the first mate's add of an MCP server that asks for a sign-in", () => 
         integrations: home.service,
         integrationInbox: { added: () => {}, link: () => {} } as never,
         integrationDiscord: {} as never,
+        onepassword: {} as never,
       },
       undefined,
       () => {},
@@ -276,5 +279,18 @@ describe("the first mate's add of an MCP server that asks for a sign-in", () => 
     harness.session.emitTurnEnd("Done.");
     harness.session.resolveNextPrompt();
     await tick();
+  });
+});
+
+describe("the first mate's list of what it can connect", () => {
+  it("names no X, and offers no card for X's address", async () => {
+    expect(ACTIONS["integration-add"].line).not.toMatch(/api\.x\.com|X's/);
+    const { agent, add, titles, end } = world();
+    await agent.converse("add the X MCP server");
+    expect(await add({ kind: "mcp", name: "X", runs: X_MCP_ADDRESS })).toContain(
+      "X cannot be connected in this version of the app.",
+    );
+    expect(titles()).toEqual([]);
+    await end();
   });
 });

@@ -3,6 +3,7 @@ import { canReplaceSeal } from "@shared/secretSeal";
 import type { FreshAuthentication } from "./approvals";
 import type { ProtectedAuthority } from "./authority";
 import { type StandbyFiles, takeoverStart } from "./carriedApprovers";
+import { openLinks } from "./carriedLinks";
 import type { SecretCustody } from "./custody";
 import type { UseJournal } from "./journal";
 import type { RecoveryRestore } from "./protected";
@@ -11,6 +12,7 @@ import {
   openRecovery,
   type RecoveryContents,
   type RecoveryFiles,
+  withLinks,
 } from "./recoveryArchive";
 import { observeSecretHome } from "./recoveryHome";
 import { openRecoveryHistory, type StagedRecovery, stageRecovery } from "./recoveryStage";
@@ -54,6 +56,13 @@ export async function replaceSecretHome(
     if ("files" in input) {
       contents = openRecovery(input.files.archive, input.files.key);
       if (!contents) return "invalid";
+    }
+    // A copy's links are sealed beside its archive; links that do not open with it refuse the whole file.
+    if (input.operation === "standby" && input.files.links !== undefined) {
+      const links = openLinks(input.files, input.files.links);
+      const whole = contents && links && withLinks(contents, links);
+      if (!whole) return "invalid";
+      contents = whole;
     }
     const standby =
       input.operation === "standby"

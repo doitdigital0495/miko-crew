@@ -1,4 +1,4 @@
-import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { type FileHandle, open } from "node:fs/promises";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
@@ -490,6 +490,87 @@ describe("a placed task's kept answers", () => {
       report("report-at", 5),
       report("report-after", 7),
     ]);
+  });
+
+  // The home held every live task's kept answers in memory, over 400 MB of
+  // them; an answer now stays in its file until its call is asked again.
+  it("answers a call asked again from its file, whichever way that file was left", async () => {
+    const dir = scratchDir("placed-ledger-");
+    const calls = join(dir, "calls.jsonl");
+    const read: CallLine = {
+      callId: 'read "footer"\n',
+      channel: "miko:work:tasks",
+      after: 5,
+      // It names another call the way its own line does, and is longer than one read of the file.
+      answer: { callId: answered.callId, text: "Naïve résumé — ✓ ".repeat(80_000) },
+    };
+    const report: CallLine = {
+      callId: "report-1",
+      channel: "miko:work:report",
+      after: 6,
+      answer: null,
+      report: { text: "The footer holds.", summary: "Held." },
+    };
+    writeFileSync(calls, `${JSON.stringify(refused)}\n{"callId":"cut","chan`);
+    const ledger = new PlacedLedger(dir);
+    for (const line of [read, answered, report]) await ledger.keep(line);
+    // Another run kept one more, and a stop cut that line's newline alone.
+    appendFileSync(calls, JSON.stringify({ ...report, callId: "report-2" }));
+    for (const each of [ledger, new PlacedLedger(dir)]) {
+      expect(await each.answered(read.callId)).toEqual(read);
+      // Kept twice, a call has its newest answer.
+      expect(await each.answered(answered.callId)).toEqual(answered);
+      expect(await each.answered(report.callId)).toEqual(report);
+      expect(each.answered("cut")).toBeUndefined();
+    }
+    expect(await new PlacedLedger(dir).answered("report-2")).toEqual({
+      ...report,
+      callId: "report-2",
+    });
+    // Only its file holds an answer: what the file says now is what a call gets.
+    const cleared = { ...answered, answer: { ok: false } };
+    writeFileSync(calls, `${JSON.stringify(cleared)}\n`);
+    expect(await ledger.answered(answered.callId)).toEqual(cleared);
+  });
+
+  const reported: CallLine = {
+    callId: "report-kept",
+    channel: "miko:work:report",
+    after: 3,
+    answer: null,
+    report: { text: "The footer holds." },
+  };
+
+  // A restart here gives an unfinished turn its reports again (docs/helper.md, "Work requests").
+  it("finds each report's newest answer among the other answers, however long its line", () => {
+    const dir = scratchDir("placed-ledger-");
+    const calls = join(dir, "calls.jsonl");
+    // Longer than one piece of the file, with characters of more than one byte.
+    const long: CallLine = {
+      ...reported,
+      callId: "report-long",
+      report: { text: "Naïve résumé — ✓ ".repeat(80_000) },
+    };
+    const again: CallLine = { ...reported, after: 9 };
+    // Another call whose answer says the word a report is found by.
+    const mentions: CallLine = { ...answered, answer: { kind: "report", report: "weekly" } };
+    writeFileSync(
+      calls,
+      [reported, mentions, long, again].map((line) => `${JSON.stringify(line)}\n`).join(""),
+    );
+    expect(new PlacedLedger(dir).reports(0)).toEqual([again, long]);
+  });
+
+  // Read as never answered, the call would be done a second time.
+  it("fails a call it knows it answered when its file no longer holds the answer", async () => {
+    const dir = scratchDir("placed-ledger-");
+    const ledger = new PlacedLedger(dir);
+    await ledger.keep(answered);
+    rmSync(join(dir, "calls.jsonl"));
+    await expect(ledger.answered(answered.callId)).rejects.toThrow(
+      "was kept but can no longer be read",
+    );
+    expect(ledger.answered("never-asked")).toBeUndefined();
   });
 });
 

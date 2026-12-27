@@ -17,6 +17,9 @@ export const GUARD_NOTE_KEYS = [
   "tempRemoved",
   "tempKept",
   "tempPending",
+  // The same two for a folder a move left behind.
+  "leftTempRemoved",
+  "leftTempKept",
   // A closed task's other files, which another computer reports again after
   // the home restarts (`ClosedTaskFiles`).
   "keptFiles",

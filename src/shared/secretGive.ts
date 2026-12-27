@@ -40,6 +40,13 @@ export const SECRET_GIVE_WORDS = {
   get stays() {
     return m.secretsGiveStays();
   },
+  /** What the press covers beyond the value given now: every later value of the secret. */
+  get later() {
+    return m.secretsGiveLaterValues();
+  },
+  /** On the Replace form, before Save: the connections the new value goes on to. */
+  replaceGoesTo: (connections: readonly string[]) =>
+    m.secretsGiveReplaceGoesTo({ connections: formatList(connections) }),
   /** What the press keeps, one line each; none when nothing is allowed for good on the connection. */
   staysLines: (keeps: {
     readonly actions: readonly string[];

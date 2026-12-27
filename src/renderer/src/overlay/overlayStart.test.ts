@@ -19,6 +19,10 @@ afterEach(() => {
 it("shows the first mate working when the overlay opens during its turn", async () => {
   const quiet = () => () => {};
   vi.stubGlobal("window", {
+    // The card stack check, Miko's own, starts with the store.
+    setInterval: () => 0,
+    clearInterval: () => {},
+    addEventListener: () => {},
     mikocrew: {
       app: { onPresence: quiet, presence: async () => ({ away: false, watched: false }) },
       devices: { onThisMac: quiet, thisMac: async () => ({ role: "home", left: null }) },

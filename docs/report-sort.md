@@ -17,7 +17,22 @@ the caps and the ready sweep),
 and `ReportSorting.sortReport` (`src/core/orchestrator/reportSorting.ts`,
 called from `CrewTurns` in `crewTurns.ts`),
 which composes them.
-Tests: `reportSort.test.ts` (the table), `carefulReview.test.ts` ("Careful work committed with no review open"), `crewTurns.whoseTurn.test.ts` ("the whose-turn rule at the report's call site"), `idleLadder.test.ts`, `idleLadder.waits.test.ts`, `idleLadder.reminders.test.ts` and `idleLadder.served.test.ts` ("the idle ladder"), `core.boot.test.ts` ("the idle ladder across a restart"), `tests/e2e/report-sort.spec.ts`, `tests/e2e/careful-check-back.spec.ts` (a Careful builder's check-back reports, the crew status the first mate reads beside them, and the review its next plain report starts), `tests/e2e/idle-ladder.spec.ts`, `tests/e2e/relayed-decision.spec.ts`, `tests/e2e/sequences.spec.ts`, `tests/e2e/sequences-claude.spec.ts`.
+Tests:
+`reportSort.test.ts` (the table),
+`carefulReview.test.ts` ("Careful work committed with no review open"),
+`crewTurns.whoseTurn.test.ts` ("the whose-turn rule at the report's call site"),
+`idleLadder.test.ts`,
+`idleLadder.waits.test.ts`,
+`idleLadder.reminders.test.ts` and `idleLadder.served.test.ts` ("the idle ladder"),
+`core.boot.test.ts` ("the idle ladder across a restart"),
+`tests/e2e/report-sort.spec.ts`,
+`tests/e2e/careful-check-back.spec.ts` (a Careful builder's check-back reports,
+the crew status the first mate reads beside them,
+and the review its next plain report starts),
+`tests/e2e/idle-ladder.spec.ts`,
+`tests/e2e/relayed-decision.spec.ts`,
+`tests/e2e/sequences.spec.ts`,
+`tests/e2e/sequences-claude.spec.ts`.
 
 A report is sorted from typed state the host already holds, never by a second model reading its prose.
 The question is whose turn it is now.
@@ -224,7 +239,29 @@ Not knowing is kept on the record, as the rule's name, and never makes a report 
 
 A review task's events go through the review owner, which delivers routine findings and pass handoffs directly and wakes the first mate for decisions, blocked verdicts and failed handoffs: they are never sorted, so they record nothing here either.
 The host returns a builder's changed head, evidence revision or validation state to the same reviewer before the ordinary sort, once per version: a report that names a check-back, or a turn's closing text while a row 3 witness moves, returns nothing at any version, and the next report without one returns the newest version.
-After a findings verdict, a report with nothing changed since that verdict returns too, once per verdict, as the builder's answer at the same version, such as a dispute or a fix only the first mate can route (`Reviews.answerReturn`, INF-9867): a report that names a check-back, or a turn's closing text, while a row 3 witness moves does not, as row 0c's exception reads (a check-back sets the task's at-time gate, so a report naming one never returns), nor one made while the decision is the captain's: that verdict holds an ask-user finding (from the verdict on, so a report landing before the reviewer's card turn is not read early), the reviewer's own question card is up, or the builder's merge card is, or the captain's merge click came after that verdict, or the builder closed, as after the captain's words stop the review and the merge click takes the card down, read from the builder's record as it stands once the host has read the branch for the reviewer, so a click landing during that read counts too (an override alone does not stop the return, since its words may pass only holds the review never touches); its wake says the next decision is the captain's and asks the first mate not to steer the reviewer with it.
+After a findings verdict,
+a report with nothing changed since that verdict returns too,
+once per verdict,
+as the builder's answer at the same version,
+such as a dispute or a fix only the first mate can route (`Reviews.answerReturn`,
+INF-9867):
+a report that names a check-back,
+or a turn's closing text,
+while a row 3 witness moves does not,
+as row 0c's exception reads (a check-back sets the task's at-time gate,
+so a report naming one never returns),
+nor one made while the decision is the captain's:
+that verdict holds an ask-user finding (from the verdict on,
+so a report landing before the reviewer's card turn is not read early),
+the reviewer's own question card is up,
+or the builder's merge card is,
+or the captain's merge click came after that verdict,
+or the builder closed,
+as after the captain's words stop the review and the merge click takes the card down,
+read from the builder's record as it stands once the host has read the branch for the reviewer,
+so a click landing during that read counts too (an override alone does not stop the return,
+since its words may pass only holds the review never touches);
+its wake says the next decision is the captain's and asks the first mate not to steer the reviewer with it.
 A later report against the same verdict is not returned, nor is one the builder wrote before that verdict's findings reached it, which answers none of them.
 The report wake says which it was (`returned` on its `review`):
 returned,
@@ -256,11 +293,32 @@ A check-back counts on its own, as it does for the open review's return, since i
 When another row still wakes on such a report, such as `needs_firstmate` beside its check-back, the wake says the builder is not done with that version and asks the first mate to start no review until that next report (`held` on its `carefulUnreviewed`).
 Unread proof is the exception: row 0d wakes on a check-back report too and asks for the review that reads the proof, so that wake keeps the plain words that ask for the review.
 A Careful builder's report call reads the version its branch holds commits of its own at (`ReportIntake.noteCommittedVersion`: commits not yet on the default branch, at the commit its working copy has checked out, after carrying a passed review to it when it is the same change, as publication does) once the report counts, before the turn ends, so the sort at the turn's end stays synchronous; the version is kept on the crewmate's runtime only, so a restart forgets it until the next report, and a review started or a verdict recorded since that read leaves the kept version owing nothing until the next report reads it again.
-Row 0e also owes a review for an exact effect asked at the builder's version, even where a pass carried from an earlier version covers it or the branch holds no commits of its own, as a release's does (INF-15068): only a review at that version clears the effect, so the captain's card, their click and its start stay refused until one does (`docs/delivery-rigor.md`, "Visible validation effects").
-A review started or a verdict recorded since the newest such effect was asked has read it, so it owes nothing more until the builder asks again; an open review gets the builder's report returned with the effect to clear instead (`Reviews.returnToReview`).
-The crew status names the same wait on the builder's row: `waiting for its Careful review: committed at <sha>, no review open and no pass covering it`, or `waiting for its Careful review: exact effect <id> asked at <sha>, which only a review at that version clears, and no review open` (`IdleLadder.carefulUnreviewed`).
-While the builder's newest report said its work still runs, as row 0e reads it, the line says `not ready for its Careful review yet` instead, that the builder is not done with that version, and to start no review until its next report without a check-back (`carefulReviewStatus`, INF-11989).
-The crewmate's runtime keeps that reading (`workRuns`): set when a report call counts, before any relay wakes the first mate, and again at the turn's end, where closing text while a row 3 witness moves counts; in memory only, as the committed version is.
+Row 0e also owes a review for an exact effect asked at the builder's version,
+even where a pass carried from an earlier version covers it or the branch holds no commits of its own,
+as a release's does (INF-15068):
+only a review at that version clears the effect,
+so the captain's card,
+their click and its start stay refused until one does (`docs/delivery-rigor.md`,
+"Visible validation effects").
+A review started or a verdict recorded since the newest such effect was asked has read it,
+so it owes nothing more until the builder asks again;
+an open review gets the builder's report returned with the effect to clear instead (`Reviews.returnToReview`).
+The crew status names the same wait on the builder's row:
+`waiting for its Careful review: committed at <sha>, no review open and no pass covering it`,
+or `waiting for its Careful review: exact effect <id> asked at <sha>, which only a review at that version clears, and no review open` (`IdleLadder.carefulUnreviewed`).
+While the builder's newest report said its work still runs,
+as row 0e reads it,
+the line says `not ready for its Careful review yet` instead,
+that the builder is not done with that version,
+and to start no review until its next report without a check-back (`carefulReviewStatus`,
+INF-11989).
+The crewmate's runtime keeps that reading (`workRuns`):
+set when a report call counts,
+before any relay wakes the first mate,
+and again at the turn's end,
+where closing text while a row 3 witness moves counts;
+in memory only,
+as the committed version is.
 Unread proof keeps the plain line, as its wake keeps the plain words.
 Row 0e sits below row 0d, which asks for the same review with the proof named, and above an open card, as row 0d does.
 An independent repair assessment's report is not sorted at all: it is the host's own verdict on a kept merge (FI3-663, `docs/delivery-rigor.md`), and the host reads it and closes the assessment.
@@ -282,7 +340,14 @@ Row 4r sits after every owner the table reads: an open captain card, a running j
 A row above it that wakes the first mate on its own, such as the gate's row 4, carries the same stall facts on its wake.
 A crewmate's own check-back owns its wait, with or without a job running (INF-7775 part B): a crewmate that waits for time to pass names it as `check_back` and the app's timer wakes it, so it keeps no background sleep, and no Claude client, alive only to be woken.
 With nothing running, the check-back counts as a timed wait (row 3) for `JOB_BOUND_MS` from when it was set, as a sleep counts as a job, and no longer (`checkBackPastBound`, `jobWakes.ts`); the sort and the ladder's witnesses read that one rule.
-Past the bound, one wake names the check-back to the first mate (`check-back-bound`, under `rule:job-bound`), once per check-back even across a restart, and the ladder climbs from its first rung; a turn that starts, such as the ladder's nudge, clears the check-back as any turn but a quiet look or a priority notice's does ("The quiet look" and "The priority notice" below).
+Past the bound,
+one wake names the check-back to the first mate (`check-back-bound`,
+under `rule:job-bound`),
+once per check-back even across a restart,
+and the ladder climbs from its first rung;
+a turn that starts,
+such as the ladder's nudge,
+clears the check-back as any turn but a quiet look or a priority notice's does ("The quiet look" and "The priority notice" below).
 If it still stands at its time, the sweep ends it with one `timed-wait-over` steer that restarts the idle episode, as for a check-back on a running job; a due check-back is never past its bound, so the ladder's reconcile, which runs before the sweep on each tick, leaves it for that steer rather than nudging.
 The report tool's `check_back` words and the report's reply say the app wakes the crewmate then and that it starts no background sleep to wait, one rule for Pi and Claude crewmates.
 `claudeTimedWait.live.test.ts` (opt-in, `INFINITARY_CLAUDE_TIMED_WAIT_LIVE=1`) holds that a real Claude crewmate served those words waits by `check_back` with no sleep, lets its client go, and carries on at the app's wake with its conversation read from the cache.
@@ -308,7 +373,10 @@ The first mate asks the captain only after every remaining viable way needs that
 When the same wait stays stuck after the idle ladder's two wakes, the ladder's last rung raises the host's stall card as for any idle task (F1, "Keep the card for you after the last wake"; "The idle ladder" below).
 The card keeps the question it already asks - a declared captain wait's, or none - and adds what the task still waits on: the newest report's work-wait observation.
 Beside it the card counts the attempts the first mate recorded as verdicts since that report and quotes the latest; an older verdict is not an attempt at it.
-Work that resolved or has an owner gets no card: a new turn ends the episode (a quiet look or a priority notice's turn is no new turn here, "The quiet look" and "The priority notice" below), and any witness above keeps the ladder from climbing.
+Work that resolved or has an owner gets no card:
+a new turn ends the episode (a quiet look or a priority notice's turn is no new turn here,
+"The quiet look" and "The priority notice" below),
+and any witness above keeps the ladder from climbing.
 
 A crewmate blocked only by its own host record or a merged host fix absent from the running app files a takeover rather than polling for an alpha.
 A takeover's title begins `Take over:`, distinct from a must-merge-first `Continue:` filing (F2).
@@ -332,7 +400,12 @@ While a Claude crewmate waits for a wake the app times, the host sends it one qu
   A wait on an event the app does not time gets no look.
 - A look is due on the 60-second tick (`CrewWatch.sendQuietLooks`) from 50 to under 58 minutes after the conversation's last request began, when Claude served that request and the conversation's newest cache write was the one-hour lifetime (`quietLookDue`).
   The usage ledger keeps both per row, `cache_lifetime` from the provider's own split of its cache writes and `request_started_at` from when the home heard the request begin (`docs/claude-client.md`, "The prompt cache's lifetime"), so a task on a computer that runs work is decided at the home from the rows its events record there.
-  A decision question asked about the task, such as an action review or Check existing tasks reading its tags, is booked under the task's id too, and can land after the conversation's last request; its row names the question (`question`), so the look reads past it to the conversation's own rows (`UsageStore.cacheReadings`).
+  A decision question asked about the task,
+  such as an action review or Check existing tasks reading its tags,
+  is booked under the task's id too,
+  and can land after the conversation's last request;
+  its row names the question (`question`),
+  so the look reads past it to the conversation's own rows (`UsageStore.cacheReadings`).
 - No look goes after a five-minute write, on any other seat, or while a turn or continuation runs, a steer is parked, a row waits on its lane, or the task is not work, sits in the backlog, bypasses supervision, its lane is held (`CrewFacts.laneHeld`: a cost limit, an account, a move, an update or a computer out of reach), or its approved builder rests (`CrewFacts.laneRest`).
 - Looks rest after four in a row with no other turn among them (`LOOKS_IN_A_ROW`), or after a look whose first request read under half its input from the cache or wrote the five-minute lifetime, until a turn of another kind; each ledger row of a look names its lane row (`quiet_look`), so a restart counts the same run.
 - The look goes once per request it keeps (`quietLookOnce`) as the supervisor's steer, which records no `steered` event (`CrewSteer.recordSteer`): nothing shows on the task's timeline and the idle ladder never reads it as the first mate acting.
@@ -347,25 +420,55 @@ A report in a look, or another row its turn read, makes it an ordinary turn, whi
 
 ## The priority notice
 
-A change of a started task's priority reaches its crewmate once, as a `task-priority-changed` row naming the old and the new level (`src/core/orchestrator/priorityNotice.ts`, INF-17214), so it can act on it, such as asking again for a check that still waits its turn.
-`update_task` is the one path that changes it, and `CrewSupervisor.notePriority` queues the notice in that edit's own transaction; an edit that leaves the priority as it was, a task not yet started and a closed one queue none.
+A change of a started task's priority reaches its crewmate once,
+as a `task-priority-changed` row naming the old and the new level (`src/core/orchestrator/priorityNotice.ts`,
+INF-17214),
+so it can act on it,
+such as asking again for a check that still waits its turn.
+`update_task` is the one path that changes it,
+and `CrewSupervisor.notePriority` queues the notice in that edit's own transaction;
+an edit that leaves the priority as it was,
+a task not yet started and a closed one queue none.
 
 - **One notice.**
   Changes made before the crewmate reads the notice fold into it: it goes from the level the crewmate last read to the latest one, and a change back to that level takes it off the lane.
-  A notice is read once its crewmate's conversation took its words in (`input_read`), however that turn ends, and its row keeps that (`markNoticesRead`); one whose turn failed or was cut before that is still unread and folds with any change made meanwhile before the next delivery (`foldPriorityNotices`).
-  A read notice is never rewritten: a later change, a change back included, goes as a notice of its own from the level read, and a read one still waiting for its retry waits behind it (`withoutOlderNotices`): it leaves the lane once the new one's turn ends (`dropOlderNotices`), and gets its retry when a change back takes the new one off first.
-  On a lane held as stuck or after a crash ("A turn the app stops under twice" in `docs/inbox.md`), a notice that carries the hold stays through a change back until the hold is answered, and then goes unsaid.
+  A notice is read once its crewmate's conversation took its words in (`input_read`),
+  however that turn ends,
+  and its row keeps that (`markNoticesRead`);
+  one whose turn failed or was cut before that is still unread and folds with any change made meanwhile before the next delivery (`foldPriorityNotices`).
+  A read notice is never rewritten:
+  a later change,
+  a change back included,
+  goes as a notice of its own from the level read,
+  and a read one still waiting for its retry waits behind it (`withoutOlderNotices`):
+  it leaves the lane once the new one's turn ends (`dropOlderNotices`),
+  and gets its retry when a change back takes the new one off first.
+  On a lane held as stuck or after a crash ("A turn the app stops under twice" in `docs/inbox.md`),
+  a notice that carries the hold stays through a change back until the hold is answered,
+  and then goes unsaid.
 - **Between turns.**
   A running turn is never steered with it, since a steer cannot be taken back or rewritten: a crewmate at work reads it as its turn ends, and an idle one at once.
   A started task in the backlog reads it with its Start.
 - **The wait stays.**
-  A turn that reads only this notice, or this one beside notices that could not start a turn alone (`isStandingNotice`), leaves the task as it was, as a quiet look does: its idle episode and rungs, its check-back and the gate that times it, and what its last report declared.
+  A turn that reads only this notice,
+  or this one beside notices that could not start a turn alone (`isStandingNotice`),
+  leaves the task as it was,
+  as a quiet look does:
+  its idle episode and rungs,
+  its check-back and the gate that times it,
+  and what its last report declared.
   Its closing words are no report.
   A report in it, or any other row its turn read, makes it an ordinary turn.
 - **Never dropped.**
   Unlike a look, a notice its provider failed goes again by the ordinary retry, and one an update paused goes back to the lane and is read in a quiet turn of its own.
 
-`priorityNotice.crew.test.ts` holds it under a real supervisor through `update_task`, `priorityNotice.bounded.test.ts` checks what the crewmate is told over every order of up to six changes, turns, reads, failures and cuts, with the held words of the honest retry and the crash hold, and `tests/e2e/priority-notice.spec.ts` reads what a waiting crewmate's model is sent in the running app.
+`priorityNotice.crew.test.ts` holds it under a real supervisor through `update_task`,
+`priorityNotice.bounded.test.ts` checks what the crewmate is told over every order of up to six changes,
+turns,
+reads,
+failures and cuts,
+with the held words of the honest retry and the crash hold,
+and `tests/e2e/priority-notice.spec.ts` reads what a waiting crewmate's model is sent in the running app.
 
 ## The idle ladder
 
@@ -375,16 +478,31 @@ The ladder is the same question asked of every idle crewmate on every tick, what
 The only trigger anywhere is the absence of a witness.
 
 **One durable clock per task.**
-`TaskService` (the one writer) keeps `idle_since` on the record: set at every idle boundary (a turn ending clean or failed, a resume that went idle), cleared when a turn other than a quiet look or a priority notice's starts.
+`TaskService` (the one writer) keeps `idle_since` on the record:
+set at every idle boundary (a turn ending clean or failed,
+a resume that went idle),
+cleared when a turn other than a quiet look or a priority notice's starts.
 Beside it `recovery_rung` (0 none, 1 nudged, 2 woken, 3 card raised), `recovery_count` (wakes sent) and `recovery_at` (when the ladder last acted).
-A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started, which is the ladder acting (the steer is recorded as the supervisor's, and `onlyLadderSteers` reads that off the timeline), and a quiet look or a turn that reads only a priority notice, which leave the task as it was ("The quiet look" and "The priority notice" above).
-That turn stays the ladder's when it also carries a priority notice, or a policy, override, allowance or kept-copy notice, which could not have started a turn alone (`leavesTaskAsItWas`), so the steps go on climbing behind it.
+A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started,
+which is the ladder acting (the steer is recorded as the supervisor's,
+and `onlyLadderSteers` reads that off the timeline),
+and a quiet look or a turn that reads only a priority notice,
+which leave the task as it was ("The quiet look" and "The priority notice" above).
+That turn stays the ladder's when it also carries a priority notice,
+or a policy,
+override,
+allowance or kept-copy notice,
+which could not have started a turn alone (`leavesTaskAsItWas`),
+so the steps go on climbing behind it.
 A report, a chat message, a restart or a wall-clock jump does not reset it.
 
 **One reconciler, one order.**
 The tick and every idle boundary call `CrewWatch.reconcileIdle` over every live idle record, with or without a runtime.
 The boot sweep runs the same pass a page of tasks per turn of the main thread (`CrewWatch.reconcileIdleInTurns`; both in `src/core/orchestrator/idlePass.ts`).
-A pass writes the idle clocks it starts in one commit as it ends, since no other task's reconcile reads them: the boot sweep after a quit starts one per idle task, and one commit each ran every task-change listener once per task (INF-15928).
+A pass writes the idle clocks it starts in one commit as it ends,
+since no other task's reconcile reads them:
+the boot sweep after a quit starts one per idle task,
+and one commit each ran every task-change listener once per task (INF-15928).
 The order is the rule's own:
 
 1. Closed: nothing.
@@ -400,8 +518,24 @@ The order is the rule's own:
 4. A card with actions is up on the task - a crewmate's, a first mate's, or a host card such as the crewmate's sign-in card, which carries its task (`cardWord` counts any card with actions, whoever wrote it; every such card places the `captain` gate, `docs/card-authoring.md`): the captain's turn, nothing.
    Such a task gets no nudge, no wake and no timer however long it stays (FI3-81 "Leave as is").
    So does a wait its crewmate declared while any card of the task, a note included, is up (FI3-435), and work its crewmate declared finished while a card of its own is up (INF-731), or with none once the first mate acted on it (INF-1428): a nudge would ask a crewmate with nothing left to do.
-   So does a task with a card put off until a task closes, a time, an Automation event or the captain's word, by the captain's Not until click or by its author's reply on the captain's words (`putOff`, INF-3846, INF-13176): an Automation rule raises the card again then, so the task is stopped by the captain and nothing nudges or wakes for it, unless the task a close put-off awaits is one nobody has started, which counts as a wait on unstarted work (`waitsOnUnstarted`).
-   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`): a check-back its crewmate reports, a steer that carried no put-off card's choice or reply (the host's steer after a turn that ended with its job still running included), or another lane row reaching the task, such as a job's end or a batch's or pull request's news, which the put-off keeps (`PutOffs.noteRowsOut`, from `CrewTurns.deliverRows`); a standing or priority notice moves nothing.
+   So does a task with a card put off until a task closes,
+   a time,
+   an Automation event or the captain's word,
+   by the captain's Not until click or by its author's reply on the captain's words (`putOff`,
+   INF-3846,
+   INF-13176):
+   an Automation rule raises the card again then,
+   so the task is stopped by the captain and nothing nudges or wakes for it,
+   unless the task a close put-off awaits is one nobody has started,
+   which counts as a wait on unstarted work (`waitsOnUnstarted`).
+   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`):
+   a check-back its crewmate reports,
+   a steer that carried no put-off card's choice or reply (the host's steer after a turn that ended with its job still running included),
+   or another lane row reaching the task,
+   such as a job's end or a batch's or pull request's news,
+   which the put-off keeps (`PutOffs.noteRowsOut`,
+   from `CrewTurns.deliverRows`);
+   a standing or priority notice moves nothing.
    From then the ladder, its job and check-back bounds and the report's sort read the task as if nothing were put off, a close put-off's awaited task no longer counting among its waits, while the card still comes back at its moment; the turn that only hears the choice moves nothing.
    So does a task whose waits end only in work the captain stopped (`waitsOnStopped`, INF-6853), unless the first mate owes the captain a card for it (`captainGateOwed`).
    So does a task whose own browser is in the captain's hands - paused for the captain's help, being taken, or the captain's (`browserWithCaptain`, counted in `decisionCardOpen`; `docs/task-browser.md`, "Taking control"): the captain's Return control is the crewmate's one wake, so the card behind it may already be answered.
@@ -410,7 +544,16 @@ The order is the rule's own:
    The batch or the host merges it from there, and a send-back, a failed batch of one, a removal the host made from its queue, a failed check or, while the Pull request comments runbook is on, a reviewer's changes request wakes its crewmate with its own words; a version taken out on purpose wakes only the first mate, once per version; otherwise the captain is told.
    Its builder rests (`CrewSessions.restBuilder`, from the ladder's reconcile at each idle boundary): the conversation ends, the task's timeline says so once, and the task stays open and idle with its branch, working copy, saved conversation, approval, story and reviews; nothing ends while a turn runs, a background job of its own still runs (it may still move the approved version, as a send-back's repair committed in the background does, and its end is the next turn of the conversation the record names), a lane row is due or in flight, a settle or hand-over holds the task, its lane is held, the captain stopped it, or it waits in the backlog.
    While it rests with no conversation open, a host notice that asks nothing of it goes to the timeline once and leaves the lane, opening nothing (`CrewFacts.keepRestingQuiet`, `quietWhileResting`): the merge-line notice, checks still running at a version an approval covers, a refused merge whose approval still waits on one of these, a batch trial that did not start, an ended base approval, a closed dependency, a passed run, a job's bound, and a cancelled batch rebuild.
-   Every other host row - a failed check or any other kind - opens a fresh repair conversation at Normal, except a row answering the rested conversation's own work, such as the end of a background job of its own (its exit, or one an app quit, crash or client end cut off), or a priority notice, which reopens it (`OWN_WORK_ROWS`); the captain's words bring back the builder's own and the first mate's the one that worked last (`docs/forge.md`, "A repair of an approved change"), and once the version moves or the approval ends every row goes as before.
+   Every other host row - a failed check or any other kind - opens a fresh repair conversation at Normal,
+   except a row answering the rested conversation's own work,
+   such as the end of a background job of its own (its exit,
+   or one an app quit,
+   crash or client end cut off),
+   or a priority notice,
+   which reopens it (`OWN_WORK_ROWS`);
+   the captain's words bring back the builder's own and the first mate's the one that worked last (`docs/forge.md`,
+   "A repair of an approved change"),
+   and once the version moves or the approval ends every row goes as before.
    A checks wait is read again on the kept merge's own timer, so the change merges once its checks pass; checks still running when the check watch stops at its bound wake the first mate once for that version instead of the builder (`longChecksWake`).
    The ladder tells a crewmate whose conversation is still open of a line's wait once, in the nudge's place (`merge-line`, `tellMergeLine`); a resting one hears nothing, and no stalled line goes on its crew entry.
    An approval waiting on anything else, a failed check included, is not this witness: its crewmate is nudged and the ladder climbs as for any idle crewmate.
@@ -530,9 +673,19 @@ The rows it reads are read on the database thread first (`docs/task-record.md`, 
 Past it, one wake names the job's command (`rule:job-bound`), once per job even across a restart (`docs/inbox.md`, "Once per fact"), and the job stops counting, so the ladder climbs from its first rung.
 Nothing kills the job - the bound demands inspection, never an automatic kill.
 The job registry exposes the oldest running job per owner (`JobManager.oldestRunningJob`).
-The home also considers the oldest declared run in a task's fresh heavy-run line, whether waiting or running; while the task has one, its bound counts that run rather than the older shell or client job that declared it and wraps it.
-While a run of the task waits in its line, no job of the task gets this wake, though the task stops counting as moving all the same: its computer's line wake tells the first mate when the task could move (`docs/heavy-runs.md`, "Capacity and pressure").
-A waiting run counts from when it joined the line, and a running one from when the line admitted it, so its wake means it held the line past the bound; both use the elapsed age on the computer that owns the line rather than comparing the two computers' clocks.
+The home also considers the oldest declared run in a task's fresh heavy-run line,
+whether waiting or running;
+while the task has one,
+its bound counts that run rather than the older shell or client job that declared it and wraps it.
+While a run of the task waits in its line,
+no job of the task gets this wake,
+though the task stops counting as moving all the same:
+its computer's line wake tells the first mate when the task could move (`docs/heavy-runs.md`,
+"Capacity and pressure").
+A waiting run counts from when it joined the line,
+and a running one from when the line admitted it,
+so its wake means it held the line past the bound;
+both use the elapsed age on the computer that owns the line rather than comparing the two computers' clocks.
 A bound wake for a declared run names the hold, so a new age sample cannot repeat it.
 
 **A check-back on a running job** (INF-1244): a silent job counts as moving for its whole bound, so a crewmate whose turn ends with one running names when it looks again.
@@ -565,7 +718,11 @@ So the first mate reads durations rather than guessing them; a job whose heavy r
 A job this Mac cannot see is named as its runner names it: a computer that runs work names its Pi shell's oldest job with the count (`docs/helper.md`), and work no one named is a Claude client's here or that computer's by name (`unnamedBackgroundWork`).
 
 **A provider outage is not idleness.**
-A turn the provider failed releases its guidance for the honest retry (`docs/inbox.md`), so the row stays deliverable and the task reads as moving; the retry's own wakes (the first failure, fifteen minutes still down unless the plan's allowance ran out, recovered) are the first mate's news of it.
+A turn the provider failed releases its guidance for the honest retry (`docs/inbox.md`),
+so the row stays deliverable and the task reads as moving;
+the retry's own wakes (the first failure,
+fifteen minutes still down unless the plan's allowance ran out,
+recovered) are the first mate's news of it.
 A lane stuck at its provider is the exception (`docs/inbox.md`, "Stuck at its provider"): its kept rows are not deliverable, so the task reads as idle and the ladder climbs from it while the first mate has not answered its `provider-stuck` wake.
 
 **Nor is a cut-off.**
@@ -601,19 +758,35 @@ Each part is read through its wait's owner ("Who owns a wait", below), the same 
 A part whose wait another task, a timer or a job owns is not read, since that owner's own move wakes whoever comes next; one the captain owns is held for them.
 A wait the first mate owns, or one someone outside ends, is read on, but never reaches the captain.
 
-The first mate's `update_task start_now` of started work in the backlog with a wait not closed done is refused as open work's start is, naming that work (`HostOps.startRefusal`); the captain's own Start still starts it.
+The first mate's `update_task start_now` of started work in the backlog with a wait not closed done is refused as open work's start is,
+naming that work (`HostOps.startRefusal`);
+the captain's own Start still starts it.
 Such a part is begun work when, at its own level or at any level of its live parents above it:
 
 - that parent or another part under it started building work (a task that delivers an answer, `shape.deliverable` `answer`, is not building work, and a dropped part does not count), so a part under a sub-task of begun work is begun too;
 - started work waits on that level through a `blocks` link, or through a put-off of the captain's until that level closes (`docs/card-authoring.md`, "Not until"), directly or through open work that is begun itself; or
 - it started itself and went back to the backlog.
 
-A part whose first start already had a go (`TaskStarts.hadGo`: the captain's Start or queue, the first mate's start, or the start as is) is begun before any walk, whatever its parents' state (INF-16076, part failed-start-nets).
-A start that failed and put it back on request is then read like any begun part: held while it waits on live work, and once that wait closes it stands, so the first mate hears and the captain's card follows as below, even when the plan that filed it has closed.
+A part whose first start already had a go (`TaskStarts.hadGo`:
+the captain's Start or queue,
+the first mate's start,
+or the start as is) is begun before any walk,
+whatever its parents' state (INF-16076,
+part failed-start-nets).
+A start that failed and put it back on request is then read like any begun part:
+held while it waits on live work,
+and once that wait closes it stands,
+so the first mate hears and the captain's card follows as below,
+even when the plan that filed it has closed.
 
 Work the captain stopped is never the reason: a started part or a waiter they parked, or one under a parent they stopped, makes nothing begun.
 
-Ideas filed for later stay exempt: on-request work on its own, or under a task that delivers an answer, is not begun, whatever started above that task - the walk up through live parents ends at a task that delivers an answer, as it ends at a closed parent - unless its own start already had a go.
+Ideas filed for later stay exempt:
+on-request work on its own,
+or under a task that delivers an answer,
+is not begun,
+whatever started above that task - the walk up through live parents ends at a task that delivers an answer,
+as it ends at a closed parent - unless its own start already had a go.
 A crewmate's filing is read anyway until the first mate judges it ("A crew filing nobody judged", below).
 
 Begun work is always in one of three states, and a part in none of them stands still:
@@ -622,50 +795,153 @@ Begun work is always in one of three states, and a part in none of them stands s
 2. Waiting on the captain with a card up: a decision card of the task's that is not the check's own, a first mate decision of its own that names the task in `related` (its decision record, open while the card is up, links to the task; INF-4165 finding 3), a marked saved answer, a declared wait on the captain with a card of the task up, or its browser in the captain's hands.
    A card the captain put aside keeps their turn.
    A card waiting for a merge, an answer or a writer’s close-out does not.
-   A card of the task's, or of a parent above it, put off by the captain's Not until choice or by its author's reply on the captain's words counts too (`putOffsOnTasks`, `PutOffs.onTasks`): the host raises the same card again at its moment, so no wake or card about the work comes before then.
+   A card of the task's,
+   or of a parent above it,
+   put off by the captain's Not until choice or by its author's reply on the captain's words counts too (`putOffsOnTasks`,
+   `PutOffs.onTasks`):
+   the host raises the same card again at its moment,
+   so no wake or card about the work comes before then.
    A put-off is not a stop: work put off is still a reason other work is begun, and the task a close put-off waits for is read as begun through it, as a `blocks` link's is.
 3. Stopped by the captain (`TaskStarts.stoppedByCaptain`): the newest line that stopped or started it is the captain's own move to the backlog or to on-request, or the first mate's record that the captain asked for the wait (`captain_stop` on `update_task`, or on `create_task` when the captain chose to file the work for later, `TaskStarts.declareCaptainStop`); a started task's line counts only from its current stay in the backlog, and a later line that sets its start policy, whoever wrote it, ends the stop.
-   Only the captain's words, or a card choice that says to keep the work waiting, ask for that wait: a Not now or other declines choice with no words of theirs is no pause, since it changes nothing about the part, and every text that tells the first mate when to record `captain_stop` says so (`CAPTAIN_WAIT_WORDS`, `src/core/prompts/captainWait.ts`; #1466).
+   Only the captain's words,
+   or a card choice that says to keep the work waiting,
+   ask for that wait:
+   a Not now or other declines choice with no words of theirs is no pause,
+   since it changes nothing about the part,
+   and every text that tells the first mate when to record `captain_stop` says so (`CAPTAIN_WAIT_WORDS`,
+   `src/core/prompts/captainWait.ts`;
+   #1466).
    The stop and its time both seek the newest qualifying line in the stop-line index, not the full timeline, and timeline compaction never folds such a line (`docs/task-retention.md`).
    A part under a parent the captain stopped is stopped too.
    A part they stopped that is left as its parent's last open part asks them once whether to start it ("The last part the captain stopped", below).
 
 A standing part's stay begins at the newest typed fact that left it standing, read from the record and never stored: its creation, its newest line that stopped or started it (a board move, an edit of its start policy, the first mate's record of a captain stop, or a failed start that put it back on request), its move to the backlog, the close of the last work it waited on, and the start of the work that made it begun or the moment a put-off that made it begun was kept.
 The end of another card about it, a first mate question naming it included, begins no new stay: an answer that left it waiting changed nothing about the part, so the wake and card that stay already had do not come back (#1001); it only restarts the settle time, so the first mate's turn on that answer is never raced.
-Once it has stood for `STALL_WAKE_MS`, counted from the newer of its stay's start and the end of another card about it, and no news about it waits on the first mate's lane, the first mate gets a typed `next-move` wake (`rule:next-move-wake`), the first once per stay (`docs/inbox.md`, "Once per fact"), naming why it is begun, telling it to read the task's history for a pause the captain asked for in words or by such a card choice and record that stop, and otherwise only the moves the tools take for its state (INF-15889's plan, part wait-owner): a start; a `link_tasks` blocks link from the task whose close ends its wait, which on open work is `update_task` `start_policy` when-ready with `blocked_by` naming that task in the same call; a close when it is no longer needed, which is `update_task` drop with `replaced_by` on open work and, since a drop is refused on started work, `settle_task` done why `carried_on` or discard there; and a card to the captain naming it in `task_id` only when the captain owns the wait.
-Started work in the backlog whose wait was on work that closed without finishing names that work (`dropped`), since no close will end that wait and its start stays refused while that edge stands: the wake names moving the wait onto the work's carrier with a `link_tasks` replaced-by link, or removing the dead edge.
-When started work in the backlog stands again because the last work it waited on closed done, its wake names that work (`cleared`) and says that `update_task start_now` with reason naming that close starts it, which its line records as the reason (#357's "first mate citing your words or a cleared reason"); the backlog's own news of the close reaches the first mate only once per stay (`docs/task-board.md`, "A started task in the backlog").
+Once it has stood for `STALL_WAKE_MS`,
+counted from the newer of its stay's start and the end of another card about it,
+and no news about it waits on the first mate's lane,
+the first mate gets a typed `next-move` wake (`rule:next-move-wake`),
+the first once per stay (`docs/inbox.md`,
+"Once per fact"),
+naming why it is begun,
+telling it to read the task's history for a pause the captain asked for in words or by such a card choice and record that stop,
+and otherwise only the moves the tools take for its state (INF-15889's plan,
+part wait-owner):
+a start;
+a `link_tasks` blocks link from the task whose close ends its wait,
+which on open work is `update_task` `start_policy` when-ready with `blocked_by` naming that task in the same call;
+a close when it is no longer needed,
+which is `update_task` drop with `replaced_by` on open work and,
+since a drop is refused on started work,
+`settle_task` done why `carried_on` or discard there;
+and a card to the captain naming it in `task_id` only when the captain owns the wait.
+Started work in the backlog whose wait was on work that closed without finishing names that work (`dropped`),
+since no close will end that wait and its start stays refused while that edge stands:
+the wake names moving the wait onto the work's carrier with a `link_tasks` replaced-by link,
+or removing the dead edge.
+When started work in the backlog stands again because the last work it waited on closed done,
+its wake names that work (`cleared`) and says that `update_task start_now` with reason naming that close starts it,
+which its line records as the reason (#357's "first mate citing your words or a cleared reason");
+the backlog's own news of the close reaches the first mate only once per stay (`docs/task-board.md`,
+"A started task in the backlog").
 A part its crew stopped (`docs/task-board.md`, "A stop the crew declared") is not stopped by the captain, so it stands still too: its wake and card name who stopped it, why and until, the wake tells the first mate to start it only on the captain's words or once what it waits for has cleared, and the card says nothing returns to review until it starts.
-The wake leads with the stop's owner: work it waits on, which reaches the wake only once that work closed; the first mate, which does what the stop waits until and starts it naming that; someone outside, which ends the wait before a start naming it; or the captain, the one owner whose wait the wake sends to a card for the captain.
-The wake asks for one outcome (INF-15889's plan, part owner-first): start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question on the first mate's own card naming it in `task_id`, or on the task's crewmate card when one is up (the first mate revises it or steers the crewmate to ask there, since a second card beside a crewmate's is refused), and record which with `update_task` `captain_part` (`TaskStarts.declareCaptainPart`, a note line on the task with ref `captain-part`).
-The tool refuses `captain_part` while no decision card - the first mate's own or the task's crewmate card - asks the captain about the task; while that card is up the captain holds the part, and its close counts as another card's end, so the wakes before it count as answered.
-When a wake goes unanswered for `IDLE_IGNORED_MS` and the part still stands, the first mate is woken again, each wake a once-name of its own (`next-move:<stay>:again:<n>`), with no news about it waiting on its lane between them.
+The wake leads with the stop's owner:
+work it waits on,
+which reaches the wake only once that work closed;
+the first mate,
+which does what the stop waits until and starts it naming that;
+someone outside,
+which ends the wait before a start naming it;
+or the captain,
+the one owner whose wait the wake sends to a card for the captain.
+The wake asks for one outcome (INF-15889's plan,
+part owner-first):
+start it,
+link it,
+settle it,
+or,
+only when the captain alone can give what it needs - a choice,
+consent,
+a sign-in,
+money or a device - put that question on the first mate's own card naming it in `task_id`,
+or on the task's crewmate card when one is up (the first mate revises it or steers the crewmate to ask there,
+since a second card beside a crewmate's is refused),
+and record which with `update_task` `captain_part` (`TaskStarts.declareCaptainPart`,
+a note line on the task with ref `captain-part`).
+The tool refuses `captain_part` while no decision card - the first mate's own or the task's crewmate card - asks the captain about the task;
+while that card is up the captain holds the part,
+and its close counts as another card's end,
+so the wakes before it count as answered.
+When a wake goes unanswered for `IDLE_IGNORED_MS` and the part still stands,
+the first mate is woken again,
+each wake a once-name of its own (`next-move:<stay>:again:<n>`),
+with no news about it waiting on its lane between them.
 A wait the first mate owns is only ever woken this way, each repeat time while it stands, and its wake says so; one someone outside ends is told once a stay.
-Any other part that still stands after `NET_WAKES` (two) unanswered wakes gets one host card, the captain's safety-net answer on the plan: `card-next-move-<task>` (`rule:next-move-card`), saying the first mate was told twice and did not answer; Start it starts the task (host op `start-task`), Leave it only closes the card, and a reply goes to the first mate.
+Any other part that still stands after `NET_WAKES` (two) unanswered wakes gets one host card,
+the captain's safety-net answer on the plan:
+`card-next-move-<task>` (`rule:next-move-card`),
+saying the first mate was told twice and did not answer;
+Start it starts the task (host op `start-task`),
+Leave it only closes the card,
+and a reply goes to the first mate.
 The card's raised line on the task's timeline keeps it to one per stay, so Leave it does not bring it back until a new stay begins; timeline compaction never folds that line, however long the timeline grows (`docs/task-retention.md`).
 A state answers it, never a turn ending: the card comes down at the next pass once the part moves, the captain holds it, the captain stopped it or it closes, unless a reply under it still waits on the first mate.
 
 ### Who owns a wait
 
-INF-15889's plan, part owner-first, on the captain's words that the first mate resolves such gaps itself rather than letting a meaningless decision reach them: a question reaches the captain only when the captain owns the wait.
-One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`), and the next-move check, the idle ladder's third rung and the repeats of the waits on the first mate's go read it; the close refusals count a captain gate as the captain's only while its card holds their turn, as `gateOwner` does (`gateOwnerWords`), while their other gates keep the shared hold reading (`taskHolds`), and the start refusals read its chain end (`chainHead`).
+INF-15889's plan,
+part owner-first,
+on the captain's words that the first mate resolves such gaps itself rather than letting a meaningless decision reach them:
+a question reaches the captain only when the captain owns the wait.
+One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`),
+and the next-move check,
+the idle ladder's third rung and the repeats of the waits on the first mate's go read it;
+the close refusals count a captain gate as the captain's only while its card holds their turn,
+as `gateOwner` does (`gateOwnerWords`),
+while their other gates keep the shared hold reading (`taskHolds`),
+and the start refusals read its chain end (`chainHead`).
 Each owner is read in this order:
 
 1. The captain: they stopped it or a parent above it, a card of it asks them, a first mate question names it, they put it off, a marked saved answer waits, or their hands hold its browser.
    Open when-ready work whose every unfiled plan was saved for later is theirs too: an open build on request names the plan as its basis, and only their Start on it files the parts.
    The first mate's go (row 6) is read next, before the waits, since the waits of work that awaits it closed or merged apart.
-2. Another task: it waits on other work (`TaskGraph.waitingOn`), any wait on open work and only a live one in the backlog, since on open work a wait that can never clear has its own wake (`dead-gate`), which reads no started work.
-   The owner names the chain's end (`chainHead`): following the first live wait at each step to a task that waits on none, so a waiter behind a chain is read through to the one task whose move ends every wait behind it (#1250).
-3. A gate's owner (`gateOwner`): a time, an app update or a quota reset on open work is a timer's, which the gate sweep ends; its crewmate's check-back is the job's inside the bound a job has; a captain gate naming a card held from the captain is theirs.
-   On started work outside the backlog, the idle ladder's own work, a check-back past that bound with nothing running has no owner, so the ladder's backstop for it still reaches the captain after the first mate's silence (`checkBackPastBound`, INF-1244); in the backlog a timed gate keeps its owner.
-   Nothing ends a quota-reset gate on started work, and a captain gate naming the host's own next-move or last-part card is the question this reading decides (the ladder gates started work on every decision card about it), so neither has an owner.
+2. Another task:
+   it waits on other work (`TaskGraph.waitingOn`),
+   any wait on open work and only a live one in the backlog,
+   since on open work a wait that can never clear has its own wake (`dead-gate`),
+   which reads no started work.
+   The owner names the chain's end (`chainHead`):
+   following the first live wait at each step to a task that waits on none,
+   so a waiter behind a chain is read through to the one task whose move ends every wait behind it (#1250).
+3. A gate's owner (`gateOwner`):
+   a time,
+   an app update or a quota reset on open work is a timer's,
+   which the gate sweep ends;
+   its crewmate's check-back is the job's inside the bound a job has;
+   a captain gate naming a card held from the captain is theirs.
+   On started work outside the backlog,
+   the idle ladder's own work,
+   a check-back past that bound with nothing running has no owner,
+   so the ladder's backstop for it still reaches the captain after the first mate's silence (`checkBackPastBound`,
+   INF-1244);
+   in the backlog a timed gate keeps its owner.
+   Nothing ends a quota-reset gate on started work,
+   and a captain gate naming the host's own next-move or last-part card is the question this reading decides (the ladder gates started work on every decision card about it),
+   so neither has an owner.
 4. A job running for it inside the job bound (`IdleLadder.jobInBound`), whose exit is news the first mate hears.
 5. Its crew stop's owner (`docs/task-board.md`, "A stop the crew declared"): the first mate, or someone outside.
    A stop naming the captain is not theirs until a card asks them (row 1), so until then it has no owner and the first mate is woken to put the question up.
 6. The first mate: a task assigned to it (`docs/task-graph.md`, "A task assigned to the first mate"; #1799), or open when-ready work that waits for its go (`TaskGraph.awaitsFirstmateGo`).
 
 No owner means nothing will move it until the first mate gives it a move, so the first mate is asked first and the captain only after its silence.
-The waits on the first mate's go have wakes of their own (`carryWaitsOn` in `startWakes.ts`: `nothing-merged`, `tag-projects` and `plan-parts-wait`), and each comes again every `IDLE_IGNORED_MS` while the reader still names the first mate's go and nothing about the task waits on the first mate's lane (`firstmateRepeat`), never as a card; once a card asks the captain, or every plan it waits on was saved for later, it is told no more.
+The waits on the first mate's go have wakes of their own (`carryWaitsOn` in `startWakes.ts`:
+`nothing-merged`,
+`tag-projects` and `plan-parts-wait`),
+and each comes again every `IDLE_IGNORED_MS` while the reader still names the first mate's go and nothing about the task waits on the first mate's lane (`firstmateRepeat`),
+never as a card;
+once a card asks the captain,
+or every plan it waits on was saved for later,
+it is told no more.
 The first mate's start of a waiter behind a chain is refused naming the chain's end and its state, so the start goes to that task (`HostOps.startRefusal`).
 
 ### A crew filing nobody judged
@@ -714,7 +990,9 @@ INF-12070 fix 2 adds approved changes that a newer batch formed without: a kept 
 INF-12323 widens that row to approved work out of the line and the changes in line behind it: a kept merge stopped on its checks wakes no one on its own, so INF-11625's approval and five changes built on it sat out of two batches while no row listed them.
 INF-8221 part 1 adds the tasks assigned to the first mate, such as the after-merge steps a merge left to it, which no wake reports again once their filing or hand-off was named (the captain's "Keep it listed for the first mate, and on Heartbeat's list").
 The next-move check wakes no one about a part the captain stopped and asks the captain only once it is its parent's last open part ("The last part the captain stopped" above), and the first mate's context counts unstarted work per project without listing it, so a part parked half way through begun work stood with nobody reading it again.
-`standingWork(host, now)` (`src/core/orchestrator/standingWork.ts`) only reads; Heartbeat groups its underlying uncapped inventory with open requests into due handoffs (`docs/automation.md`, "The heartbeat").
+`standingWork(host, now)` (`src/core/orchestrator/standingWork.ts`) only reads;
+Heartbeat groups its underlying uncapped inventory with open requests into due handoffs (`docs/automation.md`,
+"The heartbeat").
 
 It has seven kinds of row, one per task: a task assigned to the first mate, then, in this order for a started task, the other six:
 
@@ -725,20 +1003,54 @@ It has seven kinds of row, one per task: a task assigned to the first mate, then
 - **A parked part** (`parked-part`): live work the captain stopped (`TaskStarts.stoppedByCaptain`) whose parent is begun: live, not a task that delivers an answer, and it or another part started building work, as the next-move check reads it (a part that delivers an answer, a dropped part and a part the captain stopped do not count).
   Its fields are its key and title, its parent's key, since when it stood (its newest line that stopped or started it, `TaskStarts.latestStopAt`), its parent's other open parts, and whether every task it waits on has closed (`TaskGraph.waitingOn`).
   Work the captain stopped under a task that delivers an answer is an idea for later and never a row, as in the next-move check.
-- **A change passed over** (`passed-over`): a started, idle task out of the backlog whose approved work its project's newest batch formed without (`BatchRecord.formed`, read through the project list), in one of two places:
-  - Its change waits in the project's batch line (`BatchRecord.line`), and its version joined the line before that batch formed (`BatchChange.admitted`), however long before that its approval came: a version repaired under its kept approval that joined after that batch formed has met no batch yet (INF-16005).
+- **A change passed over** (`passed-over`):
+  a started,
+  idle task out of the backlog whose approved work its project's newest batch formed without (`BatchRecord.formed`,
+  read through the project list),
+  in one of two places:
+  - Its change waits in the project's batch line (`BatchRecord.line`),
+    and its version joined the line before that batch formed (`BatchChange.admitted`),
+    however long before that its approval came:
+    a version repaired under its kept approval that joined after that batch formed has met no batch yet (INF-16005).
     An entry saved before join times were kept is judged by its approval instead, the earliest it could have joined, so it may be listed though it joined later, but is never missed.
     A member of that batch, open or among the finished batches, that came back to the line was carried by it, and is no row.
-    A change built on another task's approved version (`after`) waits in line with no note while that task's change is in the line or the open batch (`docs/forge.md`, "Batches of your own"), and is no row then, nor while a batch merged that task's change and its task has not closed yet (a receipt in `BatchRecord.receipts`); while that task has no change in either, no merged change and has not closed, no batch can carry it, so it is a row naming that task (`lineBehind`, `waits_behind`, with the changes in line between in `via`), and that task's own kept merge stop where it has one (`behind_merge_stopped_on`, `behind_stopped_at`, `behind_red_checks`), since that task may have no row of its own.
+    A change built on another task's approved version (`after`) waits in line with no note while that task's change is in the line or the open batch (`docs/forge.md`,
+    "Batches of your own"),
+    and is no row then,
+    nor while a batch merged that task's change and its task has not closed yet (a receipt in `BatchRecord.receipts`);
+    while that task has no change in either,
+    no merged change and has not closed,
+    no batch can carry it,
+    so it is a row naming that task (`lineBehind`,
+    `waits_behind`,
+    with the changes in line between in `via`),
+    and that task's own kept merge stop where it has one (`behind_merge_stopped_on`,
+    `behind_stopped_at`,
+    `behind_red_checks`),
+    since that task may have no row of its own.
     While that task's kept merge rests on checks still running clean (`keptMergeRests`), as after a rerun of a cancelled check, the change is no row: that task goes back in line on its own when they pass.
     Its fields add when its version joined the line (`in_line_since`), absent for an entry saved before join times were kept.
     It reads no witness, since the kept merge resting in that line (`mergeInLine`) is what kept the change off every other wake.
-  - Its kept approval stands on that project (`MergeAuthorization.target.repoId`, approved at `at`, before that batch formed), is one the batch takes by its own rule (`batchTakes`: its reviewed pull request, named on the approval or only by its number, joins batches, or it targets the task's own branch), and has no change in the line or the open batch, as when its kept merge stopped on its checks.
+  - Its kept approval stands on that project (`MergeAuthorization.target.repoId`,
+    approved at `at`,
+    before that batch formed),
+    is one the batch takes by its own rule (`batchTakes`:
+    its reviewed pull request,
+    named on the approval or only by its number,
+    joins batches,
+    or it targets the task's own branch),
+    and has no change in the line or the open batch,
+    as when its kept merge stopped on its checks.
     A kept merge resting on checks still running clean, as after an accepted repair, is no row: it goes back in line on its own when they pass (`keptMergeRests`), and a batch that forms after that rest ends lists it.
     It reads no other witness, since a kept merge stopped on its checks wakes no one on its own.
     Its fields add `out_of_line`, when it was approved (`approved_at`) and, where its kept merge stopped (`keptMergeStop`), the typed wait (`merge_stopped_on`), its version (`stopped_at`) and, for a checks stop, the names of the change's own checks the host's reading of that version found red (`red_checks`, between reader-data marks), never a crewmate's words.
 
-  A change an earlier batch merged is no row in either place, at its version in line or its kept approval's newest approved version: the project's record keeps that batch's receipt while the task is open (`BatchRecord.receipts`, `receiptAt`), and the kept merge's next run reads it and closes the task as merged (`standing`), so a batch that forms between that merge and that close did not pass it over.
+  A change an earlier batch merged is no row in either place,
+  at its version in line or its kept approval's newest approved version:
+  the project's record keeps that batch's receipt while the task is open (`BatchRecord.receipts`,
+  `receiptAt`),
+  and the kept merge's next run reads it and closes the task as merged (`standing`),
+  so a batch that forms between that merge and that close did not pass it over.
   Its fields are its key and title, its project's name and the batch's formation as its since, so each batch that forms without it reads new again and brings a beat.
 - **A held task** (`held`): a started task out of the backlog whose gate is the first mate's `at-time` hold, set more than a day before its time (`TaskTurns.holdSetAt` reads the newest status line that wrote a gate, which must be the first mate's with the gate's time), so a check-back or a short hold is no row.
   Its fields are its key and title, when the hold was set as its since, the hold's time, its reason between reader-data marks, and whether an Automation event or an app update ends it sooner.
@@ -755,7 +1067,12 @@ It has seven kinds of row, one per task: a task assigned to the first mate, then
   A request to the first mate, finished work with no card and a captain reply waiting on its crewmate leave it a row: each is a move nobody made.
   Its fields are its key and title, with when it went idle as its since.
 
-In the standing list, unlike the grouped Heartbeat audit, rows marked new go first and the rest oldest first, at most 12 (`STANDING_ROW_CAP`), then the count of the rest, so a row the cap would cut still reaches the reader at each milestone.
+In the standing list,
+unlike the grouped Heartbeat audit,
+rows marked new go first and the rest oldest first,
+at most 12 (`STANDING_ROW_CAP`),
+then the count of the rest,
+so a row the cap would cut still reaches the reader at each milestone.
 Everything else that waits is counted, never listed: open work on request that is no row, by how long since it was filed (under 3 days, 3 to 14, over 14), and saved plans not built (open work on request whose basis is a closed task that delivers an answer), with the oldest one's filing time.
 A saved plan is not also counted as filed for later.
 

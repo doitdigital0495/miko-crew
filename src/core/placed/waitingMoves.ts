@@ -21,6 +21,14 @@ import { MOVED_PLACE_MS } from "./loadLine";
  * back (docs/heavy-runs.md, "A task that moves").
  */
 
+/**
+ * Held: no task is due, so the app moves none for its wait and the line's card
+ * offers each one again. Upstream moves an Automatic task by itself, which
+ * nobody here has agreed to. Only this constant turns it on: no setting,
+ * environment variable, record or message does.
+ */
+export const WAIT_MOVES_HELD: boolean = true;
+
 /** The least time between two moves the app asks of one task for a wait. */
 export const WAIT_MOVE_GAP_MS = 15 * 60_000;
 /** How often the lines are looked over: a reading comes every two seconds, a wait lasts half an hour. */
@@ -53,8 +61,9 @@ export type WaitMoveFacts = {
 };
 
 /** Whether a task may be asked to move for its wait, wherever it would go. */
-export function waitMoveDue(facts: WaitMoveFacts): boolean {
+export function waitMoveDue(facts: WaitMoveFacts, held = WAIT_MOVES_HELD): boolean {
   return (
+    !held &&
     facts.lineOn &&
     facts.waitedMs >= LINE_WAIT_BOUND_MS &&
     facts.automatic &&
@@ -137,7 +146,10 @@ export class WaitingMoves implements WaitingMovesFeed {
   private looked: number | undefined;
   private looking: Promise<void> | undefined;
 
-  constructor(private readonly host: WaitingMovesHost) {}
+  constructor(
+    private readonly host: WaitingMovesHost,
+    private readonly holdMoves = WAIT_MOVES_HELD,
+  ) {}
 
   observe(view: ComputerResourcesView): Promise<void> {
     const now = this.host.now();
@@ -156,6 +168,7 @@ export class WaitingMoves implements WaitingMovesFeed {
   movesItself(taskId: string): boolean {
     const record = this.host.task(taskId);
     return (
+      !this.holdMoves &&
       record !== undefined &&
       !this.unmoved.has(taskId) &&
       this.host.automatic(record) &&
@@ -295,7 +308,7 @@ export class WaitingMoves implements WaitingMovesFeed {
           clear: waiting.length === runs.length && this.host.clear(record),
           sinceAskedMs: memory?.asked === undefined ? undefined : now - memory.asked,
         };
-        if (!waitMoveDue(facts)) continue;
+        if (!waitMoveDue(facts, this.holdMoves)) continue;
         due.push({
           record,
           on: computerId,

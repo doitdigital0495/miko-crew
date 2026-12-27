@@ -1,5 +1,5 @@
 import type { LoadDemand, LoadPlace } from "@shared/load";
-import { PASSING_WINDOW_MS } from "./loadFront";
+import { LARGE_MEMORY_PASSING_WINDOW_MS } from "./loadFront";
 import { type RestartPlaces, rejoinBehind } from "./loadRestartPlaces";
 import type { Held } from "./loadRunCalls";
 
@@ -177,7 +177,7 @@ export class LoadPlaces {
       };
       // A run that started could have been first in line, so the restart spends its window too.
       const windowUsedMs = this.line.restoredRunning.has(held.id)
-        ? PASSING_WINDOW_MS
+        ? LARGE_MEMORY_PASSING_WINDOW_MS
         : this.line.windowUsed(held);
       const free = (other: Held) =>
         !this.line.granted.has(other.id) && !this.line.unclaimed.has(other.id);

@@ -83,14 +83,9 @@ En una llamada hablas en voz alta con tu primer oficial, y te responde en voz al
 Sabe qué tarjeta tienes delante y hace lo que le pides, como lo haría con un mensaje escrito.
 Pregúntale por esa tarjeta y responde con lo que dice la tarjeta; cuando la parte que oye no lo dice, como qué hará un botón de una tarjeta larga, primero consulta la tarjeta y responde en pocos segundos, en lugar de decir que no lo sabe.
 En una llamada, también recorre tus tarjetas en cuanto se lo pides: la tarjeta siguiente, la anterior o la siguiente nueva, una tarjeta por su título, desplazar la tarjeta que tienes delante, maximizarla, su hilo y las pestañas de una tarjeta de tarea, y apartar la tarjeta que tienes delante o recuperar todas las tarjetas.
-También responde por ti la tarjeta que tienes delante: elige opciones, escribe en sus campos y en su cuadro de respuesta, responde en su hilo y pulsa un botón diciendo sus palabras al hacerlo.
+También responde por ti la tarjeta que tienes delante: elige opciones, escribe en sus campos y en su cuadro de respuesta, responde en su hilo y pulsa un botón diciendo sus palabras al hacerlo; un botón que espera tu clic, como una fusión, lo sigues pulsando tú.
 Solo pulsa un botón o elige una opción cuando pides exactamente lo que hace.
 Cuando pides algo que ninguno hace, como una parte de lo que haría un botón, pone tus palabras en el hilo de la tarjeta, y tu primer oficial o el tripulante dueño de la tarjeta actúa según ellas, tal como las dijiste.
-Un botón que espera tu clic, como una fusión, necesita tu sí: tu primer oficial lo ilumina, te lo lee y te pregunta si estás seguro, y solo lo pulsa cuando dices que sí a continuación.
-Cualquier otra cosa entre medias, como que otra tarjeta pase al frente o que la tarjeta cambie, apaga la luz y no pulsa nada.
-Algunos botones siguen siendo tu propio clic incluso así: permitir siempre o hacer permanente un sí, una fusión saltándose las reglas de la rama, un paso que ejecutas en Terminal, guardar o traer secretos y los botones que abren Ajustes.
-Con los modelos en vivo de Gemini y Nova Sonic, que no marcan dónde empiezan tus turnos de habla, un botón que espera tu clic sigue siendo tu clic.
-En una llamada desde un teléfono, los botones que abren Ajustes, te pasan el navegador de una tarea o deciden una solicitud de secretos esperan tu clic en el ordenador.
 Una tarjeta que pides por su título pasa al frente esté donde esté, aunque la hayas apartado o se muestre dentro de la tarjeta de una automatización.
 No hace falta que digas el título exacto: nombra la tarjeta con tus propias palabras, por su tarea, la clave de su tarea o dónde está.
 Si tus palabras encajan con más de una tarjeta, te pregunta cuál quieres, y si no encaja ninguna, te lo dice y nombra la más parecida.

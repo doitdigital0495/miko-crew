@@ -12,7 +12,7 @@ A dot after a computer's name means an account there needs you to sign in, or th
 
 1. Open Settings and choose **Intelligence**.
 2. At the foot of **AI subscriptions**, under **Add account**, choose your provider: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter or Amazon Bedrock.
-   For a missing Claude Code or Codex CLI, choose **Install** beside the provider to start a task that runs the vendor’s installer on the named computer without administrator rights.
+   For a missing Claude Code or Codex CLI, choose **Install** beside the provider to start a task that runs the vendor’s installer on the named computer without administrator rights. The button is offered on the computer where your first mate lives.
 3. Sign in the way the provider asks.
    Some open your browser, some show a code to enter on their site, and some take a key you paste.
 4. When the sign-in finishes, the new account appears in the list.
@@ -42,9 +42,6 @@ Your first mate moves the same way, only to an account set to **All projects**, 
 When you move your first mate to another provider from a pause card, a card offers to move back once the original account can serve again; press **Stay on** to keep your current provider so later recoveries stop asking.
 If no account the project may use has allowance, the work waits for the reset.
 When your first mate offers on a card to move waiting Claude work to another account, the card counts the tasks stopped until the reset apart from idle tasks, which move with the same click.
-
-When you disconnect a Claude account, each started task keeps its conversation if another Claude account on that computer has allowance and can serve its project.
-If the disconnect interrupts a turn, Miko Crew retries it there automatically.
 
 ## More than one Claude subscription
 

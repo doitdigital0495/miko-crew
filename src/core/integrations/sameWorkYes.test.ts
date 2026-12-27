@@ -2,9 +2,9 @@
  * INF-8232's plan, part 3: "A typed task yes carries to the same work
  * through sameWorkLineage". Driven through the whole core, so the home's
  * wiring of the integrations' task yeses is what answers: the captain's
- * Allow for this task on one task's approval card lets the same call run on
- * the task that takes over its work once the first closed, and a follow-up
- * that task filed still asks.
+ * Allow for this task on one task's approval card lets that task's same call
+ * run. Miko Crew holds the carry: the task that takes over its work once the
+ * first closed asks again, as a follow-up that task filed does.
  */
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -52,7 +52,7 @@ describe("a task's Allow for this task, through the home's integrations", () => 
     delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
   });
 
-  it("lets the same call run on the task that takes over its work, and still asks for a follow-up", async () => {
+  it("asks again on the task that takes over its work, and for a follow-up", async () => {
     const notes = join(scratchDir("same-work-yes-"), "notes.json");
     writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
     const runs = `'${process.execPath}' '${join(process.cwd(), "tests/helpers/mcpStandIn.ts")}' stdio modern '${notes}'`;
@@ -69,6 +69,8 @@ describe("a task's Allow for this task, through the home's integrations", () => 
       expect(asked.asking).toBeDefined();
       const sent = await integrations.sendAsk(given.id, asked.asking ?? "", "task");
       expect(sent.ok).toBe(true);
+      const again = await add(given.id, "Call the plumber");
+      expect(again.text).toContain(addedNote(SAMPLE_NOTES.length + 2));
 
       const takeover = seedTask(tasks, { id: "takeover", title: "Carry it on", status: "running" });
       tasks.graph.link(given.id, takeover.id, "replaced-by", "firstmate");
@@ -77,8 +79,8 @@ describe("a task's Allow for this task, through the home's integrations", () => 
       tasks.graph.link(followUp.id, given.id, "discovered-from", "crewmate");
 
       const carried = await add(takeover.id, "Call the plumber");
-      expect(carried.refused).toBeUndefined();
-      expect(carried.text).toContain(addedNote(SAMPLE_NOTES.length + 2));
+      // Miko Crew: a yes ends with the task it was given to (`ALLOWANCES_FOLLOW_WORK`).
+      expect(carried.asking).toBeDefined();
       const other = await add(followUp.id, "Water the plants");
       expect(other.asking).toBeDefined();
     } finally {

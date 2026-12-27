@@ -25,7 +25,7 @@ import { secretBringRows } from "@shared/secretBring";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, secretKeepFields } from "@shared/secrets";
 import { decode } from "@toon-format/toon";
 import Database from "better-sqlite3";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { StubRequest } from "../../../tests/helpers/anthropicDialect";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { deferred } from "../../../tests/helpers/deferred";
@@ -75,6 +75,17 @@ import { ProtectedSecrets } from "../secrets/protected";
 import { SecretsSettings } from "../secrets/settings";
 import { seedTask } from "../tasks/seedTask";
 import { KEEP_AS_ANOTHER_USER } from "../tasks/taskStops";
+
+// The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).
+const wider = vi.hoisted(() => ({ on: false }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = false;
+});
 
 /**
  * A task that runs on a computer that runs work (`tests/helpers/placedWorld.ts`):
@@ -1321,6 +1332,7 @@ describe("Google content on a computer that runs work", () => {
   // INF-17555: a saved attachment that cannot be removed holds up none of the conversation's words,
   // on the computer that runs it too, and is tried again later.
   it("replaces the words while a saved attachment there cannot be removed, and later asks for that file alone", async () => {
+    wider.on = true;
     const { google, at, home, outsideData } = await withGoogle();
     const id = google.deliver({
       ...LENA,
@@ -1573,6 +1585,7 @@ describe("Google content on a computer that runs work", () => {
   // set aside under moved-away", on the computer the first mate left too. The
   // folder set aside there is a copy of what a real read and save left.
   it("goes from a task folder set aside there on the captain's delete, a saved attachment with it", async () => {
+    wider.on = true;
     const { google, at, outsideData } = await withGoogle();
     const id = google.deliver({
       ...LENA,

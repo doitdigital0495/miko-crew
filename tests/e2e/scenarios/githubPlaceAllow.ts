@@ -39,7 +39,11 @@ export function getIssue(project: string, issue: number): GitHubCall {
 }
 
 /** The call as the integrations command takes it. */
-export function inputOf({ method, path, body }: GitHubCall): object {
+export function inputOf({
+  method,
+  path,
+  body,
+}: GitHubCall): Pick<GitHubCall, "method" | "path" | "body"> {
   return { method, path, ...(body === undefined ? {} : { body }) };
 }
 
@@ -190,7 +194,14 @@ export const githubToolCrewMode: Scenario =
     const { user, results, tail } = sinceLastUser(body);
     if (calledTool(tail, "report")) return { text: "Waiting for the captain." };
     if (!calledTool(body, "github_write"))
-      return { calls: [{ name: "github_write", args: { ...inputOf(write), reason: GITHUB_MODE_REASON } }] };
+      return {
+        calls: [
+          {
+            name: "github_write",
+            args: { ...inputOf(write), method: "POST", reason: GITHUB_MODE_REASON },
+          },
+        ],
+      };
     if (user.includes(WRITE_ANSWERED_LEAD))
       return { calls: [{ name: "report", args: { text: GITHUB_TOOL_MODE_REPORT } }] };
     const ask = /approval card for ask (ia[a-f0-9]+)/.exec(results.join("\n"))?.[1];

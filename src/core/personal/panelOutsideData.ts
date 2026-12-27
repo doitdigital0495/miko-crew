@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { DueSpan } from "../storage/outsideDataScrub";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { draftSlice, draftSliceOwner } from "./draftSlices";
 import type { PanelKeptFiles } from "./panelKeptFiles";
 import type { PersonalStore } from "./personalStore";
@@ -83,7 +84,8 @@ export class PanelOutsideData {
       for (const slice of slicesOf(panel)) {
         for (const entry of this.store.list(slice))
           if (entryDue(labels, entry.updatedAt, due)) this.store.delete(slice, entry.key);
-        files.push(this.files.drop(slice, (keptAt) => entryDue(labels, keptAt, due)));
+        if (WIDER_OUTSIDE_DELETION)
+          files.push(this.files.drop(slice, (keptAt) => entryDue(labels, keptAt, due)));
       }
     }
     settled(await Promise.allSettled(files));
@@ -101,7 +103,8 @@ export class PanelOutsideData {
       for (const slice of slicesOf(panel)) this.store.clearExtension(slice);
     const cleared = await Promise.allSettled(
       panels.map(async ([panel, read]) => {
-        await Promise.all(slicesOf(panel).map((slice) => this.files.drop(slice, () => true)));
+        if (WIDER_OUTSIDE_DELETION)
+          await Promise.all(slicesOf(panel).map((slice) => this.files.drop(slice, () => true)));
         // One that read again meanwhile stays on the list for what it read since.
         if (this.reads[panel] === read) delete this.reads[panel];
       }),
@@ -136,10 +139,13 @@ function sliceOf(panel: string): string {
   return panel.slice(panel.indexOf(":") + 1);
 }
 
-/** A panel's own slice, and its draft's while a crewmate changes it, which starts as a copy of it. */
+/**
+ * A panel's own slice, and, with the switch on, its draft's while a crewmate
+ * changes it, which starts as a copy of it.
+ */
 function slicesOf(panel: string): string[] {
   const slice = sliceOf(panel);
-  return [slice, draftSlice(slice)];
+  return WIDER_OUTSIDE_DELETION ? [slice, draftSlice(slice)] : [slice];
 }
 
 /** Throws the first fault once every panel had its turn. */

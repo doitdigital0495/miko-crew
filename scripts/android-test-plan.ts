@@ -260,6 +260,7 @@ export const ANDROID_LANE_FILES = [
   "scripts/android-device-control.ts",
   "scripts/android-doze-post.sh",
   "scripts/phone-test-home.ts",
+  "scripts/test-home-parts.ts",
   "scripts/phone-repeat-request.ts",
   "scripts/phone-request-jobs.ts",
   ".github/actions/replace-older-request/request-mark.mjs",

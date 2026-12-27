@@ -1,3 +1,4 @@
+import { communityHasAll } from "./community";
 import * as m from "./i18n/messages.generated.ts";
 
 import {
@@ -1308,7 +1309,11 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandSettingsCommunityWords());
+      return searchWords(
+        communityHasAll()
+          ? m.commandSettingsCommunityWords()
+          : m.settingsPlaceWordsCommunityGitHub(),
+      );
     },
   },
   // Settings → Usage (docs/usage.md), chosen by name: it has no default key.

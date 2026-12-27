@@ -172,7 +172,7 @@ test("a group's one choice, its search and its actions work by keys alone, and h
       "per-action",
     );
     await expect(choice("change_notes").locator("option:checked")).toHaveText(
-      m.settingsIntegrationsGroupMixed(),
+      m.settingsIntegrationsGroupPerAction(),
     );
     await expect(group("change_notes")).toContainText(m.settingsIntegrationsGroupOff({ count: 2 }));
     if (evidenceDir)

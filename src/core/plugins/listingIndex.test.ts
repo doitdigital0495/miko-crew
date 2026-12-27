@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { listed, NOW } from "../../../tests/helpers/listedAdds";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { LISTINGS_REFRESH_MS, ListingIndex } from "./listingIndex";
+import { LISTINGS_REFRESH_MS, ListingIndex, startDailyListingRead } from "./listingIndex";
 
 // The approved registry plan: the index is read "once a day and on demand: a plain GET that carries
 // no account, identifier or count, cached on disk, with unknown schema versions ignored".
@@ -89,5 +89,33 @@ describe("the public list", () => {
     at.now -= LISTINGS_REFRESH_MS * 30;
     await open().refreshDaily();
     expect(asked).toHaveLength(3);
+  });
+});
+
+describe("the hold on the daily read", () => {
+  it("asks at no start and on no timer, and still when a person opens the list", async () => {
+    const { asked, open } = await served({ version: 1, listings: [clock] });
+    const index = open();
+    const reads: Promise<void>[] = [];
+    const jobs: ((now: number) => unknown)[] = [];
+    const refresh = () => {
+      const read = index.refreshDaily();
+      reads.push(read);
+      return read;
+    };
+    startDailyListingRead(
+      { refreshDaily: refresh },
+      {
+        register: (_name, _every, run) => {
+          jobs.push(run);
+          return () => {};
+        },
+      },
+    );
+    for (const job of jobs) await job(NOW);
+    await Promise.all(reads);
+    expect(asked).toHaveLength(0);
+    expect(ids(await index.view(false))).toEqual(["tokyo-clock"]);
+    expect(asked).toHaveLength(1);
   });
 });

@@ -2,10 +2,11 @@ import { batchBaseCarries } from "../batches/line";
 import type { Forge } from "../forge";
 import type { CarefulApproval, MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
-import { otherVersionsUnder } from "./baseFollow";
+import { approvedBaseCandidates, otherVersionsUnder } from "./baseFollow";
 import type { ChangeContext, Located } from "./changeContext";
 import { publicationRepo } from "./publicationRepo";
 import { approvedWhere } from "./stackApproval";
+import { APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS } from "./unnamedVersions";
 
 type At = Pick<Located, "record" | "repo" | "forge" | "dir" | "elsewhere">;
 type ApprovedAt = { [Key in "record" | "repo" | "forge"]: NonNullable<At[Key]> };
@@ -44,7 +45,15 @@ export async function repairBaseRefusal(
     const fork = await context.forkPoint(dir, elsewhere ? undefined : record, forge, into, newBase);
     // The default branch moves while a repair is checked, so any commit it holds stands.
     if (fork === newBase) return undefined;
-    if (here && fork && (await stackGoesInto(context, { ...here, dir, fork }, into, newBase)))
+    if (
+      here &&
+      fork &&
+      (APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS ||
+        approvedBaseCandidates(context.options.tasks, record, context.options.repos).includes(
+          newBase,
+        )) &&
+      (await stackGoesInto(context, { ...here, dir, fork }, into, newBase))
+    )
       return undefined;
   } catch (caught) {
     const why = caught instanceof Error ? caught.message : String(caught);
@@ -52,7 +61,7 @@ export async function repairBaseRefusal(
     return `the host could not read whether ${newBase} is on ${into ?? "the branch this change merges into"} where the project lives (${why}). Declare it again; report it if the reading keeps failing.`;
   }
   // i18n-exempt: tool refusal served only to the crewmate
-  return `the approval cannot move onto ${newBase}, since work under it is not approved to go into ${into} and would merge with this change. newBase must be a commit of ${into}, a batch version this change's record names whose changes are still approved, or a version of another task that its own merge approval covers for ${into}, with all the work under that version approved too. Bring only your own commits onto one of those and declare that push, or wait until that work is approved. If this change should carry that work itself, declare changed-work and put up a new merge card.`;
+  return `the approval cannot move onto ${newBase}, since work under it is not approved to go into ${into} and would merge with this change. newBase must be a commit of ${into}, a batch version this change's record names whose changes are still approved, or a version of ${APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS ? "another task" : "the task it was built on"} that its own merge approval covers for ${into}, with all the work under that version approved too. Bring only your own commits onto one of those and declare that push, or wait until that work is approved. If this change should carry that work itself, declare changed-work and put up a new merge card.`;
 }
 
 /**

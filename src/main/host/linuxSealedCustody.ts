@@ -135,13 +135,7 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     .replace(/-$/, "")
     .toLowerCase();
   const name = (slot: CustodySlot) => `${prefix}-${slot}`;
-  const parent = join(
-    options.home ?? homedir(),
-    ".local",
-    "share",
-    "infinitary-credentials",
-    prefix,
-  );
+  const parent = join(options.home ?? homedir(), ".local", "share", "mikocrew-credentials", prefix);
   const active = join(parent, "active");
   const alone = join(active, "seal-only");
   // This marker disqualifies the old item until the keyring holds a

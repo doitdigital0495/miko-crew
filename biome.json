@@ -650,6 +650,7 @@
         "!src/core/placed/placedSignIns.test.ts",
         "!src/core/placed/placedOutside.test.ts",
         "!src/core/placed/leftFoldersOutside.test.ts",
+        "!src/core/placed/outsideAsBefore.test.ts",
         "!src/core/placed/placedPolicy.test.ts",
         "!src/core/placed/olderComputerWaits.test.ts",
         "!src/core/placed/placedRunsOn.test.ts",

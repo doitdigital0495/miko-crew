@@ -167,13 +167,11 @@ describe("an approved Careful repair declared where the checks name the record",
     expect(d.approval?.repair).toBeUndefined();
   });
 
-  // Intent: INF-18671: a change its crewmate moved onto another task's approved version by itself
-  // declares that version as its repair's base, though no record of the change names it (INF-17660
-  // on INF-17917's repaired version was refused twice, so its approval could not carry).
-  it("covers a repair that sits on another task's approved version no record of the change names", async () => {
+  // Upstream carries the approval there (INF-18671); Miko Crew does not (`unnamedVersions.ts`), so
+  // the captain decides on a new merge card.
+  it("refuses a repair that sits on another task's approved version no record of the change names", async () => {
     const d = await declared("names the record", "another task's version");
-    expect(d.said).toContain("Repair accepted");
-    expect(d.approval?.repair).toMatchObject({ toHead: REPAIRED, impact: "none" });
-    expect(d.deferred).toBe(true);
+    expect(d.said).toContain("is not approved to go into main");
+    expect(d.approval?.repair).toBeUndefined();
   });
 });

@@ -16,7 +16,7 @@ import {
   type ProjectRunbooks,
 } from "../projectFiles/projectRunbooks";
 import type { Runbooks } from "../runbooks/runbooks";
-import { ListingIndex } from "./listingIndex";
+import { ListingIndex, startDailyListingRead } from "./listingIndex";
 import { PluginInstaller } from "./pluginInstaller";
 import type { PluginRecords } from "./pluginRecords";
 
@@ -141,9 +141,7 @@ export async function startHomePlugins({
           : void pluginInstaller.decline(id),
   });
   await pluginInstaller.reconcile();
-  // Hourly, so a computer that slept or was offline reads within the hour; the reader itself asks once a day.
-  void listings.refreshDaily();
-  ticker.register("listed-items", 60 * 60 * 1000, () => listings.refreshDaily());
+  startDailyListingRead(listings, ticker);
   return {
     listings,
     pluginInstaller,

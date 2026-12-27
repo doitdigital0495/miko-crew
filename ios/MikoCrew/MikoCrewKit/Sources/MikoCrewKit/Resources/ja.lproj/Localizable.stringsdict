@@ -3374,7 +3374,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Miko Crew に表示された%1$ld件のシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</string>
+      <string>Miko Crew に表示された %1$ld 件のシークレットの使い方を、今回も、次に尋ねられたときも許可します。</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

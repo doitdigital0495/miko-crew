@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { removalAnswer } from "@shared/checkRepair";
 import { failedBatch } from "@shared/checkSnapshot";
+import { DIRECTIONS_DECIDE_MERGES } from "@shared/directionsDecideMerges";
 import { hasChangeRequests } from "@shared/forge";
 import { englishOf, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import { MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
@@ -304,6 +305,7 @@ export class KeptApproval {
       fromWords?: true;
     } = {},
   ): "standing" | "queued" | undefined {
+    if (declared.issuer === "direction" && !DIRECTIONS_DECIDE_MERGES) return undefined;
     const record = this.host.tasks.get(taskId);
     if (!record || TaskService.isClosed(record)) return undefined;
     const now = this.host.now();

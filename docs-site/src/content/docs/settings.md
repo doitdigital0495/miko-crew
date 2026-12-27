@@ -37,7 +37,7 @@ Words such as inbox, theme or spending find the setting even where its name lack
 | **Integrations** | Your GitHub, GitLab and Bitbucket sign-ins, services you connect such as Google, and what each may do without asking you | [Integrations](/integrations/) |
 | **Secrets** | Values your crew uses but never sees, and the sites you signed in to in a task's browser | [Secrets](/secrets/) |
 | **Devices** | Your other computers and phones, and how they find the computer where your first mate lives | [Your other computers](/your-other-computers/), [iPhone and iPad](/iphone-and-ipad/) |
-| **Community** | The project on GitHub, Discord and X | [Below](#community) |
+| **Community** | The project on GitHub | [Below](#community) |
 
 On a computer that controls your first mate from elsewhere, Appearance, Keyboard and Panels belong to that computer, and the other sections to the computer where your first mate lives.
 See [Your other computers](/your-other-computers/).
@@ -47,7 +47,6 @@ See [Your other computers](/your-other-computers/).
 - **Start at login** starts your first mate when you sign in to the computer where it lives.
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
-  It covers only your computers: phones and tablets follow their own notification settings.
   Miko Crew's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
 - **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
   Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
@@ -84,8 +83,6 @@ See [Your other computers](/your-other-computers/).
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Card links** lists every card you shared as a link, with **Copy link** and **End link**; **Reset Miko Crew** ends them all first.
-  See [Share a card as a link](/share-a-card/).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Miko Crew says whether you are up to date, with a button such as **Check for updates**.
   On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.
@@ -169,11 +166,8 @@ See [Runbooks](/runbooks/).
 
 ## Community
 
-Community has the places where people who use Miko Crew meet.
-Each button opens a page in your browser.
+Community has the project's page on GitHub.
+Its button opens the page in your browser.
 
 - **Miko Crew on GitHub** opens the project's page, where you can star it yourself.
   Miko Crew never stars anything for you.
-  If you signed in to GitHub in Miko Crew, it asks GitHub, at most once a day, whether you starred the project, and says so here once you have.
-- **Discord** opens an invite to the project's Discord, for questions and what people build.
-- **X** opens the project's account on X, for news and new releases.

@@ -250,7 +250,7 @@ Ein Server, den du früher unter einer solchen Adresse hinzugefügt hast, bleibt
 Dieselbe Beschränkung gilt für eine Anmeldeseite auf dem Computer.
 
 Deine Organisation kann außerdem nur bestimmte MCP-Server erlauben und einzelne ihrer Werkzeuge blockieren.
-Das gilt auch für Notion, Linear, Atlassian, Slack, X und Google, die sich über MCP-Server verbinden.
+Das gilt auch für Notion, Linear, Atlassian, Slack und Google, die sich über MCP-Server verbinden.
 Einen Server, den sie nicht erlaubt, kannst du nicht hinzufügen, und einer, den du früher hinzugefügt hast, zeigt **Von deiner Organisation blockiert** und startet nicht; seine Schlüssel und seine Anmeldung bleiben erhalten, bis du ihn entfernst oder deine Organisation ihn erlaubt.
 Ein blockiertes Werkzeug bleibt unter den Aktionen seines Servers aufgeführt, markiert mit **Von deiner Organisation blockiert**, und die Crew kann es nicht aufrufen.
 **Einstellungen**, **Allgemein** führt dann **Erlaubte MCP-Server** und **Blockierte MCP-Werkzeuge** unter **Von deiner Organisation festgelegt** auf.
@@ -353,36 +353,9 @@ Fügt Rentman einen weiteren Weg hinzu, eine dieser Arten von Datensätzen zu le
 Alles andere, was Rentman später hinzufügt, steht unter **Neu in Rentman**: Eine neue Änderung fragt dich zuerst, ein neues Löschen startet ausgeschaltet.
 Miko Crew bewahrt deine Rentman-Anmeldung in [Secrets](/de/secrets/) auf, und jede Antwort erreicht deinen ersten Offizier und deine Crew eingezäunt als nicht vertrauenswürdige Daten von außen.
 
-#### X {#x}
-
-**X** neben **Slack** verbindet X über eine X-App, die du in der Entwicklerkonsole von X erstellst, denn anders lässt X eine App wie Miko Crew nicht herein.
-X berechnet jeden Aufruf zu eigenen Preisen vom nutzungsabhängigen Guthaben dieses Entwicklerkontos.
-
-1. Drück **X**; es öffnet sich **X über eine eigene App verbinden**.
-2. Drück **Entwicklerkonsole von X öffnen**, melde dich an und erstell eine App nur für Miko Crew, im Paket **Pay-per-use** und in der Umgebung **Production**.
-3. Wähl in den Anmeldeeinstellungen der App **Native App**, gib ihr den Zugriff **Read and write** und setz ihre Rücksprungadresse auf `http://localhost:47613/callback`; **Kopieren** kopiert sie.
-4. Kauf Guthaben in der Konsole. X berechnet etwa 0,005 $ für das Lesen eines Posts, 0,015 $ für einen Post und 0,20 $ für einen Post mit Link.
-5. Kopier die **OAuth 2.0 Client ID** der App in die Einrichtung. Eine Native App hat kein Client Secret; gib eines nur für eine vertrauliche App ein.
-6. Drück **Verbinden**, melde dich im Browser mit dem Konto, das du verbinden willst, bei X an und drück **Authorize app**.
-
-Die Zeile für X zeigt das @Handle des Kontos.
-Dein erster Offizier und deine Crew erreichen nur diese Aktionen von X: zum Lesen Posts suchen, einen Post lesen, deine Erwähnungen sowie eine Person und ihre Posts; zum Senden posten und antworten.
-Die übrigen Werkzeuge von X bleiben aus, darunter Direktnachrichten: X verschlüsselt sie Ende-zu-Ende, deshalb könnte dein erster Offizier sie weder lesen noch senden.
-**Für diese Aufgabe erlauben** und **Hier immer erlauben** gelten bei einer Antwort für Antworten auf diesen einen Post und bei einem neuen Post oder einer Bearbeitung nur für genau diesen Post.
-X lässt dich nur auf einen Post antworten, der dich erwähnt oder zitiert.
-Ein Konto, das ohne deinen Klick postet, braucht das Label **Automated** von X.
-X verbietet, ein Basismodell mit seinen Posts zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
-Die Einrichtung nennt diese Regeln und die Preise von X, bevor du **Verbinden** drückst.
-Wenn dein Guthaben aufgebraucht ist, sagt das die Zeile für X mit **Entwicklerkonsole von X öffnen**, und die Aktionen von X tun nichts, bis du neues kaufst.
-Wenn X Miko Crew bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
-Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile **X-Inhalte löschen** unter **Daten**, die erscheint, solange es eine Zeile für X gibt, löscht es früher und lässt Google-Inhalte in Ruhe, und das Entfernen einer Zeile für X löscht es auch.
-Für ein weiteres X-Konto drück **X** noch einmal, lass **Die App, die X verwendet** ausgewählt und gib seiner Zeile einen anderen Namen.
-Das Entfernen einer Zeile für X vergisst ihre Anmeldung; X behält den Zugriff deiner App, bis du ihn bei den verbundenen Apps von X entfernst, die der Tab dir zu öffnen anbietet.
-Dein erster Offizier kann dir X auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
-
 #### Discord {#discord}
 
-**Discord** neben **X** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie Miko Crew nicht herein.
+**Discord** neben **Slack** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie Miko Crew nicht herein.
 Eine Zeile für Discord deckt jeden Server ab, auf dem der Bot ist.
 
 1. Drück **Discord**; es öffnet sich **Discord über einen eigenen Bot verbinden**.
@@ -425,7 +398,7 @@ Registriere für sie auf der Entwicklerseite des Dienstes eine eigene App und ve
 Miko Crew bewahrt das Geheimnis der App in [Geheimnisse](/de/secrets/) auf, und **Erneut anmelden** verwendet dieselbe App.
 Wenn du den Server entfernst, vergisst Miko Crew auch das Geheimnis.
 Wenn ein anderes Programm auf dem Computer, auf dem dein erster Offizier lebt, Port 47613 belegt, sagt das Formular das; schließ es und verbinde dich erneut.
-Liegt die Adresse, die Code und Geheimnis deiner App empfängt, auf einer anderen Website als die Anmeldeseite des Dienstes, wie bei X, Box und Google, nennt das Formular diese Website, solange dein Browser offen ist, bevor du die App bestätigst.
+Miko Crew verwendet eine eigene App nur, wenn die Anmeldeseite des Dienstes und die Adresse, die Code und Geheimnis der App empfängt, auf derselben Website liegen; sonst nennt das Formular beide und verbindet nicht.
 
 Dein erster Offizier kann deinen Browser nicht öffnen.
 Für einen Server, der eine Anmeldung verlangt, bringt er dir eine Karte mit **Integrationen öffnen**; damit öffnet sich das Formular schon ausgefüllt.
@@ -456,19 +429,16 @@ Ein Server mit vielen Aktionen zeigt seine Gruppen zuerst eingeklappt unter **Ak
 
 Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt Miko Crew eine eigene Genehmigungskarte.
 Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt wurde.
-Eine Änderung eines Crewmitglieds auf GitHub, GitLab oder Bitbucket, die auf dich wartet, kommt auf dieselbe Karte, mit denselben Auswahlmöglichkeiten, egal auf welchem Weg das Crewmitglied sie gemacht hat.
 
 - **Hier immer erlauben**, bei einem Hinzufügen, Ändern oder Senden an einem Ort, führt sie aus, und dein erster Offizier, jedes Crewmitglied und deine Panels führen dieselbe Aktion an diesem Ort dann ohne Rückfrage aus, bis du es in den Einstellungen entfernst.
   Auf GitHub, GitLab und Bitbucket ist der Ort ein Projekt, und zwar für diese eine Aktion: Etwas zu löschen und das Projekt selbst zu ändern fragt weiterhin, und deren Karten bieten kein **Immer erlauben**. Dieselbe Aktion in einem anderen Projekt fragt ebenfalls, und ihre Karte bietet dieses Projekt als eigenen Ort an. Außerhalb eines Projekts ist der Ort dieselbe Art von Anfrage an diese Adresse, etwa das Anlegen eines beliebigen Repositorys.
 - **Immer erlauben**, bei einer Leseaktion oder einer Aktion ohne Ort, führt sie aus, und diese Aktion läuft dann ohne Rückfrage, bis du es in den Einstellungen änderst, die Verbindung ersetzt oder sich die Aktion ändert.
-- **Für diese Aufgabe erlauben**, bei der Bitte eines Crewmitglieds, führt sie aus und lässt dieses Crewmitglied dieselbe Aktion am selben Ort ohne Rückfrage ausführen, solange seine Aufgabe offen ist. Eine Aufgabe, die seine Arbeit übernimmt oder sie erneut versucht, behält dasselbe Ja.
+- **Für diese Aufgabe erlauben**, bei der Bitte eines Crewmitglieds, führt sie aus und lässt dieses Crewmitglied dieselbe Aktion am selben Ort ohne Rückfrage ausführen, bis seine Aufgabe geschlossen wird.
   Die Karte sagt, was der Ort ist, etwa ein Repository auf GitHub oder die Empfänger einer Nachricht.
   Auf GitHub, GitLab und Bitbucket ist der Ort ein Projekt: Dieselbe Aktion ist überall darin abgedeckt, und jede andere Aktion darin fragt weiterhin.
 - **Nur dieses Mal** führt sie einmal aus.
 - **Nicht jetzt** führt nichts aus.
 
-Deine Einstellung **Crew-Aktionen** kommt zuerst. Bei **Vorher fragen** wartet jedes Hinzufügen, Ändern oder Senden, um das ein Crewmitglied bittet, auf dich, auch wo du vorher **Immer erlauben** gewählt hast, und seine Karte bietet nur **Nur dieses Mal** und **Nicht jetzt** an; seine Leseaktionen laufen wie bisher. Bei **Automatisches Review** prüft der Prüfer jedes Hinzufügen, Ändern oder Senden zuerst, und was er stoppt, wartet auf der Karte auf dich.
-Lesen oder Ändern auf GitHub, GitLab oder Bitbucket fragt nur nach, wenn auch der eigene Befehl des Crewmitglieds dort fragen würde: Was dieser Befehl ohne Nachfrage tut, etwa die Prüfungen des eigenen Projekts starten, bringt in keinem Modus eine Karte.
 
 Wenn ein Crewmitglied mehrmals auf einer Verbindung fragt, teilen sich die Bitten eine Karte, mit einer Zeile je Bitte und einem angekreuzten Kästchen **Erlauben**.
 Entferne bei einer Zeile das Häkchen, und sie läuft nie.
@@ -476,7 +446,7 @@ Wenn du die Karte beiseitelegst, bleiben ihre Bitten offen.
 
 Ein Crewmitglied, das weiß, was seine Aufgabe braucht, kann einmal fragen, bevor es beginnt.
 Seine Karte, **Dieser Aufgabe erlauben, GitHub zu verwenden?**, nennt jeden Ort, den die Aufgabe braucht, in einer angekreuzten Zeile, etwa das Erstellen von Issues in einem Projekt, wobei Löschungen markiert sind.
-Entferne das Häkchen bei jeder Zeile, die du nicht willst, und wähle dann **Für diese Aufgabe erlauben**: Beim Klick läuft nichts, und die späteren Anfragen des Crewmitglieds innerhalb der angekreuzten Zeilen laufen ohne Nachfrage, solange seine Aufgabe oder eine Aufgabe, die seine Arbeit übernimmt, offen ist.
+Entferne das Häkchen bei jeder Zeile, die du nicht willst, und wähle dann **Für diese Aufgabe erlauben**: Beim Klick läuft nichts, und die späteren Anfragen des Crewmitglieds innerhalb der angekreuzten Zeilen laufen ohne Nachfrage, bis seine Aufgabe endet.
 Alles andere fragt weiterhin.
 
 Ein Schalter in den Entscheidungs-Einstellungen, **Freigabeanfragen prüfen**, ändert das, solange er eingeschaltet ist. Wenn ein Hinzufügen oder Ändern eines Crewmitglieds auf GitHub, GitLab oder Bitbucket auf dich warten würde und seine Aufgabe bereits dein **Für diese Aufgabe erlauben** für dieselbe Aktion in einem anderen Projekt hat, prüft ein Entscheidungsmodell, ob die Anfrage eindeutig zu diesem Auftrag gehört, etwa ein Issue in einem Fork, den der Auftrag selbst angelegt hat. Wenn ja, läuft die Anfrage einmal ohne Karte, und der Verlauf der Aufgabe nennt sie. Etwas zu löschen, die Einstellungen eines Projekts, das Zusammenführen, alles, wofür du in dieser Aufgabe **Nicht jetzt** gewählt hast, und alles, worüber das Modell unsicher ist, fragt dich weiterhin, und Genehmigungskarten nennen den Schalter dort, wo sie sagen, was weiterhin fragt. Er ist aus, bis du ihn einschaltest.
@@ -522,7 +492,6 @@ Eine geöffnete Zeile listet diese mit der Markierung **meldet**.
 - Kalender: **Ein Kalendertermin ändert sich**.
 - Ein MCP-Server, der es anbietet: **Eine Ressource hat sich geändert**.
 - GitHub, GitLab, Bitbucket, Google und die nur lesenden Tools eines MCP-Servers: **Die Antwort ändert sich**, für eine Leseanfrage, die du nennst, etwa einen GitHub-Pfad.
-- X: **Jemand erwähnt dich**, von allen oder von einem X-Handle, den du nennst.
 - Slack: **Jemand antwortet in einem Thread**, in einem Thread, den du mit seinem Link nennst; **Eine Nachricht wird in einer Unterhaltung gepostet**, in einer, die du mit ihrer ID oder ihrem Link nennst; und **Jemand erwähnt dich**, überall oder in einer Unterhaltung, wobei eine Direktnachricht an dich als Erwähnung zählt.
 - Discord: **Eine Nachricht wird in einem Kanal oder Thread gepostet**, in einem, den du mit seiner ID oder seinem Link nennst; **Ein Thread oder Forumbeitrag wird eröffnet**, in einem Text-, Ankündigungs- oder Forumkanal, den du nennst; **Jemand erwähnt dich oder den Bot**, überall, wo der Bot mitliest, oder auf einem Server, wobei eine Antwort auf eine Nachricht des Bots als Erwähnung zählt; und **Du schreibst dem Bot eine Direktnachricht**.
 
@@ -533,10 +502,6 @@ Sie erfährt wo, wer, wann und den Link der Nachricht, nie die Worte; die Nachri
 Eine Discord-Automatisierung sieht bei den Nachrichten eines Kanals und deinen Direktnachrichten an den Bot alle zwei Minuten nach, bei Threads und Erwähnungen alle fünf.
 Die eigenen Nachrichten des Bots lösen sie nie aus, deine schon, und bei einem Kanal kannst du auch ein Mitglied nennen, damit nur dessen Nachrichten sie auslösen.
 Sie erfährt den Server, den Kanal, den Thread, wer, wann und den Link der Nachricht, nie die Worte.
-
-Eine X-Automatisierung sieht alle fünf Minuten nach, und deine eigenen Posts lösen sie nie aus, auch nicht die Posts deines ersten Offiziers und deiner Crew.
-Sie erfährt, wer gepostet hat, die ID des Posts, wann und seinen Link, nie die Worte, und jeder Post, den sie liest, verbraucht dein X-Guthaben.
-Wenn dein Guthaben aufgebraucht ist oder X Miko Crew bremst, wartet sie und holt später ab der Stelle nach, an der sie aufgehört hat.
 
 Eine Gmail-Automatisierung erfährt innerhalb von etwa sechs Minuten nach dem Eingang, welche Unterhaltung neue Mail bekommen hat, und später, wenn sich mehrere Gmail-Automatisierungen Googles Tageskontingent teilen; die Mail selbst zu lesen ist ein eigener Schritt, zu dem Google dich vorher fragen kann.
 Soll sie nur auf bestimmte Mail hören, gib ihr Suchbegriffe in Gmails eigener Form, etwa `from:ada@example.com`: Nur neue Mail, die passt, löst sie aus, und Google prüft die Übereinstimmung, sodass nichts deine Mail liest, um zu entscheiden.

@@ -154,7 +154,9 @@ export class SecretRemoteDecisions {
             formats: [
               ROWS_DECISION_FORMAT,
               ROWS_DECISION_TASK,
-              ...(this.signingComputer() ? [ROWS_DECISION_ALWAYS, ROWS_DECISION_SHORT] : []),
+              ...(this.signingComputer() && owner.protected.widerApprovals
+                ? [ROWS_DECISION_ALWAYS, ROWS_DECISION_SHORT]
+                : []),
             ],
           }
         : {}),
@@ -210,7 +212,8 @@ export class SecretRemoteDecisions {
     // offers down, so no row can join in between.
     const kind = input.allows ?? "once";
     const computer = this.signingComputer();
-    if ((kind === "always" || kind === "short") && !computer) return { state: "waiting" };
+    if ((kind === "always" || kind === "short") && (!computer || !owner.protected.widerApprovals))
+      return { state: "waiting" };
     if (kind === "always" && this.host.options.alwaysOff?.()) return { state: "waiting" };
     if (!this.host.offers(cardGroupOf(input.card), input.pass, kind)) return { state: "waiting" };
     const listed = this.host.useCards.on(input.card).filter((one) => owner.requests.pending(one));

@@ -354,6 +354,7 @@ export function saidTitle(parts: SaidSentence): string {
 
 // One pass finds both kinds of run (a fact, or a sentence) and each worded
 // title, in the order they sit, so the places after each move by what it grew.
+// i18n-exempt: a pattern over markup, never words a person reads
 const MARKED = new RegExp(
   `<([a-zA-Z][a-zA-Z0-9]*)(\\s[^>]*?)?\\s(data-${ANY_SPELLING}-said(?:-sentence)?)="([^"]*)"([^>]*)>([^<]*)</\\1>` +
     `|\\stitle="([^"]*)" data-${ANY_SPELLING}-said-title="([^"]*)"`,
@@ -414,16 +415,15 @@ export function wordSaidBody(saved: string): { body: string; at: (offset: number
         return ` title="${worded}" ${SAID_TITLE_MARK}="${titleRaw}"`;
       }
       if (tag === undefined || raw === undefined || inner === undefined) return whole;
-      const words =
-        mark?.endsWith("-said-sentence")
-          ? (() => {
-              const parts = readSaved(raw, sentenceSchema);
-              return parts ? wordSentence(parts) : undefined;
-            })()
-          : (() => {
-              const fact = readSaved(raw, saidSchema);
-              return fact ? wordSaid(fact) : undefined;
-            })();
+      const words = mark?.endsWith("-said-sentence")
+        ? (() => {
+            const parts = readSaved(raw, sentenceSchema);
+            return parts ? wordSentence(parts) : undefined;
+          })()
+        : (() => {
+            const fact = readSaved(raw, saidSchema);
+            return fact ? wordSaid(fact) : undefined;
+          })();
       if (words === undefined) return whole;
       const worded = escapeHtml(words);
       const from = offset + whole.length - `</${tag}>`.length - inner.length;

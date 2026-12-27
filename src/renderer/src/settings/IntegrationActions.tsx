@@ -110,7 +110,7 @@ export function IntegrationActions(props: ActionsProps) {
         <NamedGroups {...props} renderAction={line} />
       )}
       <TaskYeses integration={integration} tasks={places.tasks} />
-      {integration.actions.some((action) => action.name === "write") &&
+      {integration.actions.some((action) => action.effect === "changes") &&
       (integration.kind === "github" || integration.host) ? (
         <DirectionYeses directions={places.directions} />
       ) : null}

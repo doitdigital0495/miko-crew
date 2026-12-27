@@ -235,14 +235,6 @@ Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la de
 
 **Preguntar antes de fusionar** decide quién fusiona.
 Esta opción está activada en los proyectos nuevos.
-Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archivos modificados con tus directrices permanentes, sin leer el contenido del diff.
-También lee el dibujo del riesgo de la tarjeta, así que una directriz puede nombrar sus calificaciones, como «fusiona sin preguntar un cambio calificado bajo en todo» o «pregúntame primero por cualquier cambio calificado alto en Deshacer»; una calificación que el tripulante omitió nunca cuenta como baja.
-Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
-Si pediste decidir tú, la tarjeta espera tu clic.
-Cuando una reparación cambia trabajo que ya aprobaste, como el arreglo de un lote detenido reconstruido sobre trabajo más reciente, su nueva tarjeta de fusión se compara con tus directrices de la misma forma, así que un arreglo que cubren se fusiona sin tu clic.
-Si ninguna directriz decide, se aplica el ajuste del proyecto.
-Tu primer oficial también puede configurar una tarea para que se fusione sola al empezar, cuando una de tus directrices nombra ese tipo de trabajo, como el arreglo de un lote detenido; su tarjeta de fusión sigue esperando tu clic cuando esa directriz dice que se pregunte por el cambio, sus calificaciones de riesgo no cumplen esa directriz o el modelo de decisiones no tiene una lectura clara de esa directriz; una vez que la tarjeta aparece, un cambio posterior en esa directriz no detiene la fusión.
-Si añades o cambias una directriz mientras espera una fusión que otra de tus directrices aprobó, el modelo vuelve a leer esa misma versión: la fusión sigue si una directriz aún la permite y, si no, te espera, y la tarea indica qué directriz cambió.
 Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin preguntarte.
 
 **Las fusiones necesitan revisión** se activa sola cuando las reglas del proyecto, o su primera solicitud de incorporación de cambios, muestran que una fusión espera la revisión de una persona, y también puedes activarla o desactivarla tú.

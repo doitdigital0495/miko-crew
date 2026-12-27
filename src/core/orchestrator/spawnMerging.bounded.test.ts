@@ -27,6 +27,12 @@ import type { KnowledgeService } from "../knowledge/knowledgeService";
 import { DecisionStore } from "../storage/decisionStore";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 fakeClockEachTest();
 
 const MERGING = ["unsaid", "project", "words-on", "words-off"] as const;

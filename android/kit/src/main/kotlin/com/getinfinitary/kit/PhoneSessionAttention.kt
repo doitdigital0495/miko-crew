@@ -20,6 +20,9 @@ internal class PhoneSessionAttention(
     private val intents: () -> List<PhoneIntent>,
     private val change: suspend (PhoneIntent.Kind, PhoneCardRequest, List<JsonElement>) -> Unit,
     private val syncedCards: () -> List<PhoneCard>,
+    private val generation: () -> Int,
+    private val read: suspend (String) -> JsonElement,
+    private val shownCards: () -> List<PhoneCard>,
 ) {
     private val contact: PhoneReach get() = sessionContact()
     private val canChange: Boolean get() = sessionCanChange()
@@ -53,8 +56,8 @@ internal class PhoneSessionAttention(
     /**
      * Raises the notice for the newest card that arrived since the last snapshot, as the iPhone's `observeCards` does.
      * The first snapshot after joining or a reload only learns the cards; a card put aside is not news; a card that comes
-     * back after waiting on its author is that author's answer, which the notice names as a reply. The computer's
-     * Notifications switch covers only computers, so this notice does not read it.
+     * back after waiting on its author is that author's answer, which the notice names as a reply; and the computer's
+     * Notifications switch must be on, read when the card arrives.
      */
     fun observeCards(snapshot: List<PhoneCard>) {
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
@@ -66,7 +69,20 @@ internal class PhoneSessionAttention(
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
         primed = true
         if (newest == null || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
-        _notice.value = PhoneNotice(newest.id, newest.title, reply)
+        val current = generation()
+        scope.launch {
+            val enabled = try {
+                read(PhoneRequest.`notifications`.raw).bool
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Throwable) {
+                null
+            }
+            if (enabled != true || current != generation() || contact != PhoneReach.InReach) return@launch
+            // The stage may have shown the card while the switch was read, which read it.
+            if (shownCards().firstOrNull { it.id == newest.id }?.currentUpdateSeen == true) return@launch
+            _notice.value = PhoneNotice(newest.id, newest.title, reply)
+        }
     }
 
     fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }

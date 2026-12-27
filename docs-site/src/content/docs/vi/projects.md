@@ -235,14 +235,6 @@ Những tệp đó giữ bản của lô, lô viết lại chúng, và phần m�
 
 **Hỏi trước khi gộp** quyết định ai gộp.
 Tuỳ chọn này bật trong dự án mới.
-Khi có đề nghị gộp, mô hình quyết định đối chiếu thẻ và danh sách tệp đã đổi với các chỉ dẫn thường trực của bạn, không đọc nội dung thay đổi.
-Nó cũng đọc hình vẽ rủi ro của thẻ, nên một chỉ dẫn có thể nêu các điểm trong đó, chẳng hạn “gộp mà không hỏi một thay đổi được chấm thấp ở mọi khía cạnh” hoặc “hỏi tôi trước về bất kỳ thay đổi nào bị chấm cao ở Hoàn tác”; một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp.
-Nếu một chỉ dẫn cho phép thay đổi này, ứng dụng gộp phiên bản được đề nghị và cho biết đã làm theo chỉ dẫn nào.
-Nếu bạn muốn tự quyết định, thẻ sẽ chờ bạn nhấn.
-Khi một bản sửa thay đổi phần việc bạn đã phê duyệt, chẳng hạn bản sửa của một lô bị dừng được dựng lại trên phần việc mới hơn, thẻ gộp mới của nó cũng được đối chiếu với các chỉ dẫn của bạn theo cách đó, nên bản sửa mà chỉ dẫn áp dụng sẽ được gộp mà không cần bạn nhấn.
-Nếu không có chỉ dẫn nào quyết định, cài đặt của dự án được áp dụng.
-Thuyền phó cũng có thể đặt một tác vụ tự gộp ngay khi bắt đầu, khi một chỉ dẫn của bạn nêu loại việc đó, chẳng hạn bản sửa của một lô bị dừng; thẻ gộp của nó vẫn chờ bạn nhấn khi chỉ dẫn đó bảo hỏi về thay đổi này, các điểm rủi ro của nó không đáp ứng chỉ dẫn đó, hoặc mô hình quyết định chưa đọc rõ chỉ dẫn đó; khi thẻ đã hiện, việc thay đổi chỉ dẫn đó sau này không dừng việc gộp.
-Khi bạn thêm hoặc đổi một chỉ dẫn trong lúc một lần gộp do chỉ dẫn của bạn chấp thuận vẫn đang chờ, mô hình quyết định đọc lại đúng phiên bản đó: việc gộp tiếp tục nếu vẫn có chỉ dẫn cho phép, nếu không thì chờ bạn, và tác vụ cho biết chỉ dẫn nào đã thay đổi.
 Tắt nó đi, và công việc vượt qua các kiểm tra có thể được gộp mà không hỏi bạn.
 
 **Gộp cần được rà soát** tự bật khi các quy tắc của dự án, hoặc pull request đầu tiên của dự án, cho thấy việc gộp phải chờ một người rà soát, và bạn có thể tự bật hoặc tắt nó.

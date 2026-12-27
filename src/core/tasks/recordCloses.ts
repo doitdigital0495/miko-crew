@@ -8,6 +8,7 @@ import type {
   TaskRecord,
   TaskStatus,
 } from "../storage/taskRecords";
+import { ALLOWANCES_FOLLOW_WORK } from "./alreadyAllowed";
 import { CLOSE_EVENT_KIND } from "./taskCloses";
 import { TaskGraphRefusal } from "./taskGraph";
 import type { TaskService } from "./taskService";
@@ -240,7 +241,9 @@ export class RecordCloses {
       // A closed task's turned-down asks end with it (INF-2993). Its Allow for
       // the rest of this task stays on the record, where a task doing the same
       // work again reads it (`sameWorkAllowances`), and lets no call of its own run.
-      const allowed = (record.delivery?.integrationDeclines?.length ?? 0) > 0;
+      // Unless `ALLOWANCES_FOLLOW_WORK`, the yeses end with the task too.
+      const dropped = !ALLOWANCES_FOLLOW_WORK && !!record.delivery?.integrationAllowances?.length;
+      const allowed = dropped || (record.delivery?.integrationDeclines?.length ?? 0) > 0;
       // Closing a record must never manufacture routing provenance. Keep
       // the snapshot with the closed outcome, preserving published facts.
       const delivery =
@@ -250,6 +253,7 @@ export class RecordCloses {
               ...(closedPolicies ? { closedPolicies } : {}),
               ...(unsent ? { writeAsks: asks?.filter((ask) => ask.sentAt !== undefined) } : {}),
               ...(allowed ? { integrationDeclines: undefined } : {}),
+              ...(dropped ? { integrationAllowances: undefined } : {}),
             })
           : record.delivery
             ? { ...record.delivery }

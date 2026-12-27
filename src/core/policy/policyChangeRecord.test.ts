@@ -3,7 +3,11 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { createManagedPolicy, keepsStableNow } from "./managedPolicy";
+import {
+  createManagedPolicy,
+  UPSTREAM_POLICY_HOLD_MS as holdMs,
+  keepsStableNow,
+} from "./managedPolicy";
 import { policyChangeRecordPath } from "./policyChangeRecord";
 import { POLICY_REGISTRY_KEY, type PolicyIo, systemPolicyIo } from "./readPolicy";
 
@@ -72,7 +76,13 @@ it("records each change of a Windows key with why, since when and each program's
     standIns: {},
     io: pc.io,
     changes: record,
-    address: { userAgent: "MikoCrew", folder: join(data, "policy"), now: () => pc.clock.now },
+    // The record as upstream has it: the app's hold is lifted here, to record a held state.
+    address: {
+      userAgent: "MikoCrew",
+      folder: join(data, "policy"),
+      now: () => pc.clock.now,
+      holdMs,
+    },
   });
   // Three reg runs: both hives' Policies listings side by side, then the
   // machine key, 40 ms each, so an answered read ends 80 ms after it starts;

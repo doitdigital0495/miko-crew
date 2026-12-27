@@ -16,24 +16,7 @@ Use this contract for owned persistent credentials, explicit adapters to vendor 
 Do not copy platform root keys into the store they unlock.
 Do not use task names, project labels, working directories, process names or task-channel bearer files as authenticated secret authority.
 The captain selected program-and-exact-operation authority in INF-1093; ordinary task shells remain unrestricted and there is no cross-task isolation guarantee.
-INF-7339 added one task-sized yes,
-Allow for this task:
-exactly these secrets for one task,
-any arguments or script and,
-since INF-15946's plan,
-part 2,
-any program in that task,
-kept sealed by the protected owner until the task closes,
-through restarts,
-and confirmed by the person in the first mate's computer's own window;
-it covers runs on that computer,
-or,
-since INF-10598's plan,
-on the one computer that runs work the program ran on,
-whose build binds the next run in place ([`../docs/secrets.md`](../docs/secrets.md),
-"Allow for this task").
-The task it names is the app's own channel's word for who asked, so any same-user program holding that task's channel can use the allowance while it lasts; that is the accepted boundary, not a task identity.
-Do not use secret permission as deployment, purchase, submission, release or merge consent.
+INF-7339 added one task-sized yes, Allow for this task: one program with exactly these secrets for one task, any arguments or script, held only in the protected owner's memory and confirmed by the person in the first mate's computer's own window; it covers runs on that computer, or, since INF-10598's plan, on the one computer that runs work the program ran on, whose build binds the next run in place ([`../docs/secrets.md`](../docs/secrets.md), "Allow for this task").
 
 ## Owner and entry points
 
@@ -44,8 +27,21 @@ It keeps its brokered uses in `BrokeredUses` ([`../src/core/secrets/brokeredUses
 The crew's pre-check is in `UseChecks` ([`../src/core/secrets/useChecks.ts`](../src/core/secrets/useChecks.ts)).
 This computer's confirmations of waiting uses are in `UseConfirmations` ([`../src/core/secrets/useConfirmations.ts`](../src/core/secrets/useConfirmations.ts)).
 The host supplies custody (`SecretCustody`), fresh authentication (`FreshAuthentication`) and the clipboard writer behind the person's Copy value (`SecretClipboard`) through the adapters in `src/main/host/`.
-Copy value is the one way a value leaves the owner for a person: only the window's own Settings request starts it, each press asks the requesting computer's confirmation, with the enrolled key and Touch ID on a paired Mac or Windows Hello on a paired PC, and the copy is journaled before the value moves ([`../docs/secrets.md`](../docs/secrets.md), "Copying a value").
-For a copy or move, values leave sealed to the other computer’s own lock: to a copy's lock the captain confirmed on that computer, or, at a move, to the destination's lock through a one-use pass that this computer's own fresh confirmation gives the owner (`confirmMove`, `sealForMove`; [`../docs/devices.md`](../docs/devices.md), "Secrets in a move").
+Copy value is the one way a value leaves the owner for a person:
+only the window's own Settings request starts it,
+each press asks the requesting computer's confirmation,
+with the enrolled key and Touch ID on a paired Mac or Windows Hello on a paired PC,
+and the copy is journaled before the value moves ([`../docs/secrets.md`](../docs/secrets.md),
+"Copying a value").
+For a copy or move,
+values leave sealed to the other computer’s own lock:
+to a copy's lock the captain confirmed on that computer,
+or,
+at a move,
+to the destination's lock through a one-use pass that this computer's own fresh confirmation gives the owner (`confirmMove`,
+`sealForMove`;
+[`../docs/devices.md`](../docs/devices.md),
+"Secrets in a move").
 A move's destination alone also starts with the approving devices the move sealed for its lock, and the old computer among them; saved decisions never leave ([`../docs/devices.md`](../docs/devices.md), "Approving devices in a move").
 The agent facade contains only metadata/receipt reads,
 `inject`,
@@ -78,6 +74,7 @@ A named JSON read only returns selected string fields to the protected owner; a 
 a brokered use whose one Allow keeps a hidden copy for that connection and variable,
 tried by starting the program before anything is saved ([`../docs/secrets.md`](../docs/secrets.md),
 "Handing a kept secret to a connection").
+The card says that a later replacement of the secret goes to that connection too, until the connection is removed.
 Only a trusted controller can call `approve`; AXI has no approval, value getter, policy writer or global export.
 The optional [`../src/core/axi/secretsCommands.ts`](../src/core/axi/secretsCommands.ts) table uses the existing launcher, isolated command process and task channel independently of a browser.
 The channel organizes replies, not security principals.
@@ -102,24 +99,10 @@ The journal makes each use durable: after a restart a consumed use with no recor
 
 ## Authority
 
-Protected rules apply conjunctively to all required secrets and operation facts; Never precedes a secret set to Always allowed, then Ask, then Allow, then a grant, and no match asks (`docs/secrets.md`, "Always allowed").
-Always allowed is a per-secret setting in the protected authority record, never an Allow rule without an operation, and the administrator's `disableSecretsWithoutAsking` policy stops it from applying.
-Rules live in a record checked by a custody key, with its head in custody, and are saved with fresh local confirmation or a signed decision from an enrolled approving computer for the exact use or revision; an Allow rule always names one operation.
-A grant, in the record's `grants` list, covers any program the crew runs inside the working copy of a task of a picked project, on a picked computer, with no card.
-A grant comes after Never, Ask and an exact-run Allow, needs every secret in a run to allow it, is saved and removed only under fresh local confirmation or an exact signed change by a paired computer that approves uses, and is kept across a save by an older build that drops it ([`../docs/secrets.md`](../docs/secrets.md), "Always allowed").
-New operations begin at Ask and human Allow requires fresh system authentication, except an app sign-in's own brokered use ("App sign-ins").
-A task's ask waits for the captain until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
-Each confirmation, local or a phone's, binds a fresh 300-second window from when it is asked, and the click still re-checks every bound fact.
-A waiting program use binds only its own facts: its program and files, its secrets' exact records and the saved decisions that meet its run, so another secret's write or a decision for another run leaves it waiting.
-An optional bounded permission covers eligible brokered reads for at most 600 seconds or 20 uses, never program launches, renewals, writes or direct value disclosure.
-It binds the exact operation and sealed-record revisions, and disappears on restart, secret replacement, a protected rule change or End access.
-Saved reusable permission binds protected code, operation, delivery and destinations, not a task name; a run inside a task's working copy names its paths by repository and path inside it, so the permission follows the project rather than one copy; the same key names a run inside a task's copy on a computer that runs work, so it follows the project to every computer where the run is identical, while a decision saved before for one computer keeps matching there.
-Existing explicit service permissions retain only their original purpose and recipient; an agent cannot impersonate an app service using context labels.
-The captain selected unchanged lock behavior: approval cards wait for the captain to return, without a new global pause rule.
-Custody unavailability must still be reported honestly, never bypassed by approval.
-The first protected rollout covers both macOS and Linux.
-Linux's Secret Service does not require app-specific access control; the GNOME Keyring backend used by the proof lets another same-user program read the root while unlocked ([`../docs/secrets.md`](../docs/secrets.md), "Native custody").
-The app composes Linux custody with that boundary.
+Protected rules apply conjunctively to all required secrets and operation facts; Never precedes Ask, then an exact-run Allow, then Always allowed, and no match asks.
+Rules live in a record checked by a custody key, with its head in custody, and are saved only with fresh local authentication of that exact revision; an Allow rule always names one operation, except Always allowed.
+Always allowed is a separate saved kind, in its own `grants` list of the record, that the person turns on per crew-visible secret: it covers any program the crew runs inside the working copy of a task of a picked project, on a picked computer, with no card.
+A per-secret `alwaysAllowed` list that another build saved in the record is kept and never applied.
 
 ## Compositions
 
@@ -129,10 +112,11 @@ The app composes Linux custody with that boundary.
 [Integrations](integrations.md), AccountVault, forge, browser and device owners retain protocols, sign-in lifecycle and renewal; Secrets must not become a second renewer.
 Platform custody, delegated custody and ephemeral adapters implement the same contract without claiming identical guarantees or recursively storing their own roots.
 Authenticated remote approval needs exact digest, nonce, expiry, enrollment generation and enforcing-home binding; an ordinary paired-device role alone is insufficient.
-An approving Mac or Windows PC signs each lasting choice under its own confirmation; the home checks its pairing and the signed scope, spends the challenge once and saves through the authority writer.
-Phones keep the computer-only link for those choices.
+A card's lasting decision is made only on the computer that keeps Secrets; a paired computer or phone signs Only this time or a task's yes there.
+An Always allowed grant may also be changed with a paired computer's signature, when the change is made on that computer or the home cannot confirm the person.
 Any controlling computer can confirm the first device after a code comparison.
-Later remote enrollments require the requesting computer’s current approval signature unless the home cannot confirm the person and no enrolled Mac or Windows PC controls it; then a controlling Mac or Windows PC can confirm locally.
+Later remote enrollments require the requesting computer’s current approval signature unless the home cannot confirm the person and no enrolled Mac or Windows PC controls it;
+then a controlling Mac or Windows PC can confirm locally.
 [Devices](../docs/devices.md)' pairing stays a separate identity ([`../docs/secrets.md`](../docs/secrets.md), "Remote decisions").
 
 ## Failure and recovery
@@ -147,10 +131,16 @@ Encrypted recovery needs a separately held recovery key; platform/non-exportable
 The private archive, native file choices, history-preserving restore coordinator and Settings recovery controls share the protected owner ([`../docs/secrets.md`](../docs/secrets.md), "Recovery boundary").
 An enrolled computer signs each remote backup, restore or start over, with both chosen file digests bound for a restore.
 Its program alone chooses files; archive pieces and the separate key travel over its paired connection.
-Restore requires fresh local or signed confirmation, drains pending work without starting an effect, refuses running uses or uncollected results, and syncs a fresh sealed home before one native activation.
+Restore requires fresh local or signed confirmation,
+drains pending work without starting an effect,
+refuses running uses or uncollected results,
+and syncs a fresh sealed home before one native activation.
 It resets permissions and approval-device trust, keeps local history and marks archive history as recovered metadata rather than live authority.
 Unknown activation retains its stage for reconciliation and never repeats the write; previous history is removed only by explicit deletion.
-Where storage reads lost or tampered and no backup exists, Start over takes the same path with no archive under fresh local or signed confirmation: an empty store with reset permissions and kept history ([`../docs/secrets.md`](../docs/secrets.md), "Starting over").
+Where storage reads lost or tampered and no backup exists,
+Start over takes the same path with no archive under fresh local or signed confirmation:
+an empty store with reset permissions and kept history ([`../docs/secrets.md`](../docs/secrets.md),
+"Starting over").
 No automatic scan or import of unrelated user files is permitted.
 
 ## Uses
@@ -165,8 +155,20 @@ Possible: approved brokered requests, exact-run shell injection, reviewed reusab
 ## Checks
 
 [`../src/core/secrets/requests.test.ts`](../src/core/secrets/requests.test.ts) exercises disposable authentication, racing approval, deduplication, expiry, cancellation, changed facts, unknown effects and cleanup failure.
-[`../src/core/axi/channel.secrets.test.ts`](../src/core/axi/channel.secrets.test.ts) runs the actual launcher and isolated command process against a disposable owner, launches a child with an invented credential, withholds direct and encoded output, and checks status, cancellation, the working directory, the crew's pre-check, the failed check an unavailable inject names, and a word before `--` refused before Secrets hears it.
-[`../src/core/axi/secretsCommands.test.ts`](../src/core/axi/secretsCommands.test.ts) runs every argument list up to a bound through `check` and `inject`: each hands Secrets exactly the words after the first `--`, or refuses, naming the first stray word, and sends nothing.
+[`../src/core/axi/channel.secrets.test.ts`](../src/core/axi/channel.secrets.test.ts) runs the actual launcher and isolated command process against a disposable owner,
+launches a child with an invented credential,
+withholds direct and encoded output,
+and checks status,
+cancellation,
+the working directory,
+the crew's pre-check,
+the failed check an unavailable inject names,
+and a word before `--` refused before Secrets hears it.
+[`../src/core/axi/secretsCommands.test.ts`](../src/core/axi/secretsCommands.test.ts) runs every argument list up to a bound through `check` and `inject`:
+each hands Secrets exactly the words after the first `--`,
+or refuses,
+naming the first stray word,
+and sends nothing.
 [`../src/core/secrets/protected.test.ts`](../src/core/secrets/protected.test.ts) runs the protected owner on disposable custody: an exact use from a private copy, changed copies, secrets and rules invalidating approval, saved reviewed scripts, a crash reconciled as unknown, a headless start with one signed remote decision, indistinguishable unavailable references, the crew's pre-check naming each failed check while recording nothing, and a copy confirmed, journaled before it is written and refused when it cannot be.
 The vault, rules, journal and approval tests beside it check sealing, tampering, rollback, the chained journal and single-use proofs; `approvals.test.ts` also checks a decision the phone's own signer made against the home's verifier.
 [`../src/core/secrets/links.test.ts`](../src/core/secrets/links.test.ts) exercises sealed `links/` storage separate from `values/`, live reads after `consumed` with rotation and zero-filled buffers, `checkElsewhere` parity, history metadata, Stop sharing and Disconnect; [`../src/core/secrets/onepasswordLive.probe.test.ts`](../src/core/secrets/onepasswordLive.probe.test.ts) is an opt-in live probe (`INFINITARY_TEST_1P_SERVICE_ACCOUNT_TOKEN` and `INFINITARY_TEST_1P_REFERENCE`, plus `INFINITARY_TEST_1P_SECTION_REFERENCE` and `INFINITARY_TEST_1P_SECTION_VALUE` for its sectioned case) for a temporary 1Password test vault, [`../src/core/integrations/providers/onepassword/onepasswordDesktop.test.ts`](../src/core/integrations/providers/onepassword/onepasswordDesktop.test.ts) and [`../src/core/secrets/linkedPrompt.test.ts`](../src/core/secrets/linkedPrompt.test.ts) cover the own-account connection (account name as the only kept entry, reference-only linking, the prompt timeout with its receipt reason and computer name); `tests/e2e/secret-onepassword-desktop.spec.ts` drives it, and `tests/e2e/secret-onepassword.spec.ts` exercises the full flow against a stand-in 1Password source (including Replace token keeping existing links working) and verifies no invented value appears in any saved file, card, record or inbox.

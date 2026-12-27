@@ -19,13 +19,14 @@ const electronApp = vi.hoisted(() => {
     }),
     setActivationPolicy: vi.fn(),
     disableHardwareAcceleration: vi.fn(),
-    commandLine: { appendSwitch: vi.fn(), getSwitchValue: vi.fn(() => "x11") },
+    commandLine: {
+      appendSwitch: vi.fn(),
+      getSwitchValue: vi.fn(() => "x11"),
+      hasSwitch: vi.fn(() => false),
+    },
     setPath: vi.fn(),
     getAppPath: vi.fn(() => "/Applications/Infinitary.app/Contents/Resources/app.asar"),
     getVersion: vi.fn(() => "0.0.0"),
-    // Never ready, so the stay-awake hold the work mode builds reads no power
-    // and holds nothing in these tests.
-    whenReady: vi.fn(() => new Promise<void>(() => {})),
     exit: vi.fn(),
     whenReady: vi.fn(async () => {}),
   };

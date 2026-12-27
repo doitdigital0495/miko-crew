@@ -579,7 +579,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       // origin/main, so the request names HEAD, where the named file reads as not edited.
       base: "HEAD",
     };
-    const inputs = chooserInputs(journeys.jobs["choose-journeys"], { inputs: requested });
+    // That chooser placed its request on the PC, so its parts are not cut by hosted times.
+    const inputs = chooserInputs(journeys.jobs["choose-journeys"], {
+      inputs: requested,
+      vars: { LINUX_RUNNER: "shell-pc-linux" },
+    });
     // GitHub as it answered that chooser for main's journeys runs. The verify
     // runs' archives downloaded, so their readings are left out here.
     const listWorkflowRuns = async (parameters: Record<string, unknown>) => {

@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { runWords, type SecretAsk } from "./approvalCard";
 import type { Authority, AuthorityChange, Rule } from "./authority";
 import type { VaultEntry } from "./vault";
 
@@ -16,6 +18,47 @@ export function allowingKeys(
     ),
     devices: current.devices,
     alwaysAllowed: allowedKept([...(current.alwaysAllowed ?? []), ...refs], entries),
+  };
+}
+
+/**
+ * A card's Always allow as Miko Crew saves it (docs/secrets.md, "Saved
+ * decisions"): one Allow for each secret of each exact run answered.
+ */
+export function exactRunRules(
+  current: Authority,
+  answered: readonly {
+    ask: SecretAsk & { operation: string; operations?: readonly string[] };
+    refs: readonly string[];
+  }[],
+  entries: DecisionEntries,
+): AuthorityChange {
+  // An Ask that covers one of these runs would outrank its new Allow; the person just answered it.
+  const covered = (rule: Rule) =>
+    rule.effect === "ask" &&
+    answered.some(
+      ({ ask, refs }) =>
+        refs.includes(rule.secret) &&
+        (rule.operation === undefined ||
+          (ask.operations ?? [ask.operation]).includes(rule.operation)),
+    );
+  // Two rows of the same run on the same secret save one Allow, not two.
+  const allows = new Map<string, Rule>();
+  for (const { ask, refs } of answered)
+    for (const secret of refs)
+      allows.set(JSON.stringify([secret, ask.operation]), {
+        id: randomUUID(),
+        effect: "allow",
+        secret,
+        operation: ask.operation,
+        note: runWords(ask.run),
+      });
+  return {
+    rules: withoutKept(
+      [...current.rules.filter((rule) => !covered(rule)), ...allows.values()],
+      entries,
+    ),
+    devices: current.devices,
   };
 }
 

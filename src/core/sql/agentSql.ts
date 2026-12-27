@@ -1,5 +1,11 @@
 import type { SqlAnswer } from "@shared/personal/contracts";
-import { SQL_AGENT_LIMITS, SQL_AGENT_VIEWS, sqlQuerySchema, sqlRefusal } from "@shared/sql";
+import {
+  SQL_AGENT_LIMITS,
+  SQL_AGENT_VIEWS,
+  SQL_CREW_VIEWS,
+  sqlQuerySchema,
+  sqlRefusal,
+} from "@shared/sql";
 import { boundParams } from "./agentSqlAnswers";
 import type { AgentHolds } from "./sqlProtocol";
 import { SqlService } from "./sqlService";
@@ -46,7 +52,11 @@ export class AgentSql {
     },
   ) {}
 
-  async query(input: AgentSqlInput): Promise<SqlAnswer> {
+  /** A crewmate's views unless the first mate asks, so no new caller reads more by leaving it out. */
+  async query(
+    input: AgentSqlInput,
+    seat: "crewmate" | "firstmate" = "crewmate",
+  ): Promise<SqlAnswer> {
     const parsed = sqlQuerySchema.safeParse({
       sql: input.query,
       params: boundParams(input.param),
@@ -56,7 +66,11 @@ export class AgentSql {
       return sqlRefusal("sql_invalid", parsed.error.issues[0]?.message ?? "an invalid query");
     }
     return this.options.service.query(
-      { sql: parsed.data.sql, params: parsed.data.params ?? [], views: [...SQL_AGENT_VIEWS] },
+      {
+        sql: parsed.data.sql,
+        params: parsed.data.params ?? [],
+        views: [...(seat === "firstmate" ? SQL_AGENT_VIEWS : SQL_CREW_VIEWS)],
+      },
       this.options.holds,
     );
   }

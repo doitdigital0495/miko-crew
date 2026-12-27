@@ -3234,7 +3234,7 @@
     <string name="integrationsAheadExact">Такой же запрос по адресу %1$s</string>
     <string name="integrationsAheadExample">Пример запроса</string>
     <string name="integrationsAheadNeeds">Для задания нужно</string>
-    <string name="integrationsAheadNote">Ваше согласие распространяется на отмеченные строки для этой задачи и любой задачи, которая продолжит её работу. Всё остальное по-прежнему требует разрешения.</string>
+    <string name="integrationsAheadNote">Ваше согласие распространяется на отмеченные строки, пока эта задача не закроется. Всё остальное по-прежнему требует разрешения.</string>
     <string name="integrationsAheadTitle">Разрешить этой задаче использовать %1$s?</string>
     <string name="integrationsAskAddOrChange">Добавить или изменить %1$s</string>
     <string name="integrationsAskAlways">Разрешать всегда</string>
@@ -3933,6 +3933,12 @@
     <string name="integrationsMcpKeyLocked">Секреты заблокированы. Разблокируйте их в Настройки → Секреты.</string>
     <string name="integrationsMcpKeyNotReady">Miko Crew ещё не закончил запуск. Попробуйте снова.</string>
     <string name="integrationsMcpKeyUnreadable">Сейчас не удалось прочитать Секреты. Попробуйте снова, а если это повторяется, откройте Настройки → Секреты.</string>
+    <string name="integrationsMcpKeysCancelled">%1$s не запущен: запуск отменили до того, как были получены ключи.</string>
+    <string name="integrationsMcpKeysChanged">%1$s не запущен: пока он ждал, изменился ключ или ваше решение. Повторите попытку.</string>
+    <string name="integrationsMcpKeysDenied">Вы не разрешили %1$s получить ключи, поэтому запуск не выполнен.</string>
+    <string name="integrationsMcpKeysExpired">%1$s не запущен: никто не ответил, можно ли выдать ключи.</string>
+    <string name="integrationsMcpKeysNoSecrets">%1$s хранит ключи в Секретах, которые недоступны на этом компьютере, поэтому не может запуститься здесь.</string>
+    <string name="integrationsMcpKeysUnavailable">%1$s не смог получить ключи: %2$s</string>
     <string name="integrationsMcpLoopbackRule">Политика вашей организации разрешает обращаться к MCP-серверу на этом компьютере только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpLoopbackSignIn">Вход для сервера по адресу %1$s находится на этом компьютере, а политика вашей организации разрешает обращаться к нему только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpNameTooLong">Название может содержать не более %1$s символов.</string>
@@ -3948,6 +3954,7 @@
     <string name="integrationsMcpOwnAppCopy">Копировать</string>
     <string name="integrationsMcpOwnAppHint">Для сервера, на котором приложения не могут зарегистрироваться сами. Зарегистрируйте там приложение с этим адресом возврата, затем введите его ID и секрет, если он есть. Miko Crew хранит секрет в Секретах.</string>
     <string name="integrationsMcpOwnAppId">ID приложения</string>
+    <string name="integrationsMcpOwnAppOtherSite">Страница входа сервера %1$s находится по адресу %2$s, но его документы отправляют код и секрет вашего приложения по адресу %3$s — на другой сайт. Miko Crew не использует своё приложение, когда вход разделён между разными сайтами.</string>
     <string name="integrationsMcpOwnAppReturn">Адрес возврата</string>
     <string name="integrationsMcpOwnAppSecret">Секрет приложения, если он есть</string>
     <string name="integrationsMcpOwnAppTokenAt">Код и секрет вашего приложения уходят на %1$s.</string>
@@ -4133,14 +4140,14 @@
     <string name="integrationsXSetupTitle">Подключить X через своё приложение</string>
     <string name="integrationsXSetupTraining">X запрещает обучать базовую модель на своих постах. На чём обучается ваш поставщик ИИ, решают его собственные условия.</string>
     <string name="integrationsXSetupWhichApp">Приложение X</string>
-    <string name="keptChecks">Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, член экипажа спросит вас снова, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе слияние выполнится, когда проверки будут пройдены.</string>
-    <string name="keptChecksFailed">Ваше слияние ждёт исправления: проверки не пройдены. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе ваше слияние выполнится, как только они будут пройдены.</string>
+    <string name="keptChecks">Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, член экипажа спросит вас снова, если только задача не сливается сама; иначе слияние выполнится, когда проверки будут пройдены.</string>
+    <string name="keptChecksFailed">Ваше слияние ждёт исправления: проверки не пройдены. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, как только они будут пройдены.</string>
     <string name="keptConflict">Пока нельзя слить: изменение расходится с более новой работой в проекте. Ваше слияние сохранено и выполнится, когда член экипажа обновит изменение и проверки будут пройдены.</string>
     <string name="keptDraft">Пока нельзя слить: его пул-реквест — черновик. Ваше слияние сохранено и выполнится, когда пул-реквест будет готов к ревью.</string>
     <string name="keptEndedApprovalApp">Сохранённое одобрение слияния от приложения</string>
     <string name="keptEndedApprovalYours">Ваше сохранённое одобрение слияния</string>
     <string name="keptEndedChanged">%1$s больше не действует: %2$s. Вы решаете на его новой карточке слияния.</string>
-    <string name="keptEndedChangedDirections">%1$s больше не действует: %2$s. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.</string>
+    <string name="keptEndedChangedDirections">%1$s больше не действует: %2$s. Вы решаете на его новой карточке слияния.</string>
     <string name="keptEndedChangedSelf">%1$s больше не действует: %2$s. Задача сливается сама, поэтому приложение одобрит её новую карточку слияния, как только проверки будут пройдены.</string>
     <string name="keptEndedReasonAssessedChanged">другой член экипажа установил, что исправление изменило одобренную работу</string>
     <string name="keptEndedReasonAssessedFailed">проверка исправления другим членом экипажа не завершилась</string>
@@ -4153,7 +4160,7 @@
     <string name="keptHostRemoved">Пока нельзя слить: эту версию убрали из очереди слияния вашего проекта на %1$s, не слив её. Ваше слияние сохранено. Исправленная версия от члена экипажа снова попадёт в очередь.</string>
     <string name="keptOpenWork">Пока нельзя слить: %1$s. Ваше слияние сохранено и выполнится, когда эта работа будет закрыта.</string>
     <string name="keptOpenWorkChecks">Пока нельзя слить: %1$s, и не все проверки пройдены. Ваше слияние сохранено и выполнится, когда эта работа будет закрыта и проверки будут пройдены.</string>
-    <string name="keptOpenWorkChecksFailed">Пока нельзя слить: %1$s, и проверки не пройдены. Ваше слияние сохранено. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе ваше слияние выполнится, когда эта работа будет закрыта и проверки будут пройдены.</string>
+    <string name="keptOpenWorkChecksFailed">Пока нельзя слить: %1$s, и проверки не пройдены. Ваше слияние сохранено. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, когда эта работа будет закрыта и проверки будут пройдены.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="one">её часть %2$s ещё открыта</item>
         <item quantity="few">её части %2$s ещё открыты</item>
@@ -7807,9 +7814,10 @@
         <item quantity="other">Разрешить на %1$s минуты</item>
     </plurals>
     <string name="secretsAllowTask">Разрешить для этой задачи</string>
-    <string name="secretsApprovalAllowed">Разрешено. Секретам этого запуска задано «Всегда разрешено».</string>
-    <string name="secretsApprovalAlways">Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
-    <string name="secretsApprovalAlwaysCap">«Разрешать всегда» подходит для ключа с лимитом расходов.</string>
+    <string name="secretsApprovalAllowed">Разрешено. Именно этот запуск теперь сохранён как решение.</string>
+    <string name="secretsApprovalAlways">Именно этот запуск из любой задачи, пока вы не удалите разрешение в Настройках</string>
+    <string name="secretsApprovalAlwaysOn">Именно этот запуск на компьютере %1$s из любой задачи, пока вы не удалите разрешение в Настройках</string>
+    <string name="secretsApprovalAlwaysProject">Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsApprovalAskedApp">Запрос от самого Miko Crew, а не от задачи.</string>
     <string name="secretsApprovalCannotConfirm">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. В Linux такое подтверждение устанавливает пакет .deb или .rpm; AppImage этого не умеет.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
@@ -7817,7 +7825,7 @@
     <string name="secretsApprovalChecked">Всё, что было проверено</string>
     <string name="secretsApprovalComputer">На компьютере</string>
     <string name="secretsApprovalConfirm">Каждое согласие требует отпечатка пальца или пароля.</string>
-    <string name="secretsApprovalConfirmAlways">Разрешить показанное в Miko Crew использование Секретов сейчас и задать его секретам «Всегда разрешено» для любой программы.</string>
+    <string name="secretsApprovalConfirmAlways">Разрешить показанное в Miko Crew использование Секретов сейчас и каждый раз, когда его запросят снова.</string>
     <string name="secretsApprovalConfirmElsewhere">Этот компьютер не может подтвердить, что это вы, поэтому разрешите это с %1$s.</string>
     <string name="secretsApprovalConfirmOnce">Разрешить один раз показанное в Miko Crew использование Секретов.</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -7844,12 +7852,12 @@
     </plurals>
     <string name="secretsApprovalNamedOne">секрет %1$s</string>
     <string name="secretsApprovalNamedTwo">секреты %1$s и %2$s</string>
-    <string name="secretsApprovalNever">Разрешение одобряет этот запуск и, если причина члена экипажа называет проверку, эту проверку; никогда ничего другого, например развёртывание или отправку чего-либо.</string>
-    <string name="secretsApprovalNotKept">Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.</string>
-    <string name="secretsApprovalNotKeptLate">Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: запуск слишком долго не начинался.</string>
-    <string name="secretsApprovalNotKeptLocked">Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: системное хранилище секретов заблокировано.</string>
-    <string name="secretsApprovalNotKeptUnavailable">Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: Секреты не смогли обратиться к своему защищённому хранилищу.</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">Этот запуск разрешён, но Секреты не смогли подтвердить, задано ли его секретам «Всегда разрешено». Перезапустите Miko Crew, чтобы снова пользоваться Секретами и увидеть, задано ли оно.</string>
+    <string name="secretsApprovalNever">Разрешение никогда не одобряет отдельное действие, например развёртывание или отправку чего-либо.</string>
+    <string name="secretsApprovalNotKept">Этот запуск разрешён, но решение не сохранено: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.</string>
+    <string name="secretsApprovalNotKeptLate">Этот запуск разрешён, но сохранённое решение не осталось, потому что запуск слишком долго начинался.</string>
+    <string name="secretsApprovalNotKeptLocked">Этот запуск разрешён, но сохранённое решение не осталось, потому что системное хранилище секретов заблокировано.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Этот запуск разрешён, но сохранённое решение не осталось, потому что «Секреты» не смогли получить доступ к защищённому хранилищу.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Этот запуск разрешён, но «Секреты» не смогли подтвердить, сохранилось ли решение. Перезапустите Miko Crew, чтобы снова пользоваться «Секретами» и проверить это.</string>
     <string name="secretsApprovalOnce">Этот запуск</string>
     <string name="secretsApprovalPromptOpen">Системное окно запрашивает отпечаток пальца или пароль. Ответьте на него или закройте, чтобы продолжить.</string>
     <plurals name="secretsApprovalRead">
@@ -7865,10 +7873,10 @@
     <string name="secretsApprovalSecret">Секрет</string>
     <string name="secretsApprovalSecrets">Секреты</string>
     <string name="secretsApprovalSends">Куда отправляет</string>
-    <string name="secretsApprovalTaskMany">Любая программа в этой задаче с этими секретами, пока задача не закроется</string>
-    <string name="secretsApprovalTaskManyOn">Любая программа в этой задаче на компьютере %1$s с этими секретами, пока задача не закроется</string>
-    <string name="secretsApprovalTaskOne">Любая программа в этой задаче с этим секретом, пока задача не закроется</string>
-    <string name="secretsApprovalTaskOneOn">Любая программа в этой задаче на компьютере %1$s с этим секретом, пока задача не закроется</string>
+    <string name="secretsApprovalTaskMany">Программа %1$s с этими секретами, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskManyOn">Программа %2$s на компьютере %1$s с этими секретами, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskOne">Программа %1$s с этим секретом, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskOneOn">Программа %2$s на компьютере %1$s с этим секретом, выполняющая любой скрипт</string>
     <string name="secretsApprovalTitleApp">Передать %1$s приложению Miko Crew?</string>
     <string name="secretsApprovalTitleProgram">Передать %2$s программе %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Передать %1$s программе %2$s?</string>
@@ -7975,8 +7983,10 @@
     <string name="secretsGiveFailed">Подключение %1$s не запустилось и не ответило с секретом %2$s или до этого изменилось. Ничего не передано, и оно работает как раньше.</string>
     <string name="secretsGiveForgetHolds">Копия остаётся здесь: %1$s. Если забыть секрет, его использование там не прекратится. Чтобы прекратить его, удалите подключение в Настройках.</string>
     <string name="secretsGiveKeep">Подключение хранит собственную копию, пока вы его не удалите.</string>
+    <string name="secretsGiveLaterValues">Если позже вы замените этот секрет, новое значение попадёт и в это подключение, пока вы его не удалите.</string>
     <string name="secretsGiveNoAllow">Здесь нет кнопки «Разрешить»? Нажмите её в Miko Crew на компьютере старпома или обновите Miko Crew на этом компьютере.</string>
     <string name="secretsGiveNoAllowUpdate">Здесь нет кнопки «Разрешить»? Обновите Miko Crew на этом компьютере.</string>
+    <string name="secretsGiveReplaceGoesTo">При сохранении новое значение отправится и сюда: %1$s.</string>
     <string name="secretsGiveReplaces">Заменяет</string>
     <string name="secretsGiveReplacesValue">Ключ, который сейчас получает %1$s</string>
     <string name="secretsGiveSavedHeld">Прежнее значение остаётся здесь: %1$s. Попросите старпома снова передать туда этот секрет.</string>
@@ -8081,14 +8091,14 @@
     <string name="secretsRestartTitle">Секреты заблокированы на компьютере %1$s</string>
     <string name="secretsRestartWaiting">До разблокировки экипаж не может использовать сохранённые секреты, учётные записи из раздела «Интеграции» и ключи Google и MCP.</string>
     <string name="secretsRowsAllow">Разрешить</string>
-    <string name="secretsRowsAlways">Задаёт «Всегда разрешено» каждому секрету, который называют отмеченные запуски: любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
+    <string name="secretsRowsAlways">Именно каждый отмеченный запуск из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsRowsAskedBy">Задача: %1$s</string>
     <string name="secretsRowsConfirm">Одно подтверждение отпечатком пальца или паролем разрешает все отмеченные строки. То, что придёт позже, спросит снова.</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="one">Разрешить %1$s показанное в Miko Crew использование Секретов сейчас и задать его секретам «Всегда разрешено» для любой программы.</item>
-        <item quantity="few">Разрешить %1$s показанных в Miko Crew использования Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.</item>
-        <item quantity="many">Разрешить %1$s показанных в Miko Crew использований Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.</item>
-        <item quantity="other">Разрешить %1$s показанного в Miko Crew использования Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.</item>
+        <item quantity="one">Разрешать %1$s показанное в Miko Crew использование Секретов сейчас и при каждом новом запросе.</item>
+        <item quantity="few">Разрешать %1$s показанных в Miko Crew использования Секретов сейчас и при каждом новом запросе.</item>
+        <item quantity="many">Разрешать %1$s показанных в Miko Crew использований Секретов сейчас и при каждом новом запросе.</item>
+        <item quantity="other">Разрешать %1$s показанного в Miko Crew использования Секретов сейчас и при каждом новом запросе.</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">Этот компьютер не может подтвердить, что это вы, поэтому разрешайте с %1$s: одно нажатие там разрешает все отмеченные строки.</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -8104,7 +8114,7 @@
         <item quantity="other">Разрешить %1$s показанной в Miko Crew программы использовать свои секреты до конца их задач.</item>
     </plurals>
     <string name="secretsRowsDeny">Отклоняет все строки; каждый член экипажа узнает об этом</string>
-    <string name="secretsRowsEachTask">Любая программа в задаче каждой отмеченной строки с секретами этой строки, пока задача не закроется</string>
+    <string name="secretsRowsEachTask">Программа каждой отмеченной строки с её секретами, выполняющая любой скрипт, для задачи этой строки</string>
     <string name="secretsRowsJoined">Добавлено, пока карточка ждала</string>
     <string name="secretsRowsLead">Ждут на этом компьютере, сначала самые старые. Каждая строка отмечена; снимите отметку «Разрешить» там, где запуск не нужен.</string>
     <string name="secretsRowsNoneTicked">Ни одна строка не отмечена, поэтому ничего не разрешено. Отметьте строку или выберите «Не сейчас».</string>
@@ -9418,7 +9428,7 @@
     <string name="settingsGeneralModelDescription">Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
     <string name="settingsGeneralModelStranded">%1$s — не подходит для вашего старпома</string>
     <string name="settingsGeneralNotify">Уведомлять, когда я нужен моему старпому</string>
-    <string name="settingsGeneralNotifyDescription">Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.</string>
+    <string name="settingsGeneralNotifyDescription">Тихое уведомление о решениях и отчётах, пока окно в фоне.</string>
     <string name="settingsGeneralPrivateDetails">Показывать личные данные</string>
     <string name="settingsGeneralPrivateDetailsDescription">Если выключено, адреса почты, сетевые адреса и ключи закрыты серыми полосами.</string>
     <string name="settingsGeneralPrivateDetailsNote">Для показа или записи экрана. Нажмите на полосу, чтобы увидеть, что под ней. Изображения не меняются.</string>
@@ -9488,7 +9498,7 @@
     <string name="settingsHomeLoginLinux">Для запуска до входа в систему включите linger для этой учётной записи Linux.</string>
     <string name="settingsHomeLoginMac">Чтобы старпом запускался после перезагрузки без вашего участия, включите автоматический вход на этом Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Не удалось проверить обновления на компьютере %1$s.</string>
-    <string name="settingsHomeUpdateChecksLater">Проверка отсюда заработает, когда на компьютере %1$s будет более новый Miko Crew.</string>
+    <string name="settingsHomeUpdateChecksLater">Чтобы проверить сейчас, используйте %1$s.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
         <item quantity="one">Затем сам обновится компьютер %2$s.</item>
         <item quantity="few">Затем сами обновятся компьютеры %2$s.</item>
@@ -9731,7 +9741,7 @@
     <string name="settingsIntegrationsStarting">Запуск…</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Разрешено для открытых задач</string>
-    <string name="settingsIntegrationsTaskYesesNote">Каждое действует, пока его задача открыта, и переходит к задаче, которая продолжит её работу.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Каждое разрешение действует, пока его задача не закроется.</string>
     <string name="settingsIntegrationsThroughCli">через GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Интеграции</string>
     <string name="settingsIntegrationsUnreachable">не удалось связаться</string>
@@ -10004,7 +10014,7 @@
     <string name="settingsLiveVoiceKeysFrom">Ключи можно получить на %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceMovesAnswers">Переходит по карточкам и отвечает на них; кнопки, которые ждут вашего нажатия, по-прежнему нажимаются вручную</string>
-    <string name="settingsLiveVoiceMovesFull">Переходит по карточкам, отвечает на них и голосом подтверждает кнопки, которые ждут вашего нажатия</string>
+    <string name="settingsLiveVoiceMovesFull">Переходит по карточкам и отвечает на них голосом; слияние, отправка записей и одобрение по-прежнему требуют щелчка</string>
     <string name="settingsLiveVoiceMovesTalks">Только говорит; действия выполняет ваш старпом</string>
     <string name="settingsLiveVoiceNeedBedrock">Нужен вход в Amazon Bedrock с профилем AWS в регионе из списка: %1$s</string>
     <string name="settingsLiveVoiceNeedGemini">Нужен ключ API Gemini, сохранённый в Секретах для живого голоса</string>
@@ -10757,7 +10767,7 @@
     <string name="settingsRunbooksYours">Ваши</string>
     <string name="settingsRunbooksYoursEmpty">Здесь появятся руководства, которые вы добавите или создадите вместе со старпомом.</string>
     <string name="settingsRunsOnAnotherUser">Как другой пользователь</string>
-    <string name="settingsRunsOnAutomaticDescription">Выбирать для каждой новой задачи подходящий компьютер со свободными ресурсами. Запущенная задача остаётся там, пока не закончатся часы этого компьютера или её тяжёлый запуск не прождёт в очереди слишком долго.</string>
+    <string name="settingsRunsOnAutomaticDescription">Выбирать для каждой новой задачи подходящий компьютер со свободными ресурсами. Запущенная задача остаётся там.</string>
     <string name="settingsRunsOnAutomatically">автоматически</string>
     <string name="settingsRunsOnDescription">Где выполняются его задачи. Пока тот компьютер вне досягаемости, они ждут и никогда не переносятся на этот компьютер.</string>
     <string name="settingsRunsOnLabel">Работает на</string>
@@ -10774,8 +10784,8 @@
     <string name="settingsSecretsAllowedBySetting">Разрешено вашей настройкой</string>
     <string name="settingsSecretsAllowedForItsTask">Разрешено для своей задачи</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Разрешено для своей задачи на компьютере %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">Любая программа задачи «%2$s» может использовать: %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">Любая программа задачи «%3$s» на компьютере %1$s может использовать: %2$s</string>
+    <string name="settingsSecretsAllowedForTaskRow">%1$s может использовать его для задачи «%2$s»</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s на компьютере %1$s может использовать его для задачи «%3$s»</string>
     <string name="settingsSecretsAlwaysConfirm">Задать секрету %1$s «Всегда разрешено», чтобы любая программа, которую запускает экипаж, могла использовать его, не спрашивая вас.</string>
     <string name="settingsSecretsAlwaysLabel">Использование экипажем</string>
     <string name="settingsSecretsAlwaysNote">Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.</string>

@@ -29,6 +29,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { READ_HOUR_MS } from "../integrations";
 import { crewmateSessionsDir, crewmateTempDir } from "../paths";
 
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
+
 /**
  * INF-18755: Google content past its days, or deleted by the person, "also
  * goes from the task folders a move leaves behind: the hand-over folder on

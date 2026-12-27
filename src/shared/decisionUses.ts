@@ -1,6 +1,7 @@
 import { z } from "zod";
 // Types only: decisions.ts reads this module's values for its view.
 import type { DecisionConsentText, DecisionsSettings } from "./decisions";
+import { DIRECTIONS_DECIDE_MERGES } from "./directionsDecideMerges";
 import { englishOf, said } from "./i18n/said";
 
 /**
@@ -185,13 +186,18 @@ export const DECISION_USES: readonly DecisionUse[] = [
       ],
     },
   },
-  {
-    id: "merge",
-    name: englishOf(said("settingsDecisionUseMergeName")),
-    reads: englishOf(said("settingsDecisionUseMergeReads")),
-    kind: "default-on",
-    approval: DECISION_APPROVAL_VERSION,
-  },
+  // Held: not offered while no direction decides a merge (`directionsDecideMerges.ts`).
+  ...(DIRECTIONS_DECIDE_MERGES
+    ? ([
+        {
+          id: "merge",
+          name: englishOf(said("settingsDecisionUseMergeName")),
+          reads: englishOf(said("settingsDecisionUseMergeReads")),
+          kind: "default-on",
+          approval: DECISION_APPROVAL_VERSION,
+        },
+      ] as const)
+    : []),
   {
     id: "action-review",
     // The window shows the catalog's words in the person's language (DecisionsGroup).

@@ -293,9 +293,9 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
   };
   const joinRead = { ...affected, affected: false, parts: "join-read" };
   const AFFECTED_MARK =
-    "phone-request-b6017e35e0b8b9cbe1aff21223d56a01b05005ac17474d74e705ab4a84ab5dd8";
+    "phone-request-778e940c8554eea2438d2d8c8c4063aa89f7de7e6812c215fd0d876cd8ebaa0a";
   const JOIN_READ_MARK =
-    "phone-request-0d116855731ef59224b3595a963d974d30f76c07436c9c4ea46d0df002fbf79d";
+    "phone-request-1c49658547db219ae2d483e1acf87684d514c346c43cd60f62906b4e976e6787";
   // GitHub's artifacts under each mark, by the run that uploaded them.
   const marks: Record<string, number[]> = {
     [AFFECTED_MARK]: [

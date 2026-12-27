@@ -1,47 +1,30 @@
 import { readFileSync } from "node:fs";
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { describe, expect, it } from "vitest";
 import { projectFilesPage } from "./ProjectFilesLink";
 
 /**
  * Learn more, beside a setting or an automation that comes from a
- * repository's `.infinitary` folder, opens the docs site's Project files page
- * at the section that explains it, in the person's language (the ask: "do we
- * not have any documentation that explains to users how to use the shared
- * config files in .infinitary?").
- * A translated heading names its id as `{#id}`; an English heading's id is
- * its words in lowercase joined by hyphens.
+ * repository's `.infinitary` folder, opens the Project files page at the
+ * section that explains it (the ask: "do we not have any documentation that
+ * explains to users how to use the shared config files in .infinitary?").
+ * The fork has no docs site, so the page is the repository's English one; an
+ * English heading's id is its words in lowercase joined by hyphens.
  */
 
-const LANGUAGES = [
-  "en",
-  "ar",
-  "de",
-  "es",
-  "fr",
-  "ja",
-  "ko",
-  "pt-BR",
-  "ru",
-  "vi",
-  "zh-Hans",
-  "zh-Hant",
-];
+const PAGE = `${BRAND_REPOSITORY_PAGE}/blob/main/docs-site/src/content/docs/project-files.md`;
 
 function sectionOf(address: URL): string | undefined {
-  const file = new URL(
-    `../../../../docs-site/src/content/docs${address.pathname.replace(/\/$/, "")}.md`,
-    import.meta.url,
-  );
-  const page = readFileSync(file, "utf8");
+  const path = address.pathname.split("/blob/main/")[1] ?? "";
+  const page = readFileSync(new URL(`../../../../${path}`, import.meta.url), "utf8");
   const id = address.hash.slice(1);
   const heading = page.split("\n").find(
     (line) =>
       line.startsWith("## ") &&
-      (line.endsWith(`{#${id}}`) ||
-        line
-          .replace(/^#+\s*/, "")
-          .toLowerCase()
-          .replace(/\s+/g, "-") === id),
+      line
+        .replace(/^#+\s*/, "")
+        .toLowerCase()
+        .replace(/\s+/g, "-") === id,
   );
   if (!heading) return undefined;
   const section = page.slice(page.indexOf(heading));
@@ -50,20 +33,14 @@ function sectionOf(address: URL): string | undefined {
 }
 
 describe("the project files Learn more link", () => {
-  it("names the page in the person's language", () => {
-    expect(projectFilesPage("settings", "en")).toBe(
-      "https://docs.getinfinitary.com/project-files/#settings",
-    );
-    expect(projectFilesPage("automations", "fr")).toBe(
-      "https://docs.getinfinitary.com/fr/project-files/#automations",
-    );
+  it("names the repository's page", () => {
+    expect(projectFilesPage("settings")).toBe(`${PAGE}#settings`);
+    expect(projectFilesPage("automations")).toBe(`${PAGE}#automations`);
   });
 
-  it.each(LANGUAGES)("lands in %s on the section that shows each file", (language) => {
-    expect(sectionOf(new URL(projectFilesPage("settings", language)))).toContain(
-      '"requireChecks": true',
-    );
-    expect(sectionOf(new URL(projectFilesPage("automations", language)))).toContain(
+  it("lands on the section that shows each file", () => {
+    expect(sectionOf(new URL(projectFilesPage("settings")))).toContain('"requireChecks": true');
+    expect(sectionOf(new URL(projectFilesPage("automations")))).toContain(
       "project-rule.schema.json",
     );
   });

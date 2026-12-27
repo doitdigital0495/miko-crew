@@ -244,12 +244,6 @@ Nút hiện **Đã sao chép** trong chốc lát.
 Không có gì được gửi đi: bạn dán văn bản vào nơi bạn muốn.
 **Sao chép** hoạt động giống nhau trên máy tính của bạn, trong cửa sổ trên một máy tính khác, trên iPhone, iPad và điện thoại Android, và trên một thẻ đã qua.
 
-## Chia sẻ thẻ {#sharing-a-card}
-
-Chọn **Chia sẻ…** trong menu **⋯** của thẻ, hoặc nhấn ⇧⌘S (Ctrl+Shift+S trên Linux và Windows), để gửi thẻ dưới dạng một trang web mà bất kỳ ai có liên kết đều có thể đọc, bình chọn và để lại ghi chú.
-Một thẻ đã chia sẻ hiện số phiếu và ghi chú đã đến, ngay trước menu **⋯** của thẻ.
-Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
-
 ## Thẻ gộp {#merge-cards}
 
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến một thẻ gộp.
@@ -269,7 +263,6 @@ Một bản ghi minh họa có nút phát.
 Mỗi khía cạnh là thấp, trung bình hoặc cao, và hình vẽ phình ra về phía các khía cạnh cao hơn.
 Đặt con trỏ lên một chấm để đọc lý do của thủy thủ.
 Không có điểm tổng.
-Các chỉ dẫn cố định của bạn có thể nêu các điểm này để đặt [Độ kỹ lưỡng](/vi/tasks-and-crewmates/#rigor) của một tác vụ hoặc [ai gộp](/vi/projects/).
 
 **Tệp để lưu.**
 Một thay đổi có thể mang theo tệp để bạn giữ, chẳng hạn một tài liệu mà nó sửa hoặc một bức ảnh được tạo từ nó.
@@ -344,12 +337,7 @@ Một bước cần quyền quản trị, chẳng hạn dựng lại hệ thốn
 Trong cửa sổ Miko Crew trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
 Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng cửa sổ thì không có gì chạy.
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
-Nếu bước này chỉ định máy Mac hoặc máy tính Linux của thuyền phó, bạn cũng có thể chọn **Chạy qua SSH** trong cửa sổ trên máy tính khác.
-Kiểm tra máy tính, tài khoản và lệnh, nhập mật khẩu quản trị viên nếu cần rồi chọn **Chạy lệnh**.
-Chỉ sudo nhận mật khẩu này, lệnh và thuyền phó đều không nhận được.
-Thẻ chỉ biết lệnh có thành công hay không chứ không nhận nội dung đầu ra.
-Bạn cần khóa SSH để đăng nhập từ máy tính này và tính năng Đăng nhập từ xa trên máy Mac hoặc máy chủ SSH trên Linux.
-Nếu máy đích chạy Windows, bạn đang dùng điện thoại hoặc không có SSH, hãy chọn **Sao chép** và tự chạy lệnh.
+Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, thẻ cho biết nơi nhấn **Chạy trong Terminal**.
 Nếu bạn đã tự chạy lệnh, hãy chọn **Tôi đã tự chạy** trên thẻ, ở bất kỳ cửa sổ nào hoặc trên điện thoại, và bước đó hoàn tất theo lời bạn.
 Khi một thủy thủ cần một bước như vậy trước khi có gì được phê duyệt, chẳng hạn một báo cáo ổ đĩa mà chỉ quản trị viên mới chạy được, thẻ riêng của bước đó hiện ra ngay, và thẻ của thủy thủ cho biết thẻ đó đang hiển thị.
 

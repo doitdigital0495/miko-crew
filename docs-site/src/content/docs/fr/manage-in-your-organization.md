@@ -16,13 +16,13 @@ Chaque réglage est un interrupteur : `true` désactive sa partie, et `false`, o
 | `disableBrowser` | Le navigateur de l’équipage. Aucune tâche n’ouvre de page web dans un navigateur à elle, et une tâche n’a pas d’onglet **Navigateur**. Un navigateur déjà ouvert se ferme. |
 | `disableRemoteAccess` | Toute connexion depuis ou vers un autre appareil. Téléphones, tablettes et autres ordinateurs ne peuvent ni se jumeler ni se connecter, et Tailscale intégré, les connexions par SSH, les copies du second gardées sur un autre ordinateur et les notifications sur le téléphone s’arrêtent. Seules la fenêtre et la ligne de commande de l’ordinateur géré atteignent son second. |
 | `disableDiagnostics` | Les Diagnostics. Miko Crew ne garde et n’envoie aucun diagnostic depuis l’ordinateur géré ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
-| `disableCardSharing` | Le partage de cartes sous forme de liens. Aucune carte ne propose **Partager**, et les liens actifs restent listés dans les Réglages pour être copiés ou pour y mettre fin. |
+| `disableCardSharing` | Le partage de cartes sous forme de lien, que Miko Crew ne propose pas. |
 | `disableUsageConnection` | Les rapports d’utilisation propres à la personne. Aucune connexion de rapports ne peut être ajoutée ou modifiée dans les Réglages, et celle déjà enregistrée n’envoie rien, tandis que **Retirer** reste proposé. Une configuration de rapports d’entreprise dans les réglages gérés de Claude Code n’est pas cette connexion et continue d’envoyer ses rapports. |
 | `disableSecretsWithoutAsking` | **Toujours autorisée** pour les secrets gardés. Réglages → **Secrets** affiche ce choix désactivé, la carte d’un secret ne propose pas **Toujours autoriser**, et chaque secret sur Toujours autorisée demande de nouveau avant chaque utilisation. Le réglage reste enregistré et s’applique de nouveau quand la politique est levée. |
 
 Chaque ordinateur lit sa propre stratégie.
 Quand une tâche tourne sur un autre ordinateur de la personne, elle suit la plus stricte des stratégies des deux ordinateurs, si bien qu’une stratégie sur l’ordinateur où vit le second vaut aussi pour le travail qu’il envoie ailleurs.
-Les Diagnostics, la connexion de rapports d’utilisation et les cartes partagées n’envoient que depuis l’ordinateur où vit le second, donc `disableDiagnostics`, `disableUsageConnection` et `disableCardSharing` s’appliquent là.
+Les Diagnostics et la connexion de rapports d’utilisation n’envoient que depuis l’ordinateur où vit le second, donc `disableDiagnostics` et `disableUsageConnection` s’appliquent là.
 Secrets décide aussi de chaque utilisation sur cet ordinateur, donc `disableSecretsWithoutAsking` s’applique là.
 
 Une version de Miko Crew qui ne connaît pas une clé la liste dans les Réglages et ne désactive rien pour elle.
@@ -80,7 +80,6 @@ Chaque personne choisit **Actions de l’équipage** dans Réglages → **Géné
 
 Lire des fichiers, et modifier à l’intérieur de la copie du projet propre à l’équipier, s’exécutent dans tous les modes.
 Le mode vaut pour chaque modèle qu’utilise l’équipage, quel que soit le fournisseur qui le fait tourner.
-Les appels d’une intégration et les écritures sur GitHub sont soumis au mode dans la vérification de consentement propre à l’app : leurs lectures s’exécutent dans tous les modes, en **Revue automatique** le relecteur examine chaque modification ou envoi avant qu’un oui antérieur ne le laisse passer, et en **Demander d’abord** chaque modification ou envoi ne s’exécute qu’après le oui de la personne sur sa propre carte, une fois.
 Dans tous les modes, une tâche qui livre son travail écrit toujours dans son propre projet sur GitHub sans carte ni relecture.
 
 Tant qu’aucun endroit ne fixe `allowedApprovalModes`, chaque mode est autorisé et **Accès complet** est le mode par défaut.
@@ -446,7 +445,6 @@ Réglages → **Général** affiche **Défini par votre organisation**, uniqueme
 Rien n’y peut être modifié dans l’app.
 Un endroit illisible, ainsi que les clés ou valeurs que cette version ne connaît pas, ont chacun leur propre ligne.
 La ligne d’un endroit illisible indique aussi pourquoi, par exemple aucune réponse en 10 secondes ou une clé dont la valeur n’a pas le bon type, et depuis quand.
-Quand un profil ou une clé du Registre déjà lu une fois ne répond pas en 10 secondes, sa dernière lecture s’applique encore jusqu’à 60 secondes, et une ligne indique depuis quand il ne répond pas et jusqu’à quand cette lecture s’applique ; ensuite, il compte comme un endroit illisible.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Miko Crew et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Miko Crew et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />

@@ -478,9 +478,13 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // The MCP binding's key and sign-in cases build the binding through
   // tests/helpers/mcpIntegrationHome.ts, a hop further than
   // mcpIntegration.test.ts, which imports it itself: without this row a change
-  // to signIn.ts selected none of the sign-in cases.
+  // to signIn.ts selected none of the sign-in cases. The binding loads the
+  // Outlook calls through its bridge, one hop further still.
   {
-    owns: (path, root) => path === MCP_BINDING || moduleImports(root, MCP_BINDING).has(path),
+    owns: (path, root) =>
+      path === MCP_BINDING ||
+      path === OUTLOOK_GRAPH ||
+      moduleImports(root, MCP_BINDING).has(path),
     readers: [
       "src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
@@ -1565,6 +1569,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/homeMove/secrets.test.ts",
       "src/core/secrets/legacyLinks.test.ts",
       "src/core/secrets/protected.test.ts",
+      "src/core/secrets/recoveryLinks.test.ts",
       "src/core/secrets/recoveryOwner.test.ts",
       "src/core/secrets/recoveryRestore.test.ts",
       "src/core/secrets/settings.forTask.test.ts",
@@ -1609,6 +1614,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
 ];
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
+const OUTLOOK_GRAPH = "src/core/integrations/providers/mcp/outlookGraph.ts";
 const MCP_SIGN_INS = "src/core/integrations/providers/mcp/mcpSignIns.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
 const PLACED_SESSION = "src/core/placed/placedSession.ts";

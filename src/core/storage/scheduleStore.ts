@@ -6,7 +6,6 @@ import {
   automationLabelsKept,
   automationStandingStartsSchema,
 } from "@shared/automation";
-import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { SettingsStore } from "./settingsStore";
@@ -410,7 +409,6 @@ function fromRow(row: Row, labels: ReadonlyMap<string, string[]>): ScheduleRecor
     ...(row.task_id !== null ? { task: row.task_id } : {}),
     ...standingStartsOf(row.standing_starts),
     ...automationLabelsKept(labels.get(row.id)),
-    ...(row.id === HEARTBEAT_RULE_ID ? { brought: "heartbeat" as const } : {}),
     ...(row.event_read_yes ? { readYes: row.event_read_yes } : {}),
     ...(row.runbook_id
       ? { runbook: { id: row.runbook_id, ...(row.runbook_key ? { key: row.runbook_key } : {}) } }

@@ -3442,7 +3442,7 @@
     <string name="integrationsAheadExact">النوع نفسه من الطلبات إلى %1$s</string>
     <string name="integrationsAheadExample">الطلب المثال</string>
     <string name="integrationsAheadNeeds">ما تحتاجه المهمة</string>
-    <string name="integrationsAheadNote">موافقتك تشمل الأسطر المحددة لهذه المهمة ولأي مهمة تتولى عملها. أي شيء آخر سيظل يطلب إذنك.</string>
+    <string name="integrationsAheadNote">موافقتك تشمل الأسطر المحددة حتى تُغلق هذه المهمة. أي شيء آخر سيظل يطلب إذنك.</string>
     <string name="integrationsAheadTitle">هل تسمح لهذه المهمة باستخدام %1$s؟</string>
     <string name="integrationsAskAddOrChange">إضافة %1$s أو تغييره</string>
     <string name="integrationsAskAlways">السماح دائمًا</string>
@@ -4149,6 +4149,12 @@
     <string name="integrationsMcpKeyLocked">الأسرار مقفلة. افتح قفلها من الإعدادات ← الأسرار.</string>
     <string name="integrationsMcpKeyNotReady">لم يكن Miko Crew قد أنهى بدء التشغيل. حاول مرة أخرى.</string>
     <string name="integrationsMcpKeyUnreadable">تعذّرت قراءة الأسرار الآن. حاول مرة أخرى، وإذا تكرر ذلك فافتح الإعدادات ← الأسرار.</string>
+    <string name="integrationsMcpKeysCancelled">لم يبدأ %1$s: أُلغي تشغيله قبل أن يحصل على مفاتيحه.</string>
+    <string name="integrationsMcpKeysChanged">لم يبدأ %1$s: تغيّر مفتاح أو تغيّرت قراراتك أثناء انتظاره. حاول مرة أخرى.</string>
+    <string name="integrationsMcpKeysDenied">لم تسمح لـ %1$s بمفاتيحه، لذا لم يبدأ.</string>
+    <string name="integrationsMcpKeysExpired">لم يبدأ %1$s: لم يُجب أحد عما إذا كان يجوز له الحصول على مفاتيحه.</string>
+    <string name="integrationsMcpKeysNoSecrets">يحفظ %1$s مفاتيحه في الأسرار، وهي غير متاحة على هذا الكمبيوتر، لذا لا يمكن تشغيله هنا.</string>
+    <string name="integrationsMcpKeysUnavailable">تعذّر على %1$s الحصول على مفاتيحه: %2$s</string>
     <string name="integrationsMcpLoopbackRule">لا تصل سياسة مؤسستك إلى خادم MCP على هذا الحاسوب إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpLoopbackSignIn">تسجيل دخول الخادم في %1$s موجود على هذا الحاسوب، ولا تصل إليه سياسة مؤسستك إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpNameTooLong">يمكن أن يصل طول الاسم إلى %1$s حرفًا على الأكثر.</string>
@@ -4164,6 +4170,7 @@
     <string name="integrationsMcpOwnAppCopy">نسخ</string>
     <string name="integrationsMcpOwnAppHint">لخادم لا يسمح لأي تطبيق بتسجيل نفسه. سجّل تطبيقًا هناك بعنوان العودة هذا، ثم أدخل معرّفه، وسرّه إن كان له سر. يحفظ Miko Crew السر في الأسرار.</string>
     <string name="integrationsMcpOwnAppId">معرّف التطبيق</string>
+    <string name="integrationsMcpOwnAppOtherSite">صفحة تسجيل الدخول لـ %1$s على %2$s، لكن مستنداته ترسل رمز تطبيقك وسرّه إلى %3$s، وهو موقع آخر. لا يستخدم Miko Crew تطبيقًا خاصًا بك مع تسجيل دخول موزّع على أكثر من موقع.</string>
     <string name="integrationsMcpOwnAppReturn">عنوان العودة</string>
     <string name="integrationsMcpOwnAppSecret">سر التطبيق، إن كان له سر</string>
     <string name="integrationsMcpOwnAppTokenAt">يذهب رمز تطبيقك وسرّه إلى %1$s.</string>
@@ -4349,14 +4356,14 @@
     <string name="integrationsXSetupTitle">ربط X عبر تطبيق خاص بك</string>
     <string name="integrationsXSetupTraining">يمنع X تدريب نموذج أساسي على منشوراته. أما ما يتدرب عليه مزوّد الذكاء الاصطناعي لديك فتحدده شروط ذلك المزوّد.</string>
     <string name="integrationsXSetupWhichApp">تطبيق X</string>
-    <string name="keptChecks">قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك فرد الطاقم مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.</string>
-    <string name="keptChecksFailed">قرار الدمج ينتظر إصلاحًا: فشلت فحوصاته. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج بعد نجاحها.</string>
+    <string name="keptChecks">قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك فرد الطاقم مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.</string>
+    <string name="keptChecksFailed">قرار الدمج ينتظر إصلاحًا: فشلت فحوصاته. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد نجاحها.</string>
     <string name="keptConflict">تعذّر الدمج حاليًا: يتعارض مع عمل أحدث في المشروع. قرار الدمج محفوظ، ويُنفَّذ بعد أن يحدّثه فرد الطاقم بآخر التغييرات وتنجح فحوصاته.</string>
     <string name="keptDraft">تعذّر الدمج حاليًا: طلب السحب مسودة. قرار الدمج محفوظ، ويُنفَّذ بعد أن يصبح جاهزًا للمراجعة.</string>
     <string name="keptEndedApprovalApp">موافقة التطبيق المحفوظة على الدمج</string>
     <string name="keptEndedApprovalYours">موافقتك المحفوظة على الدمج</string>
     <string name="keptEndedChanged">انتهت %1$s: %2$s. أنت من يقرر في بطاقة الدمج الجديدة.</string>
-    <string name="keptEndedChangedDirections">انتهت %1$s: %2$s. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.</string>
+    <string name="keptEndedChangedDirections">انتهت %1$s: %2$s. أنت من يقرر في بطاقة الدمج الجديدة.</string>
     <string name="keptEndedChangedSelf">انتهت %1$s: %2$s. المهمة تدمج تلقائيًا، لذا يوافق التطبيق على بطاقة الدمج الجديدة بعد نجاح فحوصاتها.</string>
     <string name="keptEndedReasonAssessedChanged">وجد فرد آخر من الطاقم أن الإصلاح غيّر العمل الموافَق عليه</string>
     <string name="keptEndedReasonAssessedFailed">لم يكتمل تحقق فرد آخر من الطاقم من الإصلاح</string>
@@ -4369,7 +4376,7 @@
     <string name="keptHostRemoved">تعذّر الدمج حاليًا: أخرج %1$s هذه النسخة من طابور الدمج لمشروعك دون دمجها. قرار الدمج محفوظ. النسخة التي يصلحها فرد الطاقم تدخل الطابور من جديد.</string>
     <string name="keptOpenWork">تعذّر الدمج حاليًا: %1$s. قرار الدمج محفوظ، ويُنفَّذ بعد أن يُغلق ذلك العمل.</string>
     <string name="keptOpenWorkChecks">تعذّر الدمج حاليًا: %1$s، ولم تنجح كل فحوصاته بعد. قرار الدمج محفوظ، ويُنفَّذ بعد أن يُغلق ذلك العمل وتنجح فحوصاته.</string>
-    <string name="keptOpenWorkChecksFailed">تعذّر الدمج حاليًا: %1$s، وفشلت فحوصاته. قرار الدمج محفوظ. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج بعد أن يُغلق ذلك العمل وتنجح الفحوصات.</string>
+    <string name="keptOpenWorkChecksFailed">تعذّر الدمج حاليًا: %1$s، وفشلت فحوصاته. قرار الدمج محفوظ. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد أن يُغلق ذلك العمل وتنجح الفحوصات.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="zero">أجزاؤها %2$s ما زالت مفتوحة</item>
         <item quantity="one">جزؤها %2$s ما زال مفتوحًا</item>
@@ -8271,9 +8278,10 @@
         <item quantity="other">السماح لمدة %1$s دقيقة</item>
     </plurals>
     <string name="secretsAllowTask">السماح لهذه المهمة</string>
-    <string name="secretsApprovalAllowed">تم السماح. صارت أسرار هذا التشغيل الآن «مسموح دائمًا».</string>
-    <string name="secretsApprovalAlways">أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات</string>
-    <string name="secretsApprovalAlwaysCap">يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.</string>
+    <string name="secretsApprovalAllowed">تم السماح. صار هذا التشغيل نفسه قرارًا محفوظًا.</string>
+    <string name="secretsApprovalAlways">هذا التشغيل نفسه، من أي مهمة، حتى تزيله من الإعدادات</string>
+    <string name="secretsApprovalAlwaysOn">هذا التشغيل نفسه على %1$s، من أي مهمة، حتى تزيله من الإعدادات</string>
+    <string name="secretsApprovalAlwaysProject">هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات</string>
     <string name="secretsApprovalAskedApp">طلبه Miko Crew نفسه، لا مهمة.</string>
     <string name="secretsApprovalCannotConfirm">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. على Linux، تثبّت حزمة ‎.deb أو ‎.rpm هذا التأكيد، ولا تستطيع AppImage ذلك.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.</string>
@@ -8281,7 +8289,7 @@
     <string name="secretsApprovalChecked">كل ما جرى فحصه</string>
     <string name="secretsApprovalComputer">على الحاسوب</string>
     <string name="secretsApprovalConfirm">كل موافقة تطلب بصمتك أو كلمة السر.</string>
-    <string name="secretsApprovalConfirmAlways">السماح باستخدام الأسرار المعروض في Miko Crew الآن، وضبط أسراره على «مسموح دائمًا» لأي برنامج.</string>
+    <string name="secretsApprovalConfirmAlways">السماح باستخدام الأسرار نفسه المعروض في Miko Crew الآن وفي كل مرة يُطلب فيها مجددًا.</string>
     <string name="secretsApprovalConfirmElsewhere">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح من %1$s.</string>
     <string name="secretsApprovalConfirmOnce">السماح مرة واحدة باستخدام الأسرار نفسه المعروض في Miko Crew.</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -8312,12 +8320,12 @@
     </plurals>
     <string name="secretsApprovalNamedOne">السر %1$s</string>
     <string name="secretsApprovalNamedTwo">السرّين %1$s و%2$s</string>
-    <string name="secretsApprovalNever">السماح يوافق على هذا التشغيل، وعلى الاختبار الذي يسمّيه سبب فرد الطاقم إن سمّى اختبارًا؛ ولا يوافق أبدًا على أي شيء آخر، مثل النشر أو إرسال شيء.</string>
-    <string name="secretsApprovalNotKept">سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.</string>
-    <string name="secretsApprovalNotKeptLate">سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.</string>
-    <string name="secretsApprovalNotKeptLocked">سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن مخزن الأسرار في النظام مقفل.</string>
-    <string name="secretsApprovalNotKeptUnavailable">سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كانت أسراره قد ضُبطت على «مسموح دائمًا». أعد تشغيل Miko Crew لتستخدم الأسرار من جديد وترى هل ضُبطت.</string>
+    <string name="secretsApprovalNever">السماح لا يوافق أبدًا على إجراء منفصل، مثل النشر أو إرسال شيء.</string>
+    <string name="secretsApprovalNotKept">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.</string>
+    <string name="secretsApprovalNotKeptLate">سُمح بهذا التشغيل، لكن لم يُحتفظ بالقرار المحفوظ لأن التشغيل استغرق وقتًا طويلًا جدًا ليبدأ.</string>
+    <string name="secretsApprovalNotKeptLocked">سُمح بهذا التشغيل، لكن لم يُحتفظ بالقرار المحفوظ لأن مخزن أسرار النظام مقفل.</string>
+    <string name="secretsApprovalNotKeptUnavailable">سُمح بهذا التشغيل، لكن لم يُحتفظ بالقرار المحفوظ لأن «الأسرار» لم تتمكن من الوصول إلى مساحة تخزينها المحمية.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">سُمح بهذا التشغيل، لكن «الأسرار» لم تتمكن من تأكيد الاحتفاظ بالقرار المحفوظ. أعد تشغيل Miko Crew لاستخدام «الأسرار» مجددًا والتحقق من ذلك.</string>
     <string name="secretsApprovalOnce">هذا التشغيل</string>
     <string name="secretsApprovalPromptOpen">تطلب نافذة النظام بصمتك أو كلمة السر. أجب عنها أو أغلقها للمتابعة.</string>
     <plurals name="secretsApprovalRead">
@@ -8335,10 +8343,10 @@
     <string name="secretsApprovalSecret">السر</string>
     <string name="secretsApprovalSecrets">الأسرار</string>
     <string name="secretsApprovalSends">يرسل إلى</string>
-    <string name="secretsApprovalTaskMany">أي برنامج في هذه المهمة مع هذه الأسرار، حتى تُغلق المهمة</string>
-    <string name="secretsApprovalTaskManyOn">أي برنامج في هذه المهمة على %1$s مع هذه الأسرار، حتى تُغلق المهمة</string>
-    <string name="secretsApprovalTaskOne">أي برنامج في هذه المهمة مع هذا السر، حتى تُغلق المهمة</string>
-    <string name="secretsApprovalTaskOneOn">أي برنامج في هذه المهمة على %1$s مع هذا السر، حتى تُغلق المهمة</string>
+    <string name="secretsApprovalTaskMany">%1$s مع هذه الأسرار، مهما كان البرنامج النصي</string>
+    <string name="secretsApprovalTaskManyOn">%2$s على %1$s مع هذه الأسرار، مهما كان البرنامج النصي</string>
+    <string name="secretsApprovalTaskOne">%1$s مع هذا السر، مهما كان البرنامج النصي</string>
+    <string name="secretsApprovalTaskOneOn">%2$s على %1$s مع هذا السر، مهما كان البرنامج النصي</string>
     <string name="secretsApprovalTitleApp">هل تعطي %1$s إلى Miko Crew؟</string>
     <string name="secretsApprovalTitleProgram">هل تعطي %2$s إلى %1$s؟</string>
     <string name="secretsApprovalTitleProgramOne">هل تعطي %1$s إلى %2$s؟</string>
@@ -8451,8 +8459,10 @@
     <string name="secretsGiveFailed">لم يبدأ %1$s ويستجب باستخدام %2$s، أو أنه تغيّر قبل ذلك. لم يُعطَ أي شيء، وهو يعمل كما كان.</string>
     <string name="secretsGiveForgetHolds">تبقى نسخة لدى %1$s، ولا يُنهي نسيان السر استخدامه هناك. لإنهاء ذلك، أزل الاتصال من الإعدادات.</string>
     <string name="secretsGiveKeep">يحتفظ الاتصال بنسخته الخاصة حتى تزيل الاتصال.</string>
+    <string name="secretsGiveLaterValues">إذا استبدلت هذا السر لاحقًا، تنتقل القيمة الجديدة إلى هذا الاتصال أيضًا، حتى تزيل الاتصال.</string>
     <string name="secretsGiveNoAllow">لا يظهر «سماح» هنا؟ اضغطه في Miko Crew على حاسوب نائب القبطان، أو حدِّث Miko Crew على هذا الحاسوب.</string>
     <string name="secretsGiveNoAllowUpdate">لا يظهر «سماح» هنا؟ حدِّث Miko Crew على هذا الحاسوب.</string>
+    <string name="secretsGiveReplaceGoesTo">يؤدي الحفظ أيضًا إلى إرسال القيمة الجديدة إلى %1$s.</string>
     <string name="secretsGiveReplaces">يحلّ محل</string>
     <string name="secretsGiveReplacesValue">المفتاح الذي يتلقاه %1$s الآن</string>
     <string name="secretsGiveSavedHeld">تبقى القيمة السابقة لدى %1$s. اطلب من نائب القبطان إعطاء هذا السر هناك مجددًا.</string>
@@ -8561,16 +8571,16 @@
     <string name="secretsRestartTitle">الأسرار مقفلة على %1$s</string>
     <string name="secretsRestartWaiting">حتى تفتح القفل، لا يستطيع الطاقم استخدام الأسرار المحفوظة أو تسجيلات الدخول في التكاملات أو مفاتيح Google وMCP.</string>
     <string name="secretsRowsAllow">السماح</string>
-    <string name="secretsRowsAlways">يضبط كل سر تذكره التشغيلات المحددة على «مسموح دائمًا»: أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات</string>
+    <string name="secretsRowsAlways">كل تشغيل محدد بعينه، من أي مهمة، حتى تزيله من الإعدادات</string>
     <string name="secretsRowsAskedBy">المهمة: %1$s</string>
     <string name="secretsRowsConfirm">تأكيد واحد ببصمتك أو كلمة السر يسمح بكل الصفوف المحددة. أي استخدام يصل بعد أن تنظر يطلب مرة أخرى.</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="zero">السماح بـ %1$s استخدام للأسرار كما يعرضها Miko Crew الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.</item>
-        <item quantity="one">السماح باستخدام الأسرار المعروض في Miko Crew الآن، وضبط أسراره على «مسموح دائمًا» لأي برنامج.</item>
-        <item quantity="two">السماح باستخدامي الأسرار المعروضين في Miko Crew الآن، وضبط أسرارهما على «مسموح دائمًا» لأي برنامج.</item>
-        <item quantity="few">السماح بـ %1$s استخدامات للأسرار كما يعرضها Miko Crew الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.</item>
-        <item quantity="many">السماح بـ %1$s استخدامًا للأسرار كما يعرضها Miko Crew الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.</item>
-        <item quantity="other">السماح بـ %1$s استخدام للأسرار كما يعرضها Miko Crew الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.</item>
+        <item quantity="zero">السماح بـ %1$s استخدام للأسرار كما يعرضها Miko Crew الآن وفي كل مرة يُطلب فيها مجددًا.</item>
+        <item quantity="one">السماح باستخدام الأسرار المعروض في Miko Crew الآن وفي كل مرة يُطلب فيها مجددًا.</item>
+        <item quantity="two">السماح باستخدامي الأسرار المعروضين في Miko Crew الآن وفي كل مرة يُطلب فيها أي منهما مجددًا.</item>
+        <item quantity="few">السماح بـ %1$s استخدامات للأسرار كما يعرضها Miko Crew الآن وفي كل مرة يُطلب فيها أي منها مجددًا.</item>
+        <item quantity="many">السماح بـ %1$s استخدامًا للأسرار كما يعرضها Miko Crew الآن وفي كل مرة يُطلب فيها أي منها مجددًا.</item>
+        <item quantity="other">السماح بـ %1$s استخدام للأسرار كما يعرضها Miko Crew الآن وفي كل مرة يُطلب فيها أي منها مجددًا.</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح من %1$s: ضغطة واحدة هناك تسمح بكل الصفوف المحددة.</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -8590,7 +8600,7 @@
         <item quantity="other">السماح لـ %1$s برنامج معروض في Miko Crew باستخدام أسرارها حتى نهاية مهامها.</item>
     </plurals>
     <string name="secretsRowsDeny">يرفض كل الصفوف، ويعلم بذلك كل زميل في الطاقم</string>
-    <string name="secretsRowsEachTask">أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة</string>
+    <string name="secretsRowsEachTask">برنامج كل صف محدد مع أسراره، مهما كان البرنامج النصي، لمهمة ذلك الصف</string>
     <string name="secretsRowsJoined">انضم بينما كانت هذه البطاقة تنتظر</string>
     <string name="secretsRowsLead">تنتظر على هذا الحاسوب، الأقدم أولًا. يأتي كل صف محددًا؛ ألغِ تحديد «السماح» لأي صف لا تريد تشغيله.</string>
     <string name="secretsRowsNoneTicked">لا يوجد صف محدد، لذا لم يُسمح بشيء. حدد صفًا، أو اختر «ليس الآن».</string>
@@ -9956,7 +9966,7 @@
     <string name="settingsGeneralModelDescription">النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
     <string name="settingsGeneralModelStranded">%1$s — لا يمكنه تشغيل نائب القبطان</string>
     <string name="settingsGeneralNotify">إشعاري عندما يحتاج إليّ نائب القبطان</string>
-    <string name="settingsGeneralNotifyDescription">إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.</string>
+    <string name="settingsGeneralNotifyDescription">إشعار هادئ للقرارات والتقارير عندما تكون النافذة في الخلفية.</string>
     <string name="settingsGeneralPrivateDetails">إظهار البيانات الشخصية</string>
     <string name="settingsGeneralPrivateDetailsDescription">الإيقاف يغطي عناوين البريد الإلكتروني وعناوين الشبكة والمفاتيح بأشرطة رمادية.</string>
     <string name="settingsGeneralPrivateDetailsNote">لمشاركة شاشتك أو تسجيلها. انقر على شريط لإظهار ما يغطيه. الصور لا تتغير.</string>
@@ -10032,7 +10042,7 @@
     <string name="settingsHomeLoginLinux">للبدء قبل تسجيل دخول أي شخص، فعّل linger لحساب Linux ذاك.</string>
     <string name="settingsHomeLoginMac">للبدء بعد إعادة التشغيل من دون وجود أحد، فعّل تسجيل الدخول التلقائي على جهاز Mac ذاك.</string>
     <string name="settingsHomeUpdateCheckFailed">تعذّر التحقق من التحديثات على %1$s.</string>
-    <string name="settingsHomeUpdateChecksLater">يعمل التحقق من هنا حين يشغّل %1$s نسخة أحدث من Miko Crew.</string>
+    <string name="settingsHomeUpdateChecksLater">للتحقق الآن، استخدم %1$s.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
         <item quantity="zero">ثم تتبعه %2$s من تلقاء نفسها.</item>
         <item quantity="one">ثم يتبعه %2$s من تلقاء نفسه.</item>
@@ -10297,7 +10307,7 @@
     <string name="settingsIntegrationsStarting">جارٍ البدء...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">مسموح للمهام المفتوحة</string>
-    <string name="settingsIntegrationsTaskYesesNote">يبقى كلٌّ منها ما دامت مهمته مفتوحة، وينتقل إلى مهمة تتولى عملها.</string>
+    <string name="settingsIntegrationsTaskYesesNote">يبقى كلٌّ منها حتى تُغلق مهمته.</string>
     <string name="settingsIntegrationsThroughCli">عبر GitHub CLI</string>
     <string name="settingsIntegrationsTitle">التكاملات</string>
     <string name="settingsIntegrationsUnreachable">تعذّر الوصول إليه</string>
@@ -10572,7 +10582,7 @@
     <string name="settingsLiveVoiceKeysFrom">تأتي المفاتيح من %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceMovesAnswers">يتنقل بين البطاقات ويجيب عنها؛ وتبقى الأزرار التي تنتظر نقرتك بحاجة إلى نقرة</string>
-    <string name="settingsLiveVoiceMovesFull">يتنقل بين البطاقات ويجيب عنها ويؤكد بالصوت الأزرار التي تنتظر نقرتك</string>
+    <string name="settingsLiveVoiceMovesFull">يتنقل بين البطاقات ويجيب عنها بالصوت؛ الدمج وإرسال عمليات الكتابة والموافقات تبقى بالنقر</string>
     <string name="settingsLiveVoiceMovesTalks">يتحدث فقط؛ ونائب القبطان هو من ينفّذ الخطوات</string>
     <string name="settingsLiveVoiceNeedBedrock">يحتاج إلى تسجيل الدخول إلى Amazon Bedrock بملف تعريف AWS في %1$s</string>
     <string name="settingsLiveVoiceNeedGemini">يحتاج إلى مفتاح API لـ Gemini محفوظ في الأسرار للصوت المباشر</string>
@@ -11361,7 +11371,7 @@
     <string name="settingsRunbooksYours">أدلتك</string>
     <string name="settingsRunbooksYoursEmpty">تظهر هنا أدلة التشغيل التي تضيفها أو تصنعها مع نائب القبطان.</string>
     <string name="settingsRunsOnAnotherUser">باسم مستخدم آخر</string>
-    <string name="settingsRunsOnAutomaticDescription">اختيار حاسوب متوافق فيه متسع لكل مهمة جديدة. المهمة التي بدأت تبقى هناك ما لم تنتهِ ساعات ذلك الحاسوب أو يطل انتظار تشغيلها الثقيل في الطابور.</string>
+    <string name="settingsRunsOnAutomaticDescription">اختيار حاسوب متوافق فيه متسع لكل مهمة جديدة. المهمة التي بدأت تبقى هناك.</string>
     <string name="settingsRunsOnAutomatically">تلقائيًا</string>
     <string name="settingsRunsOnDescription">حيث تعمل مهامه. ما دام ذلك الحاسوب خارج المتناول تنتظر، ولا تعمل على هذا الحاسوب بدلًا منه أبدًا.</string>
     <string name="settingsRunsOnLabel">تعمل على</string>
@@ -11378,8 +11388,8 @@
     <string name="settingsSecretsAllowedBySetting">مسموح بإعدادك</string>
     <string name="settingsSecretsAllowedForItsTask">مسموح لمهمته</string>
     <string name="settingsSecretsAllowedForItsTaskOn">مسموح لمهمته على %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">يمكن لأي برنامج في «%2$s» استخدام %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">يمكن لأي برنامج في «%3$s» على %1$s استخدام %2$s</string>
+    <string name="settingsSecretsAllowedForTaskRow">يمكن لـ %1$s استخدامه في «%2$s»</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">يمكن لـ %2$s على %1$s استخدامه في «%3$s»</string>
     <string name="settingsSecretsAlwaysConfirm">ضبط %1$s على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.</string>
     <string name="settingsSecretsAlwaysLabel">استخدام الطاقم</string>
     <string name="settingsSecretsAlwaysNote">يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.</string>

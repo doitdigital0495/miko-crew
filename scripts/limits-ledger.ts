@@ -296,6 +296,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     PHONE_WRAP_UP_BUDGET_MS: record(
       "a part's xcodebuild still running a minute after its tests ended is ended and kept as hung-*.txt; the part fails naming it, retries nothing, and its failed job is requested again",
     ),
+    PHONE_JOB_LIMITS: record(
+      "a dealt job past its minutes is stopped by GitHub and its failed job is requested again; a slower Mac sets the PHONE_MAC_PACE variable, which multiplies every limit and gate deadline by its pace",
+    ),
   },
   "src/core/placed/diskBrakeWindow.ts": {
     DISK_BRAKE_FLOOR_BYTES: physical("the approved free disk space floor for pausing a sustained writer"),
@@ -593,6 +596,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     SAMPLED_STALLS_MAX: physical(
       "the shortest sampled stalls drop so the tally on disk stays small; the unfinished and longest are kept, and the record keeps each one's line",
+    ),
+    PIECE_MAX: physical(
+      "a damaged tally that would need a longer string starts empty; the first mate loses that file's counts, never the app",
     ),
   },
   "src/core/freeze/memoryRecorder.ts": {
@@ -933,6 +939,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/program/programRunner.ts": {
     PROGRAM_PARTS_CAP: physical("a call past it waits until one of the program's open parts closes"),
+    PROGRAM_ASKS_MAX: physical("an ask() past the fourth waits until an earlier one is answered; none is left out"),
   },
   "src/core/prompts/cardContract.ts": {
     CLAUDE_TOOL_DESCRIPTION_CAP: outside("none needed: the client's own cap; tests keep descriptions under it"),
@@ -1058,6 +1065,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     RULE_NOTES_MAX_CHARS: {
       rests: "consent",
       way: "a longer page is refused in words naming both sizes; the crewmate or the captain removes lines and saves again",
+    },
+    // The approved plan for rule labels: a label is 1 to 32 characters.
+    AUTOMATION_LABEL_MAX_CHARS: {
+      rests: "consent",
+      way: "a longer label is refused in words naming the length; the person or the first mate shortens it and saves again",
+    },
+    // The approved plan for rule labels: several labels per rule, at most 8.
+    AUTOMATION_LABELS_MAX: {
+      rests: "consent",
+      way: "a ninth label is refused in words naming the limit; the person or the first mate removes one and saves again",
     },
   },
   "src/core/tasks/crewActions.ts": {
@@ -1624,6 +1641,152 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/silence/record.ts": {
     UNTOLD_MAX: physical(
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
+    ),
+  },
+  "src/core/axi/commandProcesses.ts": {
+    WAITING_MAX: physical(
+      "bounds idle memory alone, never a command: one past it still runs, and only its process ends with it",
+    ),
+  },
+  "src/core/claude/session.ts": {
+    // Up to about 130 MiB of private memory a client, measured on Linux: eight stay near 1 GiB.
+    CLAUDE_ONE_SHOT_MAX: physical(
+      "a question past the eighth waits until a client exits, in the order asked; one whose own time runs out first fails as any late answer does",
+    ),
+  },
+  "src/core/decisions/eventScreen.ts": {
+    EVENT_SCREENS_MAX: physical("an event past the fourth is asked about once an earlier one is answered; none is left out"),
+  },
+  "src/core/integrations/providers/bank/bankIntegration.ts": {
+    MAX_CONSENT_SECONDS: outside(
+      "PSD2 and Enable Banking cap read-only bank consent at 180 days; the person renews via Sign in again in Settings -> Integrations",
+    ),
+    MAX_TRANSACTION_PAGES: physical(
+      "Enable Banking transaction paging stops after 25 continuation pages in one read to bound memory and API loops; narrow date_from/date_to for longer ranges",
+    ),
+  },
+  "src/core/integrations/providers/clickup/action.ts": {
+    CLICKUP_FILE_MAX: physical(
+      "a file over 25 MB, held whole in memory while it is sent or saved, is refused in words naming the limit; a smaller file goes through, and the person adds or opens a larger one in ClickUp",
+    ),
+  },
+  "src/core/integrations/providers/clickup/clickupIntegration.ts": {
+    RATE_WAIT_MAX_MS: outside(
+      "ClickUp's rate limit resets each minute, so a read waits at most 65 seconds; past that it answers that the limit still applied and the caller tries again later",
+    ),
+    ANSWER_MAX: physical(
+      "an answer over 150,000 characters is cut with words saying to ask for less; a narrower query or the next page returns the rest",
+    ),
+  },
+  "src/core/integrations/providers/clickup/fields.ts": {
+    TEXT_MAX: physical(
+      "a text over 100,000 characters is refused before sending; split the change into smaller calls",
+    ),
+  },
+  "src/core/integrations/providers/eboekhouden/eboekhoudenIntegration.ts": {
+    ANSWER_LIMIT: physical("the answer says where it was cut; read again with limit and offset or filters"),
+  },
+  "src/core/integrations/providers/eboekhouden/jsonSchema.ts": {
+    INT32_MAX: outside("a body number past 32 bits is refused in words; send a smaller one"),
+  },
+  "src/core/integrations/providers/eboekhouden/reads.ts": {
+    MAX_PAGE: outside("a larger list is read in pages with limit and offset"),
+  },
+  "src/core/integrations/providers/mcp/outlookGraph.ts": {
+    GRAPH_MAX_THREAD_BYTES: physical(
+      "read_thread cancels a page of a conversation over 8 MiB before buffering it whole; request fewer messages with limit or read one message",
+    ),
+    EVENT_ATTENDEES_MAX: physical(
+      "read_event returns the first 100 people invited and how many there are; the person reads the full list in Outlook",
+    ),
+    MAX_FOLDER_DEPTH: outside(
+      "a move, a rule or a new folder checks the folder's parents up to 300 levels, Exchange Online's maximum folder hierarchy depth, and refuses one it cannot trace to the top of the mailbox",
+    ),
+  },
+  "src/core/integrations/providers/mcp/outlookGraphClient.ts": {
+    GRAPH_MAX_RESPONSE_BYTES: physical(
+      "a Microsoft Graph response over 512 KiB is cancelled before buffering whole so one oversized message cannot exhaust memory; request fewer items with limit or read one message",
+    ),
+  },
+  "src/core/integrations/providers/mcp/outlookGraphRecords.ts": {
+    PREVIEW_MAX_CHARS: physical(
+      "list_mail trims each bodyPreview to 500 characters so folder listings stay bounded; call read_mail with the message_id for the full plain-text body",
+    ),
+    ADDRESS_MAX_CHARS: outside(
+      "RFC 5321 caps email addresses at 254 characters; formatted display names and addresses past 256 characters are cut",
+    ),
+    RECIPIENTS_LIST_MAX: physical(
+      "list_mail and read_mail return the first 25 recipients per header so mass-mailed threads stay bounded; the person reads the full list in Outlook",
+    ),
+  },
+  "src/core/placed/linuxProcesses.ts": {
+    PSS_MAX_PROGRAMS: physical(
+      "a run with programs past the 512th read keeps the statm estimate for its whole peak reading; the peak stays an estimate and the docs say so",
+    ),
+    PSS_BUDGET_MS: physical(
+      "a read still running 100 ms past 400 ms is dropped and the run's peak reading keeps the statm estimate; the next read starts once its thread has ended",
+    ),
+  },
+  "src/core/placed/loadSuggestions.ts": {
+    SUGGESTION_MIN_RUNS: record(
+      "fewer than five measured whole-tree runs leave the project's or crewmate's own --memory-mib in place",
+    ),
+    SUGGESTION_WINDOW_MAX: record(
+      "older measured peaks slide out past the last 20 runs so suggestions follow recent real use",
+    ),
+  },
+  "src/shared/bank.ts": {
+    BANK_MAX_CONSENT_DAYS: outside(
+      "PSD2 and Enable Banking cap read-only bank consent at 180 days; the person renews via Sign in again in Settings -> Integrations",
+    ),
+    BANK_DAILY_READ_LIMIT: outside(
+      "PSD2 caps unattended AISP reads at 4 per account per 24 hours; additional calls serve the short cache and state its age, or wait for the 24-hour window to roll",
+    ),
+  },
+  "src/shared/load.ts": {
+    LOAD_KIND_MAX: physical(
+      "a kind label over 64 characters is refused so command text never crosses the load channel; use a short lowercase label",
+    ),
+  },
+  "src/shared/outlook.ts": {
+    OUTLOOK_LIST_LIMIT_MAX: physical(
+      "a list refuses limit past 25 in words naming 1 to 25; page through more with skip",
+    ),
+    OUTLOOK_LIST_LIMIT_DEFAULT: physical(
+      "the default page size (10) of a list when limit is omitted; pass limit (1 to 25) and skip to read more",
+    ),
+    OUTLOOK_LIST_SKIP_MAX: physical(
+      "a list refuses skip past 500 in words naming 0 to 500 so paging stays bounded; search_mail with words finds older mail, or ask the person to look up older mail in Outlook",
+    ),
+    OUTLOOK_SUBJECT_MAX_CHARS: outside(
+      "Exchange and Microsoft Graph cap message subjects at 255 characters; create_draft refuses longer subjects so the caller shortens it",
+    ),
+    OUTLOOK_BODY_MAX_CHARS: physical(
+      "read_mail returns the first 32,000 characters with truncated: true, and create_draft refuses longer plain-text bodies in words naming the limit",
+    ),
+    OUTLOOK_MESSAGE_ID_MAX_CHARS: outside(
+      "Microsoft Graph REST message IDs fit well under 512 characters; read_mail refuses longer IDs and asks for a message_id returned by list_mail",
+    ),
+    OUTLOOK_RECIPIENTS_MAX: outside(
+      "Exchange caps a message at 500 recipients; a draft naming more than 25 in one field is refused in words naming the limit, so the caller splits it",
+    ),
+    OUTLOOK_INTERNET_MESSAGE_ID_MAX_CHARS: outside(
+      "RFC 5322 caps a header line at 998 characters; create_draft refuses a longer internetMessageId in words, and the caller saves the draft without in_reply_to",
+    ),
+    OUTLOOK_REFERENCES_MAX: physical(
+      "create_draft refuses more than 25 earlier messages in references; the caller keeps the newest, and in_reply_to alone still links the reply",
+    ),
+    OUTLOOK_MAILBOXES_MAX: physical(
+      "setup refuses a shared mailbox list past 20 in words naming the limit; the person keeps the mailboxes the crew needs",
+    ),
+    OUTLOOK_CATEGORIES_MAX: physical(
+      "categorize_mail refuses more than 25 categories on one message; the caller keeps the ones that matter",
+    ),
+    OUTLOOK_THREAD_BODY_MAX_CHARS: physical(
+      "read_thread returns the first 4,000 characters of each message with truncated: true; read_mail returns one message at more length",
+    ),
+    OUTLOOK_ATTACHMENT_MAX_BYTES: physical(
+      "save_attachment refuses a file over 25 MiB in words naming the limit; the person saves it from Outlook",
     ),
   },
 };

@@ -369,7 +369,9 @@ describe("a Discord row", () => {
     const sent = world.discord.requests.slice(before);
     expect(sent.map((each) => `${each.method} ${each.path}`)).toEqual(["GET users/@me/guilds"]);
     expect(sent[0]?.authorization).toBe(`Bot ${world.discord.token}`);
-    expect(sent[0]?.userAgent).toBe("DiscordBot (https://getinfinitary.com, 0.8.21-test)");
+    expect(sent[0]?.userAgent).toBe(
+      "DiscordBot (https://github.com/doitdigital0495/miko-crew, 0.8.21-test)",
+    );
   });
 
   it("refuses a token Discord refuses, and adds nothing", async () => {

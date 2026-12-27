@@ -603,8 +603,8 @@ test("a write to another repository asks on the app's approval card, and after A
   await expect
     .poll(
       async () =>
-        (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id))
-          ?.outcome ?? "",
+        (await page.evaluate((taskId) => window.mikocrew.tasks.detail(taskId), row.id))?.outcome ??
+        "",
       { timeout: 45_000 },
     )
     .toContain(ELSEWHERE_OUTCOME);
@@ -623,7 +623,7 @@ test("a write to another repository asks on the app's approval card, and after A
   await expect(taskYes.locator('[data-integration-task-yes-action="write"]')).toHaveText(
     m.settingsIntegrationsTaskYes({
       action: "Change something on GitHub",
-      place: m.integrationsPlaceChanges({ project: "octo/website" }),
+      place: m.integrationsPlaceInProject({ project: "octo/website" }),
     }),
   );
   const direction = settings.locator('[data-integration-direction-yes="repo-meterlab"]');

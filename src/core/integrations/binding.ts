@@ -499,6 +499,12 @@ export type IntegrationBinding = {
    */
   one?: IntegrationOneConnection;
   /**
+   * Miko Crew's own kinds of several connections: a row keeps the name it
+   * was given and is named by it alone. The account is never added to it,
+   * and the kind's rows are never read as accounts of one service.
+   */
+  plainNames?: true;
+  /**
    * A kind whose identity exists even while signed out. Its id, default
    * name and saved name belong to it; another connection cannot take them
    * while it is absent. `several` marks a kind that takes several

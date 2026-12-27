@@ -16,13 +16,13 @@ Cada ajuste é um interruptor: `true` desativa a parte dele, e `false`, ou deix�
 | `disableBrowser` | O navegador da tripulação. Nenhuma tarefa abre uma página da web em um navegador próprio, e uma tarefa não tem a aba **Navegador**. Um navegador já aberto é fechado. |
 | `disableRemoteAccess` | Toda conexão vinda de outro dispositivo ou para ele. Celulares, tablets e outros computadores não conseguem parear nem se conectar, e o Tailscale integrado, as conexões por SSH, as cópias do imediato mantidas em outro computador e os avisos no celular param. Só a própria janela e a linha de comando do computador gerenciado alcançam o imediato dele. |
 | `disableDiagnostics` | O Diagnóstico. O Miko Crew não guarda nem envia Diagnóstico do computador gerenciado nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
-| `disableCardSharing` | O compartilhamento de cartões como links. Nenhum cartão oferece **Compartilhar**, e os links abertos continuam listados nos Ajustes para copiar ou encerrar. |
+| `disableCardSharing` | Compartilhar cartões como link, o que o Miko Crew não oferece. |
 | `disableUsageConnection` | Os relatórios de uso próprios da pessoa. Nenhuma conexão de relatórios pode ser adicionada ou editada nos Ajustes, e uma já salva não envia nada, enquanto **Remover** continua disponível. Uma configuração de relatórios da empresa nos ajustes gerenciados do Claude Code não é essa conexão e continua enviando relatórios. |
 | `disableSecretsWithoutAsking` | **Sempre permitida** para segredos guardados. Ajustes → **Segredos** mostra a opção desativada, o cartão de um segredo não oferece **Sempre permitir**, e cada segredo em Sempre permitida volta a perguntar antes de cada uso. O ajuste continua salvo e volta a valer quando a política é retirada. |
 
 Cada computador lê a própria política.
 Quando uma tarefa roda em outro dos computadores da pessoa, ela segue a mais rígida das políticas dos dois computadores, então uma política no computador onde o imediato mora também vale para o trabalho que ele manda para outro lugar.
-O Diagnóstico, a conexão de relatórios de uso e os cartões compartilhados enviam só do computador onde o imediato mora, então `disableDiagnostics`, `disableUsageConnection` e `disableCardSharing` valem lá.
+O Diagnóstico e a conexão de relatórios de uso enviam só do computador onde o imediato mora, então `disableDiagnostics` e `disableUsageConnection` valem lá.
 Segredos também decide cada uso nesse computador, então `disableSecretsWithoutAsking` vale lá.
 
 Uma versão do Miko Crew que não conhece uma chave a lista nos Ajustes e não desativa nada por ela.
@@ -80,7 +80,6 @@ Cada pessoa escolhe **Ações da tripulação** em Ajustes → **Geral**: o quan
 
 Ler arquivos, e editar dentro da própria cópia do projeto do tripulante, rodam em todos os modos.
 O modo vale para todo modelo que a tripulação usa, seja qual for o provedor que o executa.
-As chamadas de uma integração e as escritas no GitHub seguem o modo dentro da própria verificação de consentimento do app: suas leituras rodam em todos os modos, em **Revisão automática** o revisor confere cada mudança ou envio antes que um sim anterior o deixe passar, e em **Perguntar antes** cada mudança ou envio roda só depois do sim da pessoa no seu próprio cartão, uma vez.
 Em todos os modos, uma tarefa que entrega seu trabalho continua escrevendo no próprio projeto no GitHub sem cartão e sem revisão.
 
 Enquanto nenhum lugar define `allowedApprovalModes`, todos os modos são permitidos e **Acesso total** é o padrão.
@@ -446,7 +445,6 @@ Ajustes → **Geral** mostra **Definido pela sua organização**, só em um comp
 Nada ali pode ser alterado no app.
 Um lugar que não pode ser lido, e chaves ou valores que esta versão não conhece, ganham cada um uma linha própria.
 A linha de um lugar que não pode ser lido também diz por quê, como nenhuma resposta em 10 segundos ou uma chave cujo valor é do tipo errado, e desde quando.
-Quando um perfil ou uma chave do registro já lido uma vez não responde em 10 segundos, a última leitura dele ainda vale por até 60 segundos, e uma linha diz desde quando ele não responde e até quando essa leitura vale; depois disso, ele conta como um lugar que não pode ser lido.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Miko Crew e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Miko Crew e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />

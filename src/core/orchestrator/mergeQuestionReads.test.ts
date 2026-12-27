@@ -11,6 +11,12 @@ import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 // INF-17161: after a restart of the computer the merge question's first pass over the approved
 // changes read every one's rows and files from disk in one stretch of the main thread. A start
 // reads them ahead, off that thread, and whoever reads the question for all of them waits.

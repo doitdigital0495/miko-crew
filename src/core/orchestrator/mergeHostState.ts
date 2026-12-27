@@ -15,12 +15,16 @@ export const sleep = (ms: number): Promise<void> =>
 const HOST_QUEUE_WAITING = saidPart("settleHoldMergeQueue");
 export const HOST_QUEUE_WAITING_WORDS = englishOf(HOST_QUEUE_WAITING);
 
-/** The host's own merge queue took the change: nothing merged yet, and the host merges or removes it. */
+/**
+ * The host's own merge queue holds the change, or will once the branch's
+ * rules let it (auto-merge on): nothing merged yet, and the host merges or
+ * removes it.
+ */
 export function hostQueued(forge: Forge, change: ForgeChange): PrOutcome {
   const place = forge.place ?? "the project's host";
   return {
     ok: false,
-    text: `Cannot merge yet - ${HOST_QUEUE_WAITING_WORDS}: ${place} took ${forge.label(change)} into the branch's merge queue at ${change.headSha}. It is queued, not merged: ${place} merges it once the queue's own checks pass, or removes it.`,
+    text: `Cannot merge yet - ${HOST_QUEUE_WAITING_WORDS}: ${place} holds ${forge.label(change)} at ${change.headSha} for the branch's merge queue: queued there, or on GitHub's auto-merge, which adds it once the branch's rules let it. It is not merged: ${place} merges it once the queue's own checks pass, or removes it.`,
     ...reasonOf(HOST_QUEUE_WAITING),
     stop: "host-queue",
     ...(change.number !== undefined
@@ -118,7 +122,9 @@ export function guardedSend(guard?: MergeGuard, sent?: string): MergeAttemptSour
   const handoff = guard?.handed?.();
   return {
     sent,
-    queue: guard && handoff ? { head: guard.head, removed: handoff.removed } : undefined,
+    // A handoff someone took out of the queue on purpose (`held`) is no longer the app's send.
+    queue:
+      guard && handoff ? { head: guard.head, removed: handoff.removed || handoff.held } : undefined,
   };
 }
 

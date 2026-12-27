@@ -320,31 +320,26 @@ describe("CrewSupervisor", () => {
         ).toBe(true);
       });
 
-      // INF-15546, part voice-held-presses of INF-15533's approved plan: a
-      // call's voice presses Merge anyway after the captain's spoken yes
-      // (docs/live-voice.md, "Buttons held for the click"), the way it presses
-      // on a call, and it passes the checks as their click does.
-      it("passes the failed checks on a spoken Merge anyway and merges that version", async () => {
+      // Upstream lets a call press Merge anyway after a spoken yes (INF-15546); Miko Crew leaves
+      // a merge to the click (`spokenYes.ts`).
+      it("leaves Merge anyway to the click on a call", async () => {
         const h = await approved();
         h.forge.states = ["failure"];
         await h.declare({});
         await vi.waitFor(() => expect(anywayOf(h)).toBeDefined());
         const shown = h.supervisor.cards.shown(h.card.id);
-        asTheVoice(() =>
-          h.supervisor.cardActions.act(h.card.id, MERGE_ANYWAY_ACTION, "voice", null, {
-            id: "voice-merge-anyway",
-            ...(shown?.offerId ? { offerId: shown.offerId } : {}),
-            ...(shown?.lifecycleId ? { lifecycleId: shown.lifecycleId } : {}),
-            input: { kind: "voice" },
-          }),
-        );
-        await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-        expect(h.tasks.get(h.taskId)?.delivery?.override).toMatchObject({
-          holds: ["checks"],
-          until: "version",
-          head: APPROVED,
-          words: `${MERGE_ANYWAY_WORDS}, on the card "Ready to merge"`,
-        });
+        expect(() =>
+          asTheVoice(() =>
+            h.supervisor.cardActions.act(h.card.id, MERGE_ANYWAY_ACTION, "voice", null, {
+              id: "voice-merge-anyway",
+              ...(shown?.offerId ? { offerId: shown.offerId } : {}),
+              ...(shown?.lifecycleId ? { lifecycleId: shown.lifecycleId } : {}),
+              input: { kind: "voice" },
+            }),
+          ),
+        ).toThrow("stays the captain's own click");
+        expect(h.forge.merges).toEqual([]);
+        expect(h.tasks.get(h.taskId)?.delivery?.override).toBeUndefined();
       });
 
       // INF-9547's plan (question 1: wake), Merge anyway's exception to

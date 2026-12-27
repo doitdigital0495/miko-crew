@@ -71,6 +71,7 @@ async function world() {
           dir,
           custody,
           initialize,
+          widerApprovals: true,
           environment: () => ({}),
           now: () => now,
           authentication: { available: async () => true, confirm: async () => true },

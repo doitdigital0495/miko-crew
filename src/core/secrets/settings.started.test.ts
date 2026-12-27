@@ -25,7 +25,7 @@ type Told =
 
 const TASK = "deploy-task";
 
-function fixture() {
+function fixture(widerApprovals = false) {
   const custody = disposableCustody();
   const dir = scratchDir("secrets-started-");
   const cards: Raised[] = [];
@@ -38,6 +38,7 @@ function fixture() {
           dir: home,
           custody,
           initialize,
+          ...(widerApprovals ? { widerApprovals: true } : {}),
           environment: () => ({}),
           authentication: { available: async () => true, confirm: async () => true },
         }),
@@ -119,8 +120,27 @@ describe("a waiting crewmate hears its secret run start", () => {
     ]);
   });
 
-  it("Always allow this tells the start too, and a run the setting it made starts at once tells only its end", async () => {
+  it("Always allow this tells the start too, and a run its saved decision starts at once tells only its end", async () => {
     const f = fixture();
+    const { run } = await f.deploy(true);
+    const first = await run("deploy-1");
+    await f.click(SECRETS_WORDS.always, first.request);
+    await vi.waitFor(() => expect(f.told).toHaveLength(2));
+    expect(f.told).toEqual([
+      { task: TASK, started: first.request },
+      { task: TASK, ended: { request: first.request, state: "completed", exitCode: 0 } },
+    ]);
+    const second = await run("deploy-2");
+    expect(second.state).toBe("executing");
+    await vi.waitFor(() => expect(f.told).toHaveLength(3));
+    expect(f.told.at(-1)).toEqual({
+      task: TASK,
+      ended: { request: second.request, state: "completed", exitCode: 0 },
+    });
+  });
+
+  it("Always allow this tells the start too, and a run the setting it made starts at once tells only its end", async () => {
+    const f = fixture(true);
     const { run } = await f.deploy(true);
     const first = await run("deploy-1");
     await f.click(SECRETS_WORDS.always, first.request);
@@ -224,6 +244,28 @@ describe("a waiting crewmate hears its secret run start", () => {
     ]);
   });
 
+  // Intent: a probe nobody asked for, such as the window asking whether the
+  // crew's part is off, keeps no store that read locked, because custody can
+  // unlock before the next use, which must then read it again.
+  it("answers whether the crew's part is off from a locked store without keeping it", async () => {
+    const f = fixture();
+    const { run } = await f.deploy(true);
+    const waiting = await run("deploy-waiting");
+    const crashed = scratchDir("secrets-started-crew-off-");
+    await cp(f.dir, crashed, { recursive: true });
+
+    f.custody.state = "locked";
+    const later = f.make(crashed);
+    expect((await later.windowStatus()).crewOff).toBe(false);
+    expect(f.told).toEqual([]);
+
+    f.custody.state = "open";
+    expect((await later.view()).availability).toBe("available");
+    expect(f.told).toEqual([
+      { task: TASK, ended: { request: waiting.request, state: "invalidated" }, restarted: true },
+    ]);
+  });
+
   // Native custody (docs/secrets.md): the store can open elsewhere between
   // the window's silent status probe and the next use.
   it("reads an external unlock after a window checked the crew status while locked", async () => {
@@ -266,7 +308,7 @@ describe("the Allow that starts a crew run is the check's consent too", () => {
 
   for (const answer of answers)
     it(`${answer.label} ${answer.starts ? "hands over" : "gives no"} consent, and the next run gives none on its own`, async () => {
-      const f = fixture();
+      const f = fixture(true);
       const { run } = await f.deploy(true, REASON);
       const first = await run("deploy-1");
       expect(first.state).toBe("waiting");

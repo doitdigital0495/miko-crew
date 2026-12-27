@@ -29,7 +29,7 @@ import {
 } from "../connection/contractChanges";
 import { frameRoom } from "../connection/orderFrame";
 import { saveThereFor } from "../devices/saveThere";
-import type { OutsideDue, PlacedOutsideVisit } from "../integrations";
+import type { OutsideDue, OutsideLater, PlacedOutsideVisit } from "../integrations";
 import type { SaveThere } from "../orchestrator/crewUpdates";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
@@ -68,7 +68,7 @@ import {
 } from "./placedCopies";
 import type { PlacedLedger } from "./placedLedger";
 import { PlacedOpens } from "./placedOpens";
-import { deleteOutside, type OutsideReach } from "./placedOutside";
+import { deleteLeftOutside, deleteOutside, type OutsideReach } from "./placedOutside";
 import type { MoveCheckInput } from "./placedRehearsal";
 import { PlacedRequests } from "./placedRequests";
 import { type PlacedSession, working } from "./placedSession";
@@ -355,6 +355,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       knowsComputers: () => this.options.knowsComputers?.() ?? true,
       nameOf: (deviceId) => this.nameOf(deviceId),
       takesOutsideFiles: (deviceId) => this.takesOutsideFiles(deviceId),
+      answered: (deviceId) => this.devices.get(deviceId)?.roster !== undefined,
+      log: (line) => this.log(line),
       listsChange: (deviceId, change) => this.listsChange(deviceId, change),
       left: (record) => options.tasks.get(record.id)?.deviceId !== record.deviceId,
       refusedHeld: (taskId) => this.refusedHeld(taskId),
@@ -1430,6 +1432,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     filesOnly = false,
   ): Promise<PlacedOutsideVisit> {
     return deleteOutside(this.outsideReach, record, due, files, filesOnly);
+  }
+
+  /** The files from outside due in the folder a task left on a computer it moved off (`placedOutside.ts`). */
+  deleteLeftOutside(
+    taskId: string,
+    deviceId: string,
+    due: OutsideDue,
+    files: readonly string[],
+  ): Promise<OutsideLater | undefined> {
+    return deleteLeftOutside(this.outsideReach, taskId, deviceId, due, files);
   }
 
   /**

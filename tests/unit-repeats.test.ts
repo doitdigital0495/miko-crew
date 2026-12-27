@@ -250,7 +250,8 @@ describe("the local rounds' place in the load line", () => {
   it.each(measured)(
     "declares close to the $peakMib MiB a run whose widest round held $files files on $workers workers measured",
     ({ files, workers, peakMib }) => {
-      const { needs } = vitestRunNeeds(files, workers);
+      // These peaks were measured on Macs; the Linux estimate adds room of its own.
+      const { needs } = vitestRunNeeds(files, workers, undefined, undefined, "darwin");
       expect(needs.processors).toBe(workers);
       expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.7);
       expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.5);

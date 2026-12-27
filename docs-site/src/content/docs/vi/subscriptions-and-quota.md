@@ -12,7 +12,7 @@ Dấu chấm sau tên một máy tính nghĩa là một tài khoản ở đó c�
 
 1. Mở Cài đặt và chọn **Trí tuệ**.
 2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter hoặc Amazon Bedrock.
-   Nếu thiếu Claude Code hoặc Codex CLI, hãy chọn **Cài** cạnh nhà cung cấp để bắt đầu tác vụ chạy trình cài đặt của họ trên máy tính được chỉ định mà không cần quyền quản trị.
+   Nếu thiếu Claude Code hoặc Codex CLI, hãy chọn **Cài** cạnh nhà cung cấp để bắt đầu tác vụ chạy trình cài đặt của họ trên máy tính được chỉ định mà không cần quyền quản trị. Nút này có trên máy tính nơi thuyền phó của bạn ở.
 3. Đăng nhập theo cách nhà cung cấp yêu cầu.
    Một số nhà cung cấp mở trình duyệt của bạn, một số hiển thị một mã để nhập trên trang của họ, và một số nhận một khóa bạn dán vào.
 4. Khi đăng nhập xong, tài khoản mới xuất hiện trong danh sách.
@@ -42,9 +42,6 @@ Thuyền phó của bạn cũng chuyển như vậy, nhưng chỉ sang tài kho�
 Khi bạn chuyển thuyền phó sang nhà cung cấp khác từ một thẻ tạm dừng, một thẻ sẽ đề nghị chuyển về khi tài khoản ban đầu có thể phục vụ trở lại; nhấn **Ở lại trên nhà cung cấp hiện tại** để giữ nhà cung cấp hiện tại, và những lần khôi phục sau sẽ không hỏi nữa.
 Nếu không tài khoản nào mà dự án được phép dùng còn hạn mức, công việc sẽ chờ đến lúc đặt lại.
 Khi thuyền phó của bạn đề nghị trên một thẻ chuyển công việc Claude đang chờ sang tài khoản khác, thẻ đếm riêng các tác vụ dừng lại cho đến khi hạn mức đặt lại và các tác vụ đang rảnh, vốn cũng chuyển theo cùng một cú nhấp.
-
-Khi bạn ngắt kết nối một tài khoản Claude, mỗi tác vụ đã bắt đầu vẫn giữ cuộc trò chuyện nếu trên máy tính đó có tài khoản Claude khác còn hạn mức mà dự án được phép dùng.
-Nếu việc ngắt kết nối làm gián đoạn một lượt, Miko Crew tự động thử lại trên tài khoản kia.
 
 ## Nhiều hơn một gói đăng ký Claude {#more-than-one-claude-subscription}
 

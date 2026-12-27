@@ -393,14 +393,13 @@ jobs:
         env:
           SOURCE_COMMIT: ${{ inputs.source_commit }}
           RUNS_TOKEN: ${{ github.token }}
+          PHONE_MAC_PACE: ${{ vars.PHONE_MAC_PACE }}
+          PHONE_SMALL_MAC: ${{ vars.PHONE_SMALL_MAC }}
         run: |
           passed="$(node scripts/phone-release-passed.ts)"
           if [ -n "$passed" ]; then echo 'jobs=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
           node scripts/affected-phone.ts --request --base HEAD --coverage "" > "$RUNNER_TEMP/phone-release-jobs.txt"
           grep '^jobs=' "$RUNNER_TEMP/phone-release-jobs.txt" >> "$GITHUB_OUTPUT"
-        env:
-          PHONE_MAC_PACE: ${{ vars.PHONE_MAC_PACE }}
-          PHONE_SMALL_MAC: ${{ vars.PHONE_SMALL_MAC }}
   # Each job's name leads with the caller's trigger (scripts/ci-job-names.mjs).
   native-phone:
     needs: request

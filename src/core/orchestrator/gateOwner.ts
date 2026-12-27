@@ -31,6 +31,10 @@ export function gateOwnerWords(
       text: `its crewmate's last report waits on the captain's decision. If the record or the captain's earlier answers already settle what it asks, give its crewmate that answer with ${seatTool("steer_crewmate")}, which ends the wait; only a question the captain alone can answer goes to them on a card.`,
     };
   if (!gate) return undefined;
+  // Nothing ends an allowance wait on started work, so it is the captain's to pass.
+  if (allowance && owner === "captain")
+    // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+    return { owner, text: "it still waits on the captain's decision." };
   // A parked decision is the captain's only while its card still holds their
   // turn, read as the next-move check and the ladder read it (`gateOwner`).
   if (decision)

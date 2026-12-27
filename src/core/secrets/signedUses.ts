@@ -13,7 +13,8 @@ export function checkSignedUses(
   const authority = owner.authority();
   if (!authority) return undefined;
   const lasting = decision.kind === "always" || decision.kind === "short";
-  if (lasting && !computer) return undefined;
+  // A paired computer's signature never makes a lasting decision (`widerApprovals`).
+  if (lasting && (!computer || !owner.widerApprovals)) return undefined;
   if (decision.kind === "always" && !owner.standing()) return undefined;
   const visible = new Set(keys.filter((entry) => entry.discoverable).map((entry) => entry.ref));
   const refs = new Set<string>();

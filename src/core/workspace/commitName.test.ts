@@ -132,7 +132,7 @@ describe("a crewmate session's commit name", () => {
     const commitsAs = "Commits As <commits-as@example.invalid>";
     const gitSettings = "Git Settings <git@example.invalid>";
     const account = "The Octocat <583231+octocat@users.noreply.github.com>";
-    const infinitary = "Miko Crew <infinitary@localhost>";
+    const infinitary = "Miko Crew <miko-crew@localhost>";
     for (let combination = 0; combination < 8; combination += 1) {
       const has = {
         commitsAs: (combination & 1) !== 0,

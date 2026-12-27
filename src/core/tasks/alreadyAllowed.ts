@@ -12,6 +12,19 @@ type AllowedReaderTasks = Pick<TaskService, "get" | "byKey"> & {
 };
 
 /**
+ * Off in Miko Crew: a yes on a plan stays on the plan and its retries and
+ * takeovers. Turned on, it also serves each part the plan's approval filed.
+ */
+export const PLAN_YESES_SERVE_PARTS: boolean = false;
+
+/**
+ * Off in Miko Crew: Allow for this task holds only for that task while it is
+ * open, and a close clears it (`recordCloses.ts`). Turned on, a closed record
+ * keeps it for a retry or takeover of the same work (`sameWorkAllowances`).
+ */
+export const ALLOWANCES_FOLLOW_WORK: boolean = false;
+
+/**
  * The tasks whose work this one does again (INF-3170 piece 2, the
  * captain's pick "That task, its reviewer, a stronger-model retry and a
  * takeover of its work", and "Count branch takeovers" for a filing that
@@ -37,7 +50,7 @@ export function sameWorkLineage(tasks: AllowedReaderTasks, record: TaskRecord): 
  * that part: it never reaches the plan or the plan's other parts.
  */
 export function allowedLineage(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord[] {
-  return lineage(tasks, record, true);
+  return lineage(tasks, record, PLAN_YESES_SERVE_PARTS);
 }
 
 /** The approved plan whose filing recorded this task as one of its parts. */
@@ -177,7 +190,8 @@ export function sameWorkAllowances(
   const record = tasks.get(taskId);
   if (!record || TaskService.isClosed(record)) return [];
   const seen = new Set<string>();
-  return sameWorkLineage(tasks, record).flatMap((task) =>
+  const lineage = ALLOWANCES_FOLLOW_WORK ? sameWorkLineage(tasks, record) : [record];
+  return lineage.flatMap((task) =>
     (task.delivery?.integrationAllowances ?? []).filter((allowance) => {
       const key = `${allowance.card}\n${allowance.ask ?? ""}\n${allowance.connection}\n${allowance.action}\n${allowance.scope}`;
       if (seen.has(key)) return false;

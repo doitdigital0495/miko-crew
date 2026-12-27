@@ -1,5 +1,6 @@
 import { fencedSpans, fenceReminder } from "@shared/outsideData";
 import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
+import { WIDER_OUTSIDE_DELETION } from "./widerOutsideDeletion";
 
 /**
  * Replacing the words from outside a saved record holds, once they are due
@@ -376,7 +377,9 @@ export class JsonLineScrub {
     if (!this.collected && !watchesCalls && !this.marks.some((mark) => lines.includes(mark)))
       return [];
     const edits: SavedEdit[] = [];
-    for (let from = 0; from < lines.length; ) {
+    // A last line without its newline is left alone unless the switch is on.
+    const end = WIDER_OUTSIDE_DELETION ? lines.length : lines.lastIndexOf(NEWLINE) + 1;
+    for (let from = 0; from < end; ) {
       const newline = lines.indexOf(NEWLINE, from);
       const to = newline === -1 ? lines.length : newline;
       const { value, replaced } = this.line(lines.toString("utf8", from, to), watchesCalls);
@@ -405,7 +408,7 @@ export class JsonLineScrub {
     try {
       entry = record(JSON.parse(line));
     } catch {
-      return this.cutLine(line);
+      return WIDER_OUTSIDE_DELETION ? this.cutLine(line) : unchanged;
     }
     if (!entry) return unchanged;
     const at = lineTime(entry, this.at);
@@ -425,6 +428,12 @@ export class JsonLineScrub {
           this.collected = true;
         }
         if (calls.ids.size === 0 || !rule.due(calls.label, at)) continue;
+        // A line holding a fenced answer goes span by span alone, its other results kept.
+        if (
+          !WIDER_OUTSIDE_DELETION &&
+          (line.includes(`[[${calls.label} fence=`) || line.includes(`[[/${calls.label} fence=`))
+        )
+          continue;
         const result = replacedResult(
           next,
           calls.ids,

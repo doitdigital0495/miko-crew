@@ -27,7 +27,7 @@ packages="$(cd "${3:?}" && pwd)"
 out="${4:?}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 tooling="$(cd "${TOOLING:-$here/../../..}" && pwd)"
-box="infinitary-fill-$system"
+box="mikocrew-fill-$system"
 tag="infinitary-check-image/${image//[^A-Za-z0-9._-]/-}-$system:filled"
 
 cleanup() { docker rm -f "$box" >/dev/null 2>&1 || true; }

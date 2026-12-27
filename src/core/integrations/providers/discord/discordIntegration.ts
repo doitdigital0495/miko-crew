@@ -1,5 +1,6 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import {
   DISCORD_API,
   DISCORD_CDN,
@@ -100,7 +101,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   const cdnFetch = heldApiFetch(cdn, network, DISCORD_NAME);
   const file = join(options.root, DISCORD_FILE);
   // i18n-exempt: Discord's form for a bot's User-Agent, which it asks every bot to send
-  const userAgent = `DiscordBot (https://getinfinitary.com, ${options.version})`;
+  const userAgent = `DiscordBot (${BRAND_REPOSITORY_PAGE}, ${options.version})`;
   /** Rows Discord could not be reached for at their last check, in memory. */
   const unreachable = new Set<string>();
   const holds = new DiscordHolds(options.now);

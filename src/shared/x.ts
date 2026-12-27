@@ -5,6 +5,14 @@
  * address, paying X from their own pay-per-use credits.
  */
 
+/**
+ * Whether this build offers X to anyone: the Settings chip and setup, the
+ * first mate's offer card and its list of what it can connect. Off, since an
+ * X sign-in sends the app's code to another host than its page and is refused
+ * (docs/integrations.md, "X").
+ */
+export const X_OFFERED: boolean = false;
+
 /** X's hosted MCP server, which the setup connects and the binding knows by this address. */
 export const X_MCP_ADDRESS = "https://api.x.com/mcp";
 

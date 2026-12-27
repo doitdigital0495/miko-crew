@@ -195,7 +195,8 @@ export function HomeMoveQuestion({
   const [ready, setReady] = useState<HomeMoveReady | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
-  const [startAtLogin, setStartAtLogin] = useState(true);
+  // Unticked: a move changes Start at login there only when the person ticks it.
+  const [startAtLogin, setStartAtLogin] = useState(false);
   const [sureShown, setSure] = useState(false);
   const [checkedAddress, setCheckedAddress] = useState<string | null>(null);
   const [readyRead, setReadyRead] = useState(0);
@@ -241,7 +242,7 @@ export function HomeMoveQuestion({
         device.id,
         leave,
         checkedAddress ?? undefined,
-        ready?.canStartAtLogin ? startAtLogin : undefined,
+        (ready?.canStartAtLogin && startAtLogin) || undefined,
       )
       .then((answer) => {
         if (!answer.ok) refused(answer.text);

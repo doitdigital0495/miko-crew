@@ -238,6 +238,7 @@
   "devicesMoveProgramMissing": "Serwer {server} uruchamia program {program}, którego nie ma na komputerze {computer}. Zainstaluj go tam albo po przeniesieniu zmień polecenie serwera w sekcji Ustawienia, Integracje.",
   "devicesMoveProject": "Trwa pakowanie i wysyłanie twojego projektu na komputer {computer}.",
   "devicesMoveProjects": "Trwa pakowanie i wysyłanie projektu {index} z {count} na komputer {computer}.",
+  "devicesMoveQuotaNotQuiet": "Odczyt limitu nie zakończył się na czas, więc nie można było bezpiecznie skopiować dziennika.",
   "devicesMoveReachAt": "Pod adresem {address}: {why}.",
   "devicesMoveReachDeviceNone": "Urządzenie {device} nie połączyło się z komputerem {computer} pod żadnym adresem, który podałby on twoim urządzeniom, więc po przeniesieniu może nie mieć połączenia z twoim pierwszym oficerem. Przycisk „Przenieś teraz” nadal działa.",
   "devicesMoveReachDevices": "Połączenie z komputerem {computer} uzyskały: {devices}, więc po przeniesieniu będą mieć tam połączenie z twoim pierwszym oficerem.",

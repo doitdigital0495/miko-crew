@@ -1,19 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "administrator-steps",
-      "kind": "feature",
-      "area": "devices",
-      "title": "Run administrator commands on your first mate’s computer from another window",
-      "body": "Choose Run over SSH to check the computer and command, then enter the administrator password if needed. You can complete a required step, restart the Mac file change service or let a Linux computer start before login or update without a password. You can still copy the command and run it yourself.",
-      "picture": {
-        "dark": "administrator-steps-dark.webp",
-        "light": "administrator-steps-light.webp",
-        "alt": "The SSH review shows the computer, address and command above the administrator password field and Run command button."
-      },
-      "docsSite": ["cards-and-decisions", "a-computer-with-no-screen"],
-      "provenance": { "origin": "change" }
+      "reason": "Miko Crew holds this off: administrator steps for the first mate's computer are run at that computer, not from a window that controls it."
     }
-  ],
-  "exclusions": []
+  ]
 }

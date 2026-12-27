@@ -7,8 +7,8 @@ Geheimnisse bewahrt die Passwörter und Schlüssel auf, die deine Crew für ihre
 Ein Crewmitglied nutzt ein Geheimnis über seinen Namen, und erst, nachdem du diese Nutzung erlaubt hast.
 Jeder Wert geht direkt in Geheimnisse auf deinem Computer: Weder der erste Offizier noch die Crew bekommt ihn, und er bleibt verborgen, außer du kopierst ihn selbst.
 
-<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Einstellungen, Bereich Geheimnisse: drei geschützte Geheimnisse, Newsletter mail key für Production, Shop database password für Staging und Weather service key für Personal, noch keines genutzt, die Zeile von Shop database password geöffnet mit Nutzung durch die Crew, wo Fragt dich neben Immer erlaubt gewählt ist, und mit den Schaltflächen Wert kopieren, Ersetzen und Vergessen, mit Geheimnisse durchsuchen, Geheimnis hinzufügen, Aus einem anderen Werkzeug übernehmen und Zugriff, Verlauf &amp; Wiederherstellung, darunter eine leere Liste Angemeldete Websites." width="1186" height="667" />
-<img class="picture-light" src="/pictures/secrets-light.webp" alt="Einstellungen, Bereich Geheimnisse: drei geschützte Geheimnisse, Newsletter mail key für Production, Shop database password für Staging und Weather service key für Personal, noch keines genutzt, die Zeile von Shop database password geöffnet mit Nutzung durch die Crew, wo Fragt dich neben Immer erlaubt gewählt ist, und mit den Schaltflächen Wert kopieren, Ersetzen und Vergessen, mit Geheimnisse durchsuchen, Geheimnis hinzufügen, Aus einem anderen Werkzeug übernehmen und Zugriff, Verlauf &amp; Wiederherstellung, darunter eine leere Liste Angemeldete Websites." width="1186" height="667" />
+<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Einstellungen, Bereich Geheimnisse: drei geschützte Geheimnisse, Newsletter mail key für Production, Shop database password für Staging und Weather service key für Personal, noch keines genutzt, die Zeile von Shop database password geöffnet mit den Schaltflächen Wert kopieren, Ersetzen und Vergessen, mit Geheimnisse durchsuchen, Geheimnis hinzufügen, Aus einem anderen Werkzeug übernehmen und Zugriff, Verlauf &amp; Wiederherstellung, darunter eine leere Liste Angemeldete Websites." width="1164" height="596" />
+<img class="picture-light" src="/pictures/secrets-light.webp" alt="Einstellungen, Bereich Geheimnisse: drei geschützte Geheimnisse, Newsletter mail key für Production, Shop database password für Staging und Weather service key für Personal, noch keines genutzt, die Zeile von Shop database password geöffnet mit den Schaltflächen Wert kopieren, Ersetzen und Vergessen, mit Geheimnisse durchsuchen, Geheimnis hinzufügen, Aus einem anderen Werkzeug übernehmen und Zugriff, Verlauf &amp; Wiederherstellung, darunter eine leere Liste Angemeldete Websites." width="1164" height="596" />
 
 ## Wo deine Geheimnisse liegen {#where-your-secrets-live}
 
@@ -44,8 +44,7 @@ In einem verknüpften Fenster eines Macs oder Windows-PCs, das bereits Freigaben
 2. Gib ihm einen **Namen**, zum Beispiel „Website-Veröffentlichung“.
 3. Füg den Wert in **Wert des Geheimnisses** ein.
 4. Wenn du zwei Geheimnisse mit demselben Namen aufbewahrst, unterscheide sie mit **Ort (optional)**, zum Beispiel Staging oder Production.
-5. Lass **Nutzung durch die Crew** auf **Fragt dich**, oder wähl **Immer erlaubt**, damit die Crew es ohne Karte nutzen kann ([Immer erlaubt](#always-allowed)).
-6. Wähl **Geheimnis speichern**.
+5. Wähl **Geheimnis speichern**.
 
 Der Wert bleibt nach dem Speichern verborgen.
 Nur eine Nutzung, die du erlaubst, erhält ihn, außer du kopierst ihn selbst.
@@ -98,13 +97,14 @@ Die Karte sagt genau, was es erhalten würde:
 Wähl dann:
 
 - **Nur dieses Mal** gibt das Geheimnis nur diesem Lauf.
-- **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt jedes Programm in dieser Aufgabe dieselben Geheimnisse erneut nutzen, bis die Aufgabe endet, mit beliebigen Argumenten oder Skripten.
-  Das gilt auch über Neustarts von Miko Crew hinweg, bis die Aufgabe geschlossen wird, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
+- **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt dasselbe Programm, etwa python3, dasselbe Geheimnis für diese Aufgabe erneut nutzen, mit beliebigen Argumenten oder Skripten.
+  Das gilt, bis die Aufgabe geschlossen wird, Miko Crew neu startet, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
   Es wird nur für die Aufgabe eines Crewmitglieds angeboten und nie für ein Geheimnis, das jedes Mal fragen soll.
-  Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen einer Aufgabe dich nur einmal fragt.
-  Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
-- **Immer erlauben** gibt es diesem Lauf und setzt jedes Geheimnis auf der Karte auf [Immer erlaubt](#always-allowed): jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest.
-  Es wird nur in Miko Crew auf dem Computer angeboten, auf dem dein erster Offizier lebt.
+  Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen eines Skripts in einer Aufgabe dich nur einmal fragt.
+  Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieses Programms aus dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
+- **Immer erlauben** gibt es diesem Lauf und speichert genau diesen Lauf, für jede Aufgabe: dasselbe Programm, dieselben Dateien, dieselben Argumente und denselben Ordner.
+  Ein Lauf in der Arbeitskopie einer Aufgabe wird mit seinem Ort im Projekt gespeichert, sodass eine andere Aufgabe desselben Projekts ihn unverändert ausführen kann, auf diesem Computer oder auf jedem Computer, der deine Arbeit ausführt.
+  Alles andere fragt erneut.
 - **Nicht jetzt** lehnt ab, und der nächste Lauf fragt erneut.
 
 Eine Zeile über den Schaltflächen sagt, wie weit jede reicht.
@@ -115,8 +115,7 @@ Während dein Computer auf dein Passwort wartet, sagt dir das eine Karte.
 Das Warten endet nach höchstens 5 Minuten, und wartet die Anfrage dann noch, kommt ihre Karte zurück.
 Unter Linux schließt sich außerdem die Abfrage.
 Was ein Geheimnis erhält, kann es behalten.
-Nennt der Grund des Crewmitglieds einen Test, etwa das Ausprobieren eines Sprachanrufs, gibt Erlauben dieser Aufgabe bis zu ihrem Ende auch dein Ja zu diesem Test, sodass das Crewmitglied dich nur auf dieser Karte fragt.
-Erlauben bestätigt nie etwas anderes, etwa ein Deployment oder das Senden von etwas.
+Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.
 Das Crewmitglied erfährt, wann sein Programm startet, damit es weiterarbeitet, und ob der Lauf zu Ende gegangen ist, nie, was er ausgegeben hat.
 Eine Anfrage wartet auf dich, solange ihre Aufgabe offen ist, du kannst sie also auch Stunden später beantworten.
 Hat sich inzwischen etwas geändert, das sie nutzen würde, etwa das Programm oder das Geheimnis, führt Miko Crew nichts aus, und das Crewmitglied fragt erneut.
@@ -130,8 +129,7 @@ Solange eine Anfrage wartet, zeigt Einstellungen → Geheimnisse sie ganz oben, 
 Fragen Crewmitglieder gleichzeitig nach mehreren Läufen, aus einer Aufgabe oder aus vielen, zeigt eine Karte jeden Lauf als eigene Zeile, mit der Aufgabe, die gefragt hat.
 Jede Zeile ist schon angehakt, und die Zahl über den Schaltflächen sagt, wie viele du erlaubst; nimm den Haken bei einem Lauf weg, den du nicht willst.
 Eine Bestätigung erlaubt jeden angehakten Lauf, jeden genau so, wie seine Zeile ihn zeigt, und ein Lauf ohne Haken wird abgelehnt, was sein Crewmitglied erfährt.
-**Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte.
-**Immer erlauben** setzt jedes Geheimnis, das die angehakten Läufe nennen, auf Immer erlaubt.
+**Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte, und jeder Lauf behält seine eigene Erlaubnis.
 Ein Lauf, der fragt, während die Karte offen ist, kommt dazu, und ein Klick auf die Karte, wie sie vorher war, bewirkt nichts; lies sie also noch einmal und wähle.
 Eine Anfrage, die Miko Crew für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
 Ein Telefon, ein Mac oder ein Windows-PC, der für den Computer bestätigt, auf dem dein erster Offizier lebt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
@@ -149,30 +147,17 @@ Die Verbindung behält eine eigene Kopie: **Ersetzen** aktualisiert sie auch dor
 ## Gespeicherte Entscheidungen {#saved-decisions}
 
 Öffne **Zugriff, Verlauf & Wiederherstellung** unter der Liste der Geheimnisse, dann **Gespeicherte Entscheidungen**.
-Jede Entscheidung, die du in einer früheren Version von Miko Crew mit **Immer erlauben** gespeichert hast, steht dort als ein Satz und gilt weiter nur für genau diesen Lauf.
-**Immer erlauben** speichert keine neuen mehr: Es setzt die Geheimnisse auf [Immer erlaubt](#always-allowed).
+Jede Entscheidung, die du mit **Immer erlauben** gespeichert hast, steht dort als ein Satz.
+
+Du speicherst eine Entscheidung nur auf der Karte einer Anfrage.
 Hier kannst du eine **entfernen**: Dein Computer bittet dich um eine Bestätigung, und die Crew fragt dich vor der nächsten Nutzung erneut.
 
 ## Immer erlaubt {#always-allowed}
 
-Jedes Geheimnis steht auf **Fragt dich**, wie am Anfang, oder auf **Immer erlaubt**.
-Ein Geheimnis auf **Immer erlaubt** nutzt jedes Programm, das deine Crew ausführt, ohne Karte, in jeder Aufgabe und auf jedem deiner Computer.
-Es passt zu einem Schlüssel, dessen Anbieter begrenzt, was er ausgeben kann, etwa einem API-Schlüssel mit Nutzungslimit, bei dem dich das Freigeben jeder Nutzung nur aufhält.
-Was ihn empfängt, kann ihn behalten oder weitergeben, also wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.
+Jedes Geheimnis, das die Crew sehen kann, hat in seiner Zeile einen Schalter: **Fragt dich** oder **Immer erlaubt**.
+Neue Geheimnisse starten bei **Fragt dich**: Eine Karte erscheint, sofern keine gespeicherte Entscheidung oder Aufgabenfreigabe die Nutzung abdeckt.
 
-Öffne die Zeile des Geheimnisses in Einstellungen → **Geheimnisse** und drück neben **Nutzung durch die Crew** auf **Immer erlaubt**: Die Zeile sagt, was du damit aus der Hand gibst, und sobald du **Immer erlauben** wählst, bittet dich dein Computer um eine Bestätigung.
-Die Zeile zeigt dann „Immer erlaubt“ vor der letzten Nutzung, und der Warnhinweis bleibt unter der Auswahl stehen.
-Drück **Fragt dich**, um zurückzuschalten: Die Zeile fragt „Vor jeder Nutzung fragen?“, dann bittet dich dein Computer um eine Bestätigung.
-Auf einem verknüpften Mac oder Windows-PC, der Geheimnisse freigibt, kannst du die Einstellung auch ein- und ausschalten, eine gespeicherte Entscheidung entfernen oder Freigaben stoppen.
-
-Eine Nutzung mit mehreren Geheimnissen läuft nur dann ohne Karte, wenn jedes davon auf Immer erlaubt steht.
-Immer erlaubt ist dein Ja dazu, dass die Crew das Geheimnis nutzt und dafür Geld ausgibt; alles andere, was der Lauf tut, etwa senden, veröffentlichen oder deployen, fragt weiter.
-Der **Nutzungsverlauf** markiert jede solche Nutzung mit „Durch deine Einstellung erlaubt“.
-**Wert kopieren** bittet weiterhin jedes Mal um eine Bestätigung.
-Ersetzen behält die Einstellung, Vergessen entfernt sie.
-Deine Organisation kann Immer erlaubt ausschalten; dann fragt jedes Geheimnis wieder, und die Einstellung kommt zurück, sobald die Richtlinie aufgehoben wird ([Miko Crew in deiner Organisation verwalten](/de/manage-in-your-organization/)).
-
-Soll ein Geheimnis nur in bestimmten Projekten und auf bestimmten Computern erlaubt sein, wähle stattdessen in seiner Zeile unter **Wenn die Crew es nutzt** die Option **Immer erlaubt** und hake dann die Projekte und die Computer an, die es abdeckt.
+Wähle **Immer erlaubt** und hake die Projekte und die Computer an, die es abdeckt.
 Du wählst mindestens ein Projekt und mindestens einen Computer; der Computer deines ersten Offiziers ist vorab angehakt.
 Die Crew nutzt das Geheimnis dann ohne Karte, wenn ein Programm in der Arbeitskopie einer Aufgabe eines gewählten Projekts auf einem gewählten Computer läuft.
 Jedes Geheimnis, das ein Lauf nennt, muss es erlauben, und eine gespeicherte Entscheidung **Nie** oder **Fragen** gilt weiter.
@@ -194,7 +179,7 @@ Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nic
 
 Von da an bietet die Karte einer Anfrage auf dem Telefon **Nur dieses Mal** und **Nicht jetzt** an, und **Für diese Aufgabe erlauben**, wenn die Karte es anbietet.
 Jedes Erlauben fragt nach Face ID, Touch ID oder dem Code des Telefons.
-Auf einem solchen Mac oder Windows-PC kannst du die Nutzung immer oder für 10 Minuten erlauben und dort bestätigen, selbst wenn der Computer deines ersten Offiziers keinen Bildschirm hat.
+Eine Entscheidung, die einen Lauf immer oder für 10 Minuten erlaubt, triffst du nur auf deinem Computer.
 Ein Mac, der deinen ersten Offizier von woanders aus steuert, kann Nutzungen ebenfalls freigeben, auf dieselbe Weise eingerichtet in seiner Zeile.
 Ein Windows-PC kann das ebenfalls, mit Windows Hello für jedes Erlauben.
 Ist Windows Hello auf diesem PC nicht eingerichtet, sagt seine Zeile, dass du es dort zuerst einrichten sollst; dein Windows-Passwort gibt nie an seiner Stelle frei.
@@ -267,9 +252,8 @@ Auf einem Linux-Computer mit dem .deb-, .rpm- oder Arch-Paket, der keinen Deskto
 Auf einem solchen Windows-PC nennt der Hinweis, ein Passwort in den Windows-Einstellungen unter Konten → Anmeldeoptionen festzulegen; dort kannst du auch Windows Hello einrichten.
 Nach jedem Start von Miko Crew erscheint er, sobald du in Windows-Sicherheit auf OK klickst, ohne ein Passwort einzugeben.
 **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** sind aus, ebenso **Gibt Geheimnisse frei** in Einstellungen → **Geräte** auf diesem Computer, **entfernen** in **Gespeicherte Entscheidungen** und **Freigaben beenden**.
-Eine Nutzung, die eine gespeicherte Entscheidung abdeckt oder deren Geheimnisse alle auf Immer erlaubt stehen, läuft weiter.
+Eine Nutzung, die du mit **Immer erlauben** gespeichert hast, läuft weiter.
 Wenn ein Telefon, Mac oder Windows-PC schon Geheimnisse freigibt, nennen der Bereich und jede wartende Nutzung es: Erlaube jede Nutzung von dort, einmal oder für ihre Aufgabe, und **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** bleiben an.
-Auf einem Mac oder Windows-PC, der Freigaben erteilen kann, kannst du auch **Immer erlauben** oder **10 Minuten lang erlauben** wählen, wenn die Karte es anbietet, oder **Immer erlaubt** für einen Schlüssel ein- oder ausschalten.
 Wenn ein verknüpftes Fenster eines Macs oder Windows-PCs Freigaben erteilen kann, sind Entfernen und Freigaben beenden in den Geheimniseinstellungen des ersten Offiziers wieder verfügbar.
 Beantworte dort die Frage und öffne dann Geheimnisse auf dem genannten Computer, um mit dessen Touch ID, Passwort oder Windows Hello zu bestätigen.
 
@@ -326,13 +310,12 @@ Siehe [Der Browser der Crew](/de/the-crews-browser/#signed-in-sites).
 
 ## Wenn dein erster Offizier umzieht {#when-your-first-mate-moves}
 
-Prüfe vor dem Umzug, ob deine Geheimnisse mitkommen. Wenn du **Jetzt umziehen** drückst, bestätige einmal auf dem Computer, den du gerade benutzt.
-Das kann der bisherige Computer sein oder ein Mac oder Windows-PC, der die Nutzung von Geheimnissen freigeben darf. Nutze auf dem Mac Touch ID oder dein Passwort, unter Windows Windows Hello und auf dem bisherigen Linux-Computer dein Passwort.
-Auch in einem anderen Fenster ohne Freigaberecht kannst du deinen ersten Offizier umziehen. Deine Geheimnisse bleiben zurück, außer der neue Computer hält sie bereits mit seiner Kopie.
-Nach deiner Bestätigung werden die Geheimnisse versiegelt übertragen, sodass nur der neue Computer sie öffnen kann.
+Wenn dein erster Offizier auf einen anderen Computer umzieht, kommen deine Geheimnisse mit.
+Drücke **Jetzt umziehen** und bestätige einmal auf dem Computer, den er verlässt: auf einem Mac mit Touch ID oder deinem Passwort, unter Linux mit deinem Passwort und unter Windows mit Windows Hello oder deinem Windows-Passwort.
+Sie gehen versiegelt hinüber, sodass nur der neue Computer sie öffnen kann, und dort wird nichts gefragt.
 Ist der Schlüsselbund dieses Computers gesperrt, wenn dein erster Offizier dort startet, bittet dich eine Karte dort, ihn zu entsperren und **Erneut versuchen** zu drücken.
 Deine freigebenden Geräte ziehen mit, und ein Mac, den dein erster Offizier verlässt, wird eines davon.
-Gespeicherte Entscheidungen beginnen auf dem neuen Computer leer, und jedes Geheimnis fragt wieder, bis du es dort auf Immer erlaubt setzt.
+Gespeicherte Entscheidungen beginnen auf dem neuen Computer leer.
 Bestätigst du nicht, bleibt dein erster Offizier, wo er ist.
 Ein älterer Computer, oder einer, der sie nicht aufbewahren kann, bekommt keine: Deine Geheimnisse bleiben dann auf dem Computer, den dein erster Offizier verlässt, und du fügst sie auf dem neuen erneut hinzu.
 

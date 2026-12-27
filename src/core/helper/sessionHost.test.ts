@@ -16,7 +16,7 @@ import {
   type WorkOrderChannel,
   workRequests,
 } from "@shared/work";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   closes,
   type Emit,
@@ -51,6 +51,17 @@ import type { ModelSession, SessionEvent, SessionSpec } from "../session/session
 import { PlacedTasks } from "./placedTasks";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { PLACED_REQUEST_WAIT_MS } from "./toolWait";
+
+// The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).
+const wider = vi.hoisted(() => ({ on: false }));
+vi.mock("../storage/widerOutsideDeletion", () => ({
+  get WIDER_OUTSIDE_DELETION() {
+    return wider.on;
+  },
+}));
+afterEach(() => {
+  wider.on = false;
+});
 
 /**
  * A crewmate's conversation held on a computer that runs work
@@ -996,6 +1007,7 @@ describe("a conversation held on a computer that runs work", () => {
   // INF-17555: a saved attachment that cannot be removed "is tried again later". A home from before
   // the answer named one takes any answer for a removal, so it hears the failure itself.
   it("names a saved attachment that stays, and refuses the order of a home that would take it for removed", async () => {
+    wider.on = true;
     const file = "0123456789abcdef-invoice-2214.pdf";
     const order = async (homeChanges: readonly string[]) => {
       const at = await placed({ homeChanges });

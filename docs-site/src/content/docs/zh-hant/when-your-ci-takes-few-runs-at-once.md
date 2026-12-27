@@ -8,7 +8,7 @@ description: 在專案自己的 CI 檔案中，把專案的檢查執行限制在
 Miko Crew 自己不設限制：限制寫在專案的 CI 檔案中，由你的 CI 套用到所有人身上，人也包括在內。
 本頁提供 GitHub Actions、GitLab CI 與 Bitbucket Pipelines 的設定行。
 
-## Miko Crew 如何看待等待中的執行 {#how-infinitary-reads-a-waiting-run}
+## Miko Crew 如何看待等待中的執行 {#how-miko-crew-reads-a-waiting-run}
 
 被你的 CI 扣住、要等另一次執行結束的執行，會顯示為在 CI 佇列中等待，而不是執行中。
 任務的檢查那一行、合併卡片的「檢查」、批次面板以及船員讀到的內容都會這樣說明，並附上已等待的時間，例如「已在 CI 佇列中等待 40 分鐘」。

@@ -465,7 +465,7 @@ export function hostedPlacement(
   observations: LinuxObservation[],
   edited: readonly string[] = [],
 ): { linux: LinuxBin[]; missing: string[] } | undefined {
-  return hostedParts(files, linuxReadings(observations));
+  return hostedParts(files, linuxReadings(observations), edited);
 }
 
 /**
@@ -473,19 +473,21 @@ export function hostedPlacement(
  * passing batch to read. Those are job seconds, a file's work already spread
  * over the workers that ran it, so each lane counts one worker.
  */
-export function recordedPlacement(files: readonly string[], seconds: ShardTimings) {
-  return hostedParts(files, {
+export function recordedPlacement(files: readonly string[], seconds: ShardTimings, edited: readonly string[] = []) {
+  const readings = {
     measured: new Map(Object.entries(seconds).map(([file, value]) => [file, value * 1000])),
-    workerCounts: new Map([
+    workerCounts: new Map<LinuxBin["lane"], Set<number>>([
       ["parallel", new Set([1])],
       ["desktop", new Set([1])],
     ]),
-  });
+  };
+  return hostedParts(files, readings, edited);
 }
 
 function hostedParts(
   files: readonly string[],
   { measured, workerCounts }: Pick<ReturnType<typeof linuxReadings>, "measured" | "workerCounts">,
+  edited: readonly string[],
 ): { linux: LinuxBin[]; missing: string[] } | undefined {
   const lanes = (["parallel", "desktop"] as const).filter((lane) =>
     files.some((file) => laneOf(file) === lane),
@@ -680,7 +682,7 @@ export function budget(
   const calibrated = calibratedPlacement(linux, observations, edited);
   // Observations made on GitHub's hosted Ubuntu, passed only when the parts run there.
   const observed = hosted.length ? hostedPlacement(ordered, hosted, edited) : undefined;
-  const measured = observed ?? (recorded ? recordedPlacement(ordered, recorded) : undefined);
+  const measured = observed ?? (recorded ? recordedPlacement(ordered, recorded, edited) : undefined);
   return {
     // A request that asks for its files on the Mac (mac_once, mac_all) gets
     // its Mac round even when it names only Linux: a Linux-only request with

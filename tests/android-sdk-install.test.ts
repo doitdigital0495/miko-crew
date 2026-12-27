@@ -6,7 +6,8 @@ import {
   EMULATOR_PACKAGES,
   installSdkPackages,
 } from "../scripts/android-sdk-install.ts";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
+import { OLDEST_API } from "../scripts/android-test-plan.ts";
+import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 type Step = {
@@ -108,11 +109,14 @@ it("restores the emulator action's packages from the cache before the action run
   expect(action?.uses, "read the new commit's src/sdk-installer.ts into EMULATOR_PACKAGES").toBe(
     EMULATOR_ACTION,
   );
-  const level = action?.with?.["api-level"];
-  expect(EMULATOR_PACKAGES).toContain(`platforms;android-${level}`);
-  expect(EMULATOR_PACKAGES).toContain(
-    `system-images;android-${level};${action?.with?.target};${action?.with?.arch}`,
-  );
+  // A part may name an older level than the check's own (OLDEST_API), and the cache holds both.
+  for (const api of [undefined, OLDEST_API]) {
+    const level = workflowValue(String(action?.with?.["api-level"]), { matrix: { api } });
+    expect(EMULATOR_PACKAGES).toContain(`platforms;android-${level}`);
+    expect(EMULATOR_PACKAGES).toContain(
+      `system-images;android-${level};${action?.with?.target};${action?.with?.arch}`,
+    );
+  }
 });
 
 it("caches every folder the emulator packages install, and installs them with the retrying script", () => {

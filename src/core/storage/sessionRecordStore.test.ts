@@ -159,7 +159,7 @@ describe("the Claude seat's transcript copy", () => {
 
   // Attaching a session parsed its whole transcript to find one line and held
   // that parse for as long as the session was open: 80 MB for one live task.
-  it("finds the first entry a caller wants by a string it holds, with nothing of the copy held", () => {
+  it("finds the first entry a caller wants by a string it holds, with nothing of the copy held", async () => {
     const { transcripts, source } = setup();
     const wanted = (entry: { type: string; scope?: unknown }) =>
       entry.type === "system" && entry.scope !== "local";
@@ -171,7 +171,7 @@ describe("the Claude seat's transcript copy", () => {
         '{"type":"system","subtype":"notice", torn\n' +
         line({ type: "system", subtype: "notice", scope: "local", uuid: "b" }),
     );
-    transcripts.mirror(SESSION, source);
+    await transcripts.mirror(SESSION, source);
     expect(find()).toBeUndefined();
     // The file is read 1 MiB at a time: these put the entry across the first
     // read's end, then a line longer than two reads before the next.
@@ -184,7 +184,7 @@ describe("the Claude seat's transcript copy", () => {
     const before = readFileSync(source).length;
     appendFileSync(source, filler(reads - before - 20) + line(across) + filler(2 * reads + 5));
     appendFileSync(source, line({ ...across, uuid: "d" }));
-    transcripts.mirror(SESSION, source);
+    await transcripts.mirror(SESSION, source);
     expect(find()).toEqual(across);
     expect(
       transcripts.find(SESSION, "d", (entry) => entry.uuid === "d"),

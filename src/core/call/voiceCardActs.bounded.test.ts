@@ -1,9 +1,12 @@
 import type { CardDraft } from "@shared/cardDrafts";
 import { type Card, type CardAction, cardSchema } from "@shared/cards";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { cardClickHolds } from "../orchestrator/automaticChoice";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
+
+// The hold on a spoken yes (`spokenYes.ts`) is off here: this file tests what it keeps.
+vi.mock("../orchestrator/spokenYes", () => ({ SPOKEN_YES_APPROVES: true }));
 
 /**
  * Formal verification, bounded check (INF-15545 and INF-15546, parts

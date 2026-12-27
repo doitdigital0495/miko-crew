@@ -83,14 +83,9 @@ Pendant un appel, vous parlez à voix haute avec votre second, et il vous répon
 Il sait quelle carte est devant vous et fait ce que vous demandez, comme pour un message tapé.
 Interrogez-le sur cette carte et il répond d’après ce qu’elle dit ; quand la partie qu’il entend ne le dit pas, par exemple ce que fera un bouton d’une longue carte, il consulte d’abord la carte et répond en quelques secondes, au lieu de dire qu’il ne sait pas.
 Lors d’un appel, il parcourt aussi vos cartes dès que vous le demandez : la carte suivante, précédente ou la prochaine nouvelle, une carte d’après son titre, faire défiler la carte devant vous, l’agrandir, son fil et les onglets d’une carte de tâche, et mettre la carte devant vous de côté ou ramener toutes les cartes.
-Il répond aussi pour toi à la carte au premier plan : il choisit des options, tape dans ses champs et sa zone de réponse, répond dans son fil et appuie sur un bouton en disant ses mots.
+Il répond aussi pour toi à la carte au premier plan : il choisit des options, tape dans ses champs et sa zone de réponse, répond dans son fil et appuie sur un bouton en disant ses mots ; un bouton qui attend ton clic, comme une fusion, reste à toi.
 Il n’appuie sur un bouton ou ne choisit une option que lorsque vous demandez exactement ce qu’il fait.
 Quand vous demandez quelque chose qu’aucun ne fait, par exemple une partie de ce que ferait un bouton, il met vos mots dans le fil de la carte, et votre second ou l’équipier à qui appartient la carte agit d’après eux, tels que vous les avez dits.
-Un bouton qui attend ton clic, comme une fusion, demande ton oui : ton second l'éclaire, te le relit et te demande si tu es sûr, et ne l'appuie que si tu dis oui juste après.
-Tout autre chose entre les deux, comme une autre carte qui passe au premier plan ou une carte qui change, éteint la lumière et n'appuie sur rien.
-Quelques boutons restent ton propre clic même alors : toujours autoriser ou rendre un oui permanent, une fusion qui contourne les règles de la branche, une étape que tu lances dans Terminal, garder ou apporter des secrets, et les boutons qui ouvrent les Réglages.
-Avec les modèles en direct de Gemini et Nova Sonic, qui ne marquent pas où commencent tes tours de parole, un bouton qui attend ton clic reste ton clic.
-Lors d’un appel depuis un téléphone, les boutons qui ouvrent les Réglages, vous passent le navigateur d’une tâche ou tranchent une demande de secrets attendent votre clic sur l’ordinateur.
 Une carte demandée d’après son titre passe devant où qu’elle soit, même si vous l’avez mise de côté ou qu’elle est affichée dans la carte d’une automatisation.
 Inutile de dire son titre exactement : désignez la carte avec vos propres mots, par sa tâche, la clé de sa tâche ou l’endroit où elle se trouve.
 Si vos mots correspondent à plusieurs cartes, il vous demande laquelle vous voulez, et si aucune ne correspond, il vous le dit et nomme la plus proche.

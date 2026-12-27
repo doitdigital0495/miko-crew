@@ -8,6 +8,14 @@ import type {
 import { computeNextFire, specKey } from "./scheduleTimes";
 
 /**
+ * Off in Miko Crew: turning a runbook on is the press for the rules it holds
+ * then. A rule of a personal runbook's files that arrives or changes with no
+ * such press comes paused and unstamped, and the person's Resume turns it on.
+ * Turned on, it arrives and follows its file as upstream has it.
+ */
+export const LATER_PERSONAL_RULES_TURN_ON: boolean = false;
+
+/**
  * Why an edit or delete of a brought rule is refused: the runbook that
  * brought it, by its name, owns it (docs/automation.md, "Rules a runbook brings").
  */
@@ -22,11 +30,14 @@ export function broughtRuleRefusal(runbook: string): string {
  * serves under (the built-in a copy replaces, or its own), with the name its
  * manifest gives and whether it is that built-in itself, whose name Settings
  * shows in the app's words;
- * and each rule their folders bring, by the id it keeps (`runbookRuleId`).
+ * and each rule their folders bring, by the id it keeps (`runbookRuleId`),
+ * `personal` when a personal runbook's own file holds it. `pressed` names the
+ * runbooks the person is turning on in this very read.
  */
 export type RunbookRuleSet = {
   serving: ReadonlyMap<string, { name: string; builtin: boolean }>;
-  rules: readonly { id: string; runbook: string; rule: RunbookRule }[];
+  rules: readonly { id: string; runbook: string; rule: RunbookRule; personal?: boolean }[];
+  pressed?: ReadonlySet<string>;
 };
 
 /** What the keeper needs from the Scheduler, the rules' one writer, which it works for. */
@@ -43,6 +54,7 @@ export type RunbookRuleKeeperHost = {
     created: (spec: ScheduleSpec, prompt: string) => string;
     saved: (spec: ScheduleSpec, prompt: string) => string;
     cancelled: (prompt: string) => string;
+    held: (record: ScheduleRecord) => string;
   };
 };
 
@@ -86,35 +98,42 @@ export class RunbookRuleKeeper {
     const now = this.host.now();
     this.names = new Map(set.serving);
     const wanted = new Map(set.rules.map((one) => [one.id, one]));
+    const held = (one: { runbook: string; personal?: boolean }) =>
+      !LATER_PERSONAL_RULES_TURN_ON && one.personal === true && !set.pressed?.has(one.runbook);
     for (const record of store.list()) {
       if (!record.runbook) continue;
       const want = record.runbook.key === undefined ? undefined : wanted.get(record.id);
       if (want && want.runbook === record.runbook.id && want.rule.key === record.runbook.key) {
         wanted.delete(record.id);
-        this.follow(record, want.rule, now);
+        this.follow(record, want.rule, now, held(want));
       } else if (record.runbook.key !== undefined || !set.serving.has(record.runbook.id)) {
         this.host.recall(record.id);
         store.removeKeepingRuns(record.id);
         this.host.announce(this.host.words.cancelled(record.prompt));
       }
     }
-    for (const { id, runbook, rule } of wanted.values()) {
+    for (const one of wanted.values()) {
+      const { id, runbook, rule } = one;
       if (store.get(id)) continue;
       const spec: ScheduleSpec = runsAtOnce(rule.spec) ? { kind: "once", at: now } : rule.spec;
       const passed = spec.kind === "once" && spec.at < now;
-      store.insert({
+      const waits = held(one) && !(spec.kind === "once" && passed);
+      const record: ScheduleRecord = {
         id,
         spec,
         prompt: rule.prompt,
         nextFire: spec.kind === "once" ? spec.at : computeNextFire(spec, now),
         createdAt: now,
-        captainRequested: true,
+        captainRequested: !held(one),
         name: rule.name,
-        state: passed ? "completed" : "enabled",
+        state: waits ? "paused" : passed ? "completed" : "enabled",
         revision: 1,
         runbook: { id: runbook, key: rule.key },
-      });
-      this.host.announce(this.host.words.created(spec, rule.prompt));
+      };
+      store.insert(record);
+      this.host.announce(
+        waits ? this.host.words.held(record) : this.host.words.created(spec, rule.prompt),
+      );
     }
     if (options.trim !== false) store.trimRemovedRuns(now);
   }
@@ -127,7 +146,7 @@ export class RunbookRuleKeeper {
    * (`rescheduledState`). A once rule whose file names no time keeps the
    * time it was brought at.
    */
-  private follow(record: ScheduleRecord, rule: RunbookRule, now: number): void {
+  private follow(record: ScheduleRecord, rule: RunbookRule, now: number, held: boolean): void {
     const spec: ScheduleSpec = runsAtOnce(rule.spec)
       ? record.spec.kind === "once"
         ? record.spec
@@ -137,8 +156,9 @@ export class RunbookRuleKeeper {
     if (!rescheduled && rule.prompt === record.prompt && rule.name === record.name) return;
     this.host.recall(record.id);
     const due = spec.kind === "once" ? spec.at : computeNextFire(spec, now);
-    const state: RuleState = rescheduled ? rescheduledState(record.state, spec, now) : record.state;
-    this.host.store.save({
+    const followed = rescheduled ? rescheduledState(record.state, spec, now) : record.state;
+    const state: RuleState = held && followed === "enabled" ? "paused" : followed;
+    const next: ScheduleRecord = {
       ...record,
       spec,
       prompt: rule.prompt,
@@ -146,8 +166,31 @@ export class RunbookRuleKeeper {
       revision: record.revision + 1,
       nextFire: rescheduled ? due : record.nextFire,
       state,
-    });
-    this.host.announce(this.host.words.saved(spec, rule.prompt));
+      ...(held ? { captainRequested: false } : {}),
+    };
+    this.host.store.save(next);
+    this.host.announce(
+      state === "paused" && record.state !== "paused"
+        ? this.host.words.held(next)
+        : this.host.words.saved(spec, rule.prompt),
+    );
+  }
+
+  /**
+   * A held rule as the person's Resume turns it on: stamped as theirs, and a
+   * rule that runs as soon as it is brought runs from this press.
+   */
+  pressed(record: ScheduleRecord, now: number): ScheduleRecord {
+    if (!record.runbook?.key || record.captainRequested === true) return record;
+    const file = this.host.rules?.().rules.find((one) => one.id === record.id)?.rule;
+    const spec: ScheduleSpec =
+      file && runsAtOnce(file.spec) ? { kind: "once", at: now } : record.spec;
+    return {
+      ...record,
+      spec,
+      captainRequested: true,
+      ...(spec.kind === "once" ? { nextFire: spec.at } : {}),
+    };
   }
 
   /**

@@ -2922,7 +2922,7 @@
     <string name="integrationsAheadExact">%1$s への同じ種類のリクエスト</string>
     <string name="integrationsAheadExample">例のリクエスト</string>
     <string name="integrationsAheadNeeds">この作業に必要なもの</string>
-    <string name="integrationsAheadNote">許可は、このタスクとその作業を引き継ぐタスクについて、チェックした行に適用されます。それ以外は引き続き確認します。</string>
+    <string name="integrationsAheadNote">許可はこのタスクが終わるまで、チェックした行に適用されます。それ以外は引き続き確認します。</string>
     <string name="integrationsAheadTitle">このタスクに %1$s の使用を許可しますか？</string>
     <string name="integrationsAskAddOrChange">%1$s を追加または変更</string>
     <string name="integrationsAskAlways">常に許可</string>
@@ -3609,6 +3609,12 @@
     <string name="integrationsMcpKeyLocked">シークレットがロックされています。設定 → シークレットでロックを解除してください。</string>
     <string name="integrationsMcpKeyNotReady">Miko Crew の起動がまだ終わっていませんでした。もう一度お試しください。</string>
     <string name="integrationsMcpKeyUnreadable">今はシークレットを読み取れませんでした。もう一度お試しください。繰り返し起きる場合は、設定 → シークレットを開いてください。</string>
+    <string name="integrationsMcpKeysCancelled">%1$s は起動しませんでした。キーを受け取る前に起動がキャンセルされました。</string>
+    <string name="integrationsMcpKeysChanged">%1$s は起動しませんでした。待っている間にキーか判断が変わりました。もう一度お試しください。</string>
+    <string name="integrationsMcpKeysDenied">%1$s にキーを許可しなかったため、起動しませんでした。</string>
+    <string name="integrationsMcpKeysExpired">%1$s は起動しませんでした。キーを渡してよいかに誰も答えませんでした。</string>
+    <string name="integrationsMcpKeysNoSecrets">%1$s はキーをシークレットに保存しますが、このコンピュータでは利用できないため、ここでは起動できません。</string>
+    <string name="integrationsMcpKeysUnavailable">%1$s はキーを取得できませんでした: %2$s</string>
     <string name="integrationsMcpLoopbackRule">組織のポリシーでは、このコンピューター上の MCP サーバーには、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。</string>
     <string name="integrationsMcpLoopbackSignIn">%1$s にあるサーバーのサインインはこのコンピューター上にあります。組織のポリシーでは、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。</string>
     <string name="integrationsMcpNameTooLong">名前は %1$s 文字以内にしてください。</string>
@@ -3624,6 +3630,7 @@
     <string name="integrationsMcpOwnAppCopy">コピー</string>
     <string name="integrationsMcpOwnAppHint">アプリの自己登録を受け付けないサーバー向けです。そこでこの戻り先アドレスを指定してアプリを登録し、その ID と、あればシークレットを入力します。Miko Crew はシークレットをシークレットに保管します。</string>
     <string name="integrationsMcpOwnAppId">アプリ ID</string>
+    <string name="integrationsMcpOwnAppOtherSite">%1$s のサインインページは %2$s にありますが、そのドキュメントはアプリのコードとシークレットを別のサイトの %3$s に送ります。Miko Crew は、複数のサイトにまたがるサインインでは自分のアプリを使いません。</string>
     <string name="integrationsMcpOwnAppReturn">戻り先アドレス</string>
     <string name="integrationsMcpOwnAppSecret">アプリのシークレット（ある場合）</string>
     <string name="integrationsMcpOwnAppTokenAt">アプリのコードとシークレットは %1$s に送られます。</string>
@@ -3809,14 +3816,14 @@
     <string name="integrationsXSetupTitle">自分のアプリで X を接続</string>
     <string name="integrationsXSetupTraining">X は自社の投稿で基盤モデルを学習させることを禁じています。AI プロバイダーが何を学習に使うかは、そのプロバイダー自身の規約で決まります。</string>
     <string name="integrationsXSetupWhichApp">X アプリ</string>
-    <string name="keptChecks">マージは待機中です：チェックがまだすべて合格していません。承認はそのまま残ります。修正で作業が変わる場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が改めて確認し、そうでなければチェックに合格した時点でマージが実行されます。</string>
-    <string name="keptChecksFailed">マージは修正待ちです：チェックに失敗しました。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければチェックに合格した時点でマージが実行されます。</string>
+    <string name="keptChecks">マージは待機中です：チェックがまだすべて合格していません。承認はそのまま残ります。修正で作業が変わる場合は、タスクが自動でマージするのでなければ担当の乗組員が改めて確認し、そうでなければチェックに合格した時点でマージが実行されます。</string>
+    <string name="keptChecksFailed">マージは修正待ちです：チェックに失敗しました。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければチェックに合格した時点でマージが実行されます。</string>
     <string name="keptConflict">まだマージできません：プロジェクトの新しい作業と食い違いがあります。マージの承認はそのまま残り、担当の乗組員が最新の状態に更新してチェックに合格したら実行されます。</string>
     <string name="keptDraft">まだマージできません：プルリクエストがドラフトです。マージの承認はそのまま残り、レビューの準備ができたら実行されます。</string>
     <string name="keptEndedApprovalApp">保留中のアプリのマージ承認</string>
     <string name="keptEndedApprovalYours">保留中のあなたのマージ承認</string>
     <string name="keptEndedChanged">%1$sは終了しました：%2$s。新しいマージカードで判断するのはあなたです。</string>
-    <string name="keptEndedChangedDirections">%1$sは終了しました：%2$s。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。</string>
+    <string name="keptEndedChangedDirections">%1$sは終了しました：%2$s。新しいマージカードで判断するのはあなたです。</string>
     <string name="keptEndedChangedSelf">%1$sは終了しました：%2$s。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。</string>
     <string name="keptEndedReasonAssessedChanged">別の乗組員が、修正で承認済みの作業が変わったと判断しました</string>
     <string name="keptEndedReasonAssessedFailed">別の乗組員による修正の確認が完了しませんでした</string>
@@ -3829,7 +3836,7 @@
     <string name="keptHostRemoved">まだマージできません：%1$s がこのバージョンをマージせずに、プロジェクトのマージキューから外しました。マージの承認はそのまま残ります。担当の乗組員が直したバージョンは、改めてキューに入ります。</string>
     <string name="keptOpenWork">まだマージできません：%1$s。マージの承認はそのまま残り、その作業が終了したら実行されます。</string>
     <string name="keptOpenWorkChecks">まだマージできません：%1$s。チェックもまだすべて合格していません。マージの承認はそのまま残り、その作業が終了してチェックに合格したら実行されます。</string>
-    <string name="keptOpenWorkChecksFailed">まだマージできません：%1$s。チェックにも失敗しました。マージの承認はそのまま残ります。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければその作業が終了してチェックに合格した時点でマージが実行されます。</string>
+    <string name="keptOpenWorkChecksFailed">まだマージできません：%1$s。チェックにも失敗しました。マージの承認はそのまま残ります。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければその作業が終了してチェックに合格した時点でマージが実行されます。</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="other">パート %2$s がまだ完了していません</item>
     </plurals>
@@ -7111,9 +7118,10 @@
         <item quantity="other">%1$s 分間許可</item>
     </plurals>
     <string name="secretsAllowTask">このタスクで許可</string>
-    <string name="secretsApprovalAllowed">許可しました。この実行のシークレットは「常に許可」になりました。</string>
-    <string name="secretsApprovalAlways">どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
-    <string name="secretsApprovalAlwaysCap">「常に許可」は支出上限のあるキーに向いています。</string>
+    <string name="secretsApprovalAllowed">許可しました。この実行は保存された判断になりました。</string>
+    <string name="secretsApprovalAlways">この実行そのもの。どのタスクからでも、設定で削除するまで</string>
+    <string name="secretsApprovalAlwaysOn">%1$s でのこの実行そのもの。どのタスクからでも、設定で削除するまで</string>
+    <string name="secretsApprovalAlwaysProject">このプロジェクトでのこの実行そのもの。あなたのどのコンピューターでも、どのタスクからでも、設定で削除するまで</string>
     <string name="secretsApprovalAskedApp">タスクではなく、Miko Crew 自身が頼んでいます。</string>
     <string name="secretsApprovalCannotConfirm">このコンピュータではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認する電話、Mac、Windows PC もありません。Linuxでは、.debまたは.rpmパッケージがこの確認を入れます。AppImageでは入れられません。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。</string>
@@ -7121,7 +7129,7 @@
     <string name="secretsApprovalChecked">確認したことすべて</string>
     <string name="secretsApprovalComputer">コンピューター</string>
     <string name="secretsApprovalConfirm">どの許可も、指紋かパスワードを求めます。</string>
-    <string name="secretsApprovalConfirmAlways">Miko Crew に表示されたシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</string>
+    <string name="secretsApprovalConfirmAlways">Miko Crew に表示されたシークレットの使い方を、今回と、今後同じ依頼が来るたびに許可します。</string>
     <string name="secretsApprovalConfirmElsewhere">このコンピュータではご本人の確認ができません。%1$s で許可してください。</string>
     <string name="secretsApprovalConfirmOnce">Miko Crew に表示されたシークレットの使い方を、そのまま1回だけ許可します。</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -7142,12 +7150,12 @@
     </plurals>
     <string name="secretsApprovalNamedOne">シークレット %1$s</string>
     <string name="secretsApprovalNamedTwo">シークレット %1$s と %2$s</string>
-    <string name="secretsApprovalNever">許可すると、この実行と、乗組員の理由がテストを挙げている場合はそのテストが承認されます。デプロイや送信など、それ以外が承認されることはありません。</string>
-    <string name="secretsApprovalNotKept">この実行は許可されましたが、実行中に判断が変わったため、シークレットは「常に許可」になりませんでした。ほかは何も変わっていません。</string>
-    <string name="secretsApprovalNotKeptLate">この実行は許可されましたが、実行の開始に時間がかかりすぎたため、シークレットは「常に許可」になりませんでした。</string>
-    <string name="secretsApprovalNotKeptLocked">この実行は許可されましたが、システムのシークレット保管庫がロックされているため、シークレットは「常に許可」になりませんでした。</string>
-    <string name="secretsApprovalNotKeptUnavailable">この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、シークレットは「常に許可」になりませんでした。</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">この実行は許可されましたが、シークレットが「常に許可」になったかどうかを確認できませんでした。Miko Crew を再起動すると、シークレットをもう一度使えるようになり、なったかどうかも確認できます。</string>
+    <string name="secretsApprovalNever">許可しても、デプロイや送信などの別の操作が承認されることはありません。</string>
+    <string name="secretsApprovalNotKept">この実行は許可されましたが、実行中に判断が変わったため、保存された判断は残しませんでした。ほかは何も変わっていません。</string>
+    <string name="secretsApprovalNotKeptLate">この実行は許可されましたが、保存した判断は残りませんでした。理由: 実行の開始に時間がかかりすぎました。</string>
+    <string name="secretsApprovalNotKeptLocked">この実行は許可されましたが、保存した判断は残りませんでした。理由: システムのシークレット保管庫がロックされています。</string>
+    <string name="secretsApprovalNotKeptUnavailable">この実行は許可されましたが、保存した判断は残りませんでした。理由: 「シークレット」が保護されたストレージにアクセスできませんでした。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">この実行は許可されましたが、保存した判断が残ったかどうかを「シークレット」で確認できませんでした。Miko Crew を再起動すると「シークレット」を再び使えるようになり、確認できます。</string>
     <string name="secretsApprovalOnce">今回の実行</string>
     <string name="secretsApprovalPromptOpen">システムの確認画面が指紋かパスワードを求めています。続けるには、応答するか閉じてください。</string>
     <plurals name="secretsApprovalRead">
@@ -7160,10 +7168,10 @@
     <string name="secretsApprovalSecret">シークレット</string>
     <string name="secretsApprovalSecrets">シークレット</string>
     <string name="secretsApprovalSends">送信先</string>
-    <string name="secretsApprovalTaskMany">このタスク内のどのプログラムでも、これらのシークレットを使えます。タスクが閉じるまで</string>
-    <string name="secretsApprovalTaskManyOn">%1$s 上のこのタスク内のどのプログラムでも、これらのシークレットを使えます。タスクが閉じるまで</string>
-    <string name="secretsApprovalTaskOne">このタスク内のどのプログラムでも、このシークレットを使えます。タスクが閉じるまで</string>
-    <string name="secretsApprovalTaskOneOn">%1$s 上のこのタスク内のどのプログラムでも、このシークレットを使えます。タスクが閉じるまで</string>
+    <string name="secretsApprovalTaskMany">これらのシークレットを使う %1$s。どのスクリプトでも</string>
+    <string name="secretsApprovalTaskManyOn">%1$s でこれらのシークレットを使う %2$s。どのスクリプトでも</string>
+    <string name="secretsApprovalTaskOne">このシークレットを使う %1$s。どのスクリプトでも</string>
+    <string name="secretsApprovalTaskOneOn">%1$s でこのシークレットを使う %2$s。どのスクリプトでも</string>
     <string name="secretsApprovalTitleApp">%1$s を Miko Crew に渡しますか？</string>
     <string name="secretsApprovalTitleProgram">%2$s を %1$s に渡しますか？</string>
     <string name="secretsApprovalTitleProgramOne">%1$s を %2$s に渡しますか？</string>
@@ -7261,8 +7269,10 @@
     <string name="secretsGiveFailed">%1$s が %2$s で起動して応答しなかったか、その前に変更されました。何も渡しておらず、これまでどおり動作します。</string>
     <string name="secretsGiveForgetHolds">コピーが %1$s に残り、シークレットを削除してもそこでの使用は終わりません。終わらせるには、設定で接続を削除してください。</string>
     <string name="secretsGiveKeep">接続を削除するまで、接続は自分用のコピーを保持します。</string>
+    <string name="secretsGiveLaterValues">後でこのシークレットを置き換えると、接続を削除するまで、新しい値はこの接続にも送られます。</string>
     <string name="secretsGiveNoAllow">ここに「許可」が表示されませんか？一等航海士のコンピュータの Miko Crew で押すか、このコンピュータの Miko Crew を更新してください。</string>
     <string name="secretsGiveNoAllowUpdate">ここに「許可」が表示されませんか？このコンピュータの Miko Crew を更新してください。</string>
+    <string name="secretsGiveReplaceGoesTo">保存すると、新しい値は %1$s にも送られます。</string>
     <string name="secretsGiveReplaces">置き換え対象</string>
     <string name="secretsGiveReplacesValue">現在 %1$s が受け取っているキー</string>
     <string name="secretsGiveSavedHeld">以前の値が %1$s に残っています。このシークレットをもう一度そこに渡すよう、一等航海士に頼んでください。</string>
@@ -7361,11 +7371,11 @@
     <string name="secretsRestartTitle">%1$s でシークレットがロックされています</string>
     <string name="secretsRestartWaiting">ロックを解除するまで、乗組員は保存済みのシークレット、「連携」でのサインイン、Google と MCP のキーを使えません。</string>
     <string name="secretsRowsAllow">許可</string>
-    <string name="secretsRowsAlways">チェックした実行が挙げるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
+    <string name="secretsRowsAlways">チェックした各実行そのもの。どのタスクからでも、設定で削除するまで</string>
     <string name="secretsRowsAskedBy">タスク: %1$s</string>
     <string name="secretsRowsConfirm">指紋かパスワードによる1回の確認で、チェックしたすべての行を許可します。見た後に届いた使い方は、改めて尋ねます。</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">Miko Crew に表示された%1$s件のシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</item>
+        <item quantity="other">Miko Crew に表示された %1$s 件のシークレットの使い方を、今回も、次に尋ねられたときも許可します。</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">このコンピュータではご本人の確認ができません。%1$s で許可してください。そこで1回押すと、チェックしたすべての行を許可します。</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -7375,7 +7385,7 @@
         <item quantity="other">Miko Crew に表示された %1$s 個のプログラムが、それぞれのタスクが終わるまでそのシークレットを使えるようにします。</item>
     </plurals>
     <string name="secretsRowsDeny">すべての行を断ります。各クルーに伝わります</string>
-    <string name="secretsRowsEachTask">チェックした各行のタスク内のどのプログラムでも、その行のシークレットを使えます。タスクが閉じるまで</string>
+    <string name="secretsRowsEachTask">チェックした各行のプログラムとそのシークレット。どのスクリプトでも、その行のタスクで</string>
     <string name="secretsRowsJoined">このカードの待機中に追加</string>
     <string name="secretsRowsLead">このコンピュータで待機中です。古い順に並んでいます。どの行もチェック済みです。実行したくない行は「許可」のチェックを外してください。</string>
     <string name="secretsRowsNoneTicked">チェックした行がないため、何も許可していません。行にチェックを入れるか、「今はしない」を選んでください。</string>
@@ -8611,7 +8621,7 @@
     <string name="settingsGeneralModelDescription">一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。</string>
     <string name="settingsGeneralModelStranded">%1$s — 一等航海士を実行できません</string>
     <string name="settingsGeneralNotify">一等航海士が呼んでいるときに通知</string>
-    <string name="settingsGeneralNotifyDescription">ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。</string>
+    <string name="settingsGeneralNotifyDescription">ウインドウがバックグラウンドにあるとき、判断と報告を控えめな通知で知らせます。</string>
     <string name="settingsGeneralPrivateDetails">個人情報を表示</string>
     <string name="settingsGeneralPrivateDetailsDescription">オフにすると、メールアドレス、ネットワークアドレス、キーを灰色のバーで隠します。</string>
     <string name="settingsGeneralPrivateDetailsNote">画面の共有や録画のためのものです。バーをクリックすると、隠れた内容が表示されます。画像は変わりません。</string>
@@ -8672,7 +8682,7 @@
     <string name="settingsHomeLoginLinux">誰もサインインする前に起動するには、その Linux アカウントで linger を有効にしてください。</string>
     <string name="settingsHomeLoginMac">再起動後に無人で起動するには、その Mac で自動ログインを有効にしてください。</string>
     <string name="settingsHomeUpdateCheckFailed">%1$s でアップデートを確認できませんでした。</string>
-    <string name="settingsHomeUpdateChecksLater">%1$s が新しい Miko Crew を実行すると、ここから確認できるようになります。</string>
+    <string name="settingsHomeUpdateChecksLater">今すぐ確認するには、%1$s を使ってください。</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
         <item quantity="other">%2$s はその後、自動で追従します。</item>
     </plurals>
@@ -8882,7 +8892,7 @@
     <string name="settingsIntegrationsStarting">開始中...</string>
     <string name="settingsIntegrationsTaskYes">%1$s：%2$s</string>
     <string name="settingsIntegrationsTaskYeses">開いているタスクに許可済み</string>
-    <string name="settingsIntegrationsTaskYesesNote">それぞれ、そのタスクが開いている間有効で、その作業を引き継ぐタスクにも引き継がれます。</string>
+    <string name="settingsIntegrationsTaskYesesNote">それぞれ、そのタスクが閉じるまで有効です。</string>
     <string name="settingsIntegrationsThroughCli">GitHub CLI 経由</string>
     <string name="settingsIntegrationsTitle">連携</string>
     <string name="settingsIntegrationsUnreachable">接続できませんでした</string>
@@ -9152,7 +9162,7 @@
     <string name="settingsLiveVoiceKeysFrom">キーは %1$s で取得できます</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceMovesAnswers">カードを移動して答えます。クリック待ちのボタンはクリックのままです</string>
-    <string name="settingsLiveVoiceMovesFull">カードを移動して答え、クリック待ちのボタンも声で確定します</string>
+    <string name="settingsLiveVoiceMovesFull">カードを移動して声で回答します。マージ、書き込みの送信、承認は引き続きクリックが必要です</string>
     <string name="settingsLiveVoiceMovesTalks">話すだけです。操作は一等航海士が行います</string>
     <string name="settingsLiveVoiceNeedBedrock">%1$s の AWS プロファイルを使う Amazon Bedrock のサインインが必要です</string>
     <string name="settingsLiveVoiceNeedGemini">ライブ音声用にシークレットに保管した Gemini API キーが必要です</string>
@@ -9851,7 +9861,7 @@
     <string name="settingsRunbooksYours">あなたのランブック</string>
     <string name="settingsRunbooksYoursEmpty">追加したランブックや、一等航海士と作ったランブックがここに表示されます。</string>
     <string name="settingsRunsOnAnotherUser">別のユーザーとして</string>
-    <string name="settingsRunsOnAutomaticDescription">新しいタスクごとに、互換性があり余裕のあるコンピューターを選びます。開始したタスクは、そのコンピューターの時間帯が終わるか、重い実行が順番待ちで長く待ちすぎない限り、そこにとどまります。</string>
+    <string name="settingsRunsOnAutomaticDescription">新しいタスクごとに、互換性があり余裕のあるコンピューターを選びます。開始したタスクはそこにとどまります。</string>
     <string name="settingsRunsOnAutomatically">自動</string>
     <string name="settingsRunsOnDescription">タスクを実行する場所です。そのコンピューターと連絡がつかない間、タスクは待機し、代わりにこのコンピューターで実行されることはありません。</string>
     <string name="settingsRunsOnLabel">実行先</string>
@@ -9868,8 +9878,8 @@
     <string name="settingsSecretsAllowedBySetting">あなたの設定で許可</string>
     <string name="settingsSecretsAllowedForItsTask">そのタスクで許可済み</string>
     <string name="settingsSecretsAllowedForItsTaskOn">%1$s でそのタスクに許可済み</string>
-    <string name="settingsSecretsAllowedForTaskRow">「%2$s」内のどのプログラムでも %1$s を使えます</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上の「%3$s」内のどのプログラムでも %2$s を使えます</string>
+    <string name="settingsSecretsAllowedForTaskRow">%1$s は「%2$s」で使えます</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s の %2$s は「%3$s」で使えます</string>
     <string name="settingsSecretsAlwaysConfirm">%1$s を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。</string>
     <string name="settingsSecretsAlwaysLabel">乗組員による使用</string>
     <string name="settingsSecretsAlwaysNote">乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。</string>

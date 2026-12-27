@@ -187,7 +187,7 @@ describe("a first mate whose runtime's switch is on", () => {
       const task = tasks.list().find((entry) => entry.title === call.title);
       return JSON.stringify([words(crewSpecs[0] as SessionSpec), task?.goal])
         .replaceAll(task?.id ?? "", "<task>")
-        .replaceAll(/infinitary-agent-\w+/g, "<home>");
+        .replaceAll(/miko-crew-agent-\w+/g, "<home>");
     };
     expect(await start(true)).toBe(await start(false));
   });

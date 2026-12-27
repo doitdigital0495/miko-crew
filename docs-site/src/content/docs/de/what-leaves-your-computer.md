@@ -51,17 +51,6 @@ Eine Anmeldung, die du für einen anderen Computer eintippst, geht einmal an die
 Der Computer, auf dem dein erster Offizier lebt, behält keine Kopie.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
-## Eine Karte, die du als Link teilst {#a-card-you-share-as-a-link}
-
-Wenn du im Teilen-Fenster einer Karte auf **Link erstellen** oder **Link aktualisieren** drückst, geht diese Karte an unseren Teilen-Dienst, auf deinem Computer mit einem Schlüssel versiegelt, der Teil des Links ist, sodass wir sie nicht lesen können.
-Sie trägt nur, was dir das Fenster gezeigt hat: Was du ausgeblendet hast, bleibt ausgeblendet, und der Verlauf, die Aufgabe und angehängte Dateien bleiben auf deinem Computer.
-Stimmen und Notizen auf der Seite werden genauso versiegelt, und dein Computer liest sie zurück, um sie auf der Karte zu zeigen.
-**Link beenden** löscht das alles.
-Siehe [Eine Karte als Link teilen](/de/share-a-card/).
-
-Das Menü **⋯** einer Karte kann unseren Teilen-Dienst außerdem fragen, ob er Kartenlinks annimmt, und trägt dabei nichts von der Karte.
-Es fragt nie, solange die Richtlinie `disableCardSharing` eines Administrators gilt; siehe [Miko Crew in deiner Organisation verwalten](/de/manage-in-your-organization/).
-
 ## Integrationen, die du verbindest {#integrations-you-connect}
 
 Eine Integration, die du in Einstellungen → **Integrationen** verbindest, etwa Google, wird mit ihrer eigenen Anmeldung erreicht, die auf dem Computer bleibt, auf dem du dich angemeldet hast.
@@ -85,8 +74,7 @@ Schalte es am selben Ort aus oder entferne es.
 
 Wenn deine Claude-Code-Einstellungsdatei oder deine Shell Nutzungsberichte für deine Firma einrichtet, wie es die Anleitung von Claude Code beschreibt, schickt Miko Crew die Nutzung aller Arbeit hier an dieselbe Stelle.
 Claudes Arbeit geht als die Einträge, die Claude Code selbst dorthin schicken würde.
-Die Arbeit jedes anderen Modells geht unter denselben Namen, mit Modell, Anbieter, Denkaufwand, Tokens, geschätzten Kosten, ob dein erster Offizier oder ein Crewmitglied sie getan hat, der Art der Arbeit, `session.id` und `prompt.id`, die die Anfragen eines Durchgangs zusammenfassen, und der E-Mail-Adresse deiner Claude-Code-Anmeldung, nie mit deinen Worten, Aufgabentiteln oder Projektnamen.
-Für das Modell einer eigenen API steht als Anbieter, was unter **Name und Preis** bei **Anbietername** eingetragen ist, sonst `anthropic` oder `openai`, je nach API-Protokoll.
+Die Arbeit jedes anderen Modells geht unter denselben Namen, mit Modell, Anbieter, Tokens, geschätzten Kosten, ob dein erster Offizier oder ein Crewmitglied sie getan hat, der Art der Arbeit und der E-Mail-Adresse deiner Claude-Code-Anmeldung, nie mit deinen Worten, Aufgabentiteln oder Projektnamen.
 Einstellungen → **Nutzung** nennt, wohin sie geht.
 Weist diese Stelle die Nutzung deiner Crew immer wieder ab oder ist sie nicht erreichbar, sagt diese Zeile das stattdessen.
 Eine Einrichtung, die der Administrator deiner Firma für den ganzen Computer verwaltet, erreicht Claude Code direkt, wie bisher, und Miko Crew schickt die Arbeit jedes anderen Modells ebenfalls dorthin, auf dieselbe Weise.
@@ -104,7 +92,6 @@ Einstellungen → **Allgemein** nennt diesen Ort unter **Von deiner Organisation
 
 Eine Berichtsverbindung, die du in Einstellungen → **Intelligenz** hinzufügst, schickt die Nutzung deiner Crew an das Überwachungs- oder Tracing-Werkzeug, das du nennst, etwa Grafana, Datadog oder Langfuse, sobald du sie speicherst.
 Sie schickt dieselben Einträge: Zeiten, Modelle, Tokens und geschätzte Kosten, ob dein erster Offizier oder ein Crewmitglied die Arbeit getan hat und die Art der Arbeit, nie Aufgabentitel oder Projektnamen.
-Steht **Welches Werkzeug sie liest** auf **Ein Werkzeug, das die eigenen Berichte von Claude Code liest**, trägt jede Anfrage auch ihren Denkaufwand sowie `session.id` und `prompt.id`, die die Anfragen eines Durchgangs zusammenfassen.
 Jeder Eintrag trägt außerdem die E-Mail-Adresse deiner Claude-Code-Anmeldung, wenn der Computer, auf dem dein erster Offizier lebt, eine hat, damit das Werkzeug deine Arbeit pro Person zählen kann.
 Deine Worte gehen nur mit, wenn du **Auch Prompts und Antworten senden** einschaltest: die Prompts deiner Crew, ihre Antworten und das, was sie ihren Werkzeugen gibt, wobei Schlüssel und Passwörter, die Miko Crew erkennt, vorher verborgen werden.
 Die Berichtseinrichtung einer Firma bekommt deine Worte nie.
@@ -127,15 +114,15 @@ Administratoren richten sie so ein, wie [Miko Crew in deiner Organisation verwal
 
 Miko Crew sucht alle paar Stunden nach einer neueren Version, an der Stelle, an der seine Versionen veröffentlicht werden.
 Diese Suche sendet keinen Inhalt von dir und keine ID.
-Die erste Suche jedes Tages und die erste jedes Monats sagt außerdem, dass sie die erste ist, damit Infinitary Labs zählen kann, wie viele Computer Miko Crew nutzen.
-Das geschieht, was auch immer der Schalter **Diagnose** sagt, und eine mit Homebrew installierte Kopie sendet es nicht.
+Die erste Suche jedes Tages und die erste jedes Monats sagt außerdem, dass sie die erste ist, damit der Server, der die Versionen veröffentlicht, zählen kann, wie viele Computer Miko Crew nutzen.
+Das geschieht, was auch immer der Schalter **Diagnose** sagt, und weder eine Windows-Kopie noch eine mit Homebrew installierte Kopie sendet es.
 Eine neue Version lädt es nur herunter, wenn du dich zum Aktualisieren entscheidest.
 Du kannst auch selbst **Nach Updates suchen** drücken.
 Siehe [Miko Crew aktualisieren und entfernen](/de/update-and-remove/).
 
 ## Geteilte Panels und Leitfäden {#shared-panels-and-runbooks}
 
-Miko Crew liest einmal am Tag die öffentliche Liste der Panels und Leitfäden, die andere teilen, eine einzige Datei auf GitHub, und noch einmal, wenn du etwas daraus hinzufügen möchtest.
+Miko Crew liest die öffentliche Liste der Panels und Leitfäden, die andere teilen, eine einzige Datei auf GitHub, wenn du sie öffnest oder etwas daraus hinzufügen lässt.
 Die Anfrage ist von jedem Computer gleich: Sie enthält kein Konto, keine ID und keine Zählung und nichts über dich oder deine Arbeit.
 GitHub sieht die Internetadresse, von der sie kommt, wie jede Website.
 Wenn du etwas aus der Liste hinzufügen lässt, kommen die Dateien aus dem öffentlichen Repository des Autors auf GitHub.
@@ -163,7 +150,7 @@ Ein Gemini-Schlüssel bleibt in [Geheimnisse](/de/secrets/) auf deinem Computer,
 ## Diagnose, der eine Schalter, der etwas an uns sendet {#diagnostics-the-one-switch-that-sends-to-us}
 
 Einstellungen → **Allgemein** → **Teilen** hat den Schalter **Diagnose**.
-Er ist der einzige Schalter, der etwas an uns sendet; ohne ihn erreichen uns nur der Hinweis zum ersten Tag und ersten Monat bei der Suche nach Updates oben, den **Teilen** ebenfalls beschreibt, die Frage des Kartenmenüs, ob Kartenlinks offen sind, und eine Karte, die du als Link teilst (siehe oben), und eine Meldung, die du von deinem Telefon sendest (siehe unten).
+Er ist der einzige Schalter, der etwas an uns sendet; ohne ihn erreichen uns nur der Hinweis zum ersten Tag und ersten Monat bei der Suche nach Updates oben, den **Teilen** ebenfalls beschreibt, und eine Meldung, die du von deinem Telefon sendest (siehe unten).
 Er ist eingeschaltet, solange du ihn nicht ausschaltest, und nichts in der App hängt von ihm ab.
 
 Beim ersten Start sagt ein Hinweis unter dem Nachrichtenfeld, was er sendet, mit **Ausschalten** und **OK**.
@@ -174,7 +161,6 @@ Die Diagnose sendet anonyme Nutzungsereignisse:
 - dass die App geöffnet wurde,
 - dass dein erster Offizier einen Zug beendet hat oder daran gescheitert ist, mit nur der Art des Fehlers,
 - wie weit die Ersteinrichtung gekommen ist,
-- dass du eine Karte mit **Link erstellen** geteilt hast, ohne etwas von der Karte oder dem Link,
 - und von einem iPhone, iPad oder Android-Telefon, das du hinzugefügt hast, dass die App geöffnet wurde, dass sie eingerichtet wurde, dass eine Nachricht gesendet und eine Karte beantwortet wurde.
 
 Ein Android-Telefon sendet außerdem die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat: voll, leicht oder sparsam.
@@ -203,7 +189,8 @@ Siehe [Hilfe bekommen](/de/get-help/#send-feedback-from-the-app).
 
 ## Eine Meldung, die du von deinem Telefon sendest {#a-report-you-send-from-your-phone}
 
-Auf einem iPhone, iPad oder Android-Telefon teilt **Melden** Infinitary Labs mit, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat.
+Auf einem iPhone, iPad oder Android-Telefon sendet **Melden** die Nachricht, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat, an dasselbe Ziel wie **Diagnose**.
+Eine Miko-Crew-Version hat kein solches Ziel eingebaut, daher wird nichts gesendet, solange keines für die App eingestellt ist.
 Du findest es in der oberen Leiste einer Karte und in dem Menü, das ein langes Drücken auf eine Antwort deines ersten Offiziers öffnet.
 Bevor du **Meldung senden** drückst, listet das Fenster genau auf, was gesendet wird:
 

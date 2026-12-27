@@ -56,6 +56,7 @@ const QUOTA_ENDPOINTS: Record<
   keyof NonNullable<StandIns["quotaEndpoints"]>,
   { name: string; path: string }
 > = {
+  codexUsageUrl: { name: "CODEX_USAGE_URL", path: "/backend-api/wham/usage" },
   claudeUsageUrl: { name: "CLAUDE_USAGE_URL", path: "/api/oauth/usage" },
   grokUsageUrl: {
     name: "GROK_USAGE_URL",
@@ -88,6 +89,13 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   },
   startersUrl: setting("STARTERS_URL", at("/infinitary-starters.json")),
   listingsUrl: setting("LISTINGS_URL", at("/listings/index.json")),
+  providerOrigin: setting("PROVIDER_ORIGIN", CLOSED_ORIGIN),
+  // A 1Password stand-in file that is not there, so no run reaches the captain's 1Password.
+  onepassword: {
+    env: ({ dir }) => ({ INFINITARY_STAND_IN_ONEPASSWORD: join(dir, "no-onepassword.json") }),
+  },
+  onepasswordPromptMs: { open: "a period; read only with the 1Password stand-in" },
+  onepasswordDesktop: { open: "a failure the 1Password stand-in reports; reaches nothing" },
   piCatalogUrl: setting("PI_CATALOG_URL", at("/pi-dev")),
   pushRelayUrl: setting("PUSH_RELAY_URL", at("/v1/push")),
   shareServiceUrl: setting("SHARE_SERVICE_URL", CLOSED_ORIGIN),

@@ -6,6 +6,7 @@ import {
   SECRET_ROWS_WORDS,
   SECRETS_WORDS,
   type SecretsView,
+  secretProgramName,
   secretRowField,
 } from "@shared/secrets";
 import { escapeCardText } from "../orchestrator/cardText";
@@ -28,6 +29,8 @@ export type SecretRun =
 
 /** A program's run as `runWords` names it; which variable gets which secret is not part of its words. */
 type ProgramRun = {
+  /** Its saved decision follows the project, to the same run from any of its tasks and computers. */
+  follows?: true;
   kind: "program";
   program: string;
   argv: readonly string[];
@@ -37,7 +40,12 @@ type ProgramRun = {
 };
 
 /** Who asks and what runs, beside the use: the task's own title when a task asked. */
-export type SecretAsk = { task: string | null; run: SecretRun };
+export type SecretAsk = {
+  task: string | null;
+  run: SecretRun;
+  /** The program a task's allowance is for: a script's interpreter, else the executable. */
+  runner?: string;
+};
 
 /** The use's own secrets as prepared, then every other saved one, so the card names each as Settings does (`secretNames.secretName`). */
 /**
@@ -353,6 +361,7 @@ export function secretApprovalBody(
     // Each check reads as words; a path inside one wraps anywhere.
     ...use.facts.map((fact) => row(fact.name, text(fact.value))),
   ].join("");
+  const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = offersLasting(confirms);
   const offersAlways = lasting && !use.shortReadEligible && always;
   const choices = [
@@ -360,7 +369,7 @@ export function secretApprovalBody(
     forTask && run.kind === "program"
       ? choice(
           SECRETS_WORDS.task,
-          run.computer ? words.taskOn(many, run.computer) : words.task(many),
+          run.computer ? words.taskOn(runner, many, run.computer) : words.task(runner, many),
           "task",
         )
       : "",
@@ -369,7 +378,17 @@ export function secretApprovalBody(
       : use.shortReadEligible
         ? choice(SECRETS_WORDS.short, words.read, "lasting")
         : offersAlways
-          ? choice(SECRETS_WORDS.always, words.always, "lasting")
+          ? choice(
+              SECRETS_WORDS.always,
+              run.kind !== "program"
+                ? words.always
+                : run.follows
+                  ? words.alwaysProject
+                  : run.computer
+                    ? words.alwaysOn(run.computer)
+                    : words.always,
+              "lasting",
+            )
           : "",
   ].join("");
   // i18n-exempt: only markup; its words come from the catalog
@@ -389,7 +408,7 @@ export function secretApprovalBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
         : `<dl class="miko-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="miko-muted">${text(`${words.keep(many)} ${offersAlways ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="miko-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }
@@ -425,6 +444,7 @@ export function secretAskOf(
       task,
       operation: script.operation,
       operations: script.operations,
+      runner: (script.facts.interpreter ?? script.facts.executable).path,
       run: {
         kind: "program",
         program: script.facts.executable.path,
@@ -432,6 +452,7 @@ export function secretAskOf(
         cwd: script.facts.cwd,
         env: script.facts.env,
         ...(script.computer ? { computer: script.computer.label } : {}),
+        ...(script.follows ? { follows: true as const } : {}),
       },
     };
   const broker = owner.describeBrokered(request);
@@ -553,7 +574,7 @@ export function secretRowsBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
         : `<dl class="miko-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="miko-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="miko-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

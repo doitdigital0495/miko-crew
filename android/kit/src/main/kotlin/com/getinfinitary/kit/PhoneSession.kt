@@ -157,6 +157,9 @@ class PhoneSession(
         { ledger.intents },
         { kind, channel, args -> change(kind, channel, args) },
         { syncedCards },
+        { generation },
+        { channel -> read(channel) },
+        { _cards.value },
     )
     /**
      * The newest card that arrived while the app was open and is still unread, which the in-app notice names until the

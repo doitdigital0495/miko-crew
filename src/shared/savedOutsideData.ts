@@ -81,6 +81,12 @@ export function outsideDataDeletedNote(what: string): string {
   return `[${what} deleted]`;
 }
 
+/** The notes earlier versions left for a kind, by its label: saved conversations still hold them. */
+export const EARLIER_DELETED_NOTES: Readonly<Partial<Record<string, readonly string[]>>> = {
+  // i18n-exempt: found in saved files, never shown or written.
+  [GOOGLE_DATA_FENCE]: [outsideDataDeletedNote("Gmail and Calendar content")],
+};
+
 /** The names of kinds kept without a fence label of their own here, in the app's words. */
 const KEPT_WHAT_WORDS: readonly (() => string)[] = [
   m.settingsOutsideDataGoogleContent,

@@ -8,7 +8,13 @@ Names, computer names, user names, a user name at a computer's local name (`sam@
 
 `src/shared/privateDetails.ts` is the one list of private details the app finds, read by every part that needs one:
 
-- `PrivateDetailFinder` finds what a shared card's page hides (`docs/card-links.md`, "The Share panel"): paths, emails, network addresses, local network names and the first mate's computers' names, and keys by `KEY_FORMATS` (`src/shared/keyFormats.ts`).
+- `PrivateDetailFinder` finds what a shared card's page hides (`docs/card-links.md`,
+  "The Share panel"):
+  paths,
+  emails,
+  network addresses,
+  local network names and the first mate's computers' names,
+  and keys by `KEY_FORMATS` (`src/shared/keyFormats.ts`).
   A computer's name is found however its apostrophe is written: macOS names a computer `Sam’s MacBook Pro`, a keyboard types `Sam's MacBook Pro`, and a card's script may write `Sam\'s MacBook Pro`.
   Words an author hides in the Share panel are found the same way (`writtenEitherWay`): with `O'Brien` typed, `O’Brien` is hidden too.
   Task search and the `/feedback` guard read apostrophes and quotes by the same rule (`plainQuotes`, `src/shared/searchText.ts`).
@@ -79,7 +85,10 @@ The Share panel's preview shows what is hidden, and its author can hide more wor
 
 While details are hidden, each one sits under a bar: the `miko-private` CSS Custom Highlight (`src/renderer/src/app/private.css`), drawn in `--fg-3` over transparent words.
 The bar changes only the drawing, never the markup, so copying, selecting and screen readers keep the real words.
-A figure's text (SVG) draws its fill whatever a highlight's color says, so the figure's text element holding a hidden detail (its `<text>`, or the `<tspan>` the detail sits in) also carries `data-miko-private-figure`, which draws none of that element's words until the detail shows.
+A figure's text (SVG) draws its fill whatever a highlight's color says,
+so the figure's text element holding a hidden detail (its `<text>`,
+or the `<tspan>` the detail sits in) also carries `data-miko-private-figure`,
+which draws none of that element's words until the detail shows.
 The bars sit above Find's own highlights.
 
 `privateOnScreen.ts` reads the window: the shell, Settings, the rails and the card overlay.
@@ -98,8 +107,15 @@ A click shows those words everywhere the window draws them, and does nothing els
 The keyboard's focus on a control holding a hidden detail says what it holds, and Enter shows it before the control acts.
 The control is the focused element, or the row a list lights while it keeps the focus itself (`aria-activedescendant`); with nothing focused, Enter shows nothing.
 Every Esc hides every detail shown again, in the window and in every page.
-While a shown detail is still drawn in the window or any of its pages, Esc does nothing else; once every shown detail has left the screen, Esc also goes on to close the topmost thing (`docs/keyboard.md`).
-A page tells the window whether it draws a shown detail (`private-shown`) and that Esc was pressed in it (`private-hide`); the window's `FramePrivacy.hidden` count moves on every Esc, and each page hides its own as it moves, and `FramePrivacy.shown` tells each page whether a shown detail is drawn anywhere, so its Esc is taken too.
+While a shown detail is still drawn in the window or any of its pages,
+Esc does nothing else;
+once every shown detail has left the screen,
+Esc also goes on to close the topmost thing (`docs/keyboard.md`).
+A page tells the window whether it draws a shown detail (`private-shown`) and that Esc was pressed in it (`private-hide`);
+the window's `FramePrivacy.hidden` count moves on every Esc,
+and each page hides its own as it moves,
+and `FramePrivacy.shown` tells each page whether a shown detail is drawn anywhere,
+so its Esc is taken too.
 Turning the switch on again hides every shown detail too.
 
 A field holding a detail, such as the message box with an email typed in, draws dots until it has the focus.
@@ -113,8 +129,18 @@ A native list's options, which no bar can cover, draw stand-ins too (`withStandI
 
 ## Words the system draws
 
-Words this computer hands the system to draw outside the window carry no detail the window hides while it hides them: each email, numbered network address and key becomes words saying what it was, such as "[hidden email address]" (`withoutPrivateDetails`, `src/shared/privateOutside.ts`).
-They pass through one place in the main process (`src/main/host/outsideWords.ts`): every notification this computer posts, its title, subtitle and body, the asks-to-use-this-computer notification with Allow and Not now among them, and the reason a Touch ID, password or Windows Hello prompt shows.
+Words this computer hands the system to draw outside the window carry no detail the window hides while it hides them:
+each email,
+numbered network address and key becomes words saying what it was,
+such as "[hidden email address]" (`withoutPrivateDetails`,
+`src/shared/privateOutside.ts`).
+They pass through one place in the main process (`src/main/host/outsideWords.ts`):
+every notification this computer posts,
+its title,
+subtitle and body,
+the asks-to-use-this-computer notification with Allow and Not now among them,
+and the reason a Touch ID,
+password or Windows Hello prompt shows.
 A Linux polkit prompt shows the installed policy's own words, never a reason from the app.
 They follow the window's look as it is drawn (`privateDetailsShown`); before the look is read, and in a program with no window, they hide.
 

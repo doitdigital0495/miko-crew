@@ -184,11 +184,6 @@ Chaque projet a son propre Soin, dans Réglages → Projets.
 Pour une seule tâche, dites avec quel soin travailler quand vous la demandez, par exemple « sois minutieux avec celle-ci ».
 Sur une carte de fusion, **Revoir minutieusement** fait passer cette tâche à Minutieux.
 
-Une [consigne permanente](/fr/knowledge/) peut régler le Soin à partir du dessin du risque d’une carte de fusion, par exemple « un changement noté élevé en Sensibilité a droit à une revue minutieuse » ou « un changement noté faible partout peut passer en Par défaut ».
-L’équipier compare ses propres notes à vos consignes avant de publier, et votre second change le Soin de cette tâche en citant la consigne.
-Une consigne qui abaisse le Soin ne l’abaisse jamais sur une tâche où vous avez demandé ce Soin vous-même ou où une autre consigne l’a réglé.
-Une note que l’équipier a omise ne compte jamais comme faible, et sans une telle consigne le dessin ne change rien.
-
 ### Quand une nouvelle revue a lieu {#when-a-new-review-runs}
 
 En Minutieux, la revue indépendante et la preuve couvrent la version qu'elles ont lue.

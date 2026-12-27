@@ -27,7 +27,7 @@ it("reuses unchanged presentation inputs and rereads each affected lane, card an
   };
   const read = (since: number) => ({
     waiting: cards.awaitingAuthor(card.id),
-    delayed: cards.listPutOff().length,
+    delayed: cards.listPutOffRefs().length,
     failures: inbox.outage("work").failures,
     stuck: inbox.stuck("work"),
     pending: inbox.deliverable("work", INBOX_ATTEMPT_MAX, since).map((row) => row.id),

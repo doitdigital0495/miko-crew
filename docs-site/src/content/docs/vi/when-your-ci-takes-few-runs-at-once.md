@@ -8,7 +8,7 @@ Khi CI của bạn có ít runner, các lần chạy đó có thể dồn lại 
 Miko Crew không đặt giới hạn riêng: giới hạn nằm trong các tệp CI của dự án, nơi CI áp dụng nó cho mọi người, kể cả con người.
 Trang này đưa ra các dòng cho GitHub Actions, GitLab CI và Bitbucket Pipelines.
 
-## Cách Miko Crew đọc một lần chạy đang chờ {#how-infinitary-reads-a-waiting-run}
+## Cách Miko Crew đọc một lần chạy đang chờ {#how-miko-crew-reads-a-waiting-run}
 
 Một lần chạy mà CI giữ lại cho đến khi một lần chạy khác kết thúc được đọc là đang chờ trong hàng đợi CI, không phải đang chạy.
 Dòng kiểm tra của tác vụ, phần Các kiểm tra của thẻ gộp, bảng Lô và những gì thủy thủ đoàn đọc đều nói như vậy, kèm thời gian đã chờ, chẳng hạn “đang chờ trong hàng đợi CI 40 phút”.

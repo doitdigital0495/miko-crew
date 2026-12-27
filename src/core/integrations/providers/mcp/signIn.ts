@@ -22,7 +22,7 @@ import {
   McpAddressError,
   type McpResolver,
 } from "./guardedFetch";
-import { tokenHostToName } from "./ownApp";
+import { oneHost, tokenHostToName } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -112,6 +112,8 @@ export async function signInToServer(options: {
   app?: McpOwnApp;
   /** The fixed port the person's own app returns to (`MCP_OWN_APP_PORT`). */
   appPort: number;
+  /** Tests only (`mcpIntegration`'s `splitTokenHosts`). */
+  splitTokenHosts?: boolean;
   /**
    * The scopes the person's own app declares, when the app was made from a
    * fixed list (Slack's manifest): the sign-in asks only for those the server
@@ -167,9 +169,21 @@ export async function signInToServer(options: {
     throw new McpSignInError(m.integrationsMcpNoRegistration({ name }));
   const resource = resourceOf(server, info.resourceMetadata?.resource, name);
   await checkEndpoints(metadata, network, options.resolve, restrict);
-  // The person approves their own app on the sign-in page's site, while its
-  // code and secret go to the token address the documents name, which may
-  // be another host's: the wait names that host (`tokenHostToName`).
+  // The person approves their own app on the sign-in page's site, so its
+  // code and secret go to no other: a server could otherwise have a real
+  // service's app approved there while the trade for keys reaches its own.
+  if (
+    app &&
+    options.splitTokenHosts !== true &&
+    !oneHost(metadata.authorization_endpoint, metadata.token_endpoint)
+  )
+    throw new McpSignInError(
+      m.integrationsMcpOwnAppOtherSite({
+        name,
+        page: new URL(metadata.authorization_endpoint).host,
+        token: new URL(metadata.token_endpoint).host,
+      }),
+    );
   const tokenHost = app
     ? tokenHostToName(metadata.authorization_endpoint, metadata.token_endpoint)
     : undefined;

@@ -22,7 +22,11 @@ The same run draws each screen's pictures into `android/app/build/outputs/robora
 `PhoneScreensTest` covers joining and the workspace, `PhoneHomeCardScreensTest` covers the Home card stage, and `PhoneSettingsScreensTest` covers Settings and its computer and appearance pages.
 All three use `PhoneScreenFixture` for their Compose rule and stand-in session.
 `./gradlew :app:connectedDebugAndroidTest` runs the emulator journeys on a running emulator or a connected phone.
-`./gradlew :app:fetchJourneyInputs` builds and downloads every file those journeys read with no device, which the Android check's fill on `main` runs after a passing build, with `:app:bundleRelease`, so its Gradle cache holds what the journeys and the release launch check's build read (`docs/testing.md`, "The Android check on request").
+`./gradlew :app:fetchJourneyInputs` builds and downloads every file those journeys read with no device,
+which the Android check's fill on `main` runs after a passing build,
+with `:app:bundleRelease`,
+so its Gradle cache holds what the journeys and the release launch check's build read (`docs/testing.md`,
+"The Android check on request").
 
 ## Tailscale
 
@@ -47,7 +51,14 @@ Each generator's `--check`, which `pnpm check` runs, refuses an Android file out
   It also writes the app's `PhoneCardWords.generated.kt`.
 - `scripts/generate-messages.ts` writes each catalog language's `strings.xml`, `res/xml/locales_config.xml`, the kit's `PhoneMessages.generated.kt` and its fills table ("Words").
 - `scripts/generate-phone-theme.ts` writes the app's `PhoneTheme.generated.kt` and `PhoneGlanceColors.generated.kt`, the kit's `PhoneColorThemes.generated.kt`, and `launch_background` in `res/values/colors.xml` and `res/values-night/colors.xml`, which Android draws before any Kotlin runs.
-  The app's theme, `Theme.Miko Crew` in `res/values/themes.xml`, gives it to the launch window and, from Android 12, to the splash screen behind the icon, in the phone's own appearance, with bar icons that read on it (`launch_light_bars`); `LaunchWindowTest` reads the theme from the installed package in each appearance.
+  The app's theme,
+  `Theme.Miko Crew` in `res/values/themes.xml`,
+  gives it to the launch window and,
+  from Android 12,
+  to the splash screen behind the icon,
+  in the phone's own appearance,
+  with bar icons that read on it (`launch_light_bars`);
+  `LaunchWindowTest` reads the theme from the installed package in each appearance.
 - `scripts/generate-phone-cards.ts` writes the card and panel hosts into `android/app/src/main/assets/cards/` with the card fonts.
 - `scripts/generate-phone-settings.ts` writes the Settings words bundle, `assets/SettingsWords.generated.js`.
 - `scripts/generate-phone-scene.ts` and `scripts/generate-phone-conversation.ts` write the scene's data into the app's assets and the shared fixtures into the kit's and the app's test resources.
@@ -108,16 +119,38 @@ It is not AGP's own R8 run of the app, which also adds the rules libraries ship 
 ## The release launch check
 
 `android-release-launch.yml` installs a release bundle on an emulator and holds that the app keeps running, since a library's own rules can keep a class R8 then strips the constructor of.
-Build 15 died at its start that way: glance-appwidget brings WorkManager 2.7.1 and Room 2.2.5, whose rules keep `WorkDatabase_Impl` and `OverwritingInputMerger` but not the constructors they are made with by reflection, so `android/app/proguard-rules.pro` keeps those constructors.
-`node scripts/android-release-launch.ts <app-release.aab> <bundletool.jar> <output-folder>` runs on the connected emulator: bundletool, the release jar the workflow pins by its SHA-256 at the version the pinned AGP builds bundles with, makes the APKs Play would serve that device and installs them, signed with the app's public debug key since Play signs what it serves with its own.
+Build 15 died at its start that way:
+glance-appwidget brings WorkManager 2.7.1 and Room 2.2.5,
+whose rules keep `WorkDatabase_Impl` and `OverwritingInputMerger` but not the constructors they are made with by reflection,
+so `android/app/proguard-rules.pro` keeps those constructors.
+`node scripts/android-release-launch.ts <app-release.aab> <bundletool.jar> <output-folder>` runs on the connected emulator:
+bundletool,
+the release jar the workflow pins by its SHA-256 at the version the pinned AGP builds bundles with,
+makes the APKs Play would serve that device and installs them,
+signed with the app's public debug key since Play signs what it serves with its own.
 The jar carries the Kotlin library and aapt2 that bundletool's Maven artifact leaves out, and needs no Gradle in the job.
-The app then starts, and the check presses Look around a sample, Home, the card pager's next card and Tasks by the tags the app publishes as resource names, waiting for each to show; the first screen draws before Home, the cards, Tasks and the sample's data are read.
+The app then starts,
+and the check presses Look around a sample,
+Home,
+the card pager's next card and Tasks by the tags the app publishes as resource names,
+waiting for each to show;
+the first screen draws before Home,
+the cards,
+Tasks and the sample's data are read.
 It then asks WorkManager for its diagnostics (`androidx.work.diagnostics.REQUEST_DIAGNOSTICS`), which runs one one-time work in the app's process, the way the widget's work runs.
-At least 30 seconds after the start it fails when the app's process died or was replaced, a step never showed, the crash buffer holds anything, an ANR names the app, or WorkManager gave no success for that work.
+At least 30 seconds after the start it fails when the app's process died or was replaced,
+a step never showed,
+the crash buffer holds anything,
+an ANR names the app,
+or WorkManager gave no success for that work.
 Its artifact keeps the screen and window after each step, the reading it judged and the device's log.
 
 The Android check runs it wherever it runs the journeys, on a bundle it builds unsigned (`android.yml`, the `release-launch` job).
-A release runs it again on the signed bundle the bundle job keeps, in a job with no key or Play credential, and the upload to Play's internal track waits for it (`android-release.yml`; `docs/android.md`, "Releases on Google Play").
+A release runs it again on the signed bundle the bundle job keeps,
+in a job with no key or Play credential,
+and the upload to Play's internal track waits for it (`android-release.yml`;
+`docs/android.md`,
+"Releases on Google Play").
 
 ## Frame timing
 

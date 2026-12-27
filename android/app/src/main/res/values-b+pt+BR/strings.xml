@@ -3130,7 +3130,7 @@
     <string name="integrationsAheadExact">O mesmo tipo de solicitação a %1$s</string>
     <string name="integrationsAheadExample">A solicitação de exemplo</string>
     <string name="integrationsAheadNeeds">O trabalho precisa de</string>
-    <string name="integrationsAheadNote">Seu sim cobre as linhas marcadas para esta tarefa e qualquer tarefa que assuma o trabalho dela. Todo o resto continua perguntando.</string>
+    <string name="integrationsAheadNote">Seu sim cobre as linhas marcadas até esta tarefa ser fechada. Todo o resto continua perguntando.</string>
     <string name="integrationsAheadTitle">Permitir que esta tarefa use %1$s?</string>
     <string name="integrationsAskAddOrChange">Adicionar ou alterar %1$s</string>
     <string name="integrationsAskAlways">Sempre permitir</string>
@@ -3825,6 +3825,12 @@
     <string name="integrationsMcpKeyLocked">Segredos está bloqueado. Desbloqueie em Ajustes → Segredos.</string>
     <string name="integrationsMcpKeyNotReady">O Miko Crew ainda não tinha terminado de iniciar. Tente de novo.</string>
     <string name="integrationsMcpKeyUnreadable">Não foi possível ler Segredos agora. Tente de novo e, se continuar acontecendo, abra Ajustes → Segredos.</string>
+    <string name="integrationsMcpKeysCancelled">%1$s não iniciou: o início foi cancelado antes de receber as chaves.</string>
+    <string name="integrationsMcpKeysChanged">%1$s não iniciou: uma chave ou suas decisões mudaram enquanto aguardava. Tente de novo.</string>
+    <string name="integrationsMcpKeysDenied">Você não permitiu que %1$s usasse as chaves, então não iniciou.</string>
+    <string name="integrationsMcpKeysExpired">%1$s não iniciou: ninguém respondeu se pode receber as chaves.</string>
+    <string name="integrationsMcpKeysNoSecrets">%1$s guarda as chaves em Segredos, indisponível neste computador, então não pode iniciar aqui.</string>
+    <string name="integrationsMcpKeysUnavailable">%1$s não conseguiu obter as chaves: %2$s</string>
     <string name="integrationsMcpLoopbackRule">A política da sua organização só alcança um servidor MCP neste computador em localhost ou 127.0.0.1, com uma porta de 1024 a 65535 escrita no endereço.</string>
     <string name="integrationsMcpLoopbackSignIn">O login do servidor em %1$s está neste computador, e a política da sua organização só o alcança em localhost ou 127.0.0.1, com uma porta de 1024 a 65535 escrita no endereço.</string>
     <string name="integrationsMcpNameTooLong">O nome pode ter no máximo %1$s caracteres.</string>
@@ -3840,6 +3846,7 @@
     <string name="integrationsMcpOwnAppCopy">Copiar</string>
     <string name="integrationsMcpOwnAppHint">Para um servidor que não deixa nenhum app se registrar sozinho. Registre um app lá com este endereço de retorno e informe o ID dele, e o segredo, se tiver um. O Miko Crew guarda o segredo em Segredos.</string>
     <string name="integrationsMcpOwnAppId">ID do app</string>
+    <string name="integrationsMcpOwnAppOtherSite">A página de entrada de %1$s fica em %2$s, mas os documentos dele enviam o código e o segredo do seu app para %3$s, outro site. O Miko Crew não usa um app seu com uma entrada dividida entre sites.</string>
     <string name="integrationsMcpOwnAppReturn">Endereço de retorno</string>
     <string name="integrationsMcpOwnAppSecret">Segredo do app, se tiver</string>
     <string name="integrationsMcpOwnAppTokenAt">O código e o segredo do seu app vão para %1$s.</string>
@@ -4025,14 +4032,14 @@
     <string name="integrationsXSetupTitle">Conectar o X por um app seu</string>
     <string name="integrationsXSetupTraining">O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.</string>
     <string name="integrationsXSetupWhichApp">App do X</string>
-    <string name="keptChecks">Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, a mesclagem acontece quando as verificações passarem.</string>
-    <string name="keptChecksFailed">Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que elas passarem.</string>
+    <string name="keptChecks">Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria; caso contrário, a mesclagem acontece quando as verificações passarem.</string>
+    <string name="keptChecksFailed">Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que elas passarem.</string>
     <string name="keptConflict">Ainda não é possível mesclar: há trabalho mais recente no projeto que não combina com ela. Sua mesclagem está guardada e acontece assim que o tripulante a atualizar e as verificações passarem.</string>
     <string name="keptDraft">Ainda não é possível mesclar: a solicitação de pull é um rascunho. Sua mesclagem está guardada e acontece assim que ela estiver pronta para revisão.</string>
     <string name="keptEndedApprovalApp">A aprovação de mesclagem guardada do app</string>
     <string name="keptEndedApprovalYours">Sua aprovação de mesclagem guardada</string>
     <string name="keptEndedChanged">%1$s terminou: %2$s. Você decide no novo cartão de mesclagem.</string>
-    <string name="keptEndedChangedDirections">%1$s terminou: %2$s. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.</string>
+    <string name="keptEndedChangedDirections">%1$s terminou: %2$s. Você decide no novo cartão de mesclagem.</string>
     <string name="keptEndedChangedSelf">%1$s terminou: %2$s. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.</string>
     <string name="keptEndedReasonAssessedChanged">outro tripulante concluiu que a correção mudou o trabalho aprovado</string>
     <string name="keptEndedReasonAssessedFailed">a conferência da correção por outro tripulante não terminou</string>
@@ -4045,7 +4052,7 @@
     <string name="keptHostRemoved">Ainda não é possível mesclar: o %1$s tirou esta versão da fila de mesclagem do seu projeto sem mesclá-la. Sua mesclagem está guardada. Uma versão corrigida pelo tripulante volta para a fila.</string>
     <string name="keptOpenWork">Ainda não é possível mesclar: %1$s. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado.</string>
     <string name="keptOpenWorkChecks">Ainda não é possível mesclar: %1$s, e nem todas as verificações passaram. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado e as verificações passarem.</string>
-    <string name="keptOpenWorkChecksFailed">Ainda não é possível mesclar: %1$s, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.</string>
+    <string name="keptOpenWorkChecksFailed">Ainda não é possível mesclar: %1$s, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="one">a parte %2$s dela ainda está aberta</item>
         <item quantity="many">as partes %2$s dela ainda estão abertas</item>
@@ -7575,9 +7582,10 @@
         <item quantity="other">Permitir por %1$s minutos</item>
     </plurals>
     <string name="secretsAllowTask">Permitir nesta tarefa</string>
-    <string name="secretsApprovalAllowed">Permitido. Os segredos desta execução agora estão em “Sempre permitida”.</string>
-    <string name="secretsApprovalAlways">Qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes</string>
-    <string name="secretsApprovalAlwaysCap">“Sempre permitir” combina com uma chave com limite de gastos.</string>
+    <string name="secretsApprovalAllowed">Permitido. Esta execução exata agora é uma decisão salva.</string>
+    <string name="secretsApprovalAlways">Esta execução exata, de qualquer tarefa, até você remover nos Ajustes</string>
+    <string name="secretsApprovalAlwaysOn">Esta execução exata em %1$s, de qualquer tarefa, até você remover nos Ajustes</string>
+    <string name="secretsApprovalAlwaysProject">Esta execução exata neste projeto, em qualquer um dos seus computadores, de qualquer tarefa, até você remover nos Ajustes</string>
     <string name="secretsApprovalAskedApp">Pedido pelo próprio Miko Crew, não por uma tarefa.</string>
     <string name="secretsApprovalCannotConfirm">Este computador não consegue confirmar que é você, então não oferece Permitir, e nenhum telefone, Mac ou PC com Windows aprova usos de segredos. No Linux, o pacote .deb ou .rpm instala essa confirmação; um AppImage não consegue.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Este computador não consegue confirmar que é você, então não oferece Permitir, e nenhum celular, Mac ou PC com Windows aprova usos de segredos. Sua conta do Windows não tem senha: defina uma em Configurações do Windows, Contas, Opções de entrada.</string>
@@ -7585,7 +7593,7 @@
     <string name="secretsApprovalChecked">Tudo o que foi verificado</string>
     <string name="secretsApprovalComputer">No computador</string>
     <string name="secretsApprovalConfirm">Cada sim pede sua impressão digital ou senha.</string>
-    <string name="secretsApprovalConfirmAlways">Permitir agora o uso de Segredos mostrado no Miko Crew e colocar os segredos dele em “Sempre permitida” para qualquer programa.</string>
+    <string name="secretsApprovalConfirmAlways">Permitir o uso exato de Segredos mostrado no Miko Crew agora e sempre que for pedido de novo.</string>
     <string name="secretsApprovalConfirmElsewhere">Este computador não consegue confirmar que é você, então permita em %1$s.</string>
     <string name="secretsApprovalConfirmOnce">Permitir uma vez o uso exato de Segredos mostrado no Miko Crew.</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -7610,12 +7618,12 @@
     </plurals>
     <string name="secretsApprovalNamedOne">o segredo %1$s</string>
     <string name="secretsApprovalNamedTwo">os segredos %1$s e %2$s</string>
-    <string name="secretsApprovalNever">Permitir aprova esta execução e, quando o motivo de um tripulante nomeia um teste, esse teste; nunca mais nada, como implantar ou enviar algo.</string>
-    <string name="secretsApprovalNotKept">Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque suas decisões mudaram durante a execução. Nada mais mudou.</string>
-    <string name="secretsApprovalNotKeptLate">Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque a execução demorou demais para começar.</string>
-    <string name="secretsApprovalNotKeptLocked">Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque o armazenamento de segredos do sistema está bloqueado.</string>
-    <string name="secretsApprovalNotKeptUnavailable">Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque Segredos não conseguiu acessar seu armazenamento protegido.</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">Esta execução foi permitida, mas Segredos não conseguiu confirmar se os segredos dela foram colocados em “Sempre permitida”. Reinicie o Miko Crew para usar Segredos de novo e ver se foram.</string>
+    <string name="secretsApprovalNever">Permitir nunca aprova uma ação separada, como implantar ou enviar algo.</string>
+    <string name="secretsApprovalNotKept">Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.</string>
+    <string name="secretsApprovalNotKeptLate">Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.</string>
+    <string name="secretsApprovalNotKeptLocked">Esta execução foi permitida, mas a decisão salva não foi mantida porque o cofre de segredos do sistema está bloqueado.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Esta execução foi permitida, mas a decisão salva não foi mantida porque Segredos não conseguiu acessar o armazenamento protegido.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Esta execução foi permitida, mas Segredos não conseguiu confirmar se a decisão salva foi mantida. Reinicie o Miko Crew para voltar a usar Segredos e verificar.</string>
     <string name="secretsApprovalOnce">Esta execução</string>
     <string name="secretsApprovalPromptOpen">Uma janela do sistema está pedindo sua impressão digital ou senha. Responda ou feche-a para continuar.</string>
     <plurals name="secretsApprovalRead">
@@ -7630,10 +7638,10 @@
     <string name="secretsApprovalSecret">Segredo</string>
     <string name="secretsApprovalSecrets">Segredos</string>
     <string name="secretsApprovalSends">Envia para</string>
-    <string name="secretsApprovalTaskMany">Qualquer programa desta tarefa com estes segredos, até a tarefa ser encerrada</string>
-    <string name="secretsApprovalTaskManyOn">Qualquer programa desta tarefa em %1$s com estes segredos, até a tarefa ser encerrada</string>
-    <string name="secretsApprovalTaskOne">Qualquer programa desta tarefa com este segredo, até a tarefa ser encerrada</string>
-    <string name="secretsApprovalTaskOneOn">Qualquer programa desta tarefa em %1$s com este segredo, até a tarefa ser encerrada</string>
+    <string name="secretsApprovalTaskMany">%1$s com estes segredos, rodando qualquer script</string>
+    <string name="secretsApprovalTaskManyOn">%2$s em %1$s com estes segredos, rodando qualquer script</string>
+    <string name="secretsApprovalTaskOne">%1$s com este segredo, rodando qualquer script</string>
+    <string name="secretsApprovalTaskOneOn">%2$s em %1$s com este segredo, rodando qualquer script</string>
     <string name="secretsApprovalTitleApp">Dar %1$s ao Miko Crew?</string>
     <string name="secretsApprovalTitleProgram">Dar %2$s a %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Dar %1$s a %2$s?</string>
@@ -7737,8 +7745,10 @@
     <string name="secretsGiveFailed">%1$s não iniciou nem respondeu com %2$s, ou mudou antes disso. Nada foi dado, e tudo funciona como antes.</string>
     <string name="secretsGiveForgetHolds">Uma cópia fica em %1$s, e esquecer o segredo não encerra o uso dele ali. Para encerrar, remova a conexão em Ajustes.</string>
     <string name="secretsGiveKeep">A conexão guarda a própria cópia até você remover a conexão.</string>
+    <string name="secretsGiveLaterValues">Se você substituir este segredo depois, o novo valor também vai para esta conexão, até você remover a conexão.</string>
     <string name="secretsGiveNoAllow">Permitir não aparece aqui? Pressione-o no Miko Crew no computador do imediato, ou atualize o Miko Crew neste.</string>
     <string name="secretsGiveNoAllowUpdate">Permitir não aparece aqui? Atualize o Miko Crew neste computador.</string>
+    <string name="secretsGiveReplaceGoesTo">Salvar também envia o novo valor para %1$s.</string>
     <string name="secretsGiveReplaces">Substitui</string>
     <string name="secretsGiveReplacesValue">A chave que %1$s recebe agora</string>
     <string name="secretsGiveSavedHeld">O valor anterior continua em %1$s. Peça ao seu imediato para dar este segredo ali de novo.</string>
@@ -7841,13 +7851,13 @@
     <string name="secretsRestartTitle">Segredos está bloqueado em %1$s</string>
     <string name="secretsRestartWaiting">Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.</string>
     <string name="secretsRowsAllow">Permitir</string>
-    <string name="secretsRowsAlways">Coloca em “Sempre permitida” cada segredo que as execuções marcadas citam: qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes</string>
+    <string name="secretsRowsAlways">Cada execução marcada exata, de qualquer tarefa, até você remover nos Ajustes</string>
     <string name="secretsRowsAskedBy">Tarefa: %1$s</string>
     <string name="secretsRowsConfirm">Uma confirmação com sua impressão digital ou senha permite todas as linhas marcadas. Um uso que chegar depois que você olhar pergunta de novo.</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="one">Permitir agora o %1$s uso de Segredos mostrado no Miko Crew e colocar os segredos dele em “Sempre permitida” para qualquer programa.</item>
-        <item quantity="many">Permitir agora os %1$s usos de Segredos mostrados no Miko Crew e colocar os segredos deles em “Sempre permitida” para qualquer programa.</item>
-        <item quantity="other">Permitir agora os %1$s usos de Segredos mostrados no Miko Crew e colocar os segredos deles em “Sempre permitida” para qualquer programa.</item>
+        <item quantity="one">Permitir o %1$s uso exato de Segredos mostrado no Miko Crew agora e toda vez que for pedido de novo.</item>
+        <item quantity="many">Permitir os %1$s usos exatos de Segredos mostrados no Miko Crew agora e toda vez que forem pedidos de novo.</item>
+        <item quantity="other">Permitir os %1$s usos exatos de Segredos mostrados no Miko Crew agora e toda vez que forem pedidos de novo.</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">Este computador não consegue confirmar que é você, então permita em %1$s: um único toque lá permite todas as linhas marcadas.</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -7861,7 +7871,7 @@
         <item quantity="other">Permitir que os %1$s programas mostrados no Miko Crew usem seus segredos pelo resto das tarefas.</item>
     </plurals>
     <string name="secretsRowsDeny">Recusa todas as linhas; cada tripulante fica sabendo</string>
-    <string name="secretsRowsEachTask">Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada</string>
+    <string name="secretsRowsEachTask">O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha</string>
     <string name="secretsRowsJoined">Entrou enquanto este cartão esperava</string>
     <string name="secretsRowsLead">Esperando neste computador, do mais antigo ao mais novo. Cada linha vem marcada; desmarque Permitir nas que você não quer executar.</string>
     <string name="secretsRowsNoneTicked">Nenhuma linha está marcada, então nada foi permitido. Marque uma linha ou escolha Agora não.</string>
@@ -9149,7 +9159,7 @@
     <string name="settingsGeneralModelDescription">O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.</string>
     <string name="settingsGeneralModelStranded">%1$s — não consegue rodar seu imediato</string>
     <string name="settingsGeneralNotify">Avisar quando meu imediato precisar de mim</string>
-    <string name="settingsGeneralNotifyDescription">Uma notificação discreta nos seus computadores para decisões e relatórios enquanto a janela está em segundo plano. Celulares e tablets seguem os próprios ajustes de notificação.</string>
+    <string name="settingsGeneralNotifyDescription">Uma notificação discreta para decisões e relatórios enquanto a janela está em segundo plano.</string>
     <string name="settingsGeneralPrivateDetails">Mostrar dados pessoais</string>
     <string name="settingsGeneralPrivateDetailsDescription">Desligado cobre e-mails, endereços de rede e chaves com barras cinza.</string>
     <string name="settingsGeneralPrivateDetailsNote">Para compartilhar ou gravar a tela. Clique em uma barra para mostrar o que ela cobre. As imagens não mudam.</string>
@@ -9216,7 +9226,7 @@
     <string name="settingsHomeLoginLinux">Para iniciar antes que alguém faça login, ative o linger nessa conta do Linux.</string>
     <string name="settingsHomeLoginMac">Para iniciar após uma reinicialização sem ninguém por perto, ative o login automático nesse Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Não foi possível verificar atualizações em %1$s.</string>
-    <string name="settingsHomeUpdateChecksLater">Verificar daqui funciona quando %1$s executar um Miko Crew mais novo.</string>
+    <string name="settingsHomeUpdateChecksLater">Para verificar agora, use %1$s.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
         <item quantity="one">%2$s acompanha sozinho depois.</item>
         <item quantity="many">%2$s acompanham sozinhos depois.</item>
@@ -9448,7 +9458,7 @@
     <string name="settingsIntegrationsStarting">Iniciando...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Permitido para tarefas abertas</string>
-    <string name="settingsIntegrationsTaskYesesNote">Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Cada uma dura até a tarefa dela ser fechada.</string>
     <string name="settingsIntegrationsThroughCli">pelo GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrações</string>
     <string name="settingsIntegrationsUnreachable">não foi possível contatar</string>
@@ -9720,7 +9730,7 @@
     <string name="settingsLiveVoiceKeysFrom">As chaves vêm de %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceMovesAnswers">Percorre os cartões e responde a eles; os botões que esperam seu clique continuam pedindo um clique</string>
-    <string name="settingsLiveVoiceMovesFull">Percorre os cartões, responde a eles e confirma por voz os botões que esperam seu clique</string>
+    <string name="settingsLiveVoiceMovesFull">Percorre os cartões e responde por voz; mesclar, enviar gravações e aprovar continuam exigindo um clique</string>
     <string name="settingsLiveVoiceMovesTalks">Só fala; seu imediato faz as ações</string>
     <string name="settingsLiveVoiceNeedBedrock">Precisa de um login do Amazon Bedrock com um perfil da AWS em %1$s</string>
     <string name="settingsLiveVoiceNeedGemini">Precisa de uma chave de API do Gemini, guardada em Segredos para voz ao vivo</string>
@@ -10455,7 +10465,7 @@
     <string name="settingsRunbooksYours">Seus</string>
     <string name="settingsRunbooksYoursEmpty">Os manuais que você adicionar ou criar com o imediato aparecem aqui.</string>
     <string name="settingsRunsOnAnotherUser">Como outro usuário</string>
-    <string name="settingsRunsOnAutomaticDescription">Escolhe um computador compatível com espaço para cada nova tarefa. Uma tarefa iniciada continua lá, a menos que o horário desse computador termine ou sua execução pesada espere demais na fila.</string>
+    <string name="settingsRunsOnAutomaticDescription">Escolhe um computador compatível com espaço para cada nova tarefa. Uma tarefa iniciada continua lá.</string>
     <string name="settingsRunsOnAutomatically">automaticamente</string>
     <string name="settingsRunsOnDescription">Onde as tarefas dele rodam. Enquanto aquele computador está fora de alcance, elas esperam, e nunca rodam neste computador no lugar dele.</string>
     <string name="settingsRunsOnLabel">Roda em</string>
@@ -10472,8 +10482,8 @@
     <string name="settingsSecretsAllowedBySetting">Permitido pelo seu ajuste</string>
     <string name="settingsSecretsAllowedForItsTask">Permitido para a tarefa</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Permitido para a tarefa em %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">Qualquer programa de “%2$s” pode usar %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">Qualquer programa de “%3$s” em %1$s pode usar %2$s</string>
+    <string name="settingsSecretsAllowedForTaskRow">%1$s pode usá-lo em “%2$s”</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%2$s em %1$s pode usá-lo em “%3$s”</string>
     <string name="settingsSecretsAlwaysConfirm">Colocar %1$s em “Sempre permitida”, para que qualquer programa que a tripulação executa possa usá-lo sem perguntar a você.</string>
     <string name="settingsSecretsAlwaysLabel">Uso pela tripulação</string>
     <string name="settingsSecretsAlwaysNote">Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.</string>

@@ -41,7 +41,8 @@ test.afterEach(async () => {
  * X plan: an X chip beside Slack's opens a setup that works from the
  * keyboard, the row names the @handle and offers only the plan's tools,
  * spent credits show on the row, removal says to remove the app's access in
- * X, and the first mate's offer opens the setup with nothing started).
+ * X, and the first mate's offer opens the setup with nothing started). This build offers no X
+ * (`X_OFFERED`, src/shared/x.ts), so this journey cannot run until it does.
  *
  * - Promised result: the X chip opens the setup; its button opens X's
  *   developer console; the Client ID typed by keys and Connect sign in with
@@ -49,7 +50,7 @@ test.afterEach(async () => {
  *   @handle and offers only the plan's tools; a search the first mate makes
  *   while X's credits are spent puts the credits line on the row; the first
  *   mate's card for a second account opens the setup by that name with the
- *   kept app offered and nothing started; Settings → Integrations' Data
+ *   Client ID asked again and nothing started; Settings → Integrations' Data
  *   section shows a delete row for X content beside Google's, and X's row
  *   deletes the X content the search saved while Google's row deletes
  *   nothing of it; removing the row leaves the note that opens X's
@@ -222,7 +223,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
       );
     });
 
-    await test.step("the first mate's card for a second account opens the setup by its name, the kept app offered and nothing started", async () => {
+    await test.step("the first mate's card for a second account opens the setup by its name, its Client ID asked again and nothing started", async () => {
       const value = { kind: "mcp", name: "X work", runs: X_MCP_ADDRESS };
       const current = await page.evaluate(() => window.mikocrew.integrations.list());
       const offer = offeredCard("integration-add", value, current);
@@ -237,11 +238,10 @@ test("X connects through the person's own app from its setup by keys, and its ro
       await expect(setup.getByLabel(m.integrationsSlackSetupName(), { exact: true })).toHaveValue(
         "X work",
       );
-      await expect(
-        setup.getByRole("radio", { name: m.integrationsXSetupReuse({ name: X_NAME }) }),
-      ).toBeChecked();
-      await expect(setup.getByLabel(m.integrationsXSetupClientId(), { exact: true })).toHaveCount(
-        0,
+      // Miko Crew reuses no kept app: the second account brings its own.
+      await expect(setup.locator("[data-integration-x-kept]")).toHaveCount(0);
+      await expect(setup.getByLabel(m.integrationsXSetupClientId(), { exact: true })).toHaveValue(
+        "",
       );
       await expect(tab.locator("[data-integration-mcp-form]")).toHaveCount(0);
       await expect(tab.locator("[data-integration-mcp-signing-in]")).toHaveCount(0);

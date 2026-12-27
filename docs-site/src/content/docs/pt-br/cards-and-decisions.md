@@ -244,12 +244,6 @@ O botão mostra **Copiado** por um momento.
 Nada é enviado: você cola o texto onde quiser.
 **Copiar** funciona do mesmo jeito no seu computador, em uma janela de outro computador, no seu iPhone, iPad e celular Android, e em um cartão anterior.
 
-## Compartilhar um cartão {#sharing-a-card}
-
-Escolha **Compartilhar…** no menu **⋯** do cartão, ou pressione ⇧⌘S (Ctrl+Shift+S no Linux e no Windows), para enviar o cartão como uma página web que qualquer pessoa com o link pode ler, votar e comentar com notas.
-Um cartão compartilhado mostra quantos votos e notas chegaram, logo antes do menu **⋯** dele.
-Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
-
 ## Cartões de mesclagem {#merge-cards}
 
 Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem.
@@ -269,7 +263,6 @@ No canto superior direito do cartão, um pequeno desenho avalia a mudança em se
 Cada um é baixo, médio ou alto, e a forma cresce na direção dos mais altos.
 Pare o ponteiro sobre um ponto para ler o motivo do tripulante.
 Não há uma nota geral.
-Suas diretrizes permanentes podem citar essas avaliações para definir o [Cuidado](/pt-br/tasks-and-crewmates/#rigor) de uma tarefa ou [quem mescla](/pt-br/projects/).
 
 **Arquivos para salvar.**
 Uma mudança pode trazer arquivos para você guardar, como um documento que ela edita ou uma imagem feita a partir dela.
@@ -344,12 +337,7 @@ Uma etapa que precisa de permissões de administrador, como reconstruir o sistem
 Na janela do Miko Crew em um computador que a etapa indica, **Executar no Terminal** abre o comando no seu próprio terminal lá.
 Seu terminal mostra o comando de novo e só o executa quando você pressiona Return; fechar a janela não executa nada.
 Como terminou volta para a conversa do cartão com o final da saída, e uma etapa concluída pelo sucesso do comando se conclui sozinha.
-Se a etapa indicar o Mac ou o computador Linux do seu imediato, você também pode escolher **Executar via SSH** na janela de outro computador.
-Confira o computador, a conta e o comando, digite a senha de administrador se necessário e escolha **Executar comando**.
-Só o sudo recebe essa senha, não o comando nem seu imediato.
-O cartão fica sabendo se o comando deu certo, mas não recebe a saída dele.
-Você precisa de uma chave SSH que permita iniciar sessão a partir deste computador e do Login Remoto no Mac ou de um servidor SSH no Linux.
-Se o computador de destino usa Windows, se você estiver no celular ou se não tiver SSH, escolha **Copiar** e execute o comando por conta própria.
+Em uma janela em outro computador, ou no seu celular, o cartão diz onde tocar em **Executar no Terminal**.
 Se você executou o comando por conta própria, escolha **Executei por conta própria** no cartão, em qualquer janela ou no seu celular, e a etapa é concluída pela sua palavra.
 Quando um tripulante precisa de uma etapa assim antes de qualquer aprovação, como um relatório do disco que só um administrador pode executar, o cartão próprio da etapa aparece na hora, e o cartão do tripulante diz que ele já está à vista.
 

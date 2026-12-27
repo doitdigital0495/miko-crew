@@ -90,6 +90,7 @@ import {
 import type { LinkedSecretSource, LinkedSecretTarget } from "./linkedSource";
 import { type Offer, SecretOffers } from "./offers";
 import { SecretPresses } from "./presses";
+import { SecretPrompts } from "./prompts";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
 import { runsFromPrivateCopy } from "./recipient";
@@ -245,7 +246,7 @@ export { newReference } from "./references";
  * The passes that answer a card or a question are `SecretOffers`' (`offers.ts`) and the
  * approval card a waiting use is decided on is `SecretUseOffers`' (`useOffers.ts`).
  * Asks to keep a secret, their cards and their Keep are `SecretAsks`' (`askToKeep.ts`);
- * drawing a use's approval card is `SecretUseCardDrawing`' (`useCardDrawing.ts`),
+ * the waiting card of a system prompt is `SecretPrompts`' (`prompts.ts`),
  * app services' brokers and hidden entries are `SecretAppServices`' (`appServices.ts`),
  * uses on a computer that runs work are `SecretUsesElsewhere`' (`elsewhere.ts`),
  * Backup, restore, Start over and the copies' sealed values are `SecretsRecovery`'
@@ -269,6 +270,7 @@ export class SecretsSettings {
   private copied: { ref: string; clears: number; timer: ReturnType<typeof setTimeout> } | null =
     null;
   private readonly useOffers: SecretUseOffers;
+  private readonly prompts: SecretPrompts;
   /** The switch on each paired device's row in Settings -> Devices, and the code cards it leads to. */
   private readonly enrollments: SecretEnrollments;
   private viewEpoch = 0;
@@ -304,7 +306,16 @@ export class SecretsSettings {
       say,
       said: this.said,
     });
+    this.prompts = new SecretPrompts({
+      raise: (card) => this.options.raise(card),
+      withdraw: (card, reason) => this.options.withdraw(card, reason),
+      homeName: () => this.options.homeName?.(),
+      taskOf: (request) => this.requesters.first(request),
+      taskTitle: (task) => this.options.taskTitle?.(task),
+      waits: (request) => this.owner?.requests.pending(request) !== undefined,
+    });
     this.useOffers = new SecretUseOffers({
+      prompts: this.prompts,
       options: this.options,
       now: () => this.now(),
       owner: () => this.owner,
@@ -595,6 +606,7 @@ export class SecretsSettings {
   }
 
   private receiptChanged(receipt: UseReceipt): void {
+    this.prompts.settle();
     this.usesElsewhere.handoffs.wake(receipt.request);
     if (receipt.state !== "waiting" && receipt.state !== "executing") {
       this.useOffers.ended(receipt);
@@ -630,6 +642,7 @@ export class SecretsSettings {
 
   /** As Miko Crew stops: ends each open system prompt, leaving its press for the next start to tell. */
   dispose(): void {
+    this.prompts.stop();
     this.owner?.protected.stopConfirming();
   }
 
@@ -731,6 +744,7 @@ export class SecretsSettings {
     const historyByRequest = new Map(history.map((item) => [item.request, item]));
     const seal = sealReading(this.options);
     const copyLocked = await lockedCopy(this.options, seal);
+    const heldBy = this.heldBy(metadata);
     const snapshot: SecretsView = {
       ...empty,
       availability,
@@ -757,6 +771,7 @@ export class SecretsSettings {
           environment: environment ?? "",
           ...this.lastUse(lastUseOf(history, ref)),
           ...("linked" in entry ? { linked: entry.linked } : {}),
+          ...(heldBy.has(ref) ? { connections: heldBy.get(ref) } : {}),
           ...(discoverable
             ? {}
             : {
@@ -779,14 +794,19 @@ export class SecretsSettings {
         metadata,
         grantsReadOnly(authority, allows, removalMac),
       ),
-      alwaysAllowed: allowedKept(authority?.alwaysAllowed ?? [], metadata),
+      // Absent, a window draws no Always allowed switch.
+      ...(owner.protected.widerApprovals
+        ? { alwaysAllowed: allowedKept(authority?.alwaysAllowed ?? [], metadata) }
+        : {}),
       ...(this.options.alwaysOff?.() ? { alwaysOff: true as const } : {}),
       history,
       historyBytes: await owner.protected.storageUse(),
       reads: owner.protected.readPermissions(),
       allowances: owner.protected.taskAllowances().map((kept) => ({
         id: kept.id,
-        program: secretProgramName(kept.program),
+        program: secretProgramName(
+          typeof kept.program === "string" ? kept.program : kept.program.path,
+        ),
         secrets: kept.secrets.map((secret) => secret.ref),
         task: this.options.taskTitle?.(kept.task) ?? kept.task,
         ...(kept.computer ? { computer: kept.computer.label } : {}),
@@ -1046,6 +1066,19 @@ export class SecretsSettings {
   private async savedWords(owner: Owner, ref: string, version: number): Promise<string> {
     const { updated, held } = this.holders(await owner.protected.metadata(), ref, version);
     return SECRET_GIVE_WORDS.saved(updated, held, SECRETS_WORDS.saved);
+  }
+
+  /** The names of the connections holding each kept secret's copies, read once. */
+  private heldBy(entries: readonly VaultEntry[]): Map<string, string[]> {
+    const source = new Map(
+      entries.flatMap((entry) => (entry.source ? [[entry.ref, entry.source.ref]] : [])),
+    );
+    const held = new Map<string, string[]>();
+    if (source.size === 0) return held;
+    for (const one of this.options.connections?.()?.holding([...source.keys()]) ?? [])
+      for (const ref of new Set(one.refs.map((copy) => source.get(copy))))
+        if (ref) held.set(ref, [...(held.get(ref) ?? []), one.name]);
+    return held;
   }
 
   /** The connections holding a copy of this secret, by name, by whether the copy is of this version. */
@@ -1366,6 +1399,11 @@ export class SecretsSettings {
   private async alwaysOn(owner: Owner, ref: string, asksFirst = false): Promise<boolean> {
     if (this.options.alwaysOff?.()) {
       this.message = m.settingsSecretsAlwaysPolicyOff();
+      return false;
+    }
+    // Refused here for every window that sends it, old or paired, as the owner refuses the write.
+    if (!owner.protected.widerApprovals) {
+      this.message = SAVED_DECISION_WORDS.unchanged;
       return false;
     }
     const entries = await owner.protected.metadata();

@@ -40,6 +40,9 @@ import { WorkspaceService } from "../workspace/workspaceService";
 import { captainMergeCommits } from "./captainMerges";
 import { ProjectFileRules } from "./projectFileRules";
 
+// What this file checks ships switched off (`appMergesCount.ts`).
+vi.mock("./appMergesCount", () => ({ APP_MERGES_COUNT: true }));
+
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );

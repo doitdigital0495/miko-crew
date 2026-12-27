@@ -165,15 +165,14 @@ describe("an app-approved merge with a reported check-back", () => {
     expect(world.tasks.get(TASK)?.delivery?.mergeAuthorization?.status).toBe("consumed");
   });
 
-  it("sends the merge despite an allowance gate on its started task", async () => {
+  it("sends no merge past an allowance gate on its started task", async () => {
     const world = reminderWorld();
     const sent = lastLook(world, () =>
       world.tasks.placement.setGate(TASK, { kind: "quota-reset", ref: "bucket:high" }),
     );
     await world.kept.runMergeAuthorization(TASK);
-    expect(sent).toEqual([HEAD]);
-    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
-    expect(world.wakes).toEqual([]);
+    expect(sent).toEqual([]);
+    expect(world.tasks.get(TASK)?.status).toBe("active");
   });
 
   it("does not turn an ended approval into a waiting approval", async () => {
@@ -222,6 +221,15 @@ describe("an app-approved merge with a reported check-back", () => {
           until: 1_200_000,
         }),
       "scheduled continuation",
+    ],
+    [
+      "allowance wait",
+      (world) =>
+        world.tasks.placement.setGate(TASK, {
+          kind: "quota-reset",
+          ref: "bucket:high",
+        }),
+      "waiting for your plan's allowance",
     ],
     [
       "captain gate",

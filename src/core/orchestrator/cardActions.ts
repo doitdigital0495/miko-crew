@@ -74,7 +74,7 @@ import { reviewHistory } from "./reviewHistory";
 import { ReviewModelMenu } from "./reviewModelMenu";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
 import { holdsMerge, localConflictFills, type MergeBehind } from "./settleCardFacts";
-import { type ChoiceSource, clickOnlyForVoice } from "./voiceClickOnly";
+import { approvalLeftToTheClick, type ChoiceSource, clickOnlyForVoice } from "./voiceClickOnly";
 import type { TypedWake } from "./wakes";
 
 /** Typed refusal lets non-UI consumers retain the open card rather than accept it. */
@@ -364,13 +364,11 @@ export class CardActions {
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && !captains) throw new CardChoiceUnavailableError("undeclared");
     // What stays the captain's click even after a spoken yes (`clickOnlyForVoice`).
+    const voiceHolds = source === "voice" ? cardClickHolds(associated?.delivery, card) : undefined;
     if (
-      source === "voice" &&
-      clickOnlyForVoice(
-        chosen,
-        cardClickHolds(associated?.delivery, card).skippingReviews,
-        chromeValue(value)?.answers,
-      )
+      voiceHolds &&
+      (approvalLeftToTheClick(chosen, voiceHolds) ||
+        clickOnlyForVoice(chosen, voiceHolds.skippingReviews, chromeValue(value)?.answers))
     )
       throw new CardChoiceUnavailableError("click-only");
     // Keep on an ask card goes with its typed values on `miko:secrets:keep`, never

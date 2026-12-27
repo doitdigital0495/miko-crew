@@ -1,5 +1,5 @@
 import { generateKeyPairSync } from "node:crypto";
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { hostPlatform } from "../../src/core/platform";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -10,7 +10,7 @@ import {
   secretsNamed,
 } from "../../src/shared/secrets";
 import type { LaunchedApp } from "./launch";
-import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
@@ -22,9 +22,7 @@ const UNTOUCHED = "Release calendar";
 const PHONE = "Planning iPhone";
 
 // INF-7970 part 2: an enrolled Mac's own confirmation removes saved authority even
-// when the first mate cannot confirm, while a decline changes nothing. Since
-// INF-15946's plan, part 1, the card's Always allow sets each secret to Always
-// allowed, and the Mac's signed removal turns exactly one of them back to Asks you. Two isolated
+// when the first mate cannot confirm, while a decline changes nothing. Two isolated
 // apps use disposable custody and a stand-in system confirmation; enrollment, the
 // P-256 signer, pairing and sealed authority persistence are real. The two windows'
 // Settings rows and confirmation counts show where the decision was made.
@@ -95,13 +93,14 @@ for (const fromHome of [false, true])
         );
         await expect
           .poll(async () =>
-            ((await homeView()).alwaysAllowed ?? []).includes(
-              label === CALENDAR ? "planning-calendar" : "release-calendar",
+            (await homeView()).rules.some(
+              (rule) =>
+                rule.secret === (label === CALENDAR ? "planning-calendar" : "release-calendar"),
             ),
           )
           .toBe(true);
       }
-      const savedBefore = (await homeView()).alwaysAllowed;
+      const savedBefore = (await homeView()).rules;
 
       const invite = await pro.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
       air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
@@ -123,16 +122,12 @@ for (const fromHome of [false, true])
 
       await openSecrets(page);
       const section = settingsSection(page, "secrets");
-      const keyRow = (target: Page, ref: string) =>
-        settingsSection(target, "secrets").locator(`[data-secret-row=${JSON.stringify(ref)}]`);
-      const row = (target: Page) => keyRow(target, "planning-calendar");
-      const opened = async (target: Page, ref: string) => {
-        const summary = keyRow(target, ref).locator("summary");
-        await focusOn(summary);
-        await pressKey(summary, "Enter");
-      };
-      await opened(page, "planning-calendar");
-      const remove = crewUse(row(page), "ask");
+      await secretsArea(page, "decisions");
+      const row = (target: Page) =>
+        settingsSection(target, "secrets")
+          .locator("[data-saved-secret-decision]")
+          .filter({ hasText: CALENDAR });
+      const remove = row(page).getByRole("button", { name: SECRETS_WORDS.remove, exact: true });
       await expect(remove).toBeDisabled();
 
       await pro.page.evaluate(
@@ -188,22 +183,23 @@ for (const fromHome of [false, true])
       });
 
       const question = section.getByRole("button", {
-        name: m.settingsSecretsAlwaysOffAnswer(),
+        name: SAVED_DECISION_WORDS.removeConfirm,
         exact: true,
       });
       if (fromHome) {
         await openSecrets(pro.page);
-        await opened(pro.page, "planning-calendar");
-        await opened(page, "release-calendar");
+        await secretsArea(pro.page, "decisions");
       }
       const homeSection = settingsSection(pro.page, "secrets");
       const request = async (
-        trigger: Locator,
+        button: ReturnType<typeof row>,
+        name: string,
         confirm: string,
         expectedStatus = m.settingsSecretsRemovalOnMac({ mac: AIR }),
       ) => {
+        const trigger = button.getByRole("button", { name, exact: true });
         await focusOn(trigger);
-        await pressKey(trigger, "Space");
+        await pressKey(trigger, "Enter");
         if (fromHome) {
           await pressKey(
             homeSection
@@ -216,46 +212,55 @@ for (const fromHome of [false, true])
       };
       const startRule = () =>
         request(
-          crewUse(row(fromHome ? pro.page : page), "ask"),
-          m.settingsSecretsAlwaysOffAnswer(),
+          row(fromHome ? pro.page : page),
+          SECRETS_WORDS.remove,
+          SAVED_DECISION_WORDS.removeConfirm,
         );
       if (fromHome) {
-        const sibling = keyRow(page, "release-calendar");
-        await pressKey(crewUse(sibling, "ask"), "Space");
+        const sibling = section
+          .locator("[data-saved-secret-decision]")
+          .filter({ hasText: UNTOUCHED });
+        const siblingRemove = sibling.getByRole("button", {
+          name: SECRETS_WORDS.remove,
+          exact: true,
+        });
+        await pressKey(siblingRemove, "Enter");
         const keepSibling = sibling.getByRole("button", {
-          name: m.settingsSecretsAlwaysOffKeep(),
+          name: SAVED_DECISION_WORDS.keep,
           exact: true,
         });
         await expect(keepSibling).toBeFocused();
         await request(
-          crewUse(row(pro.page), "ask"),
-          m.settingsSecretsAlwaysOffAnswer(),
+          row(pro.page),
+          SECRETS_WORDS.remove,
+          SAVED_DECISION_WORDS.removeConfirm,
           m.settingsSecretsRemovalMacBusy({ mac: AIR }),
         );
         await expect(keepSibling).toBeVisible();
         await expect(
-          row(page).getByRole("button", { name: m.settingsSecretsAlwaysOffAnswer(), exact: true }),
+          row(page).getByRole("button", { name: SAVED_DECISION_WORDS.removeConfirm, exact: true }),
         ).toHaveCount(0);
         expect(await remoteConfirmations()).toBe(0);
         await pressKey(keepSibling, "Enter");
       }
       await startRule();
       await expect(
-        section.getByRole("button", { name: m.settingsSecretsAlwaysOffKeep(), exact: true }),
+        section.getByRole("button", { name: SAVED_DECISION_WORDS.keep, exact: true }),
       ).toBeFocused();
       expect((await homeView()).question).toBeNull();
       await pressKey(question, "Enter");
       await expect(section.getByRole("status")).toHaveText(SAVED_DECISION_WORDS.unchanged);
-      expect((await homeView()).alwaysAllowed).toEqual(savedBefore);
+      expect((await homeView()).rules).toEqual(savedBefore);
       expect(await remoteConfirmations()).toBe(1);
       await air.app.evaluate(() => {
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
       });
       await startRule();
       await pressKey(question, "Enter");
-      // The signed removal drops exactly that one secret; the other stays Always allowed.
-      await expect(crewUse(row(page), "ask")).toBeChecked();
-      expect((await homeView()).alwaysAllowed).toEqual(["release-calendar"]);
+      await expect(row(page)).toHaveCount(0);
+      const keptRules = savedBefore.filter(({ secret }) => secret === "release-calendar");
+      expect(keptRules).toHaveLength(1);
+      expect((await homeView()).rules).toEqual(keptRules);
       expect(await remoteConfirmations()).toBe(2);
 
       await secretsArea(page, "phone");
@@ -267,10 +272,8 @@ for (const fromHome of [false, true])
       const macRow = (where: Page) =>
         devices(where).locator("[data-secret-approval-device]").filter({ hasText: AIR });
       await request(
-        macRow(fromHome ? pro.page : page).getByRole("button", {
-          name: SECRETS_WORDS.stopApprovals,
-          exact: true,
-        }),
+        macRow(fromHome ? pro.page : page),
+        SECRETS_WORDS.stopApprovals,
         SECRETS_WORDS.stopApprovals,
       );
       await expect(

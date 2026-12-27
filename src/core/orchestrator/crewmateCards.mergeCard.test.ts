@@ -49,6 +49,12 @@ import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import { heldLine } from "./settleCardFacts";
 import { renderWake } from "./wakes";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 fakeCrewTimersEachTest();
 
 describe("show_merge_card's card steps (INF-3717 piece 2)", () => {

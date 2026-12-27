@@ -961,19 +961,16 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
         .state,
     ).toBe("running");
     expect(
-      f.journal().find((entry) => entry.event === "admit" && entry.taskId === "C"),
+      (await f.journal()).find((entry) => entry.event === "admit" && entry.taskId === "C"),
     ).toMatchObject({ basis: "capacity", passed: big.id });
 
     // At 15 minutes (LARGE_MEMORY_PASSING_WINDOW_MS), passing closes so B cannot starve.
     clock.now = 15 * minute;
     f.line.observe(busy, rows);
     expect(
-      f
-        .journal()
-        .filter(
-          (entry) =>
-            entry.event === "blocked" && entry.taskId === "B" && entry.passing === "closed",
-        ),
+      (await f.journal()).filter(
+        (entry) => entry.event === "blocked" && entry.taskId === "B" && entry.passing === "closed",
+      ),
     ).toHaveLength(1);
     expect(
       await f.line.forTask("D").claim({ pid: 4603, demand: { cpu: 1, memoryBytes: 2 * gib } }),

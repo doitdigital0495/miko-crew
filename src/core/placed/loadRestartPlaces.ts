@@ -22,7 +22,7 @@ const restartPlaceSchema = z.object({
   demand: loadDemandSchema,
   /** When the run first joined the line, on this computer's wall clock. */
   joined: z.number().int().nonnegative(),
-  /** Passing-window time the run had used, at most `PASSING_WINDOW_MS`, which reads as used up. */
+  /** Passing-window time the run had used, at most `LARGE_MEMORY_PASSING_WINDOW_MS`, which reads as used up. */
   windowUsedMs: z.number().nonnegative().optional(),
   /** When the place goes, on this computer's wall clock. */
   until: z.number(),

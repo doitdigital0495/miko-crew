@@ -305,7 +305,9 @@ function repoView(
 }
 
 /** The states `practice` names on a waiting change; every other state has a field of its own. */
-function countedState(state: string | undefined) {
+function countedState(
+  state: string | undefined,
+): "fits" | "rebuilding" | "waiting-repair" | undefined {
   return state === "fits" || state === "rebuilding" || state === "waiting-repair"
     ? state
     : undefined;

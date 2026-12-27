@@ -33,6 +33,12 @@ import {
 } from "./decisionModel";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 /**
  * The class itself, away from any consumer (S7a): what a question renders
  * to when nobody pinned its bytes, how an answer is fingerprinted, and the

@@ -40,6 +40,7 @@ export const PACKAGE_FILES = [
   "scripts/fetch-published-linux-packages.sh",
   "scripts/linux-package-sums.ts",
   "scripts/linux-recipes.ts",
+  "scripts/release-source-stand-in.mjs",
   ".github/workflows/linux-packages.yml",
   ".github/workflows/check-images.yml",
   ".github/actions/linux-packages/",
@@ -99,7 +100,8 @@ export function holding(files: readonly string[]): string {
 
 async function branch(base: string): Promise<void> {
   const git = (...args: string[]) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
-  const head = git("rev-parse", "HEAD");
+  // A pull request's merge commit is checked out; its status belongs to the head it was opened from.
+  const head = process.env.CHANGE_HEAD || git("rev-parse", "HEAD");
   // The blobless checkout fetches electron-builder.yml's old versions on
   // demand, so these reads carry the run's token.
   const signedIn = process.env.GITHUB_TOKEN ? tokenEnv(process.env.GITHUB_TOKEN) : undefined;

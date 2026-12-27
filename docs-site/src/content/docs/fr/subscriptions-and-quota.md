@@ -12,7 +12,7 @@ Un point après le nom d’un ordinateur signifie qu’un compte y demande votre
 
 1. Ouvrez les Réglages et choisissez **Intelligence**.
 2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
-   Si Claude Code ou Codex CLI manque, choisissez **Installer** à côté du fournisseur pour lancer une tâche qui exécute son programme d’installation sur l’ordinateur indiqué sans droits d’administration.
+   Si Claude Code ou Codex CLI manque, choisissez **Installer** à côté du fournisseur pour lancer une tâche qui exécute son programme d’installation sur l’ordinateur indiqué sans droits d’administration. Le bouton est proposé sur l’ordinateur où vit votre second.
 3. Connectez-vous de la façon que demande le fournisseur.
    Certains ouvrent votre navigateur, d’autres affichent un code à saisir sur leur site, et d’autres demandent une clé que vous collez.
 4. Une fois la connexion terminée, le nouveau compte apparaît dans la liste.
@@ -42,9 +42,6 @@ Votre second fait de même, uniquement vers un compte réglé sur **Tous les pro
 Lorsque vous déplacez votre second vers un autre fournisseur depuis une carte de pause, une carte propose de revenir dès que le compte d’origine peut à nouveau servir ; choisissez **Rester sur** pour garder le fournisseur actuel afin que les reprises suivantes ne reposent plus la question.
 Si aucun compte que le projet peut utiliser n’a de quota, le travail attend la réinitialisation.
 Quand votre second propose sur une carte de déplacer le travail Claude en attente vers un autre compte, la carte compte à part les tâches arrêtées jusqu’à la réinitialisation et les tâches inactives, qui partent avec le même clic.
-
-Quand vous déconnectez un compte Claude, chaque tâche démarrée garde sa conversation si son projet peut utiliser un autre compte Claude sur cet ordinateur avec du quota restant.
-Si la déconnexion interrompt un tour, Miko Crew le relance automatiquement sur cet autre compte.
 
 ## Plus d’un abonnement Claude {#more-than-one-claude-subscription}
 

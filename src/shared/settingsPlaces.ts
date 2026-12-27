@@ -1,3 +1,4 @@
+import { COMMUNITY } from "./community";
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
@@ -323,18 +324,26 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCommunityGitHub,
     words: m.settingsPlaceWordsCommunityGitHub,
   },
-  {
-    section: "community",
-    item: "community-discord",
-    title: m.settingsCommunityDiscord,
-    words: m.settingsPlaceWordsCommunityDiscord,
-  },
-  {
-    section: "community",
-    item: "community-x",
-    title: m.settingsCommunityX,
-    words: m.settingsPlaceWordsCommunityX,
-  },
+  ...(COMMUNITY.discord
+    ? ([
+        {
+          section: "community",
+          item: "community-discord",
+          title: m.settingsCommunityDiscord,
+          words: m.settingsPlaceWordsCommunityDiscord,
+        },
+      ] as const)
+    : []),
+  ...(COMMUNITY.x
+    ? ([
+        {
+          section: "community",
+          item: "community-x",
+          title: m.settingsCommunityX,
+          words: m.settingsPlaceWordsCommunityX,
+        },
+      ] as const)
+    : []),
 ];
 
 /** The place a section and row name, if the list holds it. */

@@ -136,7 +136,7 @@ See [Panels from your projects](/panels/#panels-from-your-projects) for how it s
 
 ## When a change takes effect
 
-- A change Miko Crew merged takes effect once it is on the default branch, whether you clicked its merge card or it merged on its own, as your project's settings or a direction allow.
+- A change Miko Crew merged takes effect once it is on the default branch, whether you clicked its merge card or it merged on its own, as your project's settings allow.
   If it reaches the default branch from your working branch in one squashed commit, it waits for **Apply** instead.
   It also waits for **Apply** if the project's host merged a push made after the merge was approved.
 - Any other change waits, such as one merged by someone else outside Miko Crew, or pushed straight to the default branch.

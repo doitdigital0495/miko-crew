@@ -34,7 +34,7 @@ Miko Crew 也可以替你完成这些设置。
   如果你已经在那里设置了一位大副，请参阅[如果你的另一台电脑已经有大副](#if-your-other-computer-already-has-a-first-mate)。
 - **一个 AI 订阅。**
   最后你会从另一台电脑登录它。
-  你可以在另一台电脑的“设置”→“智能”中安装 Claude Code。
+  如果你使用 Claude，请先在没有屏幕的电脑上安装 Claude Code。
 
 ## 1. 安装 Miko Crew {#1-install-miko-crew}
 
@@ -71,9 +71,7 @@ Miko Crew 会立即启动，没有窗口，并在那个账户每次登录时再�
 sudo loginctl enable-linger <your account>
 ```
 
-连接后，如果电脑仍需获得在登录前启动的权限，你也能在 **设置 → 设备** 中找到这条命令。
-选择 **通过 SSH 运行**，即可在窗口中使用自己的 SSH 密钥运行命令。
-
+如果出现了这一行，就运行它。
 要检查 Miko Crew 是否在运行，请使用 `infinitary status`。
 
 如果 Miko Crew 说它需要 Xvfb，请用你系统的软件安装 Xvfb，然后再次运行命令。
@@ -147,9 +145,7 @@ Miko Crew 随后会自己向在那里运行的 Miko Crew 要一条链接。
 用第 1 步中同样的方式安装新的软件包。
 那里的 Miko Crew 会注意到新版本，自己停止，然后用新版本重新启动。
 
-要允许 Ubuntu 或 Fedora 软件包免密码更新，请在大副所在电脑的更新行中选择命令旁的 **通过 SSH 运行**。
-检查账户、地址和命令，然后输入管理员密码并选择 **运行命令**。
-你也可以在那台电脑上运行一次以下命令：
+要从你的另一台电脑免密码更新 Ubuntu 或 Fedora 软件包，请在那台电脑上运行一次以下命令：
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

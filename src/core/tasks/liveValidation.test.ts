@@ -484,35 +484,13 @@ describe("Careful's accepted live-validation contract", () => {
     expect(() => recordValidation(unknown, { kind: "request", request: repeated }, ctx)).toThrow(
       "reconcile",
     );
-    // INF-16179: the same write asked again while the first stands approved puts up no second card.
-    expect(() => recordValidation(granted, { kind: "request", request: repeated }, ctx)).toThrow(
-      "already approved shared-record",
-    );
-    // Two independently approved requests of the same bytes, the second asked while the check read
-    // otherwise, still cannot replay an unresolved identical write.
-    const reworded = (state: LiveValidation, expected: string) =>
-      recordValidation(
-        state,
-        {
-          kind: "plan",
-          previousRevision: state.scenarioRevision,
-          reason: "The captain asked for keyboard access.",
-          scenarios: [{ ...scenario, expected }],
-        },
-        ctx,
-      );
+    // Two independently approved requests still cannot replay an unresolved identical write.
     const second = approve(
-      review(
-        recordValidation(
-          reworded(granted, "The card closes and focus returns to the composer."),
-          { kind: "request", request: repeated },
-          ctx,
-        ),
-      ),
+      review(recordValidation(granted, { kind: "request", request: repeated }, ctx)),
       repeated.id,
     );
     const firstStarted = recordValidation(
-      review(reworded(second, scenario.expected)),
+      second,
       {
         kind: "effect-state",
         request: request.id,

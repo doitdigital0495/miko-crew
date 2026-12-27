@@ -133,6 +133,12 @@ export const secretMetadataSchema = z.strictObject({
   /** That use was the captain's own Copy value (docs/secrets.md, "Copying a value"). */
   lastCopied: z.literal(true).optional(),
   /**
+   * The connections holding a copy of this secret, which a Replace writes the
+   * new value into (docs/secrets.md, "Handing a kept secret to a connection");
+   * absent with none.
+   */
+  connections: z.array(z.string()).optional(),
+  /**
    * A live linked credential (such as 1Password, docs/secrets.md, "Linked credentials"):
    * sealed in `links/` instead of `values/`, read live at use time and never cached.
    */
@@ -1397,20 +1403,25 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get once() {
     return m.secretsApprovalOnce();
   },
-  /** Allow for this task's line: any program in the task, with these secrets, until it closes. */
-  task: (many: boolean) => (many ? m.secretsApprovalTaskMany() : m.secretsApprovalTaskOne()),
+  /** Allow for this task's line: this program, with these secrets, until the task closes. */
+  task: (program: string, many: boolean) =>
+    many ? m.secretsApprovalTaskMany({ program }) : m.secretsApprovalTaskOne({ program }),
   /** The same line for a run on a computer that runs work, which the allowance covers only there. */
-  taskOn: (many: boolean, computer: string) =>
-    many ? m.secretsApprovalTaskManyOn({ computer }) : m.secretsApprovalTaskOneOn({ computer }),
+  taskOn: (program: string, many: boolean, computer: string) =>
+    many
+      ? m.secretsApprovalTaskManyOn({ program, computer })
+      : m.secretsApprovalTaskOneOn({ program, computer }),
   get read() {
     return m.secretsApprovalRead({ uses: SHORT_READ_USES });
   },
   get always() {
     return m.secretsApprovalAlways();
   },
-  /** Follows `keep` on a card that offers Always allow (the approved plan's warning). */
-  get alwaysCap() {
-    return m.secretsApprovalAlwaysCap();
+  /** The line for a run on a computer that runs work, saved for that computer only. */
+  alwaysOn: (computer: string) => m.secretsApprovalAlwaysOn({ computer }),
+  /** The line for a run inside the task's working copy, whose saved decision follows the project. */
+  get alwaysProject() {
+    return m.secretsApprovalAlwaysProject();
   },
   /** The muted line under the button lines: what still holds whichever yes it is. */
   keep: (many: boolean) => (many ? m.secretsApprovalKeepMany() : m.secretsApprovalKeepOne()),

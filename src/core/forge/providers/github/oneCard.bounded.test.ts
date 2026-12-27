@@ -33,6 +33,8 @@ const TARGETS = {
   own: { method: "POST", path: "/repos/octo/meter/issues/1/comments", body: '{"body":"Fixed."}' },
   other: { method: "POST", path: "/repos/acme/site/issues", body: '{"title":"meter"}' },
 } as const;
+/** The named action each target is, which a Settings rule is set on. */
+const ACTIONS = { own: "comment_on_issue", other: "create_issue" } as const;
 const HELD = ["none", "rule", "task", "place"] as const;
 /** The crew's mode, and under Automatic review the reviewer's answer. */
 const MODES = [
@@ -52,38 +54,36 @@ describe("R2: one answer through github_write and the integrations call", () => 
         for (const held of HELD)
           for (const crew of MODES) {
             const label = JSON.stringify({ caller, target, held, crew });
-            const world = await oneCard();
+            const world = await oneCard(true, undefined, true);
             const { integrations, presented, seen, asksOf, writeAs } = world;
             const call = () =>
               integrations.forTask(caller).call("GitHub", "write", input, undefined, REASON);
             if (held === "rule") {
               const row = integrations.view().integrations[0];
-              integrations.setRule(row?.id ?? "", "write", true, row?.runsRevision);
+              const action = ACTIONS[target as keyof typeof ACTIONS];
+              integrations.setRule(row?.id ?? "", action, true, row?.runsRevision);
             } else if (held !== "none") {
-              // A shipping task's own write raises no ask to click, but one github_write refuses does,
-              // and a yes to it covers the same project though the write itself never goes.
+              // A shipping task's own write raises no ask to click. A named action reads its input
+              // before any card, so a body github_write refuses raises none either, and no typed
+              // yes can be clicked for this project.
               const ownWrite = caller === "task-1" && target === "own";
-              const refused = { ...input, body: "Fixed." };
-              await (ownWrite
-                ? integrations.forTask(caller).call("GitHub", "write", refused, undefined, REASON)
-                : call());
-              const ask = asksOf(caller).at(-1);
-              expect(ask?.always, label).toBe("place");
-              const choice = held === "task" ? "task" : "always";
-              expect(
-                await integrations.sendAsk(caller, ask?.id ?? "", choice),
-                label,
-              ).toMatchObject(
-                ownWrite
-                  ? {
-                      ok: false,
-                      outcome: {
-                        kind: "refused",
-                        why: expect.stringContaining("body must be JSON text"),
-                      },
-                    }
-                  : { ok: true },
-              );
+              if (ownWrite) {
+                const bad = { ...input, body: "Fixed." };
+                const answer = await integrations
+                  .forTask(caller)
+                  .call("GitHub", "write", bad, undefined, REASON);
+                expect(answer.text, label).toContain("body must be JSON text");
+                expect(asksOf(caller), label).toEqual([]);
+              } else {
+                await call();
+                const ask = asksOf(caller).at(-1);
+                expect(ask?.always, label).toBe("place");
+                const choice = held === "task" ? "task" : "always";
+                expect(
+                  await integrations.sendAsk(caller, ask?.id ?? "", choice),
+                  label,
+                ).toMatchObject({ ok: true });
+              }
             }
             // The captain's yeses were kept under Full access; the mode applies to the writes after.
             world.setMode(crew.mode);
@@ -111,7 +111,7 @@ describe("R2: one answer through github_write and the integrations call", () => 
               // The shipping task's own write is not kept: github_write sends it at once in every mode.
               // A yes runs the call too where no mode comes before it, and any other call names
               // github_write's instead of a card, with no reviewer reading it.
-              const runs = held !== "none" && crew.mode === "full";
+              const runs = held === "rule" && crew.mode === "full";
               expect([viaTool, viaCall], label).toEqual(["sent", runs ? "sent" : "refused"]);
               expect(reviewed, label).toEqual([0, 0]);
               continue;
@@ -209,6 +209,7 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   const READS = ["a read", "a read elsewhere", "a read of the account"];
   const OWN_WRITES = ["a comment", "a removal", "a release", "a version tag", "a setting"];
   const HALF = "a path half filled in";
+  const UNREADABLE = ["a merge", "a body that is no JSON"];
   const BUILDS = {
     named: [...STARTS, ...OWN_WRITES, ...READS, "a read by the documents' path"],
     explained: [HALF],
@@ -234,7 +235,13 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   async function worldOf(crew: (typeof MODES)[number]) {
     const world = await oneCard();
     const row = world.integrations.view().integrations[0];
-    world.integrations.setRule(row?.id ?? "", "read", false, row?.runsRevision);
+    // Actions that start off are turned on: this check is about who is asked, not what is off.
+    world.integrations.configure(row?.id ?? "", {
+      actions: Object.fromEntries((row?.actions ?? []).map((action) => [action.name, true])),
+    });
+    for (const action of row?.actions ?? [])
+      if (action.effect === "reads")
+        world.integrations.setRule(row?.id ?? "", action.name, false, row?.runsRevision);
     world.setMode(crew.mode);
     if ("verdict" in crew) world.setVerdict(crew.verdict);
     return world;
@@ -243,6 +250,10 @@ describe("an integrations call asks only where the crewmate's own tool would ask
   it("names the tool's call exactly where the tool makes it at once, explains a path no host takes, asks for the rest, and never sends", async () => {
     let cases = 0;
     let made = 0;
+    const off = await (await oneCard()).integrations
+      .forTask("task-1")
+      .call("GitHub", "write", CALLS["a removal"], undefined, REASON);
+    expect(off.text).toContain("GitHub's action delete_comment is off.");
     for (const [caller, expected] of Object.entries(TASKS))
       for (const crew of MODES) {
         const viaCall = await worldOf(crew);
@@ -272,6 +283,13 @@ describe("an integrations call asks only where the crewmate's own tool would ask
           cases++;
           const named = expected.named.includes(kind);
           const explained = expected.explained.includes(kind);
+          if (UNREADABLE.includes(kind)) {
+            // A named action reads its input first: no card for a call that could never be sent.
+            expect(answer.refused, label).toBe("invalid");
+            expect(reached(viaCall, before), label).toEqual([]);
+            expect(viaCall.presented, label).toHaveLength(cards);
+            continue;
+          }
           expect(answer.refused, label).toBe("refused");
           expect(reached(viaCall, before), label).toEqual([]);
           expect(viaCall.presented.length - cards, label).toBe(named || explained ? 0 : 1);

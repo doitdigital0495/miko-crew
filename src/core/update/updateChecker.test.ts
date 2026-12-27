@@ -38,8 +38,6 @@ import { UpdateInstallProblem } from "./updateDownload";
 import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
 import type { WindowsInstallPlan } from "./windowsInstall";
 
-// A Windows copy's read of the download server's builds file.
-const windowsBuildsUrl = `${publicBuildsUrl}?system=windows`;
 const TARGETS_URL =
   "https://raw.githubusercontent.com/infinitary-labs/homebrew-tap/HEAD/infinitary-updates.json";
 const RELEASES_URL =
@@ -527,7 +525,7 @@ describe("the installed app's checker", () => {
       upgradeCommand: "",
     });
     expect(status.install).toBeUndefined();
-    expect(requests).toEqual([windowsBuildsUrl]);
+    expect(requests).toEqual([publicBuildsUrl]);
     expect(await updates.install()).toEqual({
       ok: false,
       problem: "There is no update this app can install itself.",
@@ -892,10 +890,8 @@ describe("the update check's active mark", () => {
     ]);
   });
 
-  // INF-14569's answer, piece 1 ("Start counting Windows"): a packaged
-  // Windows copy reads the same builds file as Linux, so its read names its
-  // system and the download server counts it apart.
-  it("marks a Windows copy's first answered read of the builds file, named as Windows, and no later one", async () => {
+  // Held (`WINDOWS_SENDS_MARK`): PRIVACY.md says a Windows copy sends no mark.
+  it("sends no mark from a Windows copy, which reads the builds file as before", async () => {
     const sent: Sent[] = [];
     let builds: () => Response | Error = () => new Error("offline");
     const updates = createInstalledUpdateChecker({
@@ -918,11 +914,11 @@ describe("the update check's active mark", () => {
     builds = answered;
     await updates.checkNow();
     await updates.checkNow();
+    // No fallback to the tap: the offline read sends nothing else (docs/alpha.md).
     expect(sent).toEqual([
-      { url: windowsBuildsUrl, mark: "day, month" },
-      { url: BUILDS_URL, mark: null },
-      { url: windowsBuildsUrl, mark: "day, month" },
-      { url: windowsBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
     ]);
   });
 

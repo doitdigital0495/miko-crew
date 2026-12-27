@@ -34,7 +34,7 @@ Cette page fait la même installation à la main, avec des commandes.
   Si vous y avez déjà configuré un second, voir [Si votre autre ordinateur a déjà un second](#if-your-other-computer-already-has-a-first-mate).
 - **Un abonnement d’IA.**
   Vous vous y connectez depuis votre autre ordinateur, à la fin.
-  Vous pouvez installer Claude Code depuis votre autre ordinateur dans Réglages → Intelligence.
+  Si vous utilisez Claude, installez d’abord Claude Code sur l’ordinateur sans écran.
 
 ## 1. Installer Miko Crew {#1-install-miko-crew}
 
@@ -71,9 +71,7 @@ Pour qu’il continue de s’exécuter après votre déconnexion, et qu’il dé
 sudo loginctl enable-linger <your account>
 ```
 
-Après la connexion, vous trouverez aussi cette commande dans **Réglages → Appareils** si l’ordinateur a encore besoin d’une autorisation pour démarrer avant votre connexion.
-Choisissez **Exécuter via SSH** pour l’exécuter depuis votre fenêtre avec votre propre clé SSH.
-
+Exécutez cette ligne si elle apparaît.
 Pour vérifier que Miko Crew s’exécute, utilisez `infinitary status`.
 
 Si Miko Crew indique qu’il a besoin de Xvfb, installez Xvfb avec les logiciels de votre système, puis exécutez de nouveau la commande.
@@ -147,9 +145,7 @@ Vous vous reconnectez là-bas à vos abonnements, et les [Secrets](/fr/secrets/)
 Installez le nouveau paquet de la même façon qu’à l’étape 1.
 Miko Crew y remarque la nouvelle version, s’arrête et redémarre dessus de lui-même.
 
-Pour autoriser les mises à jour sans mot de passe d’un paquet Ubuntu ou Fedora, choisissez **Exécuter via SSH** à côté de la commande sur la ligne de mise à jour de l’ordinateur de votre second.
-Vérifiez le compte, l’adresse et la commande, puis saisissez le mot de passe administrateur et choisissez **Exécuter la commande**.
-Vous pouvez aussi exécuter cette commande une fois sur cet ordinateur :
+Pour mettre à jour un paquet Ubuntu ou Fedora depuis votre autre ordinateur sans mot de passe, exécutez ceci une fois là-bas :
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

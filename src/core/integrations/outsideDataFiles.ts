@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
+import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import {
   fenceMarks,
   JsonLineScrub,
@@ -20,6 +21,7 @@ import {
   scrubText,
   scrubValue,
 } from "../storage/outsideDataScrub";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 
 /**
  * The files a saved conversation is kept in, and replacing what is due in
@@ -34,7 +36,17 @@ import {
  * client's from a background command; anything else (a picture) has no words
  * to find.
  */
-const TEXT_FILES = new Set([".jsonl", ".json", ".txt", ".md", ".log", ".output"]);
+const TEXT_FILES = new Set([
+  ".jsonl",
+  ".json",
+  ".txt",
+  ".md",
+  ".log",
+  ...(WIDER_OUTSIDE_DELETION ? [".output"] : []),
+]);
+
+/** The size a file read whole could not have: one this large was left as it was. */
+const WHOLE_READ_LIMIT = 2 ** 31;
 
 /** The Claude client's session id, as the app's copies are named (`SessionRecordStore`). */
 const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
@@ -85,16 +97,16 @@ export async function removeSavedFiles(
  * computer keeps a Claude client's files.
  */
 export function conversationFiles(
-  conversation: { dir: string; token?: string },
+  conversation: { dir: string; token?: string; cwd?: string },
   claude: ClaudeFiles | undefined,
 ): string[] {
-  const { dir, token } = conversation;
+  const { dir, token, cwd } = conversation;
   const files = textFilesUnder(dir);
   if (token?.endsWith(".jsonl") && !files.includes(token) && isFile(token)) files.push(token);
   if (!claude) return files;
   const ids = new Set(sessionIdsIn(dir));
   if (token && SESSION_ID.test(token)) ids.add(token);
-  for (const id of ids) files.push(...claude.filesOf(id));
+  for (const id of ids) files.push(...claude.filesOf(id, cwd));
   return files;
 }
 
@@ -109,7 +121,10 @@ export function conversationFiles(
  * thousands of project folders, and a first mate keeps a hundred sessions.
  */
 export class ClaudeFiles {
-  private constructor(private readonly index: ReadonlyMap<string, readonly string[]>) {}
+  private constructor(
+    private readonly index: ReadonlyMap<string, readonly string[]>,
+    private readonly configDirs: readonly string[],
+  ) {}
 
   static async list(configDirs: readonly string[]): Promise<ClaudeFiles> {
     const index = new Map<string, string[]>();
@@ -123,14 +138,29 @@ export class ClaudeFiles {
         }
       }
     }
-    return new ClaudeFiles(index);
+    return new ClaudeFiles(index, configDirs);
   }
 
-  filesOf(sessionId: string): string[] {
-    return (this.index.get(sessionId) ?? []).flatMap((transcript) => [
+  /**
+   * Every copy of a session, or, given its working folder while the switch is
+   * off, the one copy each login folder's lookup finds (`locateClaudeTranscript`).
+   */
+  filesOf(sessionId: string, cwd?: string): string[] {
+    return this.locate(sessionId, cwd).flatMap((transcript) => [
       transcript,
       ...textFilesUnder(join(dirname(transcript), sessionId)),
     ]);
+  }
+
+  private locate(sessionId: string, cwd: string | undefined): readonly string[] {
+    const found = this.index.get(sessionId) ?? [];
+    if (WIDER_OUTSIDE_DELETION || cwd === undefined) return found;
+    return this.configDirs.flatMap((configDir) => {
+      const projects = join(configDir, "projects");
+      const inFolder = found.filter((file) => dirname(dirname(file)) === projects);
+      const own = join(projects, encodeClaudeProjectDir(cwd), `${sessionId}.jsonl`);
+      return (inFolder.includes(own) ? own : inFolder[0]) ?? [];
+    });
   }
 }
 
@@ -349,6 +379,7 @@ async function readFor(
 ): Promise<DueFile | undefined> {
   const facts = await unlessGone(stat(file));
   if (!facts || (since !== undefined && facts.mtimeMs < since)) return undefined;
+  if (!WIDER_OUTSIDE_DELETION && facts.size >= WHOLE_READ_LIMIT) return undefined;
   const source = await unlessGone(open(file));
   if (!source) return undefined;
   try {

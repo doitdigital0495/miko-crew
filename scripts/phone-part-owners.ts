@@ -147,7 +147,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+CardPresentation.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Changes.swift",
-    "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/ReadOnlySession+Intents.swift",
     // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneCardDrafts.swift",
     "ios/MikoCrew/MikoCrewKit/Sources/MikoCrewKit/PhoneDraftSync.swift",

@@ -8,6 +8,7 @@ import { contractChange, listsChange } from "../connection/contractChanges";
 import { type OutsideDue, READ_HOUR_MS, type SetAsideOutside } from "../integrations";
 import type { WorkDevices } from "../placed/workDevices";
 import type { TaskRecord } from "../storage/taskRecords";
+import { TaskService } from "../tasks/taskService";
 import { SetAsideWords } from "./outsideWordsSetAside";
 import type { ClaudeClient } from "./setAsideRecords";
 import { removeSetAsideSignIns } from "./setAsideTasks";
@@ -107,9 +108,9 @@ export class SetAsideEverywhere implements SetAsideOutside {
 }
 
 /**
- * The task folders set aside, as the home cleans them: the sign-ins of those
- * here go now, since a move or join sets folders aside only around a start,
- * and the words from outside of every place at the outside-data pass.
+ * The task folders set aside, as the home cleans them: the sign-in links of closed
+ * tasks' folders here go now, since a move or join sets folders aside only
+ * around a start, and the words from outside of every place at the outside-data pass.
  */
 export function homeSetAsideWords(
   homeData: string,
@@ -117,10 +118,13 @@ export function homeSetAsideWords(
   devices: { list(): readonly Pick<DeviceView, "id" | "kind">[] },
   now: () => number,
   client: Omit<ClaudeClient, "cleansHere" | "firstMateHere">,
-  task: (taskId: string) => Pick<TaskRecord, "deviceId"> | undefined,
+  task: (taskId: string) => Pick<TaskRecord, "deviceId" | "status"> | undefined,
 ): SetAsideOutside {
   const log = (line: string) => console.warn(`[infinitary] ${line}`);
-  void removeSetAsideSignIns(homeData);
+  void removeSetAsideSignIns(homeData, (taskId) => {
+    const record = task(taskId);
+    return record !== undefined && TaskService.isClosed(record);
+  });
   const computers = () =>
     devices
       .list()

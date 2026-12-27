@@ -16,13 +16,13 @@ Cada ajuste es un interruptor: `true` desactiva su parte, y `false`, o dejarlo f
 | `disableBrowser` | El navegador de la tripulación. Ninguna tarea abre una página web en un navegador propio, y una tarea no tiene la pestaña **Navegador**. Un navegador ya abierto se cierra. |
 | `disableRemoteAccess` | Toda conexión desde o hacia otro dispositivo. Los teléfonos, las tabletas y las demás computadoras no pueden vincularse ni conectarse, y se detienen el Tailscale integrado, las conexiones por SSH, las copias del primer oficial guardadas en otra computadora y las notificaciones al teléfono. Solo la ventana y la línea de comandos de la computadora administrada llegan a su primer oficial. |
 | `disableDiagnostics` | Los Diagnósticos. Miko Crew no guarda ni envía Diagnósticos desde la computadora administrada ni desde los teléfonos vinculados a ella, y olvida su ID de instalación y los eventos que esperan para enviarse. |
-| `disableCardSharing` | Compartir tarjetas como enlaces. Ninguna tarjeta ofrece **Compartir**, y los enlaces abiertos siguen listados en Configuración para copiarlos o terminarlos. |
+| `disableCardSharing` | Compartir tarjetas como enlace, algo que Miko Crew no ofrece. |
 | `disableUsageConnection` | Los informes de uso propios de la persona. No se puede agregar ni editar ninguna conexión de informes en Configuración, y una ya guardada no envía nada, mientras **Quitar** se sigue ofreciendo. Una configuración de informes de la empresa en los ajustes administrados de Claude Code no es esta conexión y sigue informando. |
 | `disableSecretsWithoutAsking` | **Siempre permitida** para los secretos guardados. Configuración → **Secretos** muestra la opción desactivada, la tarjeta de un secreto no ofrece **Permitir siempre**, y cada secreto en Siempre permitida vuelve a preguntar antes de cada uso. La opción sigue guardada y vuelve a aplicarse cuando se levanta la política. |
 
 Cada computadora lee su propia directiva.
 Cuando una tarea se ejecuta en otra de las computadoras de la persona, sigue la más estricta de las directivas de las dos computadoras, así que una directiva en la computadora donde vive el primer oficial también rige el trabajo que envía a otro lugar.
-Los Diagnósticos, la conexión de informes de uso y las tarjetas compartidas solo envían desde la computadora donde vive el primer oficial, así que `disableDiagnostics`, `disableUsageConnection` y `disableCardSharing` se aplican ahí.
+Los Diagnósticos y la conexión de informes de uso solo envían desde la computadora donde vive el primer oficial, así que `disableDiagnostics` y `disableUsageConnection` se aplican ahí.
 Secretos también decide cada uso en esa computadora, así que `disableSecretsWithoutAsking` se aplica ahí.
 
 Una versión de Miko Crew que no conoce una clave la muestra en Configuración y no desactiva nada por ella.
@@ -80,7 +80,6 @@ Cada persona elige **Acciones de la tripulación** en Configuración → **Gener
 
 Leer archivos, y editar dentro de la copia del proyecto propia del tripulante, se ejecutan en todos los modos.
 El modo rige para cada modelo que usa la tripulación, sea cual sea el proveedor que lo ejecuta.
-Las llamadas de una integración y las escrituras en GitHub se someten al modo dentro de la propia comprobación de consentimiento de la app: sus lecturas se ejecutan en todos los modos, con **Revisión automática** el revisor comprueba cada cambio o envío antes de que un sí anterior lo deje pasar, y con **Preguntar antes** cada cambio o envío se ejecuta solo tras el sí de la persona en su propia tarjeta, una vez.
 En todos los modos, una tarea que entrega su trabajo sigue escribiendo en su propio proyecto en GitHub sin tarjeta y sin revisión.
 
 Mientras ningún lugar establezca `allowedApprovalModes`, todos los modos están permitidos y **Acceso total** es el predeterminado.
@@ -446,7 +445,6 @@ Configuración → **General** muestra **Establecido por tu organización**, sol
 Nada ahí se puede cambiar en la app.
 Un lugar que no se puede leer, y las claves o valores que esta versión no conoce, tienen cada uno una fila propia.
 La fila de un lugar que no se puede leer también dice por qué, como no recibir respuesta en 10 segundos o una clave cuyo valor es del tipo equivocado, y desde cuándo.
-Cuando un perfil o una clave del registro que ya se leyó una vez no responde en 10 segundos, su última lectura sigue aplicándose hasta 60 segundos, y una fila dice desde cuándo no responde y hasta cuándo se aplica esa lectura; después cuenta como un lugar que no se puede leer.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Configuración, General, con Establecido por tu organización entre Restablecer Miko Crew y Compartir: Navegadores de tareas y Conexiones desde otros dispositivos indican Desactivado, desde el perfil de configuración." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Configuración, General, con Establecido por tu organización entre Restablecer Miko Crew y Compartir: Navegadores de tareas y Conexiones desde otros dispositivos indican Desactivado, desde el perfil de configuración." width="984" height="492" />

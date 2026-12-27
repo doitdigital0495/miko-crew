@@ -34,7 +34,7 @@ This page does the same setup by hand, with commands.
   If you already set up a first mate there, see [If your other computer already has a first mate](#if-your-other-computer-already-has-a-first-mate).
 - **An AI subscription.**
   You sign in to it from your other computer at the end.
-  You can install Claude Code from your other computer in Settings → Intelligence.
+  If you use Claude, install Claude Code on the computer with no screen first.
 
 ## 1. Install Miko Crew
 
@@ -71,9 +71,7 @@ To keep it running after you log out, and to start it whenever the computer star
 sudo loginctl enable-linger <your account>
 ```
 
-Once you connect, you can also find this command in **Settings → Devices** if the computer still needs permission to start before you log in.
-Choose **Run over SSH** to run it from your window with your own SSH key.
-
+Run that line if it appears.
 To check that Miko Crew runs, use `infinitary status`.
 
 If Miko Crew says it needs Xvfb, install Xvfb with your system's software, then run the command again.
@@ -147,9 +145,7 @@ You sign in again there to your subscriptions, and [Secrets](/secrets/) stay on 
 Install the new package the same way as in step 1.
 Miko Crew there notices the new version, stops, and starts again on it by itself.
 
-To allow password-free updates for an Ubuntu or Fedora package, choose **Run over SSH** beside the command on your first mate’s update row.
-Review the account, address and command, then enter the administrator password and choose **Run command**.
-You can also run this once on that computer:
+To update an Ubuntu or Fedora package from your other computer with no password, run this once there:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

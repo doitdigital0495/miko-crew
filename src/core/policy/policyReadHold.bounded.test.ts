@@ -2,7 +2,11 @@ import { isDeepStrictEqual } from "node:util";
 import { type ManagedPolicy, type PolicySource, UNMANAGED } from "@shared/managedPolicy";
 import { afterEach, expect, it, vi } from "vitest";
 import { TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
-import { ManagedPolicyOwner, POLICY_HOLD_MS } from "./managedPolicy";
+import {
+  UPSTREAM_POLICY_HOLD_MS as HOLD_MS,
+  ManagedPolicyOwner,
+  POLICY_HOLD_MS,
+} from "./managedPolicy";
 import { POLICY_REGISTRY_KEY, type PolicyIo, type PolicyPlaces } from "./readPolicy";
 
 // INF-15837's approved plan, part policy-read-hold (#2124): a source whose
@@ -94,7 +98,7 @@ function windowsPc() {
       if (asked === MACHINE_POLICIES)
         return after(
           ANSWER_MS,
-          listing(MACHINE_POLICIES, keyThere ? ["Microsoft", "Miko Crew"] : ["Microsoft"]),
+          listing(MACHINE_POLICIES, keyThere ? ["Microsoft", "Infinitary"] : ["Microsoft"]),
         );
       if (asked === USER_POLICIES) return after(ANSWER_MS, listing(USER_POLICIES, ["Microsoft"]));
       const values =
@@ -148,7 +152,7 @@ function expectedSource(place: Place, state: Expected): unknown[] {
       ...(state.kind === "held"
         ? {
             notAnsweringSince: new Date(state.since).toISOString(),
-            heldUntil: new Date(state.since + POLICY_HOLD_MS).toISOString(),
+            heldUntil: new Date(state.since + HOLD_MS).toISOString(),
           }
         : {}),
     },
@@ -165,7 +169,7 @@ function ruleAt(place: Place, reads: { outcome: Outcome; end: number }[], at: nu
   let state: Expected = { kind: "none" };
   let answered: number | null = null;
   const expire = (until: number) => {
-    if (state.kind === "held" && state.since + POLICY_HOLD_MS <= until) {
+    if (state.kind === "held" && state.since + HOLD_MS <= until) {
       state = { kind: "unreadable", why: "no-answer" };
       answered = null;
     }
@@ -214,10 +218,14 @@ function everyRun(): Run[] {
   return runs;
 }
 
-async function drive(run: Run) {
+/** `holdMs` lifts the hold the app keeps, to check the rule as upstream has it. */
+async function drive(run: Run, holdMs: number | null = HOLD_MS) {
   vi.useFakeTimers({ now: Date.parse("2026-12-19T22:00:00.000Z") });
   const { pc, io } = windowsPc();
-  const owner = new ManagedPolicyOwner(PLACES, io, UNMANAGED);
+  const owner = new ManagedPolicyOwner(PLACES, io, UNMANAGED, {
+    userAgent: "MikoCrew",
+    ...(holdMs === null ? {} : { holdMs }),
+  });
   const published: { at: number; policy: ManagedPolicy }[] = [];
   owner.subscribe((policy) => published.push({ at: Date.now(), policy }));
   const reads: { outcome: Outcome; end: number }[] = [];
@@ -245,7 +253,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it(`applies a silent source's last reading no more than ${POLICY_HOLD_MS / 1000} s, never one from before the start or after a refusal, in every run of up to ${MAX_READS} reads`, async () => {
+it(`applies a silent source's last reading no more than ${HOLD_MS / 1000} s, never one from before the start or after a refusal, in every run of up to ${MAX_READS} reads`, async () => {
   const runs = everyRun();
   // 4 + 4·4·2 + 4·(4·2)² + 4·(4·2)³ runs.
   expect(runs).toHaveLength(2340);
@@ -257,7 +265,7 @@ it(`applies a silent source's last reading no more than ${POLICY_HOLD_MS / 1000}
     const moments = new Set<number>([end]);
     for (const read of reads) {
       moments.add(read.end);
-      moments.add(read.end + POLICY_HOLD_MS);
+      moments.add(read.end + HOLD_MS);
     }
     for (const { at } of published) moments.add(at);
     for (const at of [...moments].sort((a, b) => a - b)) {
@@ -273,3 +281,13 @@ it(`applies a silent source's last reading no more than ${POLICY_HOLD_MS / 1000}
   }
   expect(wrong.slice(0, 3)).toEqual([]);
 }, 600_000);
+
+it("keeps no silent source's last reading as the app has it", async () => {
+  expect(POLICY_HOLD_MS).toBe(0);
+  // An answered read, then one that gets no answer. `null` takes the app's own hold.
+  const { published } = await drive({ outcomes: ["answer", "no answer"], gaps: [5_000] }, null);
+  expect(published.at(-1)?.policy.sources.map((source) => source.state)).toContain("unreadable");
+  expect(published.flatMap((each) => each.policy.sources).filter((each) => each.heldUntil)).toEqual(
+    [],
+  );
+});

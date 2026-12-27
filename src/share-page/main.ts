@@ -1,3 +1,4 @@
+import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { isInsideOpenFence } from "@shared/enterKeys";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { formatNumber, formatTime } from "@shared/i18n/format";
@@ -218,7 +219,7 @@ function footer(onReport: (() => void) | undefined, author?: string): HTMLElemen
       { class: "made" },
       el(
         "a",
-        { href: "https://getinfinitary.com/", target: "_blank", rel: "noopener noreferrer" },
+        { href: BRAND_REPOSITORY_PAGE, target: "_blank", rel: "noopener noreferrer" },
         m.shareMadeWith(),
       ),
     ),

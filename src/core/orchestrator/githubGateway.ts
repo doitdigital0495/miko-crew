@@ -66,7 +66,6 @@ import {
   standingYes,
 } from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
-import { namesProjectById } from "./gatewayHostPaths";
 import {
   accountAskFields,
   accountField,
@@ -87,7 +86,7 @@ import {
 } from "./keptWriteYes";
 import { routeWorkingBranches } from "./protectedBranches";
 import { projectReadHeld, publicProjectRead } from "./readerPublicReads";
-import { KIND_REST, SentWrites, startsAnyRun, startsRun } from "./sentWrites";
+import { KIND_REST, namesProjectById, SentWrites, startsAnyRun, startsRun } from "./sentWrites";
 
 /** Thrown before a release file is sent, so an ask records it as nothing sent. */
 const FILE_CHANGED_BEFORE_SEND = "The file changed before it was sent.";

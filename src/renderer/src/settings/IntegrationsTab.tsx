@@ -32,7 +32,7 @@ import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import type { ThisMac } from "@shared/thisMac";
-import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
+import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME, X_OFFERED } from "@shared/x";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
@@ -620,6 +620,7 @@ export function IntegrationsTab(
   useEffect(() => {
     if (!xArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
+    if (!X_OFFERED) return;
     const name = new URLSearchParams(xArrival.slice("x".length)).get("name");
     openXSetup(name ? { name } : {});
   }, [xArrival, loaded, openXSetup]);
@@ -1295,7 +1296,7 @@ export function IntegrationsTab(
     view.addable.find((entry) => entry.kind === "bank")?.client?.kept === true ||
     view.integrations.some((row) => row.kind === "bank" && row.client?.kept === true);
   const onePasswordConnected = view.integrations.some((row) => row.kind === "onepassword");
-  const xOffered = !isView(thisMac) || thisMac.xIntegration === true;
+  const xOffered = X_OFFERED && (!isView(thisMac) || thisMac.xIntegration === true);
   const connectionsFootOpen =
     connectionKinds.length > 0 ||
     !onePasswordConnected ||
@@ -1658,9 +1659,8 @@ export function IntegrationsTab(
               <XSetup
                 key={mcpForm.current}
                 name={xSetup.name}
-                kept={view.integrations
-                  .filter((row) => row.kind === "mcp" && row.runs && isXAddress(row.runs))
-                  .map((row) => ({ id: row.id, name: row.name }))}
+                // No other row's app is offered again: the sign-in refuses it (C7).
+                kept={[]}
                 attempts={!isView(thisMac) || thisMac.signInAttempts === true}
                 waiting={formWait}
                 onSigningIn={formSigningIn}

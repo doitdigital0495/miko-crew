@@ -14,6 +14,14 @@ import { DecisionStore } from "../storage/decisionStore";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 
+// The setup files load some modules that read the switch before this file's stand-in for it.
+vi.hoisted(() => vi.resetModules());
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 fakeClockEachTest();
 
 const FIXES =

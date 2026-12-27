@@ -279,6 +279,11 @@ export class PiRollingSession implements ModelSession {
     return this.writer;
   }
 
+  /** The entries Pi holds in memory, for the memory reading. */
+  heldEntries(): readonly unknown[] {
+    return this.session.sessionManager.getEntries();
+  }
+
   subscribe(listener: (event: SessionEvent) => void): () => void {
     const translate = piSessionEvents(
       this.options.owner,

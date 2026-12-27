@@ -10,6 +10,6 @@ Widżet na ekranie głównym pokazuje, co na ciebie czeka. Przytrzymaj ikonę ap
 
 Twoja praca pozostaje twoja. Twoje wiadomości i odpowiedzi trafiają wyłącznie na twój własny komputer, przez szyfrowane połączenie, które ufa tylko kluczowi twojego komputera. Aby karty z twojego komputera docierały do ciebie także wtedy, gdy aplikacja jest zamknięta, telefon rejestruje się też w przekaźniku powiadomień Miko Crew, który przekazuje zapieczętowane karty, których nie może odczytać. Aplikacja niczego nie wysyła dostawcom AI, nie wymaga konta i nie wyświetla reklam.
 
-Jak zacząć: zainstaluj Miko Crew na komputerze Mac albo komputerze z systemem Windows lub Linux ze strony getinfinitary.com, a następnie otwórz Ustawienia, Urządzenia, Telefon i zeskanuj kod tą aplikacją.
+Jak zacząć: zainstaluj Miko Crew na komputerze Mac albo komputerze z systemem Windows lub Linux ze strony github.com/doitdigital0495/miko-crew/releases, a następnie otwórz Ustawienia, Urządzenia, Telefon i zeskanuj kod tą aplikacją.
 
 Nie masz jeszcze komputera? Stuknij „Rozejrzyj się po przykładzie”, aby wypróbować aplikację na zmyślonej pracy.

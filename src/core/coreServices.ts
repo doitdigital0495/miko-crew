@@ -58,8 +58,8 @@ import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
-import type { OnePasswordBinding } from "./integrations/providers/onepassword/onepasswordIntegration";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
+import type { OnePasswordBinding } from "./integrations/providers/onepassword/onepasswordIntegration";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
 import type { ServedModels } from "./models/servedModels";
@@ -545,6 +545,12 @@ export type CoreServices = {
   checkModels?: (accountId: string) => Promise<ModelCheck>;
   settings: SettingsStore;
   dictation: ComputerDictation;
+  /**
+   * The Notifications switch changed (Settings -> General): a phone
+   * withdrawal held while it was off goes (docs/phone-push.md, "Withdrawals").
+   * Absent in a helper or test.
+   */
+  notificationsSwitched?: () => void;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */

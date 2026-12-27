@@ -1,4 +1,3 @@
-import * as m from "@shared/i18n/messages.generated";
 import {
   SECRET_APPROVAL_CARD_WORDS,
   SECRET_ROWS_WORDS,
@@ -13,8 +12,9 @@ import {
   type SecretAsk,
   secretStillWaiting,
 } from "./approvalCard";
-import { allowingKeys } from "./keptDecisions";
+import { allowingKeys, exactRunRules } from "./keptDecisions";
 import { inPressTurn } from "./pressTurns";
+import type { SecretPrompting } from "./prompts";
 import type { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 
@@ -40,11 +40,10 @@ export function answersForRows(context: {
   rows: readonly string[];
   ask: (request: string) => SecretAsk & { operation: string; operations?: readonly string[] };
   now: () => number;
-  /** Says a line in the status line; null clears it. */
-  say: (message: string | null) => void;
+  /** Says a line in the status line. */
+  say: (message: string) => void;
   settle: (message?: string) => Promise<void>;
-  /** Draws the card again with only Not now and `message`, while an allow is being answered. */
-  pressing: (message: string) => Promise<void>;
+  prompting: SecretPrompting;
   offers: { where: CardAllowsWhere; forTask: boolean; always: boolean };
 }): {
   label: string;
@@ -53,19 +52,9 @@ export function answersForRows(context: {
 }[] {
   const { owner, rows } = context;
   const words = SECRET_APPROVAL_CARD_WORDS;
-  /** What the press being answered has said and drawn, so its end clears only what is left. */
-  let press: { said: boolean; settled: boolean } | undefined;
-  const settle = async (message?: string) => {
-    if (press) press.settled = true;
-    await context.settle(message);
-  };
-  const tell = (message: string) => {
-    if (press) press.said = true;
-    context.say(message);
-  };
   const say = async (message: string) => {
-    tell(message);
-    await settle(message);
+    context.say(message);
+    await context.settle(message);
   };
   /**
    * The listed rows a click allows and refuses, or undefined when it reads a
@@ -88,8 +77,8 @@ export function answersForRows(context: {
     if (rows.some((request) => owner.requests.status(request)?.state === "waiting")) {
       const message = await secretStillWaiting(owner.protected);
       if (message) await say(message);
-      else await settle();
-    } else await settle();
+      else await context.settle();
+    } else await context.settle();
   };
   const answer = async (kind: "once" | "task" | "always", picked: Picked) => {
     if ((await owner.protected.status()) !== "available") {
@@ -112,33 +101,41 @@ export function answersForRows(context: {
     if (kind === "always") {
       const authority = owner.protected.authority();
       if (!authority) return;
-      // Every secret a ticked row names is set to Always allowed, and their
-      // Ask rules go, as on a card of one use; no exact-run decision is saved.
-      const refs = new Set(
-        ticked.flatMap(({ request }) =>
-          (owner.protected.describe(request)?.secrets ?? []).map((one) => one.ref),
-        ),
-      );
+      const answered = ticked.map(({ request }) => ({
+        ask: context.ask(request),
+        refs: (owner.protected.describe(request)?.secrets ?? []).map((one) => one.ref),
+      }));
+      if (answered.some(({ ask }) => !ask.operation)) return;
       const metadata = await owner.protected.metadata();
-      proposal = owner.protected.proposeAuthority(allowingKeys(authority, [...refs], metadata));
+      proposal = owner.protected.proposeAuthority(
+        owner.protected.widerApprovals
+          ? allowingKeys(authority, [...new Set(answered.flatMap(({ refs }) => refs))], metadata)
+          : exactRunRules(authority, answered, metadata),
+      );
       if (!proposal) return;
     }
     const count = ticked.length;
-    const proofs = await owner.protected.confirmUses(
-      ticked,
-      kind === "task" ? "task" : "once",
-      {
-        reason:
-          kind === "always"
-            ? SECRET_ROWS_WORDS.confirmAlways(count)
-            : kind === "task"
-              ? SECRET_ROWS_WORDS.confirmTask(count)
-              : SECRET_ROWS_WORDS.confirmOnce(count),
-        asked: () => ticked.some(({ request }) => owner.requests.pending(request) !== undefined),
-      },
-      proposal
-        ? { digest: proposal.digest, expires: context.now() + SECRET_REQUEST_LIFETIME_MS }
-        : undefined,
+    const proofs = await context.prompting(
+      ticked.map(({ request }) => request),
+      (signal) =>
+        owner.protected.confirmUses(
+          ticked,
+          kind === "task" ? "task" : "once",
+          {
+            reason:
+              kind === "always"
+                ? SECRET_ROWS_WORDS.confirmAlways(count)
+                : kind === "task"
+                  ? SECRET_ROWS_WORDS.confirmTask(count)
+                  : SECRET_ROWS_WORDS.confirmOnce(count),
+            asked: () =>
+              ticked.some(({ request }) => owner.requests.pending(request) !== undefined),
+            signal,
+          },
+          proposal
+            ? { digest: proposal.digest, expires: context.now() + SECRET_REQUEST_LIFETIME_MS }
+            : undefined,
+        ),
     );
     if (!proofs) {
       await stillWaiting();
@@ -165,11 +162,9 @@ export function answersForRows(context: {
     const ran = (request: string) =>
       began.has(request) && owner.requests.status(request)?.state !== "invalidated";
     if (proposal && proofs.authority && ticked.every(({ request }) => ran(request)))
-      tell(await saveDecision(owner.protected, proposal.authority, proofs.authority));
+      context.say(await saveDecision(owner.protected, proposal.authority, proofs.authority));
     await stillWaiting();
   };
-  // Only an allow this computer confirms shows a prompt here.
-  const prompts = context.offers.where === "here";
   const allow =
     (kind: "once" | "task" | "always") => async (_proof?: unknown, answers?: RowAnswers) => {
       // `CardActions` refuses such a click before it reaches here; this keeps
@@ -179,20 +174,7 @@ export function answersForRows(context: {
         await context.settle();
         return;
       }
-      press = { said: false, settled: false };
-      try {
-        if (prompts) {
-          context.say(m.secretsApprovalPromptOpen());
-          await context.pressing(m.secretsApprovalPromptOpen());
-        }
-        await inPressTurn(owner.protected, () => answer(kind, picked));
-      } finally {
-        const { said, settled } = press;
-        press = undefined;
-        if (prompts && !said) context.say(null);
-        // An allow that ended without drawing the card again leaves the card it pressed on with only Not now.
-        if (prompts && !settled) await context.settle();
-      }
+      await inPressTurn(owner.protected, () => answer(kind, picked));
     };
   const deny = async () => {
     for (const request of rows)

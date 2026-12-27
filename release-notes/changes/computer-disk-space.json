@@ -15,7 +15,7 @@
       "kind": "fix",
       "area": "devices",
       "title": "Panels on your phone follow the app’s language",
-      "body": "On iPhone, iPad and Android, panel controls and text direction now follow the app’s language. On Android, cards and share previews also use the app’s language when your phone’s first language or regional setting differs.",
+      "body": "On iPhone, iPad and Android, panel controls and text direction now follow the app’s language. On Android, cards also use the app’s language when your phone’s first language or regional setting differs.",
       "noPicture": "The correction applies to existing controls and app wording across languages, not to a new screen.",
       "noDocsSite": "This restores the app’s existing language preference without adding a setting or changing how to use it.",
       "provenance": { "origin": "change" }

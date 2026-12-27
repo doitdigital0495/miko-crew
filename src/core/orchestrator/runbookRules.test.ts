@@ -231,7 +231,9 @@ describe("rules a runbook brings", () => {
     });
     f.clock.now = T0 + 2 * MINUTE;
     f.scheduler.tick(f.clock.now);
-    expect(f.store.get("weekly-review/plan")?.state).toBe("enabled");
+    // Held in Miko Crew: a personal rule changed after the press waits for the person's Resume.
+    expect(f.store.get("weekly-review/plan")?.state).toBe("paused");
+    f.scheduler.resume("weekly-review/plan");
     f.clock.now = T0 + 2 * MINUTE + 60 * MINUTE;
     f.scheduler.tick(f.clock.now);
     // History reads newest first.
@@ -348,6 +350,47 @@ describe("rules a runbook brings", () => {
       spec: { kind: "every", minutes: 30 },
     });
     expect(f.store.get(HEARTBEAT_RULE_ID)?.runbook).toBeUndefined();
+  });
+});
+
+// Held in Miko Crew (`LATER_PERSONAL_RULES_TURN_ON`): only the person's press turns on a rule of
+// a personal runbook's files, and a runbook already on was never pressed for a later one.
+describe("a personal rule added or changed with no press", () => {
+  it("comes paused and unstamped, and the person's Resume turns it on as theirs", () => {
+    const f = fixture();
+    // Written while the app runs: on by default, and nobody pressed anything.
+    f.own(REVIEW, REVIEW_RULES);
+    f.scheduler.keepRunbookRules();
+    for (const id of ["weekly-review/plan", "weekly-review/review"])
+      expect(f.store.get(id)).toMatchObject({ state: "paused", captainRequested: false });
+    f.clock.now = T0 + MINUTE;
+    f.scheduler.tick(f.clock.now);
+    expect(f.scheduler.history("weekly-review/plan")).toEqual([]);
+    // Resume runs a rule that runs as soon as brought from the press.
+    f.scheduler.resume("weekly-review/plan");
+    expect(f.store.get("weekly-review/plan")).toMatchObject({
+      state: "enabled",
+      captainRequested: true,
+      spec: { kind: "once", at: T0 + MINUTE },
+    });
+  });
+
+  it("pauses a rule the runbook's press turned on once its file changes its words", () => {
+    const f = fixture();
+    f.own({ ...REVIEW, startsOff: true }, REVIEW_RULES);
+    f.books.set("weekly-review", true);
+    const id = "weekly-review/review";
+    expect(f.store.get(id)).toMatchObject({ state: "enabled", captainRequested: true });
+    f.own(
+      { ...REVIEW, startsOff: true },
+      { ...REVIEW_RULES, review: { ...REVIEW_RULES.review, md: "Send last week's cards out." } },
+    );
+    f.scheduler.keepRunbookRules();
+    expect(f.store.get(id)).toMatchObject({ state: "paused", captainRequested: false });
+    // Turning the runbook off and on again is a press for what it holds now.
+    f.books.set("weekly-review", false);
+    f.books.set("weekly-review", true);
+    expect(f.store.get(id)).toMatchObject({ state: "enabled", captainRequested: true });
   });
 });
 

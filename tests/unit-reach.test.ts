@@ -825,7 +825,7 @@ describe("local direct unit reach", () => {
         "src/core/secrets/protected.test.ts",
         "src/core/standby/secrets.test.ts",
       ],
-      "src/core/secrets/useCardDrawing.ts": [
+      "src/core/secrets/useOffers.ts": [
         "src/core/secrets/asks.test.ts",
         "src/core/secrets/settings.test.ts",
       ],
@@ -852,7 +852,7 @@ describe("local direct unit reach", () => {
   it("selects a test split out of a file wherever that file is selected", () => {
     const whole = "src/core/helper/helper.test.ts";
     const part = "src/core/helper/helper.sshConnection.test.ts";
-    const owner = "src/core/devices/pairingSshRecords.ts";
+    const owner = "src/core/devices/pairingRecords.ts";
     expect(directUnitReach([owner], [part], root)).toEqual([]);
     expect(directUnitReach([owner], [whole, part], root)).toEqual([part, whole]);
     expect(directUnitReach([owner, part], [whole, part], root)).toEqual([whole]);
@@ -957,9 +957,9 @@ describe("local direct unit reach", () => {
       "src/core/integrations/providers/mcp/mcpIntegration.ts",
       "src/core/integrations/providers/mcp/signIn.ts",
       "src/core/secrets/programBroker.ts",
-      // The link split out of the binding, and what only the link imports.
-      "src/core/integrations/providers/mcp/mcpLink.ts",
+      // The Outlook calls the binding loads, and what it imports of them itself.
       "src/core/integrations/providers/mcp/outlookGraph.ts",
+      "src/core/integrations/providers/mcp/outlookGraphClient.ts",
     ]) {
       expect(directUnitReach([owner], readers, root)).toEqual(readers);
       expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));

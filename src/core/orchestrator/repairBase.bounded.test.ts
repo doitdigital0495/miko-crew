@@ -64,6 +64,9 @@ vi.mock("../workspace/git", async (importOriginal) => {
   };
 });
 
+// The hold on versions no record names (`unnamedVersions.ts`) is off here: these cases test upstream's rule behind it.
+vi.mock("./unnamedVersions", () => ({ APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS: true }));
+
 // Integration budget (docs/test-cohorts/repair-base-check.md): 972 declarations in one test.
 vi.setConfig({ testTimeout: 85_000 });
 

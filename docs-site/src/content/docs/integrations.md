@@ -254,7 +254,7 @@ A server you added earlier at such an address stays listed, held, until you remo
 The same limit applies to a sign-in page on that computer.
 
 Your organization can also allow only some MCP servers and block some of their tools.
-This covers Notion, Linear, Atlassian, Slack, X and Google too, which connect through MCP servers.
+This covers Notion, Linear, Atlassian, Slack and Google too, which connect through MCP servers.
 A server it does not allow cannot be added, and one you added earlier shows **Blocked by your organization** and does not start, keeping its keys and sign-in, until you remove it or your organization allows it.
 A blocked tool stays listed among its server's actions, marked **Blocked by your organization**, and the crew cannot call it.
 **Settings**, **General** then lists **MCP servers allowed** and **MCP tools blocked** under **Set by your organization**.
@@ -357,36 +357,9 @@ If Rentman adds another way to read one of these kinds of record, the same read 
 Anything else it adds later is under **New in Rentman**: a new change asks you first, and a new delete starts switched off.
 Miko Crew keeps your Rentman sign-in in [Secrets](/secrets/), and every answer reaches your first mate and your crew fenced as untrusted data from outside.
 
-#### X
-
-**X**, beside **Slack**, connects X through an X app you make on X's developer console, since X lets an app like Miko Crew in no other way.
-X charges each call to that developer account's pay-per-use credits, at X's own prices.
-
-1. Press **X**, which opens **Connect X through an app of your own**.
-2. Press **Open X's developer console**, sign in, and create an app used only for Miko Crew, in the **Pay-per-use** package and the **Production** environment.
-3. In the app's sign-in settings, choose **Native App**, give it **Read and write** access, and set its callback address to `http://localhost:47613/callback`; **Copy** copies it.
-4. Buy credits on the console. X charges, for example, $0.005 to read a post, $0.015 to post and $0.20 to post with a link.
-5. Copy the app's **OAuth 2.0 Client ID** into the setup. A Native App has no Client Secret; enter one only for a confidential app.
-6. Press **Connect**, sign in to X in your browser with the account to connect, and press **Authorize app**.
-
-The X row shows the account's @handle.
-Your first mate and crew reach only these X actions: searching posts, reading a post, your mentions, and a person and their posts, which read; and posting and replying, which send.
-X's other tools stay off, direct messages among them: X encrypts them end to end, so your first mate could not read or send them.
-**Allow for this task** and **Always allow here** on a reply cover replies to that one post, and on a new post or an edit only that exact post.
-X lets you reply only to a post that mentions or quotes you.
-An account that posts without your click needs X's **Automated** label.
-X forbids training a foundation model on its posts; what your AI provider trains on is decided by that provider's own terms.
-The setup says these rules and X's prices before **Connect**.
-When your credits run out, the X row says so with **Open X's developer console**, and X's actions do nothing until you buy more.
-When X asks Miko Crew to slow down, that action waits as long as X says before it runs again.
-What your first mate and crew read from X stays in their saved conversations for 30 days; the **Delete X content** row under **Data**, shown while an X row is there, deletes it sooner and leaves Google content alone, and removing an X row deletes it too.
-To connect another X account, press **X** again, keep **The app X uses** picked, and give its row another name.
-Removing an X row forgets its sign-in; X keeps your app's access until you remove it in X's connected apps, which the tab offers to open.
-Your first mate can offer X on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
-
 #### Discord
 
-**Discord**, beside **X**, connects Discord through a bot you make in Discord's Developer Portal, since Discord lets an app like Miko Crew in no other way.
+**Discord**, beside **Slack**, connects Discord through a bot you make in Discord's Developer Portal, since Discord lets an app like Miko Crew in no other way.
 One Discord row covers every server the bot is in.
 
 1. Press **Discord**, which opens **Connect Discord through a bot of your own**.
@@ -429,7 +402,7 @@ For these, register an app of your own on the service's developer site, then con
 Miko Crew keeps the app's secret in [Secrets](/secrets/), and **Sign in again** uses the same app.
 Removing the server forgets the secret too.
 If another program uses port 47613 on the computer where your first mate lives, the form says so; close it and connect again.
-When the address that receives your app's code and secret is on another site than the service's sign-in page, as X's, Box's and Google's are, the form names that site while your browser is open, before you approve the app.
+Miko Crew uses an app of your own only where the service's sign-in page and the address that receives the app's code and secret are on the same site; otherwise the form names both and does not connect.
 
 Your first mate cannot open your browser.
 For a server that asks for a sign-in, it brings you a card with **Open Integrations**, which opens the form already filled in.
@@ -460,19 +433,16 @@ A server with many actions starts with its groups folded under **Find an action*
 
 When your first mate or a crewmate uses an action that asks you, Miko Crew puts up its own approval card.
 The card shows exactly what would run, and the reason it was given.
-A crewmate's change on GitHub, GitLab or Bitbucket that waits for you comes on the same card, under the same choices, whichever way the crewmate made it.
 
 - **Always allow here**, on an add, change or send in one place, runs it, and your first mate, any crewmate and your panels then run the same action in that place without asking, until you remove it in Settings.
   On GitHub, GitLab and Bitbucket the place is one project, for that one action: deleting anything and changing the project itself still ask, and their cards offer no **Always allow**. The same action in another project asks too, and its card offers that project as its own place. Outside a project, the place is the same kind of request to that address, such as creating any repository.
 - **Always allow**, on a read or an action with no place, runs it, and that action then runs without asking until you change it in Settings, replace the connection, or the action changes.
-- **Allow for this task**, on a crewmate's ask, runs it and lets that crewmate run the same action in the same place without asking while its task is open. A task that takes over its work, or tries it again, keeps the same yes.
+- **Allow for this task**, on a crewmate's ask, runs it and lets that crewmate run the same action in the same place without asking until its task closes.
   The card says what the place is, such as a repository on GitHub or the recipients of a message.
   On GitHub, GitLab and Bitbucket the place is one project: the same action anywhere in it is covered, and any other action in it still asks.
 - **Only this time** runs it once.
 - **Not now** runs nothing.
 
-Your **Crew actions** setting comes first. Under **Ask first**, each add, change or send a crewmate asks for waits for you, even where you chose **Always allow** before, and its card offers only **Only this time** and **Not now**; its reads run as before. Under **Automatic review**, the reviewer checks each add, change or send first, and one it stops waits for you on the card.
-A crewmate's read or change on GitHub, GitLab or Bitbucket asks only when its own command there would: what that command does without asking, such as starting its own project's checks, brings up no card in any mode.
 
 When a crewmate asks several times on one connection, the asks share one card, a row each with a ticked **Allow** box.
 Untick a row, and it never runs.
@@ -480,7 +450,7 @@ Putting the card aside leaves its asks waiting.
 
 A crewmate that knows what its job needs can ask once, before it starts.
 Its card, **Allow this task to use GitHub?**, lists each place the job needs on a ticked line, such as creating issues in one project, with deletions marked.
-Untick a line you do not want, then choose **Allow for this task**: nothing runs on the click, and the crewmate's later requests inside the ticked lines run without asking while its task, or a task that takes over its work, is open.
+Untick a line you do not want, then choose **Allow for this task**: nothing runs on the click, and the crewmate's later requests inside the ticked lines run without asking until its task closes.
 Anything else still asks.
 
 A switch in the Decisions settings, **Screen approval requests**, changes that while it is on. When a crewmate's add or change on GitHub, GitLab or Bitbucket would wait for you, and its task already has your **Allow for this task** for the same action in another project, a decision model checks whether the request plainly belongs to that job, such as an issue in a fork the job made. If it does, the request runs once without a card, and the task's record names it. Deleting anything, a project's settings, merging, anything you chose **Not now** for on that task and anything the model is unsure about still ask you, and approval cards name the switch where they say what still asks. It is off until you turn it on.
@@ -526,7 +496,6 @@ An open row lists these marked **tells**.
 - Calendar: **A calendar event changes**.
 - An MCP server that offers it: **A resource changed**.
 - GitHub, GitLab, Bitbucket, Google and an MCP server's read-only tools: **Its answer changes**, for a read you name, such as a GitHub path.
-- X: **Someone mentions you**, from anyone or from one X handle you name.
 - Slack: **Someone replies in a thread**, in a thread you name by its link; **A message is posted in a conversation**, in one you name by its ID or link; and **Someone mentions you**, anywhere or in one conversation, a direct message to you counting as a mention.
 - Discord: **A message is posted in a channel or thread**, in one you name by its ID or link; **A thread or forum post opens**, in a text, announcement or forum channel you name; **Someone mentions you or the bot**, anywhere the bot reads or in one server, a reply to one of the bot's messages counting as a mention; and **You message the bot directly**.
 
@@ -537,10 +506,6 @@ It hears where, who, when and the message's link, never the words; reading the m
 A Discord automation looks every two minutes for a channel's messages and your direct messages to the bot, and every five for threads and mentions.
 The bot's own messages never set it off, but yours do, and for a channel you can also name one member, so that only their messages set it off.
 It hears the server, the channel, the thread, who, when and the message's link, never the words.
-
-An X automation looks every five minutes and is never set off by your own posts, which your first mate's and crew's posts are too.
-It hears who posted, the post's id, when and its link, never the words, and each post it reads spends your X credits.
-When your credits run out or X asks Miko Crew to slow down, it waits and later catches up from where it stopped.
 
 A Gmail automation hears which conversation got new mail within about six minutes of its arrival, and later when several Gmail automations share Google's daily allowance; reading the mail is a step of its own, which Google may ask you about first.
 To hear only some mail, give it search words in Gmail's own form, such as `from:ada@example.com`: only new mail that matches sets it off, and Google does the matching, so nothing reads your mail to decide.

@@ -164,6 +164,7 @@
   "crewmateQueued": "w kolejce",
   "crewmateReport": "Raport",
   "crewmateRoutedAgain": "Modelu {left} nie ma już na żadnym poziomie w Ustawieniach, więc to zadanie używa teraz modelu {model}",
+  "crewmateRunawayRetry": "Twój pierwszy oficer spróbuje ponownie za 15 minut albo gdy wyślesz wiadomość lub naciśniesz „Ponów”.",
   "crewmateRunning": "działa…",
   "crewmateSendsTo": "do członka załogi",
   "crewmateShowCard": "Pokaż kartę",

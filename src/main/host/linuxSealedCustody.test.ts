@@ -199,7 +199,7 @@ describe("a selected Linux credential", () => {
             kind: "value",
             bytes: original,
           });
-          const parent = join(home, ".local", "share", "infinitary-credentials");
+          const parent = join(home, ".local", "share", "mikocrew-credentials");
           const [folder] = await readdir(parent);
           if (!folder) throw new Error("No selected custody");
           const active = join(parent, folder, "active");
@@ -612,10 +612,10 @@ describe("a selected Linux credential", () => {
       home,
       ".local",
       "share",
-      "infinitary-credentials",
-      "infinitary-secrets",
+      "mikocrew-credentials",
+      "miko-crew-secrets",
       "active",
-      "infinitary-secrets-root",
+      "miko-crew-secrets-root",
     );
     const replacement = randomUUID();
     await writeFile(path, replacement);

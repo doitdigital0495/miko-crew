@@ -21,10 +21,10 @@ type PromptSend = (method: string, params?: Record<string, unknown>) => Promise<
  * page that replaces those later changes nothing here.
  */
 export async function givePagePrompt(send: PromptSend): Promise<void> {
-  const event = `infinitary-prompt-${randomUUID()}`;
+  const event = `mikocrew-prompt-${randomUUID()}`;
   await send("Page.addScriptToEvaluateOnNewDocument", {
     source: promptWorldScript(event),
-    worldName: "infinitary-prompt",
+    worldName: "mikocrew-prompt",
     runImmediately: true,
   });
   await send("Page.addScriptToEvaluateOnNewDocument", {

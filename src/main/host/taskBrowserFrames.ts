@@ -1,4 +1,5 @@
-import { type BrowserNode, type DrawnPiece, isFrame } from "@core/browser/outline";
+import { isFrame } from "@core/browser/clickable";
+import type { BrowserNode, DrawnPiece } from "@core/browser/outline";
 import type { HostBrowserBox } from "@core/host";
 
 /**

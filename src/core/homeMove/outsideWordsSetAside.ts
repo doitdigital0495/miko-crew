@@ -20,6 +20,7 @@ import { dropSetAsidePanelFiles, panelKeptFilesUnder } from "../personal/panelKe
 import { PANEL_READS_FILE, setAsidePanelEntryDue } from "../personal/panelOutsideData";
 import { answersDir } from "../session/answerFiles";
 import { DATABASE_FILE, rewriteSetAsideRecord } from "../storage/setAsideRecordWords";
+import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { COMMAND_OUTPUT_DIR_NAME } from "../tasks/keptFilesStore";
 import { TEMP_DIR_NAME } from "../tasks/taskTemp";
@@ -35,12 +36,7 @@ import {
   type SetAsideRecord,
   setAsideRecords,
 } from "./setAsideRecords";
-import {
-  foldersIn,
-  removeSetAsideSignIns,
-  type SetAsideTask,
-  setAsideTasks,
-} from "./setAsideTasks";
+import { foldersIn, type SetAsideTask, setAsideTasks } from "./setAsideTasks";
 
 /**
  * What the last pass read, under `moved-away/` beside the moves' folders and
@@ -91,6 +87,7 @@ export class SetAsideWords {
    * reads it again.
    */
   delete(due: OutsideDue): Promise<string[]> {
+    if (!WIDER_OUTSIDE_DELETION) return Promise.resolve([]);
     const run = async () => {
       const folders = [
         ...(await setAsideRecords(this.homeData)),
@@ -133,6 +130,7 @@ export class SetAsideWords {
    * one open in another program on Windows.
    */
   async deleteFiles(taskId: string, files: readonly string[]): Promise<string[]> {
+    if (!WIDER_OUTSIDE_DELETION) return [];
     const stays = new Set<string>();
     for (const task of await setAsideTasks(this.homeData)) {
       if (task.taskId !== taskId) continue;
@@ -359,8 +357,8 @@ function cleansSetAside(workDir: string): boolean {
 
 /**
  * What is set aside on a computer that runs work, such as the one a first
- * mate left: the task folders' sign-ins go as its run starts, and their words from
- * outside when the home sends `miko:computer:set-aside-words`.
+ * mate left: their words from
+ * outside go when the home sends `miko:computer:set-aside-words`.
  */
 export function setAsideWordsOnWork(
   workDir: string,
@@ -372,7 +370,6 @@ export function setAsideWordsOnWork(
     ...client,
     firstMateHere: () => !cleansSetAside(workDir),
   });
-  if (cleansSetAside(workDir)) void removeSetAsideSignIns(homeData);
   return async (args) => {
     const [due] = setAsideWordsOrders[SET_ASIDE_WORDS_ORDER].request.parse(args);
     return { tasks: cleansSetAside(workDir) ? await words.delete(due) : [] };

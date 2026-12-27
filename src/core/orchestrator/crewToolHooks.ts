@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { CheckChangeInput } from "@shared/checkRepair";
+import { CREW_READS_CONVERSATION } from "@shared/crewReads";
 import { type SpeedSelection, speedNoteSaid, tierConfirmsSpeed } from "@shared/crewSpeed";
 import { COMPUTER, HOME } from "@shared/deviceNames";
 import type { FmEvent } from "@shared/events";
@@ -379,7 +380,12 @@ export class CrewToolHooks {
         : {
             onReadCard: (cardId: string) => this.core.crewmateCards.readCard(cardId),
             onQueryTasks: (input: TaskQueryInput) => this.queryTasks(input),
-            onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
+            ...(CREW_READS_CONVERSATION
+              ? {
+                  onReadConversation: (input: ConversationWindowInput) =>
+                    this.readConversation(input),
+                }
+              : {}),
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.panelToolHooks(task, personal),
@@ -657,7 +663,7 @@ export class CrewToolHooks {
       !this.core.options.machines?.listsChange?.(machine, AGENT_SQL)
     )
       return {};
-    return { onSql: (input) => sql.query(input) };
+    return { onSql: (input) => sql.query(input, "crewmate") };
   }
 
   /**

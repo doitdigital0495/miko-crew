@@ -21,9 +21,9 @@ import {
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../../../hostEnv";
 import { atUtilityQos } from "../../../utilityQos";
+import { actionSignature } from "../../../yeses/integrationYeses";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { actionToolViewField } from "../../store";
-import { actionSignature } from "../../yeses";
 import { mcpIntegration } from "./mcpIntegration";
 import { MOLLIE_TOOL_EFFECTS, mollieEffect, mollieStartsOff, signedOutByAuth } from "./mollie";
 

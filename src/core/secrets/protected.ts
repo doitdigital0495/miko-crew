@@ -75,6 +75,7 @@ import {
   SecretVault,
   type VaultEntry,
 } from "./vault";
+import { type WiderTaskUse, WiderTaskUses } from "./widerTaskUses";
 
 export type { BrokerUseDescription, PreparedSecret, RecoveryBackup, RecoverySave };
 
@@ -96,6 +97,14 @@ export type ProtectedSecretsOptions = BaseOptions & {
    * one applies to nothing. Absent, it applies.
    */
   standing?: () => boolean;
+  /**
+   * Tests only. Upstream's wider approvals: Always allowed per secret, a task
+   * allowance for any program that survives a restart, lasting decisions signed
+   * by a paired computer, and a card's Allow counting as a check's consent. No
+   * shipped caller, setting, environment value or message sets it. Absent, every
+   * approval keeps Miko Crew's scope (docs/secrets.md, "Saved decisions").
+   */
+  widerApprovals?: boolean;
   /** The connection copies a replaced secret was written into (`putWithCopies`); it returns at once, inside the write. */
   copiesReplaced?: (refs: readonly string[]) => void;
 };
@@ -115,7 +124,7 @@ type Ready = {
   journal: UseJournal;
   local: LocalApprovals;
   remote: RemoteApprovals;
-  taskUses: { saved: SavedTaskUses; loaded: TaskUse[] };
+  taskUses: { saved: SavedTaskUses; loaded: WiderTaskUse[] };
 };
 
 /** What a move asks of the owner on the old home (docs/devices.md, "Secrets in a move"). */
@@ -151,7 +160,7 @@ export class ProtectedSecrets implements SecretsBackend {
   private readonly linkedSources = new Map<string, LinkedSecretSource>();
   private readonly readAccess: ReadAccess;
   private readonly copies: SecretCopies;
-  private readonly taskUses: TaskUses;
+  private readonly taskUses: TaskUses | WiderTaskUses;
   private readEpoch = 0;
   private materialEpoch = 0;
   private readonly secretWrites = new SecretWrites();
@@ -179,7 +188,10 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       change: (work) => this.change(work),
     });
-    this.taskUses = new TaskUses(this.now, ready?.taskUses.loaded);
+    this.taskUses =
+      options.widerApprovals === true
+        ? new WiderTaskUses(this.now, ready?.taskUses.loaded)
+        : new TaskUses(this.now);
     this.brokered = new BrokeredUses(ready, {
       now: this.now,
       stopped: () => this.recovering || this.retired,
@@ -190,6 +202,7 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       authorizationCurrent: (authorityRevision) => this.authorizationCurrent(authorityRevision),
       standing: () => this.standing(),
+      wider: () => this.widerApprovals,
     });
     this.sealing = new RecoverySealing(ready, {
       now: this.now,
@@ -283,7 +296,9 @@ export class ProtectedSecrets implements SecretsBackend {
       journal: await UseJournal.open(home.dir, keys, now),
       local: new LocalApprovals(options.authentication, now),
       remote: new RemoteApprovals(now),
-      taskUses: { saved, loaded: await saved.load() },
+      // A saved any-program allowance is wider than a yes means here: it is left
+      // on disk, unread and unchanged.
+      taskUses: { saved, loaded: options.widerApprovals === true ? await saved.load() : [] },
     });
   }
 
@@ -320,9 +335,15 @@ export class ProtectedSecrets implements SecretsBackend {
     }
   }
 
+  /** `ProtectedSecretsOptions.widerApprovals`: false in every shipped build. */
+  get widerApprovals(): boolean {
+    return this.options.widerApprovals === true;
+  }
+
   /** Whether every one of these secrets is set to Always allowed, while the policy lets it apply. */
   private setForEvery(ready: Pick<Ready, "authority">, refs: readonly string[]): boolean {
     const allowed = ready.authority.authority.alwaysAllowed ?? [];
+    if (!this.widerApprovals) return false;
     return refs.length > 0 && this.standing() && refs.every((ref) => allowed.includes(ref));
   }
 
@@ -333,7 +354,7 @@ export class ProtectedSecrets implements SecretsBackend {
     operations: string | readonly string[],
     place?: RunPlace,
   ): Evaluation {
-    return ready.authority.evaluate(refs, operations, place, this.standing());
+    return ready.authority.evaluate(refs, operations, place, this.standing(), this.widerApprovals);
   }
 
   /** Live owner facts, rechecked synchronously at delivery after all awaited validation. */
@@ -493,13 +514,19 @@ export class ProtectedSecrets implements SecretsBackend {
       const records = this.forTaskRecords.get(request);
       if (!records || !(await this.stillSaved(ready, records)) || this.recovering || this.retired)
         return false;
-      this.taskUses.grant({
+      const granted = {
         task: script.forTask,
         // A run on a computer that runs work is allowed there only.
         ...(script.computer ? { computer: { ...script.computer } } : {}),
-        program: program.path,
         secrets: records,
-      });
+      };
+      if (this.taskUses instanceof WiderTaskUses)
+        this.taskUses.grant({ ...granted, program: program.path });
+      else
+        this.taskUses.grant({
+          ...granted,
+          program: { path: program.path, sha256: program.sha256 },
+        });
       // A yes that could not be saved still holds until Miko Crew stops.
       await this.saveTaskUses();
       // The captain's choice on INF-7917's plan: the run on the card starts
@@ -542,7 +569,7 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /** The task allowances held now, for Settings. */
-  taskAllowances(): TaskUse[] {
+  taskAllowances(): (TaskUse | WiderTaskUse)[] {
     return this.taskUses.list();
   }
 
@@ -570,7 +597,10 @@ export class ProtectedSecrets implements SecretsBackend {
 
   /** Saves the allowances held now, retrying what an earlier save could not write; false when custody refused them. */
   private async saveTaskUses(): Promise<boolean> {
-    return (await this.ready?.taskUses.saved.save(() => this.taskUses.list())) ?? true;
+    // Nothing is saved without `widerApprovals`, so a saved file is never overwritten.
+    const held = this.taskUses;
+    if (!(held instanceof WiderTaskUses)) return true;
+    return (await this.ready?.taskUses.saved.save(() => held.list())) ?? true;
   }
 
   confirmTaskUse(
@@ -855,6 +885,11 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.change(async () => {
       const ready = this.ready;
       if (!ready || !(await this.custodyCurrent())) return "unavailable";
+      // No write sets a secret to Always allowed, whoever asks or signs; one
+      // already saved is kept as it is.
+      const held = ready.authority.authority.alwaysAllowed ?? [];
+      if (!this.widerApprovals && authority.alwaysAllowed?.some((ref) => !held.includes(ref)))
+        return "refused";
       if (bound) {
         const still = await this.anyEntry(ready, bound.ref);
         if (

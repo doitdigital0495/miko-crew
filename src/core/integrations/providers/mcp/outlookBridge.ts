@@ -275,17 +275,19 @@ export class OutlookBridge {
         `${name} asks for a Microsoft sign-in. Connect Outlook from Settings → Integrations → Outlook.`,
       );
     }
-    if (!signIn.app?.clientId) {
+    // Another row's kept app is not one Outlook takes: it asks for the ID itself.
+    const app = signIn.app && "clientId" in signIn.app ? signIn.app : undefined;
+    if (!app?.clientId) {
       throw this.options.onConnectError(
         `${name} needs your Microsoft Entra Application (client) ID. Connect Outlook from Settings → Integrations → Outlook.`,
       );
     }
-    if (signIn.app.clientSecret) {
+    if (app.clientSecret) {
       throw this.options.onConnectError(
         `${name} uses a public Microsoft Entra client with no client secret.`,
       );
     }
-    return { config, clientId: signIn.app.clientId, handle: signIn };
+    return { config, clientId: app.clientId, handle: signIn };
   }
 
   /**

@@ -88,6 +88,8 @@ it("orders eligible switches before removal, then tells the first mate which tas
             },
             cards: { raiseHostCard: () => {}, withdrawHostCard: () => {} },
             ticker: { register: () => () => {} },
+            // The move as upstream has it: the app's hold is lifted here.
+            movesOnDisconnect: true,
           });
           const services = {
             moveBeforeDisconnect: (key: string) =>
@@ -120,6 +122,69 @@ it("orders eligible switches before removal, then tells the first mate which tas
           expect(wake).toContain(task.key || task.id);
           expect(wake).toContain(allowed && !spent ? "moved or queued" : "did not move");
         }
+  } finally {
+    db.close();
+  }
+});
+
+it("moves no task and marks no turn when an account is disconnected, as the app has it", async () => {
+  const db = freshDatabase();
+  try {
+    const tasks = new TaskService({ db, strict: true, now: Date.now });
+    seedTask(tasks, {
+      id: "t0",
+      title: "Fix the importer",
+      status: "running",
+      accountId: "max",
+      model: { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" },
+    });
+    const acted: string[] = [];
+    const now = Date.now();
+    const report: ComputerSignIns = {
+      providers: [],
+      quota: null,
+      accounts: ["max", "pro"].map((id) => ({
+        id,
+        providerId: CLAUDE_PROVIDER_ID,
+        kind: "subscription_oauth",
+        label: `${id}@example.com`,
+        enabled: true,
+        pinned: false,
+        connected: true,
+        createdAt: 1,
+        claudeLogin: "own-folder",
+      })),
+    };
+    const selectors = computerSelectors(() => report, {
+      home: () => report,
+      projectOf: () => "site",
+      now: () => now,
+    });
+    const host = startClaudeAccountCards({
+      computerIds: () => [],
+      computers: () => ({
+        at: (id) => ({ id, place: null, signIns: { now: () => signInsNowOf(report, now) } }),
+      }),
+      selectors: () => selectors,
+      tasks,
+      boundAccount: () => accountKeyOn(null, "max"),
+      waitsToRun: () => true,
+      servedModel: () => ({ provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" }),
+      switchAccount: async (id) => {
+        acted.push(`switch:${id}`);
+        return { ok: true, said: { m: "crewmateSwitchDone" } };
+      },
+      couldNotMove: () => {},
+      cards: { raiseHostCard: () => {}, withdrawHostCard: () => {} },
+      ticker: { register: () => () => {} },
+    });
+
+    const change = await host.disconnect(accountKeyOn(null, "max"), (id) =>
+      acted.push(`mark:${id}`),
+    );
+
+    expect(change).toBeUndefined();
+    expect(acted).toEqual([]);
   } finally {
     db.close();
   }

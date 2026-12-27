@@ -1,11 +1,14 @@
 import type { WatchConsent } from "./answerWatch";
-import type { IntegrationActionSpec, IntegrationEventSpec } from "./binding";
+import type { IntegrationActionSpec, IntegrationEventSpec, IntegrationSplit } from "./binding";
+import { reachedAction } from "./splitActions";
 
 /** What a watch's consent reads of its connection, as `IntegrationsService` holds it. */
 export type WatchReach = {
   /** The connection's name, for the words of a refusal. */
   name: string;
   actions: readonly IntegrationActionSpec[];
+  /** Its old broad names, which a watch's read may still go by. */
+  splits?: readonly IntegrationSplit[];
   /** The actions the captain turned off. */
   off: readonly string[] | undefined;
   /** Words when the administrator's policy denies the action. */
@@ -30,9 +33,10 @@ export function watchConsent(
   const { name } = reach;
   // i18n-exempt: served to the first mate in English
   if (!read) return { off: event?.checkFilter?.(filter) ?? `${name} has no such read.` };
-  const spec = reach.actions.find((entry) => entry.name === read.action);
-  // i18n-exempt: served to the first mate in English
-  if (!spec) return { off: `${name} has no action ${read.action}.` };
+  // An old broad name stands for the one action its path means, whose own rules then hold.
+  const reached = reachedAction(reach, name, read.action, read.input);
+  if ("text" in reached) return { off: reached.text };
+  const { spec, input } = reached;
   if (reach.off?.includes(spec.name))
     return {
       // i18n-exempt: served to the first mate in English
@@ -40,7 +44,7 @@ export function watchConsent(
     };
   const denied = reach.denied(spec);
   if (denied) return { off: denied };
-  const parsed = spec.input.safeParse(read.input);
+  const parsed = spec.input.safeParse(input);
   // i18n-exempt: served to the first mate in English
   if (!parsed.success) return { off: `That input does not fit ${name}'s ${spec.name}.` };
   return reach.goes(spec, parsed.data) ? "allowed" : "asks";

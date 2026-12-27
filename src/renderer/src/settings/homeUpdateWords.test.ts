@@ -187,7 +187,7 @@ describe("the first mate's computer's row, leading the update area", () => {
       primary: null,
     });
     expect(homeUpdateView(OFFERED, { ...FACTS, checks: false })).toEqual({
-      line: "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. Checking from here works once Mac mini runs a newer Miko Crew.",
+      line: "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. To check now, use Mac mini.",
       tone: "plain",
       check: null,
       primary: { label: "Update Mac mini", action: "arm" },

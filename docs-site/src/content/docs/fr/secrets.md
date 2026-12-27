@@ -7,8 +7,8 @@ Secrets garde les mots de passe et les clés dont votre équipage a besoin pour 
 Un équipier utilise un secret par son nom, et seulement une fois que vous autorisez cette utilisation.
 Chaque valeur va directement dans Secrets sur votre ordinateur : ni le second ni l’équipage ne la reçoivent, et elle reste masquée sauf si vous la copiez vous-même.
 
-<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Réglages, section Secrets : trois secrets protégés, la clé de messagerie de la newsletter pour Production, le mot de passe de la base de données de la boutique pour Staging et la clé du service météo pour Personnel, aucun encore utilisé, la ligne du mot de passe de la base de données de la boutique ouverte sur Utilisation par l’équipage, avec Vous demande choisi à côté de Toujours autorisée, et sur Copier la valeur, Remplacer et Oublier, avec Rechercher des secrets, Ajouter un secret, Importer d’un autre outil et Accès, historique et récupération, et une liste Sites connectés vide en dessous." width="1186" height="667" />
-<img class="picture-light" src="/pictures/secrets-light.webp" alt="Réglages, section Secrets : trois secrets protégés, la clé de messagerie de la newsletter pour Production, le mot de passe de la base de données de la boutique pour Staging et la clé du service météo pour Personnel, aucun encore utilisé, la ligne du mot de passe de la base de données de la boutique ouverte sur Utilisation par l’équipage, avec Vous demande choisi à côté de Toujours autorisée, et sur Copier la valeur, Remplacer et Oublier, avec Rechercher des secrets, Ajouter un secret, Importer d’un autre outil et Accès, historique et récupération, et une liste Sites connectés vide en dessous." width="1186" height="667" />
+<img class="picture-dark" src="/pictures/secrets-dark.webp" alt="Réglages, section Secrets : trois secrets protégés, la clé de messagerie de la newsletter pour Production, le mot de passe de la base de données de la boutique pour Staging et la clé du service météo pour Personnel, aucun encore utilisé, la ligne du mot de passe de la base de données de la boutique ouverte sur Copier la valeur, Remplacer et Oublier, avec Rechercher des secrets, Ajouter un secret, Importer d’un autre outil et Accès, historique et récupération, et une liste Sites connectés vide en dessous." width="1164" height="596" />
+<img class="picture-light" src="/pictures/secrets-light.webp" alt="Réglages, section Secrets : trois secrets protégés, la clé de messagerie de la newsletter pour Production, le mot de passe de la base de données de la boutique pour Staging et la clé du service météo pour Personnel, aucun encore utilisé, la ligne du mot de passe de la base de données de la boutique ouverte sur Copier la valeur, Remplacer et Oublier, avec Rechercher des secrets, Ajouter un secret, Importer d’un autre outil et Accès, historique et récupération, et une liste Sites connectés vide en dessous." width="1164" height="596" />
 
 ## Où se trouvent vos secrets {#where-your-secrets-live}
 
@@ -44,8 +44,7 @@ Les changements de secrets, d’accès ou d’historique apparaissent dans **Act
 2. Donnez-lui un **Nom**, comme « Déploiement du site web ».
 3. Collez la valeur dans **Valeur du secret**.
 4. Si vous gardez deux secrets du même nom, distinguez-les avec **Emplacement (facultatif)**, comme staging ou production.
-5. Laissez **Utilisation par l’équipage** sur **Vous demande**, ou choisissez **Toujours autorisée** pour que l’équipage puisse l’utiliser sans carte ([Toujours autorisée](#always-allowed)).
-6. Choisissez **Enregistrer le secret**.
+5. Choisissez **Enregistrer le secret**.
 
 La valeur reste masquée après l’enregistrement.
 Seule une utilisation que vous autorisez la reçoit, sauf si vous la copiez vous-même.
@@ -98,13 +97,14 @@ La carte indique exactement ce qui le recevrait :
 Choisissez ensuite :
 
 - **Seulement cette fois** donne le secret à cette exécution seulement.
-- **Autoriser pour cette tâche** le donne à cette exécution, et permet à n’importe quel programme de cette tâche d’utiliser de nouveau les mêmes secrets jusqu’à la fin de la tâche, avec n’importe quels arguments ou script.
-  Cela dure même si Miko Crew redémarre, jusqu’à ce que la tâche se ferme, que vous remplaciez le secret ou que vous appuyiez sur **Mettre fin à l’accès** sur la ligne du secret dans Réglages → Secrets.
+- **Autoriser pour cette tâche** le donne à cette exécution, et permet au même programme, comme python3, d’utiliser de nouveau le même secret pour cette tâche, avec n’importe quels arguments ou script.
+  Cela dure jusqu’à ce que la tâche se ferme, que Miko Crew redémarre, que vous remplaciez le secret ou que vous appuyiez sur **Mettre fin à l’accès** sur la ligne du secret dans Réglages → Secrets.
   Ce choix n’est proposé que pour la tâche d’un équipier, et jamais pour un secret réglé pour demander à chaque fois.
-  Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’une tâche ne vous demande qu’une fois.
-  Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
-- **Toujours autoriser** le donne à cette exécution et règle chaque secret de la carte sur [Toujours autorisée](#always-allowed) : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages.
-  Ce choix n’est proposé que dans Miko Crew sur l’ordinateur où vit votre second.
+  Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’un même script dans une tâche ne vous demande qu’une fois.
+  Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de ce programme depuis cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
+- **Toujours autoriser** le donne à cette exécution et enregistre cette exécution exacte, pour n’importe quelle tâche : le même programme, les mêmes fichiers, arguments et dossier.
+  Une exécution dans la copie de travail d’une tâche est enregistrée par sa place dans le projet, donc une autre tâche du même projet peut la lancer sans changement, sur cet ordinateur ou sur n’importe quel ordinateur qui exécute votre travail.
+  Tout ce qui diffère demande de nouveau.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.
 
 Une ligne au-dessus des boutons indique jusqu’où va chacun.
@@ -115,8 +115,7 @@ Tant que votre ordinateur attend votre mot de passe, une carte le dit.
 L'attente prend fin au bout de 5 minutes au plus, et la carte de la demande revient si elle attend toujours.
 Sous Linux, la demande du système se ferme aussi.
 Ce qui reçoit un secret peut le garder.
-Quand la raison de l’équipier nomme un test, comme essayer un appel vocal, autoriser donne aussi à cette tâche votre accord pour ce test jusqu’à la fin de la tâche, si bien que l’équipier ne vous le demande que sur cette carte.
-Autoriser n’approuve jamais rien d’autre, comme déployer ou envoyer quelque chose.
+Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.
 L’équipier apprend quand son programme démarre, pour continuer son travail, puis si l’exécution s’est terminée, jamais ce qu’elle a affiché.
 Une demande vous attend tant que sa tâche est ouverte, vous pouvez donc y répondre des heures plus tard.
 Si quelque chose qu’elle utiliserait a changé entre-temps, comme le programme ou le secret, Miko Crew n’exécute rien et l’équipier demande de nouveau.
@@ -130,8 +129,7 @@ Pendant qu’une demande attend, Réglages → Secrets l’affiche en haut, avec
 Quand des équipiers demandent plusieurs exécutions en même temps, depuis une tâche ou plusieurs, une seule carte affiche chaque exécution sur une ligne, avec la tâche qui l’a demandée.
 Chaque ligne arrive cochée, et le nombre au-dessus des boutons indique combien vous en autorisez ; décochez une exécution dont vous ne voulez pas.
 Une seule confirmation autorise chaque exécution cochée, chacune exactement comme sa ligne la montre, et une exécution décochée est refusée, ce que son équipier apprend.
-**Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que si chaque exécution de la carte pouvait les avoir.
-**Toujours autoriser** règle sur Toujours autorisée chaque secret que nomment les exécutions cochées.
+**Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que lorsque chaque exécution de la carte pourrait les recevoir, et chaque exécution garde la sienne.
 Une exécution qui demande pendant que la carte est affichée la rejoint, et un clic sur la carte telle qu’elle était avant ne fait rien : relisez-la, puis choisissez.
 Une demande que Miko Crew fait pour lui-même, et non pour un équipier, garde sa propre carte.
 Un téléphone, un Mac ou un PC Windows qui approuve pour l’ordinateur où vit votre second autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
@@ -149,30 +147,17 @@ La connexion garde sa propre copie : **Remplacer** la met aussi à jour là-bas,
 ## Décisions enregistrées {#saved-decisions}
 
 Ouvrez **Accès, historique et récupération** sous la liste des secrets, puis **Décisions enregistrées**.
-Chaque décision que vous avez enregistrée avec **Toujours autoriser** dans une version antérieure de Miko Crew est listée en une phrase, et ne couvre toujours que cette exécution exacte.
-**Toujours autoriser** n’en enregistre plus de nouvelles : il règle les secrets sur [Toujours autorisée](#always-allowed).
+Chaque décision que vous avez enregistrée avec **Toujours autoriser** est listée en une phrase.
+
+Vous n’enregistrez une décision que sur la carte d’une demande.
 Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
 
-## Toujours autorisée {#always-allowed}
+## Toujours autorisé {#always-allowed}
 
-Chaque secret est sur **Vous demande**, comme au départ, ou sur **Toujours autorisée**.
-Un secret sur **Toujours autorisée** est utilisé sans carte par n’importe quel programme que lance votre équipage, dans n’importe quelle tâche, sur n’importe lequel de vos ordinateurs.
-Cela convient à une clé dont le fournisseur plafonne les dépenses, comme une clé d’API avec une limite d’utilisation, où approuver chaque utilisation ne fait que vous ralentir.
-Ce qui la reçoit peut la garder ou l’envoyer : choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.
+Chaque secret que l’équipage peut voir a un interrupteur sur sa ligne : **Vous demande** ou **Toujours autorisé**.
+Un nouveau secret commence à **Vous demande**, ce qui fait apparaître une carte sauf si une décision enregistrée ou une autorisation de tâche couvre l’utilisation.
 
-Ouvrez la ligne du secret dans Réglages → **Secrets** et appuyez sur **Toujours autorisée** à côté de **Utilisation par l’équipage** : la ligne dit quel risque cela représente, et une fois que vous choisissez **Toujours autoriser**, votre ordinateur vous demande de confirmer.
-Sa ligne affiche alors « Toujours autorisée » avant sa dernière utilisation et garde cet avertissement sous le choix.
-Appuyez sur **Vous demande** pour revenir en arrière : la ligne demande « Demander avant de l’utiliser ? », puis votre ordinateur vous demande de confirmer.
-Sur un Mac ou un PC Windows associé qui approuve l’utilisation des secrets, vous pouvez aussi activer ou désactiver cette option, retirer une décision enregistrée ou arrêter les approbations.
-
-Une utilisation de plusieurs secrets ne s’exécute sans carte que si chacun est sur Toujours autorisée.
-Toujours autorisée est votre accord pour que l’équipage utilise ce secret et pour ce qu’il dépense ; tout le reste de ce que fait l’exécution, comme envoyer, déployer ou publier, demande toujours.
-**Historique d’utilisation** marque chaque utilisation de ce type « Autorisé par votre réglage ».
-**Copier la valeur** demande toujours de confirmer à chaque fois.
-Remplacer le secret garde le réglage, et l’oublier le supprime.
-Votre organisation peut désactiver Toujours autorisée ; chaque secret demande alors de nouveau, et le réglage revient quand la politique est levée ([Gérer Miko Crew dans votre organisation](/fr/manage-in-your-organization/)).
-
-Pour n’autoriser un secret que dans certains projets et sur certains ordinateurs, choisissez plutôt **Toujours autorisé** sous **Quand l’équipage l’utilise** sur sa ligne, puis cochez les projets et les ordinateurs qu’il couvre.
+Choisissez **Toujours autorisé**, puis cochez les projets et les ordinateurs qu’il couvre.
 Vous choisissez au moins un projet et au moins un ordinateur, et l’ordinateur du second est coché d’emblée.
 L’équipage utilise alors le secret sans carte quand un programme s’exécute dans la copie de travail d’une tâche d’un projet choisi, sur un ordinateur choisi.
 Chaque secret qu’une exécution nomme doit l’autoriser, et une décision enregistrée **Jamais** ou **Demander** l’emporte toujours.
@@ -194,7 +179,7 @@ Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vo
 
 Dès lors, la carte d’une demande sur le téléphone propose **Seulement cette fois** et **Pas maintenant**, ainsi que **Autoriser pour cette tâche** quand la carte le propose.
 Chaque autorisation demande Face ID, Touch ID ou le code du téléphone.
-Vous pouvez autoriser l’utilisation pour 10 minutes ou de façon permanente et confirmer sur ce Mac ou PC Windows, même si l’ordinateur de votre second n’a pas d’écran.
+Une décision qui autorise toujours une exécution, ou l’autorise pendant 10 minutes, ne se prend que sur votre ordinateur.
 Un Mac qui contrôle votre second depuis ailleurs peut aussi approuver des utilisations, configuré de la même façon depuis sa ligne.
 Un PC Windows le peut aussi, avec Windows Hello pour chaque autorisation.
 Si Windows Hello n’est pas configuré sur ce PC, sa ligne indique de le configurer d’abord là-bas ; votre mot de passe Windows n’approuve jamais à sa place.
@@ -267,9 +252,8 @@ Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de burea
 Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
 Après chaque démarrage de Miko Crew, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
-Une utilisation couverte par une décision enregistrée, ou dont tous les secrets sont sur Toujours autorisée, s’exécute toujours.
+Une utilisation que vous avez enregistrée avec **Toujours autoriser** s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
-Sur un Mac ou un PC Windows configuré pour approuver, vous pouvez aussi choisir **Toujours autoriser** ou **Autoriser pendant 10 minutes** si la carte le propose, ou activer ou désactiver **Toujours autorisée** pour une clé.
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
 Répondez à la question, puis ouvrez Secrets sur l’ordinateur nommé et confirmez avec son Touch ID, son mot de passe ou Windows Hello.
 
@@ -326,13 +310,12 @@ Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#signed-in-sites).
 
 ## Quand votre second déménage {#when-your-first-mate-moves}
 
-Avant le déplacement, vérifiez si vos Secrets suivent. Lorsque vous appuyez sur **Déplacer maintenant**, confirmez une fois sur l’ordinateur que vous utilisez.
-Il peut s’agir de l’ordinateur que quitte votre second ou d’un Mac ou PC Windows configuré pour approuver l’utilisation des secrets. Utilisez Touch ID ou votre mot de passe sur Mac, Windows Hello sur Windows ou votre mot de passe sur l’ordinateur Linux que quitte votre second.
-Même depuis une autre fenêtre sans droit d’approbation, vous pouvez déplacer votre second. Vos Secrets restent sur place, sauf si le nouvel ordinateur les conserve déjà avec sa copie.
-Après confirmation, vos secrets passent scellés pour que seul le nouvel ordinateur puisse les ouvrir.
+Quand votre second déménage sur un autre ordinateur, vos secrets partent avec lui.
+Appuyez sur **Déplacer maintenant** et confirmez une fois sur l’ordinateur qu’il quitte : sur un Mac avec Touch ID ou votre mot de passe, sous Linux avec votre mot de passe, et sous Windows avec Windows Hello ou votre mot de passe Windows.
+Ils passent scellés pour que seul le nouvel ordinateur puisse les ouvrir, et rien n’est demandé là-bas.
 Si le trousseau de cet ordinateur est verrouillé quand votre second y démarre, une carte là-bas vous demande de le déverrouiller et d’appuyer sur **Réessayer**.
 Vos appareils qui approuvent suivent aussi, et un Mac que votre second quitte en devient un.
-Les décisions enregistrées repartent de zéro sur le nouvel ordinateur, et chaque secret demande de nouveau jusqu’à ce que vous le régliez sur Toujours autorisée là-bas.
+Les décisions enregistrées repartent de zéro sur le nouvel ordinateur.
 Si vous ne confirmez pas, votre second reste où il est.
 Un ordinateur plus ancien, ou qui ne peut pas les garder, n’en reçoit aucun : vos secrets restent alors sur l’ordinateur que votre second quitte, et vous les ajoutez de nouveau sur le nouveau.
 

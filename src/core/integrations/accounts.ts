@@ -35,7 +35,7 @@ export function markShared(rows: IntegrationRow[]): void {
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   for (const row of rows) {
-    if ((counts.get(serviceOf(row).key) ?? 0) > 1) row.shared = true;
+    if (!row.binding.plainNames && (counts.get(serviceOf(row).key) ?? 0) > 1) row.shared = true;
     else delete row.shared;
   }
 }

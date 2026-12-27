@@ -1,5 +1,5 @@
 import { workRequests } from "@shared/work";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedTasks } from "./placedTasks";
 import { type TaskAsks, toolCallbacks } from "./toolCallbacks";
@@ -9,6 +9,10 @@ import { type TaskAsks, toolCallbacks } from "./toolCallbacks";
 // runs work forwards them home; a home without `review-window-reads`
 // would drop the window and list tasks outside it, so the read is refused
 // with words saying what passes.
+
+// This file proves upstream's forwarding of the conversation read, which ships switched off
+// (`@shared/crewReads`), so it turns it on.
+vi.mock("@shared/crewReads", () => ({ CREW_READS_CONVERSATION: true }));
 
 const TASK = "task-review";
 const SINCE = Date.parse("2026-12-14T09:00:00.000Z");

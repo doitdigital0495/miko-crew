@@ -4,7 +4,7 @@ import { actionSignature, signatureHolds } from "../yeses/integrationYeses";
 import type { IntegrationActionSpec, IntegrationAnswer, IntegrationConnection } from "./binding";
 import type { IntegrationRow } from "./connectionNames";
 import { IntegrationRefusal } from "./serviceTypes";
-import { carriedNames, carriedReads, checkSplits } from "./splitActions";
+import { carriedNames, carriedReads, checkSplits, splitNamed } from "./splitActions";
 import {
   actionEnabled,
   type IntegrationConnectionRefs,
@@ -170,7 +170,7 @@ export function actionChanged(name: string, action: string): IntegrationAnswer {
   };
 }
 
-export function commandRevision(row: ConnectionRow): string {
+export function commandRevision(row: Pick<ConnectionRow, "connection" | "ref">): string {
   return createHash("sha256")
     .update(JSON.stringify([row.ref, row.connection.runs]))
     .digest("hex");
@@ -186,7 +186,9 @@ export function sendingRef(rows: readonly ConnectionRow[], signIn: string): stri
   return rows.find(
     (row) =>
       row.connection.forgeSignIn === signIn &&
-      row.connection.actions.some((spec) => spec.name === "write"),
+      // Miko Crew splits `write` into named actions; the broad name still reaches them.
+      (row.connection.actions.some((spec) => spec.name === "write") ||
+        splitNamed(row.connection, "write") !== undefined),
   )?.ref;
 }
 
@@ -214,7 +216,7 @@ export function checkGrant(
 
 export function replaceCommand(
   store: IntegrationSettingsStore,
-  row: ConnectionRow,
+  row: Pick<ConnectionRow, "connection" | "ref">,
   save: () => void,
 ): string {
   const { id } = row.connection;

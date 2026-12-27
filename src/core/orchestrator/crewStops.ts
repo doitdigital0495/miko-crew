@@ -7,6 +7,29 @@ import type { CrewCore } from "./crewCore";
 import type { InterruptSource, TaskRuntime } from "./crewRuntime";
 import { describeStatus } from "./settleService";
 
+const CREW_ABORT_WAIT_MS = 30_000;
+
+/** Waits for a session's abort, but not for ever: the stop is told as failed past the bound. */
+async function boundedCrewAbort(abort: Promise<unknown>): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      abort,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () =>
+            reject(
+              new Error("The crewmate did not stop within 30 seconds; it may still be running."),
+            ),
+          CREW_ABORT_WAIT_MS,
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 type SessionCalls = {
   releaseSession(runtime: TaskRuntime, ended?: boolean): void;
 };
@@ -142,7 +165,7 @@ export class CrewStops {
         note("requested");
         const undo = task.turn.request("cancel");
         try {
-          await task.session.abort();
+          await boundedCrewAbort(task.session.abort());
           note("aborted-turn");
         } catch (caught) {
           undo();
@@ -175,7 +198,7 @@ export class CrewStops {
       // Read before the abort: the turn it ends may hand its next one in at once.
       const quiet = task.quietLevel > 0;
       try {
-        await task.session.abort();
+        await boundedCrewAbort(task.session.abort());
         note("aborted-turn");
         // A turn stopped after its quiet check counts toward the next quiet
         // wake's account, until the crewmate is at work again (`CrewToolHooks`).

@@ -103,7 +103,7 @@ Các chủ đề và phong cách nhạc riêng của bạn là ngoại lệ: m�
 Khi bạn nhờ thuyền phó đổi một trong các cài đặt đó từ một máy tính, thuyền phó đọc và đổi cài đặt trên chính máy tính đó, trừ khi bạn nêu tên máy khác.
 Các mục Cài đặt khác được đọc và thay đổi trên máy tính nơi thuyền phó của bạn sống.
 Một bảng thay đổi cài đặt, như **Lô**, cũng hoạt động ở đó: cài đặt của thuyền phó thay đổi trên máy tính nơi thuyền phó sống, còn giao diện của máy tính bạn đang dùng thay đổi trên chính máy đó.
-Trong Cài đặt → **Chung**, bạn có thể đổi **Khởi chạy khi đăng nhập** hoặc bật lại **Bảng của bạn** sau sự cố ngay cả khi không có cửa sổ nào mở trên máy tính đó.
+Những cài đặt chỉ máy tính nơi thuyền phó sống mới có, như mở khi đăng nhập, không có ở đó.
 
 Để dừng, mở Cài đặt → **Thiết bị** trên máy tính đó và nhấn **Rời khỏi**.
 Để cắt một máy tính khỏi máy tính nơi thuyền phó của bạn sống, mở menu của nó, ba dấu chấm trên hàng của nó, và chọn **Gỡ bỏ**.
@@ -142,7 +142,7 @@ Tắt nó, các tác vụ đã ở đó sẽ hoàn thành ở đó, không tác 
 Tắt một công tắc sẽ hỏi trước, và tắt công tắc cuối cùng còn bật trong **Có thể điều khiển thuyền phó của bạn**, **Có thể nhận công việc** và **Có thể chạy thuyền phó của bạn** (bên dưới) sẽ hỏi có gỡ máy tính đó không.
 Một công tắc mà máy tính không dùng được sẽ tắt và nói lý do: chẳng hạn điện thoại chỉ điều khiển.
 
-Trong mọi cửa sổ điều khiển thuyền phó của bạn, máy tính chạy công việc có thêm hai công tắc:
+Trên máy tính nơi thuyền phó của bạn ở, một máy tính chạy công việc có thêm hai công tắc:
 
 - **Có thể chạy thuyền phó của bạn**: máy đó giữ một bản sao trực tiếp của thuyền phó, để có thể [tiếp quản](#take-over).
 - **Chạy thuyền phó của bạn**: thuyền phó của bạn chạy ở đó.
@@ -197,7 +197,7 @@ Một tác vụ bạn bắt đầu bằng **Bắt đầu ngay** vẫn bắt đ�
 Cài đặt → **Thiết bị** trích dẫn chỉ dẫn trên hàng của từng máy tính, và **Hoạt động** của tác vụ cho biết nó đã theo chỉ dẫn nào.
 Khung giờ của một máy tính là cài đặt riêng của nó, đã mô tả ở trên; một chỉ dẫn có nêu giờ không đặt khung giờ đó.
 Công việc đang chạy vẫn ở yên khi có người bắt đầu dùng máy tính của nó.
-Khung giờ của máy tính vẫn có thể chuyển hoặc tạm dừng nó, và một lượt chạy nặng đã chờ 30 phút trong hàng vẫn có thể chuyển nó đi.
+Khung giờ của máy tính vẫn có thể chuyển hoặc tạm dừng nó.
 Một tác vụ bạn đã đặt lên một máy tính hoặc giữ lại trên máy đó sẽ ở yên, và tác vụ mà bạn đã hủy việc chuyển đi sau khi khung giờ của máy tính kết thúc cũng vậy.
 Khi một chỉ dẫn yêu cầu điều gì đó về các máy tính của bạn mà không gì có thể làm theo, chẳng hạn một máy nhận bao nhiêu tác vụ, thuyền phó của bạn sẽ cho bạn biết.
 
@@ -241,8 +241,7 @@ Các lượt chạy đang diễn ra vẫn tiếp tục trong cả hai trường 
 Sau bản cập nhật bổ sung nó, máy tính nào có thủy thủ đoàn đang có lượt chạy chờ hoặc đang chạy thì vẫn giữ nó bật; các máy còn lại bắt đầu với nó tắt.
 
 Khi một máy tính khác có thể nhận công việc đó ngay, nó không phải chờ hàng giờ.
-Sau khi một lượt chạy đã chờ 30 phút, ứng dụng chuyển tác vụ của nó sang một máy tính nhận công việc, đang trong khung giờ của mình, không có lượt chạy nặng nào và còn chỗ cho nó, trừ khi bạn đã chọn hoặc giữ máy tính của tác vụ hay chỉ dẫn của bạn nói khác.
-Tác vụ chuyển khi hết lượt, lượt chạy của nó giữ nguyên chỗ trong hàng chờ, và **Hoạt động** của tác vụ cho biết nó đã chờ bao lâu và chuyển đến đâu.
+Sau khi một lượt chạy đã chờ 30 phút, thuyền phó đề xuất trên một thẻ việc chuyển tác vụ của nó sang một máy tính còn chỗ.
 
 ## Dung lượng đĩa trên một máy tính chạy công việc {#disk-space-on-a-computer-that-runs-work}
 
@@ -277,8 +276,6 @@ Mỗi bản sao thêm một dòng vào Hoạt động của tác vụ, nêu tên
 
 ## Chuyển thuyền phó của bạn {#move-your-first-mate}
 
-Bạn có thể chuyển thuyền phó, giữ một bản sao hoặc chọn một trong hai thuyền phó mà không cần mở cửa sổ trên máy tính nơi thuyền phó ở.
-Nếu máy tính bạn đang dùng chạy công việc, bạn có thể chuyển thuyền phó sang đó. Cửa sổ sẽ theo thuyền phó sau khi chuyển.
 Bật **Chạy thuyền phó của bạn** trên hàng của một máy tính chạy công việc để chuyển thuyền phó của bạn sang đó.
 Trước tiên, một danh sách hiển thị bất cứ điều gì cản trở, và chỉ **Chuyển ngay** mới bắt đầu việc chuyển.
 Danh sách cũng kiểm tra rằng các thiết bị khác của bạn có thể kết nối tới thuyền phó ở đó: máy tính đó lắng nghe một lát ở từng địa chỉ nó sẽ đưa cho chúng, và máy tính nơi thuyền phó của bạn sống gọi tới đó.
@@ -289,11 +286,11 @@ Nếu máy tính mới phản hồi tại địa chỉ đó, các thiết bị c
 Trên máy Mac mà macOS chưa cho phép Miko Crew dùng mạng cục bộ của bạn, danh sách nói điều đó và chỉ nơi cho phép: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.
 Các máy tính, cửa sổ và điện thoại khác đang kết nối của bạn cũng gọi tới đó, mỗi thiết bị qua Tailscale tích hợp của chính nó khi đang bật, và danh sách nêu tên những thiết bị đã tới được; thiết bị không tới được hiện dưới dạng cảnh báo kèm từng địa chỉ nó đã thử, và **Chuyển ngay** vẫn dùng được, vì sau khi chuyển bạn có thể tới thuyền phó bằng đường khác.
 Danh sách cũng có **Khởi chạy thuyền phó khi đăng nhập vào Mac mini**, với tên của máy tính đó, và mục này bật sẵn trừ khi bạn bỏ chọn.
-Khi thuyền phó đến nơi, Hoạt động cho biết nó có khởi chạy khi đăng nhập ở đó hay không; bạn có thể đổi sau bằng **Khởi chạy khi đăng nhập** trong Cài đặt → **Chung** trong bất kỳ cửa sổ nào điều khiển thuyền phó.
+Khi thuyền phó đến nơi, Hoạt động cho biết nó có khởi chạy khi đăng nhập ở đó hay không; bạn có thể đổi sau bằng **Khởi chạy khi đăng nhập** trong Cài đặt → **Chung** trên máy tính đó.
 Khi thuyền phó đã chạy ở đó, máy tính đó có thể điều khiển và chạy thuyền phó của bạn.
 Máy tính mà thuyền phó rời đi vẫn tiếp tục nhận công việc, và vẫn bật **Có thể điều khiển thuyền phó của bạn** và **Có thể chạy thuyền phó của bạn**, trừ khi bạn đã tắt một trong hai để bắt đầu việc chuyển.
 Máy đó giữ các gói đăng ký và các lần đăng nhập khác mà thuyền phó đã có ở đó, nên nó nhận công việc mà không cần bạn đăng nhập lại.
-Để mang theo [Bí mật](/vi/secrets/#when-your-first-mate-moves), hãy xác nhận trên máy tính cũ hoặc trên máy Mac hay PC Windows mà bạn đang dùng để duyệt. Trên máy tính mới, chỉ cần đăng nhập vào những gói thuê bao còn thiếu.
+[Bí mật](/vi/secrets/#when-your-first-mate-moves) của bạn đi theo khi bạn xác nhận trên máy tính mà thuyền phó rời đi, và ở đó bạn chỉ đăng nhập lại vào các gói đăng ký máy còn thiếu.
 Những gì máy tính đó đã chạy cho bạn trở thành của thuyền phó: các gói đăng ký, các lần đăng nhập khác và các nhiệm vụ của nó, nên nó vẫn là một máy tính trong danh sách của bạn.
 Nếu thuyền phó đã chuyển sang đó ở một phiên bản trước, nó làm điều tương tự ở lần khởi động đầu tiên sau khi cập nhật, và Hoạt động báo một lần; nếu không làm được, hàng của máy tính đó trong Cài đặt → **Thiết bị** sẽ báo, công việc của nó vẫn chạy như trước, và thuyền phó thử lại sau lần cập nhật tiếp theo.
 Khi danh sách cho biết một máy tính thiếu dung lượng đĩa mà việc chuyển cần, **Tìm dung lượng để giải phóng** dưới dòng đó sẽ nhờ thuyền phó tìm ở đó; thẻ của thuyền phó liệt kê những gì có thể xóa, và không có gì bị xóa trừ khi bạn chọn.
@@ -303,7 +300,7 @@ Khi danh sách cho biết một máy tính thiếu dung lượng đĩa mà việ
 Một máy tính chạy công việc có thể giữ một bản sao trực tiếp của hồ sơ thuyền phó.
 Nếu sau đó máy tính nơi thuyền phó của bạn sống bị mất, hoặc ở ngoài tầm với quá lâu, máy tính đó có thể [tiếp quản](#take-over).
 
-1. Trong bất kỳ cửa sổ nào điều khiển thuyền phó, mở Cài đặt → **Thiết bị** và chọn máy tính sẽ giữ bản sao.
+1. Trên máy tính nơi thuyền phó của bạn sống, mở Cài đặt → **Thiết bị** và chọn máy tính kia.
 2. Bật **Có thể chạy thuyền phó của bạn** trên hàng của nó.
 
 Máy đó tạo một bản sao đầy đủ, rồi nhận từng thay đổi mà thuyền phó lưu.
@@ -357,7 +354,6 @@ Dưới **Đã nhường quyền**, Cài đặt → **Thiết bị** của máy 
 Máy giữ hồ sơ đó để riêng, và không có gì mở lại nó.
 
 Nếu cả hai máy tính đều nói rằng chúng chạy thuyền phó của bạn, Cài đặt → **Thiết bị** hỏi dưới **Hai thuyền phó**: **Giữ bản này**, hoặc giữ bản kia.
-Trong cửa sổ khác, mỗi nút ghi tên máy tính bạn sẽ giữ.
 Các lần gộp, lần đẩy lên và lần dùng bí mật sẽ chờ cho đến khi bạn chọn, và bản bạn không giữ sẽ ngừng chạy thuyền phó của bạn và giữ một bản sao của bản kia.
 
 ## Cách các máy tính tìm thấy nhau {#how-computers-find-each-other}

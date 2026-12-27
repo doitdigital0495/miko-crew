@@ -3,6 +3,33 @@ import { secretUseAnswerOf } from "@shared/secrets";
 import { CHANGE_SETTING_OP } from "@shared/settingPress";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE } from "@shared/writeAsk";
+import { APPROVE_AND_BUILD } from "../prompts/cardContract";
+import { SPOKEN_YES_APPROVES } from "./spokenYes";
+
+/**
+ * Whether a press merges, sends a kept write or a host act, or approves, so a
+ * call's voice leaves it to the click: by the button's and the card's typed
+ * facts, and a plan's approval by the card that kept its parts or steps, or by
+ * the app's own words for that button.
+ */
+export function approvalLeftToTheClick(
+  action: Pick<CardAction, "id" | "label" | "effect" | "care" | "passes" | "declines">,
+  holds: { allowanceActions: string[]; validationDecision: boolean; planCard?: boolean },
+): boolean {
+  if (SPOKEN_YES_APPROVES) return false;
+  const kind = action.effect?.kind;
+  return Boolean(
+    kind === "merge" ||
+      kind === "request_write" ||
+      kind === "host" ||
+      action.care ||
+      action.passes ||
+      holds.allowanceActions.includes(action.id) ||
+      holds.validationDecision ||
+      action.label === APPROVE_AND_BUILD ||
+      (holds.planCard && !action.declines),
+  );
+}
 
 /**
  * Where a choice came from: the captain's own controls in a window, a phone

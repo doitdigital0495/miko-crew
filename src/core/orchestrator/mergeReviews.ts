@@ -55,9 +55,9 @@ import {
   stripAttempt,
   UNDECIDED_REREAD_MS,
 } from "./changeMerge";
-import { hostQueued, takeBackAutoMerge } from "./hostMergeQueue";
+import { takeBackAutoMerge } from "./hostMergeQueue";
 import { MERGE_CHECKS_HOLD_REASON, standingAuthorization } from "./mergeAuthorization";
-import { guardedSend, mergedReceipt } from "./mergeHostState";
+import { guardedSend, hostQueued, mergedReceipt } from "./mergeHostState";
 import { approvalOwner } from "./mergeIssuerWords";
 import { reasonOf } from "./mergeOutcome";
 import { mergedPastRulesLine } from "./settleWords";

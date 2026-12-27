@@ -8,7 +8,7 @@ Hat deine CI nur wenige Runner, können sich diese Läufe stauen und sich gegens
 Miko Crew setzt keine eigene Grenze: Die Grenze steht in den CI-Dateien deines Projekts, wo deine CI sie für alle durchsetzt, Menschen eingeschlossen.
 Diese Seite gibt dir die Zeilen für GitHub Actions, GitLab CI und Bitbucket Pipelines.
 
-## Wie Miko Crew einen wartenden Lauf liest {#how-infinitary-reads-a-waiting-run}
+## Wie Miko Crew einen wartenden Lauf liest {#how-miko-crew-reads-a-waiting-run}
 
 Ein Lauf, den deine CI zurückhält, bis ein anderer Lauf fertig ist, gilt als wartend in der Warteschlange seiner CI, nicht als laufend.
 Die Zeile der Überprüfungen in der Aufgabe, die Überprüfungen auf der Karte zum Zusammenführen, das Panel Bündel und das, was die Crew liest, sagen das alle, zusammen mit der Wartezeit, etwa „wartet seit 40 Min. in der Warteschlange seiner CI“.

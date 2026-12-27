@@ -136,7 +136,7 @@ Xem [Bảng từ các dự án của bạn](/vi/panels/#panels-from-your-project
 
 ## Khi nào một thay đổi có hiệu lực {#when-a-change-takes-effect}
 
-- Một thay đổi do Miko Crew gộp có hiệu lực khi nó đã ở trên nhánh mặc định, dù bạn nhấp vào thẻ gộp của nó hay nó tự được gộp theo cài đặt của dự án hoặc một chỉ dẫn cho phép.
+- Một thay đổi do Miko Crew gộp có hiệu lực khi nó đã ở trên nhánh mặc định, dù bạn nhấp vào thẻ gộp của nó hay nó tự được gộp theo cài đặt của dự án cho phép.
   Nếu nó đến nhánh mặc định từ nhánh làm việc của bạn trong một commit gộp duy nhất, nó sẽ chờ **Áp dụng**.
   Nó cũng chờ **Áp dụng** nếu máy chủ dự án gộp một lần đẩy được thực hiện sau khi việc gộp đã được duyệt.
 - Mọi thay đổi khác đều phải chờ, chẳng hạn một thay đổi do người khác gộp bên ngoài Miko Crew, hoặc được đẩy thẳng lên nhánh mặc định.

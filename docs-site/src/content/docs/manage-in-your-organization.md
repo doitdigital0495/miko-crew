@@ -16,13 +16,13 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | `disableBrowser` | The crew's browser. No task opens a web page in a browser of its own, and a task has no **Browser** tab. A browser already open closes. |
 | `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only the managed computer's own window and command line reach its first mate. |
 | `disableDiagnostics` | Diagnostics. Miko Crew keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
-| `disableCardSharing` | Sharing cards as links. No card offers **Share**, and open links stay listed in Settings to copy or end. |
+| `disableCardSharing` | Sharing cards as links, which Miko Crew does not offer. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
 | `disableSecretsWithoutAsking` | **Always allowed** for kept secrets. Settings → **Secrets** shows the choice off, a secret's card offers no **Always allow**, and every secret set to Always allowed asks before each use again. The setting stays saved, and applies again when the policy is lifted. |
 
 Each computer reads its own policy.
 When a task runs on another of the person's computers, it follows the strictest of the two computers' policies, so a policy on the computer where the first mate lives also holds for work it sends elsewhere.
-Diagnostics, the usage reporting connection and shared cards send only from the computer where the first mate lives, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` apply there.
+Diagnostics and the usage reporting connection send only from the computer where the first mate lives, so `disableDiagnostics` and `disableUsageConnection` apply there.
 Secrets decides every use on that computer too, so `disableSecretsWithoutAsking` applies there.
 
 A version of Miko Crew that does not know a key lists it in Settings and turns nothing off for it.
@@ -80,7 +80,6 @@ Each person picks **Crew actions** in Settings → **General**: how much their c
 
 Reading files, and editing inside the crewmate's own copy of the project, run in every mode.
 The mode holds for every model the crew uses, whichever provider runs it.
-An integration's calls and GitHub writes meet the mode inside the app's own consent check: their reads run in every mode, under **Automatic review** the reviewer checks each change or send before any earlier yes lets it go, and under **Ask first** each change or send runs only after the person's yes on its own card, once.
 In every mode, a task that delivers its work still writes to its own project on GitHub with no card and no review.
 
 While no place sets `allowedApprovalModes`, every mode is allowed and **Full access** is the default.
@@ -446,7 +445,6 @@ Settings → **General** shows **Set by your organization**, only on a computer 
 Nothing there can be changed in the app.
 A place that cannot be read, and keys or values this version does not know, each get a row of their own.
 The row of a place that cannot be read also says why, such as no answer within 10 seconds or a key whose value has the wrong type, and since when.
-When a profile or registry key gives no answer within 10 seconds after it was read once, its last reading still applies for up to 60 seconds, and a row says since when it has not answered and until when that reading applies; after that it counts as a place that cannot be read.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Settings, General, with Set by your organization between Reset Miko Crew and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Settings, General, with Set by your organization between Reset Miko Crew and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />

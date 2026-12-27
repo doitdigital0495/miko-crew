@@ -462,6 +462,13 @@ export const MOVE_CROSSING = {
     home: { staysBehind: "each stays listed until the task moves back to that computer or closes" },
     away: { crosses: "the commit adds the copy it leaves there" },
   },
+  branchRebuild: {
+    store: "A rebuild of the task's branch that computer has not yet confirmed",
+    where: { record: ["branch_rebuild"] },
+    computer: { crosses: "the move out verifies it there first; the commit clears it" },
+    home: { crosses: "the commit clears it" },
+    away: { crosses: "the commit clears it" },
+  },
   modelSwitch: {
     store: "A switch to another model waiting for the turn's end",
     where: { record: ["model_switch"] },

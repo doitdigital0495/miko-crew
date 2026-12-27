@@ -359,7 +359,7 @@ describe("the first mate's commands", () => {
     );
     expect(helps.get("infinitary-crew-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
     expect(helps.get("infinitary-task-axi update")).toMatch(
-      /--short-title".*A new title without one drops the old.*at most 3 words and 24/,
+      /--short-title".*a new title without one drops it.*at most 3 words and 24/,
     );
     expect(helps.get("infinitary-task-axi create")).toMatch(
       /--internal-step".*True when the captain did not ask for this work/,

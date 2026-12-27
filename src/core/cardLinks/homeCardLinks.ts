@@ -84,7 +84,7 @@ export function startHomeCardLinks(options: {
       const { allowance, validationDecision } = cardConsents(record?.delivery, card.id);
       return allowance || validationDecision;
     },
-    disabled: () => options.policy.current().effective.disableCardSharing,
+    disabled: () => !client.offered || options.policy.current().effective.disableCardSharing,
     homeKey: options.homeKey,
     computerNames: () => {
       const account = accountName();

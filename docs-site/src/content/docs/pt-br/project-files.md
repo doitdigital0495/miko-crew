@@ -136,7 +136,7 @@ Veja [Painéis dos seus projetos](/pt-br/panels/#panels-from-your-projects) para
 
 ## Quando uma mudança vale {#when-a-change-takes-effect}
 
-- Uma mudança que o Miko Crew mesclou vale assim que está no branch padrão, seja porque você clicou no cartão de mesclagem, seja porque ela foi mesclada sozinha, como permitem as configurações do seu projeto ou uma diretriz.
+- Uma mudança que o Miko Crew mesclou vale assim que está no branch padrão, seja porque você clicou no cartão de mesclagem, seja porque ela foi mesclada sozinha, como permitem as configurações do seu projeto.
   Se ela chega ao branch padrão a partir do branch de trabalho em um único commit combinado, espera por **Aplicar**.
   Ela também espera por **Aplicar** se o serviço do projeto mesclou um envio feito depois que a mesclagem foi aprovada.
 - Qualquer outra mudança espera, como uma mesclada por outra pessoa fora do Miko Crew, ou enviada direto para o branch padrão.

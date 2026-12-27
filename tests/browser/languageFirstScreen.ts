@@ -23,7 +23,7 @@ export async function firstScreen(home: Answers, name: string) {
     // Vitest rewrites dynamic imports (including catalog loads) in every module served by Vite.
     // This frame has no test runner or mocks, just like the browser project's worker realms.
     Object.assign(view, {
-      infinitary: bridge.api,
+      mikocrew: bridge.api,
       firstmate: bridge.api,
       __vitest_browser_runner__: { wrapDynamicImport: (load: () => Promise<unknown>) => load() },
     });

@@ -20,6 +20,9 @@ import { APPROVED, approved, editPolicies } from "../../../tests/helpers/crewHar
 import { captainMergeCommits } from "../projectFiles/captainMerges";
 import { ChangeStore } from "../storage/changeStore";
 
+// The hold on app merges counting as approval (`appMergesCount.ts`) is off here: these cases test what it keeps.
+vi.mock("../projectFiles/appMergesCount", () => ({ APP_MERGES_COUNT: true }));
+
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>

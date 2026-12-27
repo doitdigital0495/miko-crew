@@ -8,15 +8,14 @@ import {
   NORMAL_PRIORITY,
 } from "@shared/load";
 import { NOT_THE_TASKS, neverATasks, taskOfProgram } from "./groupOwners";
-import { callerGone, type LoadJobs } from "./loadGroup";
+import { CALLER_ENDED_WHY, isCallerGone, resolveCallers } from "./loadCaller";
+import type { LoadJobs } from "./loadGroup";
 import type { LoadJournalEntry, LoadLine } from "./loadLine";
 import { round, shown } from "./loadOrder";
 import type { Held } from "./loadRunCalls";
 import type { ProcessReading } from "./processResources";
 import { WaitAnswers } from "./waitAnswers";
 
-/** The operating system's first process adopts a wrapper whose caller ended. */
-const ADOPTER_PID = 1;
 export const CALLER_GONE = "The run's caller has ended, so the run left the line; nothing started.";
 // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
 export const MOVING_KEEPS_PLACE =
@@ -296,16 +295,7 @@ export class LoadClaims {
     const gone = this.host.left.get(`${row.pid}:${row.started}`);
     if (gone) throw new Error(gone);
     const byPid = new Map(rows?.map((row) => [row.pid, row]));
-    // Only a leader with no parent the system can name takes the caller the wrapper names.
-    const named =
-      row.parent === 0 && Number.isSafeInteger(input.caller) && (input.caller ?? 0) > 0
-        ? byPid.get(input.caller ?? 0)
-        : undefined;
-    const parentRow = row.parent === ADOPTER_PID ? undefined : (byPid.get(row.parent) ?? named);
-    const caller =
-      parentRow && !parentRow.exited
-        ? { pid: parentRow.pid, started: parentRow.started }
-        : undefined;
+    const { caller, outerCaller } = resolveCallers(row, byPid, input.caller);
     if (existing) {
       if (
         existing.taskId !== taskId ||
@@ -313,24 +303,46 @@ export class LoadClaims {
         existing.demand.memoryBytes !== demand.memoryBytes
       )
         throw new Error("This process group already declared a different hold.");
-      if (callerGone(existing, byPid)) {
+      if (isCallerGone(existing, byPid)) {
         this.host.left.set(`${row.pid}:${row.started}`, CALLER_GONE);
         this.host.commit(
           this.host.held().filter((held) => held.id !== existing.id),
-          "its caller ended",
+          CALLER_ENDED_WHY,
         );
         throw new Error(CALLER_GONE);
       }
       // A hold saved before callers were recorded learns its caller from a living wrapper.
-      if (existing.state === "waiting" && !existing.caller && caller)
+      if (
+        existing.state === "waiting" &&
+        ((!existing.caller && caller) || (!existing.outerCaller && outerCaller))
+      )
         this.host.commit(
-          this.host.held().map((held) => (held.id === existing.id ? { ...held, caller } : held)),
+          this.host.held().map((held) =>
+            held.id === existing.id
+              ? {
+                  ...held,
+                  ...(!held.caller && caller ? { caller } : {}),
+                  ...(!held.outerCaller && outerCaller ? { outerCaller } : {}),
+                }
+              : held,
+          ),
         );
       // Its own wrapper, verified: this answer collects a running hold, and a lapsed one rejoins.
       this.host.admittedAt.delete(existing.id);
       this.host.unclaimed.delete(existing.id);
       this.host.uncollected.delete(existing.id);
     } else {
+      // This task's orphaned waits leave before its new hold joins, so a retry never doubles it.
+      const orphaned = this.host
+        .held()
+        .filter((held) => held.taskId === taskId && isCallerGone(held, byPid));
+      if (orphaned.length) {
+        for (const held of orphaned) this.host.left.set(`${held.pid}:${held.started}`, CALLER_GONE);
+        this.host.commit(
+          this.host.held().filter((held) => !orphaned.includes(held)),
+          CALLER_ENDED_WHY,
+        );
+      }
       const place = this.host.keptPlace(taskId, demand);
       const held: Held = {
         id: randomUUID(),
@@ -340,6 +352,7 @@ export class LoadClaims {
         started: row.started,
         state: "waiting",
         ...(caller ? { caller } : {}),
+        ...(outerCaller ? { outerCaller } : {}),
         joined: place?.joined ?? this.host.wallNow(),
         ...(owners ? { owned: true as const } : {}),
       };
@@ -388,7 +401,7 @@ export class LoadClaims {
    * a run its wrapper may have been told to start. The crewmate reads the words
    * through the wrapper: its move waits for this command to end.
    */
-  private refuseLeaving(taskId: string, pid: number, started?: string): void {
+  refuseLeaving(taskId: string, pid: number, started?: string): void {
     const { moving, closing } = this.host.options;
     const words = moving?.().has(taskId)
       ? MOVING_REFUSAL

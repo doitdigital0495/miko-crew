@@ -522,9 +522,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/integrations/providers/google/signIn.ts": 3,
   "src/core/integrations/providers/inbox.ts": 7,
   "src/core/integrations/providers/mcp/mcpActions.ts": 10,
-  "src/core/integrations/providers/mcp/mcpHelpers.ts": 6,
   "src/core/integrations/providers/mcp/mcpIntegration.ts": 10,
-  "src/core/integrations/providers/mcp/mcpLink.ts": 7,
   // Split out of mcpIntegration.ts with the words it held.
   "src/core/integrations/providers/mcp/mcpRefusals.ts": 7,
   "src/core/integrations/providers/standIn.ts": 4,
@@ -615,8 +613,6 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/firstmateLane.ts": 1,
   "src/core/orchestrator/firstmateSeat.ts": 55,
   "src/core/orchestrator/flagship.ts": 17,
-  "src/core/orchestrator/gatewayAfterWrite.ts": 5,
-  "src/core/orchestrator/gatewayHostPaths.ts": 1,
   "src/core/orchestrator/githubGateway.ts": 7,
   // Split out of githubGateway.ts with the words it held.
   "src/core/orchestrator/sentWrites.ts": 6,
@@ -658,7 +654,6 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/outageWakes.ts": 16,
   "src/core/orchestrator/ownBatches.ts": 4,
   "src/core/orchestrator/personalRead.ts": 2,
-  "src/core/orchestrator/pullOutcomes.ts": 19,
   "src/core/orchestrator/putOffs.ts": 1,
   "src/core/orchestrator/reasoningHolds.ts": 3,
   "src/core/orchestrator/replyLine.ts": 1,

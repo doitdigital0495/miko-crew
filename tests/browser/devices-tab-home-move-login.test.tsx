@@ -18,10 +18,9 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * The Ready list's one choice (the captain's answer to INF-13729's finding
- * 2: "one choice: Start the first mate when Kun's Mac mini signs in, on by
- * default"; docs/devices.md, "The Ready list"): ticked, changed by Space,
- * sent with Move now, and left out for a computer that cannot set it.
+ * The Ready list's one choice (docs/devices.md, "The Ready list"): unticked,
+ * so a move changes Start at login there only when the person ticks it,
+ * changed by Space, and left out for a computer that cannot set it.
  */
 
 const MINI: DeviceView = {
@@ -37,7 +36,7 @@ const MINI: DeviceView = {
   abilities: { control: { on: false, fixed: "joined-before" }, work: { on: true } },
 };
 
-test("Start the first mate when that computer signs in is ticked, and the pick goes with Move now", async () => {
+test("Start the first mate when that computer signs in is unticked, and Move now carries it only when ticked", async () => {
   const bridge = fakeBridge(freshHome());
   bridge.answer("miko:devices:list", [AIR, MINI]);
   bridge.answer("miko:devices:addresses", ADDRESSES);
@@ -60,29 +59,28 @@ test("Start the first mate when that computer signs in is ticked, and the pick g
     return aside;
   };
 
-  // Section: ticked as the list opens, with the focus on Not now, so Enter never moves.
+  // Section: unticked as the list opens, with the focus on Not now, so Enter never moves.
   const aside = await openList();
   const choice = aside.querySelector('input[type="checkbox"]') as HTMLInputElement;
   expect(choice.labels?.[0]?.textContent).toBe(`Start the first mate when ${label} signs in`);
-  expect(choice.checked).toBe(true);
+  expect(choice.checked).toBe(false);
   expect((document.activeElement as HTMLElement | null)?.innerText.trim()).toBe(
     m.settingsDevicesMoveNotNow(),
   );
+  // Untouched, the move says nothing of Start at login, so that computer keeps its own.
   await userEvent.click(button(aside, m.settingsDevicesMoveNow()));
-  await expect
-    .poll(() => bridge.requests("miko:home-move:start"))
-    .toEqual([["mini", KEEP_BOTH, null, true]]);
+  await expect.poll(() => bridge.requests("miko:home-move:start")).toEqual([["mini", KEEP_BOTH]]);
 
-  // Section: Space on the choice, the stop before Move now, clears it.
+  // Section: Space on the choice, the stop before Move now, ticks it.
   button(aside, m.settingsDevicesMoveNow()).focus();
   await userEvent.tab({ shift: true });
   expect(document.activeElement).toBe(choice);
   await userEvent.keyboard(" ");
-  expect(choice.checked).toBe(false);
+  expect(choice.checked).toBe(true);
   await userEvent.click(button(aside, m.settingsDevicesMoveNow()));
   await expect
     .poll(() => bridge.requests("miko:home-move:start").at(1))
-    .toEqual(["mini", KEEP_BOTH, null, false]);
+    .toEqual(["mini", KEEP_BOTH, null, true]);
 
   // Section: a computer that cannot set it is offered no choice, and the move carries none.
   await userEvent.click(button(aside, m.settingsDevicesMoveNotNow()));

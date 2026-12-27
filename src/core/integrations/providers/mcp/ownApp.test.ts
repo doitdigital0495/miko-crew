@@ -16,7 +16,7 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { mcpIntegration } from "./mcpIntegration";
-import { exchangeForm, keptAppSignIn, tokenHostToName } from "./ownApp";
+import { exchangeForm, keptAppSignIn, oneHost, tokenHostToName } from "./ownApp";
 import type { McpSavedServer, McpSavedSignIn } from "./store";
 
 /**
@@ -43,6 +43,7 @@ afterEach(async () => {
 
 async function ownAppWorld(
   app: {
+    splitTokenHosts?: boolean;
     secret?: string;
     clientAuth?: "client_secret_basic" | "client_secret_post";
     token?: string;
@@ -89,6 +90,7 @@ async function ownAppWorld(
       })();
     },
     ownAppPort: port,
+    ...(app.splitTokenHosts ? { splitTokenHosts: true } : {}),
   });
   const integrations = new IntegrationsService({
     bindings: [binding],
@@ -228,6 +230,7 @@ describe("an MCP server that signs in only with the person's own app", () => {
       secret: APP_SECRET,
       clientAuth: "client_secret_post",
       tokenElsewhere: true,
+      splitTokenHosts: true,
     });
     const page = new URL(world.standIn.issuer).host;
     const tokenHost = new URL(world.standIn.tokenAddress).host;
@@ -258,6 +261,19 @@ describe("an MCP server that signs in only with the person's own app", () => {
     expect(world.waits).toEqual([
       { name: "Notes", attempt: expect.any(String), page: world.pages[0] },
     ]);
+  });
+
+  // An app of your own is refused when its token address is on another host
+  // than its sign-in page, where the person approves it.
+  it("refuses an app of your own whose code and secret would go to another site, before the browser opens", async () => {
+    const world = await ownAppWorld({ secret: APP_SECRET, token: "http://localhost:9/token" });
+    const page = new URL(world.standIn.issuer).host;
+    await expect(world.add({ clientId: APP_ID, clientSecret: APP_SECRET })).rejects.toMatchObject({
+      message: m.integrationsMcpOwnAppOtherSite({ name: "Notes", page, token: "localhost:9" }),
+    });
+    expect(world.pages).toEqual([]);
+    expect(world.service.view().integrations).toEqual([]);
+    expect(await world.secrets.entries()).toEqual([]);
   });
 
   it("names the port when the fixed return port is taken", async () => {
@@ -447,5 +463,32 @@ describe("the token host the wait names for an app of your own", () => {
     // 15 shapes make 225 pairs. One host in 28: slack.com four ways (16
     // pairs), other.example two ways (4), and eight hosts alone (8).
     expect(named).toBe(197);
+  });
+});
+
+describe("the hosts an app of your own may sign in across", () => {
+  const shapes: [address: string, host: string][] = [
+    ["https://slack.com/oauth/v2_user/authorize", "slack.com"],
+    ["https://SLACK.COM/api/oauth.v2.user.access", "slack.com"],
+    ["https://slack.com:443/api/oauth.v2.user.access", "slack.com"],
+    ["https://user:pass@slack.com/api/token", "slack.com"],
+    ["https://slack.com:8443/api/token", "slack.com:8443"],
+    ["https://api.slack.com/token", "api.slack.com"],
+    ["https://slack.com.other.example/token", "slack.com.other.example"],
+    ["https://slack.com@other.example/token", "other.example"],
+    ["https://other.example/token", "other.example"],
+    ["not an address", "none"],
+  ];
+
+  it("allows a pair only when both addresses name one host, for every pair", () => {
+    let allowed = 0;
+    for (const [page, pageHost] of shapes)
+      for (const [token, tokenHost] of shapes) {
+        const one = pageHost !== "none" && pageHost === tokenHost;
+        expect(oneHost(page, token), `${page} -> ${token}`).toBe(one);
+        if (one) allowed++;
+      }
+    // slack.com four ways (16 pairs), other.example two ways (4), three hosts alone (3).
+    expect(allowed).toBe(23);
   });
 });

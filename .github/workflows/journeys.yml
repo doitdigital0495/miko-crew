@@ -277,6 +277,7 @@ jobs:
           base: ${{ inputs.change_base || 'origin/main' }}
           repeat-base: ${{ inputs.base || 'origin/main' }}
           hosted-timings: ${{ inputs.hosted || !vars.LINUX_RUNNER && !fromJSON(vars.LINUX_QUEUES || '{}').journeys }}
+          hosted: ${{ inputs.hosted || false }}
   linux-overflow:
     needs: choose-journeys
     # A skipped chooser stops this job only when no placement was handed.

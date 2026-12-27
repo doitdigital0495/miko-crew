@@ -165,25 +165,28 @@ async function movesOf(look: Look): Promise<(string | null)[]> {
     ],
   };
   const moves: (string | null)[] = [];
-  await new WaitingMoves({
-    now: () => NOW,
-    snapshot: () => view,
-    takesWork: () => look.takesWork,
-    inHours: (id) => id === null || look.inHours,
-    task: (id) => (id === record.id ? record : undefined),
-    active: () => [record],
-    automatic: () => look.automatic,
-    kept: () => look.kept,
-    movable: () => look.movable,
-    clear: () => look.holds !== "review",
-    moveDestinations: async (_taskId, to) => (look.able ? to : []),
-    choose: async (_record, to) => (look.choice === "go" && to[0] ? to[0] : "stays"),
-    asked: () => {},
-    move: async (_id, to) => {
-      moves.push(to);
-      return { ok: true, text: "" };
+  await new WaitingMoves(
+    {
+      now: () => NOW,
+      snapshot: () => view,
+      takesWork: () => look.takesWork,
+      inHours: (id) => id === null || look.inHours,
+      task: (id) => (id === record.id ? record : undefined),
+      active: () => [record],
+      automatic: () => look.automatic,
+      kept: () => look.kept,
+      movable: () => look.movable,
+      clear: () => look.holds !== "review",
+      moveDestinations: async (_taskId, to) => (look.able ? to : []),
+      choose: async (_record, to) => (look.choice === "go" && to[0] ? to[0] : "stays"),
+      asked: () => {},
+      move: async (_id, to) => {
+        moves.push(to);
+        return { ok: true, text: "" };
+      },
     },
-  }).observe(view);
+    false,
+  ).observe(view);
   return moves;
 }
 

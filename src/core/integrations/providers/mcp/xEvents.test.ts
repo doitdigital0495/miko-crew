@@ -72,6 +72,8 @@ async function xMentions() {
     ownAppPort: port,
     now: () => now,
     xReach: x.url,
+    // X's token address is on another host than its page: refused in shipped builds.
+    splitTokenHosts: true,
   });
   const integrations = new IntegrationsService({
     bindings: [binding],

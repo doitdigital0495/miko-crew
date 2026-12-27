@@ -213,9 +213,9 @@ export class TaskTurns {
   /** When the newest report was given and the work wait it declared, without its words. */
   newestReportWait(id: string): { at: number; workWait?: WorkWait } | undefined {
     const { events, projection } = this.writer;
-    const known = projection?.reportWaits.forKey(id, () => events.activeReportWaits())?.get(id);
-    // Null is an active task that never reported; undefined is one the batch did not read.
-    const row = known === undefined ? events.newestReportWait(id) : known;
+    const row = events.newestReportWait(id, () =>
+      projection?.reportWaits.forKey(id, () => events.activeReportWaits())?.get(id),
+    );
     if (!row) return undefined;
     const workWait = row.workWait === null ? undefined : declaredWorkWait(JSON.parse(row.workWait));
     return { at: row.at, ...(workWait ? { workWait } : {}) };

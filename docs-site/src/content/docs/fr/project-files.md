@@ -136,7 +136,7 @@ Voir [Les panneaux de vos projets](/fr/panels/#panels-from-your-projects) pour l
 
 ## Quand une modification s’applique {#when-a-change-takes-effect}
 
-- Une modification que Miko Crew a fusionnée s’applique dès qu’elle est sur la branche par défaut, que vous ayez cliqué sur sa carte de fusion ou qu’elle ait été fusionnée d’elle-même, comme le permettent les réglages de votre projet ou une consigne.
+- Une modification que Miko Crew a fusionnée s’applique dès qu’elle est sur la branche par défaut, que vous ayez cliqué sur sa carte de fusion ou qu’elle ait été fusionnée d’elle-même, comme le permettent les réglages de votre projet.
   Si elle y arrive depuis votre branche de travail en un seul commit écrasé, elle attend **Appliquer** à la place.
   Elle attend aussi **Appliquer** si l’hébergeur du projet a fusionné des commits poussés après l’approbation de la fusion.
 - Toute autre modification attend, comme celle qu’une autre personne a fusionnée en dehors de Miko Crew, ou celle poussée directement sur la branche par défaut.

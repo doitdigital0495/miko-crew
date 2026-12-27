@@ -27,7 +27,7 @@ case "$chip" in
   *) echo "unknown chip $chip" >&2; exit 1 ;;
 esac
 
-get() { curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 600 -A infinitary-image-fill "$@"; }
+get() { curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 600 -A mikocrew-image-fill "$@"; }
 
 version="$(get "${base}feeds/infinitary-builds.json" | jq -r .channels.alpha.version)"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-alpha\.[0-9]+)?$ ]] || { echo "the release source names no alpha version: '$version'" >&2; exit 1; }

@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * every group line and its rule are reached and pressed from the keyboard,
  * Find an action narrows what shows but a press still names the whole group,
  * a group of one draws as its action, and a view of a home without the change
- * draws each action on its own line as before.
+ * keeps Miko Crew's named groups.
  */
 
 const REVISION = "a".repeat(64);
@@ -189,12 +189,13 @@ test("draws a group of one as its action alone", async () => {
   expect(document.querySelector('[data-integration-group="reads"]')).not.toBeNull();
 });
 
-test("draws each action on its own line for a home without group rules", async () => {
-  await settingsOn(tracker(actions(RECORDS.slice(0, 10))));
+// Miko Crew keeps its named groups for such a home; none of them offers a standing rule.
+test("keeps the named groups and offers no standing rule for a home without group rules", async () => {
+  await settingsOn(tracker(actions(RECORDS.slice(0, 1))));
   await expect.element(page.getByText("List issues", { exact: true })).toBeVisible();
-  expect(document.querySelector("[data-integration-group]")).toBeNull();
-  expect(document.querySelector("[data-integration-find]")).toBeNull();
-  expect(document.querySelectorAll("[data-integration-action]")).toHaveLength(50);
+  expect(document.querySelector("[data-integration-group-added-later]")).toBeNull();
+  expect(page.getByRole("button", { name: /^Changes: / }).elements()).toHaveLength(0);
+  expect(document.querySelectorAll("[data-integration-action]")).toHaveLength(5);
 });
 
 test("offers the Sends line Asks you only", async () => {

@@ -38,3 +38,10 @@ export function phoneAppStores(
 export function repositoryDocsPage(page: string, section: string): string {
   return `${BRAND_REPOSITORY_PAGE}/blob/main/docs/${page}.md#${section}`;
 }
+/**
+ * A page of the user documentation and one of its sections, read in the repository since the fork has no docs site.
+ * The repository's page is the English one, whatever language the window speaks.
+ */
+export function userDocsPage(page: string, section: string): string {
+  return `${BRAND_REPOSITORY_PAGE}/blob/main/docs-site/src/content/docs/${page}.md#${section}`;
+}

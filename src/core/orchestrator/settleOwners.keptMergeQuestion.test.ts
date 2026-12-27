@@ -15,6 +15,12 @@ import { nativeServing } from "../decisions/decisionModel";
 import type { EventScreenModels } from "../decisions/eventScreen";
 import { DecisionStore } from "../storage/decisionStore";
 
+// The hold on saved directions (`directionsDecideMerges.ts`) is off here: this file tests what it keeps.
+vi.mock("@shared/directionsDecideMerges", () => ({
+  DIRECTIONS_DECIDE_MERGES: true,
+  withoutDirectionInputs: (schema: object) => schema,
+}));
+
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -76,7 +82,7 @@ describe("a declared changed-work repair on a project the merge question decides
       await harness.emit("Ready to merge the changed fix");
     });
     expect(harness.tasks.timeline(harness.taskId).map((event) => event.text)).toContain(
-      "Your kept merge approval ended: its crewmate said its fix changed the approved work. Its new merge card asks you unless one of your standing directions covers it.",
+      "Your kept merge approval ended: its crewmate said its fix changed the approved work. You decide on its new merge card.",
     );
     await vi.waitFor(() => expect(harness.forge.merges).toEqual([REPAIRED]));
     expect(mergeAsks(decide)).toBe(2);

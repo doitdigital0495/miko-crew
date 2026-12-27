@@ -1728,6 +1728,7 @@ async function buildServices(
     checkModels: checkAccount,
     ...settingsAndRunbooks,
     preferences,
+    notificationsSwitched: () => notifier.switched(),
     sharing,
     reports: new OutputReports(sharing, {
       card: (cardId) => cardStore.get(cardId) ?? cardStore.past(cardId) ?? null,

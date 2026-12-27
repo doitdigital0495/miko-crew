@@ -90,8 +90,11 @@ const requests = {
   cardLinkDecision: "miko:card-links:show-decision", cardLinkCounts: "miko:card-link-input:counts",
   cardLinkInput: "miko:card-link-input:card", cardLinkRemove: "miko:card-link-input:remove",
 };
+// Held at the first mate's own computer (docs/fork-brand.md). The phones' code still names it and never asks it:
+// they offer Check for updates only to a computer that lists `home-update-check`, which this build holds.
+const heldFromPhones = new Set([requests.homeUpdateCheck]);
 for (const channel of Object.values(requests)) {
-  if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
+  if (contract.requests[channel]?.reach !== "views" && !heldFromPhones.has(channel)) throw new Error(`The phone cannot ask ${channel}`);
 }
 const requestCases = Object.entries(requests).map(([name, channel]) => `    case ${name} = ${JSON.stringify(channel)}`).join("\n");
 const changes = Object.entries(requests).filter(([, channel]) => contract.requests[channel].effect === "change")

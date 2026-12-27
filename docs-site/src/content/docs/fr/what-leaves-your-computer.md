@@ -51,17 +51,6 @@ Une connexion que vous saisissez pour un autre ordinateur va une fois à cet ord
 L’ordinateur où vit votre second n’en garde aucune copie.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
-## Une carte que vous partagez sous forme de lien {#a-card-you-share-as-a-link}
-
-Quand vous appuyez sur **Créer le lien** ou **Mettre à jour le lien** dans le panneau de partage d’une carte, cette carte part vers notre service de partage, scellée sur votre ordinateur avec une clé qui fait partie du lien, si bien que nous ne pouvons pas la lire.
-Elle ne contient que ce que le panneau vous a montré : ce que vous avez masqué reste masqué, et le fil, la tâche et les fichiers joints restent sur votre ordinateur.
-Les votes et les notes laissés sur la page sont scellés de la même façon, et votre ordinateur les relit pour les afficher sur la carte.
-**Mettre fin au lien** supprime le tout.
-Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
-
-Le menu **⋯** d’une carte peut aussi demander à notre service de partage s’il accepte des liens de cartes, sans rien transporter de la carte.
-Il ne le demande jamais tant que la règle `disableCardSharing` d’un administrateur est active ; voir [Gérer Miko Crew dans votre organisation](/fr/manage-in-your-organization/).
-
 ## Les intégrations que vous connectez {#integrations-you-connect}
 
 Une intégration que vous connectez dans Réglages → **Intégrations**, comme Google, est atteinte avec sa propre connexion, qui reste sur l’ordinateur où vous vous êtes connecté.
@@ -85,8 +74,7 @@ Désactivez-le ou retirez-le au même endroit.
 
 Si votre fichier de réglages Claude Code ou votre shell configure des rapports d’utilisation pour votre entreprise, comme le décrit le guide de Claude Code, Miko Crew envoie au même endroit l’utilisation de tout le travail fait ici.
 Le travail de Claude part sous la forme des relevés que Claude Code lui-même y enverrait.
-Le travail de tout autre modèle part sous les mêmes noms, avec son modèle, son fournisseur, son niveau de raisonnement, ses tokens, son coût estimé, le fait que votre second ou un membre d’équipage l’a fait, le type de travail, le `session.id` et le `prompt.id` qui regroupent les requêtes d’un tour et l’adresse e-mail de votre connexion Claude Code, jamais vos mots, les titres des tâches ni les noms des projets.
-Pour le modèle d’une API personnalisée, le fournisseur est celui saisi dans **Nom du fournisseur** sous **Nom et prix**, sinon `anthropic` ou `openai`, selon le protocole d’API.
+Le travail de tout autre modèle part sous les mêmes noms, avec son modèle, son fournisseur, ses tokens, son coût estimé, le fait que votre second ou un membre d’équipage l’a fait, le type de travail et l’adresse e-mail de votre connexion Claude Code, jamais vos mots, les titres des tâches ni les noms des projets.
 Réglages → **Utilisation** indique où il va.
 Si cet endroit continue de refuser l’utilisation de votre équipage, ou s’il est impossible de le joindre, cette ligne le dit à la place.
 Une configuration que l’administrateur de votre entreprise gère pour tout l’ordinateur atteint Claude Code directement, comme avant, et Miko Crew y envoie aussi le travail de tout autre modèle, de la même façon.
@@ -104,7 +92,6 @@ Réglages → **Général** nomme cet endroit sous **Défini par votre organisat
 
 Une connexion de rapports que vous ajoutez dans Réglages → **Intelligence** envoie l’utilisation de votre équipage à l’outil de supervision ou de traçage que vous indiquez, comme Grafana, Datadog ou Langfuse, dès que vous l’enregistrez.
 Elle envoie les mêmes enregistrements : durées, modèles, jetons et coût estimé, si le travail vient de votre second ou d’un membre d’équipage et le type de travail, jamais les titres de tâches ou les noms de projets.
-Quand **Quel outil la lit** vaut **Un outil qui lit les rapports de Claude Code lui-même**, chaque requête porte aussi son niveau de raisonnement ainsi que le `session.id` et le `prompt.id` qui regroupent les requêtes d’un tour.
 Chaque enregistrement porte aussi l’adresse e-mail de votre connexion à Claude Code, si l’ordinateur où vit votre second en a une, pour que l’outil compte votre travail par personne.
 Vos mots ne partent que si vous activez **Envoyer aussi les prompts et les réponses** : les prompts que reçoit votre équipage, ses réponses et ce qu’il donne à ses outils, les clés et mots de passe que Miko Crew reconnaît étant d’abord masqués.
 La configuration de rapports d’une entreprise ne reçoit jamais vos mots.
@@ -127,15 +114,15 @@ Les administrateurs la mettent en place comme le décrit [Gérer Miko Crew dans 
 
 Miko Crew recherche une version plus récente toutes les quelques heures, à l’endroit où ses versions sont publiées.
 Cette recherche n’envoie aucun de vos contenus et aucun identifiant.
-La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour qu’Infinitary Labs puisse compter combien d’ordinateurs utilisent Miko Crew.
-Cela se produit quel que soit l’interrupteur **Diagnostics**, et une copie installée avec Homebrew ne l’envoie pas.
+La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour que le serveur qui publie les versions puisse compter combien d’ordinateurs utilisent Miko Crew.
+Cela se produit quel que soit l’interrupteur **Diagnostics**, et ni une copie Windows ni une copie installée avec Homebrew ne l’envoie.
 Une nouvelle version n’est téléchargée que lorsque vous choisissez de mettre à jour.
 Vous pouvez aussi appuyer vous-même sur **Rechercher les mises à jour**.
 Voir [Mettre à jour et supprimer Miko Crew](/fr/update-and-remove/).
 
 ## Les panneaux et procédures partagés {#shared-panels-and-runbooks}
 
-Miko Crew lit une fois par jour la liste publique des panneaux et procédures que les gens partagent, un seul fichier sur GitHub, et la relit quand vous demandez d’en ajouter un.
+Miko Crew lit la liste publique des panneaux et des runbooks que les gens partagent, un seul fichier sur GitHub, quand vous l’ouvrez ou demandez à en ajouter un.
 La requête est la même depuis chaque ordinateur : elle ne contient ni compte, ni identifiant, ni décompte, et rien sur vous ou votre travail.
 GitHub voit l’adresse internet d’où elle vient, comme n’importe quel site web.
 Quand vous demandez d’ajouter un élément de la liste, ses fichiers viennent du dépôt public de son auteur sur GitHub.
@@ -163,7 +150,7 @@ Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et Mik
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
 Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, la question du menu d’une carte pour savoir si les liens de cartes sont ouverts et une carte que vous partagez sous forme de lien (ci-dessus), et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
+C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
 Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
 
 À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.
@@ -174,7 +161,6 @@ Diagnostics envoie des événements d’utilisation anonymes :
 - l’ouverture de l’app,
 - votre second qui termine ou échoue un tour, avec seulement le type d’échec,
 - l’avancement de la première configuration,
-- une carte que vous partagez avec **Créer le lien**, sans rien de la carte ni du lien,
 - et, depuis un iPhone, un iPad ou un téléphone Android que vous avez ajouté, l’ouverture de l’app, sa configuration, un message envoyé et une carte répondue.
 
 Un téléphone Android envoie aussi le niveau de qualité auquel la scène de l’équipage s’est stabilisée : complet, léger ou sobre.
@@ -203,7 +189,8 @@ Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
 
 ## Un signalement que vous envoyez depuis votre téléphone {#a-report-you-send-from-your-phone}
 
-Sur un iPhone, un iPad ou un téléphone Android, **Signaler** indique à Infinitary Labs qu’un modèle a écrit quelque chose d’offensant ou de nuisible.
+Sur un iPhone, un iPad ou un téléphone Android, **Signaler** envoie un avis qu’un modèle a écrit quelque chose d’offensant ou de nuisible à la même destination que **Diagnostics**.
+Une version de Miko Crew n’intègre aucune destination de ce genre : rien n’est donc envoyé tant qu’aucune n’est définie pour l’app.
 Il se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
 Avant que vous appuyiez sur **Envoyer le signalement**, le panneau énumère exactement ce qui part :
 

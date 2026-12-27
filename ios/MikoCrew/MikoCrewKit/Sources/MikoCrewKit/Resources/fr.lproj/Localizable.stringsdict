@@ -4334,11 +4334,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Autoriser maintenant l’utilisation des Secrets affichée dans Miko Crew (%1$ld), et régler ses secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser l’utilisation exacte des Secrets affichée dans Miko Crew (%1$ld) maintenant et à chaque nouvelle demande.</string>
       <key>many</key>
-      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Miko Crew, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser les %1$ld utilisations exactes des Secrets affichées dans Miko Crew maintenant et à chaque nouvelle demande.</string>
       <key>other</key>
-      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Miko Crew, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser les %1$ld utilisations exactes des Secrets affichées dans Miko Crew maintenant et à chaque nouvelle demande.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

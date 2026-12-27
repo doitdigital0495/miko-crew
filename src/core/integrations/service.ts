@@ -449,6 +449,7 @@ export class IntegrationsService {
     return watchConsent(spec, filter, {
       name,
       actions: row.connection.actions,
+      splits: row.connection.splits,
       off: row.settings.off,
       denied: (action) => mcpRefusal(this.mcpPolicy(), row.connection, name, action),
       goes: (action, input) =>
@@ -572,8 +573,12 @@ export class IntegrationsService {
    */
   auditWords(taskId: string, connection: string, input: unknown, outcome: CallOutcome): void {
     const row = this.find(connection);
+    // The broad `write` reaches the named action this request means.
+    const reached =
+      "connection" in row ? splitNamed(row.connection, "write")?.resolve(input) : undefined;
+    const name = reached && "action" in reached ? reached.action : "write";
     const spec =
-      "connection" in row ? row.connection.actions.find((at) => at.name === "write") : undefined;
+      "connection" in row ? row.connection.actions.find((at) => at.name === name) : undefined;
     const caller: IntegrationCaller = { kind: "task", taskId };
     const at = spec && "connection" in row ? { row, view: this.viewOf(row), spec } : undefined;
     if (at) this.options.audit?.(caller, callAudit(caller, at, input, "words", outcome));
@@ -1773,6 +1778,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     // With none in reach, the caller's own Use on check refuses the first.
     if (more.length === 0 || meant.length === 0) return only;
     return {
+      // i18n-exempt: a refusal the calling agent reads, which stays English
       text: `"${wanted}" could mean ${meant.map((row) => `${this.viewOf(row).name} (connection ${row.ref})`).join(" or ")}. Use one's connection.`,
       refused: "invalid",
     };

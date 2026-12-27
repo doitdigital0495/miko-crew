@@ -272,7 +272,12 @@ Settings' Community tab holds the same ask as a standing row, by the captain's I
 Nothing else asks: it is never a card, toast or reminder, and it offers no reward.
 
 - **The Community tab** (`src/renderer/src/settings/CommunityTab.tsx`).
-  One group of three rows, GitHub, Discord and X, each with a button that opens its address in the browser; the three addresses are fixed in `src/shared/releaseTracking.ts`.
+  A row for GitHub,
+  Discord and X where the build has an address for each (`COMMUNITY`,
+  `src/shared/community.ts`),
+  each with a button that opens it in the browser;
+  Miko Crew has no Discord or X account,
+  so it shows the GitHub row alone.
   The GitHub row asks for a star until the person's github.com sign-in shows one, then says so quietly.
   Every button reads Open in both states, and the row's description carries the star, join or follow ask.
   It reads the star when it opens (`miko:star:get`), and a window controlling another computer reads that computer's; one that cannot answer leaves the ask.

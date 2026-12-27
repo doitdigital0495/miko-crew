@@ -70,7 +70,7 @@ Wenn die Überprüfungen fehlschlagen, behebt das Crewmitglied, das den Pull Req
 Eine Karte zum Zusammenführen bietet dann **Nach dem Beheben der Fehler zusammenführen** an.
 Wenn du es drückst, bleibt dein Zusammenführen vorgemerkt: „Dein Zusammenführen wartet auf eine Korrektur: Die Überprüfungen sind fehlgeschlagen.“
 Es läuft, sobald die Überprüfungen der Korrektur erfolgreich sind, oder das Crewmitglied fragt dich auf einer neuen Karte erneut, wenn die Korrektur die Arbeit verändert hat.
-Bei einer Aufgabe, die selbst zusammenführt, oder wenn eine deiner dauerhaften Anweisungen für die Korrektur gilt, wird eine Korrektur, die die Arbeit verändert hat, zusammengeführt, sobald ihre Überprüfungen erfolgreich sind, ohne dich erneut zu fragen.
+Bei einer Aufgabe, die selbst zusammenführt, wird eine Korrektur, die die Arbeit verändert hat, zusammengeführt, sobald ihre Überprüfungen erfolgreich sind, ohne dich erneut zu fragen.
 
 ## Ein anderer Computer ist außer Reichweite {#another-computer-is-out-of-reach}
 

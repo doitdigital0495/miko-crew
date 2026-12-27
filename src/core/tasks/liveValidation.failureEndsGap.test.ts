@@ -237,14 +237,15 @@ describe("INF-17655: a check seen to fail ends its accepted gap, approved or not
     );
   });
 
-  it("takes a failure while an approved action's outcome is unknown, as that action's one run", () => {
+  // Held in Miko Crew (`ACTION_APPROVAL_COVERS_CHECK_RUN`): the action's approval is not the check's.
+  it("records a failure while an approved action's outcome is unknown under no approval", () => {
     const started = actionStarted(vitalsGapAccepted(), 0, "fresh-report");
     const unknown = actionMoved(started, 0, "fresh-report", "unknown");
     const crashed = ran(unknown, 0, "fail", "crash-seen");
-    expect(crashed.runs.at(-1)?.checkApprovals).toEqual(["fresh-report"]);
+    expect(crashed.runs.at(-1)?.checkApprovals).toBeUndefined();
     expect(acceptedGap(crashed, VITALS.id)).toBeUndefined();
     const settled = actionMoved(crashed, 0, "fresh-report", "succeeded");
-    expect(() => ran(settled, 0, "pass", "second-reading")).toThrow("already observed in run");
+    expect(() => ran(settled, 0, "pass", "second-reading")).toThrow("needs your approval");
   });
 });
 
@@ -268,13 +269,7 @@ type Facts = {
   /** Each approved check request, by the resources it was shown with. */
   approved: Record<string, string>;
   gap: boolean;
-  actions: {
-    id: string;
-    version: number;
-    resources: string;
-    settled: boolean;
-    observed: boolean;
-  }[];
+  actions: { id: string; settled: boolean }[];
 };
 
 /** Takes one step on the record and checks both rules; a step with nothing to do changes nothing. */
@@ -317,7 +312,7 @@ function taken(
     }
     case "start action": {
       if (open) return { state, facts };
-      const started = { id: `action-${id}`, version, resources, settled: false, observed: false };
+      const started = { id: `action-${id}`, settled: false };
       return {
         state: actionStarted(state, version, started.id),
         facts: { ...facts, actions: [...actions, started] },
@@ -348,14 +343,8 @@ function taken(
     case "run pass":
     case "run fail": {
       const failed = step === "run fail";
-      const action = actions.find(
-        (item) =>
-          item.version === version &&
-          item.resources === resources &&
-          !item.observed &&
-          (item.settled || failed),
-      );
-      const covering = approved[resources] ?? action?.id;
+      // Held in Miko Crew: only a check approval covers a run, never an approved action.
+      const covering = approved[resources];
       const run = () => ran(state, version, failed ? "fail" : "pass", `run-${id}`);
       if (!failed && !covering) {
         expect(run, path).toThrow("Live validation refused");
@@ -364,16 +353,7 @@ function taken(
       const next = run();
       expect(next.runs.at(-1)?.checkApprovals, path).toEqual(covering ? [covering] : undefined);
       gapStands(next, gap && !failed);
-      return {
-        state: next,
-        facts: {
-          ...facts,
-          gap: gap && !failed,
-          actions: approved[resources]
-            ? actions
-            : actions.map((item) => (item === action ? { ...item, observed: true } : item)),
-        },
-      };
+      return { state: next, facts: { ...facts, gap: gap && !failed } };
     }
   }
 }

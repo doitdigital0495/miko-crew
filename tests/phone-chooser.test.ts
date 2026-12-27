@@ -1467,6 +1467,7 @@ describe("the phone's generated words", () => {
       key: "job-1",
       label: "Swift package tests on the Mac",
       passes: [],
+      minutes: { job: 34, gate: 30, build: 12, tailscale: 15 },
       packageTests: ["MikoCrewKitTests/PhoneWordsTests"],
     });
     expect(phoneFileOwners(PHONE_WORDS_FIXTURE)).toEqual([]);

@@ -6,6 +6,8 @@ import { newReference } from "../../src/core/secrets/settings";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { secretName } from "../../src/shared/secretNames";
 import {
+  decisionWords,
+  SAVED_DECISION_WORDS,
   SECRET_QUESTION_WORDS,
   SECRETS_RECOVERY_WORDS,
   SECRETS_WORDS,
@@ -18,7 +20,7 @@ import { minimumWindowSize, overflows, resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { LABEL, programTitle, TOKEN, TRUE } from "./secretsFixtures";
-import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
 import { setThemeViaSettings } from "./theme";
@@ -236,29 +238,16 @@ test("simple entry generates a stable reference and returns keyboard focus", asy
   }
 });
 
-// Intent: INF-17677's candidate 21, which the captain took: "Both choices show, and the
-// warning appears only for Always allowed", on a secret's row and in Add secret alike, with
-// its cost named there, "You read the risk of Always allowed after pressing it, in the
-// confirmation". Data: one disposable secret at Asks you, and one added at Always allowed.
-// Completion: the saved list after each answer, and what the row and the form show.
-// Prerequisites: Electron and the built renderer; custody and confirmation stand in.
-test("Crew use shows both choices and warns only for Always allowed, on a row and in Add secret", async () => {
+// Miko Crew offers no per-secret "Always allowed": standing access is a grant
+// scoped to a project and computers, so neither a secret's row nor Add secret
+// draws a Crew use choice. Data: one disposable secret. Prerequisites: Electron
+// and the built renderer; custody and confirmation stand in.
+test("no Crew use choice is drawn, on a row or in Add secret", async () => {
   const launched = await launchSecrets();
   const { app, page } = launched;
   const section = settingsSection(page, "secrets");
-  const warning = m.settingsSecretsAlwaysNote();
-  const kept = () =>
-    app.evaluate(async () => {
-      const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      const { alwaysAllowed } = await fixture.core.services.secrets.view();
-      return { always: alwaysAllowed ?? [], confirmations: fixture.confirmations };
-    });
-  const bothShown = async (where: Locator, chosen: "ask" | "allow") => {
-    await expect(crewUse(where, "ask")).toBeVisible();
-    await expect(crewUse(where, "allow")).toBeVisible();
-    await expect(crewUse(where, chosen)).toBeChecked();
-    await expect(where.getByText(warning, { exact: true })).toHaveCount(chosen === "allow" ? 1 : 0);
-  };
+  const choice = (where: Locator) =>
+    where.getByRole("radiogroup", { name: m.settingsSecretsAlwaysLabel(), exact: true });
   try {
     await app.evaluate(
       (_electron, entry) => {
@@ -277,58 +266,14 @@ test("Crew use shows both choices and warns only for Always allowed, on a row an
     await runFromSearch(app, page, "settings.secrets");
     const row = section.locator('[data-secret-row="map-tiles"]');
     await pressKey(row.locator("summary"), "Enter");
-    await bothShown(row, "ask");
-    const before = await kept();
-
-    // An arrow chooses, as in any such pair; the row then states the risk with nothing saved.
-    const question = row.locator("[data-secret-question]");
-    const notNow = question.getByRole("button", { name: SECRETS_WORDS.deny, exact: true });
-    await pressKey(crewUse(row, "ask"), "ArrowRight");
-    await expect(question).toContainText(warning);
-    await expect(notNow).toBeFocused();
-    expect(await kept()).toEqual(before);
-    await page.keyboard.press("Enter");
-    await expect(crewUse(row, "ask")).toBeFocused();
-    await bothShown(row, "ask");
-    expect(await kept()).toEqual(before);
-
-    await pressKey(crewUse(row, "allow"), "Space");
-    await pressKey(
-      question.getByRole("button", { name: SECRETS_WORDS.always, exact: true }),
-      "Enter",
-    );
-    await expect(crewUse(row, "allow")).toBeFocused();
-    await bothShown(row, "allow");
-    expect(await kept()).toEqual({
-      always: ["map-tiles"],
-      confirmations: before.confirmations + 1,
-    });
-
-    await pressKey(crewUse(row, "allow"), "ArrowLeft");
-    await pressKey(
-      question.getByRole("button", { name: m.settingsSecretsAlwaysOffAnswer(), exact: true }),
-      "Enter",
-    );
-    await bothShown(row, "ask");
-    expect(await kept()).toEqual({ always: [], confirmations: before.confirmations + 2 });
-
+    await expect(
+      row.getByRole("button", { name: SECRETS_WORDS.replace, exact: true }),
+    ).toBeVisible();
+    await expect(choice(row)).toHaveCount(0);
     await pressKey(section.getByRole("button", { name: SECRETS_WORDS.add, exact: true }), "Enter");
     const form = section.getByRole("form", { name: SECRETS_WORDS.add, exact: true });
-    await form.getByLabel(SECRETS_WORDS.name, { exact: true }).fill("Weather reports");
-    await form.getByLabel(SECRETS_WORDS.value, { exact: true }).fill("invented-weather-proof");
-    await bothShown(form, "ask");
-    await pressKey(crewUse(form, "ask"), "ArrowRight");
-    await bothShown(form, "allow");
-    await page.keyboard.press("ArrowLeft");
-    await bothShown(form, "ask");
-    await page.keyboard.press("ArrowRight");
-    await bothShown(form, "allow");
-    await pressKey(form.getByRole("button", { name: SECRETS_WORDS.save, exact: true }), "Enter");
-    await expect(form).toHaveCount(0);
-    expect(await kept()).toEqual({
-      always: [newReference("Weather reports", [])],
-      confirmations: before.confirmations + 3,
-    });
+    await expect(form.getByLabel(SECRETS_WORDS.value, { exact: true })).toBeVisible();
+    await expect(choice(form)).toHaveCount(0);
   } finally {
     await launched.close();
   }
@@ -369,8 +314,7 @@ test("Move from another tool starts the ask in the message box, from Secrets and
 // Captain's INF-1109 UX request: every actual requested identity is readable,
 // including duplicate and long names at the desktop's minimum width; INF-1690's
 // plan names each by name and place, and by reference only where two read alike.
-// The genuine sealed owner prepares a real executable; Always allow runs it once
-// and sets each secret to Always allowed, which its row says and turns off.
+// The genuine sealed owner prepares a real executable; Always allow this runs it once.
 // Custody/confirmation stand in; there is no account, network or native store.
 for (const theme of ["dark", "light"] as const) {
   test(`named secret requests fit the narrow approval in ${theme}`, async () => {
@@ -438,9 +382,8 @@ for (const theme of ["dark", "light"] as const) {
       const card = shownCard(page, title);
       await regionShot(card, test.info().outputPath(`named-approval-${theme}.png`));
       await runFromSearch(app, page, "focus.card-actions");
-      // Always allow runs the shown use and sets every secret it names to
-      // Always allowed after the computer's one confirmation (INF-15946's
-      // plan, part 1), saving no exact-run decision.
+      // Always allow this runs the shown use and saves one decision for each
+      // secret, after the computer's confirmation. A decision is made only on a card.
       await pressKey(
         card.getByRole("button", { name: SECRETS_WORDS.always, exact: true }),
         "Enter",
@@ -457,62 +400,63 @@ for (const theme of ["dark", "light"] as const) {
         )
         .toMatchObject({ receipt: { state: "completed" }, confirmations: 1 });
       await expect(card).toHaveCount(0);
-      const kept = () =>
+      const savedRules = () =>
         app.evaluate(async () =>
           (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
             .view()
-            .then((view) => ({
-              always: [...(view.alwaysAllowed ?? [])].sort(),
-              rules: view.rules,
-            })),
+            .then((view) => view.rules),
         );
-      await expect
-        .poll(async () => (await kept()).always)
-        .toEqual(entries.map((entry) => entry.ref).sort());
-      expect((await kept()).rules).toEqual([]);
-      // Each row names exactly its secret and says it is Always allowed; its
-      // switch turns it off after asking on the row itself (INF-4090's place).
+      await expect.poll(async () => (await savedRules()).length).toBe(entries.length);
+      const rules = await savedRules();
+      expect(rules.every((rule) => rule.effect === "allow")).toBe(true);
+      // INF-1690 piece 1: saved decisions are plain sentences on the page, each
+      // naming exactly its secret, and Remove asks on the decision's own row (INF-4090).
       await runFromSearch(app, page, "settings.secrets");
-      const list = section.locator("[data-secrets-keys]");
-      for (const entry of entries)
-        await expect(
-          section.locator(`[data-secret-row=${JSON.stringify(entry.ref)}] [data-secret-status]`),
-        ).toContainText(m.settingsSecretsAlwaysStatus({ status: "" }).trim());
-      expect(await overflows(list)).toBe(0);
-      await regionShot(list, test.info().outputPath(`always-allowed-rows-${theme}.png`));
-      const mirror = section.locator('[data-secret-row="website-production-mirror"]');
-      await focusOn(mirror.locator("summary"));
-      await pressKey(mirror.locator("summary"), "Enter");
-      await expect(crewUse(mirror, "allow")).toBeChecked();
-      await focusOn(crewUse(mirror, "ask"));
-      await pressKey(crewUse(mirror, "ask"), "Space");
-      await expect(mirror).toContainText(
-        m.settingsSecretsAlwaysOffTitle({ name: secretName(entries, "website-production-mirror") }),
-      );
-      await expect(
-        shownCard(
-          page,
-          m.settingsSecretsAlwaysOffTitle({
-            name: secretName(entries, "website-production-mirror"),
-          }),
-        ),
-      ).toHaveCount(0);
-      const askEachTime = mirror.getByRole("button", {
-        name: m.settingsSecretsAlwaysOffAnswer(),
+      await secretsArea(page, "decisions");
+      const decisions = section.getByRole("region", {
+        name: SECRETS_WORDS.decisionsRegion,
         exact: true,
       });
-      await focusOn(askEachTime);
-      await pressKey(askEachTime, "Enter");
+      const sentences = rules.map((rule) => decisionWords(rule, secretName(entries, rule.secret)));
+      expect(new Set(sentences).size).toBe(entries.length);
+      for (const sentence of sentences)
+        await expect(decisions.getByText(sentence, { exact: true })).toBeVisible();
+      for (const ref of ["website-production", "website-production-mirror"])
+        expect(sentences.filter((sentence) => sentence.includes(`${ref})`))).toHaveLength(1);
+      expect(await overflows(decisions)).toBe(0);
+      await regionShot(decisions, test.info().outputPath(`saved-decisions-${theme}.png`));
+      const mirrored = rules.findIndex((rule) => rule.secret === "website-production-mirror");
+      const mirror = decisions
+        .getByRole("listitem")
+        .filter({ hasText: sentences[mirrored] as string });
+      await focusOn(mirror.getByRole("button", { name: SECRETS_WORDS.remove, exact: true }));
+      await pressKey(
+        mirror.getByRole("button", { name: SECRETS_WORDS.remove, exact: true }),
+        "Enter",
+      );
+      await expect(mirror).toContainText(SAVED_DECISION_WORDS.removeTitle);
+      await expect(shownCard(page, SAVED_DECISION_WORDS.removeTitle)).toHaveCount(0);
+      const confirmRemove = mirror.getByRole("button", {
+        name: SAVED_DECISION_WORDS.removeConfirm,
+        exact: true,
+      });
+      await focusOn(confirmRemove);
+      await pressKey(confirmRemove, "Enter");
       // The confirmation comes before the save, so read until it lands.
       await expect
-        .poll(async () => (await kept()).always)
+        .poll(() =>
+          app.evaluate(async () =>
+            (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets
+              .view()
+              .then((view) => view.rules.map((rule) => rule.secret).sort()),
+          ),
+        )
         .toEqual(
-          entries
-            .map((entry) => entry.ref)
+          rules
+            .map((rule) => rule.secret)
             .filter((ref) => ref !== "website-production-mirror")
             .sort(),
         );
-      await expect(crewUse(mirror, "ask")).toBeChecked();
     } finally {
       await launched.close();
     }

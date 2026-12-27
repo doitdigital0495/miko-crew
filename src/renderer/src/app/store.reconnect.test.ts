@@ -249,7 +249,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     useShellStore.setState({ cardsReadFailed: true });
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 1 });
     expect(mikocrew.cards.list).toHaveBeenCalledTimes(1);
-    expect(infinitary.tasks.board).toHaveBeenCalledTimes(1);
+    expect(mikocrew.tasks.board).toHaveBeenCalledTimes(1);
 
     expect(state()).toMatchObject({ firstmateBusy: false, cardsSnapshotLoaded: false });
     expect(resynced).toBe(1);
@@ -273,7 +273,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("goes on showing the first mate working when the home says its turn still runs", async () => {
     const state = vi.fn(async () => ({ busy: true }));
     vi.stubGlobal("window", {
-      infinitary: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
+      mikocrew: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
     });
     const seen: boolean[] = [];
     const stop = useShellStore.subscribe((s) => seen.push(s.firstmateBusy));
@@ -290,7 +290,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
   it("stops showing a turn the home says ended while the window was away, and shows one that began", async () => {
     const state = vi.fn(async () => ({ busy: false }));
     vi.stubGlobal("window", {
-      infinitary: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
+      mikocrew: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     await settle();
@@ -311,7 +311,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
         }),
     );
     vi.stubGlobal("window", {
-      infinitary: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
+      mikocrew: { ...mikocrew, conversation: { ...mikocrew.conversation, state } },
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     useShellStore.getState().applyEvent({ type: "firstmate_state", busy: false });

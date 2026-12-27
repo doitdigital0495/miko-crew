@@ -553,7 +553,7 @@ export const CLAUDE_TOOL_DESCRIPTION_CAP = 2_048;
 const RISK_PARAM = [
   `Required on your own change's merge card, allowed on one naming a reviewed pull request, nowhere else: your assessment of the change's risk.`,
   `Key each of the seven dimensions to {level, why}: a level - low, medium or high, rating the change itself, never how careful you were - and why: one plain line of at most ${RISK_WHY_MAX} characters naming the concrete reason.`,
-  "The app adds no measurements; the body never repeats the assessment. Read your standing directions against it first, as your care guidance says.",
+  "The app adds no measurements; the body never repeats the assessment.",
   ...RISK_DIMENSIONS.map((dimension) => {
     const { label, ask, levels } = RISK_WORDS[dimension];
     return `${dimension} (${label}, ${ask}): low ${levels.low}; medium ${levels.medium}; high ${levels.high}.`;
@@ -646,7 +646,7 @@ export const CARD_PARAMS = {
   interim: "True when reply is a progress note; the captain's reply still waits.",
   width:
     "Body: short text narrow; wide 800 px; full ≤1,040 px; pass it only to require more room; it only widens.",
-  actions: `${ACTIONS_EFFECTS}${ACTIONS_OPEN_TARGETS}. A folder picker, Wrapped and Not until are in the conditions guide, read before a card uses one.`,
+  actions: `${ACTIONS_EFFECTS}${ACTIONS_OPEN_TARGETS}. A folder picker and Wrapped are in the conditions guide, read before a card uses one. ${ACTIONS_UNTIL}`,
   risk: RISK_PARAM,
   asking: "True on a question card, not a ready plan.",
   design_only: "True only as the declared design-only fact.",

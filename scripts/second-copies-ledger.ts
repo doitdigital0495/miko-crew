@@ -51,7 +51,6 @@ export const LEDGER: Ledger = {
     "src/core/homeMove/wiring.ts": [stands("link", "moving the home finds the tasks that run on the home itself", 1)],
     "src/core/integrations/savedOutsideData.ts": [
       stands("owns", "a conversation on a computer that runs work is replaced there, by the computer that holds it", 1),
-      stands("owns", "a task on a computer that runs work saves its files there, so the home's folder keeps only originals from before its move", 1),
       stands(
         "link",
         "retiring or undoing a move's copy on another computer waits over the connection, while this Mac's copy goes in this pass",
@@ -478,6 +477,7 @@ export const LEDGER: Ledger = {
       stores: {},
       reads: {
         "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate and its update in their columns", 5)],
+        "src/core/storage/taskRecordInsert.ts": [stands("hold storage", "encode a new or copied row's gate and its update in their columns", 3)],
         "src/core/orchestrator/intake.ts": [
           stands("hold wording", "describe a proposed start wait before the row exists", 3),
           stands("hold writer", "carry the proposed start gate into the new row and its event", 3),

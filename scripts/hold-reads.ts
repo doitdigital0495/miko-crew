@@ -3,6 +3,8 @@ import ts from "typescript";
 /** Alias tracking stays local: a name used for a gate in one function can mean something else in another. */
 export function holdReadsIn(text: string, path = ""): { line: number; store: string }[] {
   if (!/\b(gate|TaskGate)\b/.test(text)) return [];
+  // The gate of these three is the git starter program's path (a Miko run's watchdog), never a task gate.
+  if (/(^|\/)core\/workspace\/git(Process|Run|StarterProcess)\.ts$/.test(path)) return [];
   const source = ts.createSourceFile("holds.ts", text, ts.ScriptTarget.Latest, true);
   const lines = new Map<number, string>();
   const count = (node: ts.Node, store: string) =>

@@ -3854,9 +3854,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Die %1$ld in Miko Crew gezeigte Nutzung der Geheimnisse jetzt erlauben und die darin genannten Geheimnisse für jedes Programm auf „Immer erlaubt“ setzen.</string>
+      <string>Die %1$ld in Miko Crew gezeigte genaue Nutzung der Geheimnisse jetzt und bei jeder erneuten Anfrage erlauben.</string>
       <key>other</key>
-      <string>Die %1$ld in Miko Crew gezeigten Nutzungen der Geheimnisse jetzt erlauben und die darin genannten Geheimnisse für jedes Programm auf „Immer erlaubt“ setzen.</string>
+      <string>Die %1$ld in Miko Crew gezeigten genauen Nutzungen der Geheimnisse jetzt und bei jeder erneuten Anfrage erlauben.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

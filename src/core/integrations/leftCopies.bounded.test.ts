@@ -27,6 +27,9 @@ import {
   textFilesUnder,
 } from ".";
 
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
+
 /**
  * INF-18755, over every walk of up to four steps from each start: "Google or
  * X content past its days, or deleted by the person, also goes from the task
@@ -155,6 +158,7 @@ class Walk {
       claudeConfigDirs: () => [],
       firstmateClaudeSessions: () => [],
       conversations: { busy: () => false, release: async () => true, held: () => false },
+      left: async () => undefined,
       placed: async (record, due, files, filesOnly) => {
         const computer = record.deviceId as Computer;
         if (!this.inReach.has(computer)) return { computer, until: "reach" };

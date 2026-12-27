@@ -21,6 +21,8 @@ export type KeptWriteHand = {
    * build keeps today's ask (docs/contract.md).
    */
   connection: (taskId: string, signIn: string) => string | undefined;
+  /** The connection a write sent on a yes in words is recorded under on the audit stream. */
+  audited?: (taskId: string, signIn: string) => string | undefined;
   /**
    * Call that connection's write action for the task, as its integrations
    * command would; `reviewed` is the reviewer's answer github_write already
@@ -110,7 +112,7 @@ export function auditSentOnWords(
   sent: WriteAskSent,
 ): void {
   if (!hand?.sentOnWords || !sent.ask) return;
-  const connection = hand.connection(taskId, signIn);
+  const connection = (hand.audited ?? hand.connection)(taskId, signIn);
   if (connection === undefined) return;
   const outcome =
     sent.outcome.kind === "unknown" ? "unknown" : sent.ok ? "ran" : ("refused" as const);

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { BRAND_REPOSITORY_PAGE } from "@shared/brand";
 import { COMPLETION_CARD_HEADINGS } from "@shared/cardHeadings";
+import { CREW_READS_CONVERSATION } from "@shared/crewReads";
 import { HERE, HOME } from "@shared/deviceNames";
 import { FILES_COMMAND } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
@@ -37,12 +38,7 @@ import { GUIDE_READ } from "../prompts/firstmateGuides";
 import { FLEET_WORK } from "../prompts/fleetWork";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
 import { rigorSafety } from "../prompts/validationResources";
-import {
-  careRadarGuide,
-  deliveryGuide,
-  namingGuide,
-  testingGuide,
-} from "../runbooks/fallback.generated";
+import { deliveryGuide, namingGuide, testingGuide } from "../runbooks/fallback.generated";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   crewmateSecretsLine,
@@ -50,6 +46,7 @@ import {
 } from "../secrets/commandWords";
 import { READ_MORE_TOOL_NAME } from "../session/answerPages";
 import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { RESTING_PASS_HELD } from "../tasks/restingTaskFiles";
 
 export { RIGOR_SAFETY } from "../prompts/validationResources";
 
@@ -138,7 +135,7 @@ export function crewmateEvidenceNote(evidenceDir: string): string {
  * lifetime, so the note does not ask the crewmate to classify old files.
  */
 export function crewmateTempNote(tempDir: string, cardFiles = true): string {
-  return `Your temporary folder is ${tempDir} (the app creates it). Put bulk working material there when you choose where it goes: downloads, unpacked copies, throwaway test environments, bulk test output. Do not redirect every process's temp dir there or alter another project's own test conventions. It stays while you work, idle, pause or wait for review or a merge, and goes when the task is done or dropped, after its writers stop, with no seven-day wait. After two hours' rest, the app may clear rebuildable caches (CACHEDIR.TAG, Xcode builds, node_modules/.cache) here and in your working copy: keep nothing of yours in one. A cancellation or a failure that closes the task can remove it with no last chance to copy files out; a failure that can resume does not. Selected proof belongs in your evidence folder. A later task does not keep this temporary folder: move anything it needs into evidence before you finish. Put deliverables in the project, output location, report, or card copy, never only here or in evidence${cardFiles ? "; a file for the captain rides your card's files" : ""}. If a volume is still mounted, the folder stays and is tried again; never force-detach a volume.`;
+  return `Your temporary folder is ${tempDir} (the app creates it). Put bulk working material there when you choose where it goes: downloads, unpacked copies, throwaway test environments, bulk test output. Do not redirect every process's temp dir there or alter another project's own test conventions. It stays while you work, idle, pause or wait for review or a merge, and goes when the task is done or dropped, after its writers stop, with no seven-day wait.${RESTING_PASS_HELD ? "" : " After two hours' rest, the app may clear rebuildable caches (CACHEDIR.TAG, Xcode builds, node_modules/.cache) here and in your working copy: keep nothing of yours in one."} A cancellation or a failure that closes the task can remove it with no last chance to copy files out; a failure that can resume does not. Selected proof belongs in your evidence folder. A later task does not keep this temporary folder: move anything it needs into evidence before you finish. Put deliverables in the project, output location, report, or card copy, never only here or in evidence${cardFiles ? "; a file for the captain rides your card's files" : ""}. If a volume is still mounted, the folder stays and is tried again; never force-detach a volume.`;
 }
 
 /**
@@ -352,15 +349,14 @@ export const CREWMATE_TEST_DEFAULT = testingGuide.trim();
  * every repository ships by default; a task with no gate takes none.
  */
 export function careGuideFor(procedure?: CrewmateProcedureFacts): string[] {
-  const radar = renderAppToolMentions(careRadarGuide.trim());
   switch (procedure?.rigor) {
     case undefined:
     case "standard":
-      return [careDefaultGuide.trim(), radar];
+      return [careDefaultGuide.trim()];
     case "reviewed":
-      return [careDefaultGuide.trim(), careCarefulGuide.trim(), radar];
+      return [careDefaultGuide.trim(), careCarefulGuide.trim()];
     case "quick":
-      return [careQuickGuide.trim(), radar];
+      return [careQuickGuide.trim()];
     case "none":
       return [];
   }
@@ -504,7 +500,7 @@ Your task's structured intent gives goal, verbatim user words, constraints and d
 Before your first edit, confirm you can deliver and prove your work. Name needed tools and access - pushing your branch, opening the pull request and reading its checks when shipping through one; a workflow log or artifact reader, runner, launcher, account or device for evidence - and confirm each with the cheapest call that changes nothing: tool availability, git push --dry-run, a host read or the runner's version. Close gaps you can now; plan only evidence you can gather. For a gap only someone else can close, before building, file a missing tool or a defect in the way with ${appTool("file_followup")}, blocks_me when you cannot deliver without it, or report a sign-in or access only the captain can give as a blocker. End that turn with the report and say what you can build meanwhile. Say in your recorded brief what you confirmed. If your change lives wholly in another repository of your project, not your working copy's, report that before your first edit, naming that repository, and end the turn: the first mate moves your task there and it starts again with your key and brief; never build it in a clone of its own.
 Work autonomously. If the goal is untrue, build only what the captain's words ask. Ask on a card before extra work the untrue goal would require: name the mismatch, change and earlier choices it reverses. Fixing what your own change needs to pass is part of it, not extra work. Continue independent work. Otherwise ask only if impossible to interpret; report reasonable calls.
 Keychain and signing access is sensitive: before running security, codesign or any other Keychain command against the person's real keychains or a project's own signing material, ask for consent on a card under the validation resource rule. Prefer reproducing keychain or signing behavior under a scratch HOME with stand-in security and codesign commands and a scratch signing folder inside it; a scratch HOME alone does not isolate the keychain search list. When the captain's own words ask you to run a program (their verbatim words in the brief, a reply under your card, a line in the task's Crewmate tab, or a written-in card answer), run it. A rule here that names a program, a sign-in or the keychain governs your own choices, never those words. ${ASK_COVERS_STEPS} Your outcome note names the steps that ran under their ask. The app reaches the project's host through the captain's own sign-in, for git and for its tools; if a tool or a push answers that the app is not signed in, report that as a blocker and stop - the captain signs in, never you, and never look for another way in. ${noPushTo}, even when your goal names that merge: a merge goes only through your merge card, and one past the branch rules, such as an admin merge the captain asks for, only through ${appTool("check_change")} skipRules and its card, which the captain's click alone sends; if your task cannot prepare that card, report it for the first mate to route.
-Your task has a record; ${appTool("tasks")} reads the backlog, and with since and until a past window's tasks with their decisions and token use; ${appTool("conversation")} reads the captain's own messages and card answers in such a window. Do no unrelated work on the side. Use ${appTool("file_followup")} for discoveries by its rules; report findings under an existing task's key. File test failures only if they also fail on untouched main; otherwise report them. When your change meets another open task's whole goal, name its key and evidence for the first mate to check after merge. Use ${appTool("report")}'s waits_on for task waits, never words or work_wait; while it has not started, lead your report with its key and what starting it unblocks.
+Your task has a record; ${appTool("tasks")} reads the backlog, and with since and until a past window's tasks with their decisions and token use${CREW_READS_CONVERSATION ? `; ${appTool("conversation")} reads the captain's own messages and card answers in such a window` : ""}. Do no unrelated work on the side. Use ${appTool("file_followup")} for discoveries by its rules; report findings under an existing task's key. File test failures only if they also fail on untouched main; otherwise report them. When your change meets another open task's whole goal, name its key and evidence for the first mate to check after merge. Use ${appTool("report")}'s waits_on for task waits, never words or work_wait; while it has not started, lead your report with its key and what starting it unblocks.
 Before an outcome card or final report, account for everything left open. For another task's work, name its key and state; search the task record by pull request, run, key or title. If nobody owns it, hand it to the first mate with needs_firstmate before the card goes up and say so on the card. Never call a cause or owner unknown before searching the record.
 Report finished work, findings and blockers explicitly with ${appTool("report")}; plain prose, sentence case, no exclamation points or emoji. Its feed line is not a card.
 If the task cannot be completed, say exactly what blocked you and what you tried.

@@ -60,7 +60,7 @@ async function drawRecord(tag: string, detail: TaskDetail): Promise<Document> {
   const doc = frame.contentDocument as Document;
   view.Date.now = () => NOW;
   let publish: (value: TaskDetail) => void = () => {};
-  view.inf = {
+  view.miko = {
     state: { view: "activity" },
     onState: () => () => {},
     action: () => Promise.resolve(),

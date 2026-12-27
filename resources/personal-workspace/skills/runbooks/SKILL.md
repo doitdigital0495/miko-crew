@@ -67,7 +67,7 @@ Keep panel folders apart from the guidance, skills and parts folders.
 
 A runbook may hold a `rules` folder of pairs: `rules/<key>.json` with a `name` and a `when`, and `rules/<key>.md` with the prompt, as a project's `.infinitary/rules` files are written.
 `when` is `{"kind": "every", "minutes": 60}`, `{"kind": "daily", "times": ["09:00"]}`, `{"kind": "weekly", "days": ["monday"], "times": ["09:00"]}` or `{"kind": "once"}`, with an optional `timeZone`, and a once rule with no `at` runs as soon as the runbook is turned on.
-While the runbook is on, each pair is an automation turned on in Settings → Automation, saying it comes with the runbook, which the person may pause but not edit or delete; turning the runbook off removes them.
+While the runbook is on, each pair is an automation in Settings → Automation, saying it comes with the runbook, which the person may pause or resume but not edit or delete; turning the runbook off removes them. Turning the runbook on turns on the rules it holds then. A rule file added or changed after that arrives paused and runs only once the person presses Resume, or turns the runbook off and on.
 Write only rules the captain asked for, and keep a rule that needs their repository or their choices in the guide instead, as a step where the first mate plans it with them and ties the rule it makes to the runbook.
 
 ## Name branches, commits and pull requests

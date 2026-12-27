@@ -37,7 +37,7 @@ Des mots comme boîte de réception, thème ou dépenses trouvent le réglage m�
 | **Intégrations** | Vos connexions à GitHub, GitLab et Bitbucket, les services que vous connectez comme Google, et ce que chacun peut faire sans vous demander | [Intégrations](/fr/integrations/) |
 | **Secrets** | Des valeurs qu’utilise votre équipage sans jamais les voir, et les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche | [Secrets](/fr/secrets/) |
 | **Appareils** | Vos autres ordinateurs et téléphones, et la façon dont ils trouvent l’ordinateur où vit votre second | [Vos autres ordinateurs](/fr/your-other-computers/), [iPhone et iPad](/fr/iphone-and-ipad/) |
-| **Communauté** | Le projet sur GitHub, Discord et X | [Ci-dessous](#community) |
+| **Communauté** | Le projet sur GitHub | [Ci-dessous](#community) |
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, Apparence, Clavier et Panneaux appartiennent à cet ordinateur, et les autres sections à l’ordinateur où vit votre second.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
@@ -47,7 +47,6 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Ouvrir à la connexion** démarre votre second quand vous ouvrez une session sur l’ordinateur où il vit.
 - **Afficher dans le Dock**, sur un Mac, masque l’icône du Dock quand il est désactivé, tandis que la fenêtre reste.
 - **M’avertir quand mon second a besoin de moi** envoie une notification discrète pour les décisions et les rapports pendant que la fenêtre est à l’arrière-plan.
-  Il ne concerne que vos ordinateurs : les téléphones et les tablettes suivent leurs propres réglages de notifications.
   Les notes de Miko Crew lui-même, comme les nouveautés après une mise à jour, n’envoient de notification sur aucun appareil à leur arrivée ; une réponse à ce que vous écrivez sous l’une d’elles en envoie une.
 - **Afficher les données personnelles** est désactivé dès le départ : les adresses e-mail, les adresses réseau et les clés s’affichent en barres grises, et tu peux partager, enregistrer ou diffuser ton écran sans les montrer.
   Pointe une barre pour voir ce qu’elle masque, puis clique dessus, ou appuie sur Retour dessus, pour l’afficher ; Échap la masque à nouveau.
@@ -83,8 +82,6 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.
   **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Ce téléphone** → **À propos** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
-- **Liens de carte** liste chaque carte que vous avez partagée sous forme de lien, avec **Copier le lien** et **Mettre fin au lien** ; **Réinitialiser Miko Crew** met d’abord fin à tous.
-  Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
   En dessous, Miko Crew indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
   Sur un ordinateur qui pilote votre second, la zone de mise à jour s’ouvre plutôt sur l’ordinateur où vit votre second, puis sur chaque ordinateur qui suit sa version.
@@ -171,11 +168,8 @@ Voir [Procédures](/fr/runbooks/).
 
 ## Communauté {#community}
 
-Communauté réunit les lieux où se retrouvent les personnes qui utilisent Miko Crew.
-Chaque bouton ouvre une page dans votre navigateur.
+Communauté contient la page du projet sur GitHub.
+Son bouton ouvre la page dans votre navigateur.
 
 - **Miko Crew sur GitHub** ouvre la page du projet, où vous pouvez ajouter l’étoile vous-même.
   Miko Crew n’ajoute jamais d’étoile à votre place.
-  Si vous êtes connecté à GitHub dans Miko Crew, l’app demande à GitHub, au plus une fois par jour, si vous avez ajouté une étoile au projet, et le dit ici dès que c’est le cas.
-- **Discord** ouvre une invitation au Discord du projet, pour les questions et ce que chacun crée.
-- **X** ouvre le compte du projet sur X, pour les nouvelles et les nouvelles versions.

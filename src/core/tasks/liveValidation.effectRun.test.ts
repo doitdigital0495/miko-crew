@@ -1,9 +1,7 @@
 /**
- * INF-15072: on INF-13705 the captain approved one exact internal upload, the
- * reviewer cleared it, it ran once and passed, and the host then refused to
- * record that run because its check had no separate approval, while refusing
- * the upload's card as that approval. The exact-action approval covers the
- * one run it started, so the run that observed it records under it.
+ * Held in Miko Crew (`ACTION_APPROVAL_COVERS_CHECK_RUN`): the captain's
+ * approval of one exact action, run and passed, does not stand for the
+ * approval of the check that declares resources and observed that run.
  */
 
 import { createHash } from "node:crypto";
@@ -12,7 +10,6 @@ import type {
   LiveValidation,
   ValidationScenario,
 } from "@shared/liveValidation";
-import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { describe, expect, it } from "vitest";
 import { decideValidation, recordValidation } from "./liveValidation";
 
@@ -138,7 +135,7 @@ function moved(
   );
 }
 
-type Observed = "pass" | "fail" | "untested" | { carriedFrom: number };
+type Observed = "pass" | "fail" | "untested";
 
 function observed(
   state: LiveValidation,
@@ -150,7 +147,6 @@ function observed(
   const observations = state.scenarios.map(
     (scenario): Extract<KeptValidationInput, { kind: "run" }>["observations"][number] => {
       const result = results[scenario.id] ?? "untested";
-      if (typeof result === "object") return { scenario: scenario.id, ...result };
       return result === "untested"
         ? {
             scenario: scenario.id,
@@ -210,65 +206,47 @@ function observed(
 const approved = () =>
   clicked(cleared(recordValidation(planned([upload]), effect("upload"), ctx())), "upload");
 
-describe("INF-15072: an approved exact action's one run records under that approval", () => {
-  it("records the observation of the upload the captain approved and ran once, with no check request", () => {
+describe("an approved exact action's one run needs the check's own approval", () => {
+  it("refuses a run of the check on the approved action alone, asking for the check's own approval", () => {
     const ran = moved(moved(approved(), "upload", "started"), "upload", "succeeded");
-    const state = observed(ran, "build-13", { [upload.id]: "pass" });
-    expect(state.runs.at(-1)).toMatchObject({ id: "build-13", checkApprovals: ["upload"] });
-    expect(state.permissions.map((item) => item.request.kind)).toEqual(["effect"]);
+    expect(() => observed(ran, "build-13", { [upload.id]: "pass" })).toThrow("needs your approval");
+    expect(() => observed(ran, "build-13", { [upload.id]: "pass" })).not.toThrow(
+      "covers the run that observed it",
+    );
   });
 
-  it("records an observed failure of that one run too", () => {
+  it("records an observed failure under no approval", () => {
     const ran = moved(moved(approved(), "upload", "started"), "upload", "failed");
     const state = observed(ran, "failed-run", { [upload.id]: "fail" });
-    expect(state.runs.at(-1)).toMatchObject({ verdict: "no-go", checkApprovals: ["upload"] });
+    expect(state.runs.at(-1)).toMatchObject({ verdict: "no-go" });
+    expect(state.runs.at(-1)?.checkApprovals).toBeUndefined();
   });
 
-  it("asks for the outcome first while the action is unused, started or unknown", () => {
+  it("asks for the check's approval whether the action is unused, started, unknown or settled", () => {
     const ready = approved();
-    expect(() => observed(ready, "too-soon", { [upload.id]: "pass" })).toThrow(
-      "Record effect-state started before running it",
-    );
     const started = moved(ready, "upload", "started");
-    expect(() => observed(started, "no-outcome", { [upload.id]: "pass" })).toThrow(
-      "has no recorded outcome",
-    );
     const unknown = moved(started, "upload", "unknown");
-    expect(() => observed(unknown, "no-outcome", { [upload.id]: "pass" })).toThrow(
-      "has no recorded outcome",
-    );
-    const reconciled = moved(unknown, "upload", "succeeded");
-    expect(observed(reconciled, "reconciled", { [upload.id]: "pass" }).runs).toHaveLength(1);
+    for (const state of [ready, started, unknown, moved(unknown, "upload", "succeeded")])
+      expect(() => observed(state, "run", { [upload.id]: "pass" })).toThrow("needs your approval");
   });
 
-  it("covers one run: a later run carries that observation instead of observing it again", () => {
+  it("records none of the action's runs, first or again", () => {
     const ran = moved(moved(approved(), "upload", "started"), "upload", "succeeded");
-    const first = observed(ran, "build-13", { [upload.id]: "pass" });
-    const revision = first.runs.at(-1)?.revision as number;
-    expect(() => observed(first, "again", { [upload.id]: "pass" })).toThrow(
-      `"carriedFrom": ${revision}`,
-    );
-    const carried = observed(first, "carried", { [upload.id]: { carriedFrom: revision } });
-    expect(carried.runs.at(-1)).toMatchObject({ id: "carried" });
-    expect(carried.runs.at(-1)?.checkApprovals).toBeUndefined();
+    for (const id of ["build-13", "again"])
+      expect(() => observed(ran, id, { [upload.id]: "pass" })).toThrow("needs your approval");
   });
 
-  it("covers only its own version, scenario and declared resources and cost", () => {
+  it("covers no version, scenario or cost, the action's own included", () => {
     const ran = moved(moved(approved(), "upload", "started"), "upload", "succeeded");
-    expect(() => observed(ran, "later", { [upload.id]: "pass" }, later)).toThrow(
-      "needs your approval",
-    );
-    const both = planned([upload, listing], ran);
-    expect(() =>
-      observed(both, "listing-too", { [upload.id]: "pass", [listing.id]: "pass" }),
-    ).toThrow(listing.id);
-    const costlier = planned(
-      [{ ...upload, cost: "Paid runners; one internal build and a tag" }],
-      ran,
-    );
-    expect(() => observed(costlier, "costlier", { [upload.id]: "pass" })).toThrow(
-      "changed since the captain approved",
-    );
+    for (const [state, at] of [
+      [ran, head],
+      [ran, later],
+      [planned([upload, listing], ran), head],
+      [planned([{ ...upload, cost: "Paid runners; one internal build and a tag" }], ran), head],
+    ] as const)
+      expect(() => observed(state, "run", { [upload.id]: "pass" }, at)).toThrow(
+        "needs your approval",
+      );
   });
 
   it("never counts a prerequisite publication's approval as its check's", () => {
@@ -292,7 +270,7 @@ describe("INF-15072: an approved exact action's one run records under that appro
     );
   });
 
-  it("counts an action started under a kept yes even once that yes is taken back", () => {
+  it("counts no action started under a kept yes as the check's approval", () => {
     const yes = { card: "release-card", words: "Upload internal builds", at: 2 };
     const asked = recordValidation(
       planned([upload]),
@@ -304,18 +282,18 @@ describe("INF-15072: an approved exact action's one run records under that appro
       "upload",
       "succeeded",
     );
-    const state = observed(ran, "build-13", { [upload.id]: "pass" }, head, []);
-    expect(state.runs.at(-1)?.checkApprovals).toEqual(["upload"]);
+    expect(() => observed(ran, "build-13", { [upload.id]: "pass" }, head, [])).toThrow(
+      "needs your approval",
+    );
   });
 });
 
 /**
- * INF-16179: a write the forge gateway sends as its exact call keeps the
- * captain's yes at later versions, so its one run is the one at the version
- * it started at, not the version it was asked at.
+ * Held in Miko Crew (`VALIDATION_WRITES_CARRY`): a write the forge gateway
+ * sends as its exact call starts only at the version it was asked at.
  */
-describe("INF-16179: an exact write's one run is at the version it started at", () => {
-  it("records the run at the later version the write started at, and refuses it at the version it was asked at", () => {
+describe("an exact write starts only at the version it was asked at", () => {
+  it("refuses to start it at a later version, though that version's code is cleared", () => {
     const dispatch = effect("dispatch", upload.id, {
       forgeWrite: {
         host: "github.com",
@@ -325,18 +303,8 @@ describe("INF-16179: an exact write's one run is at the version it started at", 
       },
     });
     const yes = clicked(cleared(recordValidation(planned([upload]), dispatch, ctx())), "dispatch");
-    const ran = moved(
-      moved(cleared(yes, later), "dispatch", "started", { head: later }),
-      "dispatch",
-      "succeeded",
-      { head: later },
-    );
-    expect(ran.permissions[0]).toMatchObject({ state: "succeeded", startHead: later });
-    expect(observed(ran, "build-14", { [upload.id]: "pass" }, later).runs.at(-1)).toMatchObject({
-      checkApprovals: ["dispatch"],
-    });
-    expect(() => observed(ran, "asked-version", { [upload.id]: "pass" })).toThrow(
-      "needs your approval",
+    expect(() => moved(cleared(yes, later), "dispatch", "started", { head: later })).toThrow(
+      "Only the current version's approved action may start",
     );
   });
 
@@ -381,9 +349,8 @@ describe("INF-16179: an exact write's one run is at the version it started at", 
     });
   });
 
-  // The review's finding version-bound-sibling-sites: the merge card's approvals list read the
-  // version an effect was asked at, so it dropped a write started later under a kept yes.
-  it("names the kept yes a write started under, and its one run, on the merge card at the later version it started at", () => {
+  // A record saved before the update can hold a write already started at a later version.
+  it("starts no write at a later version under a kept yes either", () => {
     const yes = {
       card: "d:d-release-internal",
       words: "Dispatch the internal release without asking",
@@ -402,19 +369,8 @@ describe("INF-16179: an exact write's one run is at the version it started at", 
     const asked = cleared(
       recordValidation(planned([upload]), dispatch, { ...ctx(), allowances: [yes] }),
     );
-    const ran = moved(
+    expect(() =>
       moved(cleared(asked, later), "dispatch", "started", { head: later, allowances: [yes] }),
-      "dispatch",
-      "succeeded",
-      { head: later },
-    );
-    expect(ran.permissions[0]).toMatchObject({ state: "succeeded", startHead: later });
-    expect(liveValidationSummary(ran, later, false)?.approvals).toEqual([
-      {
-        scenario: upload.action,
-        source: "Your standing direction: “Dispatch the internal release without asking”",
-        runs: 1,
-      },
-    ]);
+    ).toThrow("Only the current version's approved action may start");
   });
 });

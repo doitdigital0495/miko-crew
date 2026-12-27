@@ -432,10 +432,14 @@ export class TaskTempFiles {
     // Re-check right before removing ephemeral session folders that the task
     // is still closed under this close and was not reopened while waiting.
     let sessionPending: "held" | "failed" | null = null;
-    const latest = this.options.tasks.get(record.id);
+    // Only a task with session folders costs the full read: a start's first pass
+    // meets every closed task, and reads none it has nothing to remove for.
+    const folder = this.folderHere(record.id);
+    const hasSessions = await lstat(join(folder, "sessions")).catch(() => undefined);
+    const latest = hasSessions ? this.options.tasks.get(record.id) : undefined;
     if (latest && TaskService.isClosed(latest) && latest.closedAt === closedAt) {
       sessionPending = await removeClosedSessionFolders(
-        this.folderHere(record.id),
+        folder,
         this.options.paths.worktreeTrashDir,
         record.id,
         this.options.deleteInBackground,

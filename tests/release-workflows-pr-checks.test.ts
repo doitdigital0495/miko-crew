@@ -1039,9 +1039,25 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const sweep = ciJobs("workflow_dispatch").flatMap(({ runs }) =>
       runs.filter((run) => run.startsWith("pnpm test ") && !run.includes("--project probe")),
     );
+    // The same groups as the swept batch, cut into the fork's own shard counts for hosted Ubuntu (ci.yml).
+    const counts: Record<string, number> = {
+      "Unit tests": 4,
+      "Integration tests": 4,
+      "Browser tests": 3,
+    };
+    const groups = new Map(
+      TEST_GROUPS.filter(({ tests }) => tests !== "Environment checks").map(
+        ({ tests, projects }) => [tests, projects],
+      ),
+    );
     expect(sweep.toSorted()).toEqual(
-      TEST_GROUPS.filter(({ tests }) => tests !== "Environment checks")
-        .map(({ projects, shard, shards }) => `pnpm test ${projects} --shard=${shard}/${shards}`)
+      [...groups]
+        .flatMap(([tests, projects]) =>
+          Array.from(
+            { length: counts[tests]! },
+            (_, at) => `pnpm test ${projects} --shard=${at + 1}/${counts[tests]}`,
+          ),
+        )
         .toSorted(),
     );
   });

@@ -689,6 +689,11 @@ function crewActionParam<Effect extends TSchema>(effect: Effect) {
   );
 }
 
+/** Whose work a step may be; both seats are served it. */
+const STEP_DECLARE_OWN =
+  // i18n-exempt: a tool description served to the first mate and its crew
+  "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Crew work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.";
+
 /**
  * The first mate's card is never a plan card: it declares no parts or plan
  * steps a prerequisite could name, and it reads the required-actions guide for
@@ -699,10 +704,11 @@ function crewActionParam<Effect extends TSchema>(effect: Effect) {
 function requiredActionsDescription(role: EmitCardRole): string {
   // i18n-exempt: the first mate reads the required-actions guide for the entry fields
   if (role === "firstmate") {
-    return "Required on merge cards, [] when none. Merge never performs them; only the captain can. The first mate may declare immediately required actions on a non-merge card. Read the required-actions guide before declaring one; it gives the entry fields, the terminal step and the check.";
+    // i18n-exempt: a tool description served to the first mate
+    return `Required on merge cards, [] when none. Merge never performs them; only the captain can. The first mate may declare immediately required actions on a non-merge card. Read the required-actions guide before declaring one; it gives the entry fields, the terminal step and the check. ${STEP_DECLARE_OWN}`;
   }
   // i18n-exempt: a tool description served to crewmates
-  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the crew lacks), criterion, prerequisites (task keys, or a plan card's part or step ids, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal), ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the captain can. ${STEP_OWN_CARD} ${STEP_CHECK_FIRST} Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Crew work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId. A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval.`;
+  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the crew lacks), criterion, prerequisites (task keys, or a plan card's part or step ids, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal), ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the captain can. ${STEP_OWN_CARD} ${STEP_CHECK_FIRST} ${STEP_DECLARE_OWN} A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval.`;
 }
 
 /**

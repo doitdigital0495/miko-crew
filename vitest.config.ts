@@ -53,6 +53,40 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Turn on a held upstream behavior, which ships switched off.
+  "src/core/call/voiceCardActs.bounded.test.ts",
+  "src/core/helper/toolCallbacks.window.test.ts",
+  "src/core/call/voiceCardPress.test.ts",
+  "src/core/call/voiceHeldPress.test.ts",
+  "src/core/orchestrator/cardActions.voice.test.ts",
+  "src/core/decisions/decisionModel.test.ts",
+  "src/core/connection/homeUpdateAsks.test.ts",
+  "src/core/orchestrator/mergeDirections.radar.test.ts",
+  "src/core/orchestrator/mergeDirections.readAhead.test.ts",
+  "src/core/orchestrator/mergeDirections.readingStop.test.ts",
+  "src/core/orchestrator/mergeDirections.rebuild.test.ts",
+  "src/core/orchestrator/mergeDirections.recheck.test.ts",
+  "src/core/orchestrator/mergeDirections.startSet.test.ts",
+  "src/core/orchestrator/crewmateCards.mergeCard.test.ts",
+  "src/core/orchestrator/mergeQuestionReads.test.ts",
+  "src/core/orchestrator/spawnMerging.bounded.test.ts",
+  "src/core/orchestrator/crewmateCards.heldNote.test.ts",
+  "src/core/orchestrator/mergeDirections.directionsChanged.test.ts",
+  "src/core/orchestrator/mergeDirections.start.test.ts",
+  // Turn on app merges counting as approval, which ships switched off.
+  "src/core/projectFiles/captainMerges.test.ts",
+  // Turn on app merges counting as approval, which ships switched off.
+  "src/core/storage/mergeReceipt.test.ts",
+  // Turn on the wider deletion of outside content, which ships switched off.
+  "src/core/homeMove/outsideWordsSetAside.test.ts",
+  "src/core/homeMove/setAsidePanels.bounded.test.ts",
+  "src/core/homeMove/setAsideRecords.bounded.test.ts",
+  "src/core/integrations/leftCopies.bounded.test.ts",
+  "src/core/integrations/outsideDataPieces.bounded.test.ts",
+  "src/core/integrations/savedOutsideFiles.bounded.test.ts",
+  "src/core/personal/panelLeftovers.bounded.test.ts",
+  "src/core/storage/outsideDataAgain.bounded.test.ts",
+  "src/core/storage/outsideDataScrub.test.ts",
   // These fixtures replace the compiled release source and must not leak it to other tests.
   "src/core/update/updateChecker.test.ts",
   "tests/download-source-fallback.test.ts",

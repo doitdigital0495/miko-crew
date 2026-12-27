@@ -4,7 +4,7 @@ import { HERE_IN, PLACE_SAID } from "@shared/deviceNames";
 import { inLanguage } from "@shared/i18n/current";
 import { wordSaid } from "@shared/i18n/said";
 import { describe, expect, it, vi } from "vitest";
-import { waitMoveLine } from "./waitingMoves";
+import { WAIT_MOVES_HELD, waitMoveLine } from "./waitingMoves";
 import { GIB, MINUTE, OTHER, waitingWorld } from "./waitingMovesTestKit";
 
 /**
@@ -177,5 +177,16 @@ describe("the line in Activity", () => {
     expect(waitMoveLine(47, "Mac mini", "MacBook Pro", "moved").text).toBe(
       "Moved from Mac mini to MacBook Pro: its heavy run had waited 47 minutes in line on Mac mini.",
     );
+  });
+});
+
+describe("the hold on the app's own moves", () => {
+  it("moves nothing however long a run waits, and leaves the task to the line's card", async () => {
+    const w = waitingWorld({ start: Date.parse("2026-12-22T10:00:00Z"), held: WAIT_MOVES_HELD });
+    w.waits({ taskId: "ledger", demand: { cpu: 2, memoryBytes: 2 * GIB }, joined: w.clock.now });
+    w.clock.now += 6 * 60 * MINUTE;
+    await w.look();
+    expect(w.asked).toEqual([]);
+    expect(w.sweep.movesItself("ledger")).toBe(false);
   });
 });

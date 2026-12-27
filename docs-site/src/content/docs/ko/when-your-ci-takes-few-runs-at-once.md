@@ -8,7 +8,7 @@ CI의 실행기가 적으면 이런 실행이 쌓여서 서로를 느리게 만�
 Miko Crew는 자체 제한을 두지 않아요. 제한은 프로젝트의 CI 파일에 있고, CI가 사람을 포함한 모두에게 적용해요.
 이 페이지에서는 GitHub Actions, GitLab CI, Bitbucket Pipelines용 줄을 알려 드려요.
 
-## Miko Crew가 기다리는 실행을 읽는 방식 {#how-infinitary-reads-a-waiting-run}
+## Miko Crew가 기다리는 실행을 읽는 방식 {#how-miko-crew-reads-a-waiting-run}
 
 다른 실행이 끝날 때까지 CI가 붙잡아 둔 실행은 실행 중이 아니라 CI 대기열에서 대기 중으로 읽혀요.
 작업의 검사 줄, 병합 카드의 검사, 일괄 끌어오기 요청 패널, 선원들이 읽는 내용 모두 "CI 대기열에서 40분째 대기 중"처럼 기다린 시간과 함께 그렇게 알려 줘요.

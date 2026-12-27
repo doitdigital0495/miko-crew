@@ -23,6 +23,7 @@ object PhoneContract {
     const val cardAnsweredByCrewmate = "card-answered-by-crewmate"
     const val settingsCurrent = "settings-current"
     const val cardDrafts = "card-drafts"
+    const val feedPushStamp = "feed-push-stamp"
     const val choiceAttachments = "choice-attachments"
     const val catchUpShown = "catch-up-shown"
     const val removalNotice = "removal-notice"
@@ -31,30 +32,57 @@ object PhoneContract {
     const val phonePushWithdraw = "phone-push-withdraw"
     const val phonePushFcm = "phone-push-fcm"
     const val phoneTailscale = "phone-tailscale"
+    const val homeMoveReachPhone = "home-move-reach-phone"
+    const val homeAddedAddresses = "home-added-addresses"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"
     const val privacyPolicyPage = "https://github.com/doitdigital0495/miko-crew/blob/main/PRIVACY.md"
     const val downloadsPage = "https://github.com/doitdigital0495/miko-crew/releases"
     const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
+    const val homeUpdateChecks = "home-update-check"
+    val googlePlayPage: String? = null
     const val homeUpdateFolded = 17
+    const val homeUpdateSaveMinutes = 2
+    const val connectionPort = 47623
+    const val callsOffered = "calls-offered"
+    const val liveVoiceSources = "live-voice-sources"
+    const val callVoiceMoves = "call-voice-moves"
+    const val callVoiceHeldPresses = "call-voice-held-presses"
+    const val callOutput = "call-output"
+    const val callVoiceCardIds = "call-voice-card-ids"
+    const val callBetweenParts = "call-between-parts"
+    const val callLive = "miko:call:live"
+    const val callAudioInRate = 16000
+    const val callAudioOutRate = 24000
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
     const val crewGrouping = "crew-grouping"
+    const val crewGroupingNone = "crew-grouping-none"
     const val automationSeveralTimes = "automation-several-times"
     const val automationLabels = "automation-labels"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"
+    const val integrationUseOn = "integration-use-on"
     const val sentPictures = "sent-pictures"
     const val sentFiles = "sent-files"
     const val pictureSets = "message-picture-sets"
     const val crewmateTabFiles = "crewmate-tab-files"
     const val crewmateTranscriptHeld = "crewmate-transcript-held"
     const val crewmateTranscriptTails = "crewmate-transcript-tails"
+    const val cardLabelFacts = "card-label-facts"
     const val pastCardFiles = "past-card-files"
     const val planStepsInBody = "plan-steps-in-body"
     const val androidSystem = "android-system"
     const val phoneSceneLevel = "phone-scene-level"
+    const val outputReport = "output-report"
+    const val cardLinks = "card-links"
+    const val cardLinkInput = "card-link-input"
+    const val shareLinks = 10
+    const val shareDays = 30
+    const val shareHiddenWords = 50
+    const val shareHiddenWord = 200
+    const val shareName = 60
     const val takeBackWindowMs: Double = 60000.0
     const val cards = "miko:cards:list"
     const val feed = "miko:feed:recent"
@@ -62,37 +90,13 @@ object PhoneContract {
     const val placeThis = "placeThisComputer"
     const val placeHere = "placeHere"
     const val welcomeBodyMark = "data-miko-app-body=\"welcome\""
+    const val mergeHeldMark = "data-miko-merge-held"
     const val welcomeTitle = "How we work"
     const val cardWordsMark = "data-miko-card-words"
     const val saidList = "[list]"
+    const val saidTally = "[tally]"
+    const val saidNoted = "[noted]"
     const val placeOn = "placeOn"
-}
-
-enum class FeedChange(val raw: String) {
-    `task_event`("task_event"),
-    `firstmate_note`("firstmate_note"),
-    `memory_noted`("memory_noted"),
-    `personalized`("personalized"),
-    `user_turn`("user_turn"),
-    `repo_setup`("repo_setup"),
-    `repo_configured`("repo_configured"),
-    `repo_runs_on`("repo_runs_on"),
-    `repo_unregistered`("repo_unregistered"),
-    `device_joined`("device_joined"),
-    `device_setup`("device_setup"),
-    `device_update`("device_update"),
-    `device_connection`("device_connection"),
-    `device_left`("device_left"),
-    `device_ability`("device_ability"),
-    `device_reset_removal`("device_reset_removal"),
-    `device_signed_in`("device_signed_in"),
-    `device_signed_out`("device_signed_out"),
-    `turn_failed`("turn_failed"),
-    ;
-
-    companion object {
-        fun of(raw: String): FeedChange? = entries.firstOrNull { it.raw == raw }
-    }
 }
 
 enum class PhoneCardRequest(val raw: String) {
@@ -107,17 +111,19 @@ enum class PhoneCardRequest(val raw: String) {
     `typeface`("miko:cards:typeface"),
     `media`("miko:cards:media"),
     `data`("miko:cards:data"),
+    `library`("miko:cards:library"),
     `log`("miko:cards:log"),
     `minimize`("miko:cards:minimize"),
     `noteDone`("miko:cards:note-done"),
     `drafts`("miko:cards:drafts"),
     `draft`("miko:cards:draft"),
     `file`("miko:cards:file"),
+    `show`("miko:cards:show"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft` -> true
+            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `show` -> true
             else -> false
         }
 
@@ -155,6 +161,7 @@ enum class PhoneRequest(val raw: String) {
     `integrationRemove`("miko:integrations:remove"),
     `keepClient`("miko:integrations:client"),
     `integrationCheck`("miko:integrations:check"),
+    `otherAccount`("miko:integrations:other-account"),
     `accounts`("miko:accounts:list"),
     `quota`("miko:quota:snapshot"),
     `providers`("miko:auth:providers"),
@@ -175,30 +182,70 @@ enum class PhoneRequest(val raw: String) {
     `projectConfigure`("miko:repos:configure"),
     `runbooks`("miko:settings:runbooks:get"),
     `runbookSet`("miko:settings:runbooks:set"),
+    `runbookApply`("miko:settings:runbooks:apply"),
     `homeUpdate`("miko:home-update:status"),
     `homeUpdateInstall`("miko:home-update:install"),
     `homeUpdateLater`("miko:home-update:later"),
+    `homeUpdateCheck`("miko:home-update:check"),
     `devicesPush`("miko:devices:push"),
     `devicesPhoneTailscale`("miko:devices:phone-tailscale"),
     `takeBack`("miko:conversation:take-back"),
+    `liveVoice`("miko:settings:live-voice"),
+    `callShown`("miko:call:shown"),
+    `callStart`("miko:call:start"),
+    `callAudio`("miko:call:audio"),
+    `callCard`("miko:call:card"),
+    `callEnd`("miko:call:end"),
+    `callMoved`("miko:call:moved"),
+    `callOutput`("miko:call:output"),
     `crewGrouping`("miko:settings:crew-grouping:get"),
-    `crewGroupingSet`("miko:settings:crew-grouping:set"),
     `ownThemes`("miko:settings:own-themes:get"),
     `sentPicture`("miko:pictures:sent"),
     `firstRun`("miko:app:first-run"),
     `viewAnswer`("miko:view:answer"),
     `devicesAddedAddressAdd`("miko:devices:added-address:add"),
+    `reportPreview`("miko:settings:sharing:report-preview"),
+    `report`("miko:settings:sharing:report"),
+    `cardLinks`("miko:card-links:get"),
+    `cardLinkCard`("miko:card-links:card"),
+    `cardLinkPreview`("miko:card-links:preview"),
+    `cardLinkCreate`("miko:card-links:create"),
+    `cardLinkUpdate`("miko:card-links:update"),
+    `cardLinkEnd`("miko:card-links:end"),
+    `cardLinkDecision`("miko:card-links:show-decision"),
+    `cardLinkCounts`("miko:card-link-input:counts"),
+    `cardLinkInput`("miko:card-link-input:card"),
+    `cardLinkRemove`("miko:card-link-input:remove"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `crewGroupingSet`, `viewAnswer`, `devicesAddedAddressAdd` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 
     companion object {
         fun of(raw: String): PhoneRequest? = entries.firstOrNull { it.raw == raw }
     }
+}
+
+/** What the phone answers a call's voice when a move moves nothing, served to the voice and so in English (src/shared/voiceMoves.ts). */
+object PhoneVoiceMoveRefusal {
+    const val scrollsNoFurther = "The card scrolls no further that way"
+    const val nothingPutAside = "No card is put aside"
+    const val sayWhichCard = "Say which card to show"
+    fun notOnThisScreen(words: String): String = "\"${words}\" is not among the cards on this screen"
+    fun waitsOnItsAuthor(words: String): String = "\"${words}\" is off the stack, waiting on its author; it comes back once its author answers"
+    fun waitsForItsMerge(words: String): String = "\"${words}\" is off the stack, waiting for its change to merge; it comes back once the change merges"
+    fun notBroughtForward(words: String): String = "\"${words}\" could not be brought forward"
+    const val noCard = "No card is in front"
+    const val noOtherCard = "No other card is on the stack"
+    const val noNewCard = "No card is new"
+    const val fullSize = "This screen shows the card at its full size already"
+    const val noThread = "The card in front has no thread to turn to"
+    const val noTask = "The card in front belongs to no task, so it has no tabs"
+    const val noTab = "The card's task has no such tab on the phone"
+    const val noBrowserTab = "The phone has no Browser tab; the task's browser shows on the computer"
 }
 
 object PhoneLimits {
@@ -229,11 +276,11 @@ enum class PhoneTaskGroup(val raw: String) {
 
     companion object {
         /** The Mac's group for a task, read from its table of every input (src/shared/nowPanel.ts). */
-        fun reading(status: String, work: Boolean, required: Boolean, waiting: Boolean, starting: Boolean, onRequest: Boolean, minimized: Boolean = false, backlog: Boolean = false, handed: Boolean = false): PhoneTaskGroup? {
+        fun reading(status: String, work: Boolean, required: Boolean, waiting: Boolean, starting: Boolean, onRequest: Boolean, minimized: Boolean = false, backlog: Boolean = false, handed: Boolean = false, held: Boolean = false): PhoneTaskGroup? {
             val state = listOf("open", "active", "done", "dropped").indexOf(status)
             if (state < 0) return null
-            val bits = (if (handed) 128 else 0) + (if (backlog) 64 else 0) + (if (minimized) 32 else 0) + (if (work) 16 else 0) + (if (required) 8 else 0) + (if (waiting) 4 else 0) + (if (starting) 2 else 0) + (if (onRequest) 1 else 0)
-            return readings[state * 256 + bits]
+            val bits = (if (held) 256 else 0) + (if (handed) 128 else 0) + (if (backlog) 64 else 0) + (if (minimized) 32 else 0) + (if (work) 16 else 0) + (if (required) 8 else 0) + (if (waiting) 4 else 0) + (if (starting) 2 else 0) + (if (onRequest) 1 else 0)
+            return readings[state * 512 + bits]
         }
 
         private val readings: List<PhoneTaskGroup?> by lazy {
@@ -270,6 +317,38 @@ enum class PhoneTaskGroup(val raw: String) {
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
@@ -302,6 +381,62 @@ enum class PhoneTaskGroup(val raw: String) {
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `backlog`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `backlog`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `working`, `working`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `backlog`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `backlog`, `backlog`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `queued`, `queued`, `queued`, `queued`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 null, null, null, null, null, null, null, null,
                 `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
                 `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
@@ -330,6 +465,46 @@ enum class PhoneTaskGroup(val raw: String) {
                 `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
                 `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
                 `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`, `landed`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
                 `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`, `waiting`,
@@ -502,12 +677,14 @@ object PhoneRecordWords {
 }
 
 object PhonePastEnding {
-    /** A past card's ending in words: how it ended, who ended it and the label of the choice, as the Mac's pastEndingWords says it. */
-    fun words(ended: String?, endedBy: String?, label: String?): String {
+    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it; the app's own button saved in English is worded in the phone's language. */
+    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
         val shown = label ?: PhoneMessages.`pastEndingAnOption`()
         val how = ended ?: "unknown"
         val by = endedBy ?: "captain"
         return when {
+            how == "chose" && actionId == "settled-by-reply" -> PhoneMessages.`pastEndingSettledByReply`()
+            how == "chose" && actionId == "put-off-by-reply" -> PhoneMessages.`pastEndingPutOffByReply`()
             how == "chose" && (by == "firstmate") -> PhoneMessages.`pastEndingFirstmateChose`(`label` = shown)
             how == "chose" && (by == "crewmate") -> PhoneMessages.`pastEndingCrewmateChose`(`label` = shown)
             how == "chose" && (by == "host") -> PhoneMessages.`pastEndingChosenAutomatically`(`label` = shown)
@@ -604,6 +781,9 @@ object PhoneDecision {
 
 object PhoneGoogleWords {
     const val signInReturn = "sign-in-return"
+    const val accounts = "google-accounts"
+    /** The first Google account's row id, the one row an older computer has. */
+    const val firstId = "google"
     const val setupPage = "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true"
     const val clientFileBytes = 16384
     /** Seconds between the computer's follow-up checks after a check that finds Google refusing (`GOOGLE_FOLLOW_UP_WAITS_MS`). */
@@ -663,6 +843,7 @@ enum class PhonePanelRequest(val raw: String) {
     `knowledgeGraph`("miko:knowledge:graph"),
     `knowledgeRefs`("miko:knowledge:refs"),
     `knowledgeUses`("miko:knowledge:uses"),
+    `pluginsAllow`("miko:plugins:allow"),
     `pluginsAppPanelFiles`("miko:plugins:app-panel-files"),
     `pluginsAppPanels`("miko:plugins:app-panels"),
     `pluginsAskAgain`("miko:plugins:ask-again"),
@@ -675,6 +856,7 @@ enum class PhonePanelRequest(val raw: String) {
     `pluginsKeptFile`("miko:plugins:kept-file"),
     `pluginsLibrary`("miko:plugins:library"),
     `pluginsPersonalList`("miko:plugins:personal:list"),
+    `pluginsPressed`("miko:plugins:pressed"),
     `pluginsRetry`("miko:plugins:retry"),
     `pluginsSettingsChange`("miko:plugins:settings:change"),
     `pluginsUpdate`("miko:plugins:update"),
@@ -686,6 +868,7 @@ enum class PhonePanelRequest(val raw: String) {
     `sqlQuery`("miko:sql:query"),
     `taskPin`("miko:task:pin"),
     `taskRun`("miko:task:run"),
+    `tasksAsks`("miko:tasks:asks"),
     `tasksBoard`("miko:tasks:board"),
     `tasksCrewmate`("miko:tasks:crewmate"),
     `tasksCrewmateLive`("miko:tasks:crewmate:live"),
@@ -701,22 +884,26 @@ enum class PhonePanelRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
+            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsPressed`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
             else -> false
         }
 
     companion object {
-        /** The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own. */
-        val pushes: Set<String> = setOf("miko:cards", "miko:computers:resources", "miko:event", "miko:forges", "miko:plugins:app-panels", "miko:plugins:db", "miko:plugins:personal", "miko:quota", "miko:shell:preferences", "miko:tasks", "miko:tasks:delta")
+        /** The pushes the phone hears for its panels: what a page hears, and the panel list's own. */
+        val pushes: Set<String> = setOf("miko:cards", "miko:cards:thread", "miko:computers:resources", "miko:event", "miko:forges", "miko:plugins:app-panels", "miko:plugins:db", "miko:plugins:personal", "miko:quota", "miko:shell:preferences", "miko:tasks", "miko:tasks:delta")
+
+        /** The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's. */
+        val pagePushes: Set<String> = setOf("miko:cards", "miko:cards:thread", "miko:computers:resources", "miko:event", "miko:forges", "miko:plugins:db", "miko:quota", "miko:shell:preferences", "miko:tasks", "miko:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
-        val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
+        val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksAsks`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
 
         const val change = "panels-on-the-phone"
         const val appPanelsChange = "app-panels-on-the-phone"
         const val settingsChange = "panel-settings-from-a-view"
+        const val pressedChange = "panel-pressed-once"
         /** The settings a panel may be granted that a phone may change: those that live with the first mate. */
-        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-labels", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
+        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-labels", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
 
         fun of(raw: String): PhonePanelRequest? = entries.firstOrNull { it.raw == raw }
     }
@@ -728,6 +915,32 @@ object PhonePanelWords {
     val unresponsive: String
         get() = PhoneMessages.`panelUnresponsiveLine`()
     fun couldNotOpen(failure: String): String = PhoneMessages.`panelCouldNotOpen`(`failure` = failure)
+    /** One of the app's own panels' titles in the app's language, by the panel's id; null for any other id. */
+    fun appTitle(id: String): String? = when (id) {
+        "activity" -> PhoneMessages.`panelTitleActivity`()
+        "automation" -> PhoneMessages.`panelTitleAutomation`()
+        "knowledge" -> PhoneMessages.`panelTitleKnowledge`()
+        "now" -> PhoneMessages.`panelTitleTasks`()
+        "batches-panel" -> PhoneMessages.`panelTitleBatches`()
+        else -> null
+    }
+    /** One of the app's own panels' header buttons' names in the app's language, by the panel's and the button's ids; null for any other. */
+    fun appHeaderLabel(panel: String, button: String): String? = when ("$panel/$button") {
+        "now/search" -> PhoneMessages.`panelHeaderSearchTasks`()
+        "now/group" -> PhoneMessages.`commandPanelNowGroup`()
+        "now/board" -> PhoneMessages.`commandPanelNowBoard`()
+        "knowledge/open" -> PhoneMessages.`commandPanelKnowledgeOpen`()
+        "automation/open" -> PhoneMessages.`commandSettingsAutomation`()
+        "batches-panel/open" -> PhoneMessages.`commandPanelBatchesPanelOpen`()
+        else -> null
+    }
+    /** The title of a card one of the app's own panels names, in the app's language, by the panel's id and the card's name; null for any other. */
+    fun appCardTitle(panel: String, card: String): String? = when ("$panel/$card") {
+        "now/board" -> PhoneMessages.`panelTitleTasks`()
+        "knowledge/browser" -> PhoneMessages.`panelTitleKnowledge`()
+        "batches-panel/details" -> PhoneMessages.`panelTitleBatches`()
+        else -> null
+    }
     const val openCardsMax = 50
     const val defaultCardWidth = "wide"
     const val defaultCardHeight = "content"

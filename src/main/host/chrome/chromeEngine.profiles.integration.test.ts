@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { type ChildProcess, type SpawnOptions, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
 import {
   chrome,
@@ -21,7 +21,6 @@ import {
   textOf,
   until,
 } from "../../../../tests/helpers/chromeEngineSite";
-import { writeNodeStandIn } from "../../../../tests/helpers/nodeStandIn";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
 import { type ChromeEngine, ChromeUnavailable, createChromeEngine } from "./chromeEngine";
 import type { InstalledBrowserPolicy } from "./chromePolicy";
@@ -35,7 +34,60 @@ import type { InstalledBrowserPolicy } from "./chromePolicy";
 // Each case starts its own Chrome (docs/test-cohorts.md budget).
 vi.setConfig({ testTimeout: 15_000 });
 
+// Registered first, so it runs after the site's own hook has stopped the engines: a stand-in
+// started in its own folder, which Windows keeps while it runs.
+afterEach(async () => {
+  await Promise.all(standInChromes.running.splice(0).map(exited));
+});
+
 serveChromeEngineSite();
+
+/**
+ * The stand-in Chromes `standInChrome` writes. Each is a Node script, which
+ * Linux and macOS would start from a #! line but Windows cannot start at all,
+ * so the engine's own spawn of one starts Node with the script, as that line
+ * would, keeping Chrome's arguments, pipes, folder and environment. It does
+ * so on every computer, so a run anywhere checks the start Windows takes.
+ * Every other spawn goes through untouched.
+ */
+const standInChromes = vi.hoisted(() => ({
+  scripts: new Set<string>(),
+  running: [] as ChildProcess[],
+}));
+vi.mock("node:child_process", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:child_process")>();
+  const passOn = actual.spawn as (...args: unknown[]) => ChildProcess;
+  return {
+    ...actual,
+    spawn: (file: string, ...rest: unknown[]): ChildProcess => {
+      if (!standInChromes.scripts.has(file)) return passOn(file, ...rest);
+      const [args, options] = rest as [readonly string[], SpawnOptions];
+      const child = actual.spawn(process.execPath, [file, ...args], options);
+      // A launch that failed has no pid and never emits exit, only error and close.
+      if (child.pid !== undefined) standInChromes.running.push(child);
+      return child;
+    },
+  };
+});
+
+/** Once `child` has exited; one already gone has no exit event left to wait for. */
+function exited(child: ChildProcess): Promise<void> {
+  if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
+  return new Promise((resolve) => child.once("exit", () => resolve()));
+}
+
+/**
+ * A stand-in Chrome in `dir` that runs `source` once it has left a `started`
+ * file there, which tells a stand-in that ended at its start from one that
+ * never started.
+ */
+function standInChrome(dir: string, source: string): string {
+  const path = join(dir, "chrome.cjs");
+  const started = JSON.stringify(join(dir, "started"));
+  writeFileSync(path, `require("node:fs").writeFileSync(${started}, "");\n${source}\n`);
+  standInChromes.scripts.add(path);
+  return path;
+}
 
 describe("a computer whose Chrome cannot open the browser", () => {
   it("says Chrome is not installed when the computer has none", async () => {
@@ -53,20 +105,22 @@ describe("a computer whose Chrome cannot open the browser", () => {
     await expect(none.open(open)).rejects.toMatchObject({ reason: "not-installed" });
   });
 
-  /** A stand-in Chrome that answers its pipe as a Chrome of `product` would, or ends at once. */
+  /**
+   * A stand-in Chrome that answers its pipe as a Chrome of `product` would,
+   * ending at Browser.close as Chrome does, or ends at once.
+   */
   function standIn(dir: string, product: string | undefined): string {
-    const path = join(dir, "chrome");
     const answer = product
       ? `const out = require("node:fs").createWriteStream(null, { fd: 4 });
 require("node:fs").createReadStream(null, { fd: 3 }).on("data", (chunk) => {
   for (const text of chunk.toString().split("\\0").filter(Boolean)) {
-    const { id } = JSON.parse(text);
+    const { id, method } = JSON.parse(text);
+    if (method === "Browser.close") process.exit(0);
     out.write(JSON.stringify({ id, result: { product: ${JSON.stringify(product)} } }) + "\\0");
   }
 });`
       : "process.exit(3);";
-    writeNodeStandIn(path, `${answer}\n`);
-    return path;
+    return standInChrome(dir, answer);
   }
 
   it.each([
@@ -92,16 +146,16 @@ require("node:fs").createReadStream(null, { fd: 3 }).on("data", (chunk) => {
     );
     expect(error).toBeInstanceOf(ChromeUnavailable);
     expect(error).toMatchObject({ reason });
+    expect(existsSync(join(dir, "started"))).toBe(true);
   });
 
   it("stops a Chrome that a failed open was the only use of", async () => {
     const { open } = await opening();
     const dir = scratchDir("chrome-refuses-");
-    const executable = join(dir, "chrome");
     const closed = join(dir, "closed");
     // Answers as a current Chrome, refuses to make a browser, and marks Browser.close.
-    writeNodeStandIn(
-      executable,
+    const executable = standInChrome(
+      dir,
       `const fs = require("node:fs");
 const out = fs.createWriteStream(null, { fd: 4 });
 fs.createReadStream(null, { fd: 3 }).on("data", (chunk) => {
@@ -226,14 +280,14 @@ describe.skipIf(!chrome)("one browser's own Chrome under the managed key", () =>
   // its stop, yet docs/task-browser.md says its folder goes once it exits.
   it("removes the profile and tells its owner when Chrome ends at its start", async () => {
     const dir = scratchDir("chrome-ends-at-start-");
-    const ends = join(dir, "ends-at-start");
-    writeFileSync(ends, "#!/bin/sh\nexit 3\n", { mode: 0o755 });
+    const ends = standInChrome(dir, "process.exit(3);");
     const { open } = await opening();
     const { made, profileDir, downloadsDir, stopped } = freshEngine(undefined, undefined, ends);
     await expect(made.open({ ...open, installedOnly: true })).rejects.toMatchObject({
       reason: "would-not-start",
     });
     await stopped;
+    expect(existsSync(join(dir, "started"))).toBe(true);
     expect(existsSync(profileDir)).toBe(false);
     expect(existsSync(downloadsDir)).toBe(false);
   });

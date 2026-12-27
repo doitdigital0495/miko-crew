@@ -162,6 +162,7 @@
   "phoneChecksRunning": "běží",
   "phoneChecksSkipped": "přeskočeno",
   "phoneChecksWaitingToStart": "čeká na spuštění",
+  "phoneClickUpSignInAgainNeeded": "ClickUp potřebuje nový token.",
   "phoneCommonCancel": "Zrušit",
   "phoneCommonClose": "Zavřít",
   "phoneCommonContinue": "Pokračovat",

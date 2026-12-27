@@ -213,7 +213,6 @@ Trước khi thuyền phó của bạn chuyển sang máy tính khác, điện t
 
 Khi bật thông báo, điện thoại hiển thị một thông báo cho mỗi thẻ mới, ngay cả khi Miko Crew đang đóng trên điện thoại.
 Thông báo được mã hóa đầu cuối, nên chỉ điện thoại của bạn đọc được: Infinitary Labs và Apple chỉ biết có thông báo đến, không bao giờ biết nội dung.
-Điện thoại của bạn chỉ theo cài đặt thông báo của riêng nó: **Thông báo khi thuyền phó cần tôi** trong cài đặt của máy tính chỉ áp dụng cho máy tính của bạn.
 Khi bạn đang ở một máy tính hiển thị thuyền phó, điện thoại giữ im lặng; các thẻ đến trong lúc đó sẽ tới điện thoại khi bạn rời đi, sau năm phút không dùng bàn phím hay chuột hoặc ngay khi màn hình khóa, còn thẻ bạn đã xem ở đó sẽ không bao giờ tới.
 Khi lưu nhiều hơn một máy tính, mỗi máy gửi thông báo riêng, và thông báo ghi tên máy tính đã gửi nó; chạm vào thông báo sẽ hiển thị máy tính đó và mở thẻ.
 Mỗi máy tính vẫn tiếp tục gửi thông báo trong khi bạn hiển thị máy khác: điện thoại để lại cho máy đó một ghi chú niêm phong qua trạm chuyển tiếp của Miko Crew mỗi khi quyền thông báo được gia hạn, và chỉ máy tính đó mới đọc được.

@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 import { type Listing, type ListingsView, newestListed, readListingIndex } from "@shared/listings";
 import { STAR_PROJECT } from "@shared/releaseTracking";
 import { z } from "zod";
+import type { Ticker } from "../orchestrator/ticker";
 
 /**
  * The public list of panels and runbooks people share, as this home reads it
@@ -21,6 +22,22 @@ export const LISTINGS_REFRESH_MS = 24 * 60 * 60 * 1000;
 const READ_TIMEOUT_MS = 10_000;
 /** About forty thousand listings; an answer past it is no index. */
 const INDEX_BYTES_CAP = 16 * 1024 * 1024;
+
+/**
+ * Miko Crew reads the list only when a person asks for it: by opening it or by
+ * adding from it. The read at start and the daily one stay here, unused.
+ */
+export const DAILY_LISTING_READ_HELD: boolean = true;
+
+export function startDailyListingRead(
+  listings: Pick<ListingIndex, "refreshDaily">,
+  ticker: Pick<Ticker, "register">,
+): void {
+  if (DAILY_LISTING_READ_HELD) return;
+  // Hourly, so a computer that slept or was offline reads within the hour; the reader itself asks once a day.
+  void listings.refreshDaily();
+  ticker.register("listed-items", 60 * 60 * 1000, () => listings.refreshDaily());
+}
 
 const keptSchema = z.object({ readAt: z.number(), index: z.unknown() });
 type Kept = { readAt: number; index: unknown; listings: Listing[] };

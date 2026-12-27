@@ -103,8 +103,9 @@ describe("the crew's reach and signing in again on a connection with many action
     const approvals = vi.spyOn(store, "approvals");
     const groups = vi.spyOn(store, "groupRules");
 
+    // The bare list counts each group's actions by rule; `show` names them.
     const listed = (await crew.list()).find((entry) => entry.name === "Tracker") as {
-      actions: { name: string; rule: string }[];
+      groups: { allow: number }[];
     };
     // Once to tidy against the connections listed now, and once to draw every rule.
     expect(approvals).toHaveBeenCalledTimes(2);
@@ -115,10 +116,10 @@ describe("the crew's reach and signing in again on a connection with many action
 
     expect(approvals).toHaveBeenCalledTimes(2);
     expect(groups).toHaveBeenCalledTimes(2);
-    for (const actions of [listed.actions, shown.actions])
-      expect(actions.filter((a) => a.rule === "allow").map((a) => a.name)).toEqual([
-        "create_issue",
-      ]);
+    expect(listed.groups.reduce((sum, group) => sum + group.allow, 0)).toBe(1);
+    expect(shown.actions.filter((a) => a.rule === "allow").map((a) => a.name)).toEqual([
+      "create_issue",
+    ]);
   });
 
   it("ends Always allow on every action with one write of each rule file and one pushed view", async () => {

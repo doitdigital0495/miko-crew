@@ -108,7 +108,7 @@ it("names the version and the archive's new digest in every Info.plist packaging
   for (const file of others) expect(read(file), file).toEqual(info("17", hash, "1.2"));
 
   rmSync(join(app, helpers[1] ?? ""));
-  expect(() => stampVersion(app, "0.5.0")).toThrow("Infinitary Helper (GPU).app");
+  expect(() => stampVersion(app, "0.5.0")).toThrow("MikoCrew Helper (GPU).app");
 });
 
 it("signs a copy's files with the options electron-builder chose for the packaged app's", () => {
@@ -137,7 +137,7 @@ it("signs a copy's files with the options electron-builder chose for the package
     entitlements: "inherit.plist",
     requirements,
   });
-  expect(options.optionsForFile(`${copy}/Contents/Frameworks/Infinitary Helper.app`)).toEqual({
+  expect(options.optionsForFile(`${copy}/Contents/Frameworks/MikoCrew Helper.app`)).toEqual({
     entitlements: "inherit.plist",
   });
   const ignore = options.ignore as (file: string) => boolean;

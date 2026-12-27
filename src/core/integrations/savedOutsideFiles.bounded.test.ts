@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appPathsFor, crewmateTempDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
@@ -10,6 +10,9 @@ import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { OutsideReads, type PlacedOutsideVisit, SavedOutsideData } from ".";
+
+// What this file checks ships switched off (`widerOutsideDeletion.ts`).
+vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));
 
 /**
  * INF-17555, over every case of two due files: "the file is tried again
@@ -85,6 +88,7 @@ it("keeps a due file listed for the next sweep exactly while a place that can be
           firstmateClaudeSessions: () => [],
           conversations: { busy: () => false, release: async () => true, held: () => false },
           placed: async () => place.answer ?? "gone",
+          left: async () => undefined,
           runs: { rewrite: () => 0 },
           inbox: { rewrite: () => 0 },
           setAside: {

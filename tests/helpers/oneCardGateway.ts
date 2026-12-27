@@ -29,6 +29,7 @@ import { scratchDir } from "./scratchDirs";
 export async function oneCard(
   takesReason = true,
   directions?: Pick<StandingDirections, "standing">,
+  useConnection = false,
 ) {
   const built = await fixture(directions ? { directions } : {});
   const { service, tasks } = built;
@@ -78,7 +79,8 @@ export async function oneCard(
     },
   });
   allowIntegrationReads(integrations);
-  service.handKeptWritesTo(keptWriteHand(integrations, () => takesReason));
+  // `useConnection` is the held upstream path (`KEPT_WRITES_USE_CONNECTION`).
+  service.handKeptWritesTo(keptWriteHand(integrations, () => takesReason, useConnection));
   const asksOf = (taskId: string) =>
     (tasks.get(taskId)?.delivery?.writeAsks ?? []).filter(
       (ask): ask is IntegrationAsk => ask.kind === "integration",

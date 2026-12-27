@@ -184,7 +184,7 @@ describe("a connection file in Pi's models.json format", () => {
       statedReasoning: {},
       unused: [],
     });
-    expect(line({}, { ...marks, mikocrew: { cacheRetention: "none" } })).toEqual({
+    expect(line({}, { ...marks, infinitary: { cacheRetention: "none" } })).toEqual({
       ...none,
       cacheRetention: "none",
     });
@@ -249,11 +249,11 @@ describe("a connection file in Pi's models.json format", () => {
         baseUrl: "https://llm-gateway.example.com/anthropic",
         api: "anthropic-messages",
         models: [
-          { id: "claude-opus-5-5", mikocrew: { provider: " vertex " } },
+          { id: "claude-opus-5-5", infinitary: { provider: " vertex " } },
           { id: "claude-sonnet-5-5" },
         ],
       },
-      numbered: { ...base, models: [{ id: "deepseek-v4", mikocrew: { provider: 7 } }] },
+      numbered: { ...base, models: [{ id: "deepseek-v4", infinitary: { provider: 7 } }] },
     });
     expect(reading.connections[0]?.warnings).toEqual([]);
     expect(reading.connections[0]?.definition?.models).toEqual([

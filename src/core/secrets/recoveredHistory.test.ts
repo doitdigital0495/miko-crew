@@ -264,8 +264,7 @@ describe("recovered use history", () => {
       digest: sha256(`checked ${request}`),
       secrets: ["exa-search-key"],
       program: "Web search",
-      reason:
-        "Miko Crew searches the web with Exa for a crewmate, as your Web search list allows.",
+      reason: "Miko Crew searches the web with Exa for a crewmate, as your Web search list allows.",
       rule: "ask",
     });
     await home.append({ kind: "approved", request, method: "sign-in" });

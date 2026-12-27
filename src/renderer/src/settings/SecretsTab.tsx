@@ -7,6 +7,7 @@ import {
   formatTime,
 } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { SECRET_GIVE_WORDS } from "@shared/secretGive";
 import { needsReference, secretName } from "@shared/secretNames";
 import {
   decisionWords,
@@ -60,8 +61,6 @@ import {
   sealNotice,
 } from "./KeyringPasswordForm";
 import { OnePasswordLinkForm } from "./OnePasswordLinkForm";
-import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
-import { alwaysAddRefusal, CrewUseChoice } from "./SecretCrewUse";
 import { SecretQuestion } from "./SecretQuestion";
 import { startSecretsMove } from "./secretsMove";
 import { secretsTabOf } from "./secretsTabOf";
@@ -691,8 +690,6 @@ function SecretsPage() {
               <SecureEntry
                 key={editing === "new" ? "new" : editing.ref}
                 entry={editing === "new" ? undefined : editing}
-                alwaysOffered={view.alwaysAllowed !== undefined}
-                alwaysRefusal={alwaysAddRefusal(view, there)}
                 onCancel={finishEntry}
                 onSaved={(next) => {
                   setView(next);
@@ -858,10 +855,6 @@ function SecretRow({
         : entry.lastCopied
           ? lastCopyStatus(entry.lastRequest, latestCopy)
           : SECRETS_WORDS.used(dayOf(entry.lastRequest), entry.lastTask);
-  const status =
-    !view.alwaysOff && (view.alwaysAllowed ?? []).includes(entry.ref)
-      ? m.settingsSecretsAlwaysStatus({ status: usage })
-      : usage;
   return (
     <li className="fm-secrets-key" data-secret-row={entry.ref}>
       <details
@@ -881,7 +874,7 @@ function SecretRow({
             )}
           </span>
           <span className="fm-secrets-key-status" data-secret-status>
-            {status}
+            {usage}
           </span>
         </summary>
         <div className="fm-secrets-key-body">
@@ -926,13 +919,13 @@ function SecretRow({
           <span>
             {kept.computer
               ? m.settingsSecretsAllowedForTaskRowOn({
+                  program: kept.program,
                   task: kept.task,
                   computer: kept.computer,
-                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })
               : m.settingsSecretsAllowedForTaskRow({
+                  program: kept.program,
                   task: kept.task,
-                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })}
           </span>
           <Button
@@ -973,19 +966,8 @@ function OwnSecret({
     view.question?.about.kind === "forget" && view.question.about.ref === entry.ref
       ? view.question
       : null;
-  const always =
-    !view.question?.handedOff &&
-    view.question?.about.kind === "always" &&
-    view.question.about.ref === entry.ref
-      ? view.question
-      : null;
   return (
     <>
-      {always ? (
-        <SecretQuestion question={always} answering={busy} onAnswer={asking.answer} first />
-      ) : (
-        !question && view.alwaysAllowed !== undefined && <CrewUse entry={entry} asking={asking} />
-      )}
       {question ? (
         <SecretQuestion question={question} answering={busy} onAnswer={asking.answer} />
       ) : (
@@ -1049,50 +1031,6 @@ function OwnSecret({
       />
       {rules.length > 0 && <Decisions rules={rules} at={at} asking={asking} />}
     </>
-  );
-}
-
-/**
- * A secret's crew use. Either choice asks on this row first, Always allowed
- * saying what it gives away, and then confirms you in the approving window.
- */
-function CrewUse({ entry, asking }: { entry: Entry; asking: Asking }) {
-  const { view, busy } = asking;
-  const there = useThere();
-  const policy = useManagedPolicy();
-  const on = (view.alwaysAllowed ?? []).includes(entry.ref);
-  const refusal = view.alwaysOff
-    ? m.settingsSecretsAlwaysPolicyOff()
-    : view.availability !== "available"
-      ? SECRETS_WORDS.unavailable
-      : on
-        ? removalRefusal(view, there)
-        : there !== null
-          ? view.signedSettingsHere
-            ? undefined
-            : m.settingsSecretsAlwaysOnlyThere({ mac: there })
-          : (view.allows ?? "here") === "here"
-            ? undefined
-            : SECRETS_CREW_OFF_WORDS.note;
-  const asks = `always:${entry.ref}`;
-  return (
-    <div className="fm-secrets-crew-use" data-secret-crew-use={entry.ref} data-secret-asks={asks}>
-      <CrewUseChoice
-        always={on}
-        policyOff={view.alwaysOff}
-        refusal={refusal ?? (busy ? m.settingsSecretsWaitForChange() : undefined)}
-        onChoose={(always) =>
-          asking.ask(
-            { kind: always ? "always-on" : "always-off", ref: entry.ref },
-            asks,
-            `row:${entry.ref}`,
-          )
-        }
-      />
-      {view.alwaysOff && (
-        <PolicyLockedLine policy={policy} policyKey="disableSecretsWithoutAsking" />
-      )}
-    </div>
   );
 }
 
@@ -1387,16 +1325,10 @@ function Decisions({ rules, at, asking }: { rules: readonly Rule[]; at: string; 
 
 function SecureEntry({
   entry,
-  alwaysOffered,
-  alwaysRefusal,
   onCancel,
   onSaved,
 }: {
   entry?: Entry;
-  /** False for a home that keeps no Always allowed setting, which shows no choice. */
-  alwaysOffered: boolean;
-  /** Why a new secret cannot start at Always allowed here (docs/secrets.md, "Always allowed"). */
-  alwaysRefusal?: string;
   onCancel: () => void;
   onSaved: (view: SecretsView) => void;
 }) {
@@ -1404,7 +1336,6 @@ function SecureEntry({
   const [label, setLabel] = useState(entry?.label ?? "");
   const [value, setValue] = useState("");
   const [environment, setEnvironment] = useState(entry?.environment ?? "");
-  const [always, setAlways] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -1421,9 +1352,6 @@ function SecureEntry({
       environment,
       expectedVersion: entry?.version ?? 0,
       expectedRevision: entry?.revision ?? null,
-      ...(!entry && alwaysOffered && always && alwaysRefusal === undefined
-        ? { alwaysAllowed: true }
-        : {}),
     };
     const parsed = secretEntryInputSchema.safeParse(input);
     if (!parsed.success) {
@@ -1445,8 +1373,7 @@ function SecureEntry({
         saved?.version === input.expectedVersion + 1 &&
         next.saved?.version === saved.version &&
         (!input.ref || saved.ref === input.ref) &&
-        // Setting Always allowed after the write says how that went instead of Saved.
-        (next.message === SECRETS_WORDS.saved || input.alwaysAllowed)
+        next.message === SECRETS_WORDS.saved
       )
         onSaved(next);
       else setError(next.message ?? SECRETS_WORDS.unavailable);
@@ -1488,6 +1415,9 @@ function SecureEntry({
         />
       </label>
       <p className="fm-secrets-muted">{SECRETS_WORDS.noReveal}</p>
+      {entry?.connections?.length ? (
+        <p>{SECRET_GIVE_WORDS.replaceGoesTo(entry.connections)}</p>
+      ) : null}
       <label htmlFor={`${prefix}-place`}>
         {SECRETS_WORDS.place}
         <Input
@@ -1498,15 +1428,6 @@ function SecureEntry({
           placeholder={SECRETS_WORDS.placeHint}
         />
       </label>
-      {!entry && alwaysOffered && (
-        <div className="fm-secrets-crew-use" data-secret-crew-use="">
-          <CrewUseChoice
-            always={always && alwaysRefusal === undefined}
-            refusal={alwaysRefusal ?? (busy ? m.settingsSecretsWaitForSaving() : undefined)}
-            onChoose={setAlways}
-          />
-        </div>
-      )}
       <SettingError error={error} surface="secret-entry" />
       <div className="fm-secrets-actions">
         <Button type="submit" pending={busy} pendingLabel={m.settingsSecretsSaving()}>

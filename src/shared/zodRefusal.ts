@@ -457,7 +457,9 @@ function expandIssues(
         if (cDisc !== wDisc) return cDisc < wDisc ? candidate : winner;
         return candidate.length < winner.length ? candidate : winner;
       });
-      out.push(...expandIssues(best, inputPath, fullPath, input, hasInput, rename));
+      out.push(
+        ...expandIssues(best as readonly RawIssue[], inputPath, fullPath, input, hasInput, rename),
+      );
       continue;
     }
     out.push(push(issue, inputPath, fullPath));

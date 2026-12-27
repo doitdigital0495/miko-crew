@@ -125,7 +125,7 @@ async function opening(): Promise<{ open: HostBrowserOpen; recorded: { navigated
   const open: HostBrowserOpen = {
     onNavigated: (url) => recorded.navigated.push(url),
     onLoadFailed: () => undefined,
-    onDialog: () => undefined,
+    onDialog: () => Promise.resolve({ accept: false }),
     onFileChooser: () => undefined,
     onPicker: () => undefined,
     onPopup: () => undefined,

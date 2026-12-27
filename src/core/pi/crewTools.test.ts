@@ -946,12 +946,14 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
     return tools.find((tool) => tool.name === "spawn_crewmate")?.parameters as Schema;
   };
 
-  it("serves twenty-three top-level parameters, the two groups one level deep", () => {
+  it("serves twenty top-level parameters, the two groups one level deep", () => {
     const properties = spawnSchema().properties ?? {};
-    expect(Object.keys(properties)).toHaveLength(23);
+    // The twentieth is short_title (docs/task-record.md, "A task's short title"). No direction
+    // stands in for a new task's asks (`directionsDecideMerges.ts`).
+    expect(Object.keys(properties)).toHaveLength(20);
     expect(properties.short_title?.type).toBe("string");
-    expect(properties.direction?.type).toBe("string");
-    expect(properties.leave_merging_to_project?.type).toBe("boolean");
+    expect(properties).not.toHaveProperty("direction");
+    expect(properties).not.toHaveProperty("leave_merging_to_project");
     expect(Object.keys(properties.shape?.properties ?? {})).toEqual([
       "ongoing",
       "intelligence",

@@ -1,6 +1,12 @@
 import { servedNumber } from "@shared/i18n/format";
 import type { SqlAnswer } from "@shared/personal/contracts";
-import { isSqlRefusal, SQL_AGENT_VIEWS, SQL_LIMITS } from "@shared/sql";
+import {
+  isSqlRefusal,
+  SQL_AGENT_VIEWS,
+  SQL_CREW_VIEWS,
+  SQL_LIMITS,
+  type SqlAgentViewName,
+} from "@shared/sql";
 import { type Static, Type } from "typebox";
 import { appTool } from "../axi/appToolWords";
 import { boundTool, callWithSignal, crewmateTool } from "../session/tools";
@@ -26,11 +32,9 @@ import { PUBLISHED_VIEWS } from "../storage/views";
 export const SQL_TOOL_NAME = "sql";
 
 /** Each view an agent reads, with its columns, as its help's `--full` lists them. */
-function viewCatalog(): string {
+function viewCatalog(names: readonly SqlAgentViewName[]): string {
   const columns = new Map(PUBLISHED_VIEWS.map((view) => [view.name, view.columns]));
-  return SQL_AGENT_VIEWS.map((name) => `${name} (${(columns.get(name) ?? []).join(", ")})`).join(
-    "; ",
-  );
+  return names.map((name) => `${name} (${(columns.get(name) ?? []).join(", ")})`).join("; ");
 }
 
 /** It is served only as a command, so it names the tasks query as one. */
@@ -45,12 +49,12 @@ const DESCRIPTION = () =>
 
 /** Concise help cuts at the first sentence, so that sentence names every view. */
 // i18n-exempt: served to agents in English
-const QUERY_DESCRIPTION = () =>
+const QUERY_DESCRIPTION = (views: readonly SqlAgentViewName[]) =>
   [
-    `One SELECT, each param a ?, over these views: ${SQL_AGENT_VIEWS.join(", ")}.`,
+    `One SELECT, each param a ?, over these views: ${views.join(", ")}.`,
     `It is at most 4 KB, names each view exactly as written below, runs for at most 2 seconds and answers at most ${servedNumber(SQL_LIMITS.rows)} rows or ${SQL_LIMITS.resultBytes / 1024} KB.`,
     "Times are milliseconds since 1970 (closed_at > ? with a param), and a value an unsafe data reader wrote reads (reader words: read <KEY> by key).",
-    `The views and their columns: ${viewCatalog()}.`,
+    `The views and their columns: ${viewCatalog(views)}.`,
   ].join(" ");
 
 const PARAM_DESCRIPTION =
@@ -61,12 +65,12 @@ const OUT_DESCRIPTION =
   // i18n-exempt: served to agents in English
   "A file for every row, as JSON lines. The query writes every row it answered there instead of showing them, at a path inside your working copy or your temporary folder.";
 
-function parameters(files: boolean) {
+function parameters(files: boolean, views: readonly SqlAgentViewName[]) {
   return Type.Object({
     query: Type.String({
       minLength: 1,
       maxLength: SQL_LIMITS.textBytes,
-      description: QUERY_DESCRIPTION(),
+      description: QUERY_DESCRIPTION(views),
     }),
     param: Type.Optional(
       Type.Array(Type.String({ maxLength: SQL_LIMITS.paramBytes }), {
@@ -80,8 +84,8 @@ function parameters(files: boolean) {
   });
 }
 
-const CREWMATE_PARAMETERS = parameters(true);
-const FIRSTMATE_PARAMETERS = parameters(false);
+const CREWMATE_PARAMETERS = parameters(true, SQL_CREW_VIEWS);
+const FIRSTMATE_PARAMETERS = parameters(false, SQL_AGENT_VIEWS);
 
 /** Where a crewmate's `--out` may write: its working copy and its temporary folder. */
 export type SqlOutPlaces = { cwd?: string | undefined; tempDir?: string | undefined };
@@ -137,7 +141,7 @@ export function createFirstmateSqlTool(sql: Pick<AgentSql, "query">) {
     description: DESCRIPTION(),
     parameters: FIRSTMATE_PARAMETERS,
     run: async (params: Static<typeof FIRSTMATE_PARAMETERS>) => ({
-      text: await answered((input) => sql.query(input), inputOf(params), "firstmate"),
+      text: await answered((input) => sql.query(input, "firstmate"), inputOf(params), "firstmate"),
     }),
   });
 }

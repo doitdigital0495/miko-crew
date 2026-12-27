@@ -59917,7 +59917,7 @@
     },
     "miko:auth:install-client": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -97497,7 +97497,7 @@
     },
     "miko:admin-step:home": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -102880,7 +102880,7 @@
     },
     "miko:home-update:check": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "items": false,
@@ -103061,7 +103061,7 @@
     },
     "miko:home-update:channel": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -103427,7 +103427,7 @@
     },
     "miko:home-login:set": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -156061,7 +156061,7 @@
     },
     "miko:settings:panels:set": {
       "effect": "change",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -165152,6 +165152,12 @@
                   "type": "boolean",
                   "const": true
                 },
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "linked": {
                   "type": "object",
                   "properties": {
@@ -166393,6 +166399,12 @@
                 "lastCopied": {
                   "type": "boolean",
                   "const": true
+                },
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 "linked": {
                   "type": "object",
@@ -167655,6 +167667,12 @@
                 "lastCopied": {
                   "type": "boolean",
                   "const": true
+                },
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 "linked": {
                   "type": "object",
@@ -169484,6 +169502,12 @@
                 "lastCopied": {
                   "type": "boolean",
                   "const": true
+                },
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 "linked": {
                   "type": "object",
@@ -184792,7 +184816,7 @@
     },
     "miko:plugins:off-panels": {
       "effect": "read",
-      "reach": "views",
+      "reach": "home",
       "request": {
         "type": "array",
         "items": false,

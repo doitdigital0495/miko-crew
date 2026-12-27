@@ -114,10 +114,10 @@ it.each(formats)(
     const trip = await repositoryTrip(project);
     const settings = {
       "branch.miko/fix-title.infinitaryTask": "t1",
-      "branch.miko/fix-title.remote": "infinitary-inf/fix-title",
+      "branch.miko/fix-title.remote": "infinitary-miko/fix-title",
       "branch.miko/fix-title.merge": "refs/heads/miko/fix-title",
-      "remote.infinitary-inf/fix-title.url": "https://example.com/acme/project.git",
-      "remote.infinitary-inf/fix-title.pushurl": "https://example.com/fork/project.git",
+      "remote.infinitary-miko/fix-title.url": "https://example.com/acme/project.git",
+      "remote.infinitary-miko/fix-title.pushurl": "https://example.com/fork/project.git",
     };
     for (const [key, value] of Object.entries(settings)) await git(copy, ["config", key, value]);
     await WORK.stage(copy, "draft");

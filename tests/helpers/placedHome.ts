@@ -407,7 +407,7 @@ export function startPlacedHome(options: {
     ...(options.updatingOf ? { updatingOf: options.updatingOf } : {}),
     ...(options.browsers ? { browsers: options.browsers } : {}),
     // Late-bound, as `createServices` binds it: the pass is set up below.
-    leftRecordHome: (taskId, from, copy) =>
+    leftRecordHome: (taskId, from, copy): Promise<void> =>
       outsideData ? outsideData.leftRecordHome(taskId, from, copy) : copy(),
     broadcastEvent: (event) => events.push(event),
     now,

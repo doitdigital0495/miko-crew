@@ -1,5 +1,6 @@
 import { chmod, lstat, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { hostPlatform } from "../platform";
 import { ANTIGRAVITY_FOLDER } from "../session/stagingFolders";
 import { AGY_OWN_TOKEN_FILE_NAMES, ANTIGRAVITY_APP_DATA_DIR_NAME } from "./antigravityFolder";
 
@@ -44,15 +45,21 @@ export function isCrewSignIn(recordName: string): boolean {
 }
 
 /**
- * Removes each file `isCrewSignIn` names from a record folder no program
- * runs in now, a link as a link, and answers their paths there; the rest of
- * the record stays. A run here makes its link anew when it starts, so only a
+ * From a closed task's record folder, which no program runs in, removes each
+ * file `isCrewSignIn` names that the app made itself: a link to the account's
+ * token, as a link (`applyAntigravityLink`; a hard link on Windows), and
+ * answers their paths there. Any other file of that name stays, as one that
+ * cannot be told from a file someone else wrote does, and so does the rest of
+ * the record. A run here makes its link anew when it starts, so only a
  * run still going needs the file. A program folder that is itself a link,
  * as earlier versions made `antigravity-cli`, leads to the account's own
  * folder and is left alone, so the account's sign-in is never reached.
  * Never throws: a file it could not remove stays for a later call.
  */
-export async function removeCrewSignIns(recordDir: string): Promise<string[]> {
+export async function removeCrewSignIns(
+  recordDir: string,
+  platform: NodeJS.Platform = hostPlatform(),
+): Promise<string[]> {
   const home = join(recordDir, CREW_HOME_NAME);
   const folder = join(home, ANTIGRAVITY_APP_DATA_DIR_NAME);
   let names: string[];
@@ -69,7 +76,11 @@ export async function removeCrewSignIns(recordDir: string): Promise<string[]> {
     if (!isCrewSignIn(recordName)) continue;
     const path = join(folder, name);
     try {
-      if ((await lstat(path)).isDirectory()) continue;
+      const found = await lstat(path);
+      // A Windows hard link reads as a file; its second name is what tells it apart.
+      const made =
+        found.isSymbolicLink() || (platform === "win32" && found.isFile() && found.nlink > 1);
+      if (!made) continue;
       await rm(path, { force: true });
       removed.push(recordName);
     } catch (caught) {

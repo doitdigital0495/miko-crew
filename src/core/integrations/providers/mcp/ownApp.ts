@@ -5,6 +5,19 @@ import type { McpOwnApp } from "./signIn";
 import type { McpSavedServer, McpSavedSignIn } from "./store";
 
 /**
+ * Whether an app of the person's own may sign in where the page they approve
+ * it on is `page` and its code and secret go to `token`: only on one host,
+ * port included, read as a browser reads the address.
+ */
+export function oneHost(page: string, token: string): boolean {
+  try {
+    return new URL(page).host === new URL(token).host;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The host an app of the person's own sends its code and secret to, when it
  * is not the host of the page the person approves the app on, read as a
  * browser reads each address, port included; undefined when both are on one

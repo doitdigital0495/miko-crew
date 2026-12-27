@@ -217,6 +217,7 @@ export class SentWrites {
       let note = unread ? watchNotStarted() : noRunNumber();
       if (known) {
         try {
+          // i18n-exempt: a tool's answer the crewmate reads, which stays English
           note = `${found ? `The dispatch returned no run number; run ${runId} is the one new dispatched run of that workflow on that ref since it was sent. ` : ""}${this.options.watchRun(taskId, runId as number)}`;
         } catch {
           note = watchNotStarted();
@@ -279,6 +280,21 @@ export class SentWrites {
   }
 }
 
+/**
+ * Whether a path names its project another way than the task's own is named:
+ * by an id, or through GitHub's agents API.
+ */
+export function namesProjectById(kind: ApiDialect, path: string): boolean {
+  let plain = path.split("?")[0] ?? "";
+  try {
+    plain = decodeURIComponent(plain);
+  } catch {}
+  return (
+    KIND_REST[kind].numberedProject?.path.test(plain) === true ||
+    (kind === "github" && /^\/agents\/repos\//i.test(plain))
+  );
+}
+
 function isDispatch(forge: Forge, rest: string): boolean {
   return forge.kind === "github" && /^actions\/workflows\/[^/]+\/dispatches$/.test(rest);
 }
@@ -314,6 +330,11 @@ export const KIND_REST: Record<
     // GitHub's issues route is an alias for a pull request's description.
     description: { path: /^(?:pulls|issues)\/(\d+)$/, method: "PATCH", fields: ["body"] },
     retryNamesRun: false,
+    numberedProject: {
+      path: /^\/repositories\/\d+(?:\/|$)/i,
+      // i18n-exempt: served to the crewmate in the kept ask's answer
+      hint: "name it as /repos/{owner}/{repo} instead",
+    },
     commentWrite:
       /^(?:issues\/\d+\/comments|pulls\/\d+\/comments(?:\/\d+\/replies)?|pulls\/\d+\/reviews)$/,
   },
@@ -342,7 +363,7 @@ export const KIND_REST: Record<
     retryNamesRun: false,
     commentWrite: /^pullrequests\/\d+\/comments$/,
     numberedProject: {
-      path: /^\/repositories\/(?:%7B|\{)/i,
+      path: /^\/repositories\/(?:[^/]+\/)?(?:%7B|\{)/i,
       // i18n-exempt: served to the crewmate in the kept ask's answer
       hint: "name it by its workspace and repository slugs instead of an id in braces",
     },

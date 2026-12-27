@@ -250,7 +250,7 @@ Um servidor que você adicionou antes em um endereço assim continua na lista, p
 O mesmo limite vale para uma página de login nesse computador.
 
 Sua organização também pode permitir somente alguns servidores MCP e bloquear algumas das ferramentas deles.
-Isso vale também para Notion, Linear, Atlassian, Slack, X e Google, que se conectam por servidores MCP.
+Isso vale também para Notion, Linear, Atlassian, Slack e Google, que se conectam por servidores MCP.
 Um servidor que ela não permite não pode ser adicionado, e um que você adicionou antes mostra **Bloqueado pela sua organização** e não inicia, mantendo as chaves e o login dele, até você removê-lo ou sua organização permiti-lo.
 Uma ferramenta bloqueada continua na lista de ações do servidor, marcada **Bloqueado pela sua organização**, e a tripulação não pode chamá-la.
 **Ajustes**, **Geral** passa a mostrar **Servidores MCP permitidos** e **Ferramentas MCP bloqueadas** em **Definido pela sua organização**.
@@ -353,36 +353,9 @@ Se a Rentman adicionar outra forma de ler um desses tipos de registro, a mesma a
 Tudo o mais que ela adicionar depois aparece em **Novidades do Rentman**: uma alteração nova pergunta primeiro, e uma exclusão nova começa desativada.
 O Miko Crew guarda seu login da Rentman em [Segredos](/pt-br/secrets/), e toda resposta chega ao seu imediato e à sua tripulação isolada como dado externo não confiável.
 
-#### X {#x}
-
-**X**, ao lado de **Slack**, conecta o X por um app do X que você cria no console de desenvolvedor do X, já que o X não deixa entrar um app como o Miko Crew de outro jeito.
-O X cobra cada chamada dos créditos de pagamento por uso dessa conta de desenvolvedor, pelos próprios preços.
-
-1. Pressione **X**, que abre **Conectar o X por um app seu**.
-2. Pressione **Abrir o console de desenvolvedor do X**, faça login e crie um app usado só para o Miko Crew, no pacote **Pay-per-use** e no ambiente **Production**.
-3. Nos ajustes de login do app, escolha **Native App**, dê a ele acesso **Read and write** e defina o endereço de retorno dele como `http://localhost:47613/callback`; **Copiar** copia o endereço.
-4. Compre créditos no console. O X cobra, por exemplo, US$ 0,005 para ler um post, US$ 0,015 para postar e US$ 0,20 para postar com um link.
-5. Copie o **OAuth 2.0 Client ID** do app para a configuração. Um Native App não tem Client Secret; informe um só para um app confidencial.
-6. Pressione **Conectar**, faça login no X no navegador com a conta que quer conectar e pressione **Authorize app**.
-
-A linha do X mostra o @usuário da conta.
-Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts, ler um post, suas menções, e uma pessoa e os posts dela, que leem; e publicar e responder, que enviam.
-As outras ferramentas do X ficam desligadas, entre elas as mensagens diretas: o X as criptografa de ponta a ponta, então seu imediato não conseguiria lê-las nem enviá-las.
-**Permitir nesta tarefa** e **Sempre permitir aqui** em uma resposta cobrem as respostas àquele post, e em um post novo ou uma edição só aquele post exato.
-O X só deixa você responder a um post que menciona ou cita você.
-Uma conta que posta sem o seu clique precisa do rótulo **Automated** do X.
-O X proíbe treinar um modelo de base com os posts dele; com o que o seu provedor de IA treina é decidido pelos termos desse provedor.
-A configuração mostra essas regras e os preços do X antes de você pressionar **Conectar**.
-Quando seus créditos acabam, a linha do X avisa com **Abrir o console de desenvolvedor do X**, e as ações do X não fazem nada até você comprar mais.
-Quando o X pede ao Miko Crew para ir mais devagar, essa ação espera o tempo que o X disser antes de rodar de novo.
-O que seu imediato e sua tripulação leem do X fica nas conversas salvas deles por 30 dias; a linha **Excluir conteúdo do X** em **Dados**, mostrada enquanto houver uma linha do X, exclui antes e deixa o conteúdo do Google como está, e remover uma linha do X também exclui.
-Para conectar outra conta do X, pressione **X** de novo, mantenha **O app que X usa** escolhido e dê outro nome à linha dele.
-Remover uma linha do X esquece o login dela; o X mantém o acesso do seu app até você removê-lo nos apps conectados do X, que a aba oferece abrir.
-Seu imediato também pode oferecer o X em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
-
 #### Discord {#discord}
 
-**Discord**, ao lado de **X**, conecta o Discord por um bot que você cria no Developer Portal do Discord, já que o Discord não deixa entrar um app como o Miko Crew de outro jeito.
+**Discord**, ao lado de **Slack**, conecta o Discord por um bot que você cria no Developer Portal do Discord, já que o Discord não deixa entrar um app como o Miko Crew de outro jeito.
 Uma linha do Discord cobre todos os servidores em que o bot está.
 
 1. Pressione **Discord**, que abre **Conectar o Discord por um bot seu**.
@@ -425,7 +398,7 @@ Para esses, registre um app seu no site para desenvolvedores do serviço e depoi
 O Miko Crew guarda o segredo do app em [Segredos](/pt-br/secrets/), e **Fazer login de novo** usa o mesmo app.
 Remover o servidor também esquece o segredo.
 Se outro programa usar a porta 47613 no computador onde seu imediato mora, o formulário avisa isso; feche esse programa e conecte de novo.
-Quando o endereço que recebe o código e o segredo do seu app fica em outro site que não o da página de entrada do serviço, como no X, no Box e no Google, o formulário mostra esse site enquanto o navegador está aberto, antes de você aprovar o app.
+O Miko Crew só usa um app seu quando a página de entrada do serviço e o endereço que recebe o código e o segredo do app estão no mesmo site; senão, o formulário mostra os dois e não conecta.
 
 Seu imediato não pode abrir seu navegador.
 Para um servidor que pede login, ele traz um cartão com **Abrir Integrações**, que abre o formulário já preenchido.
@@ -456,19 +429,16 @@ Um servidor com muitas ações começa com os grupos recolhidos sob **Encontrar 
 
 Quando seu imediato ou um tripulante usa uma ação que pergunta a você, o Miko Crew mostra um cartão de aprovação próprio.
 O cartão mostra exatamente o que seria executado e o motivo informado.
-Uma alteração de um tripulante no GitHub, GitLab ou Bitbucket que espera por você vem no mesmo cartão, com as mesmas opções, seja qual for o jeito como o tripulante a fez.
 
 - **Sempre permitir aqui**, numa adição, alteração ou envio num lugar, a executa, e a partir daí seu imediato, qualquer tripulante e seus painéis rodam a mesma ação nesse lugar sem perguntar, até você removê-la em Ajustes.
   No GitHub, GitLab e Bitbucket o lugar é um projeto, para essa única ação: apagar qualquer coisa e mudar o próprio projeto ainda perguntam, e os cartões deles não oferecem **Sempre permitir**. A mesma ação em outro projeto também pergunta, e o cartão dela oferece esse projeto como seu próprio lugar. Fora de um projeto, o lugar é o mesmo tipo de pedido para esse endereço, como criar qualquer repositório.
 - **Sempre permitir**, numa leitura ou numa ação sem lugar, a executa, e a partir daí essa ação roda sem perguntar até você mudá-la em Ajustes, substituir a conexão ou a ação mudar.
-- **Permitir nesta tarefa**, quando um tripulante pergunta, a executa e deixa esse tripulante executar a mesma ação no mesmo lugar sem perguntar enquanto a tarefa dele estiver aberta. Uma tarefa que assume o trabalho dele, ou o tenta de novo, mantém o mesmo sim.
+- **Permitir nesta tarefa**, quando um tripulante pergunta, a executa e deixa esse tripulante executar a mesma ação no mesmo lugar sem perguntar até a tarefa dele ser encerrada.
   O cartão diz qual é o lugar, como um repositório no GitHub ou os destinatários de uma mensagem.
   No GitHub, GitLab e Bitbucket o lugar é um projeto: vale para a mesma ação em qualquer parte dele, e qualquer outra ação nele ainda pede permissão.
 - **Só desta vez** a executa uma vez.
 - **Agora não** não executa nada.
 
-Seu ajuste **Ações da tripulação** vem primeiro. Em **Perguntar antes**, cada adição, alteração ou envio que um tripulante pede espera por você, mesmo onde você escolheu **Sempre permitir** antes, e o cartão oferece só **Só desta vez** e **Agora não**; as leituras rodam como antes. Em **Revisão automática**, o revisor confere primeiro cada adição, alteração ou envio, e o que ele barrar espera por você no cartão.
-Uma leitura ou alteração de um tripulante no GitHub, GitLab ou Bitbucket só pergunta quando o próprio comando dele ali também perguntaria: o que esse comando faz sem perguntar, como iniciar as verificações do próprio projeto, não mostra cartão em nenhum modo.
 
 Quando um tripulante pergunta várias vezes sobre uma mesma conexão, os pedidos dividem um único cartão, com uma linha para cada um e uma caixa **Permitir** marcada.
 Desmarque uma linha, e ela nunca é executada.
@@ -476,7 +446,7 @@ Deixar o cartão de lado mantém os pedidos dele esperando.
 
 Um tripulante que sabe do que seu trabalho precisa pode perguntar uma única vez, antes de começar.
 O cartão dele, **Permitir que esta tarefa use GitHub?**, lista cada lugar de que o trabalho precisa em uma linha marcada, como criar issues em um projeto, com as exclusões destacadas.
-Desmarque qualquer linha que você não queira e escolha **Permitir nesta tarefa**: nada é executado no clique, e os pedidos seguintes do tripulante dentro das linhas marcadas são executados sem perguntar enquanto a tarefa dele, ou uma tarefa que assuma o trabalho dele, estiver aberta.
+Desmarque qualquer linha que você não queira e escolha **Permitir nesta tarefa**: nada é executado no clique, e os pedidos seguintes do tripulante dentro das linhas marcadas são executados sem perguntar até a tarefa dele ser fechada.
 Todo o resto continua perguntando.
 
 Um interruptor nas configurações de Decisões, **Triar pedidos de aprovação**, muda isso enquanto está ativado. Quando uma adição ou alteração de um tripulante no GitHub, GitLab ou Bitbucket esperaria sua resposta e a tarefa dele já tem seu **Permitir nesta tarefa** para a mesma ação em outro projeto, um modelo de decisão verifica se o pedido claramente pertence a esse trabalho, como uma issue em um fork que o próprio trabalho criou. Se pertencer, o pedido é executado uma vez sem cartão, e o registro da tarefa o menciona. Apagar qualquer coisa, as configurações de um projeto, mesclar, tudo para o que você escolheu **Agora não** nessa tarefa e tudo de que o modelo não tem certeza continuam perguntando, e os cartões de aprovação citam o interruptor onde dizem o que continua perguntando. Ele fica desativado até você ativá-lo.
@@ -522,7 +492,6 @@ Uma linha aberta lista esses avisos marcados com **avisa**.
 - Agenda: **Um evento da agenda muda**.
 - Um servidor MCP que ofereça isso: **Um recurso mudou**.
 - GitHub, GitLab, Bitbucket, Google e as ferramentas somente leitura de um servidor MCP: **A resposta muda**, para uma leitura que você nomeia, como um caminho do GitHub.
-- X: **Alguém menciona você**, de qualquer pessoa ou de um usuário do X que você indicar.
 - Slack: **Alguém responde em uma conversa encadeada**, em uma que você indica pelo link; **Uma mensagem é publicada em uma conversa**, em uma que você indica pelo ID ou link; e **Alguém menciona você**, em qualquer lugar ou em uma conversa, e uma mensagem direta para você conta como menção.
 - Discord: **Uma mensagem é publicada em um canal ou tópico**, em um que você indica pelo ID ou link; **Um tópico ou uma publicação no fórum é aberto**, em um canal de texto, de anúncios ou de fórum que você indica; **Alguém menciona você ou o bot**, em qualquer lugar que o bot lê ou em um servidor, e uma resposta a uma mensagem do bot conta como menção; e **Você envia uma mensagem direta ao bot**.
 
@@ -533,10 +502,6 @@ Ela fica sabendo onde, quem, quando e o link da mensagem, nunca as palavras; ler
 Uma automação do Discord olha a cada dois minutos as mensagens de um canal e suas mensagens diretas ao bot, e a cada cinco os tópicos e as menções.
 As mensagens do próprio bot nunca a disparam, mas as suas sim, e em um canal você também pode indicar um membro, para que só as mensagens dele a disparem.
 Ela sabe o servidor, o canal, o tópico, quem, quando e o link da mensagem, nunca as palavras.
-
-Uma automação do X olha a cada cinco minutos, e seus próprios posts nunca a disparam, nem os que seu imediato e sua tripulação publicam.
-Ela fica sabendo quem postou, o ID do post, quando e o link, nunca as palavras, e cada post que lê gasta seus créditos do X.
-Quando seus créditos acabam ou o X pede ao Miko Crew para ir mais devagar, ela espera e depois recupera a partir de onde parou.
 
 Uma automação do Gmail fica sabendo qual conversa recebeu e-mail novo em até cerca de seis minutos depois que ele chega, e mais tarde quando várias automações do Gmail dividem a cota diária do Google; ler o e-mail é uma etapa à parte, sobre a qual o Google pode perguntar a você antes.
 Para ouvir só parte do e-mail, dê a ela palavras de busca no formato do próprio Gmail, como `from:ada@example.com`: só o e-mail novo que corresponder a aciona, e o Google faz a comparação, então nada lê seu e-mail para decidir.

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { dirname, join } from "node:path";
+import type { Ticker } from "../orchestrator/ticker";
 import { findFolderHolders, type HoldersReading } from "../placed/folderHolders";
 import { lstat, mkdir, rename } from "../plainFs";
 import { hostPlatform } from "../platform";
@@ -22,6 +23,13 @@ import { type CleanFiles, cleanFiles, settle, shareFiles } from "../workspace/sh
 /** Long enough that a task between two steps of its work keeps what it just built. */
 export const REST_MS = 2 * 60 * 60 * 1000;
 export const RESTING_PASS_MS = 10 * 60 * 1000;
+
+/**
+ * Held: no pass starts, on any computer. Upstream deletes a resting task's
+ * marked caches by itself, which nobody here has agreed to. Only this constant
+ * turns it on: no setting, environment variable, record or message does.
+ */
+export const RESTING_PASS_HELD: boolean = true;
 
 export type RestingTask = {
   id: string;
@@ -47,6 +55,20 @@ export type RestingTaskFilesOptions = {
 
 /** Where a task's files wait between leaving their path and going (`settle`): in its own folder, so they go with it. */
 const asideDir = (task: RestingTask) => join(dirname(task.temp), "set-aside");
+
+/**
+ * How the home and a computer that runs work start it: what a quit left between
+ * two places is always settled, and the passes follow unless they are held.
+ */
+export function startRestingTaskFiles(
+  files: Pick<RestingTaskFiles, "settle" | "sweep">,
+  ticker: Pick<Ticker, "register">,
+): void {
+  void files.settle();
+  if (!RESTING_PASS_HELD) {
+    ticker.register("resting-task-files", RESTING_PASS_MS, () => files.sweep());
+  }
+}
 
 export class RestingTaskFiles {
   /** The `lastWorked` each task was freed at: a task that has not worked since has nothing new. */

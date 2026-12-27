@@ -104,16 +104,12 @@ Una copia de Homebrew ejecuta su actualización de Homebrew en cuanto Homebrew o
 En un PC con Windows, el trabajo guarda su propia copia de Miko Crew, aparte de la app instalada, desde su primera actualización; después, la app de ese PC ejecuta su instalador y ese trabajo sigue en marcha.
 Cuando esa app no puede actualizarse por sí sola, como una copia de un paquete .deb o .rpm, que pide una contraseña, su fila y una tarjeta dicen qué hacer ahí.
 
-En una computadora que controla a tu primer oficial, las actualizaciones empiezan en la computadora donde vive tu primer oficial, ya que todas las demás computadoras siguen luego su versión.
-Al final de Configuración → **General**, el área de actualizaciones empieza con la fila de esa computadora, etiquetada **Primer oficial**: su versión, en qué punto está su actualización y cuándo buscó por última vez.
-**Buscar actualizaciones** a su lado busca ahora para esa computadora, igual que **Buscar actualizaciones** en la búsqueda de comandos, **Buscar actualizaciones…** en el menú Miko Crew y el botón redondo arriba a la derecha.
-Cuando tiene una actualización lista, presiona **Actualizar** seguido de su nombre.
-Miko Crew vuelve a mirar y luego pregunta primero: nombra la versión, las computadoras que la siguen, el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
+Desde una computadora que controla a tu primer oficial, también puedes actualizar la computadora donde vive tu primer oficial.
+Configuración → **General** tiene una fila para Miko Crew en esa computadora.
+Cuando esa computadora tiene una actualización lista, presiona **Actualizar** seguido de su nombre.
+Miko Crew pregunta primero: nombra el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
 Mientras se guarda ese trabajo, **Actualizar más tarde** deja la actualización para después.
-Debajo, una fila por cada una de tus otras computadoras muestra su versión y cuánto ha avanzado en seguirla; la computadora en la que estás lleva la etiqueta **Esta computadora**, y una computadora que necesita que estés ahí ofrece **Abrir Dispositivos**.
-En la computadora en la que estás, **Canal de actualizaciones** fija el canal de la computadora donde vive tu primer oficial, que todas las demás computadoras siguen.
-La computadora en la que estás nunca ofrece ni instala una versión más nueva que la de la computadora donde vive tu primer oficial.
-Tu teléfono también puede buscar esa actualización e iniciarla, después de preguntarte primero.
+Tu teléfono también puede iniciar esa actualización, después de preguntarte primero.
 Consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).
 
 ## Quitar Miko Crew {#remove-miko-crew}

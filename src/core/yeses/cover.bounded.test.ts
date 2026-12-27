@@ -590,13 +590,14 @@ describe("an Off action and every typed yes", () => {
     });
     const reason = "Reply on the issue the task fixed.";
     const input = {
-      method: "POST",
       path: `${REPO_PATH}/issues/7/comments`,
       body: "{}",
     };
     const calls = {
-      task: () => integrations.forTask("t-1").call("GitHub", "write", input, undefined, reason),
-      firstmate: () => integrations.call({ kind: "firstmate" }, "GitHub", "write", input, reason),
+      task: () =>
+        integrations.forTask("t-1").call("GitHub", "comment_on_issue", input, undefined, reason),
+      firstmate: () =>
+        integrations.call({ kind: "firstmate" }, "GitHub", "comment_on_issue", input, reason),
       panel: () =>
         integrations
           .forPanel({
@@ -605,12 +606,12 @@ describe("an Off action and every typed yes", () => {
             uses: [
               {
                 integration: "GitHub",
-                actions: ["write"],
+                actions: ["comment_on_issue"],
                 why: "Replies on issues.",
               },
             ],
           })
-          .call("GitHub", "write", input),
+          .call("GitHub", "comment_on_issue", input),
     };
     const latest = () => [...kept.values()].at(-1)?.id ?? "";
     return { store, integrations, writes, calls, latest };
@@ -633,9 +634,8 @@ describe("an Off action and every typed yes", () => {
         if (has("place")) {
           await f.integrations.forTask("t-2").call(
             "GitHub",
-            "write",
+            "comment_on_issue",
             {
-              method: "POST",
               path: `${REPO_PATH}/issues/9/comments`,
               body: "{}",
             },
@@ -644,7 +644,7 @@ describe("an Off action and every typed yes", () => {
           );
           await f.integrations.sendAsk("t-2", f.latest(), "always");
         }
-        if (has("rule")) f.integrations.setRule("github", "write", true);
+        if (has("rule")) f.integrations.setRule("github", "comment_on_issue", true);
         const label = JSON.stringify({ caller, held: FORMS.filter(has) });
         // Before the switch, the yeses kept let the call run: the rule and a place for anyone, the task yes for its crewmate.
         const covers = has("rule") || has("place") || (has("task") && caller === "task");
@@ -654,7 +654,7 @@ describe("an Off action and every typed yes", () => {
         const settings = f.store.read();
         f.store.write({
           ...settings,
-          github: { ...settings.github, off: ["write"] },
+          github: { ...settings.github, off: ["comment_on_issue"] },
         });
         const before = f.writes.length;
         const answer = await f.calls[caller]();

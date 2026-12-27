@@ -454,8 +454,8 @@ describe("a panel grant on a service that gains a second connection", () => {
     const ref = home.refOf("Slack");
     home.workspaces.push("Slack Harbour");
     const ruleOf = (connection: string) => {
-      const entry = home.service.roster().find((found) => found.connection === connection);
-      return (entry?.actions as { rule: string }[] | undefined)?.[0]?.rule;
+      const shown = home.service.show(connection) as { actions?: { rule: string }[] };
+      return shown.actions?.[0]?.rule;
     };
     expect(ruleOf(ref)).toBe("allow");
     expect(ruleOf(home.refOf("Slack Harbour"))).toBe("ask");

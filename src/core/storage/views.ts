@@ -245,6 +245,7 @@ export const PUBLISHED_VIEWS: readonly PublishedView[] = [
       "closed_at",
       "basis",
     ],
+    // i18n-exempt: SQL, never words a person reads
     select: `SELECT
   t.id AS task_id,
   t.key AS key,
@@ -329,6 +330,7 @@ WHERE e.kind <> 'decided'`,
     // that never reads `account_label` builds no list and visits it for no
     // row, which a join would, and one that does reads the quota reading
     // once, never once per row.
+    // i18n-exempt: SQL, never words a person reads
     select: `WITH labels AS MATERIALIZED (
 ${ACCOUNT_LABELS}
 )
@@ -358,6 +360,7 @@ LEFT JOIN tasks t ON t.id = u.task_id`,
     // gives its account (`fm_panel_names`).
     name: "v_feed_v1",
     columns: ["at", "kind", "text", "task_key"],
+    // i18n-exempt: SQL, never words a person reads
     select: `SELECT
   e.at AS at,
   fm_feed_kind(e.kind, e.data_json) AS kind,

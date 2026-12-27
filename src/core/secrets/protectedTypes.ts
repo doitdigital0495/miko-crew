@@ -52,6 +52,8 @@ export type UseDescription = {
   operation: string;
   /** Every key a saved decision may name for this run (`PreparedRecipient.operations`). */
   operations: string[];
+  /** `operation` names the project, so a saved Allow follows it (`operationKeys`). */
+  follows?: true;
   facts: RecipientFacts;
   /** The computer the program runs on, when it is not this one. */
   computer?: UseComputer;

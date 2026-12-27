@@ -8,7 +8,7 @@ import { CORE_INVOKE_CHANNELS, invokeContract } from "../src/shared/ipc";
 it("matches the registered core requests and Secrets actions and refuses each unexplained or stale count", () => {
   const doors = homeOnlyDoors();
   const keys = [...doors.keys()];
-  expect(keys.filter((key) => key.startsWith("inf:")).sort()).toEqual(
+  expect(keys.filter((key) => key.startsWith("miko:")).sort()).toEqual(
     CORE_INVOKE_CHANNELS.filter((key) => invokeContract[key].reach === "home").sort(),
   );
   expect(keys.filter((key) => key.startsWith("secret:")).sort()).toEqual(

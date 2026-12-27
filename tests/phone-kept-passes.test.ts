@@ -155,7 +155,7 @@ describe("a request after a failed one", () => {
 
   it("runs again only the failed pass and the passes of parts the edits since reach", () => {
     const kept = keptPasses(plan, passed, ["task-files", "cards-media"]);
-    const jobs = requestJobs(selection, TIMES, kept);
+    const jobs = requestJobs(selection, TIMES, 1, kept);
     expect(names(jobs.flatMap((job) => job.passes))).toEqual([
       "ipad task-files",
       "iphone cards-media",
@@ -175,7 +175,7 @@ describe("a request after a failed one", () => {
         ...PHONE_PARTS.map((p) => p.name),
       ]),
     ).toEqual([]);
-    expect(requestJobs(selection, TIMES, keptPasses(plan, names(plan), []))).toEqual([]);
+    expect(requestJobs(selection, TIMES, 1, keptPasses(plan, names(plan), []))).toEqual([]);
   });
 
   // Formal verification, property: for any request a chooser selection deals, any passes the failed request passed and
@@ -203,7 +203,7 @@ describe("a request after a failed one", () => {
       ];
       const reached: string[] = every.filter(() => random() < 0.2);
       const dealt = names(
-        requestJobs(caseSelection, TIMES, keptPasses(casePlan, casePassed, reached)).flatMap(
+        requestJobs(caseSelection, TIMES, 1, keptPasses(casePlan, casePassed, reached)).flatMap(
           (job) => job.passes,
         ),
       );

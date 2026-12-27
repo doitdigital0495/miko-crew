@@ -1,11 +1,8 @@
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the captain's approval survive a
- * new commit or scenario revision that leaves the write's request, body and scenario unchanged, so
- * the captain is not asked again." On INF-16040 the captain approved the same two GitHub
- * environment writes four times, because an unrelated commit and then a rewording of another
- * scenario each voided the clearance and the click. This case drives a real CrewSupervisor through
- * the crew harness (tests/helpers/crewHarness.ts): the builder's report, the reviewer's typed
- * review, the captain's click on the builder's card and the forge write gate.
+ * Held in Miko Crew (`VALIDATION_WRITES_CARRY`): the clearance and the captain's answer for an
+ * exact forge write belong to the version it was asked at. This case drives a real CrewSupervisor
+ * through the crew harness (tests/helpers/crewHarness.ts): the builder's report, the reviewer's
+ * typed review, the captain's click on the builder's card and the forge write gate.
  */
 
 import { execFileSync } from "node:child_process";
@@ -124,8 +121,8 @@ async function writeClearedAtFirstCommit(
   };
 }
 
-describe("INF-16179: an approved validation write carries across changes that leave it alone", () => {
-  it("counts the captain's click after a new commit and another check's rewording, and sends once the code there is cleared", async () => {
+describe("a validation write holds only at the version it was asked at", () => {
+  it("refuses the captain's click after a new commit and another check's rewording, and never sends the write there", async () => {
     const repo = gitRepo();
     try {
       const {
@@ -170,55 +167,39 @@ describe("INF-16179: an approved validation write carries across changes that le
           ],
         },
       });
-      supervisor.cardActions.act(cardId, "approve");
+      expect(() => supervisor.cardActions.act(cardId, "approve")).toThrow("This action changed");
       const permission = () =>
         tasks
           .get(taskId)
           ?.delivery?.liveValidation?.permissions.find((item) => item.request.id === request.id);
-      expect(permission()?.state).toBe("approved");
-      expect(supervisor.cards.snapshot().find((card) => card.id === cardId)).toBeUndefined();
-
-      // The same write asked again would only put up a second card.
-      await expect(
-        report("Asking about the environment again.", undefined, {
-          validation: {
-            kind: "request",
-            request: createEnvironment(later, "effect-env-create-2"),
-          },
-        }),
-      ).rejects.toThrow(`already approved ${request.id}`);
-
-      // The new version's code is unreviewed, so the write waits for its review.
+      expect(permission()?.state).not.toBe("approved");
       await expect(
         supervisor.reportIntake.consumeValidationEffect(taskId, request.id, request.forgeWrite),
-      ).rejects.toThrow(`code at the current version ${later}`);
-      expect(permission()?.state).toBe("approved");
+      ).rejects.toThrow();
+
+      // A review of the new version clears the code, and the old request still sends nothing.
       await supervisor.steer.steerCrewmate(reviewId, "Review the fix at its new version.");
       await tick();
-      expect(tasks.get(reviewId)?.delivery?.validationAssignment?.head).toBe(later);
       await reviewTurn(
         { tasks, specs },
         reviewer,
         1,
         reviewId,
         "The fix and the write are clear.",
-        {
-          ...CLEAR,
-          effects: [request.id],
-        },
+        { ...CLEAR, effects: [request.id] },
       );
-      await supervisor.reportIntake.consumeValidationEffect(taskId, request.id, request.forgeWrite);
-      expect(permission()).toMatchObject({ state: "unknown", startHead: later });
+      await expect(
+        supervisor.reportIntake.consumeValidationEffect(taskId, request.id, request.forgeWrite),
+      ).rejects.toThrow();
+      expect(permission()?.startHead).toBeUndefined();
     } finally {
       repo.dispose();
     }
   });
 
-  // The review's finding version-bound-sibling-sites: a run at a version the reader already read,
-  // with a required check neither observed nor asked as a gap, waits for the builder, except while
-  // an effect waits there for the reader to clear it. A write asked at an earlier version waits at
-  // the newer one too, and only the reader can clear it there.
-  it("hands the reader a held run at a later version while a write asked earlier waits there", async () => {
+  // A record saved before the update holds the same write: at a newer version it waits for
+  // nothing, so the reader is not handed a held run on its account.
+  it("hands the reader no held run at a later version for a write asked earlier", async () => {
     const repo = gitRepo();
     try {
       const {
@@ -277,7 +258,7 @@ describe("INF-16179: an approved validation write carries across changes that le
       expect(receipt).toContain("Run 1 is held from the proof read");
       // The report goes to the reader when the builder's turn ends.
       await reportTurn(builder, taskId, "Neither check can run before the write.");
-      expect(assignment()).toMatchObject({ head: later, revision: 1 });
+      expect(assignment()).toMatchObject({ head: later, revision: 0 });
     } finally {
       repo.dispose();
     }

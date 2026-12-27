@@ -164,6 +164,7 @@
   "crewmateQueued": "ve frontě",
   "crewmateReport": "Hlášení",
   "crewmateRoutedAgain": "Model {left} už v Nastavení není na žádné úrovni, takže tento úkol teď používá model {model}",
+  "crewmateRunawayRetry": "Váš první důstojník to zkusí znovu za 15 minut, nebo když pošlete zprávu či stisknete „Zkusit znovu“.",
   "crewmateRunning": "běží…",
   "crewmateSendsTo": "členovi posádky",
   "crewmateShowCard": "Zobrazit kartu",

@@ -33,6 +33,9 @@ export function giveCheckedFacts(give: GiveFacts): { name: string; value: string
     { name: words.arrivesAs, value: give.variable },
     ...(give.replaces ? [{ name: words.replaces, value: words.replacesValue(give.variable) }] : []),
     { name: words.used, value: words.usedValue },
+    // How long: the connection's own copy lasts until it is removed.
+    { name: words.stays, value: words.keep },
+    { name: words.stays, value: words.later },
     ...words.staysLines(give.keeps).map((value) => ({ name: words.stays, value })),
   ];
 }
@@ -80,7 +83,7 @@ export function secretGiveBody(
       ${row(words.arrivesAs, `<code>${text(give.variable)}</code>`)}
       ${give.replaces ? row(words.replaces, text(words.replacesValue(give.variable))) : ""}
       ${row(words.used, `<b>${text(words.usedValue)}</b>`)}
-      ${stays.length ? row(words.stays, list(stays)) : ""}
+      ${row(words.stays, list([words.later, ...stays]))}
       ${row(card.reason(asked.task), `“${text(use.reason)}”${asked.task ? "" : `<small>${text(SECRET_ASK_CARD_WORDS.asked(null))}</small>`}`, true)}
     </dl>
     <details><summary>${text(card.checked)}</summary>

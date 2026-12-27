@@ -2,8 +2,7 @@ import { readFile, realpath, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { OwnWindow } from "@core/ownWindow";
 import type { FreshAuthentication } from "@core/secrets/approvals";
-import * as m from "@shared/i18n/messages.generated";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "@shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS, SECRET_PROMPT_CARD, SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it, vi } from "vitest";
 import { fixture, INPUT, type Raised } from "../../../tests/helpers/settingsHome";
 import {
@@ -18,8 +17,8 @@ import {
 // before its own prompt showed, two Always allow presses kept only the first
 // decision, and a prompt still asked for a PIN after its ask ended. Each
 // press now takes its turn and reads its window and decision then, a prompt
-// comes down when its window passes or its ask ends, the card says a prompt
-// is open, and a press whose ask ended saves nothing (docs/secrets.md,
+// comes down when its window passes or its ask ends, the pressed card gives
+// way to one that says where the password is awaited, and a press whose ask ended saves nothing (docs/secrets.md,
 // "Trusted approvals", "Saved decisions").
 // The real Windows adapter and Secrets controller run over a stand-in for
 // Windows Hello whose prompts wait for the test to type the PIN; custody is
@@ -123,10 +122,8 @@ describe("Secrets card presses with Windows Hello", () => {
     const cardB = h.f.cards.at(-1)?.id as string;
     expect(cardB).not.toBe(cardA);
     const pressB = h.f.click(SECRETS_WORDS.once, h.cardOf(cardB));
-    // B waits behind A's prompt, and its card says a prompt is open, offering only Not now.
-    await vi.waitFor(() => expect(h.cardOf(cardB).body).toContain(m.secretsApprovalPromptOpen()));
-    expect(labels(h.cardOf(cardB))).toEqual([SECRETS_WORDS.deny]);
-    expect((await h.f.settings.view()).message).toBe(m.secretsApprovalPromptOpen());
+    // B waits behind A's prompt: no second prompt opens.
+    await new Promise((done) => setTimeout(done, 100));
     expect(h.hello.shown()).toBe(1);
     h.f.advance(40_000);
     h.hello.pin();
@@ -157,10 +154,11 @@ describe("Secrets card presses with Windows Hello", () => {
     await h.settled(b.request, "completed");
     const view = await h.f.settings.view();
     expect(view.message).toBe(SECRET_APPROVAL_CARD_WORDS.allowed);
-    expect([...(view.alwaysAllowed ?? [])].sort()).toEqual(["deploy", "release"]);
-    // Both runs again: neither asks.
-    expect((await h.run("task-a", "--again-a", "deploy")).state).not.toBe("waiting");
-    expect((await h.run("task-b", "--again-b", "release")).state).not.toBe("waiting");
+    // Never the secret-wide "Always allowed".
+    expect(view.alwaysAllowed ?? []).toEqual([]);
+    // Each yes covers its own run: the same two again ask nothing.
+    expect((await h.run("task-c", "--a", "deploy")).state).not.toBe("waiting");
+    expect((await h.run("task-d", "--b", "release")).state).not.toBe("waiting");
   });
 
   it("takes an unanswered prompt down when its window passes, and the next press asks", async () => {
@@ -197,18 +195,18 @@ describe("Secrets card presses with Windows Hello", () => {
     expect(await h.ran()).toEqual([""]);
   });
 
-  it("takes the prompt down when Not now is pressed while it is open", async () => {
+  it("leaves no use card to press while its prompt is open", async () => {
     const h = await home();
     const a = await h.run("task-a", "--a", "deploy");
     const cardA = h.f.cards.at(-1)?.id as string;
     const pressA = h.f.click(SECRETS_WORDS.once, h.cardOf(cardA));
     await h.shows(1);
-    expect(labels(h.cardOf(cardA))).toEqual([SECRETS_WORDS.deny]);
-    await h.f.click(SECRETS_WORDS.deny, h.cardOf(cardA));
+    const waiting = h.f.cards.at(-1) as Raised;
+    expect(waiting.id).toBe(`${SECRET_PROMPT_CARD}${a.request}`);
+    expect(labels(waiting)).toEqual([]);
+    h.hello.pin();
     await pressA;
-    await h.shows(0);
-    expect(await h.state(a.request)).toBe("denied");
-    expect(await h.ran()).toEqual([""]);
+    await h.settled(a.request, "completed");
   });
 });
 

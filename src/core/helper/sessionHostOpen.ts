@@ -66,7 +66,7 @@ class NothingOpened extends Error {
 /** What an open leans on of `SessionHost`, which holds the conversation from then on. */
 type OpenHost = {
   readonly now: () => number;
-  readonly outbox: Pick<SessionHostOutbox, "writeOut">;
+  readonly outbox: Pick<SessionHostOutbox, "writeOut" | "onDisk">;
   readonly jobEnds: Pick<JobEnds, "clientEnded" | "clientNamed">;
   readonly updates: Pick<UpdateSaves<Held>, "carriedOn">;
   readonly home: SessionHostAsks;
@@ -476,6 +476,7 @@ export class SessionHostOpen {
           // The work major includes owner-only completed-operation observations.
           true,
           join(folders.root, "completions.sqlite"),
+          () => this.host.outbox.onDisk(held),
         );
         if (this.host.stopped()) throw new Error("This computer is stopping.");
         this.host.recordJobs(held, true);

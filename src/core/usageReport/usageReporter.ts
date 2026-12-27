@@ -17,6 +17,7 @@ import {
   type ReportedSpan,
   type ReportedWords,
   standardBodies,
+  USAGE_REPORT_NAMES_REQUESTS,
   type UsageReportFormat,
   type UsageRole,
   wordsAttributes,
@@ -105,6 +106,8 @@ export type UsageReporterOptions = {
   words?(taskId: string, since: number, until: number): TurnWords | null;
   /** Takes a kept destination's batch (`OrgTelemetry.keep`); without it, a kept one is sent as any other. */
   keep?(signal: OtlpSignal, body: unknown): void;
+  /** The format's own tests lift the hold the app keeps (`USAGE_REPORT_NAMES_REQUESTS`). */
+  namesRequests?: boolean;
 };
 
 /** A batch goes this long after its first row or span, as Claude's client batches its own reports. */
@@ -235,7 +238,9 @@ export class UsageReporter {
         sessionId: this.sessionOf(row.taskId),
         // A request no heard turn holds is a prompt of its own.
         promptId: turn?.promptId ?? randomUUID(),
-        ...(facts.providerName ? { providerName: facts.providerName } : {}),
+        ...(facts.providerName && (this.options.namesRequests ?? USAGE_REPORT_NAMES_REQUESTS)
+          ? { providerName: facts.providerName }
+          : {}),
         ...(turn
           ? { parent: { traceId: turn.traceId, spanId: turn.spanId, since: turn.since } }
           : {}),
@@ -451,6 +456,7 @@ export class UsageReporter {
       });
     }
     const wordsSpans = [...spans.filter((span) => !held.has(span.spanId)), ...turnSpans];
+    const named = this.options.namesRequests ?? USAGE_REPORT_NAMES_REQUESTS;
     await Promise.all(
       destinations.map(async (destination) => {
         const sentSpans = destination.words ? wordsSpans : spans;
@@ -463,6 +469,7 @@ export class UsageReporter {
                 destination.person,
                 destination.claudeFromLedger,
                 destination.words ? words : [],
+                named,
               )
             : standardBodies(rows, sentSpans, destination.resource, since, destination.person);
         await Promise.all(

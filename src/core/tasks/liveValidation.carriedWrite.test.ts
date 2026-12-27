@@ -10,25 +10,24 @@ import {
 import { decideValidation, effectsAwaitingClearance, recordValidation } from "./liveValidation";
 
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the captain's approval survive a
- * new commit or scenario revision that leaves the write's request, body and scenario unchanged, so
- * the captain is not asked again." On INF-16040 the captain approved the same two GitHub
- * environment writes four times. This bounded check walks every state an exact forge write reaches
- * from its request, through every order of these steps on the real record: a commit, a rewording of
- * the other check, rewordings of the write's own check, a review that clears the code and names the
- * write, one that clears the code and leaves it out, one with code findings, the card's binding, the
- * captain's yes or no, the start and its outcome, with either the same write asked a second time or
- * a run. Each step is held to these rules, worked out from the model below, never from the code:
+ * Held in Miko Crew (`VALIDATION_WRITES_CARRY`): an exact write's reviewer clearance and the
+ * captain's answer belong to the version it was asked at. This bounded check walks every state a
+ * write reaches from its request, through every order of these steps on the real record: a commit,
+ * a rewording of the other check, rewordings of the write's own check, a review that clears the
+ * code and names the write, one that clears the code and leaves it out, one with code findings, the
+ * card's binding, the captain's yes or no, the start and its outcome, with either the same write
+ * asked a second time or a run. Each step is held to these rules, worked out from the model below,
+ * never from the code:
  *
- * 1. Binding the card and the captain's yes count while the write's own check reads as it was
- *    asked and the reviewer's newest review cleared the code and named the write, whatever
- *    commits, runs or rewordings of other checks came since.
- * 2. The write starts only under those conditions and once the newest review of the version it
- *    starts at cleared the code there, and never beside an identical write with no outcome.
- * 3. The same write asked again for the same check is refused while an earlier one is asked or
- *    approved, so the captain gets no second card.
+ * 1. Binding the card and the captain's yes count only at the version the write was asked at, once
+ *    a review since the last rewording cleared the code and named the write; the yes also needs
+ *    the write's own check to read as it was asked.
+ * 2. The write starts only under those conditions, and never beside an identical write with no
+ *    outcome.
+ * 3. A started write whose outcome is unknown refuses the same write asked again.
  * 4. INF-15068's agreement: a write counts as waiting for a review at a version exactly when the gate
- *    refuses its next step for want of one, the fact the host routes reviews from.
+ *    refuses its next step for want of one, the fact the host routes reviews from, unless an
+ *    identical write with no outcome blocks it anyway.
  *
  * Its fixture is INF-16040's environment write and its two checks, at that task's first two
  * versions.
@@ -93,6 +92,7 @@ const context = (model: Model) => ({
 });
 
 const cleared = (model: Model, write: Write) =>
+  write.at === model.head &&
   model.last?.code === "clear" &&
   model.last.named.includes(write.id) &&
   model.last.own === write.asked;
@@ -218,6 +218,7 @@ function steps(model: Model, allowance: boolean, bound: Bound): Step[] {
     real: (state) => plan(state, model, model.own + 1, model.other),
     expected: next(model, (draft) => {
       draft.own = (draft.own + 1) % 2;
+      draft.last = undefined;
     }),
   });
   if (model.other < 1)
@@ -226,6 +227,7 @@ function steps(model: Model, allowance: boolean, bound: Bound): Step[] {
       real: (state) => plan(state, model, model.own, model.other + 1),
       expected: next(model, (draft) => {
         draft.other++;
+        draft.last = undefined;
       }),
     });
   if (model.runs < bound.runs)
@@ -255,11 +257,7 @@ function steps(model: Model, allowance: boolean, bound: Bound): Step[] {
     });
   if (model.writes.length < bound.writes) {
     const id = `effect-env-create-${model.writes.length + 1}`;
-    const refused =
-      model.writes.some(
-        (write) =>
-          (write.phase === "requested" || write.phase === "approved") && write.asked === model.own,
-      ) || model.writes.some((write) => write.phase === "started");
+    const refused = model.writes.some((write) => write.phase === "started");
     all.push({
       name: `ask ${id}`,
       real: (state) =>
@@ -301,8 +299,12 @@ function steps(model: Model, allowance: boolean, bound: Bound): Step[] {
             { kind: "decision", request: write.id, card: card.card, action: "create" },
             { ...context(model), decision: { offer: card.offer } },
           ),
+        // Binding does not read the check's wording; the click and the start do (rule 1).
         expected:
-          !allowance && asIs
+          !allowance &&
+          write.at === model.head &&
+          model.last?.code === "clear" &&
+          model.last.named.includes(write.id)
             ? set((draft) => {
                 draft.bound = true;
               })
@@ -421,16 +423,14 @@ function gateHolds(state: LiveValidation, id: string, at: string): boolean {
   return bind || click || start;
 }
 
-describe("INF-16179: an exact write's clearance and yes carry across changes that leave it alone", () => {
+describe("an exact write's clearance and yes hold only at the version it was asked at", () => {
   it("holds the record to the rules in every state the steps reach", () => {
     const reached = {
       states: 0,
       steps: 0,
       refused: 0,
-      clickAfterCommit: 0,
       clickAfterRewording: 0,
       clickAfterRun: 0,
-      startLater: 0,
       startRefusedForCode: 0,
       askAgainRefused: 0,
       waiting: 0,
@@ -480,7 +480,11 @@ describe("INF-16179: an exact write's clearance and yes carry across changes tha
           const held = model.writes
             .map((write) => write.id)
             .filter((id) => gateHolds(state, id, at));
-          expect(waiting, where).toEqual(held);
+          // Beside an unresolved identical write the gate refuses for that first, so the two
+          // readers are compared only for writes nothing else blocks.
+          const open = (id: string) =>
+            !model.writes.some((write) => write.id !== id && write.phase === "started");
+          expect(waiting.filter(open), where).toEqual(held.filter(open));
           reached.waiting += waiting.length;
 
           for (const step of steps(model, allowance, bound)) {
@@ -506,18 +510,17 @@ describe("INF-16179: an exact write's clearance and yes carry across changes tha
             const id = step.name.split(" ").at(-1);
             if (step.name.startsWith("captain create")) {
               const write = model.writes.find((item) => item.id === id)!;
-              if (model.head !== write.at) reached.clickAfterCommit++;
+              // A yes never counts at a version the write was not asked at.
+              expect(model.head, label).toBe(write.at);
               if (model.other > 0) reached.clickAfterRewording++;
               if (model.runs > 0) reached.clickAfterRun++;
             }
             if (step.name.startsWith("start")) {
               const write = model.writes.find((item) => item.id === id)!;
               const permission = after.permissions.find((item) => item.request.id === id);
-              // The version it started at is kept when it is not the one it was asked at.
-              expect(permission?.startHead, label).toBe(
-                model.head === write.at ? undefined : HEADS[model.head],
-              );
-              if (model.head !== write.at) reached.startLater++;
+              // Nor does it start at another version.
+              expect(model.head, label).toBe(write.at);
+              expect(permission?.startHead, label).toBeUndefined();
             }
             if (!seen.has(JSON.stringify(step.expected)))
               queue.push({ model: step.expected, state: after, path: [...path, step.name] });
@@ -560,7 +563,9 @@ describe("INF-18704: a write's path is read as the gateway sends it", () => {
     expect(again.permissions).toEqual(state.permissions);
   });
 
-  it("matches a write recorded before paths were kept as sent", () => {
+  // Held in Miko Crew: asking again is not refused here; the start refuses a replay beside an
+  // unresolved identical write, whichever spelling each was kept with.
+  it("takes the same write asked again beside one recorded before paths were kept as sent", () => {
     const state = planned();
     const older = recordValidation(
       state,
@@ -570,12 +575,11 @@ describe("INF-18704: a write's path is read as the gateway sends it", () => {
     const request = older.permissions[0]!.request;
     if (request.kind !== "effect" || !request.forgeWrite) throw new Error("an effect");
     request.forgeWrite.path = request.forgeWrite.path.slice(1);
-    expect(() =>
-      recordValidation(
-        older,
-        { kind: "request", request: createEnvironment(HEADS[0]!, "effect-env-create-2") },
-        context(model),
-      ),
-    ).toThrow("effect-env-create-1 already asks about this same write");
+    const again = recordValidation(
+      older,
+      { kind: "request", request: createEnvironment(HEADS[0]!, "effect-env-create-2") },
+      context(model),
+    );
+    expect(again.permissions.map((item) => item.state)).toEqual(["requested", "requested"]);
   });
 });

@@ -3,9 +3,9 @@
  * be related (INF-3170 piece 2's carry, and INF-15656's finding 2, the
  * captain's pick "Also the parts its approved plan files"). The rule: a yes
  * given on one task is served on another only when the other does its work
- * again (a takeover, a retry, a stronger-model move) or is a part its
- * approved plan's filing recorded, through any chain of these; never the
- * other way and never to a build that only names the plan as its basis. A
+ * again (a takeover, a retry, a stronger-model move), through any chain of
+ * these; never the other way, never to a build that only names the plan as
+ * its basis, and in Miko Crew never to a part the plan's filing recorded. A
  * follow-up is a graph link this reader never follows, so
  * `planPartYeses.test.ts` checks it through the app's own door.
  *
@@ -25,7 +25,8 @@ const RELATIONS = {
   "replaced-by": true,
   "retry-of": true,
   escalated: true,
-  "approved-part": true,
+  // Held in Miko Crew (`PLAN_YESES_SERVE_PARTS`): a part the plan filed asks for itself.
+  "approved-part": false,
   "basis-only": false,
   "basis-of-another-filing": false,
 } as const;
