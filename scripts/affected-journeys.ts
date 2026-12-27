@@ -196,6 +196,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "src/core/orchestrator/storyAttachments.ts",
       "src/core/orchestrator/storyHostWords.ts",
       "src/core/orchestrator/storyRetainedMedia.ts",
+      "src/core/orchestrator/storyProjectText.ts",
     ],
     specs: ["continued-merge.spec.ts"],
     request: true,

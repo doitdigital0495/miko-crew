@@ -129,7 +129,11 @@ Record the version, selection reasons, files or parts, required platforms or dev
   The owners `TaskService` keeps behind its own methods, `src/core/tasks/recordCloses.ts`, `src/core/tasks/crewFilings.ts` and `src/core/tasks/taskCardClicks.ts`, are linked too, to the tests that drive their close and drop, filings and task card clicks through it.
   So are the owners the protected Secrets owner keeps behind its own methods, `src/core/secrets/brokeredUses.ts` and `src/core/secrets/recoverySealing.ts`, to the tests that drive its brokered uses and the archives it seals, and `src/core/secrets/vault.ts` to `src/core/secrets/settings.test.ts`, which pins the secrets an approval names as Settings shows them, all through `ProtectedSecrets`, a hub over `TWO_HOP_IMPORTER_CAP`.
   So are the owners split out of `src/core/tasks/taskDeliveries.ts`, `src/core/tasks/afterMergeSteps.ts` and `src/core/tasks/mergeClick.ts`, to the tests an edit to that code selected while it lived there and to the after-merge tests that drive them.
-  So are the owners split out of `src/core/orchestrator/changePresentations.ts`, `storyAttachments.ts`, `storyHostWords.ts` and `storyRetainedMedia.ts` beside it, to the tests an edit to that code selected while it lived there.
+  So are the owners split out of `src/core/orchestrator/changePresentations.ts`,
+  `storyAttachments.ts`,
+  `storyHostWords.ts`,
+  `storyProjectText.ts` and `storyRetainedMedia.ts` beside it,
+  to the tests an edit to that code selected while it lived there.
   An owner split out of a file to keep it under the size check's warning line selects what a change to that file selects, the tests an edit to its code selected while it lived there, and a test split out of a test file that way is selected wherever that file is, since its cases ran wherever that file ran (`SPLIT_FROM` in `scripts/unit-splits.ts`).
   The Integrations settings owners `IntegrationActions.tsx`,
   `IntegrationInbox.tsx`,

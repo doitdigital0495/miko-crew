@@ -1,10 +1,9 @@
 import { createHash } from "node:crypto";
 import { realpathSync } from "node:fs";
-import { readdir, readFile, rm, stat } from "node:fs/promises";
+import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { isPanelChange } from "@shared/panelChanges";
 import type {
-  PanelReadName,
   PersonalManifest,
   PersonalPresence,
   SqlAnswer,
@@ -14,7 +13,6 @@ import {
   DEFAULT_PERSONAL_ORDER,
   DEFAULT_PERSONAL_PLACEMENT,
   manifestCapabilities,
-  PANEL_READ_NAMES,
   type PanelIntegrationsRequest,
   type PanelIntegrationsResponse,
   PERSONAL_REFUSED_MAX,
@@ -51,14 +49,10 @@ import {
 } from "../panels/panelRuntimes";
 import type { PanelStop } from "../panels/panelStops";
 import { APP_GIT_IDENTITY, git, isGitRepo } from "../workspace/git";
-import {
-  type CompiledModule,
-  compilePersonalModule,
-  PERSONAL_ENTRY_FILES,
-  PersonalCompileError,
-} from "./compiler";
+import { type CompiledModule, compilePersonalModule, PERSONAL_ENTRY_FILES } from "./compiler";
 import { draftSlice, draftSliceOwner, runtimeOf } from "./draftSlices";
 import { errorText } from "./errorText";
+import { compileError, isFile, isPanelRead, walkSourceStats } from "./extensionFiles";
 import {
   checkFramed,
   type FramedGrants,
@@ -1754,51 +1748,5 @@ export class PersonalExtensions {
     if (JSON.stringify(next) === JSON.stringify(this.lastSnapshot)) return;
     this.lastSnapshot = next;
     this.options.emit("miko:plugins:personal", next);
-  }
-}
-
-async function walkSourceStats(dir: string, rel: string, parts: string[]): Promise<void> {
-  let entries: import("node:fs").Dirent[];
-  try {
-    entries = await readdir(dir, { withFileTypes: true });
-  } catch {
-    return;
-  }
-  entries.sort((a, b) => a.name.localeCompare(b.name));
-  for (const entry of entries) {
-    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
-    const path = join(dir, entry.name);
-    const child = rel ? `${rel}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) await walkSourceStats(path, child, parts);
-    else if (entry.isFile()) {
-      try {
-        const info = await stat(path);
-        parts.push(`${child}:${info.mtimeMs}:${info.size}`);
-      } catch {
-        // The file left between readdir and stat; skip it.
-      }
-    }
-  }
-}
-
-function isPanelRead(name: string): name is PanelReadName {
-  return (PANEL_READ_NAMES as readonly string[]).includes(name);
-}
-
-function compileError(
-  stage: "panel" | "server",
-  id: string,
-  entry: string,
-  error: unknown,
-): PersonalError {
-  if (error instanceof PersonalCompileError) return { stage, message: error.message };
-  return { stage, message: `${id}/${entry}: ${errorText(error)}` };
-}
-
-async function isFile(path: string): Promise<boolean> {
-  try {
-    return (await stat(path)).isFile();
-  } catch {
-    return false;
   }
 }

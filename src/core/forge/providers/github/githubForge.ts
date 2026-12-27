@@ -46,24 +46,13 @@ import {
 } from "../../forge";
 import { waysUnderRules } from "../../mergeWays";
 import { GitHubAttachments, githubStoryDestination } from "./attachments";
-import {
-  DISABLE_AUTO_MERGE,
-  ENABLE_AUTO_MERGE,
-  type MutationAnswer,
-  QUEUE_ENTRY_QUERY,
-  QUEUE_PLACE_QUERY,
-  type QueueEntryAnswer,
-  type QueuePlaceAnswer,
-  queueEntryOf,
-  queuePlaceOf,
-  refusalOf,
-} from "./autoMerge";
 import { GitHubChecks } from "./checkReads";
 import { CODEOWNERS_PATHS, codeOwnersFor, parseCodeOwners } from "./codeOwners";
 import { readCommitFiles, readOwnComments, readPullComments } from "./comments";
 import { GitHubContributions } from "./contributions";
 import { GitHubDownloads } from "./downloads";
 import { answerFailureOf, failureOf, retryAfterSecondsOf } from "./failures";
+import { GitHubMergeQueue } from "./mergeQueue";
 import { EXPLAINED_OPEN_REFUSALS, readOpenRefusalFacts } from "./openRefusal";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
@@ -756,55 +745,10 @@ export class GitHubForge implements Forge {
     );
   }
 
-  /**
-   * Read first, so a pull request already queued or on auto-merge - the
-   * project's own automation may have put it there - gets nothing more.
-   * A GitHub without GraphQL or these fields (an Enterprise Server from
-   * before merge queues) answers undefined, as a branch with no merge queue
-   * does.
-   */
+  /** GitHub's auto-merge on a branch with its merge queue (`./mergeQueue.ts`). */
   async autoMerge(change: ForgeChange, headSha: string): Promise<MergeAnswer | undefined> {
     this.requireMaintainer();
-    const entry = await this.readQueueEntry(numbered(change), this.label(change));
-    if (!entry || entry.way === "merge") return undefined;
-    if (entry.way === "already") return { queued: true };
-    if (entry.head !== headSha)
-      throw new ForgeError(
-        "refused",
-        `GitHub did not turn on auto-merge for ${this.label(change)}: it is at ${entry.head}, not ${headSha}`,
-        true,
-      );
-    const refused = refusalOf(
-      (await this.graphql(ENABLE_AUTO_MERGE, { id: entry.id, head: headSha })) as MutationAnswer,
-      "enablePullRequestAutoMerge",
-    );
-    if (refused !== undefined)
-      throw new ForgeError(
-        "refused",
-        `GitHub did not turn on auto-merge for ${this.label(change)}${refused ? `: ${refused}` : ""}`,
-      );
-    return { queued: true };
-  }
-
-  /** `queueEntryOf` of the pull request; undefined from a GitHub that serves no GraphQL. */
-  private async readQueueEntry(number: number, label: string) {
-    try {
-      return queueEntryOf(
-        (await this.pullGraphql(QUEUE_ENTRY_QUERY, number)) as QueueEntryAnswer,
-        (messages) =>
-          new ForgeError(
-            "transient",
-            `${this.place} did not say whether ${label} goes through a merge queue${messages ? `: ${messages}` : ""}`,
-          ),
-      );
-    } catch (caught) {
-      // A GitHub that serves no GraphQL answers 404, as one without the
-      // asynchronous merge does (`asyncMerge`).
-      if (caught instanceof ForgeError && caught.failure === "not-found") return undefined;
-      // Only a read failed: nothing was sent, so the outcome is known.
-      if (caught instanceof ForgeError) throw new ForgeError(caught.failure, caught.message, true);
-      throw caught;
-    }
+    return this.mergeQueue().autoMerge(numbered(change), this.label(change), headSha);
   }
 
   /**
@@ -1000,7 +944,7 @@ export class GitHubForge implements Forge {
   }
 
   async queuePlace(number: number): Promise<HostQueuePlace> {
-    return (await this.readQueuePlace(number)).place;
+    return this.mergeQueue().queuePlace(number);
   }
 
   async queuePlaceBeforeSend(
@@ -1008,53 +952,27 @@ export class GitHubForge implements Forge {
     head: string,
     since = 0,
   ): Promise<HostQueuePlace | undefined> {
-    const entry = await this.readQueueEntry(number, `#${number}`);
-    if (!entry || entry.way === "merge") return undefined;
-    const read = await this.readQueuePlace(number, since);
-    return read.head === head ? read.place : undefined;
+    return this.mergeQueue().queuePlaceBeforeSend(number, head, since);
   }
 
   async turnOffOwnAutoMerge(number: number): Promise<boolean> {
-    const { id, place } = await this.readQueuePlace(number);
-    if (place.armed !== "own") return false;
-    const refused = refusalOf(
-      (await this.graphql(DISABLE_AUTO_MERGE, { id })) as MutationAnswer,
-      "disablePullRequestAutoMerge",
-    );
-    if (refused !== undefined)
-      throw new ForgeError(
-        "refused",
-        `GitHub did not turn off auto-merge for #${number}${refused ? `: ${refused}` : ""}`,
-      );
-    return true;
+    return this.mergeQueue().turnOffOwnAutoMerge(number);
   }
 
-  private async readQueuePlace(number: number, since?: number) {
-    return queuePlaceOf(
-      (await this.pullGraphql(QUEUE_PLACE_QUERY, number)) as QueuePlaceAnswer,
-      (messages) =>
-        new ForgeError(
-          "transient",
-          `${this.place} did not say where #${number} stands with its merge queue${messages ? `: ${messages}` : ""}`,
+  private mergeQueue(): GitHubMergeQueue {
+    return new GitHubMergeQueue({
+      place: this.place,
+      repository: () => ({ owner: this.owner(), name: this.location.name as string }),
+      graphql: (query, variables) =>
+        this.request(
+          "POST",
+          "",
+          { query, variables },
+          API_VERSION,
+          undefined,
+          githubGraphqlUrl(this.base),
         ),
-      since,
-    );
-  }
-
-  /** A GraphQL query about one pull request of this repository. */
-  private pullGraphql(query: string, number: number) {
-    return this.graphql(query, { owner: this.owner(), name: this.location.name as string, number });
-  }
-
-  private graphql(query: string, variables: Record<string, unknown>) {
-    return this.request(
-      "POST",
-      "",
-      { query, variables },
-      API_VERSION,
-      undefined,
-      githubGraphqlUrl(this.base),
-    );
+    });
   }
 
   /**

@@ -10,7 +10,6 @@ import {
   type LoadSnapshot,
   type LoadStopped,
   type LoadSuggestion,
-  loadKindSchema,
   loadOrders,
   loadPriority,
   NORMAL_PRIORITY,
@@ -33,16 +32,16 @@ import {
   CALLER_GONE,
   CLAIM_HOLD_MS,
   type ClaimHold,
-  type LoadClaim as LineClaim,
   LoadClaims,
   type LoadListener,
   MOVING_KEEPS_PLACE,
   MOVING_REFUSAL,
 } from "./loadClaims";
 import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
-import { LARGE_MEMORY_PASSING_WINDOW_MS, LoadFront, PASSING_WINDOW_MS } from "./loadFront";
+import { LoadFront, PASSING_WINDOW_MS } from "./loadFront";
 import { type LoadJobs, loadGroupExists, programExited, stopLoadGroup } from "./loadGroup";
 import { JOURNAL_FILE, LoadJournal } from "./loadJournal";
+import { LoadKinds, passingWindowMs } from "./loadKinds";
 import { addReading, compareInLine, type InLine, round, taskHoldings } from "./loadOrder";
 import { LoadPlaces } from "./loadPlaces";
 import { RESTART_PLACES_FILE, RestartPlaces } from "./loadRestartPlaces";
@@ -61,12 +60,7 @@ import {
   shownTheTasks,
 } from "./loadRunCalls";
 import { LoadStoreFailure, messageOf, refusalOf, STOP_WORDS, stopCauseOf } from "./loadStopped";
-import {
-  capSuggestionBytes,
-  resolveClaimDemand,
-  SUGGESTIONS_FILE,
-  SuggestionCache,
-} from "./loadSuggestions";
+import { SUGGESTIONS_FILE, SuggestionCache } from "./loadSuggestions";
 import { awaitsLinux, memoryUsedBytes } from "./memoryUsed";
 import { type ProcessReading, readProcesses, trackProportional } from "./processResources";
 import { processRoots } from "./processRoots";
@@ -79,14 +73,8 @@ import { windowsJobs } from "./windowsProcesses";
 
 export { LARGE_MEMORY_PASSING_WINDOW_MS, PASSING_WINDOW_MS } from "./loadFront";
 export { JOURNAL_FILE, JOURNAL_MAX_BYTES } from "./loadJournal";
+export { passingWindowMs } from "./loadKinds";
 export { KEPT_PLACE_MS, MOVED_PLACE_MS } from "./loadPlaces";
-
-/** Passing window for a front run: 15 minutes when its memory ask exceeds a quarter of empty memory, else 5 minutes. */
-export function passingWindowMs(memoryBytes: number, emptyMemoryBytes: number): number {
-  return emptyMemoryBytes > 0 && memoryBytes > emptyMemoryBytes / 4
-    ? LARGE_MEMORY_PASSING_WINDOW_MS
-    : PASSING_WINDOW_MS;
-}
 
 /**
  * How long an admission no verified claim has collected counts as running.
@@ -527,7 +515,7 @@ export class LoadLine {
 
   forTask(taskId: string): TaskLoad {
     return {
-      claim: (input, hold) => this.claimAsk(taskId, input, hold),
+      claim: (input, hold) => this.kinds().claim(taskId, input, hold),
       receipt: (input, permitted) => this.runCalls.receipt(taskId, input, permitted),
       read: () => ({
         runs: this.snapshot().runs.filter((run) => run.taskId === taskId),
@@ -583,106 +571,30 @@ export class LoadLine {
     this.table = rows ? { rows, at } : undefined;
   }
 
-  /**
-   * A claim whose ask a run kind may name: its demand is settled here, from the
-   * learned suggestion or the declaration, and the line's claims (`LoadClaims`)
-   * then judge it as any other. The kind and where the ask came from stay on the
-   * hold, for its ended record.
-   */
-  private async claimAsk(
-    taskId: string,
-    input: LoadClaim,
-    hold?: ClaimHold,
-  ): Promise<LoadClaimAnswer> {
-    const byPid = () => this.held.find((held) => held.pid === input?.pid && held.taskId === taskId);
-    await this.readAgain(byPid(), input);
-    let resolved: ReturnType<typeof resolveClaimDemand> | undefined;
-    if (input?.kind !== undefined) {
-      try {
-        this.check();
-        let existing = byPid();
-        // A reused process number never inherits a departed wrapper's learned reservation.
-        if (existing?.kind !== undefined && !input.parent) {
-          const rows = await this.rowsFor(input.pid);
-          const row = rows?.find((row) => row.pid === input.pid);
-          existing = byPid();
-          if (row && existing?.started !== row.started) existing = undefined;
-        }
-        // A moving or closing task is refused even while its ask waits for capacity.
-        if (!input.parent) this.claims.refuseLeaving(taskId, input.pid);
-        resolved = resolveClaimDemand(
-          input,
-          existing,
-          (kind) => this.rawSuggestFor(taskId, kind),
-          this.most(),
-        );
-      } catch (error) {
-        this.journal({ event: "refuse", taskId, why: (error as Error).message });
-        throw error;
-      }
-      if (resolved.unavailable) return { state: "waiting", ahead: 0, reason: "unavailable" };
-    }
-    const { kind: _kind, ...claim } = input ?? {};
-    const answer: LoadClaimAnswer = await this.claims.claim(
-      taskId,
-      (resolved && !resolved.unavailable
-        ? { ...claim, demand: resolved.demand }
-        : claim) as LineClaim,
-      hold,
-    );
-    if (!answer.id) return answer;
-    let asked: Pick<Held, "kind" | "askSource" | "suggestedRuns"> = {};
-    if (resolved && !resolved.unavailable && resolved.kind !== undefined && !input.parent) {
-      const { kind, askSource, suggestedRuns } = resolved;
-      asked = { kind, askSource, ...(suggestedRuns === undefined ? {} : { suggestedRuns }) };
-      if (this.held.some((held) => held.id === answer.id && held.kind !== kind))
-        this.commit(
-          this.held.map((held) => (held.id === answer.id ? { ...held, ...asked } : held)),
-        );
-    }
-    const windowMs = answer.large
-      ? passingWindowMs(answer.demand.memoryBytes, this.empty()?.memoryBytes ?? 0)
-      : PASSING_WINDOW_MS;
-    return {
-      ...answer,
-      ...asked,
-      ...(answer.large && windowMs !== PASSING_WINDOW_MS
-        ? { large: { ...answer.large, windowMs } }
-        : {}),
-    };
+  /** Claims and suggestions by run kind (`./loadKinds.ts`). */
+  private kinds(): LoadKinds {
+    return new LoadKinds({
+      held: () => this.held,
+      claims: this.claims,
+      unkept: this.unkept,
+      suggest: this.options.suggest,
+      projectOf: this.options.projectOf,
+      check: () => this.check(),
+      rowsFor: (pid) => this.rowsFor(pid),
+      readAgain: (held, input) => this.readAgain(held, input),
+      most: () => this.most(),
+      empty: () => this.empty(),
+      refused: (taskId, why) => this.journal({ event: "refuse", taskId, why }),
+      keep: (id, asked) => {
+        if (this.held.some((held) => held.id === id && held.kind !== asked.kind))
+          this.commit(this.held.map((held) => (held.id === id ? { ...held, ...asked } : held)));
+      },
+    });
   }
 
-  /** Uncapped suggestion for `(taskId, kind)`, raised by any unkept local overrun from `ended.json`. */
-  private rawSuggestFor(taskId: string, kind: string): LoadSuggestion | undefined {
-    const parsed = loadKindSchema.safeParse(kind);
-    if (!parsed.success) return undefined;
-    const raw = this.options.suggest?.(taskId, parsed.data);
-    if (!raw) return undefined;
-    const project = this.options.projectOf?.(taskId);
-    const floor = this.unkept.overrunFloor(
-      parsed.data,
-      (endedTaskId) =>
-        endedTaskId === taskId ||
-        (project !== undefined && this.options.projectOf?.(endedTaskId) === project),
-    );
-    return {
-      memoryBytes: Math.max(raw.memoryBytes, floor),
-      runs: raw.runs,
-    };
-  }
-
-  /** Learned memory suggestion for `(taskId, kind)`, raised by any unkept local overrun and capped to what this computer can give. */
+  /** Learned memory suggestion for `(taskId, kind)` (`LoadKinds.suggestFor`). */
   suggestFor(taskId: string, kind: string): (LoadSuggestion & { capped?: boolean }) | undefined {
-    const raw = this.rawSuggestFor(taskId, kind);
-    if (!raw) return undefined;
-    const most = this.most();
-    if (most === undefined) return undefined;
-    const cappedBytes = capSuggestionBytes(raw.memoryBytes, most);
-    return {
-      memoryBytes: cappedBytes,
-      runs: raw.runs,
-      ...(cappedBytes < raw.memoryBytes ? { capped: true } : {}),
-    };
+    return this.kinds().suggestFor(taskId, kind);
   }
 
   /** Reuses the sampler's completed reading and metadata; never starts another CPU window. */

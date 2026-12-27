@@ -9,7 +9,6 @@ import {
   realpathSync,
   rmSync,
   statSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createServer } from "node:http";
@@ -19,27 +18,26 @@ import type { Card } from "@shared/cards";
 import { FILES_COMMAND } from "@shared/files";
 import { AHEAD_CARD_WORDS, GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
 import { PROTOCOL_VERSION } from "@shared/ipc";
-import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { secretBringRows } from "@shared/secretBring";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, secretKeepFields } from "@shared/secrets";
+import { secretKeepFields } from "@shared/secrets";
 import { decode } from "@toon-format/toon";
 import Database from "better-sqlite3";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { StubRequest } from "../../../tests/helpers/anthropicDialect";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
-import { deferred } from "../../../tests/helpers/deferred";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { startGoogleStandIn } from "../../../tests/helpers/googleStandIn";
 import { allowIntegrationReads } from "../../../tests/helpers/integrationApprovals";
 import {
-  adoptHere,
+  LENA,
+  onlyFixtureTools,
+  REASON,
+  shellCommand,
+} from "../../../tests/helpers/placedOutsideSetup";
+import {
   api,
-  computerAccount,
-  gitProject,
-  MODEL,
   model,
-  PROVIDER,
   placedWorldHooks,
   said,
   stops,
@@ -70,7 +68,6 @@ import {
   SECRET_BRING_WORDS,
   SECRETS_COMMAND,
 } from "../secrets/commandWords";
-import { SecretHandoffs } from "../secrets/handoffs";
 import { ProtectedSecrets } from "../secrets/protected";
 import { SecretsSettings } from "../secrets/settings";
 import { seedTask } from "../tasks/seedTask";
@@ -122,23 +119,6 @@ placedWorldHooks({
     ahead = 0;
   },
 });
-
-function onlyFixtureTools(): void {
-  // INF-1038: this computer has only its fixture's tools, not the runner's
-  // task commands. hostEnv also appends installer directories, so replacing
-  // process.env.PATH alone does not isolate it. Keep git for working copies;
-  // withTaskShell still adds the real command path when the task is granted it.
-  const bin = scratchDir("miko-crew-placed-host-bin-");
-  symlinkSync("/usr/bin/git", join(bin, "git"));
-  const inheritedHostEnv = hostEnvironment.hostEnv;
-  const environment = vi.spyOn(hostEnvironment, "hostEnv").mockImplementation((extra) => ({
-    ...inheritedHostEnv(extra),
-    PATH: bin,
-  }));
-  stops.push(() => {
-    environment.mockRestore();
-  });
-}
 
 // INF-795: "A crewmate on a computer that runs work gets
 // infinitary-integrations-axi, whose list, show and call are forwarded to the
@@ -751,132 +731,6 @@ describe("the Secrets command on a computer that runs work", () => {
     expect(custody.slots.size).toBeGreaterThan(0);
     for (const bytes of custody.slots.values()) expect(filesHolding(at.dataDir, bytes)).toEqual([]);
   });
-
-  // Intent: INA-451, a use asked there "starts its program whenever the
-  // captain approves it, or the card says it can no longer start". The
-  // computer's call for the values waited here when its connection closed, and
-  // the Allow gave them to it: the use read as under way with nobody told. An
-  // Allow pressed as that computer came back did the same, until the home had
-  // read that it started again. A restart read once the use had started but
-  // before its values were offered left them waiting for a take that could
-  // no longer come, so `held` pins that order rather than leaving it to speed.
-  it.each([
-    { pressed: "while its computer is out of reach", back: false, held: false },
-    {
-      pressed: "as its computer comes back, before its restart is read here",
-      back: true,
-      held: false,
-    },
-    {
-      pressed: "as its computer comes back, its restart read here before the values are offered",
-      back: true,
-      held: true,
-    },
-  ])(
-    "gives an allowed use's values to no call from a closed connection, pressed $pressed, and says it can no longer start",
-    async ({ back, held }) => {
-      // The use has started and its values are about to be offered to that computer.
-      const offering = deferred<void>();
-      if (held) {
-        const hand = SecretHandoffs.prototype.hand;
-        const offer = vi.spyOn(SecretHandoffs.prototype, "hand");
-        offer.mockImplementation(async function (this: SecretHandoffs, ...values) {
-          await offering.promise;
-          return hand.apply(this, values);
-        });
-        stops.push(() => offer.mockRestore());
-      }
-      const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
-      const settings = new SecretsSettings({
-        open: (initialize) =>
-          ProtectedSecrets.open({
-            dir: scratchDir("miko-crew-placed-secret-out-of-reach-"),
-            custody: disposableCustody(),
-            initialize,
-            environment: () => ({}),
-            now,
-            authentication: { available: async () => true, confirm: async () => true },
-          }),
-        raise: (card) => {
-          raised.push(card);
-        },
-        withdraw: () => {},
-        changed: () => {},
-        now,
-      });
-      await settings.put({
-        ref: "staging-db",
-        label: "Staging database password",
-        value: "invented-staging-database-password",
-        expectedVersion: 0,
-        expectedRevision: null,
-        environment: "Staging",
-      });
-      const gone = vi.spyOn(settings, "elsewhereGone");
-      const take = vi.spyOn(settings, "take");
-      const at = await world(undefined, {
-        jobs: true,
-        taskChannel: entry,
-        secretRuns: true,
-        secrets: {
-          forTask: (task) => settings.commandFor({ task }),
-          elsewhere: (task) => ({
-            use: (computer, input) => settings.elsewhere({ task, computer }, input),
-            take: (computer, request, call, inReach) =>
-              settings.take({ task, computer }, request, call, inReach),
-            gone: (computer) => settings.elsewhereGone({ task, computer: computer.id }),
-          }),
-        },
-      });
-      model([
-        {
-          tools: [
-            shellCommand(
-              `${SECRETS_COMMAND} inject --env '{"DATABASE_PASSWORD":"staging-db"}' --reason 'Run the staging migration' --id migrate-staging -- /bin/sh -c 'exit 0'`,
-            ),
-          ],
-        },
-        { text: "Asked to run the staging migration." },
-      ]);
-      await at.start("t-away");
-      await expect.poll(() => take.mock.calls.length).toBe(1);
-      await at.stopComputer();
-      const { devices } = at.home();
-      await expect.poll(() => devices.inReach(at.deviceId)).toBe(false);
-      // What that computer holds is how the home learns that it started again.
-      const restartRead = deferred<void>();
-      const ask = devices.ask.bind(devices);
-      vi.spyOn(devices, "ask").mockImplementation(async (deviceId, channel, args) => {
-        if (channel === "miko:session:roster") await restartRead.promise;
-        return ask(deviceId, channel, args);
-      });
-      if (back) {
-        await at.restartComputer();
-        await expect.poll(() => devices.inReach(at.deviceId)).toBe(true);
-      }
-
-      const allow = raised
-        .at(-1)
-        ?.actions.find(({ label }) => label === SECRETS_WORDS.once)?.effect;
-      if (allow?.kind !== "host" || !allow.arg) throw new Error("No Allow on the card.");
-      const allowed = settings.decide(allow.arg);
-      const states = async () => (await settings.view()).history.map(({ state }) => state);
-      await expect.poll(states).toEqual(["executing"]);
-
-      // That computer starts again and follows nothing from before, which ends a use it never collected unsent.
-      if (!back) await at.restartComputer();
-      restartRead.resolve();
-      if (held) {
-        await expect.poll(() => gone.mock.calls.length).toBeGreaterThan(0);
-        offering.resolve();
-      }
-      await allowed;
-      expect(await states()).toEqual(["unavailable"]);
-      await expect
-        .poll(() => raised.at(-1)?.title)
-        .toBe(SECRET_APPROVAL_CARD_WORDS.notStartedTitle);
-    },
-  );
 });
 
 // INF-4239's piece 2: "a crewmate on a computer that runs work can ask for a
@@ -1150,11 +1004,6 @@ describe("Google content on a computer that runs work", () => {
   // stays, 30 days after it was read.
   const NOTE = outsideDataDeletedNote(GOOGLE_DATA_KEPT.what);
   const DAY = 24 * 60 * 60 * 1000;
-  const LENA = {
-    from: "Lena Ortiz <lena@ortiz-studio.com>",
-    subject: "Invoice 2214 for the October shoot",
-    text: "Hi Ada,\n\nThe invoice for the October shoot is attached. Payment is due by Nov 4.\n\nThanks,\nLena",
-  };
   let entry: string;
   beforeAll(async () => {
     entry = await bundleAxiProcess();
@@ -1199,7 +1048,6 @@ describe("Google content on a computer that runs work", () => {
   }
 
   // INF-10361: every Google call carries the agent's reason, which Google's own question shows.
-  const REASON = "Lena asked for an answer about her invoice.";
 
   /**
    * A crewmate on the computer reads Lena's message through this Mac's
@@ -1256,77 +1104,6 @@ describe("Google content on a computer that runs work", () => {
 
     await outsideData.deleteNow();
     expect(existsSync(path)).toBe(false);
-  });
-
-  // INA-559: "When a task moved off a computer that was out of reach, a file from outside left in
-  // its hand-over folder there is also deleted once it is due or the person deletes outside content."
-  it("deletes an attachment a task left on a computer it moved off while out of reach once that computer is back, and nothing else it left there", async () => {
-    const google = await startGoogleStandIn();
-    stops.push(() => google.close());
-    const project = await gitProject();
-    const at = await world(() => project.forge(Buffer.from("")), {
-      runsHere: true,
-      signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
-      served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
-      google: { base: google.base },
-    });
-    const home = at.home();
-    const { integrations, outsideData } = home;
-    if (!integrations || !outsideData) throw new Error("The home composes Google here.");
-    await integrations.signIn("google", NOTICE_ACCEPTED);
-    allowIntegrationReads(integrations);
-    const { repo } = await adoptHere(home.repos, project.home);
-    model([{ text: "Started on the invoice." }]);
-    await at.start("t-left", "File Lena's invoice.", repo.id);
-    await expect.poll(() => home.tasks.get("t-left")?.activity).toBe("idle");
-    const work = at.folders("t-left").work;
-    await expect.poll(() => home.tasks.get("t-left")?.shape?.home_copy?.sha).toBeDefined();
-    const pdf = randomBytes(2_048);
-    const id = google.deliver({
-      ...LENA,
-      attachment: {
-        name: "invoice-2214.pdf",
-        type: "application/pdf",
-        size: pdf.length,
-        bytes: pdf,
-      },
-    });
-    await integrations
-      .forTask("t-left")
-      .call("Google", "save_attachment", { id, part: "1" }, undefined, REASON);
-    const handover = join(at.folders("t-left").temp, "handover");
-    const saved = () => readdirSync(handover).filter((name) => name.endsWith("invoice-2214.pdf"));
-    expect(saved()).toHaveLength(1);
-    writeFileSync(join(handover, "mine.txt"), "the captain's own note\n");
-    writeFileSync(join(work, "notes.txt"), "still thinking\n");
-
-    await home.drop();
-    await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
-    expect(
-      await home.supervisor.moves.requestComputerMove(
-        "t-left",
-        RUNS_ON_THIS_MAC,
-        "captain",
-        [],
-        true,
-      ),
-    ).toMatchObject({ ok: true });
-    await expect.poll(() => home.tasks.get("t-left")?.shape?.computer_move).toBeUndefined();
-    await expect.poll(() => home.tasks.get("t-left")?.activity).toBe("idle");
-
-    expect(await outsideData.deleteNow()).toEqual({
-      conversations: 0,
-      waiting: 0,
-      elsewhere: [{ computer: "Mac mini", conversations: 1, until: "reach" }],
-    });
-    expect(saved()).toHaveLength(1);
-
-    await home.listen();
-    await expect.poll(() => home.tasks.get("t-left")?.shape?.away_copies?.[0]?.kept).toBeDefined();
-    await outsideData.sweep();
-    expect(readdirSync(handover)).toEqual(["mine.txt"]);
-    expect(readFileSync(join(work, "notes.txt"), "utf8")).toBe("still thinking\n");
-    expect(await outsideData.deleteNow()).toEqual({ conversations: 0, waiting: 0 });
   });
 
   // INF-17555: a saved attachment that cannot be removed holds up none of the conversation's words,
@@ -1702,10 +1479,6 @@ async function standInGitHub() {
 }
 
 /** The model runs one command in its shell, in the foreground. */
-function shellCommand(command: string) {
-  return { name: "bash", args: { command, description: "Reach the integrations" } };
-}
-
 function systemOf(request: StubRequest | undefined): string {
   return (request?.body.system ?? []).map((block) => block.text ?? "").join("\n");
 }

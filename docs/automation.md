@@ -394,7 +394,11 @@ Each run is one delivery of the prompt to the first mate, followed through its i
   The first mate's `schedules` guide, read before `schedule_prompt`, says its closing words are kept this way.
   Handled means the first mate's turn handled the prompt, not that the work it led to finished.
   A run that waited out an outage (`waitedOutOutage`, `src/core/orchestrator/outageRuns.ts`: caught up, had occurrences folded in, or waited 15 minutes) is handled only when the turn acted on it: it made a successful tool call and served that run alone, or it started the run's own work.
-  Otherwise the run stays waiting and is offered again on a new inbox row (`Scheduler.reoffer`, `ScheduleStore.rebind`), and `FirstmateLane` serves such a row in a turn of its own, oldest first, so no other message's answer settles it.
+  Otherwise the run stays waiting and is offered again on a new inbox row (`OutageReoffers.offer`,
+  `ScheduleStore.rebind`),
+  and `FirstmateLane` serves such a row in a turn of its own,
+  oldest first,
+  so no other message's answer settles it.
   After `OUTAGE_RUN_TURNS` turns that did nothing it is handled anyway, so a model that never acts cannot loop; the count restarts with the app.
 - **Cancelled** when it was taken back before a turn read it, with why: the automation was paused (`paused`), changed into a new revision (`edited`), or the first mate's conversation was cleared (`cleared`), which the minute tick finds by a waiting run whose row is gone.
 - A run recorded before migration 80 has no delivery and reads as **sent**.

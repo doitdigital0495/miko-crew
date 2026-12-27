@@ -68,23 +68,14 @@ import {
 } from "../e2e/mockProvider";
 import { expectOpaqueVoid } from "../e2e/opaqueVoid";
 import { promptInput } from "../e2e/prompt";
-import {
-  dockFrameElement,
-  hideRecord,
-  openRecord,
-  recordDrawings,
-  recordFrame,
-  reportLine,
-  showRecordTab,
-  startedLine,
-  taskKey,
-} from "../e2e/rails";
+import { dockFrameElement, reportLine, startedLine, taskKey } from "../e2e/rails";
 import { claimedPort } from "../helpers/claimedPort";
 import { pausesOf, suspendOnWindows } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
 import { startLoopbackSshd } from "./loopbackSshd";
 import { verifyPowerShellTaskCommands } from "./powershellAxiCheck";
+import { expectRecordDrawn } from "./recordDrawn";
 import {
   JOB_PIDS_FILE,
   stepMark,
@@ -113,6 +104,7 @@ import {
   topAppProcesses,
   typeInConsole,
   uninstallerOf,
+  videoAdapterVendors,
   workRunProcesses,
 } from "./windowsMachine";
 
@@ -956,18 +948,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const pids = readFileSync(pidsFile, "utf8").trim().split(" ").map(Number);
       keep("job-pids.txt", pids.join(" "));
       expect(stillRunning(pids)).toEqual(pids);
-      // SCR-639: a Windows checkout's CRLF left the record's script refused and its
-      // Activity tab blank, so only a row the installed app drew shows it ran.
-      // Before the cancel, which drops the task and its row with it.
-      await openRecord(page, key, id ?? "");
-      await showRecordTab(page, "activity");
-      await expect(
-        recordFrame(page).locator("[data-record-timeline] [data-record-event]").first(),
-      ).toBeVisible();
-      // An open record would take the message box's next words.
-      await hideRecord(page).click();
-      await expect(recordDrawings(page, id ?? "")).toHaveCount(0);
-
+      await expectRecordDrawn(page, key, id ?? "");
       await input.fill(`${CANCEL_PROMPT_MARKER}${title}`);
       await input.press("Enter");
       await expect.poll(() => stillRunning(pids), { timeout: 60_000 }).toEqual([]);
@@ -1789,27 +1770,4 @@ function speechLibraryProviders(folder: string): { providers: string[] } | { err
   const line = run.stdout.trim().split(/\r?\n/).at(-1) ?? "";
   if (!line) return { error: `node printed nothing (status ${run.status}): ${run.stderr}` };
   return JSON.parse(line) as { providers: string[] } | { error: string };
-}
-
-/**
- * The PCI vendor of each display adapter Windows lists, read apart from the
- * app: a virtual machine's display, such as Hyper-V Video, has no PCI vendor
- * and counts as Microsoft's (1414), as Basic Render Driver does.
- */
-function videoAdapterVendors(): string[] {
-  const listed = execFileSync(
-    "powershell.exe",
-    [
-      "-NoProfile",
-      "-NonInteractive",
-      "-Command",
-      "Get-CimInstance Win32_VideoController | ForEach-Object { $_.PNPDeviceID }",
-    ],
-    { encoding: "utf8" },
-  );
-  return listed
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((id) => /VEN_([0-9A-F]{4})/i.exec(id)?.[1]?.toLowerCase() ?? "1414");
 }

@@ -1708,7 +1708,16 @@ It uses its installed browser identity and does not suppress its automation indi
   Every frame belongs to the picture until its stream has stopped, and a watched page's stream starts again once the page is back at its own size, so the view never gets a picture's frame.
   A screenshot that the browser does not answer fails within a bound instead of holding the command queue.
   On Windows, Chrome never draws a minimized window, and on Linux, Google Chrome holds a minimized window's page back too, so a page soon gets about one frame a second, and the wait for a page to draw, a mouse move and a wheel each wait for its next frame; without the picture stream, a crewmate's click in a frame inside another site's frame can be dropped on Windows.
-  So on Windows, and in Google Chrome on Linux, a crewmate's click, hover, drag and wheel scroll run with the page's picture stream on, which keeps the page drawn with its window minimized (`whileStreamed` in `src/main/host/pageProtocol.ts`, `pointerHoldsStream` in `src/main/host/chrome/chromeEngine.ts`); a press on Linux can still bring the window out for a moment, as below, and a key press and typed text wait for no frame.
+  So on Windows,
+  and in Google Chrome on Linux,
+  a crewmate's click,
+  hover,
+  drag and wheel scroll run with the page's picture stream on,
+  which keeps the page drawn with its window minimized (`whileStreamed` in `src/main/host/pageProtocol.ts`,
+  `pointerHoldsStream` in `src/main/host/chrome/chromeWindowPresses.ts`);
+  a press on Linux can still bring the window out for a moment,
+  as below,
+  and a key press and typed text wait for no frame.
   A Google Chrome on Linux that keeps drawing a minimized window's page only starts and stops a stream it did not need; Edge on Linux keeps its own path.
   A stream a view watches runs on after the input, and one the input started stops when it ends.
   When an installed browser stops, its temporary download folder goes too.
@@ -1735,7 +1744,9 @@ It uses its installed browser identity and does not suppress its automation indi
   On Linux the window appears for an instant even when the host minimizes it as soon as Chrome tells of the page, before the page is attached, so nothing the host does over the protocol keeps it off the screen; a browser's first page does the same as it opens.
   The host sends every command that prepares a page without waiting for its answer, then lets the page run: Chrome answers some only once the page runs, as for a page a form opens with its answer.
 - On Linux, Chrome asks the window manager to make its window active at a mouse press in a page that lacks the keyboard, as every page of a minimized window does, and a window manager that honors the ask brings the minimized window out and gives it the keyboard; Chrome on macOS and Windows asks nothing at a press.
-  So on Linux the host asks Chrome to minimize a window it keeps minimized again as soon as Chrome answers each press, a crewmate's click or drag or the captain's own press while they hold the browser, before the press answers whoever sent it (`pressRaisesWindow` in `src/main/host/chrome/chromeEngine.ts`).
+  So on Linux the host asks Chrome to minimize a window it keeps minimized again as soon as Chrome answers each press,
+  a crewmate's click or drag or the captain's own press while they hold the browser,
+  before the press answers whoever sent it (`pressRaisesWindow` in `src/main/host/chrome/chromeWindowPresses.ts`).
   Chrome sends its own ask to come forward and the host's ask to minimize on its one connection to the display server, so a window manager that takes a client's requests in order minimizes the window again; the window still comes forward and takes the keyboard first, for as long as that window manager takes, and the press still reaches the page.
   The ask after a press leaves the host's record of the windows it keeps minimized as it is, so a window the host brought out itself, as for a passkey's prompt ("A site's asks"), stays out at a press.
 - The page commands both engines share - the outline, input at a point, a list's option, the pictures and the picture stream, the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`).

@@ -78,6 +78,7 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/e2e/starters.ts",
     "tests/e2e/apiWriteCases.ts",
     "tests/e2e/githubStub.ts",
+    "tests/e2e/githubStubAutoMerge.ts",
     "tests/e2e/githubStubTypes.ts",
     "tests/e2e/savedData.ts",
     "tests/helpers/anthropicDialect.ts",

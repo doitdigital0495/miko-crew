@@ -2435,7 +2435,11 @@ Bitbucket Cloud's merge queue takes the ordinary merge request itself, with its 
 A merge of a Bitbucket pull request the queue took and no flag shows yet, such as a pending task with no place in the queue, is an outcome not known, never queued, and is not sent again.
 Bitbucket's queue is offered only on paid plans, so the stand-in journey holds it, not a live run.
 
-A merge of one pull request from a merge card's click, kept approval or not, turns on GitHub's auto-merge instead where the branch has a merge queue (`GitHubForge.autoMerge`, `src/core/forge/providers/github/autoMerge.ts`); a batch's pull request still goes by the asynchronous merge above.
+A merge of one pull request from a merge card's click,
+kept approval or not,
+turns on GitHub's auto-merge instead where the branch has a merge queue (`GitHubForge.autoMerge`,
+over `GitHubMergeQueue` in `src/core/forge/providers/github/mergeQueue.ts`);
+a batch's pull request still goes by the asynchronous merge above.
 Right before the merge would be sent, one GraphQL read asks whether the branch has a merge queue (`isMergeQueueEnabled`), whether the pull request is in it or already on auto-merge, and its version.
 Without a queue, or on a GitHub whose GraphQL knows no such field (an `undefinedField` error) or answers 404, the asynchronous merge goes as above.
 Already queued, or on auto-merge turned on by anyone, nothing is sent and the answer is `queued`.

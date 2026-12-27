@@ -7,11 +7,10 @@ import {
   chromeCacheFolder,
   chromeMajor,
   chromeTooOld,
-  pointerHoldsStream,
-  pressRaisesWindow,
   removeCachesOutside,
   usesPictureStream,
 } from "./chromeEngine";
+import { pointerHoldsStream, pressRaisesWindow } from "./chromeWindowPresses";
 
 describe("installed browser compatibility", () => {
   it("reads the version from either Chromium product response", () => {

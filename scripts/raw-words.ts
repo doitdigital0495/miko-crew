@@ -507,6 +507,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/homeProjects.ts": 1,
   "src/core/hostEnv.ts": 3,
   "src/core/integrations/appEvents.ts": 3,
+  "src/core/integrations/choiceRules.ts": 1,
   "src/core/integrations/commandWords.ts": 1,
   "src/core/integrations/keptAsks.ts": 10,
   "src/core/integrations/nameRefusals.ts": 8,
@@ -615,6 +616,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/flagship.ts": 17,
   "src/core/orchestrator/githubGateway.ts": 7,
   // Split out of githubGateway.ts with the words it held.
+  "src/core/orchestrator/scheduleWords.ts": 11,
   "src/core/orchestrator/sentWrites.ts": 6,
   "src/core/orchestrator/holdRules.ts": 6,
   "src/core/orchestrator/holds.ts": 8,

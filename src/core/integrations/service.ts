@@ -66,6 +66,7 @@ import {
   takenApproval,
 } from "./callAudit";
 import { CallConsent } from "./callConsent";
+import { grantRules, setRulesChoice } from "./choiceRules";
 import { IntegrationConnectionNames, type IntegrationRow as Row } from "./connectionNames";
 import {
   actionChanged,
@@ -118,7 +119,6 @@ import { keptNames, reachedAction, splitNamed, splitWords } from "./splitActions
 import {
   actionEnabled,
   actionToolViewField,
-  checkActionSwitches,
   type IntegrationSettings,
   saveActionSwitches,
 } from "./store";
@@ -1152,11 +1152,7 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   private grantAll(row: Row, specs: readonly IntegrationActionSpec[], allowed: boolean): void {
-    if (specs.length === 0) return;
-    writeRules(this.options.store, row.ref, specs, allowed);
-    if (allowed) chooseAsksAll(this.options.store, row, specs, false);
-    for (const spec of specs) this.yeses.setApart(row.ref, spec.name);
-    this.changed();
+    if (grantRules(this.options.store, this.yeses, row, specs, allowed)) this.changed();
   }
 
   /**
@@ -1198,39 +1194,22 @@ Do not repeat this call; read ${name} to check what happened first.`
     return view;
   }
 
-  /**
-   * One rule for several actions at once: Settings' choice on a group. Every
-   * action and every consent is checked before anything is written, so a
-   * refused choice changes none of them.
-   */
-  setRules(id: string, { rule, actions, expected, tools }: IntegrationRulesChoice) {
-    const row = this.byId(id);
-    const { name } = this.viewOf(row);
-    const specs = [...new Set(actions)].map((action) => {
-      const spec = row.connection.actions.find((entry) => entry.name === action);
-      if (!spec) throw new IntegrationRefusal(`${name} has no action ${action}.`);
-      return spec;
-    });
-    if (rule === "never")
-      return this.configure(id, {
-        actions: Object.fromEntries(specs.map((spec) => [spec.name, false])),
-      });
-    const allowed = rule === "allow";
-    if (allowed)
-      for (const spec of specs)
-        checkGrant(row, row.connection.canEditRuns ? expected : tools?.[spec.name], spec);
-    const off = specs.filter((spec) => !this.isEnabled(row, spec));
-    checkActionSwitches(row, name, Object.fromEntries(off.map((spec) => [spec.name, true])), tools);
-    // Kept before an action is turned on, so none of them starts with the place asking.
-    if (!allowed) chooseAsksAll(this.options.store, row, specs, true);
-    if (off.length > 0)
-      this.configure(id, {
-        actions: Object.fromEntries(off.map((spec) => [spec.name, true])),
-        ...(tools ? { actionTools: tools } : {}),
-      });
-    this.grantAll(this.byId(id), specs, allowed);
-    this.options.ruleChanged?.();
-    return this.view();
+  /** Captain-only: one rule for several actions at once (`setRulesChoice`). */
+  setRules(id: string, choice: IntegrationRulesChoice): IntegrationsView {
+    return setRulesChoice(
+      {
+        byId: (wanted) => this.byId(wanted),
+        name: (row) => this.viewOf(row).name,
+        isEnabled: this.isEnabled,
+        configure: (wanted, patch) => this.configure(wanted, patch),
+        store: this.options.store,
+        grantAll: (row, specs, allowed) => this.grantAll(row, specs, allowed),
+        ruleChanged: () => this.options.ruleChanged?.(),
+        view: () => this.view(),
+      },
+      id,
+      choice,
+    );
   }
 
   /** Settings' list of saved places and open tasks' yeses (INF-7339 piece 2). */

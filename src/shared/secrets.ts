@@ -2,10 +2,28 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { projectKeySchema, secretGrantChoicesSchema, secretGrantSchema } from "./secretGrant.ts";
+import {
+  secretLinkedHistorySchema,
+  secretLinkedMetaSchema,
+  secretLinkTargetInputSchema,
+} from "./secretLinked.ts";
+import { secretRefSchema } from "./secretRef.ts";
 import { canReplaceSeal, sealStateSchema } from "./secretSeal.ts";
 import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
-export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
+export { GRANT_HOME_COMPUTER, secretGrantChoicesSchema, secretGrantSchema } from "./secretGrant.ts";
+export {
+  type SecretLinkedHistory,
+  type SecretLinkedMeta,
+  type SecretLinkInput,
+  type SecretLinkTargetInput,
+  secretLinkedHistorySchema,
+  secretLinkedMetaSchema,
+  secretLinkInputSchema,
+  secretLinkTargetInputSchema,
+} from "./secretLinked.ts";
+export { secretRefSchema };
 export const secretRuleSchema = z.strictObject({
   id: z.string().min(1),
   effect: z.enum(["never", "ask", "allow"]),
@@ -15,27 +33,6 @@ export const secretRuleSchema = z.strictObject({
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
   note: z.string().optional(),
-});
-/** A project key as the app writes it on every task (`PROJECT_KEY_PATTERN`). */
-const projectKeySchema = z.string().regex(/^[A-Z0-9]{2,4}$/);
-/** The first mate's own computer in a grant; any other name is a computer that runs work by its id. */
-export const GRANT_HOME_COMPUTER = "home";
-/**
- * A secret's Always allowed (docs/secrets.md, "Always allowed"): any program
- * the crew runs from a task of a picked project, on a picked computer.
- */
-export const secretGrantSchema = z.strictObject({
-  id: z.string().min(1),
-  secret: secretRefSchema,
-  projects: z.array(projectKeySchema).min(1).max(200),
-  computers: z.array(z.string().min(1).max(128)).min(1).max(200),
-});
-/** The projects and computers the person may pick for an Always allowed, as the home names them. */
-export const secretGrantChoicesSchema = z.strictObject({
-  projects: z.array(z.strictObject({ key: projectKeySchema, name: z.string() })),
-  computers: z.array(z.strictObject({ id: z.string().min(1).max(128), label: z.string() })),
-  /** Why this window can only show the grants, said in the home's words; absent where it can change them. */
-  readOnly: z.string().optional(),
 });
 export const secretStateSchema = z.enum([
   "waiting",
@@ -69,48 +66,6 @@ const CONSUMERS = [
 ] as const;
 export const secretConsumerSchema = z.enum(CONSUMERS);
 export type SecretConsumer = z.infer<typeof secretConsumerSchema>;
-
-export const secretLinkedMetaSchema = z.strictObject({
-  source: z.literal("onepassword"),
-  connection: z.string().min(1),
-  vaultName: z.string().min(1),
-  itemName: z.string().min(1),
-  fieldName: z.string().min(1),
-});
-export type SecretLinkedMeta = z.infer<typeof secretLinkedMetaSchema>;
-
-export const secretLinkedHistorySchema = z.strictObject({
-  ref: secretRefSchema,
-  source: z.literal("onepassword"),
-  vaultId: z.string().min(1),
-  vaultName: z.string().min(1),
-  itemId: z.string().min(1),
-  itemName: z.string().min(1),
-  fieldId: z.string().min(1),
-  fieldName: z.string().min(1),
-  itemUpdatedAt: z.number().optional(),
-});
-export type SecretLinkedHistory = z.infer<typeof secretLinkedHistorySchema>;
-
-export const secretLinkTargetInputSchema = z.strictObject({
-  source: z.literal("onepassword"),
-  vaultId: z.string().min(1),
-  vaultName: z.string().min(1),
-  itemId: z.string().min(1),
-  itemName: z.string().min(1),
-  fieldId: z.string().min(1),
-  fieldName: z.string().min(1),
-  sectionId: z.string().optional(),
-  sectionName: z.string().optional(),
-});
-export type SecretLinkTargetInput = z.infer<typeof secretLinkTargetInputSchema>;
-
-export const secretLinkInputSchema = z.strictObject({
-  label: z.string().trim().min(1),
-  environment: z.string(),
-  target: secretLinkTargetInputSchema,
-});
-export type SecretLinkInput = z.infer<typeof secretLinkInputSchema>;
 
 export const secretMetadataSchema = z.strictObject({
   ref: secretRefSchema,

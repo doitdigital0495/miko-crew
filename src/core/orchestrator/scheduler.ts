@@ -30,7 +30,7 @@ import { fileRuleRefusal } from "./fileRules";
 import type { HeartbeatBeat } from "./heartbeat";
 import { type LookHold, LookHolds } from "./lookHolds";
 import { checkNotesPage } from "./notesChecks";
-import { OUTAGE_RUN_TURNS, waitedOutOutage } from "./outageRuns";
+import { OutageReoffers } from "./outageReoffers";
 import {
   letsUnderUseOn,
   looksAt,
@@ -59,8 +59,10 @@ import {
   timeZoneOf,
   validate,
 } from "./scheduleTimes";
+import { unscreened, wakeOf } from "./scheduleWake";
+import { automationWords, label } from "./scheduleWords";
 import type { Ticker } from "./ticker";
-import type { TypedWake, WakeFacts } from "./wakes";
+import type { TypedWake } from "./wakes";
 import { WatchGate } from "./watchGate";
 import { type ListenedWatch, type WatchSaver, watchHeld, watchSave } from "./watchRules";
 
@@ -217,8 +219,9 @@ type PendingLook = { done: Promise<void>; cancel: AbortController };
  * repeats at most this many questions, and a look this short is one run.
  */
 const SCREEN_PART = 20;
-const PROMPT_EXCERPT = 80;
 const PREVIEW_COUNT = 3;
+
+export { automationWords, label };
 
 /** `projectId` null takes the project off; undefined keeps it. */
 export type RuleChanges = {
@@ -244,35 +247,6 @@ function listenerKey(spec: { integration: string; event: string }): string {
   return `${spec.integration}\u0000${spec.event}`;
 }
 
-export function label(record: Pick<ScheduleRecord, "name" | "prompt">): string {
-  return record.name ?? cutText(record.prompt, PROMPT_EXCERPT);
-}
-
-function recalledText(count: number): string {
-  return count > 0 ? ` (${count} unsent ${count === 1 ? "prompt" : "prompts"} taken back)` : "";
-}
-
-/**
- * What each change to a rule says (docs/automation.md, "Where it shows"):
- * its own feed line, or the words of the trail a caller leaves for it.
- */
-export const automationWords = {
-  created: (draft: boolean, spec: ScheduleSpec, prompt: string) =>
-    `${draft ? "Automation saved as a draft" : "Scheduled"} - ${scheduleText(spec)}: ${cutText(prompt, PROMPT_EXCERPT)}`,
-  saved: (turnedOn: boolean, spec: ScheduleSpec, prompt: string, recalled = 0) =>
-    `${turnedOn ? "Automation turned on" : "Automation saved"} - ${scheduleText(spec)}: ${cutText(prompt, PROMPT_EXCERPT)}${recalledText(recalled)}`,
-  paused: (rule: Pick<ScheduleRecord, "name" | "prompt">, recalled = 0) =>
-    `Automation paused - ${label(rule)}${recalledText(recalled)}`,
-  resumed: (rule: Pick<ScheduleRecord, "name" | "prompt">) => `Automation resumed - ${label(rule)}`,
-  pausedAll: (count: number, recalled = 0) =>
-    `Automation paused - ${count} ${count === 1 ? "rule" : "rules"}${recalledText(recalled)}`,
-  cancelled: (prompt: string) => `Schedule cancelled - ${cutText(prompt, PROMPT_EXCERPT)}`,
-  notes: (rule: Pick<ScheduleRecord, "name" | "prompt">, cleared: boolean) =>
-    `Automation notes ${cleared ? "cleared" : "saved"} - ${label(rule)}`,
-  resynced: (rule: Pick<ScheduleRecord, "name" | "prompt">, integration: string) =>
-    `Automation lost its place in ${integration} and listens again from now; nothing was sent for the gap - ${label(rule)}`,
-};
-
 /**
  * Who says a change's words: absent, the change is its own feed line; a
  * caller that leaves its own trail for the change (the dispatcher's, for
@@ -295,13 +269,17 @@ export class Scheduler {
   private halted = false;
   /** Each event rule's failed looks in a row, cleared by a look that answers. */
   private readonly failedLooks = new Map<string, FailedLooks>();
-  /** Turns that read each outage run and did nothing; a restart starts the count again. */
-  private readonly turnsWithoutAction = new Map<number, number>();
+  /** Offers a run that waited out an outage again (`./outageReoffers.ts`). */
+  private readonly reoffers: OutageReoffers;
   private readonly holds = new LookHolds(() => this.now());
   /** Every watch's host limits, by sign-in (`WatchGate`). */
   private readonly watchGate = new WatchGate();
 
   constructor(private readonly options: SchedulerOptions) {
+    this.reoffers = new OutageReoffers(options, {
+      listening: (rule) => this.listening(rule),
+      repositoryOf: (rule) => this.repositoryOf(rule),
+    });
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
     this.runbookKeeper = new RunbookRuleKeeper({
@@ -968,16 +946,17 @@ export class Scheduler {
     // words or another wake beside it, the turn cannot be said to have acted on it.
     const calledTool = record.disposition.toolCalls.some((call) => !call.isError);
     const soleInput = segments.filter((segment) => segment.kind !== "context").length === 1;
-    const outageRun = (run: RecordedRun) =>
-      waitedOutOutage(
-        { ...run, again: this.turnsWithoutAction.get(run.id) },
-        record.startedAt - run.firedAt,
-      );
+    const outageRun = (run: RecordedRun) => this.reoffers.waitedOut(run, record.startedAt);
     for (const run of runs) {
       const own = tasksOf(run);
-      if (outageRun(run) && own.length === 0 && !(soleInput && calledTool) && this.reoffer(run))
+      if (
+        outageRun(run) &&
+        own.length === 0 &&
+        !(soleInput && calledTool) &&
+        this.reoffers.offer(run)
+      )
         continue;
-      this.turnsWithoutAction.delete(run.id);
+      this.reoffers.settled(run.id);
       this.options.store.settle(run.id, {
         delivery: "handled",
         at: record.endedAt,
@@ -995,50 +974,6 @@ export class Scheduler {
         );
     }
     this.retire();
-  }
-
-  /**
-   * Offer a run that waited out an outage to the first mate again, on a row
-   * of its own, since the turn that read it did nothing about it. False when
-   * it cannot be offered (its rule is paused, a draft, edited since the run
-   * or no longer listening) or has had its turns (`OUTAGE_RUN_TURNS`): it
-   * then settles as handled with that turn's closing words.
-   */
-  private reoffer(run: RecordedRun): boolean {
-    const rule = this.options.store.get(run.scheduleId);
-    const turns = (this.turnsWithoutAction.get(run.id) ?? 0) + 1;
-    // A one-time rule is "completed" while its delivery waits; only a rule that is
-    // gone, a draft or paused is let go.
-    if (
-      (rule?.state !== "enabled" && rule?.state !== "completed") ||
-      rule.revision !== run.revision ||
-      turns >= OUTAGE_RUN_TURNS
-    )
-      return false;
-    const spec = rule.spec;
-    const kept = run.events?.filter((item) => !item.screened);
-    const found = kept?.length && spec.kind === "event" ? this.listening(rule) : undefined;
-    if (kept?.length && spec.kind === "event" && !found) return false;
-    const project = rule.projectId ? this.options.projectOf?.(rule.projectId) : undefined;
-    const wake = wakeOf(
-      rule,
-      {
-        prompt: run.prompt,
-        catchUp: run.catchUp,
-        missed: run.missed,
-        run: run.id,
-        again: turns,
-        ...(run.inboxId !== null ? { after: run.inboxId } : {}),
-        ...(found && kept ? { events: eventsFact(found, kept.length, spec) } : {}),
-      },
-      project,
-      this.repositoryOf(rule),
-    );
-    const queued = this.options.notify(wake, "scheduled");
-    if (typeof queued !== "number") return false;
-    this.turnsWithoutAction.set(run.id, turns);
-    this.options.store.rebind(run.id, queued);
-    return true;
   }
 
   /**
@@ -1828,45 +1763,4 @@ export class Scheduler {
   list(): ScheduleRecord[] {
     return this.options.store.list().filter((record) => record.state !== "completed");
   }
-}
-
-/** A rule's scheduled wake: its prompt as sent, its authority, the rule and its project. */
-function wakeOf(
-  record: ScheduleRecord,
-  run: {
-    prompt: string;
-    catchUp: boolean;
-    missed: number;
-    run: number;
-    waited?: true;
-    again?: number;
-    after?: number;
-    events?: { integration: string; label: string; count: number; onlyIf?: string };
-  },
-  project: { key: string; name: string } | undefined,
-  repository?: { name: string; file: string; commit: string },
-): TypedWake {
-  const facts: WakeFacts = {
-    kind: "scheduled",
-    prompt: run.prompt,
-    catchUp: run.catchUp,
-    captainRequested: record.captainRequested === true,
-    ...(run.missed > 0 ? { missed: run.missed } : {}),
-    ...(run.waited ? { waited: true as const } : {}),
-    ...(run.again ? { again: run.again } : {}),
-    ...(run.after !== undefined ? { after: run.after } : {}),
-    ...(run.events ? { events: run.events } : {}),
-    run: run.run,
-    rule: { id: record.id, ...(record.name ? { name: record.name } : {}) },
-    ...(project ? { project } : {}),
-    ...(repository ? { repository } : {}),
-  };
-  return { facts };
-}
-
-/** A spec without what an event rule waits for: the schedule alone. */
-function unscreened(spec: ScheduleSpec): ScheduleSpec {
-  if (spec.kind !== "event") return spec;
-  const { waitsFor: _waitsFor, ...rest } = spec;
-  return rest;
 }
