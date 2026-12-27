@@ -110,6 +110,8 @@ export class PhoneDoor {
         mode: 0o600,
         flag: "wx",
       });
+      // An abort during the writes has already closed the server.
+      signal?.throwIfAborted();
       return door;
     } catch (error) {
       server.close();
