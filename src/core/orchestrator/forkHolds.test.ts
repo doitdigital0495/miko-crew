@@ -76,7 +76,7 @@ it("keeps at the first mate's computer what a paired view could not do", () => {
     expect(listsChange(CONTRACT_CHANGES.names, contractChange(name)), name).toBe(false);
 });
 
-it("leaves a merge, a kept write and an approval to the click on a call", () => {
+it("leaves a merge, a discard, a draft send, a kept write and an approval to the click on a call", () => {
   const holds = {
     allowanceActions: ["allow"],
     validationDecision: false,
@@ -87,6 +87,8 @@ it("leaves a merge, a kept write and an approval to the click on a call", () => 
   for (const action of [
     { ...button, effect: { kind: "merge", after: "close" } },
     { ...button, effect: { kind: "request_write", ask: "a" } },
+    { ...button, effect: { kind: "settle", mode: "discard" } },
+    { ...button, sendDraft: "draft-1" },
     { ...button, id: "allow" },
     { ...button, label: "Approve and build" },
   ])

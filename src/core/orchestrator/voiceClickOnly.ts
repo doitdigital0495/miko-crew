@@ -7,13 +7,16 @@ import { APPROVE_AND_BUILD } from "../prompts/cardContract";
 import { SPOKEN_YES_APPROVES } from "./spokenYes";
 
 /**
- * Whether a press merges, sends a kept write or a host act, or approves, so a
- * call's voice leaves it to the click: by the button's and the card's typed
+ * Whether a press merges, sends a kept write or a host act, approves, discards
+ * work or marks a draft ready for review, so a call's voice leaves it to the click: by the button's and the card's typed
  * facts, and a plan's approval by the card that kept its parts or steps, or by
  * the app's own words for that button.
  */
 export function approvalLeftToTheClick(
-  action: Pick<CardAction, "id" | "label" | "effect" | "care" | "passes" | "declines">,
+  action: Pick<
+    CardAction,
+    "id" | "label" | "effect" | "care" | "passes" | "declines" | "sendDraft"
+  >,
   holds: { allowanceActions: string[]; validationDecision: boolean; planCard?: boolean },
 ): boolean {
   if (SPOKEN_YES_APPROVES) return false;
@@ -22,6 +25,8 @@ export function approvalLeftToTheClick(
     kind === "merge" ||
       kind === "request_write" ||
       kind === "host" ||
+      kind === "settle" ||
+      action.sendDraft ||
       action.care ||
       action.passes ||
       holds.allowanceActions.includes(action.id) ||

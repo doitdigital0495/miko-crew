@@ -116,7 +116,7 @@ After a merge, check that each is still off and still read where its behavior st
   panel recovery or update channel,
   check it for updates,
   run its administrator steps or install a client there.
-- `SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`): a spoken yes approves nothing that takes a click.
+- `SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`): a spoken yes approves nothing that takes a click, discards no work and marks no draft ready for review.
 - `APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS` (`src/core/orchestrator/unnamedVersions.ts`): an approval moves onto another task's version only when the change's own record names it.
 - `APP_MERGES_COUNT` (`src/core/projectFiles/appMergesCount.ts`): a merge the app made itself applies no changed project file.
 - `VALIDATION_WRITES_CARRY` (`src/shared/liveValidation.ts`): an approved validation write holds for one version.

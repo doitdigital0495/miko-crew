@@ -742,7 +742,7 @@ Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceC
 ### Buttons held for the click
 
 **Held in Miko Crew.**
-`SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`) is off, so a spoken yes presses no Merge, kept write or host effect, care choice, pass, marked yes, validation card,
+`SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`) is off, so a spoken yes presses no Merge, kept write or host effect, discard, draft send, care choice, pass, marked yes, validation card,
 card that declares a plan's parts or steps (declining one still works) or button labelled Approve and build (`approvalLeftToTheClick`).
 The voice can still press an agent's own choice buttons that carry no such typed approval.
 The rest of this section describes the code with the hold off.
