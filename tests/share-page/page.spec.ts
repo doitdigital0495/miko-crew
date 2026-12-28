@@ -1,6 +1,6 @@
 import { expect, type FrameLocator, type Locator, type Page, test } from "@playwright/test";
-import { card, catalog, decide, envelope, open, option, phone, share } from "./helpers";
 import { BRAND_REPOSITORY_PAGE } from "../../src/shared/brand";
+import { card, catalog, decide, envelope, open, option, phone, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
