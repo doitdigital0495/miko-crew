@@ -187,13 +187,15 @@ describe("the copy an update keeps before it changes the saved record", () => {
     expect(bytesOf(dir)).toEqual(before);
   });
 
-  it("never takes a copy that came out short for a whole one", async () => {
+  it("never takes a copy whose bytes differ from the record for a whole one", async () => {
     const dir = previousFolder();
     const before = bytesOf(dir);
     const keeping = keep(dir, {
       copy: (from, to) => {
-        copyFileSync(from, to);
-        truncateSync(to, 4096);
+        // The same length and still a database, so only its bytes tell.
+        const bytes = readFileSync(from);
+        bytes[bytes.length - 1] = (bytes.at(-1) as number) ^ 1;
+        writeFileSync(to, bytes);
       },
     });
     await expect(keeping).rejects.toMatchObject({ reason: "failed" });
