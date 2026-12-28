@@ -219,8 +219,8 @@ describe("the placement the branch check hands journeys.yml", () => {
     expect(fromList.macRunners).toContain("q-journeys");
   });
 
-  // The fork's first pull request after the upstream merge: actions/checkout holds a pull request as its merge
-  // commit and that commit's parents, so the chooser's repeat base, origin/main, named no commit there.
+  // actions/checkout holds a pull request as its merge commit and that commit's parents, so origin/main,
+  // the chooser's repeat base, names no commit there until this step sets it.
   it("names a pull request's base as origin/main before the list job chooses", () => {
     const steps = list?.steps ?? [];
     const naming = steps.findIndex(
