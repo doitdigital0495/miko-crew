@@ -59,22 +59,27 @@ async function viewJoining(home: LaunchedApp): Promise<LaunchedApp> {
 
 /**
  * The view opens the row by command search, where the first mate's computer
- * leads (INF-14651's plan): Check for updates reads that computer's release
- * source now, and Update by keys asks first, naming the version and the
- * computers that follow it.
+ * leads (INF-14651's plan), and Update by keys asks first, naming the version
+ * and the computers that follow it. No check is pressed from here: that
+ * computer refuses one from a paired view (docs/fork-brand.md, "What Miko Crew
+ * holds back").
  */
-async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
+async function armFromView(
+  view: LaunchedApp,
+  shots: string,
+  { checks = false } = {},
+): Promise<Locator> {
   await runFromSearch(view.app, view.page, "updates.home");
   const row = view.page.locator("[data-home-update]");
   await expect(row).toHaveAttribute("data-home-update", "offered");
   await expect(row).toContainText(m.settingsHomeUpdateFirstMate());
-  // The plan keeps the command working: its focus rests on Update, past Check for updates.
+  // The plan keeps the command working: its focus rests on Update.
   await untilFocused(row.getByRole("button", { name: m.viewHomeUpdateButton({ name: HOME }) }));
   await expect(row.locator("[data-home-update-line]")).toContainText(
-    UPDATE_NOTICES.available(OFFERED),
+    checks
+      ? UPDATE_NOTICES.available(OFFERED)
+      : m.settingsHomeUpdateOwnCheck({ name: HOME, version: OFFERED }),
   );
-  await runFromSearch(view.app, view.page, "updates.check");
-  await expect(row.locator("[data-home-update-line]")).toContainText(m.updateCheckedNow());
   await expect(row.locator(`[data-home-follower-here]`)).toContainText(VIEW);
   // The captain's pick on INF-14651 (others_shown=rows): each computer that
   // follows shows its own step, here connected on the same version.
@@ -102,8 +107,12 @@ async function restarting(row: Locator, shots: string): Promise<void> {
   await regionShot(row, test.info().outputPath(`${shots}-restarting.png`));
 }
 
-async function updateFromView(view: LaunchedApp, shots: string): Promise<void> {
-  const row = await armFromView(view, shots);
+async function updateFromView(
+  view: LaunchedApp,
+  shots: string,
+  { checks = false } = {},
+): Promise<void> {
+  const row = await armFromView(view, shots, { checks });
   await regionShot(row, test.info().outputPath(`${shots}-confirm.png`));
   await view.page.keyboard.press("Enter");
   await restarting(row, shots);
@@ -153,7 +162,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
 
     // Update counts the running work in the open and names it in a closed list, the captain's
     // "this gigantic text blob is bad UX", and the home saves it first: Update later lets it go.
-    const row = await armFromView(view, "view");
+    const row = await armFromView(view, "view", { checks: true });
     await expect(row.locator("[data-home-update-stops]")).toContainText(
       m.settingsHomeUpdateStopsTasks({
         count: 1,
@@ -195,7 +204,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
         { timeout: 60_000 },
       )
       .toEqual([]);
-    await updateFromView(view, "view-again");
+    await updateFromView(view, "view-again", { checks: true });
     await homeSaysWhoAsked(home, "home-notice.png");
   } finally {
     for (const app of opened.reverse()) await app.close().catch(() => {});

@@ -127,7 +127,7 @@ const WINDOW_EVERY_MS = 500;
 export function createHomeUpdates(options: HomeUpdatesOptions): {
   status: (asker?: string) => Promise<HomeUpdate>;
   install: (from?: string) => Promise<HomeUpdate>;
-  later: () => Promise<HomeUpdate>;
+  later: (asker?: string) => Promise<HomeUpdate>;
   /** Reads the release source now, as this computer's own Check for updates does. */
   check: (asker?: string) => Promise<HomeUpdate>;
   /** Sets this computer's update channel, as its own Update channel row does. */
@@ -229,10 +229,11 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
     return status();
   };
 
-  const later = async (): Promise<HomeUpdate> => {
-    if (!window) return said(await asked.later());
-    if (window.open()) return said(await window.ask("later").catch(() => read()));
-    return status();
+  // The answer marks the asker among the followers, as a read does: the view's row draws it.
+  const later = async (asker?: string): Promise<HomeUpdate> => {
+    if (!window) return said(await asked.later(), asker);
+    if (window.open()) return said(await window.ask("later").catch(() => read()), asker);
+    return status(asker);
   };
 
   // An open window installs the copy from its own reading of the releases and the channel, so it

@@ -52,7 +52,7 @@ export function dispatcherHomeUpdates({ services, host, emit, ownWindow }: CoreD
     "miko:home-update:channel": (next: UpdateChannel) => homeUpdates.channel(next, askingView()),
     // An Update now from an older view, its argument, waits as Update does.
     "miko:home-update:install": () => homeUpdates.install(askingViewName()),
-    "miko:home-update:later": () => homeUpdates.later(),
+    "miko:home-update:later": () => homeUpdates.later(askingView()),
     "miko:update:password-free-off": () =>
       services.updateChecker.passwordFreeOff?.() ?? services.updateChecker.getStatus(),
   };

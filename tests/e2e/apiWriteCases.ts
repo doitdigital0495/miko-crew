@@ -102,9 +102,7 @@ export const PAGED_REPOSITORY = { fullName: "octo/website", id: 77 } as const;
  */
 export const WRITE_ASK_MARKER = "ask before writing";
 export const WRITE_ASK_ANSWER_MARKER = "answer, then ask before writing";
-/** The reason the crewmate gives with a write the app keeps for the captain. */
-export const WRITE_ASK_REASON =
-  "Record what this task found where the people who need it will look.";
+export const WRITE_ASK_CARD_TITLE = "Send this write for me?";
 /** What the crewmate hears once the captain's click sent it. */
 export const WRITE_ASK_SENT_WAKE = WRITE_ANSWERED_LEAD;
 
