@@ -22,6 +22,7 @@ import {
   taskStopsFileSchema,
 } from "@shared/leftoverPrograms";
 import type { LeftBehindHere } from "./leftBehind";
+import { STOPS_FILE_NAME } from "./stopsFileName";
 
 /**
  * A task's registered stops (docs/leftover-programs.md, "Registering a stop"): the
@@ -31,8 +32,6 @@ import type { LeftBehindHere } from "./leftBehind";
  * The close takes them all (`take`) and runs them; a carried-on task's
  * close hands them to its successor (`handOver`).
  */
-
-export const STOPS_FILE_NAME = "stops.json";
 
 /**
  * The folder beside a computer's task folders that holds the kept folders

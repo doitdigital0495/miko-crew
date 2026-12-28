@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
-import { STOPS_FILE_NAME } from "../tasks/taskStops";
+import { STOPS_FILE_NAME } from "../tasks/stopsFileName";
 
 /** The old home's staging folder for a move, with its mark; set aside with the record once answered. */
 export const HOME_MOVING = "home-moving";
