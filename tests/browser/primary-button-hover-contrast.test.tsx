@@ -35,6 +35,15 @@ test("a hovered primary button keeps its words at least 4.5:1 on its fill in Dar
       const style = getComputedStyle(element);
       return { fill: hex(style.backgroundColor), words: hex(style.color) };
     };
+    // The pointer stays where the last move left it, which can be where the button is drawn: the first fill read
+    // would then already be the hover fill. Move it to a spot away from the button before reading the rest fill.
+    const away = document.createElement("div");
+    away.style.cssText = "position: fixed; right: 0; bottom: 0; width: 8px; height: 8px";
+    document.body.append(away);
+    await userEvent.hover(away);
+    await expect
+      .poll(() => !element.matches(":hover") && element.getAnimations().length === 0)
+      .toBe(true);
     const rest = drawn();
 
     await userEvent.hover(button);
@@ -53,5 +62,6 @@ test("a hovered primary button keeps its words at least 4.5:1 on its fill in Dar
     await userEvent.unhover(button);
     root.unmount();
     host.remove();
+    away.remove();
   }
 });

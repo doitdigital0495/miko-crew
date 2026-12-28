@@ -558,7 +558,7 @@ import Testing
         #expect(choice == .onComputer)
         #expect(choice.notice(computer: "Mac mini") == "Do this on Mac mini.")
         await #expect(throws: PhoneError.self) {
-            try await secrets.decide(choice, use, card: card, pass: "allow-give:4d1c", answers: [])
+            _ = try await secrets.decide(choice, use, card: card, pass: "allow-give:4d1c", answers: [])
         }
         #expect(home.decided.isEmpty)
     }
