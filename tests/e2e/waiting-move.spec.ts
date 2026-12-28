@@ -292,162 +292,201 @@ const clockAhead = (app: LaunchedApp, ms: number): Promise<void> =>
     Date.now = () => real() + ahead;
   }, ms);
 
-test("a heavy run that waited half an hour in a full line moves its task to the computer with room, and one whose project names this computer stays", async () => {
-  test.skip(WAIT_MOVES_HELD, "the app moves no waiting task by itself (docs/fork-brand.md)");
-  test.setTimeout(420_000);
-  const evidence = process.env.INFINITARY_WAITING_MOVE_EVIDENCE;
-  const { app, page, deviceId, dataDir } = await homeAndMini();
-  const mock = app.mockProvider;
-  if (!mock) throw new Error("The stand-in provider did not start.");
-
-  // Outside its hours the Mac mini takes nothing, so the task starts here.
-  await page.evaluate(([id, hours]) => window.mikocrew.devices.setHours(id, hours), [
-    deviceId,
-    closedNow(new Date()),
-  ] as const);
-  const task = await start(app, {
-    project: "website",
-    runsOn: AUTOMATIC_COMPUTER,
-    title: "Build the site for the holiday page",
-    words: `Holiday page: ${WAITING_RUN_MARKER}.`,
-  });
-  await expect.poll(() => mock.heldRequests(), { timeout: 90_000 }).toBe(1);
-  expect((await view(page, task.id))?.executionDeviceId ?? null).toBeNull();
-
-  const restore = await failHomeReading(app);
-  const named = await start(app, {
-    project: "newsletter",
-    runsOn: null,
-    title: "Build the newsletter",
-    words: `Newsletter: ${MOVED_RUN_MARKER}.`,
-  });
-  const namedCopy = join(app.userDataDir, "worktrees", named.id);
-  const there = join(dataDir, "worktrees", task.id);
-  try {
-    await test.step("both runs wait in this computer's line, the named one longer", async () => {
-      await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual(["waiting"]);
+// Miko Crew moves no waiting task by itself (`WAIT_MOVES_HELD`,
+// docs/fork-brand.md): the two journeys that follow a move are declared only
+// where the app moves one.
+if (WAIT_MOVES_HELD)
+  test("a heavy run that waited half an hour in a full line stays on its computer though another has room", async () => {
+    test.setTimeout(420_000);
+    const { app, page, deviceId } = await homeAndMini();
+    const mock = app.mockProvider;
+    if (!mock) throw new Error("The stand-in provider did not start.");
+    await page.evaluate(([id, hours]) => window.mikocrew.devices.setHours(id, hours), [
+      deviceId,
+      closedNow(new Date()),
+    ] as const);
+    const task = await start(app, {
+      project: "website",
+      runsOn: AUTOMATIC_COMPUTER,
+      title: "Build the site for the holiday page",
+      words: `Holiday page: ${WAITING_RUN_MARKER}.`,
+    });
+    await expect.poll(() => mock.heldRequests(), { timeout: 90_000 }).toBe(1);
+    const restore = await failHomeReading(app);
+    const there = join(app.userDataDir, "worktrees", task.id);
+    try {
       mock.releaseHeldCrew();
       await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
       await page.evaluate((id) => window.mikocrew.devices.setHours(id, null), deviceId);
-    });
-
-    await test.step("nothing moves before half an hour", async () => {
-      await clockAhead(app, 25 * MINUTE);
+      await clockAhead(app, 31 * MINUTE);
       // The lines are looked over every 15 seconds.
       await page.waitForTimeout(20_000);
       expect(await lineHere(page, task.id)).toEqual(["waiting"]);
-      expect((await view(page, task.id))?.computerMove).toBeUndefined();
-    });
+      const stayed = await view(page, task.id);
+      expect(stayed?.executionDeviceId ?? null).toBeNull();
+      expect(stayed?.computerMove).toBeUndefined();
+    } finally {
+      await restore();
+      if (existsSync(there)) writeFileSync(join(there, LOAD_RUN_RELEASE), "done");
+    }
+  });
 
-    await test.step("past it the task moves to the Mac mini and its run starts there", async () => {
+if (!WAIT_MOVES_HELD)
+  test("a heavy run that waited half an hour in a full line moves its task to the computer with room, and one whose project names this computer stays", async () => {
+    test.setTimeout(420_000);
+    const evidence = process.env.INFINITARY_WAITING_MOVE_EVIDENCE;
+    const { app, page, deviceId, dataDir } = await homeAndMini();
+    const mock = app.mockProvider;
+    if (!mock) throw new Error("The stand-in provider did not start.");
+
+    // Outside its hours the Mac mini takes nothing, so the task starts here.
+    await page.evaluate(([id, hours]) => window.mikocrew.devices.setHours(id, hours), [
+      deviceId,
+      closedNow(new Date()),
+    ] as const);
+    const task = await start(app, {
+      project: "website",
+      runsOn: AUTOMATIC_COMPUTER,
+      title: "Build the site for the holiday page",
+      words: `Holiday page: ${WAITING_RUN_MARKER}.`,
+    });
+    await expect.poll(() => mock.heldRequests(), { timeout: 90_000 }).toBe(1);
+    expect((await view(page, task.id))?.executionDeviceId ?? null).toBeNull();
+
+    const restore = await failHomeReading(app);
+    const named = await start(app, {
+      project: "newsletter",
+      runsOn: null,
+      title: "Build the newsletter",
+      words: `Newsletter: ${MOVED_RUN_MARKER}.`,
+    });
+    const namedCopy = join(app.userDataDir, "worktrees", named.id);
+    const there = join(dataDir, "worktrees", task.id);
+    try {
+      await test.step("both runs wait in this computer's line, the named one longer", async () => {
+        await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual(["waiting"]);
+        mock.releaseHeldCrew();
+        await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
+        await page.evaluate((id) => window.mikocrew.devices.setHours(id, null), deviceId);
+      });
+
+      await test.step("nothing moves before half an hour", async () => {
+        await clockAhead(app, 25 * MINUTE);
+        // The lines are looked over every 15 seconds.
+        await page.waitForTimeout(20_000);
+        expect(await lineHere(page, task.id)).toEqual(["waiting"]);
+        expect((await view(page, task.id))?.computerMove).toBeUndefined();
+      });
+
+      await test.step("past it the task moves to the Mac mini and its run starts there", async () => {
+        await clockAhead(app, 31 * MINUTE);
+        await expect
+          .poll(async () => (await view(page, task.id))?.executionDeviceId, { timeout: 120_000 })
+          .toBe(deviceId);
+        expect(await lineHere(page, task.id)).toEqual([]);
+        await expect
+          .poll(() => existsSync(join(there, LOAD_RUN_READY)), { timeout: 90_000 })
+          .toBe(true);
+      });
+
+      await test.step("Activity names the wait and both computers, once asked and once moved", async () => {
+        const entry = (await page.evaluate(() => window.mikocrew.devices.list())).find(
+          (each) => each.id === deviceId,
+        );
+        if (!entry) throw new Error("The Mac mini is not on the list.");
+        const lines = await activity(page, task.id);
+        const fills = { from: HERE.this, to: entry.name };
+        // The run waited 31 to 34 minutes by the app's clock, as long as the steps above took.
+        const at = (word: (minutes: string) => string) =>
+          ["31", "32", "33", "34"].flatMap((minutes) =>
+            lines.flatMap((line, index) => (line === word(minutes) ? [index] : [])),
+          );
+        const asked = at((minutes) => m.placeWaitMoveAsked({ ...fills, minutes }));
+        const moved = at((minutes) => m.placeWaitMoved({ ...fills, minutes }));
+        expect(asked).toHaveLength(1);
+        expect(moved).toHaveLength(1);
+        expect(asked[0]).toBeLessThan(moved[0] ?? -1);
+      });
+
+      await test.step("the task whose project names this computer still waits here", async () => {
+        expect(await lineHere(page, named.id)).toEqual(["waiting"]);
+        const stayed = await view(page, named.id);
+        expect(stayed?.executionDeviceId ?? null).toBeNull();
+        expect(stayed?.computerMove).toBeUndefined();
+      });
+
+      if (evidence) {
+        await resizeWindow(app.app, page, { width: 1280, height: 860 });
+        await openRecord(page, task.key, task.id);
+        await showRecordTab(page, "activity");
+        await expect(
+          recordFrame(page)
+            .getByText(/waited 3\d minutes/)
+            .first(),
+        ).toBeVisible();
+        await regionShot(recordCard(page), join(evidence, "activity.png"));
+        await heroShot(app.app, page, {
+          name: "waiting-work-moves",
+          region: recordCard(page),
+          dir: evidence,
+        });
+      }
+    } finally {
+      await restore();
+      if (existsSync(there)) writeFileSync(join(there, LOAD_RUN_RELEASE), "done");
+      if (existsSync(namedCopy)) writeFileSync(join(namedCopy, LOAD_RUN_RELEASE), "done");
+    }
+    await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual([]);
+  });
+
+if (!WAIT_MOVES_HELD)
+  test("a move asked for a wait ends where its task is when the other computer's hours close before the turn does", async () => {
+    test.setTimeout(420_000);
+    const { app, page, deviceId } = await homeAndMini();
+    const mock = app.mockProvider;
+    if (!mock) throw new Error("The stand-in provider did not start.");
+    const closed = closedNow(new Date());
+    const hours = (at: WorkHours | null) =>
+      page.evaluate(([id, value]) => window.mikocrew.devices.setHours(id, value), [
+        deviceId,
+        at,
+      ] as const);
+    await hours(closed);
+    const task = await start(app, {
+      project: "website",
+      runsOn: AUTOMATIC_COMPUTER,
+      title: "Build the site for the spring page",
+      words: `Spring page: ${WAITING_RUN_MARKER} ${WAITING_RUN_GOES_ON}.`,
+    });
+    await expect.poll(() => mock.heldRequests(), { timeout: 90_000 }).toBe(1);
+    const restore = await failHomeReading(app);
+    const here = join(app.userDataDir, "worktrees", task.id);
+    try {
+      mock.releaseHeldCrew();
+      await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
+      await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
+      await hours(null);
       await clockAhead(app, 31 * MINUTE);
       await expect
-        .poll(async () => (await view(page, task.id))?.executionDeviceId, { timeout: 120_000 })
-        .toBe(deviceId);
-      expect(await lineHere(page, task.id)).toEqual([]);
-      await expect
-        .poll(() => existsSync(join(there, LOAD_RUN_READY)), { timeout: 90_000 })
-        .toBe(true);
-    });
+        .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 60_000 })
+        .toBeDefined();
 
-    await test.step("Activity names the wait and both computers, once asked and once moved", async () => {
+      await hours(closed);
+      mock.releaseHeldCrew();
+      await expect
+        .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 90_000 })
+        .toBeUndefined();
+      expect((await view(page, task.id))?.executionDeviceId ?? null).toBeNull();
       const entry = (await page.evaluate(() => window.mikocrew.devices.list())).find(
         (each) => each.id === deviceId,
       );
-      if (!entry) throw new Error("The Mac mini is not on the list.");
-      const lines = await activity(page, task.id);
-      const fills = { from: HERE.this, to: entry.name };
-      // The run waited 31 to 34 minutes by the app's clock, as long as the steps above took.
-      const at = (word: (minutes: string) => string) =>
-        ["31", "32", "33", "34"].flatMap((minutes) =>
-          lines.flatMap((line, index) => (line === word(minutes) ? [index] : [])),
-        );
-      const asked = at((minutes) => m.placeWaitMoveAsked({ ...fills, minutes }));
-      const moved = at((minutes) => m.placeWaitMoved({ ...fills, minutes }));
-      expect(asked).toHaveLength(1);
-      expect(moved).toHaveLength(1);
-      expect(asked[0]).toBeLessThan(moved[0] ?? -1);
-    });
-
-    await test.step("the task whose project names this computer still waits here", async () => {
-      expect(await lineHere(page, named.id)).toEqual(["waiting"]);
-      const stayed = await view(page, named.id);
-      expect(stayed?.executionDeviceId ?? null).toBeNull();
-      expect(stayed?.computerMove).toBeUndefined();
-    });
-
-    if (evidence) {
-      await resizeWindow(app.app, page, { width: 1280, height: 860 });
-      await openRecord(page, task.key, task.id);
-      await showRecordTab(page, "activity");
-      await expect(
-        recordFrame(page)
-          .getByText(/waited 3\d minutes/)
-          .first(),
-      ).toBeVisible();
-      await regionShot(recordCard(page), join(evidence, "activity.png"));
-      await heroShot(app.app, page, {
-        name: "waiting-work-moves",
-        region: recordCard(page),
-        dir: evidence,
-      });
+      const reason = m.crewmateMoveRefusedNoLonger({ computer: entry?.name ?? "" });
+      expect((await activity(page, task.id)).some((line) => line.includes(reason))).toBe(true);
+      // Its run has its place back in this computer's line.
+      await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
+    } finally {
+      await restore();
+      if (existsSync(here)) writeFileSync(join(here, LOAD_RUN_RELEASE), "done");
     }
-  } finally {
-    await restore();
-    if (existsSync(there)) writeFileSync(join(there, LOAD_RUN_RELEASE), "done");
-    if (existsSync(namedCopy)) writeFileSync(join(namedCopy, LOAD_RUN_RELEASE), "done");
-  }
-  await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual([]);
-});
-
-test("a move asked for a wait ends where its task is when the other computer's hours close before the turn does", async () => {
-  test.skip(WAIT_MOVES_HELD, "the app moves no waiting task by itself (docs/fork-brand.md)");
-  test.setTimeout(420_000);
-  const { app, page, deviceId } = await homeAndMini();
-  const mock = app.mockProvider;
-  if (!mock) throw new Error("The stand-in provider did not start.");
-  const closed = closedNow(new Date());
-  const hours = (at: WorkHours | null) =>
-    page.evaluate(([id, value]) => window.mikocrew.devices.setHours(id, value), [
-      deviceId,
-      at,
-    ] as const);
-  await hours(closed);
-  const task = await start(app, {
-    project: "website",
-    runsOn: AUTOMATIC_COMPUTER,
-    title: "Build the site for the spring page",
-    words: `Spring page: ${WAITING_RUN_MARKER} ${WAITING_RUN_GOES_ON}.`,
+    await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual([]);
   });
-  await expect.poll(() => mock.heldRequests(), { timeout: 90_000 }).toBe(1);
-  const restore = await failHomeReading(app);
-  const here = join(app.userDataDir, "worktrees", task.id);
-  try {
-    mock.releaseHeldCrew();
-    await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
-    await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
-    await hours(null);
-    await clockAhead(app, 31 * MINUTE);
-    await expect
-      .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 60_000 })
-      .toBeDefined();
-
-    await hours(closed);
-    mock.releaseHeldCrew();
-    await expect
-      .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 90_000 })
-      .toBeUndefined();
-    expect((await view(page, task.id))?.executionDeviceId ?? null).toBeNull();
-    const entry = (await page.evaluate(() => window.mikocrew.devices.list())).find(
-      (each) => each.id === deviceId,
-    );
-    const reason = m.crewmateMoveRefusedNoLonger({ computer: entry?.name ?? "" });
-    expect((await activity(page, task.id)).some((line) => line.includes(reason))).toBe(true);
-    // Its run has its place back in this computer's line.
-    await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
-  } finally {
-    await restore();
-    if (existsSync(here)) writeFileSync(join(here, LOAD_RUN_RELEASE), "done");
-  }
-  await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual([]);
-});

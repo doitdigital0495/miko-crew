@@ -52,141 +52,174 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a rule saved by keys wakes the first mate once for a mention on X from the handle it names, fenced and without the words", async () => {
-  test.skip(!X_OFFERED, "X is held: this build offers no X (docs/fork-brand.md)");
-  const userDataDir = scratchDir("miko-crew-x-mentions-");
-  const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
-  const seen: AutomationEventsSeen = { turns: [] };
-  const mentioned = X_EVENTS[0];
-  if (!mentioned) throw new Error("X tells no event");
-  try {
-    launched = await launchSecrets({
-      userDataDir,
-      withMockProvider: true,
-      scenarios: [automationEvents(seen)],
-      env: { INFINITARY_X_URL: x.notes.url, ...SHORT_TICK },
-    });
-    const { app, page } = launched;
-    await app.evaluate(({ shell }) => {
-      const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
-      shell.openExternal = async (url: string) => {
-        opened.push(url);
-      };
-    });
-    const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
-
-    await test.step("X connects from its setup by keys", async () => {
+// Miko Crew holds X (`X_OFFERED`, docs/fork-brand.md): the journey below is
+// declared only where X is offered. X signs in over two hosts, which a held
+// build refuses, so no connection exists whose mentions a rule could hear.
+if (!X_OFFERED)
+  test("X's server added by keys is refused, so no mention on X can wake the first mate", async () => {
+    const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
+    try {
+      launched = await launchSecrets({
+        userDataDir: scratchDir("miko-crew-x-held-mentions-"),
+        env: { INFINITARY_X_URL: x.notes.url },
+      });
+      const { app, page } = launched;
       const tab = settingsSection(page, "integrations");
-      const setup = tab.locator("[data-integration-x-setup]");
+      const form = tab.locator("[data-integration-mcp-form]");
       await runFromSearch(app, page, "settings.integrations");
-      await pressKey(tab.locator("[data-integration-x]"), "Enter");
-      await untilFocused(setup);
-      const idField = setup.getByLabel(m.integrationsXSetupClientId(), { exact: true });
-      await focusOn(idField);
-      await typeInto(idField, CLIENT_ID);
-      await pressKey(idField, "Enter");
-      await expect.poll(async () => (await opened()).length, { timeout: 30_000 }).toBe(1);
-      await x.browse((await opened())[0] ?? "");
-      await expect(tab.locator('[data-integration-row="mcp-x"]')).toContainText(
-        INTEGRATIONS_MCP_WORDS.connected,
-        { timeout: 30_000 },
-      );
-    });
+      await pressKey(tab.locator('[data-integration-add="mcp"] button'), "Enter");
+      const name = form.getByLabel(INTEGRATIONS_MCP_WORDS.name);
+      await untilFocused(name);
+      await typeInto(name, X_NAME);
+      await pressKey(name, "Tab");
+      const runs = form.getByLabel(INTEGRATIONS_MCP_WORDS.runs);
+      await untilFocused(runs);
+      await typeInto(runs, x.notes.url, { insert: true });
+      await pressKey(runs, "Enter");
+      await expect(form.locator("[data-integration-mcp-problem]")).toBeVisible({ timeout: 30_000 });
+      await expect(tab.locator('[data-integration-row="mcp-x"]')).toHaveCount(0);
+    } finally {
+      await x.close();
+    }
+  });
 
-    const listening = automationEventWords(mentioned.label, X_NAME);
-    await test.step("a rule listening for Ada's mentions is saved and turned on by keys", async () => {
-      await runFromSearch(app, page, "settings.automation");
-      const tab = settingsSection(page, "automation");
-      const create = tab.locator("[data-automation-new]");
-      await untilFocused(create);
-      await pressKey(create, "Enter");
-      const sheet = tab.locator('[data-automation-sheet="new"]');
-      const name = sheet.locator("#automation-name");
-      await focusOn(name);
-      await typeInto(name, "Answer mentions from Ada");
-      // A letter picks "When something happens", which starts at the first event listed.
-      const when = sheet.locator("#automation-when");
-      await pressKey(when, "w");
-      await expect(when).toHaveValue("event");
-      const what = sheet.locator("[data-automation-event]");
-      // A letter picks the event by its words, "Someone mentions you in X".
-      await pressKey(what, "s");
-      await expect(what).toHaveValue("mcp-x/mentioned");
-      const from = sheet.getByLabel(m.settingsAutomationFilterXFrom(), { exact: true });
-      await focusOn(from);
-      await typeInto(from, `@${ADA.username}`);
-      const prompt = sheet.locator("#automation-prompt");
-      await focusOn(prompt);
-      await typeInto(prompt, PROMPT);
-      await pressKey(sheet.locator("[data-automation-enable]"), "Enter");
-      const turnOn = sheet.locator("[data-automation-turn-on]");
-      await untilFocused(turnOn);
-      await expect(sheet.locator("[data-automation-review]")).toContainText(listening);
-      await pressKey(turnOn, "Enter");
-    });
-
-    const rules = () => page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
-    await expect
-      .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
-      .toEqual([["enabled", listening]]);
-    const [rule] = await rules();
-    if (!rule) throw new Error("the rule was not saved");
-    const cursor = () =>
-      readSavedData(
+if (X_OFFERED)
+  test("a rule saved by keys wakes the first mate once for a mention on X from the handle it names, fenced and without the words", async () => {
+    const userDataDir = scratchDir("miko-crew-x-mentions-");
+    const x = await serveX({ id: CLIENT_ID, redirect: mcpOwnAppReturn() });
+    const seen: AutomationEventsSeen = { turns: [] };
+    const mentioned = X_EVENTS[0];
+    if (!mentioned) throw new Error("X tells no event");
+    try {
+      launched = await launchSecrets({
         userDataDir,
-        (db) =>
-          (
-            db.prepare("SELECT event_cursor FROM schedules WHERE id = ?").get(rule.id) as
-              | { event_cursor: string | null }
-              | undefined
-          )?.event_cursor ?? null,
-      );
-    // Its first look finds its place, so only what X lists after it wakes anyone.
-    await expect.poll(cursor, { timeout: 60_000 }).not.toBeNull();
-    const placed = cursor();
+        withMockProvider: true,
+        scenarios: [automationEvents(seen)],
+        env: { INFINITARY_X_URL: x.notes.url, ...SHORT_TICK },
+      });
+      const { app, page } = launched;
+      await app.evaluate(({ shell }) => {
+        const opened: string[] = [];
+        (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+        shell.openExternal = async (url: string) => {
+          opened.push(url);
+        };
+      });
+      const opened = () =>
+        app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
 
-    await test.step("Ada's mention wakes the first mate once, fenced as X's data; Grace's and the person's own wake nothing", async () => {
-      const mentions = () => x.notes.api.calls.filter((path) => path.includes("/mentions")).length;
-      x.notes.api.post({ author: GRACE, at: Date.now(), text: `@standin_person ${WORDS}` });
-      x.notes.api.post({
-        author: { id: x.notes.me.id, username: x.notes.me.username },
-        at: Date.now(),
-        text: `@standin_person ${WORDS}`,
+      await test.step("X connects from its setup by keys", async () => {
+        const tab = settingsSection(page, "integrations");
+        const setup = tab.locator("[data-integration-x-setup]");
+        await runFromSearch(app, page, "settings.integrations");
+        await pressKey(tab.locator("[data-integration-x]"), "Enter");
+        await untilFocused(setup);
+        const idField = setup.getByLabel(m.integrationsXSetupClientId(), { exact: true });
+        await focusOn(idField);
+        await typeInto(idField, CLIENT_ID);
+        await pressKey(idField, "Enter");
+        await expect.poll(async () => (await opened()).length, { timeout: 30_000 }).toBe(1);
+        await x.browse((await opened())[0] ?? "");
+        await expect(tab.locator('[data-integration-row="mcp-x"]')).toContainText(
+          INTEGRATIONS_MCP_WORDS.connected,
+          { timeout: 30_000 },
+        );
       });
-      const at = Date.now();
-      const post = x.notes.api.post({ author: ADA, at, text: `@standin_person ${WORDS}` });
-      await expect.poll(() => seen.turns.length, { timeout: 60_000 }).toBe(1);
-      const told = xMentionItem({ id: post, author: ADA.id, handle: ADA.username, at }).summary;
-      const [span] = fencedSpans(seen.turns[0] ?? "");
-      expect(span).toMatchObject({ label: X_DATA_FENCE, closed: true });
-      const summary = fenced(told, {
-        label: X_DATA_FENCE,
-        value: span?.value ?? "",
-        at: span?.at ?? 0,
+
+      const listening = automationEventWords(mentioned.label, X_NAME);
+      await test.step("a rule listening for Ada's mentions is saved and turned on by keys", async () => {
+        await runFromSearch(app, page, "settings.automation");
+        const tab = settingsSection(page, "automation");
+        const create = tab.locator("[data-automation-new]");
+        await untilFocused(create);
+        await pressKey(create, "Enter");
+        const sheet = tab.locator('[data-automation-sheet="new"]');
+        const name = sheet.locator("#automation-name");
+        await focusOn(name);
+        await typeInto(name, "Answer mentions from Ada");
+        // A letter picks "When something happens", which starts at the first event listed.
+        const when = sheet.locator("#automation-when");
+        await pressKey(when, "w");
+        await expect(when).toHaveValue("event");
+        const what = sheet.locator("[data-automation-event]");
+        // A letter picks the event by its words, "Someone mentions you in X".
+        await pressKey(what, "s");
+        await expect(what).toHaveValue("mcp-x/mentioned");
+        const from = sheet.getByLabel(m.settingsAutomationFilterXFrom(), { exact: true });
+        await focusOn(from);
+        await typeInto(from, `@${ADA.username}`);
+        const prompt = sheet.locator("#automation-prompt");
+        await focusOn(prompt);
+        await typeInto(prompt, PROMPT);
+        await pressKey(sheet.locator("[data-automation-enable]"), "Enter");
+        const turnOn = sheet.locator("[data-automation-turn-on]");
+        await untilFocused(turnOn);
+        await expect(sheet.locator("[data-automation-review]")).toContainText(listening);
+        await pressKey(turnOn, "Enter");
       });
-      expect(seen.turns[0]).toContain(
-        PROMPT.replace("{{events}}", eventsWords([{ id: post, summary }])),
-      );
-      expect(seen.turns[0]).not.toContain(WORDS);
-      expect(cursor()).not.toBe(placed);
-      // Two more looks after the one that told it wake no one again.
-      const looked = mentions();
-      await expect.poll(mentions, { timeout: 60_000 }).toBeGreaterThanOrEqual(looked + 2);
-      expect(seen.turns).toHaveLength(1);
-      const runs = readSavedData(userDataDir, (db) =>
-        (
-          db.prepare("SELECT events FROM schedule_runs WHERE schedule_id = ?").all(rule.id) as {
-            events: string;
-          }[]
-        ).map((run) => (JSON.parse(run.events) as { id: string }[]).map((item) => item.id)),
-      );
-      expect(runs).toEqual([[post]]);
-    });
-  } finally {
-    await launched?.close();
-    launched = undefined;
-    await x.close();
-  }
-});
+
+      const rules = () =>
+        page.evaluate(async () => (await window.mikocrew.automation.list()).rules);
+      await expect
+        .poll(async () => (await rules()).map((rule) => [rule.state, rule.when]))
+        .toEqual([["enabled", listening]]);
+      const [rule] = await rules();
+      if (!rule) throw new Error("the rule was not saved");
+      const cursor = () =>
+        readSavedData(
+          userDataDir,
+          (db) =>
+            (
+              db.prepare("SELECT event_cursor FROM schedules WHERE id = ?").get(rule.id) as
+                | { event_cursor: string | null }
+                | undefined
+            )?.event_cursor ?? null,
+        );
+      // Its first look finds its place, so only what X lists after it wakes anyone.
+      await expect.poll(cursor, { timeout: 60_000 }).not.toBeNull();
+      const placed = cursor();
+
+      await test.step("Ada's mention wakes the first mate once, fenced as X's data; Grace's and the person's own wake nothing", async () => {
+        const mentions = () =>
+          x.notes.api.calls.filter((path) => path.includes("/mentions")).length;
+        x.notes.api.post({ author: GRACE, at: Date.now(), text: `@standin_person ${WORDS}` });
+        x.notes.api.post({
+          author: { id: x.notes.me.id, username: x.notes.me.username },
+          at: Date.now(),
+          text: `@standin_person ${WORDS}`,
+        });
+        const at = Date.now();
+        const post = x.notes.api.post({ author: ADA, at, text: `@standin_person ${WORDS}` });
+        await expect.poll(() => seen.turns.length, { timeout: 60_000 }).toBe(1);
+        const told = xMentionItem({ id: post, author: ADA.id, handle: ADA.username, at }).summary;
+        const [span] = fencedSpans(seen.turns[0] ?? "");
+        expect(span).toMatchObject({ label: X_DATA_FENCE, closed: true });
+        const summary = fenced(told, {
+          label: X_DATA_FENCE,
+          value: span?.value ?? "",
+          at: span?.at ?? 0,
+        });
+        expect(seen.turns[0]).toContain(
+          PROMPT.replace("{{events}}", eventsWords([{ id: post, summary }])),
+        );
+        expect(seen.turns[0]).not.toContain(WORDS);
+        expect(cursor()).not.toBe(placed);
+        // Two more looks after the one that told it wake no one again.
+        const looked = mentions();
+        await expect.poll(mentions, { timeout: 60_000 }).toBeGreaterThanOrEqual(looked + 2);
+        expect(seen.turns).toHaveLength(1);
+        const runs = readSavedData(userDataDir, (db) =>
+          (
+            db.prepare("SELECT events FROM schedule_runs WHERE schedule_id = ?").all(rule.id) as {
+              events: string;
+            }[]
+          ).map((run) => (JSON.parse(run.events) as { id: string }[]).map((item) => item.id)),
+        );
+        expect(runs).toEqual([[post]]);
+      });
+    } finally {
+      await launched?.close();
+      launched = undefined;
+      await x.close();
+    }
+  });
