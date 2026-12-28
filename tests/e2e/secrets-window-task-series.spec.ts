@@ -143,7 +143,7 @@ test("an approving Mac's window allows a task's series of seven runs with one pr
       );
       await expect(
         card.getByRole("button", { name: SECRETS_WORDS.always, exact: true }),
-      ).toBeVisible();
+      ).toHaveCount(0);
       await regionShot(shownEntry(win.page), test.info().outputPath("window-task-card.png"));
       await heroShot(win.app, win.page, {
         region: shownEntry(win.page),
