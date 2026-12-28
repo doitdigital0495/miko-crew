@@ -35,8 +35,8 @@ import kotlin.math.abs
  * desktop, it starts no sound before its first tap, which the computer keeps as its press, so its page after the
  * relaunch may start sound with no tap while its note on Home still may not (docs/live-prototype-security.md, "Sound"); its title
  * row's buttons ask it and put its note on Home, which follows a write while it shows, counts a second put-up and leaves
- * on Hide; its taps open the seeded task's record, which Escape on Panels leaves open under Tasks while one Back press
- * there leaves the app, and start a message; the self-deciding panel opens the tab only once it says it shows, and its frame
+ * on Hide; its taps open the seeded task's record, which on a compact window Escape on Panels leaves open under Tasks
+ * while one Back press there leaves the app, and start a message; the self-deciding panel opens the tab only once it says it shows, and its frame
  * reaches neither the message bridge, the network, the parent page's origin nor a socket;
  * the runbook and Automation panels draw with Tasks and Activity left out; the desk's unasked change writes
  * nothing and its tap queues the task naming the panel; Batches' Pause and Resume change the computer's record; a panel whose page's process ended twice on another tab and twice while the app was
@@ -424,10 +424,12 @@ class PanelsTabJourney : TalkJourney() {
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Open the task")
         requireWords(By.res("task-record-title"), "Check the phone connection", "The panel's tap opens the seeded task's record", 20_000)
-        verifyEscapeOnPanels()
+        // Only a compact window has Panels over a record Tasks keeps: a wide one draws the record in the sidebar, over the panels.
+        val compact = !isWide()
+        if (compact) verifyEscapeOnPanels()
         tap(By.res("record-back"))
         requireThat(waitForGone(By.res("task-record-title")), "The record's back closes it")
-        verifyBackOnPanels()
+        if (compact) verifyBackOnPanels()
     }
 
     /**
