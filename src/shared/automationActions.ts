@@ -78,7 +78,9 @@ export const automationLines = {
     }),
     line: "Set one automation's labels by id when asked: the full list it should carry, replacing its labels ([] clears them). A label is 1 to 32 characters, compared ignoring case, listed alphabetically; at most 8. Labels group the Automation panel and Settings; they change nothing the rule runs, so its revision stays and a waiting run is kept. It works on a rule from a project file and on the Heartbeat rule too.",
     toRequest: (v, current) => [automationRule(current, v.id).id, v.labels],
-    readValue: (current) => automationValue(current),
+    // With the labels: a change nothing here shows writes no trail line, and
+    // Settings reads the list again on that line.
+    readValue: (current) => automationValue(current, { runs: true }),
     done: (v) => String(v.text),
   },
   "automation-state": {
