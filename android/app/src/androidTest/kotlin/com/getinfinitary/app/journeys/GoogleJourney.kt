@@ -239,8 +239,10 @@ class GoogleJourney : Journey() {
     /**
      * INF-4012's direction 1 (docs/android.md, "Updating the computer"), which the iPhone checks inside talk-drafts:
      * reading only, the phone still brings the older computer up to date. The test home stands in for an updater with a
-     * newer version out, and Update checks it, then asks first, counting the running work. A phone that only reads re-reads the update
-     * every few seconds, so the line follows each change to the home in place.
+     * newer version out, and Update asks first, counting the running work. Miko Crew offers a paired device no Check for
+     * updates (docs/fork-brand.md), so the line says the version came from the computer's own check, and Update sends no
+     * check first. A phone that only reads re-reads the update every few seconds, so the line follows each change to the
+     * home in place.
      */
     private fun checkUpdateFromAfar() {
         home(
@@ -248,7 +250,7 @@ class GoogleJourney : Journey() {
             body = """{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"offered","waitingFor":[],"stops":{"tasks":["Check the phone connection"],"jobs":0},"problem":null}""",
         )
         switchHome("older-home")
-        updateLineSays("Version 0.7.2-alpha.590 is available.")
+        updateLineSays("Version 0.7.2-alpha.590 is available, from Test Mac mini's own check every 4 hours.")
         val update = { By.res("home-update").hasDescendant(By.text("Update Test Mac mini")) }
         requireVisible(update(), "Update names the computer", 20_000)
         picture("home-update-offered")
@@ -271,11 +273,7 @@ class GoogleJourney : Journey() {
         requireVisible(update(), "Update later keeps the version, and Update is offered again", 20_000)
         val asks = home("home-update-state", method = "GET").getJSONArray("asks")
         val sent = (0 until asks.length()).map { asks.getString(it) }.filter { it != "miko:home-update:status" }
-        assertEquals(
-            "Update checked the older home's release source first (INF-14651's plan, part 2), then the home took Update, then Update later",
-            listOf("miko:home-update:check", "miko:home-update:install", "miko:home-update:later"),
-            sent,
-        )
+        assertEquals("The older home took Update, then Update later", listOf("miko:home-update:install", "miko:home-update:later"), sent)
         home("home-update", body = "")
         // Back on the computer's own updater, nothing is offered from afar; the phone reads it on its next poll.
         updateLineSays("This copy is updated at the computer itself, not from afar.")

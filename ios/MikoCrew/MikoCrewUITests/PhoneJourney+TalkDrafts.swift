@@ -128,7 +128,8 @@ extension PhoneJourney {
         // stands in for an updater with a newer version out, and Update asks first, naming the running work.
         _ = try await home("home-update", body: #"{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"offered","waitingFor":[],"stops":{"tasks":["Check the phone connection"],"jobs":0},"problem":null}"#)
         let updateLine = app.staticTexts["home-update-line"]
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Version 0.7.2-alpha.590 is available."),
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Version 0.7.2-alpha.590 is available, from Test Mac mini's own check every 4 hours."),
                                              object: updateLine, timeout: 20), .completed, app.debugDescription)
         let update = app.buttons["home-update"]
         XCTAssertEqual(update.label, "Update Test Mac mini")
@@ -157,8 +158,7 @@ extension PhoneJourney {
         let updateState = try await home("home-update-state", method: "GET")
         let updateAsks = try XCTUnwrap(updateState["asks"] as? [String])
         XCTAssertEqual(updateAsks.filter { $0 != "miko:home-update:status" },
-                       ["miko:home-update:check", "miko:home-update:install", "miko:home-update:later"],
-                       "Update checked the older home's release source first (INF-14651's plan, part 2), then the home took Update, then Update later")
+                       ["miko:home-update:install", "miko:home-update:later"], "The older home took Update, then Update later")
         _ = try await home("home-update", body: "")
         // Back on the computer's own updater, nothing is offered from afar: the line says the copy is updated at the
         // computer itself, and Update leaves. The phone reads this on its next poll, a few seconds later, and the row's

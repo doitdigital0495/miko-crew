@@ -2,20 +2,20 @@ import XCTest
 
 /// The talk-drafts part's steps on the first mate's computer's update (scripts/phone-test-plan.ts).
 extension PhoneJourney {
-    /// INF-14651's plan, part 2 (docs/ios.md, "Updating the computer"): the line under the message box and the
-    /// computer's row say "Version … is available. Checked 3h ago.", Check for updates sits beside Update and asks the
-    /// computer, a failed check keeps the known update, and Update confirms with counts in the open and the names in a
-    /// closed list (the captain: "this gigantic text blob is bad UX that needs improvement"), with 0, 1, 3 and 25 running tasks.
+    /// INF-14651's plan, part 2 (docs/ios.md, "Updating the computer"): Miko Crew offers a paired device no Check for
+    /// updates (docs/fork-brand.md), so the line under the message box and the computer's row say the version came from
+    /// the computer's own check, the row says to check there, and Update confirms with counts in the open and the names in
+    /// a closed list (the captain: "this gigantic text blob is bad UX that needs improvement"), with 0, 1, 3 and 25 running tasks.
     func homeUpdateChecks() async throws {
-        let available = "Version 0.7.2-alpha.590 is available. Checked 3h ago."
-        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600))
+        let available = "Version 0.7.2-alpha.590 is available, from Test Mac mini's own check every 4 hours."
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1))
         let line = app.staticTexts["home-update-line"]
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: line, timeout: 20),
                        .completed, app.debugDescription)
-        XCTAssertFalse(app.buttons["home-update-check"].exists, "Check for updates stays on the computer's row")
+        XCTAssertFalse(app.buttons["home-update-check"].exists, "The line under the message box offers no Check for updates")
         picture("home-update-line")
         for count in [0, 1, 3, 25] {
-            _ = try await home("home-update", body: homeUpdateFixture(tasks: count, checkedAgo: 3 * 3600))
+            _ = try await home("home-update", body: homeUpdateFixture(tasks: count))
             let update = app.buttons["home-update"]
             XCTAssertTrue(update.waitForPresence(timeout: 20), app.debugDescription)
             waitForSteadyTarget(update)
@@ -45,39 +45,17 @@ extension PhoneJourney {
             tapOnPhone(notNow, repeatDiscarded: false)
             XCTAssertTrue(confirm.waitForAbsence(timeout: 10), app.debugDescription)
         }
-        // Each round's Update checked first and the test home answered with a newer checkedAt, so the row starts from a
-        // fresh fixture checked 3h ago, which the phone's reads reach before Check is pressed.
-        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600))
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1))
         computerDetails(repeatDiscarded: false)
         let status = app.staticTexts["home-update-status"]
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: status, timeout: 20),
-                       .completed, app.debugDescription)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "\(available) To check now, use Test Mac mini."),
+                                             object: status, timeout: 20), .completed, app.debugDescription)
         for _ in 0..<6 where !status.isHittable { app.swipeUp() }
-        let check = app.buttons["home-update-check"]
-        XCTAssertTrue(check.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(check.label, "Check for updates")
+        XCTAssertFalse(app.buttons["home-update-check"].exists, "A paired device is offered no Check for updates")
         picture("home-update-row")
-        tapOnPhone(check, repeatDiscarded: false)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Version 0.7.2-alpha.590 is available. Checked just now."),
-                                             object: status, timeout: 20), .completed, app.debugDescription)
-        let checked = try await home("home-update-state", method: "GET")
-        XCTAssertEqual((checked["asks"] as? [String] ?? []).filter { $0 != "miko:home-update:status" }, ["miko:home-update:check"], "\(checked)")
-        picture("home-update-checked")
-        // The release source cannot be reached: the check's answer keeps the checkedAt the phone read, so it failed.
-        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600, checkFails: true))
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: status, timeout: 20),
-                       .completed, app.debugDescription)
-        tapOnPhone(check, repeatDiscarded: false)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
-                                                         "Updates could not be checked on Test Mac mini. Version 0.7.2-alpha.590 is still available."),
-                                             object: status, timeout: 20), .completed, app.debugDescription)
-        let asked = try await home("home-update-state", method: "GET")
-        XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("miko:home-update:check"), "\(asked)")
-        XCTAssertTrue(app.buttons["home-update"].exists, "A failed check keeps Update")
-        picture("home-update-check-failed")
         // The captain's choice on the saving line: while the computer saves work, the row counts the tasks it waits on
         // and keeps their names closed under Running tasks.
-        _ = try await home("home-update", body: homeUpdateFixture(tasks: 3, checkedAgo: 3 * 3600, saving: true))
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 3, saving: true))
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
                                                          "Saving work on Test Mac mini. Waiting for 3 running tasks to finish what they are running."),
                                              object: status, timeout: 20), .completed, app.debugDescription)
@@ -95,22 +73,19 @@ extension PhoneJourney {
 
     /// The computer's answer as src/shared/homeUpdate.ts shapes it: a newer version offered, `tasks` running tasks whose
     /// work finishes first, seven background jobs of two of them, and two computers that follow by themselves.
-    /// `checkFails` marks the release source unreachable (tests/helpers/phoneHome.ts).
     /// `saving` puts the computer at saving its crew's work, waiting on those tasks.
-    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false, saving: Bool = false) -> String {
+    func homeUpdateFixture(tasks count: Int, saving: Bool = false) -> String {
         let tasks = Array(Self.runningTasks().prefix(count))
         let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
-        var update: [String: Any] = [
+        let update: [String: Any] = [
             "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": saving ? "saving" : "offered",
             "waitingFor": saving ? tasks : [], "problem": NSNull(),
             "stops": ["tasks": tasks, "jobs": jobsBy.reduce(0) { $0 + ($1["jobs"] as? Int ?? 0) }, "jobsBy": jobsBy],
-            "checkedAt": ((Date().timeIntervalSince1970 - seconds) * 1000).rounded(),
             "followers": [
                 ["id": "device-macbook", "name": "MacBook Pro", "step": "same"],
                 ["id": "device-studio", "name": "Studio PC", "step": "away"],
             ],
         ]
-        if checkFails { update["checkFails"] = true }
         let data = try! JSONSerialization.data(withJSONObject: update)
         return String(decoding: data, as: UTF8.self)
     }
