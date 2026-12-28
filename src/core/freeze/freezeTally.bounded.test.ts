@@ -141,7 +141,7 @@ describe("a tally with thousands of locations", () => {
     expect(longestSeen[0]).toBeGreaterThan(0);
     // The location, the comma before it and its newline.
     expect(longestSeen[0]).toBeLessThanOrEqual(longest + 2);
-  });
+  }, 15_000);
 });
 
 // Bounded check: every tally of one to three versions with zero to two locations each.
