@@ -270,6 +270,10 @@ test("a paired window offers no Run over SSH for a step on the first mate's comp
     );
     const { card } = await showStep(view, row);
     await expect(card.getByRole("button", { name: /^I ran it myself/ })).toBeVisible();
+    // What the button reads, asserted first: a button not drawn yet would count 0 too.
+    const seen = await view.page.evaluate(() => window.mikocrew.devices.thisMac());
+    expect(seen).toMatchObject({ role: "view", contact: "in-reach" });
+    expect(seen).not.toHaveProperty("adminSteps");
     await expect(card.getByRole("button", { name: "Run over SSH" })).toHaveCount(0);
   } finally {
     try {
