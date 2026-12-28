@@ -152,7 +152,6 @@ const jobs = new JobManager({
 });
 const outcome = await jobs.run({ ownerId: "task", command: process.argv[2] ?? "", cwd: process.argv[3] ?? "." });
 writeFileSync(process.argv[4] ?? "", JSON.stringify({ outcome, job }));
-const outcome = await jobs.run({ ownerId: "task", command: process.argv[2] ?? "", cwd: process.argv[3] ?? "." });
 process.exit(0);
 `,
   );

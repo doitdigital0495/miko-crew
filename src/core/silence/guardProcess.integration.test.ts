@@ -48,13 +48,18 @@ afterAll(() => {
 });
 
 async function guarded(dataDir = scratchDir("miko-crew-guarded-"), speed = SPEED) {
-  const child = fork(built.server, [
-    built.guard,
-    dataDir,
-    String(speed),
-    new Date().toISOString(),
-    ...(POSIX ? [] : [taskScheduler(dataDir)]),
-  ]);
+  const child = fork(
+    built.server,
+    [
+      built.guard,
+      dataDir,
+      String(speed),
+      new Date().toISOString(),
+      ...(POSIX ? [] : [taskScheduler(dataDir)]),
+    ],
+    // On Windows the guard loads koffi as it runs, and its bundle sits outside the repository.
+    { env: { ...process.env, NODE_PATH: join(import.meta.dirname, "../../../node_modules") } },
+  );
   servers.push(child);
   const lines: { outcome: string; silentMs: number }[] = [];
   child.on("message", (message: { outcome?: string; silentMs?: number }) => {
