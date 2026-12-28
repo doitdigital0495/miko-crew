@@ -15,7 +15,7 @@ export const REVIEW_WINDOW_SUMMARY = "Read the tasks and conversation of the las
 export const REVIEW_WINDOW_READS =
   "infinitary-task-axi tasks --since 1; infinitary-task-axi conversation --since 1";
 
-const run = (command: string) => ({ calls: [{ name: "bash", args: { command } }] });
+const run = (command: string) => ({ calls: [{ name: "bash" as const, args: { command } }] });
 
 export const crewReviewWindow: Scenario =
   () =>
