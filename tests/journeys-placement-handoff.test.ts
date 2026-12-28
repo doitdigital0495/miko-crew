@@ -219,6 +219,49 @@ describe("the placement the branch check hands journeys.yml", () => {
     expect(fromList.macRunners).toContain("q-journeys");
   });
 
+  // The fork's first pull request after the upstream merge: actions/checkout holds a pull request as its merge
+  // commit and that commit's parents, so the chooser's repeat base, origin/main, named no commit there.
+  it("names a pull request's base as origin/main before the list job chooses", () => {
+    const steps = list?.steps ?? [];
+    const naming = steps.findIndex(
+      (step) => step.name === "Name the pull request's base as origin/main",
+    );
+    expect(naming).toBeGreaterThan(-1);
+    expect(naming).toBeLessThan(steps.findIndex((step) => step.id === "place"));
+    const repo = scratchDir("placement-pull-request-");
+    const git = (...args: string[]) => {
+      const result = spawnSync(
+        "git",
+        ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
+        {
+          cwd: repo,
+          env: hostEnv(),
+          encoding: "utf8",
+        },
+      );
+      expect(result.status, result.stderr).toBe(0);
+      return result.stdout.trim();
+    };
+    git("init", "--quiet", "--initial-branch=topic");
+    git("commit", "--quiet", "--allow-empty", "-m", "The base branch's tip");
+    const base = git("rev-parse", "HEAD");
+    git("switch", "--quiet", "--create", "change");
+    git("commit", "--quiet", "--allow-empty", "-m", "The pull request's change");
+    git("switch", "--quiet", "--detach", base);
+    git("merge", "--quiet", "--no-ff", "-m", "The pull request's merge commit", "change");
+    const run = spawnSync(
+      "bash",
+      ["--noprofile", "--norc", "-e", "-c", String(steps[naming]?.run)],
+      {
+        cwd: repo,
+        env: hostEnv(),
+        encoding: "utf8",
+      },
+    );
+    expect(run.status, run.stderr).toBe(0);
+    expect(git("rev-parse", "refs/remotes/origin/main")).toBe(base);
+  });
+
   it("starts no journey job from a failed chooser, and none for an empty side of a handed placement", () => {
     const starts = (id: string, contexts: Record<string, unknown>) =>
       workflowValue(journeys.jobs[id]?.if ?? "", contexts, status);
