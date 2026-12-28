@@ -261,7 +261,7 @@ Windows custody therefore protects the sealed files and mediates requests throug
 A desktop whose login opens the keyring keeps that store.
 A locked start leaves a request to move, not permission to open the keyring.
 Once it opens, the adapter seals and reads back every present slot under that flavor and custody name before publishing the whole directory by rename.
-The private, synced credential files live in `~/.local/share/infinitary-credentials/` outside the app data folder, so deleting the data folder does not reset custody.
+The private, synced credential files live in `~/.local/share/mikocrew-credentials/` outside the app data folder, so deleting the data folder does not reset custody.
 The keyring keeps a copy of the root, with the generation id for a recovered home but no authority head; its separate head item goes too.
 An interrupted retirement resumes on an open keyring, never by selecting that keyring again.
 Where no Secret Service exists or the libsecret client cannot load, the first write on an eligible TPM computer selects the seal alone.

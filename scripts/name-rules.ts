@@ -348,6 +348,19 @@ export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whol
     why: "a published release note's id or picture name, which the release notes list it by",
     until: "never",
   },
+  // The build drops the spaces and the variable names that the source rules for these two read.
+  {
+    file: /(^|\/)nativeSecrets-[^/]*\.js$/,
+    match: /(?<=UserName:")Infinitary(?=")/g,
+    why: "the account name of a saved Windows credential",
+    until: "hidden-names",
+  },
+  {
+    file: /(^|\/)readPolicy-[^/]*\.js$/,
+    match: /(?<=\.join\([\w$]{1,8},")Infinitary(?="\))/g,
+    why: "the folder an administrator's policy is read from",
+    until: "hidden-names",
+  },
   {
     file: /\.exe$/,
     match: /(?<=^InternalName )Infinitary$/g,

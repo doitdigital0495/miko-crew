@@ -65,6 +65,17 @@ describe("an unpacked app", () => {
     ]);
   });
 
+  // Lines the Linux package build wrote, which its old-name check refused.
+  it("allows the policy folder and credential name as the build writes them, only in their own chunks", () => {
+    const folderLine = 'const n=I.join(ke,"Infinitary"),s=t.ProgramData;';
+    const app = folder({
+      "out/main/chunks/readPolicy-CTu3yNI1.js": folderLine,
+      "out/main/chunks/nativeSecrets-BnsXzlmS.js": 'TargetAlias:null,UserName:"Infinitary"}',
+      "out/main/chunks/other-BnsXzlmS.js": folderLine,
+    });
+    expect(refused(app)).toEqual([`app/out/main/chunks/other-BnsXzlmS.js: ${folderLine}`]);
+  });
+
   it("allows the license files and the names an installed copy holds", () => {
     expect(
       refused(
