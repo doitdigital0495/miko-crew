@@ -74,10 +74,10 @@ class PhoneHomeUpdateTest {
         assertFalse(PhoneHomeUpdate.answered(current, null))
     }
 
-    /** A computer too old to answer a check says where the version came from and that checking from here waits for it. */
+    /** A computer too old to answer a check says where the version came from and where to check now. */
     @Test fun anOlderComputerSaysItChecksByItself() {
         assertEquals(
-            "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. Checking from here works once Mac mini runs a newer Miko Crew.",
+            "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. To check now, use Mac mini.",
             offered.status("Mac mini", checks = false, now = 0.0),
         )
     }

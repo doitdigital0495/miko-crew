@@ -437,7 +437,7 @@ class PanelsTabJourney : TalkJourney() {
     private fun verifyEscapeOnPanels() {
         panelsOverTheRecord()
         device.pressKeyCode(KeyEvent.KEYCODE_ESCAPE)
-        CardNodes.staysTrue(ESCAPE_STILL_MS, "Escape on Panels left Panels") { selected(PANELS_TAB) }
+        CardNodes.staysTrue(ESCAPE_STILL_MS, "Escape on Panels left Panels") { selected(panelsTabSelector()) }
         tab("tasks")
         requireWords(By.res("task-record-title"), "Check the phone connection", "Escape on Panels left the record open under Tasks")
     }
@@ -463,7 +463,7 @@ class PanelsTabJourney : TalkJourney() {
     private fun panelsOverTheRecord() {
         tab("home")
         tab("panels")
-        requireSoon("The tap opens Panels") { selected(PANELS_TAB) }
+        requireSoon("The tap opens Panels") { selected(panelsTabSelector()) }
         requireVisible(header("phone-tally"), "the tally's title")
         requireAbsent(By.res("task-record-title"), "Panels draws no record")
     }

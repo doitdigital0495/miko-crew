@@ -32,12 +32,12 @@
       "is": "the code Get the app shows"
     },
     {
-      "text": "https://getinfinitary.com/downloads/",
+      "text": "https://github.com/doitdigital0495/miko-crew/releases/",
       "read": "download",
       "is": "the downloads page"
     },
     {
-      "text": "https://getinfinitary.com/downloads",
+      "text": "https://github.com/doitdigital0495/miko-crew/releases",
       "read": "download",
       "is": "the downloads page without its last slash"
     },

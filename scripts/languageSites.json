@@ -1791,7 +1791,10 @@
         "on": [
           "en-XA home/card-action-feedback-accounts"
         ],
-        "issues": []
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
       },
       {
         "platform": "linux",
@@ -2248,7 +2251,10 @@
         "on": [
           "en-XA settings/subscriptions"
         ],
-        "issues": []
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
       }
     ]
   }
