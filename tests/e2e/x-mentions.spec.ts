@@ -76,7 +76,23 @@ if (!X_OFFERED)
       await untilFocused(runs);
       await typeInto(runs, x.notes.url, { insert: true });
       await pressKey(runs, "Enter");
-      await expect(form.locator("[data-integration-mcp-problem]")).toBeVisible({ timeout: 30_000 });
+      // X registers no app by itself, so the person's own is the only way on.
+      const problem = form.locator("[data-integration-mcp-problem]");
+      await expect(problem).toContainText(m.integrationsMcpNoRegistration({ name: X_NAME }), {
+        timeout: 30_000,
+      });
+      const ownApp = form.getByRole("button", { name: m.integrationsMcpOwnApp(), exact: true });
+      await pressKey(ownApp, "Enter");
+      const idField = form.getByLabel(m.integrationsMcpOwnAppId(), { exact: true });
+      await focusOn(idField);
+      await typeInto(idField, CLIENT_ID);
+      await pressKey(idField, "Enter");
+      // The split sign-in is refused, by the hosts it names.
+      const [page_, token] = [x.issuer, x.tokenAddress].map((url) => new URL(url).host);
+      await expect(problem).toContainText(
+        m.integrationsMcpOwnAppOtherSite({ name: X_NAME, page: page_ ?? "", token: token ?? "" }),
+        { timeout: 30_000 },
+      );
       await expect(tab.locator('[data-integration-row="mcp-x"]')).toHaveCount(0);
     } finally {
       await x.close();
