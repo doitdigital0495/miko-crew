@@ -415,11 +415,12 @@ export const isSealed = (path: string): boolean =>
 
 /**
  * The shown name where only its code form or an escaped space can stand:
- * Swift's module, a phone's process in its log, a file or folder, an object's
+ * Swift's module, an Android style, a phone's process in its log, a file or folder, an object's
  * key, a program's argument, a user agent and an address.
  */
 const SHOWN_AS_CODE: readonly RegExp[] = [
   /(?<=\bimport )Miko Crew\b/g,
+  /(?<=\bTheme\.)Miko Crew\b/g,
   /\bMiko Crew(?=\\?\[[\d\\(]|\|[a-z]+\)\\\[|\\?\/[A-Za-z0-9$<\\]|-universal|\.(app|exe|xcodeproj|xctest|ipa)\b)/g,
   /(?<=[{,] ?)Miko Crew(?=: ['"`{[(])/g,
   /(?<=\bGet-Process -Name )Miko Crew\b/g,

@@ -52,7 +52,7 @@ Each generator's `--check`, which `pnpm check` runs, refuses an Android file out
 - `scripts/generate-messages.ts` writes each catalog language's `strings.xml`, `res/xml/locales_config.xml`, the kit's `PhoneMessages.generated.kt` and its fills table ("Words").
 - `scripts/generate-phone-theme.ts` writes the app's `PhoneTheme.generated.kt` and `PhoneGlanceColors.generated.kt`, the kit's `PhoneColorThemes.generated.kt`, and `launch_background` in `res/values/colors.xml` and `res/values-night/colors.xml`, which Android draws before any Kotlin runs.
   The app's theme,
-  `Theme.Miko Crew` in `res/values/themes.xml`,
+  `Theme.MikoCrew` in `res/values/themes.xml`,
   gives it to the launch window and,
   from Android 12,
   to the splash screen behind the icon,

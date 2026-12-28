@@ -172,7 +172,7 @@ if (phase === "no-chip") {
   assert.equal((await keyring.read("authority-head")).kind, "absent");
   const copy = await keyring.read("root");
   assert(copy.kind === "value" && copiedRoot(dir, copy.bytes)?.root.equals(original.bytes));
-  const parent = join(homedir(), ".local", "share", "infinitary-credentials");
+  const parent = join(homedir(), ".local", "share", "mikocrew-credentials");
   const stores = await readdir(parent);
   const plainKeys = [original.bytes];
   for (const slot of standbySlots) {

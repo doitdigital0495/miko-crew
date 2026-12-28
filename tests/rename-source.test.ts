@@ -105,6 +105,12 @@ describe("the code names the script writes", () => {
   it("writes the joined form where a space cannot stand, and an escaped one in an address", () => {
     const places: [string, string, string][] = [
       ["@testable import Infinitary\n", "@testable import MikoCrew\n", "ios/a/b.swift"],
+      // The Android build refuses a resource name with a space in it.
+      [
+        '<style name="Theme.Infinitary.Panel">',
+        '<style name="Theme.MikoCrew.Panel">',
+        "android/app/src/main/res/values/themes.xml",
+      ],
       [
         "`Infinitary/<version>` as its User-Agent",
         "`MikoCrew/<version>` as its User-Agent",
@@ -276,10 +282,12 @@ describe("a whole checkout", () => {
       "ios/Tests/Cards.swift": "import XCTest\n@testable import Miko Crew\n",
       "docs/start.md":
         "[Write](mailto:a@b.co?subject=Miko Crew%20request) to a Miko Crew: its people read it.\n",
+      "res/themes.xml": '<style name="Theme.Miko Crew">\n',
     });
     expect(checkSource(root).map(({ path, line }) => `${path}:${line}`)).toEqual([
       "docs/start.md:1",
       "ios/Tests/Cards.swift:2",
+      "res/themes.xml:1",
     ]);
   });
 

@@ -103,6 +103,8 @@ export function newName(name: string, given: string, after: string, path: string
     // A phone's own process in its system log, and its program in the app's bundle.
     if (/^(\|[a-z]+\))?\\?\[[\d\\(]/.test(after) || /\.app\/$/.test(before)) return JOINED;
     if (/[?&][A-Za-z_]+=$/.test(before)) return IN_ADDRESS;
+    // An Android style, whose resource name takes no space.
+    if (/\bTheme\.$/.test(before)) return JOINED;
     // A Swift module, and an object's own key.
     if (/\bimport $/.test(before) || (/[{,] ?$/.test(before) && /^: ['"`{[(]/.test(after))) return JOINED;
     if (/^ requires @rpath\//.test(after)) return JOINED;
