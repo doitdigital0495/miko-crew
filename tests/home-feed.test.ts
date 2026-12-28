@@ -64,6 +64,7 @@ function buildBundle(version: string): Bundle {
     outDir: out,
     buildRun: { id: 50304474747, attempt: 1 },
     windowsChecks: "hosted",
+    savedDataChanges: [],
   });
   return new Map(readdirSync(out).map((name) => [name, readFileSync(join(out, name))]));
 }

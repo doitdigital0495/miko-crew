@@ -20,13 +20,19 @@ export type ModuleRunner = {
   close: () => Promise<void>;
 };
 
-/** `plugins` change what a module reads as it loads, such as the phone's marked words (`scripts/phone-word-marks.ts`). */
-export async function openModuleRunner(plugins: import("vite").PluginOption[] = []): Promise<ModuleRunner> {
+/**
+ * `plugins` change what a module reads as it loads, such as the phone's marked words (`scripts/phone-word-marks.ts`).
+ * `root` is the source to load from: this repository, or another version of it (`scripts/prove-go-back.ts`).
+ */
+export async function openModuleRunner(
+  plugins: import("vite").PluginOption[] = [],
+  root = REPO_ROOT,
+): Promise<ModuleRunner> {
   const { createServer, createServerModuleRunner } = await import("vite");
   const server = await createServer({
     plugins,
     configFile: false,
-    root: REPO_ROOT,
+    root,
     logLevel: "error",
     appType: "custom",
     // HMR-off still opens Vite's WebSocket listener; offline imports need
@@ -37,10 +43,10 @@ export async function openModuleRunner(plugins: import("vite").PluginOption[] = 
     optimizeDeps: { noDiscovery: true, entries: [] },
     resolve: {
       alias: {
-        "@core": join(REPO_ROOT, "src", "core"),
-        "@shared": join(REPO_ROOT, "src", "shared"),
+        "@core": join(root, "src", "core"),
+        "@shared": join(root, "src", "shared"),
         // The panel library a Tasks panel module reads (src/panels/now/rows.ts), for the phone's recorded readings.
-        "@mikocrew/ui": join(REPO_ROOT, "src", "renderer", "src", "design", "index.ts"),
+        "@mikocrew/ui": join(root, "src", "renderer", "src", "design", "index.ts"),
       },
     },
   });

@@ -9,7 +9,7 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ANDROID_PACKAGE,
@@ -30,6 +30,7 @@ import {
   type RunAnswer,
   readForkDraftProvenance,
   resolveForkRelease,
+  SAVED_DATA_GO_BACK_FILES,
   validateForkReleaseSource,
   validateForkVersion,
   verifyForkBundle,
@@ -67,6 +68,7 @@ function initFixtureRepo(options?: {
   addMigration?: boolean;
   bumpFormatRevision?: boolean;
   omitTooling?: boolean;
+  goBackFiles?: readonly string[];
 }) {
   const dir = scratchDir("fork-release-repo-");
   git(dir, ["init", "-b", "main"]);
@@ -120,6 +122,10 @@ function initFixtureRepo(options?: {
       join(dir, "src/core/storage/savedDataCompatibility.ts"),
       "export const PERSISTED_FORMAT_REVISION = 2;\n",
     );
+  }
+  for (const file of options?.goBackFiles ?? []) {
+    mkdirSync(dirname(join(dir, file)), { recursive: true });
+    writeFileSync(join(dir, file), "export {};\n");
   }
   git(dir, ["add", "."]);
   git(dir, ["commit", "-m", "fix(updates): point fork at its own release source"]);
@@ -183,6 +189,7 @@ describe("fork-release.yml workflow contract", () => {
       );
     const passed = {
       resolve: "success",
+      "go-back": "success",
       linux: "success",
       windows: "success",
       android: "success",
@@ -203,6 +210,13 @@ describe("fork-release.yml workflow contract", () => {
       expect(assembles({ ...passed, "windows-update": "failure" })).toBe(false);
       expect(assembles({ ...passed, windows: "failure", "windows-update": "skipped" })).toBe(false);
       expect(assembles({ ...passed, linux: "failure", "windows-update": "success" })).toBe(false);
+      // The proof of the way back gates it too: a release nobody can go back from is not cut.
+      expect(assembles({ ...passed, "go-back": "failure", "windows-update": "skipped" })).toBe(
+        false,
+      );
+      expect(assembles({ ...passed, "go-back": "skipped", "windows-update": "skipped" })).toBe(
+        false,
+      );
       // The Android release build and its checks gate the bundle as the Windows and Linux ones do.
       expect(assembles({ ...passed, android: "failure", "windows-update": "skipped" })).toBe(false);
       expect(
@@ -291,7 +305,7 @@ describe("fork-release.yml workflow contract", () => {
   });
 
   it("sets up Node 24 in every job that runs TypeScript scripts directly", () => {
-    for (const id of ["resolve", "notes", "assemble"]) {
+    for (const id of ["resolve", "notes", "go-back", "assemble"]) {
       const steps = workflow.jobs[id]?.steps ?? [];
       const setupNode = steps.find(
         (step) =>
@@ -335,6 +349,8 @@ describe("fork release guards and rollback resolution", () => {
     expect(isSavedDataSchemaPath("src/core/storage/knowledgeStore.ts")).toBe(true);
     expect(isSavedDataSchemaPath("src/core/storage/savedDataCompatibility.ts")).toBe(true);
     expect(isSavedDataSchemaPath("src/core/storage/cardMigrations.ts")).toBe(true);
+    // The upstream steps are kept one file each, with their SQL inside.
+    expect(isSavedDataSchemaPath("src/core/storage/migration-steps/upstream/010.ts")).toBe(true);
     expect(isSavedDataSchemaPath("src/core/storage/taskEventStore.ts")).toBe(false);
     expect(isSavedDataSchemaPath("src/core/storage/taskMigrations.test.ts")).toBe(false);
   });
@@ -379,6 +395,61 @@ describe("fork release guards and rollback resolution", () => {
     ).toThrow(
       /saved-data schema or migration files changed.*src\/core\/storage\/savedDataCompatibility\.ts/,
     );
+  });
+
+  // The goal: "a release with such changes can pass only when both exist and the captain said yes".
+  describe("a release that changes saved data", () => {
+    const build = (goBackFiles: readonly string[], savedDataYes?: string) => {
+      const { dir, head } = initFixtureRepo({ addMigration: true, goBackFiles });
+      return () =>
+        resolveForkRelease({
+          repo: dir,
+          version: "0.8.19-alpha.9010",
+          publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
+          commit: head,
+          savedDataYes,
+        });
+    };
+
+    it("passes with the owner's yes for exactly this version over this rollback target, and records what changed", () => {
+      const resolved = build(
+        SAVED_DATA_GO_BACK_FILES,
+        "0.8.19-alpha.9010 over 0.8.19-alpha.9008",
+      )();
+      expect(resolved.savedDataChanges).toEqual(["src/core/storage/migrations.ts"]);
+    });
+
+    it("refuses it without a yes, with a bare yes, and with one given for another release or rollback target", () => {
+      for (const yes of [
+        undefined,
+        "",
+        "yes",
+        "true",
+        "0.8.19-alpha.9010",
+        "0.8.19-alpha.9009 over 0.8.19-alpha.9008",
+        "0.8.19-alpha.9010 over 0.8.19-alpha.9006",
+      ]) {
+        expect(build(SAVED_DATA_GO_BACK_FILES, yes), String(yes)).toThrow(
+          /saved-data schema or migration files changed.*give saved_data_yes as "0\.8\.19-alpha\.9010 over 0\.8\.19-alpha\.9008"/,
+        );
+      }
+    });
+
+    it("refuses it even with the yes when the copy, the way back or its proof is not in the build commit", () => {
+      for (const missing of SAVED_DATA_GO_BACK_FILES) {
+        expect(
+          build(
+            SAVED_DATA_GO_BACK_FILES.filter((file) => file !== missing),
+            "0.8.19-alpha.9010 over 0.8.19-alpha.9008",
+          ),
+          missing,
+        ).toThrow(`has no tested copy and way back: missing ${missing}.`);
+      }
+    });
+
+    it("asks for files this repository holds", () => {
+      expect(SAVED_DATA_GO_BACK_FILES.filter((file) => !existsSync(file))).toEqual([]);
+    });
   });
 
   it("refuses commits not on main, pre-tooling commits, existing tags, and upstream release-source", () => {
@@ -629,7 +700,7 @@ const recordedDraft = (() => {
 })();
 const realSums = read("tests/fixtures/fork-release/SHA256SUMS-0.8.19-alpha.9001");
 
-// That build predates the Android app and the AppImage's place in a release. A build of today's workflow lists the
+// That build predates the Android app, the proof of going back and the AppImage's place in a release. A build of today's workflow lists the
 // app's jobs under the names the workflow and android.yml give them, and its draft holds both files, so each recorded
 // answer gains exactly those.
 const androidWorkflow = loadYamlFile(".github/workflows/android.yml") as {
@@ -642,7 +713,7 @@ const androidTrigger = String(forkWorkflow.jobs["android-checks"]?.with?.trigger
 const androidCall = String(forkWorkflow.jobs["android-checks"]?.name);
 const androidCalled = (job: string, contexts: Record<string, unknown> = {}) =>
   `${androidCall} / ${workflowString(androidWorkflow.jobs[job]?.name ?? "", { inputs: { trigger: androidTrigger }, ...contexts })}`;
-const androidJobs: JobAnswer[] = [
+const addedJobs: JobAnswer[] = [
   String(forkWorkflow.jobs.android?.name),
   String(forkWorkflow.jobs["android-update"]?.name),
   androidCalled("checks"),
@@ -652,8 +723,10 @@ const androidJobs: JobAnswer[] = [
     matrix: { number: 1 },
     needs: { request: { outputs: { count: "9" } } },
   }),
+  // Nor did that build prove the way back.
+  String(forkWorkflow.jobs["go-back"]?.name),
 ].map((name) => ({ name, status: "completed", conclusion: "success" }));
-const realBuild = { run: recordedBuild.run, jobs: [...recordedBuild.jobs, ...androidJobs] };
+const realBuild = { run: recordedBuild.run, jobs: [...recordedBuild.jobs, ...addedJobs] };
 const realDraft = {
   release: {
     ...recordedDraft.release,
@@ -885,7 +958,10 @@ describe("the publish gate on a draft's files", () => {
   // A bundle the real assembler makes, attached to a release shaped like the
   // real draft 487969788: GitHub's ids, with each file's digest as GitHub
   // reports it for these bytes.
-  const assembled = (releaseSource: Record<string, string> = BUILD_RELEASE_SOURCE) => {
+  const assembled = (
+    releaseSource: Record<string, string> = BUILD_RELEASE_SOURCE,
+    savedDataChanges: string[] = [],
+  ) => {
     const work = scratchDir("fork-draft-");
     const inputs = join(work, "inputs");
     const out = join(work, "out");
@@ -913,6 +989,7 @@ describe("the publish gate on a draft's files", () => {
       releaseSourcePath,
       buildRun: BUILD_RUN,
       windowsChecks: "hosted",
+      savedDataChanges,
     });
     const release: ReleaseAnswer = {
       ...realDraft.release,
@@ -1193,6 +1270,34 @@ describe("the publish gate on a draft's files", () => {
     );
   });
 
+  it("refuses to publish a build that changed saved data until the yes is given again, and one that does not say", () => {
+    const changed = assembled(BUILD_RELEASE_SOURCE, ["src/core/storage/migrations.ts"]);
+    const verify = (release: ReleaseAnswer, savedDataYes?: string) => () =>
+      verifyForkDraft({
+        dir: changed.out,
+        draft: findForkDraft({ releases: [release], version: FORK_VERSION }),
+        repository: FORK_REPOSITORY,
+        version: FORK_VERSION,
+        savedDataYes,
+      });
+    expect(verify(changed.release)).toThrow(
+      'give saved_data_yes as "0.8.19-alpha.9001 over 0.8.19-alpha.190"',
+    );
+    expect(verify(changed.release, "0.8.19-alpha.9002 over 0.8.19-alpha.190")).toThrow(
+      /^Refusing fork release/,
+    );
+    expect(verify(changed.release, "0.8.19-alpha.9001 over 0.8.19-alpha.190")().sourceCommit).toBe(
+      FORK_SOURCE,
+    );
+
+    const silent = rewriteManifest(changed.out, changed.release, (manifest) => {
+      delete manifest.savedDataChanges;
+    });
+    expect(verify(silent, "0.8.19-alpha.9001 over 0.8.19-alpha.190")).toThrow(
+      "does not say whether it changes saved data",
+    );
+  });
+
   it("reads the build run before it opens the downloads archive", () => {
     const { out, names, release } = assembled();
     const forged = rewriteManifest(out, release, (manifest) => {
@@ -1214,9 +1319,13 @@ describe("the publish gate on a draft's files", () => {
   // and logs each call, so a refusal is read from the calls it never made.
   describe("the publish job's own steps against a stand-in for GitHub", () => {
     type Step = { name?: string; run?: string };
-    const publishSteps = (
-      loadYamlFile(".github/workflows/fork-release.yml") as { jobs: { publish: { steps: Step[] } } }
-    ).jobs.publish.steps
+    const publishJob = (
+      loadYamlFile(".github/workflows/fork-release.yml") as {
+        jobs: { publish: { env: Record<string, string>; steps: Step[] } };
+      }
+    ).jobs.publish;
+    const publishEnv = publishJob.env;
+    const publishSteps = publishJob.steps
       .filter((step): step is Required<Step> => Boolean(step.run))
       // The summary step writes to a file only GitHub's runner provides.
       .filter((step) => step.name !== "Write run summary");
@@ -1230,10 +1339,16 @@ describe("the publish gate on a draft's files", () => {
       // The repository the run is in, and the release source the build was cut under.
       repository?: string;
       releaseSource?: Record<string, string>;
+      savedDataChanges?: string[];
+      // What the person starting the run typed into saved_data_yes.
+      savedDataYes?: string;
       tamper?: (out: string, names: ReturnType<typeof expectedAssetNames>) => void;
     }) => {
       const repository = options.repository ?? FORK_RELEASE_REPO;
-      const { out, names, release } = assembled(options.releaseSource ?? CURRENT_RELEASE_SOURCE);
+      const { out, names, release } = assembled(
+        options.releaseSource ?? CURRENT_RELEASE_SOURCE,
+        options.savedDataChanges,
+      );
       options.tamper?.(out, names);
       const stand = scratchDir("fork-stand-in-");
       const temp = scratchDir("fork-runner-temp-");
@@ -1311,6 +1426,9 @@ esac
         VERSION: FORK_VERSION,
         TAG: `v${FORK_VERSION}`,
         INPUT_COMMIT: "",
+        SAVED_DATA_YES: workflowString(publishEnv.SAVED_DATA_YES ?? "", {
+          inputs: { saved_data_yes: options.savedDataYes ?? "" },
+        }),
         TOOL: join(process.cwd(), "scripts/fork-release.ts"),
         GH_TOKEN: "stand-in",
         HOME: temp,
@@ -1375,6 +1493,20 @@ esac
       expect(run.patches).toEqual([
         `api -X PATCH repos/${FORK_RELEASE_REPO}/releases/487969788 -F draft=false`,
       ]);
+    });
+
+    it("publishes a build that changed saved data only when the run itself is given the yes", () => {
+      const savedDataChanges = ["src/core/storage/migrations.ts"];
+      const without = publishRun({ savedDataChanges });
+      expect(without.failedAt).toBe("Find the draft and read its build provenance");
+      expect(without.stderr).toContain("Refusing fork release: saved-data schema");
+      expect(without.patches).toEqual([]);
+      const given = publishRun({
+        savedDataChanges,
+        savedDataYes: "0.8.19-alpha.9001 over 0.8.19-alpha.190",
+      });
+      expect(given.failedAt).toBeNull();
+      expect(given.patches).toHaveLength(1);
     });
 
     it("refuses to publish from the former repository before calling GitHub", () => {
