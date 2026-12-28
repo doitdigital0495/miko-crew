@@ -79,6 +79,8 @@ export type BrowserNode = {
    * here that no node stands for may hold text someone typed.
    */
   namedBy?: readonly number[];
+  /** True on a node the click reading added for an element the tree leaves out (`applyClicks`). */
+  addedForClick?: boolean;
   /**
    * Whether the page itself has typed text in the element that the tree may
    * not give: in a field it leaves out, such as one the page does not draw, or
@@ -418,7 +420,10 @@ export function typedHidden(nodes: readonly BrowserNode[], refs?: RefBook): Type
 
   const byTarget = new Map<number, BrowserNode>();
   for (const node of nodes) {
-    if (node.target !== undefined && !byTarget.has(node.target)) byTarget.set(node.target, node);
+    // A node added for a click is none of the tree's: a name that came from its element
+    // still counts as taken from a part the tree leaves out, which may hold typed text.
+    if (node.target !== undefined && !node.addedForClick && !byTarget.has(node.target))
+      byTarget.set(node.target, node);
   }
   const sourcesOf = (node: BrowserNode): BrowserNode[] =>
     (node.namedBy ?? []).flatMap((target) => byTarget.get(target) ?? []);
