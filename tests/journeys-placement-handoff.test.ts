@@ -79,9 +79,9 @@ describe("the placement the branch check hands journeys.yml", () => {
     // The Linux observations step always leaves its folder and jobs file.
     mkdirSync(join(temp, "linux-journey-times"));
     writeFileSync(join(temp, "linux-journey-jobs.json"), "[]");
-    // The chooser reads which listed files the change edits against its repeat base, which the
-    // list job leaves at origin/main; CI's test checkout is one commit deep and holds no
-    // origin/main, so the comparison is HEAD itself, where no listed file reads as edited.
+    // The chooser reads which listed files the change edits against its repeat base; CI's test
+    // checkout is one commit deep and holds no origin/main, so the comparison is HEAD itself,
+    // where no listed file reads as edited.
     const inputs = {
       ...chooserInputs(list, { steps: { journeys: { outputs: listed } } }),
       "repeat-base": "HEAD",
@@ -219,47 +219,12 @@ describe("the placement the branch check hands journeys.yml", () => {
     expect(fromList.macRunners).toContain("q-journeys");
   });
 
-  // actions/checkout holds a pull request as its merge commit and that commit's parents, so origin/main,
-  // the chooser's repeat base, names no commit there until this step sets it.
-  it("names a pull request's base as origin/main before the list job chooses", () => {
-    const steps = list?.steps ?? [];
-    const naming = steps.findIndex(
-      (step) => step.name === "Name the pull request's base as origin/main",
-    );
-    expect(naming).toBeGreaterThan(-1);
-    expect(naming).toBeLessThan(steps.findIndex((step) => step.id === "place"));
-    const repo = scratchDir("placement-pull-request-");
-    const git = (...args: string[]) => {
-      const result = spawnSync(
-        "git",
-        ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
-        {
-          cwd: repo,
-          env: hostEnv(),
-          encoding: "utf8",
-        },
-      );
-      expect(result.status, result.stderr).toBe(0);
-      return result.stdout.trim();
-    };
-    git("init", "--quiet", "--initial-branch=topic");
-    git("commit", "--quiet", "--allow-empty", "-m", "The base branch's tip");
-    const base = git("rev-parse", "HEAD");
-    git("switch", "--quiet", "--create", "change");
-    git("commit", "--quiet", "--allow-empty", "-m", "The pull request's change");
-    git("switch", "--quiet", "--detach", base);
-    git("merge", "--quiet", "--no-ff", "-m", "The pull request's merge commit", "change");
-    const run = spawnSync(
-      "bash",
-      ["--noprofile", "--norc", "-e", "-c", String(steps[naming]?.run)],
-      {
-        cwd: repo,
-        env: hostEnv(),
-        encoding: "utf8",
-      },
-    );
-    expect(run.status, run.stderr).toBe(0);
-    expect(git("rev-parse", "refs/remotes/origin/main")).toBe(base);
+  // actions/checkout holds a pull request as its merge commit and that commit's parents, so the
+  // checkout has no origin/main, the chooser's default repeat base.
+  it("reads the list job's edited journeys against the measured base", () => {
+    const base = "4f1c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a";
+    const outputs = { ...listed, base };
+    expect(chooserInputs(list, { steps: { journeys: { outputs } } })["repeat-base"]).toBe(base);
   });
 
   it("starts no journey job from a failed chooser, and none for an empty side of a handed placement", () => {

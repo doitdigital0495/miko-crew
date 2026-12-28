@@ -1137,11 +1137,6 @@ jobs:
         id: windows-tests
         if: ${{ steps.base.outputs.batch == '' }}
         run: node scripts/unit-repeats.ts --reach --base "$CHANGE_BASE" --windows
-      # A pull request's checkout is its merge commit and its parents, with no
-      # origin/main, which the chooser reads edited journeys against.
-      - name: Name the pull request's base as origin/main
-        if: ${{ github.event_name == 'pull_request' && steps.journeys.outputs.hold != '' }}
-        run: git update-ref refs/remotes/origin/main HEAD^1
       # journeys.yml's own chooser's steps, on the list above, with the inputs
       # the `journeys` job's call passes it.
       - id: place
@@ -1152,6 +1147,9 @@ jobs:
           platforms: ${{ steps.journeys.outputs.platforms }}
           every-on-mac: ${{ steps.journeys.outputs.mac-once }}
           base: ${{ steps.journeys.outputs.base }}
+          # A pull request's checkout is its merge commit and its parents, with
+          # no origin/main, the input's default.
+          repeat-base: ${{ steps.journeys.outputs.base }}
           hosted-timings: ${{ !vars.LINUX_RUNNER && !fromJSON(vars.LINUX_QUEUES || '{}').journeys }}
 
   # The journeys the change's chooser lists, run beside the branch check's
