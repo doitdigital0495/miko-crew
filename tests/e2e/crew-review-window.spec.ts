@@ -13,10 +13,12 @@ import {
 
 /**
  * INF-16678's approved plan, part review-window-reads: a crewmate on commands reads a past
- * window's tasks with their token use and the captain's own conversation in it, from the
- * home's record, through `infinitary-task-axi tasks --since` and `conversation --since`, and
- * its served instructions name both reads. The app reads the shipped switch, which serves a
- * Pi crewmate commands, and the reads cross Pi's shell and the task command channel.
+ * window's tasks with their token use from the home's record, through
+ * `infinitary-task-axi tasks --since`, and its served instructions name that read. The captain's
+ * conversation is the first mate's alone here (docs/fork-brand.md, `CREW_READS_CONVERSATION`):
+ * the instructions name no read of it and `conversation --since` answers none of its words.
+ * The app reads the shipped switch, which serves a Pi crewmate commands, and the reads cross
+ * Pi's shell and the task command channel.
  */
 
 const TITLE = `review the hatch log ${REVIEW_WINDOW_MARKER}`;
@@ -28,7 +30,7 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a crewmate reads the last day's tasks and the captain's conversation through its commands", async () => {
+test("a crewmate reads the last day's tasks through its commands, never the captain's conversation", async () => {
   launched = await launchApp({
     withMockProvider: true,
     env: { INFINITARY_APP_TOOL_COMMANDS: "" },
@@ -60,15 +62,16 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   expect(crewmate.length).toBeGreaterThan(1);
   for (const body of crewmate) {
     expect(servedInstructions(body)).toContain(
-      "infinitary-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use; infinitary-task-axi conversation reads the captain's own messages and card answers in such a window",
+      "infinitary-task-axi tasks reads the backlog, and with since and until a past window's tasks with their decisions and token use.",
     );
+    expect(servedInstructions(body)).not.toContain("infinitary-task-axi conversation");
   }
   // The reads' answer, as the crewmate's next request carries it back.
   const answer = crewmate
     .flatMap((body) => providerMessages(body))
     .filter((message) => message.role === "tool")
     .map((message) => message.text)
-    .find((text) => text.includes("rounds"));
+    .find((text) => text.includes("matching:"));
   expect(answer).toBeDefined();
   await test.info().attach("Review window answer", {
     body: `$ ${REVIEW_WINDOW_READS}\n${answer}\n`,
@@ -83,8 +86,7 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   expect(firstMateInput).toBeGreaterThan(0);
   expect(firstMateInput % MOCK_USAGE.prompt_tokens).toBe(0);
   expect(answer).toContain("by_model");
-  // The conversation window: the captain's own typed message, never the first mate's reply.
-  // Its rounds print as a TOON table, one row of id, at, kind and words each.
-  expect(answer).toMatch(/rounds\[\d+\]\{id,at,kind,words\}:/);
-  expect(answer).toContain(`,message,"${typed}"`);
+  // The conversation read would print its rounds as a TOON table; none reaches the crewmate.
+  expect(answer).not.toMatch(/rounds\[\d+\]\{id,at,kind,words\}:/);
+  expect(answer).not.toContain(`,message,"${typed}"`);
 });
