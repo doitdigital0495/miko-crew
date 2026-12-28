@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 
 import { join } from "node:path";
 import { _electron as electron, expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
-import { SOURCE_RUN_COPY_DIR } from "../../src/core/storage/sourceRunCopy";
+import { SOURCE_RUN_COPY_DIR } from "../../src/core/storage/recordCopy";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { DEV_USER_DATA_FOLDER, RELEASE_USER_DATA_FOLDER } from "../../src/shared/userDataFolders";

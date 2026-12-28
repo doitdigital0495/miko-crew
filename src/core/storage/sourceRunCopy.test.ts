@@ -13,8 +13,9 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { DATABASE_VERSION, openDatabase, readDatabaseSnapshot } from "./db";
 import { KnowledgeStore } from "./knowledgeStore";
+import { noteUpdateFinished, readRecordCopy, SOURCE_RUN_COPY_DIR } from "./recordCopy";
 import { recordPersistedFormat } from "./savedDataCompatibility";
-import { formatChangeDue, keepRecordBeforeSourceRun, SOURCE_RUN_COPY_DIR } from "./sourceRunCopy";
+import { formatChangeDue, keepRecordBeforeSourceRun } from "./sourceRunCopy";
 
 /** A data folder the installed app left: its record with one task in it. */
 function installedFolder(): string {
@@ -121,6 +122,17 @@ describe("the copy a run from source keeps before it opens the person's record",
     expect(formatChangeDue(dir)).toBe(false);
     expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBeNull();
     expect(appliedIn(join(dir, SOURCE_RUN_COPY_DIR))).toBe(DATABASE_VERSION - 1);
+  });
+
+  // The same answer, over two builds: a start that got through ends the first change.
+  it("copies again for the next change once a start got through the last one", async () => {
+    const dir = scratchDir("infinitary-source-copy-next-");
+    openDatabase(dir, DATABASE_VERSION - 2).close();
+    const kept = (await keepRecordBeforeSourceRun(dir, copyFileSync)) as string;
+    openDatabase(dir, DATABASE_VERSION - 1).close();
+    await noteUpdateFinished(dir);
+    expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBe(kept);
+    expect(readRecordCopy(kept)?.from.database).toBe(DATABASE_VERSION - 1);
   });
 
   // The review of the copy-again rule (NEW-A): a record nothing will migrate,

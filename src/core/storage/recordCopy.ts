@@ -21,6 +21,8 @@ import { isNoRoom, PERSISTED_FORMAT_REVISION, RecordCopyError } from "./savedDat
 
 /** Where an installed update's copy sits, inside the data folder. */
 export const UPDATE_COPY_DIR = "before-update";
+/** Where a run from source keeps its own (./sourceRunCopy.ts). */
+export const SOURCE_RUN_COPY_DIR = "before-source-run";
 
 /** Names what the copy holds; written last, so a folder without it is no copy. */
 export const COPY_MANIFEST = "copy.json";
@@ -329,9 +331,15 @@ export async function keepRecordBeforeUpdate(
   return keepRecordCopy(dataDir, UPDATE_COPY_DIR, now, options);
 }
 
-/** Notes, once a start got all the way through, that the update the copy in `dir` precedes is done. */
-export async function noteUpdateFinished(dataDir: string, dir = UPDATE_COPY_DIR): Promise<void> {
-  const kept = join(dataDir, dir);
-  if (!readRecordCopy(kept) || existsSync(join(kept, UPDATE_FINISHED))) return;
-  await writeFile(join(kept, UPDATE_FINISHED), "", { mode: 0o600 });
+/**
+ * Notes, once a start got all the way through, that the update each kept copy
+ * precedes is done. Both copies, since either way of running may finish what
+ * the other began.
+ */
+export async function noteUpdateFinished(dataDir: string): Promise<void> {
+  for (const dir of [UPDATE_COPY_DIR, SOURCE_RUN_COPY_DIR]) {
+    const kept = join(dataDir, dir);
+    if (!readRecordCopy(kept) || existsSync(join(kept, UPDATE_FINISHED))) continue;
+    await writeFile(join(kept, UPDATE_FINISHED), "", { mode: 0o600 });
+  }
 }

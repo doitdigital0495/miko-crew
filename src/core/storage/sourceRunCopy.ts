@@ -6,6 +6,7 @@ import {
   keepRecordCopy,
   type RecordVersions,
   recordVersions,
+  SOURCE_RUN_COPY_DIR,
 } from "./recordCopy";
 
 /**
@@ -18,7 +19,6 @@ import {
  * record is saved (`formatChangeDue`), so the copy is always the record as it
  * stood just before the newest such change.
  */
-export const SOURCE_RUN_COPY_DIR = "before-source-run";
 
 /**
  * Whether this build would change how the record in `dataDir` is saved

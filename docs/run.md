@@ -238,6 +238,12 @@ The environment is explicitly a snapshot **when the command started**, not a liv
 The status command itself never queries the Keychain or creates a display, so an SSH reader does not substitute its own session's capabilities for the command's.
 `src/main/runStatus.ts` owns the command's output; `src/main/runCommand.ts` remains the one writer of its marker and stop record.
 
+## Going back by command
+
+`<app> go-back` says what going back to the record kept before the last update leaves out, and `<app> go-back yes` does it (`docs/saved-data/before-update-copy.md`, "Going back").
+It finds the data folder as `run` does, takes its lock, starts no core and works on Linux without a display.
+It exits 0 when it answered or went back, 1 with the reason when nothing was put back, and 2 with the usage for any other word.
+
 ## A link by command
 
 `<app> link` prints a one-use link another computer's Miko Crew joins with at its first launch, and `<app> link --phone` prints a code the phone app scans, with the same link under it (INF-1228's approved plan, piece 3).

@@ -36,6 +36,11 @@
       "name": "reset",
       "path": "src/main/reset",
       "about": "Runs Reset Miko Crew from Settings, the screens shown when it cannot open and its command, and finishes it at the next start"
+    },
+    {
+      "name": "goBack",
+      "path": "src/main/goBack",
+      "about": "The command that puts back the saved record kept before the last update"
     }
   ],
   "outside": [
@@ -207,6 +212,11 @@
       "from": "ipc",
       "to": "the system",
       "why": "opens Screen Sharing on the first mate’s Mac through its address"
+    },
+    {
+      "from": "goBack",
+      "to": "core",
+      "why": "reads the copy before the update and puts it back"
     }
   ],
   "machines": [
