@@ -262,12 +262,9 @@ describe("going back to the copy kept before an update", () => {
     return { dir, before };
   }
 
-  it("finishes after an end at any step, and never leaves the record missing", async () => {
-    for (const at of [
-      "saved-data-format.json",
-      join("knowledge", KNOWLEDGE_DB_FILE),
-      "firstmate.db",
-    ]) {
+  it.each(["saved-data-format.json", join("knowledge", KNOWLEDGE_DB_FILE), "firstmate.db"])(
+    "finishes after an end just before %s goes back, and never leaves the record missing",
+    async (at) => {
       const { dir, before } = await updatedFolder();
       await expect(
         goBack(dir, {
@@ -280,8 +277,8 @@ describe("going back to the copy kept before an update", () => {
       // The newer version's next start finishes it before it reads the record.
       expect((await finishGoBack(dir))?.newer).toContain(NEWER_RECORD_PREFIX);
       expect(recordOf(dir)).toEqual(before);
-    }
-  });
+    },
+  );
 
   it("changes nothing when the copy is damaged or the disk is full", async () => {
     const { dir } = await updatedFolder();
@@ -296,8 +293,11 @@ describe("going back to the copy kept before an update", () => {
     expect(bytesOf(dir)).toEqual(damaged);
   });
 
-  it("offers nothing with no copy, and nothing over work the previous version did since", async () => {
-    expect(goBackPlan(previousFolder()).kind).toBe("none");
+  it("offers nothing with no copy", async () => {
+    expect((await goBackPlan(previousFolder())).kind).toBe("none");
+  });
+
+  it("offers nothing over work the previous version did since", async () => {
     const { dir } = await updatedFolder();
     await goBack(dir);
     addTask(dir, "older-again", "Done under the previous version again", PREVIOUS);

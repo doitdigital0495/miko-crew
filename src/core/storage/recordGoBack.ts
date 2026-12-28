@@ -1,11 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
-import { link, mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { link, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import {
   type CopyOneFile,
   changeDue,
   copyFiles,
+  exists,
   FORMAT_MARKER,
   fileKey,
   folderToDisk,
@@ -63,19 +63,19 @@ export type GoBackOptions = {
   step?: (file: string) => void;
 };
 
-export function goBackPlan(dataDir: string): GoBackPlan {
-  const copy = readRecordCopy(join(dataDir, UPDATE_COPY_DIR));
+export async function goBackPlan(dataDir: string): Promise<GoBackPlan> {
+  const copy = await readRecordCopy(join(dataDir, UPDATE_COPY_DIR));
   if (!copy) return { kind: "none" };
-  const now = recordVersions(dataDir);
+  const now = await recordVersions(dataDir);
   // A record that is gone or cannot be read is a reason to put the copy back.
   if (now && !changeDue(copy.from, now)) return { kind: "already" };
   return { kind: "ready", copy };
 }
 
-function readReady(dataDir: string): z.infer<typeof readySchema> | null {
+async function readReady(dataDir: string): Promise<z.infer<typeof readySchema> | null> {
   try {
     return readySchema.parse(
-      JSON.parse(readFileSync(join(dataDir, STAGED_DIR, READY_FILE), "utf8")),
+      JSON.parse(await readFile(join(dataDir, STAGED_DIR, READY_FILE), "utf8")),
     );
   } catch {
     return null;
@@ -88,7 +88,7 @@ async function setAside(dataDir: string, name: string, options: GoBackOptions): 
   await mkdir(partial, { recursive: true, mode: 0o700 });
   for (const file of RECORD_FILES) {
     const from = join(dataDir, file);
-    if (!existsSync(from)) continue;
+    if (!(await exists(from))) continue;
     await mkdir(dirname(join(partial, file)), { recursive: true, mode: 0o700 });
     try {
       await link(from, join(partial, file));
@@ -109,8 +109,8 @@ export async function finishGoBack(
   step: (file: string) => void = () => {},
 ): Promise<{ madeAt: string; newer: string } | null> {
   const staged = join(dataDir, STAGED_DIR);
-  if (!existsSync(staged)) return null;
-  const ready = readReady(dataDir);
+  if (!(await exists(staged))) return null;
+  const ready = await readReady(dataDir);
   if (!ready) {
     await rm(staged, { recursive: true, force: true });
     return null;
@@ -118,7 +118,7 @@ export async function finishGoBack(
   // The main database last: until it is back, the previous version still refuses
   // the record, so it never writes to one that is half put back.
   for (const file of [FORMAT_MARKER, ...RECORD_DATABASES.toReversed()]) {
-    const back = existsSync(join(staged, file));
+    const back = await exists(join(staged, file));
     if (!back && ready.files.includes(manifestPath(file))) continue;
     const live = join(dataDir, file);
     step(file);
@@ -127,7 +127,7 @@ export async function finishGoBack(
     await rm(`${live}-shm`, { force: true });
     if (back) await rename(join(staged, file), live);
     else await rm(live, { force: true });
-    if (existsSync(dirname(live))) await folderToDisk(dirname(live));
+    if (await exists(dirname(live))) await folderToDisk(dirname(live));
   }
   await rm(staged, { recursive: true, force: true });
   return { madeAt: ready.madeAt, newer: join(dataDir, ready.newer) };
@@ -137,7 +137,7 @@ export async function finishGoBack(
 export async function goBack(dataDir: string, options: GoBackOptions = {}): Promise<WentBack> {
   const finished = await finishGoBack(dataDir, options.step);
   if (finished) return { kind: "done", ...finished };
-  const plan = goBackPlan(dataDir);
+  const plan = await goBackPlan(dataDir);
   if (plan.kind !== "ready") return plan;
   const { copy } = plan;
   const staged = join(dataDir, STAGED_DIR);
@@ -148,7 +148,7 @@ export async function goBack(dataDir: string, options: GoBackOptions = {}): Prom
     await copyFiles(join(dataDir, UPDATE_COPY_DIR), staged, files, options);
     for (const { path, sha256: expected } of copy.files) {
       const file = join(staged, fileKey(path) ?? path);
-      if (!existsSync(file) || (await sha256(file)) !== expected) {
+      if (!(await exists(file)) || (await sha256(file)) !== expected) {
         await rm(staged, { recursive: true, force: true });
         return { kind: "damaged" };
       }

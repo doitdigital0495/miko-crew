@@ -28,7 +28,7 @@ export type GoBackSeams = {
   /** Takes the folder's own lock; false while Miko Crew runs on it. */
   holdFolder: () => boolean;
   releaseFolder: () => void;
-  plan: () => GoBackPlan;
+  plan: () => Promise<GoBackPlan>;
   goBack: () => Promise<WentBack>;
 };
 
@@ -42,7 +42,7 @@ export async function answerGoBackCommand(
   if (!seams.holdFolder()) return refuse(m.recordGoBackRunning());
   try {
     if (!sure) {
-      const plan = seams.plan();
+      const plan = await seams.plan();
       if (plan.kind !== "ready") return refuse(notDone(plan.kind));
       const date = formatDateTime(new Date(plan.copy.madeAt));
       return {

@@ -28,6 +28,7 @@ export class RecordCopyError extends Error {
     cause?: unknown,
   ) {
     super(
+      // i18n-exempt: an error's own text for the log; dataFolderRefusal.ts words what a person reads
       reason === "room"
         ? "no room to copy the saved record"
         : `the saved record could not be copied: ${cause instanceof Error ? cause.message : String(cause)}`,

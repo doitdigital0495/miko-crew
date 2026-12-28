@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { constants, createReadStream, existsSync, readFileSync, statSync } from "node:fs";
-import { copyFile, mkdir, open, rename, rm, writeFile } from "node:fs/promises";
+import { constants, createReadStream } from "node:fs";
+import { copyFile, mkdir, open, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import Database from "better-sqlite3";
@@ -58,7 +58,7 @@ const manifestSchema = z.strictObject({
   files: z
     .array(
       z.strictObject({
-        path: z.string().refine((path) => fileKey(path) !== undefined, "not a record file"),
+        path: z.string().refine((path) => fileKey(path) !== undefined),
         size: z.number().int().nonnegative(),
         sha256: z.string().regex(/^[0-9a-f]{64}$/),
       }),
@@ -83,9 +83,14 @@ export const NEWEST_VERSIONS: RecordVersions = {
   format: PERSISTED_FORMAT_REVISION,
 };
 
-function formatRevision(dataDir: string): number {
+/** The record is large and a start has a window to paint, so no file call here waits on the main thread. */
+export async function exists(path: string): Promise<boolean> {
+  return (await stat(path).catch(() => null)) !== null;
+}
+
+async function formatRevision(dataDir: string): Promise<number> {
   try {
-    const marker = JSON.parse(readFileSync(join(dataDir, FORMAT_MARKER), "utf8")) as {
+    const marker = JSON.parse(await readFile(join(dataDir, FORMAT_MARKER), "utf8")) as {
       revision?: unknown;
     };
     return Number.isInteger(marker.revision) ? (marker.revision as number) : 1;
@@ -96,26 +101,30 @@ function formatRevision(dataDir: string): number {
 }
 
 /** How many migrations a database has had; null when it is absent or cannot be read. */
-function migrationsHad(path: string): number | null {
-  if (!existsSync(path)) return null;
+async function migrationsHad(path: string): Promise<number | null> {
+  if (!(await exists(path))) return null;
   try {
     return appliedMigrations(path).size;
   } catch (error) {
-    if (isNoRoom(error)) throw noRoom(dirname(path), sizeOf(path));
+    if (isNoRoom(error)) throw noRoom(dirname(path), await sizeOf(path));
     return null;
   }
 }
 
 /** What the record in `dataDir` has had; null when it holds no record yet. */
-export function recordVersions(
+export async function recordVersions(
   dataDir: string,
-  database = migrationsHad(join(dataDir, RECORD_DATABASES[0])),
-): RecordVersions | null {
+  databaseHad?: number | null,
+): Promise<RecordVersions | null> {
+  const database =
+    databaseHad === undefined
+      ? await migrationsHad(join(dataDir, RECORD_DATABASES[0]))
+      : databaseHad;
   if (!database) return null;
   return {
     database,
-    knowledge: migrationsHad(join(dataDir, RECORD_DATABASES[1])),
-    format: formatRevision(dataDir),
+    knowledge: await migrationsHad(join(dataDir, RECORD_DATABASES[1])),
+    format: await formatRevision(dataDir),
   };
 }
 
@@ -129,9 +138,9 @@ export function changeDue(now: RecordVersions, to: RecordVersions = NEWEST_VERSI
 }
 
 /** The copy kept in `kept`, or null when there is none that names what it holds. */
-export function readRecordCopy(kept: string): RecordCopy | null {
+export async function readRecordCopy(kept: string): Promise<RecordCopy | null> {
   try {
-    return manifestSchema.parse(JSON.parse(readFileSync(join(kept, COPY_MANIFEST), "utf8")));
+    return manifestSchema.parse(JSON.parse(await readFile(join(kept, COPY_MANIFEST), "utf8")));
   } catch {
     return null;
   }
@@ -143,9 +152,9 @@ export function readRecordCopy(kept: string): RecordCopy | null {
  * ends between two leaves a record no version was meant to open: that record
  * must never replace the copy.
  */
-function partWay(kept: string, now: RecordVersions): boolean {
-  const copy = readRecordCopy(kept);
-  if (!copy || existsSync(join(kept, UPDATE_FINISHED))) return false;
+async function partWay(kept: string, now: RecordVersions): Promise<boolean> {
+  const copy = await readRecordCopy(kept);
+  if (!copy || (await exists(join(kept, UPDATE_FINISHED)))) return false;
   return changeDue(copy.from, now);
 }
 
@@ -162,8 +171,14 @@ export type KeepOptions = {
   free?: (dir: string) => number;
 };
 
-function sizeOf(path: string): number {
-  return statSync(path, { throwIfNoEntry: false })?.size ?? 0;
+async function sizeOf(path: string): Promise<number> {
+  return (await stat(path).catch(() => null))?.size ?? 0;
+}
+
+async function sizeOfAll(dir: string, files: readonly string[]): Promise<number> {
+  let bytes = 0;
+  for (const file of files) bytes += await sizeOf(join(dir, file));
+  return bytes;
 }
 
 function noRoom(dir: string, bytes: number, free = freeBytes): RecordCopyError {
@@ -219,11 +234,11 @@ export async function copyFiles(
   files: readonly string[],
   options: Pick<KeepOptions, "copy" | "free"> = {},
 ): Promise<void> {
-  const present = files.filter((file) => existsSync(join(fromDir, file)));
-  const bytes = present.reduce((sum, file) => sum + sizeOf(join(fromDir, file)), 0);
+  const bytes = await sizeOfAll(fromDir, files);
   let asked = false;
-  for (const file of present) {
+  for (const file of files) {
     const from = join(fromDir, file);
+    if (!(await exists(from))) continue;
     const to = join(toDir, file);
     await mkdir(dirname(to), { recursive: true, mode: 0o700 });
     if (!options.copy && (await cloned(from, to))) continue;
@@ -240,8 +255,8 @@ export async function copyFiles(
 }
 
 /** Puts a database's write-ahead log into it, so the copy is one file that one rename puts back. */
-function foldLog(path: string): void {
-  if (!existsSync(path)) return;
+async function foldLog(path: string): Promise<void> {
+  if (!(await exists(path))) return;
   const db = new Database(path, { fileMustExist: true });
   try {
     db.pragma("wal_checkpoint(TRUNCATE)");
@@ -268,20 +283,20 @@ export async function keepRecordCopy(
   const older = `${kept}.older`;
   try {
     // An end between the two renames below left the older copy under this name.
-    if (!existsSync(kept) && existsSync(older)) await rename(older, kept);
+    if (!(await exists(kept)) && (await exists(older))) await rename(older, kept);
     await rm(partial, { recursive: true, force: true });
-    if (partWay(kept, from)) return kept;
+    if (await partWay(kept, from)) return kept;
     await mkdir(partial, { recursive: true, mode: 0o700 });
     await copyFiles(dataDir, partial, RECORD_FILES, options);
     const files: RecordCopy["files"] = [];
-    for (const database of RECORD_DATABASES) foldLog(join(partial, database));
+    for (const database of RECORD_DATABASES) await foldLog(join(partial, database));
     for (const file of [...RECORD_DATABASES, FORMAT_MARKER]) {
       const path = join(partial, file);
-      if (!existsSync(path)) continue;
+      if (!(await exists(path))) continue;
       await toDisk(path);
       files.push({
         path: manifestPath(file),
-        size: sizeOf(path),
+        size: await sizeOf(path),
         sha256: await sha256(path),
       });
     }
@@ -299,7 +314,7 @@ export async function keepRecordCopy(
     await toDisk(join(partial, COPY_MANIFEST));
     await folderToDisk(partial);
     await rm(older, { recursive: true, force: true });
-    if (existsSync(kept)) await rename(kept, older);
+    if (await exists(kept)) await rename(kept, older);
     await rename(partial, kept);
     await folderToDisk(dataDir);
     await rm(older, { recursive: true, force: true });
@@ -309,8 +324,7 @@ export async function keepRecordCopy(
     await rm(partial, { recursive: true, force: true }).catch(() => {});
     if (error instanceof RecordCopyError) throw error;
     if (isNoRoom(error)) {
-      const bytes = RECORD_FILES.reduce((sum, file) => sum + sizeOf(join(dataDir, file)), 0);
-      throw noRoom(dataDir, bytes, options.free);
+      throw noRoom(dataDir, await sizeOfAll(dataDir, RECORD_FILES), options.free);
     }
     throw new RecordCopyError("failed", undefined, error);
   }
@@ -326,7 +340,7 @@ export async function keepRecordBeforeUpdate(
   databaseHad: number | null,
   options: KeepOptions,
 ): Promise<string | null> {
-  const now = recordVersions(dataDir, databaseHad);
+  const now = await recordVersions(dataDir, databaseHad);
   if (!now || !changeDue(now)) return null;
   return keepRecordCopy(dataDir, UPDATE_COPY_DIR, now, options);
 }
@@ -339,7 +353,7 @@ export async function keepRecordBeforeUpdate(
 export async function noteUpdateFinished(dataDir: string): Promise<void> {
   for (const dir of [UPDATE_COPY_DIR, SOURCE_RUN_COPY_DIR]) {
     const kept = join(dataDir, dir);
-    if (!readRecordCopy(kept) || existsSync(join(kept, UPDATE_FINISHED))) continue;
+    if (!(await readRecordCopy(kept)) || (await exists(join(kept, UPDATE_FINISHED)))) continue;
     await writeFile(join(kept, UPDATE_FINISHED), "", { mode: 0o600 });
   }
 }

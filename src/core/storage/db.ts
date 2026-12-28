@@ -184,9 +184,11 @@ export function appliedMigrations(path: string): Set<number> {
 
 function migrationsIn(db: AppDatabase): Set<number> {
   const hasHistory = db
+    // i18n-exempt: SQL, never shown
     .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'")
     .get();
   if (!hasHistory) return new Set();
+  // i18n-exempt: SQL, never shown
   const rows = db.prepare("SELECT version FROM schema_migrations").all() as { version: number }[];
   return new Set(rows.map((row) => row.version));
 }

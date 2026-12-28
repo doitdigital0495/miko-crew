@@ -102,7 +102,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     const dir = scratchDir("infinitary-source-copy-older-");
     // A record an installed build one migration behind this one left.
     openDatabase(dir, DATABASE_VERSION - 1).close();
-    expect(formatChangeDue(dir)).toBe(true);
+    expect(await formatChangeDue(dir)).toBe(true);
     const appliedIn = (folder: string) =>
       readDatabaseSnapshot(
         join(folder, "firstmate.db"),
@@ -119,7 +119,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     // Once this build opened and migrated it, the next start keeps no new copy,
     // and the kept one is still the record from just before the migration.
     openDatabase(dir).close();
-    expect(formatChangeDue(dir)).toBe(false);
+    expect(await formatChangeDue(dir)).toBe(false);
     expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBeNull();
     expect(appliedIn(join(dir, SOURCE_RUN_COPY_DIR))).toBe(DATABASE_VERSION - 1);
   });
@@ -132,7 +132,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     openDatabase(dir, DATABASE_VERSION - 1).close();
     await noteUpdateFinished(dir);
     expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBe(kept);
-    expect(readRecordCopy(kept)?.from.database).toBe(DATABASE_VERSION - 1);
+    expect((await readRecordCopy(kept))?.from.database).toBe(DATABASE_VERSION - 1);
   });
 
   // The review of the copy-again rule (NEW-A): a record nothing will migrate,
@@ -143,7 +143,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     const good = readFileSync(join(kept, "firstmate.db"));
     writeFileSync(join(dir, "firstmate.db"), "not a database");
     rmSync(join(dir, "firstmate.db-wal"), { force: true });
-    expect(formatChangeDue(dir)).toBe(false);
+    expect(await formatChangeDue(dir)).toBe(false);
     expect(await keepRecordBeforeSourceRun(dir, copyFileSync)).toBeNull();
     expect(readFileSync(join(kept, "firstmate.db")).equals(good)).toBe(true);
   });

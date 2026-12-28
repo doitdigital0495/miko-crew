@@ -27,7 +27,7 @@ function seams(overrides: Partial<GoBackSeams> = {}) {
   const base: GoBackSeams = {
     holdFolder: () => steps.push("hold") > 0,
     releaseFolder: () => steps.push("release"),
-    plan: () => plan,
+    plan: async () => plan,
     goBack: async (): Promise<WentBack> => {
       steps.push("go back");
       return { kind: "done", madeAt: MADE_AT, newer: "/data/after-update-1" };

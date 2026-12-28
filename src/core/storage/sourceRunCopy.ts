@@ -1,8 +1,8 @@
-import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   type CopyOneFile,
   changeDue,
+  exists,
   keepRecordCopy,
   type RecordVersions,
   recordVersions,
@@ -28,12 +28,12 @@ import {
  * the knowledge collection refuse it and never migrate it, so the kept copy
  * stays the last good one.
  */
-export function formatChangeDue(dataDir: string): boolean {
-  return due(dataDir, recordVersions(dataDir));
+export async function formatChangeDue(dataDir: string): Promise<boolean> {
+  return due(dataDir, await recordVersions(dataDir));
 }
 
-function due(dataDir: string, now: RecordVersions | null): boolean {
-  if (!existsSync(join(dataDir, "saved-data-format.json"))) return true;
+async function due(dataDir: string, now: RecordVersions | null): Promise<boolean> {
+  if (!(await exists(join(dataDir, "saved-data-format.json")))) return true;
   return now !== null && changeDue(now);
 }
 
@@ -49,9 +49,9 @@ export async function keepRecordBeforeSourceRun(
   // No record yet, as on a fresh computer or a view of another home: there
   // is nothing to go back to, and the first record this folder gets is kept
   // by the run that first finds it.
-  const now = recordVersions(dataDir);
+  const now = await recordVersions(dataDir);
   if (!now) return null;
-  if (existsSync(join(dataDir, SOURCE_RUN_COPY_DIR)) && !due(dataDir, now)) return null;
+  if ((await exists(join(dataDir, SOURCE_RUN_COPY_DIR))) && !(await due(dataDir, now))) return null;
   return keepRecordCopy(dataDir, SOURCE_RUN_COPY_DIR, now, {
     app: "source",
     ...(copy ? { copy } : {}),
