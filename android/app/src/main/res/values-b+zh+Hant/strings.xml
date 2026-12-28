@@ -1744,6 +1744,7 @@
     <string name="commandNoticeStepPiAccounts">正在讀取登入資訊</string>
     <string name="commandNoticeStepProjects">正在開啟專案</string>
     <string name="commandNoticeStepSavedDataCheck">正在檢查儲存的資料</string>
+    <string name="commandNoticeStepSavedDataCopy">正在保留已儲存工作的副本</string>
     <string name="commandNoticeStepSettingsRunbooks">正在載入設定和操作手冊</string>
     <string name="commandNoticeStepShellPath">正在讀取命令列設定</string>
     <string name="commandNoticeStepStoresQuota">正在檢查額度</string>
@@ -6083,6 +6084,12 @@
     </plurals>
     <string name="recordComparedComputers">開始時比較過的電腦</string>
     <string name="recordContinue">繼續</string>
+    <string name="recordCopyFailed">這個版本會在改變儲存方式之前保留一份已儲存工作的副本，但未能製作該副本。你已儲存的工作沒有改變。</string>
+    <string name="recordCopyFailedNext">請關閉其他正在使用 Miko Crew 資料夾的程式，然後重新開啟 Miko Crew。</string>
+    <string name="recordCopyFailedTitle">Miko Crew 無法複製已儲存的工作</string>
+    <string name="recordCopyNoRoom">Miko Crew 會先為已儲存的工作製作一份副本。這需要 %2$s 可用空間，而這台電腦有 %1$s。你已儲存的工作沒有改變。</string>
+    <string name="recordCopyNoRoomNext">請騰出一些空間，然後重新開啟 Miko Crew。</string>
+    <string name="recordCopyNoRoomTitle">空間不足，無法開啟已儲存的工作</string>
     <string name="recordCreated">建立了任務「%1$s」</string>
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
     <string name="recordCrewmateReplied">船員在「%1$s」下回覆：%2$s</string>
@@ -6156,6 +6163,15 @@
     <string name="recordFromTask">來自 %1$s</string>
     <string name="recordFromVoice">%2$s（%1$s）</string>
     <string name="recordFromVoiceStop">%2$s（%1$s）</string>
+    <string name="recordGoBackAlready">自製作副本以來，沒有更新改變過已儲存的工作，所以沒有恢復任何內容。</string>
+    <string name="recordGoBackConfirm">目前沒有任何改變。要恢復，請執行：%1$s</string>
+    <string name="recordGoBackDamaged">更新之前的副本已損壞，所以沒有改變任何內容。</string>
+    <string name="recordGoBackDone">已儲存的工作已恢復到 %1$s 的樣子。請先安裝上一個版本，再重新開啟 Miko Crew。較新的已儲存工作在 %2$s。</string>
+    <string name="recordGoBackHelp">將已儲存的工作恢復到上次更新之前的樣子。</string>
+    <string name="recordGoBackNone">這裡沒有更新之前的副本，所以沒有改變任何內容。</string>
+    <string name="recordGoBackPlan">副本的時間是 %1$s。恢復後將不包含此後在 Miko Crew 中所做的一切，較新的已儲存工作會保留在單獨的資料夾中。</string>
+    <string name="recordGoBackRunning">Miko Crew 正在這台電腦上開啟，所以沒有改變任何內容。請結束 Miko Crew，然後再執行一次。</string>
+    <string name="recordGoBackUnfinished">恢復未能完成。請在開啟 Miko Crew 之前再執行一次。</string>
     <string name="recordGoCaptain">你按下開始，准許它開始</string>
     <string name="recordGoFirstmate">你的大副准許它開始</string>
     <string name="recordGoQueued">你把它放入佇列，等待結束後即准許開始</string>

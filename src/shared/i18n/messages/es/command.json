@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Leyendo los inicios de sesión",
   "commandNoticeStepProjects": "Abriendo los proyectos",
   "commandNoticeStepSavedDataCheck": "Comprobando los datos guardados",
+  "commandNoticeStepSavedDataCopy": "Guardando una copia de tu trabajo guardado",
   "commandNoticeStepSettingsRunbooks": "Cargando los ajustes y los manuales",
   "commandNoticeStepShellPath": "Leyendo los ajustes del intérprete de comandos",
   "commandNoticeStepStoresQuota": "Comprobando los límites de uso",

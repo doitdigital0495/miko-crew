@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Đang đọc thông tin đăng nhập",
   "commandNoticeStepProjects": "Đang mở dự án",
   "commandNoticeStepSavedDataCheck": "Đang kiểm tra dữ liệu đã lưu",
+  "commandNoticeStepSavedDataCopy": "Đang giữ một bản sao công việc đã lưu",
   "commandNoticeStepSettingsRunbooks": "Đang tải cài đặt và sổ tay",
   "commandNoticeStepShellPath": "Đang đọc cài đặt trình dòng lệnh",
   "commandNoticeStepStoresQuota": "Đang kiểm tra hạn mức",

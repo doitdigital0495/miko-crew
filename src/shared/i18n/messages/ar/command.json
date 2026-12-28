@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "قراءة تسجيلات الدخول",
   "commandNoticeStepProjects": "فتح المشاريع",
   "commandNoticeStepSavedDataCheck": "التحقق من البيانات المحفوظة",
+  "commandNoticeStepSavedDataCopy": "جارٍ الاحتفاظ بنسخة من عملك المحفوظ",
   "commandNoticeStepSettingsRunbooks": "تحميل الإعدادات والأدلة",
   "commandNoticeStepShellPath": "قراءة إعدادات سطر الأوامر",
   "commandNoticeStepStoresQuota": "التحقق من حدود الاستخدام",

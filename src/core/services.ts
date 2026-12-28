@@ -125,6 +125,8 @@ import { assertSavedDataCompatible, openDatabaseForStart } from "./storage/db";
 import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
+import { keepRecordBeforeUpdate, noteUpdateFinished } from "./storage/recordCopy";
+import { finishGoBack } from "./storage/recordGoBack";
 import { startReadsAhead } from "./storage/startReads";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
@@ -167,9 +169,15 @@ async function buildServices(
 ): Promise<CoreServices> {
   const startTimings = new StartTimings(undefined, undefined, options.progress);
   const paths = appPathsFor(host.app.userDataDir);
+  // A going back that ended part way comes first: until it is done, the record is neither version's.
+  await finishGoBack(paths.userData);
   // Refuse before account warming, shell probes, counters or any service writes.
-  assertSavedDataCompatible(paths.userData);
+  const databaseHad = assertSavedDataCompatible(paths.userData);
   startTimings.mark("saved-data-check");
+  // Before the first write to the record; a run from source kept its own (main/app.ts).
+  if (!host.app.sourceOnOwnData)
+    await keepRecordBeforeUpdate(paths.userData, databaseHad, { app: host.app.version });
+  startTimings.mark("saved-data-copy");
   options.accepted?.();
   // A message-length cap that truncates spills its full text here (2026-09-04
   // captain decision) rather than just dropping it - wire the app-scoped dir
@@ -1581,6 +1589,10 @@ async function buildServices(
   presentation.startEnded();
   startTimings.mark("firstmate-wiring");
   startTimings.finish();
+  // This version has started in full, so the next update copies the record afresh.
+  await noteUpdateFinished(paths.userData).catch((error: Error) =>
+    console.warn(`[data folder] could not note the finished update: ${error.message}`),
+  );
   return {
     paths,
     someoneHere,

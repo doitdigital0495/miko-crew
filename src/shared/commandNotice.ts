@@ -161,6 +161,7 @@ export const COMMAND_NOTICE_WORDS = {
 export const startStepNames: Record<(typeof START_STEPS)[number], () => string> = {
   launch: m.commandNoticeStepLaunch,
   "saved-data-check": m.commandNoticeStepSavedDataCheck,
+  "saved-data-copy": m.commandNoticeStepSavedDataCopy,
   "pi-accounts": m.commandNoticeStepPiAccounts,
   "account-warm": m.commandNoticeStepAccountWarm,
   "shell-path": m.commandNoticeStepShellPath,

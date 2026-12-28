@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Načítání přihlášení",
   "commandNoticeStepProjects": "Otevírání projektů",
   "commandNoticeStepSavedDataCheck": "Kontrola uložených dat",
+  "commandNoticeStepSavedDataCopy": "Ukládá se kopie vaší uložené práce",
   "commandNoticeStepSettingsRunbooks": "Načítání nastavení a postupů",
   "commandNoticeStepShellPath": "Načítání nastavení shellu",
   "commandNoticeStepStoresQuota": "Kontrola limitů",

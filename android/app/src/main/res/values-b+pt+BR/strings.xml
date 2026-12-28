@@ -1910,6 +1910,7 @@
     <string name="commandNoticeStepPiAccounts">Lendo sessões</string>
     <string name="commandNoticeStepProjects">Abrindo projetos</string>
     <string name="commandNoticeStepSavedDataCheck">Verificando dados salvos</string>
+    <string name="commandNoticeStepSavedDataCopy">Guardando uma cópia do seu trabalho salvo</string>
     <string name="commandNoticeStepSettingsRunbooks">Carregando ajustes e manuais</string>
     <string name="commandNoticeStepShellPath">Lendo ajustes do shell</string>
     <string name="commandNoticeStepStoresQuota">Verificando limites de uso</string>
@@ -6475,6 +6476,12 @@
     </plurals>
     <string name="recordComparedComputers">Computadores comparados no início</string>
     <string name="recordContinue">Continuar</string>
+    <string name="recordCopyFailed">Esta versão guarda uma cópia do seu trabalho salvo antes de mudar como ele é salvo, e não foi possível fazer essa cópia. Seu trabalho salvo não foi alterado.</string>
+    <string name="recordCopyFailedNext">Feche qualquer outro programa que use a pasta do Miko Crew e abra o Miko Crew de novo.</string>
+    <string name="recordCopyFailedTitle">O Miko Crew não conseguiu copiar seu trabalho salvo</string>
+    <string name="recordCopyNoRoom">O Miko Crew primeiro faz uma cópia do seu trabalho salvo. São necessários %2$s livres, e este computador tem %1$s. Seu trabalho salvo não foi alterado.</string>
+    <string name="recordCopyNoRoomNext">Libere espaço e abra o Miko Crew de novo.</string>
+    <string name="recordCopyNoRoomTitle">Não há espaço suficiente para abrir seu trabalho salvo</string>
     <string name="recordCreated">Tarefa criada: “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
     <string name="recordCrewmateReplied">O tripulante respondeu em “%1$s”: %2$s</string>
@@ -6556,6 +6563,15 @@
     <string name="recordFromTask">de %1$s</string>
     <string name="recordFromVoice">%2$s %1$s.</string>
     <string name="recordFromVoiceStop">%2$s. %1$s.</string>
+    <string name="recordGoBackAlready">Nenhuma atualização alterou seu trabalho salvo desde que a cópia foi feita, então nada foi restaurado.</string>
+    <string name="recordGoBackConfirm">Nada foi alterado ainda. Para voltar, execute: %1$s</string>
+    <string name="recordGoBackDamaged">A cópia de antes da atualização está danificada, então nada foi alterado.</string>
+    <string name="recordGoBackDone">Seu trabalho salvo voltou a ser como em %1$s. Instale a versão anterior antes de abrir o Miko Crew de novo. O trabalho salvo mais recente está em %2$s.</string>
+    <string name="recordGoBackHelp">Restaura seu trabalho salvo como estava antes da última atualização.</string>
+    <string name="recordGoBackNone">Não há aqui uma cópia de antes de uma atualização, então nada foi alterado.</string>
+    <string name="recordGoBackPlan">A cópia é de %1$s. Voltar deixa de fora tudo o que foi feito no Miko Crew desde então e mantém o trabalho salvo mais recente em uma pasta própria.</string>
+    <string name="recordGoBackRunning">O Miko Crew está aberto neste computador, então nada foi alterado. Feche o Miko Crew e execute isto de novo.</string>
+    <string name="recordGoBackUnfinished">Não foi possível terminar de voltar. Execute isto de novo antes de abrir o Miko Crew.</string>
     <string name="recordGoCaptain">seu Iniciar deu sinal verde</string>
     <string name="recordGoFirstmate">seu imediato deu sinal verde</string>
     <string name="recordGoQueued">você a colocou na fila, o que dá sinal verde quando as esperas terminarem</string>

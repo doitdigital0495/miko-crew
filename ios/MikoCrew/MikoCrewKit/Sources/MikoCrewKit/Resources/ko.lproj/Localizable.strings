@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "로그인 정보 읽는 중";
 "commandNoticeStepProjects" = "프로젝트 여는 중";
 "commandNoticeStepSavedDataCheck" = "저장된 데이터 확인 중";
+"commandNoticeStepSavedDataCopy" = "저장된 작업의 사본을 보관하는 중";
 "commandNoticeStepSettingsRunbooks" = "설정과 실행 지침 불러오는 중";
 "commandNoticeStepShellPath" = "셸 설정 읽는 중";
 "commandNoticeStepStoresQuota" = "사용 한도 확인 중";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "더 이상 유효하지 않아 철회됨";
 "recordComparedComputers" = "시작할 때 비교한 컴퓨터";
 "recordContinue" = "이어서 하기";
+"recordCopyFailed" = "이 버전은 저장 방식을 바꾸기 전에 저장된 작업의 사본을 보관하는데, 그 사본을 만들지 못했어요. 저장된 작업은 바뀌지 않았어요.";
+"recordCopyFailedNext" = "Miko Crew의 폴더를 사용하는 다른 프로그램을 닫은 다음 Miko Crew를 다시 여세요.";
+"recordCopyFailedTitle" = "Miko Crew가 저장된 작업을 복사하지 못했어요";
+"recordCopyNoRoom" = "Miko Crew는 먼저 저장된 작업의 사본을 만들어요. 빈 공간이 %2$@ 필요하지만 이 컴퓨터에는 %1$@가 있어요. 저장된 작업은 바뀌지 않았어요.";
+"recordCopyNoRoomNext" = "공간을 비운 다음 Miko Crew를 다시 여세요.";
+"recordCopyNoRoomTitle" = "저장된 작업을 열 공간이 부족해요";
 "recordCreated" = "\"%1$@\" 작업을 만들었어요";
 "recordCrewmateOnModel" = "%1$@, %2$@ 사용";
 "recordCrewmateReplied" = "선원이 \"%1$@\"에서 답장했어요: %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "%1$@에서";
 "recordFromVoice" = "%2$@ (%1$@)";
 "recordFromVoiceStop" = "%2$@. (%1$@)";
+"recordGoBackAlready" = "사본을 만든 뒤 업데이트가 저장된 작업을 바꾸지 않아서 아무것도 되돌리지 않았어요.";
+"recordGoBackConfirm" = "아직 아무것도 바뀌지 않았어요. 되돌리려면 다음을 실행하세요: %1$@";
+"recordGoBackDamaged" = "업데이트 전 사본이 손상되어서 아무것도 바꾸지 않았어요.";
+"recordGoBackDone" = "저장된 작업이 %1$@ 상태로 돌아왔어요. Miko Crew를 다시 열기 전에 이전 버전을 설치하세요. 더 새로운 저장된 작업은 %2$@에 있어요.";
+"recordGoBackHelp" = "저장된 작업을 마지막 업데이트 전 상태로 되돌려요.";
+"recordGoBackNone" = "여기에 업데이트 전 사본이 없어서 아무것도 바꾸지 않았어요.";
+"recordGoBackPlan" = "이 사본은 %1$@에 만들어졌어요. 되돌리면 그 뒤에 Miko Crew에서 한 일은 모두 빠지고, 더 새로운 저장된 작업은 별도 폴더에 남아요.";
+"recordGoBackRunning" = "이 컴퓨터에 Miko Crew가 열려 있어서 아무것도 바꾸지 않았어요. Miko Crew를 종료한 뒤 다시 실행하세요.";
+"recordGoBackUnfinished" = "되돌리기를 끝내지 못했어요. Miko Crew를 열기 전에 다시 실행하세요.";
 "recordGoCaptain" = "내가 누른 시작으로 시작이 허용됐어요";
 "recordGoFirstmate" = "일등항해사가 시작을 허용했어요";
 "recordGoQueued" = "대기열에 넣었으므로 기다리는 일이 끝나면 시작이 허용돼요";

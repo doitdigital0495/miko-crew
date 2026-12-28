@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "サインイン情報を読み込み中",
   "commandNoticeStepProjects": "プロジェクトを開いています",
   "commandNoticeStepSavedDataCheck": "保存データを確認中",
+  "commandNoticeStepSavedDataCopy": "保存した作業のコピーを保管しています",
   "commandNoticeStepSettingsRunbooks": "設定と手順書を読み込み中",
   "commandNoticeStepShellPath": "シェル設定を読み込み中",
   "commandNoticeStepStoresQuota": "利用枠を確認中",

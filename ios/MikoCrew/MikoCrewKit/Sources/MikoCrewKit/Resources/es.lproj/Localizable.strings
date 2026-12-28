@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "Leyendo los inicios de sesión";
 "commandNoticeStepProjects" = "Abriendo los proyectos";
 "commandNoticeStepSavedDataCheck" = "Comprobando los datos guardados";
+"commandNoticeStepSavedDataCopy" = "Guardando una copia de tu trabajo guardado";
 "commandNoticeStepSettingsRunbooks" = "Cargando los ajustes y los manuales";
 "commandNoticeStepShellPath" = "Leyendo los ajustes del intérprete de comandos";
 "commandNoticeStepStoresQuota" = "Comprobando los límites de uso";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "retirada por obsoleta";
 "recordComparedComputers" = "Computadoras comparadas al inicio";
 "recordContinue" = "Continuar";
+"recordCopyFailed" = "Esta versión guarda una copia de tu trabajo antes de cambiar la forma en que se guarda, y no se pudo hacer esa copia. Tu trabajo guardado no ha cambiado.";
+"recordCopyFailedNext" = "Cierra cualquier otro programa que use la carpeta de Miko Crew y vuelve a abrir Miko Crew.";
+"recordCopyFailedTitle" = "Miko Crew no pudo copiar tu trabajo guardado";
+"recordCopyNoRoom" = "Miko Crew hace primero una copia de tu trabajo guardado. Necesita %2$@ libres y este ordenador tiene %1$@. Tu trabajo guardado no ha cambiado.";
+"recordCopyNoRoomNext" = "Libera espacio y vuelve a abrir Miko Crew.";
+"recordCopyNoRoomTitle" = "No hay espacio suficiente para abrir tu trabajo guardado";
 "recordCreated" = "Tarea creada: «%1$@»";
 "recordCrewmateOnModel" = "%1$@ con %2$@";
 "recordCrewmateReplied" = "El tripulante respondió en «%1$@»: %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "de %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "Ninguna actualización ha cambiado tu trabajo guardado desde que se hizo la copia, así que no se recuperó nada.";
+"recordGoBackConfirm" = "Aún no ha cambiado nada. Para volver atrás, ejecuta: %1$@";
+"recordGoBackDamaged" = "La copia anterior a la actualización está dañada, así que no se cambió nada.";
+"recordGoBackDone" = "Tu trabajo guardado vuelve a estar como el %1$@. Instala la versión anterior antes de volver a abrir Miko Crew. El trabajo guardado más reciente está en %2$@.";
+"recordGoBackHelp" = "Recupera tu trabajo guardado tal como estaba antes de la última actualización.";
+"recordGoBackNone" = "Aquí no hay ninguna copia anterior a una actualización, así que no se cambió nada.";
+"recordGoBackPlan" = "La copia es del %1$@. Al volver atrás queda fuera todo lo hecho en Miko Crew desde entonces, y el trabajo guardado más reciente se conserva en su propia carpeta.";
+"recordGoBackRunning" = "Miko Crew está abierto en este ordenador, así que no se cambió nada. Cierra Miko Crew y vuelve a ejecutar esto.";
+"recordGoBackUnfinished" = "No se pudo terminar de volver atrás. Vuelve a ejecutar esto antes de abrir Miko Crew.";
 "recordGoCaptain" = "tu Iniciar le dio luz verde";
 "recordGoFirstmate" = "tu primer oficial le dio luz verde";
 "recordGoQueued" = "lo pusiste en cola, lo que le da luz verde cuando terminen sus esperas";

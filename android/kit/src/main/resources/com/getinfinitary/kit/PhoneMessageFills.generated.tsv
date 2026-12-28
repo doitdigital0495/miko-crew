@@ -1574,6 +1574,7 @@ commandNoticeStepPersonalWorkspace
 commandNoticeStepPiAccounts		
 commandNoticeStepProjects		
 commandNoticeStepSavedDataCheck		
+commandNoticeStepSavedDataCopy		
 commandNoticeStepSettingsRunbooks		
 commandNoticeStepShellPath		
 commandNoticeStepStoresQuota		
@@ -5687,6 +5688,12 @@ recordClosedWithdrawn
 recordCompacted	count	count
 recordComparedComputers		
 recordContinue		
+recordCopyFailed		
+recordCopyFailedNext		
+recordCopyFailedTitle		
+recordCopyNoRoom	free,needed	
+recordCopyNoRoomNext		
+recordCopyNoRoomTitle		
 recordCreated	title	
 recordCrewmateOnModel	crewmate,model	
 recordCrewmateReplied	title,words	
@@ -5752,6 +5759,15 @@ recordFromPanel	panel,words
 recordFromTask	key	
 recordFromVoice	spoken,words	
 recordFromVoiceStop	spoken,words	
+recordGoBackAlready		
+recordGoBackConfirm	command	
+recordGoBackDamaged		
+recordGoBackDone	date,folder	
+recordGoBackHelp		
+recordGoBackNone		
+recordGoBackPlan	date	
+recordGoBackRunning		
+recordGoBackUnfinished		
 recordGoCaptain		
 recordGoFirstmate		
 recordGoQueued		

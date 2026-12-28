@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Odczytywanie logowań",
   "commandNoticeStepProjects": "Otwieranie projektów",
   "commandNoticeStepSavedDataCheck": "Sprawdzanie zapisanych danych",
+  "commandNoticeStepSavedDataCopy": "Zachowywanie kopii zapisanej pracy",
   "commandNoticeStepSettingsRunbooks": "Wczytywanie ustawień i instrukcji",
   "commandNoticeStepShellPath": "Odczytywanie ustawień powłoki",
   "commandNoticeStepStoresQuota": "Sprawdzanie limitów",

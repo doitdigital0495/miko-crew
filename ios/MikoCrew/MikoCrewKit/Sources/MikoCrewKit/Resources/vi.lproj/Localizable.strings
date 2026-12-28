@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "Đang đọc thông tin đăng nhập";
 "commandNoticeStepProjects" = "Đang mở dự án";
 "commandNoticeStepSavedDataCheck" = "Đang kiểm tra dữ liệu đã lưu";
+"commandNoticeStepSavedDataCopy" = "Đang giữ một bản sao công việc đã lưu";
 "commandNoticeStepSettingsRunbooks" = "Đang tải cài đặt và sổ tay";
 "commandNoticeStepShellPath" = "Đang đọc cài đặt trình dòng lệnh";
 "commandNoticeStepStoresQuota" = "Đang kiểm tra hạn mức";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "đã rút lại vì lỗi thời";
 "recordComparedComputers" = "Đã so sánh máy tính lúc bắt đầu";
 "recordContinue" = "Tiếp tục";
+"recordCopyFailed" = "Phiên bản này giữ một bản sao công việc đã lưu trước khi thay đổi cách lưu, và không thể tạo bản sao đó. Công việc đã lưu của bạn chưa bị thay đổi.";
+"recordCopyFailedNext" = "Hãy đóng mọi chương trình khác đang dùng thư mục của Miko Crew rồi mở lại Miko Crew.";
+"recordCopyFailedTitle" = "Miko Crew không thể sao chép công việc đã lưu";
+"recordCopyNoRoom" = "Miko Crew tạo một bản sao công việc đã lưu trước tiên. Việc đó cần %2$@ trống, còn máy tính này có %1$@. Công việc đã lưu của bạn chưa bị thay đổi.";
+"recordCopyNoRoomNext" = "Hãy giải phóng chỗ trống rồi mở lại Miko Crew.";
+"recordCopyNoRoomTitle" = "Không đủ chỗ trống để mở công việc đã lưu";
 "recordCreated" = "Đã tạo tác vụ “%1$@”";
 "recordCrewmateOnModel" = "%1$@ trên %2$@";
 "recordCrewmateReplied" = "Thủy thủ đã trả lời trên “%1$@”: %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "từ %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "Chưa có bản cập nhật nào thay đổi công việc đã lưu kể từ khi tạo bản sao, nên không có gì được đưa trở lại.";
+"recordGoBackConfirm" = "Chưa có gì thay đổi. Để quay lại, hãy chạy: %1$@";
+"recordGoBackDamaged" = "Bản sao từ trước lần cập nhật bị hỏng, nên chưa có gì bị thay đổi.";
+"recordGoBackDone" = "Công việc đã lưu đã trở lại như lúc %1$@. Hãy cài phiên bản trước rồi mới mở lại Miko Crew. Công việc đã lưu mới hơn nằm trong %2$@.";
+"recordGoBackHelp" = "Đưa công việc đã lưu trở lại như trước lần cập nhật gần nhất.";
+"recordGoBackNone" = "Ở đây không có bản sao từ trước lần cập nhật nào, nên chưa có gì bị thay đổi.";
+"recordGoBackPlan" = "Bản sao được tạo lúc %1$@. Quay lại sẽ bỏ mọi việc đã làm trong Miko Crew từ lúc đó, và giữ công việc đã lưu mới hơn trong một thư mục riêng.";
+"recordGoBackRunning" = "Miko Crew đang mở trên máy tính này, nên chưa có gì bị thay đổi. Hãy thoát Miko Crew rồi chạy lại lệnh này.";
+"recordGoBackUnfinished" = "Việc quay lại chưa thể hoàn tất. Hãy chạy lại lệnh này trước khi mở Miko Crew.";
 "recordGoCaptain" = "lệnh Bắt đầu của bạn đã cho phép chạy";
 "recordGoFirstmate" = "thuyền phó của bạn đã cho phép chạy";
 "recordGoQueued" = "bạn đã đưa vào hàng chờ, nên tác vụ sẽ chạy ngay khi hết các mục đang chờ";

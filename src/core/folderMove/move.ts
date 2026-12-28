@@ -23,7 +23,7 @@ import {
 import { isProfileRetired } from "../storage/retiredProfile";
 import { readStartAtLogin } from "../storage/startAtLoginRecord";
 import { mapClaudeSessions } from "./claudeSessions";
-import { type CopyOptions, copyClones, copyTree, freeBytes } from "./copy";
+import { type CopyOptions, copyClones, copyTree } from "./copy";
 import {
   type FolderMove,
   holdsSavedWork,
@@ -47,6 +47,7 @@ import {
   rewriteLinks,
   rewritePathFiles,
 } from "./rewrite";
+import { freeBytes, marginFor } from "./room";
 import { chromiumHolder } from "./takeOver";
 import {
   compareTrees,
@@ -161,7 +162,7 @@ export type MoveDeps = {
   alive?: (pid: number) => boolean;
   now?: () => Date;
   cp?: string;
-  /** The free bytes on the disk that holds a folder (`copy.ts` `freeBytes`). */
+  /** The free bytes on the disk that holds a folder (`room.ts` `freeBytes`). */
   free?: (dir: string) => number;
   /** Whether a copy into a folder clones its files (`copy.ts` `copyClones`). */
   clones?: (dir: string, platform: NodeJS.Platform) => boolean;
@@ -189,11 +190,6 @@ function clearStages(to: string, keep?: string): void {
       // A later launch tries again.
     }
   }
-}
-
-/** Room left beyond what the copy writes: the databases are opened and folded, and the disk must not fill. */
-export function marginFor(bytes: number): number {
-  return Math.max(256 * 1024 * 1024, Math.ceil(bytes / 20));
 }
 
 function lastOpened(dir: string): number | undefined {

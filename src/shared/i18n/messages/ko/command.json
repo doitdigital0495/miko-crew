@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "로그인 정보 읽는 중",
   "commandNoticeStepProjects": "프로젝트 여는 중",
   "commandNoticeStepSavedDataCheck": "저장된 데이터 확인 중",
+  "commandNoticeStepSavedDataCopy": "저장된 작업의 사본을 보관하는 중",
   "commandNoticeStepSettingsRunbooks": "설정과 실행 지침 불러오는 중",
   "commandNoticeStepShellPath": "셸 설정 읽는 중",
   "commandNoticeStepStoresQuota": "사용 한도 확인 중",

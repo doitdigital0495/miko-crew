@@ -2159,6 +2159,7 @@
     <string name="commandNoticeStepPiAccounts">قراءة تسجيلات الدخول</string>
     <string name="commandNoticeStepProjects">فتح المشاريع</string>
     <string name="commandNoticeStepSavedDataCheck">التحقق من البيانات المحفوظة</string>
+    <string name="commandNoticeStepSavedDataCopy">جارٍ الاحتفاظ بنسخة من عملك المحفوظ</string>
     <string name="commandNoticeStepSettingsRunbooks">تحميل الإعدادات والأدلة</string>
     <string name="commandNoticeStepShellPath">قراءة إعدادات سطر الأوامر</string>
     <string name="commandNoticeStepStoresQuota">التحقق من حدود الاستخدام</string>
@@ -7063,6 +7064,12 @@
     </plurals>
     <string name="recordComparedComputers">الحواسيب التي قورنت عند البدء</string>
     <string name="recordContinue">متابعة</string>
+    <string name="recordCopyFailed">يحتفظ هذا الإصدار بنسخة من عملك المحفوظ قبل أن يغيّر طريقة حفظه، وتعذّر إنشاء تلك النسخة. لم يتغيّر عملك المحفوظ.</string>
+    <string name="recordCopyFailedNext">أغلق أي برنامج آخر يستخدم مجلد Miko Crew، ثم افتح Miko Crew مرة أخرى.</string>
+    <string name="recordCopyFailedTitle">تعذّر على Miko Crew نسخ عملك المحفوظ</string>
+    <string name="recordCopyNoRoom">ينشئ Miko Crew أولاً نسخة من عملك المحفوظ. يحتاج ذلك إلى %2$s من المساحة الفارغة، وعلى هذا الحاسوب %1$s. لم يتغيّر عملك المحفوظ.</string>
+    <string name="recordCopyNoRoomNext">أفرغ بعض المساحة، ثم افتح Miko Crew مرة أخرى.</string>
+    <string name="recordCopyNoRoomTitle">لا توجد مساحة كافية لفتح عملك المحفوظ</string>
     <string name="recordCreated">أُنشئت المهمة «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s باستخدام %2$s</string>
     <string name="recordCrewmateReplied">ردّ فرد الطاقم في «%1$s»: %2$s</string>
@@ -7156,6 +7163,15 @@
     <string name="recordFromTask">من %1$s</string>
     <string name="recordFromVoice">%2$s %1$s.</string>
     <string name="recordFromVoiceStop">%2$s. %1$s.</string>
+    <string name="recordGoBackAlready">لم يغيّر أي تحديث عملك المحفوظ منذ إنشاء النسخة، لذا لم يُستعَد أي شيء.</string>
+    <string name="recordGoBackConfirm">لم يتغيّر أي شيء بعد. للرجوع، شغّل: %1$s</string>
+    <string name="recordGoBackDamaged">النسخة من قبل التحديث تالفة، لذا لم يتغيّر أي شيء.</string>
+    <string name="recordGoBackDone">عاد عملك المحفوظ كما كان في %1$s. ثبّت الإصدار السابق قبل أن تفتح Miko Crew مرة أخرى. العمل المحفوظ الأحدث موجود في %2$s.</string>
+    <string name="recordGoBackHelp">يعيد عملك المحفوظ كما كان قبل آخر تحديث.</string>
+    <string name="recordGoBackNone">لا توجد هنا نسخة من قبل تحديث، لذا لم يتغيّر أي شيء.</string>
+    <string name="recordGoBackPlan">النسخة من %1$s. الرجوع يترك كل ما أُنجز في Miko Crew منذ ذلك الحين، ويحتفظ بالعمل المحفوظ الأحدث في مجلد خاص به.</string>
+    <string name="recordGoBackRunning">Miko Crew مفتوح على هذا الحاسوب، لذا لم يتغيّر أي شيء. أغلق Miko Crew، ثم شغّل هذا الأمر مرة أخرى.</string>
+    <string name="recordGoBackUnfinished">تعذّر إكمال الرجوع. شغّل هذا الأمر مرة أخرى قبل أن تفتح Miko Crew.</string>
     <string name="recordGoCaptain">أعطاه ضغطك على بدء الإذن بالبدء</string>
     <string name="recordGoFirstmate">أعطاه نائب القبطان الإذن بالبدء</string>
     <string name="recordGoQueued">وضعته في قائمة الانتظار، وهذا يمنحه الإذن بالبدء عند انتهاء ما ينتظره</string>

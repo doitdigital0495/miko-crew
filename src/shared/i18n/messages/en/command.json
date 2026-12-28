@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Reading sign-ins",
   "commandNoticeStepProjects": "Opening projects",
   "commandNoticeStepSavedDataCheck": "Checking saved data",
+  "commandNoticeStepSavedDataCopy": "Keeping a copy of your saved work",
   "commandNoticeStepSettingsRunbooks": "Loading settings and runbooks",
   "commandNoticeStepShellPath": "Reading shell settings",
   "commandNoticeStepStoresQuota": "Checking allowances",

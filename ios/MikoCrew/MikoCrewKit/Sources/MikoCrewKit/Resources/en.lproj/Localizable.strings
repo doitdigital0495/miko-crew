@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "Reading sign-ins";
 "commandNoticeStepProjects" = "Opening projects";
 "commandNoticeStepSavedDataCheck" = "Checking saved data";
+"commandNoticeStepSavedDataCopy" = "Keeping a copy of your saved work";
 "commandNoticeStepSettingsRunbooks" = "Loading settings and runbooks";
 "commandNoticeStepShellPath" = "Reading shell settings";
 "commandNoticeStepStoresQuota" = "Checking allowances";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "withdrawn as obsolete";
 "recordComparedComputers" = "Compared computers at start";
 "recordContinue" = "Continue";
+"recordCopyFailed" = "This version keeps a copy of your saved work before it changes how it is saved, and that copy could not be made. Your saved work has not been changed.";
+"recordCopyFailedNext" = "Close any other program using Miko Crew's folder, then open Miko Crew again.";
+"recordCopyFailedTitle" = "Miko Crew could not copy your saved work";
+"recordCopyNoRoom" = "Miko Crew first makes a copy of your saved work. That needs %2$@ free, and this computer has %1$@. Your saved work has not been changed.";
+"recordCopyNoRoomNext" = "Free some space, then open Miko Crew again.";
+"recordCopyNoRoomTitle" = "Not enough room to open your saved work";
 "recordCreated" = "created \"%1$@\"";
 "recordCrewmateOnModel" = "%1$@ on %2$@";
 "recordCrewmateReplied" = "The crewmate replied under \"%1$@\": %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "from %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "Your saved work has not been changed by an update since the copy was made, so nothing was put back.";
+"recordGoBackConfirm" = "Nothing has changed yet. To go back, run: %1$@";
+"recordGoBackDamaged" = "The copy from before the update is damaged, so nothing was changed.";
+"recordGoBackDone" = "Your saved work is back as it was on %1$@. Install the previous version before you open Miko Crew again. The newer saved work is in %2$@.";
+"recordGoBackHelp" = "Puts back your saved work as it was before the last update.";
+"recordGoBackNone" = "There is no copy from before an update here, so nothing was changed.";
+"recordGoBackPlan" = "The copy is from %1$@. Going back leaves out everything done in Miko Crew since then, and keeps the newer saved work in a folder of its own.";
+"recordGoBackRunning" = "Miko Crew is open on this computer, so nothing was changed. Quit Miko Crew, then run this again.";
+"recordGoBackUnfinished" = "Going back could not finish. Run this again before you open Miko Crew.";
 "recordGoCaptain" = "your Start gave it the go";
 "recordGoFirstmate" = "your first mate gave it the go";
 "recordGoQueued" = "you queued it, which gives it the go once its waits end";

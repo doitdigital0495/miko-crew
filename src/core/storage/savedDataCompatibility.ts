@@ -15,6 +15,34 @@ export class UnsupportedSavedDataError extends Error {
   }
 }
 
+/**
+ * The saved record could not be copied before a change to it, so nothing
+ * opened or changed it. `room` is how many bytes the copy needs free and how
+ * many are; `reason` "failed" is any other end.
+ */
+export class RecordCopyError extends Error {
+  readonly code = "record-copy";
+  constructor(
+    readonly reason: "room" | "failed",
+    readonly room?: { needed: number; free: number },
+    cause?: unknown,
+  ) {
+    super(
+      reason === "room"
+        ? "no room to copy the saved record"
+        : `the saved record could not be copied: ${cause instanceof Error ? cause.message : String(cause)}`,
+      { cause },
+    );
+    this.name = "RecordCopyError";
+  }
+}
+
+/** Whether an error says the disk, or this account's share of it, is full. */
+export function isNoRoom(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null)?.code;
+  return code === "ENOSPC" || code === "EDQUOT" || code === "SQLITE_FULL";
+}
+
 const FORMAT_FILE = "saved-data-format.json";
 
 /** Missing is the supported legacy format; malformed or unknown is never guessed. */

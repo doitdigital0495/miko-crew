@@ -1580,6 +1580,7 @@ public enum PhoneMessages {
     public static func `commandNoticeStepPiAccounts`() -> String { PhoneWords.format("commandNoticeStepPiAccounts", []) }
     public static func `commandNoticeStepProjects`() -> String { PhoneWords.format("commandNoticeStepProjects", []) }
     public static func `commandNoticeStepSavedDataCheck`() -> String { PhoneWords.format("commandNoticeStepSavedDataCheck", []) }
+    public static func `commandNoticeStepSavedDataCopy`() -> String { PhoneWords.format("commandNoticeStepSavedDataCopy", []) }
     public static func `commandNoticeStepSettingsRunbooks`() -> String { PhoneWords.format("commandNoticeStepSettingsRunbooks", []) }
     public static func `commandNoticeStepShellPath`() -> String { PhoneWords.format("commandNoticeStepShellPath", []) }
     public static func `commandNoticeStepStoresQuota`() -> String { PhoneWords.format("commandNoticeStepStoresQuota", []) }
@@ -5693,6 +5694,12 @@ public enum PhoneMessages {
     public static func `recordCompacted`(`count`: Int) -> String { PhoneWords.format("recordCompacted", [`count`]) }
     public static func `recordComparedComputers`() -> String { PhoneWords.format("recordComparedComputers", []) }
     public static func `recordContinue`() -> String { PhoneWords.format("recordContinue", []) }
+    public static func `recordCopyFailed`() -> String { PhoneWords.format("recordCopyFailed", []) }
+    public static func `recordCopyFailedNext`() -> String { PhoneWords.format("recordCopyFailedNext", []) }
+    public static func `recordCopyFailedTitle`() -> String { PhoneWords.format("recordCopyFailedTitle", []) }
+    public static func `recordCopyNoRoom`(`free`: String, `needed`: String) -> String { PhoneWords.format("recordCopyNoRoom", [`free`, `needed`]) }
+    public static func `recordCopyNoRoomNext`() -> String { PhoneWords.format("recordCopyNoRoomNext", []) }
+    public static func `recordCopyNoRoomTitle`() -> String { PhoneWords.format("recordCopyNoRoomTitle", []) }
     public static func `recordCreated`(`title`: String) -> String { PhoneWords.format("recordCreated", [`title`]) }
     public static func `recordCrewmateOnModel`(`crewmate`: String, `model`: String) -> String { PhoneWords.format("recordCrewmateOnModel", [`crewmate`, `model`]) }
     public static func `recordCrewmateReplied`(`title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateReplied", [`title`, `words`]) }
@@ -5758,6 +5765,15 @@ public enum PhoneMessages {
     public static func `recordFromTask`(`key`: String) -> String { PhoneWords.format("recordFromTask", [`key`]) }
     public static func `recordFromVoice`(`spoken`: String, `words`: String) -> String { PhoneWords.format("recordFromVoice", [`spoken`, `words`]) }
     public static func `recordFromVoiceStop`(`spoken`: String, `words`: String) -> String { PhoneWords.format("recordFromVoiceStop", [`spoken`, `words`]) }
+    public static func `recordGoBackAlready`() -> String { PhoneWords.format("recordGoBackAlready", []) }
+    public static func `recordGoBackConfirm`(`command`: String) -> String { PhoneWords.format("recordGoBackConfirm", [`command`]) }
+    public static func `recordGoBackDamaged`() -> String { PhoneWords.format("recordGoBackDamaged", []) }
+    public static func `recordGoBackDone`(`date`: String, `folder`: String) -> String { PhoneWords.format("recordGoBackDone", [`date`, `folder`]) }
+    public static func `recordGoBackHelp`() -> String { PhoneWords.format("recordGoBackHelp", []) }
+    public static func `recordGoBackNone`() -> String { PhoneWords.format("recordGoBackNone", []) }
+    public static func `recordGoBackPlan`(`date`: String) -> String { PhoneWords.format("recordGoBackPlan", [`date`]) }
+    public static func `recordGoBackRunning`() -> String { PhoneWords.format("recordGoBackRunning", []) }
+    public static func `recordGoBackUnfinished`() -> String { PhoneWords.format("recordGoBackUnfinished", []) }
     public static func `recordGoCaptain`() -> String { PhoneWords.format("recordGoCaptain", []) }
     public static func `recordGoFirstmate`() -> String { PhoneWords.format("recordGoFirstmate", []) }
     public static func `recordGoQueued`() -> String { PhoneWords.format("recordGoQueued", []) }
@@ -12779,6 +12795,7 @@ extension PhoneWords {
         "commandNoticeStepPiAccounts": [],
         "commandNoticeStepProjects": [],
         "commandNoticeStepSavedDataCheck": [],
+        "commandNoticeStepSavedDataCopy": [],
         "commandNoticeStepSettingsRunbooks": [],
         "commandNoticeStepShellPath": [],
         "commandNoticeStepStoresQuota": [],
@@ -16892,6 +16909,12 @@ extension PhoneWords {
         "recordCompacted": ["count"],
         "recordComparedComputers": [],
         "recordContinue": [],
+        "recordCopyFailed": [],
+        "recordCopyFailedNext": [],
+        "recordCopyFailedTitle": [],
+        "recordCopyNoRoom": ["free", "needed"],
+        "recordCopyNoRoomNext": [],
+        "recordCopyNoRoomTitle": [],
         "recordCreated": ["title"],
         "recordCrewmateOnModel": ["crewmate", "model"],
         "recordCrewmateReplied": ["title", "words"],
@@ -16957,6 +16980,15 @@ extension PhoneWords {
         "recordFromTask": ["key"],
         "recordFromVoice": ["spoken", "words"],
         "recordFromVoiceStop": ["spoken", "words"],
+        "recordGoBackAlready": [],
+        "recordGoBackConfirm": ["command"],
+        "recordGoBackDamaged": [],
+        "recordGoBackDone": ["date", "folder"],
+        "recordGoBackHelp": [],
+        "recordGoBackNone": [],
+        "recordGoBackPlan": ["date"],
+        "recordGoBackRunning": [],
+        "recordGoBackUnfinished": [],
         "recordGoCaptain": [],
         "recordGoFirstmate": [],
         "recordGoQueued": [],

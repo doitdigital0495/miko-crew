@@ -4,6 +4,7 @@ import { hostPlatform } from "../core/platform";
 import { computerTrustSettled, trustComputerRootsInBackground } from "../core/trustedRoots";
 import { appExecutable } from "./appExecutable";
 import { keepFaultSignalsFatal } from "./faultSignals";
+import { goBackCommand } from "./goBack/command";
 import { preferHybridKeyExchange } from "./hybridKeyExchange";
 import { linkCommand, runLinkCommand } from "./linkCommand";
 import { hasNoScreen, NO_SCREEN_WORDS } from "./noScreen";
@@ -27,8 +28,9 @@ import { commandWords, workCommand } from "./workCommand";
  * `<app> allow [name]` answers a managed local approval in the running core;
  * `<app> start-at-boot` sets that run up to start at boot, and `<app> help`
  * says how to start it (./startAtBoot.ts); `<app> reset` resets Miko Crew
- * on this computer once the person confirms (./reset/command.ts); any
- * other start is the app itself, its window and its core (./app.ts). Each is
+ * on this computer once the person confirms (./reset/command.ts); `<app>
+ * go-back` puts back the saved record kept before the last update
+ * (./goBack/command.ts); any other start is the app itself, its window and its core (./app.ts). Each is
  * a chunk of its own, so the work mode never evaluates the app's modules.
  */
 
@@ -76,6 +78,10 @@ const reset =
   work || run || status || link || boot || help
     ? null
     : resetCommand(process.argv, Boolean(process.defaultApp));
+const back =
+  work || run || status || link || boot || help || reset
+    ? null
+    : goBackCommand(process.argv, Boolean(process.defaultApp));
 
 /**
  * The data folder `run` opens in this account, chosen as it chooses it but
@@ -202,6 +208,22 @@ if (word) {
   const { choice, dataDir } = await commandDataChoice();
   const { runResetCommand } = await import("./reset/commandRun");
   void runResetCommand({ words: reset, choice, dataDir }).then(
+    async (result) => {
+      if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
+      if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
+      process.exit(result.code);
+    },
+    (error: unknown) => {
+      process.stderr.write(`${String(error)}\n`, () => process.exit(1));
+    },
+  );
+} else if (back) {
+  // Answered with no window, as reset is: the folder's lock needs no readiness.
+  if (hostPlatform() === "darwin") (await import("electron")).app.setActivationPolicy("prohibited");
+  const dataDir = await commandDataDir();
+  const { runGoBackCommand } = await import("./goBack/commandRun");
+  // Never awaited: the entry must finish loading before Electron is ready.
+  void runGoBackCommand(back, dataDir).then(
     async (result) => {
       if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
       if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
