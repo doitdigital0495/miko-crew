@@ -163,11 +163,13 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     // Nothing blocks: every line is a note.
     await expect(ready.locator('[data-level="blocks"]')).toHaveCount(0);
     // INF-13729's finding 2, the captain's answer: one choice, on by default.
-    await expect(
-      ready.getByRole("checkbox", {
-        name: m.settingsDevicesMoveStartAtLogin({ device: "Mac mini" }),
-      }),
-    ).toBeChecked();
+    // Miko Crew leaves the box empty (docs/devices.md): a move changes Start at login there
+    // only when the person ticks it.
+    const startThere = ready.getByRole("checkbox", {
+      name: m.settingsDevicesMoveStartAtLogin({ device: "Mac mini" }),
+    });
+    await expect(startThere).not.toBeChecked();
+    await startThere.check();
     // The Ready list as the captain sees it, kept with the run's evidence.
     await regionShot(ready, test.info().outputPath("home-move-ready.png"));
   });

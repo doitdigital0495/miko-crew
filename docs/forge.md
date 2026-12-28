@@ -1572,14 +1572,7 @@ The host then adds Yes, and make it standing beside the send, the same send with
 That click sends the write once as Send does, and once the send has an outcome wakes the first mate on the captain's choice with how it ended, the words and the project (`CardActions.standingYes`, `standingText`): the first mate keeps them as one of that project's directions with `app_change`, citing the card, so the direction is heard from that click (`docs/knowledge.md`, "Heard from the captain").
 Such a card hears a direction only from that click, with exactly the words its strip showed and the task's project as scope, or a revision of a direction of that project; its Send or Not now is a yes to one write and hears none (`CaptainOverrides.directionWords`).
 The host keeps nothing of its own; the captain takes the direction back through the first mate, as any direction.
-Evidence:
-`tests/e2e/forge-signin-reads.spec.ts` - a write to another repository,
-a project kept on this computer creating its GitHub repository through the github.com sign-in,
-and a task that only answers writing to its own project - each shows the crewmate's reason and the exact call on the app's approval card,
-nothing sent before the captain's key,
-one request after Only this time,
-and the crewmate hearing the answer;
-`tests/e2e/gitlab-delivery.spec.ts` keeps a write to another GitLab project unsent on its sign-in's approval card.
+Evidence: `tests/e2e/forge-signin-reads.spec.ts` - a write to another repository, a project kept on this computer creating its GitHub repository through the github.com sign-in, and a task that only answers writing to its own project - each shows the exact call on the card, nothing sent before the captain's key, one request after it, the crewmate hearing the answer, and the same ask on a revised card refused; `tests/e2e/gitlab-delivery.spec.ts` keeps a write to another GitLab project unsent.
 The next two files cover the connection path `KEPT_WRITES_USE_CONNECTION` keeps off.
 `src/core/forge/providers/github/gatewayOneCard.test.ts` asks once for a write to another repository and,
 after Allow for this task,
@@ -1595,20 +1588,7 @@ which covers held writes only),
 and `src/core/yeses/cover.bounded.test.ts` that an action gate yes passes no write.
 The gateway tests (`src/core/forge/providers/github/gateway.test.ts`, `src/core/forge/providers/gitlab/gateway.test.ts`) send a task that only answers' run start and rerun at once, watch the run, and keep its cancel, its other writes, a start elsewhere and a start through the github.com sign-in; the GitHub one keeps a side-effect task's reply and close the same way.
 `src/core/forge/providers/github/gatewayKeptWrite.test.ts` sends a side-effect task's reply on a heard direction and on the standing override, an answer task's reply on its own project on a heard direction, and a write through the github.com sign-in on an Already allowed card; it refuses a direction not heard or retired, `standing` with no override and a card taken back, keeps a reader's write and another project's whatever yes they name, and never sends an unknown outcome again.
-`tests/e2e/kept-write-yes.spec.ts` sends a side-effect task's reply on a heard direction with no card,
-keeps one that names none on the app's approval card for the captain's click,
-refuses one that names a direction never heard,
-keeps an unsafe data reader's reply on its approval card whatever direction it names,
-and,
-after the captain's one-time click sends a reply and makes nothing standing,
-refuses a standing offer on a card that sends no kept write and sends the next reply once on its approval card's Yes,
-and make it standing,
-after which the first mate hears the send's answer and the card's words for the project,
-keeps them as the project's direction heard from that card,
-and the next reply naming it goes with no card;
-and a write to another repository asks once,
-after which Allow for this task lets the next writes there go with no card through `github_write` and the integrations command,
-and Settings → Integrations lists that yes under its task beside the line for the project's heard directions.
+`tests/e2e/kept-write-yes.spec.ts` sends a side-effect task's reply on a heard direction with no card, keeps one that names none for the captain's click, refuses one that names a direction never heard, keeps an unsafe data reader's reply on its approval card whatever direction it names, and, after the captain's one-time click sends a reply and makes nothing standing, refuses a standing offer on a card that sends no kept write and sends the next reply once on Yes, and make it standing, after which the first mate hears the send's answer and the card's words for the project, keeps them as the project's direction heard from that card, and the next reply naming it goes with no card.
 
 ### A reader's writes
 

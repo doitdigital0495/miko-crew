@@ -1,7 +1,6 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { shellWord } from "../../src/core/devices/joinCommand";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -14,7 +13,6 @@ import { resizeWindow } from "./layout";
 import { readInMain } from "./mainProcess";
 import { expandDock, nowRow, openGroup, pressRow } from "./rails";
 import { shownCard } from "./stack";
-import { pressKey, untilFocused } from "./windowKeys";
 
 /**
  * A step only the captain can do that runs in their own terminal (the #399
@@ -236,14 +234,13 @@ test("I ran it myself finishes the step from a window in front of none of its co
   }
 });
 
-// docs/keyboard.md and docs/required-actions.md: a paired window can finish
-// the step by keys, without opening a terminal on either computer.
-test("Run over SSH reviews the exact command by keyboard and records the remote exit", async () => {
+// Miko Crew holds administrator steps from a paired window (docs/fork-brand.md,
+// "What Miko Crew holds back"): it offers no Run over SSH on a step the first
+// mate's computer is listed for, and the step stays open.
+test("a paired window offers no Run over SSH for a step on the first mate's computer", async () => {
   const userDataDir = scratchDir("miko-crew-step-home-");
   const remote = scratchDir("miko-crew-step-ssh-");
-  const receipt = join(remote, "receipt");
-  const command = `printf '%s' ready > ${shellWord(receipt)}`;
-  const row = seed(userDataDir, command, ["this-mac"]);
+  const row = seed(userDataDir, "printf 'switched\\n'", ["this-mac"]);
   const server = await startSshServer();
   const apps: Awaited<ReturnType<typeof launchApp>>[] = [];
   try {
@@ -271,27 +268,9 @@ test("Run over SSH reviews the exact command by keyboard and records the remote 
       "data-remote-control",
       "in-reach",
     );
-    const { card, page } = await showStep(view, row);
-    const review = card.getByRole("button", { name: "Run over SSH" });
-    await expect(review).toBeVisible();
-    await pressKey(card.getByRole("button", { name: /^Not now/ }), "Shift+Tab");
-    await untilFocused(review);
-    await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog", { name: "Run on Studio" });
-    await expect(dialog.locator("[data-admin-command]")).toHaveText(command);
-    await untilFocused(dialog.getByLabel("Administrator password"));
-    await page.keyboard.press("Shift+Tab");
-    await untilFocused(dialog.getByRole("button", { name: "Run command" }));
-    await page.keyboard.press("Enter");
-    await expect
-      .poll(async () => {
-        const step = (await home.page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
-          (t) => t.key === row.key,
-        );
-        return [step?.status, step?.requiredAction?.result];
-      })
-      .toEqual(["done", "Ran over SSH"]);
-    expect(readFileSync(receipt, "utf8")).toBe("ready");
+    const { card } = await showStep(view, row);
+    await expect(card.getByRole("button", { name: /^I ran it myself/ })).toBeVisible();
+    await expect(card.getByRole("button", { name: "Run over SSH" })).toHaveCount(0);
   } finally {
     try {
       for (const app of apps.reverse()) await app.close();
