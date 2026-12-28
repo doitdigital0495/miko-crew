@@ -8,6 +8,7 @@ import {
   heardHomeUpdate,
   installHomeVersion,
   readHomeUpdate,
+  useFollowersMoving,
   useHomeUpdateState,
 } from "../app/homeUpdateState";
 import { useShellStore } from "../app/store";
@@ -112,6 +113,10 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
     useHomeUpdateState.setState({ armPending: false });
     void arm();
   }, [armPending]);
+
+  // A computer that joins or moves a step shows here without the notice: with no
+  // check offered from this window, nothing else reads for it.
+  useFollowersMoving();
 
   // Read again whenever the window hears that computer again.
   useEffect(() => {
