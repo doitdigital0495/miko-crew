@@ -89,8 +89,8 @@ android {
             it.systemProperty("mikocrew.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
             // The screen tests' stand-in computer holds the iPhone kit's own Home fixture, as the kit's tests do.
             it.systemProperty("mikocrew.iosFixtures", rootDir.resolve("../ios/MikoCrew/MikoCrewKit/Tests/MikoCrewKitTests/Fixtures").absolutePath)
-            // The launcher icon's test holds it to the iPhone's, the app icon drawn flat.
-            val appIcon = rootDir.resolve("../ios/MikoCrew/MikoCrewApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+            // The launcher icon's test holds it to the design skill's app icon.
+            val appIcon = rootDir.resolve("../.claude/skills/miko-crew-design/assets/app-icon.svg")
             it.inputs.file(appIcon)
             it.systemProperty("infinitary.appIcon", appIcon.absolutePath)
         }

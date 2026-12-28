@@ -3,12 +3,14 @@ package com.getinfinitary.app
 import android.app.Application
 import android.content.ComponentName
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -18,6 +20,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.w3c.dom.Element
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.math.abs
 
 /**
@@ -38,9 +43,8 @@ class AppIconTest {
     @Test fun theLauncherDrawsMikoCrewsIcon() {
         val adaptive = icon as AdaptiveIconDrawable
         val drawn = unmasked(adaptive.background, adaptive.foreground)
-        // The iPhone's icon, the design skill's app-icon.svg drawn flat at 1024 pixels.
-        val expected = requireNotNull(BitmapFactory.decodeFile(System.getProperty("infinitary.appIcon")))
-        assertEquals(SIZE, expected.width)
+        // Miko Crew's own logo (docs/fork-brand.md, "The logo"); the iPhone keeps another.
+        val expected = drawnFlat(File(requireNotNull(System.getProperty("infinitary.appIcon"))))
         var difference = 0L
         for (y in 0 until SIZE) for (x in 0 until SIZE) {
             val a = drawn.getPixel(x, y)
@@ -58,11 +62,10 @@ class AppIconTest {
         // A launcher tints the layer by its alpha, so anything of the tile in it would fill the whole icon with the tint.
         mark!!.setColorFilter(Color.GREEN, PorterDuff.Mode.SRC_IN)
         val drawn = unmasked(mark)
-        assertEquals("the centre dot", Color.GREEN, drawn.getPixel(512, 512))
-        assertEquals("the outer ring's top corner", Color.GREEN, drawn.getPixel(512, 130))
-        assertEquals("the inner ring's top side", Color.GREEN, drawn.getPixel(512, 335))
-        assertEquals("between the rings", Color.TRANSPARENT, drawn.getPixel(512, 240))
-        assertEquals("between the inner ring and the dot", Color.TRANSPARENT, drawn.getPixel(512, 410))
+        assertEquals("the speech bubble", Color.GREEN, drawn.getPixel(750, 250))
+        assertEquals("the bubble's tail", Color.GREEN, drawn.getPixel(360, 750))
+        assertEquals("the prompt's arrow, cut out", Color.TRANSPARENT, drawn.getPixel(456, 440))
+        assertEquals("the cursor, cut out", Color.TRANSPARENT, drawn.getPixel(625, 569))
         assertEquals("the tile's corner", Color.TRANSPARENT, drawn.getPixel(20, 20))
     }
 
@@ -74,6 +77,33 @@ class AppIconTest {
         for (layer in layers) {
             layer.setBounds(-margin, -margin, SIZE + margin, SIZE + margin)
             layer.draw(canvas)
+        }
+        return bitmap
+    }
+
+    /** The asset's tile and paths, drawn flat at the launcher's size; it holds nothing else. */
+    private fun drawnFlat(svg: File): Bitmap {
+        val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(svg).documentElement.childNodes
+        val bitmap = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        for (index in 0 until nodes.length) {
+            val element = nodes.item(index) as? Element ?: continue
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            val fill = element.getAttribute("fill")
+            if (fill == "none") {
+                paint.style = Paint.Style.STROKE
+                paint.color = Color.parseColor(element.getAttribute("stroke"))
+                paint.strokeWidth = element.getAttribute("stroke-width").toFloat()
+                paint.strokeCap = Paint.Cap.ROUND
+                paint.strokeJoin = Paint.Join.ROUND
+            } else {
+                paint.color = Color.parseColor(fill)
+            }
+            when (element.tagName) {
+                "rect" -> canvas.drawRect(0f, 0f, SIZE.toFloat(), SIZE.toFloat(), paint)
+                "path" -> canvas.drawPath(PathParser().parsePathString(element.getAttribute("d")).toPath().asAndroidPath(), paint)
+                else -> error("The icon asset holds a <${element.tagName}> this test does not draw")
+            }
         }
         return bitmap
     }

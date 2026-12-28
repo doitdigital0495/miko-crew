@@ -78,7 +78,7 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
         val computer = StandInComputer(mapOf(PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(fixture(1, checkedAt = null))))
         openRow(computer, listOf(PhoneContract.homeUpdate))
         compose.onNodeWithTag("home-update-status").assertTextEquals(
-            "Version 0.7.2-alpha.590 is available, from Studio's own check every 4 hours. Checking from here works once Studio runs a newer Miko Crew.",
+            "Version 0.7.2-alpha.590 is available, from Studio's own check every 4 hours. To check now, use Studio.",
         )
         compose.onNodeWithTag("home-update-check").assertDoesNotExist()
         compose.onNodeWithTag("home-update").assertIsDisplayed()
