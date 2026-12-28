@@ -218,21 +218,16 @@ if (word) {
     },
   );
 } else if (back) {
-  // Answered with no window, as reset is: the folder's lock needs no readiness.
+  // Answered before readiness, as link is: the folder's lock needs none.
   if (hostPlatform() === "darwin") (await import("electron")).app.setActivationPolicy("prohibited");
   const dataDir = await commandDataDir();
   const { runGoBackCommand } = await import("./goBack/commandRun");
-  // Never awaited: the entry must finish loading before Electron is ready.
-  void runGoBackCommand(back, dataDir).then(
-    async (result) => {
-      if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
-      if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
-      process.exit(result.code);
-    },
-    (error: unknown) => {
-      process.stderr.write(`${String(error)}\n`, () => process.exit(1));
-    },
-  );
+  // Awaited here, so Electron opens no display before the answer: with no
+  // screen it would quit first, part-way through putting the record back.
+  const result = await runGoBackCommand(back, dataDir);
+  if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
+  if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
+  process.exit(result.code);
 } else if (boot || help) {
   // Answered before readiness, as link is: no screen, Dock icon, lock or core.
   if (hostPlatform() === "darwin") (await import("electron")).app.setActivationPolicy("prohibited");
