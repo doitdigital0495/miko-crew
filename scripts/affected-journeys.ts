@@ -659,10 +659,13 @@ function readsDifferently(
  * quote or of a longer line. The same quote reader as `tokensOfDiff`.
  */
 export function holdsPhrase(text: string, phrase: string): boolean {
-  for (const match of text.matchAll(/(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)) {
-    if ((match[2] ?? "").trim() === phrase) return true;
-  }
-  return false;
+  return quotedIn(text).has(phrase);
+}
+
+function quotedIn(text: string): Set<string> {
+  return new Set(
+    Array.from(text.matchAll(/(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g), (match) => (match[2] ?? "").trim()),
+  );
 }
 
 /** The hook is a whole token, not a piece of a longer hook name or a path. */
@@ -946,6 +949,18 @@ export function select({
     }
     return text;
   };
+  // Kept per file, which journeys share: a wide change adds thousands of phrases, and
+  // reading each journey's whole text once for every phrase takes over an hour.
+  // A quoted string never spans lines, so no phrase is lost between two files.
+  const quoted = new Map<string, Set<string>>();
+  const quotedOf = (file: string) => {
+    let found = quoted.get(file);
+    if (!found) {
+      found = quotedIn(read(file) ?? "");
+      quoted.set(file, found);
+    }
+    return found;
+  };
   const ordinary = new Map<string, boolean>();
   const isOrdinary = (symbol: string) => {
     let known = ordinary.get(symbol);
@@ -1051,7 +1066,7 @@ export function select({
     for (const hook of hooks)
       if (holdsHook(narrowText, hook)) add(spec, `reads ${hook}, which the change adds or removes`);
     for (const sentence of sentences)
-      if (holdsPhrase(narrowText, sentence))
+      if (narrow.some((file) => quotedOf(file).has(sentence)))
         add(spec, `holds "${sentence}", which the change adds or removes`);
     if (served.size > 0) {
       const patterns = patternsIn(narrowText);
@@ -1094,7 +1109,7 @@ export function select({
             : `calls window.mikocrew.${method}, which the change edits in ${PRELOAD}`,
         );
     for (const [name, channel] of messages.reads)
-      if (holdsPhrase(narrowText, name))
+      if (narrow.some((file) => quotedOf(file).has(name)))
         add(spec, `reads ${name}, whose message ${channel} the change edits`);
   }
   // A module more journeys reach this way than the cap would make a sweep of
