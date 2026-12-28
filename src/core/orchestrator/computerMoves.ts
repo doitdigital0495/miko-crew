@@ -693,6 +693,9 @@ export class ComputerMoves {
     const attempt = String(this.host.now());
     const pack = join(this.moveDir(taskId), `move-${attempt}.pack`);
     let committed = false;
+    // What stopped the move before it carried anything, said only once the move is free again: a
+    // cancel pressed on those words is never refused as too late.
+    let sayStopped: (() => void) | undefined;
     try {
       const runtime = this.host.runtime(taskId);
       if (runtime) {
@@ -710,19 +713,12 @@ export class ComputerMoves {
           if (!machines?.removeAwayCopy) throw new Error(`${HERE.this} cannot remove it`);
           await machines.removeAwayCopy(move.to, taskId);
         } catch (caught) {
-          this.options.tasks.placement.setComputerMove(
-            taskId,
-            withProblem(
-              move,
-              saidLine(
-                said("crewmateMoveLeftCopyFirst", {
-                  computer: this.computerName(move.to),
-                  error: failureSaid(caught),
-                }),
-              ),
-            ),
-          );
-          this.giveBackTaken(taskId);
+          const why = said("crewmateMoveLeftCopyFirst", {
+            computer: this.computerName(move.to),
+            error: failureSaid(caught),
+          });
+          sayStopped = () =>
+            this.options.tasks.placement.setComputerMove(taskId, withProblem(move, saidLine(why)));
           return true;
         }
       }
@@ -764,15 +760,11 @@ export class ComputerMoves {
         }
       } catch (caught) {
         // Nothing has changed anywhere yet: the move waits, and says why.
-        this.options.tasks.placement.setComputerMove(
-          taskId,
-          withProblem(
-            move,
-            saidLine(said("crewmateMoveNotPacked", { error: failureSaid(caught) })),
-          ),
-        );
-        this.packFailedThere.add(taskId);
-        this.giveBackTaken(taskId);
+        const why = said("crewmateMoveNotPacked", { error: failureSaid(caught) });
+        sayStopped = () => {
+          this.options.tasks.placement.setComputerMove(taskId, withProblem(move, saidLine(why)));
+          this.packFailedThere.add(taskId);
+        };
         return true;
       }
       const toName = this.computerName(move.to);
@@ -879,6 +871,7 @@ export class ComputerMoves {
       this.computerMoving.delete(taskId);
       // Whatever ended it before its commit, the stay it took opens again.
       if (!committed) this.giveBackTaken(taskId);
+      sayStopped?.();
       this.host.broadcastCrewCounts();
     }
     if (committed) {
