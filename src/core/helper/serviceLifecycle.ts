@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { writePrivate } from "../devices/identity";
 import { linuxStartup, type SystemdRuntime } from "./linuxStartup";
@@ -41,8 +42,20 @@ export type Launchctl = ((args: readonly string[]) => Promise<LaunchctlResult>) 
 /** `systemctl`, which every systemd step here asks with `--user` first. */
 export type Systemctl = Launchctl;
 
-/** Startup outcome: running, verified next login, refusal, unsupported setup, or unreadable facts. */
-export type InBackgroundNow = "running" | "at-login" | "failed" | "unavailable" | "unknown";
+/**
+ * Startup outcome: running, verified next login, refusal, unsupported setup,
+ * or unreadable facts. Task Scheduler's alone: `starting` while no run holds
+ * the work folder yet, and `held` while it keeps the start waiting and the
+ * app could not start the work itself (./windowsHeldTask.ts).
+ */
+export type InBackgroundNow =
+  | "running"
+  | "at-login"
+  | "failed"
+  | "unavailable"
+  | "unknown"
+  | "starting"
+  | "held";
 
 /**
  * A Mac agent's load, as `loadAgent` answers it: as `InBackgroundNow`, or
@@ -70,7 +83,8 @@ export type StopAnswer = { kept: boolean; said: string };
  * that is not a clean stop, an update's 75 among them (launchd's
  * `SuccessfulExit`, systemd's `Restart=on-failure`), and on Linux never after
  * one of `preventExits` (`RestartPreventExitStatus`), which launchd cannot
- * spare.
+ * spare: a run that needs one spared ends with 0 there instead
+ * (`agentRunExit`, ./background.ts).
  */
 export type KeepAlive =
   | { whilePresent: readonly string[] }
@@ -261,6 +275,11 @@ export function agentUnit(options: {
     // run hears the stop first; its display goes once the run has.
     "TimeoutStopSec=20",
     "KillMode=mixed",
+    // systemd's default, stop, ends the whole service when the kernel's
+    // out-of-memory killer stops any one of its processes: a runaway task
+    // program took the app down with it (#480). The killer picks a task
+    // program first (../taskPrograms.ts); the app runs on without it.
+    "OOMPolicy=continue",
     // i18n-exempt: a command systemd runs, never shown to a person.
     `ExecStopPost=-/bin/sh -c ${unitWord(LEFT_MOUNTS)}`,
     ...Object.entries(options.env).map(
@@ -604,8 +623,8 @@ export function systemdLifecycle(
     startsAtLogin: (file: string) => existsSync(wantedBy(file)),
     /** Takes the unit's link and file away, so no login starts it, and has systemd read that. */
     async remove(file: string): Promise<void> {
-      rmSync(wantedBy(file), { force: true });
-      rmSync(file, { force: true });
+      await rm(wantedBy(file), { force: true });
+      await rm(file, { force: true });
       await user(["daemon-reload"]);
     },
     /** Has systemd read the unit files again. */

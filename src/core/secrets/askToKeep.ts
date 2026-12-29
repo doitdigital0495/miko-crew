@@ -22,7 +22,7 @@ import {
   validSecretAsk,
   type WaitingSecretAsk,
 } from "./asks";
-import { savedRefs } from "./authority";
+import { namedSecrets } from "./authority";
 import { SECRET_ASK_WORDS } from "./commandWords";
 import type { CustodySetup } from "./custody";
 import type { LinkedSecretTarget } from "./linkedSource";
@@ -56,7 +56,7 @@ async function standing(owner: AskOwner | undefined): Promise<Standing | undefin
 }
 
 /**
- * One of the controller's one-time passes (`SecretsSettings`' offers), as an
+ * One of the controller's one-time passes (`SecretOffers.passes`), as an
  * ask's card makes and spends them: an ask card's Keep is spent only by
  * `keep`, with the values the window sends (`ask` names the waiting ask).
  */
@@ -298,8 +298,6 @@ export class SecretAsks {
         run: async () => {
           // With no store, Check again only reads it again: no prompt can help.
           const unlocked = setup === "no-store" ? false : await this.host.options.unlock?.();
-          const owner = this.host.owner();
-          if (owner && owner.protected.availability !== "available") this.host.letGo();
           const now = unlocked
             ? undefined
             : await standing(await this.host.ready().catch(() => undefined));
@@ -494,14 +492,11 @@ export class SecretAsks {
               : state === "lost" || state === "tampered"
                 ? "recovery"
                 : "unavailable";
-        // As Unlock does: only an owner that is itself no longer open is let go,
-        // never one whose custody locked while its uses still wait or run.
-        if (owner && owner.protected.availability !== "available") this.host.letGo();
       } else {
         const metadata = await owner.protected.metadata();
         const taken = [
           ...metadata.map((entry) => entry.ref),
-          ...savedRefs(owner.protected.authority()),
+          ...namedSecrets(owner.protected.authority()),
           ...owner.protected.history().flatMap((item) => item.secrets),
         ];
         for (const field of ask.fields) {

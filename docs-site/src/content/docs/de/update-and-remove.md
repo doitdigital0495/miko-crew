@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "4467a90431a8b51d"
-  "#when-a-new-version-is-out":
-    "60c47aa26b5e9584"
-  "#a-mac-copy-from-the-downloads-page":
-    "8bce4d8078600ce1"
-  "#a-mac-copy-from-homebrew":
-    "01543bf8dff334d3"
-  "#linux":
-    "75bb3bfdfc7007aa"
-  "#windows":
-    "98fb1f93516bb77f"
-  "#stable-or-alpha":
-    "0f0cd436ad84740e"
-  "#your-other-computers-and-your-phone":
-    "77bb816f1c0af595"
-  "#remove-miko-crew":
-    "a9f6e33831a98126"
-  "#what-deletes-your-saved-work":
-    "f88a164f3e32925d"
-  "#reset-miko-crew":
-    "80958896b036b1c1"
 title: Miko Crew aktualisieren und entfernen
 description: Wie jede Art von Installation eine neue stabile Version bekommt und wie du Miko Crew entfernst, ohne deine gespeicherte Arbeit zu verlieren.
 ---
@@ -117,13 +94,14 @@ Wenn er sich nicht von selbst aktualisieren kann, etwa weil das Update dort nach
 Ein Ubuntu- oder Fedora-Computer, dessen Updates sich ohne Passwort installieren, wie oben unter Linux, aktualisiert sich von selbst.
 Bis er aktualisiert ist, wartet eine Aufgabe, die dort die neuere Version braucht: Sie bleibt offen, die Aktivität sagt einmal, dass sie auf das Update jenes Computers wartet, und sie geht von selbst weiter, sobald er aktualisiert ist.
 In Einstellungen → **Geräte** zeigt ein Computer mit einer anderen Version in seiner Zeile **Angleichen**.
-Drück darauf, um ihn auf die Version dieses Computers zu bringen, ob diese Version neuer oder älter ist.
+Drück darauf, um ihn auf die Version des Computers zu bringen, auf dem dein erster Offizier lebt, ob diese Version neuer oder älter ist.
 
 Die App, die auf einem Computer geöffnet ist, der deinen ersten Offizier steuert, folgt derselben Version.
 Wenn sie älter ist, holt sie sich diese Version von selbst und startet damit neu, sobald niemand sie dort benutzt.
 Ihre Zeile in Einstellungen → **Geräte** sagt, wie weit sie ist, und **App aktualisieren** holt die Version sofort.
 Worte, die dort getippt und noch nicht gesendet wurden, halten den Neustart auf, bis sie gesendet oder gelöscht sind.
 Eine Kopie von Homebrew führt ihr Homebrew-Upgrade aus, sobald Homebrew diese Version anbietet, und ein AppImage ersetzt seine Datei.
+Auf einem Windows-PC behält die Arbeit ab ihrem ersten Update eine eigene Kopie von Miko Crew, getrennt von der installierten App; die App dort führt dann ihr Installationsprogramm aus, und diese Arbeit läuft weiter.
 Wenn sich diese App nicht von selbst aktualisieren kann, etwa eine Kopie aus einem .deb- oder .rpm-Paket, das nach einem Passwort fragt, sagen ihre Zeile und eine Karte, was dort zu tun ist.
 
 Von einem Computer aus, der deinen ersten Offizier steuert, kannst du auch den Computer aktualisieren, auf dem dein erster Offizier lebt.
@@ -137,7 +115,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/) und [iPhone und iPad](
 ## Miko Crew entfernen {#remove-miko-crew}
 
 Wenn du die App entfernst, bleibt deine gespeicherte Arbeit erhalten, sodass du beim erneuten Installieren von Miko Crew dort weitermachst, wo du aufgehört hast.
-Wenn dieser Computer Arbeit für einen anderen ausführt, drück vorher **Verlassen** in Einstellungen → **Geräte**.
+Wenn der Computer, von dem du es entfernst, Arbeit für einen anderen ausführt, drück vorher **Verlassen** in Einstellungen → **Geräte**.
 
 - **Eine Mac-Kopie von der Download-Seite**: Beende Miko Crew und zieh es aus „Programme“ in den Papierkorb.
 - **Eine Mac-Kopie von Homebrew**: Führ `brew uninstall --cask infinitary` im Terminal aus.
@@ -163,8 +141,8 @@ Siehe [Ein Computer steht zweimal in der Liste](/de/troubleshooting/#a-computer-
 
 ## Miko Crew zurücksetzen {#reset-miko-crew}
 
-**Miko Crew zurücksetzen**, eine Zeile in Einstellungen → **Allgemein**, setzt Miko Crew auf diesem Computer in den Zustand direkt nach der Installation zurück und behält die App.
-Es löscht alles, was Miko Crew auf diesem Computer aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte.
+**Miko Crew zurücksetzen**, eine Zeile in Einstellungen → **Allgemein**, setzt Miko Crew auf dem Computer, den du gerade nutzt, in den Zustand direkt nach der Installation zurück und behält die App.
+Es löscht alles, was Miko Crew dort aufbewahrt, darunter Aufgaben, Anmeldungen, Geheimnisse, Einstellungen und gekoppelte Geräte.
 Projekte in deinen eigenen Ordnern behalten jede Datei und jeden Commit.
 Um nur Aufgaben zu löschen, nutze **Aufgabendaten endgültig löschen**, die Zeile darüber.
 

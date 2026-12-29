@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "4467a90431a8b51d"
-  "#when-a-new-version-is-out":
-    "60c47aa26b5e9584"
-  "#a-mac-copy-from-the-downloads-page":
-    "8bce4d8078600ce1"
-  "#a-mac-copy-from-homebrew":
-    "01543bf8dff334d3"
-  "#linux":
-    "75bb3bfdfc7007aa"
-  "#windows":
-    "98fb1f93516bb77f"
-  "#stable-or-alpha":
-    "0f0cd436ad84740e"
-  "#your-other-computers-and-your-phone":
-    "77bb816f1c0af595"
-  "#remove-miko-crew":
-    "a9f6e33831a98126"
-  "#what-deletes-your-saved-work":
-    "f88a164f3e32925d"
-  "#reset-miko-crew":
-    "80958896b036b1c1"
 title: Mettre à jour et supprimer Miko Crew
 description: Comment chaque type d’installation reçoit une nouvelle version stable, et comment supprimer Miko Crew en gardant votre travail enregistré.
 ---
@@ -117,13 +94,14 @@ Quand il ne peut pas se mettre à jour de lui-même, par exemple parce que la mi
 Un ordinateur Ubuntu ou Fedora dont les mises à jour s’installent sans mot de passe, comme sous Linux plus haut, se met à jour de lui-même.
 Tant qu’il n’est pas à jour, une tâche qui a besoin de la version plus récente là-bas attend : elle reste ouverte, l’Activité indique une fois qu’elle attend la mise à jour de cet ordinateur, et elle reprend d’elle-même dès qu’il est à jour.
 Dans Réglages → **Appareils**, un ordinateur sur une autre version affiche **Aligner** sur sa ligne.
-Appuyez dessus pour l’amener à la version de cet ordinateur-ci, qu’elle soit plus récente ou plus ancienne.
+Appuyez dessus pour l’amener à la version de l’ordinateur où vit votre second, qu’elle soit plus récente ou plus ancienne.
 
 L’app ouverte sur un ordinateur qui pilote votre second suit la même version.
 Quand elle est plus ancienne, elle récupère cette version d’elle-même, et redémarre dessus dès que personne ne l’utilise là-bas.
 Sa ligne dans Réglages → **Appareils** indique où elle en est, et **Mettre à jour l’app** récupère la version tout de suite.
 Les mots tapés là-bas et pas encore envoyés retiennent le redémarrage jusqu’à ce qu’ils soient envoyés ou effacés.
 Une copie venue de Homebrew lance sa mise à niveau Homebrew dès que Homebrew propose cette version, et un AppImage remplace son fichier.
+Sur un PC Windows, le travail garde sa propre copie de Miko Crew, à part de l’app installée, dès sa première mise à jour ; l’app y lance ensuite son programme d’installation, et ce travail continue de tourner.
 Quand cette app ne peut pas se mettre à jour d’elle-même, comme une copie venue d’un paquet .deb ou .rpm, qui demande un mot de passe, sa ligne et une carte disent quoi faire là-bas.
 
 Depuis un ordinateur qui pilote votre second, vous pouvez aussi mettre à jour l’ordinateur où vit votre second.
@@ -137,7 +115,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/) et [iPhone et iPad](/fr
 ## Supprimer Miko Crew {#remove-miko-crew}
 
 Supprimer l’app laisse votre travail enregistré en place, donc réinstaller Miko Crew reprend là où vous vous étiez arrêté.
-Si cet ordinateur exécute le travail d’un autre, appuyez d’abord sur **Quitter** dans Réglages → **Appareils**.
+Si l’ordinateur dont vous le supprimez exécute le travail d’un autre, appuyez d’abord sur **Quitter** dans Réglages → **Appareils**.
 
 - **Une copie pour Mac depuis la page de téléchargement** : quittez Miko Crew et déplacez-le d’Applications vers la Corbeille.
 - **Une copie pour Mac depuis Homebrew** : exécutez `brew uninstall --cask infinitary` dans Terminal.
@@ -163,8 +141,8 @@ Voir [Un ordinateur apparaît deux fois](/fr/troubleshooting/#a-computer-is-list
 
 ## Réinitialiser Miko Crew {#reset-miko-crew}
 
-**Réinitialiser Miko Crew**, une ligne de Réglages → **Général**, remet Miko Crew sur cet ordinateur dans l’état où il était juste après l’installation, et garde l’app.
-Il supprime tout ce que Miko Crew garde sur cet ordinateur, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés.
+**Réinitialiser Miko Crew**, une ligne de Réglages → **Général**, remet Miko Crew sur l’ordinateur que vous utilisez dans l’état où il était juste après l’installation, et garde l’app.
+Il supprime tout ce que Miko Crew garde sur cet ordinateur-là, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés.
 Les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
 Pour effacer seulement les tâches, utilisez **Effacer les données des tâches**, la ligne juste au-dessus.
 

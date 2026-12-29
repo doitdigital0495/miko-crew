@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "adb87bda3fb81720"
-  "#on-a-mac":
-    "528be53e1395767f"
-  "#on-linux":
-    "fde4398c6d62f791"
-  "#on-windows":
-    "225b8caebdb39382"
-  "#on-iphone-and-ipad":
-    "c3dcbd2b92baf1d7"
-  "#what-you-need":
-    "d6255e0fa569bf02"
-  "#your-first-launch":
-    "d2ffca160c1f3265"
 title: Installer
 description: Téléchargez la version stable de Miko Crew pour Mac, Linux ou Windows, ou obtenez-la pour iPhone et iPad dans l’App Store.
 ---
@@ -35,6 +20,10 @@ Pour Arch ou Omarchy, utilisez la recette de paquet Arch ; pour NixOS, utilise
 Sur les autres systèmes Linux x64 ou ARM64, téléchargez l’**AppImage**, autorisez son exécution comme programme dans les propriétés du fichier, puis ouvrez-la.
 Une AppImage ne permet pas à votre ordinateur de confirmer que c’est vous, donc les utilisations de secrets par votre équipage n’y peuvent être autorisées que depuis un téléphone, un Mac ou un PC Windows qui les approuve ; les paquets .deb, .rpm et Arch vous confirment sur l’ordinateur lui-même.
 
+Sous Linux avec systemd, Miko Crew exécute les programmes de ton équipage dans un groupe à part, avec une priorité processeur plus basse que ton bureau et sous une limite de mémoire qui laisse de la place à l’app et à ton bureau.
+Quand leurs programmes atteignent cette limite, ton ordinateur les ralentit et n’en arrête un que si cela ne suffit pas ; l’équipier à qui appartenait le programme en est informé et décide quoi faire.
+Sans systemd, par exemple dans un conteneur, il n’y a pas de telle limite, et quand la mémoire s’épuise ton ordinateur arrête un des programmes de ton équipage avant Miko Crew.
+
 ## Sous Windows {#on-windows}
 
 Miko Crew pour Windows est expérimental.
@@ -51,10 +40,12 @@ Laissez le contrôle intelligent des applications activé et attendez la version
 Le programme d’installation installe Miko Crew pour vous seul, l’ajoute au menu Démarrer et l’ouvre.
 Si votre PC n’a pas Git for Windows, Miko Crew propose de l’installer à son premier lancement, car votre équipage en a besoin.
 
+Miko Crew garde les commandes de votre équipage sous une limite de mémoire qui laisse de la place à l’app et à votre bureau.
+Quand une commande demande plus de mémoire au-delà de cette limite, Windows la lui refuse, et la commande peut échouer avec une erreur de mémoire insuffisante au lieu de remplir la mémoire de votre PC ; l’équipier à qui appartenait la commande en est informé et décide quoi faire.
+
 ## Sur iPhone et iPad {#on-iphone-and-ipad}
 
 Téléchargez Miko Crew pour iPhone et iPad dans l’[App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Pour essayer les nouvelles versions en avance, [écrivez à help@getinfinitary.com pour rejoindre TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 Consultez [iPhone et iPad](/fr/iphone-and-ipad/) pour savoir comment rejoindre votre ordinateur.
 
 ## Ce qu’il vous faut {#what-you-need}
@@ -70,12 +61,17 @@ Consultez [iPhone et iPad](/fr/iphone-and-ipad/) pour savoir comment rejoindre v
 ## Votre premier lancement {#your-first-launch}
 
 1. Ouvrez Miko Crew.
-   La fenêtre vous accueille et affiche un bouton pour chaque fournisseur.
-2. Choisissez votre fournisseur et connectez-vous comme il le demande : dans votre navigateur, avec un code, ou avec une clé que vous collez.
-3. Dès qu’un abonnement peut répondre, la zone de message s’ouvre et votre second est prêt.
+   Votre second vous accueille et demande où il doit vivre.
+2. Choisissez **Cet ordinateur** pour garder votre second sur l’ordinateur que vous utilisez.
+   Un bouton apparaît pour chaque fournisseur.
+3. Choisissez votre fournisseur et connectez-vous comme il le demande : dans votre navigateur, avec un code, ou avec une clé que vous collez.
+4. Dès qu’un abonnement peut répondre, la zone de message s’ouvre et votre second est prêt.
 
 Installez votre second sur un ordinateur qui reste allumé le plus possible.
 Vos autres appareils ont besoin que votre second soit éveillé.
+Pour qu’il vive sur un autre ordinateur qui reste allumé, choisissez plutôt **Un autre ordinateur**.
+Si votre second tourne déjà sur un autre ordinateur, choisissez **Un qui tourne déjà** pour le contrôler depuis l’ordinateur que vous utilisez.
+Consultez [Premier lancement](/fr/first-launch/) pour chaque choix.
 
 Pour mettre à jour ou supprimer Miko Crew plus tard, consultez [Mettre à jour et supprimer Miko Crew](/fr/update-and-remove/).
 Si quelque chose ne fonctionne pas, consultez [Obtenir de l’aide](/fr/get-help/).

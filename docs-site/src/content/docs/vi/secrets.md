@@ -1,41 +1,4 @@
 ---
-source:
-  start:
-    "db66a3082a8aaf6b"
-  "#where-your-secrets-live":
-    "16852abef944707e"
-  "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
-  "#when-a-crewmate-needs-one-you-have-not-kept":
-    "9f5f0cbdc208377b"
-  "#copy-a-value":
-    "76b7a04d44a0d079"
-  "#allow-a-use":
-    "3e07b8bd066e1b9f"
-  "#when-several-runs-wait":
-    "f1e7b7beb5e9b469"
-  "#saved-decisions":
-    "764dcaf5f8b2a097"
-  "#always-allowed":
-    "7365781222a1c82b"
-  "#approve-from-your-phone":
-    "06cac97844a5c6b5"
-  "#move-secrets-from-another-tool":
-    "837515c25c92383b"
-  "#keys-for-your-integrations":
-    "b4c0f3000b081d4a"
-  "#use-history-and-backups":
-    "027ef3c0cb929478"
-  "#when-your-computer-cannot-confirm-you":
-    "44b4eb3914c7fc03"
-  "#when-secrets-cannot-open":
-    "6c0b2f06ded283c1"
-  "#signed-in-sites":
-    "3555cb855578838e"
-  "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
-  "#link-from-1password":
-    "a5a0a3ec56b94b0b"
 title: Bí mật
 description: Giữ các mật khẩu và khóa mà thủy thủ đoàn của bạn cần, cho phép từng lần dùng trên một thẻ và xem những gì đã dùng chúng.
 ---
@@ -54,16 +17,24 @@ Mở **Cài đặt**, rồi **Bí mật**, hoặc tìm **Mở Bí mật** trong 
 **Bí mật được bảo vệ** liệt kê từng bí mật theo tên và nơi dùng, cho biết tác vụ nào đã dùng nó gần nhất và vào lúc nào.
 **Tìm bí mật** tìm một bí mật theo tên, nơi dùng hoặc tác vụ đã dùng nó gần nhất.
 
-Trên Mac, dòng bên dưới danh sách ghi “Được giữ trên máy tính này. Thủy thủ đoàn của bạn dùng chúng nhưng không bao giờ nhìn thấy, trừ khi bạn sao chép một bí mật.”
+Khi thuyền phó của bạn sống trên một máy Mac, dòng bên dưới danh sách ở đó ghi “Được giữ trên máy tính này. Thủy thủ đoàn của bạn dùng chúng nhưng không bao giờ nhìn thấy, trừ khi bạn sao chép một bí mật.”
+Trên máy tính điều khiển thuyền phó, dòng này nêu tên máy Mac đó, chẳng hạn “Lưu trên Mac mini, nơi thuyền phó của bạn ở. Thủy thủ đoàn dùng chúng nhưng không bao giờ thấy nội dung.”
 Trên Linux và Windows, dòng này cho biết thủy thủ đoàn của bạn chỉ dùng chúng khi bạn duyệt, nhưng bất kỳ chương trình nào bạn chạy cũng có thể truy cập chúng khi kho bí mật của hệ thống đang mở khóa.
+
+Trên máy Linux không có màn hình hoặc sau khi khởi động với chuỗi khóa bị khóa, Miko Crew dùng TPM của máy nếu có thể ngay khi bạn mở chuỗi khóa.
+Máy tính dùng TPM mà không có kho bí mật sẽ không giữ bản sao trong chuỗi khóa.
+TPM mở Bí mật khi khởi động.
+Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng.
+Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.
+systemd 250–255: Các thành viên khác của nhóm tss cũng có thể mở chúng.
 
 Các bí mật ở lại trên máy tính nơi thuyền phó của bạn đang ở.
 Trên một máy tính điều khiển thuyền phó của bạn từ nơi khác, **Cài đặt**, rồi **Bí mật** hiển thị cùng các bí mật đó.
 Tại đó, bạn có thể thêm, thay thế và quên một bí mật, kết thúc quyền truy cập, xem hoặc hủy một yêu cầu đang chờ, và xuất hoặc xóa **Lịch sử dùng**.
-**Mở khóa hoặc kiểm tra lại**, **Sao lưu và khôi phục**, **Bắt đầu lại** và việc thiết lập các thiết bị duyệt chỉ có trên máy tính nơi thuyền phó của bạn đang ở.
+KWallet và KeePassXC vẫn cần bạn mở khóa trên màn hình của chúng.
 Nếu kho bí mật của thuyền phó là GNOME Keyring trên Linux, bạn cũng có thể mở khóa hoặc thiết lập nó từ đó ([Khi Bí mật không mở được](#when-secrets-cannot-open)).
-Khi máy tính đó không thể xác nhận đó là bạn, bạn thiết lập thiết bị duyệt từ một máy tính điều khiển nó ([Khi máy tính của bạn không thể xác nhận đó là bạn](#when-your-computer-cannot-confirm-you)).
-**Sao chép giá trị** cũng dùng được trong một cửa sổ Mac đã liên kết và đã thiết lập để duyệt, sau khi xác nhận bằng Touch ID của chính máy Mac đó.
+Bạn có thể [thiết lập thiết bị duyệt đầu tiên](#when-your-computer-cannot-confirm-you) từ bất kỳ máy tính nào điều khiển thuyền phó, kể cả máy Linux.
+Máy Mac hoặc PC Windows dùng để duyệt cũng có **Sao chép giá trị**, **Sao lưu và khôi phục** và **Bắt đầu lại**.
 Một cửa sổ Mac hoặc PC Windows đã liên kết và đã được thiết lập để duyệt có thể gỡ bỏ một quyết định đã lưu hoặc dừng việc duyệt của một thiết bị bằng Touch ID, mật khẩu hoặc Windows Hello của máy tính đó.
 Những thay đổi về bí mật, quyền truy cập và lịch sử dùng từ một máy tính khác hiển thị trong **Hoạt động**, kèm tên máy tính đó.
 
@@ -97,7 +68,7 @@ Chỉ nhập bí mật vào ô do Miko Crew vẽ, không bao giờ nhập vào �
 
 Khi chính bạn cần một giá trị, chẳng hạn để dán một khóa vào một trang web, hãy mở hàng của bí mật và chọn **Sao chép giá trị**.
 Tại máy tính của thuyền phó, macOS chấp nhận Touch ID hoặc mật khẩu của bạn, Linux hỏi mật khẩu của bạn, còn Windows chấp nhận Windows Hello hoặc mật khẩu Windows của bạn.
-Trong một cửa sổ Mac đã liên kết và đã thiết lập để duyệt, máy Mac bạn đang dùng yêu cầu Touch ID của chính nó; mật khẩu không duyệt được lần sao chép đó.
+Trên máy đã liên kết và thiết lập để duyệt, hãy dùng Touch ID trên Mac hoặc Windows Hello trên PC. Chỉ mật khẩu thì không duyệt được lần sao chép đó.
 
 Giá trị chỉ được đưa vào bộ nhớ tạm của máy tính nơi bạn đã xác nhận việc sao chép.
 Trên Mac và trên Windows, giá trị không được chuyển sang các thiết bị khác của bạn.
@@ -107,7 +78,7 @@ Sau đó hàng ghi “Đã sao chép. Giá trị sẽ rời khỏi bộ nhớ t�
 Miko Crew xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát Miko Crew.
 Nếu từ đó bạn đã sao chép thứ khác, Miko Crew để yên bộ nhớ tạm của bạn.
 
-Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với một máy Mac đã liên kết, hàng ghi lại thời điểm bạn cho phép sao chép, còn Lịch sử dùng nêu tên máy Mac đã cho phép, chứ không cho biết giá trị có đến được bộ nhớ tạm của máy đó hay không.
+Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với máy Mac hoặc PC Windows đã liên kết, lịch sử ghi thời điểm và tên máy đã cho phép, chứ không cho biết giá trị đã đến bộ nhớ tạm hay chưa.
 Nơi máy tính của bạn không thể xác nhận đó là bạn, nút này bị tắt và hàng cho biết lý do.
 
 Thuyền phó của bạn không bao giờ sao chép một giá trị.
@@ -161,8 +132,18 @@ Một lần xác nhận cho phép mọi lần chạy được đánh dấu, mỗ
 **Cho phép trong từng tác vụ** và **Luôn cho phép** chỉ xuất hiện khi mọi lần chạy trên thẻ đều có thể nhận chúng, và mỗi lần chạy giữ quyền của riêng nó.
 Một lần chạy xin trong lúc thẻ đang hiện sẽ được thêm vào thẻ, và bấm vào thẻ như nó trước đó sẽ không làm gì cả, nên hãy đọc lại rồi chọn.
 Một yêu cầu Miko Crew tự đưa ra cho chính nó, không phải cho một thủy thủ, vẫn có thẻ riêng.
-Một điện thoại, máy Mac hoặc PC Windows duyệt thay cho máy tính này cho phép mọi lần chạy được đánh dấu chỉ với một lần bấm và một lần xác nhận ở đó, chẳng hạn Face ID, Touch ID hoặc Windows Hello, cho lần này hoặc cho từng tác vụ.
+Một điện thoại, máy Mac hoặc PC Windows duyệt thay cho máy tính nơi thuyền phó của bạn sống cho phép mọi lần chạy được đánh dấu chỉ với một lần bấm và một lần xác nhận ở đó, chẳng hạn Face ID, Touch ID hoặc Windows Hello, cho lần này hoặc cho từng tác vụ.
 Thiết bị có Miko Crew cũ hơn cho phép một lần chạy được đánh dấu mỗi lần bấm.
+
+### Khi một kết nối cần bí mật {#when-a-connection-needs-one}
+
+Một máy chủ MCP chạy chương trình có thể cần một khóa bạn đã giữ trong Bí mật.
+Hãy nhờ thuyền phó cấp khóa đó: Miko Crew hiện một thẻ nêu bí mật, kết nối, chương trình của nó và biến mà khóa được đưa vào.
+**Cho phép** yêu cầu bạn xác nhận một lần, rồi kết nối nhận khóa mỗi lần khởi chạy, không hỏi thêm.
+Hãy nhấn nút đó trên máy tính nơi thuyền phó của bạn ở: điện thoại hoặc máy tính khác không thể cho phép việc này.
+Những gì bạn đã đặt Luôn cho phép ở đó vẫn giữ nguyên, và bạn có thể thêm máy chủ mới bằng cùng một lần nhấn.
+Nếu chương trình không khởi chạy được với khóa đó, không có gì thay đổi.
+Kết nối giữ bản sao riêng: **Thay thế** cũng cập nhật bản sao ở đó, còn **Quên** để nó lại đó cho đến khi bạn gỡ kết nối.
 
 ## Quyết định đã lưu {#saved-decisions}
 
@@ -194,7 +175,7 @@ Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn kh
 
 1. Trong Cài đặt → **Thiết bị**, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại.
 2. Mở Miko Crew trên điện thoại, điện thoại sẽ hiển thị mã của nó.
-3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại.
+3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại → **Điện thoại này** → **Quyền duyệt Bí mật**.
 4. Chọn **Xác nhận và cho phép** trên máy tính của bạn, máy tính sẽ yêu cầu bạn xác nhận.
 
 Từ đó trở đi, thẻ của một yêu cầu trên điện thoại sẽ có **Chỉ lần này** và **Để sau**, và **Cho phép trong tác vụ này** khi thẻ có lựa chọn đó.
@@ -227,9 +208,22 @@ Khi bạn chọn **Đưa vào Bí mật**, máy tính đó chạy lệnh và ch�
 **Đọc tệp** gửi mọi giá trị trong tệp một lần, để thẻ có thể liệt kê tên của chúng, và Bí mật vẫn chỉ giữ những gì bạn đánh dấu.
 Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và Miko Crew gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
 
+## Chuyển khóa từ một trang web {#move-a-key-from-a-website}
+
+Khi bạn tạo khóa mới trên một trang web trong trình duyệt của tác vụ, thủy thủ thấy rằng trang đang hiện một khóa, không bao giờ thấy chính khóa đó.
+Thủy thủ có thể đưa ra một thẻ chuyển khóa vào Bí mật, nên bạn không phải sao chép gì.
+
+1. Đọc thẻ: thẻ nêu trang web, trang, những chữ bên cạnh khóa, tên để giữ và lý do.
+2. Chọn **Đưa vào Bí mật**, hoặc **Không đưa vào**.
+
+Khi bạn chọn, Miko Crew đọc lại khóa từ trang và không giữ gì nếu trang đã thay đổi.
+Thủy thủ nhận được tên của khóa, không bao giờ nhận được khóa.
+Chữ được gõ vào trang, chẳng hạn số thẻ, mã hoặc mật khẩu, không bao giờ được chuyển theo cách này.
+Khi trang web chỉ đưa khóa qua nút Sao chép riêng của nó hoặc trong một ô nhập chữ, thủy thủ sẽ nhờ bạn trên một thẻ dán khóa vào Bí mật.
+
 ## Khóa cho các tích hợp của bạn {#keys-for-your-integrations}
 
-Khi bạn đăng nhập vào Google hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, Miko Crew giữ các khóa đó trong Bí mật.
+Khi bạn đăng nhập vào Google, GitHub, GitLab, Bitbucket hoặc vào một máy chủ MCP, hoặc thêm một máy chủ MCP kèm khóa, trong Cài đặt → **Tích hợp**, Miko Crew giữ các khóa đó trong Bí mật.
 Nó cũng giữ bí mật của ứng dụng khách Google mà bạn thiết lập ở đó.
 Bí mật liệt kê chúng với **Quản lý trong Tích hợp** thay cho Thay thế và Quên.
 Khóa của một máy chủ còn có **Sao chép giá trị**; mục của một lần đăng nhập thì không.
@@ -241,26 +235,30 @@ Xem [Tích hợp](/vi/integrations/).
 ## Lịch sử dùng và bản sao lưu {#use-history-and-backups}
 
 **Lịch sử dùng** liệt kê từng lần dùng: những bí mật nào, lý do, chương trình, cách nó được cho phép và kết thúc ra sao, không bao giờ có giá trị.
+Khi một lần chạy của thủy thủ thất bại vì một lý do Miko Crew nhận ra được, chẳng hạn một tệp cần có mà bản sao đã bỏ ra ngoài, dòng đó cũng ghi lý do ấy, không bao giờ ghi đầu ra của lần chạy.
 Những lần ứng dụng tự dùng một khóa hoặc lần đăng nhập bạn đã đưa cho nó, như **Tìm kiếm trên web** hay mô hình quyết định, hiện mười lần mới nhất từng lần một và đếm các lần cũ hơn trên một dòng mỗi ngày, kèm cách chúng kết thúc.
 Lịch sử được giữ cho đến khi bạn xóa, với **Xuất lịch sử** và **Xóa lịch sử**.
 
 **Sao lưu và khôi phục** có **Lưu bản sao lưu đã mã hóa**, lưu một bản sao đã mã hóa và một khóa khôi phục riêng.
 Hãy giữ chúng tách biệt: bất kỳ ai có cả hai đều đọc được các giá trị đã lưu, và khóa này không thể đặt lại.
-**Khôi phục từ bản sao lưu** thay thế các giá trị bạn đã lưu, đồng thời xóa các quyết định đã lưu, việc duyệt bằng điện thoại và quyền truy cập tạm thời.
+Trên máy Mac hoặc PC Windows dùng để duyệt, hãy chọn cả hai tệp và xác nhận trên máy đó. Bản sao lưu ở nơi bạn chọn.
+**Khôi phục từ bản sao lưu** thay thế các giá trị đã lưu và xóa các quyết định đã lưu, Luôn cho phép, việc duyệt bằng thiết bị và quyền truy cập tạm thời.
 
 ## Khi máy tính của bạn không thể xác nhận đó là bạn {#when-your-computer-cannot-confirm-you}
 
-Một số máy tính không có cách nào xác nhận đó là bạn, chẳng hạn máy tính Linux chạy bản AppImage.
+Một số máy tính không có cách nào xác nhận đó là bạn, chẳng hạn máy tính Linux chạy bản AppImage, hoặc máy tính Windows không có Windows Hello mà tài khoản không có mật khẩu.
 Trên máy đó, Bí mật vẫn giữ các lần đăng nhập trong **Tích hợp**, nhưng không lần dùng mới nào của thủy thủ đoàn có thể được cho phép.
 Một thông báo ở đầu mục Bí mật cho biết điều này, và cách thay đổi, chẳng hạn cài gói .deb, .rpm hoặc gói Arch.
 Trên máy tính Linux cài gói .deb, .rpm hoặc gói Arch mà không có màn hình nền trên chính màn hình của nó, hoặc bạn truy cập qua màn hình từ xa hay SSH, thông báo sẽ hướng dẫn thiết lập một thiết bị duyệt việc dùng bí mật thay vào đó, như mô tả bên dưới.
+Trên máy tính Windows như vậy, thông báo hướng dẫn đặt mật khẩu trong Cài đặt Windows, mục Tài khoản → Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.
+Sau mỗi lần khởi động Miko Crew, thông báo xuất hiện khi bạn bấm OK trong Bảo mật Windows mà không nhập mật khẩu.
 **Thêm bí mật** và **Chuyển từ công cụ khác** bị tắt, cũng như **Duyệt việc dùng bí mật** trong Cài đặt → **Thiết bị** trên máy tính đó, **Gỡ bỏ** trong **Quyết định đã lưu** và **Dừng duyệt**.
 Một lần dùng bạn đã lưu bằng **Luôn cho phép** vẫn chạy.
 Nếu một điện thoại, máy Mac hoặc PC Windows đã duyệt việc dùng bí mật, mục này và từng lần dùng đang chờ đều nêu tên thiết bị đó: hãy cho phép từng lần dùng từ đó, một lần hoặc cho tác vụ của nó, và **Thêm bí mật** cùng **Chuyển từ công cụ khác** vẫn bật.
 Nếu một cửa sổ Mac hoặc PC Windows đã liên kết đã được thiết lập để duyệt, **Gỡ bỏ** và **Dừng duyệt** lại dùng được trong phần cài đặt **Bí mật** của thuyền phó.
 Sau khi trả lời câu hỏi ở đó, hãy mở **Bí mật** trên máy tính được nêu tên và xác nhận bằng Touch ID, mật khẩu hoặc Windows Hello của chính máy đó.
 
-Để thiết lập một thiết bị duyệt, hãy dùng một máy Mac, PC Windows hoặc máy tính Linux điều khiển thuyền phó của bạn:
+Với thiết bị đầu tiên, hãy dùng máy tính điều khiển thuyền phó và có thể xác nhận danh tính của bạn. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó đã được thiết lập để duyệt. Nếu chưa có máy nào như vậy và máy tính của thuyền phó không thể xác nhận danh tính của bạn, bạn có thể xác nhận trên bất kỳ máy Mac hoặc máy tính Windows nào điều khiển thuyền phó.
 
 1. Trong Cài đặt → **Thiết bị** trên máy tính đó, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại, máy Mac hoặc PC Windows sẽ duyệt.
 2. Khi thẻ xuất hiện, kiểm tra rằng mã trên thẻ khớp với mã mà thiết bị đó hiển thị.
@@ -270,11 +268,28 @@ Sau đó **Hoạt động** ghi tên máy tính đã xác nhận.
 
 ## Khi Bí mật không thể mở {#when-secrets-cannot-open}
 
+Nếu Bí mật vẫn bị khóa khi thuyền phó khởi động trên Linux, một thẻ sẽ xuất hiện trong mỗi cửa sổ.
+Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.
+Với GNOME Keyring, hãy nhập mật khẩu chuỗi khóa trên thẻ, kể cả từ máy tính khác.
+Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
+Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
+
+Nếu TPM bị thay hoặc xóa, hãy chọn **Khôi phục Bí mật** trên thẻ hoặc trong Cài đặt → Bí mật rồi nhập mật khẩu GNOME Keyring.
+Miko Crew khóa chuỗi khóa để kiểm tra mật khẩu của bạn.
+Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa.
+Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.
+Nếu bạn quên mật khẩu, dùng KWallet hoặc KeePassXC hay không có bản sao dùng được, hãy khôi phục từ bản sao lưu hoặc chọn **Bắt đầu lại** trong Cài đặt → Bí mật. Máy tính phải xác nhận danh tính của bạn. Bắt đầu lại sẽ xóa các giá trị. Nếu máy tính dùng chuỗi khóa, Miko Crew sẽ lưu bản sao khôi phục mới ở đó. Nếu chuỗi khóa đang bị khóa, Miko Crew sẽ lưu bản sao vào lần đọc bí mật tiếp theo sau khi mở khóa.
+
+Nếu TPM vẫn mở được Bí mật nhưng chuỗi khóa chặn việc thay thế, hãy chọn **Mở khóa** rồi thử lại. Nếu TPM gặp lỗi trên máy tính chạy công việc, hãy đăng nhập lại vào dịch vụ lưu trữ mã trên máy đó.
+
 Nếu kho bí mật của máy tính đang bị khóa, Bí mật hiển thị **Kho lưu trữ đang khóa**, với **Mở khóa hoặc kiểm tra lại**.
 Các yêu cầu tiếp tục chờ cho đến khi kho mở.
 
+Nếu Bí mật không xác nhận được một lần lưu có được giữ lại hay không, nó sẽ dừng cho đến khi bạn khởi động lại Miko Crew: Cài đặt nhắc bạn khởi động lại và không hiển thị **Mở khóa hoặc kiểm tra lại**, vì mở khóa không đưa nó trở lại.
+Sau khi khởi động lại, Bí mật chỉ giữ lần lưu đó nếu kho bí mật của bạn đã nhận nó.
+
 Trên Linux, một kho bí mật chưa có chuỗi khóa sẽ hiển thị **Không có chuỗi khóa**, với **Thiết lập chuỗi khóa**: hệ thống của bạn hỏi mật khẩu cho chuỗi khóa mới, ngay trên máy tính Linux đó; hãy chọn mật khẩu đăng nhập của bạn để chuỗi khóa tự mở mỗi khi bạn đăng nhập.
-Khi không có kho bí mật nào đang chạy, Bí mật hiển thị **Không có kho bí mật**: hãy cài đặt GNOME Keyring, hoặc bật kho bí mật trong KWallet hoặc KeePassXC, rồi nhấn **Kiểm tra lại**.
+Khi cả kho bí mật và TPM đều không dùng được, Bí mật hiển thị **Không có kho bí mật**: hãy cài đặt GNOME Keyring, hoặc bật kho bí mật trong KWallet hoặc KeePassXC, rồi nhấn **Kiểm tra lại**.
 Một thẻ yêu cầu bạn thêm bí mật sẽ hiển thị cùng bước này thay cho **Lưu bí mật**.
 
 Nếu thuyền phó của bạn ở trên một máy tính Linux không có màn hình, lời nhắc của chính kho bí mật không có chỗ nào để hiện.
@@ -284,13 +299,14 @@ Với một kho bí mật khác, Bí mật cho biết chỉ màn hình của ch�
 
 Nếu Miko Crew không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
 **Tùy chọn khôi phục** mở **Sao lưu và khôi phục**, để khôi phục từ một bản sao lưu.
-**Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng điện thoại và quyền truy cập tạm thời, và không thể hoàn tác.
-Trên máy tính không thể xác nhận đó là bạn, **Khôi phục từ bản sao lưu** và **Bắt đầu lại** bị tắt, và thông báo cho biết cần thay đổi gì để máy tính đó xác nhận được bạn.
+**Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng thiết bị và quyền truy cập tạm thời, và không thể hoàn tác.
+Bạn có thể xác nhận **Khôi phục từ bản sao lưu** hoặc **Bắt đầu lại** trên máy Mac hoặc PC Windows dùng để duyệt nếu thuyền phó còn xác minh được quyền duyệt. Nếu không có bản ghi đó, bạn phải xác nhận trên máy tính của thuyền phó.
 
 ## Trang đã đăng nhập {#signed-in-sites}
 
 Cuối mục Bí mật liệt kê **Trang đã đăng nhập**: các trang bạn đã đăng nhập trong trình duyệt của một tác vụ.
 Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.
+Trên một máy tính không giữ bí mật được bảo vệ nào, Bí mật chỉ có danh sách này.
 Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#signed-in-sites).
 
 ## Khi thuyền phó của bạn chuyển đi {#when-your-first-mate-moves}

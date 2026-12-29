@@ -25,10 +25,10 @@ it("checks, requests and cancels from the task command's own working folder", as
   const host = hostEnv();
   const shell = hostPlatform() === "win32" ? (await findWindowsGit(host))?.bash : "/bin/sh";
   if (!shell) throw new Error("The Windows task shell needs Git Bash.");
-  // Off Windows the bound program is the system shell: a root-owned file is run
-  // in place, where the test's own node binary is user-owned and would be copied
-  // and hashed (about 119 MB) on each call.
-  const program = realpathSync(hostPlatform() === "win32" ? process.execPath : shell);
+  // Every check and request hashes the program it would run, so the program
+  // is the shell (a few hundred kilobytes), not Node's own binary (about
+  // 120 MB), whose hashing alone can pass the 5 s limit on a busy computer.
+  const program = realpathSync(shell);
   const backend = await ProtectedSecrets.open({
     dir: scratchDir("secret-command-owner-"),
     custody: disposableCustody(),

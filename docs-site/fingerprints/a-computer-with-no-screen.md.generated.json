@@ -1,0 +1,311 @@
+{
+
+  "ar": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "de": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "es": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "fr": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "ja": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "ko": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "pt-br": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "ru": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "vi": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "zh-hans": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  },
+
+  "zh-hant": {
+
+    "start": "f3ec30ae60072bbb",
+
+    "#what-you-need": "8a4ec5806dbd47cf",
+
+    "#1-install-miko-crew": "937ecafc7e22e138",
+
+    "#2-start-it": "f7fd95cbba35a988",
+
+    "#3-let-your-other-computer-in": "bdd5e363563f9d38",
+
+    "#4-make-a-link": "12446cf254b63911",
+
+    "#5-join-from-your-other-computer": "f031e8b8198b8877",
+
+    "#6-connect-a-subscription": "303332e2e33e7a8c",
+
+    "#if-your-other-computer-already-has-a-first-mate": "b4f45ea394be324c",
+
+    "#update-it": "fd638df3f68f6b61",
+
+    "#stop-it": "9c9f3a2f0e88f3e6",
+
+    "#when-something-goes-wrong": "0d99de9494c1c59a"
+
+  }
+
+}

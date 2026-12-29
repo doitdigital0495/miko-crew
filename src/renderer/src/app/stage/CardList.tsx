@@ -1,4 +1,4 @@
-import { CARD_LEAVE } from "@shared/cardLeave";
+import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -14,7 +14,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
-import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
+import { isHeldEntry, pagedIndex, panelCardTitle, type StackEntry } from "../stack";
 import "./cardList.css";
 
 /**
@@ -57,7 +57,8 @@ const QUICK_WIDTH = 28 * 2 + 4;
 const ASIDE_ROWS_SHOWN = 4;
 
 /** The note's own acknowledgement, when it is the only thing the card asks. */
-const doneOf = (card: Card) => (card.actions.length === 0 ? card.noteDone : undefined);
+const doneOf = (card: Card) =>
+  card.actions.length === 0 && card.noteDone ? wordedNoteDone(card.noteDone) : undefined;
 
 /** When a card arrived: the time today, the date before. */
 function arrived(at: number, now = Date.now()): string {
@@ -74,13 +75,14 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   const of = (heading: string, id: string | undefined) => ({
     key: task(id)?.key ?? "",
     title: heading,
-    task: task(id)?.title ?? "",
     about: task(id),
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
   if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
-  if (entry.panelCard) return of(entry.panelCard.title, undefined);
+  if (entry.restartLock)
+    return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
+  if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
 
@@ -344,14 +346,13 @@ type RowFacts = {
   /** A first mate card's projects' keys, read before its key (#311). */
   projects?: readonly string[];
   title: string;
-  task: string;
   /** The task it shows, for its priority mark; none for a card about no task. */
   about?: { priority: number; status: string } | undefined;
 };
 
 /**
  * What a card's row says: its kind, its task's key or the first mate after
- * the projects it is about, its title and its task's.
+ * the projects it is about, and its own title.
  */
 function useCardRow(card: Card): RowFacts {
   const task = useCardTask(card);
@@ -363,7 +364,6 @@ function useCardRow(card: Card): RowFacts {
       ? { projects: card.projects.map((project) => project.key) }
       : {}),
     title: card.title,
-    task: task?.title ?? "",
     about: firstmate ? undefined : (task ?? undefined),
   };
 }
@@ -628,12 +628,6 @@ function ListRow({
         >
           {facts.title}
         </span>
-        {facts.task && (
-          <span style={{ color: "var(--fg-3)" }}>
-            {"  "}
-            {facts.task}
-          </span>
-        )}
       </span>
       <span
         style={{
@@ -747,7 +741,6 @@ function AsideRow({
       </span>
       <span style={{ ...ellipsis, fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
         {row.title}
-        {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
       </span>
       <span
         style={{

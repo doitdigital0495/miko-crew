@@ -39,6 +39,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The Subscriptions tab is the Instruments direction (captain's pick from the three-way prototype review, 2026-09-05; spec and evidence in the mini's `fm3000-subscriptions-ux-proto-s1/report.md`, handoff section): ONE flat list of accounts in catalog order then age - status dot, provider, label + plan/identity, every window as a `QuotaMicroMeter` with the row's one verdict, actions behind a `RowMenu` kebab - providers with no account are chips in the "Add account" foot, and Models is a disclosure expanded by default.
   Claude's row follows the current identity from the shared store reader, including when that reading arrives with its allowance, and has no Rename action; other providers retain their account labels and Rename.
+  A row's second line names the identity only when it differs from the row's name (`readRow` in `src/renderer/src/settings/accountRows.ts`),
+  so a Claude row says its email once and stays two lines tall,
+  while a renamed account keeps its email there;
+  the phone's Intelligence page reads the same line.
   On the first mate's computer its second line ends "signed in for Miko Crew only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
   On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for Miko Crew only" as here, and the chip there stays a live way to add another account.
   One still on that computer's terminal login, or any on an older computer, ends "Claude sign-in on" that computer, since its terminal shares that one sign-in and switching it switches the row (`docs/quota.md`, "A changed login"); on an older computer the chip there is off with a mono "one sign-in per computer" note, and its reason on rest names the account and says to sign in to another in a terminal there; neither names the client, which the hide-the-machinery check in `tests/e2e/phase5-quota.spec.ts` holds.
@@ -49,7 +53,64 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A hairline separates one account from the next (`.fm-subs-account`, each account's row with what opens under it).
   While a panel is open under a row (Use on, Reset model slots, the allowance reader, the spending budget, or a sign-in step or refusal; `.fm-subs-panel`), the row and panel read as one block: a `--bg-2` tint and a 2px accent edge on the leading side, mirrored right to left, run from the row through the panel's buttons, and the panel starts where the row's name does, past a one-at-a-time group's stop, with the group's rail running through it.
   A `RowMenu` swallows its own Escape so the shell's Escape-closes-Settings listener does not fire.
-  An account row's menu (`accountMenu`) lists its on/off settings first as switches that keep one name and leave the menu open when picked (Prefer for crew work, Keep going on credits, Use saved resets on their own, Paused; design skill `RowMenu`, "Settings"), then a line and its actions (Use a saved reset, Rename, Check for new models, Model slots, Reset model slots), then a line and Disconnect; a computer that runs work's account keeps the same order without Check for new models (`docs/model-lists.md`, "Checking one account now").
+  An account row's menu (`accountMenu`) lists its on/off settings first as switches that keep one name and leave the menu open when picked (Prefer for crew work,
+  Keep going on credits,
+  Use saved resets on their own,
+  Paused;
+  design skill `RowMenu`,
+  "Settings"),
+  then a line and its actions (Use a saved reset,
+  Rename,
+  Check for new models,
+  Model slots,
+  Reset model slots),
+  then a line and Disconnect;
+  a computer that runs work's account keeps the same order,
+  its Check for new models dim with a line to update Miko Crew there while that computer is in reach and cannot take the check;
+  a computer out of reach offers it,
+  and its check answers failed (`docs/model-lists.md`,
+  "Checking one account now").
+
+## One computer at a time
+
+With a computer that runs work,
+AI subscriptions is one list box whose top edge is a tab strip,
+one tab per computer:
+the first mate's computer first,
+then each computer that runs work in Devices order,
+each named by its place label (`ComputerAccountGroups` in `src/renderer/src/settings/DeviceSignIns.tsx`).
+With none there is no strip, and the first mate's computer's list and its Custom API connections draw as they always did.
+The strip is the shared `TabStrip` (design skill `components/core/TabStrip`); the as-of time and Refresh stay above the box and still read every computer.
+A tab's panel is that computer's `AccountGroup` as it draws alone, inside the box: another computer's opens with "Its own sign-ins.
+A task that runs on … uses only these." and its away or waiting note, then its rows, custom connections and Add account foot; the first mate's computer's own Custom API connections sit under its rows.
+Every panel stays mounted and the others are hidden, so a sign-in step, a rename or a refusal open in one survives a switch.
+A computer out of reach keeps its rows' items as the version it last came into reach with takes them (`DeviceSignIns.view`).
+The home drops a computer's version when its last connection closes, so it keeps that one in memory, as it keeps the rows.
+Each order checks reach first: an item pressed while the computer is away sends nothing and says it is out of reach, or for Check for new models that the check failed.
+The note to update Miko Crew there shows only when that version lacks the item's change.
+A tab carries a `--warn` dot while a row there needs a sign-in,
+or its computer is out of reach,
+connecting or updating;
+its accessible name adds why,
+in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in",
+`accountsSummary`) or the away note (`computerTabWhy`,
+which reads each row as its group draws it,
+`groupRowView`).
+Settings opens on the first mate's computer's tab and keeps the pick while it stays open (`subscriptionsComputer` in the shell store).
+A card's landing on a row or Add account foot (`accountArrival`),
+a saved reset's use,
+a run-out card's saved resets,
+an account's allowance reader sheet and a host card naming `computer:<device id>` as its item,
+as a computer's setup card's Add a subscription does,
+show that computer's tab first,
+in the same render,
+so the group's own landing finds its row drawn.
+The phone's Intelligence page picks one computer at a time the same way, read only, with the same order, mark and words (`docs/ios.md`, "Settings pages in the computer's words").
+`tests/browser/subscriptions-computer-tabs.test.tsx` holds the order,
+the marks,
+the hidden panels,
+the keys and a landing;
+journeys that reach another computer's group pick its tab first (`showComputerAccounts` in `tests/e2e/deviceFixtures.ts`).
 
 ## Allowance forecasts
 
@@ -120,7 +181,11 @@ Save is off until Selected names a project, and says so; Escape or Cancel closes
 A limited row shows a quiet mono tag, such as "2 projects", a Tab stop whose rest label names the projects (`docs/keyboard.md`, "Facts shown on rest").
 A Custom API connection, here or on a computer, has a Use on button beside its actions that opens the same picker.
 This Mac saves it with `miko:accounts:use-on`; a computer that runs work saves its own with the `miko:sign-ins:use-on` order (`account-use-on`), and a computer whose Miko Crew predates it shows the item dimmed with "update Miko Crew there first".
-Add project appends the new project on the account’s own computer using `miko:sign-ins:allow-new-project`; without `project-setup-account-choices` on that computer, its box is dimmed with “Update Miko Crew there first”.
+Add project appends the new project on the account’s own computer using `miko:sign-ins:allow-new-project`;
+without `project-setup-account-choices` on that computer,
+its box is dimmed with “Update Miko Crew there first”,
+and while that computer is away,
+with “out of reach”.
 
 Routing reads Use on wherever it binds an account: a spawn, a review, a project decision, a reopened conversation, a run-out move and the switch card's offer (`AccountSelector.allows`, `candidatesFor`, `offers`), the same selector on this Mac and on each computer that runs work.
 A provider with no allowed account offers the task no model.
@@ -136,7 +201,11 @@ A review routes as a task of its builder's project before its own row is filed (
 A computer's own account is saved from home only once that computer's rows read the new Use on back (`DeviceSignIns.setUseOn`).
 The first mate's own account stays the captain's pick, whatever its Use on; its seat never moves by itself onto an account on Selected projects (`Flagship.sibling`).
 
-A project's page shows an Accounts row in its Project box once any account here or on a computer is limited, listing read only the enabled accounts that may serve it (`settings/ProjectAccounts.tsx`); the setting itself changes only from the account.
+A project's page shows an Accounts row,
+in its Whole project tab when it holds several repositories,
+once any account here or on a computer is limited,
+listing read only the enabled accounts that may serve it (`settings/ProjectAccounts.tsx`);
+the setting itself changes only from the account.
 The first mate changes it with the asked `account-use-on` action (`docs/helper.md`).
 `accountPolicy.test.ts`, `accountRouter.test.ts`, `accountChoice.test.ts` and `placedAccounts.useOn.test.ts` own the rule; `useOn.bounded.test.ts` checks it across every combination of a few accounts.
 
@@ -174,7 +243,18 @@ The key and headers go there once, and this Mac keeps no copy.
 A saved connection shows in the group with each model's status, Edit and Disconnect, and never offers the first mate's own model.
 Its checked models join the one Models board tagged with the computer, start not in use, and only a task on that computer routes to a placed one.
 While that computer runs an older Miko Crew, the chip stays and reads "update Miko Crew there first".
-Its Claude chip says "install Claude Code there first" when Claude Code is not there.
+In **Add account**, every desktop window offers **Install Claude Code** or **Install Codex CLI** for a missing client on the computer named by that group.
+**Held in Miko Crew.**
+Only the first mate's own window offers it: `miko:auth:install-client` reaches only that computer, so a controlling window has no Install button.
+
+A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
+The installer is fixed by the choice of client; the window sends no command, path or URL.
+The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched Miko Crew.
+A fresh client check and a new reading of the group follow installation; signing in is a separate choice.
+A first mate that restarts before it hears the result closes the setup task as failed, even for an install on another computer.
+It cannot resume the installer, and a new click checks for the client before running it again.
+Codex subscriptions still work without the CLI, which is needed for saved resets.
+An older work computer keeps the installation note and receives no install order.
 The sign-in runs there and is drawn by the same sign-in step under the row or foot that started it, headed "Sign in to Codex on Mac mini": a code to read with Copy code and Copy code and open, and Get a new code once it runs out, a code to paste back, the address the browser ends on, or a key, with "It goes to Mac mini once.
 This computer keeps no copy." under a box that takes typing.
 Claude signs each account in into a folder of its own there, the first included, and on Sign in again after Anthropic refused it, so the step is a code to paste back: Claude Code's sign-in link opens here, and the code its page shows goes there once.

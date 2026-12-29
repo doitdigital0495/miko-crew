@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "merge-reading-abstention",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A task an automation starts names that automation",
+      "body": "A task an automation starts now notes that automation on its timeline, and its merge offer names that run.",
+      "noPicture": "No screen changes beside one feed line, one Activity line and one task timeline note naming a direction that could not be read or the automation that started a task.",
+      "noDocsSite": "The projects page already says a change one of your directions permits merges on its own; this fix stops Jev's doubt from being kept for good.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

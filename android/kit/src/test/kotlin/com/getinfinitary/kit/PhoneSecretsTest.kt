@@ -176,6 +176,25 @@ class PhoneSecretsTest {
     }
 
     /**
+     * Miko Crew's rule that a give, which lasts until removed, is confirmed on the computer (docs/fork-brand.md,
+     * `REMOTE_SIGNS_GIVES`): an enrolled phone's press on its one Allow says so and sends nothing. The row is as the
+     * computer sends a give's.
+     */
+    @Test fun aHandOverToAConnectionIsAllowedOnTheComputer() = runTest {
+        val give = JsonObject(row("7f3a").jsonObject + ("recipient" to JsonPrimitive("Notes")))
+        val home = Home(listOf(give), listOf(PhoneDecision.rowsFormat, PhoneDecision.taskFormat))
+        val keys = Keys()
+        val (secrets, _) = enrolled(home, keys)
+        val use = secrets.use(card)!!
+        val choice = secrets.choice("allow-give:4d1c", use)
+        assertEquals(PhoneSecrets.Choice.OnComputer, choice)
+        assertEquals("Do this on Mac mini.", choice.notice("Mac mini"))
+        assertTrue(runCatching { secrets.decide(choice, use, card, "allow-give:4d1c", emptyList()) }.exceptionOrNull() is PhoneError.Refused)
+        assertEquals(emptyList<String>(), keys.reasons)
+        assertTrue(home.decided.isEmpty())
+    }
+
+    /**
      * The captain's choice for a phone 320 dp wide, where a long sentence leaves the system's confirmation without its PIN
      * field: the confirmation names a program by its file name, and a recipient that is no path whole.
      */
@@ -224,11 +243,11 @@ class PhoneSecretsTest {
     }
 
     @Test fun onlyTheRequestedDecisionIsAccepted() {
-        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("executing", allowing = true))
-        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("denied", allowing = false))
-        assertEquals(PhoneSecrets.Outcome.StillWaiting, PhoneSecrets.Outcome.of("waiting", allowing = true))
-        assertEquals(PhoneSecrets.Outcome.Refused("This request was denied. Nothing was allowed."), PhoneSecrets.Outcome.of("denied", allowing = true))
-        assertTrue(PhoneSecrets.Outcome.of("executing", allowing = false) is PhoneSecrets.Outcome.Refused)
+        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("executing", allowing = true, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("denied", allowing = false, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.StillWaiting, PhoneSecrets.Outcome.of("waiting", allowing = true, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.Refused("This request was denied. Nothing was allowed."), PhoneSecrets.Outcome.of("denied", allowing = true, computer = "Studio Mac mini"))
+        assertTrue(PhoneSecrets.Outcome.of("executing", allowing = false, computer = "Studio Mac mini") is PhoneSecrets.Outcome.Refused)
     }
 
     @Test fun anEnrolledPhoneSignsABringThatGivesAKeptKey() = runTest {

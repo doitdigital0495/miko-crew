@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "started-allowance-wait-closes",
+      "reason": "Miko Crew holds this off: an allowance wait on a started task still stops the first mate from closing it unasked."
+    }
+  ]
+}

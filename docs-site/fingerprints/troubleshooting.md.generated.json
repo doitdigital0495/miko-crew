@@ -1,0 +1,377 @@
+{
+
+  "ar": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "de": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "es": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "fr": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "ja": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "ko": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "pt-br": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "ru": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "vi": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "zh-hans": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  },
+
+  "zh-hant": {
+
+    "start": "3e937ee46fc171ed",
+
+    "#miko-crew-is-not-answering": "f8f45b65b7dd605f",
+
+    "#a-subscription-needs-you-to-sign-in-again": "f42f9260cfecf48f",
+
+    "#your-plans-allowance-ran-out": "3e077718d71403e7",
+
+    "#your-first-mate-is-not-answering": "5387c94a2c8542df",
+
+    "#a-crewmate-is-waiting": "cc82fce1890bbc60",
+
+    "#the-checks-failed-on-a-pull-request": "d463089ee3437801",
+
+    "#another-computer-is-out-of-reach": "c873fd7b7573a83b",
+
+    "#a-computer-is-listed-twice": "59d00f3046ccf9ee",
+
+    "#the-window-stops-answering": "1f652a70d4a4d9f8",
+
+    "#miko-crew-could-not-start": "6f09baee8737913c",
+
+    "#reset-from-a-terminal": "e0bab097594b55ab",
+
+    "#macos-asks-about-other-apps-data": "e76fca2752e19584",
+
+    "#claude-code-is-missing": "4687a4165fafbc28",
+
+    "#still-stuck": "0226f3408ff7aff0"
+
+  }
+
+}

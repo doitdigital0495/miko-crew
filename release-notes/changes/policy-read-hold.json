@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "policy-read-hold",
+      "reason": "Miko Crew holds this off: a policy source that gives no answer reads as unreadable at once."
+    }
+  ]
+}

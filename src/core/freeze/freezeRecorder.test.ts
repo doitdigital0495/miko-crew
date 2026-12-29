@@ -121,6 +121,8 @@ describe("the first mate's wake about a version's freezes", () => {
     expect(text).toContain("The longest stopped it for 1020 ms at 2026-10-31T07:12:04.512Z");
     expect(text).toContain('project "infinitary" (repo_id infinitary)');
     expect(text).toContain("offer a fix task in that project on a decision card");
+    // Held (`STALL_DIRECTION_STARTS`): no standing direction starts it with no card.
+    expect(text).not.toContain("show no card");
     expect(text).not.toContain("marked waited");
   });
 

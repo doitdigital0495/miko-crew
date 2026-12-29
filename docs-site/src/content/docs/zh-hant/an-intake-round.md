@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "5044e5a2239ed320"
-  "#start-a-round-on-a-schedule":
-    "007c29018e1e6e12"
-  "#the-crewmate-that-reads":
-    "9e770d9d9cdd5198"
-  "#let-plain-replies-go-without-your-click":
-    "8dc1de0f7f15e6fa"
-  "#answer-offers-to-start-work-once":
-    "b4bc1da4229d9b45"
-  "#what-still-waits-for-you":
-    "4bb662c9b91303be"
-  "#see-what-went-out":
-    "8c6b4bffce165db3"
-  "#stop-it":
-    "07deda20b6680a49"
-  "#next":
-    "889af31b9411279d"
 title: 受理輪次
 description: 讓你的船員按排程閱讀專案的新議題和 pull request，草擬回覆，並在一項用你自己的話寫成的指引下發布簡單的回覆。
 ---

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "administrator-steps",
+      "reason": "Miko Crew holds this off: administrator steps for the first mate's computer are run at that computer, not from a window that controls it."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { resolve as resolvePath } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { reportSummary } from "@shared/feed";
+import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
@@ -10,6 +11,7 @@ import { crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
 import { capWithOverflow } from "../overflow";
 import { errorText } from "../personal/errorText";
 import { NotOpenThere } from "../placed/crewMachines";
+import { ownInterval, type Repeat } from "../restClock";
 import type { Told } from "../session/conversationRules";
 import type { AnsweredRead } from "../session/openReads";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -26,12 +28,15 @@ import { recordLocalTip, recordUnpushed } from "./checkedOutHead";
 import { CheckWatcher } from "./checkWatch";
 import type { CrewCore } from "./crewCore";
 import { inTaskWords, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { IDLE_CLIENT_LOOK_MS } from "./crewSessions";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { retireLeftoverBranches } from "./leftoverBranches";
 import { MainCheckWatcher } from "./mainCheckWake";
+import { NamedTaskWakes } from "./namedTaskWakes";
 import { refusedKind } from "./promptContext";
 import { sendQuietLooks } from "./quietLook";
 import { RunWatcher } from "./runWatch";
+import { authorWrittenBody } from "./settleCardFacts";
 import { TAG_LOOK_MS } from "./tagWaits";
 import { ModelWaitError, NotAcceptedError } from "./taskMoves";
 import type { Ticker } from "./ticker";
@@ -81,7 +86,10 @@ function listSome(items: string[], limit = 5): string {
  * state through `CrewCore`.
  */
 export class CrewWatch {
-  /** The watchdog's registrations on the shared ticker, undone at dispose. */
+  /**
+   * The watchdog's registrations on the shared ticker and its idle-client
+   * look on the rest clock, undone at dispose.
+   */
   private watchdog: (() => void)[] | undefined;
   /** Ready sweeps running now, each until it ends (`sweepGates`). */
   private readonly sweeping = new Set<Promise<void>>();
@@ -89,19 +97,38 @@ export class CrewWatch {
   private sweepingInbox = false;
   /** Serializes the hand-merge reads: a pass of git reads must not overlap itself. */
   private readingLands = false;
+  /** Deliveries a start's job ends wait in until their last page is told (`holdJobDeliveries`). */
+  private heldDeliveries: (() => void)[] | undefined;
   private readonly checkWatch: CheckWatcher | undefined;
   /** Wakes baseline waits when that check's own run on the branch work goes into passes. */
   private readonly mainCheckWake: MainCheckWatcher | undefined;
+  /** Tells a card's author when a task the card names changes (INF-16227). */
+  private readonly namedTasks: NamedTaskWakes;
+  /** The tasks the next named-task look covers, every one when "all"; undefined while none is queued. */
+  private namedPending: Set<string> | "all" | undefined;
   private readonly runWatch: RunWatcher | undefined;
 
   constructor(private readonly core: CrewCore) {
     const options = core.options;
+    this.namedTasks = new NamedTaskWakes({
+      openCards: () => this.core.cards.values(),
+      writtenBody: (card) => authorWrittenBody(card.body),
+      revisedAt: (card) => this.core.cards.authorRevisedAt(card),
+      tasksById: (ids) => options.tasks.getMany(ids),
+      tasksByKey: (keys) => options.tasks.getManyByKey(keys),
+      startMoves: (taskId, after) => options.tasks.startMoves(taskId, after),
+      woken: (ref, once) => options.inbox.woken(ref, once),
+      wake: (to, wake, ref) => this.core.steer.cardAuthorWake(to, wake, ref),
+    });
     const readRunWatch = options.readRunWatch;
     this.runWatch = readRunWatch
       ? new RunWatcher({
           tasks: options.tasks,
           inbox: options.inbox,
           read: readRunWatch,
+          ...(options.readNewerRun ? { newerRun: options.readNewerRun } : {}),
+          ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           steer: (taskId, wake) => this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
           ...(options.readRunBatch ? { batchOf: options.readRunBatch } : {}),
         })
@@ -112,6 +139,8 @@ export class CrewWatch {
           tasks: options.tasks,
           inbox: options.inbox,
           read: readCheckWatch,
+          ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           ...(options.readComments ? { readComments: options.readComments } : {}),
           ...(options.readPull
             ? {
@@ -156,7 +185,33 @@ export class CrewWatch {
       : undefined;
   }
 
-  /** The quit: the watchdog's registrations on the shared ticker are undone. */
+  /**
+   * Tell an open decision card's author about a change to a task it names
+   * (`NamedTaskWakes`). The look steers, which writes the task record, so
+   * it runs once the change seam that called it has finished.
+   */
+  private lookAtNamedTasks(taskIds?: readonly string[]): void {
+    const queued = this.namedPending !== undefined;
+    if (!taskIds) this.namedPending = "all";
+    else if (this.namedPending !== "all") {
+      const pending = this.namedPending ?? new Set<string>();
+      for (const id of taskIds) pending.add(id);
+      this.namedPending = pending;
+    }
+    // The writes of one turn of the event loop share one look.
+    if (queued) return;
+    queueMicrotask(() => {
+      const pending = this.namedPending;
+      this.namedPending = undefined;
+      try {
+        this.namedTasks.look(pending === "all" || !pending ? undefined : [...pending]);
+      } catch (caught) {
+        console.warn("[crew] could not look at the tasks open cards name:", caught);
+      }
+    });
+  }
+
+  /** The quit: the watchdog's registrations on the shared ticker and its idle-client look are undone. */
   stopWatchdog(): void {
     for (const unregister of this.watchdog ?? []) unregister();
     this.watchdog = undefined;
@@ -350,7 +405,7 @@ export class CrewWatch {
       if (lane.row !== null && this.core.facts.keptToTimeline(taskId, lane.row)) return "kept";
       this.afterMoveLooks(taskId, () => {
         void this.core.sessions
-          .resumeTask(taskId)
+          .resumeTask(taskId, "lane-resume")
           .then((resumed) => this.core.turns.deliverPendingToTask(resumed))
           .catch(() => {
             // The row is durable; the tick sweep retries the resume.
@@ -371,25 +426,54 @@ export class CrewWatch {
   }
 
   /**
+   * Holds the deliveries `deliverJobResult` starts until the answer is
+   * called, which starts each in the order it came. A start tells the last
+   * run's job ends a page per turn (`JobEnds.recoverInTurns`): delivered at
+   * once, a crewmate's conversation would open and begin its turn with the
+   * first pages' ends while its later ones wait for another turn, and a
+   * turn would begin before the start's carry-on check reads which tasks
+   * carry on.
+   */
+  holdJobDeliveries(): () => void {
+    const held: (() => void)[] = [];
+    this.heldDeliveries = held;
+    return () => {
+      if (this.heldDeliveries === held) this.heldDeliveries = undefined;
+      for (const deliver of held) deliver();
+    };
+  }
+
+  /**
    * A move waiting for its safe pause looks before a job's exit is delivered,
    * as at a turn's end (`afterTurn`): a heavy run its line refused for the
    * move must not wake the crewmate to run it again on the computer it leaves.
    * The exit waits on the lane and reaches the crewmate on its new computer.
    */
   private afterMoveLooks(taskId: string, deliver: () => void): void {
+    if (this.heldDeliveries) {
+      this.heldDeliveries.push(() => this.afterMoveLooks(taskId, deliver));
+      return;
+    }
     if (this.core.options.tasks.get(taskId)?.shape?.computer_move?.phase === "waiting")
       void this.core.moves.runComputerMove(taskId, deliver);
     else deliver();
   }
 
   /**
-   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker;
-   * start once from main. The order is the contract: the idle ladder's
+   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker,
+   * and the idle-client look on `repeat` (the rest clock in the app); start
+   * once from main. The order is the contract: the idle ladder's
    * reconcile (with the job bound it reads) runs before the gate sweep.
    */
-  startWatchdog(ticker: Ticker): void {
+  startWatchdog(ticker: Ticker, repeat: Repeat = ownInterval): void {
     if (this.watchdog) return;
+    // Changes recorded while the app was closed, or before this start, are looked at once now.
+    this.lookAtNamedTasks();
     this.watchdog = [
+      // A republish pass or a presentation change writes no status a card could name.
+      this.core.options.tasks.onChange(({ taskIds, republish }) => {
+        if (!republish && taskIds.length > 0) this.lookAtNamedTasks(taskIds);
+      }),
       ticker.register("quiet-turns", WATCHDOG_TICK_MS, (now) => this.checkQuietTasks(now)),
       ticker.register("idle-ladder", WATCHDOG_TICK_MS, (now) => this.reconcileIdle(now)),
       ticker.register("firstmate-quiet", WATCHDOG_TICK_MS, (now) =>
@@ -397,9 +481,10 @@ export class CrewWatch {
       ),
       ticker.register("gate-sweep", WATCHDOG_TICK_MS, (now) => this.sweepGates(now)),
       ticker.register("quiet-looks", WATCHDOG_TICK_MS, () => this.sendQuietLooks()),
-      ticker.register("idle-clients", WATCHDOG_TICK_MS, (now) =>
-        this.core.sessions.letGoIdleClients(now),
-      ),
+      // Off the ticker, whose passes run only once a minute: on the rest
+      // clock a waiting client goes within a quarter minute of its time. It
+      // reads the supervisor's clock, which stamped the turn's end it compares.
+      repeat(IDLE_CLIENT_LOOK_MS, () => this.core.sessions.letGoIdleClients(this.core.now())),
       ticker.register("in-place-folders", WATCHDOG_TICK_MS, () =>
         this.core.inPlaceWork.closeCurrentFolders(),
       ),
@@ -448,9 +533,12 @@ export class CrewWatch {
       if (record.backlogSince != null) continue;
       // Nor does one held after the app stopped under its turn twice.
       if (this.core.options.inbox.stuck(recipient)?.crashes !== undefined) continue;
-      const cut = this.core.options.inbox
-        .allFor(recipient)
-        .some((row) => row.cuts > 0 || row.facts?.kind === "turn-resumed");
+      const cut = this.core.options.inbox.allFor(recipient).some(
+        (row) =>
+          row.cuts > 0 ||
+          // A provider's carry-on row waits on the provider, not on the restart.
+          (row.facts?.kind === "turn-resumed" && row.facts.stopped !== "provider"),
+      );
       if (cut || record.activity === "running") {
         carrying.push(record);
         if (!this.core.restarts.observing(record.id)) {
@@ -519,6 +607,8 @@ export class CrewWatch {
 
   private async sweepLaneInWords(taskId: string, now: number): Promise<void> {
     if (this.core.options.inbox.isServiceRecipient(taskId)) return;
+    // A steer's copies a quit cut off cross again before its lane is read, once its computer is back.
+    this.core.steer.resumeOwed(taskId);
     const spent = this.core.options.inbox.spent(taskId, INBOX_ATTEMPT_MAX);
     if (spent.length > 0) this.escalateTaskGuidance(taskId, spent);
     // A started task in the backlog keeps its lane until a Start (INF-2062), but for rows a send
@@ -529,6 +619,7 @@ export class CrewWatch {
     // Words that wait for a yes at its computer go again at this sweep;
     // after Not now they wait for a Start.
     this.core.facts.sweptYesWait(taskId);
+    this.core.reviewSwept(taskId);
     if (
       this.core.restarts.observing(taskId) &&
       this.core.facts.laneHeld(taskId) &&
@@ -538,7 +629,8 @@ export class CrewWatch {
         taskId,
         "waiting",
         this.core.updates.updateWait(taskId) ??
-          (this.core.facts.outOfReach(taskId)
+          (this.core.facts.outOfReach(taskId) ||
+          this.core.facts.laneHold(taskId)?.kind === "out-of-reach"
             ? "its computer is out of reach or still catching up"
             : this.core.updates.waitsForUpdateThere(taskId)
               ? "its computer must be updated first"
@@ -573,7 +665,7 @@ export class CrewWatch {
         await this.core.steer.steerIntoTurn(
           task,
           task.session,
-          laneTurnText(steered),
+          laneTurnText(this.core.sessions.withStandingNow(taskId, steered)),
           ids,
           pictures.images,
         );
@@ -595,7 +687,13 @@ export class CrewWatch {
     // A missing local conversation is not a closed task. A new wake can make
     // this lane due beside older, escalated guidance; keep both until the
     // unfinished task can resume, rather than orphaning its entire lane.
-    if (record.kind !== "work" || !TaskService.isResumable(record) || !record.sessionFile) {
+    // One with none saved opens a new one for its brief or a person's words, never for the host's
+    // own notices, which stay for the turn those bring.
+    if (
+      record.kind !== "work" ||
+      !TaskService.canOpen(record) ||
+      (!record.sessionFile && !this.core.facts.asksForCrewmate(taskId, due))
+    ) {
       this.core.restarts.recordRestartOutcome(
         taskId,
         "stopped",
@@ -612,11 +710,7 @@ export class CrewWatch {
         "stopped",
         "it ran on a subscription Miko Crew does not offer now",
       );
-      this.orphanTaskGuidance(
-        taskId,
-        record,
-        "it ran on a subscription Miko Crew does not offer now",
-      );
+      this.orphanTaskGuidance(taskId, record, saidPart("recordNoteCrewWhySubscriptionGone"));
       return;
     }
     // A task a previous process left idle or interrupted: resume and
@@ -628,7 +722,9 @@ export class CrewWatch {
     // `CrewSteer.handOverEnded` serves them, so a stop while it opens leaves them for Start.
     if (backlog) {
       try {
-        this.core.turns.deliverPendingToTask(await this.core.sessions.resumeTask(taskId));
+        this.core.turns.deliverPendingToTask(
+          await this.core.sessions.resumeTask(taskId, "lane-resume"),
+        );
       } catch {
         // The rows are durable; the next sweep, a send or Start delivers them.
       }
@@ -638,9 +734,10 @@ export class CrewWatch {
     if (pictures.blocked) return;
     const ids = this.core.turns.deliverRows(taskId, due);
     try {
-      const resumed = await this.core.sessions.resumeTask(taskId);
-      void this.core.turns.runTurn(resumed, laneTurnText(due), ids, pictures.images, {
-        rows: due,
+      const resumed = await this.core.sessions.resumeTask(taskId, "lane-resume");
+      const served = this.core.sessions.withStandingNow(taskId, due);
+      void this.core.turns.runTurn(resumed, laneTurnText(served), ids, pictures.images, {
+        rows: served,
       });
     } catch (caught) {
       // Waiting for a model is no refused delivery: the rows go back
@@ -670,7 +767,7 @@ export class CrewWatch {
   private orphanTaskGuidance(
     taskId: string,
     record: TaskRecord | undefined,
-    why = "the task is gone",
+    why: SaidPart = saidPart("recordNoteCrewWhyTaskGone"),
   ): void {
     const rows = this.core.options.inbox.allFor(taskId);
     this.core.options.inbox.deleteFor(taskId);
@@ -687,23 +784,24 @@ export class CrewWatch {
   recordUndeliveredGuidance(
     taskId: string,
     title: string | undefined,
-    why: string,
+    why: string | SaidPart,
     rows: InboxRow[],
   ): void {
+    const whyText = typeof why === "string" ? why : englishOf(why);
     // A person reads this on the record: the captain's words stay, the files that rode them do not.
     const guidance = capWithOverflow(laneText(rows.map(withoutFiles)), "undelivered-guidance");
     if (this.core.options.tasks.get(taskId)) {
-      this.core.options.tasks.note(taskId, `guidance never delivered - ${why}: ${guidance}`, {
-        news: true,
-        feed: true,
-        data: { undelivered: rows.length, why },
-      });
+      this.core.options.tasks.note(
+        taskId,
+        said("recordNoteCrewGuidanceNeverDelivered", { why, guidance }),
+        { news: true, feed: true, data: { undelivered: rows.length, why: whyText } },
+      );
       return;
     }
     const summary = reportSummary(guidance);
     this.core.options.broadcastEvent({
       type: "firstmate_note",
-      text: `Guidance for ${title ? `"${title}"` : "a task that no longer exists"} was never delivered - ${why}${summary ? `: ${summary}` : "."}`,
+      text: `Guidance for ${title ? `"${title}"` : "a task that no longer exists"} was never delivered - ${whyText}${summary ? `: ${summary}` : "."}`,
     });
   }
 
@@ -873,7 +971,10 @@ export class CrewWatch {
     for (const read of answered)
       this.core.options.tasks.note(
         task.id,
-        `answered ${read.tool} "ask again" for the crewmate: it had no answer for ${formatDurationShort(Math.max(0, now - read.since))}`,
+        said("recordNoteCrewAnsweredAskAgain", {
+          tool: read.tool,
+          waited: formatDurationShort(Math.max(0, now - read.since)),
+        }),
         { news: true },
       );
     const unread = [...task.unreadSteers];
@@ -1048,16 +1149,26 @@ export class CrewWatch {
       for (const steer of queued) steer.woken = true;
       const request = calls.length === 0 ? task.requestSince : undefined;
       const waits = [
-        ...calls.map(
-          (call) => `inside ${call.tool} for ${formatDurationShort(Math.max(0, now - call.since))}`,
+        ...calls.map((call) =>
+          saidPart("recordNoteCrewQuietInsideCall", {
+            tool: call.tool,
+            waited: formatDurationShort(Math.max(0, now - call.since)),
+          }),
         ),
         ...(unread.length > 0
-          ? [`${unread.length} steer${unread.length === 1 ? "" : "s"} unread`]
+          ? [saidPart("recordNoteCrewQuietSteersUnread", { count: unread.length })]
           : []),
       ];
+      // One wait is its own message; several are one fill of their English.
+      const [wait] = waits;
       this.core.options.tasks.note(
         task.id,
-        `quiet for ${minutes} minutes; may be stuck${waits.length > 0 ? `; ${waits.join("; ")}` : ""}`,
+        wait === undefined
+          ? said("recordNoteCrewQuietMayBeStuck", { minutes: String(minutes) })
+          : said("recordNoteCrewQuietMayBeStuckOn", {
+              minutes: String(minutes),
+              waits: waits.length === 1 ? wait : waits.map((part) => englishOf(part)).join("; "),
+            }),
         { news: true },
       );
       this.core.routeCrewEvent(
@@ -1087,7 +1198,13 @@ export class CrewWatch {
       // quiet turn gives the captain nothing to do yet (INF-3060 finding
       // 6) and the first mate hears it at QUIET_CARD_MS.
       task.quietLevel = 1;
-      this.core.options.tasks.note(task.id, `quiet for ${minutes} minutes`, { news: true });
+      this.core.options.tasks.note(
+        task.id,
+        said("recordNoteCrewQuietFor", { minutes: String(minutes) }),
+        {
+          news: true,
+        },
+      );
     }
   }
 
@@ -1117,6 +1234,11 @@ export class CrewWatch {
     this.core.ladder.reconcileIdle(now);
   }
 
+  /** The start's sweep: the same pass, a page of tasks per turn of the main thread. */
+  reconcileIdleInTurns(now: () => number, nextTurn: () => Promise<void>): Promise<void> {
+    return this.core.ladder.reconcileIdleInTurns(now, nextTurn);
+  }
+
   /**
    * The ready sweep over open and active rows (docs/task-graph.md; the
    * ladder's `sweepGates`). Runs on the shared tick, after any close, after
@@ -1142,8 +1264,18 @@ export class CrewWatch {
     // A fix whose return to its reviewer lost its computer goes once it is back.
     void this.core.reviews.resumeLostReturns();
     // Only a sweep with a move to drive yields here, so one with none keeps its order.
-    if (this.core.options.tasks.listWithComputerMove().length > 0)
+    if (this.core.options.tasks.listWithComputerMove().length > 0) {
       await this.core.moves.driveComputerMoves();
+      // The wait ended the sweep's projection, so what follows it takes its own.
+      return this.core.options.tasks.readProjection(() => this.sweepOpenAndGates(now));
+    }
+    return this.sweepOpenAndGates(now);
+  }
+
+  private async sweepOpenAndGates(now: number): Promise<void> {
+    // Its own single flight: a slow answer holds no other sweep's work.
+    void this.core.hoursEnd?.sweep();
+    this.core.watchDeclaredSteps();
     for (const record of this.core.options.tasks.listOpen()) {
       const action = record.delivery?.captainAction;
       if (
@@ -1168,11 +1300,19 @@ export class CrewWatch {
    * wake"). Runs on the shared tick.
    */
   async pollCheckWatches(now: number): Promise<void> {
-    await Promise.all([
-      this.checkWatch?.poll(now),
-      this.runWatch?.poll(now),
-      this.mainCheckWake?.poll(now),
-    ]);
+    // One projection over the pass's synchronous stretch, up to each read's
+    // first wait on the forge: without it the due look over every live task
+    // reads each task's project row again, and a project holding a held
+    // batch's record is a row of hundreds of kilobytes (INF-17121: 162 to
+    // 266 ms a pass on a copy of the captain's record). A write inside
+    // clears it; what runs after an await reads afresh.
+    await this.core.options.tasks.readProjection(() =>
+      Promise.all([
+        this.checkWatch?.poll(now),
+        this.runWatch?.poll(now),
+        this.mainCheckWake?.poll(now),
+      ]),
+    );
     // The work after the reads come back is outside the pass's own step.
     const step = this.core.options.step ?? unstepped;
     step("settle-facts", () => this.core.cards.refreshSettleFacts());

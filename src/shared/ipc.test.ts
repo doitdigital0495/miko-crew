@@ -35,7 +35,7 @@ const pairedSecretsChannels = [
   "miko:secrets:bring",
   "miko:secrets:decide",
   "miko:secrets:enroll",
-  // A controlling computer's program confirms an approver's setup on a home that cannot confirm (#372).
+  // Only the controlling computer's program can spend its setup confirmation.
   "miko:secrets:enroll-confirm",
   "miko:secrets:entry",
   "miko:secrets:history",
@@ -331,6 +331,9 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // The administrator password never crosses the paired channel (docs/required-actions.md).
+      "miko:admin-step:read",
+      "miko:admin-step:run",
       "miko:app:choose-file",
       "miko:app:choose-folder",
       "miko:app:open-external",
@@ -342,8 +345,14 @@ describe("ipc contract", () => {
       "miko:app:restart-command",
       // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
       "miko:app:save-picture",
+      "miko:app:start-details",
       "miko:app:start-here",
       "miko:app:stop-command",
+      // INF-15581's approved plan: one call drawn in every page of this program, the card
+      // overlay's panel included, and what those pages ask of the one holding it.
+      "miko:call:ask",
+      "miko:call:share",
+      "miko:call:shared",
       "miko:cards:open-saved-file",
       "miko:cards:open-task-folder",
       // A card's file saved into the Downloads of the computer whose window
@@ -365,10 +374,16 @@ describe("ipc contract", () => {
       "miko:cards:view-close",
       "miko:cards:view-file",
       "miko:cards:view-piece",
-      // The window's unsent message lent to the card overlay, and words the overlay kept with
-      // no window to take them (docs/card-overlay.md, "The message box").
+      // The window's unsent message lent to the card overlay, words the overlay kept with
+      // no window to take them, and words the window gives back to be kept because it was
+      // typed in as they came (docs/card-overlay.md, "The message box").
+      "miko:composer:keep",
       "miko:composer:lent",
       "miko:composer:take-kept",
+      // The controlling computer owns the file picker (docs/task-browser.md).
+      "miko:devices:browser-files",
+      // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
+      "miko:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
       "miko:devices:control-from-here",
       // The approved plan for several first mates on a desktop: the list this computer
@@ -390,6 +405,8 @@ describe("ipc contract", () => {
       "miko:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "miko:devices:reach-at",
+      "miko:devices:screen-sharing",
+      "miko:devices:secret-recovery",
       "miko:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
       "miko:devices:set-up-work",
@@ -445,6 +462,7 @@ describe("ipc contract", () => {
       "miko:voice:recognizer",
       "miko:voice:transcribe",
       "miko:voice:warm-up",
+      "miko:voice:window-failure",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "miko:window:browser-menu",
       // The window's own buttons where the app draws them (design skill
@@ -479,6 +497,9 @@ describe("ipc contract", () => {
       "miko:keyboard:next",
       // INF-7063's approved plan: the card overlay's switch, and its panel told to let go.
       "miko:overlay:settings",
+      // INF-15581's approved plan: the call on in another page, and an ask for the page holding it.
+      "miko:call:shared",
+      "miko:call:asked",
       "miko:overlay:leave",
       // INF-7222's accepted plan: the window asked for its unsent message, given it back,
       // and told words are kept (docs/card-overlay.md, "The message box").
@@ -538,6 +559,7 @@ describe("ipc contract", () => {
       "miko:app:healthcheck",
       "miko:app:reset-scope",
       "miko:auth:cancel",
+      "miko:auth:missing-clients",
       "miko:auth:prompt-reply",
       "miko:auth:providers",
       "miko:automation:apply",
@@ -555,6 +577,7 @@ describe("ipc contract", () => {
       "miko:automation:preview",
       "miko:automation:save",
       "miko:automation:state",
+      "miko:automation:watch-preview",
       "miko:batches:list",
       "miko:browser:ask",
       "miko:browser:input",
@@ -574,12 +597,30 @@ describe("ipc contract", () => {
       "miko:browser:take",
       "miko:browser:unwatch",
       "miko:browser:watch",
+      "miko:call:audio",
+      "miko:call:card",
+      "miko:call:end",
+      "miko:call:moved",
+      "miko:call:output",
+      "miko:call:shown",
+      "miko:call:start",
+      "miko:card-link-input:card",
+      "miko:card-link-input:counts",
+      "miko:card-link-input:remove",
+      "miko:card-links:card",
+      "miko:card-links:create",
+      "miko:card-links:end",
+      "miko:card-links:get",
+      "miko:card-links:preview",
+      "miko:card-links:show-decision",
+      "miko:card-links:update",
       "miko:cards:act",
       "miko:cards:close",
       "miko:cards:data",
       "miko:cards:draft",
       "miko:cards:drafts",
       "miko:cards:file",
+      "miko:cards:library",
       "miko:cards:list",
       "miko:cards:log",
       "miko:cards:media",
@@ -588,7 +629,9 @@ describe("ipc contract", () => {
       "miko:cards:open-page",
       "miko:cards:past",
       "miko:cards:picture",
+      "miko:cards:places",
       "miko:cards:reply",
+      "miko:cards:review-models",
       "miko:cards:seen",
       "miko:cards:seen-update",
       "miko:cards:show",
@@ -597,6 +640,7 @@ describe("ipc contract", () => {
       "miko:cards:thread",
       "miko:cards:typeface",
       "miko:claude-policy:get",
+      "miko:computers:directions",
       "miko:computers:presence",
       "miko:computers:resources",
       "miko:conversation:last-turn",
@@ -633,9 +677,11 @@ describe("ipc contract", () => {
       "miko:devices:forge-sign-in-cli",
       "miko:devices:forge-sign-in-key",
       "miko:devices:forge-sign-out",
+      "miko:devices:hours",
       "miko:devices:invite",
       "miko:devices:keep",
       "miko:devices:list",
+      "miko:devices:mac-prompt",
       "miko:devices:nearby",
       "miko:devices:own-name",
       "miko:devices:phone-tailscale",
@@ -645,6 +691,8 @@ describe("ipc contract", () => {
       "miko:devices:restart",
       "miko:devices:runs-on",
       "miko:devices:set-ability",
+      "miko:devices:set-hours",
+      "miko:devices:set-scheduler",
       "miko:devices:shown",
       "miko:devices:sign-in",
       "miko:devices:sign-in:answer",
@@ -652,6 +700,7 @@ describe("ipc contract", () => {
       "miko:devices:sign-ins",
       "miko:devices:sign-out",
       "miko:devices:stop",
+      "miko:devices:stop-command",
       "miko:devices:tailscale:devices",
       "miko:devices:tailscale:get",
       "miko:devices:tailscale:logout",
@@ -673,6 +722,8 @@ describe("ipc contract", () => {
       "miko:forges:sign-in-cli",
       "miko:forges:sign-in-key",
       "miko:forges:sign-out",
+      // docs/view.md, Settings on a view: the command owns startup, but Dock stays local.
+      "miko:home-login:get",
       "miko:home-move:cancel",
       "miko:home-move:look-for-space",
       "miko:home-move:now",
@@ -694,8 +745,10 @@ describe("ipc contract", () => {
       "miko:integrations:clickup:connect",
       "miko:integrations:client",
       "miko:integrations:configure",
+      "miko:integrations:discord",
       "miko:integrations:eboekhouden:connect",
       "miko:integrations:forget-place",
+      "miko:integrations:group-rule",
       "miko:integrations:inbox-link",
       "miko:integrations:list",
       "miko:integrations:onepassword:connect",
@@ -704,6 +757,8 @@ describe("ipc contract", () => {
       "miko:integrations:onepassword:items",
       "miko:integrations:onepassword:resolve",
       "miko:integrations:onepassword:vaults",
+      // INF-14501's approved plan, part 2: the answer to a sign-in that came back as another Google account.
+      "miko:integrations:other-account",
       "miko:integrations:places",
       "miko:integrations:remove",
       "miko:integrations:rule",
@@ -725,8 +780,12 @@ describe("ipc contract", () => {
       "miko:knowledge:graph",
       "miko:knowledge:refs",
       "miko:knowledge:uses",
+      "miko:live-voice:key:remove",
+      "miko:live-voice:key:set",
+      "miko:live-voice:sample",
       "miko:models:available",
       "miko:models:check",
+      "miko:models:reasoning:persistent:set",
       "miko:models:reasoning:set",
       "miko:models:slots",
       "miko:models:slots:reset",
@@ -735,6 +794,7 @@ describe("ipc contract", () => {
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "miko:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.
+      "miko:plugins:allow",
       "miko:plugins:app-panel-files",
       "miko:plugins:app-panels",
       // INF-3660's plan, "Your panels, in every window": a panel asks the first mate from any window.
@@ -751,6 +811,9 @@ describe("ipc contract", () => {
       "miko:plugins:library",
       "miko:plugins:personal:list",
       "miko:plugins:personal:mounts",
+      // A panel the captain pressed in from any window may start sound on its later loads
+      // (docs/live-prototype-security.md, "Sound").
+      "miko:plugins:pressed",
       "miko:plugins:remove",
       "miko:plugins:retry",
       // The captain asked why the Batches panel on another device shows no Start or Pause:
@@ -786,6 +849,8 @@ describe("ipc contract", () => {
       "miko:retention:kept-files:set",
       "miko:retention:purge",
       "miko:retention:scope",
+      "miko:runbooks:files",
+      "miko:runbooks:read",
       ...pairedSecretsChannels,
       "miko:settings:appearance:get",
       "miko:settings:cost-limit:get",
@@ -807,6 +872,10 @@ describe("ipc contract", () => {
       "miko:settings:image-generation:get",
       "miko:settings:image-generation:set",
       "miko:settings:layout:get",
+      "miko:settings:listings:get",
+      "miko:settings:live-voice",
+      "miko:settings:live-voice:set",
+      "miko:settings:live-voice:style",
       "miko:settings:local-orchestrator:get",
       "miko:settings:local-orchestrator:set",
       "miko:settings:notifications:get",
@@ -817,8 +886,12 @@ describe("ipc contract", () => {
       "miko:settings:own-themes:get",
       "miko:settings:personal-resources:get",
       "miko:settings:personal-resources:set",
+      "miko:settings:project-panels:apply",
+      "miko:settings:project-panels:get",
+      "miko:settings:project-panels:set",
       "miko:settings:routing:get",
       "miko:settings:routing:set",
+      "miko:settings:runbooks:apply",
       "miko:settings:runbooks:copy",
       "miko:settings:runbooks:get",
       "miko:settings:runbooks:remove",
@@ -827,6 +900,8 @@ describe("ipc contract", () => {
       "miko:settings:sharing:get",
       "miko:settings:sharing:phone",
       "miko:settings:sharing:preview",
+      "miko:settings:sharing:report",
+      "miko:settings:sharing:report-preview",
       "miko:settings:sharing:set",
       "miko:settings:sharing:viewed",
       "miko:settings:summary-point:get",
@@ -846,6 +921,8 @@ describe("ipc contract", () => {
       "miko:standby:name",
       "miko:standby:other-home",
       "miko:standby:ready",
+      "miko:star:get",
+      "miko:star:opened",
       "miko:task:abort",
       "miko:task:close-done",
       "miko:task:delete",
@@ -856,9 +933,12 @@ describe("ipc contract", () => {
       "miko:task:pin",
       "miko:task:run",
       "miko:task:steer",
+      "miko:task:switch-effort",
       "miko:task:switch-model",
       "miko:task:switch-options",
       "miko:task:tags",
+      // Your asks (docs/task-board.md): another computer's board draws the view as the home's does.
+      "miko:tasks:asks",
       "miko:tasks:board",
       "miko:tasks:crewmate",
       "miko:tasks:crewmate:live",
@@ -894,8 +974,9 @@ describe("ipc contract", () => {
    * home, the private sites list and the home's browser engine key it reads,
    * an unsafe data reader's integrations and web reads, which the home answers
    * under the reader's own fences (docs/agents-reach.md, "An unsafe data
-   * reader"), what a bare task command shows of its task (docs/axi-commands.md),
-   * and nothing a view or the window asks.
+   * reader"), what a bare task command shows of its task and the captain's
+   * conversation in a review window (docs/axi-commands.md), and nothing a view
+   * or the window asks.
    */
   it("lets a computer that runs work ask only the work requests", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
@@ -910,6 +991,7 @@ describe("ipc contract", () => {
       "miko:work:card-refused",
       "miko:work:check-change",
       "miko:work:close-card",
+      "miko:work:conversation",
       "miko:work:copy-file",
       "miko:work:download-artifact",
       "miko:work:events",
@@ -925,6 +1007,8 @@ describe("ipc contract", () => {
       "miko:work:knowledge",
       "miko:work:media",
       "miko:work:open-change",
+      "miko:work:persistent",
+      "miko:work:persistent-note",
       "miko:work:picture",
       "miko:work:policy",
       "miko:work:prepare-change",
@@ -946,8 +1030,10 @@ describe("ipc contract", () => {
       "miko:work:show-merge-card",
       "miko:work:sign-in",
       "miko:work:sign-ins",
+      "miko:work:silent",
       "miko:work:speed",
       "miko:work:speed-note",
+      "miko:work:sql",
       "miko:work:start-program",
       "miko:work:tailscale",
       "miko:work:task-command-facts",

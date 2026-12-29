@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-disconnected",
+      "reason": "Miko Crew holds this off: disconnecting a Claude account moves no task to another account and retries no turn there."
+    }
+  ]
+}

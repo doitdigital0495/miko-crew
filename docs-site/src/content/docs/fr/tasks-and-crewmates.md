@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "efaed21c967abc09"
-  "#the-mark-beside-each-task":
-    "7efef94b801175d6"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "c785bee0ef72aedb"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "ef3bd6c097ab587b"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "d0c2bc351801c401"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "4476a2312b3ea6c7"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: Tâches et équipiers
 description: Ce qu’est une tâche, comment elle passe de la réserve à terminée, où la suivre et comment orienter l’équipier qui s’en charge.
 ---
@@ -57,6 +24,9 @@ Tâches, à droite de la fenêtre, classe vos tâches selon leur état :
 
 Une ligne peut ajouter un mot après son titre, comme « bloquée », « retenue », « vérifications » ou « n’a pas pu démarrer ».
 Une tâche qui n’a pas pu démarrer propose **Réessayer**.
+Sa ligne dit pourquoi.
+Si l’ordinateur où elle s’exécute n’avait aucun abonnement avec de la marge, elle redémarre d’elle-même dès qu’un abonnement y a de la marge.
+Une tâche que vous avez fait attendre derrière une autre revient à votre second, qui vous la soumet, dès que cette autre tâche est fermée.
 
 Cliquez sur une ligne pour ouvrir la tâche.
 Si une carte de la tâche vous attend, cette carte passe d’abord au premier plan.
@@ -70,13 +40,13 @@ Sa forme dit où en est la tâche, et sa couleur le confirme.
   Une tâche qu’un membre d’équipage a créée en travaillant sur une autre vous indique, quand vous vous arrêtez dessus ou sur sa tuile du tableau des tâches, si votre second l’a déjà examinée, puis pourquoi elle vous attend.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **En attente** : elle démarre d’elle-même dès qu’elle le peut.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Démarrage** : Miko Crew prépare son équipier.
-- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **En cours** : un équipier y travaille maintenant.
-- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **En cours, sur un travail de fond** : quelque chose que son équipier a lancé, comme une longue compilation ou une série de tests, tourne encore.
-- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **En cours, en attente des vérifications** : son équipier attend la fin des vérifications sur son changement.
+- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Au travail** : un équipier y travaille maintenant.
+- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Au travail, sur un travail de fond** : quelque chose que son équipier a lancé, comme une longue compilation ou une série de tests, tourne encore.
+- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Au travail, en attente des vérifications** : son équipier attend la fin des vérifications sur son changement.
   La ligne ajoute « vérifications ».
-- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **En cours, en attente du lot** : son changement approuvé attend les vérifications du lot qu’il a rejoint.
+- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Au travail, en attente du lot** : son changement approuvé attend les vérifications du lot qu’il a rejoint.
   La ligne ajoute « groupe ».
-- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Inactive** : elle a démarré, mais son équipier ne travaille pas pour le moment, et son travail est gardé.
+- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Au repos** : elle a démarré, mais son équipier ne travaille pas pour le moment, et son travail est gardé.
   Quand elle attend une autre tâche, la ligne ajoute « en attente ».
 - <svg class="task-mark task-mark-lava" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Interrompue** : le tour de son équipier s’est arrêté avant la fin.
   Dites-lui quoi faire ensuite.
@@ -91,6 +61,11 @@ Par exemple, une tâche de la réserve sur cet ordinateur affiche <svg class="ta
 Une tâche découpée en parties liste ses parties en dessous.
 Dès que l’une de ses parties démarre, la tâche se range sous En cours, avec ses parties ouvertes en dessous.
 Une tâche en attente y garde la marque En attente, tandis qu’une tâche de la réserve dont les parties font le travail prend la marque de sa partie ouverte la plus urgente, comme En attente de vous pendant que la carte d’une partie attend.
+Cela inclut le travail ouvert sous une partie terminée, comme les réalisations d’un plan fermé comme répondu.
+
+Une tâche avec des parties indique combien de tâches sous elle sont terminées, par exemple 4/9, à tous les niveaux : ses parties, les parties de celles-ci, et ainsi de suite.
+Appuyez sur ce nombre pour replier la tâche : une barre apparaît alors sous son titre, avec un segment pour chacune de ces tâches, d’abord les terminées, puis celles au travail en orange, celles qui vous attendent en bleu et les autres en contour.
+Posez le pointeur sur un segment pour lire le résumé de cette tâche, et cliquez dessus pour l’ouvrir.
 
 Tant qu'une tâche est ouverte ou en cours, une priorité urgente, haute ou basse ajoute une marque à côté de sa marque d'état : <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Urgente**, <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Haute**, <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Basse**.
 Une tâche de priorité normale n'en montre aucune.
@@ -109,6 +84,8 @@ Le tableau affiche En attente de vous en haut, puis trois colonnes : Réserve, 
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="Le tableau des tâches : une rangée des étiquettes du projet, une tâche en attente de vous en haut, puis les colonnes Réserve, En attente et En cours." width="876" height="493" />
 
 Ses vues listent aussi toute la réserve, Terminées · 7 j et le travail écarté cette semaine.
+**Vos demandes** liste chacun de vos messages qui a lancé du travail sur le tableau, le plus récent d'abord, avec les tâches qu'il a lancées.
+Une tâche fusionnée dit si votre app l'a déjà, et les tâches terminées se replient en une ligne que vous pouvez ouvrir.
 Tapez une clé ou un titre dans **Rechercher une tâche** pour restreindre chaque colonne, y compris le travail terminé plus ancien.
 Quand votre projet a des étiquettes, le tableau en affiche une rangée, et appuyer sur l’une d’elles restreint le tableau à ses tâches ; voir [Étiquettes](#tags).
 
@@ -153,6 +130,7 @@ Pour ouvrir la carte d’une partie, cliquez dessus, ou atteignez-la au clavier 
 
 Une tâche de votre réserve dont les parties font le travail ne vous demande jamais son propre **Démarrer**.
 Le haut de son onglet **Infos** dit plutôt ce qu’attendent ses parties, par exemple « Sa dernière partie attend que vous appuyiez sur Démarrer », et la tâche se ferme d’elle-même une fois ses parties closes.
+Il compte aussi le travail ouvert sous une partie terminée, comme les réalisations d’un plan clos comme répondu.
 
 Quand vous approuvez un plan de deux parties ou plus qui ne se trouve sous aucune autre tâche, ses parties sont classées sous le plan lui-même.
 Le plan reste fermé comme répondu, et l’épingler garde ses parties ouvertes ensemble sous lui dans **Épinglées**.
@@ -249,7 +227,7 @@ Une tâche déjà lancée peut passer à un autre modèle et continuer là où e
 Elle garde sa clé, sa branche, sa copie de travail, son historique et sa pull request ; seul le modèle qui fait le travail change.
 
 Dans l’onglet **Infos** de la tâche, appuyez sur la valeur de **Modèle**, ou lancez **Changer le modèle de la tâche** depuis la recherche de commandes.
-Le menu liste les quatre niveaux de **Difficulté** : Premium, Difficile, Normale et Simple.
+Le menu liste les quatre niveaux de **Difficulté** : À la demande, Difficile, Normale et Simple.
 Chaque niveau ouvre une liste à côté :
 
 - **Auto** nomme le modèle que l’app choisirait maintenant à ce niveau ; choisissez-le pour laisser l’app choisir.
@@ -271,6 +249,19 @@ Chaque étape reçoit une ligne dans l’**Activité** de la tâche.
 
 Changer n’est pas la même chose que demander un meilleur résultat.
 Une nouvelle tentative avec un modèle plus fort lance une nouvelle tâche qui poursuit le travail, avec sa propre clé ; un changement garde la même tâche.
+
+## Changer le raisonnement d’une tâche {#change-a-tasks-reasoning}
+
+Une tâche déjà commencée peut travailler à un autre niveau de raisonnement, comme **Faible** ou **Très élevé**, et continuer dans la même conversation sur le même modèle.
+Vous pouvez le demander à votre second, par exemple « Donne un raisonnement élevé à WEB-12 ».
+
+Un équipier au milieu d’un tour le termine d’abord : le dossier de la tâche indique « Le raisonnement passe à » le nouveau niveau « à la fin de ce tour », et il travaille au niveau actuel d’ici là.
+Pendant l’attente :
+
+- **Changer maintenant** arrête le tour, et l’équipier poursuit le travail au nouveau niveau.
+- **Garder**, suivi du niveau actuel, reste à ce niveau.
+
+Le changement est conservé si vous quittez l’app, et chaque étape reçoit une ligne dans l’**Activité** de la tâche.
 
 ## Demander avant de fusionner {#asking-before-merging}
 
@@ -297,7 +288,9 @@ Miko Crew n’ajoute à un changement fusionné aucun mot qui ferme un ticket, d
 La plupart des tâches se ferment d’elles-mêmes :
 
 - Fusionner son changement ferme la tâche.
-- **Abandonner** sur sa carte de fusion écarte le travail.
+- **Abandonner** sur sa carte de fusion demande confirmation avant de terminer la tâche sans fusion.
+  Votre travail reste enregistré.
+  Pour récupérer le travail enregistré, ouvrez la fiche de la tâche et choisissez **Redémarrer**. Une nouvelle tâche reprend le travail à partir de la version enregistrée.
 - **Terminé** sur une note qui répond à votre question la ferme comme traitée.
 
 Vous pouvez aussi en fermer une depuis sa carte :

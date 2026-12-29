@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "5a177f6b3206d320"
-  "#ask-a-question-or-report-a-problem":
-    "92b38c460f7a2f93"
-  "#send-feedback-from-the-app":
-    "340e6b454c89e34b"
-  "#follow-the-news":
-    "2ce12bfdc0be7500"
-  "#report-a-security-issue":
-    "6adb789ec362dad8"
 title: 取得協助
 description: 在哪裡詢問 Miko Crew 的問題、回報問題，或回報安全性問題。
 ---

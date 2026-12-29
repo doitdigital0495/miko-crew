@@ -7,6 +7,8 @@ export const DECISION_MODEL_KEYS = contractChange("decision-model-keys");
 
 /** A website login kept in Secrets for a task browser to type (`web-logins.md`). */
 export const WEB_LOGINS = contractChange("web-logins");
+/** The Gemini key a call's live voice model uses, kept in Secrets (`live-voice-calls.md`). */
+export const LIVE_VOICE_CALLS = contractChange("live-voice-calls");
 
 /**
  * Each Secrets `consumer` a later change added, by that change. A view from
@@ -17,6 +19,7 @@ const LATER_CONSUMERS: readonly (readonly [SecretConsumer, ContractChangeName])[
   ["web-search", WEB_SEARCH_SERVICES],
   ["decision-models", DECISION_MODEL_KEYS],
   ["web-login", WEB_LOGINS],
+  ["live-voice", LIVE_VOICE_CALLS],
 ];
 
 const SECRETS_VIEWS = new Set(["miko:secrets:view", "miko:secrets:entry", "miko:secrets:action"]);

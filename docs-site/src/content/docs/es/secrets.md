@@ -1,41 +1,4 @@
 ---
-source:
-  start:
-    "db66a3082a8aaf6b"
-  "#where-your-secrets-live":
-    "16852abef944707e"
-  "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
-  "#when-a-crewmate-needs-one-you-have-not-kept":
-    "9f5f0cbdc208377b"
-  "#copy-a-value":
-    "76b7a04d44a0d079"
-  "#allow-a-use":
-    "3e07b8bd066e1b9f"
-  "#when-several-runs-wait":
-    "f1e7b7beb5e9b469"
-  "#saved-decisions":
-    "764dcaf5f8b2a097"
-  "#always-allowed":
-    "7365781222a1c82b"
-  "#approve-from-your-phone":
-    "06cac97844a5c6b5"
-  "#move-secrets-from-another-tool":
-    "837515c25c92383b"
-  "#keys-for-your-integrations":
-    "b4c0f3000b081d4a"
-  "#use-history-and-backups":
-    "027ef3c0cb929478"
-  "#when-your-computer-cannot-confirm-you":
-    "44b4eb3914c7fc03"
-  "#when-secrets-cannot-open":
-    "6c0b2f06ded283c1"
-  "#signed-in-sites":
-    "3555cb855578838e"
-  "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
-  "#link-from-1password":
-    "a5a0a3ec56b94b0b"
 title: Secretos
 description: Guarda las contraseñas y claves que necesita tu tripulación, permite cada uso en una tarjeta y mira qué las usó.
 ---
@@ -54,16 +17,24 @@ Abre **Configuración** y luego **Secretos**, o busca **Abrir Secretos** en la b
 **Secretos protegidos** enumera cada secreto por su nombre y su lugar, y dice qué tarea lo usó por última vez, y cuándo.
 **Buscar secretos** encuentra uno por su nombre, su lugar o la tarea que lo usó por última vez.
 
-En una Mac, la línea debajo de la lista dice «Se guardan en esta computadora. Tu tripulación los usa pero nunca los ve, salvo que copies uno».
+Cuando tu primer oficial vive en una Mac, la línea debajo de la lista dice allí «Se guardan en esta computadora. Tu tripulación los usa pero nunca los ve, salvo que copies uno».
+En una computadora que lo controla, la línea nombra esa Mac en su lugar, como «Se guardan en Mac mini, donde vive tu primer oficial. Tu tripulación los usa pero nunca los ve».
 En Linux y Windows, dice que tu tripulación solo los usa con tu aprobación, pero que cualquier programa que ejecutes puede alcanzarlos mientras el almacén de secretos de tu sistema esté desbloqueado.
+
+En Linux sin pantalla o después de arrancar con el llavero bloqueado, Miko Crew usa el TPM del ordenador si está disponible una vez que desbloqueas el llavero.
+Si el ordenador usa el TPM sin un almacén de secretos, no guarda una copia en el llavero.
+El TPM abre Secretos al arrancar.
+Desde entonces, los programas que se ejecutan con tu cuenta pueden leerlos.
+Cifra el disco para protegerlos si alguien se lleva el ordenador.
+systemd 250–255: Los demás miembros del grupo tss también pueden abrirlos.
 
 Los secretos se quedan en la computadora donde vive tu primer oficial.
 En una computadora que controla a tu primer oficial desde otro lugar, **Configuración** y luego **Secretos** muestra los mismos secretos.
 Ahí puedes agregar, reemplazar y olvidar un secreto, terminar un acceso, revisar o cancelar una petición en espera, y exportar o eliminar el **Historial de uso**.
-**Desbloquear o volver a revisar**, **Copia de seguridad y restauración**, **Empezar de nuevo** y configurar dispositivos que aprueban se quedan en la computadora donde vive tu primer oficial.
+Para desbloquear KWallet o KeePassXC, aún debes usar la pantalla de la computadora donde se ejecutan.
 Si el almacén de secretos de tu primer oficial es GNOME Keyring en Linux, también puedes desbloquearlo o configurarlo desde allí ([Cuando Secretos no se abre](#when-secrets-cannot-open)).
-Mientras esa computadora no pueda confirmar que eres tú, configuras un dispositivo que aprueba desde una computadora que la controla ([Cuando tu computadora no puede confirmar que eres tú](#when-your-computer-cannot-confirm-you)).
-**Copiar valor** también funciona en una ventana vinculada de Mac configurada para aprobar, tras confirmar con Touch ID en ese Mac.
+Puedes [configurar tu primer dispositivo de aprobación](#when-your-computer-cannot-confirm-you) desde cualquier computadora que controle a tu primer oficial, incluso con Linux.
+Una Mac o una PC con Windows configurada para aprobar también ofrece **Copiar valor**, **Copia de seguridad y restauración** y **Empezar de nuevo**.
 Una ventana enlazada de una Mac o una PC con Windows ya configurada para aprobar te permite quitar una decisión guardada o detener las aprobaciones de un dispositivo con Touch ID, la contraseña o Windows Hello de esa computadora.
 Los cambios en secretos, accesos e historial de uso aparecen en **Actividad** con el nombre de la computadora.
 
@@ -97,7 +68,7 @@ Escribe un secreto solo en un campo que dibuje Miko Crew, nunca en el campo de r
 
 Cuando necesitas tú mismo un valor, por ejemplo para pegar una clave en un sitio web, abre la fila del secreto y elige **Copiar valor**.
 En la computadora del primer oficial, macOS acepta Touch ID o tu contraseña, Linux solicita tu contraseña y Windows acepta Windows Hello o tu contraseña de Windows.
-En una ventana vinculada de Mac configurada para aprobar, se requiere Touch ID en ese Mac; la contraseña no confirma esa copia.
+En una computadora vinculada configurada para aprobar, usa Touch ID en una Mac o Windows Hello en una PC. La contraseña por sí sola no autoriza esa copia.
 
 El valor va solo al portapapeles de la computadora en la que confirmaste la copia.
 En una Mac y en Windows, no viaja a tus otros dispositivos.
@@ -107,7 +78,7 @@ La fila dice entonces «Copiado. Sale del portapapeles a las» y una hora, 90 se
 Miko Crew lo borra entonces, o cuando eliges **Borrar ahora**, o cuando sales de Miko Crew.
 Si desde entonces copiaste otra cosa, deja tu portapapeles como está.
 
-En la computadora del primer oficial, la fila del secreto y el [Historial de uso](#use-history-and-backups) muestran **Copiado por ti**. En un Mac vinculado, la fila muestra cuándo autorizaste la copia y el historial indica qué Mac la autorizó, no si el valor llegó a su portapapeles.
+En la computadora del primer oficial, la fila del secreto y el [Historial de uso](#use-history-and-backups) muestran **Copiado por ti**. En una Mac o una PC con Windows vinculada, la fila muestra cuándo autorizaste la copia y el historial indica qué computadora la autorizó, no si el valor llegó a su portapapeles.
 Si tu computadora no puede confirmar que eres tú, el botón está desactivado y la fila dice por qué.
 
 Tu primer oficial nunca copia un valor.
@@ -161,8 +132,18 @@ Una sola confirmación permite cada ejecución marcada, cada una exactamente com
 **Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos, y cada ejecución conserva el suyo.
 Una ejecución que pide mientras la tarjeta está a la vista se suma a ella, y pulsar la tarjeta tal como estaba antes no hace nada, así que vuelve a leerla y elige.
 Una petición que Miko Crew hace para sí mismo, no para un tripulante, conserva una tarjeta propia.
-Un teléfono, una Mac o una PC con Windows que aprueba por esta computadora permite todas las ejecuciones marcadas con una pulsación y una confirmación en ella, como Face ID, Touch ID o Windows Hello, para esta vez o para cada tarea.
+Un teléfono, una Mac o una PC con Windows que aprueba por la computadora donde vive tu primer oficial permite todas las ejecuciones marcadas con una pulsación y una confirmación en ella, como Face ID, Touch ID o Windows Hello, para esta vez o para cada tarea.
 Uno con una versión anterior de Miko Crew permite una ejecución marcada por cada pulsación.
+
+### Cuando una conexión necesita uno {#when-a-connection-needs-one}
+
+Un servidor MCP que ejecuta un programa puede necesitar una clave que ya guardas en Secretos.
+Pide a tu primer oficial que se la dé: Miko Crew muestra una tarjeta con el secreto, la conexión, su programa y la variable en la que llega la clave.
+**Permitir** te pide confirmar una vez, y desde entonces la conexión recibe la clave en cada inicio sin más preguntas.
+Púlsalo en el ordenador donde vive tu primer oficial: un teléfono u otro ordenador no puede permitir esto.
+Lo que tenías allí en Permitir siempre se mantiene, y puedes añadir un servidor nuevo con la misma pulsación.
+Si el programa no se inicia con la clave, nada cambia.
+La conexión guarda su propia copia: **Reemplazar** la actualiza también allí, mientras que **Olvidar** la deja allí hasta que elimines la conexión.
 
 ## Decisiones guardadas {#saved-decisions}
 
@@ -194,7 +175,7 @@ Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu comput
 
 1. En Configuración → **Dispositivos**, activa **Aprueba usos de secretos** en la fila de tu teléfono.
 2. Abre Miko Crew en el teléfono, que entonces muestra su código.
-3. Elige **Comparar códigos**, y comprueba que el código de la tarjeta de tu computadora coincide con el de la Configuración del teléfono.
+3. Elige **Comparar códigos**, y comprueba que el código de la tarjeta de tu computadora coincide con el de la Configuración del teléfono → **Este teléfono** → **Aprobaciones de Secretos**.
 4. Elige **Confirmar y permitir** en tu computadora, que te pide confirmar.
 
 A partir de entonces, la tarjeta de una petición en el teléfono ofrece **Solo esta vez** y **Ahora no**, y **Permitir para esta tarea** cuando la tarjeta lo ofrece.
@@ -227,9 +208,22 @@ Cuando eliges **Traer a Secretos**, esa computadora ejecuta el comando y envía 
 **Leerlo** envía una vez cada valor que contiene el archivo, para que la tarjeta pueda enumerar sus nombres, y Secretos sigue guardando solo lo que marcas.
 Cuando ese comando necesita una clave que guarda Secretos, lo confirmas de la misma manera, e Miko Crew envía la clave a esa computadora solo para esa ejecución.
 
+## Traer una clave de un sitio web {#move-a-key-from-a-website}
+
+Cuando creas una clave nueva en un sitio del navegador de una tarea, el tripulante ve que la página muestra una clave, nunca la clave en sí.
+Puede poner una tarjeta que trae la clave a Secretos, así que no copias nada.
+
+1. Lee la tarjeta: nombra el sitio, la página, las palabras junto a la clave, el nombre con que se guarda y por qué.
+2. Elige **Traer a Secretos**, o **No traer**.
+
+Cuando eliges, Miko Crew vuelve a leer la clave de la página, y no guarda nada si la página cambió.
+El tripulante recibe el nombre de la clave, nunca la clave.
+El texto escrito en una página, como un número de tarjeta, un código o una contraseña, nunca se trae así.
+Cuando un sitio solo da su clave con su propio botón Copiar o dentro de un cuadro de texto, el tripulante te pide en una tarjeta que la pegues en Secretos.
+
 ## Claves de tus integraciones {#keys-for-your-integrations}
 
-Cuando inicias sesión en Google o en un servidor MCP, o agregas un servidor MCP con claves, en Configuración → **Integraciones**, Miko Crew guarda esas claves en Secretos.
+Cuando inicias sesión en Google, GitHub, GitLab, Bitbucket o en un servidor MCP, o agregas un servidor MCP con claves, en Configuración → **Integraciones**, Miko Crew guarda esas claves en Secretos.
 También guarda el secreto del cliente de Google que configuras ahí.
 Secretos las enumera con **Gestionar en Integraciones** en lugar de Reemplazar y Olvidar.
 La clave de un servidor también ofrece **Copiar valor**; la entrada de un inicio de sesión, no.
@@ -241,26 +235,30 @@ Consulta [Integraciones](/es/integrations/).
 ## Historial de uso y copias de seguridad {#use-history-and-backups}
 
 **Historial de uso** enumera cada uso: qué secretos, el motivo, el programa, cómo se permitió y cómo terminó, nunca un valor.
+Cuando la ejecución de un tripulante falla por un motivo que Miko Crew puede identificar, como un archivo que necesita y que su copia dejó fuera, la fila también dice ese motivo, nunca la salida de la ejecución.
 Los usos que la app hace por su cuenta con una clave o un inicio de sesión que le diste, como **Búsqueda web** o un modelo de decisión, muestran sus diez más recientes uno por uno y cuentan los anteriores en una línea por día, con cómo terminaron.
 Se queda hasta que lo eliminas, con **Exportar historial** y **Eliminar historial**.
 
 **Copia de seguridad y restauración** tiene **Guardar copia de seguridad cifrada**, que guarda una copia cifrada y una clave de recuperación aparte.
 Guárdalas por separado: cualquiera que tenga las dos puede leer los valores guardados, y la clave no se puede restablecer.
-**Restaurar desde una copia de seguridad** reemplaza tus valores guardados, y borra las decisiones guardadas, las aprobaciones de teléfonos y el acceso temporal.
+En una Mac o una PC con Windows configurada para aprobar, elige ambos archivos y confirma en esa computadora. La copia de seguridad se queda donde la guardas.
+**Restaurar desde una copia de seguridad** reemplaza tus valores guardados, y borra las decisiones guardadas, Siempre permitida, las aprobaciones de dispositivos y el acceso temporal.
 
 ## Cuando tu computadora no puede confirmar que eres tú {#when-your-computer-cannot-confirm-you}
 
-Algunas computadoras no tienen forma de confirmar que eres tú, como una computadora Linux que ejecuta la AppImage.
+Algunas computadoras no tienen forma de confirmar que eres tú, como una computadora Linux que ejecuta la AppImage, o una PC con Windows sin Windows Hello cuya cuenta no tiene contraseña.
 Allí, Secretos sigue guardando los inicios de sesión de **Integraciones**, pero no se puede permitir ningún uso nuevo de tu tripulación.
 Un aviso arriba de la sección Secretos lo dice, y cómo cambiarlo, por ejemplo instalando el paquete .deb, .rpm o Arch.
 En una computadora Linux con el paquete .deb, .rpm o Arch que no tiene escritorio en su propia pantalla, o a la que llegas por un escritorio remoto o SSH, el aviso indica en su lugar configurar un dispositivo que apruebe usos de secretos, como se describe abajo.
+En una PC con Windows así, el aviso indica poner una contraseña en Configuración de Windows, en Cuentas → Opciones de inicio de sesión, donde también puedes configurar Windows Hello.
+Después de cada inicio de Miko Crew, aparece cuando pulsas Aceptar en Seguridad de Windows sin escribir una contraseña.
 **Agregar secreto** y **Traer de otra herramienta** quedan desactivados, y también **Aprueba usos de secretos** en Configuración → **Dispositivos** en esa computadora, **Quitar** en **Decisiones guardadas** y **Dejar de aprobar**.
 Un uso que guardaste con **Permitir siempre** sigue ejecutándose.
 Si un teléfono, Mac o PC con Windows ya aprueba usos de secretos, la sección lo nombra, y también cada uso en espera: permite cada uso desde allí, una vez o para su tarea, y **Agregar secreto** y **Traer de otra herramienta** siguen activados.
 Si una ventana enlazada de Mac o de PC con Windows ya puede aprobar, Quitar y Dejar de aprobar vuelven a estar disponibles en Secretos del primer oficial.
 Responde la pregunta allí y abre Secretos en la computadora indicada para confirmar con su Touch ID, contraseña o Windows Hello.
 
-Para configurar un dispositivo que aprueba, usa una Mac, una PC con Windows o una computadora Linux que controle a tu primer oficial:
+Para el primer dispositivo, usa cualquier computadora que controle a tu primer oficial y pueda confirmar tu identidad. Para agregar otro, usa una Mac o PC con Windows que controle a tu primer oficial y ya tenga configuradas las aprobaciones. Si ninguna las tiene y la computadora de tu primer oficial no puede confirmar tu identidad, puedes confirmar en cualquier Mac o PC con Windows que lo controle.
 
 1. En Configuración → **Dispositivos** en esa computadora, activa **Aprueba usos de secretos** en la fila del teléfono, Mac o PC con Windows que debe aprobar.
 2. Cuando aparezca la tarjeta, comprueba que su código coincide con el que muestra ese dispositivo.
@@ -270,11 +268,28 @@ Para configurar un dispositivo que aprueba, usa una Mac, una PC con Windows o un
 
 ## Cuando Secretos no puede abrirse {#when-secrets-cannot-open}
 
+Si Secretos sigue bloqueado cuando tu primer oficial se inicia en Linux, aparece una tarjeta en cada ventana.
+Hasta que lo desbloquees, la tripulación no puede usar los secretos guardados, los inicios de sesión de Integraciones ni las claves de Google y MCP.
+Con GNOME Keyring, escribe la contraseña del llavero en la tarjeta, incluso desde otra computadora.
+Con KWallet o KeePassXC, desbloquea el almacén en la propia computadora con Linux.
+La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
+
+Si se cambia o borra el TPM, elige **Recuperar secretos** en la tarjeta o en Ajustes → Secretos e introduce tu contraseña de GNOME Keyring.
+Miko Crew bloquea el llavero para comprobar tu contraseña.
+Si es incorrecta, queda bloqueado.
+La recuperación conserva los valores, pero restablece los permisos guardados, «Siempre permitida» y los dispositivos de aprobación.
+Si olvidaste la contraseña, usas KWallet o KeePassXC o no tienes una copia útil, restaura una copia de seguridad o elige **Empezar de nuevo** en Ajustes → Secretos. La computadora debe confirmar tu identidad. Empezar de nuevo borra los valores. Si tu computadora usa un llavero, Miko Crew guarda allí una nueva copia de recuperación. Si está bloqueado, la guarda la próxima vez que lea los secretos con el llavero desbloqueado.
+
+Si el TPM abre los secretos pero el llavero impide reemplazarlos, pulsa **Desbloquear** y vuelve a intentarlo. Si falla el TPM de una computadora que ejecuta trabajo, vuelve a iniciar sesión ahí en el servicio que aloja tu código.
+
 Si el almacén de secretos de tu computadora está bloqueado, Secretos muestra **Almacenamiento bloqueado**, con **Desbloquear o volver a revisar**.
 Las peticiones siguen esperando hasta que se abra.
 
+Si Secretos no pudo confirmar si un guardado se conservó, se detiene hasta que reinicies Miko Crew: Ajustes te pide reiniciar y no ofrece **Desbloquear o volver a revisar**, porque desbloquear no lo recupera.
+Tras el reinicio, Secretos conserva el guardado solo si tu almacén de secretos lo aceptó.
+
 En Linux, si el almacén de secretos aún no tiene llavero, Secretos muestra **Sin llavero**, con **Configurar llavero**: tu sistema te pide, en el propio ordenador Linux, la contraseña del nuevo llavero; elige tu contraseña de inicio de sesión para que el llavero se abra cada vez que inicies sesión.
-Si no hay ningún almacén de secretos en marcha, Secretos muestra **Sin almacén de secretos**: instala GNOME Keyring, o activa el almacén de secretos en KWallet o KeePassXC, y pulsa **Comprobar de nuevo**.
+Si no hay un almacén de secretos ni se puede usar el TPM, Secretos muestra **Sin almacén de secretos**: instala GNOME Keyring, o activa el almacén de secretos en KWallet o KeePassXC, y pulsa **Comprobar de nuevo**.
 Una tarjeta que te pide añadir un secreto muestra el mismo paso en lugar de **Guardar secreto**.
 
 Si tu primer oficial vive en una computadora Linux sin pantalla, el aviso del propio almacén de secretos no tiene dónde mostrarse.
@@ -284,13 +299,14 @@ Con otro almacén de secretos, Secretos dice que solo la propia pantalla de esa 
 
 Si Miko Crew ya no puede leer lo que guardó, Secretos muestra **Se necesita recuperación** y no permite ningún uso.
 **Opciones de recuperación** abre **Copia de seguridad y restauración**, para restaurar desde una copia de seguridad.
-**Empezar de nuevo** borra tus secretos guardados, las decisiones guardadas, las aprobaciones de teléfonos y el acceso temporal, y no se puede deshacer.
-En una computadora que no puede confirmar que eres tú, **Restaurar desde una copia de seguridad** y **Empezar de nuevo** están desactivados, y el aviso dice qué cambiar para que esa computadora pueda confirmarte.
+**Empezar de nuevo** borra tus secretos guardados, las decisiones guardadas, las aprobaciones de dispositivos y el acceso temporal, y no se puede deshacer.
+Puedes confirmar **Restaurar desde una copia de seguridad** o **Empezar de nuevo** en una Mac o una PC con Windows configurada para aprobar si tu primer oficial aún puede verificar su aprobación. Sin ese registro, debes confirmar en la computadora de tu primer oficial.
 
 ## Sitios con sesión iniciada {#signed-in-sites}
 
 El pie de Secretos enumera **Sitios con sesión iniciada**: los sitios en los que iniciaste sesión en el navegador de una tarea.
 Se quedan en el perfil del navegador de esa computadora, no en el almacenamiento protegido.
+En una computadora que no guarda secretos protegidos, Secretos solo contiene esta lista.
 Consulta [El navegador de la tripulación](/es/the-crews-browser/#signed-in-sites).
 
 ## Cuando tu primer oficial se muda {#when-your-first-mate-moves}

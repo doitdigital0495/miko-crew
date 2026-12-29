@@ -102,6 +102,45 @@ The weekly full sync renames upstream source on the merge branch; it is not a ru
 `node scripts/own-addresses.ts` checks source, packaging and workflow files for upstream addresses.
 Exceptions are individual address and file pairs with a reason; the phone exceptions stay only until the relay and iPhone cutover lands.
 
+## What Miko Crew holds back
+
+Some upstream behavior stays in the source behind a constant, off, so that a merge adds nothing the person did not choose.
+Only the captain's decision, as a code change, turns one on.
+The pages that describe such behavior carry a "Held in Miko Crew" note.
+After a merge, check that each is still off and still read where its behavior starts.
+
+- `DIRECTIONS_DECIDE_MERGES` (`src/shared/directionsDecideMerges.ts`): no saved direction decides a merge, and the wake for a held batch names none of the inputs that would.
+- `HELD_CONTRACT_CHANGES` (`src/core/connection/contractChanges.ts`) and the matching channels' reach:
+  a window that controls the first mate does not move it,
+  change its computer's startup,
+  panel recovery or update channel,
+  check it for updates,
+  run its administrator steps or install a client there.
+- `SPOKEN_YES_APPROVES` (`src/core/orchestrator/spokenYes.ts`): a spoken yes approves nothing that takes a click, discards no work and marks no draft ready for review.
+- `APPROVALS_CARRY_ONTO_UNNAMED_VERSIONS` (`src/core/orchestrator/unnamedVersions.ts`): an approval moves onto another task's version only when the change's own record names it.
+- `APP_MERGES_COUNT` (`src/core/projectFiles/appMergesCount.ts`): a merge the app made itself applies no changed project file.
+- `VALIDATION_WRITES_CARRY` (`src/shared/liveValidation.ts`): an approved validation write holds for one version.
+- `ACTION_APPROVAL_COVERS_CHECK_RUN` (`src/core/tasks/liveValidation.ts`): an approved action does not approve the check run it started.
+- `ALLOWANCES_FOLLOW_WORK` and `PLAN_YESES_SERVE_PARTS` (`src/core/tasks/alreadyAllowed.ts`): an allowance ends with its task, and a yes on a plan serves no task the plan filed.
+- `KEPT_WRITES_USE_CONNECTION` (`src/core/integrations/keptWriteHand.ts`): a kept write goes on its own yes, never on a connection's.
+- `INTEGRATIONS_COMMAND_PASSES_GATE` (`src/core/policy/actionKinds.ts`): an integrations command takes the action gate like any other.
+- `LATER_PERSONAL_RULES_TURN_ON` (`src/core/orchestrator/runbookRuleKeeper.ts`): a personal rule added or changed after its runbook was turned on arrives paused.
+- `ALLOWANCE_PASSES_STARTED_WORK` (`src/core/tasks/taskHolds.ts`): an allowance wait still stops a merge or close without a click.
+- `STALL_DIRECTION_STARTS` (`src/core/orchestrator/noticeWakes.ts`): a stall fix starts from a card, never from a direction.
+- `CREW_READS_CONVERSATION` (`src/shared/crewReads.ts`): a crewmate reads neither the person's conversation nor their presses and replies across tasks.
+- `REMOTE_SIGNS_GIVES` (`src/core/secrets/remoteDecisions.ts`), with `signsGives` in both phone kits: a secret is given to a connection only by a press on the first mate's computer.
+- `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer.
+- `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`): a kept app is not reused, and a sign-in split over two hosts, X's included, is refused.
+- `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`): set-aside folders and copies left after a move are outside the deletion of outside content.
+- `RESTING_PASS_HELD`,
+  `WAIT_MOVES_HELD`,
+  `LEFTOVER_REMOVAL_HELD`,
+  `DISCONNECT_MOVES_HELD` and `DAILY_LISTING_READ_HELD`:
+  the app clears no resting task's caches,
+  moves no waiting work,
+  deletes no batch branch but its own,
+  moves no task when an account is disconnected and reads the shared list only when it is opened.
+
 ## Installing over an older copy
 
 The installer keeps the app id, the data folders and the `Infinitary.exe` name, so a build with the new name installs over one with the old name and keeps tasks, sign-ins and pairing.
@@ -120,7 +159,10 @@ Miko Crew sends feedback, help and project links to its own repository, never to
   The phone's generated contract carries the same two addresses.
 - `BRAND_DETACHED` switches off the release note's star ask and its closing link to the project's X account, and has Settings, General, Sharing say which copies read the home's own feed and send the update check's mark, and which send none (`settingsSharingUpdateCheckOwnFeed`).
 - The first mate's prompt names `BRAND_REPOSITORY_PAGE` as where its source is public.
-- The install notice (`packaging/alpha-notice.txt`) names the repository and its `PRIVACY.md`, and says the update check's mark goes to the server the copy reads and that diagnostics are sent only when the running app has a destination, built in or set in its environment at launch; a site ID set without a host falls back to Infinitary Labs' diagnostics host (`resolveTelemetryConfig`).
+- The install notice (`packaging/alpha-notice.txt`) names the repository and its `PRIVACY.md`,
+  and says the update check's mark goes to the server the copy reads and that diagnostics are sent only when the running app has a destination,
+  built in or set in its environment at launch.
+  A site ID without a host sends nothing (`resolveTelemetryConfig`).
   The mark leaves only from an installed Mac or Linux copy; a Windows copy reads the feed without it, and a source or Homebrew copy sends none (`docs/sharing.md`, "The update check's active mark"), so the Settings line and `PRIVACY.md` say that and promise no more.
 - The repository's own pages (`README.md`, `NOTICE`, `CONTRIBUTING.md`, `PRIVACY.md`, `.github/ISSUE_TEMPLATE`) say the project is based on Infinitary, is MIT-licensed and is not made by Infinitary Labs; a security report goes to GitHub's private vulnerability reporting, and there is no contributor license agreement: `contributor-agreement.yml` runs only in the project it belongs to, and the fork's branch rule requires no such status; the intake scripts ask for the status only in `AGREEMENT_PROJECT` (`docs/public-ci.md`, "The contributor agreement check").
 

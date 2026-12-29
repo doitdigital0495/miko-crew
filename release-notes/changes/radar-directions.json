@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "radar-directions",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Review carefully on a card your crewmate leaves to you",
+      "body": "A merge card your crewmate leaves to you under one of your standing directions now offers Review carefully even where the project merges on its own.",
+      "noPicture": "The merge card and its risk drawing look as before; only which cards offer Review carefully changes.",
+      "docsSite": [
+        "tasks-and-crewmates",
+        "projects",
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

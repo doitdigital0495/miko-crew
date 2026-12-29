@@ -1,7 +1,8 @@
-import { rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { DeviceGrant } from "@shared/devices";
 import {
+  type BackgroundState,
   LOCAL_YES_NO_RUN,
   LOCAL_YES_REFUSED,
   LOCAL_YES_WAITING,
@@ -37,7 +38,7 @@ import {
   trialWatchOf,
   watchTrial,
 } from "./updateTrial";
-import { homeLabel } from "./words";
+import { homeLabel, type InBackground } from "./words";
 
 /**
  * What the work mode does when its home started it over Remote Login
@@ -100,6 +101,11 @@ const YES_REASONS: Readonly<Record<LocalYesUpdateState, string>> = {
   refused: LOCAL_YES_REFUSED,
   "no-run": LOCAL_YES_NO_RUN,
 };
+
+/** How the background started, as the home over Remote Login reads it: no Windows PC is reached that way. */
+export function backgroundAnswer(state: InBackground): BackgroundState {
+  return state === "held" ? "failed" : state === "starting" ? "unknown" : state;
+}
 
 /** The person here's answer to an update, as the refusal the home reads; null when it may run. */
 async function yesRefusal(context: FromHomeContext): Promise<WorkOutcome | null> {
@@ -171,7 +177,7 @@ export async function updateFromHome(
     kept = keepApp(fetched, dataDir);
     if (watch) beginTrial(dataDir, kept, previous);
   } catch {
-    if (kept) rmSync(kept, { recursive: true, force: true });
+    if (kept) await rm(kept, { recursive: true, force: true });
     kept = null;
   } finally {
     release();
@@ -199,7 +205,7 @@ export async function updateFromHome(
     if (!background) writeInstalled(dataDir, { service: before.service, app: kept });
     const moved = readInstalled(dataDir).app === kept;
     if (!moved) {
-      rmSync(kept, { recursive: true, force: true });
+      await rm(kept, { recursive: true, force: true });
       if (watch && before.service && background) {
         if (!disarmTrial(dataDir)) return { firstmate: "refused", reason: "not-kept" };
         putBack(aside, previous);
@@ -207,7 +213,7 @@ export async function updateFromHome(
       }
       return { firstmate: "refused", reason: "not-kept" };
     }
-    rmSync(before.app, { recursive: true, force: true });
+    await rm(before.app, { recursive: true, force: true });
   }
   // Only a copy the background started now can reach the home within the
   // trial's wait; one that starts at the next login, or not at all, is kept
@@ -222,9 +228,9 @@ export async function updateFromHome(
       },
     });
   else if (watch && disarmTrial(dataDir)) {
-    rmSync(previous, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
   }
-  return { firstmate: "updated", background: state };
+  return { firstmate: "updated", background: backgroundAnswer(state) };
 }
 
 /**
@@ -253,7 +259,7 @@ export async function restartInstalled(
         app: null,
       }).catch(() => "failed" as const)
     : "none";
-  return { firstmate: "updated", background: state };
+  return { firstmate: "updated", background: backgroundAnswer(state) };
 }
 
 /**

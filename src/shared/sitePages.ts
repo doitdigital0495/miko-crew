@@ -9,7 +9,7 @@ export const PRIVACY_POLICY_PAGE = `${BRAND_REPOSITORY_PAGE}/blob/main/PRIVACY.m
 /** Where a person gets the app for their computer, which the phone's first screen names. */
 export const DOWNLOADS_PAGE = BRAND_RELEASE_PAGE;
 /**
- * Miko Crew for iPhone and iPad on the App Store: the phone's General settings open it, the desktop's phone panel
+ * Miko Crew for iPhone and iPad on the App Store: About in the iPhone's Settings opens it, the desktop's phone panel
  * draws it as a code for the phone's camera, and `infinitary link --phone` prints it. The address names no country, so
  * Apple sends each visitor to their own country's store.
  */
@@ -37,4 +37,11 @@ export function phoneAppStores(
  */
 export function repositoryDocsPage(page: string, section: string): string {
   return `${BRAND_REPOSITORY_PAGE}/blob/main/docs/${page}.md#${section}`;
+}
+/**
+ * A page of the user documentation and one of its sections, read in the repository since the fork has no docs site.
+ * The repository's page is the English one, whatever language the window speaks.
+ */
+export function userDocsPage(page: string, section: string): string {
+  return `${BRAND_REPOSITORY_PAGE}/blob/main/docs-site/src/content/docs/${page}.md#${section}`;
 }

@@ -1,31 +1,4 @@
 ---
-source:
-  start:
-    "ba060fbf26c5c5e2"
-  "#add-a-project":
-    "198eef1a38f8d6f0"
-  "#your-github-gitlab-or-bitbucket-sign-in":
-    "5c140a85648aaeff"
-  "#several-repositories-in-one-project":
-    "32a59e372a5d527f"
-  "#move-a-repository-to-another-project":
-    "c8f36ce7b626de8d"
-  "#tags":
-    "50fea095550700cf"
-  "#working-copies":
-    "d41ec02a271c0d74"
-  "#focus-on-one-project":
-    "e479415018e298c6"
-  "#how-changes-reach-your-project":
-    "37346017f2c96aca"
-  "#settings-from-a-projects-files":
-    "0a8db2ad1713381e"
-  "#the-accounts-a-project-uses":
-    "a5e960276b4c3c6e"
-  "#remove-a-project":
-    "2a56a94b79b87a0a"
-  "#next":
-    "064e29330dd32907"
 title: Projetos
 description: Como adicionar um projeto ao Miko Crew, reunir vários repositórios em um só, criar etiquetas para ele, focar a janela em um deles, escolher como as mudanças dele são mescladas e removê-lo.
 ---
@@ -44,12 +17,16 @@ Você pode adicionar um projeto de dois jeitos.
   Quando o seu pedido nomeia um trabalho a fazer, o cartão de configuração começa com esse trabalho, recolhe as configurações sugeridas em uma linha e começa quando você pressiona **Iniciar**.
   Quando ainda não há trabalho para iniciar, o cartão diz qual é o projeto e os ajustes dele, e nada é adicionado até você pressionar **Adicionar projeto**.
 - **Adicione você mesmo.**
-  Abra **Ajustes → Projetos** e use a linha **Adicionar projeto** no pé da lista.
+  Abra **Ajustes → Projetos** e pressione **Adicionar projeto** no pé da lista.
 
-A linha **Adicionar projeto** tem quatro botões:
+**Adicionar projeto** abre uma linha com quatro botões:
 
-1. **Pasta neste computador** adiciona uma pasta que você já tem.
+1. **Pasta neste computador** adiciona uma pasta que você já tem no computador onde seu imediato mora.
+   Em um computador que controla seu imediato, ela nomeia esse computador, como **Pasta em Mac mini**, e recebe o caminho da pasta lá.
    Se a pasta ainda não usa git, o Miko Crew inicia o git nela com um primeiro commit vazio.
+   Para cada outro computador que roda trabalho para seu imediato, a linha também tem um botão como **Pasta em Studio Mac**: digite o caminho da pasta lá, e o Miko Crew copia a pasta para sua pasta de projetos com cada branch, cada tag e cada mudança ainda sem commit.
+   Arquivos que o git ignora, como `.env`, ficam para trás, e a pasta naquele computador fica como está e não recebe nada do trabalho da sua tripulação; numa janela naquele computador, **Pasta neste computador** faz a mesma cópia pelo seletor de pastas dele.
+   Numa pasta que não usa git, os arquivos dela chegam como o primeiro commit da cópia, e só ficam para trás os arquivos que o `.gitignore` dela nomeia.
 2. **Repositório do GitHub**, **Repositório do GitLab** ou **Repositório do Bitbucket** clona um projeto de onde ele fica.
    Escolha-o em **Seus repositórios do GitHub**, use **Buscar um repositório** para procurar ou cole o link dele.
    Com muitos repositórios, alguns podem não ter sido verificados, e a lista avisa; cole um link para adicionar um que esteja faltando.
@@ -87,19 +64,29 @@ As mudanças de um projeto do Bitbucket são oferecidas como solicitações de p
 A descrição de uma solicitação de pull do Bitbucket traz a história como texto, e as imagens dela ficam no cartão.
 Um projeto do Bitbucket também pode escolher solicitações de pull em lote, e as mesclagens dele seguem as estratégias e a fila de mesclagem que o branch principal dele tem no bitbucket.org.
 Em um projeto do Bitbucket, sua tripulação também pode ler os pipelines do projeto e o log de uma etapa, colocar um arquivo de versão em Downloads e acordar com novos comentários na solicitação de pull dele, como no GitHub e no GitLab; o Bitbucket não oferece download dos artefatos de um pipeline.
-Seu login fica neste computador.
+Seu login fica no computador onde seu imediato mora.
 
 Se um login parar de funcionar, um cartão pede que você faça login de novo.
 O trabalho que precisa dele espera até você fazer isso.
 
+### Várias contas em um host de código {#several-accounts-on-one-host}
+
+Você pode fazer login no GitHub, no GitLab, no GitHub Enterprise ou no Bitbucket com mais de uma conta, e cada projeto usa exatamente uma delas para tudo: clonar, fazer push, as solicitações de pull dele e o nome que os commits dele levam.
+Com duas ou mais contas em um host, **Adicionar projeto** tem uma escolha **Conta** que lista os projetos dessa conta, e a página de um projeto em **Ajustes → Projetos** tem uma configuração **Conta**.
+Um link colado, uma pasta adicionada ou um endereço alterado usa a conta que consegue abri-lo, ou, entre essas, a que consegue fazer push; quando isso deixa mais de uma, escolha uma em **Conta** e adicione de novo.
+Projetos que você adicionou antes da segunda conta mantêm a conta que usavam.
+Se a conta de um projeto sair ou perder o acesso, as tarefas dele esperam em um cartão que nomeia a conta e o computador, e nunca usam outra conta.
+
 Em **Configurações → Integrações**, pressione **Alterar** em **Commits como**, abaixo de um login no grupo de um computador, para definir o nome e o e-mail dos novos commits de tarefas nesse computador.
 Escolha **Usar as configurações do Git** para manter o padrão.
+Se nenhum dos dois definir um nome, os novos commits levam o endereço privado de commit que o GitHub ou o GitLab dá à sua conta, que os vincula a você sem mostrar seu e-mail; **Commits como** mostra esse endereço.
+Em um GitHub Enterprise Server, esse endereço pode não ser vinculado à sua conta.
 Isso não altera seu login nem os commits anteriores.
 
 ## Vários repositórios em um projeto {#several-repositories-in-one-project}
 
 Um projeto começa com um repositório e pode ter mais.
-A página dele os lista em **Repositórios**, com uma aba para cada um.
+A página dele tem uma aba para cada um e depois **Projeto inteiro** para o que eles compartilham.
 
 Você pode adicionar um repositório a um projeto de dois jeitos.
 
@@ -128,6 +115,18 @@ O repositório mantém o nome, a pasta e os ajustes.
 As tarefas dele vão junto, e cada uma mantém a própria chave.
 Um projeto que fica sem nenhum repositório sai da lista: as tarefas que restam nele, as etiquetas e as automações dele passam para o outro projeto, e a chave dele nunca mais é usada.
 Para juntar dois projetos, mova os repositórios de um para o outro.
+
+## Mover a pasta de um projeto {#move-a-projects-folder}
+
+Um projeto pode acompanhar a pasta dele até um novo local no computador onde seu imediato vive.
+
+1. Primeiro, mova ou renomeie a pasta você mesmo.
+   Mudar a pasta em Ajustes nunca move arquivos.
+2. Abra o projeto em **Ajustes → Projetos** e digite o novo local em **Pasta**.
+3. Pressione **Salvar detalhes**.
+
+As tarefas abertas vão junto, com os commits e as edições que ainda não têm commit, e um tripulante no meio do trabalho continua.
+Informe a pasta que mudou de lugar, não outra cópia do projeto: se a pasta não tiver o trabalho de uma tarefa começada, o Miko Crew diz qual é a tarefa e não muda nada.
 
 ## Etiquetas {#tags}
 
@@ -167,7 +166,7 @@ Enquanto um projeto está em foco:
 - Os cartões sobre outros projetos esperam até o foco mudar.
   Nada é fechado, e todos os projetos continuam mandando avisos.
 - As linhas acima da caixa de mensagem e a [conversa inteira](/pt-br/the-first-mate/#the-whole-conversation) mostram só as mensagens e os cartões desse projeto e os que não são de nenhum projeto.
-- Uma linha curta ao lado da pílula diz quantas tarefas aguardam você em outros projetos, como “2 aguardando em outros projetos”.
+- Uma linha curta ao lado da pílula diz quantas tarefas aguardam você em outros projetos, como “2 esperando em outros projetos”.
 - Seu imediato fica sabendo do foco a cada mensagem que você envia.
   A não ser que você cite outro projeto, ele põe o trabalho novo nesse projeto, e suas respostas e ações sobre muitas tarefas cobrem só esse projeto e dizem o que deixaram de fora.
 
@@ -202,9 +201,9 @@ Os detalhes da tarefa e o cartão de mesclagem dela nomeiam esse branch.
 
 - **solicitações de pull**: cada mudança é oferecida como uma solicitação de pull no GitHub, no GitLab ou no Bitbucket.
 - **solicitações de pull em lote**: suas mudanças aprovadas são combinadas em uma única solicitação de pull em lote, com um commit para cada mudança, e mescladas assim que as verificações dela passam.
-- **mesclagem local**: a mudança é mesclada no projeto neste computador, sem solicitação de pull.
+- **mesclagem local**: a mudança é mesclada no projeto no computador onde seu imediato mora, sem solicitação de pull.
 
-Um projeto que fica só neste computador oferece apenas **mesclagem local**.
+Um projeto que fica só no computador onde seu imediato mora oferece apenas **mesclagem local**.
 
 Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem.
 O botão do cartão diz o que ele faz, como **Mesclar a solicitação de pull**, **Mesclar o branch** ou **Mesclar no próximo lote**.
@@ -220,9 +219,14 @@ As verificações dele ainda em andamento onde o projeto fica são canceladas, e
 Quando nada está movendo um lote retido, seu imediato fica sabendo uma vez e o faz andar: cutuca o reparo, tenta o lote de novo ou diz a você o que o impede.
 Um lote espera as verificações que a própria solicitação de pull dele executa, mesmo quando o branch de cada mudança não executou nenhuma.
 Quando um lote espera duas horas sem nenhuma verificação começar, seu imediato fica sabendo uma vez e oferece uma saída, como desligar **Exigir verificações nas solicitações de pull** em um projeto cujas solicitações de pull não executam verificações.
+Quando as verificações de um lote são aprovadas, o painel **Lotes** diz **mesclando** em vez de **verificando**.
+Se a mesclagem falhar onde o projeto fica, como durante uma queda lá, o Miko Crew tenta de novo a cada olhada, e os detalhes do lote dizem quantas tentativas falharam e a última resposta que recebeu.
+Quando um lote cujas verificações foram aprovadas ainda não foi mesclado meia hora depois, seu imediato fica sabendo uma vez e diz a saída que serve, como esperar, parar o lote e começá-lo de novo, ou mesclá-lo você mesmo onde o projeto fica.
 Enquanto um reparo está trabalhando ou uma correção aguarda sua aprovação, o painel **Lotes** mostra apenas o estado (com **Revisar a correção** ou **Abrir cartão** quando um cartão espera por você), e as ações manuais ficam em **Configurações → Projetos** em **Intervir você mesmo**.
 O painel diz o que está acontecendo, como **em reparo há 14 min** ou **precisa de você há 14 min**, quem tem o próximo passo e a última linha do relatório do reparo, e mostra sua barra de verificações só enquanto verificações estão rodando.
 Abaixo das mudanças em espera, uma linha conta quantas se encaixam no próximo lote, estão sendo reconstruídas, aguardam um reparo, aguardam outra mudança sobre a qual foram construídas (nomeada pela chave dela) ou ainda não foram verificadas, e nomeia a correção de um lote retido que espera ali, então os números somam as mudanças em espera.
+Essa linha também diz quantas estão em conflito com o branch para onde vai o seu trabalho ou foram alteradas desde que você as aprovou.
+Os números permanecem depois de um reinício e depois que um lote é mesclado: a linha então termina com há quanto tempo a verificação rodou, como **verificado há 8 min**, até uma nova substituí-la.
 Enquanto as verificações de um lote retido rodam de novo com a correção dele, essa linha conta as mudanças em espera contra a versão dessa execução, marcada **na execução antecipada**, e não pede a nenhuma mudança que se reconstrua até essa execução virar a versão do lote; sem essa execução, diz quantas aguardam o reparo do lote.
 Seu cartão de detalhes, pelo botão do cabeçalho do painel ou pela linha de um lote, que o abre nesse lote, lista cada verificação que falhou, a correção e as mudanças do lote, e como cada mudança em espera se encaixa no próximo lote, inclusive quando verificada contra o instantâneo de um lote retido sem misturar o trabalho em espera no reparo dele.
 
@@ -230,12 +234,14 @@ Quando as verificações do seu projeto reescrevem os arquivos gerados dele em u
 Esses arquivos mantêm a cópia do lote, o lote os reescreve, e a descrição da solicitação de pull em lote cita esses arquivos.
 
 **Perguntar antes de mesclar** decide quem mescla.
-Ele vem ligado em um projeto novo, então o trabalho terminado espera a sua palavra.
+Essa opção vem ativada em novos projetos.
 Desligue-o, e o trabalho que passa nas verificações pode ser mesclado sem perguntar a você.
 
 **Mesclagens precisam de revisão** liga sozinho quando as regras do projeto, ou a primeira solicitação de pull dele, mostram que uma mesclagem espera a revisão de uma pessoa, e você também pode ligar ou desligar.
 Enquanto está ligado, cada solicitação de pull abre como rascunho, e **Enviar para revisão** no cartão dela a marca como pronta para revisão.
 Se o serviço do projeto recusa rascunhos, a solicitação de pull não abre até você desligar esta opção.
+
+Mesmo com esta opção desativada, você pode enviar um rascunho existente da tarefa para revisão sem aprovar a mesclagem.
 
 **Cartões de decisão** decide quem responde aos cartões de decisão de um tripulante neste repositório.
 **Me perguntar**, o padrão, espera por você em cada cartão.
@@ -254,32 +260,14 @@ Mude a linha e pressione **Salvar**, ou desligue a chave para deixá-la de fora.
 
 ## Ajustes a partir dos arquivos de um projeto {#settings-from-a-projects-files}
 
-Um repositório pode definir seu próprio **Escopo**, **Cuidado**, **Exigir verificações nas solicitações de pull** e **Branch de trabalho** em `.infinitary/settings.json` no seu branch padrão.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` é `quick`, `standard` ou `reviewed`, para **Rápido**, **Padrão** ou **Cuidadoso**.
-`workingBranch` nomeia o branch em que o trabalho novo entra, como **Branch de trabalho** faz, enquanto o próprio arquivo continua sendo lido do branch padrão.
-
-- Um ajuste que o arquivo nomeia aparece na página do projeto em **Ajustes → Projetos** com o arquivo e a versão de onde veio, e só muda no arquivo.
-- Um ajuste que o arquivo deixa de fora continua sendo seu para mudar em Ajustes, e remover um ajuste do arquivo traz de volta o valor que Ajustes guardou.
-- Num projeto de vários repositórios, cada arquivo define só o próprio repositório.
-- Uma alteração que você mesmo mesclou vale assim que está no branch padrão.
-  Se ela chega lá a partir do branch de trabalho em um único commit combinado, espera por **Aplicar**.
-  Qualquer outra alteração espera na página do repositório com **Antes**, **Depois** e **Aplicar**.
-- Etiquetas, **Para onde vão as alterações**, **Perguntar antes de mesclar**, **Cartões de decisão** e o limite de custo ficam em Ajustes.
+Um repositório pode definir seu próprio **Escopo**, **Cuidado**, **Exigir verificações nas solicitações de pull** e **Branch de trabalho** em `.infinitary/settings.json` no seu branch padrão, para que todos que trabalham nele os compartilhem.
+Um ajuste que o arquivo nomeia aparece na página do projeto com o arquivo e a versão de onde veio, e só muda no arquivo.
+Uma alteração que o Miko Crew não mesclou espera por **Aplicar** na página do projeto.
+Veja [Arquivos do projeto](/pt-br/project-files/) para cada ajuste, um exemplo e o que fica em Ajustes.
 
 ## As contas de um projeto {#the-accounts-a-project-uses}
 
-Assim que uma conta é limitada com **Usar em**, a página de um projeto em **Ajustes → Projetos** mostra uma linha **Contas**: as contas em que o trabalho dele pode rodar, neste computador e nos seus outros computadores.
+Assim que uma conta é limitada com **Usar em**, a página de um projeto em **Ajustes → Projetos** mostra uma linha **Contas**: as contas em que o trabalho dele pode rodar, no computador onde seu imediato mora e nos seus outros computadores.
 Para mudar, abra o menu da conta em **Ajustes → Inteligência** e escolha **Usar em**; veja [Escolher o que cada conta faz](/pt-br/subscriptions-and-quota/#choose-which-account-does-what).
 Se nenhuma conta puder rodar o projeto, o trabalho dele espera até que alguma possa.
 

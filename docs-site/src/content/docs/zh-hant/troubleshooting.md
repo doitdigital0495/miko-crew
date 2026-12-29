@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: 疑難排解
 description: Miko Crew 的常見問題、程式為每個問題顯示的字詞，以及該怎麼做。
 ---
 
 以下每個問題，都從 Miko Crew 顯示給你的字詞開始。
+
+## Miko Crew 沒有回應 {#miko-crew-is-not-answering}
+
+如果步驟仍在變化，請繼續等待。在同一步停留 30 秒或總計達到 3 分鐘後，可以嘗試重新啟動。若仍無效，請嘗試在此視窗中啟動。
+如果視窗顯示啟動完成後本機連線遭拒，請檢查安全軟體是否允許 Miko Crew 在這台電腦上進行本機連線。
+
+「複製詳細資料」會複製 run.log 中最多 50 行內容。「回報此問題」會開啟草稿，供你檢查後使用 GitHub 帳號提交。
+分享前請檢查複製的記錄是否有私人資訊。GitHub 公開回報草稿不含記錄。
 
 ## 訂閱方案需要你重新登入 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ description: Miko Crew 的常見問題、程式為每個問題顯示的字詞，
 你的大副會顯示一張標題為「你的大副已用完它的額度」的卡片。
 回覆給使用那個訂閱方案的船員時，會顯示「已保存，尚未送出」，並附上額度重設的時間。
 額度重設後，工作會自動繼續。
+如果距離重設還很久，你的大副可以提前讓已開始的工作繼續，改用另一個帳號或同等級的另一個模型。
+如果你比較想等，或希望它先問你，告訴它就好。
 
 想早一點繼續：
 
@@ -134,7 +115,7 @@ description: Miko Crew 的常見問題、程式為每個問題顯示的字詞，
 - **再試一次** 會再啟動一次 Miko Crew。
 - **重設 Miko Crew** 會像剛安裝時一樣重新開始。
   它會先問你，按 **全部保留** 可以返回，接著你的電腦會確認是你本人。
-  它會刪除 Miko Crew 在這台電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
+  它會刪除 Miko Crew 在你正在使用的電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
 - **結束** 會關閉這個畫面，下次啟動 Miko Crew 時它會再次出現。
 
 Miko Crew 在無法開啟你保存的工作時顯示的畫面，也提供 **重設 Miko Crew**。
@@ -150,7 +131,7 @@ infinitary reset
 
 在 Mac 上，請輸入 `/Applications/Infinitary.app/Contents/MacOS/Infinitary` 來取代 `infinitary`；如果是 AppImage，請輸入該檔案的路徑。
 你的電腦確認是你本人後，指令會回答：「Miko Crew 已重設。下次開啟時會顯示歡迎畫面。」
-如果 Miko Crew 正在這台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
+如果 Miko Crew 正在那台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
 
 ## macOS 詢問其他 App 的資料 {#macos-asks-about-other-apps-data}
 

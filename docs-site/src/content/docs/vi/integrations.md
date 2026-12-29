@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "b2648c99873a2b68"
-  "#where-integrations-live":
-    "fc6ae2648e8add27"
-  "#github-gitlab-github-enterprise-and-bitbucket":
-    "41aae32384034c4c"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "31f4c4997f6f8786"
-  "#banks":
-    "c0adf1a8fe9e5f3d"
-  "#clickup":
-    "711039585b97702a"
-  "#mcp-servers":
-    "57a24d05280432f2"
-  "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
-  "#a-server-that-asks-you-to-sign-in":
-    "e378995d78a6fa5e"
-  "#slack":
-    "f2d01e4f1210dab5"
-  "#outlook":
-    "07336160525dbc1a"
-  "#mollie":
-    "ed6dc0c6397e6402"
-  "#rentman":
-    "740e4a173e2d2a05"
-  "#a-server-that-needs-an-app-of-your-own":
-    "79e414ed93a80e6c"
-  "#what-each-action-may-do-without-asking-you":
-    "72a2390e520ec575"
-  "#a-crewmate-that-reads-words-anyone-can-write":
-    "0e9db82c221cf93e"
-  "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
-  "#the-miko-crew-command":
-    "c8459506d9e5dbd9"
-  "#private-sites":
-    "2b9ff9c62d57a5ba"
-  "#next":
-    "505f7c24335e55d4"
-  "#1password":
-    "a6337d7ce7917d8d"
-  "#e-boekhouden":
-    "065a21a0850e9c82"
 title: Tích hợp
 description: Kết nối GitHub, GitLab, Bitbucket, Google và các máy chủ MCP để thuyền phó và thủy thủ đoàn của bạn có thể truy cập chúng, và chọn những gì mỗi tích hợp được làm mà không cần hỏi bạn.
 ---
@@ -52,8 +7,8 @@ Tích hợp là một kết nối đến thứ gì đó bên ngoài các dự á
 Mỗi tích hợp được đăng nhập dưới tên bạn.
 Thuyền phó, thủy thủ đoàn, các tự động hóa và các bảng của bạn truy cập nó theo cùng một cách, qua cùng một đăng nhập và cùng các quy tắc.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="693" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="693" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính nơi thuyền phó của bạn sống gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính đó và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="693" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính nơi thuyền phó của bạn sống gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính đó và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="693" />
 
 ## Các tích hợp nằm ở đâu {#where-integrations-live}
 
@@ -73,6 +28,7 @@ Menu ở cuối mỗi hàng có:
 
 - **Đang tạm dừng**: khi công tắc này bật, không ai truy cập được kết nối.
 - **Đổi tên**, có cho kết nối ngân hàng.
+- **Dùng cho**: công việc của dự án nào được truy cập nó (xem [Dùng cho](#use-on)).
 - **Kiểm tra ngay**, để kiểm tra kết nối vẫn hoạt động.
 - **Sửa lệnh**, có cho máy chủ MCP cục bộ.
 - **Đăng xuất và gỡ bỏ**, hoặc **Gỡ bỏ** với máy chủ MCP.
@@ -87,7 +43,7 @@ Việc đăng nhập luôn do bạn thực hiện, nên thuyền phó sẽ mang 
 Xem [Dự án](/vi/projects/#your-github-gitlab-or-bitbucket-sign-in) để biết Miko Crew dùng nó thế nào để clone một dự án và đề xuất các thay đổi của dự án.
 
 - **GitHub**: bạn nhập một mã trên trang của GitHub trong trình duyệt.
-  Nếu GitHub CLI có trên máy tính này và tổ chức của bạn chặn các ứng dụng như Miko Crew, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
+  Nếu GitHub CLI có trên máy tính nơi thuyền phó của bạn sống và tổ chức của bạn chặn các ứng dụng như Miko Crew, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
 - **GitLab**: bạn đăng nhập trong trình duyệt hoặc dán một khóa, trên gitlab.com hoặc trên máy chủ GitLab của riêng bạn.
 - **GitHub Enterprise**: bạn tạo một khóa trên máy chủ của riêng bạn và dán vào đây.
 - **Bitbucket**: bạn tạo một API token trên tài khoản Atlassian của mình và dán vào đây, cho bitbucket.org.
@@ -104,6 +60,11 @@ Nếu một máy tính khác chạy công việc cho bạn, máy đó có nhóm 
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 Đăng xuất khỏi GitHub sẽ dừng việc clone dự án riêng tư và tạo pull request cho đến khi bạn đăng nhập lại.
+
+Để thêm một tài khoản khác trên cùng máy chủ mã nguồn, nhấn **GitHub** lần nữa, hoặc nút của máy chủ đó, rồi đăng nhập trên trang của nó bằng tài khoản kia.
+Mỗi tài khoản là một hàng riêng, mang tên đăng nhập của nó, có **Commit với tên** riêng cùng quy tắc và phê duyệt riêng.
+Mỗi dự án dùng một trong số đó; xem [Dự án](/vi/projects/#several-accounts-on-one-host).
+Khi gỡ một tài khoản mà các dự án đang dùng, các dự án đó được liệt kê trước: chuyển chúng sang tài khoản khác, hoặc để các tác vụ của chúng chờ đến khi tài khoản đó đăng nhập lại.
 
 ## Google: Gmail, Lịch, Drive, Tài liệu và Trang tính {#google-gmail-calendar-drive-docs-and-sheets}
 
@@ -128,7 +89,7 @@ Google không xét duyệt nó, không hiển thị cảnh báo, và không kế
 7. Hoàn tất đăng nhập trên trang của Google trong trình duyệt, bằng tài khoản Google đã tạo ứng dụng khách của bạn, và cho phép mọi quyền được liệt kê.
    Quyền của Drive bao gồm toàn bộ Drive của bạn, kể cả các thư mục.
 
-Miko Crew giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính này, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
+Miko Crew giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi/secrets/) trên máy tính nơi thuyền phó của bạn sống, và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy nó.
 Ứng dụng khách của bạn chỉ phục vụ tài khoản Google đã tạo ra nó.
 Bạn chỉ thiết lập một lần: sau đó, việc đăng nhập Google bắt đầu từ phần thông báo.
 Nếu bạn bỏ chọn một quyền của Gmail hoặc Lịch, Miko Crew không giữ lại gì và bạn có thể đăng nhập lại.
@@ -154,6 +115,12 @@ Hàng Google cho biết khi nào kết nối cần đến bạn:
 Trong hai trường hợp cuối, bạn vẫn đăng nhập, và không cần thiết lập lại gì.
 
 Trên iPhone hoặc iPad, hàng Google được thiết lập theo cùng cách: bạn chọn tệp ứng dụng khách, hoặc dán nội dung của nó.
+
+Để kết nối một tài khoản Google khác, hãy nhấn lại **Google** bên dưới **Kết nối**, hoặc **Thêm tài khoản Google khác** trên iPhone, iPad hoặc điện thoại Android.
+Tài khoản đó đi qua cùng quá trình thiết lập, với một ứng dụng khách tạo trong dự án Google Cloud của chính tài khoản đó, nên mỗi lần hãy đăng nhập trên trang của Google bằng tài khoản đó.
+Mỗi tài khoản là một hàng riêng, có tên, quy tắc và phê duyệt riêng, và thuyền phó cùng thủy thủ đoàn của bạn nêu tên tài khoản họ dùng.
+Nếu bạn đăng nhập trên một hàng bằng một tài khoản Google khác, hàng đó vẫn giữ nguyên, và Miko Crew đề nghị thêm tài khoản đó thành một hàng riêng.
+**Đăng xuất và gỡ bỏ** trên một hàng Google sẽ xóa những gì Miko Crew đã lưu từ mọi tài khoản Google, nên khi có một hàng Google khác đang kết nối, nó sẽ hỏi trước.
 
 Khi Google đã kết nối, thuyền phó và thủy thủ đoàn của bạn có thể tìm trong thư, đọc một thư hoặc cả chuỗi thư, lưu tệp đính kèm vào thư mục của một tác vụ, gắn nhãn, gắn dấu sao, lưu trữ hoặc đánh dấu thư, viết và sửa thư nháp, và gửi thư.
 Từ ngày 1 tháng 2 năm 2027, Google không cho tác nhân AI nào lấy tệp đính kèm trong thư, nên từ đó trở đi bạn tự lưu tệp đính kèm từ Gmail.
@@ -237,7 +204,7 @@ Máy chủ MCP là một chương trình hoặc một địa chỉ web cung cấ
 3. Trong **Chạy**, nhập một chương trình và các đối số của nó, hoặc địa chỉ https của máy chủ.
 4. Nhấn **Kết nối**.
 
-Một chương trình sẽ khởi chạy trên máy tính này khi có người dùng nó.
+Một chương trình sẽ khởi chạy trên máy tính nơi thuyền phó của bạn sống khi có người dùng nó.
 Miko Crew kết nối ngay và mở hàng mới tại danh sách thao tác riêng của máy chủ.
 Nếu không kết nối được, biểu mẫu sẽ cho biết lý do.
 
@@ -246,6 +213,7 @@ Miko Crew chuyển khóa vào [Bí mật](/vi/secrets/), và dòng lệnh chỉ 
 Máy chủ nhận khóa mỗi lần khởi chạy, mà không hỏi bạn.
 Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy nó.
 Gỡ bỏ máy chủ sẽ quên các khóa của nó.
+Nếu khóa đã có trong Bí mật, hãy nhờ thuyền phó [cấp khóa đó cho máy chủ](/vi/secrets/#when-a-connection-needs-one).
 
 Để đổi lệnh của một máy chủ cục bộ, mở menu ở cuối hàng của nó, chọn **Sửa lệnh**, rồi **Lưu**.
 Miko Crew giữ các khóa đã lưu, kiểm tra các thao tác của chương trình mới, và chỉ xóa các phê duyệt trước đó khi chương trình mới đã phản hồi.
@@ -255,13 +223,31 @@ Bạn cũng có thể nhờ thuyền phó thực hiện thay đổi; hãy đưa 
 Nếu việc lưu bị gián đoạn, Miko Crew chỉ khôi phục các phê duyệt trước đó khi khởi động lại nếu xác minh được lệnh gốc vẫn còn được lưu.
 Nếu bạn dùng một ứng dụng đã ghép nối phiên bản cũ hơn để xem Cài đặt, hãy cập nhật ứng dụng đó trước khi cấp **Luôn cho phép** cho một lệnh MCP cục bộ. Bạn vẫn có thể gỡ bỏ phê duyệt mà không cần cập nhật.
 
+### Nhiều tài khoản của một dịch vụ {#several-accounts-of-one-service}
+
+Mỗi tài khoản bạn kết nối là một hàng riêng, có tên, quy tắc và phê duyệt riêng.
+Khi hai hàng cùng đến một dịch vụ, thuyền phó và thủy thủ đoàn của bạn nêu tên hàng họ muốn dùng và cho biết họ đã dùng tài khoản nào.
+Một yêu cầu chỉ nêu tên dịch vụ, chẳng hạn Notion, sẽ bị từ chối thay vì đoán, và khi lời bạn để ngỏ tài khoản, họ hỏi bạn trước khi gửi hay thay đổi bất cứ điều gì.
+Thẻ phê duyệt cho biết tài khoản nào sẽ thực hiện khi dịch vụ cho biết ai đang đăng nhập.
+Google, GitHub, GitLab, GitHub Enterprise và Bitbucket đều nhận nhiều tài khoản; với các dịch vụ lưu trữ mã, xem bên dưới.
+
+### Dùng cho {#use-on}
+
+Mỗi kết nối trong **Kết nối** có thể phục vụ mọi dự án, hoặc chỉ những dự án bạn chọn.
+Chọn **Dùng cho** trong menu của hàng, rồi chọn **Tất cả dự án** hoặc **Dự án đã chọn**; hàng bị giới hạn sẽ nêu tên các dự án của nó.
+Khi bạn kết nối tài khoản thứ hai của một dịch vụ, Miko Crew hỏi một lần tài khoản mới phục vụ những dự án nào.
+Thủy thủ làm việc trong dự án không được chọn sẽ không thấy kết nối đó, và các lệnh gọi của họ bị từ chối, dù trước đó bạn đã cho phép gì.
+Yêu cầu riêng của thuyền phó và các tự động hóa không gắn với dự án nào chỉ đến được các kết nối đặt **Tất cả dự án**, nên tự động hóa trên kết nối bị giới hạn cần một trong các dự án của nó.
+Trang của mỗi dự án trong Cài đặt → **Dự án** liệt kê các kết nối bị giới hạn mà công việc của dự án đó được truy cập.
+GitHub, GitLab, GitHub Enterprise và Bitbucket luôn phục vụ mọi dự án, và bảng điều khiển giữ những gì bạn đã cho phép trên thẻ của chính nó.
+
 ### Trên máy tính do tổ chức của bạn quản lý {#on-a-computer-your-organization-manages}
 
-Tổ chức của bạn có thể giới hạn máy chủ MCP trên máy tính này ở `localhost` hoặc `127.0.0.1`, với cổng từ 1024 đến 65535 được ghi trong địa chỉ, chẳng hạn `http://localhost:3000/mcp`.
+Tổ chức của bạn có thể giới hạn máy chủ MCP trên máy tính đó ở `localhost` hoặc `127.0.0.1`, với cổng từ 1024 đến 65535 được ghi trong địa chỉ, chẳng hạn `http://localhost:3000/mcp`.
 Khi đó **Cài đặt**, **Chung** liệt kê **Máy chủ MCP trên máy tính này** dưới **Do tổ chức của bạn đặt**.
-Một địa chỉ khác trên máy tính này, chẳng hạn `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` hoặc `http://localhost/mcp`, bị từ chối, và biểu mẫu cho biết lý do.
+Một địa chỉ khác trên máy tính đó, chẳng hạn `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` hoặc `http://localhost/mcp`, bị từ chối, và biểu mẫu cho biết lý do.
 Máy chủ bạn đã thêm trước đó ở địa chỉ như vậy vẫn nằm trong danh sách, bị tạm giữ, cho đến khi bạn gỡ nó hoặc tổ chức của bạn bỏ giới hạn.
-Giới hạn này cũng áp dụng cho trang đăng nhập trên máy tính này.
+Giới hạn này cũng áp dụng cho trang đăng nhập trên máy tính đó.
 
 Tổ chức của bạn cũng có thể chỉ cho phép một số máy chủ MCP và chặn một số công cụ của chúng.
 Điều này cũng áp dụng cho Notion, Linear, Atlassian, Slack và Google, vốn kết nối qua máy chủ MCP.
@@ -280,6 +266,7 @@ Một lần đăng nhập không quay về trong vòng 15 phút sẽ tự kết 
 Mở biểu mẫu cho một máy chủ khác, chẳng hạn từ một thẻ thứ hai, sẽ kết thúc lần đăng nhập vẫn đang chờ cho máy chủ trước.
 
 **Notion**, **Linear** và **Atlassian**, bên cạnh **Máy chủ MCP**, kết nối ba dịch vụ đó chỉ với một lần nhấn.
+Mỗi nút vẫn ở đó sau khi bạn kết nối dịch vụ: để kết nối một không gian làm việc hoặc tài khoản khác của cùng dịch vụ, nhấn lại nút đó và đặt cho hàng mới một tên riêng trước khi nhấn **Kết nối**.
 
 Miko Crew giữ đăng nhập trong [Bí mật](/vi/secrets/) và tự gia hạn nó.
 Khi dịch vụ kết thúc đăng nhập, hàng hiển thị **cần đăng nhập lại**, kèm **Đăng nhập lại** trên hàng và trong menu của nó.
@@ -366,6 +353,37 @@ Nếu Rentman thêm cách khác để đọc một trong các loại bản ghi n
 Mọi thứ khác Rentman thêm sau này nằm trong **Mới trong Rentman**: thay đổi mới hỏi bạn trước, còn thao tác xóa mới bắt đầu ở trạng thái tắt.
 Miko Crew lưu thông tin đăng nhập Rentman trong [Bí mật](/vi/secrets/), và mọi câu trả lời đều đến tay phó thuyền trưởng cùng thủy thủ đoàn trong vùng cách ly dữ liệu ngoài không tin cậy.
 
+#### Discord {#discord}
+
+**Discord**, cạnh **Slack**, kết nối Discord qua một bot bạn tạo trong Developer Portal của Discord, vì Discord không cho một ứng dụng như Miko Crew vào bằng cách nào khác.
+Một hàng Discord áp dụng cho mọi máy chủ mà bot đang ở trong.
+
+1. Nhấn **Discord**, mục **Kết nối Discord qua bot của riêng bạn** sẽ mở ra.
+2. Nhấn **Mở Developer Portal**, đăng nhập Discord, nhấn **New Application** và đặt tên cho nó.
+3. Trên trang **Bot** của ứng dụng, bật **Message Content Intent**, tắt **Public Bot** và lưu thay đổi.
+4. Trên cùng trang đó, nhấn **Reset Token**, rồi sao chép token vào phần thiết lập.
+5. Nhấn **Kết nối**. Miko Crew kiểm tra token với Discord.
+6. Nhấn **Thêm vào một máy chủ**, chọn một máy chủ rồi nhấn **Authorize**. Muốn thêm bot, bạn cần quyền **Manage Server** trong máy chủ đó.
+7. Nhấn **Kiểm tra ngay** để liệt kê các máy chủ của bot, rồi nhấn **Xong**.
+
+Miko Crew giữ token trong [Bí mật](/vi/secrets/) và chỉ gửi nó tới Discord; thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.
+Khi **Message Content Intent** đang tắt, bot đọc tin nhắn mà không có nội dung chữ, và phần thiết lập cùng hàng sẽ báo điều đó kèm **Mở trang của bot**.
+Bot đăng bằng tên riêng của nó, không bao giờ bằng tên của bạn, và chỉ đọc những kênh mà máy chủ cho nó vào.
+Lời mời của bot không xin quyền kiểm duyệt, vai trò, cài đặt kênh hay cài đặt máy chủ nào, nên thuyền phó và thủy thủ đoàn của bạn không làm được những việc đó.
+
+Thuyền phó và thủy thủ đoàn của bạn dùng được các thao tác Discord sau: liệt kê các máy chủ và các kênh mà bot thấy, đọc tin nhắn, một tin nhắn theo liên kết của nó, chủ đề, tin ghim và một thành viên, tìm kiếm tin nhắn của một máy chủ, và lưu một tệp đính kèm thành tệp là đọc; đăng một tin nhắn, một câu trả lời hoặc một tin nhắn trong tin nhắn trực tiếp của chính bạn, và bắt đầu một chủ đề là gửi; còn thêm một biểu cảm, chỉnh sửa tin nhắn của chính bot và xóa nó là thay đổi.
+**Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một bài đăng chỉ áp dụng cho đúng kênh đó, nên đăng trong kênh khác vẫn hỏi bạn.
+Xóa một tin nhắn lần nào cũng hỏi bạn.
+Một bài đăng chỉ nhắc tới những thành viên mà nó nêu tên, và không bao giờ nhắc @everyone, @here hay một vai trò.
+Tin nhắn trực tiếp của bạn là của chủ sở hữu ứng dụng; khi một nhóm Discord sở hữu ứng dụng, hàng sẽ hỏi bạn là thành viên nào.
+Bot chỉ nhắn trực tiếp cho bạn được khi bạn và bot cùng ở một máy chủ và bạn cho phép tin nhắn trực tiếp từ thành viên máy chủ đó, trong **Cài đặt quyền riêng tư** của máy chủ trên Discord.
+Discord cấm dùng nội dung tin nhắn để huấn luyện mô hình AI khi chưa được Discord cho phép; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
+Khi Discord yêu cầu Miko Crew chậm lại, thao tác đó chờ đúng khoảng Discord nói rồi mới chạy lại.
+Khi Discord không còn chấp nhận token, hàng hiển thị **cần đăng nhập lại**; hãy dán một token mới lấy từ **Reset Token** vào hàng.
+Để kết nối một bot khác, nhấn **Discord** lần nữa.
+Gỡ một hàng Discord sẽ quên token của nó; token vẫn dùng được cho đến khi bạn đặt lại nó hoặc xóa ứng dụng trong Developer Portal, mà thẻ mục đề nghị mở cho bạn.
+Thuyền phó cũng có thể đề xuất Discord trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
+
 #### Máy chủ cần một ứng dụng của riêng bạn {#a-server-that-needs-an-app-of-your-own}
 
 Một số dịch vụ, như Slack, Asana, HubSpot và GitHub, không cho Miko Crew tự đăng ký để đăng nhập.
@@ -379,7 +397,7 @@ Với những dịch vụ này, hãy đăng ký một ứng dụng của riêng 
 
 Miko Crew giữ mã bí mật của ứng dụng trong [Bí mật](/vi/secrets/), và **Đăng nhập lại** dùng cùng ứng dụng đó.
 Gỡ bỏ máy chủ cũng sẽ quên mã bí mật.
-Nếu một chương trình khác đang dùng cổng 47613 trên máy tính này, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
+Nếu một chương trình khác đang dùng cổng 47613 trên máy tính nơi thuyền phó của bạn sống, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
 Miko Crew chỉ dùng ứng dụng của riêng bạn khi trang đăng nhập của dịch vụ và địa chỉ nhận mã cùng bí mật của ứng dụng nằm trên cùng một trang; nếu không, biểu mẫu sẽ nêu cả hai và không kết nối.
 
 Thuyền phó không thể mở trình duyệt của bạn.
@@ -394,12 +412,20 @@ Mọi thao tác đều bắt đầu ở **Hỏi bạn**, kể cả thao tác đ�
 Nhấn vào quy tắc của nó để chuyển giữa **Hỏi bạn** và **Luôn cho phép**, mà trên hàng Google hiển thị là **Google hỏi**.
 Chỉ bạn mới có thể thay đổi một quy tắc.
 Dưới một thao tác, mỗi nơi bạn đã chọn **Luôn cho phép tại đây** có một nút **Gỡ bỏ**, và các tác vụ đang mở mà bạn đã chọn **Cho phép trong tác vụ này** được liệt kê theo tác vụ.
+Trên GitHub, GitLab và Bitbucket, hàng đó còn liệt kê mỗi dự án mà các chỉ dẫn bạn đã đưa cho thuyền phó có thể cho thay đổi của một thủy thủ đi qua, cùng số chỉ dẫn, với nút **Hiện** để đọc chúng trong Kiến thức.
 Công tắc bên cạnh một thao tác sẽ tắt thao tác đó, và khi đó không ai chạy được nó.
 
 Các thao tác nằm trong những nhóm có tên, chẳng hạn **Đọc** và **Thay đổi**, và mỗi nhóm có một lựa chọn chung cho mọi thao tác của nó: **Hỏi bạn**, **Luôn cho phép** hoặc **Tắt**.
 Lựa chọn đó hiển thị **Theo từng thao tác** khi các thao tác trong nhóm khác nhau.
 **Hỏi bạn** và **Luôn cho phép** giữ nguyên thao tác vốn bắt đầu ở trạng thái tắt, nên bạn bật riêng từng thao tác xóa.
 Một hàng có hơn tám thao tác sẽ mở ra với các nhóm đang đóng; hãy mở nhóm bạn cần, hoặc gõ vào **Tìm một thao tác**.
+
+Riêng máy chủ MCP do bạn tự thêm thì xếp các thao tác vào nhóm **Đọc**, **Thay đổi** và **Gửi**, mỗi nhóm có số thao tác và một quy tắc cho cả nhóm: **Hỏi bạn**, **Luôn cho phép**, hoặc **Hỗn hợp** kèm số thao tác được cho phép.
+Nhấn vào đó để đặt mọi thao tác trong nhóm cùng lúc; sau đó bạn vẫn có thể đặt từng thao tác trên dòng riêng của nó.
+Thao tác mà máy chủ MCP đánh dấu là **Phá hủy** giữ quy tắc riêng, và nhóm **Gửi** chỉ đặt các thao tác của nó thành **Hỏi bạn**, vì thao tác gửi đến người khác: hãy cho phép một thao tác gửi trên dòng riêng của nó.
+Sau khi bạn đặt **Đọc** hoặc **Thay đổi** thành **Luôn cho phép**, thao tác mà máy chủ thêm sau sẽ nhận ngay quy tắc đó, trừ khi máy chủ đánh dấu nó là phá hủy, và dòng của nhóm ghi **Thêm sau: Luôn cho phép** chừng nào quy tắc còn giữ.
+Thao tác bạn đặt bằng quy tắc của nhóm hoặc trên dòng riêng của nó sẽ hỏi lại bạn khi mô tả của nó thay đổi; thao tác máy chủ thêm sau vẫn theo quy tắc của nhóm.
+Máy chủ có nhiều thao tác lúc đầu hiện các nhóm thu gọn dưới **Tìm thao tác**, chỉ hiện những thao tác có tên chứa từ bạn nhập; quy tắc của một nhóm vẫn đặt cả nhóm.
 
 Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, Miko Crew đưa ra thẻ phê duyệt riêng của nó.
 Thẻ hiển thị chính xác những gì sẽ chạy, và lý do đã được đưa ra.
@@ -412,6 +438,7 @@ Thẻ hiển thị chính xác những gì sẽ chạy, và lý do đã được
   Trên GitHub, GitLab và Bitbucket, nơi đó là một dự án: cùng thao tác đó ở bất cứ đâu trong dự án đều được bao gồm, còn mọi thao tác khác trong đó vẫn cần hỏi.
 - **Chỉ lần này** chạy nó một lần.
 - **Để sau** không chạy gì.
+
 
 Khi một thủy thủ hỏi nhiều lần trên cùng một kết nối, các yêu cầu dùng chung một thẻ, mỗi yêu cầu một hàng với ô **Cho phép** đã được đánh dấu.
 Bỏ đánh dấu một hàng, và hàng đó sẽ không bao giờ chạy.
@@ -460,15 +487,21 @@ Mọi địa chỉ khác sẽ chờ dưới dạng một hàng trên thẻ “M�
 Một số kết nối báo khi có điều gì đó xảy ra, và một tự động hóa có thể chờ điều đó.
 Một hàng đang mở liệt kê những mục này, được đánh dấu **báo**.
 
-- GitHub: **Một lần chạy workflow thất bại** và **Một lần chạy workflow kết thúc**, trong một kho lưu trữ bạn nêu tên, và **Có bản phát hành mới** ở đó, từ một phiên bản bạn nêu tên hoặc bất kỳ phiên bản mới nào.
+- GitHub: **Một lần chạy workflow thất bại**, **Một lần chạy workflow kết thúc** và **Một lần chạy workflow thành công**, trong một kho lưu trữ bạn nêu tên, và **Có bản phát hành mới** ở đó, từ một phiên bản bạn nêu tên hoặc bất kỳ phiên bản mới nào.
 - Gmail: **Có thư mới**.
 - Lịch: **Một sự kiện lịch thay đổi**.
 - Máy chủ MCP có hỗ trợ: **Một tài nguyên đã thay đổi**.
+- GitHub, GitLab, Bitbucket, Google và các công cụ chỉ đọc của máy chủ MCP: **Câu trả lời của nó thay đổi**, cho một lần đọc bạn chỉ định, chẳng hạn một đường dẫn GitHub.
 - Slack: **Có người trả lời trong một chuỗi**, trong chuỗi bạn chỉ ra bằng liên kết; **Có tin nhắn được đăng trong một cuộc trò chuyện**, trong cuộc bạn chỉ ra bằng ID hoặc liên kết; và **Có người nhắc đến bạn**, ở bất cứ đâu hoặc trong một cuộc trò chuyện, tin nhắn trực tiếp gửi bạn cũng tính là nhắc đến.
+- Discord: **Có tin nhắn được đăng trong một kênh hoặc chủ đề**, ở nơi bạn chỉ ra bằng ID hoặc liên kết; **Một chủ đề hoặc bài đăng diễn đàn được mở**, trong kênh văn bản, thông báo hoặc diễn đàn bạn chỉ ra; **Có người nhắc đến bạn hoặc bot**, ở bất cứ đâu bot đọc được hoặc trong một máy chủ, trả lời một tin nhắn của bot cũng tính là nhắc đến; và **Bạn nhắn tin trực tiếp cho bot**.
 
 Một tự động hóa Slack xem mỗi hai phút với một chuỗi hay cuộc trò chuyện và mỗi năm phút với lượt nhắc đến, và tin nhắn của chính bạn không bao giờ kích hoạt nó, kể cả bài đăng của thuyền phó và thủy thủ đoàn.
 Với một chuỗi hay cuộc trò chuyện, bạn cũng có thể chỉ ra một người để chỉ tin nhắn của người đó kích hoạt nó.
 Nó biết ở đâu, ai, khi nào và liên kết của tin nhắn, không bao giờ biết nội dung; đọc tin nhắn là một bước riêng, hỏi bạn trước như mọi bước khác.
+
+Một tự động hóa Discord xem mỗi hai phút với tin nhắn của một kênh và tin nhắn trực tiếp bạn gửi bot, và mỗi năm phút với chủ đề và lượt nhắc đến.
+Tin nhắn của chính bot không bao giờ kích hoạt nó, nhưng tin nhắn của bạn thì có, và với một kênh bạn cũng có thể chỉ ra một thành viên để chỉ tin nhắn của người đó kích hoạt nó.
+Nó biết máy chủ, kênh, chủ đề, ai, khi nào và liên kết của tin nhắn, không bao giờ biết nội dung.
 
 Một tự động hóa Gmail biết cuộc trò chuyện nào có thư mới trong vòng khoảng sáu phút sau khi thư đến, và muộn hơn khi nhiều tự động hóa Gmail dùng chung hạn mức hằng ngày của Google; việc đọc thư là một bước riêng, mà Google có thể hỏi bạn trước.
 Để chỉ nhận một số thư, hãy cho nó từ khóa tìm kiếm theo cú pháp riêng của Gmail, chẳng hạn `from:ada@example.com`: chỉ thư mới khớp mới kích hoạt nó, và Google thực hiện việc so khớp, nên không có gì đọc thư của bạn để quyết định.
@@ -478,9 +511,11 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 ## Lệnh Miko Crew {#the-miko-crew-command}
 
-Ô **Lệnh Miko Crew** dành cho các chương trình bạn chạy trên máy tính này, và cho các tác nhân AI của riêng bạn.
+Ô **Lệnh Miko Crew** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
 Thủy thủ không bao giờ được cấp lệnh này.
+Mỗi thẻ được liệt kê cho biết nó đang ở đâu: trước mặt bạn, bên trong thẻ của một tự động hóa, đã đặt sang một bên, đang chờ, hoặc đã kết thúc và vẫn hiện cho đến khi bạn đóng, để chương trình biết bạn đang thấy những thẻ nào.
+Nó cũng có thể đặt một thẻ sang một bên, đưa một thẻ lên trước hoặc đưa mọi thẻ trở lại, như dấu trừ của chính bạn.
 
 Lệnh tắt cho đến khi bạn bật nó.
 Khi đã bật, ô hiển thị dòng lệnh cần chạy, kèm **Sao chép**, và **Liên kết** đề xuất một tên ngắn hơn khi có thể.

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "plan-yes-reaches-its-parts",
+      "reason": "Miko Crew holds this off: a yes on a plan's card does not reach the parts the plan files."
+    }
+  ]
+}

@@ -91,6 +91,7 @@ function home(
   destinations: () => readonly UsageReportDestination[],
   sessionFiles: (taskId: string) => readonly string[] = () => [],
   keepReport?: (signal: OtlpSignal, body: unknown) => void,
+  reportNamesRequests?: boolean,
 ) {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db });
@@ -113,6 +114,7 @@ function home(
     reportDestinations: destinations,
     turnWords: (taskId, since, until) => words.between(taskId, since, until),
     ...(keepReport ? { keepReport } : {}),
+    ...(reportNamesRequests === undefined ? {} : { reportNamesRequests }),
   });
   return { usage, hear: (event: FmEvent) => hear(event) };
 }
@@ -131,6 +133,10 @@ const CODEX_CALL = {
     costParts: { input: 0.0015, output: 0.0034, cacheRead: 0.0074 },
   },
 };
+
+/** A Pi session's id as it names its conversation file. */
+const CREW_SESSION = "019b1f7e-3c2a-7d41-9a8e-5f0c2b6d4e13";
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 /** A Claude crewmate result as the normalizer reports it: each served model's own share. */
 const CLAUDE_CALL = {
@@ -221,10 +227,11 @@ describe("UsageReporter", () => {
       ],
     ]);
     const tokens = metrics.find((metric: any) => metric.name === "claude_code.token.usage");
-    expect(tokens.sum.dataPoints.map((point: any) => [attrs(point).type, point.asInt])).toEqual([
-      ["input", "1200"],
-      ["output", "340"],
-      ["cacheRead", "8000"],
+    // Claude Code's own client sends its token counters as doubles.
+    expect(tokens.sum.dataPoints.map((point: any) => [attrs(point).type, point.asDouble])).toEqual([
+      ["input", 1200],
+      ["output", 340],
+      ["cacheRead", 8000],
     ]);
     const logs = received
       .filter((entry) => entry.path === "/company/v1/logs")
@@ -255,6 +262,169 @@ describe("UsageReporter", () => {
       "user.email": "dev@example.com",
       team: "platform",
     });
+  });
+
+  // Issue #1506, Claude Code parity: each request names its session and turn, the level it ran at,
+  // and who served it, as Claude Code's own client does; a custom connection's model by its provider name.
+  it("names each request's session, turn, level and provider as Claude Code does", async () => {
+    const { url, received } = await collector();
+    // The formats as upstream has them: the app's hold on these names is lifted here.
+    const { usage, hear } = home(
+      () => [destination(url, "claude-code", "company")],
+      undefined,
+      undefined,
+      true,
+    );
+    const gateway = (id: string, usageOf: Record<string, unknown>) => ({
+      taskId: "task-1",
+      accountId: "acct-gateway",
+      model: { provider: "fm-custom-0123456789abcdef", id },
+      usage: { costSource: "listed-prices" as const, ...usageOf },
+      sessionId: CREW_SESSION,
+    });
+    hear({ type: "assistant_delta", taskId: "task-1", text: "Reading the file." });
+    usage.recordUsage(
+      gateway("claude-opus-5-5", {
+        input: 6,
+        output: 1180,
+        cacheRead: 41_230,
+        cacheWrite: 2048,
+        cost: 0.0731,
+        effort: "xhigh",
+        providerName: "anthropic",
+      }),
+    );
+    usage.recordUsage(
+      gateway("deepseek/deepseek-v4-pro", {
+        input: 3200,
+        output: 410,
+        cost: 0.0009,
+        effort: "max",
+        providerName: "baseten",
+      }),
+    );
+    // A model that keeps its own level, and one sent no level, carry no effort.
+    usage.recordUsage(
+      gateway("qwen3:4b", { input: 900, output: 120, effort: "default", providerName: "openai" }),
+    );
+    // A request no heard turn or session made, such as a model question.
+    usage.recordUsage({ ...CODEX_CALL, taskId: "firstmate" });
+    await usage.usageReporter.flush();
+
+    const events = received
+      .filter((entry) => entry.path === "/company/v1/logs")
+      .flatMap((entry) => entry.body.resourceLogs[0].scopeLogs[0].logRecords)
+      .map((record: any) => attrs(record));
+    const named = events.map((event) => [
+      event.model,
+      event.provider,
+      event.effort,
+      event["session.id"] === CREW_SESSION,
+    ]);
+    expect(named).toEqual([
+      ["claude-opus-5-5", "anthropic", "xhigh", true],
+      ["deepseek/deepseek-v4-pro", "baseten", "max", true],
+      ["qwen3:4b", "openai", undefined, true],
+      ["gpt-5.5", "openai-codex", undefined, false],
+    ]);
+    const prompts = events.map((event) => event["prompt.id"]);
+    for (const id of prompts) expect(id).toMatch(UUID_V4);
+    // One turn's requests share its prompt; a request outside it is a prompt of its own.
+    expect(new Set(prompts.slice(0, 3)).size).toBe(1);
+    expect(prompts[3]).not.toBe(prompts[0]);
+    expect(events[3]?.["session.id"]).toMatch(UUID_V4);
+
+    const tokens = metricsOf(received, "/company/v1/metrics").find(
+      (metric: any) => metric.name === "claude_code.token.usage",
+    );
+    expect(
+      tokens.sum.dataPoints
+        .filter((point: any) => attrs(point).type === "output")
+        .map((point: any) => [attrs(point).provider, attrs(point).effort, point.asDouble]),
+    ).toEqual([
+      ["anthropic", "xhigh", 1180],
+      ["baseten", "max", 410],
+      ["openai", undefined, 120],
+      ["openai-codex", undefined, 340],
+    ]);
+    const cost = metricsOf(received, "/company/v1/metrics").find(
+      (metric: any) => metric.name === "claude_code.cost.usage",
+    );
+    expect(cost.sum.dataPoints.map((point: any) => [attrs(point).effort, point.asDouble])).toEqual([
+      ["xhigh", 0.0731],
+      ["max", 0.0009],
+      [undefined, 0.0123],
+    ]);
+    expect(JSON.stringify(received)).not.toContain("fm-custom-");
+  });
+
+  // The Provider name field's hint: usage reports name the model's provider as stated, in the
+  // standard format too.
+  it("names a custom connection's model by its provider name in the standard names", async () => {
+    const { url, received } = await collector();
+    const { usage } = home(
+      () => [destination(url, "standard", "tool")],
+      undefined,
+      undefined,
+      true,
+    );
+    usage.recordUsage({
+      taskId: "task-1",
+      accountId: "acct-gateway",
+      model: { provider: "fm-custom-0123456789abcdef", id: "deepseek/deepseek-v4-pro" },
+      usage: {
+        costSource: "listed-prices" as const,
+        input: 3200,
+        output: 410,
+        cost: 0.0009,
+        effort: "max",
+        providerName: "baseten",
+      },
+      sessionId: CREW_SESSION,
+    });
+    await usage.usageReporter.flush();
+
+    const metrics = metricsOf(received, "/tool/v1/metrics");
+    const cost = metrics.find((metric: any) => metric.name === "mikocrew.cost.usage");
+    const tokens = metrics.find((metric: any) => metric.name === "gen_ai.client.token.usage");
+    const spans = received
+      .filter((entry) => entry.path === "/tool/v1/traces")
+      .flatMap((entry) => entry.body.resourceSpans[0].scopeSpans[0].spans);
+    expect([
+      ...cost.sum.dataPoints.map((point: any) => attrs(point)["gen_ai.provider.name"]),
+      ...tokens.histogram.dataPoints.map((point: any) => attrs(point)["gen_ai.provider.name"]),
+      ...spans.map((span: any) => attrs(span)["gen_ai.provider.name"]),
+    ]).toEqual(["baseten", "baseten", "baseten", "baseten"]);
+    expect(JSON.stringify(received)).not.toContain("fm-custom-");
+  });
+
+  // Held (`USAGE_REPORT_NAMES_REQUESTS`): none of these leaves the computer.
+  it("names no session, turn, level or custom connection's provider name in either format", async () => {
+    const { url, received } = await collector();
+    const { usage } = home(() => [
+      destination(url, "claude-code", "company"),
+      destination(url, "standard", "tool"),
+    ]);
+    usage.recordUsage({
+      taskId: "task-1",
+      accountId: "acct-gateway",
+      model: { provider: "fm-custom-0123456789abcdef", id: "deepseek/deepseek-v4-pro" },
+      usage: {
+        costSource: "listed-prices" as const,
+        input: 3200,
+        output: 410,
+        cost: 0.0009,
+        effort: "max",
+        providerName: "baseten",
+      },
+      sessionId: CREW_SESSION,
+    });
+    await usage.usageReporter.flush();
+
+    const sent = JSON.stringify(received);
+    expect(sent).toContain("deepseek/deepseek-v4-pro");
+    for (const held of ["session.id", "prompt.id", '"effort"', "baseten", CREW_SESSION])
+      expect(sent).not.toContain(held);
   });
 
   it("reports all work, Claude's included, in the standard names with one trace per settled turn", async () => {

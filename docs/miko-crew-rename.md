@@ -49,7 +49,14 @@ These are still Infinitary's, since an installed copy, a system or saved data ho
 Names nothing outside one run reads - scratch and socket folder prefixes and log prefixes - are renamed outright.
 The app's git author is `Miko Crew <miko-crew@localhost>`, one constant in `src/core/workspace/git.ts` (`APP_GIT_NAME`, `APP_GIT_EMAIL`) for every commit the app makes for itself and for a batch's scratch commits; the address has no account behind it on any forge, so no one else's profile is linked to those commits.
 A repository the app made before keeps the author it was given.
-Unless its connection has an explicit commit identity, a crewmate's commits carry the name the computer's saved git settings give, and the same `Miko Crew <miko-crew@localhost>` when they give none: its session's shell carries that name in `GIT_AUTHOR_*` and `GIT_COMMITTER_*` (`src/core/workspace/commitName.ts`).
+Unless its connection has an explicit commit identity,
+a crewmate's commits carry the name the computer's saved git settings give;
+when they give none,
+the signed-in GitHub,
+GitHub Enterprise or GitLab account's private commit address,
+and the same `Miko Crew <miko-crew@localhost>` only when there is none either (`docs/forge.md`,
+"Commit identity on a connection"):
+its session's shell carries that name in `GIT_AUTHOR_*` and `GIT_COMMITTER_*` (`src/core/workspace/commitName.ts`).
 
 ## The words
 

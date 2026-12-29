@@ -1,20 +1,22 @@
 import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
+import { type RecoveryAnswer, type RecoveryAsk, recoveryOperation } from "@shared/recoveryWindow";
+import { SECRET_GIVE_WORDS } from "@shared/secretGive";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   type PairedCopyAnswer,
   type PairedCopyInput,
+  SAVED_DECISION_WORDS,
   SECRET_APPROVAL_CARD_WORDS,
-  SECRET_ASK_CARD_WORDS,
   SECRET_COPY_SECONDS,
   SECRET_COPY_WORDS,
   SECRET_CUT_OFF_CARD,
   SECRET_NOT_STARTED_CARD,
   SECRET_PROMPT_CARD,
   SECRET_QUESTION_WORDS,
-  SECRET_USE_CARD,
   SECRETS_CREW_OFF_WORDS,
   SECRETS_WORDS,
   type SecretAction,
@@ -33,10 +35,10 @@ import {
   type SecretsDesktop,
   type SecretsInstall,
   type SecretsView,
-  type SecretUseAnswer,
   secretProgramName,
   secretRowReading,
   secretsCrewOff,
+  secretsRestartWords,
 } from "@shared/secrets";
 import type {
   PlacedSecretAskAnswer,
@@ -47,14 +49,12 @@ import type {
 } from "@shared/workSecrets";
 import { askingView, askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery } from "../host";
-import { hostPlatform } from "../platform";
-import { withoutKept } from "./answersForUse";
 import { checkedFacts, secretAllowsWhere, secretNotStartedBody } from "./approvalCard";
 import { approvalCode, type ChallengeNonce, type RemoteDecision } from "./approvals";
 import { type HiddenEntryInput, SecretAppServices } from "./appServices";
 import type { SecretAskAnswer, SecretAskEnded, SecretAskInput } from "./asks";
 import { SecretAsks } from "./askToKeep";
-import { savedRefs } from "./authority";
+import { namedSecrets } from "./authority";
 import { SecretAuthorityChanges } from "./authorityChanges";
 import type { BrokeredUse, SecretBroker } from "./brokers";
 import type { SealedForCopies } from "./carriedLinks";
@@ -63,31 +63,52 @@ import type { KeyringPassword } from "./custody";
 import { SecretUsesElsewhere } from "./elsewhere";
 import { SecretEnrollments } from "./enrollments";
 import {
+  acceptsWindowAction,
   askingWindow,
   fromAnotherWindow,
-  ONLY_IN_ITS_OWN_WINDOW,
   PAIRED_SECRET_COPY,
   type SecretChangeElsewhere,
   SIGNED_SECRET_REMOVALS,
+  SIGNED_SECRET_SETTINGS,
+  SIGNED_SECRET_UPKEEP,
 } from "./fromAWindow";
-import type { HistoryItem } from "./journal";
 import {
+  type GiveConnections,
+  type SecretGiveEnded,
+  type SecretGiveRequest,
+  SecretGives,
+} from "./give";
+import { type HistoryItem, lastUseOf } from "./journal";
+import { allowedKept, withoutKept } from "./keptDecisions";
+import {
+  failedSeal,
   keyringPasswordHere,
-  openWithKeyringPassword,
-  unlockWithoutPrompt,
+  lockedCopy,
+  sealReading,
+  unlockStorage,
 } from "./keyringFromAWindow";
 import type { LinkedSecretSource, LinkedSecretTarget } from "./linkedSource";
+import { type Offer, SecretOffers } from "./offers";
 import { SecretPresses } from "./presses";
 import { SecretPrompts } from "./prompts";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
+import { runsFromPrivateCopy } from "./recipient";
 import { newReference } from "./references";
 import { SecretRemoteDecisions } from "./remoteDecisions";
 import { stopDevice } from "./removalQuestion";
-import { cutOffTasks, intentTask, taskIntent, UseRequesters } from "./requesters";
+import {
+  cutOffTasks,
+  intentGive,
+  intentTask,
+  type SecretUseConsent,
+  taskIntent,
+  UseRequesters,
+} from "./requesters";
 import {
   type EndedUseReceipt,
   type Injection,
+  type KeyUnavailable,
   SecretRequests,
   type SecretsCommand,
   type UseCheck,
@@ -97,13 +118,14 @@ import {
   type UseState,
   validInjection,
 } from "./requests";
+import { copiesOf } from "./secretGiveCopies";
 import { changeAlwaysAllowed, grantsReadOnly, grantsView } from "./settingsGrants";
-import { SecretsRecovery } from "./settingsRecovery";
+import { type SealHost, SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities } from "./settingsUseView";
-import { SecretUseCardDrawing } from "./useCardDrawing";
-import { cardGroupOf, UseCards } from "./useCards";
+import { SecretUseOffers } from "./useOffers";
+import type { VaultEntry } from "./vault";
 
-/** Why a use card leaves when its last row stopped waiting, as a window reads it. */
+/** Why a card an earlier run left on the stack is taken down, as a window reads it. */
 const NO_LONGER_WAITING = "This Secrets request is no longer waiting.";
 
 /** Whether the person allowed this very use, here or from a device; a saved rule or a task's allowance is no press. */
@@ -122,10 +144,17 @@ export type SecretsSettingsOptions = {
   /** Why this computer's own desktop cannot confirm the person (`HostCapabilities["secrets"].desktop`). */
   desktop?: () => Promise<SecretsDesktop | undefined>;
   recovery?: HostSecretsRecovery;
+  seal?: SealHost;
   /** The host's private clipboard writer; absent, no row offers Copy value. */
   clipboard?: SecretClipboard;
   /** How this app was installed, which Settings names as the way out when it cannot confirm the person. */
   install?: SecretsInstall;
+  /**
+   * Whether the administrator's policy turns Always allowed off
+   * (`disableSecretsWithoutAsking`, docs/managed-policy.md): no secret can be
+   * set to it, the card offers no Always allow, and a saved one applies to nothing.
+   */
+  alwaysOff?: () => boolean;
   raise: (
     card: Omit<Card, "author" | "priority" | "status" | "createdAt">,
     options?: { note?: boolean },
@@ -142,8 +171,12 @@ export type SecretsSettingsOptions = {
   /**
    * A requester told its use waits on the captain hears once when the
    * approved program starts, so it no longer waits on the captain for it.
+   * A crew program's use also carries `consent`: the card the captain allowed
+   * it on and the crewmate's reason, which the task keeps as the captain's
+   * yes for the check that reason names, apart from the secret's own
+   * permission (docs/secrets.md, "One yes for a check and its key").
    */
-  started?: (task: string, request: string) => void;
+  started?: (task: string, request: string, consent?: SecretUseConsent) => void;
   /** A task's title, so the approval card says which task asks and the page which task last used a secret. */
   taskTitle?: (task: string) => string | undefined;
   /** Where the asks waiting for the captain are kept across a restart (`SecretAskBook`); none keeps them in memory. */
@@ -155,8 +188,21 @@ export type SecretsSettingsOptions = {
    * task or the first mate (null), hears once through its inbox, never a value.
    */
   asked?: (task: string | null, ended: SecretAskEnded) => void;
+  /** The connections a kept secret can be handed to; absent until integrations stand. */
+  connections?: () => GiveConnections | undefined;
+  /** The event rules listening to a connection, by its reference, as a person reads each. */
+  listening?: (connection: string) => string[];
+  /**
+   * A give ended (docs/secrets.md, "Handing a kept secret to a connection"):
+   * its asker, a task or the first mate (null), hears once, never a value.
+   */
+  gave?: (task: string | null, ended: SecretGiveEnded) => void;
+  /** An allowed give that left the connection as it was, which the feed says by name. */
+  notGiven?: (secret: string, connection: string) => void;
   /** Whether an asking task is still open: a closed task's ask keeps nothing. */
   taskOpen?: (task: string) => boolean;
+  /** Whether the task closed at or after `since`, even if it is open again (`TaskService.closedSince`). */
+  taskClosedSince?: (task: string, since: number) => boolean;
   keyBrings?: (nonce: ChallengeNonce) => SecretApprovals["brings"];
   /**
    * A change a window on another computer made, which the feed names with
@@ -166,6 +212,8 @@ export type SecretsSettingsOptions = {
   /** This computer's name, which a refusal sent to another window names; absent, its role. */
   homeName?: () => string | undefined;
   approvingMac?: (paired: string) => boolean;
+  /** An enrolled computer may come online after the card was drawn. */
+  approvingComputer?: (paired: string) => boolean;
   /**
    * Whether a paired device is a computer that controls this first mate and
    * sets up approving devices for it (`SecretEnrollments`): never a phone or a
@@ -185,27 +233,6 @@ export type SecretsSettingsOptions = {
   now?: ProtectedSecretsOptions["now"];
 };
 type Owner = { protected: ProtectedSecrets; requests: SecretRequests };
-/**
- * Where an offer's answer comes from: a host card's chrome, the question on
- * its row in Settings, or an ask card's Keep, which only `keep` spends with
- * the values the window sends (`ask` names the waiting ask).
- */
-type Offer = {
-  group: string;
-  /** `answers` are what a card's click carried from its rows (`answersForRows`). */
-  run: (
-    proof?: RemoteDecision,
-    answers?: readonly { name: string; values: readonly string[] }[],
-  ) => Promise<void>;
-  place: "card" | "settings" | "keep" | "controller";
-  kind?: SecretUseAnswer;
-  /** Puts the card these passes were drawn on back up, its passes unchanged. */
-  again?: () => void;
-  ask?: string;
-  /** A Settings question's window (`askingWindow`): only that window spends its passes. */
-  window?: string;
-};
-type Question = NonNullable<SecretsView["question"]>;
 
 /** Kept here too: the secrets journey reads it from this module. */
 export { newReference } from "./references";
@@ -216,8 +243,10 @@ export { newReference } from "./references";
  * Agent commands receive only commandFor's metadata/receipt methods, never this controller.
  * Offers are process-local and single-use: a persisted host card after restart grants nothing,
  * and the use and code cards an earlier run left come down as Secrets starts (`endEarlierCards`).
+ * The passes that answer a card or a question are `SecretOffers`' (`offers.ts`) and the
+ * approval card a waiting use is decided on is `SecretUseOffers`' (`useOffers.ts`).
  * Asks to keep a secret, their cards and their Keep are `SecretAsks`' (`askToKeep.ts`);
- * drawing a use's approval card is `SecretUseCardDrawing`' (`useCardDrawing.ts`),
+ * the waiting card of a system prompt is `SecretPrompts`' (`prompts.ts`),
  * app services' brokers and hidden entries are `SecretAppServices`' (`appServices.ts`),
  * uses on a computer that runs work are `SecretUsesElsewhere`' (`elsewhere.ts`),
  * Backup, restore, Start over and the copies' sealed values are `SecretsRecovery`'
@@ -229,10 +258,10 @@ export { newReference } from "./references";
 export class SecretsSettings {
   private opening: Promise<Owner> | undefined;
   private owner: Owner | undefined;
-  private readonly offers = new Map<string, Offer>();
+  /** Undefined until the startup read; a lock id survives failed reads until Secrets opens. Null rules out later locks. */
+  private lockedStart: string | null | undefined;
+  private readonly offers: SecretOffers;
   private readonly requesters = new UseRequesters();
-  /** Each card choice still running, by its card's group. */
-  private readonly deciding = new Map<string, Promise<void>>();
   private readonly presses: SecretPresses;
   private readonly now: () => number;
   /** Each window's status line, by `askingWindow`: a line said to one window never shows in another. */
@@ -240,17 +269,14 @@ export class SecretsSettings {
   /** The value Copy value last put on the clipboard, while its clearing is still to come. */
   private copied: { ref: string; clears: number; timer: ReturnType<typeof setTimeout> } | null =
     null;
-  /** Each window's one question waiting on its row in Settings, with the passes that answer it. */
-  private readonly questions = new Map<string, Question & { group: string }>();
-  /** Uses whose approval card is up: a phone draws its own Allow and Deny on that card. */
-  private readonly useCards = new UseCards();
-  private readonly cardDrawing: SecretUseCardDrawing;
+  private readonly useOffers: SecretUseOffers;
   private readonly prompts: SecretPrompts;
   /** The switch on each paired device's row in Settings -> Devices, and the code cards it leads to. */
   private readonly enrollments: SecretEnrollments;
   private viewEpoch = 0;
   private readonly asks: SecretAsks;
   private readonly appServices: SecretAppServices;
+  private readonly gives: SecretGives;
   private readonly usesElsewhere: SecretUsesElsewhere;
   private readonly recovery: SecretsRecovery;
   private readonly remoteDecisions: SecretRemoteDecisions;
@@ -271,6 +297,15 @@ export class SecretsSettings {
         options.changed();
       },
     };
+    const say = (line: string | null) => {
+      this.message = line;
+    };
+    this.offers = new SecretOffers({
+      options: this.options,
+      now: () => this.now(),
+      say,
+      said: this.said,
+    });
     this.prompts = new SecretPrompts({
       raise: (card) => this.options.raise(card),
       withdraw: (card, reason) => this.options.withdraw(card, reason),
@@ -279,22 +314,18 @@ export class SecretsSettings {
       taskTitle: (task) => this.options.taskTitle?.(task),
       waits: (request) => this.owner?.requests.pending(request) !== undefined,
     });
-    this.cardDrawing = new SecretUseCardDrawing({
+    this.useOffers = new SecretUseOffers({
       prompts: this.prompts,
       options: this.options,
       now: () => this.now(),
+      owner: () => this.owner,
+      say,
+      offers: this.offers,
       requesters: this.requesters,
-      useCards: this.useCards,
-      deciding: this.deciding,
-      say: (line) => {
-        this.message = line;
-      },
-      offer: (...offered) => this.offer(...offered),
-      settleCard: (owner, card, listed, message) => this.settleCard(owner, card, listed, message),
     });
     this.asks = new SecretAsks({
       options: this.options,
-      offers: this.offers,
+      offers: this.offers.passes,
       ready: (initialize) => this.ready(initialize),
       now: () => this.now(),
       owner: () => this.owner,
@@ -309,36 +340,38 @@ export class SecretsSettings {
       now: () => this.now(),
       owner: () => this.owner,
       track: (owner, receipt, task) => this.track(owner, receipt, task),
-      offerUse: (owner, request) => this.cardDrawing.offerUse(owner, request),
-      deciding: this.deciding,
+      offerUse: (owner, request) => this.useOffers.offerUse(owner, request),
+      deciding: this.offers.deciding,
     });
+    this.gives = new SecretGives({
+      options: {
+        ...this.options,
+        notGiven: (secret, connection) => void this.notGiven(secret, connection),
+      },
+      ready: () => this.ready(),
+      offerUse: (owner, request) => this.useOffers.offerUse(owner, request),
+      keepHidden: (input) => this.appServices.keepHidden(input),
+      requesters: this.requesters,
+    });
+    this.appServices.registerBroker(this.gives.broker());
     this.enrollments = new SecretEnrollments({
       owner: async () => (await this.ready())?.protected,
-      offering: (group) => this.offering(group),
-      offer: (group, title, body, actions) => this.offer(group, title, body, actions),
-      offerTo: (group, window, run) => {
-        const pass = randomUUID();
-        this.offers.set(pass, { group, run, place: "controller", window });
-        return pass;
-      },
-      offeredTo: (window) =>
-        [...this.offers]
-          .filter(([, offer]) => offer.place === "controller" && offer.window === window)
-          .map(([pass, { group }]) => ({ group, pass })),
-      spend: (pass) => this.decide(pass, "controller"),
-      drop: (group) => {
-        for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
-      },
+      offering: (group) => this.offers.offering(group),
+      offer: (group, title, body, actions) => this.offers.offer(group, title, body, actions),
+      offerTo: (group, window, run) => this.offers.offerTo(group, window, run),
+      offeredTo: (window) => this.offers.offeredTo(window),
+      spend: (pass, proof) => this.offers.decide(pass, "controller", proof),
+      now: this.now,
+      drop: (group) => this.offers.drop(group),
       saveDevices: async (change, reason) => {
         const owner = await this.ready();
         return !!owner && this.authorityChanges.saveDevices(owner, change, reason);
       },
       withdraw: (id, reason) => this.options.withdraw(id, reason),
       changed: () => this.options.changed(),
-      say: (line) => {
-        this.message = line;
-      },
+      say,
       controller: (device) => this.options.controller?.(device) === true,
+      approvingComputer: (device) => this.options.approvingComputer?.(device) === true,
       computerName: (device) => this.options.computerName?.(device),
       homeName: () => this.options.homeName?.(),
       ...(this.options.changedElsewhere ? { changedElsewhere: this.options.changedElsewhere } : {}),
@@ -349,75 +382,39 @@ export class SecretsSettings {
       owner: () => this.owner,
       track: (owner, receipt, task) => this.track(owner, receipt, task),
       offerUse: (owner, request, notice, revises) =>
-        this.cardDrawing.offerUse(owner, request, notice, revises),
-      revisable: (owner, request, task) => this.cardDrawing.revisable(owner, request, task),
+        this.useOffers.offerUse(owner, request, notice, revises),
+      revisable: (owner, request, task) => this.useOffers.revisable(owner, request, task),
       requesters: this.requesters,
     });
-    const say = (line: string) => {
-      this.message = line;
-    };
     this.recovery = new SecretsRecovery({
       options: this.options,
       ready: (initialize) => this.ready(initialize),
-      owner: () => this.owner,
-      letGo: () => {
-        this.owner = undefined;
-      },
       say,
       homeReplaced: () => this.homeReplaced(),
     });
     this.authorityChanges = new SecretAuthorityChanges({
       options: this.options,
       now: () => this.now(),
-      askInPlace: (...question) => this.askInPlace(...question),
-      liveQuestion: (window) => this.liveQuestion(window),
+      askInPlace: (...question) => this.offers.askInPlace(...question),
+      liveQuestion: (window) => this.offers.liveQuestion(window),
       say,
       said: this.said,
     });
     this.remoteDecisions = new SecretRemoteDecisions({
       options: this.options,
       ready: () => this.ready(),
-      offering: (group) => this.offering(group),
-      offers: (group, pass, task) => {
-        const offer = this.offers.get(pass);
-        return (
-          offer?.group === group &&
-          offer.place === "card" &&
-          offer.kind === (task ? "allow-task" : "allow-once")
-        );
+      offering: (group) => this.offers.offering(group),
+      namesOf: (owner, refs) => this.namesOf(owner, refs),
+      offers: (group, pass, kind) => {
+        const offer = this.offers.passes.get(pass);
+        return offer?.group === group && offer.place === "card" && offer.kind === `allow-${kind}`;
       },
       enrollments: this.enrollments,
-      useCards: this.useCards,
-      ask: (owner, request) => this.cardDrawing.ask(owner, request),
-      withdrawUseCard: (receipt) => this.withdrawUseCard(receipt),
-      answerCard: (card, run) => this.answerCard(card, run),
+      useCards: this.useOffers.cards,
+      ask: (owner, request) => this.useOffers.ask(owner, request),
+      withdrawUseCard: (receipt) => this.useOffers.withdrawUseCard(receipt),
+      answerCard: (card, run) => this.useOffers.answerCard(card, run),
     });
-  }
-
-  /**
-   * A device's one answer on a use card (`SecretRemoteDecisions.decideRows`):
-   * the card's passes are spent first, so no press on this drawing runs
-   * beside it, and once it is done the card is drawn again with new passes
-   * for any row still waiting, or taken down. False while a press on the card
-   * is already being answered.
-   */
-  private async answerCard(card: string, run: () => Promise<void>): Promise<boolean> {
-    const group = cardGroupOf(card);
-    if (this.deciding.has(group)) return false;
-    for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
-    const running = run().catch(() => {
-      this.message = SECRETS_WORDS.unavailable;
-    });
-    this.deciding.set(group, running);
-    try {
-      await running;
-    } finally {
-      if (this.deciding.get(group) === running) this.deciding.delete(group);
-    }
-    const owner = this.owner;
-    if (owner) await this.settleCard(owner, card, this.useCards.on(card));
-    else this.options.changed();
-    return true;
   }
 
   /**
@@ -451,16 +448,33 @@ export class SecretsSettings {
     );
   }
 
+  /**
+   * The protected owner every reader opens Secrets through. An owner that
+   * opened its store stays until recovery replaces it, so its uses wait and
+   * run on it even once the store locks again. One that opened without its
+   * store keeps that opening's reading (`ProtectedSecrets.status`), so each
+   * read opens the store again and sees one unlocked elsewhere meanwhile,
+   * such as a keyring unlocked over SSH; while the store reads the same, the
+   * kept owner stays, with the receipts its readers hold.
+   */
   async ready(initialize = false): Promise<Owner | undefined> {
     if (!this.options.open) return undefined;
-    if (this.opening) await this.opening;
-    if (this.owner && !(initialize && this.owner.protected.availability === "uninitialized"))
-      return this.owner;
+    const joined = this.opening;
+    if (joined) await joined;
+    const kept = this.owner;
+    if (kept) {
+      const reading = kept.protected.availability;
+      // A read that waited for an opening under way takes what that opening read.
+      if (reading === "available" || (joined && !(initialize && reading === "uninitialized")))
+        return kept;
+    }
     const opening = this.options.open(initialize).then((protectedOwner) => {
       const changed = (receipt: UseReceipt) => this.receiptChanged(receipt);
       const before = this.options.beforeUse;
       const began = (request: string) => {
-        for (const task of this.requesters.began(request)) this.options.started?.(task, request);
+        const consent = this.useOffers.consentOf(protectedOwner, request);
+        for (const task of this.requesters.began(request))
+          this.options.started?.(task, request, consent);
       };
       const requests = new SecretRequests(protectedOwner, this.now, changed, before, began);
       return { protected: protectedOwner, requests };
@@ -468,15 +482,34 @@ export class SecretsSettings {
     this.opening = opening;
     try {
       const opened = await opening;
+      const still = this.owner;
+      if (still && still.protected.availability === opened.protected.availability) return still;
       for (const broker of this.appServices.brokers.values())
         opened.protected.registerBroker(broker);
       for (const source of this.linkedSources.values())
         opened.protected.registerLinkedSource(source);
       this.owner = opened;
       this.usesElsewhere.opened(opened.protected.restored());
+      // Only Linux supplies the password probe, even when its store answers no.
+      if (this.lockedStart === undefined) {
+        this.lockedStart =
+          (this.options.keyringPassword && opened.protected.availability === "locked") ||
+          (opened.protected.availability === "unavailable" && failedSeal(this.options))
+            ? randomUUID()
+            : null;
+      } else if (this.lockedStart && opened.protected.availability === "available") {
+        this.lockedStart = null;
+        // An unlock outside Miko Crew sends no Settings change of its own.
+        this.options.changed();
+      }
       const open = (task: string) => this.options.taskOpen?.(task) !== false;
       for (const { task, receipt } of cutOffTasks(opened.protected.cutOff(), open))
         this.options.settled?.(task, receipt, true);
+      if (opened.protected.availability === "available")
+        await opened.protected.endClosedTaskAllowances(
+          (task, since) => !open(task) || this.options.taskClosedSince?.(task, since) === true,
+        );
+      this.gives.cutOff(opened.protected.cutOff());
       await this.tellCutOffPresses(opened, open);
       await this.appServices.sweepUnnamed(opened);
       await this.rejoinLinksOf(opened);
@@ -576,8 +609,9 @@ export class SecretsSettings {
     this.prompts.settle();
     this.usesElsewhere.handoffs.wake(receipt.request);
     if (receipt.state !== "waiting" && receipt.state !== "executing") {
-      this.withdrawUseCard(receipt);
+      this.useOffers.ended(receipt);
       this.appServices.ending.get(receipt.request)?.(receipt);
+      this.gives.ended({ ...receipt, state: receipt.state });
       const tasks = this.requesters.ended(receipt.request);
       for (const task of tasks) {
         this.options.settled?.(task, { ...receipt, state: receipt.state });
@@ -589,29 +623,6 @@ export class SecretsSettings {
     this.options.changed();
   }
 
-  /**
-   * A use left its card: a card with no row left is withdrawn with its
-   * offers, and one still listing a waiting row is drawn again with the rows
-   * left, unless a click on it is still being answered, which draws it itself
-   * (docs/secrets.md, "Uses that wait together").
-   */
-  private withdrawUseCard(receipt: UseReceipt): void {
-    const left = this.useCards.ended(receipt.request);
-    if (!left) return;
-    const group = cardGroupOf(left.card);
-    const owner = this.owner;
-    const waiting = owner ? left.rows.filter((one) => owner.requests.pending(one)) : [];
-    if (owner && waiting.length > 0) {
-      if (!this.deciding.has(group)) void this.cardDrawing.drawCard(owner, left.card);
-      return;
-    }
-    for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
-    this.options.withdraw(
-      left.card,
-      receipt.state === "invalidated" ? SECRET_APPROVAL_CARD_WORDS.changed : NO_LONGER_WAITING,
-    );
-  }
-
   private track(owner: Owner, receipt: UseReceipt, task: string): void {
     if (!this.requesters.heard(receipt, task)) return;
     // An allowed operation can finish between returning its initial receipt and this continuation.
@@ -621,19 +632,18 @@ export class SecretsSettings {
 
   /**
    * Opens Secrets once as Miko Crew starts, as Settings does, which shows no
-   * dialog: a use a restart ended is told to its requester now. Nobody asked
-   * for this open, so a store that reads locked or unavailable is not kept:
-   * its next use reads custody again, and tells the ended uses then.
+   * dialog: a use a restart ended is told to its requester now. A store that
+   * reads locked or unavailable is opened again by its next read (`ready`),
+   * which tells the ended uses then.
    */
   async resumeUses(): Promise<void> {
-    const owner = await this.ready().catch(() => undefined);
-    if (owner && owner.protected.availability !== "available" && this.owner === owner)
-      this.owner = undefined;
+    await this.ready().catch(() => undefined);
   }
 
   /** As Miko Crew stops: ends each open system prompt, leaving its press for the next start to tell. */
   dispose(): void {
     this.prompts.stop();
+    this.owner?.protected.stopConfirming();
   }
 
   /**
@@ -648,8 +658,7 @@ export class SecretsSettings {
     for (const card of cards) {
       this.enrollments.endEarlier(card);
       if (card.startsWith(SECRET_PROMPT_CARD)) this.options.withdraw(card, NO_LONGER_WAITING);
-      if (card.startsWith(SECRET_USE_CARD) && !this.offering(cardGroupOf(card)))
-        this.options.withdraw(card, NO_LONGER_WAITING);
+      this.useOffers.endEarlier(card);
     }
   }
 
@@ -658,7 +667,7 @@ export class SecretsSettings {
    * while it is up: a card several tasks share names none of them as its own.
    */
   tasksOnCard(card: string): string[] {
-    return [...new Set(this.useCards.on(card).flatMap((one) => this.requesters.first(one) ?? []))];
+    return this.useOffers.tasksOn(card);
   }
 
   /** Whether this build keeps protected storage at all; it never opens the storage to answer. */
@@ -667,18 +676,30 @@ export class SecretsSettings {
   }
 
   /**
-   * `secretsCrewOff` of the view, from only the two facts it reads. It opens
-   * Secrets as `resumeUses` does, showing no dialog, and likewise keeps no
-   * store that reads locked or unavailable: nobody asked for this open.
+   * A window's startup and reconnect read needs neither the list nor history.
+   * Like `resumeUses`, it opens silently through `ready`, which rereads a locked store.
    */
-  async crewOff(): Promise<boolean> {
+  async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
-    if (!owner) return false;
-    const availability = await owner.protected.status().catch(() => "unavailable" as const);
-    const off = secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) });
-    if (owner.protected.availability !== "available" && this.owner === owner)
-      this.owner = undefined;
-    return off;
+    const availability = (await owner?.protected.status().catch(() => null)) ?? "unavailable";
+    const crewOff = owner
+      ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
+      : false;
+    if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
+      const { homeName } = this.options;
+      const seal = sealReading(this.options);
+      const takesPassword =
+        seal === "recover" || (await keyringPasswordHere(this.options, availability, undefined));
+      // Another window may have opened Secrets during the bus read.
+      if (this.lockedStart) {
+        const computer = homeName?.() ?? HOME.the;
+        return {
+          crewOff,
+          restartLock: { id: this.lockedStart, computer, takesPassword, ...(seal ? { seal } : {}) },
+        };
+      }
+    }
+    return { crewOff };
   }
 
   async view(): Promise<SecretsView> {
@@ -691,7 +712,7 @@ export class SecretsSettings {
       home: null,
       // Only the reply to the Review request that brought a card forward names it (`action`).
       offeredCard: null,
-      question: this.questionView(),
+      question: this.offers.questionView(),
       entries: [],
       uses: [],
       rules: [],
@@ -714,16 +735,21 @@ export class SecretsSettings {
       this.options.install === "package" && secretsCrewOff({ availability, allows })
         ? await this.options.desktop?.().catch(() => undefined)
         : undefined;
+    const noPassword = allows !== "here" && (await owner.protected.lacksPassword());
     const removalMac =
       allows === "elsewhere" && (!fromAnotherWindow() || askingViewLists(SIGNED_SECRET_REMOVALS))
         ? this.authorityChanges.removalMac(authority?.devices)?.label
         : undefined;
     const history = owner.protected.history();
     const historyByRequest = new Map(history.map((item) => [item.request, item]));
+    const seal = sealReading(this.options);
+    const copyLocked = await lockedCopy(this.options, seal);
+    const heldBy = this.heldBy(metadata);
     const snapshot: SecretsView = {
       ...empty,
       availability,
       home: authority?.home ?? null,
+      recoveryAvailable: this.recovery.available(owner.protected),
       entries: metadata.map((entry) => {
         const {
           ref,
@@ -743,8 +769,9 @@ export class SecretsSettings {
           revision,
           updatedAt,
           environment: environment ?? "",
-          ...this.lastUse(history.filter((item) => item.secrets.includes(ref)).at(-1)),
+          ...this.lastUse(lastUseOf(history, ref)),
           ...("linked" in entry ? { linked: entry.linked } : {}),
+          ...(heldBy.has(ref) ? { connections: heldBy.get(ref) } : {}),
           ...(discoverable
             ? {}
             : {
@@ -767,12 +794,19 @@ export class SecretsSettings {
         metadata,
         grantsReadOnly(authority, allows, removalMac),
       ),
+      // Absent, a window draws no Always allowed switch.
+      ...(owner.protected.widerApprovals
+        ? { alwaysAllowed: allowedKept(authority?.alwaysAllowed ?? [], metadata) }
+        : {}),
+      ...(this.options.alwaysOff?.() ? { alwaysOff: true as const } : {}),
       history,
       historyBytes: await owner.protected.storageUse(),
       reads: owner.protected.readPermissions(),
       allowances: owner.protected.taskAllowances().map((kept) => ({
         id: kept.id,
-        program: secretProgramName(kept.program.path),
+        program: secretProgramName(
+          typeof kept.program === "string" ? kept.program : kept.program.path,
+        ),
         secrets: kept.secrets.map((secret) => secret.ref),
         task: this.options.taskTitle?.(kept.task) ?? kept.task,
         ...(kept.computer ? { computer: kept.computer.label } : {}),
@@ -784,10 +818,11 @@ export class SecretsSettings {
           generation,
           code: approvalCode(publicKey),
           ...(paired ? { paired } : {}),
-          ...(this.offering(`forget-device-${device}`) ? { stopping: true } : {}),
+          ...(this.offers.offering(`forget-device-${device}`) ? { stopping: true } : {}),
         }),
       ),
       phones: this.enrollments.setups(),
+      ...this.enrollments.setupView(authority?.devices, allows === "here"),
       ...copyView(
         this.options.clipboard,
         allows === "here",
@@ -797,8 +832,12 @@ export class SecretsSettings {
       ...(removalMac ? { removalMac } : {}),
       ...(this.options.install ? { install: this.options.install } : {}),
       ...(desktop ? { desktop } : {}),
+      ...(noPassword ? { noPassword: true as const } : {}),
       ...(setup ? { setup } : {}),
-      ...((await keyringPasswordHere(this.options.keyringPassword, availability, setup))
+      ...(owner.protected.needsRestart() ? { restart: true as const } : {}),
+      ...(seal ? { seal } : {}),
+      ...(copyLocked ? { copyLocked: true as const } : {}),
+      ...((await keyringPasswordHere(this.options, availability, setup, copyLocked))
         ? { keyringPassword: true }
         : {}),
       ...((this.onepasswordCheck ?? this.options.onepasswordConnected)?.()
@@ -846,7 +885,13 @@ export class SecretsSettings {
     if (!paired || !askingViewLists(PAIRED_SECRET_COPY)) return { state: "refused" };
     const owner = await this.ready();
     if (!owner) return { state: "unavailable" };
-    const answer = await owner.protected.pairedCopy(paired, input);
+    const answer = await owner.protected.pairedCopy(
+      paired,
+      input,
+      () => this.options.approvingComputer?.(paired) === true,
+    );
+    if (answer.state === "copied")
+      this.options.changedElsewhere?.({ kind: "copy", window: paired });
     if (input.proof) this.options.changed();
     return answer;
   }
@@ -862,37 +907,15 @@ export class SecretsSettings {
     this.options.changed();
   }
 
-  private questionView(): SecretsView["question"] {
-    const open = this.liveQuestion();
-    if (!open || (open.removal && !askingViewLists(SIGNED_SECRET_REMOVALS))) return null;
-    const { group: _group, ...question } = open;
-    return structuredClone(question);
-  }
-
-  private liveQuestion(window = askingWindow()) {
-    const question = this.questions.get(window);
-    if (question?.removal && question.removal.expires <= this.now()) {
-      this.dropQuestion(window);
-      if (window === askingWindow()) {
-        const expired = m.settingsSecretsRemovalExpired();
-        this.said.set(window, expired);
-        if (question.handedOff) this.said.set("", expired);
-      }
-      return undefined;
-    }
-    return question;
-  }
-
-  private offering(group: string): boolean {
-    return [...this.offers.values()].some((offer) => offer.group === group);
-  }
-
   private lastUse(item: HistoryItem | undefined): {
     lastRequest: number | null;
     lastTask?: string;
   } {
     if (!item) return { lastRequest: null };
-    const task = this.requesters.first(item.request) ?? intentTask(item.intent);
+    const task =
+      this.requesters.first(item.request) ??
+      intentTask(item.intent) ??
+      intentGive(item.intent)?.task;
     const title = task ? this.options.taskTitle?.(task) : undefined;
     return {
       lastRequest: item.requestedAt,
@@ -930,7 +953,7 @@ export class SecretsSettings {
             ? undefined
             : newReference(input.label, [
                 ...metadata.map((entry) => entry.ref),
-                ...savedRefs(owner.protected.authority()),
+                ...namedSecrets(owner.protected.authority()),
                 ...owner.protected.history().flatMap((item) => item.secrets),
               ]));
         const written =
@@ -943,8 +966,20 @@ export class SecretsSettings {
               })
             : undefined;
         if (written) {
-          this.message = SECRETS_WORDS.saved;
+          this.message = replacing
+            ? await this.savedWords(owner, written.ref, written.version)
+            : SECRETS_WORDS.saved;
           saved = { ref: written.ref, version: written.version };
+          // Saving the value never grants access. A view signs a separate proposal after the write.
+          if (
+            input.alwaysAllowed &&
+            !replacing &&
+            (!elsewhere ||
+              (askingViewLists(SIGNED_SECRET_SETTINGS) &&
+                this.options.approvingMac?.(askingWindow()))) &&
+            !(await this.alwaysOn(owner, written.ref))
+          )
+            this.message = m.settingsSecretsSavedStillAsks();
           // Named among the list read before the write, with this write's own name and place.
           await this.changedHere(replacing ? "replaced" : "added", () =>
             nameOf(
@@ -994,7 +1029,7 @@ export class SecretsSettings {
           const metadata = await owner.protected.metadata();
           const ref = newReference(input.label, [
             ...metadata.map((entry) => entry.ref),
-            ...savedRefs(owner.protected.authority()),
+            ...namedSecrets(owner.protected.authority()),
             ...owner.protected.history().flatMap((item) => item.secrets),
           ]);
           const written = await owner.protected.putLink(ref, input.label, resolved, {
@@ -1027,12 +1062,50 @@ export class SecretsSettings {
     return saved ? { ...view, saved } : view;
   }
 
-  async action(action: SecretAction): Promise<SecretsView> {
+  /** Saved, with the connections the replaced secret went on to and any that kept the earlier value. */
+  private async savedWords(owner: Owner, ref: string, version: number): Promise<string> {
+    const { updated, held } = this.holders(await owner.protected.metadata(), ref, version);
+    return SECRET_GIVE_WORDS.saved(updated, held, SECRETS_WORDS.saved);
+  }
+
+  /** The names of the connections holding each kept secret's copies, read once. */
+  private heldBy(entries: readonly VaultEntry[]): Map<string, string[]> {
+    const source = new Map(
+      entries.flatMap((entry) => (entry.source ? [[entry.ref, entry.source.ref]] : [])),
+    );
+    const held = new Map<string, string[]>();
+    if (source.size === 0) return held;
+    for (const one of this.options.connections?.()?.holding([...source.keys()]) ?? [])
+      for (const ref of new Set(one.refs.map((copy) => source.get(copy))))
+        if (ref) held.set(ref, [...(held.get(ref) ?? []), one.name]);
+    return held;
+  }
+
+  /** The connections holding a copy of this secret, by name, by whether the copy is of this version. */
+  private holders(
+    entries: readonly VaultEntry[],
+    ref: string,
+    version: number,
+  ): { updated: string[]; held: string[] } {
+    const copies = copiesOf(entries, ref);
+    const named = (current: boolean) => {
+      const refs = copies
+        .filter((copy) => (copy.source.version === version) === current)
+        .map((copy) => copy.ref);
+      return (this.options.connections?.()?.holding(refs) ?? []).map((one) => one.name);
+    };
+    return { updated: named(true), held: named(false) };
+  }
+
+  async action(
+    action: SecretAction,
+    ask?: (paired: string, input: RecoveryAsk) => Promise<RecoveryAnswer>,
+  ): Promise<SecretsView> {
     if (action.kind === "answer") {
-      this.questionView();
+      this.offers.questionView();
       if (fromAnotherWindow() && action.proof && !askingViewLists(SIGNED_SECRET_REMOVALS))
         return this.view();
-      await this.decide(action.pass, "settings", action.proof);
+      await this.offers.decide(action.pass, "settings", action.proof);
       return this.view();
     }
     const remote = askingView();
@@ -1040,17 +1113,9 @@ export class SecretsSettings {
       action.kind === "save-rules" ||
       action.kind === "forget-device" ||
       action.kind === "allow-always" ||
-      action.kind === "stop-allow-always";
-    // A computer that controls this one turns a device's switch while this one cannot confirm you.
-    const setUp =
-      (action.kind === "ask-phone" || action.kind === "cancel-phone") &&
-      !!remote &&
-      this.options.controller?.(remote) === true;
-    if (
-      remote &&
-      ((ONLY_IN_ITS_OWN_WINDOW.has(action.kind) && !setUp) ||
-        (removal && !askingViewLists(SIGNED_SECRET_REMOVALS)))
-    ) {
+      action.kind === "stop-allow-always" ||
+      action.kind === "always-off";
+    if (remote && !acceptsWindowAction(action.kind, remote, this.options, !!ask)) {
       this.message = this.onlyThere();
       return this.view();
     }
@@ -1058,16 +1123,36 @@ export class SecretsSettings {
     /** The card this action brought forward, for its own reply only: another window never follows it. */
     let offered: string | null = null;
     // Starting another Secrets action drops a question still open, and changes nothing.
-    this.dropQuestion();
+    this.offers.dropQuestion();
     const owner = await this.ready();
     if (!owner) return this.view();
     if (
-      (setUp && (await owner.protected.canConfirm())) ||
+      (remote &&
+        action.kind === "cancel-phone" &&
+        !this.enrollments.askedBy(action.paired, remote)) ||
+      (remote &&
+        action.kind === "ask-phone" &&
+        !(await this.enrollments.canAsk(owner.protected, remote))) ||
       (remote &&
         removal &&
         !owner.protected.authority()?.devices.some(({ paired }) => paired === remote))
     ) {
       this.message = this.onlyThere();
+      return this.view();
+    }
+    if (remote && recoveryOperation(action.kind)) {
+      if (!ask || !owner.protected.approvers().some((device) => device.paired === remote)) {
+        this.message = this.onlyThere();
+        return this.view();
+      }
+      const window = {
+        paired: remote,
+        active: () => this.options.approvingComputer?.(remote) === true,
+        ask: (input: RecoveryAsk) => ask(remote, input),
+      };
+      if (await this.recovery.fromWindow(owner, action.kind, window))
+        this.options.changedElsewhere?.({ kind: action.kind, window: remote });
+      this.options.changed();
       return this.view();
     }
     switch (action.kind) {
@@ -1080,53 +1165,30 @@ export class SecretsSettings {
         break;
       case "unlock": {
         const there = this.options.homeName?.() ?? HOME.the;
-        if (action.password) {
-          this.message = await openWithKeyringPassword(
-            this.options.keyringPassword,
-            action.password,
-            there,
-          );
-          // The next read opens the owner again on what the store holds now, as Unlock does.
-          if (owner.protected.availability !== "available") this.owner = undefined;
+        // No store prompt reconciles a write whose outcome is unknown; only the next start does.
+        if (owner.protected.needsRestart()) {
+          this.message = secretsRestartWords(remote ? there : null);
           break;
         }
-        // Unlock also makes a missing keyring, through the store's own prompt;
-        // with no store at all, Check again only reads it again.
-        const lacking = await owner.protected.setup();
-        const refused = await unlockWithoutPrompt(this.options, { remote, lacking, there }, () =>
-          this.onlyThere(),
-        );
-        if (refused !== undefined) {
-          this.message = refused;
-          break;
-        }
-        const unlocked =
-          lacking === "no-store" ? false : this.options.unlock ? await this.options.unlock() : true;
-        if (owner.protected.availability !== "available") this.owner = undefined;
-        const setup = unlocked ? undefined : await owner.protected.setup();
-        this.message = unlocked
-          ? null
-          : setup
-            ? SECRET_ASK_CARD_WORDS.setup(setup, true).title
-            : SECRET_ASK_CARD_WORDS.stillLocked(hostPlatform() === "darwin");
-        break;
-      }
-      case "review-use": {
-        const id = this.useCards.card(action.request);
-        const group = cardGroupOf(id);
-        const card = this.options.openCard?.(id);
         if (
-          owner.requests.pending(action.request) &&
-          card?.actions.length &&
-          card.actions.every(({ id: pass }) => this.offers.get(pass)?.group === group)
-        ) {
-          offered = id;
-        } else if (!this.deciding.has(group)) {
-          await this.cardDrawing.offerUse(owner, action.request);
-          if (owner.requests.pending(action.request)) offered = this.useCards.card(action.request);
-        }
+          action.password?.recover &&
+          !action.password.create &&
+          sealReading(this.options) === "recover"
+        )
+          await this.recovery.recoverSeal(owner, action.password.value, there);
+        else
+          this.message = await unlockStorage(
+            this.options,
+            owner.protected,
+            action.password,
+            { remote, there },
+            () => this.onlyThere(),
+          );
         break;
       }
+      case "review-use":
+        offered = await this.useOffers.review(owner, action.request);
+        break;
       case "cancel-use": {
         const receipt = owner.requests.status(action.request);
         // Read before cancelling: a cancelled use no longer describes what it prepared. Only a
@@ -1148,7 +1210,9 @@ export class SecretsSettings {
       }
       case "end-allowance": {
         const kept = owner.protected.taskAllowances().find((one) => one.id === action.id);
-        if (owner.protected.endTaskAllowance({ id: action.id }) && kept)
+        const { ended, saved } = await owner.protected.endTaskAllowance({ id: action.id });
+        if (!saved) this.message = m.settingsSecretsEndNotSaved();
+        if (ended && kept)
           await this.changedHere("ended", () =>
             this.namesOf(
               owner,
@@ -1170,15 +1234,25 @@ export class SecretsSettings {
         );
         // A window on another computer names the first mate's, where the secret is kept.
         const there = fromAnotherWindow() ? (this.options.homeName?.() ?? HOME.the) : undefined;
+        const { updated, held } = entry
+          ? this.holders(entries, entry.ref, entry.version)
+          : { updated: [], held: [] };
+        const holders = [...new Set([...updated, ...held])];
+        const holds = holders.length > 0 ? [SECRET_GIVE_WORDS.forgetHolds(holders)] : [];
         if (entry) {
           const isLinked = "linked" in entry;
-          this.askInPlace(
+          this.offers.askInPlace(
             `forget-${entry.ref}`,
             { kind: "forget", ref: entry.ref },
             isLinked
               ? m.secretsStopSharingTitle({ name: nameOf(identitiesOf(entries), entry.ref) })
               : SECRET_QUESTION_WORDS.forgetTitle(nameOf(identitiesOf(entries), entry.ref)),
-            isLinked ? [m.secretsStopSharingBody()] : SECRET_QUESTION_WORDS.forgetLines(there),
+            [
+              ...(isLinked
+                ? [m.secretsStopSharingBody()]
+                : SECRET_QUESTION_WORDS.forgetLines(there)),
+              ...holds,
+            ],
             {
               confirm: {
                 label: isLinked ? m.secretsStopSharing() : SECRET_QUESTION_WORDS.forget,
@@ -1219,7 +1293,7 @@ export class SecretsSettings {
         break;
       }
       case "ask-phone":
-        this.enrollments.ask(action.paired);
+        this.enrollments.ask(action.paired, askingViewLists(SIGNED_SECRET_UPKEEP));
         break;
       case "cancel-phone":
         this.enrollments.cancel(action.paired);
@@ -1232,7 +1306,7 @@ export class SecretsSettings {
         this.message = SECRET_COPY_WORDS.cleared;
         break;
       case "delete-history":
-        this.askInPlace(
+        this.offers.askInPlace(
           "delete-history",
           { kind: "history" },
           SECRET_QUESTION_WORDS.historyTitle,
@@ -1264,6 +1338,19 @@ export class SecretsSettings {
           action,
         );
         break;
+      case "always-on":
+        await this.alwaysOn(owner, action.ref, true);
+        break;
+      case "always-off": {
+        const entries = await owner.protected.metadata();
+        if (entries.some((entry) => entry.ref === action.ref && entry.discoverable))
+          await this.authorityChanges.offerAlwaysOff(
+            owner,
+            action.ref,
+            nameOf(identitiesOf(entries), action.ref),
+          );
+        break;
+      }
       case "save-rules": {
         const authority = owner.protected.authority();
         if (!authority) break;
@@ -1301,9 +1388,54 @@ export class SecretsSettings {
     return this.recovery.adoptStandby(files, replaceOwn);
   }
 
+  /**
+   * Sets one of the captain's own secrets to Always allowed (docs/secrets.md,
+   * "Always allowed"), via local confirmation or a signed offer: never while
+   * the administrator's policy turns the setting off, and only for a secret
+   * the crew can use. The caller has checked the window. `asksFirst` is a
+   * press on the secret's row, whose question states the risk before the
+   * system confirms; Add secret's form stated it when it was chosen there.
+   */
+  private async alwaysOn(owner: Owner, ref: string, asksFirst = false): Promise<boolean> {
+    if (this.options.alwaysOff?.()) {
+      this.message = m.settingsSecretsAlwaysPolicyOff();
+      return false;
+    }
+    // Refused here for every window that sends it, old or paired, as the owner refuses the write.
+    if (!owner.protected.widerApprovals) {
+      this.message = SAVED_DECISION_WORDS.unchanged;
+      return false;
+    }
+    const entries = await owner.protected.metadata();
+    if (!entries.some((entry) => entry.ref === ref && entry.discoverable)) return false;
+    const name = nameOf(identitiesOf(entries), ref);
+    const remote = askingView();
+    if (remote) {
+      this.authorityChanges.offerAlwaysOn(owner, ref, name, remote, entries);
+      return false;
+    }
+    if (asksFirst) {
+      // The answer runs every check again: the policy or the secret may change while it waits.
+      this.authorityChanges.askAlwaysOn(ref, name, async () => {
+        await this.alwaysOn(owner, ref);
+      });
+      return false;
+    }
+    const stored = await this.authorityChanges.alwaysOn(owner, ref, name, entries);
+    this.message = stored
+      ? m.settingsSecretsAlwaysOnSaved({ name })
+      : SAVED_DECISION_WORDS.unchanged;
+    return stored;
+  }
+
   /** What another window hears of an act only this computer's own window does. */
   private onlyThere(): string {
     return m.settingsSecretsOnlyThere({ mac: this.options.homeName?.() ?? HOME.the });
+  }
+
+  private async notGiven(secret: string, connection: string): Promise<void> {
+    const owner = await this.ready().catch(() => undefined);
+    if (owner) this.options.notGiven?.(await this.namesOf(owner, [secret]), connection);
   }
 
   /** The names Settings shows for these secrets, as one list for a feed line. */
@@ -1314,11 +1446,7 @@ export class SecretsSettings {
 
   /** A restore or start-over replaced the home: earlier offers no longer apply, and the next read reopens. */
   private homeReplaced(): void {
-    const groups = new Set(
-      [...this.offers.values()].filter((offer) => offer.place === "card").map((o) => o.group),
-    );
-    this.offers.clear();
-    this.questions.clear();
+    const groups = this.offers.voidAll();
     this.owner = undefined;
     for (const group of groups) {
       if (group.startsWith("ask-")) continue;
@@ -1347,7 +1475,7 @@ export class SecretsSettings {
 
   /** A computer that controls this one confirmed a setup there (`miko:secrets:enroll-confirm`). */
   confirmEnrollment(input: SecretEnrollConfirmInput): Promise<{ saved: boolean }> {
-    return this.enrollments.confirm(input.pass);
+    return this.enrollments.confirm(input.pass, input.proof);
   }
 
   decideRemotely(input: SecretDecisionInput): Promise<SecretDecision> {
@@ -1367,25 +1495,6 @@ export class SecretsSettings {
   }
 
   /**
-   * A click on a rows card is done: the rows it listed that no longer wait
-   * leave the card, and the card is drawn again with any still waiting, with
-   * the click's `message`, or taken down when none is.
-   */
-  private async settleCard(
-    owner: Owner,
-    card: string,
-    listed: readonly string[],
-    message?: string,
-  ): Promise<void> {
-    for (const one of listed)
-      if (owner.requests.status(one)?.state !== "waiting") this.useCards.ended(one);
-    if (this.useCards.on(card).some((one) => owner.requests.pending(one)))
-      await this.cardDrawing.drawCard(owner, card, message);
-    else this.options.withdraw(card, NO_LONGER_WAITING);
-    this.options.changed();
-  }
-
-  /**
    * A task closed (INF-7339's plan, piece 4): each use still waiting that only
    * closed tasks asked for ends, and every allowance the task held ends.
    * Every task's close reaches here, and each change signal means something
@@ -1395,7 +1504,8 @@ export class SecretsSettings {
   async taskClosed(task: string): Promise<void> {
     const owner = this.owner;
     if (!owner) return;
-    let ended = owner.protected.endTaskAllowance({ task });
+    // A close the save missed ends the allowance at the next start (`ready`).
+    let { ended } = await owner.protected.endTaskAllowance({ task });
     for (const receipt of owner.requests.receipts()) {
       if (receipt.state !== "waiting" || !this.requesters.names(receipt.request, task)) continue;
       const open = this.requesters
@@ -1409,154 +1519,35 @@ export class SecretsSettings {
     if (ended) this.options.changed();
   }
 
+  /** One question of the app's own on a host card, each answer run when the captain picks it. */
   offer(
     group: string,
     title: string,
     body: string,
-    actions: { label: string; run: () => Promise<void>; kind?: SecretUseAnswer }[],
-    taskId?: string,
-    card?: string,
+    actions: { label: string; run: () => Promise<void> }[],
   ): void {
-    for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
-    // A use card's pass names its answer, so a window on another computer
-    // answers it with that computer's own key (docs/secrets.md, "Remote decisions").
-    const offered = actions.map((action) => ({
-      ...action,
-      id: action.kind ? `${action.kind}:${randomUUID()}` : randomUUID(),
-    }));
-    for (const action of offered)
-      this.offers.set(action.id, {
-        group,
-        run: action.run,
-        place: "card",
-        ...(action.kind ? { kind: action.kind, again: () => this.options.raise(shown) } : {}),
-      });
-    const id = card ?? `card-secrets-${group}`;
-    // A use a task asked for is its crewmate's to talk over: a reply under
-    // the card reaches it, and the head names its task.
-    const asker = taskId ? this.options.taskTitle?.(taskId) : undefined;
-    const shown: Parameters<typeof this.options.raise>[0] = {
-      id,
-      title,
-      body,
-      meta: asker ?? FIRSTMATE_CARD_META,
-      ...(taskId ? { answeredBy: "crewmate" as const } : {}),
-      ...(taskId ? { taskId } : {}),
-      actions: offered.map((action, i) => ({
-        id: action.id,
-        label: action.label,
-        ...(i === 0
-          ? { default: true, variant: "primary" as const }
-          : { variant: "ghost" as const }),
-        effect: { kind: "host" as const, op: "secrets-decision" as const, arg: action.id },
-      })),
-    };
-    this.options.raise(shown);
+    this.offers.offer(group, title, body, actions);
   }
 
-  private askInPlace(
-    group: string,
-    about: Question["about"],
-    title: string,
-    lines: readonly string[],
-    answers: {
-      confirm: { label: string; run: Offer["run"] };
-      keep: string;
-      removal?: Question["removal"];
-      handedOff?: true;
-      grant?: true;
-      onKeep?: Offer["run"];
-    },
-    window = askingWindow(),
-  ): void {
-    if (!answers.handedOff) this.dropQuestion(window);
-    const scoped = window ? `${group}@${window}` : group;
-    for (const [id, offer] of this.offers) if (offer.group === scoped) this.offers.delete(id);
-    const confirm = randomUUID();
-    const keep = randomUUID();
-    this.offers.set(confirm, {
-      group: scoped,
-      run: answers.confirm.run,
-      place: "settings",
-      window,
-    });
-    this.offers.set(keep, {
-      group: scoped,
-      run: answers.onKeep ?? (async () => {}),
-      place: "settings",
-      window,
-    });
-    this.questions.set(window, {
-      group: scoped,
-      about,
-      title,
-      lines: [...lines],
-      confirm: { label: answers.confirm.label, pass: confirm },
-      keep: { label: answers.keep, pass: keep },
-      ...(answers.removal ? { removal: answers.removal } : {}),
-      ...(answers.handedOff ? { handedOff: true } : {}),
-      ...(answers.grant ? { grant: true } : {}),
-    });
-  }
-
-  private dropQuestion(window = askingWindow()): void {
-    const question = this.questions.get(window);
-    if (!question) return;
-    for (const [id, offer] of this.offers)
-      if (offer.group === question.group) this.offers.delete(id);
-    this.questions.delete(window);
-  }
-
-  /**
-   * Spends one pass, once: a host card's chrome answers a card, and the
-   * Settings page answers its own question (`place`). A stale pass after
-   * restart, one already spent, or one from the other place is inert.
-   */
-  async decide(
+  /** Spends one pass, once, in the place it was made for (`SecretOffers.decide`). */
+  decide(
     id: string,
     place: Offer["place"] = "card",
     proof?: RemoteDecision,
     answers?: readonly { name: string; values: readonly string[] }[],
   ): Promise<void> {
-    const offer = this.offers.get(id);
-    if (!offer || offer.place !== place) return;
-    // A question asked in one window never answers from another.
-    if (offer.window !== undefined && offer.window !== askingWindow()) return;
-    // An Allow pressed in a window on another computer needs that computer's
-    // own key and confirmation (`miko:secrets:decide`), never this computer's:
-    // the pass stays unspent and the use keeps waiting.
-    if (offer.kind && offer.kind !== "deny" && askingView()) {
-      // That window took the card down at its press. Drawing it anew would
-      // wait, and a decision taken meanwhile must not find its card back up.
-      offer.again?.();
-      return;
-    }
-    for (const [key, sibling] of this.offers)
-      if (sibling.group === offer.group) this.offers.delete(key);
-    if (this.questions.get(askingWindow())?.group === offer.group)
-      this.questions.delete(askingWindow());
-    this.message = null;
+    const offer = this.offers.passes.get(id);
     // An Allow closes its card before the person confirms it, so its uses are
     // marked until the answer is done, which can be when the program ends: a
-    // close before they start is told at the next start.
+    // close before they start is told at the next start. An Allow from another
+    // computer's window spends nothing here (`SecretOffers.decide`).
     const allows =
-      offer.kind && offer.kind !== "deny"
-        ? this.useCards
+      offer?.place === place && offer.kind && offer.kind !== "deny" && !askingView()
+        ? this.useOffers.cards
             .on(`card-secrets-${offer.group}`)
             .filter((request) => secretRowReading(answers, request) !== "unticked")
         : [];
-    const running = this.presses
-      .during(allows, () => offer.run(proof, answers))
-      .catch(() => {
-        this.message = SECRETS_WORDS.unavailable;
-      });
-    this.deciding.set(offer.group, running);
-    try {
-      await running;
-    } finally {
-      if (this.deciding.get(offer.group) === running) this.deciding.delete(offer.group);
-    }
-    this.options.changed();
+    return this.presses.during(allows, () => this.offers.decide(id, place, proof, answers));
   }
 
   /**
@@ -1588,18 +1579,27 @@ export class SecretsSettings {
         );
         this.track(owner, receipt, context.task);
         if (receipt.state === "waiting")
-          await this.cardDrawing.offerUse(
+          await this.useOffers.offerUse(
             owner,
             receipt.request,
             undefined,
-            this.cardDrawing.revisable(owner, receipt.request, context.task),
+            this.useOffers.revisable(owner, receipt.request, context.task),
           );
-        return receipt;
+        // Described only until the use ends; its receipt then counts what was removed.
+        const use = owner.protected.describe(receipt.request);
+        const allowedBy = owner.requests.allowedBy(receipt.request);
+        const answer = allowedBy ? { ...receipt, allowedBy } : receipt;
+        return use && use.allowance === undefined && !allowedBy && runsFromPrivateCopy(use.facts)
+          ? { ...answer, privateCopy: true as const }
+          : answer;
       },
       status: async (request: string) => (await this.ready())?.requests.status(request),
       ask: (input: SecretAskInput) => this.askToKeep(context.task, input),
       cancelAsk: (id: string) => this.cancelAsk(context.task, id),
       askStatus: (id: string) => this.asks.askStatus(context.task, id),
+      give: (input) => this.gives.ask(context.task, input),
+      giveStatus: (id) => this.gives.status(context.task, id),
+      cancelGive: (id) => this.gives.cancel(context.task, id),
       cancel: async (request: string) => {
         const owner = await this.ready();
         // The caller receives its cancellation directly; other requesters still need the result.
@@ -1635,7 +1635,8 @@ export class SecretsSettings {
 
   /**
    * A task's ask to keep a secret from a computer that runs work, or its
-   * withdrawal (docs/secrets.md, "Asking to keep a secret"): the same ask as
+   * withdrawal (docs/secrets.md, "Asking to keep a secret"), and its gives
+   * ("Handing a kept secret to a connection"): the same ask as
    * one from here, keyed by the task, raised on this computer's own card. The
    * task is the work route's own, never the request's words, and whether the
    * captain kept it reaches that task's inbox once.
@@ -1643,14 +1644,25 @@ export class SecretsSettings {
   async askElsewhere(task: string, input: PlacedSecretAskInput): Promise<PlacedSecretAskAnswer> {
     if (input.op === "cancel") return { withdrawn: this.cancelAsk(task, input.id) };
     if (input.op === "status") return { status: this.asks.askStatus(task, input.id) ?? null };
+    if (input.op === "give") {
+      const { op: _op, ...give } = input;
+      return { give: await this.gives.ask(task, give) };
+    }
+    if (input.op === "give-status")
+      return { giveStatus: this.gives.status(task, input.id) ?? null };
+    if (input.op === "give-cancel") return { withdrawn: await this.gives.cancel(task, input.id) };
     const { op: _op, ...ask } = input;
     return { ask: await this.askToKeep(task, ask) };
   }
 
   firstMateAsks() {
     return {
+      restartLocked: () => !!this.lockedStart,
       ask: (input: SecretAskInput) => this.askToKeep(null, input),
       cancel: (id: string) => this.cancelAsk(null, id),
+      give: (input: SecretGiveRequest) => this.gives.ask(null, input),
+      cancelGive: (id: string) => this.gives.cancel(null, id),
+      giveCard: (id: string) => this.gives.card(id),
     };
   }
 
@@ -1731,7 +1743,7 @@ export class SecretsSettings {
     return this.appServices.takeBrokerResult(request);
   }
 
-  use(input: BrokeredUse): Promise<{ state: UseState; result?: unknown }> {
+  use(input: BrokeredUse): Promise<{ state: UseState; result?: unknown; why?: KeyUnavailable }> {
     return this.appServices.use(input);
   }
 

@@ -1,7 +1,9 @@
 import type { AutomationList, AutomationRule } from "@shared/automation";
+import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
+import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
-import type { ForgesView } from "@shared/forges";
-import { formatList } from "@shared/i18n/format";
+import type { ForgeSignInView, ForgesView } from "@shared/forges";
+import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -12,8 +14,8 @@ import {
   INTEGRATIONS_WORDS,
   type IntegrationKind,
   type IntegrationMcpAdd,
-  type IntegrationNotice,
   type IntegrationPlacesView,
+  type IntegrationRule,
   type IntegrationSettingsPatch,
   type IntegrationSignInConsent,
   type IntegrationsView,
@@ -26,37 +28,46 @@ import {
 import { MOLLIE_MCP_ADDRESS, MOLLIE_NAME, showsMollieChip } from "@shared/mollie";
 import { OUTLOOK_NAME, outlookRevokePage, parseOutlookRuns } from "@shared/outlook";
 import { RENTMAN_MCP_ADDRESS, RENTMAN_NAME, showsRentmanChip } from "@shared/rentman";
+import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import type { ThisMac } from "@shared/thisMac";
-import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
+import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME, X_OFFERED } from "@shared/x";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { ChipLead } from "../accounts/BrandMark";
+import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName } from "../devices/useFirstMatePlace";
-import {
-  googleUpdateThereWords,
-  isView,
-  RETURN_PASTE_WORDS,
-  type ViewMac,
-} from "../devices/viewWords";
+import { googleUpdateThereWords, isView } from "../devices/viewWords";
+import { AccountRemoval, projectsUsing } from "./AccountRemoval";
 import { CommitsAs } from "./CommitsAs";
 import { ComputerGroup } from "./ComputerGroup";
 import { landOnForge } from "./forgeLanding";
+import { IntegrationActions, pressKey } from "./IntegrationActions";
+import { InboxDeleteRow, InboxSection } from "./IntegrationInbox";
+import { IntegrationKeys } from "./IntegrationKeys";
 import { IntegrationRow, type IntegrationRowPlace } from "./IntegrationRow";
+import { IntegrationNoticeAside, ReturnPaste } from "./IntegrationSignInAsides";
 import { splitIntegrations } from "./integrationSplit";
 import "./integrations.css";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { BankSetup } from "./BankSetup";
 import { ClickUpChip, ClickUpSetup, useClickUpSetup } from "./ClickUpSetup";
 import { DeviceForgeRows } from "./DeviceForgeRows";
+import { DiscordRowDetail, DiscordSetup } from "./DiscordSetup";
 import { EboekhoudenChip, EboekhoudenForm } from "./EboekhoudenSetup";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
-import { InboxDeleteRow, InboxSection } from "./InboxSection";
-import { IntegrationActions } from "./IntegrationActions";
-import { IntegrationKeys } from "./IntegrationKeys";
-import { IntegrationNoticeAside } from "./IntegrationNoticeAside";
+import {
+  GOOGLE_ADD,
+  type GoogleAt,
+  GoogleOtherAccount,
+  GoogleRemoveConfirm,
+  needsSetup,
+  useGoogleAim,
+} from "./GoogleRowAsides";
 import { IntegrationRename } from "./IntegrationRename";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
 import { OnePasswordSetup } from "./OnePasswordSetup";
@@ -67,6 +78,7 @@ import { PrivateSitesSection } from "./PrivateSitesSection";
 import { SlackSetup } from "./SlackSetup";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 import { useEboekhoudenForm } from "./useEboekhoudenForm";
+import { XSetup } from "./XSetup";
 import "../accounts/connectChips.css";
 import "./forges.css";
 
@@ -114,6 +126,7 @@ const EMPTY: IntegrationsView = { integrations: [], addable: [] };
 const NO_FORGES: ForgesView = { signIns: [], hosts: [], flow: null, ended: null };
 
 const NO_PLACES: IntegrationPlacesView = { places: [], tasks: [] };
+const NO_PRESSES: ReadonlyMap<string, IntegrationRule> = new Map();
 
 export function IntegrationsTab(
   props: { initialView?: IntegrationsView; thisMac?: ThisMac | null } = {},
@@ -124,6 +137,14 @@ export function IntegrationsTab(
   const [forges, setForges] = useState<ForgesView>(NO_FORGES);
   const [loaded, setLoaded] = useState(props.initialView !== undefined);
   const [open, setOpen] = useState<string | null>(null);
+  /**
+   * The row whose Use on picker is open (docs/integrations.md, "Use on"),
+   * and the row just added, whose picker opens once if its service already
+   * had a connection.
+   */
+  const [useOnOpen, setUseOnOpen] = useState<string | null>(null);
+  const [askUseOn, setAskUseOn] = useState<string | null>(null);
+  const useOnProjects = useUseOnProjects();
   const [editing, setEditing] = useState<{ id: string; trigger: HTMLButtonElement } | null>(null);
   const [renaming, setRenaming] = useState<{ id: string; trigger: HTMLButtonElement } | null>(null);
   const [starting, setStarting] = useState(false);
@@ -131,6 +152,8 @@ export function IntegrationsTab(
   const addChip = useRef<HTMLButtonElement>(null);
   const slackChip = useRef<HTMLButtonElement>(null);
   const outlookChip = useRef<HTMLButtonElement>(null);
+  const xChip = useRef<HTMLButtonElement>(null);
+  const discordChip = useRef<HTMLButtonElement>(null);
   /** What the MCP form opens with - a pick, or a card's server - and whether it connects at once. */
   const [mcpPreset, setMcpPreset] = useState<{ server: IntegrationMcpAdd; go: boolean } | null>(
     null,
@@ -146,6 +169,17 @@ export function IntegrationsTab(
   );
   /** 1Password service-account setup or token replacement form. */
   const [onePasswordSetup, setOnePasswordSetup] = useState<"connect" | "replace" | null>(null);
+  /** X's setup, in the form's place as Slack's is (docs/integrations.md, "X"). */
+  const [xSetup, setXSetup] = useState<{ name?: string } | null>(null);
+  /**
+   * Discord's setup, in the form's place as X's is (docs/integrations.md,
+   * "Discord"), with the row it connected once Connect went through.
+   */
+  const [discordSetup, setDiscordSetup] = useState<{ connected?: string } | null>(null);
+  /** A Discord row was removed here: its token works until the person resets it in Discord. */
+  const [discordRemoved, setDiscordRemoved] = useState(false);
+  /** An X row was removed here: X keeps the app's access until the person removes it there. */
+  const [xRemoved, setXRemoved] = useState(false);
   /**
    * Where an MCP server's sign-in waits for the browser: the form that
    * connected, by its key and the server's name, or the row signing in
@@ -166,9 +200,19 @@ export function IntegrationsTab(
   /** Read-only Bank setup/linking is open, or renewing an existing bank row by id. */
   const [bankOpen, setBankOpen] = useState<string | true | null>(null);
   const bankChip = useRef<HTMLButtonElement>(null);
+  const google = useGoogleAim(view);
+  const { googleAt, aimedGoogle, aimGoogle, removing, setRemoving, returnRow } = google;
+  const { setReturnRow, googleRows, googleAddClient, googleClient, googleRowAt } = google;
+  const { googleAdd, googleHere, inFoot } = google;
   const hostSignIn = useForgeHostSignIn();
   const clickup = useClickUpSetup(loaded, setView);
   const pending = useShellStore((s) => s.pendingForgeSignIn);
+  /** Remove asked of one of several accounts on a host that projects use. */
+  const [forgeRemoving, setForgeRemoving] = useState<{
+    id: string;
+    account: ForgeSignInView;
+    projects: RepoView[];
+  } | null>(null);
   // The words from outside this build keeps for a while, deleted in the Data section below.
   const [kept, setKept] = useState<readonly KeptOutsideData[]>([]);
   // The rules on the inbox, so its box says whether one tells the first mate; null until read.
@@ -178,6 +222,9 @@ export function IntegrationsTab(
   // Always allow here's places and open tasks' yeses, read again after every change of the
   // connections, since a rule change, Off or a replaced connection ends places.
   const [places, setPlaces] = useState<IntegrationPlacesView>(NO_PLACES);
+  // The rule each pressed button shows until the core answers its newest press, and that press's number.
+  const [pressed, setPressed] = useState(NO_PRESSES);
+  const presses = useRef(new Map<string, number>());
   const connections = view.integrations;
   useEffect(() => {
     if (!loaded) return;
@@ -237,8 +284,11 @@ export function IntegrationsTab(
     [],
   );
 
+  // Read again as rows come and go: a kind's own label shows only while a row fences under it (X's).
+  const rowIds = view.integrations.map((row) => row.id).join(" ");
   useEffect(() => {
     let live = true;
+    void rowIds;
     void window.mikocrew.retention
       .scope()
       .then(({ kept }) => {
@@ -248,13 +298,14 @@ export function IntegrationsTab(
     return () => {
       live = false;
     };
-  }, []);
+  }, [rowIds]);
 
-  const signIn = useCallback(() => {
+  // A row's own account signs in again under its own key; Add GitHub signs in another.
+  const signIn = useCallback((target: string = INTEGRATIONS_SIGN_IN_HOST) => {
     setError(null);
     setStarting(true);
     void window.mikocrew.forges
-      .signIn(INTEGRATIONS_SIGN_IN_HOST)
+      .signIn(target)
       .catch(() => undefined)
       .finally(() => setStarting(false));
   }, []);
@@ -266,14 +317,16 @@ export function IntegrationsTab(
       const run = ++browserRun.current;
       setError(null);
       setBrowser(kind);
+      const target = kind === "google" ? aimedGoogle().target : undefined;
       window.mikocrew.integrations
-        .signIn(kind, consent)
+        .signIn(kind, consent, target)
         .then(({ id, view: next }) => {
           if (browserRun.current !== run) return;
           setBrowser(null);
           setView(next);
           setEditing(null);
           setOpen(id);
+          setAskUseOn(id);
         })
         .catch((caught: unknown) => {
           if (browserRun.current !== run) return;
@@ -281,7 +334,7 @@ export function IntegrationsTab(
           setError(caught instanceof Error ? caught.message : String(caught));
         });
     },
-    [],
+    [aimedGoogle],
   );
   // A kind with a notice shows it first (INF-949): its page opens only on
   // the notice's accept, and Cancel, or leaving the tab, asks nothing.
@@ -309,7 +362,9 @@ export function IntegrationsTab(
     setNotice(null);
     // Keeping a client replaces the control that opened its setup: the Set up
     // Google chip by the sign-in chip, a row's Set up again by its next step.
-    const row = view.integrations.find((integration) => integration.kind === notice);
+    const row = view.integrations.find((integration) =>
+      notice === "google" ? integration.id === aimedGoogle().place : integration.kind === notice,
+    );
     const back = noticeFrom.current?.isConnected
       ? noticeFrom.current
       : row
@@ -320,14 +375,6 @@ export function IntegrationsTab(
         : document.querySelector<HTMLElement>(`[data-forge-chip="${notice}"]`);
     back?.focus();
   };
-  // Google signs in only as the person's own client: with none kept, or one
-  // Google refused, its sign-in is the setup, which goes on to the notice.
-  const googleClient =
-    view.integrations.find((row) => row.kind === "google")?.client ??
-    view.addable.find((entry) => entry.kind === "google")?.client;
-  const googleNeedsSetup =
-    googleClient !== undefined &&
-    ((!googleClient.kept && !googleClient.runClient) || googleClient.refused !== undefined);
   const openSetup = useCallback(() => {
     setError(null);
     setNotice(null);
@@ -336,11 +383,17 @@ export function IntegrationsTab(
     setSetup(true);
   }, []);
   const beginSignIn = useCallback(
-    (kind: IntegrationKind) => {
-      if (kind === "google" && googleNeedsSetup) openSetup();
+    (kind: IntegrationKind, at?: GoogleAt) => {
+      if (kind === "google" && at) aimGoogle(at);
+      const place = aimedGoogle().place;
+      const client =
+        place === null
+          ? view.addable.find((entry) => entry.kind === "google")?.client
+          : view.integrations.find((row) => row.id === place)?.client;
+      if (kind === "google" && needsSetup(client)) openSetup();
       else startBrowserSignIn(kind);
     },
-    [googleNeedsSetup, openSetup, startBrowserSignIn],
+    [view, aimedGoogle, aimGoogle, openSetup, startBrowserSignIn],
   );
   const cancelSetup = () => {
     setSetup(false);
@@ -378,6 +431,8 @@ export function IntegrationsTab(
     setOutlookSetup(null);
     setOutlookRemoved(null);
     setOnePasswordSetup(null);
+    setXSetup(null);
+    setDiscordSetup(null);
     setAdding(true);
   }, []);
   // Slack's setup opens in the form's place, with the form's own wait.
@@ -396,6 +451,17 @@ export function IntegrationsTab(
     },
     [openMcpForm],
   );
+  const openXSetup = useCallback(
+    (asked: { name?: string }) => {
+      openMcpForm(null);
+      setXSetup(asked);
+    },
+    [openMcpForm],
+  );
+  const openDiscordSetup = useCallback(() => {
+    openMcpForm(null);
+    setDiscordSetup({});
+  }, [openMcpForm]);
   // A signed-out MCP server signs in again in the browser; its row waits meanwhile.
   const mcpSignInAgain = (id: string) => {
     setError(null);
@@ -443,12 +509,41 @@ export function IntegrationsTab(
     setAdding(false);
     setEditing(null);
     setOpen(id);
+    setAskUseOn(id);
   };
+  // A second account of a service asks once where to use it, as a new AI account does.
+  useEffect(() => {
+    if (askUseOn === null) return;
+    const added = view.integrations.find((integration) => integration.id === askUseOn);
+    if (!added) return;
+    setAskUseOn(null);
+    if (added.several && added.takesUseOn) setUseOnOpen(added.id);
+  }, [askUseOn, view.integrations]);
   const formCancel = () => {
     setAdding(false);
-    (outlookSetup ? outlookChip : slackSetup ? slackChip : addChip).current?.focus();
+    (outlookSetup
+      ? outlookChip
+      : slackSetup
+        ? slackChip
+        : xSetup
+          ? xChip
+          : discordSetup
+            ? discordChip
+            : addChip
+    ).current?.focus();
   };
 
+  // A card's Discord (`settingsItem` "discord") opens Discord's setup; nothing starts before Connect.
+  const discordArrival = useShellStore((s) =>
+    s.settingsItem?.section === "integrations" && /^discord(\?|$)/.test(s.settingsItem.item)
+      ? s.settingsItem.item
+      : null,
+  );
+  useEffect(() => {
+    if (!discordArrival || !loaded) return;
+    useShellStore.getState().clearSettingsItem();
+    openDiscordSetup();
+  }, [discordArrival, loaded, openDiscordSetup]);
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
   // filled in; connecting stays the captain's press.
   const mcpArrival = useShellStore((s) =>
@@ -516,27 +611,44 @@ export function IntegrationsTab(
     const name = new URLSearchParams(outlookArrival.slice("outlook".length)).get("name");
     openOutlookSetup(name ? { name } : {});
   }, [outlookArrival, loaded, openOutlookSetup]);
+  // A card's X (`settingsItem` "x?name=…") opens X's setup; nothing starts before Connect.
+  const xArrival = useShellStore((s) =>
+    s.settingsItem?.section === "integrations" && /^x(\?|$)/.test(s.settingsItem.item)
+      ? s.settingsItem.item
+      : null,
+  );
+  useEffect(() => {
+    if (!xArrival || !loaded) return;
+    useShellStore.getState().clearSettingsItem();
+    if (!X_OFFERED) return;
+    const name = new URLSearchParams(xArrival.slice("x".length)).get("name");
+    openXSetup(name ? { name } : {});
+  }, [xArrival, loaded, openXSetup]);
 
   // A card's "Sign in to GitHub" lands here with the sign-in to start, so
   // the code is on screen when the tab opens; a card's Google sign-in opens
   // Google's notice, or its setup while no client of the person's is kept,
   // and the notice's accept opens Google's page.
   useEffect(() => {
-    if (!loaded || (pending !== "github.com" && pending !== "google")) return;
-    if (pending === INTEGRATIONS_SIGN_IN_HOST) {
+    const github = pending ? hostOfSignInKey(pending) === INTEGRATIONS_SIGN_IN_HOST : false;
+    if (!loaded || (!github && pending !== "google")) return;
+    if (github && pending) {
       useShellStore.getState().clearPendingForgeSignIn();
       landOnForge({ host: INTEGRATIONS_SIGN_IN_HOST });
       // A sign-in through GitHub CLI is signed in again in GitHub CLI; its row says so.
-      const github = forges.signIns.find((row) => row.host === INTEGRATIONS_SIGN_IN_HOST);
-      if (github?.way !== "cli") signIn();
+      // A card for one of several accounts names its key, which signs that account in again.
+      const row = forges.signIns.find((entry) => (entry.key ?? entry.host) === pending);
+      if (row?.way !== "cli") signIn(pending);
       return;
     }
     useShellStore.getState().clearPendingForgeSignIn();
     const kind =
       view.addable.find((entry) => entry.kind === pending)?.kind ??
       view.integrations.find((row) => row.kind === pending)?.kind;
-    if (kind) beginSignIn(kind);
-  }, [pending, loaded, signIn, view, forges, beginSignIn]);
+    // A card's Google sign-in names no account: the first row, or the next account with none.
+    const first = view.integrations.find((row) => row.kind === "google");
+    if (kind) beginSignIn(kind, kind === "google" && first ? googleRowAt(first.id) : GOOGLE_ADD);
+  }, [pending, loaded, signIn, view, forges, beginSignIn, googleRowAt]);
 
   // The inbox has nothing to wait for: it is on when the answer comes back.
   const turnOnInbox = () => {
@@ -558,11 +670,78 @@ export function IntegrationsTab(
   };
   const configure = (id: string, patch: IntegrationSettingsPatch) =>
     change(() => window.mikocrew.integrations.configure(id, patch));
-  const googleRow = view.integrations.find((integration) => integration.kind === "google");
+  // A rule press shows at once: the core builds every connection's whole view for
+  // each change, which on a server of hundreds of actions takes a moment.
+  const pressRule = (integration: IntegrationView, action: string, allowed: boolean) => {
+    const key = pressKey(integration.id, action);
+    const press = (presses.current.get(key) ?? 0) + 1;
+    presses.current.set(key, press);
+    setPressed((now) => new Map(now).set(key, allowed ? "allow" : "ask"));
+    // Only the newest press of a button hands it back to the view's rule, so an
+    // earlier answer never flips it back while a later press is on its way.
+    const settled = () => {
+      if (presses.current.get(key) !== press) return;
+      presses.current.delete(key);
+      setPressed((now) => {
+        const next = new Map(now);
+        next.delete(key);
+        return next;
+      });
+    };
+    setError(null);
+    window.mikocrew.integrations
+      .rule(
+        integration.id,
+        action,
+        allowed,
+        // An action's own consent token where it has one (Mollie), else the server's command revision.
+        integration.actions.find((entry) => entry.name === action)?.tool ??
+          integration.runsRevision,
+      )
+      .then((next) => {
+        setView(next);
+        settled();
+      })
+      .catch((caught: unknown) => {
+        settled();
+        setError(caught instanceof Error ? caught.message : String(caught));
+      });
+  };
+  // One return check, for the Google row whose step was pressed last.
+  const googleRow = googleRows.find((row) => row.id === returnRow) ?? googleRows[0];
   const googleState = googleRow && googleClientState(googleRow.client, googleRow.health);
   const googleReturn = useGoogleReturnCheck(googleState, async () => {
     if (googleRow) setView(await window.mikocrew.integrations.check(googleRow.id));
   });
+  const answerOther = (add: boolean) =>
+    change(async () => {
+      const { id, view: next } = await window.mikocrew.integrations.answerOtherAccount(
+        "google",
+        add,
+      );
+      if (id) setOpen(id);
+      return next;
+    });
+  const remove = (integration: IntegrationView) => {
+    setRemoving(null);
+    if (renaming?.id === integration.id) setRenaming(null);
+    const outlookConfig =
+      integration.kind === "mcp" ? parseOutlookRuns(integration.runs) : undefined;
+    if (integration.kind === "mcp" && integration.runs && isXAddress(integration.runs))
+      setXRemoved(true);
+    if (integration.kind === "discord") setDiscordRemoved(true);
+    change(() =>
+      window.mikocrew.integrations.remove(integration.id).then((next) => {
+        if (outlookConfig) {
+          setOutlookRemoved({
+            name: integration.name,
+            revokeUrl: outlookRevokePage(outlookConfig.mailboxType),
+          });
+        }
+        return next;
+      }),
+    );
+  };
 
   const github = forges.signIns.find((row) => row.host === INTEGRATIONS_SIGN_IN_HOST);
   const flowHere = (forges.flow ?? forges.ended)?.host === INTEGRATIONS_SIGN_IN_HOST;
@@ -572,7 +751,7 @@ export function IntegrationsTab(
         ...forges,
         hosts: [{ host: INTEGRATIONS_SIGN_IN_HOST, name: "GitHub" }, ...forges.hosts],
       }}
-      onRetry={signIn}
+      onRetry={() => signIn()}
       githubCli={forges.githubCli === true}
     />
   );
@@ -630,6 +809,7 @@ export function IntegrationsTab(
   const setupAside = setup && (
     <GoogleClientSetup
       refused={googleClient?.refused !== undefined}
+      {...(googleAt.target ? { target: googleAt.target } : {})}
       onKept={setupKept}
       onCancel={cancelSetup}
     />
@@ -643,11 +823,26 @@ export function IntegrationsTab(
   const githubAddable = view.addable.find((entry) => entry.kind === "github");
 
   const connectionBlock = (integration: IntegrationView, place: IntegrationRowPlace) => {
-    const client = integration.kind === "google" ? googleState : undefined;
-    const forge =
-      integration.host || integration.kind === "github"
-        ? forges.signIns.find((row) => row.host === (integration.host ?? INTEGRATIONS_SIGN_IN_HOST))
+    const client =
+      integration.kind === "google"
+        ? googleClientState(integration.client, integration.health)
         : undefined;
+    const returning = client !== undefined && integration.id === googleRow?.id;
+    const other =
+      integration.kind === "google" && view.otherAccount?.connection === integration.id
+        ? view.otherAccount
+        : undefined;
+    // One row per account: a host with several names each row's account by its login.
+    const forgeHost =
+      integration.host || integration.kind === "github"
+        ? (integration.host ?? INTEGRATIONS_SIGN_IN_HOST)
+        : undefined;
+    const onHost = forges.signIns.filter((row) => row.host === forgeHost);
+    const forge =
+      onHost.length > 1
+        ? (onHost.find((row) => row.login !== null && row.login === integration.account) ??
+          onHost.find((row) => (row.key ?? row.host) === forgeHost))
+        : onHost[0];
     return (
       <div key={integration.id} {...(forge ? { "data-forge-block": "" } : {})}>
         <IntegrationRow
@@ -657,22 +852,26 @@ export function IntegrationsTab(
           onClient={
             (client?.next === "open" || client?.next === "turn-on") && client.link
               ? () => {
-                  googleReturn.pressed();
+                  setReturnRow(integration.id);
+                  googleReturn.pressed(client);
                   void window.mikocrew.app.openExternal(client.link ?? "");
                 }
               : client?.next === "sign-in-again"
-                ? () => beginSignIn(integration.kind)
-                : openSetup
+                ? () => beginSignIn(integration.kind, googleRowAt(integration.id))
+                : () => {
+                    aimGoogle(googleRowAt(integration.id));
+                    openSetup();
+                  }
           }
           way={forge?.way}
-          clientChecking={client !== undefined && googleReturn.checking}
+          clientChecking={returning && googleReturn.checking}
           open={open === integration.id}
           busy={
             integration.kind === "github"
               ? starting
               : integration.kind === "mcp"
                 ? mcpWait === integration.id
-                : browser === integration.kind
+                : browser === integration.kind && googleHere(integration.kind, integration.id)
           }
           onToggle={() => {
             setEditing(null);
@@ -694,7 +893,7 @@ export function IntegrationsTab(
           }
           onSignIn={
             integration.kind === "github"
-              ? signIn
+              ? () => signIn(forge?.key ?? INTEGRATIONS_SIGN_IN_HOST)
               : integration.kind === "mcp"
                 ? () => mcpSignInAgain(integration.id)
                 : integration.kind === "bank"
@@ -706,29 +905,104 @@ export function IntegrationsTab(
                     ? () => clickup.setOpen(integration.id)
                     : integration.kind === "eboekhouden"
                       ? () => eboekhouden.replace(integration.id)
-                      : integration.host
-                        ? () => hostSignIn.connect(integration.host ?? "")
-                        : () => beginSignIn(integration.kind)
+                      : integration.kind === "discord"
+                        ? // A bot signs in again with a new token, pasted in the field under its row.
+                          () =>
+                            document
+                              .querySelector<HTMLInputElement>(
+                                `[data-integration-discord-new-token="${CSS.escape(integration.id)}"]`,
+                              )
+                              ?.focus()
+                        : integration.host
+                          ? () => hostSignIn.connect(integration.host ?? "")
+                          : () =>
+                              beginSignIn(
+                                integration.kind,
+                                integration.kind === "google"
+                                  ? googleRowAt(integration.id)
+                                  : undefined,
+                              )
           }
           onCheck={() => change(() => window.mikocrew.integrations.check(integration.id))}
           onPause={(paused) => configure(integration.id, { paused })}
           onRemove={() => {
-            if (renaming?.id === integration.id) setRenaming(null);
-            const outlookConfig =
-              integration.kind === "mcp" ? parseOutlookRuns(integration.runs) : undefined;
-            change(() =>
-              window.mikocrew.integrations.remove(integration.id).then((next) => {
-                if (outlookConfig) {
-                  setOutlookRemoved({
-                    name: integration.name,
-                    revokeUrl: outlookRevokePage(outlookConfig.mailboxType),
-                  });
-                }
-                return next;
-              }),
-            );
+            // Removing a Google account deletes the Google content read through every one, so
+            // with another Google row standing the remove waits for its confirm.
+            if (integration.kind === "google" && googleRows.length > 1) {
+              setRemoving(integration.id);
+              return;
+            }
+            // One of several code-host accounts that projects use asks first where they go.
+            if (forge && onHost.length > 1 && forge.projects > 0) {
+              void window.mikocrew.repos
+                .list()
+                .then((repos) => {
+                  const using = projectsUsing(forge, repos);
+                  if (using.length === 0) remove(integration);
+                  else setForgeRemoving({ id: integration.id, account: forge, projects: using });
+                })
+                .catch((caught: unknown) =>
+                  setError(caught instanceof Error ? caught.message : String(caught)),
+                );
+              return;
+            }
+            remove(integration);
           }}
+          useOn={
+            integration.takesUseOn
+              ? {
+                  projects: choicesForUseOn(useOnProjects, integration.useOn),
+                  onOpen: () => setUseOnOpen(integration.id),
+                }
+              : undefined
+          }
         />
+        {useOnOpen === integration.id && integration.takesUseOn && (
+          <UseOnPanel
+            account={integration.name}
+            useOn={integration.useOn}
+            offer={{
+              projects: choicesForUseOn(useOnProjects, integration.useOn),
+              // The write's own refusal rejects, so the picker stays open with its words.
+              onSave: (projects) =>
+                window.mikocrew.integrations
+                  .configure(integration.id, { useOn: projects })
+                  .then(setView),
+            }}
+            onClose={() => setUseOnOpen(null)}
+          />
+        )}
+        {forgeRemoving?.id === integration.id && forge && (
+          <AccountRemoval
+            account={forgeRemoving.account}
+            others={onHost.filter(
+              (row): row is typeof row & { user: string } =>
+                !!row.user && row.user !== forgeRemoving.account.user,
+            )}
+            projects={forgeRemoving.projects}
+            onDone={() => {
+              setForgeRemoving(null);
+              remove(integration);
+            }}
+            onCancel={() => setForgeRemoving(null)}
+          />
+        )}
+        {integration.kind === "discord" && (
+          <DiscordRowDetail integration={integration} onView={setView} />
+        )}
+        {integration.outOfCredits && (
+          <p className="fm-integrations-renamed" data-integration-out-of-credits={integration.id}>
+            {m.integrationsXOutOfCredits()}{" "}
+            <Button
+              variant="ghost"
+              size="sm"
+              data-integration-x-billing={integration.id}
+              onClick={() => void window.mikocrew.app.openExternal(X_CONSOLE_PAGE)}
+            >
+              {m.integrationsXSetupOpenPage()}
+            </Button>
+          </p>
+        )}
         {(integration.held || integration.blocked) && (
           <p className="fm-integrations-renamed" data-integration-held={integration.id}>
             {!integration.blocked
@@ -745,7 +1019,7 @@ export function IntegrationsTab(
         )}
         {client && (
           <p className="fm-integrations-renamed" data-integration-client-detail={integration.id}>
-            {googleReturn.detail ?? client.detail}
+            {(returning ? googleReturn.detail : undefined) ?? client.detail}
           </p>
         )}
         {integration.kind === "google" && (
@@ -755,7 +1029,7 @@ export function IntegrationsTab(
             aria-live="polite"
             data-integration-client-cleared={integration.id}
           >
-            {googleReturn.cleared}
+            {returning ? googleReturn.cleared : ""}
           </p>
         )}
         {integration.kind === "clickup" && clickup.open === integration.id && (
@@ -792,6 +1066,16 @@ export function IntegrationsTab(
             }}
             onCancel={() => setBankOpen(null)}
           />
+        )}
+        {removing === integration.id && (
+          <GoogleRemoveConfirm
+            integration={integration}
+            onRemove={() => remove(integration)}
+            onCancel={() => setRemoving(null)}
+          />
+        )}
+        {other && (
+          <GoogleOtherAccount integration={integration} other={other} onAnswer={answerOther} />
         )}
         {open === integration.id &&
           editing?.id === integration.id &&
@@ -856,7 +1140,7 @@ export function IntegrationsTab(
                     data-onepassword-warn-multi=""
                   >
                     {m.integrationsOnePasswordWarnMultiVault({
-                      count: String(integration.onepassword.vaults.length),
+                      count: formatNumber(integration.onepassword.vaults.length),
                     })}
                   </p>
                 )}
@@ -912,14 +1196,8 @@ export function IntegrationsTab(
                   setError(caught instanceof Error ? caught.message : String(caught)),
                 );
             }}
-            onRule={(name, allowed) => {
-              const expected =
-                integration.actions.find((action) => action.name === name)?.tool ??
-                integration.runsRevision;
-              change(() =>
-                window.mikocrew.integrations.rule(integration.id, name, allowed, expected),
-              );
-            }}
+            pressed={pressed}
+            onRule={(name, allowed) => pressRule(integration, name, allowed)}
             onRules={
               integrationGroupsSettable(thisMac)
                 ? (choice) =>
@@ -933,7 +1211,23 @@ export function IntegrationsTab(
                 ...(tool ? { actionTools: { [name]: tool } } : {}),
               });
             }}
+            onGroupRule={(effect, allowed) => {
+              setError(null);
+              return window.mikocrew.integrations
+                .groupRule(integration.id, effect, allowed, integration.runsRevision)
+                .then(setView)
+                .catch((caught: unknown) => {
+                  setError(caught instanceof Error ? caught.message : String(caught));
+                  throw caught;
+                });
+            }}
           />
+        )}
+        {open === integration.id && forge?.way === "cli" && (
+          // The app's git keeps its own sign-ins from crewmates; GitHub CLI's stays readable to them.
+          <p className="fm-integrations-runs" data-integration-cli-reach={integration.id}>
+            {m.settingsIntegrationsCliCrewReach()}
+          </p>
         )}
         {open === integration.id &&
           integration.kind === "mcp" &&
@@ -955,9 +1249,9 @@ export function IntegrationsTab(
         {forge && <CommitsAs connection={forge} hostName={integration.name} where={homeWhere} />}
         {integration.host && hostSignIn.asideFor(integration.host)}
         {integration.kind === "github" && aside}
-        {integration.kind === "google" && setupAside}
-        {notice === integration.kind && noticeAside}
-        {browser === integration.kind && browserAside}
+        {integration.kind === "google" && googleAt.place === integration.id && setupAside}
+        {notice === integration.kind && googleHere(notice, integration.id) && noticeAside}
+        {browser === integration.kind && googleHere(browser, integration.id) && browserAside}
         {mcpWait === integration.id && mcpSignInWait && (
           <div className="fm-connect-aside fm-forges-aside">{mcpSignInWait}</div>
         )}
@@ -977,7 +1271,7 @@ export function IntegrationsTab(
               <HostChip
                 host={{ host: INTEGRATIONS_SIGN_IN_HOST, name: githubAddable.name }}
                 busy={starting || forges.flow?.host === INTEGRATIONS_SIGN_IN_HOST}
-                onConnect={signIn}
+                onConnect={() => signIn()}
               />
             </span>
           )}
@@ -991,24 +1285,30 @@ export function IntegrationsTab(
 
   const connectionKinds = view.addable.filter(
     (entry) =>
-      !isServerIntegration(entry.kind) && entry.kind !== "inbox" && entry.kind !== "github",
+      !isServerIntegration(entry.kind) &&
+      entry.kind !== "inbox" &&
+      entry.kind !== "github" &&
+      entry.kind !== "discord",
   );
+  const discordAddable = view.addable.some((entry) => entry.kind === "discord");
   const mcpAddable = view.addable.some((entry) => entry.kind === "mcp");
   const bankAppKept =
     view.addable.find((entry) => entry.kind === "bank")?.client?.kept === true ||
     view.integrations.some((row) => row.kind === "bank" && row.client?.kept === true);
   const onePasswordConnected = view.integrations.some((row) => row.kind === "onepassword");
+  const xOffered = X_OFFERED && (!isView(thisMac) || thisMac.xIntegration === true);
   const connectionsFootOpen =
     connectionKinds.length > 0 ||
     !onePasswordConnected ||
     onePasswordSetup === "connect" ||
+    discordAddable ||
     adding ||
     bankOpen === true ||
     clickup.open === true ||
     eboekhouden.open === true ||
-    (setup && !googleRow) ||
-    (notice !== null && !view.integrations.some((row) => row.kind === notice)) ||
-    (browser !== null && !view.integrations.some((row) => row.kind === browser));
+    (setup && googleAt.place === null) ||
+    (notice !== null && inFoot(notice)) ||
+    (browser !== null && inFoot(browser));
 
   return (
     <section
@@ -1019,9 +1319,11 @@ export function IntegrationsTab(
         <div style={{ fontSize: "var(--text-md)", color: "var(--fg-1)", fontWeight: 500 }}>
           {INTEGRATIONS_WORDS.title}
         </div>
-        <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginTop: LABEL_GAP }}>
-          {INTEGRATIONS_WORDS.intro}
-        </div>
+        {codeHosts.length + others.length > 0 && (
+          <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginTop: LABEL_GAP }}>
+            {INTEGRATIONS_WORDS.intro}
+          </div>
+        )}
       </div>
       <SettingError error={error} />
       {/* Each computer's own sign-ins where projects live, the first mate's computer first (docs/forge.md, "A computer's own sign-in"). */}
@@ -1035,10 +1337,13 @@ export function IntegrationsTab(
           <div id={`${ids}-places`} className="fm-integrations-inbox-title">
             {m.settingsIntegrationsPlacesTitle()}
           </div>
-          <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
+          {codeHosts.length > 0 && (
+            <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
+          )}
         </div>
         <ComputerGroup
           id="home"
+          quiet={codeHosts.length === 0}
           label={homeName}
           line={
             hostNames.length > 0
@@ -1065,17 +1370,40 @@ export function IntegrationsTab(
           <div id={`${ids}-connections`} className="fm-integrations-inbox-title">
             {m.settingsIntegrationsConnectionsTitle()}
           </div>
-          <p className="fm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
+          {others.length > 0 && (
+            <p className="fm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
+          )}
         </div>
-        {loaded && codeHosts.length === 0 && others.length === 0 && (
-          <div className="fm-forges-quiet" data-integrations-quiet="">
-            {INTEGRATIONS_WORDS.quiet}
-          </div>
-        )}
         {others.map((integration) => connectionBlock(integration, { where: homeWhere }))}
+        {discordRemoved && (
+          <p className="fm-integrations-renamed" role="status" data-integration-discord-removed="">
+            {m.integrationsDiscordRemoved()}{" "}
+            <Button
+              variant="ghost"
+              size="sm"
+              data-integration-discord-portal-removed=""
+              onClick={() => void window.mikocrew.app.openExternal(DISCORD_APPLICATIONS_PAGE)}
+            >
+              {m.integrationsDiscordOpenPortal()}
+            </Button>
+          </p>
+        )}
+        {xRemoved && (
+          <p className="fm-integrations-renamed" role="status" data-integration-x-removed="">
+            {m.integrationsXRemoved()}{" "}
+            <Button
+              variant="ghost"
+              size="sm"
+              data-integration-x-connected-apps=""
+              onClick={() => void window.mikocrew.app.openExternal(X_CONNECTED_APPS_PAGE)}
+            >
+              {m.integrationsXOpenConnectedApps()}
+            </Button>
+          </p>
+        )}
         {connectionsFootOpen && (
           <div className="fm-forges-add">
-            {connectionKinds.length > 0 && (
+            {(connectionKinds.length > 0 || discordAddable) && (
               <div className="fm-connect-chips" data-connect-chips="connections">
                 {connectionKinds.map((kind) => (
                   <span
@@ -1089,7 +1417,13 @@ export function IntegrationsTab(
                         type="button"
                         className="fm-connect-chip"
                         aria-label={INTEGRATIONS_MCP_WORDS.title}
-                        aria-expanded={adding && slackSetup === null && outlookSetup === null}
+                        aria-expanded={
+                          adding &&
+                          slackSetup === null &&
+                          outlookSetup === null &&
+                          xSetup === null &&
+                          discordSetup === null
+                        }
                         onClick={() => openMcpForm(null)}
                       >
                         {plusIcon}
@@ -1124,14 +1458,17 @@ export function IntegrationsTab(
                       />
                     ) : kind.kind === "eboekhouden" ? (
                       <EboekhoudenChip form={eboekhouden} />
-                    ) : kind.kind === "google" && googleNeedsSetup ? (
+                    ) : kind.kind === "google" && needsSetup(googleAddClient) ? (
                       <button
                         type="button"
                         className="fm-connect-chip"
                         data-forge-chip={kind.kind}
-                        aria-expanded={setup}
+                        aria-expanded={setup && googleAt.place === null}
                         disabled={browser === kind.kind}
-                        onClick={openSetup}
+                        onClick={() => {
+                          aimGoogle(googleAdd());
+                          openSetup();
+                        }}
                       >
                         {plusIcon}
                         <span>{kind.name}</span>
@@ -1139,28 +1476,34 @@ export function IntegrationsTab(
                     ) : (
                       <HostChip
                         host={{ host: kind.kind, name: kind.name }}
-                        busy={browser === kind.kind}
-                        onConnect={() => beginSignIn(kind.kind)}
+                        busy={browser === kind.kind && googleHere(kind.kind, null)}
+                        onConnect={() =>
+                          beginSignIn(kind.kind, kind.kind === "google" ? googleAdd() : undefined)
+                        }
                       />
                     )}
                   </span>
                 ))}
+                {/* A pick stays after the first account; another one asks for its own name first. */}
                 {mcpAddable &&
-                  MCP_SIGN_IN_PICKS.filter(
-                    (pick) =>
-                      !view.integrations.some(
-                        (row) => row.kind === "mcp" && row.runs === pick.runs,
-                      ),
-                  ).map((pick) => (
+                  MCP_SIGN_IN_PICKS.map((pick) => (
                     <button
                       key={pick.runs}
                       type="button"
                       className="fm-connect-chip"
                       data-integration-mcp-pick={pick.name}
                       aria-label={m.integrationsMcpAdd({ name: pick.name })}
-                      onClick={() => openMcpForm({ server: pick, go: true })}
+                      onClick={() =>
+                        openMcpForm(
+                          view.integrations.some(
+                            (row) => row.kind === "mcp" && row.runs === pick.runs,
+                          )
+                            ? { server: { name: "", runs: pick.runs }, go: false }
+                            : { server: pick, go: true },
+                        )
+                      }
                     >
-                      {plusIcon}
+                      <ChipLead name={pick.name} plus={plusIcon} />
                       <span>{pick.name}</span>
                     </button>
                   ))}
@@ -1240,11 +1583,43 @@ export function IntegrationsTab(
                       setAdding(false);
                       setSlackSetup(null);
                       setOutlookSetup(null);
+                      setXSetup(null);
+                      setDiscordSetup(null);
                       setOnePasswordSetup(onePasswordSetup === "connect" ? null : "connect");
                     }}
                   >
                     {plusIcon}
                     <span>{INTEGRATION_KIND_NAMES.onepassword}</span>
+                  </button>
+                )}
+                {/* X signs in only with the person's own app; another account adds another row. */}
+                {mcpAddable && xOffered && (
+                  <button
+                    ref={xChip}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-x=""
+                    aria-label={m.integrationsMcpAdd({ name: X_NAME })}
+                    aria-expanded={adding && xSetup !== null}
+                    onClick={() => openXSetup({})}
+                  >
+                    {plusIcon}
+                    <span>{X_NAME}</span>
+                  </button>
+                )}
+                {/* Discord connects a bot of the person's own; another bot adds another row. */}
+                {discordAddable && (
+                  <button
+                    ref={discordChip}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-discord=""
+                    aria-label={m.integrationsMcpAdd({ name: DISCORD_NAME })}
+                    aria-expanded={adding && discordSetup !== null}
+                    onClick={openDiscordSetup}
+                  >
+                    {plusIcon}
+                    <span>{m.integrationsDiscordChip()}</span>
                   </button>
                 )}
               </div>
@@ -1280,7 +1655,38 @@ export function IntegrationsTab(
                 onCancel={formCancel}
               />
             )}
-            {adding && !slackSetup && !outlookSetup && (
+            {adding && xSetup && (
+              <XSetup
+                key={mcpForm.current}
+                name={xSetup.name}
+                // No other row's app is offered again: the sign-in refuses it (C7).
+                kept={[]}
+                attempts={!isView(thisMac) || thisMac.signInAttempts === true}
+                waiting={formWait}
+                onSigningIn={formSigningIn}
+                onAdded={formAdded}
+                onCancel={formCancel}
+              />
+            )}
+            {adding && discordSetup && (
+              <DiscordSetup
+                key={mcpForm.current}
+                connected={view.integrations.find((row) => row.id === discordSetup.connected)}
+                onAdded={(id, next) => {
+                  setView(next);
+                  setDiscordSetup({ connected: id });
+                }}
+                onView={setView}
+                onDone={() => {
+                  const connected = discordSetup.connected;
+                  setAdding(false);
+                  setDiscordSetup(null);
+                  if (connected) setOpen(connected);
+                  else discordChip.current?.focus();
+                }}
+              />
+            )}
+            {adding && !slackSetup && !outlookSetup && !xSetup && !discordSetup && (
               <McpAddForm
                 key={mcpForm.current}
                 preset={mcpPreset}
@@ -1347,9 +1753,9 @@ export function IntegrationsTab(
                 }}
               />
             )}
-            {!googleRow && setupAside}
-            {notice && !view.integrations.some((row) => row.kind === notice) && noticeAside}
-            {browser && !view.integrations.some((row) => row.kind === browser) && browserAside}
+            {googleAt.place === null && setupAside}
+            {notice && inFoot(notice) && noticeAside}
+            {browser && inFoot(browser) && browserAside}
           </div>
         )}
       </section>
@@ -1370,7 +1776,13 @@ export function IntegrationsTab(
         // A section is 32 above, and the tab's column already spaces each child by 12.
         <div data-integrations-data="" style={{ marginTop: `calc(${SECTION_GAP} - ${ROW_GAP})` }}>
           <SectionLabel>{INTEGRATIONS_WORDS.data}</SectionLabel>
-          <OutsideDataRow kept={kept} />
+          {xOffered ? (
+            kept.map((entry) => (
+              <OutsideDataRow key={entry.label} kept={[entry]} label={entry.label} />
+            ))
+          ) : (
+            <OutsideDataRow kept={kept} />
+          )}
           {inbox && (
             <InboxDeleteRow
               onDelete={() =>
@@ -1381,62 +1793,5 @@ export function IntegrationsTab(
         </div>
       )}
     </section>
-  );
-}
-
-/**
- * The address the browser ended on, pasted, for a sign-in whose return this
- * computer could not catch: sent to the first mate's computer, which hands
- * it to the waiting sign-in; its refusal shows under the field.
- */
-function ReturnPaste({ mac, id, name }: { mac: ViewMac; id: string; name: string }) {
-  const [typed, setTyped] = useState("");
-  const [sending, setSending] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const send = (event: FormEvent) => {
-    event.preventDefault();
-    if (!typed.trim()) return;
-    setSending(true);
-    setRefusal(null);
-    window.mikocrew.integrations
-      .signInReturn(id, typed.trim())
-      .then(({ status }) => {
-        if (status !== 200) setRefusal(RETURN_PASTE_WORDS.refused);
-      })
-      .catch((caught: unknown) =>
-        setRefusal(caught instanceof Error ? caught.message : String(caught)),
-      )
-      .finally(() => setSending(false));
-  };
-  return (
-    <form data-integration-return-paste="" onSubmit={send}>
-      <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {RETURN_PASTE_WORDS.lead(name)}
-      </div>
-      <div
-        style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 8 }}
-      >
-        <div style={{ flex: 1, minWidth: 200 }}>
-          <Input
-            mono
-            value={typed}
-            placeholder={RETURN_PASTE_WORDS.placeholder}
-            onChange={(event) => setTyped(event.target.value)}
-            aria-label={RETURN_PASTE_WORDS.label(name)}
-          />
-        </div>
-        <Button variant="primary" size="sm" type="submit" disabled={!typed.trim() || sending}>
-          {RETURN_PASTE_WORDS.send(mac)}
-        </Button>
-      </div>
-      {refusal && (
-        <div
-          role="alert"
-          style={{ fontSize: "var(--text-sm)", color: "var(--danger)", marginTop: 8 }}
-        >
-          {refusal}
-        </div>
-      )}
-    </form>
   );
 }

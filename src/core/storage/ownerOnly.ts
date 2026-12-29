@@ -394,6 +394,27 @@ $json = ConvertTo-Json -InputObject @{ user = $user; local = $local; set = @($se
 [regex]::Replace($json, '[^\x00-\x7F]', { param($m) '\u{0:x4}' -f [int][char]$m.Value })
 `;
 
+export { encodedCommand, windowsPowerShell };
+
+/** `env` with no `PSModulePath`, in any of the spellings Windows reads as one name. */
+export function withoutModulePath(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const kept: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(env))
+    if (name.toUpperCase() !== "PSMODULEPATH") kept[name] = value;
+  return kept;
+}
+
+/**
+ * The environment Windows' own PowerShell runs the app's own scripts in (`powershellEnv`), with
+ * the PowerShell named by the environment unless the caller names one.
+ */
+export function windowsPowerShellEnv(
+  env: NodeJS.ProcessEnv,
+  powershell: string = windowsPowerShell(env),
+): NodeJS.ProcessEnv {
+  return powershellEnv(env, powershell);
+}
+
 /**
  * How long a run that only reads may take before it counts as failed;
  * PowerShell starts in about a second. A run that sets a list has no limit:

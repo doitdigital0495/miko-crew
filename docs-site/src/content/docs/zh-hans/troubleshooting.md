@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: 故障排除
 description: Miko Crew 中的常见问题、应用针对每个问题显示的文字，以及该怎么做。
 ---
 
 下面的每个问题都以 Miko Crew 显示给你的文字开头。
+
+## Miko Crew 没有响应 {#miko-crew-is-not-answering}
+
+如果步骤还在变化，请继续等待。在同一步停留 30 秒或总计达到 3 分钟后，可以尝试重启。如果仍然无效，请尝试在此窗口中启动。
+如果窗口提示启动完成后本地连接被拒绝，请检查安全软件是否允许 Miko Crew 在这台电脑上进行本地连接。
+
+“复制详情”会复制 run.log 中最多 50 行内容。“报告此问题”会打开草稿，供你检查后使用 GitHub 账户提交。
+分享前请检查复制的日志中是否有隐私信息。GitHub 公开报告草稿不含日志。
 
 ## 某个订阅需要你重新登录 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ description: Miko Crew 中的常见问题、应用针对每个问题显示的文
 你的大副会显示一张标题为“你的大副已用完它的额度”的卡片。
 你在该订阅上回复某个船员时，会显示“已保存，尚未发送”，并写明额度何时重置。
 额度重置后，工作会自动继续。
+如果距离重置还很久，你的大副可以提前让已开始的工作继续，换用另一个账户或同级别的另一个模型。
+如果你更愿意等，或希望它先问你，告诉它就行。
 
 要更早继续：
 
@@ -134,7 +115,7 @@ description: Miko Crew 中的常见问题、应用针对每个问题显示的文
 - “**重试**”会再启动一次 Miko Crew。
 - “**重置 Miko Crew**”会像刚安装时一样重新开始。
   它会先询问，点击“**全部保留**”可以返回，随后你的电脑会确认是你本人。
-  它会删除 Miko Crew 在这台电脑上保存的一切，而你自己文件夹中的项目会保留所有文件和提交。
+  它会删除 Miko Crew 在你正在使用的电脑上保存的一切，而你自己文件夹中的项目会保留所有文件和提交。
 - “**退出**”会关闭这个界面，下次启动 Miko Crew 时它会再次出现。
 
 Miko Crew 在无法打开你已保存的工作时显示的界面，也提供“**重置 Miko Crew**”。
@@ -150,7 +131,7 @@ infinitary reset
 
 在 Mac 上，请输入 `/Applications/Infinitary.app/Contents/MacOS/Infinitary` 来代替 `infinitary`；如果是 AppImage，请输入该文件的路径。
 你的电脑确认是你本人后，命令会回答：“Miko Crew 已重置。下次打开时会显示欢迎界面。”
-如果 Miko Crew 正在这台电脑上打开，或者你没有确认，命令会说明没有重置任何内容。
+如果 Miko Crew 正在那台电脑上打开，或者你没有确认，命令会说明没有重置任何内容。
 
 ## macOS 询问其他应用的数据 {#macos-asks-about-other-apps-data}
 

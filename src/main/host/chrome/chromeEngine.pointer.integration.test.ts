@@ -8,7 +8,8 @@ import { readPicture } from "@core/pictureFormat";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
-import { type ChromeEngine, createChromeEngine, pressRaisesWindow } from "./chromeEngine";
+import { type ChromeEngine, createChromeEngine } from "./chromeEngine";
+import { pressRaisesWindow } from "./chromeWindowPresses";
 import { findChrome } from "./findChrome";
 
 /**
@@ -125,7 +126,7 @@ async function opening(): Promise<{ open: HostBrowserOpen; recorded: { navigated
   const open: HostBrowserOpen = {
     onNavigated: (url) => recorded.navigated.push(url),
     onLoadFailed: () => undefined,
-    onDialog: () => undefined,
+    onDialog: () => Promise.resolve({ accept: false }),
     onFileChooser: () => undefined,
     onPicker: () => undefined,
     onPopup: () => undefined,

@@ -1,5 +1,4 @@
 import { spawn } from "node:child_process";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { keepsOneAccount } from "@shared/providers";
@@ -11,6 +10,7 @@ import { hostPlatform } from "../platform";
 import type { PushedWindow } from "../quota/pushedQuota";
 import { resolveAgyExecutable } from "./agyExecutable";
 import {
+  agyOwnHome,
   buildAgyFolderLaunch,
   dropAgyOwnSignInLink,
   hasAntigravityTokenFile,
@@ -19,7 +19,13 @@ import {
   removeAntigravityReadHome,
   usageEnv,
 } from "./antigravityFolder";
-import { parseUsageReport } from "./usageReport";
+import {
+  parseUsageGroups,
+  parseUsageReport,
+  spentHold,
+  type UsageGroup,
+  type UsageLimit,
+} from "./usageReport";
 
 export { usageEnv };
 
@@ -86,7 +92,8 @@ export const defaultAgyUsageLaunch: AgyUsageLaunch = (env) => {
 
 /** What one read found: the plan's windows, or why there are none. */
 export type UsageRead =
-  | { status: "ok"; windows: PushedWindow[] }
+  /** `groups`: every model group the report names, with its limits of any window (`parseUsageGroups`). */
+  | { status: "ok"; windows: PushedWindow[]; groups?: UsageGroup[] }
   | { status: "missing" }
   | { status: "unreadable"; detail: string };
 
@@ -120,7 +127,7 @@ export async function readUsageReport(options: {
     }).env;
   } else if (options.readHome) {
     try {
-      prepareAntigravityReadHome(options.readHome, baseEnv.HOME ?? homedir(), platform);
+      prepareAntigravityReadHome(options.readHome, agyOwnHome(baseEnv, platform), platform);
       // On agy's own sign-in, a sign-in agy keeps as a file is linked in, never read.
       if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID))
         linkAgyOwnSignIn(join(options.readHome, ".gemini"), baseEnv, platform);
@@ -160,9 +167,10 @@ export async function readUsageReport(options: {
     if (output.code !== 0)
       return { status: "unreadable", detail: `exit ${output.code ?? "signal"}` };
     const windows = parseUsageReport(output.stdout, (options.now ?? Date.now)());
+    const groups = parseUsageGroups(output.stdout);
     // i18n-exempt: a log detail for developers
     return windows
-      ? { status: "ok", windows }
+      ? { status: "ok", windows, ...(groups ? { groups } : {}) }
       : { status: "unreadable", detail: "no plan windows" };
   } finally {
     if (!options.geminiDir && options.readHome) {
@@ -322,10 +330,22 @@ export type AntigravityAllowanceDeps = {
    * enabled signed-in account stands in as active.
    */
   activeAccountId?: () => string | undefined;
-  /** Keeps one window's reading for the account (`PushedQuotaStore.record`). */
-  record: (accountId: string, window: PushedWindow) => void;
-  /** Called once per successful reading after its windows are recorded, so a hold can end when room returns. */
-  onReading?: (accountId: string, windows: readonly PushedWindow[]) => void;
+  /**
+   * Keeps a reading's windows for the account, dropping any it no longer
+   * names (`PushedQuotaStore.replace`): the report names every window.
+   */
+  record: (accountId: string, windows: readonly PushedWindow[]) => void;
+  /**
+   * Called once per successful reading after its windows are recorded, so a
+   * hold can end when room returns: `groups` holds every model group the
+   * report named with all its limits, the five-hour one too, when the read
+   * gave them.
+   */
+  onReading?: (
+    accountId: string,
+    windows: readonly PushedWindow[],
+    groups?: readonly UsageGroup[],
+  ) => void;
   /** A background read (working turn or active run-out) kept a new reading, so the shown allowance can move. */
   onWorkingRead?: () => void;
   /** Called when a folder account's token file is missing before a usage read starts. */
@@ -375,6 +395,8 @@ export class AntigravityAllowance {
   private halted = false;
   /** Active account ids whose current run-out episode already read other accounts. */
   private readonly runOutRead = new Set<string>();
+  /** The model groups each account's latest reading named. */
+  private readonly groups = new Map<string, UsageGroup[]>();
 
   constructor(private readonly deps: AntigravityAllowanceDeps) {}
 
@@ -493,6 +515,38 @@ export class AntigravityAllowance {
     });
   }
 
+  /**
+   * A crewmate's turn on the account, on `model`, ended the way the program
+   * ends a failed one: read that account now and answer what the reading
+   * holds (`spentHold`): when the model's group's spent limit resets, with
+   * the group's name, or for a model no group names when the account's
+   * does; undefined when the reading shows room, names no reset ahead or
+   * cannot be taken. Only the reading decides, never the turn's words
+   * (docs/antigravity-client.md, "A reached limit").
+   */
+  spentUntil(
+    accountId: string,
+    model?: { id: string },
+  ): Promise<{ resetsAt: number; limit?: string } | undefined> {
+    const account = this.deps
+      .accounts()
+      .find((candidate) => candidate.id === accountId && candidate.enabled && !candidate.signedOut);
+    if (!account) return Promise.resolve(undefined);
+    return this.enqueue(async () => {
+      const read = await this.readOnce(account);
+      if (!read) return undefined;
+      const now = (this.deps.now ?? Date.now)();
+      if (this.activeCandidate()?.id === accountId) this.lastReadAt = now;
+      this.deps.onWorkingRead?.();
+      return spentHold(read.groups ?? groupsOf(read.windows), model, now);
+    });
+  }
+
+  /** The model groups the account's latest reading named; undefined before one named any. */
+  lastGroups(accountId: string): readonly UsageGroup[] | undefined {
+    return this.groups.get(accountId);
+  }
+
   /** Clears the run-out read guard once an account is no longer cut off with `no_headroom`. */
   clearRunOut(accountId: string): void {
     this.runOutRead.delete(accountId);
@@ -595,21 +649,28 @@ export class AntigravityAllowance {
       .find((candidate) => candidate.id === accountId && candidate.enabled && !candidate.signedOut);
   }
 
+  private async readOne(listed: AntigravityAccount): Promise<boolean> {
+    return (await this.readOnce(listed)) !== undefined;
+  }
+
   /**
-   * Reads one account if it is still enabled and signed in when its turn in the
-   * queue comes (a pause, disconnect or sign-out may have come while it
-   * waited), and keeps the result only if it still is and the clock has not
+   * One read of the account, its windows recorded and told; undefined when it
+   * kept nothing. It reads only an account still enabled and signed in when its
+   * turn in the queue comes (a pause, disconnect or sign-out may have come while
+   * it waited), and keeps the result only if it still is and the clock has not
    * stopped. The stop check goes first: the account list consults the vault.
    */
-  private async readOne(listed: AntigravityAccount): Promise<boolean> {
-    if (this.halted) return false;
+  private async readOnce(
+    listed: AntigravityAccount,
+  ): Promise<Extract<UsageRead, { status: "ok" }> | undefined> {
+    if (this.halted) return undefined;
     const account = this.eligible(listed.id);
-    if (!account) return false;
+    if (!account) return undefined;
     const startedAt = (this.deps.now ?? Date.now)();
     this.triedAt.set(account.id, startedAt);
     if (account.geminiDir && !hasAntigravityTokenFile(account.geminiDir)) {
       this.deps.onSignedOut?.(account.id);
-      return false;
+      return undefined;
     }
     const read = await (
       this.deps.read ??
@@ -625,11 +686,12 @@ export class AntigravityAllowance {
     );
     // The stop check goes first: the account list consults the vault. An
     // account paused, disconnected or signed out during the read keeps nothing.
-    if (read.status !== "ok" || this.halted || !this.eligible(account.id)) return false;
+    if (read.status !== "ok" || this.halted || !this.eligible(account.id)) return undefined;
     this.keptAt.set(account.id, (this.deps.now ?? Date.now)());
-    for (const window of read.windows) this.deps.record(account.id, window);
-    this.deps.onReading?.(account.id, read.windows);
-    return true;
+    if (read.groups) this.groups.set(account.id, read.groups);
+    this.deps.record(account.id, read.windows);
+    this.deps.onReading?.(account.id, read.windows, read.groups);
+    return read;
   }
 }
 
@@ -654,4 +716,23 @@ export function antigravityAccounts(
           ...(home ? { readHome: home } : {}),
         };
       });
+}
+
+/**
+ * A reading's groups when its read named none of its own: one group of
+ * every window's own left and reset, naming no family, so it holds the
+ * account as a whole.
+ */
+function groupsOf(windows: readonly PushedWindow[]): UsageGroup[] {
+  const limits: UsageLimit[] = windows.flatMap((window) =>
+    window.utilization === undefined
+      ? []
+      : [
+          {
+            leftPercent: Math.max(0, Math.min(100, 100 * (1 - window.utilization))),
+            ...(window.resetsAt !== undefined ? { resetsAt: window.resetsAt } : {}),
+          },
+        ],
+  );
+  return [{ name: "", families: [], limits }];
 }

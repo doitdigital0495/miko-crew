@@ -19,7 +19,11 @@ const electronApp = vi.hoisted(() => {
     }),
     setActivationPolicy: vi.fn(),
     disableHardwareAcceleration: vi.fn(),
-    commandLine: { appendSwitch: vi.fn(), getSwitchValue: vi.fn(() => "x11") },
+    commandLine: {
+      appendSwitch: vi.fn(),
+      getSwitchValue: vi.fn(() => "x11"),
+      hasSwitch: vi.fn(() => false),
+    },
     setPath: vi.fn(),
     getAppPath: vi.fn(() => "/Applications/Infinitary.app/Contents/Resources/app.asar"),
     getVersion: vi.fn(() => "0.0.0"),
@@ -33,6 +37,8 @@ const execFile = vi.hoisted(() => vi.fn());
 vi.mock("electron", () => ({
   app: electronApp,
   protocol: { registerSchemesAsPrivileged: registered },
+  powerSaveBlocker: { start: vi.fn(), stop: vi.fn(), isStarted: vi.fn() },
+  powerMonitor: { on: vi.fn(), isOnBatteryPower: vi.fn() },
 }));
 vi.mock("node:child_process", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:child_process")>()),
@@ -56,6 +62,7 @@ vi.mock("./mediaProbe", () => ({ createMediaProbe: vi.fn(), createTypefaceProbe:
 vi.mock("./host/taskBrowser", () => ({ createTaskBrowserHost: vi.fn() }));
 vi.mock("./host/axiProcess", () => ({ createAxiProcessSpawner: vi.fn() }));
 vi.mock("./host/setAsideProcess", () => ({ createSetAsideProcessSpawner: vi.fn() }));
+vi.mock("./host/silenceGuardProcess", () => ({ createSilenceGuardSpawner: vi.fn() }));
 vi.mock("./host/resourceMemory", () => ({ readResourceMemory: vi.fn() }));
 vi.mock("./host/nativeSecrets", () => ({ nativeStandbyLock: vi.fn() }));
 vi.mock("./userDataDir", () => ({ packagedFlavor: vi.fn(), readPackageJsonAt: vi.fn() }));

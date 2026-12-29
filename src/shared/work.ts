@@ -3,6 +3,7 @@ import { gateActionSchema, gateVerdictSchema } from "./actionGate";
 import { crewApprovalSchema } from "./approvalMode";
 import { auditComputerSchema, auditEventSchema } from "./auditEvents";
 import {
+  CARD_LIBRARY_KINDS,
   CARD_MEDIA_KINDS,
   CARD_MEDIA_PIECE_BYTES,
   CARD_SOUND_KINDS,
@@ -23,8 +24,9 @@ import {
   placementFactsRequestSchema,
 } from "./placement";
 import { privateSiteSchema } from "./privateSites";
-import { reasoningSchema } from "./reasoning";
+import { persistentAskSchema, persistentSelectionSchema, reasoningSchema } from "./reasoning";
 import { runbookSkillFilesSchema, servedRunbookSchema } from "./runbooks";
+import { outsideDueSchema } from "./savedOutsideData";
 import { sourceIdentitySchema } from "./selfSource";
 import { inputReadEventSchema, SESSION_IMAGES_MAX } from "./sessionOrders";
 import { placedCompactionSchema } from "./summaryPoint";
@@ -52,11 +54,13 @@ import {
 } from "./workIdentity";
 import { integrationsShownInputSchema } from "./workIntegrations";
 import { secretWorkRequests } from "./workSecretRequests";
+import { staySchema } from "./workStay";
 import { HANDOVER_FILE_NAME, workRequestsOfTools } from "./workTools";
 import { updateSaveOrders } from "./workUpdate";
 
 export { type PlacedCardAnswer, placedCardAnswerSchema, placedCardSchema } from "./workCards";
 export {
+  COMMITS_UNDER_READ,
   SINCE_READ_COMMITS,
   SINCE_READ_PATHS,
   type SinceRead,
@@ -203,7 +207,21 @@ export const placedStateSchema = z.object({
    * then, here or again after a restart, has yet to tell the crewmate why.
    */
   renewal: z
-    .object({ from: z.string(), changed: z.array(z.enum(["prompt", "instructions"])) })
+    .object({
+      from: z.string(),
+      changed: z.array(z.enum(["prompt", "instructions"])),
+      /**
+       * What moved inside `prompt`, when its record could tell
+       * (`renewal-parts.md`); a home reads a renewal without it as before.
+       */
+      parts: z
+        .object({
+          update: z.boolean().optional(),
+          tools: z.literal(true).optional(),
+          words: z.literal(true).optional(),
+        })
+        .optional(),
+    })
     .optional(),
   /**
    * The computer's own account the conversation is bound to there, which its
@@ -229,6 +247,11 @@ export const placedSpecSchema = z.object({
   homeSource: sourceIdentitySchema.optional(),
   /** Resolve the home’s saved speed before each request; eligibility stays on this computer. */
   speed: z.boolean().optional(),
+  /**
+   * Read the home's Persistent ask before each request (`miko:work:persistent`);
+   * whether the account's list names Persistent is read on this computer.
+   */
+  persistent: z.boolean().optional(),
   binding: z.object({
     backend: z.enum(["pi", "claude", "antigravity"]),
     accountId: z.string().min(1).max(256).optional(),
@@ -290,6 +313,14 @@ export const placedSpecSchema = z.object({
    * computer that lists `app-tool-commands` and supports a task channel.
    */
   appCommands: z.boolean().optional(),
+  /**
+   * The bridged app tools among `tools` reach the crewmate as task commands
+   * through one command tool this computer serves over them, never its shell
+   * (docs/axi-commands.md, "With no task channel"): for an unsafe data reader,
+   * or where this computer has no task channel. The home sends it only to a
+   * computer that lists `app-command-tool`.
+   */
+  appCommandTool: z.boolean().optional(),
   /**
    * An unsafe data reader's fence (`SessionSpec.fenced`, docs/agents-reach.md):
    * only the coding set's reads, each confined to the working copy, and no
@@ -413,6 +444,8 @@ export const placedEventSchema = z.union([
     z.object({
       type: z.literal("context_compacted"),
       turn: z.enum(["goes-on", "unknown"]).optional(),
+      /** Pi's overflow recovery folded to send the refused request again (`fold-retry.md`). */
+      retry: z.literal(true).optional(),
     }),
     z.object({ type: z.literal("request_started") }),
     inputReadEventSchema,
@@ -524,6 +557,16 @@ export const workRequests = {
     effect: "read",
     request: asked({ model: modelRefSchema }),
     response: crewSpeedSchema,
+  },
+  "miko:work:persistent-note": {
+    effect: "change",
+    request: asked({ model: modelRefSchema, selection: persistentSelectionSchema }),
+    response: doneSchema,
+  },
+  "miko:work:persistent": {
+    effect: "read",
+    request: asked({ model: modelRefSchema }),
+    response: persistentAskSchema,
   },
   /**
    * What a bare task command shows of its task (`task-command-facts.md`;
@@ -704,6 +747,7 @@ export const workRequests = {
         "txt",
         "json",
         "log",
+        ...CARD_LIBRARY_KINDS,
       ]),
       offset: z.number().int().nonnegative(),
       size: z.number().int().positive().max(RECORDING_MAX_BYTES),
@@ -788,6 +832,8 @@ export const workRequests = {
     request: z.tuple([
       z.object({
         task: placedTaskIdSchema,
+        /** The stay the events' conversation belongs to (`stay-numbers.md`); absent as `asked`'s is. */
+        stay: staySchema.optional(),
         events: z.array(placedEventRecordSchema).min(1).max(PLACED_EVENTS_MAX_PER_REQUEST),
       }),
     ]),
@@ -950,6 +996,12 @@ export const placedRosterTaskSchema = z.object({
   running: z.object({ turn: z.number().int().positive(), orderId: workOrderIdSchema }).optional(),
   /** The newest event number it has written. */
   seq: z.number().int().nonnegative(),
+  /**
+   * The newest event number its home told it is kept for good: it has forgotten
+   * every event up to it (`roster-kept.md`). Absent while it has forgotten none,
+   * and from an older computer.
+   */
+  kept: z.number().int().nonnegative().optional(),
   state: placedStateSchema.optional(),
   /**
    * The computer's own account its conversation was last bound to there, also
@@ -959,6 +1011,12 @@ export const placedRosterTaskSchema = z.object({
   accountId: z.string().min(1).max(256).optional(),
   /** Its working copy is there, not yet retired (`miko:working-copy:retire`). */
   workingCopy: z.boolean().optional(),
+  /**
+   * The stay what it holds of the task belongs to (`stay-numbers.md`);
+   * absent from a computer without the change, or for a task it holds no
+   * number of.
+   */
+  stay: staySchema.optional(),
 });
 export type PlacedRosterTask = z.infer<typeof placedRosterTaskSchema>;
 
@@ -1123,6 +1181,17 @@ export const workOrders = {
     }),
     response: z.object({ delivered: z.boolean() }),
   },
+  /**
+   * Moves the shell commands the running turn waits on to its client's
+   * background, so the steer that follows is read at once
+   * (`background-commands.md`): `moved` is false when none waited, none could
+   * move or no conversation is open there.
+   */
+  "miko:session:background": {
+    effect: "change",
+    request: ordered({}),
+    response: z.object({ moved: z.boolean() }),
+  },
   "miko:session:abort": {
     effect: "change",
     request: ordered({
@@ -1215,26 +1284,11 @@ export const workOrders = {
   "miko:session:delete-outside": {
     effect: "change",
     request: ordered({
-      kinds: z
-        .array(
-          z.object({
-            label: z.string().min(1).max(48),
-            until: z.number(),
-            note: z.string().min(1).max(200),
-          }),
-        )
-        .min(1)
-        .max(64),
-      legacy: z
-        .array(
-          z.object({
-            label: z.string().min(1).max(48),
-            names: z.array(z.string().min(1).max(200)).max(1024),
-          }),
-        )
-        .max(64),
+      ...outsideDueSchema.shape,
       /** Files from outside due in the task's hand-over folder, by kept name, removed first. */
       files: z.array(z.string().regex(HANDOVER_FILE_NAME)).max(1024).optional(),
+      /** Only `files` are due: the conversation is neither read nor let go of (`outside-files-stay.md`). */
+      filesOnly: z.literal(true).optional(),
       /**
        * The conversation it lets go of is not opened again there; the
        * answer says `reopen`, and the home opens it (`reattach-only-open.md`).
@@ -1245,6 +1299,8 @@ export const workOrders = {
       status: z.enum(["changed", "unchanged", "waiting"]),
       files: z.array(z.string().min(1).max(1024)).max(1024),
       state: placedStateSchema.optional(),
+      /** Those of `files` it could not remove, such as one open in another program (`outside-files-stay.md`). */
+      stays: z.array(z.string().regex(HANDOVER_FILE_NAME)).max(1024).optional(),
       /** With `holdReopen`: the conversation was let go of, for the home to open again. */
       reopen: z.literal(true).optional(),
     }),
@@ -1271,6 +1327,11 @@ export const workOrders = {
         task: placedTaskIdSchema,
         /** Refresh the app-owned record from a live client before reading (8.15 or later). */
         refresh: z.boolean().optional(),
+        /**
+         * Leave the sessions' staged skills out of the answer, sent only to a
+         * computer that lists `record-copy-leaves-staged` (#1997).
+         */
+        withoutStaged: z.literal(true).optional(),
         from: z
           .array(
             z.object({

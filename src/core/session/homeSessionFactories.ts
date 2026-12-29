@@ -84,6 +84,9 @@ export function startHomeSessionFactories({
         openSessions: openPiSessions,
         speedCapabilities: (accountId, id) =>
           accountId ? served.speeds(accountId, id) : undefined,
+        onServedSpeed: (accountId, id, speed) => served.noteServedSpeed(accountId, id, speed),
+        persistentOffered: (accountId, id) =>
+          accountId ? served.persistent(accountId, id) : false,
       }),
     ),
     claude: bounds.factory(

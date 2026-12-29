@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "0e1a6a2b36f21693"
-  "#your-work-goes-to-the-provider-you-chose":
-    "d159bace9a6be618"
-  "#web-searches-your-crew-makes":
-    "656d04118487165f"
-  "#pictures-your-crew-makes":
-    "1927d8d00f5b0645"
-  "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
-  "#your-other-computers-and-your-phone":
-    "d1c69b740b24ab1a"
-  "#integrations-you-connect":
-    "dd7b886dec3befd4"
-  "#decision-models-you-turn-on":
-    "de36c2cfc0a83ccd"
-  "#your-companys-usage-reporting":
-    "420acc0965cc97ce"
-  "#your-own-usage-reporting":
-    "aa2a3be168acf1f4"
-  "#your-organizations-policy-address":
-    "b304ab88b804a4af"
-  "#update-checks":
-    "38e2fe6339a03802"
-  "#dictation":
-    "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
-  "#feedback-you-send":
-    "b27bcffe049b62af"
-  "#secrets":
-    "0003fcc11dd777af"
 title: Ce qui quitte votre ordinateur
 description: Ce qu’envoie Miko Crew, où cela va, et le seul interrupteur qui nous envoie quoi que ce soit.
 ---
@@ -70,7 +37,7 @@ Voir [Génération d’images](/fr/subscriptions-and-quota/#image-generation).
 
 Un équipier travaille dans une copie de travail de votre projet sur votre ordinateur.
 Quand une tâche est proposée sous forme de demande de tirage, sa branche est envoyée là où votre projet est hébergé, comme GitHub, GitLab ou Bitbucket, et la demande de tirage y est ouverte.
-Un projet gardé uniquement sur cet ordinateur reste sur cet ordinateur.
+Un projet gardé uniquement sur l’ordinateur où vit votre second y reste.
 
 Quand un équipier prépare une copie de travail ou fait sa tâche, il peut récupérer ce dont votre projet a besoin, comme vous le feriez à la main.
 
@@ -92,7 +59,7 @@ Voir [Intégrations](/fr/integrations/).
 
 ## Les modèles de décision que vous activez {#decision-models-you-turn-on}
 
-Dans Réglages → **Intelligence** → **Modèles** → **Décisions**, un modèle que vous activez vous-même peut répondre aux questions de décision de Miko Crew, comme Jev de TypeSafe ou Gemini Decision 1 de Google.
+Dans Réglages → **Intelligence** → **Décisions**, un modèle que vous activez vous-même peut répondre aux questions de décision de Miko Crew, comme Jev de TypeSafe ou Gemini Decision 1 de Google.
 Chacun est désactivé tant que vous n’avez pas collé votre propre clé et accepté son écran d’approbation.
 Une question peut inclure les détails des tâches, vos réponses, la conversation autour et du code.
 Elle part de votre ordinateur vers le service du fabricant avec votre clé : Jev vers TypeSafe, et Gemini Decision 1 vers l’API Gemini de Google, à `generativelanguage.googleapis.com`.
@@ -125,7 +92,7 @@ Réglages → **Général** nomme cet endroit sous **Défini par votre organisat
 
 Une connexion de rapports que vous ajoutez dans Réglages → **Intelligence** envoie l’utilisation de votre équipage à l’outil de supervision ou de traçage que vous indiquez, comme Grafana, Datadog ou Langfuse, dès que vous l’enregistrez.
 Elle envoie les mêmes enregistrements : durées, modèles, jetons et coût estimé, si le travail vient de votre second ou d’un membre d’équipage et le type de travail, jamais les titres de tâches ou les noms de projets.
-Chaque enregistrement porte aussi l’adresse e-mail de votre connexion à Claude Code, si cet ordinateur en a une, pour que l’outil compte votre travail par personne.
+Chaque enregistrement porte aussi l’adresse e-mail de votre connexion à Claude Code, si l’ordinateur où vit votre second en a une, pour que l’outil compte votre travail par personne.
 Vos mots ne partent que si vous activez **Envoyer aussi les prompts et les réponses** : les prompts que reçoit votre équipage, ses réponses et ce qu’il donne à ses outils, les clés et mots de passe que Miko Crew reconnaît étant d’abord masqués.
 La configuration de rapports d’une entreprise ne reçoit jamais vos mots.
 Elle envoie toutes les dix minutes, et une dernière fois quand vous quittez.
@@ -138,8 +105,8 @@ Sur un ordinateur que gère votre organisation, son administrateur peut désacti
 
 Sur un ordinateur que gère votre organisation, son administrateur peut servir la stratégie depuis une adresse à lui.
 Miko Crew demande alors la stratégie à cette adresse au démarrage, puis aussi souvent que l'administrateur l'a fixé, toutes les heures sauf choix contraire.
-La requête contient la version de l'app et rien sur vous, cet ordinateur ou votre travail.
-Miko Crew n'applique qu'une stratégie signée par une clé que l'administrateur a fixée sur cet ordinateur, et garde la dernière appliquée pour qu'elle reste en vigueur tant que l'adresse est injoignable.
+La requête contient la version de l'app et rien sur vous, l’ordinateur ou votre travail.
+Miko Crew n'applique qu'une stratégie signée par une clé que l'administrateur a fixée sur cet ordinateur-là, et garde la dernière appliquée pour qu'elle reste en vigueur tant que l'adresse est injoignable.
 Réglages → **Général** indique l'adresse sous **Défini par votre organisation**, avec l'heure de sa dernière réponse.
 Les administrateurs la mettent en place comme le décrit [Gérer Miko Crew dans votre organisation](/fr/manage-in-your-organization/#serve-the-policy-from-your-own-address).
 
@@ -147,21 +114,43 @@ Les administrateurs la mettent en place comme le décrit [Gérer Miko Crew dans 
 
 Miko Crew recherche une version plus récente toutes les quelques heures, à l’endroit où ses versions sont publiées.
 Cette recherche n’envoie aucun de vos contenus et aucun identifiant.
-La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour qu’Infinitary Labs puisse compter combien d’ordinateurs utilisent Miko Crew.
-Cela se produit quel que soit l’interrupteur **Diagnostics**, et une copie installée avec Homebrew ne l’envoie pas.
+La première recherche de chaque jour, et la première de chaque mois, indique aussi qu’elle est la première, pour que le serveur qui publie les versions puisse compter combien d’ordinateurs utilisent Miko Crew.
+Cela se produit quel que soit l’interrupteur **Diagnostics**, et ni une copie Windows ni une copie installée avec Homebrew ne l’envoie.
 Une nouvelle version n’est téléchargée que lorsque vous choisissez de mettre à jour.
 Vous pouvez aussi appuyer vous-même sur **Rechercher les mises à jour**.
 Voir [Mettre à jour et supprimer Miko Crew](/fr/update-and-remove/).
+
+## Les panneaux et procédures partagés {#shared-panels-and-runbooks}
+
+Miko Crew lit la liste publique des panneaux et des runbooks que les gens partagent, un seul fichier sur GitHub, quand vous l’ouvrez ou demandez à en ajouter un.
+La requête est la même depuis chaque ordinateur : elle ne contient ni compte, ni identifiant, ni décompte, et rien sur vous ou votre travail.
+GitHub voit l’adresse internet d’où elle vient, comme n’importe quel site web.
+Quand vous demandez d’ajouter un élément de la liste, ses fichiers viennent du dépôt public de son auteur sur GitHub.
 
 ## La dictée {#dictation}
 
 La dictée transforme votre voix en mots sur votre ordinateur.
 La première fois que vous l’utilisez, elle demande avant de télécharger une fois son modèle vocal.
+Même si votre second fonctionne sur un autre ordinateur, le son ne quitte pas celui sur lequel vous dictez.
+Chaque ordinateur a sa propre touche de dictée, son propre interrupteur et son propre modèle vocal.
+
+## Les appels avec votre second {#calls-with-your-first-mate}
+
+Un appel est le seul moment où votre voix quitte votre ordinateur.
+Pendant un appel que vous avez lancé, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont au modèle de voix en direct que vous avez choisi, avec votre propre connexion ou clé : à xAI pour Grok Voice, à Google pour Gemini, à OpenAI pour GPT-Live et GPT-Realtime, à Amazon pour Nova Sonic, ou à OpenRouter, qui les transmet à xAI.
+GPT-Live, qui ne fait que parler, ne reçoit pas la liste de vos cartes ouvertes.
+Choisir un modèle passe aussi un court appel de test, qui envoie des mots fixes, pas votre voix.
+**Écouter**, dans les réglages de la voix, envoie aussi des mots fixes, pas votre voix, et seulement la première fois pour chaque voix et chaque débit.
+Rien ne part tant que vous n’avez pas accepté l’écran d’approbation de ce fournisseur dans Réglages → **Intelligence** → **Voix en direct**.
+Un appel depuis votre téléphone ou votre tablette envoie votre voix à votre ordinateur par la même connexion que le reste de son travail ([Vos autres ordinateurs et votre téléphone](#your-other-computers-and-your-phone)), et votre ordinateur la transmet ensuite.
+Miko Crew garde sur votre ordinateur, sous forme de texte, les mots entendus et dits, et ne garde jamais le son.
+Dans les versions alpha, il garde aussi pendant une semaine une note des 20 premières secondes de chaque appel, pour comprendre pourquoi un appel commence coupé : le volume de chaque dixième de seconde et le moment où chaque côté a parlé, avec le nombre de mots, mais jamais les mots ni le son.
+Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et Miko Crew ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.
 
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
 Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; la seule chose qui nous parvient sans lui est la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi.
+C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
 Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
 
 À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.
@@ -197,6 +186,24 @@ Votre clic sur **Envoyer l’avis** le publie, publiquement, sous votre propre c
 - Avant votre clic, une seule chose part vers GitHub : une recherche de tickets similaires, dont les mots passent le même contrôle.
 
 Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
+
+## Un signalement que vous envoyez depuis votre téléphone {#a-report-you-send-from-your-phone}
+
+Sur un iPhone, un iPad ou un téléphone Android, **Signaler** envoie un avis qu’un modèle a écrit quelque chose d’offensant ou de nuisible à la même destination que **Diagnostics**.
+Une version de Miko Crew n’intègre aucune destination de ce genre : rien n’est donc envoyé tant qu’aucune n’est définie pour l’app.
+Il se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
+Avant que vous appuyiez sur **Envoyer le signalement**, le panneau énumère exactement ce qui part :
+
+- le motif que vous choisissez : offensant ou haineux, sexuel, violent ou dangereux, ou autre chose,
+- s’il s’agissait d’une carte ou d’une réponse, et si c’est votre second ou un équipier qui l’a écrit,
+- le type de modèle qui l’a écrit, comme Claude, ou seulement qu’il s’agissait d’une connexion personnalisée,
+- le type de votre téléphone et la version de l’app.
+
+Les mots eux-mêmes, votre travail, vos noms et l’identifiant d’installation ne partent jamais.
+Votre ordinateur envoie le signalement une seule fois, en privé, sous un identifiant aléatoire créé pour ce seul signalement, quel que soit l’interrupteur **Diagnostics**, puisque vous avez choisi de l’envoyer.
+Sur un ordinateur que gère votre organisation, avec Diagnostics désactivé, rien n’est envoyé, et le panneau le dit.
+Un signalement envoyé apparaît parmi ce qui a été envoyé, dans **Ce qui quitterait cet ordinateur**.
+Pour en dire plus, tapez `/feedback`.
 
 ## Secrets {#secrets}
 

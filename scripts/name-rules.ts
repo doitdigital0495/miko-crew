@@ -64,6 +64,11 @@ export const HAND_WRITTEN: readonly {
     why: "recorded sessions, whose cards the hand-made labels name by a hash of their words",
     sealed: true,
   },
+  {
+    path: /^tests\/fixtures\/merge\//,
+    why: "recorded merge cases, frozen in a manifest by a hash of their words",
+    sealed: true,
+  },
 ];
 
 export const KEPT: readonly KeptName[] = [
@@ -128,7 +133,7 @@ export const KEPT: readonly KeptName[] = [
     until: "own-services",
   },
   {
-    match: /(com|app)[./]getinfinitary([./](app|infinitary|installation|debug)\b)?|Lcom\/getinfinitary\/app/g,
+    match: /(com|app)(\\.|[./])getinfinitary([./](app|infinitary|installation|debug)\b)?|Lcom\/getinfinitary\/app/g,
     why: "the app ids, and the Android package named after its id",
     until: "hidden-names",
   },
@@ -136,7 +141,7 @@ export const KEPT: readonly KeptName[] = [
   // --- hidden-names: what an installed copy, a system or saved data holds -----
   { match: /INFINITARY(_[A-Z0-9_]*|\b)/g, why: "settings in the environment, and the constants named after them", until: "hidden-names" },
   {
-    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|git-gate|fseventsd-restart|tailscale)\b(\.exe)?/g,
+    match: /\binfinitary(-(<tool>|<name>|[a-z]+|\*|\$\{[^}]*\}))?-axi\b(\.cmd)?|\binfinitary-(load-run|win-launch|crew-shell|update|allow-updates|load-supervisor|git-gate|folder-watch|fseventsd-restart|tailscale)\b(\.exe)?|git-credential-infinitary\b/g,
     why: "a command or a helper program's file name",
     until: "hidden-names",
   },
@@ -163,7 +168,7 @@ export const KEPT: readonly KeptName[] = [
     path: /^(docs\/hooks\.md|release-notes\/changes\/miko-crew-name-in-the-source\.json|src\/core\/(claude|hooks|placed)\/)/,
   },
   {
-    match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction)\b)/g,
+    match: /infinitary(?=: \{ (secretHeaders|defaultLevel|compaction|cacheRetention|provider)\b)/g,
     why: "this app's own settings in a person's connection file",
     until: "hidden-names",
   },
@@ -202,7 +207,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /infinitary-(secrets|local-key|signing|local\.keychain|updater|queue|batch|story|feedback|triage|recovered|recovery|app-store|host-key|hand-over|fork)\b[A-Za-z0-9:/-]*|infinitary\/queue|_infinitary\._tcp/g,
+    match: /infinitary-(secrets|local-key|signing|local\.keychain|updater|queue|batch|story|feedback|triage|recovered|recovery|app-store|host-key|hand-over|fork|shared-card|task-uses|credentials|glance)\b[A-Za-z0-9:/-]*|infinitary\/queue|_infinitary\._tcp/g,
     why: "a label, marker or salt saved outside the source, which must still match what was written",
     until: "hidden-names",
   },
@@ -254,6 +259,18 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
+    match: /infinitary-(crew|task)(-(<[a-z]+>|\$\{[^}]*\}))*(-<n>)?(\.(slice|scope)\b|-(?=["'`$]))/g,
+    why: "the systemd units a computer that runs work groups a crew's programs under",
+    until: "hidden-names",
+  },
+  {
+    match: /(?<![A-Za-z0-9_-])infinitary(?![A-Za-z0-9_-])/g,
+    why: "the name of a comparison arm in the eval scripts' data",
+    until: "never",
+    path: /^tests\/claude-code-compare\.test\.ts$/,
+    sourceOnly: true,
+  },
+  {
     match: /\.claude-infinitary(-[A-Za-z0-9*<$\{\}]+)*|x-infinitary-[a-z-]+|infinitary\/(batch|practice|checkout|work|kept|sources)\b/g,
     why: "sign-in folders, headers and branches written before this version",
     until: "hidden-names",
@@ -264,7 +281,7 @@ export const KEPT: readonly KeptName[] = [
     until: "hidden-names",
   },
   {
-    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\|["'`])|(?<=\$\{parent\}\\\\|\bpolicies\(\s*"HKEY_[A-Z_]+",\s+("Microsoft",\s+)?")Infinitary(?=["`])|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
+    match: /(?<=[A-Z]:\\[^"'`\n]{0,60})Infinitary(?=\\|["'`])|(?<=\$\{parent\}\\\\|\bpolicies\(\s*"HKEY_[A-Z_]+",\s+("Microsoft",\s+)?")Infinitary(?=["`])|(?<=\["Microsoft", ")Infinitary(?="\])|(?<=\bWINDOWS_PROGRAM_DATA, "|\(named, "|"MacOS", "|program-"\), "|join\(dir, ")Infinitary(?=")|(?<=(executableName|productName): )Infinitary$|(?<=parsed\.productName\)\.toBe\(")Infinitary(?=")|(?<=EXPECTED_EXECUTABLE=")Infinitary(?=")|(?<="ShipIt" OR process == ")Infinitary(?=")/gm,
     why: "the installed program's file and folder, and the folder an administrator's policy is read from",
     until: "hidden-names",
   },
@@ -286,7 +303,7 @@ export const KEPT: readonly KeptName[] = [
     path: /^docs\/managed-policy\.md$/,
   },
   {
-    match: /infinitary-(?=release|check\b|check-|launch-check|user-data-check|bad\b|build-tools|dmg-check|action-review|inside-job|\\\(slug|apps\b|stage-|install-|fseventsd|attachments|overflow|settled-|range-|move-approvers|move-index-|standby-secrets|temp-v1|lookup|generated-|kept-index|appimage-restart|clearing-|lists\b|person-word|fold\b|computer\b|business|r-X|c-|[a-z]+-scorer|r-)|(?<=dp0)infinitary-(crew-shell|win-launch)|(?<=:-)infinitary(?=\})|(?<=\$RULES\/)infinitary-|(?<=-{4})infinitary\$|infinitary-(?=['"`\s$)]|\$N|$)/gm,
+    match: /infinitary-(?=release|check\b|check-|launch-check|user-data-check|bad\b|build-tools|dmg-check|action-review|inside-job|\\\(slug|apps\b|stage-|install-|fseventsd|attachments|start-again|stacked-|overflow|settled-|range-|move-approvers|move-index-|standby-secrets|temp-v1|lookup|generated-|kept-index|appimage-restart|clearing-|lists\b|person-word|fold\b|computer\b|business|r-X|c-|[a-z]+-scorer|r-)|(?<=dp0)infinitary-(crew-shell|win-launch)|(?<=:-)infinitary(?=\})|(?<=\$RULES\/)infinitary-|(?<=-{4})infinitary\$|infinitary-(?=['"`\s$)]|\$N|$)/gm,
     why: "a scratch folder, a store's label or a helper's file name nobody reads",
     until: "hidden-names",
   },
@@ -330,6 +347,19 @@ export const PACKED: readonly (KeptName & { readonly file: RegExp; readonly whol
     match: /(?<=")((ambient-infinitary-name|reset-infinitary|restart-infinitary-on-a-computer)(?=")|(now-infinitary|ambient-infinitary-name|reset-infinitary|restart-infinitary-on-a-computer|infinitary-command(-old-name(-warning)?)?)-(dark|light)\.webp(?="))/g,
     why: "a published release note's id or picture name, which the release notes list it by",
     until: "never",
+  },
+  // The build drops the spaces and the variable names that the source rules for these two read.
+  {
+    file: /(^|\/)nativeSecrets-[^/]*\.js$/,
+    match: /(?<=UserName:")Infinitary(?=")/g,
+    why: "the account name of a saved Windows credential",
+    until: "hidden-names",
+  },
+  {
+    file: /(^|\/)readPolicy-[^/]*\.js$/,
+    match: /(?<=\.join\([\w$]{1,8},")Infinitary(?="\))/g,
+    why: "the folder an administrator's policy is read from",
+    until: "hidden-names",
   },
   {
     file: /\.exe$/,
@@ -398,11 +428,12 @@ export const isSealed = (path: string): boolean =>
 
 /**
  * The shown name where only its code form or an escaped space can stand:
- * Swift's module, a phone's process in its log, a file or folder, an object's
+ * Swift's module, an Android style, a phone's process in its log, a file or folder, an object's
  * key, a program's argument, a user agent and an address.
  */
 const SHOWN_AS_CODE: readonly RegExp[] = [
   /(?<=\bimport )Miko Crew\b/g,
+  /(?<=\bTheme\.)Miko Crew\b/g,
   /\bMiko Crew(?=\\?\[[\d\\(]|\|[a-z]+\)\\\[|\\?\/[A-Za-z0-9$<\\]|-universal|\.(app|exe|xcodeproj|xctest|ipa)\b)/g,
   /(?<=[{,] ?)Miko Crew(?=: ['"`{[(])/g,
   /(?<=\bGet-Process -Name )Miko Crew\b/g,

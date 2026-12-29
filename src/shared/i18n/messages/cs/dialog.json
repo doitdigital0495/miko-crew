@@ -1,0 +1,13 @@
+{
+  "dialogAdd": "Přidat",
+  "dialogAttach": "Přiložit",
+  "dialogCancel": "Zrušit",
+  "dialogChoose": "Vybrat",
+  "dialogExport": "Exportovat",
+  "dialogLeaveIt": "Nechat tak",
+  "dialogOnceClosedDetail": "Použijte jeho okno. Pokud se žádné okno nezobrazilo, možná ještě dokončuje svou práci a aplikaci Miko Crew tu můžete otevřít, jakmile se zavře.",
+  "dialogOpenInDock": "Aplikace Miko Crew už je otevřená.",
+  "dialogOpenInDockDetail": "Okno zobrazíte kliknutím na Miko Crew v Docku.",
+  "dialogOpenOnceClosed": "Otevřít tady, až se zavře",
+  "dialogSandboxOffPackageDetail": "Sandbox odděluje webové stránky a karty od zbytku vašeho počítače. Tento systém aplikaci Miko Crew nedovolí ho vytvořit (například v kontejneru), takže Miko Crew běží bez něj."
+}

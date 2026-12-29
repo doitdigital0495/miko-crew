@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "0e1a6a2b36f21693"
-  "#your-work-goes-to-the-provider-you-chose":
-    "d159bace9a6be618"
-  "#web-searches-your-crew-makes":
-    "656d04118487165f"
-  "#pictures-your-crew-makes":
-    "1927d8d00f5b0645"
-  "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
-  "#your-other-computers-and-your-phone":
-    "d1c69b740b24ab1a"
-  "#integrations-you-connect":
-    "dd7b886dec3befd4"
-  "#decision-models-you-turn-on":
-    "de36c2cfc0a83ccd"
-  "#your-companys-usage-reporting":
-    "420acc0965cc97ce"
-  "#your-own-usage-reporting":
-    "aa2a3be168acf1f4"
-  "#your-organizations-policy-address":
-    "b304ab88b804a4af"
-  "#update-checks":
-    "38e2fe6339a03802"
-  "#dictation":
-    "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
-  "#feedback-you-send":
-    "b27bcffe049b62af"
-  "#secrets":
-    "0003fcc11dd777af"
 title: Những gì rời khỏi máy tính của bạn
 description: Những gì Miko Crew gửi đi, nơi chúng đến, và công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi.
 ---
@@ -70,7 +37,7 @@ Xem [Tạo hình ảnh](/vi/subscriptions-and-quota/#image-generation).
 
 Thủy thủ làm việc trong một bản sao làm việc của dự án trên máy tính của bạn.
 Khi một tác vụ được đề xuất dưới dạng pull request, nhánh của nó được đẩy lên nơi lưu trữ dự án của bạn, chẳng hạn GitHub, GitLab hoặc Bitbucket, và pull request được mở tại đó.
-Một dự án chỉ giữ trên máy tính này sẽ ở lại trên máy tính này.
+Một dự án chỉ giữ trên máy tính nơi thuyền phó của bạn sống sẽ ở lại đó.
 
 Khi thủy thủ chuẩn bị bản sao làm việc hoặc làm tác vụ, thủy thủ có thể tải về những gì dự án của bạn cần, giống như bạn tự làm.
 
@@ -92,7 +59,7 @@ Xem [Tích hợp](/vi/integrations/).
 
 ## Các mô hình quyết định bạn bật {#decision-models-you-turn-on}
 
-Trong Cài đặt → **Trí tuệ** → **Mô hình** → **Quyết định**, một mô hình do chính bạn bật có thể trả lời các câu hỏi quyết định của Miko Crew, chẳng hạn Jev của TypeSafe hoặc Gemini Decision 1 của Google.
+Trong Cài đặt → **Trí tuệ** → **Quyết định**, một mô hình do chính bạn bật có thể trả lời các câu hỏi quyết định của Miko Crew, chẳng hạn Jev của TypeSafe hoặc Gemini Decision 1 của Google.
 Mỗi mô hình tắt cho đến khi bạn dán khóa của riêng mình và chấp nhận màn hình phê duyệt của nó.
 Một câu hỏi có thể bao gồm chi tiết tác vụ, phản hồi của bạn, cuộc trò chuyện gần đó và mã nguồn.
 Câu hỏi đi từ máy tính của bạn đến dịch vụ của nhà sản xuất bằng khóa của bạn: Jev đến TypeSafe, còn Gemini Decision 1 đến API Gemini của Google tại `generativelanguage.googleapis.com`.
@@ -125,7 +92,7 @@ Cài đặt → **Chung** nêu nơi đó dưới **Do tổ chức của bạn đ
 
 Một kết nối báo cáo bạn thêm trong Cài đặt → **Trí tuệ** sẽ gửi mức sử dụng của thủy thủ đoàn đến công cụ giám sát hoặc truy vết bạn chỉ định, chẳng hạn Grafana, Datadog hoặc Langfuse, khi bạn lưu nó.
 Kết nối gửi cùng các bản ghi đó: thời gian, mô hình, token và chi phí ước tính, việc thuyền phó hay thủy thủ đã làm công việc và loại công việc, không bao giờ kèm tiêu đề tác vụ hay tên dự án.
-Mỗi bản ghi cũng mang email đăng nhập Claude Code của bạn, khi máy tính này có, để công cụ có thể đếm công việc của bạn theo từng người.
+Mỗi bản ghi cũng mang email đăng nhập Claude Code của bạn, khi máy tính nơi thuyền phó của bạn sống có, để công cụ có thể đếm công việc của bạn theo từng người.
 Lời của bạn chỉ được gửi kèm nếu bạn bật **Gửi cả yêu cầu và câu trả lời**: các yêu cầu thủy thủ đoàn nhận được, các câu trả lời của thủy thủ đoàn và những gì thủy thủ đoàn đưa cho công cụ của mình, với các khóa và mật khẩu mà Miko Crew nhận ra được ẩn đi trước.
 Thiết lập báo cáo của công ty không bao giờ nhận lời của bạn.
 Kết nối gửi mười phút một lần, và thêm một lần khi bạn thoát.
@@ -138,8 +105,8 @@ Trên máy tính do tổ chức của bạn quản lý, quản trị viên có t
 
 Trên máy tính do tổ chức của bạn quản lý, quản trị viên có thể cung cấp chính sách từ một địa chỉ của riêng họ.
 Khi đó Miko Crew hỏi địa chỉ ấy để lấy chính sách lúc khởi động và lặp lại theo tần suất quản trị viên đặt, mỗi giờ nếu họ không chọn khác.
-Yêu cầu chỉ mang phiên bản của ứng dụng, không có gì về bạn, máy tính này hay công việc của bạn.
-Miko Crew chỉ áp dụng chính sách được ký bằng khóa mà quản trị viên đã đặt trên máy tính này, và giữ chính sách áp dụng gần nhất để nó vẫn có hiệu lực khi không kết nối được tới địa chỉ.
+Yêu cầu chỉ mang phiên bản của ứng dụng, không có gì về bạn, máy tính hay công việc của bạn.
+Miko Crew chỉ áp dụng chính sách được ký bằng khóa mà quản trị viên đã đặt trên máy tính đó, và giữ chính sách áp dụng gần nhất để nó vẫn có hiệu lực khi không kết nối được tới địa chỉ.
 Cài đặt → **Chung** ghi địa chỉ trong **Do tổ chức của bạn đặt**, kèm lúc nó trả lời lần gần nhất.
 Quản trị viên thiết lập nó như [Quản lý Miko Crew trong tổ chức của bạn](/vi/manage-in-your-organization/#serve-the-policy-from-your-own-address) mô tả.
 
@@ -147,21 +114,43 @@ Quản trị viên thiết lập nó như [Quản lý Miko Crew trong tổ chứ
 
 Miko Crew kiểm tra phiên bản mới hơn vài giờ một lần, từ nơi các bản phát hành của ứng dụng được công bố.
 Lần kiểm tra đó không gửi nội dung nào của bạn và không gửi ID nào.
-Lần kiểm tra đầu tiên mỗi ngày, và lần đầu tiên mỗi tháng, cũng cho biết đó là lần đầu tiên, để Infinitary Labs có thể đếm số máy tính dùng Miko Crew.
-Việc này diễn ra bất kể công tắc **Chẩn đoán** đang thế nào, và bản cài bằng Homebrew không gửi thông tin này.
+Lần kiểm tra đầu tiên mỗi ngày, và lần đầu tiên mỗi tháng, cũng cho biết đó là lần đầu tiên, để máy chủ phát hành các phiên bản có thể đếm số máy tính dùng Miko Crew.
+Việc này diễn ra bất kể công tắc **Chẩn đoán** đang thế nào, và bản Windows cũng như bản cài bằng Homebrew không gửi thông tin này.
 Ứng dụng chỉ tải phiên bản mới xuống khi bạn chọn cập nhật.
 Bạn cũng có thể tự nhấn **Kiểm tra bản cập nhật**.
 Xem [Cập nhật và gỡ bỏ Miko Crew](/vi/update-and-remove/).
+
+## Bảng và quy trình được chia sẻ {#shared-panels-and-runbooks}
+
+Miko Crew đọc danh sách công khai các bảng điều khiển và runbook mà mọi người chia sẻ, một tệp duy nhất trên GitHub, khi bạn mở danh sách hoặc yêu cầu thêm một mục.
+Yêu cầu này giống nhau trên mọi máy tính: không mang theo tài khoản, ID hay số đếm nào, cũng không có gì về bạn hay công việc của bạn.
+GitHub thấy địa chỉ internet nơi yêu cầu được gửi đi, như mọi trang web khác.
+Khi bạn yêu cầu thêm một mục trong danh sách, các tệp của nó đến từ kho công khai của tác giả trên GitHub.
 
 ## Đọc chính tả {#dictation}
 
 Đọc chính tả chuyển giọng nói của bạn thành chữ ngay trên máy tính của bạn.
 Lần đầu bạn dùng, tính năng này hỏi trước khi tải xuống một lần mô hình giọng nói của nó.
+Ngay cả khi thuyền phó chạy trên máy tính khác, âm thanh vẫn không rời khỏi máy tính bạn dùng để đọc chính tả.
+Mỗi máy tính có phím đọc chính tả, công tắc và mô hình giọng nói riêng.
+
+## Cuộc gọi với thuyền phó của bạn {#calls-with-your-first-mate}
+
+Cuộc gọi là lần duy nhất giọng nói của bạn rời khỏi máy tính của bạn.
+Trong lúc một cuộc gọi do bạn bắt đầu đang diễn ra, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, tiêu đề, tên tác vụ và mã khóa tác vụ của từng thẻ đang mở, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến mô hình giọng nói trực tiếp bạn đã chọn, bằng đăng nhập hoặc khóa của chính bạn: đến xAI với Grok Voice, Google với Gemini, OpenAI với GPT-Live và GPT-Realtime, Amazon với Nova Sonic, hoặc OpenRouter, rồi OpenRouter chuyển tiếp đến xAI.
+GPT-Live, vốn chỉ nói chuyện, không nhận danh sách các thẻ đang mở của bạn.
+Việc chọn một mô hình cũng thực hiện một cuộc gọi thử ngắn, gửi những lời cố định chứ không phải giọng nói của bạn.
+**Nghe thử** trong phần thiết lập giọng cũng gửi những lời cố định chứ không phải giọng nói của bạn, và chỉ trong lần đầu cho mỗi giọng và tốc độ.
+Không có gì được gửi đi cho đến khi bạn chấp nhận màn hình phê duyệt của nhà cung cấp đó trong Cài đặt → **Trí tuệ** → **Giọng nói trực tiếp**.
+Cuộc gọi từ điện thoại hoặc máy tính bảng của bạn gửi giọng nói của bạn đến máy tính của bạn qua cùng kết nối với mọi việc khác của thiết bị đó ([Các máy tính khác và điện thoại của bạn](#your-other-computers-and-your-phone)), rồi máy tính của bạn gửi tiếp đi.
+Miko Crew giữ những lời đã nghe và đã nói dưới dạng chữ trên máy tính của bạn, và không bao giờ giữ âm thanh.
+Trên các bản alpha, nó cũng giữ trong một tuần một ghi chú về 20 giây đầu của mỗi cuộc gọi, để tìm vì sao cuộc gọi mở đầu bị cắt: mỗi phần mười giây to đến đâu và mỗi bên nói lúc nào, kèm số từ, nhưng không bao giờ giữ lời nói hay âm thanh.
+Khóa Gemini ở lại trên máy tính của bạn, trong [Bí mật](/vi/secrets/), và Miko Crew chỉ gửi khóa đến Google, để liệt kê các mô hình trực tiếp của Google và mở từng cuộc gọi.
 
 ## Chẩn đoán, công tắc duy nhất gửi đến chúng tôi {#diagnostics-the-one-switch-that-sends-to-us}
 
 Cài đặt → **Chung** → **Chia sẻ** có công tắc **Chẩn đoán**.
-Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; thứ duy nhất đến với chúng tôi khi không có nó là ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả.
+Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
 Công tắc này bật trừ khi bạn tắt, và không có gì trong ứng dụng phụ thuộc vào nó.
 
 Ở lần khởi chạy đầu tiên, một thông báo dưới ô tin nhắn cho biết công tắc này gửi những gì, kèm **Tắt** và **OK**.
@@ -197,6 +186,24 @@ Cú nhấn **Gửi phản hồi** của bạn sẽ đăng nó, công khai, dư�
 - Trước cú nhấn của bạn, có một thứ được gửi đến GitHub: một lần tìm kiếm các vấn đề tương tự, với các từ khóa qua cùng bước kiểm tra đó.
 
 Xem [Nhận trợ giúp](/vi/get-help/#send-feedback-from-the-app).
+
+## Báo cáo bạn gửi từ điện thoại {#a-report-you-send-from-your-phone}
+
+Trên iPhone, iPad hoặc điện thoại Android, **Báo cáo** gửi thông báo rằng một mô hình đã viết nội dung xúc phạm hoặc gây hại đến cùng nơi với **Chẩn đoán**.
+Bản phát hành Miko Crew không tích hợp sẵn nơi nhận nào, nên không có gì được gửi trừ khi bạn đặt một nơi nhận cho ứng dụng.
+Nút này nằm trên thanh trên cùng của một thẻ, và trong menu mở ra khi bạn nhấn giữ một câu trả lời của thuyền phó.
+Trước khi bạn nhấn **Gửi báo cáo**, bảng hiện ra liệt kê chính xác những gì được gửi:
+
+- lý do bạn chọn: xúc phạm hoặc thù ghét, tình dục, bạo lực hoặc nguy hiểm, hoặc lý do khác,
+- đó là một thẻ hay một câu trả lời, và thuyền phó của bạn hay một thủy thủ đã viết nó,
+- loại mô hình đã viết nó, chẳng hạn Claude, hoặc chỉ việc đó là một kết nối tùy chỉnh,
+- loại điện thoại của bạn và phiên bản ứng dụng.
+
+Chính những lời đã viết, công việc của bạn, tên của bạn và ID cài đặt không bao giờ được gửi.
+Máy tính của bạn gửi báo cáo một lần, một cách riêng tư, dưới một ID ngẫu nhiên tạo riêng cho báo cáo đó, bất kể công tắc **Chẩn đoán** đang thế nào, vì bạn đã chọn gửi nó.
+Trên máy tính do tổ chức của bạn quản lý, khi Chẩn đoán bị tắt, không có gì được gửi, và bảng sẽ cho biết điều đó.
+Một báo cáo đã gửi hiển thị dưới mục những gì đã gửi trong **Những gì sẽ rời khỏi máy tính này**.
+Để nói thêm, hãy gõ `/feedback`.
 
 ## Bí mật {#secrets}
 

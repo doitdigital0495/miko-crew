@@ -1,3 +1,4 @@
+import { COMMUNITY } from "./community";
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
@@ -23,27 +24,29 @@ export type SettingsPlace = {
    */
   words?: () => string;
   /**
-   * The kind of window that draws the row, where not every one does: `home`
-   * only where the first mate lives, not on a computer that controls it;
-   * `dock` there only on a desktop with a Dock; `command` there only beside
-   * a command that runs it (`ThisMac.byCommand`); `resets` where the first
-   * mate lives or on a computer that may reset it (`homeResets`); `material`
-   * on a desktop whose window can be the system's translucent material;
-   * `tmux` only under the tmux preset; `projects` only where the project
-   * pill shows or crew grouping is on; `presence` only where this computer
+   * The kind of window that draws the row, where not every one does:
+   * `home-settings` where the first mate lives and in views of a first
+   * mate that offers those settings; `dock` only where the first mate lives
+   * and the desktop has a Dock; `command` only in the window beside the
+   * command running the first mate (`ThisMac.byCommand`); `resets` where
+   * the first mate lives or on a computer that may reset it (`homeResets`);
+   * `material` on a desktop whose window can use system translucency;
+   * `tmux` only under the tmux preset; `grouping` only where Group crew
+   * animation shows (two projects, a second computer that runs work, or a
+   * choice other than By computer); `presence` only where this computer
    * watches whether you are away; `state` only while something Settings
    * reads holds, such as the inbox being on, which no window knows before
    * Settings draws. Command search lists a row only where its window draws
    * it, so never a `state` row.
    */
   drawnOn?:
-    | "home"
     | "dock"
     | "command"
     | "resets"
+    | "home-settings"
     | "material"
     | "tmux"
-    | "projects"
+    | "grouping"
     | "presence"
     | "state";
 };
@@ -55,16 +58,21 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
   [FONT_ROW_PREFIX]: FONT_SLOTS,
   "image-generation-": null,
   "policy-": null,
+  "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
 };
 
-// These hooks do not accept a generic arrival: the section owns it or the row only reports state.
+// These hooks do not accept a generic arrival: the section owns it, the row
+// only reports state, or this build has no community address to draw it for.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
+  ...(COMMUNITY.discord ? [] : (["community-discord"] as const)),
+  ...(COMMUNITY.x ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",
   "policy-address",
+  "policy-held",
   "policy-local-yes",
   "policy-reporting",
   "policy-unknown",
@@ -72,6 +80,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "policy-unknown-values",
   "policy-unreadable",
   "project-accounts",
+  "project-integrations",
 ] as const;
 
 const FONT_TITLES = {
@@ -100,7 +109,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "start-at-login",
     title: m.settingsGeneralStartAtLogin,
     words: m.settingsPlaceWordsStartAtLogin,
-    drawnOn: "home",
+    drawnOn: "home-settings",
   },
   { section: "general", item: "show-in-dock", title: m.settingsGeneralShowInDock, drawnOn: "dock" },
   {
@@ -109,6 +118,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralNotify,
     words: m.settingsPlaceWordsNotifications,
   },
+  {
+    section: "general",
+    item: "private-details",
+    title: m.settingsGeneralPrivateDetails,
+    words: m.settingsPlaceWordsPrivateDetails,
+  },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
@@ -116,9 +131,13 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "dictation",
     title: m.settingsGeneralDictation,
     words: m.settingsPlaceWordsDictation,
-    drawnOn: "home",
   },
-  { section: "general", item: "your-panels", title: m.settingsGeneralYourPanels, drawnOn: "home" },
+  {
+    section: "general",
+    item: "your-panels",
+    title: m.settingsGeneralYourPanels,
+    drawnOn: "home-settings",
+  },
   { section: "general", item: "kept-working-files", title: m.settingsGeneralKeptFiles },
   {
     section: "general",
@@ -206,7 +225,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "appearance",
     item: "crew-grouping",
     title: m.settingsAppearanceCrewGrouping,
-    drawnOn: "projects",
+    drawnOn: "grouping",
   },
   {
     section: "appearance",
@@ -266,6 +285,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsKeyboardCardOverlay,
     drawnOn: "state",
   },
+  {
+    section: "keyboard",
+    item: "keyboard-call-mute",
+    title: m.settingsKeyboardCallMute,
+    drawnOn: "state",
+  },
   // Intelligence draws it, beside the models the crew uses.
   { section: "subscriptions", item: "firstmate-model", title: m.settingsGeneralFirstMateModel },
   {
@@ -296,6 +321,32 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: () => INBOX_WORDS.deleteTitle,
     drawnOn: "state",
   },
+  {
+    section: "community",
+    item: "community-github",
+    title: m.settingsCommunityGitHub,
+    words: m.settingsPlaceWordsCommunityGitHub,
+  },
+  ...(COMMUNITY.discord
+    ? ([
+        {
+          section: "community",
+          item: "community-discord",
+          title: m.settingsCommunityDiscord,
+          words: m.settingsPlaceWordsCommunityDiscord,
+        },
+      ] as const)
+    : []),
+  ...(COMMUNITY.x
+    ? ([
+        {
+          section: "community",
+          item: "community-x",
+          title: m.settingsCommunityX,
+          words: m.settingsPlaceWordsCommunityX,
+        },
+      ] as const)
+    : []),
 ];
 
 /** The place a section and row name, if the list holds it. */

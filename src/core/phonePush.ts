@@ -1,5 +1,6 @@
 import { createCipheriv, randomBytes } from "node:crypto";
 import { type Card, onStage } from "@shared/cards";
+import { hereAs } from "@shared/deviceNames";
 import {
   type PhonePushCard,
   type PhonePushGlance,
@@ -562,11 +563,17 @@ export function cardNotifiers(options: {
   facts?: CardNotifierOptions["facts"];
   /**
    * The task board as a phone reads it, for the widget's facts each push
-   * carries (`glanceOf`); without it a push carries none.
+   * carries (`glanceOf`); without it, or before it is built, a push carries none.
    */
-  board?: () => TaskBoard;
+  board?: () => TaskBoard | undefined;
   /** Runs `run` every `ms` until the answer is called: the pass that reads boxes due. */
   every?: (run: () => void, ms: number) => () => void;
+  /**
+   * This computer's name as its devices show it, which a push names it by
+   * where a card it wrote itself says this computer: a phone is never this
+   * computer (`namedCard`). Without it a push carries the words as written.
+   */
+  homeName?: () => string;
 }): {
   observe: (cards: Card[]) => void;
   switched: () => void;
@@ -602,7 +609,8 @@ export function cardNotifiers(options: {
   const glance = board
     ? () => {
         try {
-          return glanceOf(board(), latest, Date.now());
+          const read = board();
+          return read ? glanceOf(read, latest, Date.now()) : undefined;
         } catch (error) {
           // The push still goes with its card's words; only the widget's facts stay behind.
           // i18n-exempt: a log line for whoever reads the computer's logs
@@ -622,9 +630,17 @@ export function cardNotifiers(options: {
     onProblem,
   });
   const { someoneHere } = options;
+  const { homeName } = options;
+  // The words of a card this computer wrote itself, as a phone shows them: named, as a window on another computer names them.
+  const named = (notice: CardNotice): CardNotice => {
+    const card = homeName && latest.find((one) => one.id === notice.cardId);
+    if (!homeName || !card || card.author !== "host") return notice;
+    const name = homeName();
+    return { ...notice, title: hereAs(notice.title, name), body: hereAs(notice.body, name) };
+  };
   const hold = new PhoneHold({
     someoneHere: () => someoneHere.any(),
-    send: (notice) => pushes.send(notice),
+    send: (notice) => pushes.send(named(notice)),
     switchedOn,
     words: (card, kind) => noticeFor(card, kind, facts),
     done: withdrawable,

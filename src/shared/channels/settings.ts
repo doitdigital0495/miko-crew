@@ -5,7 +5,14 @@ import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { dictationSettingsSchema } from "../dictation";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
+import { listingsViewSchema } from "../listings";
 import { managedPolicySchema } from "../managedPolicy";
+import {
+  outputReportAnswerSchema,
+  outputReportPreviewSchema,
+  outputReportRequestSchema,
+  outputReportTargetSchema,
+} from "../outputReport";
 import { workedOwnThemeSchema } from "../ownColorThemes";
 import {
   ownListChangeSchema,
@@ -22,6 +29,7 @@ import {
   personalPanelsSchema,
   shellPreferencesSchema,
 } from "../preferences";
+import { projectPanelViewSchema } from "../projectPanels";
 import { runbookViewSchema } from "../runbooks";
 import {
   phoneDiagnosticSchema,
@@ -48,6 +56,7 @@ import {
   webSearchViewSchema,
 } from "../webSearch";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { runbookFolderRequestSchema } from "./ownWindow";
 
 /** Projects and the window's settings: look, layout, panels, sharing, dictation, runbooks and notifications. */
 export const settingsChannels = {
@@ -196,8 +205,9 @@ export const settingsChannels = {
     request: z.tuple([appearanceSchema]),
     response: appearanceSchema,
   },
-  // The look's crew grouping alone (`crew-grouping`), which the phone's
-  // Appearance reads and sets: the home's look is not the phone's own.
+  // The look's crew grouping alone (`crew-grouping`): a phone reads it at each
+  // reach and keeps the first answer as its own choice when it has none, and an
+  // older phone's Appearance reads and sets it (`crew-grouping-none`).
   "miko:settings:crew-grouping:get": {
     effect: "read",
     surface: "core",
@@ -241,6 +251,7 @@ export const settingsChannels = {
   "miko:settings:panels:set": {
     effect: "change",
     surface: "core",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
     reach: "home",
     request: z.tuple([z.boolean()]),
     response: personalPanelsSchema,
@@ -304,6 +315,26 @@ export const settingsChannels = {
     request: z.tuple([phoneDiagnosticSchema]),
     response: z.null(),
   },
+  // A paired phone's Report sheet (docs/sharing.md, "A report of a model's
+  // words"): the facts a report of a card or the first mate's reply would
+  // carry, read before the person sends it, and whether this computer can
+  // send one now.
+  "miko:settings:sharing:report-preview": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([outputReportTargetSchema]),
+    response: outputReportPreviewSchema,
+  },
+  // The person pressed Send on a paired phone's Report sheet: the computer
+  // sends the report once, whatever Diagnostics says, and answers how it went.
+  "miko:settings:sharing:report": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([outputReportRequestSchema]),
+    response: outputReportAnswerSchema,
+  },
   "miko:settings:dictation:get": {
     effect: "read",
     surface: "core",
@@ -325,6 +356,24 @@ export const settingsChannels = {
     request: z.tuple([]),
     response: z.array(runbookViewSchema),
   },
+  "miko:runbooks:files": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([runbookFolderRequestSchema]),
+    response: z.array(z.string()),
+  },
+  "miko:runbooks:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      runbookFolderRequestSchema,
+      z.string().min(1),
+      z.number().int().nonnegative(),
+    ]),
+    response: z.strictObject({ data: z.string(), size: z.number().int().nonnegative() }),
+  },
   "miko:settings:runbooks:copy": {
     effect: "change",
     surface: "core",
@@ -339,6 +388,47 @@ export const settingsChannels = {
     request: z.tuple([z.string(), z.boolean()]),
     response: z.array(runbookViewSchema),
   },
+  /**
+   * Applies a project runbook's waiting change at the commit Settings showed,
+   * refused when the change moved since (docs/runbooks.md, "From a project").
+   */
+  "miko:settings:runbooks:apply": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.string()]),
+    response: z.array(runbookViewSchema),
+  },
+  /** The panels repositories' own folders bring, by project (docs/project-files.md, "Panels"). */
+  "miko:settings:project-panels:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(projectPanelViewSchema),
+  },
+  /**
+   * A project panel's switch: off is a plain switch; on turns back on one
+   * already added in its project, or puts up its add card.
+   */
+  "miko:settings:project-panels:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.boolean()]),
+    response: z.array(projectPanelViewSchema),
+  },
+  /**
+   * Applies a project panel's waiting change at the commit Settings showed,
+   * or puts its add card up when the change asks for more.
+   */
+  "miko:settings:project-panels:apply": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.string()]),
+    response: z.array(projectPanelViewSchema),
+  },
   /** Removes an added runbook, as the first mate's install_plugin remove does (docs/runbooks.md). */
   "miko:settings:runbooks:remove": {
     effect: "change",
@@ -346,6 +436,18 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: z.array(runbookViewSchema),
+  },
+  /**
+   * The public list of shared panels and runbooks as the home keeps it
+   * (docs/personal-panels.md, "Adding a listed one"); true asks for it again
+   * first, else it is asked for only when a day old.
+   */
+  "miko:settings:listings:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: listingsViewSchema,
   },
   /** Settings, General's Crew actions row (docs/managed-policy.md, "Approval modes"). */
   "miko:settings:crew-actions:get": {

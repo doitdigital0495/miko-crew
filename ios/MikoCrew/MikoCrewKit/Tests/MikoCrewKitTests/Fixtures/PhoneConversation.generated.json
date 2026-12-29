@@ -252,6 +252,9 @@
         {
           "id": "app-decline",
           "label": "Decline",
+          "labelSaid": {
+            "m": "cardDecline"
+          },
           "variant": "ghost",
           "declines": true
         }
@@ -296,6 +299,9 @@
         {
           "id": "app-decline",
           "label": "Decline",
+          "labelSaid": {
+            "m": "cardDecline"
+          },
           "variant": "ghost",
           "declines": true
         }
@@ -339,7 +345,15 @@
       "noteDone": {
         "label": "Got it",
         "restWords": "Got it · the note stays saved",
-        "closesTask": false
+        "closesTask": false,
+        "said": {
+          "label": {
+            "m": "cardGotIt"
+          },
+          "restWords": {
+            "m": "cardGotItRest"
+          }
+        }
       },
       "currentUpdateId": "00000000-0000-4000-8000-000000000009",
       "currentUpdateSeen": false,
@@ -582,6 +596,9 @@
             {
               "id": "app-decline",
               "label": "Decline",
+              "labelSaid": {
+                "m": "cardDecline"
+              },
               "variant": "ghost",
               "declines": true
             }
@@ -627,7 +644,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000009",
           "currentUpdateSeen": false,
@@ -655,7 +680,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000014",
           "currentUpdateSeen": false,
@@ -797,6 +830,9 @@
             {
               "id": "app-decline",
               "label": "Decline",
+              "labelSaid": {
+                "m": "cardDecline"
+              },
               "variant": "ghost",
               "declines": true
             }
@@ -842,7 +878,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000009",
           "currentUpdateSeen": false,

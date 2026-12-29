@@ -94,6 +94,22 @@ export class TaskUses {
     return found ? structuredClone(found) : undefined;
   }
 
+  /** Whether that allowance is still held and still covers these exact secrets. */
+  stillCovers(id: string, secrets: readonly TaskUseSecret[]): boolean {
+    const kept = this.allowances.get(id);
+    return (
+      !!kept &&
+      secrets.every((one) =>
+        kept.secrets.some(
+          (other) =>
+            other.ref === one.ref &&
+            other.version === one.version &&
+            other.revision === one.revision,
+        ),
+      )
+    );
+  }
+
   has(id: string): boolean {
     return this.allowances.has(id);
   }

@@ -267,7 +267,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     expect(home.tasks.changeFor("t-rbb")?.head.branch).toBe(REBUILT);
     expect(home.tasks.get("t-rbb")?.delivery?.headSha).toBe(tip);
     // The turn's end brought the rebuilt branch home under its own name, and the old one
-    // home holds is its own tip, not the rebuild.
+    // home holds stays as its first turn's end brought it.
     await expect.poll(() => git(project.home, ["rev-parse", `refs/heads/${REBUILT}`])).toBe(tip);
     await expect.poll(() => home.tasks.get("t-rbb")?.shape?.home_copy?.sha).toBe(tip);
     expect(
@@ -1406,17 +1406,23 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     try {
       // While the worker's mark cannot be confirmed back on old, TaskMoves fails packing without
       // moving the task and preserves branch_rebuild.
+      // Cancelled the moment the failure is said, the earliest a person can answer it.
+      let cancelled: ReturnType<typeof home.supervisor.moves.cancelComputerMove> | undefined;
+      const setMove = home.tasks.placement.setComputerMove.bind(home.tasks.placement);
+      const saidSpy = vi
+        .spyOn(home.tasks.placement, "setComputerMove")
+        .mockImplementation((...args) => {
+          const result = setMove(...args);
+          if (!cancelled && /could not be confirmed/i.test(args[1]?.problem ?? ""))
+            cancelled = home.supervisor.moves.cancelComputerMove("t-move-pin", "captain");
+          return result;
+        });
       expect(
         await home.supervisor.moves.requestComputerMove("t-move-pin", RUNS_ON_THIS_MAC, "captain"),
       ).toMatchObject({ ok: true });
-      await expect
-        .poll(() => home.tasks.get("t-move-pin")?.shape?.computer_move?.problem, {
-          timeout: 15_000,
-        })
-        .toMatch(/could not be confirmed/i);
-      expect(await home.supervisor.moves.cancelComputerMove("t-move-pin", "captain")).toMatchObject(
-        { ok: true },
-      );
+      await expect.poll(() => cancelled, { timeout: 15_000 }).toBeDefined();
+      expect(await cancelled).toMatchObject({ ok: true });
+      saidSpy.mockRestore();
       await expect
         .poll(() => home.tasks.get("t-move-pin")?.shape?.computer_move, { timeout: 15_000 })
         .toBeUndefined();

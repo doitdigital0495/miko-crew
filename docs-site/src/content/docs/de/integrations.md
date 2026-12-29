@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "b2648c99873a2b68"
-  "#where-integrations-live":
-    "fc6ae2648e8add27"
-  "#github-gitlab-github-enterprise-and-bitbucket":
-    "41aae32384034c4c"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "31f4c4997f6f8786"
-  "#banks":
-    "c0adf1a8fe9e5f3d"
-  "#clickup":
-    "711039585b97702a"
-  "#mcp-servers":
-    "57a24d05280432f2"
-  "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
-  "#a-server-that-asks-you-to-sign-in":
-    "e378995d78a6fa5e"
-  "#slack":
-    "f2d01e4f1210dab5"
-  "#outlook":
-    "07336160525dbc1a"
-  "#mollie":
-    "ed6dc0c6397e6402"
-  "#rentman":
-    "740e4a173e2d2a05"
-  "#a-server-that-needs-an-app-of-your-own":
-    "79e414ed93a80e6c"
-  "#what-each-action-may-do-without-asking-you":
-    "72a2390e520ec575"
-  "#a-crewmate-that-reads-words-anyone-can-write":
-    "0e9db82c221cf93e"
-  "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
-  "#the-miko-crew-command":
-    "c8459506d9e5dbd9"
-  "#private-sites":
-    "2b9ff9c62d57a5ba"
-  "#next":
-    "505f7c24335e55d4"
-  "#1password":
-    "a6337d7ce7917d8d"
-  "#e-boekhouden":
-    "065a21a0850e9c82"
 title: Integrationen
 description: Verbinde GitHub, GitLab, Bitbucket, Google und MCP-Server, damit dein erster Offizier und deine Crew sie erreichen, und lege fest, was jede Integration ohne Rückfrage tun darf.
 ---
@@ -52,8 +7,8 @@ Eine Integration ist eine Verbindung zu etwas außerhalb deiner Projekte, etwa G
 Jede ist als du angemeldet.
 Dein erster Offizier, deine Crew, deine Automatisierungen und deine Panels erreichen sie auf dieselbe Weise, über dieselbe Anmeldung und mit denselben Regeln.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Einstellungen, Bereich Integrationen: „Wo deine Projekte liegen“ mit der Gruppe dieses Computers, die eine GitHub-Anmeldung, ihre Zeile „Commits als“ und Schaltflächen zum Hinzufügen von GitHub Enterprise, GitLab oder Bitbucket enthält, dann die Gruppe eines anderen Computers mit seiner eigenen GitHub-Anmeldung, dann „Verbindungen“ mit einem Notes-Server, der auf diesem Computer läuft, und Schaltflächen zum Hinzufügen von Google, einem MCP-Server, Notion, Linear, Atlassian oder Slack." width="1100" height="693" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Einstellungen, Bereich Integrationen: „Wo deine Projekte liegen“ mit der Gruppe dieses Computers, die eine GitHub-Anmeldung, ihre Zeile „Commits als“ und Schaltflächen zum Hinzufügen von GitHub Enterprise, GitLab oder Bitbucket enthält, dann die Gruppe eines anderen Computers mit seiner eigenen GitHub-Anmeldung, dann „Verbindungen“ mit einem Notes-Server, der auf diesem Computer läuft, und Schaltflächen zum Hinzufügen von Google, einem MCP-Server, Notion, Linear, Atlassian oder Slack." width="1100" height="693" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Einstellungen, Bereich Integrationen: „Wo deine Projekte liegen“ mit der Gruppe des Computers, auf dem dein erster Offizier lebt, die eine GitHub-Anmeldung, ihre Zeile „Commits als“ und Schaltflächen zum Hinzufügen von GitHub Enterprise, GitLab oder Bitbucket enthält, dann die Gruppe eines anderen Computers mit seiner eigenen GitHub-Anmeldung, dann „Verbindungen“ mit einem Notes-Server, der dort läuft, und Schaltflächen zum Hinzufügen von Google, einem MCP-Server, Notion, Linear, Atlassian oder Slack." width="1100" height="693" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Einstellungen, Bereich Integrationen: „Wo deine Projekte liegen“ mit der Gruppe des Computers, auf dem dein erster Offizier lebt, die eine GitHub-Anmeldung, ihre Zeile „Commits als“ und Schaltflächen zum Hinzufügen von GitHub Enterprise, GitLab oder Bitbucket enthält, dann die Gruppe eines anderen Computers mit seiner eigenen GitHub-Anmeldung, dann „Verbindungen“ mit einem Notes-Server, der dort läuft, und Schaltflächen zum Hinzufügen von Google, einem MCP-Server, Notion, Linear, Atlassian oder Slack." width="1100" height="693" />
 
 ## Wo Integrationen liegen {#where-integrations-live}
 
@@ -73,6 +28,7 @@ Das Menü am Ende einer Zeile enthält:
 
 - **Pausiert**: Solange der Schalter an ist, erreicht sie niemand.
 - **Umbenennen**, verfügbar für eine Bankverbindung.
+- **Verwenden für**: Welche Projekte mit ihrer Arbeit sie erreichen dürfen (siehe [Verwenden für](#use-on)).
 - **Jetzt prüfen**: Es prüft, ob die Verbindung noch funktioniert.
 - **Befehl bearbeiten**, verfügbar für einen lokalen MCP-Server.
 - **Abmelden und entfernen**, bei einem MCP-Server **Entfernen**.
@@ -87,7 +43,7 @@ Deine Anmeldung dort, wo deine Projekte liegen, wird hier aufbewahrt.
 Unter [Projekte](/de/projects/#your-github-gitlab-or-bitbucket-sign-in) steht, wie Miko Crew sie nutzt, um ein Projekt zu klonen und seine Änderungen anzubieten.
 
 - **GitHub**: Du gibst auf der Seite von GitHub in deinem Browser einen Code ein.
-  Wenn GitHub CLI auf diesem Computer ist und deine Organisation Apps wie Miko Crew blockiert, nutzt **GitHub CLI verwenden** die Anmeldung, die GitHub CLI schon hat.
+  Wenn GitHub CLI auf dem Computer ist, auf dem dein erster Offizier lebt, und deine Organisation Apps wie Miko Crew blockiert, nutzt **GitHub CLI verwenden** die Anmeldung, die GitHub CLI schon hat.
 - **GitLab**: Du meldest dich in deinem Browser an oder fügst einen Schlüssel ein, auf gitlab.com oder auf deinem eigenen GitLab-Server.
 - **GitHub Enterprise**: Du erstellst auf deinem eigenen Server einen Schlüssel und fügst ihn hier ein.
 - **Bitbucket**: Du erstellst in deinem Atlassian-Konto ein API-Token und fügst es hier ein, für bitbucket.org.
@@ -104,6 +60,11 @@ Wenn ein anderer Computer Arbeit für dich ausführt, hat er hier seine eigene G
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 Wenn du dich bei GitHub abmeldest, funktionieren private Klone und Pull Requests erst wieder, wenn du dich erneut anmeldest.
+
+Um ein weiteres Konto beim selben Code-Host hinzuzufügen, drückst du erneut auf **GitHub** oder auf die Schaltfläche des Hosts und meldest dich auf dessen Seite mit dem anderen Konto an.
+Jedes Konto ist eine eigene Zeile, nach seinem Benutzernamen benannt, mit eigenem **Commits als** und eigenen Regeln und Freigaben.
+Jedes Projekt nutzt eines davon; siehe [Projekte](/de/projects/#several-accounts-on-one-host).
+Entfernst du ein Konto, das Projekte nutzen, werden diese zuerst aufgelistet: Verschiebe sie zu einem anderen Konto, oder lass ihre Aufgaben warten, bis dieses Konto wieder angemeldet ist.
 
 ## Google: Gmail, Kalender, Drive, Docs und Tabellen {#google-gmail-calendar-drive-docs-and-sheets}
 
@@ -128,7 +89,7 @@ Google prüft ihn nicht, zeigt keine Warnung und beendet seine Anmeldung nicht n
 7. Schließ die Anmeldung auf der Seite von Google in deinem Browser mit dem Google-Konto ab, das deinen Client erstellt hat, und erlaube jede Berechtigung, die dort aufgeführt ist.
    Die Berechtigung für Drive umfasst dein ganzes Drive, Ordner eingeschlossen.
 
-Miko Crew bewahrt das Geheimnis des Clients in [Geheimnisse](/de/secrets/) auf diesem Computer auf, und dein erster Offizier und deine Crew sehen es nie.
+Miko Crew bewahrt das Geheimnis des Clients in [Geheimnisse](/de/secrets/) auf dem Computer, auf dem dein erster Offizier lebt, auf, und dein erster Offizier und deine Crew sehen es nie.
 Dein Client dient nur dem Google-Konto, das ihn erstellt hat.
 Du richtest ihn einmal ein: Danach beginnt die Anmeldung bei Google mit dem Hinweis.
 Wenn du eine Berechtigung für Gmail oder Kalender nicht ankreuzt, behält Miko Crew nichts, und du kannst dich erneut anmelden.
@@ -154,6 +115,12 @@ Die Google-Zeile sagt es, wenn die Verbindung dich braucht:
 In diesen beiden letzten Fällen bleibst du angemeldet, und nichts muss neu eingerichtet werden.
 
 Auf deinem iPhone oder iPad richtest du die Verbindung in der Google-Zeile genauso ein: Du wählst die Client-Datei aus oder fügst ihren Inhalt ein.
+
+Um ein weiteres Google-Konto zu verbinden, drück erneut **Google** unter **Verbindungen**, oder auf deinem iPhone, iPad oder Android-Telefon **Weiteres Google-Konto hinzufügen**.
+Es durchläuft dieselbe Einrichtung, mit einem Client aus dem eigenen Google-Cloud-Projekt dieses Kontos; melde dich also jedes Mal auf Googles Seite mit diesem Konto an.
+Jedes Konto ist eine eigene Zeile mit eigenem Namen, eigenen Regeln und eigenen Freigaben, und dein erster Offizier und deine Crew nennen das Konto, das sie benutzen.
+Meldest du dich in einer Zeile mit einem anderen Google-Konto an, bleibt die Zeile, wie sie war, und Miko Crew bietet an, dieses Konto als eigene Zeile hinzuzufügen.
+**Abmelden und entfernen** in einer Google-Zeile löscht, was Miko Crew von allen Google-Konten gespeichert hat; ist eine weitere Google-Zeile verbunden, fragt es deshalb zuerst.
 
 Mit verbundenem Google können dein erster Offizier und deine Crew deine Mails durchsuchen, eine Nachricht oder eine ganze Unterhaltung lesen, einen Anhang im Ordner einer Aufgabe speichern, Nachrichten beschriften, mit einem Stern versehen, archivieren oder markieren, Entwürfe schreiben und ändern und eine Nachricht senden.
 Ab dem 1. Februar 2027 lässt Google keinen KI-Agenten mehr eine an eine Nachricht angehängte Datei abrufen; von da an speicherst du sie selbst aus Gmail.
@@ -237,7 +204,7 @@ Ein MCP-Server ist ein Programm oder eine Webadresse, die KI-Apps Aktionen anbie
 3. Gib unter **Führt aus** ein Programm mit seinen Argumenten ein oder die https-Adresse des Servers.
 4. Drück **Verbinden**.
 
-Ein Programm startet auf diesem Computer, wenn jemand es benutzt.
+Ein Programm startet auf dem Computer, auf dem dein erster Offizier lebt, wenn jemand es benutzt.
 Miko Crew verbindet sich sofort und öffnet die neue Zeile mit der eigenen Aktionsliste des Servers.
 Wenn die Verbindung nicht klappt, sagt das Formular, warum.
 
@@ -246,6 +213,7 @@ Miko Crew verschiebt den Schlüssel in die [Geheimnisse](/de/secrets/), und die 
 Der Server bekommt den Schlüssel bei jedem Start, ohne dich zu fragen.
 Dein erster Offizier und deine Crew sehen ihn nie.
 Wenn du den Server entfernst, vergisst Miko Crew seine Schlüssel.
+Liegt der Schlüssel schon in den Geheimnissen, bitte stattdessen deinen ersten Offizier, [ihn dem Server zu geben](/de/secrets/#when-a-connection-needs-one).
 
 Um den Befehl eines lokalen Servers zu ändern, öffne das Menü am Ende seiner Zeile, wähle **Befehl bearbeiten** und dann **Speichern**.
 Miko Crew behält die gespeicherten Schlüssel, prüft die Aktionen des neuen Programms und widerruft frühere Freigaben erst, wenn das neue Programm antwortet.
@@ -255,13 +223,31 @@ Du kannst auch deinen ersten Offizier darum bitten; gib ihm den neuen Befehl ohn
 Wird das Speichern unterbrochen, stellt Miko Crew beim Neustart frühere Freigaben nur wieder her, wenn der ursprüngliche Befehl nachweislich noch gespeichert ist.
 Wenn du die Einstellungen in einer älteren gekoppelten App öffnest, aktualisiere sie, bevor du **Immer erlauben** für einen lokalen MCP-Befehl auswählst. Freigaben kannst du ohne Update entfernen.
 
+### Mehrere Konten eines Dienstes {#several-accounts-of-one-service}
+
+Jedes Konto, das du verbindest, ist eine eigene Zeile mit eigenem Namen, eigenen Regeln und eigenen Freigaben.
+Wenn zwei Zeilen denselben Dienst erreichen, nennen dein erster Offizier und deine Crew die Zeile, die sie meinen, und sagen, welches Konto sie benutzt haben.
+Eine Anfrage, die nur den Dienst nennt, etwa Notion, wird abgelehnt statt erraten, und wenn deine Worte das Konto offenlassen, fragen sie dich, bevor etwas gesendet oder geändert wird.
+Die Freigabekarte sagt, welches Konto handeln würde, wenn der Dienst sagt, wer angemeldet ist.
+Google, GitHub, GitLab, GitHub Enterprise und Bitbucket nehmen jeweils mehrere Konten; zu den Code-Hosts siehe unten.
+
+### Verwenden für {#use-on}
+
+Jede Verbindung unter **Verbindungen** kann allen Projekten dienen oder nur den Projekten, die du auswählst.
+Wähle im Menü ihrer Zeile **Verwenden für**, dann **Alle Projekte** oder **Ausgewählte Projekte**; eine eingeschränkte Zeile nennt ihre Projekte.
+Wenn du ein zweites Konto eines Dienstes verbindest, fragt Miko Crew einmal, welchen Projekten das neue dient.
+Ein Crewmitglied, das in einem nicht ausgewählten Projekt arbeitet, sieht diese Verbindung nicht, und seine Aufrufe werden abgelehnt, egal was du vorher erlaubt hast.
+Die eigenen Anfragen deines Ersten Offiziers und Automatisierungen ohne Projekt erreichen nur Verbindungen mit **Alle Projekte**, deshalb braucht eine Automatisierung auf einer eingeschränkten Verbindung eines ihrer Projekte.
+Die Seite jedes Projekts unter Einstellungen → **Projekte** listet die eingeschränkten Verbindungen, die seine Arbeit erreichen darf.
+GitHub, GitLab, GitHub Enterprise und Bitbucket dienen immer allen Projekten, und ein Panel behält, was du auf seiner eigenen Karte erlaubt hast.
+
 ### Auf einem Computer, den deine Organisation verwaltet {#on-a-computer-your-organization-manages}
 
-Deine Organisation kann MCP-Server auf diesem Computer auf `localhost` oder `127.0.0.1` beschränken, mit einem Port von 1024 bis 65535 in der Adresse, etwa `http://localhost:3000/mcp`.
+Deine Organisation kann MCP-Server auf einem solchen Computer auf `localhost` oder `127.0.0.1` beschränken, mit einem Port von 1024 bis 65535 in der Adresse, etwa `http://localhost:3000/mcp`.
 **Einstellungen**, **Allgemein** führt dann **MCP-Server auf diesem Computer** unter **Von deiner Organisation festgelegt** auf.
-Eine andere Adresse auf diesem Computer, etwa `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` oder `http://localhost/mcp`, wird abgelehnt, und das Formular sagt, warum.
+Eine andere Adresse auf dem Computer, etwa `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` oder `http://localhost/mcp`, wird abgelehnt, und das Formular sagt, warum.
 Ein Server, den du früher unter einer solchen Adresse hinzugefügt hast, bleibt angehalten in der Liste, bis du ihn entfernst oder deine Organisation die Beschränkung aufhebt.
-Dieselbe Beschränkung gilt für eine Anmeldeseite auf diesem Computer.
+Dieselbe Beschränkung gilt für eine Anmeldeseite auf dem Computer.
 
 Deine Organisation kann außerdem nur bestimmte MCP-Server erlauben und einzelne ihrer Werkzeuge blockieren.
 Das gilt auch für Notion, Linear, Atlassian, Slack und Google, die sich über MCP-Server verbinden.
@@ -280,6 +266,7 @@ Eine Anmeldung, die nicht innerhalb von 15 Minuten zurückkommt, endet von selbs
 Wenn du das Formular für einen anderen Server öffnest, etwa über eine zweite Karte, endet eine Anmeldung, die noch für den vorigen Server wartet.
 
 **Notion**, **Linear** und **Atlassian**, neben **MCP-Server**, verbinden diese drei Dienste mit einem Klick.
+Jede bleibt, nachdem du ihren Dienst verbunden hast: Um einen weiteren Arbeitsbereich oder ein weiteres Konto desselben Dienstes zu verbinden, drücke sie erneut und gib der neuen Zeile vor **Verbinden** einen eigenen Namen.
 
 Miko Crew bewahrt die Anmeldung in [Geheimnisse](/de/secrets/) auf und erneuert sie von selbst.
 Wenn der Dienst sie beendet, sagt die Zeile **muss neu angemeldet werden**, mit **Erneut anmelden** in der Zeile und in ihrem Menü.
@@ -366,6 +353,37 @@ Fügt Rentman einen weiteren Weg hinzu, eine dieser Arten von Datensätzen zu le
 Alles andere, was Rentman später hinzufügt, steht unter **Neu in Rentman**: Eine neue Änderung fragt dich zuerst, ein neues Löschen startet ausgeschaltet.
 Miko Crew bewahrt deine Rentman-Anmeldung in [Secrets](/de/secrets/) auf, und jede Antwort erreicht deinen ersten Offizier und deine Crew eingezäunt als nicht vertrauenswürdige Daten von außen.
 
+#### Discord {#discord}
+
+**Discord** neben **Slack** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie Miko Crew nicht herein.
+Eine Zeile für Discord deckt jeden Server ab, auf dem der Bot ist.
+
+1. Drück **Discord**; es öffnet sich **Discord über einen eigenen Bot verbinden**.
+2. Drück **Developer Portal öffnen**, melde dich bei Discord an, drück **New Application** und gib ihr einen Namen.
+3. Schalt auf der Seite **Bot** der Anwendung **Message Content Intent** ein, schalt **Public Bot** aus und speicher die Änderungen.
+4. Drück auf derselben Seite **Reset Token** und kopier dann das Token in die Einrichtung.
+5. Drück **Verbinden**. Miko Crew prüft das Token bei Discord.
+6. Drück **Zu einem Server hinzufügen**, wähl einen Server und drück **Authorize**. Um einen Bot hinzuzufügen, brauchst du auf diesem Server die Berechtigung **Manage Server**.
+7. Drück **Jetzt prüfen**, um die Server des Bots aufzulisten, dann **Fertig**.
+
+Miko Crew bewahrt das Token in [Geheimnisse](/de/secrets/) auf und sendet es nur an Discord; dein erster Offizier und deine Crew sehen es nie.
+Solange **Message Content Intent** aus ist, liest der Bot Nachrichten ohne ihren Text, und die Einrichtung und die Zeile sagen das mit **Seite des Bots öffnen**.
+Der Bot postet unter seinem eigenen Namen, nie unter deinem, und liest nur die Kanäle, in die ein Server ihn lässt.
+Seine Einladung verlangt keine Einstellungen für Moderation, Rollen, Kanäle oder Server, deshalb können dein erster Offizier und deine Crew nichts davon tun.
+
+Dein erster Offizier und deine Crew erreichen diese Aktionen von Discord: zum Lesen die Server und die Kanäle auflisten, die der Bot sehen kann, Nachrichten lesen, eine Nachricht über ihren Link, Threads, angeheftete Nachrichten und ein Mitglied, die Nachrichten eines Servers durchsuchen und einen Anhang als Datei speichern; zum Senden eine Nachricht, eine Antwort oder eine Nachricht in deinen eigenen Direktnachrichten posten und einen Thread starten; und zum Ändern eine Reaktion hinzufügen, die eigene Nachricht des Bots bearbeiten und sie löschen.
+**Für diese Aufgabe erlauben** und **Hier immer erlauben** für einen Post gelten für diesen einen Kanal, Posten in einem anderen Kanal fragt dich also wieder.
+Das Löschen einer Nachricht fragt dich jedes Mal.
+Ein Post pingt nur die Mitglieder, die er nennt, und nie @everyone, @here oder eine Rolle.
+Deine Direktnachrichten sind die des Besitzers der Anwendung; wenn ein Discord-Team die Anwendung besitzt, fragt die Zeile, welches Mitglied du bist.
+Der Bot kann dir nur direkt schreiben, solange ihr einen Server teilt und du Direktnachrichten von Mitgliedern dieses Servers erlaubst, in den **Privatsphäreeinstellungen** des Servers in Discord.
+Discord verbietet, ohne seine Erlaubnis ein KI-Modell mit dem Text von Nachrichten zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
+Wenn Discord Miko Crew bittet, langsamer zu machen, wartet diese Aktion so lange, wie Discord sagt, bevor sie wieder läuft.
+Wenn Discord das Token nicht mehr annimmt, sagt die Zeile **muss neu angemeldet werden**; füg in der Zeile ein neues Token von **Reset Token** ein.
+Für einen weiteren Bot drück **Discord** noch einmal.
+Das Entfernen einer Zeile für Discord vergisst ihr Token; das Token funktioniert weiter, bis du es zurücksetzt oder die Anwendung im Developer Portal löschst, das der Tab dir zu öffnen anbietet.
+Dein erster Offizier kann dir Discord auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
+
 #### Ein Server, der eine eigene App braucht {#a-server-that-needs-an-app-of-your-own}
 
 Manche Dienste, etwa Slack, Asana, HubSpot und GitHub, lassen Miko Crew sich nicht selbst für die Anmeldung registrieren.
@@ -379,7 +397,7 @@ Registriere für sie auf der Entwicklerseite des Dienstes eine eigene App und ve
 
 Miko Crew bewahrt das Geheimnis der App in [Geheimnisse](/de/secrets/) auf, und **Erneut anmelden** verwendet dieselbe App.
 Wenn du den Server entfernst, vergisst Miko Crew auch das Geheimnis.
-Wenn ein anderes Programm auf diesem Computer Port 47613 belegt, sagt das Formular das; schließ es und verbinde dich erneut.
+Wenn ein anderes Programm auf dem Computer, auf dem dein erster Offizier lebt, Port 47613 belegt, sagt das Formular das; schließ es und verbinde dich erneut.
 Miko Crew verwendet eine eigene App nur, wenn die Anmeldeseite des Dienstes und die Adresse, die Code und Geheimnis der App empfängt, auf derselben Website liegen; sonst nennt das Formular beide und verbindet nicht.
 
 Dein erster Offizier kann deinen Browser nicht öffnen.
@@ -394,12 +412,20 @@ Jede Aktion beginnt bei **Fragt dich**, auch Leseaktionen, außer den Lese- und 
 Drück auf ihre Regel, um zwischen **Fragt dich** und **Immer erlaubt** zu wechseln, das in der Google-Zeile **Google fragt** heißt.
 Nur du kannst eine Regel ändern.
 Unter einer Aktion hat jeder Ort, für den du **Hier immer erlauben** gewählt hast, einen Knopf **Entfernen**, und die offenen Aufgaben, für die du **Für diese Aufgabe erlauben** gewählt hast, stehen nach Aufgabe darunter.
+Bei GitHub, GitLab und Bitbucket nennt die Zeile außerdem jedes Projekt, in dem Vorgaben, die du deinem ersten Offizier gegeben hast, die Änderung eines Crewmitglieds durchlassen können, und wie viele, mit **Anzeigen**, um sie in Wissen zu lesen.
 Der Schalter neben einer Aktion schaltet sie aus, und dann kann niemand sie ausführen.
 
 Aktionen stehen in benannten Gruppen, etwa **Lesen** und **Ändern**, und jede Gruppe hat eine Auswahl für alle ihre Aktionen: **Fragt dich**, **Immer erlaubt** oder **Aus**.
 Sie zeigt **Pro Aktion**, solange sich ihre Aktionen unterscheiden.
 **Fragt dich** und **Immer erlaubt** lassen eine Aktion, die ausgeschaltet beginnt, wie sie ist, darum schaltest du eine Löschaktion einzeln ein.
 Eine Zeile mit mehr als acht Aktionen öffnet sich mit geschlossenen Gruppen; öffne die gewünschte Gruppe oder tippe in **Eine Aktion finden**.
+
+Ein MCP-Server, den du selbst hinzufügst, ordnet seine Aktionen dagegen unter **Lesen**, **Ändern** und **Senden**, jeweils mit der Zahl ihrer Aktionen und einer Regel für die ganze Gruppe: **Fragt dich**, **Immer erlaubt** oder **Gemischt** mit der Zahl der erlaubten.
+Drück darauf, um jede Aktion der Gruppe auf einmal zu setzen; danach kannst du jede Aktion weiter in ihrer eigenen Zeile setzen.
+Eine Aktion, die ihr MCP-Server als **Zerstörend** markiert, behält ihre eigene Regel, und die Gruppe **Senden** setzt ihre Aktionen nur auf **Fragt dich**, weil eine Sendung andere Menschen erreicht: Erlaube eine Sendung in ihrer eigenen Zeile.
+Nachdem du **Lesen** oder **Ändern** auf **Immer erlaubt** gesetzt hast, übernimmt eine Aktion, die der Server später hinzufügt, diese Regel sofort, außer der Server markiert sie als zerstörend, und die Zeile der Gruppe zeigt **Später hinzugefügte: Immer erlaubt**, solange die Regel gilt.
+Eine Aktion, die du mit der Regel der Gruppe oder in ihrer eigenen Zeile gesetzt hast, fragt dich wieder, wenn sich ihre Beschreibung ändert; eine, die der Server später hinzugefügt hat, folgt weiter der Regel ihrer Gruppe.
+Ein Server mit vielen Aktionen zeigt seine Gruppen zuerst eingeklappt unter **Aktion finden**, das nur die Aktionen zeigt, deren Name deine Wörter enthält; die Regel einer Gruppe setzt trotzdem die ganze Gruppe.
 
 Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt Miko Crew eine eigene Genehmigungskarte.
 Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt wurde.
@@ -412,6 +438,7 @@ Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt
   Auf GitHub, GitLab und Bitbucket ist der Ort ein Projekt: Dieselbe Aktion ist überall darin abgedeckt, und jede andere Aktion darin fragt weiterhin.
 - **Nur dieses Mal** führt sie einmal aus.
 - **Nicht jetzt** führt nichts aus.
+
 
 Wenn ein Crewmitglied mehrmals auf einer Verbindung fragt, teilen sich die Bitten eine Karte, mit einer Zeile je Bitte und einem angekreuzten Kästchen **Erlauben**.
 Entferne bei einer Zeile das Häkchen, und sie läuft nie.
@@ -460,15 +487,21 @@ Jede andere Adresse wartet als Zeile auf der Karte „Webseiten öffnen?“, mit
 Manche Verbindungen melden, wenn etwas passiert, und eine Automatisierung kann darauf warten.
 Eine geöffnete Zeile listet diese mit der Markierung **meldet**.
 
-- GitHub: **Ein Workflow-Lauf schlägt fehl** und **Ein Workflow-Lauf endet**, in einem Repository, das du nennst, und dort **Ein Release wird veröffentlicht**, ab einer Version, die du nennst, oder jedes neue.
+- GitHub: **Ein Workflow-Lauf schlägt fehl**, **Ein Workflow-Lauf endet** und **Ein Workflow-Lauf ist erfolgreich**, in einem Repository, das du nennst, und dort **Ein Release wird veröffentlicht**, ab einer Version, die du nennst, oder jedes neue.
 - Gmail: **Eine Nachricht kommt an**.
 - Kalender: **Ein Kalendertermin ändert sich**.
 - Ein MCP-Server, der es anbietet: **Eine Ressource hat sich geändert**.
+- GitHub, GitLab, Bitbucket, Google und die nur lesenden Tools eines MCP-Servers: **Die Antwort ändert sich**, für eine Leseanfrage, die du nennst, etwa einen GitHub-Pfad.
 - Slack: **Jemand antwortet in einem Thread**, in einem Thread, den du mit seinem Link nennst; **Eine Nachricht wird in einer Unterhaltung gepostet**, in einer, die du mit ihrer ID oder ihrem Link nennst; und **Jemand erwähnt dich**, überall oder in einer Unterhaltung, wobei eine Direktnachricht an dich als Erwähnung zählt.
+- Discord: **Eine Nachricht wird in einem Kanal oder Thread gepostet**, in einem, den du mit seiner ID oder seinem Link nennst; **Ein Thread oder Forumbeitrag wird eröffnet**, in einem Text-, Ankündigungs- oder Forumkanal, den du nennst; **Jemand erwähnt dich oder den Bot**, überall, wo der Bot mitliest, oder auf einem Server, wobei eine Antwort auf eine Nachricht des Bots als Erwähnung zählt; und **Du schreibst dem Bot eine Direktnachricht**.
 
 Eine Slack-Automatisierung sieht bei einem Thread oder einer Unterhaltung alle zwei Minuten nach und bei Erwähnungen alle fünf, und deine eigenen Nachrichten lösen sie nie aus, auch nicht die Beiträge deines Ersten Offiziers und deiner Crew.
 Für einen Thread oder eine Unterhaltung kannst du auch eine Person nennen, sodass nur ihre Nachrichten sie auslösen.
 Sie erfährt wo, wer, wann und den Link der Nachricht, nie die Worte; die Nachricht zu lesen ist ein eigener Schritt, der dich vorher fragt wie jeder andere.
+
+Eine Discord-Automatisierung sieht bei den Nachrichten eines Kanals und deinen Direktnachrichten an den Bot alle zwei Minuten nach, bei Threads und Erwähnungen alle fünf.
+Die eigenen Nachrichten des Bots lösen sie nie aus, deine schon, und bei einem Kanal kannst du auch ein Mitglied nennen, damit nur dessen Nachrichten sie auslösen.
+Sie erfährt den Server, den Kanal, den Thread, wer, wann und den Link der Nachricht, nie die Worte.
 
 Eine Gmail-Automatisierung erfährt innerhalb von etwa sechs Minuten nach dem Eingang, welche Unterhaltung neue Mail bekommen hat, und später, wenn sich mehrere Gmail-Automatisierungen Googles Tageskontingent teilen; die Mail selbst zu lesen ist ein eigener Schritt, zu dem Google dich vorher fragen kann.
 Soll sie nur auf bestimmte Mail hören, gib ihr Suchbegriffe in Gmails eigener Form, etwa `from:ada@example.com`: Nur neue Mail, die passt, löst sie aus, und Google prüft die Übereinstimmung, sodass nichts deine Mail liest, um zu entscheiden.
@@ -478,9 +511,11 @@ Siehe [Automatisierung](/de/automation/#when-it-runs).
 
 ## Der Miko-Crew-Befehl {#the-miko-crew-command}
 
-Das Feld **Miko-Crew-Befehl** ist für Programme, die du auf diesem Computer ausführst, und für deine eigenen KI-Agenten.
+Das Feld **Miko-Crew-Befehl** ist für Programme, die du auf dem Computer ausführst, auf dem dein erster Offizier lebt, und für deine eigenen KI-Agenten.
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
 Ein Crewmitglied bekommt ihn nie.
+Jede Karte, die er auflistet, sagt, wo sie ist: vor dir, in der Karte einer Automatisierung, beiseitegelegt, wartend oder beendet und noch sichtbar, bis du sie schließt, damit ein Programm weiß, welche Karten du siehst.
+Er kann auch eine Karte beiseitelegen, eine nach vorn holen oder alle Karten zurückholen, wie dein eigenes Minus.
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.

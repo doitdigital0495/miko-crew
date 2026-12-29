@@ -59,6 +59,8 @@ export const lendAskSchema = z.strictObject({ ask: z.number().int().positive() }
 
 /**
  * Words the overlay handed back with no window to take them are kept in
- * memory: a window whose box is empty takes them with `miko:composer:take-kept`.
+ * memory, and so are words a window gives back with `miko:composer:keep`
+ * because it was typed in as they came: a window whose box is empty takes
+ * them with `miko:composer:take-kept`.
  */
 export const keptDraftSchema = mainDraftSchema.nullable();

@@ -3,6 +3,7 @@ import type { DeviceAbility } from "@shared/deviceAbilities";
 import { anotherUserHere, COMPUTER, HERE } from "@shared/deviceNames";
 import { type LeftReason, PAIRING_LINK_TTL_MS, userDisplayName } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
+import type { InBackgroundNow } from "./serviceLifecycle";
 
 /**
  * What a person reads in Terminal when this Mac, or another user on it,
@@ -37,6 +38,8 @@ function there(place: HomePlace): string {
   return place.overSsh ? OVER_SSH : `the ${COMPUTER.one} at ${place.host}`;
 }
 
+const JOINED = "Joined.";
+
 const NOTHING_CHANGED = `Nothing changed on ${HERE.this}.`;
 /** The same, where the words before already said where. */
 const NOTHING_CHANGED_HERE = "Nothing changed.";
@@ -51,7 +54,7 @@ const RUNS_GIVEN = "It runs only the projects you give it, with sign-ins of its 
  * (`./background.ts`): `running` now, `at-login` from the user's next login,
  * `failed` when it could not be set up, and `none` when nothing set it up.
  */
-export type InBackground = "running" | "at-login" | "failed" | "none" | "unavailable" | "unknown";
+export type InBackground = InBackgroundNow | "none";
 
 export const helperWords = {
   usage: [
@@ -162,6 +165,12 @@ export const helperWords = {
 
   notKept: [`Could not keep Miko Crew on ${HERE.this}.`, NOTHING_CHANGED],
 
+  /** The home spent the link and this computer could not save its grant; `reason` is the system's own. */
+  notSaved: (place: HomePlace, reason: string) => [
+    m.devicesTerminalJoinNotSaved({ here: HERE.This, home: there(place) }),
+    reason,
+  ],
+
   sameUser: [
     `This is the user Miko Crew already runs as. Log in as another user on ${HERE.this}, and run it there.`,
     NOTHING_CHANGED_HERE,
@@ -187,7 +196,7 @@ export const helperWords = {
     only?: DeviceAbility,
   ) => {
     if (background === "unavailable" || background === "unknown")
-      return ["Joined.", ...startupGuidance(background)];
+      return [JOINED, ...startupGuidance(background)];
     if (place.thisMac)
       return [
         `Joined. ${userDisplayName(user)} runs work for Miko Crew on ${HERE.this} now.`,
@@ -214,6 +223,9 @@ export const helperWords = {
           ...notInBackground(`on ${named}`),
           ...open,
         ];
+      case "starting":
+      case "held":
+        return [JOINED, ...notStarted(named, background), ...open];
       case "none":
         return [`Joined. ${HERE.This} runs work for ${named} now.`, ...open];
     }
@@ -247,6 +259,9 @@ export const helperWords = {
           `${found} ${HERE.This} runs its work as before.`,
           ...notInBackground(`on ${home ?? there(place)}`),
         ];
+      case "starting":
+      case "held":
+        return [found, ...notStarted(home ?? there(place), background)];
       case "none":
         return [`${found} ${HERE.This} runs its work as before.`];
     }
@@ -297,6 +312,18 @@ export const helperWords = {
 
   quit: (place: HomePlace, name: string | null) => [
     `Miko Crew on ${place.thisMac ? HERE.this : (name ?? there(place))} quit. ${self(place)} keeps trying.`,
+  ],
+
+  /**
+   * What a welcome said - where the home answers, its name, where this
+   * computer runs - could not be saved; `reason` is the system's own.
+   */
+  welcomeNotSaved: (place: HomePlace, name: string | null, reason: string) => [
+    m.devicesWorkWelcomeNotSaved({
+      here: self(place),
+      home: place.thisMac ? homeLabel(place, name) : (name ?? there(place)),
+    }),
+    reason,
   ],
 
   noNewWork: (place: HomePlace, name: string | null) => [
@@ -636,9 +663,19 @@ function userInBackground(user: string, background: InBackground): string[] {
       return startupGuidance(background);
     case "failed":
       return notInBackground(`in Miko Crew on ${HERE.this}`);
+    case "starting":
+    case "held":
+      return notStarted(onThisComputer(), background);
     case "none":
       return [];
   }
+}
+
+/** A Windows PC whose work no run has started yet, and one Windows holds back. */
+function notStarted(home: string, background: "starting" | "held"): string[] {
+  return background === "starting"
+    ? [m.devicesTerminalWorkStarting({ home })]
+    : [m.devicesTerminalWorkHeld({ home }), m.devicesTerminalWorkHeldNext()];
 }
 
 function notInBackground(where: string): string[] {
@@ -648,9 +685,13 @@ function notInBackground(where: string): string[] {
   ];
 }
 
+function onThisComputer(): string {
+  return `Miko Crew on ${HERE.this}`;
+}
+
 /** The Mac where Firstmate lives, named once it has said its name. */
 export function homeLabel(place: HomePlace, name: string | null): string {
-  if (place.thisMac) return `Miko Crew on ${HERE.this}`;
+  if (place.thisMac) return onThisComputer();
   if (name) return name;
   return place.overSsh
     ? `The ${COMPUTER.one} that set this one up over SSH`

@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "efaed21c967abc09"
-  "#the-mark-beside-each-task":
-    "7efef94b801175d6"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "c785bee0ef72aedb"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "ef3bd6c097ab587b"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "d0c2bc351801c401"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "4476a2312b3ea6c7"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: 작업과 선원
 description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진행되는지, 어디서 지켜보는지, 그리고 작업을 하는 선원에게 지시하는 방법이에요.
 ---
@@ -57,6 +24,7 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 
 줄에는 제목 뒤에 "막힘", "보류", "검사", "시작하지 못함" 같은 말이 붙을 수 있어요.
 시작하지 못한 작업에는 **다시 시도**가 있어요.
+행에 그 이유가 나와요. 실행되는 컴퓨터에 여유 있는 구독이 없었다면, 그곳의 구독에 여유가 생기면 저절로 다시 시작해요. 다른 작업 뒤에서 기다리게 한 작업은 그 작업이 닫히면 일등항해사에게 돌아가고, 일등항해사가 어떻게 할지 물어봐요.
 
 줄을 클릭하면 작업이 열려요.
 선장님을 기다리는 카드가 있으면 그 카드가 먼저 앞으로 나와요.
@@ -68,15 +36,15 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **백로그**: 선장님이 **시작**을 누르기를 기다려요.
   크루원이 다른 작업을 하다가 만든 작업은, 그 작업이나 작업 보드의 타일에 포인터를 올리면 일등항해사가 이미 살펴봤는지, 살펴본 뒤에는 왜 선장님을 기다리는지 알려 줘요.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **대기 중**: 할 수 있을 때 저절로 시작해요.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작 중**: Miko Crew가 선원을 준비하고 있어요.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **대기열**: 할 수 있을 때 저절로 시작해요.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작하는 중**: Miko Crew가 선원을 준비하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **작업 중**: 지금 선원이 일하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 백그라운드 작업**: 긴 빌드나 테스트 실행처럼 선원이 시작한 것이 아직 실행 중이에요.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 검사 기다리는 중**: 선원이 변경의 검사가 끝나기를 기다려요.
   줄에 "검사"가 붙어요.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 일괄 실행 기다리는 중**: 승인된 변경이 합류한 일괄 실행의 검사를 기다려요.
   줄에 "일괄"이 붙어요.
-- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **쉬는 중**: 시작했지만 지금은 선원이 일하지 않고, 작업 내용은 보관돼요.
+- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **대기**: 시작했지만 지금은 선원이 일하지 않고, 작업 내용은 보관돼요.
   다른 작업을 기다릴 때는 줄에 "대기"가 붙어요.
 - <svg class="task-mark task-mark-lava" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **중간에 멈춤**: 선원의 차례가 끝나기 전에 멈췄어요.
   다음에 할 일을 알려 주세요.
@@ -91,6 +59,11 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 여러 부분으로 나눈 작업은 그 아래에 부분들을 보여 줘요.
 부분 중 하나가 시작되면 작업은 작업 중 아래에 나타나고, 열린 부분들이 그 아래에 보여요.
 대기 중인 작업은 그곳에서도 대기 중 표시를 유지하고, 부분들이 일을 하는 백로그 작업은 열린 부분 중 가장 급한 부분의 표시를 보여 줘요. 예를 들어 한 부분의 카드가 기다리는 동안에는 선장님을 기다림 표시를 보여요.
+완료된 부분 아래의 열린 작업도 포함돼요. 예를 들어 답변됨으로 닫힌 계획 아래의 빌드 작업이에요.
+
+부분이 있는 작업은 그 아래에서 완료된 작업 수를 4/9처럼 모든 단계에 걸쳐 보여 줘요. 부분, 그 부분의 부분, 그렇게 계속 세요.
+그 수를 누르면 작업이 접히고, 제목 아래에 그 작업마다 한 칸씩 있는 막대가 나타나요. 완료된 것이 먼저, 그다음 작업 중인 것은 주황색, 선장님을 기다리는 것은 파란색, 나머지는 윤곽선으로 보여요.
+칸 위에 포인터를 올리면 그 작업의 요약을 읽을 수 있고, 클릭하면 그 작업이 열려요.
 
 작업이 열려 있거나 진행 중인 동안, 우선순위가 긴급, 높음, 낮음이면 상태 표시 옆에 표시가 붙습니다: <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **긴급**, <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **높음**, <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **낮음**.
 우선순위가 보통인 작업에는 붙지 않습니다.
@@ -109,6 +82,8 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="작업 보드: 프로젝트의 태그 줄, 맨 위에 선장님을 기다리는 작업 하나, 그 아래에 백로그, 대기 중, 작업 중 열." width="876" height="493" />
 
 보드의 보기에서는 백로그 전체, 완료 · 7일, 이번 주에 중단된 작업도 볼 수 있어요.
+**내 요청**에는 보드에서 작업을 시작한 내 메시지가 최신순으로 나오고, 각 메시지가 시작한 작업도 함께 보여요.
+병합된 작업은 앱에 이미 반영됐는지 알려 주고, 끝난 작업은 열어 볼 수 있는 한 줄로 접혀요.
 **작업 찾기**에 키나 제목을 입력하면, 오래전에 끝난 작업을 포함해 모든 줄이 좁혀져요.
 프로젝트에 태그가 있으면 보드에 태그 줄이 보이고, 태그 하나를 누르면 보드가 그 태그가 붙은 작업으로 좁혀져요. [태그](#tags)를 보세요.
 
@@ -153,6 +128,7 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 
 부분이 일을 하는 백로그 작업은 자기 자신의 **시작**을 요청하지 않아요.
 대신 **정보** 탭 맨 위에 "마지막 부분이 시작을 기다려요"처럼 부분이 무엇을 기다리는지 보여 주고, 부분이 모두 닫히면 작업은 저절로 닫혀요.
+끝난 부분 아래에서 열려 있는 작업도 함께 세요. 예를 들어 답변으로 닫힌 계획 아래의 빌드예요.
 
 다른 작업 아래에 있지 않은, 부분이 둘 이상인 계획을 승인하면 그 부분들은 계획 자체 아래에 등록돼요.
 계획은 답변됨으로 닫힌 채로 남고, 계획을 고정하면 열린 부분들이 **고정됨**에서 그 아래에 함께 모여요.
@@ -250,7 +226,7 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 키, 브랜치, 작업 사본, 기록, 풀 리퀘스트는 그대로이고, 일을 하는 모델만 바뀌어요.
 
 작업의 **정보** 탭에서 **모델** 값을 누르거나, 명령 검색에서 **작업의 모델 전환**을 실행하세요.
-메뉴에는 **난이도**의 네 수준인 프리미엄, 어려움, 보통, 간단이 나와요.
+메뉴에는 **난이도**의 네 수준인 온디맨드, 어려움, 보통, 간단이 나와요.
 각 수준을 열면 옆에 목록이 열려요.
 
 - **자동**은 지금 그 수준에서 앱이 고를 모델을 알려 줘요. 이것을 고르면 앱이 골라요.
@@ -272,6 +248,19 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 
 전환은 더 나은 결과를 요청하는 것과 달라요.
 더 강한 모델로 다시 시도하면 일을 이어받는 새 작업이 자기만의 키로 시작되지만, 전환은 같은 작업을 유지해요.
+
+## 작업의 추론 바꾸기 {#change-a-tasks-reasoning}
+
+시작된 작업도 **낮음**이나 **매우 높음** 같은 다른 추론 수준으로, 같은 대화와 같은 모델에서 계속 일할 수 있어요.
+일등항해사에게 "WEB-12 추론을 높음으로 해 줘"처럼 말하면 돼요.
+
+차례 중인 선원은 먼저 그 차례를 마쳐요. 작업 기록에는 "이 차례가 끝나면 추론을" 새 수준으로 "바꿉니다"라고 표시되고, 그때까지는 현재 수준으로 일해요.
+기다리는 동안에는 이렇게 할 수 있어요.
+
+- **지금 바꾸기**는 차례를 멈추고, 선원이 새 수준으로 일을 이어가요.
+- 현재 수준 뒤에 붙은 **유지**는 그 수준을 그대로 써요.
+
+앱을 종료해도 변경은 남고, 각 단계는 작업의 **활동**에 한 줄로 남아요.
 
 ## 병합 전에 묻기 {#asking-before-merging}
 
@@ -298,7 +287,9 @@ Miko Crew는 병합된 변경에 이슈를 닫는 말을 넣지 않으므로, �
 대부분의 작업은 저절로 닫혀요:
 
 - 변경을 병합하면 작업이 닫혀요.
-- 병합 카드의 **폐기**는 그 일을 버려요.
+- 병합 카드의 **폐기**를 누르면 병합하지 않고 작업을 종료할지 물어봐요.
+  작업 내용은 저장돼요.
+  저장된 작업을 복원하려면 작업 기록을 열고 **다시 시작**을 선택하세요. 새 작업이 저장된 버전에서 이어져요.
 - 질문에 답하는 알림의 **완료**는 답을 받은 것으로 작업을 닫아요.
 
 작업 카드에서 직접 닫을 수도 있어요:

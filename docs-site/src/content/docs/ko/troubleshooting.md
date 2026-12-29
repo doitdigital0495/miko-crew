@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: 문제 해결
 description: Miko Crew에서 자주 생기는 문제와, 각 문제에서 앱이 보여 주는 말, 그리고 할 일이에요.
 ---
 
 아래의 문제마다 Miko Crew가 보여 주는 말로 시작해요.
+
+## Miko Crew가 응답하지 않습니다 {#miko-crew-is-not-answering}
+
+단계가 바뀌는 동안 기다려 주세요. 한 단계에서 30초 또는 총 3분이 지나면 다시 시작해 보세요. 그래도 안 되면 이 창에서 시작해 보세요.
+시작 후 로컬 연결이 거부되었다는 메시지가 표시되면 보안 소프트웨어가 Miko Crew의 로컬 연결을 허용하는지 확인하세요.
+
+세부 정보 복사는 run.log에서 최대 50줄을 복사합니다. 이 문제 신고를 누르면 초안을 검토한 후 GitHub 계정으로 제출할 수 있습니다.
+공유하기 전에 복사한 로그에 개인 정보가 있는지 확인하세요. GitHub 공개 신고 초안에는 로그가 포함되지 않습니다.
 
 ## 구독에 다시 로그인해야 할 때 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ description: Miko Crew에서 자주 생기는 문제와, 각 문제에서 앱이
 일등항해사가 "일등항해사가 사용 한도를 다 썼어요"라는 카드를 보여 줘요.
 그 구독을 쓰는 선원에게 보낸 답장에는 "저장됨, 아직 보내지 않음"과 함께 사용 한도가 다시 채워지는 때가 적혀 있어요.
 사용 한도가 다시 채워지면 작업이 저절로 이어서 진행돼요.
+다시 채워질 때까지 오래 남았으면, 일등항해사가 다른 계정이나 같은 수준의 다른 모델로 시작한 작업을 더 일찍 이어 갈 수 있어요.
+기다리거나 먼저 물어보는 편이 좋으면 그렇게 말하세요.
 
 더 빨리 이어 가려면:
 
@@ -134,7 +115,7 @@ Miko Crew가 시작을 마치기 전에 두 번 멈추면, "Miko Crew를 시작�
 - **다시 시도**는 Miko Crew를 한 번 더 시작해요.
 - **Miko Crew 재설정**은 처음 설치한 것처럼 새로 시작해요.
   먼저 물어보고, **모두 유지**를 누르면 돌아가요. 그다음 컴퓨터가 본인임을 확인해요.
-  Miko Crew가 이 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
+  Miko Crew가 지금 사용하는 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
 - **종료**는 화면을 닫고, 다음에 Miko Crew를 시작하면 이 화면이 다시 나타나요.
 
 저장된 작업을 열 수 없을 때 Miko Crew가 보여 주는 화면에도 **Miko Crew 재설정**이 있어요.
@@ -150,7 +131,7 @@ infinitary reset
 
 Mac에서는 `/Applications/Infinitary.app/Contents/MacOS/Infinitary`를 `infinitary` 대신 입력하고, AppImage라면 파일의 경로를 입력하세요.
 컴퓨터가 본인임을 확인하면, 명령이 "Miko Crew를 재설정했어요. 다음에 열면 환영 화면이 나와요."라고 답해요.
-이 컴퓨터에서 Miko Crew가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
+그 컴퓨터에서 Miko Crew가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
 
 ## macOS가 다른 앱의 데이터에 대해 물을 때 {#macos-asks-about-other-apps-data}
 

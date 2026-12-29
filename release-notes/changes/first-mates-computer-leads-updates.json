@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "first-mates-computer-leads-updates",
+      "reason": "Miko Crew holds the update check and update channel off in a window that controls the first mate; updating that computer from there is what Miko Crew already offered."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "booking-journey-expiry-never-a-date",
+      "reason": "Tests only: the booking journeys' made-up card expiry was \"12/29\", which a browser log's own timestamp holds on December 29, so the search for it in saved files failed that day; it is now \"12/39\", which no date holds. Nothing in the app changes."
+    }
+  ]
+}

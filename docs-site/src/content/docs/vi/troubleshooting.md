@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: Khắc phục sự cố
 description: Các sự cố thường gặp trong Miko Crew, những chữ ứng dụng hiển thị cho từng sự cố, và việc cần làm.
 ---
 
 Mỗi sự cố dưới đây bắt đầu bằng những chữ Miko Crew hiển thị cho bạn.
+
+## Miko Crew không phản hồi {#miko-crew-is-not-answering}
+
+Hãy chờ nếu các bước vẫn thay đổi. Sau 30 giây ở một bước hoặc tổng cộng 3 phút, hãy thử khởi động lại. Nếu không được, hãy thử khởi động tại đây.
+Nếu cửa sổ báo kết nối cục bộ bị từ chối sau khi khởi động, hãy kiểm tra xem phần mềm bảo mật có cho phép Miko Crew kết nối cục bộ không.
+
+Sao chép chi tiết lấy tối đa 50 dòng từ run.log. Báo cáo vấn đề này mở bản nháp để bạn xem lại và gửi bằng tài khoản GitHub.
+Kiểm tra thông tin riêng tư trong nhật ký đã sao chép trước khi chia sẻ. Bản nháp báo cáo công khai trên GitHub không chứa nhật ký.
 
 ## Một gói đăng ký cần bạn đăng nhập lại {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ Một tác vụ chạy trên máy tính khác dùng thông tin đăng nhập ri�
 Thuyền phó của bạn hiển thị một thẻ có tiêu đề “Thuyền phó của bạn đã dùng hết hạn mức”.
 Một phản hồi gửi tới thủy thủ trên gói đăng ký đó hiển thị “Đã lưu, chưa gửi”, kèm thời điểm hạn mức được đặt lại.
 Công việc sẽ tự tiếp tục khi hạn mức được đặt lại.
+Khi còn lâu mới đặt lại, thuyền phó có thể cho công việc đã bắt đầu tiếp tục sớm hơn, bằng tài khoản khác hoặc mô hình khác cùng mức.
+Hãy bảo thuyền phó chờ, hoặc hỏi bạn trước, nếu bạn muốn vậy.
 
 Để tiếp tục sớm hơn:
 
@@ -134,7 +115,7 @@ Màn hình cho biết “Ứng dụng đã dừng hai lần trước khi khởi 
 - **Thử lại** khởi chạy Miko Crew thêm một lần.
 - **Đặt lại Miko Crew** bắt đầu lại như vừa cài đặt.
   Ứng dụng hỏi trước, kèm **Giữ lại mọi thứ** để quay lại, rồi máy tính của bạn xác nhận đó là bạn.
-  Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính này, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
+  Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính bạn đang dùng, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 - **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Miko Crew khởi chạy.
 
 Các màn hình Miko Crew hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Miko Crew**.
@@ -150,7 +131,7 @@ infinitary reset
 
 Trên Mac, hãy gõ `/Applications/Infinitary.app/Contents/MacOS/Infinitary` thay cho `infinitary`, và với AppImage, hãy gõ đường dẫn của tệp.
 Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Miko Crew. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
-Trong khi Miko Crew đang mở trên máy tính này, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
+Trong khi Miko Crew đang mở trên máy tính đó, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
 
 ## macOS hỏi về dữ liệu của ứng dụng khác {#macos-asks-about-other-apps-data}
 

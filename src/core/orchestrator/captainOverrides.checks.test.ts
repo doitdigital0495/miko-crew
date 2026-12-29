@@ -47,6 +47,7 @@ import {
   repairTurn,
 } from "../../../tests/helpers/crewHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { asTheVoice } from "../askedFromTheCommand";
 import { standingBaselineChecks } from "../tasks/dependencyWaits";
 import { seedTask } from "../tasks/seedTask";
 import { CHECK_FAILS_ON_MAIN_WORDS } from "./checkVerdicts";
@@ -143,7 +144,7 @@ describe("CrewSupervisor", () => {
           until: "task",
         });
         expect(notices()).toEqual([
-          standingOverrideWords({ words, holds: ["checks"], until: "task" }),
+          standingOverrideWords({ words, holds: ["checks"], until: "task" }, "github_write"),
         ]);
         expect(h.supervisor.facts.crewStatus(h.taskId)[0]?.override).toEqual({
           passes: "the checks for the rest of this task",
@@ -219,6 +220,15 @@ describe("CrewSupervisor", () => {
         await vi.waitFor(() => expect(mergeLabelOf(h)).toBe(MERGE_WORDS["merge-pr"]));
         expect(h.tasks.get(h.taskId)?.delivery).not.toHaveProperty("crewVerdict");
         expect(h.forge.merges).toEqual([]);
+        // The shown card stays an offer of the version it was put up for; one put up at
+        // the new version merges on the click, with nothing it still waits on.
+        await repairTurn(h, async () => {
+          await h.emit("Ready at the new version");
+        });
+        const fresh = h.cards().find((card) => card.title === "Ready at the new version");
+        h.supervisor.cardActions.act(fresh?.id ?? "", "merge");
+        await vi.waitFor(() => expect(h.forge.merges).toEqual(["passed0002"]));
+        expect(h.authorization()?.waiting).toBeUndefined();
       });
 
       // INF-756: with his words passing the checks at the card's version, the
@@ -308,6 +318,28 @@ describe("CrewSupervisor", () => {
             .timeline(h.taskId)
             .some((event) => event.actor === "captain" && event.text.includes(MERGE_ANYWAY_WORDS)),
         ).toBe(true);
+      });
+
+      // Upstream lets a call press Merge anyway after a spoken yes (INF-15546); Miko Crew leaves
+      // a merge to the click (`spokenYes.ts`).
+      it("leaves Merge anyway to the click on a call", async () => {
+        const h = await approved();
+        h.forge.states = ["failure"];
+        await h.declare({});
+        await vi.waitFor(() => expect(anywayOf(h)).toBeDefined());
+        const shown = h.supervisor.cards.shown(h.card.id);
+        expect(() =>
+          asTheVoice(() =>
+            h.supervisor.cardActions.act(h.card.id, MERGE_ANYWAY_ACTION, "voice", null, {
+              id: "voice-merge-anyway",
+              ...(shown?.offerId ? { offerId: shown.offerId } : {}),
+              ...(shown?.lifecycleId ? { lifecycleId: shown.lifecycleId } : {}),
+              input: { kind: "voice" },
+            }),
+          ),
+        ).toThrow("stays the captain's own click");
+        expect(h.forge.merges).toEqual([]);
+        expect(h.tasks.get(h.taskId)?.delivery?.override).toBeUndefined();
       });
 
       // INF-9547's plan (question 1: wake), Merge anyway's exception to

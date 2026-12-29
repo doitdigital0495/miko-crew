@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { BATCH_STATUS_WORDS } from "@shared/batches";
 import type { ChangePresentation } from "@shared/changePresentation";
 import { softHoldWords } from "@shared/holds";
+import { servedNumber } from "@shared/i18n/format";
+import { englishOf } from "@shared/i18n/said";
 import type { HostedPresentationDestination } from "@shared/presentationDestination";
 import type { CheckedOut as CheckedOutReading } from "@shared/workCopies";
 import { describe, expect, it, type MockInstance, vi } from "vitest";
@@ -27,10 +29,16 @@ import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { BATCH_WORDS } from "../batches/batches";
 import { LEFT_OUT_WORDS } from "../batches/combine";
-import { BATCH_CHECK, BATCH_WAITING_WORDS, presentationCommitMessage } from "../forge";
+import {
+  BATCH_CHECK,
+  BATCH_WAITING_WORDS,
+  presentationCommitMessage,
+  presentationMarkdown,
+} from "../forge";
 import { InboxStore } from "../storage/inboxStore";
 import type { MergeAuthorization } from "../storage/taskRecords";
 import { BATCH_MERGE_WORDS } from "./changeMerge";
+import { GITHUB_STORY_BODY_LIMIT } from "./changePresentations";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { PROJECT_ABSENCE_WORDS } from "./checkChangeTool";
 import { CheckWatcher } from "./checkWatch";
@@ -177,6 +185,49 @@ describe("a change of a project that gets batches of the person's own", () => {
     expect(said).not.toBe(BATCH_OPEN_WORDS.confirmed(BRANCH));
   });
 
+  // Intent: a bug being fixed, in the words of its task: "A change whose story alone passes the
+  // host's description limit can never leave its batch stuck". Its batch of one carries the story
+  // whole as its description, so confirming it counts the story, the words around it included,
+  // against the host's limit, as a pull request of the change's own is counted before publishing.
+  it.each([0, 1])(
+    "confirms a story at GitHub's description limit plus %s characters only when the limit holds it",
+    async (extra) => {
+      const at = home();
+      // A story with a long verification list whose Markdown grows as it is escaped, and words
+      // around it that bring it to the limit.
+      const long: ChangePresentation = {
+        ...STORY,
+        verification: Array.from(
+          { length: 10 },
+          (_, index) =>
+            `${index + 1}. ${"Compare <before> & <after> in [the view]. ".repeat(92).trimEnd()}`,
+        ),
+      };
+      const region = Array.from(presentationMarkdown(long, new Map(), "pending")).length;
+      const projectText = "Release notes: ".padEnd(
+        GITHUB_STORY_BODY_LIMIT - region - "\n\n".length + extra,
+        ".",
+      );
+      at.prepare({ ...long, projectText });
+      const said = await at.service.publication.open(TASK, {
+        title: STORY.title,
+        presentation: 1,
+      });
+      if (extra) {
+        expect(said).toContain(
+          `The story is ${servedNumber(GITHUB_STORY_BODY_LIMIT + 1)} characters as its batch's pull request would carry it, over GitHub's ${servedNumber(GITHUB_STORY_BODY_LIMIT)}-character limit on a description`,
+        );
+        expect(at.tasks.delivery.changePresentation(TASK)?.completion).toBeUndefined();
+      } else {
+        expect(said).toBe(BATCH_OPEN_WORDS.confirmed(BRANCH));
+        expect(at.tasks.delivery.changePresentation(TASK)?.completion).toMatchObject({
+          revision: 1,
+          head: HEAD,
+        });
+      }
+    },
+  );
+
   it("reads the checks the project runs on its pushed branch, by that branch's commit", async () => {
     const at = home();
     at.forge.states = ["success", "failure"];
@@ -307,6 +358,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: BATCH_MERGE_WORDS.needsCard,
       plain: "it joins its batch from its merge card",
+      plainSaid: { m: "settleHoldBatchNeedsCard" },
     });
     expect(at.line()).toEqual([]);
     expect(at.open()).toBeUndefined();
@@ -498,12 +550,16 @@ describe("the merge of a change that joins a batch", () => {
 
   // Intent: a batched change approved by the app under autonomy, or by the first mate on
   // the captain's words, waits on an open crewmate question, a recorded captain wait, or a
-  // captain, time or allowance gate on its task before it goes in line, as a merge of its
-  // own pull request does. The captain's own click passes them.
+  // captain or time gate on its task before it goes in line, as a merge of its own pull
+  // request does. The captain's own click passes them.
   describe("at the last look before it goes in line", () => {
     type Hold = (at: ReturnType<typeof home>, kept: ReturnType<typeof keptMerge>) => () => void;
-    /** A standing approval at HEAD: the app's under autonomy, or the captain's click. */
-    const approved = (at: ReturnType<typeof home>, issuer: MergeAuthorization["issuer"]) =>
+    /** A standing approval at `head`: the app's under autonomy, or the captain's click. */
+    const approved = (
+      at: ReturnType<typeof home>,
+      issuer: MergeAuthorization["issuer"],
+      head = HEAD,
+    ) =>
       at.tasks.delivery.recordPermissionRecords(TASK, {
         mergeAuthorization: {
           version: 1,
@@ -521,12 +577,47 @@ describe("the merge of a change that joins a batch", () => {
             delivery: "direct-pr",
             method: "squash",
           },
-          approvedHead: HEAD,
+          approvedHead: head,
           lineage: [],
           proceedWithOpen: false,
           status: "standing",
         },
       });
+
+    // Intent: a commit past the approved version that was never pushed would be left out of
+    // the batch (INF-7438), so the kept merge reads the task's working copy afresh before the
+    // line and puts nothing in line while it holds one. An approved stack's carry rests on this
+    // read when the last reading of the working copy was taken against an earlier version
+    // (docs/forge.md, "Batches of your own").
+    it("puts nothing in line while the task's working copy holds a commit past the approved version that was never pushed", async () => {
+      const { dir } = gitRepo("meter");
+      const git = (...args: string[]) =>
+        execFileSync(
+          "git",
+          ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+          { encoding: "utf8" },
+        ).trim();
+      git("checkout", "-q", "-b", BRANCH);
+      writeFileSync(join(dir, "parser.ts"), "export const zone = true;\n");
+      git("add", "parser.ts");
+      git("commit", "-q", "-m", STORY.title);
+      const head = git("rev-parse", "HEAD");
+      writeFileSync(join(dir, "parser.test.ts"), "export const zoned = true;\n");
+      git("add", "parser.test.ts");
+      git("commit", "-q", "-m", "test: read a zoned date");
+      const at = home({ head, worktreeDir: dir });
+      const kept = keptMerge(at);
+      await at.confirmed();
+      approved(at, "captain", head);
+
+      await kept.runMergeAuthorization(TASK);
+      expect(await carried(at)).toEqual([]);
+      expect(at.tasks.get(TASK)?.delivery?.mergeAuthorization?.status).toBe("standing");
+
+      git("reset", "-q", "--hard", head);
+      await kept.runMergeAuthorization(TASK);
+      expect(await carried(at)).toEqual([[TASK, head]]);
+    });
 
     it.each<[string, Hold, string]>([
       [
@@ -641,6 +732,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Approved and in the batch being opened: ${BATCH_WAITING_WORDS.toLowerCase()}. The change merges with that batch once its checks pass, as one commit of its own.`,
       plain: BATCH_WAITING_WORDS.toLowerCase(),
+      plainSaid: { m: "settleHoldBatchWaiting" },
       stop: "queue",
     });
     await at.pass();
@@ -669,6 +761,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Approved and in line: ${BATCH_WAITING_WORDS.toLowerCase()}. The change merges with this project's next batch, as one commit of its own.`,
       plain: BATCH_WAITING_WORDS.toLowerCase(),
+      plainSaid: { m: "settleHoldBatchWaiting" },
       stop: "queue",
     });
   });
@@ -760,6 +853,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Cannot merge yet - ${BATCH_WAITING_WORDS}: the change is in batch #31, whose checks have not passed yet.`,
       plain: BATCH_WAITING_WORDS.toLowerCase(),
+      plainSaid: { m: "settleHoldBatchWaiting" },
       stop: "queue",
     });
     // Its own check reading carries its place in the batch, kept on the task for the merge card.
@@ -780,6 +874,13 @@ describe("the merge of a change that joins a batch", () => {
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: true,
       text: "Merged with batch #31 on GitHub. https://github.com/acme/meter/pull/31",
+      textSaid: {
+        m: "recordClosedMergeLineAt",
+        a: {
+          line: { m: "mergedWithBatchOn", a: { change: "#31", place: "GitHub" } },
+          url: "https://github.com/acme/meter/pull/31",
+        },
+      },
       line: "Merged with batch #31 on GitHub",
       lineSaid: { m: "mergedWithBatchOn", a: { change: "#31", place: "GitHub" } },
       receipt: { head: HEAD, sha: commit },
@@ -917,6 +1018,7 @@ describe("the merge of a change that joins a batch", () => {
     ).toEqual({
       ok: false,
       text: "Cannot merge yet: the captain's newer words wait for the crewmate's declaration.",
+      plainSaid: { m: "settleHoldGuidance" },
       stop: "guidance",
     });
     expect(
@@ -958,6 +1060,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Cannot merge: the change was left out of its batch because ${LEFT_OUT_WORDS.conflict}.`,
       plain: LEFT_OUT_WORDS.conflict,
+      plainSaid: { m: "settleHoldBatchLeftOut" },
       stop: "conflict",
     });
   });
@@ -983,6 +1086,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Cannot merge yet: the change was left out of its batch because ${reason}. Nothing can be done yet, since the branch work goes into does not hold that change; the merge goes on once that batch merges or that change leaves it.`,
       plain: reason,
+      plainSaid: { m: "settleHoldBatchLeftOut" },
       stop: "queue",
     });
   });
@@ -1019,8 +1123,9 @@ describe("the merge of a change that joins a batch", () => {
     });
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its crewmate was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line right behind that batch's changes and first in the next batch.`,
+      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its crewmate was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
       plain: reason,
+      plainSaid: { m: "settleHoldBatchLeftOut" },
       stop: "queue",
     });
   });
@@ -1037,6 +1142,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: "Cannot merge yet - the checks of its batch, #31, failed: unit-tests. Its crewmate reads them there and repairs the change in a new version.",
       plain: "the checks of its batch failed",
+      plainSaid: { m: "settleHoldBatchChecksFailed" },
       notGreen: true,
       stop: "checks",
     });
@@ -1085,6 +1191,7 @@ describe("the merge of a change that joins a batch", () => {
       ok: false,
       text: `Cannot merge yet - the change was sent back from its batch #31: ${reason} Its crewmate repairs it in a new version.`,
       plain: "it was sent back from its batch",
+      plainSaid: { m: "settleHoldBatchSentBack" },
       notGreen: true,
       stop: "checks",
     });
@@ -1268,6 +1375,10 @@ describe("the merge of a change that joins a batch", () => {
         at.forge,
       );
       expect(story.destination).toEqual(METER_DESTINATION);
+      // Intent: INF-18540: a change built on this one is told where it landed by the title its
+      // own version went in under, and by no other version's.
+      expect(at.presentations.batchSubject(TASK, BRANCH, REPAIRED)).toBe(STORY.title);
+      expect(at.presentations.batchSubject(TASK, BRANCH, HEAD)).toBeUndefined();
       expect(region).not.toContain("infinitary-story");
       expect(region).toMatch(/Dates with a time zone are read as written/);
 
@@ -1325,6 +1436,7 @@ describe("the merge of a change that joins a batch", () => {
       });
 
       at.forge.pushed = project.repaired;
+      at.forge.mainHead = project.base;
       at.forge.states = ["pending"];
       const answer = await at.service.checkTool.checkForCrew(TASK, {
         conflictRepair: {
@@ -1658,7 +1770,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
 
 describe("the words a batch gives a task", () => {
   it("tells a left-out change's task what to do next in words that name no tool of one host", () => {
-    expect(BATCH_WORDS.leftOut(LEFT_OUT_WORDS.moved)).toBe(
+    expect(englishOf(BATCH_WORDS.leftOut(LEFT_OUT_WORDS.moved))).toBe(
       "This change was left out of its batch because its pushed branch is no longer at the approved version, so the batch could not carry what was approved. Bring the branch up to date and show a new version; the other changes went on.",
     );
   });

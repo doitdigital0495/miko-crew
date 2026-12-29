@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "started-allowance-wait-merges",
+      "reason": "Miko Crew holds this off: an allowance wait on a started task still stops a merge the person has not clicked."
+    }
+  ]
+}

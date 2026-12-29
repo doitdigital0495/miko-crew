@@ -1,0 +1,245 @@
+{
+
+  "ar": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "de": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "es": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "fr": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "ja": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "ko": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "pt-br": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "ru": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "vi": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "zh-hans": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  },
+
+  "zh-hant": {
+
+    "start": "c59e64a2357200f4",
+
+    "#the-sections": "50dc5e5315c6de0a",
+
+    "#general": "7ff65776445cf770",
+
+    "#appearance": "c63169e8f249ff2c",
+
+    "#fonts": "9033b58a957d2e52",
+
+    "#language": "b98361aa21c6b266",
+
+    "#sound": "b2dbaeeb69e4b37c",
+
+    "#runbooks": "e6168f7a70e02fdf",
+
+    "#community": "caef6ddda9979f8d"
+
+  }
+
+}

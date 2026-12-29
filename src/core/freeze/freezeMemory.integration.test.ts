@@ -139,7 +139,10 @@ describe("the freeze recorder's files in a heap smaller than they are", () => {
           cpuMs: 2,
         })),
       });
-    const passes = Array.from({ length: PASS_RECORD_MAX_LINES }, (_, minute) => pass(minute));
+    // A pass is appended, and the file is rewritten only once a tenth over its
+    // bound, so it starts exactly there: the pass below trims it.
+    const full = PASS_RECORD_MAX_LINES + Math.ceil(PASS_RECORD_MAX_LINES / 10);
+    const passes = Array.from({ length: full }, (_, minute) => pass(minute));
     writeFileSync(path, `${passes.join("\n")}\n`);
 
     const ended = await runSmall(
@@ -174,7 +177,7 @@ describe("the freeze recorder's files in a heap smaller than they are", () => {
 
     expect(ended).toBe("ended well");
     const written = readFileSync(path, "utf8").split("\n");
-    expect(written.slice(0, -2)).toEqual(passes.slice(1));
+    expect(written.slice(0, -2)).toEqual(passes.slice(1 - PASS_RECORD_MAX_LINES));
     expect(written.at(-2)).toBe('{"at":"2026-12-22T07:00:00.000Z","steps":[]}');
     expect(written.at(-1)).toBe("");
   });

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "x-mentions",
+      "reason": "This build does not offer the X connection, so there is nothing for What's new to announce."
+    }
+  ]
+}

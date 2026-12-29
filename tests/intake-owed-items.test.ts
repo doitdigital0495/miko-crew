@@ -4,18 +4,28 @@
  * owes a look and splits them into batches, and rule-text.mjs, which names the saved prompt's hash.
  * The intent is the maintainer's ask that each round handle every owed item with no cap (INF-11447),
  * and the listing incidents 10, 25 and 30 the reader's replay cases recorded before the list step.
+ * What a round lists beside GitHub's own side is INF-15909's approved plan, part intake-send.
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { extractRulePrompt, loadIntakePage } from "../scripts/evals/intakeFixture.ts";
-import type { SavedComment, SavedItem } from "../scripts/intake/owed-items.mjs";
-import { BATCH_SIZE, loginsToRead, owedItems, readSaved } from "../scripts/intake/owed-items.mjs";
-import { ruleText } from "../scripts/intake/rule-text.mjs";
+import type { Saved, SavedComment, SavedItem } from "../scripts/intake/owed-items.mjs";
+import {
+  BATCH_SIZE,
+  botCommentsToRead,
+  loginsToRead,
+  owedItems,
+  readSaved,
+  readsToSave,
+  splitDigests,
+} from "../scripts/intake/owed-items.mjs";
+import { directionMismatches, ruleText } from "../scripts/intake/rule-text.mjs";
+import { renderAppToolReply } from "../src/core/axi/appToolCommands.ts";
 
 const OWED_CLI = fileURLToPath(new URL("../scripts/intake/owed-items.mjs", import.meta.url));
 const RULE_CLI = fileURLToPath(new URL("../scripts/intake/rule-text.mjs", import.meta.url));
@@ -72,6 +82,56 @@ function comment(
 }
 const crew = (number: number, created: string) =>
   comment(number, created, MAINTAINER.login, MAINTAINER.association);
+
+/** What `infinitary-forge-axi read` prints for a gateway answer with this body, through the app's own renderer. */
+function printedRead(path: string, fields: string[], body: unknown, status = 200): string {
+  const text = JSON.stringify({
+    status,
+    ok: status < 300,
+    requestId: "REQ-1",
+    nextPath: null,
+    body,
+  });
+  return renderAppToolReply(
+    "infinitary-forge-axi",
+    "read",
+    { kind: "answer", answer: { text } },
+    [],
+    { toolName: "github_read", params: { path, fields } },
+  );
+}
+
+/** GitHub list reads that found nothing, each as infinitary-forge-axi read saves an empty page. */
+function saveEmpty(dir: string, files: string[]): void {
+  for (const file of files) writeFileSync(join(dir, file), printedRead(`/${file}`, ["number"], []));
+}
+
+/** What the hand-off reads answer before GitHub's side ever handed an issue over. */
+function saveNoHandoff(dir: string) {
+  writeFileSync(
+    join(dir, "handoff-run"),
+    printedRead("/handoff-run", ["workflow_runs.id"], { total_count: 0, workflow_runs: [] }),
+  );
+  writeFileSync(
+    join(dir, "handoff-artifact"),
+    printedRead("/handoff-artifact", ["artifacts.id"], { total_count: 0, artifacts: [] }),
+  );
+}
+
+/** A pushes read that found no run, as infinitary-forge-axi read saves it. */
+function saveNoPushes(dir: string): void {
+  writeFileSync(
+    join(dir, "pushes-1"),
+    printedRead("/runs", ["workflow_runs.head_sha"], { total_count: 0, workflow_runs: [] }),
+  );
+}
+
+/** The task record list reads a round owes with nothing handed over, each as the command prints a search that matched nothing. */
+function saveNoneInFlight(dir: string): void {
+  const none = "matching: 0\ntasks: 0 matching tasks\n";
+  for (const kind of ["drafts", "asks", "picks", "send", "news"])
+    writeFileSync(join(dir, `tasks-${kind}-1`), none);
+}
 
 describe("owed-items.mjs, what a round lists", () => {
   it("lists an item its reporter commented on after the crew's reply, and not one the crew answered last (incident 10)", () => {
@@ -163,6 +223,7 @@ describe("owed-items.mjs, what a round lists", () => {
     });
     expect(result.batches).toEqual([[3, 6]]);
     expect(result.skipped).toEqual({
+      registry: 0,
       waitingOnAuthor: 1,
       canWrite: 1,
       automation: 1,
@@ -182,6 +243,54 @@ describe("owed-items.mjs, what a round lists", () => {
       permissions: { ...PERMISSIONS, "member-2": "read" },
     });
     expect(result.batches).toEqual([[8]]);
+  });
+
+  // Formal verification, bounded check. Rule: an account GitHub names owner, member, collaborator or
+  // contributor counts as the crew exactly when its collaborator permission can write, whichever of
+  // the four names it carries. Intent: the shadow's first run on GitHub listed 1,659 items, 592 of
+  // them already answered, because a workflow's token cannot see a private membership and reads the
+  // crew's own comments as CONTRIBUTOR.
+  it("counts an account as the crew by its permission alone, over every association that may write and every permission", () => {
+    let cases = 0;
+    for (const association of ["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"])
+      for (const permission of ["admin", "write", "read", "none"])
+        for (const reporter of ["NONE", "FIRST_TIME_CONTRIBUTOR", "CONTRIBUTOR"])
+          for (const replyIsNewest of [true, false]) {
+            const crewCanWrite = permission === "admin" || permission === "write";
+            const saved = {
+              open: [
+                item(700, "2026-12-01T00:00:00Z", { association: reporter, comments: 2 }),
+                item(701, "2026-12-01T01:00:00Z", { author: "account-1", association }),
+              ],
+              comments: [
+                comment(
+                  700,
+                  "2026-12-02T00:00:00Z",
+                  replyIsNewest ? "reporter-700" : "account-1",
+                  replyIsNewest ? reporter : association,
+                ),
+                comment(
+                  700,
+                  "2026-12-03T00:00:00Z",
+                  replyIsNewest ? "account-1" : "reporter-700",
+                  replyIsNewest ? association : reporter,
+                ),
+              ],
+            };
+            const label = JSON.stringify({ association, permission, reporter, replyIsNewest });
+            expect(loginsToRead(saved), label).toEqual(
+              reporter === "CONTRIBUTOR" ? ["account-1", "reporter-700"] : ["account-1"],
+            );
+            const listed = owedItems({
+              ...saved,
+              permissions: { "account-1": permission, "reporter-700": "read" },
+            }).batches.flat();
+            // 700 is answered only when the newest act is a crew reply; 701 is the crew's own item.
+            expect(listed.includes(700), label).toBe(!(crewCanWrite && replyIsNewest));
+            expect(listed.includes(701), label).toBe(!crewCanWrite);
+            cases++;
+          }
+    expect(cases).toBe(96);
   });
 
   it("lists a pull request its author pushed to after the crew's reply, and every open accepted one", () => {
@@ -284,21 +393,29 @@ describe("owed-items.mjs, what a round lists", () => {
         "    author_association: OWNER",
       ].join("\n"),
     );
+    saveNoneInFlight(dir);
+    saveEmpty(dir, ["closed-1", "pulls-1"]);
+    saveNoPushes(dir);
+    saveNoHandoff(dir);
     const logins = execFileSync(process.execPath, [OWED_CLI, "logins", "--dir", dir], {
       encoding: "utf8",
     });
-    expect(logins.trim()).toBe("maintainer-1");
+    expect(logins.trim()).toBe("maintainer-1\nreporter-99");
     const refused = spawnSync(
       process.execPath,
       [OWED_CLI, "batches", "--dir", dir, "--since", "none today"],
       { encoding: "utf8" },
     );
     expect(refused.status).toBe(2);
+    expect(refused.stderr).toContain(
+      "2 GitHub reads are not saved, such as permission-maintainer-1: run owed-items.mjs reads",
+    );
     writeFileSync(
       join(dir, "permission-maintainer-1"),
       "status: 200\nok: true\npermission: admin\n",
     );
-    expect(readSaved(dir).permissions).toEqual({ "maintainer-1": "admin" });
+    writeFileSync(join(dir, "permission-reporter-99"), "status: 200\nok: true\npermission: read\n");
+    expect(readSaved(dir).permissions).toEqual({ "maintainer-1": "admin", "reporter-99": "read" });
     const out = execFileSync(
       process.execPath,
       [OWED_CLI, "batches", "--dir", dir, "--since", "none today"],
@@ -314,6 +431,235 @@ describe("owed-items.mjs, what a round lists", () => {
     );
     expect(failed.status).toBe(2);
     expect(failed.stderr).toContain("pulls-1 holds a refused read");
+  });
+
+  // INF-13758: INF-13753's list read the task record by hand, found no in-flight task though 94
+  // were live, and relisted 662 items. The script now reads the saved answers itself.
+  it("refuses batches until the task record reads are saved, then leaves out the items they hold", () => {
+    const dir = mkdtempSync(join(tmpdir(), "owed-items-flight-"));
+    dirs.push(dir);
+    writeFileSync(
+      join(dir, "open-1"),
+      [
+        "status: 200",
+        "ok: true",
+        "count: 3",
+        "items[3]:",
+        ...[1539, 1540, 1542].flatMap((number, i) => [
+          `  - number: ${number}`,
+          "    user:",
+          `      login: reporter-${number}`,
+          "      type: User",
+          "    labels[2]{name}:",
+          "      bug",
+          "      needs triage",
+          "    comments: 0",
+          `    created_at: "2026-12-14T1${i}:00:00Z"`,
+          "    author_association: NONE",
+        ]),
+      ].join("\n"),
+    );
+    const refused = spawnSync(
+      process.execPath,
+      [OWED_CLI, "batches", "--dir", dir, "--since", "none today"],
+      { encoding: "utf8" },
+    );
+    expect(refused.status).toBe(2);
+    expect(refused.stderr).toContain("5 task record reads are not saved, such as tasks-drafts-1");
+    const inFlight = () =>
+      execFileSync(
+        process.execPath,
+        [OWED_CLI, "in-flight", "--dir", dir, "--since", "none today"],
+        { encoding: "utf8" },
+      );
+    const reads = inFlight();
+    expect(reads.split("\n")[1]).toBe(
+      `infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100 > ${join(dir, "tasks-asks-1")}`,
+    );
+    saveNoneInFlight(dir);
+    writeFileSync(
+      join(dir, "tasks-asks-1"),
+      [
+        "shown: 1",
+        "total: 1",
+        "tasks[1]{key,status,title,waiting}:",
+        '  INF-13649,open,Outside intake asks,"Waits for your Start · since Dec 14, 8:59 PM"',
+      ].join("\n"),
+    );
+    expect(inFlight()).toBe(
+      `infinitary-task-axi tasks --key INF-13649 --field goal > ${join(dir, "goal-INF-13649")}\n`,
+    );
+    writeFileSync(
+      join(dir, "goal-INF-13649"),
+      'field: goal\nas: text\noffset: 1\nlength: 61\nvalue: "Items: 1540, 1553\\n\\nAsks from the outside intake round INF-13629."',
+    );
+    expect(inFlight()).toBe("In flight: 2 items from 1 live tasks; news on 0.\n");
+    saveEmpty(dir, ["closed-1", "comments-1", "pulls-1"]);
+    saveNoPushes(dir);
+    saveNoHandoff(dir);
+    const out = execFileSync(
+      process.execPath,
+      [OWED_CLI, "batches", "--dir", dir, "--since", "none today", "--in-flight", "#1542"],
+      { encoding: "utf8" },
+    );
+    expect(out).toContain("Listed 1 (1 with no crew reply) in 1 batches;");
+    expect(out).toContain(" 2 in flight,");
+    expect(out).toContain("Batch 1: 1539\n");
+  });
+
+  // INF-15873: the list seat never prints a saved file, so it could not learn the oldest open item's
+  // filing to write the comments read; it printed a read or skipped the comments, and bounded out.
+  it("names each GitHub read still to save as a command, comments from the oldest open item, until every page is saved", () => {
+    const base = mkdtempSync(join(tmpdir(), "owed-items-reads-"));
+    dirs.push(base);
+    // The list step runs `reads` first, before its folder exists; a shell's `> FILE` makes none.
+    const dir = join(base, "list");
+    const reads = (...extra: string[]) =>
+      spawnSync(
+        process.execPath,
+        [
+          OWED_CLI,
+          "reads",
+          "--dir",
+          dir,
+          "--repo",
+          "example-org/infinitary",
+          "--since",
+          "none today",
+          ...extra,
+        ],
+        { encoding: "utf8" },
+      );
+    const files = (out: string) =>
+      out
+        .trim()
+        .split("\n")
+        .map((line) => line.replace(/^.* > /, ""));
+    const open =
+      "/repos/example-org/infinitary/issues?state=open&sort=created&direction=asc&per_page=100";
+    const itemFields = [
+      "number",
+      "created_at",
+      "updated_at",
+      "comments",
+      "user.login",
+      "user.type",
+      "author_association",
+      "labels.name",
+      "pull_request.url",
+    ];
+    const first = reads();
+    expect(first.status).toBe(0);
+    expect(existsSync(dir)).toBe(true);
+    // Comments wait for the first open page, which names the oldest open item. The hand-off's two
+    // reads are named while GitHub's side hands issues over ("The hand-off").
+    const handoff = ["handoff-run", "handoff-artifact"];
+    expect(files(first.stdout)).toEqual(
+      ["open-1", "closed-1", "pulls-1", "pushes-1", ...handoff].map((f) => join(dir, f)),
+    );
+    saveNoHandoff(dir);
+    expect(first.stdout.split("\n")[0]).toBe(
+      `infinitary-forge-axi read --path '${open}&page=1' ${itemFields.map((f) => `--fields ${f}`).join(" ")} > ${join(dir, "open-1")}`,
+    );
+    expect(first.stdout).toMatch(
+      /\/runs\?created=%3E%3D\d{4}-\d\d-\d\dT\d\d:00:00Z&per_page=100&page=1' /,
+    );
+
+    // A full first page, oldest filed 2026-11-02T08:00:00Z, owes a second.
+    const full = Array.from({ length: 100 }, (_, i) =>
+      item(400 + i, new Date(Date.parse("2026-11-02T08:00:00Z") + i * 3_600_000).toISOString(), {
+        comments: i === 0 ? 1 : 0,
+      }),
+    );
+    writeFileSync(join(dir, "open-1"), printedRead(`${open}&page=1`, itemFields, full));
+    const second = reads();
+    expect(files(second.stdout)).toEqual(
+      ["open-2", "closed-1", "comments-1", "pulls-1", "pushes-1"].map((f) => join(dir, f)),
+    );
+    expect(second.stdout).toContain(
+      "/issues/comments?since=2026-11-02T08:00:00Z&sort=created&direction=asc&per_page=100&page=1' --fields issue_url",
+    );
+
+    // Empty pages print as the app prints them, `0 items` and `0 workflow_runs`.
+    writeFileSync(
+      join(dir, "open-2"),
+      printedRead(`${open}&page=2`, itemFields, [item(500, "2026-12-01T08:00:00Z")]),
+    );
+    writeFileSync(join(dir, "closed-1"), printedRead("/closed", itemFields, []));
+    writeFileSync(
+      join(dir, "comments-1"),
+      printedRead("/comments", ["issue_url"], [crew(400, "2026-11-03T08:00:00Z")]),
+    );
+    writeFileSync(join(dir, "pulls-1"), printedRead("/pulls", ["number", "head.sha"], []));
+    writeFileSync(
+      join(dir, "pushes-1"),
+      printedRead("/runs", ["workflow_runs.head_sha"], { total_count: 0, workflow_runs: [] }),
+    );
+    expect(readFileSync(join(dir, "pulls-1"), "utf8")).toContain("items: 0 items");
+    const third = reads();
+    expect(third.stdout).toBe(
+      `infinitary-forge-axi read --path /repos/example-org/infinitary/collaborators/maintainer-1/permission --fields permission > ${join(dir, "permission-maintainer-1")}\n`,
+    );
+
+    // A refused read is named and printed again, so the list step reads it once more.
+    writeFileSync(
+      join(dir, "permission-maintainer-1"),
+      printedRead("/permission", ["permission"], { message: "Not Found" }, 404),
+    );
+    const again = reads();
+    expect(again.stdout.split("\n")[0]).toBe(
+      "permission-maintainer-1 holds a refused read (status 404), so it counts as not saved.",
+    );
+    expect(files(again.stdout).slice(1)).toEqual([join(dir, "permission-maintainer-1")]);
+    writeFileSync(
+      join(dir, "permission-maintainer-1"),
+      printedRead("/permission", ["permission"], { permission: "admin" }),
+    );
+    expect(reads().stdout).toBe("All 9 GitHub reads are saved.\n");
+
+    saveNoneInFlight(dir);
+    const out = execFileSync(
+      process.execPath,
+      [OWED_CLI, "batches", "--dir", dir, "--since", "none today"],
+      {
+        encoding: "utf8",
+      },
+    );
+    expect(out).toContain("Listed 100 (100 with no crew reply) in 5 batches");
+
+    const noRepo = spawnSync(
+      process.execPath,
+      [OWED_CLI, "reads", "--dir", dir, "--since", "none today"],
+      {
+        encoding: "utf8",
+      },
+    );
+    expect(noRepo.status).toBe(2);
+    expect(noRepo.stderr).toContain("--repo takes OWNER/REPO");
+    const help = spawnSync(process.execPath, [OWED_CLI, "--help"], { encoding: "utf8" });
+    expect(help.status).toBe(0);
+    expect(help.stdout).toContain("owed-items.mjs reads --dir DIR --repo OWNER/REPO --since");
+  });
+
+  // INF-17395: `Date.parse` reads INF-9394 as the year 9394, so a brief naming the earlier list's
+  // key in place of its start time would have the round find no comment newer than that.
+  it("reads --since as the brief's line gives it, and refuses a task key in its place", () => {
+    const dir = mkdtempSync(join(tmpdir(), "owed-items-since-"));
+    dirs.push(dir);
+    writeFileSync(join(dir, "open-1"), "status: 200\nok: true\ncount: 0\nitems: 0 items\n");
+    const reads = (since: string) =>
+      spawnSync(
+        process.execPath,
+        [OWED_CLI, "reads", "--dir", dir, "--repo", "example-org/infinitary", "--since", since],
+        { encoding: "utf8" },
+      );
+    expect(reads("2026-12-24 09:56 UTC (INF-13590)").stdout).toContain(
+      // The window opens 6 hours earlier while GitHub's side hands issues over ("What a round lists").
+      "/issues/comments?since=2026-12-24T03:56:00Z&",
+    );
+    const key = reads("INF-9394");
+    expect(key.status).toBe(2);
+    expect(key.stderr).toContain("--since INF-9394 is not a time with its date");
   });
 
   // A live list run saved the runs read with fields head_sha and created_at, which match nothing
@@ -353,6 +699,201 @@ describe("owed-items.mjs, what a round lists", () => {
     expect(() => readSaved(dir)).toThrow(
       /pushes-1 holds no list \(Nothing in the answer matched head_sha, created_at\.\)/,
     );
+  });
+});
+
+describe("what a local round lists beside GitHub's side", () => {
+  const NOW = Date.parse("2026-12-24T18:00:00Z");
+  const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000).toISOString();
+  const beside = (extra: { news?: { number: number; at: string }[]; waiting?: number[] } = {}) => ({
+    now: NOW,
+    sends: true,
+    ...extra,
+  });
+  const byBot = (number: number, created: string, crewReply: boolean): SavedComment => ({
+    ...comment(number, created, "github-actions[bot]", "NONE", "Bot"),
+    id: number * 10,
+    ...(crewReply ? { crewReply } : {}),
+  });
+
+  it("leaves an unlabeled issue to GitHub for six hours after it was filed or written on, and a pull request never", () => {
+    const listed = (sends: boolean) =>
+      owedItems({
+        open: [
+          item(1701, hoursAgo(5.9)),
+          item(1702, hoursAgo(6)),
+          item(1703, hoursAgo(90), { comments: 2 }),
+          item(1704, hoursAgo(90), { comments: 3 }),
+          item(1705, hoursAgo(1), { pull: true }),
+        ],
+        comments: [
+          crew(1703, hoursAgo(80)),
+          comment(1703, hoursAgo(5), "reporter-1703"),
+          crew(1704, hoursAgo(80)),
+          comment(1704, hoursAgo(7), "reporter-1704"),
+          comment(1704, hoursAgo(1), "reporter-1704"),
+        ],
+        permissions: PERMISSIONS,
+        local: { now: NOW, sends },
+      });
+    expect(listed(true).batches).toEqual([[1702, 1705, 1704]]);
+    expect(listed(true).skipped.onGitHub).toBe(2);
+    expect(listed(false).batches).toEqual([[1702, 1701, 1705, 1703, 1704]]);
+  });
+
+  // The review of INF-17646's rule: GitHub never takes such an issue, so waiting for it gains nothing.
+  it("lists an issue labeled pr-welcome as soon as its author writes, and not once the crew answered", () => {
+    const listed = (...replies: SavedComment[]) =>
+      owedItems({
+        open: [item(1706, hoursAgo(90), { labels: ["bug", "pr-welcome"], comments: 2 })],
+        comments: [
+          crew(1706, hoursAgo(80)),
+          comment(1706, hoursAgo(2), "reporter-1706"),
+          ...replies,
+        ],
+        permissions: PERMISSIONS,
+        local: beside(),
+      }).batches;
+    expect(listed()).toEqual([[1706]]);
+    expect(listed(crew(1706, hoursAgo(1)))).toEqual([]);
+  });
+
+  it("lists a handed-over issue at once until a waiting task carries it, and again when its author writes", () => {
+    const open = [
+      item(1711, hoursAgo(1), { labels: ["bug", "needs reproduce"], comments: 1 }),
+      item(1712, hoursAgo(1), { labels: ["idea", "needs maintainer"] }),
+    ];
+    const comments = [byBot(1711, hoursAgo(0.9), false)];
+    const listed = (waiting: number[], later: SavedComment[] = []) =>
+      owedItems({ open, comments: [...comments, ...later], local: beside({ waiting }) });
+    expect(listed([]).batches).toEqual([[1712, 1711]]);
+    expect(listed([]).fresh).toEqual([1712]);
+    expect(listed([1711]).batches).toEqual([[1712]]);
+    expect(listed([1711], [comment(1711, hoursAgo(0.5), "reporter-1711")]).batches).toEqual([
+      [1712, 1711],
+    ]);
+  });
+
+  // The review of the sending part: a bug GitHub answered hears what its reproduce step found.
+  it("lists a handed-over issue a waiting task carries once a step on it finished after the crew's reply", () => {
+    const listed = (finished: string) =>
+      owedItems({
+        open: [item(1715, hoursAgo(20), { labels: ["bug", "needs reproduce"], comments: 1 })],
+        comments: [byBot(1715, hoursAgo(19), false)],
+        local: beside({ waiting: [1715], news: [{ number: 1715, at: finished }] }),
+      }).batches;
+    expect(listed(hoursAgo(2))).toEqual([[1715]]);
+    expect(listed(hoursAgo(19.5))).toEqual([]);
+  });
+
+  it("counts the workflow account's crew reply as the crew's, and none of its other comments", () => {
+    const listed = (crewReply: boolean) =>
+      owedItems({
+        open: [item(1721, hoursAgo(20), { labels: ["question"], comments: 1 })],
+        comments: [byBot(1721, hoursAgo(19), crewReply)],
+        local: beside(),
+      }).batches;
+    expect(listed(true)).toEqual([]);
+    expect(listed(false)).toEqual([[1721]]);
+    const undecided = {
+      open: [
+        item(1721, hoursAgo(20)),
+        item(1722, hoursAgo(20), { labels: ["needs reproduce"] }),
+        item(1723, hoursAgo(20), { labels: ["waiting on author"] }),
+        item(1724, hoursAgo(20), { pull: true }),
+      ],
+      comments: [1721, 1722, 1723, 1724].map((number) => byBot(number, hoursAgo(19), false)),
+    };
+    expect(botCommentsToRead(undecided)).toEqual([17210]);
+  });
+
+  it("lists an answered issue once a step on it finished after the crew's reply", () => {
+    const listed = (finished: string) =>
+      owedItems({
+        open: [item(1731, hoursAgo(50), { comments: 1 })],
+        comments: [crew(1731, hoursAgo(40))],
+        permissions: PERMISSIONS,
+        local: beside({ news: [{ number: 1731, at: finished }] }),
+      }).batches;
+    expect(listed(hoursAgo(2))).toEqual([[1731]]);
+    expect(listed(hoursAgo(45))).toEqual([]);
+  });
+
+  it("takes an issue out of the read batches only for a digest as new as its newest act", () => {
+    const listing = {
+      batches: [[1741, 1742, 1743, 1744]],
+      acts: Object.fromEntries(
+        [1741, 1742, 1743, 1744].map((n) => [n, "2026-12-24T12:00:00.000Z"]),
+      ),
+    };
+    const items = [
+      { number: 1741, actAt: "2026-12-24T12:00:00Z", file: "digests-1.json" },
+      { number: 1742, actAt: "2026-12-24T11:59:59Z", file: "digests-1.json" },
+      { number: 1743, actAt: null, file: null },
+    ];
+    const split = splitDigests(listing, { run: 51, artifact: 72, items });
+    expect(split.digests).toEqual([
+      { run: 51, artifact: 72, file: "digests-1.json", items: [1741] },
+    ]);
+    expect(split.batches).toEqual([[1742, 1743, 1744]]);
+    expect(splitDigests(listing, null).batches).toEqual(listing.batches);
+  });
+
+  it("takes the newest hand-off its workflow's own runs made, wherever GitHub lists it, then reads its index, and drops one it cannot read", () => {
+    const dir = mkdtempSync(join(tmpdir(), "intake-handoff-"));
+    dirs.push(dir);
+    const next = () =>
+      readsToSave(readSaved(dir), {
+        repo: "example-org/infinitary",
+        since: hoursAgo(8),
+        handoff: true,
+      }).filter((read) => read.file.startsWith("handoff-"));
+    const run = next();
+    expect(run.map((read) => ("path" in read ? read.path : read.command))).toEqual([
+      "/repos/example-org/infinitary/actions/workflows/intake-handoff.yml/runs?branch=main&event=workflow_dispatch&status=success&per_page=100",
+      "/repos/example-org/infinitary/actions/artifacts?name=intake-handoff&per_page=100",
+    ]);
+    const save = (file: string, fields: string[], body: unknown) =>
+      writeFileSync(join(dir, file), printedRead(`/${file}`, fields, body));
+    save("handoff-run", ["workflow_runs.id"], {
+      total_count: 2,
+      workflow_runs: [{ id: 52 }, { id: 51 }],
+    });
+    expect(next().map((read) => read.file)).toEqual(["handoff-artifact"]);
+    // Run 51, started again after run 52, made the newest list, and its id sorts below. Run 60 is not
+    // the workflow's own, and 74 has expired.
+    const row = (id: number, created_at: string, run: number, expired = false) => ({
+      id,
+      expired,
+      created_at,
+      workflow_run: { id: run },
+    });
+    save(
+      "handoff-artifact",
+      ["artifacts.id", "artifacts.expired", "artifacts.created_at", "artifacts.workflow_run.id"],
+      {
+        total_count: 4,
+        artifacts: [
+          row(75, "2026-12-24T09:30:00Z", 60),
+          row(74, "2026-12-24T09:20:00Z", 52, true),
+          row(73, "2026-12-24T08:10:08Z", 52),
+          row(72, "2026-12-24T08:13:44Z", 51),
+        ],
+      },
+    );
+    expect(next()).toEqual([
+      {
+        file: "handoff-index",
+        command: "infinitary-forge-axi artifact --run-id 51 --artifact-id 72 --file index.json",
+      },
+    ]);
+    const index = [{ number: 1741, actAt: "2026-12-24T12:00:00Z", file: "digests-1.json" }];
+    writeFileSync(join(dir, "unpacked.json"), JSON.stringify({ items: index }));
+    writeFileSync(join(dir, "handoff-index"), JSON.stringify({ path: join(dir, "unpacked.json") }));
+    expect(readSaved(dir).handoff).toEqual({ run: 51, artifact: 72, index });
+    writeFileSync(join(dir, "unpacked.json"), "not JSON");
+    expect(readSaved(dir).handoff).toMatchObject({ index: null });
+    expect(next()).toEqual([]);
   });
 });
 
@@ -488,6 +1029,168 @@ describe("owed-items.mjs property (fixed seed): every owed item lands in exactly
   });
 });
 
+describe("owed-items.mjs reads, bounded: following it saves every page the round needs", () => {
+  // Rule, from docs/outside-intake.md, "The list": running each read `reads` prints, and `reads`
+  // again until it prints none, always ends with every page saved of the open items, the comments
+  // since the previous round (on the day's first round, since the oldest open item was filed), the
+  // open pull requests and the pushes since the previous round (else the hour a day before), and the
+  // permission of each login whose author association could hold write access, on a saved item or
+  // comment; `batches` refuses while `reads` still names one. Pages hold 3 items here so every
+  // count from 0 to 7 crosses one or two page ends.
+  const PAGE = 3;
+  const MAX = 7;
+  const NOW = Date.parse("2026-12-05T12:30:00Z");
+  const REPO_PATH = "/repos/example-org/infinitary";
+  const hours = (h: number) =>
+    new Date(Date.parse("2026-12-01T00:00:00Z") + h * 3_600_000)
+      .toISOString()
+      .replace(".000Z", "Z");
+
+  /** GitHub as the reads page it: each list by `per_page` and `page`, filtered by `since` and `created`. */
+  function serve(
+    github: Required<Pick<Saved, "open" | "closed" | "comments" | "pulls" | "pushes">>,
+    path: string,
+  ) {
+    const [route, query = ""] = path.slice(REPO_PATH.length).split("?");
+    const params = new URLSearchParams(query);
+    const per = Number(params.get("per_page"));
+    const page = Number(params.get("page") ?? 1);
+    const slice = <T>(list: T[]) => list.slice((page - 1) * per, page * per);
+    if (route === "/issues" && params.get("state") === "open") return slice(github.open);
+    if (route === "/issues") return slice(github.closed);
+    if (route === "/issues/comments")
+      return slice(github.comments.filter((c) => c.created_at >= (params.get("since") ?? "")));
+    if (route === "/pulls") return slice(github.pulls);
+    const from = (params.get("created") ?? "").replace(/^>=/, "");
+    return slice(github.pushes.filter((run) => run.created_at >= from));
+  }
+
+  it(`holds for every count from 0 to ${MAX} of open items, comments, pull requests and pushes, on either kind of round`, () => {
+    let cases = 0;
+    for (const since of [null, "2026-12-01T12:00:00Z"])
+      for (let openCount = 0; openCount <= MAX; openCount++)
+        for (let commentCount = 0; commentCount <= MAX; commentCount++)
+          for (let pullCount = 0; pullCount <= MAX; pullCount++)
+            for (let pushCount = 0; pushCount <= MAX; pushCount++) {
+              // Open items filed from day 1, hours apart, the second by a member who may write; one
+              // closed item filed on day 0.
+              const open = Array.from({ length: openCount }, (_, i) =>
+                item(
+                  10 + i,
+                  hours(i * 5),
+                  i === 1 ? { author: "member-2", association: "MEMBER" } : {},
+                ),
+              );
+              const closed = [item(1, hours(-24), { closed: hours(-2) })];
+              // Comments alternate crew and reporter: the first on the closed item before any open
+              // item was filed, the rest on the open items, each after its item's filing, so some
+              // fall between the oldest and the newest filing; oldest first, as GitHub lists them.
+              const comments = Array.from({ length: commentCount }, (_, i) => {
+                const on = i === 0 || openCount === 0 ? 1 : 10 + (i % openCount);
+                const time = on === 1 ? hours(i - 1) : hours(5 * (i % openCount) + 1 + i);
+                return i % 2 === 0
+                  ? crew(on, time)
+                  : comment(on, time, `reporter-${i}`, i === 1 ? "CONTRIBUTOR" : "NONE");
+              }).sort((a, b) => a.created_at.localeCompare(b.created_at));
+              const pulls = Array.from({ length: pullCount }, (_, i) => ({
+                number: 100 + i,
+                head: { sha: String(i).padStart(40, "0") },
+              }));
+              // Two pushes before either window, one after the previous round but before the hour a
+              // day before NOW (2026-12-04T12:00:00Z), and the rest inside both.
+              const pushes = [
+                ...Array.from({ length: 2 }, (_, i) => ({
+                  head_sha: "f".repeat(40),
+                  created_at: hours(-48 - i),
+                })),
+                { head_sha: "e".repeat(40), created_at: hours(60) },
+                ...Array.from({ length: pushCount }, (_, i) => ({
+                  head_sha: String(i).padStart(40, "0"),
+                  created_at: hours(108 + i),
+                })),
+              ];
+              const github = { open, closed, comments, pulls, pushes };
+
+              const saved: Required<Saved> = {
+                open: [],
+                closed: [],
+                comments: [],
+                pulls: [],
+                pushes: [],
+                permissions: {},
+                pages: {},
+                handoff: {},
+              };
+              let rounds = 0;
+              for (;;) {
+                const reads = readsToSave(saved, {
+                  repo: "example-org/infinitary",
+                  since,
+                  now: NOW,
+                  pageSize: PAGE,
+                });
+                if (reads.length === 0) break;
+                rounds++;
+                expect(rounds, `case ${cases}: still reading`).toBeLessThanOrEqual(
+                  Math.ceil((MAX + 1) / PAGE) + 3,
+                );
+                for (const read of reads) {
+                  if (!("path" in read)) throw new Error(`${read.file} is no GitHub read`);
+                  const login = read.path.match(/\/collaborators\/([^/]+)\/permission$/)?.[1];
+                  if (login) {
+                    saved.permissions[login] = "admin";
+                    saved.pages[read.file] = 1;
+                    continue;
+                  }
+                  const list = serve(github, read.path) as never[];
+                  const kind = read.file.replace(/-\d+$/, "") as
+                    | "open"
+                    | "closed"
+                    | "comments"
+                    | "pulls"
+                    | "pushes";
+                  (saved[kind] as never[]).push(...list);
+                  saved.pages[read.file] = list.length;
+                }
+              }
+
+              // What the rule's words say each list must hold, worked out from the generated data.
+              const commentsFrom = since ?? open[0]?.created_at ?? "2026-12-04T12:00:00Z";
+              const pushesFrom = since ?? "2026-12-04T12:00:00Z";
+              const label = `case ${cases}: ${JSON.stringify({ since, openCount, commentCount, pullCount, pushCount })}`;
+              expect(
+                saved.open.map((i) => i.number),
+                label,
+              ).toEqual(open.map((i) => i.number));
+              expect(
+                saved.closed.map((i) => i.number),
+                label,
+              ).toEqual([1]);
+              expect(saved.comments, label).toEqual(
+                comments.filter((c) => c.created_at >= commentsFrom),
+              );
+              expect(saved.pulls, label).toEqual(pulls);
+              expect(saved.pushes, label).toEqual(
+                pushes.filter((run) => run.created_at >= pushesFrom),
+              );
+              const writers = [
+                ...new Set(
+                  [...open, ...closed, ...comments.filter((c) => c.created_at >= commentsFrom)]
+                    .filter((t) =>
+                      ["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"].includes(
+                        String(t.author_association),
+                      ),
+                    )
+                    .map((t) => String(t.user?.login)),
+                ),
+              ].sort();
+              expect(Object.keys(saved.permissions).sort(), label).toEqual(writers);
+              cases++;
+            }
+    expect(cases).toBe(2 * (MAX + 1) ** 4);
+  });
+});
+
 describe("rule-text.mjs, the saved prompt's hash", () => {
   it("names the hash of the prompt the page quotes, which the evaluations serve as the rule", () => {
     const page = readFileSync(PAGE, "utf8");
@@ -528,5 +1231,42 @@ describe("rule-text.mjs, the saved prompt's hash", () => {
       { encoding: "utf8" },
     );
     expect(same.status).toBe(0);
+  });
+
+  // INF-18781: the list step reports a direction the brief carries that the page does not hold.
+  it("fails a brief whose intake direction the page lacks or holds at an older revision", () => {
+    const check = (directions: string) =>
+      spawnSync(process.execPath, [RULE_CLI, "--check", "--directions", directions], {
+        encoding: "utf8",
+      });
+    expect(check("d:d-iv2d2b 1, d:d-m261wr 3").status).toBe(0);
+    expect(check("none").status).toBe(0);
+    const behind = check("d:d-iv2d2b 1, d:d-m261wr 4, d:d-zz9999 1");
+    expect(behind.status).toBe(1);
+    expect(behind.stdout.trim().split("\n")).toEqual([
+      "Direction mismatch: d:d-m261wr is at revision 4, and the page holds 3.",
+      "Direction mismatch: the page does not list d:d-zz9999 (revision 1).",
+    ]);
+    const unread = check("d:d-m261wr revision 4");
+    expect(unread.status).toBe(1);
+    expect(unread.stdout).toContain("cannot read");
+  });
+
+  // INF-18781: the list step reports each direction the brief carries that the page lacks or holds older.
+  it("reports each lacked or older direction for every page and brief of three directions", () => {
+    const ids = ["d:d-aa", "d:d-bb", "d:d-cc"];
+    const every = (choices: number[]) =>
+      ids.reduce<number[][]>((all) => all.flatMap((row) => choices.map((c) => [...row, c])), [[]]);
+    // 0 is absent; the brief carries one revision past any the page holds.
+    for (const held of every([0, 1, 2]))
+      for (const carried of every([0, 1, 2, 3])) {
+        const page = ids
+          .map((id, i) => (held[i] ? `| \`${id}\` | ${held[i]} | A section |` : ""))
+          .join("\n");
+        const brief =
+          ids.flatMap((id, i) => (carried[i] ? [`${id} ${carried[i]}`] : [])).join(", ") || "none";
+        const named = directionMismatches(page, brief).map((line) => line.match(/d:d-[a-z]+/)![0]);
+        expect(named, `${page}\n${brief}`).toEqual(ids.filter((_, i) => carried[i]! > held[i]!));
+      }
   });
 });

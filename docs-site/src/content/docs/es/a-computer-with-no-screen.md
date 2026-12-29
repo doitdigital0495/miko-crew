@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "1eab4abce4dbb0d5"
-  "#what-you-need":
-    "8a4ec5806dbd47cf"
-  "#1-install-miko-crew":
-    "937ecafc7e22e138"
-  "#2-start-it":
-    "f7fd95cbba35a988"
-  "#3-let-your-other-computer-in":
-    "bdd5e363563f9d38"
-  "#4-make-a-link":
-    "12446cf254b63911"
-  "#5-join-from-your-other-computer":
-    "a4d710db84eab6a7"
-  "#6-connect-a-subscription":
-    "303332e2e33e7a8c"
-  "#if-your-other-computer-already-has-a-first-mate":
-    "41015fc5fef7876c"
-  "#update-it":
-    "fd638df3f68f6b61"
-  "#stop-it":
-    "9c9f3a2f0e88f3e6"
-  "#when-something-goes-wrong":
-    "42d6c23ccb892030"
 title: Una computadora sin pantalla
 description: Inicia Miko Crew con un comando en un servidor Linux u otra computadora frente a la que no se sienta nadie, para que tu primer oficial viva ahí, y contrólalo desde tu Mac, tu computadora Linux o tu PC con Windows.
 ---
@@ -40,6 +15,11 @@ Son cuatro pasos en la computadora sin pantalla y luego dos en tu otra computado
 4. Crea un enlace.
 5. Pega el enlace en Miko Crew en tu otra computadora.
 6. Conecta una suscripción desde tu otra computadora.
+
+Miko Crew también puede hacer esta configuración por ti.
+En su primer inicio en tu otra computadora, elige **Otra computadora** y escribe la dirección que usas con SSH para la computadora sin pantalla, como `you@vps`.
+Consulta [Configurarlo en otra computadora](/es/first-launch/#set-it-up-on-another-computer).
+Esta página hace la misma configuración a mano, con comandos.
 
 ## Lo que necesitas {#what-you-need}
 
@@ -126,14 +106,16 @@ Vuelve a ejecutar el comando para obtener uno nuevo.
 ## 5. Unirte desde tu otra computadora {#5-join-from-your-other-computer}
 
 1. Abre Miko Crew en tu otra computadora por primera vez.
-2. Elige **Pegar su enlace**, pega el enlace y presiona **Continuar**.
-3. Miko Crew pregunta una vez si quieres controlar a tu primer oficial desde ahí.
+   Tu primer oficial pregunta dónde debe vivir.
+2. Elige **Una que ya funciona**.
+3. Elige **Pegar su enlace**, pega el enlace y presiona **Continuar**.
+4. Miko Crew pregunta una vez si quieres controlar a tu primer oficial desde ahí.
    Presiona **Controlarlo desde aquí**.
 
 Tu otra computadora ahora muestra a tu primer oficial.
 Sus tarjetas, tareas y conversación se quedan en la computadora sin pantalla.
 
-En lugar de un enlace, puedes elegir **Unirse por su dirección** y escribir la dirección con la que inicias sesión en esa computadora por SSH, como `you@vps`.
+En lugar de un enlace, puedes elegir **Unirse por su dirección**, también en **Una que ya funciona**, y escribir la dirección con la que inicias sesión en esa computadora por SSH, como `you@vps`.
 Miko Crew entonces le pide un enlace por sí solo al Miko Crew que se ejecuta ahí.
 Desde una PC con Windows, esa computadora debe dejar entrar tu clave SSH, ya que una PC con Windows no pide ninguna contraseña.
 
@@ -146,8 +128,11 @@ Consulta [Primer inicio](/es/first-launch/#connect-a-subscription).
 
 ## Si tu otra computadora ya tiene un primer oficial {#if-your-other-computer-already-has-a-first-mate}
 
-Cuando una suscripción responde en una computadora, esta ya no muestra su primer inicio, así que no puede pegar un enlace.
-En su lugar, conserva ese primer oficial y múdalo a la computadora sin pantalla:
+Cuando una suscripción responde en una computadora, esta ya no muestra su primer inicio.
+Para conservar ese primer oficial y controlar también el de la computadora sin pantalla, abre Configuración → **Dispositivos** y, en **Añadir otro primer oficial**, elige **Pegar su enlace** o **Unirse por su dirección**.
+Consulta [Mantener varios primeros oficiales](/es/your-other-computers/#keep-several-first-mates).
+
+Para tener un solo primer oficial, muda en su lugar el que tienes a la computadora sin pantalla:
 
 1. Agrégale la computadora sin pantalla, como en [Agregar una computadora](/es/your-other-computers/#add-a-computer).
 2. En la fila de esa computadora, activa [Ejecuta a tu primer oficial](/es/your-other-computers/#move-your-first-mate).
@@ -179,6 +164,12 @@ Esto detiene Miko Crew ahí y evita que vuelva a iniciarse.
 El trabajo guardado de tu primer oficial se queda en esa computadora.
 
 ## Cuando algo sale mal {#when-something-goes-wrong}
+
+Si Secretos sigue bloqueado cuando tu primer oficial se inicia en Linux, aparece una tarjeta en cada ventana.
+Hasta que lo desbloquees, la tripulación no puede usar los secretos guardados, los inicios de sesión de Integraciones ni las claves de Google y MCP.
+Con GNOME Keyring, escribe la contraseña del llavero en la tarjeta, incluso desde otra computadora.
+Con KWallet o KeePassXC, desbloquea el almacén en la propia computadora con Linux.
+La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
 
 - **`infinitary link` dice «Miko Crew is not running here, as this user.»**
   Inícialo como en el paso 2, con la misma cuenta, y luego vuelve a crear el enlace.

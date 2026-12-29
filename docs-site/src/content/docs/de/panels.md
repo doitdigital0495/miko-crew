@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "ca27a0c9a88bb490"
-  "#the-apps-own-panels":
-    "011824a4765d3f8c"
-  "#arrange-your-panels":
-    "03bec221a1bf3117"
-  "#show-a-panel-only-in-some-projects":
-    "64037fac2732e70e"
-  "#remove-a-panel":
-    "3ad64529cf551ffe"
-  "#use-the-keyboard":
-    "8f105bc859d03d84"
-  "#panels-your-first-mate-builds-for-you":
-    "5bb6716ab3e0a9ab"
-  "#files-a-panel-shows":
-    "f26874d02e038ffb"
-  "#turn-your-panels-off":
-    "754c2f8e75eb84c3"
 title: Panels
 description: Panels sitzen links und rechts im Fenster und zeigen deine Aufgaben, die Aktivität deiner Crew und alles, was du deinen ersten Offizier bauen lässt.
 ---
@@ -118,6 +99,9 @@ Du kannst ein eigenes Panel bestellen.
 Sag deinem ersten Offizier, was es zeigen soll, zum Beispiel „Bau mir ein Panel, das das Wetter in Tokio zeigt“.
 Ein Crewmitglied baut es aus den eigenen Bausteinen der App, sodass es aussieht wie der Rest von Miko Crew.
 
+Vielleicht hat es schon jemand gebaut: Bitte deinen ersten Offizier, die Panels durchzusehen, die andere teilen.
+Die Karte für ein solches Panel nennt das GitHub-Konto des Autors und was das Panel liest, und nichts wird hinzugefügt, bevor du **Hinzufügen** drückst.
+
 Nachdem deine Crew drei Aufgaben abgeschlossen hat, erscheint oben auf der linken Leiste ein leerer Kasten **Eigenes Panel erstellen**.
 Klick darauf, um die Bitte im Nachrichtenfeld zu beginnen.
 Mit **Ausblenden** darin räumst du ihn für immer weg.
@@ -140,11 +124,31 @@ Blättere und zoome in einem PDF mit den Pfeiltasten und + oder -, spiel ein Vid
 **Sichern** kopiert die Datei in deinen Ordner Downloads.
 Das Panel behält von jeder Datei eine eigene Kopie, bis zu 2 GB, und gibt die ältesten zuerst ab.
 Seine Kopien verschwinden, wenn du das Panel entfernst.
+Hat das Panel deine Google- oder X-Inhalte gelesen, verschwindet jede Kopie auch 30 Tage, nachdem das Panel sie zuletzt behalten hat, oder sobald du diese Inhalte in Einstellungen → **Integrationen** löschst.
 Auf deinem iPhone oder iPad öffnet sich die Datei stattdessen in der Vorschau deines Telefons, wie [die Dateien einer Karte](/de/iphone-and-ipad/#open-a-cards-files).
+
+## Was ein Panel lesen kann {#what-a-panel-can-read}
+
+Ein Panel liest nur, was seine Karte beim Hinzufügen genannt hat, zum Beispiel deine Aufgaben oder die Tokens, die jede Aufgabe verbraucht hat.
+Ein Panel kann auch deine Karten und was du darauf gewählt hast lesen, deine Antworten auf Karten, den Verlauf unter deinen Karten und deine Nachrichten an deinen ersten Offizier.
+Seine Karte nennt jedes davon, bevor du **Hinzufügen** wählst, und eine neuere Version, die eines davon will, fragt erneut.
+Ein Panel liest nie den ganzen Text einer Karte oder deine Einstellungen.
+
+## Panels aus deinen Projekten {#panels-from-your-projects}
+
+Ein Repository kann eigene Panels mitbringen, in seinem Ordner `.infinitary/panels` (siehe [Projektdateien](/de/project-files/#panels)).
+Ein solches Panel kommt ausgeschaltet an.
+Öffne **Einstellungen** und dann **Panels**, und finde es unter **Aus deinen Projekten** bei seinem Projekt.
+Schalte seinen Schalter ein und wähle **Hinzufügen** auf der Karte, die nennt, was es liest und tut.
+Danach wird es nur in seinem eigenen Projekt angezeigt, mit dem Namen des Projekts in seiner Kopfzeile.
+
+Wenn eine neuere Version mehr lesen oder tun will, wird weiter die Version angezeigt, die du hinzugefügt hast, und ein kleiner Punkt erscheint neben ihrem Namen.
+Drück den Punkt und dann **Erlauben**, um die neue Karte zu sehen; **Hinzufügen** zeigt die neuere Version.
+Wenn du das Repository aus Miko Crew entfernst, verschwinden seine Panels mit ihren gespeicherten Daten.
 
 ## Deine Panels ausschalten {#turn-your-panels-off}
 
-Mit **Einstellungen**, **Allgemein**, **Deine Panels** schaltest du alle Panels auf einmal aus, die dein erster Offizier für dich gebaut hat.
+Mit **Einstellungen**, **Allgemein**, **Deine Panels** schaltest du alle Panels auf einmal aus, die dein erster Offizier für dich gebaut hat, auch die Panels aus deinen Projekten.
 Die eigenen Panels der App bleiben.
 Schalt den Schalter wieder ein, um deine Panels zurückzuholen.
 
@@ -155,9 +159,9 @@ Schalt sie wieder ein, wenn du so weit bist.
 Wenn eines deiner Panels nicht mehr funktioniert, sagt das Panel es, und der Rest des Fensters läuft weiter.
 
 Wenn eines deiner Panels einen Blick braucht, erscheint ein kleiner Punkt neben seinem Namen.
-Der Punkt erscheint, wenn die Hintergrundarbeit des Panels gestoppt oder pausiert ist, wenn es auf dein OK wartet, um einen Dienst zu erreichen, oder wenn sein Lesen im Hintergrund immer wieder fehlschlägt.
+Der Punkt erscheint, wenn die Hintergrundarbeit des Panels gestoppt oder pausiert ist, wenn es auf dein OK wartet, um einen Dienst zu erreichen, wenn sein Lesen im Hintergrund immer wieder fehlschlägt, oder wenn eine neuere Version aus deinem Projekt mehr verlangt.
 Bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um eine Zeile dazu zu sehen.
-Drück den Punkt, oder drück Enter, um seine Details zu öffnen, und nutze dann die Schaltfläche dort: **Erneut versuchen**, **Panel aktualisieren**, **Erneut fragen** oder **Ersten Offizier fragen**.
+Drück den Punkt, oder drück Enter, um seine Details zu öffnen, und nutze dann die Schaltfläche dort: **Erneut versuchen**, **Panel aktualisieren**, **Erlauben**, **Erneut fragen** oder **Ersten Offizier fragen**.
 Drück Esc, um die Details zu schließen.
 Die Miko-Crew-App auf deinem iPhone oder iPad zeigt denselben Punkt; tipp darauf, um die Details zu lesen.
 

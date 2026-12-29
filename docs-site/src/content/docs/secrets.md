@@ -17,16 +17,24 @@ Open **Settings**, then **Secrets**, or search for **Open Secrets** in command s
 **Protected secrets** lists each secret by its name and place, and says which task last used it, and when.
 **Search secrets** finds one by its name, its place or the task that last used it.
 
-On a Mac, the line under the list reads "Kept on this computer. Your crew uses them but never sees them, unless you copy one."
+When your first mate lives on a Mac, the line under the list there reads "Kept on this computer. Your crew uses them but never sees them, unless you copy one."
+On a computer that controls it, the line names that Mac instead, such as "Kept on Mac mini, where your first mate lives. Your crew uses them but never sees them."
 On Linux and Windows, it says your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.
+
+On Linux without a screen, or after a locked start, Miko Crew uses the computer’s TPM if it can, once you unlock the keyring.
+Without a secret store, a computer that uses the TPM keeps no keyring copy.
+The TPM opens Secrets at startup.
+Programs running as you can read them from then on.
+Encrypt the disk to protect them if someone takes the computer.
+systemd 250–255: Other members of the tss group can also open them.
 
 Secrets stay on the computer where your first mate lives.
 On a computer that controls your first mate from elsewhere, **Settings**, then **Secrets** shows the same secrets.
 There you can add, replace and forget a secret, end access, review or cancel a waiting request, and export or delete **Use history**.
-**Unlock or check again**, **Backup and restore**, **Start over** and setting up approving devices stay on the computer where your first mate lives.
+KWallet and KeePassXC still need you to unlock them on their own screen.
 Where your first mate's secret store is GNOME Keyring on Linux, you can also unlock it or set it up from there ([When Secrets cannot open](#when-secrets-cannot-open)).
-While that computer cannot confirm it is you, you set up an approving device from a computer that controls it instead ([When your computer cannot confirm you](#when-your-computer-cannot-confirm-you)).
-**Copy value** also works in a linked Mac window set up to approve, after that Mac’s Touch ID.
+You can [set up your first approving device](#when-your-computer-cannot-confirm-you) from any computer that controls your first mate, including Linux.
+An approving Mac or Windows PC also offers **Copy value**, **Backup and restore** and **Start over**.
 A linked Mac or Windows PC window already set up to approve can remove a saved decision or stop a device’s approvals with that computer’s Touch ID, password or Windows Hello.
 Changes to secrets, access and use history from another computer show in **Activity**, naming that computer.
 
@@ -60,7 +68,7 @@ Type a secret only into a field Miko Crew draws, never into a card's reply field
 
 When you need a value yourself, such as to paste a key into a website, open the secret's row and choose **Copy value**.
 At the first mate’s computer, macOS accepts Touch ID or your password, Linux asks for your password, and Windows accepts Windows Hello or your Windows password.
-In a linked Mac window set up to approve, the Mac you are using requires its own Touch ID; a password does not approve that copy.
+On a linked computer set up to approve, use Touch ID on a Mac or Windows Hello on a PC. A password alone cannot approve that copy.
 
 The value goes only onto the clipboard of the computer where you confirmed the copy.
 On a Mac and on Windows, it does not travel to your other devices.
@@ -70,7 +78,7 @@ The row then says "Copied. It leaves the clipboard at" a time, 90 seconds after 
 Miko Crew clears it then, or when you choose **Clear now**, or when you quit Miko Crew.
 If you have copied something else since, it leaves your clipboard alone.
 
-At the first mate’s computer, the secret's row and [Use history](#use-history-and-backups) say **Copied by you**. For a linked Mac, the row records when you authorized the copy, and Use history names the Mac that authorized it, not whether the value reached its clipboard.
+At the first mate’s computer, the secret's row and [Use history](#use-history-and-backups) say **Copied by you**. For a linked Mac or Windows PC, the row records when you authorized the copy, and Use history names the computer that authorized it, not whether the value reached its clipboard.
 Where your computer cannot confirm it is you, the button is off and the row says why.
 
 Your first mate never copies a value.
@@ -124,8 +132,18 @@ One confirmation allows every ticked run, each exactly as its row shows it, and 
 **Allow for each task** and **Always allow** appear only when every run on the card could have them, and each run keeps its own.
 A run that asks while the card is up joins it, and a press on the card as it was before does nothing, so read it again and choose.
 A request Miko Crew makes for itself, not for a crewmate, keeps a card of its own.
-A phone, Mac or Windows PC that approves for this computer allows every ticked run with one press and one confirmation there, such as Face ID, Touch ID or Windows Hello, for this time or for each task.
+A phone, Mac or Windows PC that approves for the computer where your first mate lives allows every ticked run with one press and one confirmation there, such as Face ID, Touch ID or Windows Hello, for this time or for each task.
 One whose Miko Crew is older allows one ticked run per press.
+
+### When a connection needs one
+
+An MCP server that runs a program may need a key you already keep in Secrets.
+Ask your first mate to give it: Miko Crew puts up a card naming the secret, the connection, its program and the variable the key arrives as.
+**Allow** asks you to confirm once, and the connection then gets the key at every start with no further question.
+Press it on the computer where your first mate lives: a phone or another computer cannot allow this one.
+What you had set to Always allow there stays, and you can add a new server with the same press.
+If the program does not start with the key, nothing changes.
+The connection keeps its own copy: **Replace** updates it there too, while **Forget** leaves it there until you remove the connection.
 
 ## Saved decisions
 
@@ -157,7 +175,7 @@ You can allow a use from your iPhone or iPad while you are away from your comput
 
 1. In Settings → **Devices**, turn on **Approves secret uses** on your phone's row.
 2. Open Miko Crew on the phone, which then shows its code.
-3. Choose **Compare codes**, and check that the code on your computer's card matches the one in the phone's Settings.
+3. Choose **Compare codes**, and check that the code on your computer's card matches the one in the phone's Settings → **This phone** → **Secrets approvals**.
 4. Choose **Confirm and allow** on your computer, which asks you to confirm.
 
 From then on, a request's card on the phone offers **Only this time** and **Not now**, and **Allow for this task** when the card offers it.
@@ -190,9 +208,22 @@ When you choose **Bring into Secrets**, that computer runs the command and sends
 **Read it** sends every value the file holds once, so the card can list their names, and Secrets still keeps only what you tick.
 When that command needs a key Secrets keeps, you confirm it the same way, and Miko Crew sends the key to that computer for that one run only.
 
+## Move a key from a website
+
+When you make a new key on a site in a task's browser, the crewmate sees that the page shows a key, never the key itself.
+It can put up a card that moves the key into Secrets, so you copy nothing.
+
+1. Read the card: it names the site, the page, the words beside the key, the name to keep and why.
+2. Choose **Bring into Secrets**, or **Don't bring**.
+
+When you choose, Miko Crew reads the key from the page again, and keeps nothing if the page changed.
+The crewmate gets the key's name, never the key.
+Text typed into a page, such as a card number, a code or a password, never moves this way.
+When a site gives its key only through its own Copy button or inside a text box, the crewmate asks you on a card to paste it into Secrets.
+
 ## Keys for your integrations
 
-When you sign in to Google or to an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Miko Crew keeps those keys in Secrets.
+When you sign in to Google, GitHub, GitLab, Bitbucket or an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Miko Crew keeps those keys in Secrets.
 It keeps the secret of the Google client you set up there too.
 Secrets lists them with **Manage in Integrations** in place of Replace and Forget.
 A server's key also offers **Copy value**; a sign-in's entry does not.
@@ -204,26 +235,30 @@ See [Integrations](/integrations/).
 ## Use history and backups
 
 **Use history** lists each use: which secrets, the reason, the program, how it was allowed and how it ended, never a value.
+When a crewmate's run fails for a reason Miko Crew can tell, such as a file it needs that its copy left out, the row says that reason too, never the run's output.
 Uses the app makes on its own with a key or sign-in you gave it, such as **Web search** or a decision model, list their newest ten one by one and count older ones on one line a day, with how they ended.
 It stays until you delete it, with **Export history** and **Delete history**.
 
 **Backup and restore** has **Save encrypted backup**, which saves an encrypted copy and a separate recovery key.
 Keep them apart: anyone with both can read the saved values, and there is no key reset.
-**Restore from backup** replaces your stored values, and clears saved decisions, phone approvals and temporary access.
+On an approving Mac or Windows PC, choose both files and confirm on that computer. The backup stays where you save it.
+**Restore from backup** replaces your stored values and clears saved decisions, Always allowed, device approvals and temporary access.
 
 ## When your computer cannot confirm you
 
-Some computers have no way to confirm it is you, such as a Linux computer running the AppImage.
+Some computers have no way to confirm it is you, such as a Linux computer running the AppImage, or a Windows PC without Windows Hello whose account has no password.
 There, Secrets still keeps the sign-ins in **Integrations**, but no new use by your crew can be allowed.
 A notice at the top of the Secrets section says so, and how to change it, such as installing the .deb, .rpm or Arch package.
 On a Linux computer with the .deb, .rpm or Arch package that has no desktop at its own screen, or that you reach through a remote desktop or SSH, the notice names setting up an approving device instead, as described below.
+On such a Windows PC, the notice names setting a password in Windows Settings, under Accounts → Sign-in options, where you can set up Windows Hello too.
+After each start of Miko Crew, it appears once you press OK in Windows Security without typing a password.
 **Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
 A use you saved with **Always allow** still runs.
 If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use from there, once or for its task, and **Add secret** and **Move from another tool** stay on.
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
 After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
 
-To set up an approving device, use a Mac, Windows PC or Linux computer that controls your first mate:
+For your first approving device, use any computer that controls your first mate and can confirm it’s you. For another device, use a controlling Mac or Windows PC already set up to approve. If none is set up and your first mate’s computer cannot confirm it’s you, any controlling Mac or Windows PC can confirm instead.
 
 1. In Settings → **Devices** on that computer, turn on **Approves secret uses** on the row of the phone, Mac or Windows PC that should approve.
 2. When the card appears, check that its code matches the one that device shows.
@@ -233,11 +268,28 @@ To set up an approving device, use a Mac, Windows PC or Linux computer that cont
 
 ## When Secrets cannot open
 
+If Secrets is still locked when your first mate starts on Linux, a card appears in every window.
+Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.
+With GNOME Keyring, enter the keyring password on the card, even from another computer.
+With KWallet or KeePassXC, unlock the store on the Linux computer itself.
+The card disappears from every window as soon as Secrets opens.
+
+If the TPM changes or is cleared, choose **Recover Secrets** on the card or in Settings → Secrets and enter your GNOME Keyring password.
+Miko Crew locks the keyring to check your password.
+A wrong password leaves it locked.
+Recovery keeps your values but resets saved permissions, Always allowed and approving devices.
+If you forget the password, use KWallet or KeePassXC, or have no usable copy, restore a backup or choose **Start over** in Settings → Secrets. The computer must confirm it’s you. Starting over clears your values. If your computer uses a keyring, Miko Crew saves a new recovery copy there. If it’s locked, Miko Crew saves the copy the next time it reads Secrets with the keyring open.
+
+If the TPM still opens Secrets but the keyring blocks a replacement, choose **Unlock**, then try again. After a TPM failure on a computer that runs work, sign in to your code host again there.
+
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.
 
+If Secrets could not confirm whether a save was kept, it stops until you restart Miko Crew: Settings says to restart and offers no **Unlock or check again**, since unlocking cannot bring it back.
+After the restart, Secrets keeps the save only if your secret store took it.
+
 On Linux, a secret store with no keyring yet shows **No keyring**, with **Set up keyring**: your system asks, on the Linux computer itself, for the new keyring's password; choose your login password so the keyring opens each time you log in.
-With no secret store running, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
+If neither a secret store nor the TPM is available, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
 A card asking you to add a secret shows the same step in place of **Save secret**.
 
 If your first mate lives on a Linux computer with no screen, the secret store's own prompt has nowhere to show.
@@ -247,13 +299,14 @@ With another secret store, Secrets says that only that computer's own screen ope
 
 If Miko Crew can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
 **Recovery options** opens **Backup and restore**, to restore from a backup.
-**Start over** clears your stored secrets, saved decisions, phone approvals and temporary access, and it cannot be undone.
-On a computer that cannot confirm it is you, **Restore from backup** and **Start over** are off, and the notice says what to change so that computer can confirm you.
+**Start over** clears your stored secrets, saved decisions, device approvals and temporary access, and it cannot be undone.
+You can confirm **Restore from backup** or **Start over** on an approving Mac or Windows PC if your first mate can still verify its approval. Without that record, you need confirmation on the computer where your first mate lives.
 
 ## Signed-in sites
 
 The foot of Secrets lists **Signed-in sites**: the sites you signed in to in a task's browser.
 They stay in that computer's browser profile, not in protected storage.
+On a computer that keeps no protected secrets, Secrets holds only this list.
 See [The crew's browser](/the-crews-browser/#signed-in-sites).
 
 ## When your first mate moves

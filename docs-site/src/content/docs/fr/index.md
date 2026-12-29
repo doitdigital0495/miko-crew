@@ -1,13 +1,4 @@
 ---
-source:
-  start:
-    "108ff08e617910a7"
-  "#how-a-task-goes":
-    "d7909d8012fdfc1e"
-  "#your-own":
-    "f11ba510fa4740db"
-  "#next":
-    "a3c8a6199586efae"
 title: Ce qu’est Miko Crew
 description: Miko Crew est votre propre studio d’IA, une app de bureau où un second et un équipage d’équipiers IA font le travail sur votre propre ordinateur.
 ---

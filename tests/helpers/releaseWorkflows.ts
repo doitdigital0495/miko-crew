@@ -233,11 +233,11 @@ export const VERIFY_E2E_RUN = [
   '  workers="--workers=$(( cores > 1 ? cores - 1 : 1 ))"',
   "fi",
   'if [ "${LANE#desktop-}" != "$LANE" ]; then',
-  "  # desktop-10 exists only where the lane splits across GitHub's",
+  "  # desktop-13 exists only where the lane splits across GitHub's",
   "  # Macs: it is that split's last group, run on the project's Mac.",
   "  desktop=2",
-  '  if [ "$platform" = mac-hosted ] || [ "$LANE" = desktop-10 ]; then',
-  "    desktop=10",
+  '  if [ "$platform" = mac-hosted ] || [ "$LANE" = desktop-13 ]; then',
+  "    desktop=13",
   "    platform=mac-hosted",
   "  fi",
   '  node scripts/journey-groups.ts --platform "$platform" --lane desktop --group "${LANE#desktop-}/$desktop" -- --no-deps --project=desktop "$workers" --pass-with-no-tests 2>&1 | tee "$RUNNER_TEMP/lane-tests.log"',
@@ -545,6 +545,39 @@ export type WorkflowStep = {
   "continue-on-error"?: boolean;
 };
 
+/** The choose-journeys action, whose steps journeys.yml's chooser and ci.yml's journeys-list both run. */
+export const CHOOSER_ACTION = ".github/actions/choose-journeys/action.yml";
+
+/** The choose-journeys action's own steps, in order. */
+export function chooserSteps(): WorkflowStep[] {
+  return (loadYamlFile(CHOOSER_ACTION) as { runs: { steps: WorkflowStep[] } }).runs.steps;
+}
+
+/**
+ * The inputs a job's choose-journeys step hands the action, as GitHub hands
+ * them: each interpolated to a string, the action's defaults filling the rest.
+ */
+export function chooserInputs(
+  job: { steps?: WorkflowStep[] } | undefined,
+  contexts: Record<string, unknown>,
+): Record<string, string> {
+  const step = job?.steps?.find((each) => each.uses?.endsWith("/.github/actions/choose-journeys"));
+  if (!step) throw new Error("The job runs no choose-journeys step");
+  const declared = (
+    loadYamlFile(CHOOSER_ACTION) as { inputs: Record<string, { default?: string }> }
+  ).inputs;
+  const given = Object.entries(step.with ?? {}).map(([name, value]) => [
+    name,
+    workflowString(String(value), { vars: {}, ...contexts }),
+  ]);
+  return {
+    ...Object.fromEntries(
+      Object.entries(declared).map(([name, input]) => [name, input.default ?? ""]),
+    ),
+    ...Object.fromEntries(given),
+  };
+}
+
 export type ChannelStep = {
   id?: string;
   name?: string;
@@ -607,6 +640,27 @@ export function signedChannel(release: ChannelWorkflow, verify: ChannelWorkflow)
     });
 
   return { jobOf, signingSteps, uploadSteps, publishSteps, steps, step, lane, lanes };
+}
+
+/** A job's or a step's own `env`, interpolated as GitHub Actions does. */
+export function envOf(
+  owner: { env?: Record<string, string> },
+  contexts: Record<string, unknown>,
+): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(owner.env ?? {}).map(([name, value]) => [name, workflowString(value, contexts)]),
+  );
+}
+
+/** What a step wrote to its GITHUB_OUTPUT file, one `name=value` a line. */
+export function outputsOf(file: string): Record<string, string> {
+  return Object.fromEntries(
+    readFileSync(file, "utf8")
+      .trim()
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]),
+  );
 }
 
 /** What publishes a release's files or switches a cask or feed to them. */

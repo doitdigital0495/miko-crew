@@ -15,6 +15,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
+import { checksModelsFree, type ModelCheck } from "@shared/modelCheck";
 import { catalogEntry, keepsOneAccount } from "@shared/providers";
 import type { SavedResetResult } from "@shared/savedResets";
 import {
@@ -33,9 +34,18 @@ import { savedUseOn } from "../../shared/accountUseOn";
 import { oneAntigravityRow } from "../antigravity/oneAccount";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { accountWords } from "../codex/savedResets";
+import type { ComputerSignInsSide } from "../computers/computers";
 import { FORGE_COMMIT_IDENTITY } from "../connection/cardCompatibility";
-import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
-import { contractChange, listsChange } from "../connection/contractChanges";
+import {
+  DeviceOutOfReachError,
+  type WorkDeviceContact,
+  type WorkDeviceVersion,
+} from "../connection/connection";
+import {
+  type ContractChangeName,
+  contractChange,
+  listsChange,
+} from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
 import { narrowServedThere, withoutComingSoon } from "../models/piAccountLists";
 import type { WorkDevices } from "../placed/workDevices";
@@ -73,6 +83,8 @@ const ALLOW_NEW_PROJECT = contractChange("project-setup-account-choices");
 const USE_SAVED_RESET = contractChange("use-saved-reset");
 /** A computer that takes Use saved resets on their own for its own accounts (`auto-saved-resets.md`). */
 const AUTO_SAVED_RESETS = contractChange("auto-saved-resets");
+/** A computer that checks its own accounts for new models on the home's order (`model-check-on-computers.md`). */
+const MODEL_CHECK_ON_COMPUTERS = contractChange("model-check-on-computers");
 /** A computer that renames, pauses and prefers its own accounts and reads its allowance on request. */
 const COMPUTER_ACCOUNT_SETTINGS = contractChange("computer-account-settings");
 /** A computer that holds and resumes its own account's refusal on the home's order (`computer-account-refusal.md`). */
@@ -143,12 +155,14 @@ export type DeviceSignInsOptions = {
 };
 
 export class DeviceSignIns {
-  private projection: Map<ComputerSignIns | null, ComputerSignIns | null> | undefined;
+  private projection:
+    | Record<"own" | "narrowed", Map<ComputerSignIns | null, ComputerSignIns | null>>
+    | undefined;
 
   /** A read of many task rows narrows each computer's answer once. */
   readProjection<T>(read: () => T): T {
     if (this.projection) return read();
-    this.projection = new Map();
+    this.projection = { own: new Map(), narrowed: new Map() };
     try {
       return read();
     } finally {
@@ -157,6 +171,11 @@ export class DeviceSignIns {
   }
 
   private readonly said = new Map<string, Said>();
+  /**
+   * Each computer's version as of its last contact: `WorkDevices.version`
+   * drops one when the computer's last connection closes, while its rows stay.
+   */
+  private readonly lastVersions = new Map<string, WorkDeviceVersion>();
   private readonly running = new Map<string, Running>();
   /** Each older computer's last custom model check in line (`custom-checks-at-once.md`). */
   private readonly customChecks = new Map<string, Promise<void>>();
@@ -199,7 +218,7 @@ export class DeviceSignIns {
         ...(this.options.updatingOf?.(device.id) ? { updating: true as const } : {}),
         ...(this.options.restartingOf?.(device.id) ? { restarting: true as const } : {}),
         ...this.setupStatus.get(device.id),
-        customApi: speaksCustomApi(this.options.work.version(device.id)?.contract ?? ""),
+        customApi: speaksCustomApi(this.lastVersion(device.id)?.contract ?? ""),
         ...(this.takesCustomFromHome(device.id) ? { customFromHome: true } : {}),
         keepGoing: this.takesKeepGoing(device.id),
         allowanceReader: this.takesAllowanceReader(device.id),
@@ -208,6 +227,7 @@ export class DeviceSignIns {
         ...(this.takesSavedReset(device.id) ? { savedReset: true } : {}),
         ...(this.takesAutoSavedResets(device.id) ? { autoSavedResets: true } : {}),
         accountSettings: this.takesAccountSettings(device.id),
+        ...(this.takesModelCheck(device.id) ? { modelCheck: true } : {}),
         signIns: this.narrowed(said?.signIns ?? null),
         flows: [...this.running.values()]
           .filter((flow) => flow.deviceId === device.id)
@@ -216,6 +236,18 @@ export class DeviceSignIns {
         ...(said?.unanswered ? { unanswered: true } : {}),
       };
     });
+  }
+
+  private lastVersion(deviceId: string): WorkDeviceVersion | undefined {
+    return this.options.work.version(deviceId) ?? this.lastVersions.get(deviceId);
+  }
+
+  /**
+   * Whether that computer's app lists `change`, by its last known version: one
+   * away keeps what its rows offered, and each order checks reach before this.
+   */
+  private takes(deviceId: string, change: ContractChangeName): boolean {
+    return listsChange(this.lastVersion(deviceId)?.changes, change);
   }
 
   /** The id of each computer that runs work, paired now. */
@@ -255,10 +287,39 @@ export class DeviceSignIns {
     return this.narrowed(this.said.get(deviceId)?.signIns ?? null);
   }
 
+  /**
+   * `lastSaid` without what its accounts serve, for a rule that reads the
+   * accounts alone: narrowing the model lists reads the kept models from
+   * settings, and the account rules look after every change to the task record.
+   */
+  lastSaidAccounts(deviceId: string): Omit<ComputerSignIns, "served"> | null {
+    return this.own(this.said.get(deviceId)?.signIns ?? null);
+  }
+
   /** When the home heard what `lastSaid` answers; undefined when that is nothing. */
   saidAt(deviceId: string): number | undefined {
     const said = this.said.get(deviceId);
     return said?.signIns ? said.asOf : undefined;
+  }
+
+  clients(deviceId: string): ComputerSignInsSide["clients"] {
+    return {
+      missing: async () => {
+        this.computer(deviceId);
+        return this.send(deviceId, "miko:sign-ins:missing-clients", [], this.who(deviceId));
+      },
+      install: async (client) => {
+        this.computer(deviceId);
+        const ready = await this.send(
+          deviceId,
+          "miko:sign-ins:install-client",
+          [client],
+          this.who(deviceId),
+        );
+        await this.refresh(deviceId);
+        return ready;
+      },
+    };
   }
 
   didNotAnswer(deviceId: string): boolean {
@@ -522,18 +583,18 @@ export class DeviceSignIns {
 
   /** Whether that computer signs in to GitLab and GitHub Enterprise from here (`computer-forge-servers.md`). */
   takesForgeServers(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_FORGE_SERVERS);
+    return this.takes(deviceId, COMPUTER_FORGE_SERVERS);
   }
 
   private offersServers(deviceId: string, kind: string): string {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesForgeServers(deviceId))
       throw new Error(`Update Miko Crew on ${who} to sign in to this host there.`);
     if (!this.said.get(deviceId)?.signIns?.forges?.servers?.some((server) => server.kind === kind))
       throw new Error(`${who} does not offer a sign-in to that kind of server.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     return who;
   }
 
@@ -549,6 +610,9 @@ export class DeviceSignIns {
   ): Promise<SignInOrderResponse<C>> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    // An out-of-reach computer reports no version, so reach is checked before any change it must list.
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     const version = this.options.work.version(deviceId);
     if (!speaksCustomApi(version?.contract ?? ""))
       throw new Error(`Update Miko Crew on ${who} first.`);
@@ -627,12 +691,12 @@ export class DeviceSignIns {
   async keepGoing(deviceId: string, accountId: string, on: boolean): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesKeepGoing(deviceId))
       throw new Error(`Update Miko Crew on ${who} to keep going on credits there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     try {
       await this.options.work.ask(deviceId, "miko:sign-ins:keep-going", [{ accountId, on }]);
     } catch (error) {
@@ -656,12 +720,12 @@ export class DeviceSignIns {
   ): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesAllowanceReader(deviceId))
       throw new Error(`Update Miko Crew on ${who} to read an allowance there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     try {
       await this.options.work.ask(deviceId, "miko:sign-ins:allowance-reader", [
         { accountId, command },
@@ -686,12 +750,12 @@ export class DeviceSignIns {
   ): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesUseOn(deviceId))
       throw new Error(`Update Miko Crew on ${who} to limit its accounts to projects there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     const saved = savedUseOn(projects) ?? null;
     try {
       await this.options.work.ask(deviceId, "miko:sign-ins:use-on", [
@@ -718,14 +782,53 @@ export class DeviceSignIns {
   async checkAllowanceReader(deviceId: string, command: string): Promise<AllowanceReaderCheck> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesAllowanceReader(deviceId))
       throw new Error(`Update Miko Crew on ${who} to read an allowance there.`);
     return this.send(deviceId, "miko:sign-ins:allowance-reader-check", [{ command }], who);
   }
 
+  /**
+   * Check for new models on one of that computer's own accounts
+   * (docs/model-lists.md, "Checking one account now"): the account's list
+   * is read there now, as its own row's press reads one, and this resolves
+   * once that computer's rows have come back with what the read put in its
+   * lists. A computer out of reach, or whose link drops, answers `failed`,
+   * as a read that could not answer does; one in reach too old to take the
+   * order is sent nothing and is refused in the update line.
+   */
+  async checkModels(deviceId: string, accountId: string): Promise<ModelCheck> {
+    this.computer(deviceId);
+    const account = this.said
+      .get(deviceId)
+      ?.signIns?.accounts.find((entry) => entry.id === accountId);
+    if (!account?.enabled || !checksModelsFree(account.providerId)) return { outcome: "none" };
+    if (!this.options.work.inReach(deviceId)) return { outcome: "failed" };
+    if (!this.takesModelCheck(deviceId))
+      throw new Error(m.viewModelCheckUpdateThere({ mac: this.who(deviceId) }));
+    let answer: unknown;
+    try {
+      answer = await this.options.work.ask(deviceId, "miko:sign-ins:model-check", [{ accountId }]);
+    } catch {
+      return { outcome: "failed" };
+    }
+    const parsed = signInOrders["miko:sign-ins:model-check"].response.safeParse(answer);
+    if (!parsed.success) return { outcome: "failed" };
+    // Its lists reach the home's board only in its rows, so a read that
+    // landed is told once the home has heard them.
+    if (parsed.data.outcome === "checked") await this.refresh(deviceId);
+    return parsed.data;
+  }
+
+  /** Whether that computer takes `miko:sign-ins:model-check` (`model-check-on-computers.md`). */
+  takesModelCheck(deviceId: string): boolean {
+    return this.takes(deviceId, MODEL_CHECK_ON_COMPUTERS);
+  }
+
   /** Whether that computer takes `miko:sign-ins:allowance-reader` (`allowance-reader.md`). */
   takesAllowanceReader(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, ALLOWANCE_READER);
+    return this.takes(deviceId, ALLOWANCE_READER);
   }
 
   /**
@@ -756,17 +859,17 @@ export class DeviceSignIns {
       )
         throw new Error(m.accountsSavedResetBusy({ account: accountWords(account) }));
     // A use that cannot start ends under the account's row, saying why.
-    if (!this.takesSavedReset(deviceId))
-      throw this.refusedUse(
-        deviceId,
-        account,
-        new Error(`Update Miko Crew on ${who} to use a saved reset there.`),
-      );
     if (!this.options.work.inReach(deviceId))
       throw this.refusedUse(
         deviceId,
         account,
         new Error(`${who} is out of reach, so nothing was sent.`),
+      );
+    if (!this.takesSavedReset(deviceId))
+      throw this.refusedUse(
+        deviceId,
+        account,
+        new Error(`Update Miko Crew on ${who} to use a saved reset there.`),
       );
     const signInId = randomBytes(16).toString("base64url");
     const ended = new Promise<Extract<SignInStep, { kind: "ended" }>>((resolve) =>
@@ -855,17 +958,17 @@ export class DeviceSignIns {
     if (!account)
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
     // A refusal, or a turn-off that failed, ends under the account's row, saying why.
-    if (!this.takesAutoSavedResets(deviceId))
-      throw this.refusedUse(
-        deviceId,
-        account,
-        new Error(`Update Miko Crew on ${who} to use saved resets on their own there.`),
-      );
     if (!this.options.work.inReach(deviceId))
       throw this.refusedUse(
         deviceId,
         account,
         new Error(`${who} is out of reach, so nothing was sent.`),
+      );
+    if (!this.takesAutoSavedResets(deviceId))
+      throw this.refusedUse(
+        deviceId,
+        account,
+        new Error(`Update Miko Crew on ${who} to use saved resets on their own there.`),
       );
     const signInId = randomBytes(16).toString("base64url");
     // Turning it off signs nothing in: that computer saves it and answers, with no flow under the row.
@@ -911,17 +1014,17 @@ export class DeviceSignIns {
 
   /** Whether that computer takes `miko:sign-ins:use-saved-resets` (`auto-saved-resets.md`). */
   takesAutoSavedResets(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, AUTO_SAVED_RESETS);
+    return this.takes(deviceId, AUTO_SAVED_RESETS);
   }
 
   /** Whether that computer takes `miko:sign-ins:use-saved-reset` (`use-saved-reset.md`). */
   takesSavedReset(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, USE_SAVED_RESET);
+    return this.takes(deviceId, USE_SAVED_RESET);
   }
 
   /** Whether that computer takes `miko:sign-ins:custom-definitions` (`custom-connection-from-home.md`). */
   takesCustomFromHome(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, CUSTOM_FROM_HOME);
+    return this.takes(deviceId, CUSTOM_FROM_HOME);
   }
 
   /**
@@ -980,12 +1083,12 @@ export class DeviceSignIns {
   async setRefusal(deviceId: string, accountId: string, refused: boolean): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_ACCOUNT_REFUSAL))
       throw new Error(`Update Miko Crew on ${who} to hold its accounts from here.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     try {
       await this.options.work.ask(
         deviceId,
@@ -1001,18 +1104,18 @@ export class DeviceSignIns {
 
   /** Whether that computer takes `miko:sign-ins:use-on` (`account-use-on.md`). */
   takesUseOn(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, ACCOUNT_USE_ON);
+    return this.takes(deviceId, ACCOUNT_USE_ON);
   }
 
   private takesNewProjectChoices(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, ALLOW_NEW_PROJECT);
+    return this.takes(deviceId, ALLOW_NEW_PROJECT);
   }
 
   async allowNewProject(deviceId: string, accountId: string, projectId: string): Promise<void> {
     this.computer(deviceId);
     const who = this.who(deviceId);
-    if (!this.takesNewProjectChoices(deviceId)) throw new Error("Update Miko Crew there first.");
     if (!this.options.work.inReach(deviceId)) throw new Error(`${who} is out of reach.`);
+    if (!this.takesNewProjectChoices(deviceId)) throw new Error("Update Miko Crew there first.");
     try {
       await this.options.work.ask(deviceId, "miko:sign-ins:allow-new-project", [
         { accountId, projectId },
@@ -1028,7 +1131,7 @@ export class DeviceSignIns {
 
   /** Whether that computer takes `miko:sign-ins:keep-going` (`computer-keep-going.md`). */
   takesKeepGoing(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_KEEP_GOING);
+    return this.takes(deviceId, COMPUTER_KEEP_GOING);
   }
 
   /**
@@ -1046,13 +1149,13 @@ export class DeviceSignIns {
   ): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);
+    if (!this.options.work.inReach(deviceId))
+      throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesAccountSettings(deviceId))
       throw new Error(`Update Miko Crew on ${who} to change its accounts from here.`);
     const accounts = this.said.get(deviceId)?.signIns?.accounts ?? [];
     if (order.accountId !== null && !accounts.some((account) => account.id === order.accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
-    if (!this.options.work.inReach(deviceId))
-      throw new Error(`${who} is out of reach, so nothing was sent.`);
     try {
       if (order.kind === "rename")
         await this.options.work.ask(deviceId, "miko:sign-ins:rename", [
@@ -1101,7 +1204,7 @@ export class DeviceSignIns {
 
   /** Whether that computer takes the orders of `computer-account-settings.md`. */
   takesAccountSettings(deviceId: string): boolean {
-    return listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_ACCOUNT_SETTINGS);
+    return this.takes(deviceId, COMPUTER_ACCOUNT_SETTINGS);
   }
 
   async setCommitIdentity(
@@ -1263,18 +1366,28 @@ export class DeviceSignIns {
 
   /** What a computer said, its lists narrowed behind this Mac's rules. */
   private narrowed(signIns: ComputerSignIns | null): ComputerSignIns | null {
-    if (this.projection?.has(signIns)) return this.projection.get(signIns) ?? null;
-    const narrowed = narrowServedThere(
-      oneAntigravityRow(
-        withoutComingSoon(this.options.laid ? this.options.laid(signIns) : signIns),
-      ),
-      this.options.protectedIds,
-    );
-    this.projection?.set(signIns, narrowed);
+    const kept = this.projection?.narrowed;
+    if (kept?.has(signIns)) return kept.get(signIns) ?? null;
+    const narrowed = narrowServedThere(this.own(signIns), this.options.protectedIds);
+    kept?.set(signIns, narrowed);
     return narrowed;
   }
 
+  /** What a computer said as this Mac reads its accounts, its model lists not narrowed yet. */
+  private own(signIns: ComputerSignIns | null): ComputerSignIns | null {
+    const kept = this.projection?.own;
+    if (kept?.has(signIns)) return kept.get(signIns) ?? null;
+    const own = oneAntigravityRow(
+      withoutComingSoon(this.options.laid ? this.options.laid(signIns) : signIns),
+    );
+    kept?.set(signIns, own);
+    return own;
+  }
+
   private contact(contact: WorkDeviceContact): void {
+    // `WorkDevices` hears a computer's version before the contact that brings it into reach.
+    const version = this.options.work.version(contact.deviceId);
+    if (version) this.lastVersions.set(contact.deviceId, version);
     // A computer that restarted holds nothing the home sent before; it is sent again once its sign-ins are read.
     this.customSent.delete(contact.deviceId);
     // Quick redial can keep the computer in reach without running its dropped
@@ -1458,7 +1571,8 @@ export class DeviceSignIns {
   }
 
   private push(): void {
-    this.projection?.clear();
+    this.projection?.own.clear();
+    this.projection?.narrowed.clear();
     this.options.emit("miko:devices:sign-ins", this.view());
   }
 

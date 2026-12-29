@@ -1,7 +1,10 @@
 import type { Card } from "@shared/cards";
+import { currentLanguage, setCurrentLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import { loadLanguage } from "@shared/i18n/load";
 import { BOARD_RECENT_MS, type TaskBoard } from "@shared/tasks";
 import type { WorkPosture } from "@shared/workPosture";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
@@ -20,8 +23,11 @@ import { WorkPresentation } from "./workPresentation";
  * once the pass has run, and the update to no re-read of its own.
  */
 
+beforeAll(() => loadLanguage("de"));
+
 afterEach(() => {
   vi.useRealTimers();
+  setCurrentLanguage(SOURCE_LANGUAGE);
 });
 
 /** What the host's live facts read now; each change below moves one of them with no row written. */
@@ -216,6 +222,11 @@ const CHANGES: Record<string, (w: World) => void> = {
     w.host.repoName = w.host.repoName === "nimbus-api" ? "nimbus-service" : "nimbus-api";
     w.tasks.invalidatePresentation("projects");
   },
+  // The language the core words every row in, closed rows included.
+  language: (w) => {
+    setCurrentLanguage(currentLanguage() === "de" ? SOURCE_LANGUAGE : "de");
+    w.tasks.invalidatePresentation("language");
+  },
   unnamed: (w) => {
     w.host.posture = flip(w.host.posture);
     w.tasks.invalidatePresentation();
@@ -331,6 +342,7 @@ describe("a card or load change's board update (INF-12309)", () => {
       "computer-loads": true,
       "load-line": true,
       projects: true,
+      language: true,
     };
     for (const source of Object.keys(sources)) expect(Object.keys(CHANGES)).toContain(source);
   });

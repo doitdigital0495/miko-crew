@@ -9,9 +9,10 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
-import { englishOf, said, saidLine, saidPart } from "@shared/i18n/said";
+import { englishOf, said, saidPart } from "@shared/i18n/said";
 import type { KeptFilesKeep } from "@shared/keptFiles";
-import type { AppPaths } from "../paths";
+import { removeCrewSignIns } from "../antigravity/antigravityHomes";
+import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { access, chmod, constants, lstat, mkdir, readdir, readFile, rename, rm } from "../plainFs";
 import { removeClosedSessionFolders } from "../session/stagingFolders";
 import type { TaskRetentionFields } from "../storage/taskRecords";
@@ -322,7 +323,10 @@ const NOTED = {
  * another computer has one there and the one it began with here. Live work does
  * not hold the folder: a successor reads evidence, not this temporary folder.
  * Open and active tasks, including a failure that can resume, are never
- * touched, because their records are not closed.
+ * touched, because their records are not closed. The same close removes
+ * the Antigravity sign-in the task's record folder here may hold
+ * (`removeCrewSignIns`), and the first pass after a start, which reads
+ * every closed task, removes what earlier versions left.
  */
 export class TaskTempFiles {
   private readonly cleared = new Set<string>();
@@ -411,6 +415,10 @@ export class TaskTempFiles {
 
   /** False when a folder has to be tried again. */
   private async clear(record: TaskRetentionFields, closedAt: number): Promise<boolean> {
+    // Its programs have ended, so no run here still reads the sign-in its
+    // record folder may hold: the link a run here made, or the token a work
+    // computer's copy brought home before that copy left it out.
+    await removeCrewSignIns(crewmateSessionsDir(this.options.paths, record.id));
     const deviceId = record.deviceId;
     let there: TempRemoval | undefined;
     if (deviceId) {
@@ -424,10 +432,14 @@ export class TaskTempFiles {
     // Re-check right before removing ephemeral session folders that the task
     // is still closed under this close and was not reopened while waiting.
     let sessionPending: "held" | "failed" | null = null;
-    const latest = this.options.tasks.get(record.id);
+    // Only a task with session folders costs the full read: a start's first pass
+    // meets every closed task, and reads none it has nothing to remove for.
+    const folder = this.folderHere(record.id);
+    const hasSessions = await lstat(join(folder, "sessions")).catch(() => undefined);
+    const latest = hasSessions ? this.options.tasks.get(record.id) : undefined;
     if (latest && TaskService.isClosed(latest) && latest.closedAt === closedAt) {
       sessionPending = await removeClosedSessionFolders(
-        this.folderHere(record.id),
+        folder,
         this.options.paths.worktreeTrashDir,
         record.id,
         this.options.deleteInBackground,
@@ -494,11 +506,11 @@ export class TaskTempFiles {
     const size = fileSizeWords(bytes);
     const line =
       folder === "left"
-        ? saidLine(said("taskTempMovedRemoved", { size }))
-        : { text: `temporary files removed, ${size}` };
-    this.options.tasks.note(taskId, line.text, {
+        ? said("taskTempMovedRemoved", { size })
+        : said("recordNoteTaskTempRemoved", { size });
+    this.options.tasks.note(taskId, line, {
       news: false,
-      data: { ...("said" in line && { said: line.said }), [key]: closedAt, bytes },
+      data: { [key]: closedAt, bytes },
     });
   }
 
@@ -520,13 +532,10 @@ export class TaskTempFiles {
 
   private notePending(taskId: string, reason: string): void {
     if (this.options.tasks.hasNoteWith(taskId, "tempPending", reason)) return;
-    const line =
-      reason === OTHER_ACCOUNTS
-        ? saidLine(said("taskTempKept", { reason: saidPart("taskTempOtherAccounts") }))
-        : { text: `temporary files kept: ${reason}` };
-    this.options.tasks.note(taskId, line.text, {
+    const why = reason === OTHER_ACCOUNTS ? saidPart("taskTempOtherAccounts") : reason;
+    this.options.tasks.note(taskId, said("recordNoteTaskTempPending", { reason: why }), {
       news: false,
-      data: { ...("said" in line && { said: line.said }), tempPending: reason },
+      data: { tempPending: reason },
     });
   }
 }

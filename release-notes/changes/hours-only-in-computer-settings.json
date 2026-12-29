@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hours-only-in-computer-settings",
+      "reason": "It withdraws hours read from standing directions, which no Miko Crew release had; the computer-work-hours note says how hours are set."
+    }
+  ]
+}

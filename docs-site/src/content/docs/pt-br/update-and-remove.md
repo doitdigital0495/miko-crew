@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "4467a90431a8b51d"
-  "#when-a-new-version-is-out":
-    "60c47aa26b5e9584"
-  "#a-mac-copy-from-the-downloads-page":
-    "8bce4d8078600ce1"
-  "#a-mac-copy-from-homebrew":
-    "01543bf8dff334d3"
-  "#linux":
-    "75bb3bfdfc7007aa"
-  "#windows":
-    "98fb1f93516bb77f"
-  "#stable-or-alpha":
-    "0f0cd436ad84740e"
-  "#your-other-computers-and-your-phone":
-    "77bb816f1c0af595"
-  "#remove-miko-crew":
-    "a9f6e33831a98126"
-  "#what-deletes-your-saved-work":
-    "f88a164f3e32925d"
-  "#reset-miko-crew":
-    "80958896b036b1c1"
 title: Atualizar e remover o Miko Crew
 description: Como cada tipo de instalação recebe uma nova versão estável e como remover o Miko Crew mantendo seu trabalho salvo.
 ---
@@ -117,13 +94,14 @@ Quando ele não consegue se atualizar sozinho, por exemplo porque a atualizaçã
 Um computador Ubuntu ou Fedora cujas atualizações são instaladas sem senha, como em Linux acima, se atualiza sozinho.
 Até ele ser atualizado, uma tarefa que precisa da versão mais nova lá espera: ela continua aberta, a Atividade diz uma vez que ela espera a atualização desse computador, e ela continua sozinha assim que ele for atualizado.
 Em Ajustes → **Dispositivos**, um computador em outra versão mostra **Igualar** na linha dele.
-Aperte para levar esse computador à versão deste computador, seja ela mais nova ou mais antiga.
+Aperte para levar esse computador à versão do computador onde seu imediato mora, seja ela mais nova ou mais antiga.
 
 O app aberto em um computador que controla o seu imediato segue a mesma versão.
 Quando ele é mais antigo, obtém essa versão sozinho e reinicia nela quando ninguém o estiver usando lá.
 A linha dele em Ajustes → **Dispositivos** diz até onde ele chegou, e **Atualizar app** obtém a versão na hora.
 As palavras digitadas lá e ainda não enviadas seguram o reinício até serem enviadas ou apagadas.
 Uma cópia do Homebrew executa a atualização do Homebrew assim que o Homebrew oferece essa versão, e um AppImage substitui o próprio arquivo.
+Em um PC com Windows, o trabalho mantém a própria cópia do Miko Crew, separada do app instalado, desde a primeira atualização; depois, o app nesse PC executa o instalador, e esse trabalho continua rodando.
 Quando esse app não consegue se atualizar sozinho, como uma cópia de um pacote .deb ou .rpm, que pede uma senha, a linha dele e um cartão dizem o que fazer lá.
 
 De um computador que controla o seu imediato, você também pode atualizar o computador onde fica o seu imediato.
@@ -137,7 +115,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](
 ## Remover o Miko Crew {#remove-miko-crew}
 
 Remover o app deixa seu trabalho salvo no lugar, então instalar o Miko Crew de novo retoma de onde você parou.
-Se este computador roda trabalho para outro, aperte **Sair** em Ajustes → **Dispositivos** primeiro.
+Se o computador de onde você o remove roda trabalho para outro, aperte **Sair** em Ajustes → **Dispositivos** primeiro.
 
 - **Uma cópia para Mac da página de downloads**: feche o Miko Crew e mova-o de Aplicativos para o Lixo.
 - **Uma cópia para Mac do Homebrew**: execute `brew uninstall --cask infinitary` no Terminal.
@@ -163,8 +141,8 @@ Veja [Um computador aparece duas vezes](/pt-br/troubleshooting/#a-computer-is-li
 
 ## Redefinir o Miko Crew {#reset-miko-crew}
 
-**Redefinir o Miko Crew**, uma linha em Ajustes → **Geral**, deixa o Miko Crew neste computador como estava logo depois de instalado, e mantém o app.
-Ele apaga tudo o que o Miko Crew guarda neste computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
+**Redefinir o Miko Crew**, uma linha em Ajustes → **Geral**, deixa o Miko Crew no computador que você está usando como estava logo depois de instalado, e mantém o app.
+Ele apaga tudo o que o Miko Crew guarda nesse computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
 Os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
 Para apagar só as tarefas, use **Excluir dados das tarefas**, a linha acima dela.
 

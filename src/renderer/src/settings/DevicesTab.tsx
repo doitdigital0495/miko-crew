@@ -16,6 +16,7 @@ import {
 import { switches } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
 import { NEARBY_OFF, NEARBY_RENEW_MS, type NearbyMacsView } from "@shared/nearbyMacs";
+import type { ComputerDirected } from "@shared/placement";
 import {
   allowedRemoteKinds,
   type RemoteKind,
@@ -40,9 +41,9 @@ import { useShellStore } from "../app/store";
 import { isView, updateThereWords } from "../devices/viewWords";
 import { ControllingTab } from "./ControllingTab";
 import { canOf } from "./DevicesLinks";
+import { canEditAddress, DevicesTabView } from "./DevicesTabView";
 import { FirstMatesSection } from "./FirstMatesSection";
 import "./devices.css";
-import { canEditAddress, DevicesTabView } from "./DevicesTabView";
 import {
   type Busy,
   type CarryAsk,
@@ -103,9 +104,10 @@ export { DevicesTabView } from "./DevicesTabView";
  *
  * Its parts each have their own file: the words and a row's lines
  * (`devicesWords.ts`), the stores and the props every part reads
- * (`devicesState.ts`), adding a computer (`DevicesAdd.tsx`), a device's row
- * and its questions (`DeviceRow.tsx`), the link panel and the ways
- * (`DevicesLinks.tsx`), and Macs nearby (`../devices/NearbyList.tsx`).
+ * (`devicesState.ts`), the tab drawn from those props (`DevicesTabView.tsx`),
+ * adding a computer (`DevicesAdd.tsx`), a device's row and its questions
+ * (`DeviceRow.tsx`), the link panel and the ways (`DevicesLinks.tsx`), and
+ * Macs nearby (`../devices/NearbyList.tsx`).
  */
 
 /** The keys a person scrolls a page with, which end the page following a card's add. */
@@ -284,6 +286,11 @@ function HomeDevicesTab({
   /** The "could not reach" refusal in `problem`, with what it was about: that line goes when the computer answers again. */
   const [problemAbout, setProblemAbout] = useState<ReachRefusal | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [directions, setDirections] = useState<ComputerDirected[]>([]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each tick reads again, so a line that held only for a quarter hour goes.
+  useEffect(() => {
+    void window.mikocrew.devices.directions().then(setDirections, () => undefined);
+  }, [now]);
   const { panel, show, clear } = usePanel();
   // The joined note says "no sign-ins yet" until that Mac has one, even if the
   // sign-in event was missed while this tab was closed.
@@ -1059,6 +1066,7 @@ function HomeDevicesTab({
       selection={selected}
       onSelect={setSelected}
       devices={devices}
+      directions={directions}
       signIns={signIns}
       addresses={addresses}
       panel={shown}

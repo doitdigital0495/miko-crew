@@ -28,7 +28,14 @@ import {
  * connection until the host dropped it, two more for every stopped attempt
  * (INF-3158). A program that put itself in a session of its own, as git's
  * detached maintenance does, is not stopped. Windows has no process group
- * to signal: there a stop ends git alone.
+ * to signal: there a stop ends git alone, as before.
+ *
+ * `ownGroup` asks for such a group for a run nothing here stops, so a Ctrl-C
+ * in the terminal that started the app does not reach it either.
+ *
+ * Nothing ends such a group with the app, so `onStart` hears git's number
+ * before the app does anything else, for a caller that has to end it after
+ * a restart; when it throws, git is stopped and the run fails with that.
  *
  * Where the host installed a starter (`installGitStarter`), one long-lived
  * process of its own starts git (`gitStarterProcess.ts`), so no start holds
@@ -43,23 +50,36 @@ export function runGitProcess(
     env: NodeJS.ProcessEnv;
     maxBuffer: number;
     timeoutMs?: number;
+    input?: string;
     signal?: AbortSignal;
+    ownGroup?: boolean;
+    onStart?: (pid: number) => void;
   },
 ): Promise<string> {
   const { env, maxBuffer, timeoutMs, signal } = options;
   const cmd = [file, ...args].join(" ");
-  const ownGroup = (Boolean(timeoutMs) || signal !== undefined) && hostPlatform() !== "win32";
-  const run = { env, maxBuffer, ownGroup, ...(timeoutMs ? { timeoutMs } : {}) };
+  const ownGroup =
+    (options.ownGroup || Boolean(timeoutMs) || signal !== undefined) && hostPlatform() !== "win32";
+  const { input, onStart } = options;
+  const run = {
+    env,
+    maxBuffer,
+    ownGroup,
+    ...(timeoutMs ? { timeoutMs } : {}),
+    ...(input === undefined ? {} : { input }),
+  };
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(Object.assign(abortError(signal), { cmd, stdout: "", stderr: "" }));
       return;
     }
-    if (starter) {
-      starter.run(file, args, run, signal).then(resolve, reject);
+    // Windows' starter tells no number before git starts, so a caller that
+    // needs it has git started from this process there.
+    if (starter && !(onStart && hostPlatform() === "win32")) {
+      starter.run(file, args, run, signal, undefined, onStart).then(resolve, reject);
       return;
     }
-    startHere(file, args, run, signal).done.then(resolve, reject);
+    startHere(file, args, run, signal, undefined, onStart).done.then(resolve, reject);
   });
 }
 
@@ -70,8 +90,16 @@ function startHere(
   options: GitRunOptions,
   signal: AbortSignal | undefined,
   sink?: GitSink,
+  onStart?: (pid: number) => void,
 ): { done: Promise<string>; stop: () => void } {
   const git = startGit(file, args, options, sink);
+  if (git.pid !== undefined) {
+    try {
+      onStart?.(git.pid);
+    } catch (caught) {
+      git.stop(caught instanceof Error ? caught : new Error(String(caught)));
+    }
+  }
   const onAbort = () => git.stop(signal ? abortError(signal) : undefined);
   signal?.addEventListener("abort", onAbort, { once: true });
   const done = git.done.finally(() => signal?.removeEventListener("abort", onAbort));
@@ -162,6 +190,8 @@ type Pending = {
   cmd: string;
   signal: AbortSignal | undefined;
   pid: number | undefined;
+  /** Hears git's number while it is still held back. */
+  onStart: ((pid: number) => void) | undefined;
   deadline?: number;
   sink: GitSink | undefined;
   /** Whether the starter was told to start it: before that, no git ran. */
@@ -204,6 +234,7 @@ class GitStarter {
     options: GitRunOptions,
     signal: AbortSignal | undefined,
     sink?: GitSink,
+    onStart?: (pid: number) => void,
   ): Promise<string> {
     return new Promise((resolve, reject) => {
       const cmd = [file, ...args].join(" ");
@@ -258,13 +289,13 @@ class GitStarter {
           // The one time limit runs from submission, the wait for the starter included.
           const rest = { ...options, ...deadline };
           // Inside a promise, so a start that throws fails this run.
-          new Promise<string>((done) => done(startHere(file, args, rest, signal, sink).done)).then(
-            resolve,
-            reject,
-          );
+          new Promise<string>((done) =>
+            done(startHere(file, args, rest, signal, sink, onStart).done),
+          ).then(resolve, reject);
         },
         signal,
         pid: undefined,
+        onStart,
         sink,
         overdue: false,
         refuse: (error) => {
@@ -309,6 +340,14 @@ class GitStarter {
       if (pastDeadline(run)) {
         run.refuse(timedOut(run.cmd));
         return;
+      }
+      if (run.onStart && message.pid !== undefined) {
+        try {
+          run.onStart(message.pid);
+        } catch (caught) {
+          run.refuse(caught instanceof Error ? caught : new Error(String(caught)));
+          return;
+        }
       }
       run.sent = true;
       child.process.postMessage({ type: "go", id: message.id } satisfies GitParentMessage);

@@ -615,7 +615,10 @@ async function world(options: { api?: boolean } = {}) {
           return start.tell(channel, args);
         },
         accounts: async () => computerAccounts,
-        forges: () => inertForges(),
+        forges: () => ({
+          ...inertForges(),
+          git: { gitSignIn: async () => undefined, rejected: () => {} },
+        }),
       }),
     conversations: async ({ dataDir: dir, ask }) => {
       const copies = new WorkingCopies(dir, { pool: false });
@@ -1093,7 +1096,7 @@ describe("a custom connection removed on another computer", () => {
     // Its conversation there was let go, so the next message resumes it.
     at.home.supervisor.placedLetGo("t1");
     const before = at.api.requests.length;
-    await expect(at.home.supervisor.sessions.resumeTask("t1")).rejects.toThrow(
+    await expect(at.home.supervisor.sessions.resumeTask("t1", "lane-resume")).rejects.toThrow(
       "This task’s custom connection was disconnected.",
     );
     expect(at.api.requests.length).toBe(before);

@@ -1,11 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
-import { ACTION_NAMES, ACTIONS, type ActionActor, type ActionName } from "@shared/actions";
+import { ACTIONS, type ActionActor, type ActionName } from "@shared/actions";
 import { APP_FOLLOW_ONLY } from "@shared/appFollow";
 import { cardStackVersion } from "@shared/cardStackVersion";
 import { isCustomApiProvider } from "@shared/customApi";
 import { computerPresenceOf } from "@shared/devices";
-import { settingFrom } from "@shared/envSettings";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
 import {
@@ -29,20 +28,15 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import {
-  asAView,
-  askedFromAView,
-  askingView,
-  askingViewActor,
-  askingViewLists,
-} from "./askedFromAView";
+import { asAView, askedFromAView, askingViewLists } from "./askedFromAView";
+import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
+import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
 import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
-import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
@@ -51,38 +45,41 @@ import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
 import { browserHandlers, NO_TASK_BROWSERS } from "./dispatcher/browserHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
-import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
+import {
+  type CoreHandlers,
+  catalogLines,
+  createCatalogDispatch,
+} from "./dispatcher/catalogDispatch";
 import { type CatalogQueueOptions, createCatalogQueue } from "./dispatcher/catalogQueue";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
+import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
+import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
+import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { pluginHandlers } from "./dispatcher/pluginHandlers";
+import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { starHandlers } from "./dispatcher/starHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
+import {
+  configureWithAccount,
+  setupWithAccount,
+  withMovedAccount,
+} from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
+import { removeOverflowFiles } from "./overflow";
 import type { OwnWindow } from "./ownWindow";
-import {
-  appPanelChangeGrant,
-  appPanelGatesOf,
-  appPanelsFor,
-  appPanelVersion,
-} from "./personal/appPanelsServed";
-import { panelChange, windowOfDevice } from "./personal/panelChange";
-import { readPanelGraph } from "./personal/panelGraph";
-import {
-  type PanelLibraryFile,
-  readAppPanelFiles,
-  readPanelLibrary,
-} from "./personal/panelLibrary";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";
@@ -90,6 +87,7 @@ import { releaseNotesView } from "./releaseNotes/shown";
 import { secretsHandlers } from "./secrets/handlers";
 import { plainSettingsChannels } from "./settingsChannels";
 import type { SignInReturns } from "./signInReturns";
+import { SilencesHeard } from "./silence/heard";
 import { standbyHandlers } from "./standby/handlers";
 import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
@@ -99,7 +97,7 @@ import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
-import { homeViewWindows, type ViewWindows } from "./viewWindows";
+import { homeViewWindows, pickerAt, type ViewWindows } from "./viewWindows";
 import { projectPageFile } from "./workspace/projectPage";
 
 /**
@@ -170,10 +168,19 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   // open, and holds the crew's saved work while it installs an update.
   "miko:own-window:here",
   "miko:update:hold",
+  // A Copy value's value goes to the window that was asked to write it, alone.
+  "miko:own-window:secret-copy",
   // A window in a program of its own, named by its connection, says whether it is in front
   // and whether someone is at its computer.
   "miko:window:front",
   "miko:window:someone-here",
+  // A call is the window's that started it: its voice and state go back there alone.
+  "miko:call:start",
+  "miko:call:audio",
+  "miko:call:card",
+  "miko:call:moved",
+  "miko:call:output",
+  "miko:call:end",
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
@@ -182,6 +189,8 @@ const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
 const WINDOW_ONLY = "Only a window says whether it is in front or someone is at its computer.";
+// i18n-exempt: a refusal only a hand-made call meets; a window's own connection names it
+const CALL_WINDOW_ONLY = "Only a window holds a call: it plays the voice and hears the microphone.";
 
 function refuse(words: string): () => never {
   return () => {
@@ -231,6 +240,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
   /** The windows the first mate asks their own Settings (`./viewWindows.ts`). */
   const viewWindows = options.viewWindows ?? homeViewWindows(services.workDevices);
+  if (services.browserData) services.browserData.filePicker = pickerAt(viewWindows);
   /** Built-in Tailscale controls across the home and every connected desktop computer. */
   const deviceTailscale = new DeviceTailscaleHub({
     devices: () => services.devices.list(),
@@ -241,18 +251,20 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     emit,
   });
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
+  const silencesHeard = new SilencesHeard({
+    nameOf: (deviceId) => services.devices.list().find((device) => device.id === deviceId)?.name,
+    broadcastEvent: services.broadcastEvent,
+  });
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
-  /** The panel library as this run read it, which its build fixed (`miko:plugins:library`). */
-  let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
-  /**
-   * Start at login is the system's own setting for the program a person
-   * opens, so a first mate a command started reads and changes it through
-   * this computer's window (docs/run.md, "The window opened beside it").
-   * With no window open it answers what the folder last remembered, and
-   * refuses a change in plain words.
-   */
+  // A command's own entry wins even when a window is beside it. Only a
+  // run without a service manager needs that window's native login item.
   const startAtLogin = async (set?: boolean): Promise<boolean> => {
+    const entry = host.presence.commandLogin;
+    if (entry) {
+      if (set !== undefined && set !== entry.get()) await entry.set(set);
+      return entry.get();
+    }
     if (!ownWindow) {
       if (set !== undefined) host.presence.setStartAtLogin(set);
       return host.presence.getStartAtLogin();
@@ -431,6 +443,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:task:move-options": (taskId) => services.supervisor.moves.moveOptions(taskId),
     "miko:task:switch-model": (taskId, to) => services.supervisor.moves.switchModel(taskId, to),
     "miko:task:switch-options": (taskId) => services.supervisor.moves.switchOptions(taskId),
+    "miko:task:switch-effort": async (taskId, to) =>
+      services.supervisor.moves.switchEffort(taskId, to),
     "miko:task:move": async (taskId, to, options) => {
       const done =
         to === null
@@ -450,7 +464,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:repos:setup": async (spec, accounts) => {
       try {
-        const result = await services.repos.setup(spec);
+        const result = await setupWithAccount(services, spec);
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
         if (result.created) {
@@ -521,8 +535,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:repos:move": (repoIds, target, expected) =>
       moveRepositories(services, repoIds, target, expected),
     "miko:repos:batch-answer": (repoId, answer) => services.batches.answerOrThrow(repoId, answer),
-    "miko:repos:batch-control": (repoId, control) =>
-      services.batches.controlOrThrow(repoId, control),
+    "miko:repos:batch-control": (repoId, control, wake?: boolean) =>
+      services.batches.controlOrThrow(repoId, control, wake),
     "miko:batches:list": () => batchesViewOf(services),
     "miko:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {
@@ -535,11 +549,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         if (Object.keys(rest).length === 0) return updated;
         changes = rest;
       }
-      if (changes.path !== undefined && services.supervisor.facts.activeTasksOnRepo(repoId).length)
-        throw new Error(
-          "Finish or drop the project’s planned and working tasks before changing its folder.",
-        );
       try {
+        const before = services.repos.get(repoId);
+        changes = await withMovedAccount(services, before, changes);
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);
         if (
@@ -556,7 +568,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return services.repos.configure(repoId, changes);
+        return await saveFollowingFolder(services, repoId, changes, () =>
+          configureWithAccount(services, before, repoId, changes),
+        );
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({
@@ -582,18 +596,17 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:repos:folder:set": (path) => services.repos.setProjectsFolder(path),
 
-    "miko:computers:resources": () => services.computerResourceFeed.read(),
+    "miko:computers:resources": (...demand) => services.computerResourceFeed.readAs(demand[0]),
     "miko:computers:presence": () => computerPresenceOf(services.computers.list()),
+    "miko:computers:directions": () => services.computerDirections(),
 
     // Devices and pairing (docs/devices.md): the link goes back to this
     // Mac's own window only; the catalog keeps making one the captain's.
     "miko:devices:list": () => services.computers.list(),
     "miko:devices:invite": (request) => services.inviteDevice(request),
     "miko:devices:remove": (deviceId, when) => services.computers.remove(deviceId, when),
-    "miko:devices:own-name": () => services.devices.names.ownNames(services.ownComputerName),
+    ...deviceSwitchHandlers(services),
     "miko:devices:rename": (...a) => services.devices.rename(...a, services.ownComputerName),
-    "miko:devices:set-ability": (deviceId, ability, on) =>
-      setDeviceAbility(services, deviceId, ability, on, askingView()),
     // Answered in `Computers.foldAsked`, which knows the window that asked.
     "miko:devices:fold": () =>
       Promise.reject(new Error("Only a Mac's own window folds its entry.")),
@@ -658,17 +671,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         },
         options?.address !== undefined || options?.packageFallback === true,
       ),
-    // Macs nearby while "By its address" is open (docs/devices.md, "Macs nearby").
-    "miko:devices:nearby": (watching) => services.nearbyMacs.ask(watching),
-    // Devices reads where devices find this computer: a Linux home looks at
-    // its firewall again first (docs/devices.md, "A home's firewall").
-    "miko:devices:addresses": () => services.devices.addressesAfterLook(),
-    "miko:devices:address:set": (address) => services.devices.setAddress(address),
-    "miko:devices:added-address:remove": (address) => services.devices.removeAddedAddress(address),
-    // Answered below, where the window that gave it is known.
-    "miko:devices:added-address:add": () => {
-      throw new Error("Only a paired window gives an address.");
-    },
+    ...deviceReachHandlers(services),
     "miko:devices:tailscale:get": () => services.tailscale.status(),
     "miko:devices:tailscale:devices": () => deviceTailscale.list(),
     "miko:devices:tailscale:set": ({ enabled, deviceId }) => {
@@ -748,6 +751,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const current = await cardStackVersion(cards);
       return { stale: current !== version, version: current };
     },
+    "miko:cards:places": () => {
+      const { places, rows } = services.supervisor.cards.places();
+      return { places, rows: rows.map(withoutDisabledBrowser) };
+    },
 
     // INF-2553: a captain's choice or close goes out to every view before its
     // result does, so a view settling its prediction on the next snapshot
@@ -814,6 +821,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:cards:thread": (cardId) => services.supervisor.cards.thread(cardId),
     "miko:cards:drafts": () => services.cardDrafts.read(),
+    "miko:cards:review-models": (cardId, actionId) =>
+      services.supervisor.cardActions.reviewModels.read(cardId, actionId),
     "miko:cards:draft": (cardId, change) => services.cardDrafts.change(cardId, change),
 
     ...cardMediaHandlers(services),
@@ -866,7 +875,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       if (!note)
         throw new Error(
           version
-            ? `No release note for ${version} was shown here. Read the versions from app_state.`
+            ? `No release note for ${version} was shown here. Read the versions from ${seatTool("app_state")}.`
             : "No release notes yet.",
         );
       const open = services.supervisor.cards.has(note.cardId);
@@ -878,6 +887,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { ...note, open };
     },
+
+    ...starHandlers(services),
+
+    "miko:settings:listings:get": (fresh) => services.listings.view(fresh),
 
     "miko:cards:seen": (cardId, offerId) => {
       services.supervisor.cards.seen(cardId, offerId);
@@ -902,16 +915,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:app:first-run": () => services.firstRun.view(),
     "miko:app:first-run:crew-word": (word) => services.firstRun.noteCrewWord(word),
 
-    "miko:voice:status": async () => ({
-      modelReady:
-        (!host.app.packaged && settingFrom(process.env, "VOICE_MODEL_READY") === "1") ||
-        (await host.voice?.modelReady()) === true,
-      firstUse: !services.settings.getFlag("voice-mic-primed"),
+    ...dictationHandlers(services.dictation, host.voice, host.app, emit),
+    "miko:home-login:get": async () => ({
+      startAtLogin: await startAtLogin(),
+      platform: host.app.platform,
     }),
-    "miko:voice:ensure-model": async () => {
-      if (!host.voice) throw new Error("Voice download is unavailable on this host.");
-      await host.voice.ensureModel((progress) => emit("miko:voice:progress", progress));
-      return { ok: true as const };
+    "miko:home-login:set": async (enabled) => {
+      const actual = await startAtLogin(enabled);
+      recordStartAtLogin(services.paths.userData, actual);
+      return { startAtLogin: actual, platform: host.app.platform };
     },
     "miko:presence:get": async () => ({
       startAtLogin: await startAtLogin(),
@@ -938,14 +950,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "miko:own-window:focused": () => {
       services.quota.onWindowFocus();
-      return { ok: true as const };
-    },
-    "miko:voice:primed": () => {
-      if (
-        services.settings.getDictation().enabled &&
-        !services.settings.getFlag("voice-mic-primed")
-      )
-        services.settings.setFlag("voice-mic-primed", true);
+      services.personal.windowFocused();
       return { ok: true as const };
     },
     "miko:settings:keys:get": () => services.preferences.keymap(),
@@ -953,7 +958,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.preferences.setKeymap(keymap);
       return { ok: true as const };
     },
-    // A built-in's copy goes in the host's own temporary folder, as the window's program kept it.
+    "miko:runbooks:files": (request) =>
+      services.runbooks.files(request.kind === "builtin" ? request.id : undefined),
+    "miko:runbooks:read": (request, file, offset) =>
+      services.runbooks.readFile(request.kind === "builtin" ? request.id : undefined, file, offset),
+    // Only the local window gets a path, with a private copy for built-ins.
     "miko:runbooks:folder": (request) =>
       request.kind === "personal"
         ? services.runbooks.personalFolder()
@@ -961,8 +970,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Both name the window that asks, which only its own connection does (`answerViewer`).
     "miko:own-window:here": refuse(OWN_WINDOW_ONLY),
     "miko:update:hold": refuse(OWN_WINDOW_ONLY),
+    "miko:own-window:secret-copy": refuse(OWN_WINDOW_ONLY),
     "miko:window:front": refuse(WINDOW_ONLY),
     "miko:window:someone-here": refuse(WINDOW_ONLY),
+    "miko:call:start": refuse(CALL_WINDOW_ONLY),
+    "miko:call:audio": refuse(CALL_WINDOW_ONLY),
+    "miko:call:card": refuse(CALL_WINDOW_ONLY),
+    "miko:call:moved": refuse(CALL_WINDOW_ONLY),
+    "miko:call:output": refuse(CALL_WINDOW_ONLY),
+    "miko:call:end": refuse(CALL_WINDOW_ONLY),
     ...localYesHandlers(services),
 
     "miko:update:check": () => services.updateChecker.checkNow(),
@@ -977,8 +993,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
 
-    // An Update now from an older view waits as Update does: the checker reads only the yes to
-    // updates with no password, which this computer's own window alone gives.
+    // Only a local install can carry allowPasswordFree. A paired window uses a separate SSH step.
+    "miko:admin-step:home": (request) => services.adminSteps.ask(request),
     "miko:update:install": (options) => services.updateChecker.install(options),
     ...dispatcherHomeUpdates(options),
     "miko:update:later": () =>
@@ -994,15 +1010,24 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // to it has stopped; a stable build has none and leaves its folder
       // alone (docs/knowledge.md). Pending reply checks and their cases go
       // too, with the captain's words they hold (docs/decision-models.md).
-      // The Claude client's own copies stay.
-      const purgedTasks = await services.supervisor.purgeAllTasks();
+      // The Claude client's own copies stay. A task folder, a folder of the
+      // first mate's or a long text's file that refused removal fails the
+      // purge only after every other part has gone.
+      const { purged: purgedTasks, refusal } = await services.supervisor.purgeAllTasks();
       services.corrections?.cases.purge();
-      await services.firstmate.reset();
+      const [firstmateRefusal] = await services.firstmate.reset();
+      // Right after the reset, which drops every message sent until then: one
+      // sent from here on is kept, and so is the file its long text went to.
+      const [textRefusal] = await removeOverflowFiles();
       services.activity.clear();
       services.knowledge?.purge();
       await services.personal.purge();
       // The captain's purge answer on INF-8658: kept working files go with the tasks.
       await services.keptFiles.removeAll();
+      // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
+      await services.cardLinks.endWhereCardGone();
+      const refused = refusal ?? firstmateRefusal ?? textRefusal;
+      if (refused !== undefined) throw refused;
       return { purgedTasks };
     },
 
@@ -1014,13 +1039,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:retention:scope": () => ({
       knowledge: services.knowledge !== undefined,
-      kept: services.integrations.kept(),
+      kept: services.integrations.keptShown(),
     }),
 
     // INF-952: only the words from outside go, from every saved conversation
     // on this computer, and every other word stays (docs/task-retention.md,
     // "Words from outside").
-    "miko:retention:delete-outside": () => services.savedOutsideData.deleteNow(),
+    "miko:retention:delete-outside": (label) => services.savedOutsideData.deleteNow(label),
 
     // Keep a closed task's working files (docs/task-retention.md, "Keeping
     // working files longer"): the row's view, its length and Remove.
@@ -1038,9 +1063,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:crew:counts": () => services.supervisor.facts.crewCounts(),
 
-    "miko:tasks:board": (read) => services.taskProtocol.board(read),
+    "miko:tasks:board": (read) => services.taskProtocol.boardRead(read),
 
-    "miko:tasks:detail": (taskId, read) => namedFor(read, services.taskProtocol.detail(taskId)),
+    "miko:tasks:detail": async (taskId, read) =>
+      namedFor(read, await services.taskProtocol.detailRead(taskId)),
 
     // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate tab").
     // The window on this computer applies a tail itself; a paired view or phone only once its hello lists it.
@@ -1060,8 +1086,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:tasks:crewmate:picture": (taskId, ref) =>
       services.taskProtocol.crewmatePicture(taskId, ref),
 
-    "miko:tasks:search": (query) => services.taskProtocol.search(query),
+    "miko:tasks:search": (query, read) => services.taskProtocol.search(query, read),
     "miko:tasks:keys": (keys) => services.taskProtocol.byKeys(keys),
+    "miko:tasks:asks": () => services.askBoard.read(),
 
     "miko:tasks:opened": (taskId) => ({ opened: services.tasks.markOpened(taskId) }),
 
@@ -1090,9 +1117,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null;
     },
 
-    "miko:models:check": async (accountId) => ({
-      outcome: (await services.checkModels?.(accountId)) ?? "none",
-    }),
+    // A computer that runs work checks its own account (`model-check-on-computers`).
+    "miko:models:check": async (accountId, deviceId) =>
+      deviceId
+        ? services.computerPort.at(deviceId).signIns.checkModels(accountId)
+        : ((await services.checkModels?.(accountId)) ?? { outcome: "none" }),
 
     "miko:quota:models": () => services.quota.latestModels() ?? null,
 
@@ -1141,13 +1170,35 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:settings:sharing:ask": (answer) => services.sharing.answerAsk(answer),
 
     "miko:settings:sharing:phone": phoneOnly("miko:settings:sharing:phone"),
+    "miko:settings:sharing:report-preview": phoneOnly("miko:settings:sharing:report-preview"),
+    "miko:settings:sharing:report": phoneOnly("miko:settings:sharing:report"),
 
-    "miko:settings:dictation:get": () => services.settings.getDictation(),
-    "miko:settings:dictation:set": (setting) => {
-      services.settings.setDictation(setting);
-      emit("miko:settings:dictation", services.settings.getDictation());
-      return services.settings.getDictation();
-    },
+    // Cards shared as links (docs/card-links.md): only create and update send any part of a card.
+    "miko:card-links:get": () => services.cardLinks.view(),
+
+    "miko:card-links:card": (cardId) => services.cardLinks.cardState(cardId),
+
+    "miko:card-links:preview": (cardId, choices, look) =>
+      services.cardLinks.preview(cardId, choices, look),
+
+    "miko:card-links:create": (cardId, choices, look) =>
+      services.cardLinks.create(cardId, choices, look),
+
+    "miko:card-links:update": (linkId, choices, look) =>
+      services.cardLinks.update(linkId, choices, look),
+
+    "miko:card-links:end": (linkId) => services.cardLinks.end(linkId),
+
+    "miko:card-links:show-decision": (linkId, on) => services.cardLinks.showDecision(linkId, on),
+
+    // Votes and notes from a card's links, for the author's windows alone (docs/card-links.md).
+    "miko:card-link-input:counts": () => services.cardLinkInput.counts(),
+
+    "miko:card-link-input:card": (cardId) => services.cardLinkInput.input(cardId),
+
+    "miko:card-link-input:remove": (cardId, noteId) =>
+      services.cardLinkInput.remove(cardId, noteId),
+
     ...plainSettingsChannels(services),
     "miko:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
@@ -1254,6 +1305,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("miko:models:changed", { ok: true });
       return services.slots.view();
     },
+    "miko:models:reasoning:persistent:set": (key, slot) => {
+      services.slots.setReasoning(key, slot, "persistent");
+      emit("miko:models:changed", { ok: true });
+      return services.slots.view();
+    },
 
     "miko:models:slots:reset": (...args) => {
       services.slots.reset(args[0]);
@@ -1270,6 +1326,19 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "miko:decisions:key:set": (id, key) => services.decisions.setKey(id, key),
 
     "miko:decisions:key:remove": (id) => services.decisions.removeKey(id),
+
+    // Live voice models (docs/live-voice.md): as with Decisions, the key has
+    // its own write-only call and nothing here returns it.
+    "miko:settings:live-voice": async () => {
+      await services.liveVoice.refresh();
+      return services.liveVoice.view();
+    },
+    "miko:settings:live-voice:set": (sent) => services.liveVoice.set(sent),
+    "miko:settings:live-voice:style": (sent) => services.liveVoice.setStyle(sent),
+    "miko:live-voice:sample": (pick) => services.voiceSamples.hear(pick),
+    "miko:live-voice:key:set": (key) => services.liveVoice.setKey(key),
+    "miko:live-voice:key:remove": () => services.liveVoice.removeKey(),
+    "miko:call:shown": () => ({ shown: true }),
 
     "miko:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);
@@ -1292,14 +1361,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     // The sign-ins where projects live (git integration PR 1.2): the
     // service pushes the whole view as `miko:forges` after every change.
-    "miko:forges:projects": (host) => services.forgeProjects(host),
-    "miko:forges:projects-listed": (host) => services.forgeProjectsListed(host),
+    "miko:forges:projects": (host) => services.homeForges.projects(host),
+    "miko:forges:projects-listed": (host) => services.homeForges.projectsListed(host),
 
     "miko:forges:list": () => services.forges.view(),
 
     "miko:forges:changes": () => services.forgeChanges(),
 
-    ...secretsHandlers(services),
+    ...secretsHandlers(services, viewWindows),
     ...homeMoveHandlers(options.homeMove, () => refusalUnless(policyNow(), ["work-computers"])),
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
@@ -1362,87 +1431,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "miko:plugins:fetch": (call) => services.pluginFetch(call),
     "miko:sql:query": (request) => services.sql.query(request),
-    // Personal extensions (talk-to-personalize Step 2).
-    // A panel being built shows only in a window on this computer
-    // (docs/view.md, "Panels in every window").
-    "miko:plugins:personal:list": () => {
-      const snapshot = services.personal.snapshot();
-      return askedFromAView() ? { extensions: snapshot.extensions } : snapshot;
-    },
-    "miko:plugins:kept-file": (panelId, fileId, offset) =>
-      services.personal.keptFilePiece(panelId, fileId, offset),
-    "miko:plugins:files": async (request) => {
-      if (request.draft && askedFromAView()) return null;
-      const dir = services.personal.framePanelDir(
-        request.source,
-        request.id,
-        request.version,
-        request.draft ? { draft: true } : {},
-      );
-      if (!dir) return null;
-      const files = await readPanelGraph(dir);
-      return {
-        builtFor: host.app.version,
-        files: [...files].map(([path, bytes]) => ({
-          path,
-          data: Buffer.from(bytes).toString("base64"),
-        })),
-      };
-    },
-    // The library a panel's files import, for a phone or a window on another
-    // version (docs/view.md): only at this computer's version, read once a run.
-    "miko:plugins:library": async ({ version }) => {
-      const lib = host.frameLib;
-      if (!lib || version !== host.app.version) return null;
-      panelLibrary ??= readPanelLibrary(lib).catch((error: unknown) => {
-        panelLibrary = undefined;
-        throw error;
-      });
-      return { version, files: await panelLibrary };
-    },
-    // The app's own panels a phone may draw (docs/view.md, "The app's own
-    // panels on the phone"), and one of them's files at the version listed.
-    "miko:plugins:app-panels": () =>
-      appPanelsFor(appPanelGatesOf(services), host.frameLib?.pins, host.app.version),
-    "miko:plugins:app-panel-files": async ({ id, version }) => {
-      const lib = host.frameLib;
-      if (!lib) return null;
-      const shown = appPanelsFor(appPanelGatesOf(services), lib.pins, host.app.version);
-      if (appPanelVersion(shown, id) !== version) return null;
-      return { builtFor: host.app.version, files: await readAppPanelFiles(lib, id) };
-    },
-    // The placement a crewmate waits on is this computer's window's: a
-    // window on another computer places its panels its own way.
-    "miko:plugins:personal:mounts": (mounts) => {
-      if (!askedFromAView()) services.panelMounts.note(mounts);
-      return { ok: true };
-    },
-    "miko:plugins:invoke": (extensionId, action, input, options) =>
-      services.personal.invoke(extensionId, action, input, options),
-    "miko:plugins:db": (request) => services.personal.storeRequest(request),
-    "miko:plugins:retry": (extensionId, options) => services.personal.retry(extensionId, options),
-    "miko:plugins:update": (extensionId) => services.personal.askUpdate(extensionId),
-    "miko:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
-    "miko:plugins:off-panels": () => services.personal.offPanels(),
-    "miko:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),
-    "miko:plugins:integrations": (extensionId, request, options) =>
-      services.personal.integrationsRequest(extensionId, request, options),
-    "miko:plugins:ask-again": (extensionId, integration, action) =>
-      services.personal.askAgain(extensionId, integration, action),
-    // A panel's change of a setting it was granted, run as the captain
-    // (`personal/panelChange.ts`), from whichever window or phone asked it.
-    "miko:plugins:settings:change": (extensionId, action, value) =>
-      panelChange(
-        outer,
-        (id, name) =>
-          appPanelChangeGrant(appPanelGatesOf(services), id, name) ??
-          services.personal.changeGrant(id, name),
-        extensionId,
-        action,
-        value,
-        askingViewActor(),
-        windowOfDevice(outer),
-      ),
+    ...pluginHandlers(services, host, () => outer),
   };
 
   const { runOf, trail } = createActionTrail(services, options);
@@ -1494,6 +1483,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.saidPolicies.heard(actor.deviceId, request as InvokeRequest<"miko:work:policy">[0]);
       return { ok: true } as InvokeResponse<C>;
     }
+    if (channel === "miko:work:silent") {
+      silencesHeard.from(actor.deviceId, request as InvokeRequest<"miko:work:silent">[0]);
+      return { ok: true } as InvokeResponse<C>;
+    }
     if (channel === "miko:work:tailscale") {
       const [status, network] = parseInvokeRequest("miko:work:tailscale", rawArgs);
       deviceTailscale.reportedFromWork(actor.deviceId, status, network);
@@ -1541,10 +1534,51 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       }
       return { ok: true };
     }
+    if (channel === "miko:own-window:secret-copy") {
+      const [token] = parseInvokeRequest("miko:own-window:secret-copy", rawArgs);
+      if (!ownWindow) throw new Error(OWN_WINDOW_ONLY);
+      return ownWindow.takeSecretCopy(viewer, token);
+    }
     if (channel === "miko:update:hold") {
       // An Update now from an older window, its second argument, waits as Update does.
       const [step] = parseInvokeRequest("miko:update:hold", rawArgs);
       return updateHold(viewer, step);
+    }
+    if (channel === "miko:call:start") {
+      const [input] = parseInvokeRequest("miko:call:start", rawArgs);
+      const hear = viewer.hear;
+      if (!hear) return { started: false, reason: "failed" };
+      return services.calls.start(input, {
+        hear,
+        onGone: (listener) => viewer.onGone(listener),
+        ...callCapabilities(viewer.changes),
+        phone: viewer.phone === true,
+      });
+    }
+    if (channel === "miko:call:audio") {
+      const [callId, pcm] = parseInvokeRequest("miko:call:audio", rawArgs);
+      services.calls.audio(callId, pcm);
+      return { ok: true, heardAt: Math.round(performance.now()) };
+    }
+    if (channel === "miko:call:card") {
+      const [callId, cardId] = parseInvokeRequest("miko:call:card", rawArgs);
+      services.calls.card(callId, cardId ?? undefined);
+      return { ok: true };
+    }
+    if (channel === "miko:call:moved") {
+      const [callId, moveId, moved] = parseInvokeRequest("miko:call:moved", rawArgs);
+      services.calls.moved(callId, moveId, moved);
+      return { ok: true };
+    }
+    if (channel === "miko:call:output") {
+      const [callId, output] = parseInvokeRequest("miko:call:output", rawArgs);
+      services.calls.output(callId, output);
+      return { ok: true };
+    }
+    if (channel === "miko:call:end") {
+      const [callId] = parseInvokeRequest("miko:call:end", rawArgs);
+      services.calls.end(callId, "hung-up");
+      return { ok: true };
     }
     if (channel === "miko:window:front" || channel === "miko:window:someone-here") {
       const [said] = parseInvokeRequest(channel, rawArgs);
@@ -1635,14 +1669,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<InvokeResponse<C>> {
     // A read an act runs (Check for updates) writes nothing, so it waits
     // behind no Settings write.
-    if (
-      invokeContract[channel].effect !== "change" ||
-      !ACTION_NAMES.some(
-        (name) =>
-          ACTIONS[name].change === channel ||
-          (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel)),
-      )
-    )
+    const lines = catalogLines(channel, actor ?? { kind: "captain" });
+    if (invokeContract[channel].effect !== "change" || lines.length === 0)
+      return dispatch(channel, rawArgs, actor);
+    // A sign-in waits on a person for minutes, and nothing in line may hold
+    // its first step: it runs at once, in no queue (`waitsOnPerson`).
+    if (lines.every((name) => ACTIONS[name].waitsOnPerson))
       return dispatch(channel, rawArgs, actor);
     if (channel === "miko:integrations:configure" && Array.isArray(rawArgs)) {
       const [id, patch] = rawArgs as unknown[];
@@ -1669,14 +1701,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       );
       return result;
     }
-    if (channel === "miko:voice:ensure-model") {
-      const result = voiceTail.then(() => dispatch(channel, rawArgs, actor));
-      voiceTail = result.then(
-        () => undefined,
-        () => undefined,
-      );
-      return result;
-    }
     // A change asked of a paired Mac's window, by the first mate or a panel
     // pressed there, waits on that connection, so
     // it holds only that window's other changes, never this computer's.
@@ -1694,6 +1718,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       void settled.then(() => {
         if (windowTails.get(window.deviceId) === settled) windowTails.delete(window.deviceId);
       });
+      return result;
+    }
+    if (channel === "miko:voice:ensure-model") {
+      const result = voiceTail.then(() => dispatch(channel, rawArgs, actor));
+      voiceTail = result.then(
+        () => undefined,
+        () => undefined,
+      );
       return result;
     }
     return catalogTail.enqueue(channel, actor, () => dispatch(channel, rawArgs, actor));

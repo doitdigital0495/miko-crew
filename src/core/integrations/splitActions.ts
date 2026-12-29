@@ -1,10 +1,10 @@
+import { signatureHolds } from "../yeses/integrationYeses";
 import type {
   IntegrationActionSpec,
   IntegrationAnswer,
   IntegrationConnection,
   IntegrationSplit,
 } from "./binding";
-import { signatureHolds } from "./yeses";
 
 /**
  * A broad action a kind split into smaller ones (`IntegrationSplit`,

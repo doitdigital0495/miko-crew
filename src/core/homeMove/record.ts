@@ -15,10 +15,19 @@ import {
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
-import type { StepRunner } from "../freeze/passSteps";
+import { STOPS_FILE_NAME } from "../tasks/stopsFileName";
 
 /** The old home's staging folder for a move, with its mark; set aside with the record once answered. */
 export const HOME_MOVING = "home-moving";
+
+/**
+ * The folder in the work folder where a move's files wait until it arrives,
+ * and its arrival is kept after; a removal takes it (`cleanUp`).
+ */
+export const HOME_ARRIVING_DIR = "home-arriving";
+
+/** The record in a move's folder of `HOME_ARRIVING_DIR`, laid out as the data folder it came from. */
+export const ARRIVING_FILES = "files";
 
 /**
  * The record a home move carries (docs/devices.md, "Moving the first
@@ -26,8 +35,9 @@ export const HOME_MOVING = "home-moving";
  * crew's conversations, cards, evidence and kept answers, integrations'
  * settings, plugins, the personal workspace and the files its panels kept
  * (a panel's store names them), the first mate's and the
- * supervision's conversations, attachments - and the home's identity and
- * device list, so every device trusts the new home with no new link.
+ * supervision's conversations, attachments, the record of kept jobs - and
+ * the home's identity and device list, so every device trusts the new home
+ * with no new link.
  *
  * What belongs to the computer stays: sign-ins (`auth/`, `accounts/`,
  * `forges/`, `web-sign-ins/`), working copies and project folders, caches,
@@ -63,6 +73,7 @@ export const RECORD_ROOTS = [
   "devices/android.json",
   "devices/names.json",
   "devices/abilities.json",
+  "devices/work-hours.json",
   "devices/pushes.json",
   "devices/push-fcm.json",
   "devices/push-withdrawals.json",
@@ -74,6 +85,7 @@ export const RECORD_ROOTS = [
   "devices/take-over.json",
   "devices/returning.json",
   "sign-in-again.json",
+  "kept/jobs.json",
 ] as const;
 
 /**
@@ -82,6 +94,34 @@ export const RECORD_ROOTS = [
  * no takeover.
  */
 export const COPY_ONLY_ROOTS: readonly string[] = ["devices/take-over.json"];
+
+/**
+ * The home's record of kept jobs (`KeptJobs`), which names the computer
+ * each job runs on by its entry in this home's device list, and the home's
+ * own computer as none (docs/leftover-programs.md, "A first mate's move"):
+ * a move carries it, the old home's own jobs named under the entry it makes
+ * for itself at the stop and the destination's own named as none in the
+ * hand-over, but a copy does not, since a computer taking over from it is
+ * not the one the old home's own jobs run on.
+ */
+export const MOVE_ONLY_ROOTS: readonly string[] = ["kept/jobs.json"];
+
+/**
+ * Whether a move carries the record's file at `path`: neither what only a
+ * copy keeps, nor a task's registered stops and keeps (`stops.json`, and
+ * the file a write of it renames into place), which run on the computer
+ * they were registered on, so the computer the move leaves keeps them for
+ * its own work (`takeStopsLeftHere`). A copy still carries a task's stops.
+ */
+export function crossesInMove(path: string): boolean {
+  if (COPY_ONLY_ROOTS.includes(path)) return false;
+  const parts = path.split("/");
+  return !(
+    parts[0] === "crewmates" &&
+    parts.length === 3 &&
+    (parts[2] === STOPS_FILE_NAME || parts[2] === `${STOPS_FILE_NAME}.next`)
+  );
+}
 
 /**
  * The key of a home's way back (docs/devices.md, "An old home that
@@ -110,7 +150,7 @@ export const CLAUDE_FOLDERS = [
 export const CLAUDE_PREFIX = "claude";
 
 /** A task's own folders that are this computer's only: its temporary files and a move's packs. */
-const SKIPPED_IN_TASK = new Set(["temp", "move"]);
+export const SKIPPED_IN_TASK = new Set(["temp", "move"]);
 
 /** What SQLite keeps beside a database, which a database's own backup already holds. */
 export const DATABASE_SIDECARS = ["-wal", "-shm", "-journal"] as const;
@@ -172,8 +212,6 @@ export const WALK_SLICE_MS = 8;
 export type WalkOptions = {
   kinds?: boolean;
   sliceMs?: number;
-  /** Runs each turn of the walk as this tallied step, for the freeze recorder (`PassSteps.run`). */
-  step?: { run: StepRunner; name: string };
 };
 
 /**
@@ -186,7 +224,7 @@ export async function walkRecordInTurns(
   userData: string,
   claudeDir: string | null,
   each: (entry: RecordEntry) => void,
-  { sliceMs = WALK_SLICE_MS, step, ...options }: WalkOptions = {},
+  { sliceMs = WALK_SLICE_MS, ...options }: WalkOptions = {},
 ): Promise<void> {
   const entries = recordEntries(userData, claudeDir, options);
   const turn = (): boolean => {
@@ -197,8 +235,7 @@ export async function walkRecordInTurns(
     }
     return false;
   };
-  const timed = step ? () => step.run(step.name, turn, { tally: true }) : turn;
-  while (timed()) await new Promise((resolve) => setImmediate(resolve));
+  while (turn()) await new Promise((resolve) => setImmediate(resolve));
 }
 
 /** Every file of the record, as `listRecord` answers it, read by `walkRecordInTurns`. */
@@ -305,6 +342,11 @@ export function hashFile(
 }
 
 export const MOVED_AWAY_DIR = "moved-away";
+
+/** Whether a first mate's record stands in the main data folder `homeData`, so its own app runs from it. */
+export function firstMateLivesIn(homeData: string): boolean {
+  return existsSync(join(homeData, "firstmate.db"));
+}
 
 /**
  * Sets the record in `userData` aside once the first mate moved away from

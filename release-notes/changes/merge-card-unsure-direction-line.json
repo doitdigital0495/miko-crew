@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "merge-card-unsure-direction-line",
+      "reason": "Miko Crew holds this off: the app merges nothing from a standing direction, so a merge takes the person's click, their words or the merge setting."
+    }
+  ]
+}

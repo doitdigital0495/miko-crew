@@ -7,14 +7,16 @@ import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { ALLOW_UPDATES_LINE } from "@shared/passwordFreeUpdates";
 import { isAlphaVersion, isNewerVersion, isStableVersion, parseSemver } from "@shared/semver";
-import type {
-  UpdateChannel,
-  UpdateInstallOptions,
-  UpdateInstallResult,
-  UpdateStatus,
+import {
+  nothingNewerNotice,
+  type UpdateChannel,
+  type UpdateInstallOptions,
+  type UpdateInstallResult,
+  type UpdateStatus,
 } from "@shared/update";
-import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWords";
+import { UPDATE_LATER, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { PublishedBuilds } from "../devices/publishedBuilds";
+import { firstCopyOnTrial } from "../helper/firstCopyTrial";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
@@ -81,6 +83,11 @@ import {
 // A Mac that came to Miko Crew through Firstmate 3000's cask (the old-cask
 // switch) reads that tap instead, and its notice names that cask's command,
 // so it is offered only what the command it uses installs.
+const withQuery = (url: string, name: string, value: string) => {
+  const named = new URL(url);
+  named.searchParams.set(name, value);
+  return named.href;
+};
 const releasesUrlOf = (tap: TapNames) =>
   `https://api.github.com/repos/${tap.repo}/releases?per_page=100`;
 const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
@@ -116,6 +123,8 @@ export type UpdateChecker = {
    * with no password"): only a deb or rpm whose package ships the updater.
    */
   passwordFreeOff?: () => Promise<UpdateStatus>;
+  /** Bypass the display cache at the administrator's press and after the rule changes. */
+  readPasswordFree?: () => Promise<boolean | null>;
   /**
    * Gets one exact version ready to install, the version of the computer
    * this app controls (docs/view.md, "Following the home's version"); then
@@ -133,6 +142,12 @@ export type UpdateChecker = {
   installFollowed?: (version: string, stillWanted: () => boolean) => Promise<UpdateInstallResult>;
   /** Stops following a version, so the channel's own newest is the offer again. */
   unfollow?: () => void;
+  /**
+   * For a copy whose `follow` answers `installation` only until something
+   * here changes - a Windows window whose work does not keep its own copy
+   * yet - calls `ready` once, when it may follow; answers its stop.
+   */
+  whenFollowable?: (ready: () => void) => () => void;
 };
 
 /**
@@ -188,6 +203,19 @@ export type CreateUpdateCheckerOptions = {
    * as a Linux one reads its package's build.
    */
   windows?: WindowsInstallation;
+  /**
+   * How a Windows window follows its home's version by its installer
+   * (docs/view.md, "Following the home's version"): only while the work on
+   * this PC keeps a copy of its own (`keepsOwnCopy`, docs/helper.md, "A
+   * Windows PC's own copy"), which the installer never ends; one exact
+   * version's installer (`versionDownload`), and what runs it (`install`).
+   * Absent, a Windows copy cannot follow.
+   */
+  followWindows?: {
+    keepsOwnCopy: () => boolean;
+    versionDownload: (version: string) => Promise<BuildDownload | null>;
+    install: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
+  };
   /** Runs an offered Windows installer (`createWindowsInstaller`); absent, nothing installs. */
   installWindows?: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   /**
@@ -207,8 +235,8 @@ export type CreateUpdateCheckerOptions = {
    */
   saveChannel?: (channel: UpdateChannel) => Promise<void>;
   /**
-   * The daily and monthly mark a Linux installation's read of the builds
-   * file carries (`src/core/update/activeMark.ts`); absent, none.
+   * The daily and monthly mark an installed Linux or Windows copy's read of
+   * the builds file carries (`src/core/update/activeMark.ts`); absent, none.
    */
   activeMarks?: ActiveMarks;
   /**
@@ -289,6 +317,13 @@ function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
   return `${nextPatch}-alpha.1`;
 }
 
+/**
+ * Held: a Windows copy sends no daily and monthly mark, as PRIVACY.md says,
+ * and reads the builds file at the address it always did. Only this constant
+ * turns it on: no setting, environment variable, record or message does.
+ */
+const WINDOWS_SENDS_MARK: boolean = false;
+
 export function createUpdateChecker(options: CreateUpdateCheckerOptions): UpdateChecker {
   const tapNow = options.tap ?? (() => TAP);
   const targetsUrlFor = (tap: TapNames) => options.targetsUrl ?? targetsUrlOf(tap);
@@ -306,9 +341,14 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   const linux = options.linux;
   const windows = linux ? undefined : options.windows;
+  const windowsFollow = windows ? options.followWindows : undefined;
   // Both read the builds file of this build's own tap, never a cask's.
   const readsBuilds = !!(linux || windows);
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
+  // The download server counts a marked read by its path and query alone,
+  // and Windows and Linux read the same file with the same User-Agent, so a
+  // Windows read names its system or its mark would count as Linux.
+  const windowsBuildsUrl = withQuery(buildsUrl, "system", "windows");
   // The offer each channel's last good status was read from, for install().
   const lastOffer = new Map<string, Offer | null>();
   let installing = false;
@@ -419,7 +459,8 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     where: { system: string; chip: string; kind: string },
   ): Promise<Offer | null> {
     const mark = options.activeMarks?.next();
-    const response = await fetchImpl(buildsUrl, {
+    const url = where.system === "windows" && WINDOWS_SENDS_MARK ? windowsBuildsUrl : buildsUrl;
+    const response = await fetchImpl(url, {
       headers: {
         Accept: "application/json",
         ...REQUEST_HEADERS,
@@ -471,17 +512,6 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     return target ? { version: target.version, url: target.releaseUrl } : null;
   }
 
-  const noticeFor = (offer: Offer | null, channel: UpdateChannel): Pick<UpdateStatus, "notice"> => {
-    if (offer && isNewerVersion(offer.version, options.currentVersion)) return {};
-    return {
-      notice: !offer
-        ? UPDATE_NOTICES.none
-        : isNewerVersion(options.currentVersion, offer.version)
-          ? UPDATE_NOTICES.ahead
-          : UPDATE_NOTICES.latest(channel),
-    };
-  };
-
   // One read per channel and tap at a time: a pressed check joins the quiet one.
   const reading = new Map<string, Promise<UpdateStatus>>();
   function read(channel: UpdateChannel, tap: TapNames): Promise<UpdateStatus> {
@@ -492,9 +522,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     const next = (async () => {
       try {
         const offer = await readOffer(channel, tap);
+        const found = statusFor(channel, tap, offer);
         const status = {
-          ...statusFor(channel, tap, offer),
-          ...noticeFor(offer, channel),
+          ...found,
+          ...(found.updateAvailable ? {} : { notice: nothingNewerNotice(found) }),
           checkedAt: now(),
         };
         lastGood.set(key, status);
@@ -637,9 +668,9 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       ? installerFor(offer, status.channel, asked?.allowPasswordFree === true)
       : null;
     if (!installer) {
-      return { ok: false, problem: "There is no update this app can install itself." };
+      return { ok: false, problem: m.updateNoneToInstall() };
     }
-    if (installing) return { ok: false, problem: "The update is already installing." };
+    if (installing) return { ok: false, problem: m.updateAlreadyInstalling() };
     installing = true;
     handOverProblem = undefined;
     let later = false;
@@ -656,10 +687,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       saving.release();
       return {
         ok: false,
-        problem:
-          caught instanceof UpdateInstallProblem
-            ? caught.message
-            : "The update could not be installed, so nothing changed.",
+        problem: caught instanceof UpdateInstallProblem ? caught.message : m.updateNotInstalled(),
       };
     } finally {
       installing = false;
@@ -700,10 +728,14 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       followed = { version, download: null };
       return { ok: true };
     }
-    if (!options.versionDownload || !linux?.package) return cannotFollow("installation");
+    // The installer would end work that runs the installed app; `whenFollowable` looks again.
+    if (windowsFollow && !windowsFollow.keepsOwnCopy()) return cannotFollow("installation");
+    const versionDownload =
+      windowsFollow?.versionDownload ?? (linux?.package ? options.versionDownload : undefined);
+    if (!versionDownload) return cannotFollow("installation");
     let download: BuildDownload | null;
     try {
-      download = await options.versionDownload(version);
+      download = await versionDownload(version);
     } catch {
       return { ok: false, failed: UPDATE_PROBLEMS.checkFailed };
     }
@@ -752,6 +784,22 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
           },
           beforeReplace,
         );
+      } else if (wanted.download && windows && options.followWindows) {
+        const { followWindows } = options;
+        await followWindows.install(
+          {
+            version,
+            channel: channelNow(),
+            download: wanted.download,
+            page: releasesPageFor(channelNow(), TAP),
+          },
+          async () => {
+            await beforeReplace();
+            // The work may have let its copy go while the crew's work was saved.
+            if (!followWindows.keepsOwnCopy())
+              throw new UpdateInstallProblem(m.updateNotFollowed());
+          },
+        );
       } else {
         return { ok: false, problem: m.updateNotFollowed() };
       }
@@ -794,8 +842,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function setChannel(next: UpdateChannel): Promise<UpdateStatus> {
     // install() tracks only its first caller: a second call left installing
     // after the first ended is seen through `installing` alone.
-    if (installing || inFlight)
-      throw new Error("The update is installing. Change channels after Miko Crew restarts.");
+    if (installing || inFlight) throw new Error(m.updateChannelWhileInstalling());
     if (!saveChannel) throw new Error("This installation's channel belongs to its installer.");
     await options.policy?.ready;
     if (locked()) throw new PolicyLocked("updateChannel");
@@ -827,8 +874,42 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     unfollow: () => {
       followed = undefined;
     },
-    ...(rootUpdater ? { passwordFreeOff } : {}),
+    ...(rootUpdater ? { passwordFreeOff, readPasswordFree: () => readPasswordFree(true) } : {}),
+    ...(windowsFollow
+      ? { whenFollowable: (ready: () => void) => whenKept(windowsFollow, ready) }
+      : {}),
   };
+}
+
+/**
+ * How often a Windows window that could not follow looks again whether its
+ * work keeps a copy of its own now: the work writes that to `installed.json`
+ * from its own process, which tells the window nothing.
+ */
+export const WINDOWS_COPY_LOOK_MS = 15_000;
+
+/** Calls `ready` once `keepsOwnCopy` says yes, looking every `WINDOWS_COPY_LOOK_MS`; answers its stop. */
+function whenKept(follow: { keepsOwnCopy: () => boolean }, ready: () => void): () => void {
+  const timer = setInterval(() => {
+    if (!follow.keepsOwnCopy()) return;
+    clearInterval(timer);
+    ready();
+  }, WINDOWS_COPY_LOOK_MS);
+  return () => clearInterval(timer);
+}
+
+/**
+ * Whether the work keeps its own copy and its first copy's trial is not
+ * open. A first copy names itself in `installed.json` before its trial
+ * decides, and that trial's way back is the installed app: the window's
+ * installer must not replace it with the version on trial. A later trial
+ * goes back to the copy before, which the installer never touches.
+ */
+function keptAndSettled(follow: {
+  keepsOwnCopy: () => boolean;
+  workDataDir: string;
+}): () => boolean {
+  return () => follow.keepsOwnCopy() && !firstCopyOnTrial(follow.workDataDir);
 }
 
 export type InstalledUpdateCheckerOptions = {
@@ -851,6 +932,21 @@ export type InstalledUpdateCheckerOptions = {
    * no Update and restart.
    */
   endForInstaller?: () => void;
+  /**
+   * A window that does not install its own updates follows its home's
+   * version on Windows by its installer, ending itself with `end`, only
+   * while `keepsOwnCopy` says the work here keeps a copy of its own
+   * and its first copy's trial in `workDataDir` is not open (docs/view.md,
+   * "Following the home's version"); absent, it cannot.
+   */
+  followWindows?: {
+    end: () => void;
+    keepsOwnCopy: () => boolean;
+    /** The work's data folder, whose first copy's open trial holds the follow. */
+    workDataDir: string;
+    /** Task Scheduler's start of the work's entry, which an installer's hand-over runs once it ends. */
+    startWork?: () => readonly string[] | null;
+  };
   /** Read for the development stand-ins below; the process's own by default. */
   env?: NodeJS.ProcessEnv;
   /**
@@ -1027,10 +1123,11 @@ export function createInstalledUpdateChecker(
   // Which copies get one exact version by themselves (docs/view.md,
   // "Following the home's version"): a direct Mac copy (above), an AppImage,
   // which installs its own builds, and a Homebrew copy, by its cask's own
-  // upgrade while the cask offers exactly that version. A package manager installs
-  // Arch and NixOS copies, a deb or an rpm asks a password to install, a
-  // Windows PC's installer would end the work it runs, and a run from
-  // source is no installation.
+  // upgrade while the cask offers exactly that version, and a Windows window
+  // by its installer while the work there keeps its own copy. A package
+  // manager installs Arch and NixOS copies, a deb or an rpm asks a password
+  // to install, a Windows PC's installer would end work that runs the
+  // installed app, and a run from source is no installation.
   const appImage = linux?.package === "appimage" && options.relaunch ? linux : undefined;
   const brew = installation?.kind === "homebrew" && options.relaunch ? options.relaunch : undefined;
   const followReason: AppFollowReason =
@@ -1057,7 +1154,32 @@ export function createInstalledUpdateChecker(
             brew();
           },
         }
-      : { cannotFollow: followReason };
+      : windows && options.followWindows
+        ? {
+            followWindows: {
+              keepsOwnCopy: keptAndSettled(options.followWindows),
+              versionDownload: (version: string) =>
+                new PublishedBuilds({
+                  version,
+                  dir: app.userDataDir,
+                  fetchImpl,
+                  ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
+                }).downloadFor({ system: "windows", chip: "x64", kind: "exe" }),
+              install: createWindowsInstaller({
+                dataRoot: app.userDataDir,
+                fetchImpl,
+                env: () => hostEnv(),
+                end: options.followWindows.end,
+                currentVersion,
+                executable: process.execPath,
+                ...(openedOnSwitch(process.argv) ? { openedOn: app.userDataDir } : {}),
+                ...(options.followWindows.startWork
+                  ? { afterInstall: options.followWindows.startWork }
+                  : {}),
+              }),
+            },
+          }
+        : { cannotFollow: followReason };
   const checker = createUpdateChecker({
     currentVersion,
     // The installer's marker in this run's own data root: a dev or
@@ -1096,7 +1218,9 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...(linux && app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
+    ...((linux || (windows && WINDOWS_SENDS_MARK)) && app.packaged
+      ? { activeMarks: createActiveMarks(app.userDataDir) }
+      : {}),
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.
@@ -1126,6 +1250,9 @@ export function createInstalledUpdateChecker(
             executable: process.execPath,
             // A copy opened on another data folder opens on it again.
             ...(openedOnSwitch(process.argv) ? { openedOn: app.userDataDir } : {}),
+            ...(options.followWindows?.startWork
+              ? { afterInstall: options.followWindows.startWork }
+              : {}),
           }),
         }
       : {}),

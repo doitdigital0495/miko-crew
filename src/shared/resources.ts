@@ -1,21 +1,28 @@
 import { z } from "zod";
+import { awakeOrders } from "./awake";
 import {
   type DiskResources,
+  diskNameSchema,
   diskObservationSchema,
   diskReceiptSchema,
   diskResourcesSchema,
 } from "./diskResources";
+import { formatNumber } from "./i18n/format.ts";
+import * as m from "./i18n/messages.generated.ts";
 import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
 import { computerLoadReadingSchema, loadOrders } from "./load";
-import type { PanelComputerResourceReading, PanelComputerResources } from "./personal/contracts";
+import type {
+  PanelComputerResourceReading,
+  PanelComputerResources,
+} from "./personal/computerContracts";
 
 /** Resource facts are observations, never a promise or an enforced process limit. */
 export const RESOURCE_SAMPLE_MS = 250;
 export const RESOURCE_MAX_SAMPLE_MS = 5_000;
 export const RESOURCE_MAX_AGE_MS = 10_000;
-export const RESOURCE_READ_TIMEOUT_MS = 5_000;
+export { RESOURCE_READ_TIMEOUT_MS } from "./resourceReadTimeout";
 export const RESOURCE_OBSERVATIONS_SINCE = "6.3.0";
 export const DISK_ORDER = "miko:computer:disk";
 export const RESOURCE_ORDER = "miko:computer:resources";
@@ -105,18 +112,52 @@ export const FSEVENTSD_AUTO_OFF_ORDER = "miko:computer:fseventsd-auto-off";
 export const fseventsdAutoOffResultSchema = z.enum(["off", "cancelled", "failed"]);
 export type FseventsdAutoOffResult = z.infer<typeof fseventsdAutoOffResultSchema>;
 
+/**
+ * What the programs hold by the kernel's own count, graphics and compressed
+ * memory included, which every reader takes over `residentBytes`
+ * (`memoryHeld`). Only a Mac reads it; absent elsewhere and from an older
+ * computer (`held-memory.md`).
+ */
+const heldBytesSchema = bytes.optional();
+const shareSchema = z.number().min(0).max(1);
 const processShareSchema = z.object({
   processCount: z.number().int().nonnegative(),
   residentBytes: bytes,
+  heldBytes: heldBytesSchema,
   /** Processor equivalents from cumulative process-time deltas; omitted for new/unreadable processes. */
   cpuCores: z.number().nonnegative().optional(),
+  /**
+   * The share of the graphics chip its programs used. Only a Mac with an Apple
+   * chip reads it: absent elsewhere, for new or unreadable processes, and from
+   * an older computer (`graphics-use.md`).
+   */
+  graphicsFraction: shareSchema.optional(),
 });
+/**
+ * A machine open tasks tie (docs/helper.md, "A task's machines"), such as a
+ * simulator, emulator, container or virtual machine, with the programs it
+ * started. One task means its size is inside that task's share; two or more
+ * mean it is shared and its size is inside `other`.
+ */
+const machineShareSchema = z.object({
+  /** Its runtime, such as `ios-simulator`, `android-avd` or `lima`; `machine` when no runtime's folder names it. */
+  kind: z.string().min(1).max(64),
+  /** Its name in its runtime's folder, such as a simulator's device identifier or an emulator's AVD name. */
+  name: z.string().min(1).max(256).optional(),
+  taskIds: z.array(z.string().min(1)).min(1).max(64),
+  processCount: z.number().int().nonnegative(),
+  residentBytes: bytes,
+  heldBytes: heldBytesSchema,
+});
+export type MachineShare = z.infer<typeof machineShareSchema>;
 export const processResourcesSchema = z.discriminatedUnion("status", [
   z.object({
     status: z.literal("sampled"),
     processCount: z.number().int().nonnegative(),
     tasks: z.array(processShareSchema.extend({ taskId: z.string().min(1) })),
     other: processShareSchema,
+    /** Absent from a computer that predates `memory-warning-machines`, or with no tied machine. */
+    machines: z.array(machineShareSchema).max(256).optional(),
   }),
   z.object({ status: z.literal("unknown") }),
 ]);
@@ -143,11 +184,24 @@ const sampledResourceObservationSchema = z.object({
     ioWaitFraction: z.number().min(0).max(1).optional(),
   }),
   memory: resourceMemorySchema,
+  /**
+   * The share of the graphics chip in use, by its driver. Only a Mac with an
+   * Apple chip reads it: absent elsewhere, when the chip does not answer, and
+   * from an older computer, never 0 (`graphics-use.md`).
+   */
+  graphics: z.object({ busyFraction: shareSchema }).optional(),
   /** Absent on older computers. Task process identifiers do not cross the connection. */
   processes: processResourcesSchema.optional(),
   disk: diskResourcesSchema.optional(),
   /** macOS system daemon only; absent elsewhere or when its reading is unavailable. */
   fseventsd: fseventsdReadingSchema.optional(),
+  /**
+   * Whether someone is using this computer now: its screen lit and unlocked,
+   * no screen saver, and touched within the last five minutes. Only a Mac or
+   * a Windows PC says it; absent on Linux, an isolated run and an older
+   * computer, where nobody can tell (`computer-directions-hours.md`).
+   */
+  someoneUsing: z.boolean().optional(),
 });
 export const resourceObservationSchema = z.discriminatedUnion("status", [
   sampledResourceObservationSchema,
@@ -176,6 +230,16 @@ export const computerResourceReadingSchema = z.discriminatedUnion("status", [
      * (`validMemoryUsedBytes`).
      */
     memoryUsedBytes: bytes.optional(),
+    disks: z
+      .array(
+        z.object({
+          startup: z.literal(true).optional(),
+          name: diskNameSchema,
+          freeBytes: bytes,
+          totalBytes: bytes.positive(),
+        }),
+      )
+      .optional(),
   }),
   z.object({
     status: z.literal("unknown"),
@@ -211,6 +275,15 @@ export type ComputerResourcesView = z.infer<typeof computerResourcesSchema>;
 export const RESOURCE_REFRESH_MS = 2_000;
 export const RESOURCE_DEMAND_RENEW_MS = 5_000;
 export const RESOURCE_DEMAND_LEASE_MS = 15_000;
+/**
+ * The round's wait while a task record's Use cell is all that asks and no
+ * crew work goes on: an idle Use cell's figure may be two seconds older, and
+ * each round starts the process listing. Below the sampler's five-second
+ * reuse window, so each round still measures on from the last.
+ */
+export const RESOURCE_TASK_USE_REFRESH_MS = 4_000;
+/** The read a task record's Use cell makes, set apart from every full-rate reader (`task-use-readings.md`). */
+export const RESOURCE_TASK_USE_DEMAND = "task-use";
 
 /** Computer facts, declared-run admission and kept jobs' own commands; none loads accounts or opens a conversation. */
 export const resourceOrders = {
@@ -218,6 +291,7 @@ export const resourceOrders = {
   ...leftBehindOrders,
   ...keptJobOrders,
   ...keptFilesOrders,
+  ...awakeOrders,
   [DISK_ORDER]: {
     effect: "read",
     request: z.union([z.tuple([]), z.tuple([diskReceiptSchema])]),
@@ -291,9 +365,9 @@ export function validMemoryUsedBytes(
 
 /**
  * What a panel is given for `computers.resources`: installed memory, the one
- * figure and Mac pressure, I/O wait, and the disk holding the app's own data.
- * The raw counts stay on the published reading and never reach a panel, so a
- * panel cannot compute its own RAM used.
+ * figure, Mac pressure, I/O wait, known disks, the disk holding the app's own data and graphics
+ * use. The raw counts stay on the published reading and never reach a panel, so a panel cannot
+ * compute its own RAM used.
  */
 export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {
   return {
@@ -307,12 +381,22 @@ export function panelComputerResources(view: ComputerResourcesView): PanelComput
 
 function panelReading(reading: ComputerResourceReading): PanelComputerResourceReading {
   if (reading.status !== "fresh") return reading;
-  const { memoryPressure } = reading.observation.memory;
+  const { graphics, memory } = reading.observation;
+  const { memoryPressure } = memory;
   const { ioWaitFraction } = reading.observation.cpu;
   const disk = appDataDisk(reading.observation.disk);
   return {
     status: "fresh",
     ageMs: reading.ageMs,
+    ...(reading.disks
+      ? {
+          disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
+            name: startup ? m.devicesStartupDisk() : name,
+            freeBytes,
+            totalBytes,
+          })),
+        }
+      : {}),
     ...(reading.memoryUsedBytes === undefined ? {} : { memoryUsedBytes: reading.memoryUsedBytes }),
     ...(disk ? { disk } : {}),
     observation: {
@@ -326,9 +410,10 @@ function panelReading(reading: ComputerResourceReading): PanelComputerResourceRe
         ...(ioWaitFraction === undefined ? {} : { ioWaitFraction }),
       },
       memory: {
-        totalBytes: reading.observation.memory.totalBytes,
+        totalBytes: memory.totalBytes,
         ...(memoryPressure === undefined ? {} : { memoryPressure }),
       },
+      ...(graphics ? { graphics: { busyFraction: graphics.busyFraction } } : {}),
     },
   };
 }
@@ -355,23 +440,56 @@ function appDataDisk(
   };
 }
 
-/** The task record and pressure notice use the same literal, unit-labelled facts. */
+/** The memory a share's programs hold: the kernel's count where the computer read one, else resident. */
+export function memoryHeld(share: { residentBytes: number; heldBytes?: number }): number {
+  return share.heldBytes ?? share.residentBytes;
+}
+
+/** A task's share on one computer, each figure worded in the language spoken. */
 export function taskResourceWords(share: {
   cpuCores?: number;
   residentBytes: number;
+  heldBytes?: number;
+  graphicsFraction?: number;
   processCount: number;
 }): string {
-  const used = share.cpuCores?.toFixed(2);
-  const cpu =
-    used === undefined
-      ? "Processor use unavailable"
-      : `${used} ${used === "1.00" ? "processor" : "processors"}`;
-  const memory =
-    share.residentBytes >= 1024 ** 3
-      ? `${(share.residentBytes / 1024 ** 3).toFixed(2)} GB resident`
-      : `${(share.residentBytes / 1024 ** 2).toFixed(1)} MB resident`;
-  return `${cpu} · ${memory} · ${share.processCount} ${share.processCount === 1 ? "process" : "processes"}`;
+  return [
+    share.cpuCores === undefined
+      ? m.uiTaskResourceUseProcessorsUnavailable()
+      : processorsWords(share.cpuCores),
+    memoryWords(share),
+    ...(share.graphicsFraction === undefined
+      ? []
+      : [m.uiTaskResourceGraphics({ percent: fixed(share.graphicsFraction * 100, 0) })]),
+    m.uiTaskResourceUseProcesses({ processes: share.processCount }),
+  ].join(" · ");
 }
 
-export const TASK_USE_UNAVAILABLE = "Use unavailable";
-export const TASK_USE_EMPTY = "No processes running for this task";
+function memoryWords(share: { residentBytes: number; heldBytes?: number }): string {
+  const held = memoryHeld(share);
+  const counted = share.heldBytes !== undefined;
+  if (held >= 1024 ** 3) {
+    const size = fixed(held / 1024 ** 3, 2);
+    return counted
+      ? m.uiTaskResourceMemoryGb({ size })
+      : m.uiTaskResourceUseGigabytes({ memory: size });
+  }
+  const size = fixed(held / 1024 ** 2, 1);
+  return counted
+    ? m.uiTaskResourceMemoryMb({ size })
+    : m.uiTaskResourceUseMegabytes({ memory: size });
+}
+
+function processorsWords(cores: number): string {
+  // The figure shown picks the plural form, so 0.998 reads "1.00 processor".
+  const processors = Number(cores.toFixed(2));
+  return m.uiTaskResourceUseProcessors({ processors, used: fixed(processors, 2) });
+}
+
+function fixed(value: number, digits: number): string {
+  return formatNumber(value, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  });
+}

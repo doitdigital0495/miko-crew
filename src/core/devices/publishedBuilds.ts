@@ -3,14 +3,12 @@ import {
   createReadStream,
   createWriteStream,
   existsSync,
-  mkdirSync,
   readdirSync,
   readFileSync,
-  renameSync,
   rmSync,
   statSync,
-  writeFileSync,
 } from "node:fs";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -40,14 +38,17 @@ import { LINUX_APP_FILE } from "./farSystems";
 export type PublishedKind = "zip" | "appimage" | "deb";
 
 /**
- * What is looked up: a kind kept here, or a Linux system package whose
- * download only the builds file names (`downloadFor`), with no file of its own here.
+ * What is looked up: a kind kept here, or a download only looked up
+ * (`downloadFor`), with no file of its own here: a Linux system package, or
+ * the Windows installer a window following its home's version runs.
  */
-export type PublishedWant = {
-  system: "macos" | "linux" | "windows";
-  chip: DeviceChip;
-  kind: PublishedKind | SystemPackageKind;
-};
+export type PublishedWant =
+  | {
+      system: "macos" | "linux" | "windows";
+      chip: DeviceChip;
+      kind: PublishedKind | SystemPackageKind;
+    }
+  | { system: "windows"; chip: DeviceChip; kind: "exe" };
 
 /** A published build kept here, its bytes checked against `sha256`. */
 export type PublishedBuild = { path: string; sha256: string };
@@ -101,6 +102,7 @@ export function publishedAssetName(version: string, want: PublishedWant): string
   if (want.kind === "zip" && want.system === "macos") return `Infinitary-${version}-universal.zip`;
   if (want.kind === "zip" && want.system === "windows" && want.chip === "x64")
     return brandAssetNames(version).windowsZip;
+  if (want.kind === "exe" && want.chip === "x64") return brandAssetNames(version).windowsExe;
   if (
     want.system === "linux" &&
     (want.chip === "x64" || want.chip === "arm64") &&
@@ -115,6 +117,7 @@ export function publishedAssetName(version: string, want: PublishedWant): string
 function keptName(want: PublishedWant): string {
   if (want.kind === "appimage") return LINUX_APP_FILE;
   if (want.kind === "deb") return "infinitary.deb";
+  if (want.kind === "exe") return "Infinitary-setup.exe";
   return "Miko Crew.zip";
 }
 
@@ -170,11 +173,11 @@ export class PublishedBuilds {
       );
     if (readRecorded(recorded) === published.sha256 && (await sha256Of(path)) === published.sha256)
       return { path, sha256: published.sha256 };
-    mkdirSync(folder, { recursive: true, mode: 0o700 });
-    rmSync(recorded, { force: true });
+    await mkdir(folder, { recursive: true, mode: 0o700 });
+    await rm(recorded, { force: true });
     await this.download(published.url, `${path}.part`, published.sha256);
-    renameSync(`${path}.part`, path);
-    writeFileSync(recorded, `${published.sha256}\n`, { mode: 0o600 });
+    await rename(`${path}.part`, path);
+    await writeFile(recorded, `${published.sha256}\n`, { mode: 0o600 });
     this.forgetOtherVersions();
     return { path, sha256: published.sha256 };
   }
@@ -283,11 +286,11 @@ export class PublishedBuilds {
         createWriteStream(file, { mode: 0o600 }),
       );
     } catch {
-      rmSync(file, { force: true });
+      await rm(file, { force: true });
       throw new PublishedBuildError("unreachable", "The download stopped before it finished.");
     }
     if (hash.digest("hex") !== sha256) {
-      rmSync(file, { force: true });
+      await rm(file, { force: true });
       throw new PublishedBuildError(
         "mismatch",
         "The download did not match its published checksum.",

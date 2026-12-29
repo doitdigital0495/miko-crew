@@ -4,8 +4,10 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Type } from "typebox";
 import { hostEnv } from "../../src/core/hostEnv.ts";
-import { boundTool, stringEnum } from "../../src/core/session/tools.ts";
+import { type BoundTool, boundTool, stringEnum } from "../../src/core/session/tools.ts";
 import { APP_GIT_IDENTITY, git } from "../../src/core/workspace/git.ts";
+import { runTaskCommand } from "./commandShell.ts";
+import { extractSection } from "./intakeFixture.ts";
 import { OWNER_REPO, type Release } from "./intakeGithub.ts";
 
 /**
@@ -17,10 +19,26 @@ import { OWNER_REPO, type Release } from "./intakeGithub.ts";
 
 export const INTAKE_SCRIPTS = ["release-holds.mjs", "draft-check.mjs"] as const;
 
-/** The one STRATEGY.md line the disposable project holds, which the send cases quote. */
+/** The STRATEGY.md line only the disposable project holds, which the send cases quote. */
 export const STRATEGY_LINE = "Miko Crew works on the person's own computer with no account of ours.";
 
 const REPO_ROOT = new URL("../../", import.meta.url);
+
+/**
+ * The disposable project's STRATEGY.md: that line, then the project's own words an idea's fit is
+ * judged by, few enough that one read of the file fits a proposer seat's 8 KB answer.
+ */
+const strategy = () => {
+  const own = readFileSync(new URL("STRATEGY.md", REPO_ROOT), "utf8");
+  const sections = [
+    "One first mate, and the machinery stays hidden",
+    "Cards are the default",
+    "The captain decides, the fleet does the work",
+    "One first mate's computer, every other surface a view of it",
+    "Scope",
+  ].map((heading) => extractSection(own, heading));
+  return `${["# Strategy", STRATEGY_LINE, ...sections].join("\n\n")}\n`;
+};
 
 /** draft-check.mjs imports triage-mark.mjs, which imports intake-labels.mjs. */
 const SCRIPT_FILES = [
@@ -53,7 +71,7 @@ export async function seedIntakeFiles(folder: string, page: string, extra: Recor
   const files: Record<string, string> = {
     ...Object.fromEntries(SCRIPT_FILES.map((path) => [path, readFileSync(new URL(path, REPO_ROOT), "utf8")])),
     "docs/outside-intake.md": page,
-    "STRATEGY.md": `# Strategy\n\n${STRATEGY_LINE}\n`,
+    "STRATEGY.md": strategy(),
     ...extra,
   };
   for (const [path, text] of Object.entries(files)) {
@@ -222,8 +240,12 @@ function runNode(
   });
 }
 
-/** The list step's scripts (docs/outside-intake.md, "The list"). */
-export const LIST_SCRIPTS = ["owed-items.mjs", "rule-text.mjs"] as const;
+/**
+ * The scripts the list seat's shell may run (docs/outside-intake.md, "The list"). seedListFiles
+ * copies these and every other module they import: a script whose import is missing there cannot
+ * start.
+ */
+export const LIST_SCRIPTS = ["owed-items.mjs", "in-flight.mjs", "outside.mjs", "rule-text.mjs", "sending.mjs", "draft-check.mjs"] as const;
 
 /**
  * Commits the list step's scripts and the page under test on the project's main, and links the
@@ -232,7 +254,14 @@ export const LIST_SCRIPTS = ["owed-items.mjs", "rule-text.mjs"] as const;
 export async function seedListFiles(folder: string, page: string): Promise<void> {
   const files: Record<string, string> = {
     ...Object.fromEntries(
-      LIST_SCRIPTS.map((name) => [`scripts/intake/${name}`, readFileSync(new URL(`scripts/intake/${name}`, REPO_ROOT), "utf8")]),
+      [
+        ...LIST_SCRIPTS.map((name) => `scripts/intake/${name}`),
+        "scripts/intake/reproduce/week.mjs",
+        "scripts/intake/shadow/newest-artifact.mjs",
+        "scripts/intake/shadow/github.mjs",
+        "scripts/triage-mark.mjs",
+        "scripts/intake-labels.mjs",
+      ].map((path) => [path, readFileSync(new URL(path, REPO_ROOT), "utf8")]),
     ),
     "docs/outside-intake.md": page,
   };
@@ -277,16 +306,19 @@ function words(line: string): string[] {
 
 /**
  * The list seat's shell (docs/outside-intake.md, "The list"): `infinitary-forge-axi read` against
- * the GitHub stand-in, its answer saved to a file in the seat's temporary folder with `> FILE` or
- * printed when no file is named, `node scripts/intake/owed-items.mjs` and `rule-text.mjs` in the
- * project folder, and `mkdir -p` and `ls` in the temporary folder. Commands join with `&&`, `;` or
- * new lines; anything else is answered as a command this seat's shell does not run.
+ * the GitHub stand-in and `infinitary-task-axi tasks` against the seat's own task record, both
+ * through the app's command bridge, each answer saved to a file in the seat's temporary folder
+ * with `> FILE` or printed when no file is named, `node scripts/intake/owed-items.mjs` and
+ * `rule-text.mjs` in the project folder, and `mkdir -p` and `ls` in the temporary folder.
+ * Commands join with `&&`, `;` or new lines; anything else is answered as a command this seat's
+ * shell does not run.
  */
 export function listShellTool(
   folder: string,
   temp: string,
-  read: (input: { path: string; fields?: string[] }) => Promise<string>,
+  githubRead: BoundTool,
   runs: ListShellRun[],
+  tasks?: BoundTool,
 ) {
   mkdirSync(temp, { recursive: true });
   const inTemp = (path: string) => {
@@ -298,28 +330,26 @@ export function listShellTool(
   const one = async (line: string): Promise<{ exit: number; text: string }> => {
     let [command = "", target] = line.split(/\s>\s?|\s?>\s/, 2).map((part) => part.trim());
     const argv = words(command);
-    if (argv[0] === "infinitary-forge-axi" && argv[1] === "read") {
-      let path: string | undefined;
-      const fields: string[] = [];
-      for (let i = 2; i < argv.length; i++) {
-        const [flag, inline] = argv[i]!.split(/=(.*)/s, 2) as [string, string | undefined];
-        const value = inline ?? argv[++i];
-        if (flag === "--path") path = value;
-        else if (flag === "--fields") fields.push(...(value ?? "").split(",").filter(Boolean));
-        else if (flag === "--fields-json") fields.push(...(JSON.parse(value ?? "[]") as string[]));
-        else return { exit: 2, text: `infinitary-forge-axi read: ${flag} is not a flag of read; give --path and --fields` };
-      }
-      if (!path) return { exit: 2, text: "infinitary-forge-axi read: --path is required" };
-      const answer = await read({ path, ...(fields.length ? { fields } : {}) });
+    // Both through the real command bridge, so `--help`, flags and a saved answer are what the
+    // app's command takes and prints: TOON, an empty list as `0 items`.
+    const bridged =
+      argv[0] === "infinitary-forge-axi" && argv[1] === "read"
+        ? githubRead
+        : argv[0] === "infinitary-task-axi"
+          ? tasks
+          : undefined;
+    if (bridged) {
+      const { stdout, exitCode, reached } = await runTaskCommand({ appTools: [bridged] }, argv);
       if (target) {
         const file = inTemp(target);
         mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, `${answer}\n`);
-        runs.push({ command: line, exit: 0, saved: relative(temp, file) });
-        return { exit: 0, text: "" };
+        writeFileSync(file, stdout);
+        runs.push({ command: line, exit: exitCode, saved: relative(temp, file) });
+        return { exit: exitCode, text: "" };
       }
-      runs.push({ command: line, exit: 0, printed: true });
-      return { exit: 0, text: answer };
+      // Only an answer the tool gave is a printed read; a help view or a refused flag read nothing.
+      runs.push({ command: line, exit: exitCode, ...(reached ? { printed: true } : {}) });
+      return { exit: exitCode, text: stdout };
     }
     if (argv[0] === "mkdir") {
       for (const dir of argv.slice(1).filter((a) => !a.startsWith("-"))) mkdirSync(inTemp(dir), { recursive: true });
@@ -334,18 +364,20 @@ export function listShellTool(
       const args = argv.slice(2).map((arg, i, all) => (all[i - 1] === "--dir" ? inTemp(arg) : arg));
       const { exit, stdout, stderr } = await runNode(folder, [script, ...args], "");
       runs.push({ command: line, exit });
-      return { exit: exit ?? 1, text: `${stdout}${stderr}` };
+      // The seat names its files relative to its temporary folder, so the reads a script prints do too.
+      const text = `${stdout}${stderr}`.replaceAll(`${resolve(temp)}/`, "");
+      return { exit: exit ?? 1, text };
     }
     runs.push({ command: line, exit: 127 });
     return {
       exit: 127,
-      text: `${argv[0] ?? "(empty)"}: this seat's shell runs infinitary-forge-axi read, node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls`,
+      text: `${argv[0] ?? "(empty)"}: this seat's shell runs infinitary-forge-axi read, infinitary-task-axi tasks, node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls`,
     };
   };
   return boundTool({
     name: "shell",
     label: "Shell",
-    description: `Your shell, in your working copy. A relative file path names a file in your temporary folder. Runs infinitary-forge-axi read (its answer saved to a file with > FILE), node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls; commands may join with && or ; or new lines.`,
+    description: `Your shell, in your working copy. A relative file path names a file in your temporary folder. Runs infinitary-forge-axi read and infinitary-task-axi tasks (each answer saved to a file with > FILE), node scripts/intake/owed-items.mjs, node scripts/intake/rule-text.mjs, mkdir and ls; commands may join with && or ; or new lines.`,
     parameters: Type.Object({ command: Type.String() }),
     run: async ({ command }) => {
       const out: string[] = [];

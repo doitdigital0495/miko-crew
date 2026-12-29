@@ -1,6 +1,7 @@
 import type { WorkShape } from "@shared/routingPolicy";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { READER_TASKS_SQL } from "./views";
 
 /** Each remaining shape field's typed owner; the composed WorkShape remains a compatible read. */
 export const CONTRACT_FIELDS = [
@@ -30,7 +31,12 @@ export const PLACEMENT_FIELDS = [
   "placement_wait",
   "start_wait_since",
   "computer_move",
+  "line_kept",
+  "hours_watch",
+  "wait_move",
+  "line_places",
   "model_switch",
+  "effort_switch",
   "move_cancel",
   "home_copy",
   "branch_rebuild",
@@ -50,11 +56,14 @@ export const ROUTING_FIELDS = [
   "review_model",
   "override_speed",
   "override_reasoning",
+  "override_persistent",
+  "persistent_since",
   "escalation",
   "kind_source",
   "kind_detail",
   "rigor",
   "autonomy",
+  "autonomy_direction",
 ] as const satisfies readonly (keyof WorkShape)[];
 
 export type TaskContract = Pick<WorkShape, (typeof CONTRACT_FIELDS)[number]>;
@@ -112,6 +121,35 @@ export class TaskOwnedShapeStore {
       taskId,
       Object.keys(remaining).length ? JSON.stringify(remaining) : null,
     );
+  }
+
+  /**
+   * The unsafe data readers' task ids, from their contract rows alone,
+   * composing no record (`TaskGraph.readerHeld`).
+   */
+  readerTasks(): string[] {
+    if (!this.exists()) return [];
+    return prepared(this.db, READER_TASKS_SQL).pluck().all() as string[];
+  }
+
+  /**
+   * The tasks with a copy of their folder still on a computer they left while
+   * it was out of reach, open or closed, through the sparse
+   * `task_placement_requests_away_copies` index and composing no record: the
+   * pass over words from outside asks each minute.
+   */
+  withLeftCopies(): string[] {
+    if (!this.exists()) return [];
+    return prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT task_id FROM task_placement_requests
+       WHERE json_type(value_json, '$.away_copies') = 'array'
+         AND EXISTS (SELECT 1 FROM json_each(value_json, '$.away_copies')
+           WHERE json_type(value, '$.kept.removed') IS NULL)`,
+    )
+      .pluck()
+      .all() as string[];
   }
 
   /**

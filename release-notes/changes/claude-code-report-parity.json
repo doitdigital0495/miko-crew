@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "claude-code-report-turns-effort",
+      "kind": "improvement",
+      "area": "subscriptions",
+      "docsSite": [
+        "what-leaves-your-computer"
+      ],
+      "title": "Usage reporting in Claude Code's format counts tokens as Claude Code does",
+      "body": "When your crew's usage goes to a monitoring tool in Claude Code's format, token counts for the rest of your crew's work now go the way Claude Code sends them.",
+      "noPicture": "The change is in what a monitoring tool receives; nothing on screen changes for it.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "custom-model-provider-name",
+      "reason": "Miko Crew holds this off: usage reports carry no provider name."
+    }
+  ]
+}

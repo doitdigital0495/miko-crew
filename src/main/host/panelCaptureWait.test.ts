@@ -38,9 +38,21 @@ describe("one panel picture's bound", () => {
     await ended;
   });
 
+  // Outside issue #1507: a crewmate's stop waited for the capture's step to
+  // end; the reporter expected interrupts that take effect.
+  it("ends the step waiting when the caller stops, with the stop's own reason", async () => {
+    const stop = new AbortController();
+    const deadline = new CaptureDeadline(CAPTURE_WAIT_MS, Date.now, stop.signal);
+    const draw = deadline.step("draw", new Promise<never>(() => {}));
+    const reason = new Error("the turn was stopped");
+    stop.abort(reason);
+    await expect(draw).rejects.toBe(reason);
+    await expect(deadline.step("read", Promise.resolve("box"))).rejects.toBe(reason);
+  });
+
   it("stops a pending step when the caller aborts, as SCR-379 requests", async () => {
     const controller = new AbortController();
-    const deadline = new CaptureDeadline(CAPTURE_WAIT_MS, controller.signal);
+    const deadline = new CaptureDeadline(CAPTURE_WAIT_MS, Date.now, controller.signal);
     const pending = deadline.step("fonts", new Promise<never>(() => {}));
     controller.abort(new Error("capture stopped"));
     await expect(pending).rejects.toThrow("capture stopped");

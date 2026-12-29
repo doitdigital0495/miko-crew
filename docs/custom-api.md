@@ -108,9 +108,28 @@ This is a transport lifetime, not the account Pause policy.
    There is no network question and no no-key checkbox.
    A live line under the address reads "Sends to (canonical address) · (network)" (`miko:accounts:custom:address`, DNS only, nothing sent to the server).
    Before the first answer its place is held blank and one line tall, so a one-line answer does not move the plain HTTP approval under it; after that, a changed address keeps the earlier answer's words until its own answer comes.
+   An answer that comes while a pointer press in the form is held is drawn on its release (`useHeldUnderPress`),
+   so a refusal's sentence and its exception never move the pressed control,
+   such as **+ Add by hand**,
+   away before the release lands.
    On Edit at the same address the key field reads "Saved key kept · type to replace", beside **Remove saved key**; an empty key there keeps the saved one.
    Each model row has its check status, ID, context and output tokens, Reasoning profile, Cache retention and a remove button.
-   A folded **Name and price** part under it takes an optional display name, four prices in US dollars per million tokens (input, output, cache read, cache write) and a **Free** switch that sets all four to zero (INF-6581's plan, piece 1); it opens on its own when the line already states one.
+   A folded **Name and price** part under it takes an optional display name,
+   an optional **Provider name**,
+   four prices in US dollars per million tokens (input,
+   output,
+   cache read,
+   cache write) and a **Free** switch that sets all four to zero (INF-6581's plan,
+   piece 1);
+   it opens on its own when the line already states one.
+   (Held in Miko Crew: the usage report sends no provider name.)
+   The provider name is the provider the usage report gives the model's calls,
+   `provider` in Claude Code's format and `gen_ai.provider.name` in the standard one (`docs/usage-report.md`),
+   such as the company that hosts it;
+   left blank,
+   the report names `anthropic` for an Anthropic Messages connection and `openai` for either OpenAI protocol (`reportedProviderName`),
+   whose placeholder the field shows.
+   Like the name and prices, it is never part of the model's check, so changing it saves without checking again.
    **Fetch from server** lists the server's models above the lines; picking one adds its line with the limits the server states, and **Add by hand** adds an empty line.
    A listed model already added shows a check mark, and pressing it again removes its line.
    Above the listed models, **Filter models** narrows the list to the IDs that hold the typed words anywhere, ignoring case, beside a count of how many it shows ("12 of 41"); **Add N shown** adds a line for every shown chat model not yet added, each with the limits the server states, and reads **All shown are added**, disabled, when none is left, putting the keyboard on the filter.
@@ -296,10 +315,32 @@ Model's own sends no reasoning settings, so the model reasons at its own default
 The form's option reads Model's own · nothing sent, and the hint under it says the reasoning level picked for the crew does not reach the model.
 Such a model reports `{ levels: [], fixed: "default" }` and its sessions open at `default`, so the Models board and a task's recorded reasoning read Model's own, never None (`isUnprofiledCustomModel`, `piReasoningCapabilities`, `clampThinkingLevel`).
 Cache retention starts at None, including existing connections; a model on Anthropic Messages starts at Short, Pi's own default (`customDefaultCacheRetention`), with or without a profile.
-A Messages model with no profile may choose None or Short; Long needs a profile that supports it.
+A Messages or Chat model with no profile may choose None or Short; Long needs a profile that supports it.
+On Chat,
+Short with no profile sends Claude's own marks (Pi's `cacheControlFormat: "anthropic"`),
+since a gateway in front of Claude,
+such as LiteLLM,
+caches only what a request marks;
+`customPiModel` adds the format when the request is built,
+never in the saved snapshot,
+so a line saved before needs no new check.
+Reasoning that Find found or a file states counts as no profile there:
+`customCacheRetentions` reads its protocol's own options,
+whatever the snapshot's saved list says,
+while a catalog profile's list decides for its line.
+Nothing reads a model's name to guess that it is Claude, since a gateway can name a model anything; the person or the connection file asks.
 Pi puts `cache_control` on the system prompt, the last tool and the last message, and reads `cache_read_input_tokens` and `cache_creation_input_tokens`; the presence observer counts those names, so neither count is reported as unknown.
 A selected compatible Pi catalog profile supplies its reasoning capability, level mapping and protocol compatibility, never its address, key, protocol or model ID; its limits are only offered to a line the server left unsized, and fill it only on the person's press ("Setup, models and selection").
 On Anthropic Messages the captured compatibility drops Pi's per-message effort, per-message system and mid-conversation tool flags (`supportsMidConvoEffort`, `supportsMidConvoSystemMessages`, `supportsMidConvoToolChanges`): Pi sends those fields only behind its `anthropic-beta` header, which the connection never forwards, so Anthropic and a gateway in front of it refuse them (`messages.1.output_config: Extra inputs are not permitted`); each level then goes as the top-level `output_config.effort`.
+A profile's strict-tool flag (`supportsStrictMode`) never reaches a custom address on Chat or Responses:
+Pi marks only the tools that prefer strict sampling (read,
+edit,
+write) strict and every other tool non-strict,
+so each crew request would mix both,
+which some routers refuse (`Cannot use strict tool with non-strict tool in the same request`) while Save's one-tool check passes;
+`customPiModel` turns it off at request time,
+so a connection saved before needs no new Save,
+and Save's check and every turn send tools with no `strict` field.
 On Chat, a profile whose format is OpenRouter's (`thinkingFormat: "openrouter"`, the only Claude profiles Chat lists) keeps it only for an `openrouter.ai` address; any other address captures the OpenAI format with `reasoning_effort`, which LiteLLM-style gateways map to Claude's adaptive thinking, instead of OpenRouter's own top-level `reasoning` object that strict gateways refuse.
 A connection saved before keeps its saved snapshot until it is saved again, when Save captures every line's snapshot anew.
 The profile list reads the same catalog as the name and price lookup, so a model pi.dev lists appears once a runtime fetched it, with no new release; reading it waits on no network.
@@ -309,13 +350,32 @@ The request is pi.dev's unauthenticated one, at most every 4h, and the fetched c
 The form uses the same typed reader locally or on the computer that runs work.
 Only cache retentions that profile supports are offered.
 The options a line's protocol and profile do not allow stay listed but off, and one line under the field names what would turn them on (`customCacheReason`, `CustomCacheField`).
-On Chat Completions or Responses with no profile, Short and Long need a profile that caches on that protocol, and the line adds that the server may still cache on its own; on Messages with no profile, Long needs a profile with a one-hour cache; a picked profile that lacks an option says it does not offer it; a field with nothing off shows no line.
+On Chat Completions with no profile,
+the line says Short marks prompts for caching,
+which Claude behind a gateway needs,
+that Save checks the server accepts the marks,
+and that Long needs a profile with a one-hour cache;
+on Responses with no profile,
+Short and Long need a profile that caches there,
+and the line adds that the server may still cache on its own;
+on Messages with no profile,
+Long needs a profile with a one-hour cache;
+a picked profile that lacks an option says it does not offer it;
+a field with nothing off shows no line.
 Save captures the profile and checks a synthetic tool/result roundtrip at every level the existing reasoning selector can offer, plus the optional picture request.
 The notice names possible charges, automatic server caching and the difference between accepted options and actual reasoning/cache hits.
 A successful ordinary check proves interoperability, not that reasoning ran or a cache hit occurred.
 When a catalog profile's first check request is refused with a 4xx server answer, the check asks once more with no reasoning setting and no cache field.
 If that request is answered, the failure stays a failure but carries `settingsRefused`, and the form tells it at the line's Reasoning field, naming the profile and the server's words, with one **Find when checking** press that also sets cache retention to None, as that answered request sent none.
 The profile stays picked until the person presses; a refusal of the plain request, or of any other failure, is told as before.
+When a request of a Chat line at Short with no catalog profile is refused with a 4xx,
+the check asks that same request once more without the marks,
+whichever request it was,
+since a server may take a marked prompt and refuse a marked tool result.
+If that request is answered,
+the failure carries `cacheRefused`,
+and the form tells it at the line's Cache retention field with the server's words and one **Set to None** press;
+the field stays at Short until the person presses.
 For **Find when checking**, a checked Save compares the first unprofiled reply with one short request per way: Chat tries effort, chat-template switch, top-level switch and DeepSeek switch, in that order; Responses and Messages try their native setting.
 It keeps the first way that visibly stops reasoning at None or starts it at High, and passes the check at every offered level.
 When the server's list names levels for the model, in the draft's last reading of it on Fetch from server or Save, the form says **Server lists** and those levels under the line's Reasoning setting.
@@ -395,7 +455,22 @@ On Chat, a LiteLLM-style gateway in front of Claude sends Claude's thinking as `
 Pi's Chat adapter, as this project patches it (`patches/@earendil-works__pi-ai@1.10.0.patch`), reads those blocks, streamed one entry per delta or whole in one entry, into the thinking block's saved signature, and sends them back unchanged as `thinking_blocks` on that assistant message, beside the `reasoning_content` replay.
 It merges streamed entries as LiteLLM's own stream builder does: text until a signature ends a block, a redacted block whole, thinking never signed dropped and the stream-only `index` not kept.
 Only an assistant message whose reply carried `thinking_blocks` sends them, so a server that never sends them sees no new field; a saved session keeps them, so a reopened session's next tool turn sends them too.
-The wrapper retains paired-history checks, safe names, checked input/output limits and all pictures in the current uncompacted conversation without rewriting the saved transcript.
+The wrapper retains paired-history checks,
+safe tool names,
+the tool call id rule below,
+checked input/output limits and all pictures in the current uncompacted conversation without rewriting the saved transcript.
+A tool call id is the server's own text (`isCustomCallId` in `src/core/pi/customApiProtocol.ts`):
+the check,
+every turn and saved history accept any printable ASCII up to 524,288 characters,
+such as `functions.read:0`,
+and send it back unchanged on the call and its result while the conversation stays on its model.
+An id past that size,
+an empty one,
+and one holding a control character or a character outside ASCII are refused as an incompatible protocol,
+and so is a second use of one id later in the same conversation.
+On Responses, Pi joins the call's id and its item's id with `|`, so an id holding a `|` of its own is refused there: only the part before it would return.
+A request carries an id twice, so two ids of the largest size fill the 1 MiB every request may use.
+A conversation moved to another model has its earlier ids rewritten by Pi where the new protocol's own rule is narrower.
 A tool call the app quit in the middle of reaches the paired-history check already answered as unknown, because the session answers it when the record reopens (`docs/architecture.md`, "Sessions").
 Chat requests usage and a terminal finish reason; Responses keeps the checked output cap.
 A narrow payload policy enforces storage consent and refuses remote continuation, background requests and service-tier changes.
@@ -420,9 +495,19 @@ Like every sign-in card, it never quotes the failure: Pi's own text names its te
 Every consumer (turns, compaction and decision/background sessions) uses this same guarded stream; custom sessions disable automatic provider retries.
 Miko Crew does not estimate each request's tokens or refuse it for the documented window before it is sent.
 A first mate's or crewmate's prompt is the exception: it is measured with Pi's character estimate before it is sent, shortened first, and never sent past the window less the smaller of Pi's 16,384 and the session's compaction reserve (`docs/inbox.md`, "The honest retry").
+When the model's instructions,
+tool schemas and output limit already fill its window,
+no history room is left:
+every prompt then ends its turn unsent on the context limit (`NO_HISTORY_ROOM_TEXT`),
+whose words say to choose a model with a larger window or a smaller output limit (issue #1509).
 Pi sizes each request and compacts a rolling session from the server's reported count when it sends one.
 When it sends none, the token counts stay zero rather than an invalid number, and Pi compacts from its own character estimate.
 A server overflow is recognized from the error reply and raised as the context refusal Pi already compacts and retries once.
+Pi grants that one retry per input it reads,
+and the fold line a crewmate hears after a fold is such an input,
+so after one retry fold's line the next retry fold is told on the next input until the crewmate makes a tool call,
+and a turn that never fits ends after two folds (`CrewSessions.hearFold`,
+issue #1509).
 Custom rolling sessions budget compaction at each prompt boundary in that same count, against the current model's window, bounded output, instructions and tool schemas.
 Kept turns are a quarter of the remaining history room, and never more than Pi's default of 20,000.
 The reserve is sized so the summary is that quarter, and never more than Pi's default of 16,384.
@@ -432,8 +517,17 @@ An earlier compaction trigger for price or conversation length does not increase
 On Anthropic Messages the assistant turns kept from before the summary are sent without their thinking blocks, signed and redacted alike, and keep every other block (`withoutCompactedThinking`, `src/core/pi/customCompactedThinking.ts`).
 Claude binds a thinking block to everything before it, and the summary replaced that conversation, so it would refuse each kept block as "bound to a different conversation" on every retry; Pi's own guard, `thinking.block_binding`, needs an `anthropic-beta` header the connection never forwards.
 Thinking produced after the summary is sent back as usual.
+The session's record decides which turns follow the summary,
+never the turns' stamps:
+Pi stamps the summary and each turn in whole milliseconds,
+and the first turn after a summary often starts in the summary's own millisecond.
+A turn keeps its thinking when it matches, by value, an assistant message the record holds after its latest compaction, and any other turn loses it, the remedy Claude's refusal names.
 Budget thinking (`type: "enabled"`, a profile without adaptive thinking) keeps the kept turns' thinking, since its final tool turn must start with it and those models bind none.
-A model whose window is larger still summarizes at the summary point chosen in Settings, by default the app's 300,000-token limit or below the first price step of the catalog entry whose prices it takes; price steps written in the file are not read (`docs/firstmate-runaway-hardening.md`, "Conversation length").
+A model whose window is larger still summarizes at the summary point chosen in Settings,
+by default the app's own limit (300,000 tokens,
+or the first mate's own point) or below the first price step of the catalog entry whose prices it takes;
+price steps written in the file are not read (`docs/firstmate-runaway-hardening.md`,
+"Conversation length").
 The refusal is worded as a context overflow Pi recognizes, so a rolling session compacts and retries the refused turn once instead of failing it, and the refused attempt never reaches the captain as a failed turn.
 Only a request the server still refuses after that compaction, or a trimmed reply whose retry fails the same way, is shown.
 Pictures stay in every request until Pi's normal compaction removes their messages; a new read does not change earlier picture or text content.
@@ -464,7 +558,17 @@ Neither policy prevents implicit server logging/caching.
 
 A team can define its custom connections once, in a file in Pi's `models.json` format that each computer reads (`src/core/pi/customApiFile.ts`).
 Each entry under `providers` is one connection: `name`, `baseUrl`, `api` (`openai-completions`, `openai-responses` or `anthropic-messages`), visible `headers`, `compat`, and `models[]` with `id`, `name`, `contextWindow`, `maxTokens`, `input`, `cost`, `reasoning`, `thinkingLevelMap`, `samplingParams` and `samplingParamsByThinkingLevel`.
-Miko Crew's own keys sit in an `infinitary` object: on the provider, `secretHeaders` (header names each computer types a value for) and `compaction`; on a model, `cacheRetention`, `reasoningProfile` and `compaction`.
+Miko Crew's own keys sit in an `infinitary` object:
+on the provider,
+`secretHeaders` (header names each computer types a value for) and `compaction`;
+on a model,
+`cacheRetention`,
+`reasoningProfile`,
+`compaction` and `provider`,
+the model's provider name for the usage report,
+as the form's **Provider name** takes it (cut at 64 characters;
+text or nothing,
+else the file is not valid).
 Pi's own reader ignores that object, so one file serves both.
 Comments and trailing commas are read as Pi reads them.
 A limit the file leaves out is unknown (0), for the server's model list or this computer's own typed number to fill, never Pi's defaults.
@@ -482,6 +586,12 @@ The key and secret values stay on this computer; each computer approves for itse
 A model's check sends a picture only when its `input` names `image`.
 
 ### Request fields
+
+Pi's `compat.cacheControlFormat: "anthropic"` on `openai-completions` turns Short on for a model whose `infinitary.cacheRetention` says nothing,
+as Pi itself caches short wherever the file names it;
+a stated retention wins,
+None included.
+On another protocol, with another value, or beside a `reasoningProfile`, which decides its own format, the key is listed as not used.
 
 A model keeps three of Pi's own request settings, saved on the model as `requestFields` (`customRequestFieldsSchema`, `src/shared/customApi.ts`):
 
@@ -582,5 +692,13 @@ Public/loopback HTTPS desktop fixtures emulate a normally trusted HTTPS peer at 
 Private desktop TLS and packaged CA fixtures retain actual verification.
 No production policy is loosened or test seam exposed by the UI.
 
-A LiteLLM proxy in front of Vertex AI writes the model's signed thinking into each tool call id, as `<name>__thought__<base64>` whose signature grows with the conversation (about 700 characters in a check, over 6,600 in a long crewmate session).
-The check and the session accept such an id and send it back unchanged.
+A LiteLLM proxy in front of Vertex AI writes the model's signed thinking into each tool call id,
+as `<name>__thought__<base64>` whose signature grows with the conversation and with one turn's reasoning (about 700 characters in a check,
+over 6,600 in a long crewmate session,
+and past 65,536 reported for one long reasoning turn).
+The check and the session accept such an id and send it back unchanged, under the id rule in "Protocol and storage profile".
+No screen shows an id:
+the Crewmate tab's lines and Observe's live rows carry one longer than 256 characters as its first 128,
+a colon and a SHA-256 (`shortCallId` in `src/core/session/shortCallId.ts`),
+as the audit stream does,
+and the phones' Crewmate tab reads the same lines.

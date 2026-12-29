@@ -5,6 +5,14 @@ description: Common problems in Miko Crew, the words the app shows for each, and
 
 Each problem below starts with the words Miko Crew shows you.
 
+## Miko Crew is not answering
+
+Wait while the step changes. After 30 seconds on one step or 3 minutes in all, you can try restarting. If that fails, try Start it here.
+If this window says the local connection was refused after startup, check that your security software allows Miko Crew to connect on this computer.
+
+Copy details includes up to 50 lines of run.log. Report this problem opens a draft for you to review and submit with a GitHub account.
+Check copied logs for private information before sharing. The public GitHub draft leaves out the log.
+
 ## A subscription needs you to sign in again
 
 You may see a card titled "Your first mate needs you to sign in again", or a subscription in Settings → **Intelligence** that reads "sign in again".
@@ -21,6 +29,8 @@ A task that runs on another computer uses that computer's own sign-in, so sign i
 Your first mate shows a card titled "Your first mate has used up its allowance".
 A reply to a crewmate on that subscription reads "Saved, not sent yet", with when the allowance resets.
 The work goes on by itself once it resets.
+When the reset is far off, your first mate can carry started work on sooner, with another account or another model at the same level.
+Tell it to wait, or to ask you first, if you prefer.
 
 To go on sooner:
 
@@ -105,7 +115,7 @@ The screen says "It stopped twice before it finished starting. Your saved work h
 - **Try again** starts Miko Crew once more.
 - **Reset Miko Crew** starts over as if just installed.
   It asks first, with **Keep everything** to go back, and your computer then confirms it is you.
-  It deletes everything Miko Crew keeps on this computer, while projects in your own folders keep every file and commit.
+  It deletes everything Miko Crew keeps on the computer you are using, while projects in your own folders keep every file and commit.
 - **Quit** closes the screen, which shows again the next time Miko Crew starts.
 
 The screens Miko Crew shows when it cannot open your saved work offer **Reset Miko Crew** too.
@@ -121,7 +131,7 @@ infinitary reset
 
 On a Mac, type `/Applications/Infinitary.app/Contents/MacOS/Infinitary` in place of `infinitary`, and for an AppImage, type the file's path.
 Your computer confirms it is you, and the command answers "Miko Crew is reset. It opens on the welcome screen next time."
-While Miko Crew is open on this computer, or when you do not confirm, the command says that nothing was reset.
+While Miko Crew is open on that computer, or when you do not confirm, the command says that nothing was reset.
 
 ## macOS asks about other apps' data
 

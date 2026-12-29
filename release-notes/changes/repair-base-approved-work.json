@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "repair-base-approved-work",
+      "reason": "A tighter check on which base an approval may move onto. Miko Crew moves an approval only onto versions the change's own record names, and no case where an earlier release let unapproved work in that way has been shown, so no fix is announced."
+    }
+  ]
+}

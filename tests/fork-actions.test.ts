@@ -35,6 +35,47 @@ describe("fork-actions allowlist and apply planner", () => {
     expect(allowlist.activeWorkflows).not.toContain(".github/workflows/release.yml");
     expect(allowlist.activeWorkflows).not.toContain(".github/workflows/careful-review-check.yml");
     expect(allowlist.activeWorkflows).not.toContain(".github/workflows/contributor-agreement.yml");
+    // Upstream's scheduled, issue and push automation has no work on the fork.
+    for (const name of [
+      "check-images",
+      "ended-requests",
+      "intake-handoff",
+      "intake-lab",
+      "intake-shadow",
+      "phone-daily",
+      "phone-daily-result",
+      "registry",
+      "registry-upkeep",
+    ])
+      expect(allowlist.activeWorkflows).not.toContain(`.github/workflows/${name}.yml`);
+  });
+
+  // The apply script disables whatever is not listed, so a called workflow needs its own entry.
+  it("lists every workflow a listed workflow calls, all the way down", () => {
+    const repoRoot = path.resolve(path.dirname(DEFAULT_ALLOWLIST_PATH), "../..");
+    const listed = new Set<string>(allowlist.activeWorkflows);
+    // verify.yml's installer job runs only for installer_only or installer_reuse,
+    // and Miko main leaves mac-installer.yml disabled on the fork.
+    const leftDisabled = [".github/workflows/verify.yml -> .github/workflows/mac-installer.yml"];
+    const seen = new Set<string>(listed);
+    const unlisted: string[] = [];
+    // A Set's iteration reaches what is added during it, so this walks the whole call graph.
+    for (const caller of seen) {
+      const text = readFileSync(path.join(repoRoot, caller), "utf8");
+      for (const [, called = ""] of text.matchAll(
+        /^\s*(?:-\s+)?uses:\s*["']?\.\/(\.github\/workflows\/[\w.-]+\.ya?ml)/gm,
+      )) {
+        const call = `${caller} -> ${called}`;
+        if (leftDisabled.includes(call)) continue;
+        if (!listed.has(called)) unlisted.push(call);
+        seen.add(called);
+      }
+    }
+    expect([...new Set(unlisted)]).toEqual([]);
+    expect(listed).not.toContain(".github/workflows/mac-installer.yml");
+    expect(readFileSync(path.join(repoRoot, ".github/workflows/verify.yml"), "utf8")).toContain(
+      "uses: ./.github/workflows/mac-installer.yml",
+    );
   });
 
   // Only merge commits, so an upstream sync keeps upstream's tags in fork main's history.

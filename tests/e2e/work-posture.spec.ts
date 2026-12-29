@@ -2,7 +2,6 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
-import type { CrewStatusEntry } from "../../src/core/pi/crewTools";
 import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
@@ -254,13 +253,17 @@ test("each task's status moves on its own while several work at once: guidance h
         .flatMap(({ user, results }) => (user.includes(words) ? results : []))
         .at(-1);
     };
-    /** The tasks the app tells the first mate have a review open, each with that review's key. */
+    /**
+     * The tasks the app tells the first mate have a review open, each with that review's key. The
+     * answer lists one line per crewmate running, flagged or waiting and counts the others, so a
+     * task with no review open may have no line.
+     */
     const openReviews = async (words: string) => {
       const status = await firstmateCalls(words, { name: "crew_status", args: {} });
-      const crew = JSON.parse(status ?? "[]") as CrewStatusEntry[];
-      expect(crew.map(({ title }) => title)).toContain(CREW_POSTURES.release);
-      return crew.flatMap(({ title, review }) => {
-        const key = review?.match(/^review open \(([^)]+)\)/)?.[1];
+      expect(status).toMatch(/^\d+ of \d+ running, flagged or waiting/);
+      return (status ?? "").split("\n").flatMap((line) => {
+        const key = line.match(/; review: review open \(([^)]+)\)/)?.[1];
+        const title = Object.values(CREW_POSTURES).find((each) => line.includes(`: ${each};`));
         return key ? [{ title, key }] : [];
       });
     };

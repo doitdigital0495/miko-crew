@@ -65,7 +65,7 @@ import {
 } from "./claudeSessionOptions";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { claudeToolOf, claudeToolServer, claudeToolsOf, zodShapeOf } from "./claudeTaskTools";
-import { locateClaudeTranscript } from "./claudeTranscript";
+import { locateClaudeTranscriptAsync } from "./claudeTranscript";
 import { createClaudeSessionFactory } from "./session";
 
 /**
@@ -659,7 +659,10 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
       "Read the required-actions guide before declaring one",
     );
     expect(servedCardText, "emit_card points to the conditions guide").toContain(
-      "A folder picker, Wrapped and Not until are in the conditions guide",
+      "A folder picker and Wrapped are in the conditions guide",
+    );
+    expect(servedCardText, "emit_card serves Not until itself").toContain(
+      "until on an action with no effect offers Not until",
     );
     for (const [path, carrier] of Object.entries(EMIT_CARD_NESTED_CARRIERS)) {
       const guide = path.startsWith("required_actions[]")
@@ -757,7 +760,7 @@ describe("what the Claude client adds to the Firstmate seat", () => {
       await session.closed();
       expect(quietCalls, "the quiet run reached the client").toBe(0);
 
-      const transcript = locateClaudeTranscript({
+      const transcript = await locateClaudeTranscriptAsync({
         configDir: b.configDir,
         cwd: b.cwd,
         sessionId: session.sessionId,

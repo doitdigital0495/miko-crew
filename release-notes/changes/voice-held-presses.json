@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "voice-held-presses",
+      "reason": "Miko Crew holds this off: a spoken yes presses no button that waits for your click."
+    }
+  ]
+}

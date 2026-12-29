@@ -1,5 +1,6 @@
 import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
 import { type IntegrationKind, integrationRuleSchema } from "@shared/integrations";
+import { appTool } from "../axi/appToolWords";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 
 /**
@@ -43,9 +44,10 @@ export const READER_RULES = [...integrationRuleSchema.options, "closed"] as cons
 export type ReaderRule = (typeof READER_RULES)[number];
 
 export const READER_WORDS = {
-  // i18n-exempt: served only to the reader's model.
-  forge:
-    "Refused: an unsafe data reader reaches where its own project lives through github_read alone, never through an integration. Nothing was read.",
+  get forge(): string {
+    // i18n-exempt: served only to the reader's model, in the words it reads its tools by.
+    return `Refused: an unsafe data reader reaches where its own project lives through ${appTool("github_read")} alone, never through an integration. Nothing was read.`;
+  },
   // i18n-exempt: served only to the reader's model, as a kept ask's outcome.
   onlyOnce: "an unsafe data reader's call runs only once, on Only this time, so it did not run",
   // i18n-exempt: served only to the reader's model.

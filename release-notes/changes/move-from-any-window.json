@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "move-from-any-window",
+      "reason": "Miko Crew holds this off: the first mate is moved, copied or chosen at its own computer, not from a window that controls it."
+    }
+  ]
+}

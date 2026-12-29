@@ -1,0 +1,13 @@
+{
+  "dialogAdd": "Dodaj",
+  "dialogAttach": "Załącz",
+  "dialogCancel": "Anuluj",
+  "dialogChoose": "Wybierz",
+  "dialogExport": "Eksportuj",
+  "dialogLeaveIt": "Zostaw",
+  "dialogOnceClosedDetail": "Skorzystaj z okna tej aplikacji. Jeśli żadne okno nie pojawiło się na wierzchu, aplikacja może jeszcze kończyć pracę – możesz otworzyć Miko Crew tutaj, gdy się zamknie.",
+  "dialogOpenInDock": "Miko Crew jest już otwarte.",
+  "dialogOpenInDockDetail": "Kliknij Miko Crew w Docku, aby pokazać okno aplikacji.",
+  "dialogOpenOnceClosed": "Otwórz tutaj po zamknięciu",
+  "dialogSandboxOffPackageDetail": "Piaskownica oddziela strony internetowe i karty od reszty twojego komputera. Ten system nie pozwala Miko Crew jej utworzyć, jak to bywa w kontenerze, więc Miko Crew działa bez niej."
+}

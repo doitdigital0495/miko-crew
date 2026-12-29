@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { availableParallelism } from "node:os";
+import { said } from "@shared/i18n/said";
 import { type IntelligenceBucket, intelligenceBucketSchema } from "@shared/modelSlots";
 import type { WorkShape, WorkShapeAsk } from "@shared/routingPolicy";
 import { shortTaskTitle } from "@shared/taskTitle";
@@ -508,12 +509,16 @@ class RunningProgram {
       leave();
     }
     if (this.ended) return;
-    this.host.tasks.note(this.programId, `asked: ${cutText(prompt, 200)}`, {
-      news: false,
-      actor: "host",
-      // A journal event: compaction never folds an answer a replay takes back.
-      data: { programAsk: { hash, value: value ?? null }, journal: true } satisfies AskNote,
-    });
+    this.host.tasks.note(
+      this.programId,
+      said("recordNoteHostProgramAsked", { prompt: cutText(prompt, 200) }),
+      {
+        news: false,
+        actor: "host",
+        // A journal event: compaction never folds an answer a replay takes back.
+        data: { programAsk: { hash, value: value ?? null }, journal: true } satisfies AskNote,
+      },
+    );
     this.answer(call, value);
   }
 
@@ -881,7 +886,7 @@ export class CrewPrograms {
             status: "done",
             reason: "answered",
             actor: "host",
-            text: "answered - its program read its result",
+            said: said("recordClosedProgramRead"),
           })
           .catch((caught: unknown) => console.warn("[program] a part did not close:", caught))
           .finally(resolve);
@@ -927,11 +932,11 @@ export class CrewPrograms {
     const bound = program.shape?.program?.bound ?? 0;
     if (this.boundTold.get(program.id) === bound) return;
     this.boundTold.set(program.id, bound);
-    this.options.tasks.note(program.id, `held at its bound of ${bound} parts`, {
-      news: true,
-      actor: "host",
-      feed: true,
-    });
+    this.options.tasks.note(
+      program.id,
+      said("recordNoteHostProgramBound", { bound: String(bound) }),
+      { news: true, actor: "host", feed: true },
+    );
     const facts = {
       kind: "program-bound" as const,
       task: { id: program.id, title: program.title },
@@ -977,7 +982,7 @@ export class CrewPrograms {
         status: "dropped",
         reason: "superseded",
         actor: "host",
-        text: "superseded - its program ended without waiting for it",
+        said: said("recordClosedProgramEnded"),
         feed: false,
       });
     }
@@ -1015,7 +1020,7 @@ export class CrewPrograms {
         status: "dropped",
         reason: "failed",
         actor: "host",
-        text: `its script stopped: ${error}`,
+        said: said("recordClosedScriptStopped", { error }),
         error,
       });
       this.host.retireCards(program.id, "failed", { keepNotes: false });
@@ -1035,7 +1040,7 @@ export class CrewPrograms {
         status: "done",
         reason: "finished",
         actor: "host",
-        text: "its script finished",
+        said: said("recordClosedScriptFinished"),
       });
       this.host.retireCards(program.id, "finished", { keepNotes: true });
     }

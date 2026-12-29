@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alerts-follow-the-phone",
+      "reason": "Miko Crew holds this off: the computer's Notifications switch still stops alerts to paired phones."
+    }
+  ]
+}

@@ -67,8 +67,8 @@ export async function cardsArrived(app: ElectronApplication): Promise<void> {
   for (const page of app.windows()) await cardArrived(page);
 }
 
-/** Each waiting page's own `keyboard.press`, from before `keysWaitForCards` wrapped it. */
-const unwaitedPress = new WeakMap<Page, Page["keyboard"]["press"]>();
+/** Each page's own `keyboard.press`, as Playwright made it, before `keysWaitForCards`. */
+const ownPresses = new WeakMap<Page, Page["keyboard"]["press"]>();
 
 let locatorsWait = false;
 
@@ -96,7 +96,7 @@ function locatorPressesWaitForCards(page: Page): void {
  * nothing.
  */
 export function pressUnwaited(page: Page, key: string): Promise<void> {
-  const press = unwaitedPress.get(page);
+  const press = ownPresses.get(page);
   if (!press) throw new Error("pressUnwaited needs a page launchApp opened.");
   return press(key);
 }
@@ -109,11 +109,11 @@ export function pressUnwaited(page: Page, key: string): Promise<void> {
  */
 export function keysWaitForCards(page: Page): void {
   locatorPressesWaitForCards(page);
-  if (unwaitedPress.has(page)) return;
+  if (ownPresses.has(page)) return;
   const { keyboard } = page;
   const press = keyboard.press.bind(keyboard);
   const down = keyboard.down.bind(keyboard);
-  unwaitedPress.set(page, press);
+  ownPresses.set(page, press);
   keyboard.press = async (...args: Parameters<typeof press>) => {
     await cardArrived(page);
     return press(...args);
@@ -122,4 +122,17 @@ export function keysWaitForCards(page: Page): void {
     await cardArrived(page);
     return down(...args);
   };
+}
+
+/**
+ * Presses `key` in `page` without waiting for `cardArrived`, for an arrow the
+ * window's open command search takes. Search hears its keys at the window,
+ * ahead of the stage, and stops each one it handles
+ * (src/renderer/src/app/CommandSearch.tsx), so no card's move decides what
+ * the arrow does, and the wait, three drawn frames a press, would only slow
+ * a walk down its list. A key a card or a command acts on, Enter in search
+ * among them, still waits.
+ */
+export async function pressInOpenSearch(page: Page, key: "ArrowDown" | "ArrowUp"): Promise<void> {
+  await (ownPresses.get(page) ?? page.keyboard.press.bind(page.keyboard))(key);
 }

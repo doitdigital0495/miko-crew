@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "reviewed-change-on-approved-base",
+      "reason": "Miko Crew holds this off: an approval does not move, without a new click, onto a version of another task that the change's own record does not name."
+    }
+  ]
+}

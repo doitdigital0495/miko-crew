@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "typed-words-hidden-either-apostrophe",
+      "reason": "This build offers no cards as links, so there is nothing for What's new to announce."
+    }
+  ]
+}

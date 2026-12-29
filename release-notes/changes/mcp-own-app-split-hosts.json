@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mcp-own-app-split-hosts",
+      "reason": "This build refuses every sign-in split over two addresses, so there is nothing for What's new to announce."
+    }
+  ]
+}

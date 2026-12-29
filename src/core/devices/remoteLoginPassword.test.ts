@@ -1,13 +1,6 @@
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdtemp } from "node:fs/promises";
 import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import type { DeviceView } from "@shared/devices";
@@ -43,18 +36,14 @@ vi.setConfig({ testTimeout: 15_000 });
 
 // Every test file in a run shares its TMPDIR (tests/helpers/runTempRoot.ts),
 // where another file's password run keeps its own askpass folder while it
-// runs; the folders this file's runs made are read from their mkdtempSync calls.
-// Only mkdtempSync is spied: spying the whole module also wraps
-// ReadStream.prototype.open, and Node then waits for an open that never comes,
-// so every createReadStream hangs, among them the Linux AppImage copy
-// (farBuilds.ts).
-vi.mock("node:fs", async (importOriginal) => {
-  const fs = await importOriginal<typeof import("node:fs")>();
-  return { ...fs, mkdtempSync: vi.fn(fs.mkdtempSync) };
+// runs; the folders this file's runs made are read from their mkdtemp calls.
+vi.mock("node:fs/promises", async (importOriginal) => {
+  const fs = await importOriginal<typeof import("node:fs/promises")>();
+  return { ...fs, mkdtemp: vi.fn(fs.mkdtemp) };
 });
 
 beforeEach(() => {
-  vi.mocked(mkdtempSync).mockClear();
+  vi.mocked(mkdtemp).mockClear();
 });
 afterEach(closeEach);
 
@@ -74,9 +63,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
   /** Each of this test's password runs made one askpass folder, and none outlives its run. */
   function expectAskpassGone(runs: number): void {
     const made = vi
-      .mocked(mkdtempSync)
-      .mock.results.flatMap((result) =>
-        result.type === "return" && basename(String(result.value)).startsWith("miko-crew-p-")
+      .mocked(mkdtemp)
+      .mock.settledResults.flatMap((result) =>
+        result.type === "fulfilled" && basename(String(result.value)).startsWith("miko-crew-p-")
           ? [String(result.value)]
           : [],
       );

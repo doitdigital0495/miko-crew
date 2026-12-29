@@ -35,6 +35,17 @@ export type McpIntegrationOptions = {
   /** The port the person's own app returns to; tests pass one of their own. */
   ownAppPort?: number;
   /**
+   * Tests only. Another row's kept app signing a second account in (`keptFrom`), off in every
+   * shipped build: no press names the app's details or how long they are kept.
+   */
+  reuseKeptApps?: boolean;
+  /**
+   * Tests only. An app of the person's own whose code and secret go to
+   * another host than the page they approve it on: off in every shipped
+   * build, which refuses such a sign-in before the browser opens.
+   */
+  splitTokenHosts?: boolean;
+  /**
    * Where a server saved at Slack's address is reached instead: a stand-in
    * Slack an unpackaged run names (`INFINITARY_SLACK_URL`). A packaged run
    * names none and reaches Slack.
@@ -52,6 +63,12 @@ export type McpIntegrationOptions = {
    * run names none and reaches Rentman.
    */
   rentmanReach?: string;
+  /**
+   * Where a server saved at X's address is reached instead: a stand-in X an
+   * unpackaged run names (`INFINITARY_X_URL`). A packaged run names none and
+   * reaches X.
+   */
+  xReach?: string;
   /**
    * The administrator's `restrictLoopbackMcp`, read at each check
    * (docs/managed-policy.md): an address on this computer is reached only at

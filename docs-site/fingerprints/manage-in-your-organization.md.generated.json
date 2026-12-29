@@ -1,0 +1,839 @@
+{
+
+  "ar": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "de": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "es": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "fr": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "ja": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "ko": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "pt-br": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "ru": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "vi": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "zh-hans": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  },
+
+  "zh-hant": {
+
+    "start": "1d6f0ce589e3c883",
+
+    "#what-you-can-turn-off": "5ff6fe6533defafa",
+
+    "#allow-only-some-kinds-of-remote-connection": "b459c032b5882e9b",
+
+    "#ask-the-person-before-another-device-drives-a-computer": "69950e2719e58ea9",
+
+    "#approval-modes-and-automatic-review": "9f60f4ffd7b90208",
+
+    "#the-reviewers-rules": "e5a1fb566fedc593",
+
+    "#run-your-organizations-hooks": "787fd3d32ce357ab",
+
+    "#allow-only-some-mcp-servers": "39591e9727aa6f41",
+
+    "#the-addresses-of-miko-crews-own-mcp-connections": "b17270c1c624fc47",
+
+    "#mcp-servers-on-this-computer": "19df11d80399db30",
+
+    "#turn-off-skills-and-the-persons-own-resources": "dbbbbe90fcbffbe4",
+
+    "#limit-what-the-crews-browser-opens": "f66158fa7677477e",
+
+    "#keep-sign-ins-to-your-organizations-accounts": "e0c30b9396bd948f",
+
+    "#allow-runbooks-and-panels-only-from-places-you-choose": "a0aaea66f52a6074",
+
+    "#download-the-samples": "08f91a2323145966",
+
+    "#where-the-policy-lives": "8a49d09f80b59470",
+
+    "#on-a-mac": "645ff194b2de3ae1",
+
+    "#on-windows": "a46e9f8ca7b2fde6",
+
+    "#on-linux-or-as-a-file-on-any-computer": "eaa7155044bb5e4b",
+
+    "#the-strictest-value-wins": "390986df5a14355b",
+
+    "#serve-the-policy-from-your-own-address": "ee0604c45b0b09a0",
+
+    "#what-the-address-answers": "4d92d93e26ab946a",
+
+    "#how-each-computer-reads-it": "db14075d1d9f97cd",
+
+    "#what-people-see-on-a-managed-computer": "16b652bdbc997317",
+
+    "#what-the-keys-leave-out": "7b93e2dbb48e464c",
+
+    "#send-usage-errors-and-an-audit-log-to-your-collector": "49739d0076834062",
+
+    "#the-managed-settings-file": "295633f80b4121ad",
+
+    "#keep-the-collectors-token-out-of-the-file": "93e8f3e6a9ef470d",
+
+    "#what-arrives": "929ea7fc3de68921",
+
+    "#the-audit-events": "8abcad66d68bd04a",
+
+    "#forward-audit-events-to-your-siem": "89c48ccf46b0e4fb",
+
+    "#notice-a-computer-that-stops-reporting": "75b1c3455d39dc60",
+
+    "#what-the-audit-log-leaves-out": "b8c39dcd133b423f",
+
+    "#miko-crew-is-its-own-harness": "c06cfa972243a2f0",
+
+    "#carry-over-a-claude-code-or-codex-policy": "f7f0e8d2b3d20afd",
+
+    "#what-claude-code-and-antigravity-still-enforce": "5166e2190181302a"
+
+  }
+
+}

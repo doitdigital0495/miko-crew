@@ -136,6 +136,13 @@ describe("a lane whose first delivery is all standing notices", () => {
     ]);
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.turns + 1));
-    expectInOrder(String(h.crewmate.promptCalls.at(-1)), [reason, ...h.notices.slice(0, 50)]);
+    // What the captain allows and the policies now are read into the restart's own words.
+    const closing = "The message that brought you back follows.";
+    expect(reason).toContain(closing);
+    expectInOrder(String(h.crewmate.promptCalls.at(-1)), [
+      reason.slice(0, reason.indexOf(closing)).trim(),
+      closing,
+      ...h.notices.slice(0, 50),
+    ]);
   });
 });

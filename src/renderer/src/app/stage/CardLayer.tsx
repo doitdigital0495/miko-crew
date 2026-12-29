@@ -1,4 +1,5 @@
 import { cardCornerOf } from "@shared/cardLeave";
+import { cardShareable } from "@shared/cardLinks";
 import { placeKey } from "@shared/cardNotes";
 import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
 import { cardTakesReplies } from "@shared/cards";
@@ -34,6 +35,9 @@ import { usePastCard } from "../../cards/PastCard";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
 import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
 import { scrollCardBody } from "../../cards/SurfaceReveal";
+import { CardShareMenu } from "../../cards/share/CardShareMenu";
+import { useCardSharingOff } from "../../cards/share/cardLinksView";
+import { LinkInputCount } from "../../cards/share/LinkInputPanel";
 import {
   markStage,
   type PreparedDrawing,
@@ -59,8 +63,9 @@ import { cardWidth, THREAD_CARD_MAX, THREAD_STAGE_MARGIN } from "../../cards/thr
 import { useSeenReport } from "../../cards/useSeenReport";
 import { CardStack } from "../../design";
 import type { CardFind } from "../../design/cards/CardFind";
+import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
-import type { CardViewSwitch } from "../../design/cards/CardStack";
+import { type CardViewSwitch, drawsLane } from "../../design/cards/CardStack";
 import { cardFace } from "../../design/cards/drawingFaces";
 import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
 import type { ViewerDemo } from "../../design/cards/PictureViewer";
@@ -78,7 +83,7 @@ import { dictationKeyTakenByPointer } from "../dictationKey";
 import { useCommandKeys } from "../keyHints";
 import { oncePressesHeard, pressesSoFar } from "../presses";
 import { firstTabbable, lastTabbable } from "../regions";
-import { foldRails, type ShellLayout, useShellLayout } from "../shellLayout";
+import { foldRails, readShellLayout, type ShellLayout, useShellLayout } from "../shellLayout";
 import {
   type CenterView,
   CONVERSATION_ENTRY_ID,
@@ -91,6 +96,7 @@ import {
   listLines,
   listRests,
   newCardIndex,
+  newCardOrigin,
   offeredViews,
   pagedIndex,
   type StackEntry,
@@ -108,6 +114,7 @@ import {
   drawnBody,
   type EntryView,
   entryView,
+  panelsBack,
   STAGE_LIFT_EASE,
   STAGE_TOP,
   unpreparable,
@@ -139,8 +146,11 @@ const STAGE_CEILING = `calc(100vw - 2 * max(var(--occupied-rail-left, 0px), var(
  * `components/cards/ResponseCard.prompt.md`, "Maximize").
  */
 const MAXIMIZED_TOP = `calc(${TOP_BAR_HEIGHT}px + var(--space-4))`;
-/** The pager's own lane under a maximized card: its 10 px of air and its 28 px arrows. */
-const PAGER_LANE = 40;
+/**
+ * The stack's own lane under a maximized card: its 10 px of air and the 28 px
+ * row of the pager or the view switch.
+ */
+const STACK_LANE = 40;
 /**
  * The card's column as the thread ladder reads it (`entryView`): a stage a
  * full-size card wide with its margin and no docked panels.
@@ -150,17 +160,18 @@ const CARD_COLUMN_LAYOUT: ShellLayout = {
   left: 0,
   right: 0,
   railsWidth: 0,
+  panelsWidth: 0,
 };
 /** The conversation's column with nothing opened in it yet: the latest rounds. */
 const LATEST_ROUNDS: ConversationEntry = {};
 /**
  * The room a maximized card has, top to bottom: the window less the top bar,
- * 16 px of air at each end, and the pager's lane when there is a pager. It
- * is the stage's `--card-max-height` while the card is maximized, so every
- * card's own cap (`CARD_MAX_HEIGHT`) reads it.
+ * 16 px of air at each end, and the stack's lane whenever the stack draws one
+ * (`drawsLane`). It is the stage's `--card-max-height` while the card is
+ * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
-const maximizedHeight = (pager: boolean) =>
-  `calc(100vh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${pager ? ` - ${PAGER_LANE}px` : ""})`;
+const maximizedHeight = (lane: boolean) =>
+  `calc(100vh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""})`;
 
 /**
  * How long the shown entry may wait to get ready, holding the previous
@@ -213,6 +224,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const nextKeys = useCommandKeys("cards.next");
   const newKeys = useCommandKeys("cards.next-new");
   const maximizeKeys = useCommandKeys("cards.maximize");
+  const sharingOff = useCardSharingOff();
   const minimizeKeys = useCommandKeys("cards.minimize");
   const minimizeAllKeys = useCommandKeys("cards.minimize-all");
   const findKeys = useCommandKeys("cards.find");
@@ -397,6 +409,17 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   const view = card ? entryView(card, pastRead, facts, maximized) : undefined;
   const folded = !listing && (view?.folded ?? false);
+  // A panel asked into sight over this entry (`askPanelRoom`), as Find a task
+  // asks the Tasks panel, takes its docks back: the entry gives up what folds
+  // them, as the Show panels edge tabs do (`panelsBack`). The rails never
+  // fold for it meanwhile, or the panel would slide away and hand the focus
+  // the ask gave it to the main message.
+  const panelAskOver = useShellStore((s) => s.panelAskOver);
+  const givesRoom =
+    folded && card && view && panelAskOver === cardId
+      ? panelsBack(card, pastRead, facts, view)
+      : null;
+  const foldsRails = folded && givesRoom === null;
   // The fold is one CSS state on the document (design/styles.css): the
   // rails keep their panels and give up their width, so the measurement
   // that folded them still reads true and the pair cannot oscillate. A
@@ -409,7 +432,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     const root = document.documentElement;
     if (cardId) root.setAttribute("data-card-stack-open", "");
     else root.removeAttribute("data-card-stack-open");
-    foldRails("card", folded);
+    foldRails("card", foldsRails);
     if (maximized) root.setAttribute("data-card-maximized", "");
     else root.removeAttribute("data-card-maximized");
     return () => {
@@ -417,7 +440,30 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       root.removeAttribute("data-card-stack-open");
       root.removeAttribute("data-card-maximized");
     };
-  }, [folded, cardId, maximized]);
+  }, [foldsRails, cardId, maximized]);
+  // The ask is answered once, on a layout that measured the panel it brought
+  // out of its collapse: this render's may predate it, and `useShellLayout`
+  // has then already asked for the render that reads it. An ask over an
+  // entry that is no longer shown is let go.
+  useLayoutEffect(() => {
+    if (panelAskOver === null) return;
+    if (panelAskOver === cardId) {
+      const now = readShellLayout();
+      if (
+        now.windowWidth !== layout.windowWidth ||
+        now.left !== layout.left ||
+        now.right !== layout.right
+      )
+        return;
+      if (givesRoom?.thread) {
+        if (view?.request || view?.crewColumn)
+          setRequestColumn(view.request?.cardId ?? panelAskOver, "folded");
+        else closeThread(panelAskOver);
+      }
+      if (givesRoom?.regular) dragCard(panelAskOver, THREAD_CARD_MAX);
+    }
+    useShellStore.setState({ panelAskOver: null });
+  });
   // What focus left last, read by the maximized Tab round's guards
   // (`FocusEdge`): `relatedTarget` names no element when focus leaves a
   // frame, such as a side panel's or the card's own body, and the element
@@ -771,7 +817,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // drawing a person can still read until the stage starts its reveal.
   const heldIndex = heldPagerIndex(stage.revealed, outgoingIndex);
   const pendingPage = heldIndex !== null;
-  const unreadIndex = heldIndex ?? index;
+  const unreadIndex = newCardOrigin(conversationOn, heldIndex ?? index);
   const unread = unreadAround(shown, unreadIndex, unreadCardIds);
   const unreadEntry = shown[unreadIndex];
   const newLeft = newCardIndex(shown, unreadIndex, unreadCardIds, newPass) >= 0;
@@ -1067,9 +1113,31 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     corner: cardCornerOf("window-panel"),
     minimize: { run: closeConversation },
   };
+  // Share in the card's own menu (docs/card-links.md, "The Share panel"): an open card a person could share, or a past
+  // card, which the first mate's computer judges from its kept card as the menu opens since a past card's buttons
+  // reach the window without their effects; never another held view, and never while the administrator turned
+  // sharing off. What came in from a card's links counts beside the menu even while sharing is off, since it came
+  // in before (docs/card-links.md, "What came in from the link").
+  const shareCardId =
+    card?.pastCardId ??
+    (card !== undefined && !isHeldEntry(card) && cardShareable(card, false) ? card.id : undefined);
   const cardSize: CardSize | null = cardId
     ? {
         maximized,
+        ...(shareCardId
+          ? {
+              menu: (before) => (
+                <>
+                  <LinkInputCount key={`input-${shareCardId}`} cardId={shareCardId} />
+                  {sharingOff ? (
+                    before.length > 0 && <CardMenu items={before} />
+                  ) : (
+                    <CardShareMenu key={shareCardId} cardId={shareCardId} before={before} />
+                  )}
+                </>
+              ),
+            }
+          : {}),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
           : (card.corner ?? cardCornerOf("note")),
@@ -1368,7 +1436,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   return (
     <>
-      {folded && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
+      {foldsRails && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
         <FoldedRailTabs
           left={layout.left > 0}
           right={layout.right > 0}
@@ -1446,7 +1514,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             // Replacement bodies mount at their destination width; geometry
             // belongs only to the measured shell's height.
             transition: maximized || sizeChanged ? "none" : STAGE_LIFT_EASE,
-            ...(maximized ? { "--card-max-height": maximizedHeight(shown.length > 1) } : {}),
+            ...(maximized
+              ? { "--card-max-height": maximizedHeight(drawsLane(shown.length, viewSwitch)) }
+              : {}),
           } as CSSProperties
         }
       >
@@ -1471,7 +1541,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           nextKeys={nextKeys}
           newKeys={newKeys}
           viewSwitch={viewSwitch}
-          listing={listing || conversationOn}
+          pagerView={conversationOn ? "conversation" : listing ? "list" : "stack"}
         >
           {lines && card && !sideColumns && (
             <div ref={listRef} data-card-list-stage="" style={depth(!listing, listWidth, sliding)}>

@@ -704,3 +704,26 @@ export function pressQuitKey(pid: number): QuitKeyReading {
     { QUIT_PID: String(pid) },
   );
 }
+
+/**
+ * The PCI vendor of each display adapter Windows lists, read apart from the
+ * app: a virtual machine's display, such as Hyper-V Video, has no PCI vendor
+ * and counts as Microsoft's (1414), as Basic Render Driver does.
+ */
+export function videoAdapterVendors(): string[] {
+  const listed = execFileSync(
+    "powershell.exe",
+    [
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      "Get-CimInstance Win32_VideoController | ForEach-Object { $_.PNPDeviceID }",
+    ],
+    { encoding: "utf8" },
+  );
+  return listed
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((id) => /VEN_([0-9A-F]{4})/i.exec(id)?.[1]?.toLowerCase() ?? "1414");
+}

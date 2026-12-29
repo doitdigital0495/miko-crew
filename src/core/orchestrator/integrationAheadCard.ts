@@ -8,6 +8,7 @@ import {
   INTEGRATION_ASK_WORDS,
   integrationApprovalLabel,
 } from "@shared/integrations";
+import { placeOf } from "@shared/placeFacts";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { WHOLE_ACTION } from "../integrations/scopes";
 import { escapeCardText } from "./cardText";
@@ -95,24 +96,25 @@ export function integrationAheadCard(
 }
 
 function removes(ask: IntegrationAsk): boolean {
-  return ask.scope?.forge?.removes === true;
+  return placeOf(ask.scope)?.removes === true;
 }
 
 /**
  * What one row's yes covers: its action, then its place in the words its
- * card's task yes uses, a project or path in mono.
+ * card's task yes uses, a container or path in mono. A row whose scope declares
+ * no place names its action and the scope's own words.
  */
 function aheadLine(ask: IntegrationAsk): string {
   const text = escapeCardText;
   const scope = ask.scope;
-  const forge = scope?.forge;
+  const place = placeOf(scope);
   const label = text(ask.label ?? ask.action);
   const mono = (value: string) => `<span class="miko-mono">${text(value)}</span>`;
-  if (forge?.project && (forge.size === "changes" || forge.size === "removals"))
-    return `${label}: ${withMono((project) => m.integrationsPlaceInProject({ project }), forge.project)}`;
-  if (forge?.project && forge.size === "project")
-    return `${label}: ${text(forge.removes ? INTEGRATION_ASK_WORDS.removeProject : INTEGRATION_ASK_WORDS.changeProject)} ${mono(forge.project)}`;
-  if (forge) return `${label}: ${withMono(AHEAD_CARD_WORDS.exact, forge.path)}`;
+  if (place?.container && (place.size === "changes" || place.size === "removals"))
+    return `${label}: ${withMono((project) => m.integrationsPlaceInProject({ project }), place.container)}`;
+  if (place?.container && place.size === "container")
+    return `${label}: ${text(place.removes ? INTEGRATION_ASK_WORDS.removeProject : INTEGRATION_ASK_WORDS.changeProject)} ${mono(place.container)}`;
+  if (place) return `${label}: ${withMono(AHEAD_CARD_WORDS.exact, place.path)}`;
   if (!scope || (scope.key === WHOLE_ACTION.key && scope.words === WHOLE_ACTION.words))
     return `${label}: ${text(INTEGRATION_ASK_WORDS.taskWhole)}`;
   return `${label}: ${text(INTEGRATION_ASK_WORDS.taskFor(scope.words))}`;

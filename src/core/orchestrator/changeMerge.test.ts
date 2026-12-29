@@ -23,6 +23,7 @@ import {
   ForgeWriteError,
   type HostQueuePlace,
   type MergeAnswer,
+  unconfirmedMerge,
 } from "../forge";
 import type { MergeAuthorization } from "../storage/taskRecords";
 import type { TaskSeed } from "../tasks/seedTask";
@@ -156,6 +157,7 @@ describe("a merge under the captain's kept approval stops, sending nothing", () 
     ).toEqual({
       ok: false,
       text: "Cannot merge yet: the captain's newer words wait for the crewmate's declaration.",
+      plainSaid: { m: "settleHoldGuidance" },
       stop: "guidance",
     });
     expect(putIns()).toEqual([]);
@@ -216,6 +218,7 @@ describe("a merge request whose answer never came is read back before anything i
       ok: false,
       text: "Cannot merge: #23 was closed without merging.",
       plain: "its pull request was closed without merging",
+      plainSaid: { m: "settleHoldPullClosed" },
       stop: "closed",
     });
     expect(putIns()).toHaveLength(1);
@@ -244,6 +247,34 @@ describe("a merge request whose answer never came is read back before anything i
       problem: "could not reach GitHub: socket hang up",
       stop: "outcome",
     });
+    expect(putIns()).toHaveLength(1);
+  });
+});
+
+// Intent: outside issue #1941's follow-up for one change's merge: GitHub took the background
+// merge (202) and every read of its result failed with its 502, so the merge it took may still
+// land. It is never sent again at that version, under the captain's kept approval or on the
+// first mate's own merge, while the pull request still reads open there.
+describe("a merge GitHub took and could not confirm (#1941)", () => {
+  const unconfirmed = () =>
+    unconfirmedMerge(
+      "GitHub took the merge and its result could not be read: GitHub answered 502 to GET /repos/x/y/pulls/23/merge-async/0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90: Server Error",
+    );
+
+  it("waits on the outcome under a kept approval, sending it once", async () => {
+    const { service, forge, guard, putIns } = await approved();
+    forge.mergeAnswer = unconfirmed();
+    expect(await service.merges.merge("ab12cd34", guard())).toMatchObject({
+      ok: false,
+      stop: "outcome",
+    });
+    expect(putIns()).toHaveLength(1);
+  });
+
+  it("sends it once on a merge with no kept approval", async () => {
+    const { service, forge, putIns } = await approved();
+    forge.mergeAnswer = unconfirmed();
+    expect(await service.merges.merge("ab12cd34")).toMatchObject({ ok: false });
     expect(putIns()).toHaveLength(1);
   });
 });
@@ -286,9 +317,18 @@ describe("ChangeMerge", () => {
     await expect(service.merges.merge("ab12cd34")).resolves.toEqual({
       ok: true,
       text: "Merged #23 on GitHub. https://github.com/x/y/pull/23",
+      textSaid: {
+        m: "recordClosedMergeLineAt",
+        a: {
+          line: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+          url: "https://github.com/x/y/pull/23",
+        },
+      },
       line: "Merged #23 on GitHub",
       // The line as a fact, worded where it is shown (INF-3674, piece 3).
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      receipt: { head: "feedbeef" },
     });
     expect(forge.calls).toEqual([
       "changeFor fm/task-ab12cd34",
@@ -433,9 +473,18 @@ describe("ChangeMerge", () => {
     expect(result).toEqual({
       ok: true,
       text: "Merged #23 on GitHub. https://github.com/x/y/pull/23",
+      textSaid: {
+        m: "recordClosedMergeLineAt",
+        a: {
+          line: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+          url: "https://github.com/x/y/pull/23",
+        },
+      },
       line: "Merged #23 on GitHub",
       // The line as a fact, worded where it is shown (INF-3674, piece 3).
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      receipt: { head: "feedbeef" },
     });
     expect(forge.calls.filter((call) => call.startsWith("changeFor"))).toHaveLength(2);
   });
@@ -502,10 +551,47 @@ describe("ChangeMerge", () => {
       await expect(service.merges.merge("ab12cd34")).resolves.toEqual({
         ok: true,
         text: 'Merged "Ship it" on git.example.com.',
+        textSaid: {
+          m: "recordClosedMergeTitleOn",
+          a: { title: "Ship it", place: "git.example.com" },
+        },
         line: "Merged on git.example.com",
         lineSaid: { m: "mergedOn", a: { place: "git.example.com" } },
+        receipt: { head: "5e0b" },
       });
     });
+
+    // Intent: INF-14974, a plain Git merge the app sends records every
+    // commit its push landed, whether an approval guards it or the first
+    // mate sends it on its own, so its project file changes count as the
+    // captain's (docs/project-files.md, "Which text runs").
+    it.each([
+      { who: "an approved merge", guarded: true },
+      { who: "the first mate's own merge", guarded: false },
+    ])(
+      "puts on $who's receipt the commit the push left the default branch at and where it stood before",
+      async ({ guarded }) => {
+        const from = `${"0".repeat(39)}1`;
+        const forge = plainHost();
+        forge.putIn = async (change, headSha) => {
+          forge.calls.push(`putIn ${change.branch} ${headSha}`);
+          return { sha: headSha, from };
+        };
+        const { tasks, repos, service } = setup({ forge });
+        await insertDirectPrTask(tasks, repos);
+        await service.checkTool.checkForCrew("ab12cd34");
+        const guard: MergeGuard = {
+          head: "5e0b",
+          unattended: false,
+          beforeDispatch: () => undefined,
+        };
+
+        const merged = await service.merges.merge("ab12cd34", guarded ? guard : undefined);
+
+        expect(merged).toMatchObject({ ok: true, receipt: { head: "5e0b", sha: "5e0b", from } });
+        expect(forge.calls.at(-1)).toBe("putIn fm/task-ab12cd34 5e0b");
+      },
+    );
 
     it("says nothing was sent up yet, and takes the sent-up copy back on discard", async () => {
       const forge = plainHost();
@@ -522,6 +608,7 @@ describe("ChangeMerge", () => {
       await expect(service.merges.close("ab12cd34")).resolves.toEqual({
         ok: true,
         text: "Deleted the pushed branch on git.example.com.",
+        textSaid: { m: "recordNoteMergeDeletedPushedBranchOn", a: { place: "git.example.com" } },
       });
       expect(forge.calls.at(-1)).toBe("close fm/task-ab12cd34");
     });
@@ -536,6 +623,10 @@ describe("ChangeMerge", () => {
       await expect(service.merges.close("ab12cd34")).resolves.toEqual({
         ok: true,
         text: "Closed PR #23 on GitHub. https://github.com/x/y/pull/23",
+        textSaid: {
+          m: "recordNoteMergeClosedPrOnAt",
+          a: { changes: "#23", place: "GitHub", url: "https://github.com/x/y/pull/23" },
+        },
       });
       expect(forge.calls.at(-1)).toBe("close fm/task-ab12cd34");
       expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
@@ -859,7 +950,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(taken.text).toContain("It is not merged");
     expect(sends()).toBe(1);
     // The approval now stands on that wait: a later run reads the queue and sends nothing.
-    const handed = { handed: () => ({ answered: false, held: false }) };
+    const handed = { handed: () => ({ answered: false, held: false, removed: false }) };
     expect(await service.merges.merge("ab12cd34", guard(handed))).toMatchObject({
       ok: false,
       stop: "host-queue",
@@ -875,7 +966,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(
       await service.merges.merge(
         "ab12cd34",
-        guard({ handed: () => ({ answered: true, held: false }) }),
+        guard({ handed: () => ({ answered: true, held: false, removed: true }) }),
       ),
     ).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sends()).toBe(2);
@@ -885,13 +976,14 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       await service.merges.merge("ab12cd34", guard({ ...handed, unattended: false })),
     ).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sends()).toBe(3);
-    // GitHub merged it between the read of its checks and the read of its queue.
+    // GitHub merged it between the read of its checks and the read of its
+    // queue: the queue's merge of the version handed over is the app's own,
+    // not one found made (INF-15371).
     forge.queued = false;
     forge.merged = true;
-    expect(await service.merges.merge("ab12cd34", guard(handed))).toMatchObject({
-      ok: true,
-      receipt: { head: "feedbeef", sha: "squash01", already: true },
-    });
+    const merged = await service.merges.merge("ab12cd34", guard(handed));
+    expect(merged).toMatchObject({ ok: true, receipt: { head: "feedbeef", sha: "squash01" } });
+    expect(merged.receipt?.already).toBeUndefined();
     expect(sends()).toBe(3);
   });
 
@@ -904,7 +996,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     const taken = await service.merges.merge("ab12cd34", guard());
     expect(taken).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sent()).toEqual(["autoMerge feedbeef"]);
-    const handed = { handed: () => ({ answered: false, held: false }) };
+    const handed = { handed: () => ({ answered: false, held: false, removed: false }) };
     for (const where of [
       { queued: true, armed: "own" },
       { queued: false, armed: "own" },
@@ -929,7 +1021,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     const sent = () => forge.calls.filter((call) => call.startsWith("autoMerge ")).length;
     await service.merges.merge("ab12cd34", guard());
     const handed = (answered: boolean, held = false) => ({
-      handed: () => ({ answered, held }),
+      handed: () => ({ answered, held, removed: false }),
     });
 
     forge.where = { queued: false, out: "host" };
@@ -1030,7 +1122,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
   it("sends nothing for a version that needs a rebase, even after its removal was answered", async () => {
     const { service, forge, guard } = await pinned(new AutoMergeBranchForge());
     await service.merges.merge("ab12cd34", guard());
-    const answered = { handed: () => ({ answered: true, held: false }) };
+    const answered = { handed: () => ({ answered: true, held: false, removed: false }) };
     forge.where = { queued: false, out: "host" };
     forge.states = ["success", "failure"];
     expect(await service.merges.merge("ab12cd34", guard(answered))).toMatchObject({
@@ -1237,10 +1329,10 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       }
     };
     const merged = await service.merges.merge("ab12cd34", guard());
-    expect(merged).toMatchObject({
-      ok: true,
-      receipt: { head: "feedbeef", sha: "squash01", already: true },
-    });
+    // Merged at the version the app sent, the merge is the app's own, not one
+    // found made (INF-15296).
+    expect(merged).toMatchObject({ ok: true, receipt: { head: "feedbeef", sha: "squash01" } });
+    expect(merged.receipt?.already).toBeUndefined();
     expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
   });
 

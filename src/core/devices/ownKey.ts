@@ -1,13 +1,6 @@
 import { spawn } from "node:child_process";
-import {
-  chmodSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-} from "node:fs";
+import { existsSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { chmod, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { hostEnv } from "../hostEnv";
@@ -114,14 +107,14 @@ export function readOwnKey(dir: string): OwnKey | null {
 export async function makeOwnKey(dir: string): Promise<OwnKey> {
   const kept = readOwnKey(dir);
   if (kept) return kept;
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const fresh = mkdtempSync(join(dir, `.${OWN_KEY_FOLDER}-`));
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  const fresh = await mkdtemp(join(dir, `.${OWN_KEY_FOLDER}-`));
   try {
-    chmodSync(fresh, 0o700);
+    await chmod(fresh, 0o700);
     const made = await keygen(join(fresh, PRIVATE_FILE));
     if (made !== 0) throw new Error("Miko Crew could not make its own SSH key.");
-    chmodSync(join(fresh, PRIVATE_FILE), 0o600);
-    chmodSync(join(fresh, PUBLIC_FILE), 0o600);
+    await chmod(join(fresh, PRIVATE_FILE), 0o600);
+    await chmod(join(fresh, PUBLIC_FILE), 0o600);
     const folder = join(dir, OWN_KEY_FOLDER);
     // Another add made one meanwhile: that one stays.
     const raced = readOwnKey(dir);
@@ -132,7 +125,7 @@ export async function makeOwnKey(dir: string): Promise<OwnKey> {
     if (!key) throw new Error("Miko Crew could not make its own SSH key.");
     return key;
   } finally {
-    rmSync(fresh, { recursive: true, force: true });
+    await rm(fresh, { recursive: true, force: true });
   }
 }
 

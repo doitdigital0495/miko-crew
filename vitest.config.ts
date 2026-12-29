@@ -2,13 +2,21 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { defineConfig, mergeConfig, type ViteUserConfig } from "vitest/config";
 import { PROBE_FILES } from "./scripts/affected-probes.ts";
 import { writeCompiledMessages } from "./scripts/generate-messages.ts";
-import { inMemoryWorkers, integrationWorkers, jobCores, jobMemory } from "./scripts/job-cores.ts";
+import {
+  inMemoryWorkers,
+  integrationWorkers,
+  jobCores,
+  jobMemory,
+  TEST_PROCESS_MEMORY_BYTES,
+} from "./scripts/job-cores.ts";
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
+import { axiProcessRunBundle } from "./tests/helpers/axiProcessRunBundle.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
+import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
 import TimeBalancedSequencer from "./tests/helpers/timeBalancedSequencer.ts";
 
 /**
@@ -45,9 +53,52 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Stand in for a Node module that a module between them and the code under
+  // test uses, which another file may have loaded first with the real one.
+  "src/core/browser/taskBrowsers.downloadWait.test.ts",
+  "src/core/personal/compiler.test.ts",
+  "src/core/personal/personalExtensions.lostEvent.test.ts",
+  "src/core/pi/customApiFileSource.test.ts",
+  // Turn on a held upstream behavior, which ships switched off.
+  "src/core/call/voiceCardActs.bounded.test.ts",
+  "src/core/helper/toolCallbacks.window.test.ts",
+  "src/core/call/voiceCardPress.test.ts",
+  "src/core/call/voiceHeldPress.test.ts",
+  "src/core/orchestrator/cardActions.voice.test.ts",
+  "src/core/decisions/decisionModel.test.ts",
+  "src/core/connection/homeUpdateAsks.test.ts",
+  "src/core/orchestrator/mergeDirections.radar.test.ts",
+  "src/core/orchestrator/mergeDirections.readAhead.test.ts",
+  "src/core/orchestrator/mergeDirections.readingStop.test.ts",
+  "src/core/orchestrator/mergeDirections.rebuild.test.ts",
+  "src/core/orchestrator/mergeDirections.recheck.test.ts",
+  "src/core/orchestrator/mergeDirections.startSet.test.ts",
+  "src/core/orchestrator/crewmateCards.mergeCard.test.ts",
+  "src/core/orchestrator/mergeQuestionReads.test.ts",
+  "src/core/orchestrator/spawnMerging.bounded.test.ts",
+  "src/core/orchestrator/crewmateCards.heldNote.test.ts",
+  "src/core/orchestrator/mergeDirections.directionsChanged.test.ts",
+  "src/core/orchestrator/mergeDirections.start.test.ts",
+  // Turn on app merges counting as approval, which ships switched off.
+  "src/core/projectFiles/captainMerges.test.ts",
+  // Turn on app merges counting as approval, which ships switched off.
+  "src/core/storage/mergeReceipt.test.ts",
+  // Turn on the wider deletion of outside content, which ships switched off.
+  "src/core/homeMove/outsideWordsSetAside.test.ts",
+  "src/core/homeMove/setAsidePanels.bounded.test.ts",
+  "src/core/homeMove/setAsideRecords.bounded.test.ts",
+  "src/core/integrations/leftCopies.bounded.test.ts",
+  "src/core/integrations/outsideDataPieces.bounded.test.ts",
+  "src/core/integrations/savedOutsideFiles.bounded.test.ts",
+  "src/core/personal/panelLeftovers.bounded.test.ts",
+  "src/core/storage/outsideDataAgain.bounded.test.ts",
+  "src/core/storage/outsideDataScrub.test.ts",
   // These fixtures replace the compiled release source and must not leak it to other tests.
   "src/core/update/updateChecker.test.ts",
   "tests/download-source-fallback.test.ts",
+  // Shows a virtual machine's bridge address by mocking node:os, which a
+  // shared worker may already hold through addresses.ts's other importers.
+  "src/core/connection/connection.keepLinks.test.ts",
   // Sets Node's process-wide TLS key exchange default.
   "src/main/hybridKeyExchange.test.ts",
   "src/core/selfSource/resolveAsync.test.ts",
@@ -57,9 +108,34 @@ const isolatedUnit = [
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/placed/placedLedger.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  "src/core/forge/signInStore.test.ts",
+  "src/core/standby/wal.test.ts",
+  // Names the files a read opens on and off the main thread by autospying node:fs
+  // and node:fs/promises, whose spies stay on Node's own fs objects.
+  "src/core/tasks/crewTranscript.readAhead.test.ts",
+  // Holds one folder's read by autospying node:fs/promises, whose spies stay on Node's own fs objects.
+  "src/core/workspace/heldReads.test.ts",
+  // Autospies node:fs, whose spies stay on Node's own fs objects for the rest
+  // of a shared worker and leave its read streams unopened (tests/helpers/pureProject.ts).
+  "src/core/integrations/savedOutsideData.test.ts",
+  // Reads as Windows by mocking ../platform, which a shared worker may
+  // already hold through another file's import.
+  "src/core/claude/claudeCli.windowsHome.test.ts",
+  // Runs as Windows with its saved Path stood in for by mocking ./platform and
+  // ./windowsSavedPath, which a shared worker may already hold through hostEnv.
+  "src/core/hostEnv.windowsSavedPath.test.ts",
+  // Counts the resolver's walks by mocking ../claude/claudeTranscript, which a
+  // shared worker may already hold through the resolver's other importers.
+  "src/core/observe/transcriptSource.test.ts",
   // Stands in for a runtime without ML-KEM by mocking node:crypto, which a
   // shared worker may already hold through another file's import.
   "src/core/standby/noKem.test.ts",
+  // Draws change ids in falling order by mocking node:crypto, which a shared
+  // worker may already hold through another file's import.
+  "src/core/storage/changeStore.ownFirst.test.ts",
+  // Stands in for node:fs and node:net under the display claim, which a shared worker may already
+  // hold with the computer's own /tmp through work.test.ts's import.
+  "src/main/ownDisplay.bounded.test.ts",
   // Stands in for a sandbox probe that passes by mocking node:child_process,
   // which a shared worker may already hold through packageCopy's other importers.
   "src/core/helper/packageCopy.test.ts",
@@ -78,8 +154,23 @@ const isolatedUnit = [
   // file's import of windowsTask or joinedHome.
   "src/core/helper/windowsTask.test.ts",
   "src/core/helper/workRecordHeld.test.ts",
+  "src/main/view/viewRecordHeld.test.ts",
+  // The administrator handshake mocks runSsh, which other device tests use for real.
+  "src/main/view/adminSteps.test.ts",
   // Writes half a step-log line and fails, as on a full disk, by mocking node:fs.
   "src/core/homeMove/handOverJournal.test.ts",
+  // Holds a memory reading's append by mocking node:fs/promises, which a
+  // shared worker may already hold through the freeze recorder's importers.
+  "src/core/freeze/memoryRecorder.stop.test.ts",
+  // Holds and refuses the heavy-run journal's writes by mocking node:fs/promises,
+  // which a shared worker may already hold through loadLine.ts's other importers.
+  "src/core/placed/loadJournal.bounded.test.ts",
+  // Holds each kept answer's sync to disk by mocking node:fs/promises, which a shared
+  // worker may already hold through appendLog.ts's other importers.
+  "src/core/placed/placedLedger.test.ts",
+  // Holds each file call of a place's save by mocking node:fs/promises, which a shared
+  // worker may already hold through awayFile.ts's other importers.
+  "src/core/placed/placedLedger.place.bounded.test.ts",
   // Builds every catalog line's request from any value by mocking ../pi/appTools,
   // which a shared worker may already hold, or would leak to panelChange.test.ts.
   "src/core/personal/panelChange.place.test.ts",
@@ -99,6 +190,7 @@ const isolatedUnit = [
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeClientTools.test.ts",
   // Importing the Claude SDK writes a process environment variable.
+  "src/core/claude/claudeDisconnect.test.ts",
   "src/core/claude/claudeFolderMove.test.ts",
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeFileEvents.test.ts",
@@ -110,11 +202,17 @@ const isolatedUnit = [
   "src/core/claude/claudeSession.record.test.ts",
   "src/core/claude/claudeSession.test.ts",
   "src/core/claude/claudeStoreLease.test.ts",
+  // Reads as Windows by mocking ../platform, which a shared worker may
+  // already hold through another file's import.
+  "src/core/claude/claudeQuota.windowsHome.test.ts",
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeToolValidation.test.ts",
   // Reads which Claude Code plugins are on through the Claude SDK's reader.
   "src/core/pi/codingSession.projectResources.test.ts",
   "tests/crewmate-fixed-context.test.ts",
+  // Counts the crew groups' starts by mocking ../src/core/crewGroups, and runs
+  // the journey runner's setup, which writes the process environment.
+  "tests/e2e-worker-crew-groups.test.ts",
   // Its artifact-expiry fixture pins Date.now while real HTTP timers keep running.
   "src/core/forge/providers/gitlab/workflows.test.ts",
   "src/core/helper/sessionHost.test.ts",
@@ -144,6 +242,7 @@ const isolatedUnit = [
   "src/core/orchestrator/localOrchestrator.test.ts",
   // The multi-account seat fixture loads the Claude SDK, which writes a process environment variable.
   "src/core/orchestrator/firstmateCardAuthor.test.ts",
+  "src/core/orchestrator/firstmateAgent.lateTurn.test.ts",
   // Both mock the allowance HTTP client (`src/core/quota/http`).
   "src/core/orchestrator/firstmateSpentAttempt.test.ts",
   "src/core/quota/homeQuota.test.ts",
@@ -165,13 +264,18 @@ const isolatedUnit = [
   // a fresh one, or a later file's stores outlive its scratch cleanup.
   "src/core/pi/customApiAccounts.test.ts",
   "src/core/pi/customApiAccountsContext.test.ts",
+  "src/core/pi/customApiCallIdSession.test.ts",
+  "src/core/pi/customApiChatCache.test.ts",
+  "src/core/orchestrator/crewTurns.smallWindow.test.ts",
   "src/core/pi/customApiFileAccounts.test.ts",
   "src/core/pi/customApiHomeAccounts.test.ts",
   "src/core/pi/customApiHomeChecks.test.ts",
   "src/core/pi/customApiListedReasoningOwner.test.ts",
+  "src/core/pi/customApiMixedStrictTools.test.ts",
   "src/core/pi/customApiParallelChecks.test.ts",
   "src/core/pi/customApiRefusedProfileOwner.test.ts",
   "src/core/pi/customApiThinkingReplaySession.test.ts",
+  "src/core/pi/customApiUsageFacts.test.ts",
   "src/core/pi/customApiCompactedThinking.test.ts",
   "src/core/pi/customApiPolicy.test.ts",
   "src/core/pi/customApiProtocol.test.ts",
@@ -226,6 +330,8 @@ const isolatedUnit = [
   "src/renderer/src/cards/taskLinks.test.ts",
   // Its useCrewBoard mock must reach CrewSummary, which other files load unmocked.
   "src/renderer/src/design/core/TaskFacts.test.tsx",
+  // Its projectFocus mock must reach overlayStart.ts and the store, which other files load unmocked.
+  "src/renderer/src/overlay/overlayStart.test.ts",
   // Its frameFocus mock must reach panelActions, which the built-in panels load unmocked.
   "src/renderer/src/plugins/panelActions.test.ts",
   "src/renderer/src/plugins/panelCards.test.ts",
@@ -255,10 +361,10 @@ const isolatedUnit = [
   // Its Photos readiness checks replace child_process.spawn with an owned stream.
   "tests/phone-photos.test.ts",
   "tests/phone-logs.test.ts",
-  // It loads electron-builder's file matcher, whose builder-util installs
-  // source-map-support for the whole process; every later stack in a shared
-  // worker then names compiled lines, and the statement census names the wrong
-  // source line.
+  // Each loads electron-builder code (its config loader and file matchers,
+  // its icon converter) whose builder-util installs source-map-support for the
+  // whole process; every later stack in a shared worker then names compiled
+  // lines, and the statement census names the wrong source line.
   "tests/linux-native-modules.test.ts",
   // Each loads builder-util the same way.
   "tests/app-icon.test.ts",
@@ -273,6 +379,8 @@ const isolatedUnit = [
   "tests/before-after-pictures-eval.test.ts",
   // It loads the Claude SDK through the eval runner's Claude session factory.
   "tests/tool-arm-eval.test.ts",
+  // It loads the Claude SDK through claudeAuth.ts, which reads the account folder record it seeds.
+  "tests/bench-crew-login.test.ts",
   // It loads the Claude SDK through the next-call fork's live driver.
   "tests/next-call-eval.test.ts",
   // It loads the Claude SDK through claudeCrewmateTools, whose import sets an environment variable.
@@ -292,6 +400,10 @@ const isolatedUnit = [
   "src/core/orchestrator/firstmateRunout.test.ts",
   // Its containerFiles mock must reach taskTemp, which taskTemp.test.ts loads unmocked.
   "src/core/tasks/taskTemp.containers.test.ts",
+  // Each loads the Claude SDK through the first mate's harness.
+  "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
+  "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
+  "src/core/orchestrator/firstmateOwnTurns.bounded.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but
@@ -306,7 +418,13 @@ const withPrograms = integrationWorkers({
   memoryBytes: jobMemory(),
 });
 
-export default defineConfig({
+// What every project runs with. Each project below is merged with it here
+// rather than naming `extends: true`, for which Vitest runs this whole file
+// again for each project, the catalogs' compile above included.
+const shared: ViteUserConfig = {
+  // The command process, built once per run outside every worker, for the
+  // files that fork it (tests/helpers/axiProcessRunBundle.ts).
+  plugins: [axiProcessRunBundle()],
   resolve: {
     alias: {
       "@core": resolve(__dirname, "src/core"),
@@ -334,9 +452,29 @@ export default defineConfig({
     // finishing (docs/testing.md, "Every test makes an assertion"). Only the
     // config file reaches the projects: a command-line flag does not.
     expect: { requireAssertions: true },
-    projects: [
+    // A worker the in-memory cohorts share across files (`isolate: false`) is
+    // replaced before its next file once its resident memory passes the share
+    // inMemoryWorkers counts it by, so the workers stay within the job's memory
+    // however many files each runs. Published Vitest reads this limit only for
+    // its vm pools; patches/vitest@4.1.12.patch holds the forks pool to it too.
+    vmMemoryLimit: TEST_PROCESS_MEMORY_BYTES,
+    // The frame stylesheet imports the design tokens as text (`?raw`);
+    // vitest otherwise blanks every .css module, query or not.
+    css: true,
+    // --shard gives each group about the same measured time, not the same count of files.
+    sequence: { sequencer: TimeBalancedSequencer },
+  },
+};
+
+const withShared = (projects: ViteUserConfig[]) =>
+  projects.map((project) => mergeConfig(shared, project));
+
+export default defineConfig({
+  ...shared,
+  test: {
+    ...shared.test,
+    projects: withShared([
       {
-        extends: true,
         test: {
           name: "pure",
           maxWorkers: inMemory,
@@ -349,11 +487,11 @@ export default defineConfig({
             "./tests/helpers/pureProject.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/readRecorder.ts",
           ],
         },
       },
       {
-        extends: true,
         test: {
           name: "unit",
           maxWorkers: inMemory,
@@ -368,11 +506,11 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/readRecorder.ts",
           ],
         },
       },
       {
-        extends: true,
         test: {
           name: "unit-isolated",
           maxWorkers: inMemory,
@@ -385,11 +523,11 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/readRecorder.ts",
           ],
         },
       },
       {
-        extends: true,
         test: {
           name: "integration",
           // The fence also exempts shared process fixtures; they are helpers,
@@ -405,6 +543,7 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/axiProcessRunSetup.ts",
           ],
           // After the in-memory cohorts finish, so the suite is not its own
           // load generator. Each file states its own budget; the default stays 5 s.
@@ -419,8 +558,9 @@ export default defineConfig({
         // starts from a fresh page, as each journey was a fresh app: a
         // session runs its files in one page, so its setup clears what an
         // earlier file kept (tests/browser/freshPage.ts).
-        extends: true,
-        plugins: [react()],
+        // Every library the page imports is in Vite's saved bundle before the
+        // first test, so Vite never reloads a page in the middle of one.
+        plugins: [react(), browserLibraries()],
         test: {
           name: "browser",
           include: ["tests/browser/**/*.test.{ts,tsx}"],
@@ -431,7 +571,6 @@ export default defineConfig({
           // and the command process's load clock, on which Playwright counts
           // a user event's limit (tests/helpers/browserCommandClock.ts).
           globalSetup: [
-            "./tests/helpers/vitestGlobalSetup.ts",
             "./tests/helpers/browserCommandClock.ts",
             "./tests/helpers/browserFreshHome.ts",
           ],
@@ -471,7 +610,6 @@ export default defineConfig({
         },
       },
       {
-        extends: true,
         test: {
           name: "probe",
           include: [...PROBE_FILES],
@@ -483,6 +621,7 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/axiProcessRunSetup.ts",
           ],
           // Linux probes spawn CPU-heavy programs of their own. A memory-based
           // worker cap still lets these programs compete with the archive CLI
@@ -491,10 +630,7 @@ export default defineConfig({
           sequence: { groupOrder: 2 },
         },
       },
-    ],
-    // The frame stylesheet imports the design tokens as text (`?raw`);
-    // vitest otherwise blanks every .css module, query or not.
-    css: true,
+    ]),
     // A run that names a file also writes each test file's time there, as the
     // record scripts/shard-timings.ts balances the unit groups by. Naming
     // reporters drops the GitHub one Vitest adds on its own inside GitHub
@@ -509,7 +645,5 @@ export default defineConfig({
           ],
         }
       : {}),
-    // --shard gives each group about the same measured time, not the same count of files.
-    sequence: { sequencer: TimeBalancedSequencer },
   },
 });

@@ -239,6 +239,7 @@ function shapeOf(dialect: ApiDialect, call: ForgeCall) {
     return apiShapeOf(call.method, call.path, Buffer.byteLength(call.body ?? ""), {
       encodedSlash: dialect === "gitlab",
       scope: "",
+      example: dialect === "gitlab" ? "/projects/1/issues" : "/repos/owner/repo/issues",
     });
   } catch (caught) {
     if (caught instanceof ForgeError) return { refused: caught.message.trim() };

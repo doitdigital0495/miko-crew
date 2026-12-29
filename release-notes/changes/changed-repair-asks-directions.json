@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "changed-repair-asks-directions",
+      "reason": "Miko Crew holds this off: the app merges nothing from a standing direction, so a merge takes the person's click, their words or the merge setting."
+    }
+  ]
+}

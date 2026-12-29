@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "4467a90431a8b51d"
-  "#when-a-new-version-is-out":
-    "60c47aa26b5e9584"
-  "#a-mac-copy-from-the-downloads-page":
-    "8bce4d8078600ce1"
-  "#a-mac-copy-from-homebrew":
-    "01543bf8dff334d3"
-  "#linux":
-    "75bb3bfdfc7007aa"
-  "#windows":
-    "98fb1f93516bb77f"
-  "#stable-or-alpha":
-    "0f0cd436ad84740e"
-  "#your-other-computers-and-your-phone":
-    "77bb816f1c0af595"
-  "#remove-miko-crew":
-    "a9f6e33831a98126"
-  "#what-deletes-your-saved-work":
-    "f88a164f3e32925d"
-  "#reset-miko-crew":
-    "80958896b036b1c1"
 title: Cập nhật và gỡ bỏ Miko Crew
 description: Cách từng kiểu cài đặt nhận phiên bản ổn định mới, và cách gỡ bỏ Miko Crew mà vẫn giữ công việc đã lưu của bạn.
 ---
@@ -117,13 +94,14 @@ Khi máy không thể tự cập nhật, chẳng hạn khi bản cập nhật h�
 Một máy tính Ubuntu hoặc Fedora có bản cập nhật cài đặt không cần mật khẩu, như trong phần Linux ở trên, sẽ tự cập nhật.
 Cho đến khi máy được cập nhật, một tác vụ cần phiên bản mới hơn ở đó sẽ chờ: tác vụ vẫn mở, Hoạt động báo một lần rằng nó chờ máy tính đó cập nhật, và nó tự tiếp tục khi máy đã cập nhật.
 Trong Cài đặt → **Thiết bị**, một máy tính đang ở phiên bản khác sẽ hiển thị **Khớp** trên hàng của nó.
-Hãy nhấn nút đó để đưa máy tính kia về phiên bản của máy tính này, dù phiên bản đó mới hơn hay cũ hơn.
+Hãy nhấn nút đó để đưa máy tính kia về phiên bản của máy tính nơi thuyền phó của bạn sống, dù phiên bản đó mới hơn hay cũ hơn.
 
 Ứng dụng đang mở trên một máy tính điều khiển thuyền phó của bạn cũng theo cùng phiên bản.
 Khi ứng dụng cũ hơn, nó tự nhận phiên bản đó, và khởi chạy lại trên phiên bản mới khi không còn ai dùng nó tại đó.
 Hàng của nó trong Cài đặt → **Thiết bị** cho biết tiến độ, và **Cập nhật ứng dụng** nhận phiên bản đó ngay.
 Những chữ đã gõ tại đó mà chưa gửi sẽ giữ việc khởi động lại cho đến khi được gửi hoặc xóa.
 Bản cài từ Homebrew chạy lệnh nâng cấp của Homebrew ngay khi Homebrew có phiên bản đó, còn AppImage thay tệp của nó.
+Trên máy tính Windows, từ lần cập nhật đầu tiên, công việc giữ một bản Miko Crew riêng, tách khỏi ứng dụng đã cài; sau đó ứng dụng ở đó chạy trình cài đặt, và công việc ấy vẫn tiếp tục chạy.
 Khi ứng dụng đó không thể tự cập nhật, chẳng hạn bản cài từ gói .deb hoặc .rpm, vốn hỏi mật khẩu, hàng của nó và một thẻ sẽ cho biết cần làm gì tại đó.
 
 Từ một máy tính điều khiển thuyền phó của bạn, bạn cũng có thể cập nhật máy tính nơi thuyền phó của bạn ở.
@@ -137,7 +115,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone v
 ## Gỡ bỏ Miko Crew {#remove-miko-crew}
 
 Gỡ bỏ ứng dụng vẫn để nguyên công việc đã lưu của bạn, nên khi cài lại Miko Crew, bạn sẽ tiếp tục từ chỗ đã dừng.
-Nếu máy tính này chạy công việc cho một máy khác, hãy nhấn **Rời khỏi** trong Cài đặt → **Thiết bị** trước.
+Nếu máy tính bạn đang gỡ Miko Crew chạy công việc cho một máy khác, hãy nhấn **Rời khỏi** trong Cài đặt → **Thiết bị** trước.
 
 - **Bản cho Mac tải từ trang tải xuống**: thoát Miko Crew và chuyển ứng dụng từ Ứng dụng vào Thùng rác.
 - **Bản cho Mac cài bằng Homebrew**: chạy `brew uninstall --cask infinitary` trong Terminal.
@@ -163,8 +141,8 @@ Xem [Một máy tính xuất hiện hai lần](/vi/troubleshooting/#a-computer-i
 
 ## Đặt lại Miko Crew {#reset-miko-crew}
 
-**Đặt lại Miko Crew**, một hàng trong Cài đặt → **Chung**, đưa Miko Crew trên máy tính này về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
-Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính này, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
+**Đặt lại Miko Crew**, một hàng trong Cài đặt → **Chung**, đưa Miko Crew trên máy tính bạn đang dùng về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
+Thao tác này xóa mọi thứ Miko Crew giữ trên máy tính đó, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
 Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 Để chỉ xóa tác vụ, hãy dùng **Xóa sạch dữ liệu tác vụ**, hàng nằm ngay trên.
 

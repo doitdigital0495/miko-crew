@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "windows-update-check-active-mark",
+      "reason": "Miko Crew holds this off: a Windows copy sends no mark."
+    }
+  ]
+}

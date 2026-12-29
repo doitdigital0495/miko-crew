@@ -18,8 +18,8 @@ Words such as inbox, theme or spending find the setting even where its name lack
 <img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="Command search after typing inbox: a Settings group lists Miko Crew command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
 <img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="Command search after typing inbox: a Settings group lists Miko Crew command, with Integrations, its section, on the line below. A window command whose words hold inbox is listed above it." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Miko Crew rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Settings open on General: the sections down the left, from General to Devices with Observe below them, and the Start at login, Show in dock, notification, Dictation, Your panels, Keep a closed task's working files, Purge task data and Reset Miko Crew rows. A Find a setting field sits above the sections, and the Crew actions row sits below the notification row." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Settings open on General: the sections down the left in three groups, from General to Observe, with a Find a setting field above them, and General's settings in short lines beside them." width="1280" height="920" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Settings open on General: the sections down the left in three groups, from General to Observe, with a Find a setting field above them, and General's settings in short lines beside them." width="1280" height="920" />
 
 ## The sections
 
@@ -36,16 +36,23 @@ Words such as inbox, theme or spending find the setting even where its name lack
 | **Automation** | Prompts that run on a schedule or when something happens, and jobs kept running | [Automation](/automation/) |
 | **Integrations** | Your GitHub, GitLab and Bitbucket sign-ins, services you connect such as Google, and what each may do without asking you | [Integrations](/integrations/) |
 | **Secrets** | Values your crew uses but never sees, and the sites you signed in to in a task's browser | [Secrets](/secrets/) |
-| **Devices** | Your other computers and phones, and how they find this computer | [Your other computers](/your-other-computers/), [iPhone and iPad](/iphone-and-ipad/) |
+| **Devices** | Your other computers and phones, and how they find the computer where your first mate lives | [Your other computers](/your-other-computers/), [iPhone and iPad](/iphone-and-ipad/) |
+| **Community** | The project on GitHub | [Below](#community) |
 
 On a computer that controls your first mate from elsewhere, Appearance, Keyboard and Panels belong to that computer, and the other sections to the computer where your first mate lives.
 See [Your other computers](/your-other-computers/).
 
 ## General
 
-- **Start at login** opens Miko Crew when you sign in to your computer.
+- **Start at login** starts your first mate when you sign in to the computer where it lives.
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
+  Miko Crew's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
+- **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
+  Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
+  ⌥⌘S (Ctrl+Alt+S on Linux and Windows) turns the switch on or off.
+  Pictures stay as drawn, and nothing your first mate and crew read changes.
+  Notifications, and the Touch ID, password or Windows Hello prompts, say [hidden email address] and the like in their place.
 - **Hooks** runs your own Claude Code hooks before and after each crewmate call, on Claude, Pi and Antigravity models alike.
   It is off at first; turned on, it lists each hook from your Claude Code user settings, your projects' `.claude` settings and the ones you add there, with its exact command and the files it runs.
   None runs until you press its **Turn on**, and a hook can stop a call or fail its result.
@@ -69,22 +76,20 @@ See [Your other computers](/your-other-computers/).
 - **Purge task data** removes every task, with its working copy, its notes, its cards and its kept working files, and the knowledge your crew recorded.
   Your projects, sign-ins and settings stay.
   Press **Purge**, then **Confirm purge**.
-- **Reset Miko Crew** takes Miko Crew on this computer back to how it was just installed.
-  It deletes everything Miko Crew keeps here, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
+- **Reset Miko Crew** takes Miko Crew on the computer you are using back to how it was just installed, and on a computer that controls your first mate, the computer where your first mate lives too.
+  It deletes everything Miko Crew keeps there, including tasks, sign-ins, Secrets, settings and paired devices, while projects in your own folders keep every file and commit.
   Press **Reset**, then **Reset Miko Crew**, and confirm it is you the way your computer asks.
   See [Reset Miko Crew](/update-and-remove/#reset-miko-crew).
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
-  **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **General** has it too.
+  **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Miko Crew says whether you are up to date, with a button such as **Check for updates**.
+  On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.
   See [Update and remove Miko Crew](/update-and-remove/).
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
 Nothing there can be changed in the app; see [Manage Miko Crew in your organization](/manage-in-your-organization/).
-
-On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
-On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
 
 ## Appearance
 
@@ -93,14 +98,15 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
   You can still resize each card.
 - **Keep cards maximized** keeps every card maximized after you maximize one, until you restore one.
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
-- **Crew labels** chooses what each crewmate's label in the crew animation shows: **Model**, the default, **Task key**, **Short title**, a few words naming its task, or **Off**.
+- **Crew labels** chooses what each crewmate's label in the crew animation shows: **Model**, **Task key**, **Short title**, the default, which names its task in a few words, or **Off**.
   Labels show while one orbit holds 12 crew or fewer, and pointing at a crewmate still opens its summary.
-- **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
-  It is off by default, and shows while you have two projects or more.
-  Command search and your first mate can switch it too.
+- **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.
+  It is set on this computer only, so your other computers and phones keep their own choice.
+  It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.
 - **Window wash**, on a Mac, sets how much of the theme color covers the blurred background.
   40% is the default, which keeps words readable over a bright desktop.
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.
+  The row shows a few of them; press **Show all 15 themes** for the rest.
   A pick recolors the window, its cards and its panels at once, and the arrow keys move between the choices.
   To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Miko Crew keeps every color easy to read.
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
@@ -121,7 +127,7 @@ Each offers Miko Crew's own font, **This computer's font**, or one of your **Ins
 
 **Language** sets the words Miko Crew shows, and the language your first mate and crew write to you in.
 English is the default.
-The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, and Russian, each named in its own language.
+The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, Russian, Polish, and Czech, each named in its own language.
 Some parts of Miko Crew still show English.
 
 ### Sound
@@ -157,3 +163,11 @@ A runbook is written guidance your first mate and crew follow for a kind of work
 
 [What you can ask for](/what-you-can-ask-for/) shows some of the work built-in runbooks guide, such as lessons and small projects for fun.
 See [Runbooks](/runbooks/).
+
+## Community
+
+Community has the project's page on GitHub.
+Its button opens the page in your browser.
+
+- **Miko Crew on GitHub** opens the project's page, where you can star it yourself.
+  Miko Crew never stars anything for you.

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "integration-ask-first-asks-once",
+      "reason": "Miko Crew holds this off: under Ask first and Automatic review the action gate still reads an integrations command first."
+    }
+  ]
+}

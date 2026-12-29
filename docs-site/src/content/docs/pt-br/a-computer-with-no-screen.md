@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "1eab4abce4dbb0d5"
-  "#what-you-need":
-    "8a4ec5806dbd47cf"
-  "#1-install-miko-crew":
-    "937ecafc7e22e138"
-  "#2-start-it":
-    "f7fd95cbba35a988"
-  "#3-let-your-other-computer-in":
-    "bdd5e363563f9d38"
-  "#4-make-a-link":
-    "12446cf254b63911"
-  "#5-join-from-your-other-computer":
-    "a4d710db84eab6a7"
-  "#6-connect-a-subscription":
-    "303332e2e33e7a8c"
-  "#if-your-other-computer-already-has-a-first-mate":
-    "41015fc5fef7876c"
-  "#update-it":
-    "fd638df3f68f6b61"
-  "#stop-it":
-    "9c9f3a2f0e88f3e6"
-  "#when-something-goes-wrong":
-    "42d6c23ccb892030"
 title: Um computador sem tela
 description: Inicie o Miko Crew por um comando em um servidor Linux ou outro computador em que ninguém se senta, para que seu imediato more lá, e controle-o do seu Mac, computador Linux ou PC com Windows.
 ---
@@ -40,6 +15,11 @@ São quatro passos no computador sem tela e depois dois no seu outro computador:
 4. Criar um link.
 5. Colar o link no Miko Crew do seu outro computador.
 6. Conectar uma assinatura a partir do seu outro computador.
+
+O Miko Crew também pode fazer essa configuração por você.
+Na primeira abertura dele no seu outro computador, escolha **Outro computador** e digite o endereço que você usa com SSH para o computador sem tela, como `you@vps`.
+Veja [Configurar em outro computador](/pt-br/first-launch/#set-it-up-on-another-computer).
+Esta página faz a mesma configuração à mão, com comandos.
 
 ## Do que você precisa {#what-you-need}
 
@@ -126,14 +106,16 @@ Execute o comando de novo para ter um novo.
 ## 5. Entrar a partir do seu outro computador {#5-join-from-your-other-computer}
 
 1. Abra o Miko Crew no seu outro computador pela primeira vez.
-2. Escolha **Colar o link dele**, cole o link e pressione **Continuar**.
-3. O Miko Crew pergunta uma vez se você quer controlar seu imediato de lá.
+   Seu imediato pergunta onde ele deve morar.
+2. Escolha **Um que já está rodando**.
+3. Escolha **Colar o link dele**, cole o link e pressione **Continuar**.
+4. O Miko Crew pergunta uma vez se você quer controlar seu imediato de lá.
    Pressione **Controlar daqui**.
 
 Seu outro computador agora mostra seu imediato.
 Os cartões, as tarefas e a conversa dele ficam no computador sem tela.
 
-Em vez de um link, você pode escolher **Entrar pelo endereço** e digitar o endereço que você usa para fazer login naquele computador por SSH, como `you@vps`.
+Em vez de um link, você pode escolher **Entrar pelo endereço**, também em **Um que já está rodando**, e digitar o endereço que você usa para fazer login naquele computador por SSH, como `you@vps`.
 O Miko Crew então pede sozinho um link ao Miko Crew que roda lá.
 A partir de um PC com Windows, aquele computador precisa aceitar sua chave SSH, já que um PC com Windows não pede senha.
 
@@ -146,8 +128,11 @@ Veja [Primeira abertura](/pt-br/first-launch/#connect-a-subscription).
 
 ## Se seu outro computador já tem um imediato {#if-your-other-computer-already-has-a-first-mate}
 
-Depois que uma assinatura responde em um computador, ele não mostra mais a primeira abertura, então não consegue colar um link.
-Em vez disso, mantenha esse imediato e mude-o para o computador sem tela:
+Depois que uma assinatura responde em um computador, ele não mostra mais a primeira abertura.
+Para manter esse imediato e também controlar o do computador sem tela, abra os Ajustes → **Dispositivos** e, em **Adicionar outro imediato**, escolha **Colar o link dele** ou **Entrar pelo endereço**.
+Veja [Manter vários imediatos](/pt-br/your-other-computers/#keep-several-first-mates).
+
+Para ter um só imediato, mude o que você tem para o computador sem tela:
 
 1. Adicione o computador sem tela a ele, como em [Adicionar um computador](/pt-br/your-other-computers/#add-a-computer).
 2. Na linha daquele computador, ative [Executa seu imediato](/pt-br/your-other-computers/#move-your-first-mate).
@@ -179,6 +164,12 @@ Isso para o Miko Crew lá e impede que ele inicie de novo.
 O trabalho salvo do seu imediato fica naquele computador.
 
 ## Quando algo dá errado {#when-something-goes-wrong}
+
+Se Segredos continuar bloqueado quando seu imediato iniciar no Linux, um cartão aparecerá em cada janela.
+Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.
+Com o GNOME Keyring, digite a senha do chaveiro no cartão, mesmo em outro computador.
+Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador Linux.
+O cartão desaparece de todas as janelas assim que Segredos abre.
 
 - **`infinitary link` diz “Miko Crew is not running here, as this user.”**
   Inicie-o como no passo 2, com a mesma conta, e depois crie o link de novo.

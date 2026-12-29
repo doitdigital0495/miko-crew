@@ -16,7 +16,7 @@ export function projectHandlers(
   >,
 ): ProjectHandlers {
   return {
-    "miko:projects:list": () => services.taskProtocol.projects(),
+    "miko:projects:list": () => services.taskProtocol.projectsRead(),
     "miko:projects:rename": (projectId, name) => renameProject(services, projectId, name),
     "miko:projects:tags": (change) => services.tasks.changeProjectTags(change),
     // Automatic tagging starts after the record opens; until then no check has counts.

@@ -11,6 +11,7 @@ import {
   ForgeError,
   isForkReview,
   isSignInForgeFailure,
+  whichIs,
 } from "../forge";
 import { currentChange } from "../storage/changeProjection";
 import { carefulRepairValidation, routineRepairReviewDeferred } from "./carefulRepair";
@@ -191,6 +192,13 @@ export class MergeCardSteps {
           "crewmate",
         );
       }
+      try {
+        await this.publication.checkLocalMerge(taskId, head);
+      } catch (caught) {
+        const given = takeStory();
+        if (given) await presentations.discardStaged(taskId, given);
+        return stop("commit", wordsOf(caught), "crewmate");
+      }
       branch = await this.publication.presentationBranch(taskId).catch(() => undefined);
     } else {
       const own = this.context.locate(taskId, "open", "own");
@@ -226,6 +234,13 @@ export class MergeCardSteps {
       branch = checkout ?? currentChange(located.record.delivery, located.branch).branch;
     }
     const ledger = () => options.tasks.delivery.changePresentation(taskId, branch);
+    /** The task is read at each call: publishing the story makes the request it opened current. */
+    const requestFor = (where: Forge, on: string): Promise<ForgeChange | null> => {
+      const record = options.tasks.get(taskId);
+      return selectedRequest !== undefined || !record
+        ? where.changeFor(on, whichIs({ number: selectedRequest }))
+        : this.context.openRequest(where, record, on);
+    };
     const signIn = (where: Forge, after = "") =>
       stop(
         "sign-in",
@@ -247,7 +262,7 @@ export class MergeCardSteps {
     ) {
       let merged: MergedStory | undefined;
       try {
-        open = await forge.changeFor(branch);
+        open = await requestFor(forge, branch);
         if (selectedRequest !== undefined && open?.number !== selectedRequest) open = null;
         if (!open && ledger()?.published)
           merged = await mergedStory(options.tasks, taskId, forge, branch);
@@ -443,7 +458,7 @@ export class MergeCardSteps {
     const host = forge;
     const changeBranch = branch;
     const changeFor = async (): Promise<ForgeChange | null> =>
-      (await host.changeFor(changeBranch)) ??
+      (await requestFor(host, changeBranch)) ??
       (hosted && changeBranch === ownBranch && this.context.ownBatch(taskId)
         ? await this.context.pushedBranch(
             host,

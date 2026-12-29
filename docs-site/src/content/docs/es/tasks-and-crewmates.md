@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "efaed21c967abc09"
-  "#the-mark-beside-each-task":
-    "7efef94b801175d6"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "c785bee0ef72aedb"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "ef3bd6c097ab587b"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "d0c2bc351801c401"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "4476a2312b3ea6c7"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: Tareas y tripulantes
 description: Qué es una tarea, cómo pasa de pendiente a terminada, dónde seguirla y cómo orientar al tripulante que la hace.
 ---
@@ -57,6 +24,9 @@ Tareas, a la derecha de la ventana, enumera tus tareas según en qué punto est�
 
 Una fila puede agregar una palabra después de su título, como «bloqueada», «retenida», «comprobaciones» o «no pudo iniciarse».
 Una tarea que no pudo iniciarse ofrece **Volver a intentar**.
+Su fila dice por qué.
+Si el ordenador donde se ejecuta no tenía una suscripción con margen, se inicia de nuevo por sí sola cuando una allí tenga margen.
+Una tarea que pediste dejar esperando detrás de otra vuelve a tu primer oficial, que te pregunta por ella, cuando esa otra se cierra.
 
 Haz clic en una fila para abrir la tarea.
 Si una tarjeta de ella te espera, esa tarjeta pasa primero al frente.
@@ -69,7 +39,7 @@ Su forma dice en qué punto está la tarea, y su color lo respalda.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **Pendientes**: espera a que presiones **Iniciar**.
   Una tarea que un tripulante creó mientras trabajaba en otra te dice, cuando te detienes sobre ella o sobre su ficha en el tablero de tareas, si tu primer oficial ya la ha revisado y, una vez revisada, por qué te espera.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **En cola**: empieza sola cuando puede.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Iniciando**: Miko Crew está preparando a su tripulante.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **Iniciándose**: Miko Crew está preparando a su tripulante.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Trabajando**: un tripulante está trabajando en ella ahora.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Trabajando, en trabajo de fondo**: algo que empezó su tripulante, como una compilación o una ejecución de pruebas larga, sigue en marcha.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Trabajando, esperando las comprobaciones**: su tripulante espera a que terminen las comprobaciones de su cambio.
@@ -81,7 +51,7 @@ Su forma dice en qué punto está la tarea, y su color lo respalda.
 - <svg class="task-mark task-mark-lava" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **Interrumpida**: el turno de su tripulante se detuvo antes de terminar.
   Dile qué hacer a continuación.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **Esperándote**: una tarjeta de la tarea necesita tu decisión.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 6 12 14 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **Terminada**: está terminada.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 6 12 14 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **Hecha**: está terminada.
 - <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13 M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> **Abandonada**: se abandonó.
   El trabajo abandonado aparece en el tablero de tareas, no en Tareas.
 
@@ -91,6 +61,11 @@ Por ejemplo, una tarea Pendiente en esa computadora muestra <svg class="task-mar
 Una tarea dividida en partes enumera sus partes debajo.
 Cuando una de sus partes empieza, la tarea aparece en Trabajando, con sus partes abiertas debajo.
 Una tarea en cola conserva ahí la marca de En cola, mientras que una tarea de Pendientes cuyas partes hacen el trabajo toma la marca de su parte abierta más urgente, como Esperándote mientras la tarjeta de una parte espera.
+Eso incluye el trabajo abierto bajo una parte terminada, como las construcciones de un plan que se cerró como respondido.
+
+Una tarea con partes muestra cuántas tareas bajo ella están terminadas, como 4/9, en todos los niveles: sus partes, las partes de estas, y así sucesivamente.
+Pulsa ese número para contraer la tarea: bajo su título aparece entonces una barra con un segmento por cada una de esas tareas, primero las terminadas, luego las que trabajan en naranja, las que te esperan en azul y el resto como contornos.
+Deja el puntero sobre un segmento para leer el resumen de esa tarea, y haz clic en él para abrirla.
 
 Mientras una tarea está abierta o en curso, una prioridad urgente, alta o baja añade una marca junto a su marca de estado: <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Urgente**, <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Alta**, <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Baja**.
 Una tarea con prioridad normal no muestra ninguna.
@@ -109,6 +84,8 @@ El tablero muestra Esperándote arriba, y luego tres columnas: Pendientes, En co
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="El tablero de tareas: una fila con las etiquetas del proyecto, una tarea que te espera arriba, y luego las columnas Backlog, Queued y Working." width="876" height="493" />
 
 Sus vistas también enumeran todos los pendientes, Terminadas · 7 d y el trabajo abandonado esta semana.
+**Tus peticiones** enumera cada mensaje tuyo que inició trabajo en el tablero, el más reciente primero, con las tareas que inició.
+Una tarea fusionada dice si tu app ya la tiene, y las tareas terminadas se pliegan en una línea que puedes abrir.
 Escribe una clave o un título en **Buscar una tarea** para filtrar todas las columnas, incluido el trabajo terminado más antiguo.
 Cuando tu proyecto tiene etiquetas, el tablero muestra una fila con ellas, y presionar una limita el tablero a sus tareas; consulta [Etiquetas](#tags).
 
@@ -153,6 +130,7 @@ Para abrir la tarjeta de una parte, haz clic en ella, o llega a ella con el tecl
 
 Una tarea de tus pendientes cuyas partes hacen el trabajo nunca te pide su propio **Iniciar**.
 En su lugar, lo alto de su pestaña **Info** dice qué esperan sus partes, como «Su última parte espera que presiones Iniciar», y la tarea se cierra sola cuando se cierran sus partes.
+También cuenta el trabajo abierto bajo una parte terminada, como las compilaciones de un plan que se cerró como respondido.
 
 Cuando apruebas un plan de dos o más partes que no está bajo ninguna otra tarea, sus partes se archivan bajo el propio plan.
 El plan sigue cerrado como respondido, y al fijarlo sus partes abiertas quedan juntas debajo de él en **Fijadas**.
@@ -249,7 +227,7 @@ Una tarea que ya empezó puede cambiar a otro modelo y seguir donde está.
 Conserva su clave, su rama, su copia de trabajo, su registro y su pull request; solo cambia el modelo que hace el trabajo.
 
 En la pestaña **Info** de la tarea, presiona el valor de **Modelo**, o ejecuta **Cambiar el modelo de la tarea** desde la búsqueda de comandos.
-El menú lista los cuatro niveles de **Dificultad**: Premium, Difícil, Normal y Simple.
+El menú lista los cuatro niveles de **Dificultad**: Bajo demanda, Difícil, Normal y Simple.
 Cada nivel abre al lado una lista:
 
 - **Auto** nombra el modelo que la app elegiría ahora en ese nivel; elígelo para dejar que la app elija.
@@ -271,6 +249,19 @@ Cada paso recibe una línea en la **Actividad** de la tarea.
 
 Cambiar no es lo mismo que pedir un mejor resultado.
 Un reintento con un modelo más fuerte inicia una tarea nueva que sigue con el trabajo, con su propia clave; un cambio conserva la misma tarea.
+
+## Cambiar el razonamiento de una tarea {#change-a-tasks-reasoning}
+
+Una tarea que ya empezó puede trabajar con otro nivel de razonamiento, como **Bajo** o **Muy alto**, y seguir en la misma conversación con el mismo modelo.
+Pídeselo a tu primer oficial, por ejemplo «Dale razonamiento alto a WEB-12».
+
+Un tripulante a mitad de un turno lo termina primero: el registro de la tarea dice «El razonamiento cambiará a» el nuevo nivel «cuando termine este turno», y el tripulante trabaja con el nivel actual hasta entonces.
+Mientras espera:
+
+- **Cambiar ahora** detiene el turno, y el tripulante sigue con el trabajo en el nuevo nivel.
+- **Mantener**, seguido del nivel actual, se queda en él.
+
+El cambio se conserva si sales de la app, y cada paso recibe una línea en la **Actividad** de la tarea.
 
 ## Preguntar antes de fusionar {#asking-before-merging}
 
@@ -297,7 +288,9 @@ Miko Crew no añade a un cambio fusionado palabras que cierren una incidencia, a
 La mayoría de las tareas se cierran solas:
 
 - Fusionar su cambio cierra la tarea.
-- **Descartar** en su tarjeta de fusión abandona el trabajo.
+- **Descartar** en su tarjeta de fusión pide confirmación antes de terminar la tarea sin fusionar los cambios.
+  Tu trabajo queda guardado.
+  Para recuperar el trabajo guardado, abre la ficha de la tarea y elige **Volver a iniciar**. Una tarea nueva continúa desde la versión guardada.
 - **Hecho** en una nota que responde tu pregunta la cierra como respondida.
 
 También puedes cerrar una desde su tarjeta:

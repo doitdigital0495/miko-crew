@@ -11,6 +11,7 @@ import {
   sha256,
   writePrivateFile,
 } from "./custody";
+import { allowingKeys, type DecisionEntries } from "./keptDecisions";
 import { validRef } from "./vault";
 
 export type RuleEffect = "never" | "ask" | "allow";
@@ -51,8 +52,7 @@ export type ApprovalDevice = {
   paired?: string;
   /**
    * The paired computer that controls the home whose system confirmed this
-   * device's setting up, while the home could not confirm the person
-   * (docs/secrets.md, "Setting up from a computer that controls it"); absent
+   * device's setting up (docs/secrets.md, "Setting up from a computer that controls it"); absent
    * when the home confirmed it itself.
    */
   confirmedOn?: string;
@@ -79,19 +79,38 @@ export type Authority = {
   /** This enforcing home. A remote decision names it, so it cannot be replayed at another. */
   home: string;
   revision: number;
+  /** The paired computer that signed this revision, absent for a local change. */
+  confirmedOn?: string;
   rules: Rule[];
   devices: ApprovalDevice[];
   /** Absent until the first grant is saved and again once the last is removed, so a record with none reads as it always did. */
   grants?: AlwaysAllowedRule[];
+  /**
+   * The secrets set to Always allowed (docs/secrets.md, "Always allowed"):
+   * any crew run or brokered use naming only these runs with no card, unless
+   * a saved Never covers it. A list beside the rules, never an Allow rule
+   * without an operation, which an older build's check refuses so that its
+   * whole store would read as tampered; an older build keeps this list inside
+   * the record's check, ignores it and asks, and drops it on its next save.
+   * Absent when empty, so a record without it keeps its digest.
+   */
+  alwaysAllowed?: string[];
 };
 
 /** Where a crew run comes from, as the host's own records say: never the request. */
 export type RunPlace = { project?: string; computer: string };
 
-export type Evaluation = { effect: RuleEffect; matched: string[]; grant?: string };
-
-/** What a proposed record carries beyond the rules and devices it always names. */
-type Next = Pick<Authority, "rules" | "devices" | "grants">;
+/**
+ * `grant` names the project whose grant allowed the run. `allowedBy` names why
+ * a use is allowed with no card when it is a typed fact the crew is told:
+ * every secret it names is set to Always allowed.
+ */
+export type Evaluation = {
+  effect: RuleEffect;
+  matched: string[];
+  grant?: string;
+  allowedBy?: "setting";
+};
 
 /** The head keeps this exact shape: a build before grants parses it strictly. */
 type Head = { revision: number; digest: string };
@@ -196,16 +215,22 @@ export class ProtectedAuthority {
     return structuredClone(this.current);
   }
 
-  /** What the captain approves before a save: the digest of the next revision. */
-  proposal(next: Next): { authority: Authority; digest: string } {
-    // Left out, the grants stay as saved, so every change to rules or devices keeps them.
+  /**
+   * What the captain approves before a save: the digest of the next revision.
+   * A change that names no `grants` or `alwaysAllowed` keeps the current ones,
+   * so a rule or device change never drops a key's setting.
+   */
+  proposal(next: AuthorityChange): { authority: Authority; digest: string } {
     const grants = next.grants ?? this.current.grants;
+    const allowed = next.alwaysAllowed ?? this.current.alwaysAllowed ?? [];
+
     const authority: Authority = {
       home: this.current.home,
       revision: this.current.revision + 1,
       rules: next.rules,
       devices: next.devices,
       ...(grants !== undefined ? { grants } : {}),
+      ...(allowed.length > 0 ? { alwaysAllowed: [...allowed] } : {}),
     };
     return { authority, digest: sha256(canonical(authority)) };
   }
@@ -243,41 +268,84 @@ export class ProtectedAuthority {
   }
 
   /** The challenge is held by its Settings question, separately from use approvals. */
-  removal(next: Next, paired: string, expires: number, now: () => number) {
+  removal(next: AuthorityChange, paired: string, expires: number, now: () => number) {
     const current = this.current;
+    if (!paired || !current.devices.some((device) => device.paired === paired)) return undefined;
+    // Exactly one rule, device or Always allowed key goes, and nothing else changes.
+    const allowed = current.alwaysAllowed ?? [];
+    const nextAllowed = next.alwaysAllowed ?? allowed;
     if (
-      next.rules.length + next.devices.length !==
-        current.rules.length + current.devices.length - 1 ||
+      next.rules.length + next.devices.length + nextAllowed.length !==
+        current.rules.length + current.devices.length + allowed.length - 1 ||
       !isSubsequence(current.rules, next.rules) ||
       !isSubsequence(current.devices, next.devices) ||
+      !isSubsequence(allowed, nextAllowed) ||
       (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? []))
     )
       return undefined;
-    return this.signed(next, paired, expires, now);
+    return this.signedChange(next, paired, expires, now, "authority");
   }
 
   /**
-   * A change to the Always allowed list alone, signed by an enrolled approving
+   * A change to the Always allowed grants alone, signed by an enrolled approving
    * device: every rule and device stays as it is, so the signature covers
    * nothing else.
    */
-  grantChange(next: Next, paired: string, expires: number, now: () => number) {
+  grantChange(next: AuthorityChange, paired: string, expires: number, now: () => number) {
     const current = this.current;
     if (
+      !paired ||
+      !current.devices.some((device) => device.paired === paired) ||
       next.grants === undefined ||
       canonical(next.rules) !== canonical(current.rules) ||
       canonical(next.devices) !== canonical(current.devices) ||
       canonical(next.grants) === canonical(current.grants ?? [])
     )
       return undefined;
-    return this.signed(next, paired, expires, now);
+    return this.signedChange(next, paired, expires, now, "authority");
   }
 
-  private signed(next: Next, paired: string, expires: number, now: () => number) {
+  /** Derive the change here: no supplied rule or device can ride along with an addition. */
+  allowKeys(refs: readonly string[], paired: string, entries: DecisionEntries) {
+    const next = this.proposal(allowingKeys(this.current, refs, entries)).authority;
+    return { ...structuredClone(next), confirmedOn: paired };
+  }
+
+  addition(
+    ref: string,
+    paired: string,
+    expires: number,
+    now: () => number,
+    entries: DecisionEntries,
+  ) {
+    if (
+      !paired ||
+      !entries.some((entry) => entry.ref === ref && entry.discoverable) ||
+      this.current.alwaysAllowed?.includes(ref) ||
+      !this.current.devices.some((device) => device.paired === paired)
+    )
+      return undefined;
+    return this.signedChange(
+      this.allowKeys([ref], paired, entries),
+      paired,
+      expires,
+      now,
+      "always-on",
+    );
+  }
+
+  private signedChange(
+    next: AuthorityChange,
+    paired: string,
+    expires: number,
+    now: () => number,
+    purpose: "authority" | "always-on" | "enroll",
+  ) {
     const current = this.current;
-    if (!paired || !current.devices.some((device) => device.paired === paired)) return undefined;
-    const { authority, digest } = this.proposal(structuredClone(next));
-    const request = `authority:${randomUUID()}`;
+    const authority = { ...this.proposal(structuredClone(next)).authority, confirmedOn: paired };
+    const digest = sha256(canonical(authority));
+    const request = `${purpose}:${randomUUID()}`;
+
     const remote = new RemoteApprovals(now);
     const challenge = remote.challenge(request, digest, expires);
     if (!challenge) return undefined;
@@ -285,7 +353,7 @@ export class ProtectedAuthority {
       authority,
       challenge: { ...challenge, request, home: current.home, digest },
       consume: (proof: RemoteDecision | undefined) => {
-        if (this.current !== current) return false;
+        if (this.current !== current || sha256(canonical(authority)) !== digest) return false;
         const devices = this.current.devices.filter((device) => device.paired === paired);
         return !!remote.consume(proof, { home: current.home, request, digest, devices });
       },
@@ -299,7 +367,10 @@ export class ProtectedAuthority {
    * confirmed on that computer. Undefined for any other change, so this way
    * never removes a device or touches a decision.
    */
-  enrollment(next: Next, controller: string): { authority: Authority; digest: string } | undefined {
+  enrollment(
+    next: AuthorityChange,
+    controller: string,
+  ): { authority: Authority; digest: string } | undefined {
     const current = this.current;
     const added = next.devices.filter(
       (device) => !current.devices.some((kept) => canonical(kept) === canonical(device)),
@@ -313,11 +384,22 @@ export class ProtectedAuthority {
     if (
       canonical(next.rules) !== canonical(current.rules) ||
       (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? [])) ||
+      (next.alwaysAllowed !== undefined &&
+        canonical(next.alwaysAllowed) !== canonical(current.alwaysAllowed ?? [])) ||
       canonical(others(next.devices)) !== canonical(others(current.devices)) ||
       device.generation !== (before?.generation ?? 0) + 1
     )
       return undefined;
-    return this.proposal(structuredClone(next));
+    return this.proposal({
+      rules: structuredClone(next.rules),
+      devices: structuredClone(next.devices),
+    });
+  }
+
+  signedEnrollment(next: AuthorityChange, controller: string, expires: number, now: () => number) {
+    if (!this.current.devices.some((device) => device.paired === controller)) return undefined;
+    const proposal = this.enrollment(next, controller);
+    return proposal && this.signedChange(proposal.authority, controller, expires, now, "enroll");
   }
 
   /** Save a revision the caller has already checked fresh authentication for. */
@@ -331,14 +413,32 @@ export class ProtectedAuthority {
   }
 
   /**
-   * Never precedes Ask, then Allow; every required secret must pass; no match
-   * asks, except that where none of those rules meets a secret, a grant for
-   * the run's project and computer allows it last ("Always allowed"). A run
+   * Never precedes Always allowed, then Ask, then Allow; every required secret
+   * must pass; no match asks, except that where none of those rules meets a
+   * secret, a grant for the run's project and computer allows it last. A run
    * may answer to more than one key (`PreparedRecipient.operations`): a rule
-   * naming any of them meets it.
+   * naming any of them meets it. `placeOrStanding` is the run's place, or
+   * false: `standing` false is the administrator's policy turning Always
+   * allowed off (`disableSecretsWithoutAsking`), and then neither the saved
+   * list nor a grant applies to anything.
    */
-  evaluate(secrets: string[], operation: string | readonly string[], place?: RunPlace): Evaluation {
-    return evaluateRules(this.current.rules, secrets, operation, this.current.grants, place);
+  evaluate(
+    secrets: string[],
+    operation: string | readonly string[],
+    placeOrStanding?: RunPlace | boolean,
+    standing = placeOrStanding !== false,
+    /** `ProtectedSecretsOptions.widerApprovals`: the per-secret Always allowed list applies only then. */
+    wider = false,
+  ): Evaluation {
+    const place = typeof placeOrStanding === "object" ? placeOrStanding : undefined;
+    return evaluateRules(
+      this.current.rules,
+      secrets,
+      operation,
+      standing ? this.current.grants : [],
+      place,
+      standing && wider ? (this.current.alwaysAllowed ?? []) : [],
+    );
   }
 
   private async keepGrants(grants: AlwaysAllowedRule[], through: number): Promise<void> {
@@ -394,14 +494,6 @@ export class ProtectedAuthority {
   }
 }
 
-/** Every secret a saved rule or grant names, so a new entry never takes a reference one still binds. */
-export function savedRefs(authority: Pick<Authority, "rules" | "grants"> | undefined): string[] {
-  return [
-    ...(authority?.rules.map((rule) => rule.secret) ?? []),
-    ...(authority?.grants?.map((grant) => grant.secret) ?? []),
-  ];
-}
-
 /** Whether a grant covers a run: a picked project and a picked computer, both known from the host's own records. */
 function grantCovers(
   grant: AlwaysAllowedRule,
@@ -416,22 +508,31 @@ function grantCovers(
   );
 }
 
-/** Metadata-only rehearsal and the live check share this one evaluation. */
+/**
+ * Metadata-only rehearsal and the live check share this one evaluation. Per
+ * secret: a saved Never refuses; then a secret set to Always allowed
+ * (`alwaysAllowed`) allows, outranking its Ask and Allow rules; then Ask,
+ * Allow and a grant. The use is allowed only when every secret is.
+ */
+
 export function evaluateRules(
-  rules: Rule[],
-  secrets: string[],
+  rules: readonly Rule[],
+  secrets: readonly string[],
   operation: string | readonly string[],
   grants: readonly AlwaysAllowedRule[] = [],
   place?: RunPlace,
+  alwaysAllowed: readonly string[] = [],
 ): Evaluation {
   const keys: readonly string[] = typeof operation === "string" ? [operation] : operation;
   const matched: string[] = [];
   const grantIds: string[] = [];
-  const effects = secrets.map((secret) => {
+  const effects = secrets.map((secret): RuleEffect | "setting" => {
     const applies = rules.filter(
       (rule) =>
         rule.secret === secret && (rule.operation === undefined || keys.includes(rule.operation)),
     );
+    const never = applies.filter((rule) => rule.effect === "never");
+    if (never.length === 0 && alwaysAllowed.includes(secret)) return "setting";
     for (const effect of ["never", "ask", "allow"] as const) {
       const hits = applies.filter((rule) => rule.effect === effect);
       if (hits.length > 0) {
@@ -451,17 +552,23 @@ export function evaluateRules(
       ? "ask"
       : effects.includes("never")
         ? "never"
-        : effects.every((one) => one === "allow")
+        : effects.every((one) => one === "allow" || one === "setting")
           ? "allow"
           : "ask";
   // A grant counts only when the whole run is allowed: beside a secret that asks it matches nothing,
   // so an exact-run or task allowance still covers the run as it would with no grant.
   const grantedRun = effect === "allow" && grantIds.length > 0;
   if (grantedRun) matched.push(...grantIds);
+  // `allowedBy` is named only when the setting alone is why this use runs with no card: a
+  // use whose other key an exact-run Allow covers still runs as that rule's
+  // run does, from private copies.
   return {
     effect,
     matched: [...new Set(matched)],
     ...(grantedRun && place?.project ? { grant: place.project } : {}),
+    ...(effect === "allow" && effects.every((one) => one === "setting")
+      ? { allowedBy: "setting" as const }
+      : {}),
   };
 }
 
@@ -496,6 +603,11 @@ async function readKept(
   return valid ? kept : undefined;
 }
 
+/** A change to the saved authority; one that names no `grants` or `alwaysAllowed` keeps the current ones. */
+export type AuthorityChange = Pick<Authority, "rules" | "devices" | "grants"> & {
+  alwaysAllowed?: string[];
+};
+
 function validAuthority(authority: Authority): boolean {
   const ids = new Set<string>();
   const devices = new Set<string>();
@@ -504,6 +616,8 @@ function validAuthority(authority: Authority): boolean {
     authority.home.length > 0 &&
     Number.isInteger(authority.revision) &&
     authority.revision >= 0 &&
+    (authority.confirmedOn === undefined ||
+      (typeof authority.confirmedOn === "string" && authority.confirmedOn.length > 0)) &&
     Array.isArray(authority.rules) &&
     authority.rules.every((rule) => {
       const fresh = typeof rule.id === "string" && rule.id.length > 0 && !ids.has(rule.id);
@@ -518,6 +632,11 @@ function validAuthority(authority: Authority): boolean {
       );
     }) &&
     validGrants(authority.grants) &&
+    (authority.alwaysAllowed === undefined ||
+      (Array.isArray(authority.alwaysAllowed) &&
+        authority.alwaysAllowed.every(
+          (ref, index, all) => validRef(ref) && all.indexOf(ref) === index,
+        ))) &&
     Array.isArray(authority.devices) &&
     authority.devices.every((device) => {
       const fresh = typeof device.device === "string" && !devices.has(device.device);
@@ -588,6 +707,20 @@ async function readStored(path: string): Promise<Stored | undefined> {
   }
 }
 
+/** The copy has no trusted head. Authenticate its directory, never import its rules. */
+export async function copiedHome(dir: string, keys: RootKeys): Promise<string | undefined> {
+  for (const name of ["authority.json", "authority.next.json"]) {
+    const stored = await readStored(join(dir, name));
+    if (
+      stored &&
+      keys.verify("authority", canonical(stored.authority), stored.mac) &&
+      validAuthority(stored.authority)
+    )
+      return stored.authority.home;
+  }
+  return undefined;
+}
+
 /** Unchanged members must keep their order and multiplicity as well as their fields. */
 function isSubsequence<T>(current: readonly T[], next: readonly T[]): boolean {
   let at = 0;
@@ -595,4 +728,19 @@ function isSubsequence<T>(current: readonly T[], next: readonly T[]): boolean {
     if (at < next.length && canonical(member) === canonical(next[at])) at += 1;
   }
   return at === next.length;
+}
+
+/**
+ * Every secret reference the saved authority names, so a new secret never
+ * takes one: a rule's, a grant's, or one set to Always allowed whose secret
+ * was forgotten.
+ */
+export function namedSecrets(
+  authority: Pick<Authority, "rules" | "grants" | "alwaysAllowed"> | undefined,
+): string[] {
+  return [
+    ...(authority?.rules.map((rule) => rule.secret) ?? []),
+    ...(authority?.grants?.map((grant) => grant.secret) ?? []),
+    ...(authority?.alwaysAllowed ?? []),
+  ];
 }

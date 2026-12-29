@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "263c1719cb054507"
-  "#the-sections":
-    "acc8f324980df860"
-  "#general":
-    "0997720a0131ae42"
-  "#appearance":
-    "dfe85cf181108dda"
-  "#fonts":
-    "9033b58a957d2e52"
-  "#language":
-    "42ee41ca4cb76cb6"
-  "#sound":
-    "b2dbaeeb69e4b37c"
-  "#runbooks":
-    "e6168f7a70e02fdf"
 title: Configuración
 description: Lo que contiene cada sección de Configuración, con General y Apariencia explicadas aquí y un enlace para el resto.
 ---
@@ -35,8 +18,8 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 <img class="picture-dark" src="/pictures/command-search-settings-dark.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Miko Crew, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
 <img class="picture-light" src="/pictures/command-search-settings-light.webp" alt="La búsqueda de comandos tras escribir inbox: un grupo Ajustes muestra Comando de Miko Crew, con su sección, Integraciones, en la línea de abajo. Encima aparece un comando de la ventana cuyas palabras incluyen inbox." width="600" height="300" />
 
-<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Miko Crew. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
-<img class="picture-light" src="/pictures/settings-light.webp" alt="Configuración abierta en General: las secciones a la izquierda, de General a Devices con Observe debajo, y las filas Start at login, Show in dock, notificaciones, Dictation, Your panels, Keep a closed task's working files, Purge task data y Reset Miko Crew. Sobre las secciones está el campo Buscar un ajuste, y bajo la fila de notificaciones está la fila de acciones del equipo." width="1280" height="866" />
+<img class="picture-dark" src="/pictures/settings-dark.webp" alt="Configuración abierta en General: las secciones a la izquierda en tres grupos, de General a Observar, con el campo Buscar un ajuste encima, y al lado los ajustes de General en líneas cortas." width="1280" height="920" />
+<img class="picture-light" src="/pictures/settings-light.webp" alt="Configuración abierta en General: las secciones a la izquierda en tres grupos, de General a Observar, con el campo Buscar un ajuste encima, y al lado los ajustes de General en líneas cortas." width="1280" height="920" />
 
 ## Las secciones {#the-sections}
 
@@ -53,16 +36,23 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 | **Automatización** | Indicaciones que se ejecutan según un horario o cuando pasa algo, y trabajos que siguen en marcha | [Automatización](/es/automation/) |
 | **Integraciones** | Tus inicios de sesión de GitHub, GitLab y Bitbucket, los servicios que conectas, como Google, y lo que cada uno puede hacer sin preguntarte | [Integraciones](/es/integrations/) |
 | **Secretos** | Valores que tu tripulación usa pero nunca ve, y los sitios en los que iniciaste sesión en el navegador de una tarea | [Secretos](/es/secrets/) |
-| **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran esta computadora | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
+| **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran la computadora donde vive tu primer oficial | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
+| **Comunidad** | El proyecto en GitHub | [Abajo](#community) |
 
 En una computadora que controla a tu primer oficial desde otro lugar, Apariencia, Teclado y Paneles pertenecen a esa computadora, y las demás secciones a la computadora donde vive tu primer oficial.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## General {#general}
 
-- **Abrir al iniciar sesión** abre Miko Crew cuando inicias sesión en tu computadora.
+- **Abrir al iniciar sesión** inicia a tu primer oficial cuando inicias sesión en la computadora donde vive.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
+  Las notas propias de Miko Crew, como las novedades tras una actualización, nunca envían notificaciones en ningún dispositivo al llegar; la respuesta a lo que contestes debajo de una sí.
+- **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
+  Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
+  ⌥⌘S (Ctrl+Alt+S en Linux y Windows) activa o desactiva el interruptor.
+  Las imágenes se quedan como están, y nada de lo que leen tu primer oficial y tu tripulación cambia.
+  Las notificaciones y las peticiones de Touch ID, contraseña o Windows Hello dicen [correo oculto] y similares en su lugar.
 - **Hooks** ejecuta tus propios hooks de Claude Code antes y después de cada llamada de un tripulante, igual con modelos de Claude, Pi y Antigravity.
   Al principio está desactivado; activado, muestra cada hook de tu configuración de usuario de Claude Code, de la configuración `.claude` de tus proyectos y los que agregas allí, con su comando exacto y los archivos que ejecuta.
   Ninguno se ejecuta hasta que presionas su **Activar**, y un hook puede detener una llamada o dar su resultado por fallido.
@@ -85,22 +75,20 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Eliminar los datos de las tareas** quita todas las tareas, con su copia de trabajo, sus notas, sus tarjetas y sus archivos de trabajo conservados, y el conocimiento que registró tu tripulación.
   Tus proyectos, inicios de sesión y configuración se conservan.
   Presiona **Eliminar** y luego **Confirmar la eliminación**.
-- **Restablecer Miko Crew** devuelve Miko Crew en esta computadora al estado en que quedó al instalarlo.
-  Elimina todo lo que Miko Crew guarda aquí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
+- **Restablecer Miko Crew** devuelve Miko Crew en la computadora que estás usando al estado en que quedó al instalarlo, y, en una computadora que controla a tu primer oficial, también la computadora donde vive tu primer oficial.
+  Elimina todo lo que Miko Crew guarda allí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
   Presiona **Restablecer**, luego **Restablecer Miko Crew**, y confirma que eres tú como te lo pida tu computadora.
   Consulta [Restablecer Miko Crew](/es/update-and-remove/#reset-miko-crew).
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.
-  **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **General** también la tiene.
+  **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **Este teléfono** → **Acerca de** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
   Debajo, Miko Crew dice si estás al día, con un botón como **Buscar actualizaciones**.
+  En una computadora que controla a tu primer oficial, la zona de actualización empieza en cambio por la computadora donde vive tu primer oficial, y luego por cada computadora que sigue su versión.
   Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/).
 
 En una computadora que administra tu organización, General también muestra **Establecido por tu organización**: lo que su directiva desactiva y de dónde viene cada ajuste.
 Nada ahí se puede cambiar en la app; consulta [Administrar Miko Crew en tu organización](/es/manage-in-your-organization/).
-
-En una computadora que controla a tu primer oficial desde otro lugar, General también enumera **Inicios de sesión en sitios web**: los sitios en los que iniciaste sesión en el [navegador de una tarea](/es/the-crews-browser/#signed-in-sites) ahí.
-En la computadora donde vive tu primer oficial, están en **Sitios con sesión iniciada**, en **Secretos**.
 
 Puedes quitar un panel propio o añadido desde la lista sin volver a activar los paneles, incluso en modo seguro.
 Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Ajustes → General**. Elige **Quitar** junto al panel y confirma.
@@ -112,14 +100,15 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
   Aun así puedes cambiar el tamaño de cada tarjeta.
 - **Mantener las tarjetas maximizadas** mantiene maximizada cada tarjeta después de que maximizas una, hasta que restauras una.
 - **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
-- **Etiquetas de la tripulación** elige qué muestra la etiqueta de cada tripulante en la animación de la tripulación: **Modelo**, la opción predeterminada, **Clave de tarea**, **Título corto**, unas pocas palabras que nombran su tarea, o **Desactivado**.
+- **Etiquetas de la tripulación** elige qué muestra la etiqueta de cada tripulante en la animación de la tripulación: **Modelo**, **Clave de tarea**, **Título corto** (la opción predeterminada), unas pocas palabras que nombran su tarea, o **Desactivado**.
   Las etiquetas se muestran mientras una órbita tiene 12 tripulantes o menos, y al señalar a un tripulante se sigue abriendo su resumen.
-- **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
-  Viene desactivado y aparece mientras tengas dos proyectos o más.
-  También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
+- **Agrupar la animación de la tripulación** sienta a la tripulación en su animación **Por computadora**, la opción predeterminada, **Por proyecto**, los tripulantes de cada proyecto juntos sea cual sea la computadora que los ejecuta, o **Sin agrupar**, todos los tripulantes alrededor de tu primer oficial.
+  Se ajusta solo en esta computadora, así que tus otras computadoras y teléfonos conservan su propia elección.
+  Aparece cuando tienes dos proyectos o más o una segunda computadora que ejecuta trabajo, y también puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
 - **Velo de la ventana**, en una Mac, define cuánto del color del tema cubre el fondo difuminado.
   40 % es el valor predeterminado, que mantiene el texto legible sobre un escritorio claro.
 - **Tema** es **Oscuro**, **Claro** o uno de trece temas con el nombre que les dio su autor, como **Dracula**, **Catppuccin Mocha** o **Rosé Pine Dawn**.
+  La fila muestra algunos; presiona **Mostrar los 15 temas** para ver los demás.
   Tu elección cambia al instante los colores de la ventana, sus tarjetas y sus paneles, y las flechas del teclado pasan de una opción a otra.
   Para tener un tema propio, descríbeselo a tu primer oficial, por ejemplo «una terminal verde antigua»: lo guarda en **Tuyos** y lo aplica al instante, e Miko Crew mantiene cada color fácil de leer.
   **Describe el tuyo** empieza ese mensaje, y **Quitar** borra el tema tuyo que tienes puesto.
@@ -140,7 +129,7 @@ Cada una ofrece la fuente propia de Miko Crew, **Fuente de esta computadora**, o
 
 **Idioma** define las palabras que muestra Miko Crew, y el idioma en el que te escriben tu primer oficial y tu tripulación.
 El inglés es el predeterminado.
-Los demás son chino simplificado, chino tradicional, japonés, coreano, español, francés, alemán, portugués como se escribe en Brasil, vietnamita, árabe y ruso, cada uno nombrado en su propio idioma.
+Los demás son chino simplificado, chino tradicional, japonés, coreano, español, francés, alemán, portugués como se escribe en Brasil, vietnamita, árabe, ruso, polaco y checo, cada uno nombrado en su propio idioma.
 Algunas partes de Miko Crew todavía se muestran en inglés.
 
 ### Sonido {#sound}
@@ -176,3 +165,11 @@ Un manual es una guía escrita que tu primer oficial y tu tripulación siguen pa
 
 [Lo que puedes pedir](/es/what-you-can-ask-for/) muestra parte del trabajo que guían los manuales incluidos, como las lecciones y los proyectos pequeños por diversión.
 Consulta [Manuales](/es/runbooks/).
+
+## Comunidad {#community}
+
+Comunidad tiene la página del proyecto en GitHub.
+Su botón abre la página en tu navegador.
+
+- **Miko Crew en GitHub** abre la página del proyecto, donde puedes darle la estrella tú.
+  Miko Crew nunca da estrellas por ti.

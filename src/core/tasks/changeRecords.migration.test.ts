@@ -12,24 +12,20 @@ import {
   olderProfile,
   PLAIN,
   REPAIRED,
+  readDelivery,
   setup,
-} from "../../../tests/helpers/changeRecords";
+} from "../../../tests/helpers/changeRecordFixtures";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { CHANGES_VERSION, openDatabase } from "../storage/db";
 import { type TaskDelivery, TaskStore } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
-import type { TaskService } from "./taskService";
 
-/**
- * The read-through migration of the change record (INF-1868): an older
- * release's open tasks become one change each, and every reader reads the same.
- */
-
-/** What every reader of a task reads of its delivery, in the record's own words. */
-function readDelivery(tasks: TaskService) {
-  return Object.fromEntries(tasks.list().map((record) => [record.id, record.delivery]));
-}
+// INF-1868 piece 1, the captain's approved plan: the host's typed change
+// record - repository, base, head, versions, and per-version check facts,
+// review verdict, story and consent - with a read-through migration that
+// makes one change per open task with a pull request or branch, while every
+// reader keeps reading the delivery facts where they were.
 
 describe("the migration of an older release's open changes", () => {
   it("makes one change per open task with a pull request or branch, with every version fact the task names, and every reader reads the same", () => {

@@ -226,6 +226,29 @@ describe("the phone's link command", () => {
     expect(await post(door.address, { [PHONE_DOOR_KEY_HEADER]: key })).toBe(200);
   });
 
+  it("opens no door for an app that stops while its files are written", async () => {
+    const data = join(scratchDir("infinitary-phone-door-home-"), "data");
+    const dir = join(data, PHONE_DOOR_FOLDER);
+    const stop = new AbortController();
+    const stopOnceWritingStarts = (): void => {
+      if (existsSync(join(dir, PHONE_DOOR_FILES.key))) stop.abort(new Error("The app stopped."));
+      else setImmediate(stopOnceWritingStarts);
+    };
+    stopOnceWritingStarts();
+
+    await expect(
+      PhoneDoor.open({
+        dir,
+        signal: stop.signal,
+        invite: () => {
+          throw new Error("No one asks for a link here.");
+        },
+        listening: NO_CONNECTION,
+      }),
+    ).rejects.toThrow("The app stopped.");
+    expect(existsSync(dir)).toBe(false);
+  });
+
   it("says Miko Crew is not open when no app holds the account's data folder", async () => {
     const home = scratchDir("infinitary-phone-door-home-");
     const data = join(home, "data");

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "sticky-write-approvals",
+      "reason": "Miko Crew holds this off: a yes on an outside write covers one version, so a new commit asks again."
+    }
+  ]
+}

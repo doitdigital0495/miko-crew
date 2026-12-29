@@ -12,6 +12,7 @@ export function inertForges(
 ): HeldForges {
   return {
     view,
+    git: { gitSignIn: async () => undefined, rejected: () => {} },
     start: async () => {},
     startBrowser: async () => {},
     signInWithKey: async () => ({ ok: false, problem: "not-server", host: null }),

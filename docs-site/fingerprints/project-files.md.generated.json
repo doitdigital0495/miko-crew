@@ -1,0 +1,289 @@
+{
+
+  "ar": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "de": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "es": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "fr": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "ja": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "ko": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "pt-br": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "ru": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "vi": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "zh-hans": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  },
+
+  "zh-hant": {
+
+    "start": "1eca5cd95427209e",
+
+    "#the-folder": "b4865297b0d4a807",
+
+    "#settings": "410f90d783108b00",
+
+    "#automations": "ed6441efe1cd5b3e",
+
+    "#runbooks": "02ff0c439e1f9f03",
+
+    "#panels": "548f668e3d8f24d1",
+
+    "#when-a-change-takes-effect": "0719a7363becd79a",
+
+    "#what-stays-in-settings": "7f09783d1a143859",
+
+    "#when-a-file-has-a-problem": "161f376ef98ce05d",
+
+    "#check-a-file-as-you-write-it": "82d785a704dcf902",
+
+    "#next": "d3a924d5333736bd"
+
+  }
+
+}

@@ -9,7 +9,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SecretUsesThere } from "../helper/secretUses";
 import { type RowsDecisionKind, rowsDecisionMessage } from "./approvals";
 import { ProtectedSecrets } from "./protected";
-import { SecretsSettings } from "./settings";
+import { SecretsSettings, type SecretsSettingsOptions } from "./settings";
 
 /**
  * What the Secrets controller's card tests share (settings.sharedCard.test.ts,
@@ -23,7 +23,15 @@ import { SecretsSettings } from "./settings";
 export type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 export type Answers = { name: string; values: string[] }[];
 
-export function fixture(options: { canConfirm?: boolean } = {}) {
+export function fixture(
+  options: {
+    canConfirm?: boolean;
+    widerApprovals?: boolean;
+    /** What a test joins to the controller, such as the connections a give reaches. */
+    joined?: Partial<SecretsSettingsOptions>;
+  } = {},
+) {
+  let owner: ProtectedSecrets | undefined;
   const custody = disposableCustody();
   const dir = scratchDir("secrets-shared-card-");
   const cards: Raised[] = [];
@@ -31,36 +39,51 @@ export function fixture(options: { canConfirm?: boolean } = {}) {
   const heard: { task: string; state: string }[] = [];
   const reasons: string[] = [];
   let confirms = 0;
-  const settings = new SecretsSettings({
-    open: (initialize) =>
-      ProtectedSecrets.open({
-        dir,
-        custody,
-        initialize,
-        environment: () => ({}),
-        authentication: {
-          available: async () => options.canConfirm !== false,
-          confirm: async (reason) => {
-            confirms += 1;
-            reasons.push(reason);
-            return true;
+  let changes = 0;
+  const make = () =>
+    new SecretsSettings({
+      open: async (initialize) => {
+        owner = await ProtectedSecrets.open({
+          dir,
+          custody,
+          initialize,
+          environment: () => ({}),
+          ...(options.widerApprovals ? { widerApprovals: true } : {}),
+          authentication: {
+            available: async () => options.canConfirm !== false,
+            confirm: async (reason) => {
+              confirms += 1;
+              reasons.push(reason);
+              return true;
+            },
           },
-        },
-      }),
-    raise: (card) => {
-      cards.push(card);
-    },
-    withdraw: (id) => {
-      withdrawn.push(id);
-    },
-    changed: () => {},
-    settled: (task, receipt) => {
-      heard.push({ task, state: receipt.state });
-    },
-    taskOpen: () => true,
-    // i18n-exempt: a test task's stand-in title, never shown to a person
-    taskTitle: (task) => `Title of ${task}`,
-  });
+          ...(options.joined?.connections
+            ? {
+                copiesReplaced: (refs: readonly string[]) =>
+                  void options.joined?.connections?.()?.restart(refs),
+              }
+            : {}),
+        });
+        return owner;
+      },
+      raise: (card) => {
+        cards.push(card);
+      },
+      withdraw: (id) => {
+        withdrawn.push(id);
+      },
+      changed: () => {
+        changes += 1;
+      },
+      settled: (task, receipt) => {
+        heard.push({ task, state: receipt.state });
+      },
+      taskOpen: () => true,
+      // i18n-exempt: a test task's stand-in title, never shown to a person
+      taskTitle: (task) => `Title of ${task}`,
+      ...options.joined,
+    });
+  let settings = make();
   const put = (ref: string) =>
     settings.put({
       ref,
@@ -90,7 +113,14 @@ export function fixture(options: { canConfirm?: boolean } = {}) {
       expect(["completed", "failed", "denied", "cancelled"]).toContain(await state(request)),
     );
   return {
-    settings,
+    get settings() {
+      return settings;
+    },
+    /** The app starts again over the same saved Secrets, which its first read opens. */
+    restart: async () => {
+      settings = make();
+      await settings.view();
+    },
     cards,
     up,
     put,
@@ -100,6 +130,19 @@ export function fixture(options: { canConfirm?: boolean } = {}) {
     heard,
     reasons,
     confirms: () => confirms,
+    dir,
+    /** The protected owner the controller opened last. */
+    owner: () => {
+      if (!owner) throw new Error("Secrets did not open.");
+      return owner;
+    },
+    /** Every kept entry's metadata, the crew's hidden ones included; never a value. */
+    entries: async () => {
+      await settings.view();
+      return owner ? owner.metadata() : [];
+    },
+    /** How often the windows were told to read Secrets again. */
+    changes: () => changes,
   };
 }
 

@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "5044e5a2239ed320"
-  "#start-a-round-on-a-schedule":
-    "007c29018e1e6e12"
-  "#the-crewmate-that-reads":
-    "9e770d9d9cdd5198"
-  "#let-plain-replies-go-without-your-click":
-    "8dc1de0f7f15e6fa"
-  "#answer-offers-to-start-work-once":
-    "b4bc1da4229d9b45"
-  "#what-still-waits-for-you":
-    "4bb662c9b91303be"
-  "#see-what-went-out":
-    "8c6b4bffce165db3"
-  "#stop-it":
-    "07deda20b6680a49"
-  "#next":
-    "889af31b9411279d"
 title: 受理轮次
 description: 让你的船员按计划阅读项目的新议题和拉取请求，起草回复，并在一条用你自己的话写成的指引下发布简单的回复。
 ---

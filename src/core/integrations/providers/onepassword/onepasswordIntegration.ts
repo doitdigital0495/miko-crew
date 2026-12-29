@@ -663,6 +663,10 @@ export function onePasswordIntegration(options: {
 
   const binding: OnePasswordBinding = {
     kind: "onepassword",
+    one: {
+      // i18n-exempt: why the binding holds one connection, read by the contract test that keeps the several-accounts rule, never shown
+      why: "Linked secrets read through one 1Password sign-in, which keeps its own fixed id.",
+    },
     // i18n-exempt: product name
     identity: { id: ONEPASSWORD_ID, name: DESTINATION },
     connections() {

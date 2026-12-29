@@ -1,5 +1,6 @@
 import type { HostChildProcess, HostChildSpawner } from "@core/host";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * A process that runs task commands (`infinitary-browser-axi`,
@@ -13,10 +14,12 @@ import { utilityProcess } from "electron";
 export function createAxiProcessSpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
-      const child = utilityProcess.fork(entryPath, [], {
-        serviceName: "Miko Crew Task Command",
-        stdio: "ignore",
-      });
+      const child = stopsWithoutWaiting(
+        utilityProcess.fork(entryPath, [], {
+          serviceName: "Miko Crew Task Command",
+          stdio: "ignore",
+        }),
+      );
       let exited = false;
       const exitListeners: ((code: number | null) => void)[] = [];
       child.once("exit", (code) => {

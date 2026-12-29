@@ -1,15 +1,4 @@
 ---
-source:
-  start:
-    "2ba7ba3bab09d40b"
-  "#how-a-move-works":
-    "1f9a9b446c09305c"
-  "#what-comes-over":
-    "0829cfda17c5cae8"
-  "#what-stays-behind":
-    "18956a1fd45e465d"
-  "#turning-the-runbook-off":
-    "d002a2c2bec3efe5"
 title: Chuyển từ kunchenguid/firstmate
 description: Đưa các dự án, tác vụ đang xếp hàng, tùy chọn lâu dài và tệp bí mật của bạn từ một thư mục kunchenguid/firstmate vào Miko Crew mà không thay đổi thư mục đó.
 ---

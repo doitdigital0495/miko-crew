@@ -8,7 +8,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.util.UUID
 
 /** One of the computer's cards, read whole; the fields Home reads are named here, the rest stays in `value`. */
-class PhoneCard private constructor(val value: JsonObject) {
+class PhoneCard private constructor(val value: JsonObject, internal val worded: PhoneCardWorded = PhoneCardWorded()) {
     val id: String get() = value["id"].text!!
 
     /**
@@ -20,14 +20,39 @@ class PhoneCard private constructor(val value: JsonObject) {
             val saved = value["title"].text!!
             return if (saved == PhoneContract.welcomeTitle && body.contains(PhoneContract.welcomeBodyMark)) {
                 PhoneMessages.`welcomeTitle`()
-            } else PhoneWords.cardText(saved, body)
+            } else worded.text(saved, body)
         }
 
     /**
      * A button's label in the app's language when the body carries the fact it was saved from, as the Mac's
      * `wordedCardText` and the iPhone's `label(of:)`; null for a button that has none.
      */
-    fun label(action: JsonElement): String? = action["label"].text?.let { PhoneWords.cardText(it, body) }
+    fun label(action: JsonElement): String? = if (action["confirmDiscard"].flag) PhoneMessages.`cardMergeDiscard`()
+        else action["label"].text?.let { worded.text(it, body, action["labelSaid"]) }
+
+    /**
+     * A live note's one button, Done or Got it, in the app's language from the fact the computer sent beside its label, as
+     * the Mac's `wordedNoteDone` and the iPhone's `noteDone`; the label as sent by a computer from before that fact. Null
+     * on a card the computer gave no such button.
+     */
+    val noteDoneLabel: String?
+        get() {
+            val done = value["noteDone"]
+            val label = done["label"].text ?: return null
+            return worded.text(label, said = done["said"]["label"])
+        }
+
+    /**
+     * The computer's line on a card its author ended (INF-3071), in the app's language from the fact saved beside it, as
+     * the Mac's `endedLineWords` and the iPhone's `endedLine`; the English as saved on a card ended before that fact.
+     * Null on a card not ended.
+     */
+    val endedLine: String?
+        get() {
+            val ended = value["ended"]
+            val line = ended["line"].text ?: return null
+            return worded.text(line, said = ended["said"])
+        }
 
     val author: String get() = value["author"].text!!
     val meta: String? get() = value["meta"].text
@@ -42,8 +67,20 @@ class PhoneCard private constructor(val value: JsonObject) {
     val body: String get() = value["body"].text!!
     val taskId: String? get() = value["taskId"].text
     val reviewTaskId: String? get() = value["reviewTaskId"].text
+    /** The task the card is about, as the iPhone's `PhoneCardTask.taskID`: its own, or the one a review finding is about. */
+    val aboutTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
     val awaiting: String? get() = value["awaiting"].text
     val sentBackAt: Double? get() = value["sentBackAt"].numeric
+    /**
+     * A plan card away for its critique, which its task names as `awayCardId`: off the stack, yet the computer's bring
+     * forward (`PhoneSession.bringForward`) puts it on the stack now. Only that card, as on the Mac: another card held for
+     * its close-out stays held.
+     */
+    fun comesForward(board: PhoneBoard?): Boolean {
+        val task = taskId ?: return false
+        if (isPast || !value["ended"].isNull) return false
+        return board?.tasks?.any { it.id == task && it.awayCardId == id } == true
+    }
     val offerId: String? get() = value["offerId"].text
     val lifecycleId: String? get() = value["lifecycleId"].text
     val currentUpdateId: String? get() = value["currentUpdateId"].text
@@ -61,7 +98,7 @@ class PhoneCard private constructor(val value: JsonObject) {
             val ending = value["ending"] as? JsonObject ?: return value["ending"]
             val words = ending.toMutableMap()
             if (ending["by"].text == "frame") words["by"] = JsonPrimitive(if (author == "crewmate") "crewmate" else "firstmate")
-            ending["label"].text?.let { words["label"] = JsonPrimitive(PhoneWords.cardText(it, body)) }
+            ending["label"].text?.let { words["label"] = JsonPrimitive(worded.text(it, body, ending["labelSaid"])) }
             return JsonObject(words)
         }
 
@@ -69,15 +106,72 @@ class PhoneCard private constructor(val value: JsonObject) {
     val endingWords: String?
         get() {
             val ending = endingForWords as? JsonObject ?: return null
-            return PhonePastEnding.words(ending["how"].text, ending["by"].text, ending["label"].text)
+            return PhonePastEnding.words(ending["how"].text, ending["by"].text, ending["label"].text, ending["actionId"].text)
         }
+
+    /** Words the card where it is read, off the UI thread for a card the computer sent, so no page searches its body. */
+    internal fun wordAhead() {
+        title; noteDoneLabel; endedLine
+        for (action in actions) label(action)
+        if (isPast) endingForWords
+    }
+
     val minimized: Boolean get() = value["minimized"].flag
+
+    /**
+     * A merge card whose Merge the computer holds behind its change, as the Mac's `mergeHeldOn` (src/shared/cards.ts) and
+     * the iPhone's `mergeHeld`: it asks nothing until its crewmate shows the newer version, so its task never waits on the
+     * captain for it.
+     */
+    val mergeHeld: Boolean get() = value["body"].text?.contains(PhoneContract.mergeHeldMark) == true
 
     /** The panel card this row entry stands for, or null for one of the computer's cards. */
     val panelEntryId: String? get() = if (value["panelCard"] is JsonObject) id else null
 
     /** A copy with one field the intent layer folded in, never one the computer sent. */
-    fun with(key: String, field: JsonElement): PhoneCard = PhoneCard(JsonObject(value + (key to field)))
+    fun with(key: String, field: JsonElement): PhoneCard =
+        PhoneCard(JsonObject(value + (key to field)), if (key == "body") PhoneCardWorded() else worded)
+
+    /** A copy without one field the intent layer folded away. */
+    internal fun without(key: String): PhoneCard = PhoneCard(JsonObject(value - key), worded)
+
+    /**
+     * Whether the card's steps wait for a merge, as the Mac's `stepsWaitForMerge` and the iPhone read it: a merge button,
+     * or the risk only a merge card carries, which it keeps once its buttons go (the app merging on its own, a past card).
+     */
+    val merges: Boolean
+        get() = !value["risk"].isNull || actions.any { action ->
+            val effect = action["effect"]
+            val kind = effect["kind"].text
+            kind == "merge" || kind == "request_merge" || (kind == "settle" && effect["mode"].text == "merge")
+        }
+
+    /**
+     * The person's own steps the card draws beside its body, as the Mac's `afterMergeStrip` and the iPhone's
+     * `captainSteps`: none on a card that merges nothing whose body the host drew them in, beside when each part of its
+     * plan starts (the Mac's `planStepsInBody`). A card shown before the host drew them there keeps them.
+     */
+    fun captainSteps(merges: Boolean): List<JsonElement> {
+        val steps = value["requiredActions"].list
+        return if (steps.isNotEmpty() && !merges && PLAN_STEPS_IN_BODY.containsMatchIn(body)) emptyList() else steps
+    }
+
+    /** The steps the crew starts on its own once the card's change merges. */
+    val afterMerge: List<JsonElement> get() = value["afterMerge"].list
+
+    /** INF-1610: the message the card is about, which the Mac read from the saved message, never the body; INF-2326: or the click, automation or task it came from. */
+    val asked: PhoneAsked?
+        get() {
+            val line = value["asked"]
+            val at = line["at"].numeric ?: return null
+            val text = line["text"].text ?: return null
+            return PhoneAsked(
+                at = at, text = text,
+                kind = line["kind"].text?.let { kind -> PhoneAskedKind.entries.firstOrNull { it.name == kind } } ?: PhoneAskedKind.asked,
+                choice = line["choice"].text, card = line["card"].text, cardId = line["cardId"].text, key = line["key"].text,
+                through = line["through"].numeric?.toInt(),
+            )
+        }
 
     /** The answer a press sends with a card's button, as the iPhone's `submission`: which reading of the body it carries. */
     fun submission(reading: JsonElement? = null, fresh: Boolean = true): JsonObject {
@@ -115,6 +209,19 @@ class PhoneCard private constructor(val value: JsonObject) {
         return taskActivity == "running" || taskActivity == "starting"
     }
 
+    /**
+     * INF-16612: the working row at the foot of a card its task's crewmate answers, while that crewmate's turn runs and
+     * nobody has written under the card yet, so no latest line says it works, as the iPhone's
+     * `workingBeforeThread(taskActivity:messages:)` and the Mac's `cardWorkingSign` read it. A first mate card shows none:
+     * the message box's mark says the first mate works.
+     */
+    fun workingBeforeThread(taskActivity: String?, messages: Int): Boolean {
+        if (isPast || messages != 0 || value["replies"] == JsonPrimitive(false) || taskId == null) return false
+        if (author == "firstmate" || value["answeredBy"].text == "firstmate") return false
+        val crewmateAnswers = author == "crewmate" || value["answeredBy"].text == "crewmate"
+        return crewmateAnswers && working(firstmateBusy = false, taskActivity = taskActivity)
+    }
+
     /** The task whose activity says whether its author works: none for the first mate's own card (INF-2714). */
     val workTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
 
@@ -127,27 +234,63 @@ class PhoneCard private constructor(val value: JsonObject) {
         if (isPast) return value["messages"].list
         val lines = thread["messages"].list
         val ended = value["ended"]
-        val line = ended["line"].text ?: return lines
+        val line = endedLine ?: return lines
         val at = ended["at"].numeric ?: Double.POSITIVE_INFINITY
         val split = lines.indexOfFirst { (it["at"].numeric ?: 0.0) > at }.takeIf { it >= 0 } ?: lines.size
         val app = PhoneJson.obj("who" to JsonPrimitive("host"), "text" to JsonPrimitive(line), "at" to ended["at"])
         return lines.take(split) + app + lines.drop(split)
     }
 
-    override fun equals(other: Any?): Boolean = other is PhoneCard && other.value == value
+    override fun equals(other: Any?): Boolean = this === other || (other is PhoneCard && other.value == value)
     override fun hashCode(): Int = value.hashCode()
 
     companion object {
-        /** A card as the computer sent it; refuses one missing the fields every card has. */
-        fun read(value: JsonElement): PhoneCard {
+        private val PLAN_STEPS_IN_BODY = Regex("""<section\b[^>]*\sdata-miko-plan-steps[\s=>]""")
+
+        /**
+         * A card as the computer sent it; refuses one missing the fields every card has. `home`, the name of the computer
+         * that sent it, is named in a card that computer wrote itself (`named`).
+         */
+        fun read(value: JsonElement, home: String? = null): PhoneCard {
             val card = value as? JsonObject ?: throw PhoneError.InvalidReply
             if (card["id"].text == null || card["title"].text == null || card["author"].text == null ||
                 card["body"].text == null || card["actions"] !is JsonArray
             ) throw PhoneError.InvalidReply
-            return PhoneCard(card)
+            return PhoneCard(if (home == null) card else named(card, home))
         }
 
-        fun list(value: JsonElement): List<PhoneCard> = (value as? JsonArray ?: throw PhoneError.InvalidReply).map(::read)
+        fun list(value: JsonElement, home: String? = null): List<PhoneCard> =
+            (value as? JsonArray ?: throw PhoneError.InvalidReply).map { read(it, home) }
+
+        private val HERE = Regex(PhoneContract.hereWords.joinToString("|") { Regex.escape(it) })
+
+        /**
+         * A card the computer wrote itself (`author` host) with each this computer in its title and body naming `home`,
+         * as a window on another computer names it (src/main/view/namedHere.ts, `namedCard`), for a computer from before
+         * it named itself on the phone: the body is markup, so the name goes in escaped, and the change bars' marks,
+         * UTF-16 offsets into the body, move with the words before them. Any other card stays as sent.
+         */
+        internal fun named(card: JsonObject, home: String): JsonObject {
+            if (card["author"].text != "host") return card
+            val title = card["title"].text ?: return card
+            val body = card["body"].text ?: return card
+            val escaped = home.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
+            val moves = HERE.findAll(body).map { (it.range.last + 1) to (escaped.length - it.value.length) }.toList()
+            val namedTitle = HERE.replace(title) { home }
+            if (moves.isEmpty() && namedTitle == title) return card
+            val fields = card.toMutableMap()
+            fields["title"] = JsonPrimitive(namedTitle)
+            fields["body"] = JsonPrimitive(HERE.replace(body) { escaped })
+            val changes = card["changes"] as? JsonObject
+            val marks = changes?.get("marks") as? JsonArray
+            if (changes != null && marks != null) {
+                fields["changes"] = JsonObject(changes + ("marks" to JsonArray(marks.map { mark ->
+                    val offset = mark.numeric ?: return@map mark
+                    JsonPrimitive(offset.toLong() + moves.filter { it.first <= offset }.sumOf { it.second })
+                })))
+            }
+            return JsonObject(fields)
+        }
 
         /**
          * A panel's card in Home's row (docs/android.md, "Panels"), held on this phone (`PhonePanelCards`), never one of the
@@ -164,8 +307,8 @@ class PhoneCard private constructor(val value: JsonObject) {
             text.length <= PhoneLimits.reply && (text.isNotBlank() || carriesMore)
 
         /**
-         * A plan card's Critique (#426): its press starts a critique and leaves the card up for its choice, so it is
-         * never the card's answer and the card stays on the stage (`PhoneSession.pressInPlace`), as the Mac keeps it.
+         * A plan card's Critique (#426): its press starts a critique and sends the card off the stage until the
+         * critique is in, as the Mac does, so it is never a throw's answer and Decide automatically never presses it.
          */
         fun isCritique(action: JsonElement): Boolean = action["critique"].flag
     }

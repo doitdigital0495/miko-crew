@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "resting-task-files",
+      "reason": "Miko Crew holds this off: the app clears no files of an open task by itself."
+    }
+  ]
+}

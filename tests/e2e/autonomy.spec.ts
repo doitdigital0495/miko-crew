@@ -1,8 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { expect, test } from "@playwright/test";
+import { join } from "node:path";
+import { test as base, expect } from "@playwright/test";
 import { MERGE_LINE_MARK, mergedWords } from "../../src/core/orchestrator/settleWords";
 import { openDatabase } from "../../src/core/storage/db";
-import { MERGE_NOT_NOW_WORDS, MERGE_WORDS, RIGOR_WORDS } from "../../src/shared/vocabulary";
+import { KnowledgeStore } from "../../src/core/storage/knowledgeStore";
+import { MERGE_NOT_NOW_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
@@ -16,6 +18,7 @@ import {
   AUTONOMY_PROMPT_MARKER,
   autonomy,
   MOCK_AUTONOMY_CARD_TITLE,
+  mergeQuestionScenario,
 } from "./scenarios/autonomy";
 import { factsStrip, shownCard } from "./stack";
 
@@ -41,6 +44,8 @@ import { factsStrip, shownCard } from "./stack";
  * Each test starts from its own fresh app, repository and stand-in.
  */
 
+const test = base.extend<{ directedMerge: boolean }>({ directedMerge: [false, { option: true }] });
+const DIRECTION = "Merge changes limited to meter.ts.";
 const REPO_NAME = "meterlab";
 const HELD_TITLE = `${REPO_NAME} ${AUTONOMY_PROMPT_MARKER}`;
 const ASKED_TITLE = `${REPO_NAME} ${AUTONOMY_PROMPT_MARKER}, ${AUTONOMY_ASK_MARKER}`;
@@ -59,8 +64,9 @@ let repoDir: string;
 const git = (...args: string[]) =>
   execFileSync("git", ["-C", repoDir, ...args], { encoding: "utf8" }).trim();
 
-test.beforeEach(async () => {
-  const userDataDir = scratchDir("miko-crew-autonomy-");
+let userDataDir: string;
+test.beforeEach(async ({ directedMerge }) => {
+  userDataDir = scratchDir("miko-crew-autonomy-");
   repoDir = seedRepo(userDataDir).repoDir;
   github = await startGitHubStub();
   github.servePull(CHANGE);
@@ -82,8 +88,28 @@ test.beforeEach(async () => {
   });
   seedHostedOrigins(db, userDataDir);
   db.close();
+  if (directedMerge) {
+    const now = Date.now();
+    const knowledge = KnowledgeStore.open(join(userDataDir, "knowledge"));
+    knowledge.saveDirection(
+      {
+        id: "d-meter",
+        scope: "repo-meterlab",
+        text: DIRECTION,
+        origin: "captain-turn",
+        revision: 1,
+        retired: false,
+        createdAt: now,
+        updatedAt: now,
+      },
+      "publish",
+      DIRECTION,
+      { from: "turn" },
+    );
+    knowledge.close();
+  }
   launched = await launchApp({
-    scenarios: [autonomy],
+    scenarios: directedMerge ? [mergeQuestionScenario] : [autonomy],
     withMockProvider: true,
     userDataDir,
     env: github.env,
@@ -134,7 +160,7 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
   // The strip gives the task's care without the old autonomy cell; the
   // captain still gets the actual merge decision in the footer.
   const frame = cardBody(page, cardTitle);
-  await expect(factsStrip(frame).care).toHaveText(RIGOR_WORDS.quick);
+  await expect(factsStrip(frame).care).toHaveText("Quick rigor");
   await expect(page.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible();
   // INF-2744: the merge closes the task and drops its own working copy, so
   // Discard sits beside it, and Not now does not.
@@ -200,7 +226,7 @@ test("a task the captain said to merge on green merges from its own merge card, 
   const card = shownCard(page, cardTitle);
   await expect(card).toBeVisible({ timeout: 15_000 });
   const frame = cardBody(page, cardTitle);
-  await expect(factsStrip(frame).care).toHaveText(RIGOR_WORDS.quick);
+  await expect(factsStrip(frame).care).toHaveText("Quick rigor");
   await expect(frame.locator(`[${MERGE_LINE_MARK}]`)).toContainText(mergedWords("", true).trim());
   await expect(card.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toHaveCount(0);
   expect(
@@ -263,4 +289,20 @@ test("a pull request the captain merged on GitHub himself closes its task as mer
   expect(github.merges()).toEqual([]);
   expect(github.mergeRequests()).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("merged-by-hand-closed.png") });
+});
+
+// Upstream lets a heard direction approve a merge; Miko Crew holds that (`DIRECTIONS_DECIDE_MERGES`).
+test.describe("direction at the merge offer", () => {
+  test.use({ directedMerge: true });
+  test("leaves a heard direction's merge to the captain's click", async () => {
+    await send(`${SPAWN_PROMPT_MARKER} ${HELD_TITLE}`);
+    const card = shownCard(launched.page, MOCK_AUTONOMY_CARD_TITLE(HELD_TITLE));
+    await expect(card.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible({
+      timeout: 30_000,
+    });
+    const head = await checkedHead(HELD_TITLE);
+    expect(github.merges()).toEqual([]);
+    await card.getByRole("button", { name: MERGE_WORDS["merge-pr"] }).click();
+    await expect.poll(() => github.merges(), { timeout: 30_000 }).toEqual(squashAt(head));
+  });
 });

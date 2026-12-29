@@ -1,13 +1,4 @@
 ---
-source:
-  start:
-    "108ff08e617910a7"
-  "#how-a-task-goes":
-    "d7909d8012fdfc1e"
-  "#your-own":
-    "f11ba510fa4740db"
-  "#next":
-    "a3c8a6199586efae"
 title: Miko Crew 是什麼
 description: Miko Crew 是你自己的 AI 工作室，一款桌面程式，由一位大副和一群 AI 船員在你自己的電腦上完成工作。
 ---

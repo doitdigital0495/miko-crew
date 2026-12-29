@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "github-write-one-card",
+      "reason": "Miko Crew holds this off: a change kept for your click is sent from its own card, never on a connection's approval."
+    }
+  ]
+}

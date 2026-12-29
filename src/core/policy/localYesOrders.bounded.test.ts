@@ -38,7 +38,15 @@ import { gateHomeOrder } from "./localYesOrders";
 
 /** The orders the rule names, typed from its words. */
 const SESSION = ["miko:session:open", "miko:session:prompt", "miko:session:steer"];
-const FILES = ["miko:files:list", "miko:files:snapshot", "miko:files:read"];
+const FILES = [
+  "miko:files:list",
+  "miko:files:snapshot",
+  "miko:files:read",
+  // A folder's facts, its bundle and a search for it by name each read that computer's files too.
+  "miko:files:folder",
+  "miko:files:bundle",
+  "miko:files:find",
+];
 const UPDATES = [
   "fm:firstmate:update",
   "fm:firstmate:update-download",

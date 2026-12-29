@@ -1,31 +1,37 @@
 import { integrationRule } from "@shared/integrations";
-import type { IntegrationActionSpec, IntegrationAnswer } from "./binding";
+import type { OutsideCaller } from "../yeses/outsideYeses";
+import type { AheadAnswer } from "./askAhead";
+import type { IntegrationActionSpec, IntegrationAnswer, IntegrationCaller } from "./binding";
+import type { CallConsent } from "./callConsent";
 import type { IntegrationRow as Row } from "./connectionNames";
 import type { ActionLens } from "./listedActions";
 import { READER_REFUSED_KINDS, READER_RULES, READER_WORDS, type ReaderRule } from "./readerReach";
 import { isIntegrationAnswer, type TaskIntegrations } from "./serviceTypes";
+import { actionEnabled } from "./store";
+import type { ConnectionUseOnGate } from "./useOn";
 
 /** What a reader's reach asks of the integrations service, its one door. */
 export type ReaderDoor = {
   rows: () => Row[];
-  find: (name: string) => Row | IntegrationAnswer;
+  find: (name: string, caller: IntegrationCaller) => Row | IntegrationAnswer;
+  useOn: ConnectionUseOnGate;
+  consent: CallConsent;
   rosterEntry: (row: Row, lens: ActionLens) => Record<string, unknown>;
   show: (
     name: string,
     action: string | undefined,
     lens: (row: Row) => ActionLens,
   ) => Record<string, unknown> | IntegrationAnswer;
-  approvals: () => Record<string, Record<string, string>>;
-  isEnabled: (row: Row, spec: IntegrationActionSpec) => boolean;
-  /** Whether the call would run without the captain's click (`IntegrationsService.runsForReader`). */
-  runs: (
-    row: Row,
-    spec: IntegrationActionSpec,
-    approvals: Record<string, Record<string, string>>,
-  ) => boolean;
   denied: (row: Row, spec: IntegrationActionSpec) => boolean;
-  call: TaskIntegrations["call"];
-  ahead: NonNullable<TaskIntegrations["ahead"]>;
+  call: (
+    caller: IntegrationCaller,
+    name: string,
+    action: string,
+    input: unknown,
+    reason?: string,
+    signal?: AbortSignal,
+  ) => Promise<IntegrationAnswer>;
+  ahead: (rows: unknown) => Promise<AheadAnswer>;
 };
 
 /**
@@ -35,26 +41,27 @@ export type ReaderDoor = {
  * reader: allow only where the call would run without the captain's click.
  * Neither its list nor a show names the account a connection signed in as.
  */
-export function readerIntegrations(door: ReaderDoor): TaskIntegrations {
+export function readerIntegrations(taskId: string, door: ReaderDoor): TaskIntegrations {
+  const caller: IntegrationCaller = { kind: "task", taskId };
   const reach = (name: string): Row | IntegrationAnswer => {
-    const row = door.find(name);
+    const row = door.find(name, caller);
     if ("connection" in row && READER_REFUSED_KINDS.has(row.binding.kind))
       return { text: READER_WORDS.forge, refused: "refused" };
+    if ("connection" in row) return door.useOn.refused(caller, row) ?? row;
     return row;
   };
-  const lens = (row: Row): ActionLens => {
-    const approvals = door.approvals();
-    return {
-      rule: (spec) => readerRule(door, row, spec, approvals),
-      rules: READER_RULES,
-      denied: (spec) => door.denied(row, spec),
-    };
-  };
+  const lens = (row: Row): ActionLens => ({
+    rule: (spec) => readerRule(door.consent, taskId, row, spec),
+    rules: READER_RULES,
+    denied: (spec) => door.denied(row, spec),
+  });
   return {
     list: async () =>
       door
         .rows()
-        .filter((row) => !READER_REFUSED_KINDS.has(row.binding.kind))
+        .filter(
+          (row) => !READER_REFUSED_KINDS.has(row.binding.kind) && !door.useOn.refused(caller, row),
+        )
         .map((row) => {
           // The signed-in account is the captain's own, which a reader could carry off.
           const { account: _account, ...entry } = door.rosterEntry(row, lens(row));
@@ -68,21 +75,28 @@ export function readerIntegrations(door: ReaderDoor): TaskIntegrations {
       const { account: _account, ...shown } = whole;
       return shown;
     },
-    call: door.call,
+    call: (name, action, input, signal, reason) =>
+      door.call(caller, name, action, input, reason, signal),
     // A reader's task is refused there: its calls wait one at a time.
-    ahead: door.ahead,
+    ahead: (rows) => door.ahead(rows),
   };
 }
 
-/** An action's rule as it holds for an unsafe data reader. */
+/** An action's rule as it holds for an unsafe data reader, as the one check answers a reader's call. */
 function readerRule(
-  door: ReaderDoor,
+  consent: CallConsent,
+  taskId: string,
   row: Row,
   spec: IntegrationActionSpec,
-  approvals: Record<string, Record<string, string>>,
 ): ReaderRule {
   // A file-saving action is refused for a reader (`fileRefusal`) whatever the captain set.
   if (spec.delivers === "file") return "closed";
-  if (!door.isEnabled(row, spec)) return integrationRule(false, false);
-  return integrationRule(door.runs(row, spec, approvals), true);
+  if (!actionEnabled(row.settings, spec, row.startsOffOn)) return integrationRule(false, false);
+  const reader: OutsideCaller = {
+    kind: "task",
+    taskId,
+    reader: true,
+    mode: consent.mode(taskId),
+  };
+  return integrationRule("goes" in consent.cover(reader, row, spec, undefined), true);
 }

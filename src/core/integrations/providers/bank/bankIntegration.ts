@@ -17,6 +17,7 @@ import {
   type BankPsuType,
 } from "@shared/bank";
 import type { ForgeSignInState } from "@shared/forges";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type IntegrationClientView, SIGN_IN_WAIT_MS } from "@shared/integrations";
 import type { z } from "zod";
@@ -66,6 +67,8 @@ import {
  * own Enable Banking application with its RSA private key kept inside Secrets
  * as a hidden entry and used only through the `enable-banking` signIn broker.
  */
+
+const digits = (value: number) => formatNumber(value, { useGrouping: false });
 
 // i18n-exempt: the Secrets entry's name, kept with the entry, as Google's is
 const KEY_LABEL = "Enable Banking key";
@@ -1101,7 +1104,7 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
 
   return {
     kind: "bank",
-    many: true,
+    plainNames: true,
     fence: BANK_DATA_FENCE,
     kept: BANK_DATA_KEPT,
 
@@ -1130,7 +1133,7 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
             ? m.integrationsBankRowSummaryOne({ type: typeLabel })
             : m.integrationsBankRowSummaryMany({
                 type: typeLabel,
-                count: String(record.accounts.length),
+                count: digits(record.accounts.length),
               });
         return {
           id: record.id,
@@ -1257,14 +1260,14 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
         if (response.status === 403) {
           throw new Error(m.integrationsBankErrorInactiveApp());
         }
-        throw new Error(m.integrationsBankErrorListingFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorListingFailed({ status: digits(response.status) }));
       }
       const rawList =
         response.body && typeof response.body === "object" && !Array.isArray(response.body)
           ? (response.body as Record<string, unknown>).aspsps
           : undefined;
       if (!Array.isArray(rawList)) {
-        throw new Error(m.integrationsBankErrorListingFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorListingFailed({ status: digits(response.status) }));
       }
       const banks: BankAspsp[] = [];
       for (const entry of rawList) {
@@ -1365,22 +1368,22 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
         if (response.status === 403) {
           throw new Error(m.integrationsBankErrorInactiveApp());
         }
-        throw new Error(m.integrationsBankErrorAuthFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorAuthFailed({ status: digits(response.status) }));
       }
       const url =
         response.body && typeof response.body === "object" && !Array.isArray(response.body)
           ? extractString((response.body as Record<string, unknown>).url)
           : undefined;
       if (!url)
-        throw new Error(m.integrationsBankErrorAuthFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorAuthFailed({ status: digits(response.status) }));
       let parsed: URL;
       try {
         parsed = new URL(url);
       } catch {
-        throw new Error(m.integrationsBankErrorAuthFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorAuthFailed({ status: digits(response.status) }));
       }
       if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-        throw new Error(m.integrationsBankErrorAuthFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorAuthFailed({ status: digits(response.status) }));
       }
 
       pendingLinks.set(linkId, {
@@ -1456,19 +1459,19 @@ export function bankIntegration(options: BankIntegrationOptions): BankIntegratio
       if (!response.ok) {
         inFlightLinks.delete(input.linkId);
         cancelledLinks.delete(input.linkId);
-        throw new Error(m.integrationsBankErrorSessionFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorSessionFailed({ status: digits(response.status) }));
       }
       if (!response.body || typeof response.body !== "object" || Array.isArray(response.body)) {
         inFlightLinks.delete(input.linkId);
         cancelledLinks.delete(input.linkId);
-        throw new Error(m.integrationsBankErrorSessionFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorSessionFailed({ status: digits(response.status) }));
       }
       const body = response.body as Record<string, unknown>;
       const sessionId = extractString(body.session_id);
       if (!sessionId) {
         inFlightLinks.delete(input.linkId);
         cancelledLinks.delete(input.linkId);
-        throw new Error(m.integrationsBankErrorSessionFailed({ status: String(response.status) }));
+        throw new Error(m.integrationsBankErrorSessionFailed({ status: digits(response.status) }));
       }
 
       // Serialize link commit / rejection with app & key cleanup so a late link cannot be

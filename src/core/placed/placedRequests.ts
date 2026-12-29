@@ -2,6 +2,7 @@ import { HERE } from "@shared/deviceNames";
 import type { InvokeRequest, InvokeResponse, WorkInvokeChannel } from "@shared/ipc";
 import { browserRuleValues, NO_POLICY } from "@shared/managedPolicy";
 import type { PlacedEventRecord } from "@shared/work";
+import { StaleStay } from "@shared/workStay";
 import { errorText } from "../personal/errorText";
 import type { SecretUsesElsewhere } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
@@ -12,6 +13,7 @@ import { metCutOff, type PlacedSession } from "./placedSession";
 import type { PlacedSessionsOptions } from "./placedSessions";
 import { type Device, heldSession, type Placed } from "./placedState";
 import { NO_PLACED_TASK } from "./placedWork";
+import { heardStay } from "./stays";
 
 /**
  * The work requests a computer that runs work asks about a task it holds
@@ -39,6 +41,14 @@ export type RequestsReach = {
   settleSaid(placed: Placed): Promise<boolean>;
   /** Asks an owed open again at a turn's end (`PlacedSessions.reopenIfOwed`). */
   reopenIfOwed(placed: Placed): void;
+  /**
+   * A batch from `first` that does not follow on from a place no event was
+   * taken at since it was read or taken up: the place moves to just before
+   * the batch when it is an earlier conversation's (`PlacedSessions.recount`).
+   */
+  recount(placed: Placed, first: number, wholly: boolean): Promise<void>;
+  /** That computer keeps and names each task's stay (`stay-numbers.md`). */
+  numbersStays(deviceId: string): boolean;
 };
 
 export class PlacedRequests {
@@ -63,9 +73,21 @@ export class PlacedRequests {
     channel: C,
     request: InvokeRequest<C>[0],
   ): Promise<InvokeResponse<C>> {
-    const asked = request as { task: string; callId?: string };
+    const asked = request as { task: string; callId?: string; stay?: number };
     const record = this.options.tasks.get(asked.task);
     if (record?.deviceId !== deviceId) throw new Error(NO_PLACED_TASK);
+    // The one judgment of the stay a computer names (`heardStay`): an ended
+    // stay's events are taken and dropped, so that computer lets them go;
+    // anything else it asks for an ended stay is refused, typed.
+    const verdict = heardStay(this.options.tasks.placement.stayOf(asked.task).stay, asked.stay);
+    if (verdict.kind === "earlier" || verdict.kind === "later") {
+      const refusal = new StaleStay(asked.task, verdict);
+      this.reach.log(`${this.reach.nameOf(deviceId)}: ${refusal.message}`);
+      if (channel !== "miko:work:events") throw refusal;
+      const { events } = request as InvokeRequest<"miko:work:events">[0];
+      const through = Math.max(...events.map((record) => record.seq));
+      return { through, kept: through } as InvokeResponse<C>;
+    }
     // A browser that stops as its task closes copies a saved sign-in back
     // after the close (docs/task-browser.md, "On another computer").
     const copyBack =
@@ -171,15 +193,21 @@ export class PlacedRequests {
     const placed = this.reach.load(asked.task, deviceId);
     if (channel === "miko:work:events") {
       const { events } = request as InvokeRequest<"miko:work:events">[0];
-      const run = placed.chain.then(() => this.events(placed, events));
+      placed.batches += 1;
+      const run = placed.chain
+        .then(() => this.events(placed, events))
+        .finally(() => {
+          placed.batches -= 1;
+        });
       placed.chain = run.catch(() => undefined);
       return run as Promise<InvokeResponse<C>>;
     }
     const callId = asked.callId as string;
     const kept = placed.ledger.answered(callId);
     if (kept) {
-      if (kept.error !== undefined) throw new Error(kept.error);
-      return kept.answer as InvokeResponse<C>;
+      const line = await kept;
+      if (line.error !== undefined) throw new Error(line.error);
+      return line.answer as InvokeResponse<C>;
     }
     // Asked again while the first is still being done: one effect, one answer.
     const running = placed.calling.get(callId);
@@ -195,30 +223,35 @@ export class PlacedRequests {
       channel,
       request as Record<string, unknown>,
     );
-    placed.calling.set(callId, work);
-    try {
-      const answer = await work;
-      placed.ledger.keep({
-        callId,
-        channel,
-        after: placed.through,
-        answer,
-        ...reportOf(channel, request),
-      });
-      return answer as InvokeResponse<C>;
-    } catch (caught) {
-      // Not held here yet is asked again; every other refusal is the callback's answer.
-      if (!(caught instanceof NotHeldHere))
-        placed.ledger.keep({
+    // One asked again meanwhile waits for the answer's keep too, which waits
+    // on the disk off the main thread, so it is never answered before it is kept.
+    const answering = (async () => {
+      try {
+        const answer = await work;
+        await placed.ledger.keep({
           callId,
           channel,
           after: placed.through,
-          error: caught instanceof Error ? caught.message : String(caught),
+          answer,
+          ...reportOf(channel, request),
         });
-      throw caught;
-    } finally {
-      placed.calling.delete(callId);
-    }
+        return answer as InvokeResponse<C>;
+      } catch (caught) {
+        // Not held here yet is asked again; every other refusal is the callback's answer.
+        if (!(caught instanceof NotHeldHere))
+          await placed.ledger.keep({
+            callId,
+            channel,
+            after: placed.through,
+            error: caught instanceof Error ? caught.message : String(caught),
+          });
+        throw caught;
+      } finally {
+        placed.calling.delete(callId);
+      }
+    })();
+    placed.calling.set(callId, answering);
+    return answering;
   }
 
   /**
@@ -284,10 +317,33 @@ export class PlacedRequests {
     placed: Placed,
     records: readonly PlacedEventRecord[],
   ): Promise<{ through: number; kept: number }> {
+    const first = records[0]?.seq;
+    // A stay's place that has taken nothing yet starts at that stay's first
+    // event, which a computer that held the task unnumbered may count past 1.
+    if (
+      first !== undefined &&
+      placed.through === 0 &&
+      placed.stay > 0 &&
+      placed.placeFrom === "disk" &&
+      this.reach.numbersStays(placed.deviceId)
+    )
+      placed.through = first - 1;
+    if (first !== undefined && first !== placed.through + 1 && placed.placeFrom !== "events")
+      await this.reach.recount(
+        placed,
+        first,
+        !records.some((record) => record.seq > placed.through),
+      );
     if (!records.some((record) => record.seq > placed.through))
       return { through: placed.through, kept: placed.kept };
     const session = await this.live(placed);
     await placed.replaying;
+    await placed.taking;
+    // A callback asked before these events starts before they are taken, though it waits for its mark.
+    await placed.ledger.allBegun();
+    // The first event taken clears the mark that stands in for this place
+    // while it is being saved (`keepCounted`).
+    if (placed.placeFrom === "count") await placed.ledger.written();
     const keptBefore = placed.kept;
     for (const record of records) {
       if (record.seq <= placed.through) continue;
@@ -314,8 +370,13 @@ export class PlacedRequests {
         // A continuation still needs its final tail, even when its client exited.
         if (type !== "continuation_ended") placed.record.cancelLive();
       }
+      if (type === "tool_observation" && placed.resumeObservations)
+        this.options.tasks.resumeObservations(placed.task, event.stream, event.sequence);
       await session.take(event);
       placed.through = record.seq;
+      if (placed.placeFrom === "count") placed.ledger.keepCounted(false);
+      placed.placeFrom = "events";
+      if (type === "tool_observation") placed.resumeObservations = false;
       await this.reach.settleSaid(placed);
       if (type === "turn_ended" || type === "continuation_ended") this.reach.reopenIfOwed(placed);
       if (
@@ -327,12 +388,11 @@ export class PlacedRequests {
       )
         placed.record.duringTurn();
       if (type === "turn_end" || type === "turn_ended") {
-        placed.kept = placed.through;
         if (type === "turn_ended") {
           placed.ended = placed.through;
           placed.replays = [];
         }
-        this.writeKept(placed);
+        await this.savePlace(placed);
       }
       for (const line of placed.replays.filter((replay) => replay.after === placed.through))
         await replayReport(session, line);
@@ -352,9 +412,16 @@ export class PlacedRequests {
     this.secretUses.get(taskId)?.gone({ id: deviceId, label: this.reach.nameOf(deviceId) });
   }
 
-  private writeKept(placed: Placed): void {
+  /**
+   * The place counts as kept only once it is in the file: that computer is told
+   * so and lets go of the events, which a restart here would then never hear.
+   * After a save that failed they stay there until a later one works.
+   */
+  private async savePlace(placed: Placed): Promise<void> {
+    const { through } = placed;
     try {
-      placed.ledger.keepPlace(placed.kept, placed.ended);
+      await placed.ledger.keepPlace(through, placed.ended);
+      placed.kept = through;
     } catch (caught) {
       this.reach.log(`could not keep ${placed.task}'s place: ${errorText(caught)}`);
     }

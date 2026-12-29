@@ -1,43 +1,4 @@
 ---
-source:
-  start:
-    "c4db6071bf1d9869"
-  "#getting-it":
-    "51b68f54388c2b5e"
-  "#join-your-computer":
-    "d32b90f855109d86"
-  "#look-around-a-sample":
-    "608c85de4db6c993"
-  "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "b10704cf3c14c6e0"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "0294ceb543cf6039"
-  "#talk-to-your-first-mate":
-    "d809cadfac6ec029"
-  "#miko-crew-on-your-home-screen":
-    "14a732dac6b7fd8d"
-  "#shortcuts-and-siri":
-    "e2f74154a379ae7e"
-  "#settings-on-the-phone":
-    "4e7ba8c1ba200ead"
-  "#when-your-computer-is-out-of-reach":
-    "34bb36be016add15"
-  "#tailscale-in-this-app":
-    "5bfb50b9e7beef96"
-  "#leave-or-remove":
-    "059e1311ef9c76b1"
 title: iPhone y iPad
 description: Consigue Miko Crew para iPhone y iPad en el App Store, y luego únete a tu computadora para leer tarjetas y enviar mensajes.
 ---
@@ -53,7 +14,6 @@ Necesita iOS 18 o posterior.
 ## Cómo conseguirlo {#getting-it}
 
 Consigue Miko Crew para iPhone y iPad en el [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Miko%20Crew%20TestFlight%20request).
 
 ## Unirse a tu computadora {#join-your-computer}
 
@@ -71,7 +31,8 @@ La demo muestra un teléfono que se une con **Pega su enlace** y luego responde 
 
 El código funciona una vez, durante diez minutos.
 Si la cámara no está permitida, pega el enlace.
-**Unirse por su dirección** recibe la dirección que usas con SSH para tu computadora, como `you@studio.local`, cuando Sesión remota está activada ahí.
+**Unirse por su dirección** llega a una Mac o a una computadora Linux.
+Recibe la dirección que usas con SSH para ella, como `you@desktop.local`, cuando Sesión remota está activada en una Mac o el servidor SSH en Linux.
 
 Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la misma red privada cuando estás fuera.
 Únete solo a tu propia computadora.
@@ -81,16 +42,16 @@ Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la 
 Si aún no tienes una computadora a la que unirte, toca **Ver un ejemplo** debajo de las tres formas de entrar.
 Abre una computadora inventada con algunas tarjetas, tareas y Actividad, para que respondas una tarjeta y envíes un mensaje.
 Todo se queda en tu teléfono, y un mensaje recibe una respuesta que lo dice.
-Para volver, toca **Salir del ejemplo** debajo de la barra superior, o en Configuración → **Tu computadora**.
+Para volver, toca **Salir del ejemplo** debajo de la barra superior, o en Configuración, en la propia fila del ejemplo.
 La primera pantalla también enlaza **Consigue Miko Crew para tu computadora**, porque la app funciona con Miko Crew en tu computadora.
 
 ## Más de una computadora {#more-than-one-computer}
 
 Tu teléfono puede conservar más de una computadora, como una en casa y otra en el trabajo, y muestra una a la vez.
-Para agregar otra, abre Configuración en el teléfono, toca **Tu computadora** y elige **Agregar otra computadora**, luego escanea su código, pega su enlace o únete por su dirección.
+Para agregar otra, abre Configuración en el teléfono, toca el nombre de tu computadora y elige **Agregar otra computadora**, luego escanea su código, pega su enlace o únete por su dirección.
 La computadora que estabas mostrando se conserva.
 
-**Tu computadora**, la primera fila de Configuración en el teléfono, nombra la computadora que se muestra, enumera tus otras computadoras y marca cada una que responde desde donde estás ahora, como cuando tu teléfono está en la red o la red privada de esa computadora.
+La fila de tu computadora, la primera de Configuración en el teléfono, nombra la computadora que se muestra y abre una lista de tus otras computadoras que marca cada una que responde desde donde estás ahora, como cuando tu teléfono está en la red o la red privada de esa computadora.
 Toca una, o presiona Return sobre ella con un teclado, para mostrarla.
 El teléfono nunca cambia por sí solo: se queda en tu elección hasta que eliges otra.
 
@@ -109,6 +70,17 @@ Cuando tus paneles están activados, una cuarta pestaña, **Paneles**, los muest
 Los botones de un panel también funcionan ahí, como **Empezar ahora** y **Pausar** en el panel **Lotes**, o el botón de un panel que inicia o pone en cola una tarea: tócalo y ocurre en tu computadora.
 Desde tu teléfono, un panel no puede cambiar el aspecto propio de tu computadora, como su tema.
 Mientras **Filtro** centra tu teléfono en un proyecto, un panel que configuraste para mostrarse solo en otros proyectos sale de **Paneles**, y **Todos los proyectos** lo devuelve al mismo lugar; consulta [Mostrar un panel solo en algunos proyectos](/es/panels/#show-a-panel-only-in-some-projects).
+
+## Leer una tarjeta con más espacio {#read-a-card-with-more-room}
+
+En un iPhone en vertical o de lado, mientras **Inicio** muestra una tarjeta, el paginador de tarjetas queda abajo a la izquierda, junto a un cuadro de mensaje más corto que dice **Pregunta al primer oficial**; en el iPad también, mientras la ventana de Miko Crew es estrecha.
+Toca el cuadro para escribir: ocupa toda la fila, y vuelven el botón de fotos y tus últimos mensajes.
+Al desplazarte hacia abajo por una tarjeta larga, la barra superior, el paginador, el cuadro de mensaje y los botones del pie de la tarjeta se apartan, y la tarjeta llena la pantalla mientras las palabras que lees se quedan donde están.
+Cerca del final de la tarjeta, sus botones y el cuadro de mensaje vuelven a entrar con tu desplazamiento.
+Desplázate un poco hacia arriba, toca la fila del título de la tarjeta, mueve el foco del teclado o llega a su final, y vuelven.
+Mientras no están, la fila del título de la tarjeta muestra en qué tarjeta estás.
+Con VoiceOver o Control por botón activado, o durante una llamada, se quedan en su sitio.
+**Paneles** aparta su barra superior del mismo modo al desplazarte; **Tareas** y **Actividad** la mantienen.
 
 ## Deslizar para decidir {#swipe-to-decide}
 
@@ -154,6 +126,13 @@ Tu computadora y tus otros dispositivos conservan su propio tema.
 Los temas que hiciste con tu primer oficial en tu computadora aparecen en **Tuyos**, y cambian ahí cuando los cambias en tu computadora.
 Con varias computadoras, **Tuyos** muestra los temas de cada una, y el que elegiste sigue elegido cuando cambias de computadora.
 
+## Agrupar la animación de la tripulación {#group-the-crew-animation}
+
+Configuración → Apariencia → **Agrupar la animación de la tripulación** en tu iPhone o iPad es solo suyo.
+Elige **Por computadora**, **Por proyecto** o **Sin agrupar**, que sienta a todos los tripulantes alrededor de tu primer oficial.
+Tu computadora y tus otros dispositivos conservan su propia elección, y un tripulante en una computadora fuera de alcance se queda con esa computadora.
+Empieza con la elección de tu computadora.
+
 ## Leer una tarjeta en un iPhone plegable abierto {#read-a-card-on-an-open-foldable-iphone}
 
 Con **Dividir en el pliegue** activado en Configuración → Apariencia, Miko Crew pliega el panel lateral mientras lees una tarjeta, y deja más espacio para la tarjeta.
@@ -174,7 +153,14 @@ El cuadro de mensaje está al pie de **Inicio**.
 Escribe, o usa el dictado de tu propio teclado, y adjunta fotos de tu biblioteca.
 Un mensaje lleva fotos de hasta 25 MB en total; desde una computadora con una versión anterior de Miko Crew, lleva cuatro.
 En el registro de una tarea, el cuadro al pie de su pestaña **Tripulante** también lleva fotos y las envía aunque no escribas nada.
+Toca una foto que espera a enviarse para verla a pantalla completa y recorrer ahí las demás.
+**Quitar del mensaje**, o la cruz en la esquina de la foto, saca una foto.
+Con un teclado, pulsa Tab en el cuadro para llegar a las fotos, Return para abrir una y Esc para cerrarla.
 Tus últimos mensajes y las respuestas de tu primer oficial se muestran encima del cuadro.
+
+Presiona el icono de teléfono junto al cuadro de mensaje vacío para llamar a tu primer oficial y hablar en voz alta, con el modelo de voz en vivo elegido en tu computadora ([Llamar a tu primer oficial](/es/the-first-mate/#call-your-first-mate)).
+El sonido pasa por tu computadora, y **Silenciar** y **Colgar** quedan a mano en cada pestaña.
+Salir de la app, o mostrar otra computadora, termina la llamada.
 
 ## Miko Crew en tu pantalla de inicio {#miko-crew-on-your-home-screen}
 
@@ -208,7 +194,11 @@ Ninguna acción responde una tarjeta ni cambia tu trabajo.
 
 ## Configuración en el teléfono {#settings-on-the-phone}
 
-La Configuración del teléfono muestra **Proyectos**, **Inteligencia**, **Manuales**, **Uso** y **Automatización** de tu computadora, con las propias palabras de tu computadora.
+La Configuración del teléfono tiene dos lados, que se eligen en su parte superior.
+**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización** e **Integraciones**, con las propias palabras de tu computadora.
+La página de tu computadora también dice lo que este teléfono puede hacer allí, muestra Miko Crew en esa computadora y contiene **Tailscale en esta app**.
+**Este teléfono** (**Este iPad** en un iPad) reúne los del propio dispositivo: **Notificaciones**, **Apariencia**, **Aprobaciones de Secretos** y **Acerca de**, con la versión de la app y nuestra política de privacidad.
+Cuando tu teléfono se ha unido a una computadora, las palabras del propio teléfono la nombran, como en «Studio Mac mini está fuera de alcance», en lugar de decir «tu computadora».
 Cuando tu computadora tiene una actualización lista, el teléfono puede iniciarla, después de preguntarte primero.
 Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,23 +207,24 @@ Consulta [Actualizar y quitar Miko Crew](/es/update-and-remove/#your-other-compu
 El teléfono necesita tu computadora despierta, con Miko Crew abierto.
 Si no puede alcanzarla, dice «Tu computadora está fuera de alcance. Comprueba que Miko Crew esté abierto y que ambos dispositivos compartan una red».
 
-Si tu computadora ahora responde en otra dirección, por ejemplo después de que tu primer oficial se mudó, abre los Ajustes del teléfono, toca **Tu computadora** y usa **Llegar en otra dirección**: escribe la dirección y toca **Probar**.
+Si tu computadora ahora responde en otra dirección, por ejemplo después de que tu primer oficial se mudó, abre los Ajustes del teléfono, toca el nombre de tu computadora y usa **Llegar en otra dirección**: escribe la dirección y toca **Probar**.
 El teléfono guarda la dirección solo si tu computadora responde allí con su propia clave, y luego se conecta allí.
 Antes de que tu primer oficial se mude a otra computadora, tu teléfono también comprueba que puede alcanzarla, como tus otros dispositivos.
 
 Con las notificaciones activadas, tu teléfono muestra una notificación por cada tarjeta nueva, incluso mientras Miko Crew está cerrado ahí.
+Las notificaciones están cifradas de extremo a extremo, así que solo tu teléfono puede leerlas: Infinitary Labs y Apple pueden saber que llegó una, pero nunca lo que dice.
 Mientras estás en un computador que muestra a tu primer oficial, tu teléfono se queda en silencio; las tarjetas que llegaron entretanto le llegan en cuanto te vas, tras cinco minutos sin teclado ni ratón o en cuanto se bloquea la pantalla, y una tarjeta que ya viste ahí nunca le llega.
 Con más de una computadora conservada, cada una envía las suyas, y la notificación nombra la computadora de la que viene; al tocarla, se muestra esa computadora y se abre la tarjeta.
 Cada computadora sigue enviándolas mientras muestras otra: tu teléfono le deja una nota sellada a través del relé de Miko Crew cada vez que se renueva su permiso de notificaciones, y solo esa computadora puede leerla.
 
 ## Tailscale en esta app {#tailscale-in-this-app}
 
-Si tu iPhone o iPad ya usa otra app de VPN, iOS solo permite ejecutar una app de VPN a la vez. Abre **Configuración → Dispositivos** en Miko Crew y activa **Tailscale en esta app** (desactivado de forma predeterminada) para unirte a tu red de Tailscale directamente dentro de Miko Crew, sin tener instalada la app de Tailscale y sin ocupar el espacio de VPN de iOS. Si tu primera unión por enlace falla antes de que tu ordenador responda y el enlace incluye una dirección de Tailscale con Tailscale desactivado, el error ofrece **Activar Tailscale en esta app** para iniciar sesión y reintentar el enlace cuando Tailscale esté en marcha.
+Si tu iPhone o iPad ya usa otra app de VPN, iOS solo permite ejecutar una app de VPN a la vez. Abre Configuración en Miko Crew, toca el nombre de tu computadora y activa **Tailscale en esta app** (desactivado de forma predeterminada) para unirte a tu red de Tailscale directamente dentro de Miko Crew, sin tener instalada la app de Tailscale y sin ocupar el espacio de VPN de iOS. Si tu primera unión por enlace falla antes de que tu ordenador responda y el enlace incluye una dirección de Tailscale con Tailscale desactivado, el error ofrece **Activar Tailscale en esta app** para iniciar sesión y reintentar el enlace cuando Tailscale esté en marcha.
 
 Inicia sesión en la página de Tailscale dentro de la hoja del navegador integrado; hace falta una cuenta gratuita de Tailscale, e Miko Crew se une como `infinitary-` más el nombre de tu dispositivo con el envío de registros de Tailscale desactivado; el servidor de coordinación de Tailscale sigue conociendo los nombres de dispositivos, sus direcciones y cuándo están en línea. Miko Crew prueba primero las direcciones directas guardadas de tu ordenador e inicia la dirección de Tailscale 1,5 segundos después en la misma ronda para que gane la que abra primero, volviendo a directo primero en la siguiente reconexión. Atajos, varios ordenadores y unirse por enlace funcionan a través de ella; **Tomar el relevo** sigue siendo directo. Cuando se conecta así, la línea de estado muestra **En línea por Tailscale**, y una clave caducada muestra **Volver a iniciar sesión**.
 ## Salir o quitar {#leave-or-remove}
 
-Para dejar de mostrar tu computadora, abre Configuración en el teléfono, toca **Tu computadora** y elige **Salir** con el nombre de tu computadora.
+Para dejar de mostrar tu computadora, abre Configuración en el teléfono, toca el nombre de tu computadora y elige **Salir** con el nombre de tu computadora.
 El teléfono olvida esa computadora y sus notificaciones, y le deja una nota sellada para que deje de enviarlas en un día, incluso mientras está fuera de alcance.
 Cuando está fuera de alcance, **Olvidar** hace lo mismo solo en el teléfono.
 Tus otras computadoras conservadas se quedan: la que mostraste más recientemente se muestra después, y si no queda ninguna, el teléfono te da la bienvenida como al principio.

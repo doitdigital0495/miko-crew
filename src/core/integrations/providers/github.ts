@@ -3,11 +3,15 @@ import type { ForgeSignInState } from "@shared/forges";
 import { INTEGRATION_KIND_NAMES, INTEGRATIONS_SIGN_IN_HOST } from "@shared/integrations";
 import type { GithubReadInput } from "../../forge";
 import { apiDialectAt, type IntegrationWriteInput } from "../../forge/api";
+import { forgeSignInKey } from "../../forge/signIns";
+import { ANSWER_CHANGED, answerChangedEvent, lookAtAnswer } from "../answerWatch";
 import type { IntegrationBinding, IntegrationCaller } from "../binding";
 import { forgeScope } from "../scopes";
 import { type ForgeActionInput, forgeActions } from "./forgeActions";
 import { changesOther, takesForm, withoutSecrets } from "./forgeActions/answers";
 import { forgeActionLabel, forgeGroup } from "./forgeActions/labels";
+import { forgeWatchAnswer, forgeWatchFilters, forgeWatchRead } from "./forgeWatch";
+
 import { GITHUB_RELEASE_EVENTS, lookForReleases, RELEASE_PUBLISHED } from "./githubReleases";
 import { GITHUB_RUN_EVENTS, lookForRuns, type MovedRepositories } from "./githubRuns";
 
@@ -20,42 +24,79 @@ import { GITHUB_RUN_EVENTS, lookForRuns, type MovedRepositories } from "./github
  * approval owner. Project delivery keeps the forge's rules.
  */
 
-const GITHUB_ID = "github";
+export const GITHUB_ID = "github";
 
-/** The gateway's calls through the github.com sign-in, whoever asks. */
+/**
+ * The gateway's calls through one connection's sign-in, whoever asks: the
+ * host's first account's (`"account"`, or no `signIn`), or the account a
+ * row holds, by its sign-in key (`@shared/forgeAccounts`).
+ */
 export type GithubIntegrationGateway = {
-  /** A task's read or write, through the github.com sign-in whatever its project is. */
-  read: (taskId: string, input: GithubReadInput, through: "account") => Promise<string>;
-  write: (taskId: string, input: IntegrationWriteInput, through: "account") => Promise<string>;
+  /** A task's read or write, through the connection's sign-in whatever its project is. */
+  read: (
+    taskId: string,
+    input: GithubReadInput,
+    through: "account" | { host: string },
+    /** The captain's click on its approval card sends it. */
+    clicked?: boolean,
+  ) => Promise<string>;
+  write: (
+    taskId: string,
+    input: IntegrationWriteInput,
+    through: "account" | { host: string },
+    /** The captain's click on its approval card sends it. */
+    clicked?: boolean,
+  ) => Promise<string>;
+  /**
+   * The github_read or github_write call that makes a task's call at once, or
+   * why no host could take its path, which answers it in place of an approval card
+   * (`IntegrationBinding.insteadOfAsking`); without it every such call asks.
+   */
+  ownCall?: (
+    taskId: string,
+    input: GithubReadInput | IntegrationWriteInput,
+    through: "account" | { host: string },
+  ) => Promise<string | undefined>;
+
   /** The first mate's read: it has no task, so its calls count as the seat's own. */
-  readAsSeat: (input: GithubReadInput) => Promise<string>;
+  readAsSeat: (input: GithubReadInput, signIn?: string, clicked?: boolean) => Promise<string>;
   /**
    * The first mate's change, once the integration's approval let it run
    * (INF-1108): its calls count as the seat's own, under the same guards.
    */
-  writeAsSeat: (input: IntegrationWriteInput) => Promise<string>;
+  writeAsSeat: (
+    input: IntegrationWriteInput,
+    signIn?: string,
+    clicked?: boolean,
+  ) => Promise<string>;
+
   /**
    * A panel's read and change (docs/integrations.md, "Panels"): a panel is
-   * no task and no seat, so its calls spend no allowance. Without them a
+   * no task and no seat, so its calls take no share of the calls left. Without them a
    * panel's call is refused.
    */
-  readAsPanel?: (panel: string, input: GithubReadInput) => Promise<string>;
-  writeAsPanel?: (panel: string, input: IntegrationWriteInput) => Promise<string>;
+  readAsPanel?: (panel: string, input: GithubReadInput, signIn?: string) => Promise<string>;
+  writeAsPanel?: (panel: string, input: IntegrationWriteInput, signIn?: string) => Promise<string>;
+
   /**
-   * An Automation rule's look at GitHub's events (`readForLook`), which
-   * throws when it cannot read; without it the binding tells no events.
+   * An Automation rule's timed look through the forge sign-in
+   * (`readForLook`), at GitHub's events or a watch's read on any forge,
+   * which throws when it cannot read; without it the binding tells no events.
    */
-  readForLook?: (input: GithubReadInput) => Promise<string>;
+  readForLook?: (input: GithubReadInput, signIn?: string) => Promise<string>;
 };
 
 export type GithubIntegrationOptions = {
+  /** The forge's sign-ins, each named by its key (`@shared/forgeAccounts`). */
   signIns: {
-    stateOf: (host: string) => ForgeSignInState | undefined;
-    loginOf: (host: string) => string | null;
-    checkNow: (host: string) => Promise<void>;
-    signOut: (host: string) => void;
-    /** Whether the host's sign-in file is here, without reading its token. */
-    present?: (host: string) => boolean;
+    stateOf: (key: string) => ForgeSignInState | undefined;
+    loginOf: (key: string) => string | null;
+    checkNow: (key: string) => Promise<void>;
+    signOut: (key: string) => void;
+    /** Whether the sign-in's file is here, without reading its token. */
+    present?: (key: string) => boolean;
+    /** Every sign-in on a host, by its key; absent, the host holds one under its own name. */
+    accounts?: (host: string) => readonly { key: string }[];
   };
   gateway: GithubIntegrationGateway;
   now?: () => number;
@@ -64,9 +105,25 @@ export type GithubIntegrationOptions = {
 /** The two actions that delete the project itself, which the gateway refuses to any other. */
 const DELETES_PROJECT = new Set(["delete_repository", "delete_project"]);
 
+/**
+ * The connection id of the sign-in `key` on `host`: the first account keeps
+ * the kind's fixed `id`, each further one adds its key's own id.
+ */
+export function accountConnectionId(id: string, host: string, key: string): string {
+  return key === host ? id : `${id}-${key.slice(host.length + 1)}`;
+}
+
 export function githubIntegration(
   options: GithubIntegrationOptions,
-  target: { host: string; id: string; name: string; label: string; kind: SignInKind } = {
+  target: {
+    host: string;
+    id: string;
+    name: string;
+    label: string;
+    kind: SignInKind;
+    /** The one sign-in this binding serves, by its key; absent, every account on the host. */
+    key?: string;
+  } = {
     host: INTEGRATIONS_SIGN_IN_HOST,
     id: GITHUB_ID,
     name: INTEGRATION_KIND_NAMES.github,
@@ -100,70 +157,155 @@ export function githubIntegration(
     },
   }));
   const { gateway } = options;
-  const read = async (caller: IntegrationCaller, input: GithubReadInput): Promise<string> => {
-    if (caller.kind === "task") return gateway.read(caller.taskId, input, "account");
-    if (caller.kind === "firstmate") return gateway.readAsSeat(input);
+  // An Automation rule looks at GitHub's runs API, which GitLab's pipelines are not, nor Bitbucket's.
+  const readForLook = dialect === "github" ? gateway.readForLook : undefined;
+  // Every forge with an API can be watched through the host's own read
+  // (docs/integrations.md, "A watch"); Bitbucket counts every read against
+  // its hourly allowance, so its watches look every five minutes.
+  const watchRead = gateway.readForLook;
+  const watch = watchRead
+    ? answerChangedEvent({
+        every: dialect === "bitbucket" || dialect === "bitbucket-data-center" ? 5 : 1,
+        // i18n-exempt: served to the first mate in English
+        reads: `path is one GET path of ${label}'s REST API, as a read action takes it; fields names the dot paths each answer keeps, comma-separated, such as number,title,state.`,
+        filters: forgeWatchFilters,
+        read: forgeWatchRead,
+      })
+    : undefined;
+  const moved = new Map<string, MovedRepositories>();
+  // Each account on the host is a connection of its own (docs/integrations.md,
+  // "Several accounts"): the first keeps the kind's fixed id, each further
+  // one that id and its key's own id.
+  const keys = (): string[] =>
+    target.key
+      ? [target.key]
+      : (options.signIns.accounts?.(host).map((account) => account.key) ?? [host]);
+  const idOf = (key: string): string => (target.key ? id : accountConnectionId(id, host, key));
+  const keyOf = (connection: string): string => {
+    const key = keys().find((each) => idOf(each) === connection);
+    if (key) return key;
+    // A call by the fixed id while its account is gone reaches nothing: it never picks another.
+    if (connection === id) return target.key ?? host;
+    throw new Error("This account is no longer signed in.");
+  };
+  // The host's first account keeps the calls it made before several accounts.
+  const through = (key: string): "account" | { host: string } =>
+    key === host && !target.key ? "account" : { host: key };
+  const signIn = (key: string): string | undefined =>
+    key === host && !target.key ? undefined : key;
+  const read = async (
+    caller: IntegrationCaller,
+    key: string,
+    input: GithubReadInput,
+  ): Promise<string> => {
+    if (caller.kind === "task")
+      return gateway.read(caller.taskId, input, through(key), caller.clicked);
+    if (caller.kind === "firstmate") return gateway.readAsSeat(input, signIn(key), caller.clicked);
     if (!gateway.readAsPanel) throw new Error(`panels cannot reach ${label} here.`);
-    return gateway.readAsPanel(caller.panel.key, input);
+    return gateway.readAsPanel(caller.panel.key, input, signIn(key));
   };
   const write = async (
     caller: IntegrationCaller,
+    key: string,
     input: IntegrationWriteInput,
   ): Promise<string> => {
-    if (caller.kind === "task") return gateway.write(caller.taskId, input, "account");
-    if (caller.kind === "firstmate") return gateway.writeAsSeat(input);
+    if (caller.kind === "task")
+      return gateway.write(caller.taskId, input, through(key), caller.clicked);
+    if (caller.kind === "firstmate") return gateway.writeAsSeat(input, signIn(key), caller.clicked);
     if (!gateway.writeAsPanel) throw new Error(`panels cannot reach ${label} here.`);
-    return gateway.writeAsPanel(caller.panel.key, input);
+    return gateway.writeAsPanel(caller.panel.key, input, signIn(key));
   };
-  // An Automation rule looks at GitHub's runs API, which GitLab's pipelines are not, nor Bitbucket's.
-  const readForLook = dialect === "github" ? gateway.readForLook : undefined;
-  const moved: MovedRepositories = new Map();
   return {
     kind: "github",
-    identity: { id, name },
-    connections: () => {
-      const health = options.signIns.stateOf(host);
-      if (health === undefined) return [];
-      return [
-        {
-          id,
-          account: options.signIns.loginOf(host),
-          health,
-          actions: actions(),
-          splits: earlier,
-          ...(readForLook ? { events: [...GITHUB_RUN_EVENTS, ...GITHUB_RELEASE_EVENTS] } : {}),
-        },
-      ];
-    },
-    ...(readForLook
+    identity: { id, name, several: true },
+    connections: () =>
+      keys().flatMap((key) => {
+        const health = options.signIns.stateOf(key);
+        if (health === undefined) return [];
+        return [
+          {
+            id: idOf(key),
+            forgeSignIn: forgeSignInKey(key),
+            account: options.signIns.loginOf(key),
+            health,
+            actions: actions(),
+            splits: earlier,
+            ...(readForLook || watch
+              ? {
+                  events: [
+                    ...(readForLook ? [...GITHUB_RUN_EVENTS, ...GITHUB_RELEASE_EVENTS] : []),
+                    ...(watch ? [watch] : []),
+                  ],
+                }
+              : {}),
+          },
+        ];
+      }),
+    ...(watchRead
       ? {
-          look: (
-            _id: string,
+          look: async (
+            connection: string,
             event: string,
             cursor: string | null,
             filter?: Record<string, string>,
-          ) =>
-            event === RELEASE_PUBLISHED
-              ? lookForReleases(readForLook, cursor, filter, (options.now ?? Date.now)(), moved)
-              : lookForRuns(readForLook, event, cursor, filter, (options.now ?? Date.now)(), moved),
+          ) => {
+            const now = (options.now ?? Date.now)();
+            const key = keyOf(connection);
+            if (event === ANSWER_CHANGED) {
+              const read = forgeWatchRead(filter);
+              if (typeof read === "string") throw new Error(read);
+              const answer = forgeWatchAnswer(
+                await watchRead({ path: read.input.path, ...read.fields }, signIn(key)),
+                label,
+                now,
+              );
+              return { ...lookAtAnswer(answer.text, cursor, filter), reading: answer.reading };
+            }
+            if (!readForLook) throw new Error(`${label} tells no event "${event}".`);
+            const read = (input: GithubReadInput) => readForLook(input, signIn(key));
+            const seen = moved.get(key) ?? new Map();
+            moved.set(key, seen);
+            return event === RELEASE_PUBLISHED
+              ? lookForReleases(read, cursor, filter, now, seen)
+              : lookForRuns(read, event, cursor, filter, now, seen);
+          },
         }
       : {}),
-    ...(options.signIns.present ? { saved: () => options.signIns.present?.(host) ?? false } : {}),
-    check: () => options.signIns.checkNow(host),
-    remove: () => options.signIns.signOut(host),
-    call: async (_id, action, input, caller) => {
+    ...(options.signIns.present
+      ? { saved: () => keys().some((key) => options.signIns.present?.(key) ?? false) }
+      : {}),
+    check: (connection) => options.signIns.checkNow(keyOf(connection)),
+    remove: (connection) => options.signIns.signOut(keyOf(connection)),
+    hearsClicks: true,
+    insteadOfAsking: async (connection, _action, input, taskId) => {
       const call = input as ForgeActionInput;
-      const { method, path } = call;
+      // github_write sends neither a form nor this call's file, so those ask as their rule says.
+      if (call.file !== undefined || takesForm(dialect, call)) return undefined;
+      return gateway.ownCall?.(
+        taskId,
+        call as GithubReadInput | IntegrationWriteInput,
+        through(keyOf(connection)),
+      );
+    },
+    call: async (connection, action, input, caller) => {
+      const key = keyOf(connection);
+      const call = input as ForgeActionInput;
+      const { method, path, fields } = call;
       if (method === "GET" || method === "HEAD")
-        return { text: withoutSecrets(action, await read(caller, { method, path })) };
+        return {
+          text: withoutSecrets(
+            action,
+            await read(caller, key, { method, path, ...(fields ? { fields } : {}) }),
+          ),
+        };
       const other = await changesOther(action, sorter.sort(call), call, (at) =>
-        read(caller, { path: at }),
+        read(caller, key, { path: at }),
       );
       if (other !== undefined) throw new Error(other);
       return {
         text: withoutSecrets(
           action,
-          await write(caller, {
+          await write(caller, key, {
             ...call,
             method,
             ...(takesForm(dialect, call) ? { form: true } : {}),

@@ -1,5 +1,6 @@
-import { type FSWatcher, readdirSync, watch } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { type FolderWatcher, watchFolder } from "../folderWatch";
 import { hostPlatform } from "../platform";
 
 /**
@@ -17,12 +18,12 @@ export function watchTree(
   changed: () => void,
   failed: () => void,
 ): { close: () => void; endsAtChange: boolean } {
-  const watchers: FSWatcher[] = [];
+  const watchers: FolderWatcher[] = [];
   const close = () => {
     for (const watcher of watchers) watcher.close();
   };
   const add = (dir: string, recursive: boolean) => {
-    const watcher = watch(dir, { recursive }, changed);
+    const watcher = watchFolder(dir, { recursive }, changed);
     watcher.on("error", failed);
     watcher.unref();
     watchers.push(watcher);

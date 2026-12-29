@@ -6,12 +6,13 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import type { RequiredAction } from "../../src/shared/requiredActions";
 import { scratchDir } from "../helpers/scratchDirs";
+import { startSshServer } from "../helpers/sshServer";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { readInMain } from "./mainProcess";
 import { expandDock, nowRow, openGroup, pressRow } from "./rails";
-import { clickInBody, shownCard } from "./stack";
+import { shownCard } from "./stack";
 
 /**
  * A step only the captain can do that runs in their own terminal (the #399
@@ -21,7 +22,8 @@ import { clickInBody, shownCard } from "./stack";
  * running the shipped wrapper under /bin/sh and pressing Return - and how it
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
- * and the card names where to press it.
+ * and the card names where to press it. Every window offers I ran it myself,
+ * which finishes the step on the captain's word (INF-14990).
  */
 
 const TITLE = "Rebuild this Mac's system";
@@ -74,13 +76,10 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
   }
 }
 
-async function open(command: string, on: string[]) {
-  const userDataDir = scratchDir("miko-crew-terminal-step-");
-  const row = seed(userDataDir, command, on);
-  const launched = await launchApp({
-    userDataDir,
-    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("miko-crew-terminal-opener-")) },
-  });
+async function showStep(
+  launched: Awaited<ReturnType<typeof launchApp>>,
+  row: ReturnType<typeof seed>,
+) {
   const { app, page } = launched;
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expandDock(page, "now");
@@ -90,6 +89,16 @@ async function open(command: string, on: string[]) {
   const card = shownCard(page, TITLE);
   await expect(card).toBeVisible();
   return { launched, page, card, row };
+}
+
+async function open(command: string, on: string[]) {
+  const userDataDir = scratchDir("miko-crew-terminal-step-");
+  const row = seed(userDataDir, command, on);
+  const launched = await launchApp({
+    userDataDir,
+    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("miko-crew-terminal-opener-")) },
+  });
+  return showStep(launched, row);
 }
 
 /** The step's own card, which the host draws for the task the step filed. */
@@ -114,7 +123,8 @@ test("Run in Terminal runs the step's command after Return and completes it on e
       await readInMain(() =>
         launched.app.evaluate(({ clipboard }) => clipboard.writeText("before Copy")),
       );
-      await clickInBody(body.getByRole("button", { name: "Copy" }));
+      // e2e-frame-actions: native -- Copy copies only on a person's trusted press, which an in-frame event is not.
+      await body.getByRole("button", { name: "Copy" }).click();
       await expect.poll(clipboard).toBe("printf 'switched\\n'");
     }
     await card.getByRole("button", { name: /^Run in Terminal/ }).click();
@@ -195,5 +205,81 @@ test("a window in front of none of the step's computers names where to press Run
     await expect(shownCard(page, "Rebuild this Mac's system")).toBeVisible();
   } finally {
     await launched.close();
+  }
+});
+
+test("I ran it myself finishes the step from a window in front of none of its computers", async () => {
+  const { launched, page, card, row } = await open("printf 'switched\\n'", ["build-box"]);
+  try {
+    await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toHaveCount(0);
+    await card.getByRole("button", { name: /^I ran it myself/ }).click();
+    // Finished on the captain's word, which the step's record says, not on a run.
+    await expect
+      .poll(async () => {
+        const task = (await page.evaluate(() => window.mikocrew.tasks.board())).tasks.find(
+          (entry) => entry.key === row.key,
+        );
+        return [task?.status, task?.requiredAction?.result];
+      })
+      .toEqual(["done", "Confirmed by you"]);
+    await expect
+      .poll(async () =>
+        (await page.evaluate(() => window.mikocrew.cards.list())).some(
+          (open) => open.id === stepCard(row.id),
+        ),
+      )
+      .toBe(false);
+  } finally {
+    await launched.close();
+  }
+});
+
+// Miko Crew holds administrator steps from a paired window (docs/fork-brand.md,
+// "What Miko Crew holds back"): it offers no Run over SSH on a step the first
+// mate's computer is listed for, and the step stays open.
+test("a paired window offers no Run over SSH for a step on the first mate's computer", async () => {
+  const userDataDir = scratchDir("miko-crew-step-home-");
+  const remote = scratchDir("miko-crew-step-ssh-");
+  const row = seed(userDataDir, "printf 'switched\\n'", ["this-mac"]);
+  const server = await startSshServer();
+  const apps: Awaited<ReturnType<typeof launchApp>>[] = [];
+  try {
+    const home = await launchApp({
+      userDataDir,
+      env: {
+        INFINITARY_DEVICE_NAME: "Studio",
+        INFINITARY_JOINS_FROM_ANOTHER_MAC: "1",
+        INFINITARY_STAND_IN_OWN_SSH_PORT: String(server.port),
+      },
+    });
+    apps.push(home);
+    const invite = await home.page.evaluate(() => window.mikocrew.devices.invite({ kind: "mac" }));
+    const view = await launchApp({
+      env: {
+        INFINITARY_DEVICE_NAME: "Laptop",
+        INFINITARY_SSH: server.ssh({ remote: { HOME: remote } }).program,
+      },
+    });
+    apps.push(view);
+    await view.page.evaluate((link) => {
+      void window.mikocrew.devices.join(link);
+    }, invite.link);
+    await expect(view.page.locator("[data-remote-control]")).toHaveAttribute(
+      "data-remote-control",
+      "in-reach",
+    );
+    const { card } = await showStep(view, row);
+    await expect(card.getByRole("button", { name: /^I ran it myself/ })).toBeVisible();
+    // What the button reads, asserted first: a button not drawn yet would count 0 too.
+    const seen = await view.page.evaluate(() => window.mikocrew.devices.thisMac());
+    expect(seen).toMatchObject({ role: "view", contact: "in-reach" });
+    expect(seen).not.toHaveProperty("adminSteps");
+    await expect(card.getByRole("button", { name: "Run over SSH" })).toHaveCount(0);
+  } finally {
+    try {
+      for (const app of apps.reverse()) await app.close();
+    } finally {
+      await server.stop();
+    }
   }
 });

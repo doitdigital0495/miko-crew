@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "ca27a0c9a88bb490"
-  "#the-apps-own-panels":
-    "011824a4765d3f8c"
-  "#arrange-your-panels":
-    "03bec221a1bf3117"
-  "#show-a-panel-only-in-some-projects":
-    "64037fac2732e70e"
-  "#remove-a-panel":
-    "3ad64529cf551ffe"
-  "#use-the-keyboard":
-    "8f105bc859d03d84"
-  "#panels-your-first-mate-builds-for-you":
-    "5bb6716ab3e0a9ab"
-  "#files-a-panel-shows":
-    "f26874d02e038ffb"
-  "#turn-your-panels-off":
-    "754c2f8e75eb84c3"
 title: Bảng
 description: Các bảng nằm ở hai bên trái và phải của cửa sổ và hiển thị các tác vụ của bạn, hoạt động của thủy thủ đoàn và bất cứ thứ gì khác bạn nhờ thuyền phó xây dựng.
 ---
@@ -118,6 +99,9 @@ Bạn có thể yêu cầu một bảng của riêng mình.
 Hãy nói với thuyền phó bảng đó nên hiển thị gì, chẳng hạn “Hãy làm cho tôi một bảng hiển thị thời tiết ở Tokyo”.
 Một thủy thủ xây dựng nó từ chính các thành phần của ứng dụng, nên nó trông giống phần còn lại của Miko Crew.
 
+Có thể ai đó đã làm sẵn: hãy nhờ thuyền phó tìm trong các bảng mà mọi người chia sẻ.
+Thẻ của một bảng như vậy nêu tài khoản GitHub của tác giả và những gì bảng đọc, và không có gì được thêm cho đến khi bạn nhấn **Thêm**.
+
 Sau khi thủy thủ đoàn của bạn đã hoàn thành ba tác vụ, một ô trống **Tạo bảng của riêng bạn** xuất hiện ở đầu thanh bên trái.
 Nhấp vào đó để bắt đầu lời yêu cầu trong ô tin nhắn.
 Nhấp vào **Ẩn** của nó để cất nó đi vĩnh viễn.
@@ -140,11 +124,31 @@ Lật trang và phóng to một tệp PDF bằng các phím mũi tên và + ho�
 **Lưu** sao chép tệp vào thư mục Tải về của bạn.
 Bảng giữ bản sao riêng của từng tệp, tối đa 2 GB, và bỏ những bản cũ nhất trước.
 Các bản sao của nó biến mất khi bạn gỡ bỏ bảng.
+Nếu bảng đã đọc nội dung Google hoặc X của bạn, mỗi bản sao cũng biến mất sau 30 ngày kể từ lần cuối bảng giữ nó, hoặc ngay khi bạn xóa nội dung đó trong Cài đặt → **Tích hợp**.
 Trên iPhone hoặc iPad, tệp mở trong trình xem của điện thoại, giống như [tệp của thẻ](/vi/iphone-and-ipad/#open-a-cards-files).
+
+## Những gì một bảng có thể đọc {#what-a-panel-can-read}
+
+Một bảng chỉ đọc những gì thẻ của nó đã nêu khi bạn thêm nó, chẳng hạn các nhiệm vụ của bạn hoặc số token mỗi nhiệm vụ đã dùng.
+Một bảng cũng có thể đọc các thẻ của bạn và lựa chọn của bạn trên đó, câu trả lời của bạn trên thẻ, chuỗi trao đổi dưới các thẻ của bạn và tin nhắn của bạn gửi thuyền phó.
+Thẻ của nó nêu từng mục này trước khi bạn chọn **Thêm**, và một phiên bản mới hơn muốn một mục trong số đó sẽ hỏi lại.
+Một bảng không bao giờ đọc toàn bộ nội dung của một thẻ hay cài đặt của bạn.
+
+## Bảng từ các dự án của bạn {#panels-from-your-projects}
+
+Một kho lưu trữ có thể mang đến các bảng của riêng nó, trong thư mục `.infinitary/panels` của nó (xem [Tệp của dự án](/vi/project-files/#panels)).
+Một bảng như vậy đến ở trạng thái tắt.
+Mở **Cài đặt**, rồi **Bảng**, và tìm nó dưới **Từ các dự án của bạn**, theo dự án của nó.
+Bật công tắc của nó và chọn **Thêm** trên thẻ nêu những gì nó đọc và làm.
+Sau đó nó chỉ hiển thị trong dự án của chính nó, với tên của dự án ở phần đầu.
+
+Khi một phiên bản mới hơn muốn đọc hoặc làm nhiều hơn, phiên bản bạn đã thêm vẫn tiếp tục hiển thị và một chấm nhỏ xuất hiện bên cạnh tên của nó.
+Nhấn vào chấm, rồi **Cho phép**, để xem thẻ mới; **Thêm** sẽ hiển thị phiên bản mới hơn.
+Gỡ kho lưu trữ khỏi Miko Crew sẽ lấy đi các bảng của nó cùng dữ liệu đã lưu của chúng.
 
 ## Tắt các bảng của bạn {#turn-your-panels-off}
 
-**Cài đặt**, **Chung**, **Bảng của bạn** tắt cùng lúc mọi bảng mà thuyền phó đã xây dựng cho bạn.
+**Cài đặt**, **Chung**, **Bảng của bạn** tắt cùng lúc mọi bảng mà thuyền phó đã xây dựng cho bạn, kể cả các bảng từ các dự án của bạn.
 Khi công tắc tắt, danh sách dưới **Bảng của bạn** cho phép bạn gỡ bỏ một bảng của riêng bạn hoặc một bảng đã thêm mà không chạy nó.
 Xác nhận **Gỡ bỏ** để lấy đi bảng đó cùng dữ liệu đã lưu của nó.
 Nếu một bảng khác dùng chung dữ liệu đó, dữ liệu vẫn được giữ lại với bảng còn lại.
@@ -158,8 +162,8 @@ Hãy bật chúng lại khi bạn sẵn sàng.
 Nếu một trong các bảng của bạn ngừng hoạt động, bảng đó sẽ cho biết, và phần còn lại của cửa sổ vẫn tiếp tục chạy.
 
 Khi một trong các bảng của bạn cần được xem qua, một chấm nhỏ xuất hiện bên cạnh tên của nó.
-Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc đang tạm dừng, khi bảng đang chờ bạn đồng ý để liên lạc với một dịch vụ, hoặc khi các lần đọc chạy nền của bảng liên tục không thành công.
+Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc đang tạm dừng, khi bảng đang chờ bạn đồng ý để liên lạc với một dịch vụ, khi các lần đọc chạy nền của bảng liên tục không thành công, hoặc khi một phiên bản mới hơn từ dự án của bạn đòi hỏi nhiều hơn.
 Đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để xem một dòng về nó.
-Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
+Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Cho phép**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
 Nhấn Esc để đóng phần chi tiết.
 Ứng dụng Miko Crew trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.

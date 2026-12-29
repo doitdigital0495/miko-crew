@@ -4,6 +4,7 @@ import { PassThrough, pipeline, Readable } from "node:stream";
 import { type ForgeKind, forgeOf } from "@shared/forge";
 import { CHANGE_REQUEST_HOSTS, changeHostOf, changeRequestKind } from "@shared/forgeKinds";
 import { softHoldWords } from "@shared/holds";
+import { servedNumber } from "@shared/i18n/format";
 import { INTEGRATION_KIND_NAMES, type IntegrationApprovalChoice } from "@shared/integrations";
 import type { ValidationForgeWrite } from "@shared/liveValidation";
 import { fencedAnswer } from "@shared/outsideData";
@@ -16,8 +17,8 @@ import type {
 } from "@shared/writeAsk";
 import { replaceableAsk, replacesRefusal } from "@shared/writeAsk";
 import { appTool } from "../axi/appToolWords";
+import { CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS } from "../claude/claudeToolResults";
 import {
-  API_CALLS_PER_TASK,
   API_RESPONSE_MAX_BYTES,
   type ApiRoute,
   type Forge,
@@ -27,6 +28,7 @@ import {
   type ForgeRepo,
   type GithubReadInput,
   type GithubWriteInput,
+  githubLimitOf,
   isSignInForgeFailure,
   type LocatedReleaseFile,
   OversizedAnswer,
@@ -36,29 +38,55 @@ import {
   smallerPage,
 } from "../forge";
 import { fieldsRefusal } from "../forge/answerFields";
-import { type ApiMay, apiDialectAt, type IntegrationWriteInput, rawApiKind } from "../forge/api";
+import {
+  type ApiMay,
+  apiDialectAt,
+  fromPlace,
+  heldFrom,
+  type IntegrationWriteInput,
+  PlaceholderPathError,
+  rawApiKind,
+} from "../forge/api";
 import { guardApiWrite } from "../forge/apiWriteGuard";
 import { defaultBranchAt, projectAt } from "../forge/routeDefaultBranch";
 import { IntegrationOutcomeUnknown } from "../integrations";
 import type { StandingDirections } from "../knowledge/directions";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
+import { fitsWhole } from "../session/answerPages";
 import { progressCounter } from "../session/requestLimit";
 import { storyLedgers } from "../storage/changeProjection";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
-import { GatewayAfterWrite } from "./gatewayAfterWrite";
-import { render, rendered } from "./gatewayAnswer";
-import { KIND_REST, namesProjectById, startsRun } from "./gatewayHostPaths";
 import {
+  type ApiCover,
+  coverReviewed,
   type KeepReason,
+  MODE_WORDS,
+  modeKeepOf,
+  standingYes,
+} from "../yeses/outsideYeses";
+import { render, rendered } from "./gatewayAnswer";
+import {
+  accountAskFields,
+  accountField,
+  GITHUB_HOST,
+  sameAskTarget,
+  sendingSignIn,
+} from "./githubAskAccount";
+import { holdsGithubPair } from "./githubPair";
+import { askThrough, auditSentOnWords, type KeptWriteHand } from "./keptWriteThrough";
+import {
+  gateYesWords,
   notStandingWords,
+  ownCallWords,
   passedNothingWords,
+  placeholderPathWords,
   sentOnYesLine,
   sentOnYesWords,
-  standingYes,
 } from "./keptWriteYes";
 import { routeWorkingBranches } from "./protectedBranches";
 import { projectReadHeld, publicProjectRead } from "./readerPublicReads";
+import { KIND_REST, namesProjectById, SentWrites, startsAnyRun, startsRun } from "./sentWrites";
 
 /** Thrown before a release file is sent, so an ask records it as nothing sent. */
 const FILE_CHANGED_BEFORE_SEND = "The file changed before it was sent.";
@@ -83,7 +111,7 @@ const FILE_CHANGED_BEFORE_SEND = "The file changed before it was sent.";
  * and reruns also arm the independent run watch from their exact run number.
  */
 /** Where a task's calls go, and whose sign-in sends them. */
-type Target = {
+export type Target = {
   api: ForgeApi;
   forge: Forge;
   via: ForgeWriteAsk["via"];
@@ -103,6 +131,16 @@ export function readerFenceLabel(kind: ForgeKind): string {
 const READER_FENCE_LONGEST = "bitbucket-data";
 /** Random bytes in each answer's fence value, as the integrations draw theirs. */
 const READER_FENCE_BYTES = 8;
+/** The way on from an answer too long for the first mate. */
+function seatNarrow(api: ForgeApi, fields?: readonly string[]): string {
+  const pageParam = api.pageParam ?? "per_page";
+  // i18n-exempt: served to the first mate as a tool answer
+  return ` ${
+    fields
+      ? `Name fewer fields, or ask for fewer items with ${pageParam}.`
+      : "Read it again with fields, the dot paths of the facts you need, such as jobs.name."
+  } A single value this long needs a crewmate.`;
+}
 const READER_READ_REFUSAL =
   // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
   "Refused: an unsafe data reader reads only its own project, through its own sign-in: a /repos/{owner}/{repo}/... path of the task's project. Nothing was read.";
@@ -138,19 +176,19 @@ const READER_NARROW =
   // i18n-exempt: served to the crewmate as a tool answer
   " Nothing was served. Ask for less: a smaller per_page, one item by its number, or a narrower path.";
 
-/** Whose allowance the first mate's own calls count against: it has no task. */
+/** Whose share the first mate's own calls come from: it has no task. */
 const SEAT_CALLS = "seat:firstmate";
 
 /**
  * An Automation rule's look (`readForLook`): the host's own read on its
- * tick, as the run watch's is, so it spends no caller's allowance; the
+ * tick, as the run watch's is, so it takes no caller's share; the
  * event's cadence bounds how often it reads.
  */
 const LOOK_CALLS = "look:automation";
 
 /**
  * A panel's calls (docs/integrations.md, "Panels"): a panel is no task and
- * no seat, so its calls spend no allowance; the action's own rule and the
+ * no seat, so its calls take no share; the action's own rule and the
  * same shape checks and caps bound them.
  */
 const PANEL_CALLS = "panel:";
@@ -168,9 +206,6 @@ function integrationAnswered(response: ForgeApiResponse, api: ForgeApi): void {
   if (response.status >= 500) throw new IntegrationOutcomeUnknown(render(response, api));
   if (response.status >= 300) throw new ForgeError("refused", render(response, api));
 }
-
-/** The host's address a forge with none of its own stands for. */
-const GITHUB_HOST = "github.com";
 
 /** What the captain's click on a kept write did (`GithubGatewayService.sendAsk`). */
 export type WriteAskSent = {
@@ -195,8 +230,13 @@ export type WriteAskSent = {
 };
 
 export class GithubGatewayService {
-  private readonly calls = new Map<string, number>();
-  private readonly afterWrites: GatewayAfterWrite;
+  private keptWrites?: KeptWriteHand;
+  private readonly sentWrites: SentWrites;
+
+  /** Who a kept write becomes a request to (`KeptWriteHand`): the integrations service. */
+  handKeptWritesTo(hand: KeptWriteHand): void {
+    this.keptWrites = hand;
+  }
 
   constructor(
     private readonly options: {
@@ -205,6 +245,8 @@ export class GithubGatewayService {
       forgeFor: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
       /** The github.com sign-in's forge, for a task whose project has no API, or none at all. */
       accountForge?: (host?: string) => Forge;
+      /** The host's permanent number for the account a sign-in key holds, where it named one. */
+      accountOfSignIn?: (key: string) => string | undefined;
       /** The crewmate's check reading (`check_change` with no declaration). */
       readChecks: (taskId: string) => Promise<string>;
       now: () => number;
@@ -220,11 +262,9 @@ export class GithubGatewayService {
       directions?: Pick<StandingDirections, "standing">;
     },
   ) {
-    this.afterWrites = new GatewayAfterWrite(
-      options,
-      (taskId, api, method, path) => this.send(taskId, api, method, path),
-      (taskId) => this.calls.get(taskId) ?? 0,
-    );
+    this.sentWrites = new SentWrites(options, {
+      send: (taskId, api, method, path) => this.send(taskId, api, method, path, { kept: true }),
+    });
   }
 
   private presentReaderAsk?: (taskId: string, ask: ForgeWriteAsk) => void;
@@ -271,7 +311,7 @@ export class GithubGatewayService {
         // Marked before the read: once it is asked for, its answer may reach the reader.
         if (!publicProjectRead(target.forge.kind, route.rest))
           this.options.tasks.delivery.markReaderHolds(taskId, projectReadHeld(route.rest));
-        const answer = await this.readOn(taskId, api, input, READER_ANSWER_MAX);
+        const answer = await this.readOn(taskId, api, input, { most: READER_ANSWER_MAX });
         const fenced = this.readerFenced(answer, target.forge.kind);
         // Breaking a copied mark lengthens the words by one character each.
         if (fenced.length > ANSWER_WHOLE_MAX_CHARACTERS)
@@ -331,17 +371,22 @@ export class GithubGatewayService {
 
   /**
    * One read, and an answer past the JSON cap read again at the largest page
-   * of it that fits (`smallerPage`), each try one call of the task's
-   * allowance. Every try asks for fewer items than the last, so the tries
+   * of it that fits (`smallerPage`), each try one of the task's
+   * calls. Every try asks for fewer items than the last, so the tries
    * end; an answer no smaller page would shrink is refused, saying why.
    */
   read(
     taskId: string,
     input: GithubReadInput,
     through?: "account" | { host: string },
+    clicked = false,
   ): Promise<string> {
     if (this.isReader(taskId)) return this.readerRead(taskId, input, through);
-    return this.answer(taskId, ({ api }) => this.readOn(taskId, api, input), through);
+    return this.answer(
+      taskId,
+      ({ api }) => this.readOn(taskId, api, input, { kept: clicked }),
+      through,
+    );
   }
 
   /** Transient failures reach the crewmate's bounded retry; refusals remain answers. */
@@ -357,21 +402,36 @@ export class GithubGatewayService {
 
   /**
    * The first mate's read through the github.com sign-in (the GitHub
-   * integration, docs/integrations.md): it has no task, so its calls count
-   * against the seat's own allowance, under the same shape checks and caps.
+   * integration, docs/integrations.md): it has no task, so its calls come
+   * from the seat's own share, under the same shape checks and caps.
+   * An answer past what the first mate takes whole is refused, naming fields
+   * as the way: served, it would arrive as a page that ends partway through
+   * its JSON (`pageToolAnswers`).
    */
-  readAsSeat(input: GithubReadInput, host?: string): Promise<string> {
+  readAsSeat(input: GithubReadInput, host?: string, clicked = false): Promise<string> {
     return this.answerWith(
       () => this.accountTarget(host),
-      ({ api }) => this.readOn(SEAT_CALLS, api, input),
+      async ({ api }) => {
+        const answer = await this.readOn(SEAT_CALLS, api, input, { kept: clicked });
+        if (!fitsWhole(answer, CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS))
+          throw new ForgeError(
+            "refused",
+            // Counted in bytes: `fitsWhole` checks characters and bytes, and an answer never has fewer bytes.
+            // i18n-exempt: served to the first mate as a tool answer
+            `The answer is ${servedNumber(Buffer.byteLength(answer))} bytes, over the ${servedNumber(CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS)} you take whole, so none of it is here.${seatNarrow(api, input.fields)}`,
+          );
+        return answer;
+      },
     );
   }
 
   /**
-   * An Automation rule's look at GitHub's events through the same sign-in
-   * (docs/integrations.md, "GitHub's events"): a read, under the same shape
+   * An Automation rule's timed look through a forge sign-in, at GitHub's
+   * events or a watch's read on any forge (docs/integrations.md, "GitHub's
+   * events", "A watch"): a read, under the same shape
    * checks and answer cap, that throws when it cannot read, so the rule
-   * keeps its place and waits.
+   * keeps its place and waits; any forge's rate-limit refusal throws the
+   * host's wait (`ForgeAllowanceSpent`), which holds the rule's looks until then.
    */
   readForLook(input: GithubReadInput, host?: string): Promise<string> {
     return this.answerWith(
@@ -386,15 +446,15 @@ export class GithubGatewayService {
    * integration let it run - its action Always allowed, a place Always
    * allow here kept, or the captain's click on its held call - so nothing
    * here asks again. It has no
-   * task, so its calls count against the seat's own allowance; merges and
+   * task, so its calls come from the seat's own share; merges and
    * default-branch moves keep the merge card, and an outcome lost after the
    * request left is unknown, never sent again.
    */
-  writeAsSeat(input: IntegrationWriteInput, host?: string): Promise<string> {
-    return this.writeAs(SEAT_CALLS, input, host);
+  writeAsSeat(input: IntegrationWriteInput, host?: string, clicked = false): Promise<string> {
+    return this.writeAs(SEAT_CALLS, input, host, clicked);
   }
 
-  /** A panel's read through the github.com sign-in: it spends no allowance (`PANEL_CALLS`). */
+  /** A panel's read through the github.com sign-in: it takes no share (`PANEL_CALLS`). */
   readAsPanel(panel: string, input: GithubReadInput, host?: string): Promise<string> {
     return this.answerWith(
       () => this.accountTarget(host),
@@ -407,7 +467,12 @@ export class GithubGatewayService {
     return this.writeAs(`${PANEL_CALLS}${panel}`, input, host);
   }
 
-  private writeAs(calls: string, input: IntegrationWriteInput, host?: string): Promise<string> {
+  private writeAs(
+    calls: string,
+    input: IntegrationWriteInput,
+    host?: string,
+    clicked = false,
+  ): Promise<string> {
     const { form, may } = integrationParts(input);
     return this.answerWith(
       () => this.accountTarget(host),
@@ -437,17 +502,12 @@ export class GithubGatewayService {
         if (!route.write)
           throw new ForgeError("refused", "A change sends POST, PATCH, PUT or DELETE only.");
         await this.guardMerges({ api, forge, via: "account" }, route, parsed);
-        const response = await this.send(
-          calls,
-          api,
-          route.method,
-          route.path,
+        const response = await this.send(calls, api, route.method, route.path, {
           body,
-          undefined,
-          forge.host ?? GITHUB_HOST,
-          true,
+          integrationCall: true,
+          kept: clicked || startsAnyRun(forge, route),
           form,
-        );
+        });
         integrationAnswered(response, api);
         return render(response, api);
       },
@@ -459,13 +519,14 @@ export class GithubGatewayService {
    * `most` bounds the answer as served, in characters: an unsafe data reader's
    * answer must reach its model whole (`READER_ANSWER_MAX`), so a longer one
    * is paged the same way as one past the JSON cap, and refused when no
-   * smaller page would fit.
+   * smaller page would fit. A `kept` read, a click's, goes whatever is left,
+   * at every page it tries (`HostCallShare.admit`).
    */
   private async readOn(
     caller: string,
     api: ForgeApi,
     input: GithubReadInput,
-    most?: number,
+    { most, kept }: { most?: number; kept?: boolean } = {},
   ): Promise<string> {
     const route = api.route(input.method ?? "GET", input.path);
     if (route.write)
@@ -475,6 +536,8 @@ export class GithubGatewayService {
     if (unreadable) throw new ForgeError("refused", unreadable);
     let path = route.path;
     let served: number | undefined;
+    // The items at the front of `path`'s page that come before the asked place.
+    let skip = 0;
     const pageParam = api.pageParam ?? "per_page";
     const bound = most ?? API_RESPONSE_MAX_BYTES;
     // i18n-exempt: served to the crewmate as a tool answer
@@ -482,19 +545,22 @@ export class GithubGatewayService {
       most === undefined
         ? `${API_RESPONSE_MAX_BYTES / 1024} KiB read limit`
         : `${most} characters an unsafe data reader's answer carries whole`;
+    const narrow =
+      most !== undefined ? READER_NARROW : caller === SEAT_CALLS ? seatNarrow(api, fields) : "";
     for (;;) {
       const asked = new URLSearchParams(route.path.split("?")[1]).get(pageParam);
+      // i18n-exempt: served to the crewmate as a tool answer
       const paged =
         served === undefined
           ? []
           : [
-              `The answer ${asked === null ? "at the default page size" : `at ${pageParam}=${asked}`} exceeds the ${limit}, so this is ${api.place}'s page at ${pageParam}=${served}; nextPath continues at that size.`,
+              `The answer ${asked === null ? "at the default page size" : `at ${pageParam}=${asked}`} exceeds the ${limit}, so this is ${api.place}'s page at ${pageParam}=${served}${skip === 0 ? "" : skip === 1 ? " without its first item, which comes before the asked page" : ` without its first ${skip} items, which come before the asked page`}; nextPath continues at that size.`,
             ];
       // The served answer, or what held it past its bound. The fields a read
       // names are kept before it is measured, so the bound holds what reaches
       // the task, not the words it left out.
       const serve = (response: ForgeApiResponse, pastCap = false) => {
-        const answer = rendered(response, api, paged, fields);
+        const answer = rendered(response, api, paged, fields, path);
         if (!pastCap && most === undefined) return answer.text;
         // The JSON cap counts bytes; a reader's bound counts characters.
         const size = most === undefined ? Buffer.byteLength(answer.text) : answer.text.length;
@@ -506,31 +572,45 @@ export class GithubGatewayService {
       };
       let outcome: string | OversizedAnswer;
       try {
-        outcome = serve(await this.send(caller, api, route.method, path));
+        const response = fromPlace(
+          await this.send(caller, api, route.method, path, { kept }),
+          skip,
+        );
+        // A look is the host's own timed read: any forge refusing it for its
+        // rate limit is a wait the rule keeps, never an answer to read.
+        const limited =
+          caller === LOOK_CALLS
+            ? githubLimitOf(response, route.method, path, this.options.now(), api.place)
+            : undefined;
+        if (limited) throw limited;
+        outcome = serve(response);
       } catch (caught) {
         if (!(caught instanceof OversizedAnswer)) throw caught;
+        // A page from the asked place can fit once the items before it are
+        // left out, so it is measured as served, like one that keeps fields.
+        const fromAsked = heldFrom(caught, skip);
         outcome =
-          fields && caught.answer && caught.answer.status < 300
-            ? serve(caught.answer, true)
-            : caught;
+          (fields || skip > 0) && fromAsked.answer && fromAsked.answer.status < 300
+            ? serve(fromAsked.answer, true)
+            : fromAsked;
       }
       if (typeof outcome === "string") return outcome;
       const held = outcome;
       // i18n-exempt: served to the crewmate as a tool answer
       const over = most === undefined ? held.message : `The answer exceeds the ${limit}.`;
-      if (route.method !== "GET")
-        throw new ForgeError("refused", `${over}${most === undefined ? "" : READER_NARROW}`);
-      const smaller = smallerPage(path, held, api.defaultPerPage, pageParam, bound);
-      // A reader's answer, or one that keeps fields, is measured as rendered,
-      // so a page can still miss by its estimate; each try must ask for fewer
-      // items, so the tries end.
+      if (route.method !== "GET") throw new ForgeError("refused", `${over}${narrow}`);
+      const smaller = smallerPage(path, held, api, bound, skip);
+      // A reader's answer, or one that keeps fields or leaves items out, is
+      // measured as rendered, so a page can still miss by its estimate; each
+      // try must ask for a smaller page, so the tries end.
       if ("refused" in smaller || (served !== undefined && smaller.perPage >= served))
         throw new ForgeError(
           "refused",
-          `${over} ${"refused" in smaller ? smaller.refused : "No smaller page fits."}${most === undefined ? "" : READER_NARROW}`,
+          `${over} ${"refused" in smaller ? smaller.refused : "No smaller page fits."}${narrow}`,
         );
       path = api.route("GET", smaller.path).path;
       served = smaller.perPage;
+      skip = smaller.skip;
     }
   }
 
@@ -539,6 +619,7 @@ export class GithubGatewayService {
     input: IntegrationWriteInput,
     through?: "account" | { host: string },
     integrationAllowed = false,
+    clicked = false,
   ): Promise<string> {
     const { form, may } = integrationParts(integrationAllowed ? input : undefined);
     const reader = this.isReader(taskId);
@@ -585,34 +666,32 @@ export class GithubGatewayService {
             `${appTool("github_write")} sends POST, PATCH, PUT or DELETE only.`,
           );
         if (reader && !route.own) throw new ForgeError("refused", READER_WRITE_REFUSAL);
-        // Merges and default-branch moves keep the merge card, asked or not (piece 1).
-        await this.guardMerges(target, route, parsed);
-        this.guardPresentationWrite(taskId, forge, route, parsed);
-        const keep =
+        await this.guardWrite(taskId, target, route, parsed);
+        // The integration let this write run, on a yes or the captain's click, so nothing here asks again.
+        const covered =
           integrationAllowed && target.integration && !reader
             ? undefined
-            : this.askReason(taskId, route, target);
-        if (keep)
-          return this.keepOrPass(taskId, target, route, keep, input.allowance, {
+            : await this.cover(taskId, route, target, input, !input.validationEffect);
+        if (covered && !isOwnProject(covered))
+          return this.keepOrPass(taskId, target, route, covered, {
             body,
             validationEffect: input.validationEffect,
             replaces: input.replaces,
+            reason: input.reason,
+            standing: input.standing,
           });
-        const dispatched = await this.afterWrites.dispatchBaseline(taskId, target, route, parsed);
-        const response = await this.send(
-          taskId,
-          api,
-          route.method,
-          route.path,
+        const dispatched = await this.sentWrites.dispatchBaseline(taskId, target, route, parsed);
+        const response = await this.send(taskId, api, route.method, route.path, {
           body,
-          input.validationEffect,
-          forge.host ?? GITHUB_HOST,
-          integrationAllowed,
+          validationEffect: input.validationEffect,
+          host: forge.host ?? GITHUB_HOST,
+          integrationCall: integrationAllowed,
+          kept: clicked || startsAnyRun(forge, route),
           form,
-        );
+        });
         if (integrationAllowed) integrationAnswered(response, api);
         const answered = render(response, api);
-        return `${answered}${await this.afterWrites.afterWrite(taskId, target, route, response, dispatched)}`;
+        return `${answered}${await this.sentWrites.afterWrite(taskId, target, route, response, dispatched)}`;
       },
       integrationAllowed,
     );
@@ -643,20 +722,27 @@ export class GithubGatewayService {
     const route = this.releaseRoute(api, input.path, located.filename, forge);
     await this.guardMerges(target, route, undefined);
     const allowed = integrationAllowed && target.integration === true;
-    const keep = allowed ? undefined : this.askReason(taskId, route, target);
-    if (keep)
-      return this.keepOrPass(taskId, target, route, keep, input.allowance, { file: located.rel });
-    const response = await this.outcomeOf(allowed, () =>
-      this.sendFile(taskId, api, route, located),
-    );
+    if (!allowed) {
+      // The connection's write action carries no file, so a release file keeps today's ask.
+      const covered = await this.cover(taskId, route, target, input, false);
+      if (!isOwnProject(covered))
+        return this.keepOrPass(taskId, target, route, covered, { file: located.rel });
+    }
+    const answered = this.admit(taskId, api, route);
+    let response: ForgeApiResponse;
+    try {
+      response = await this.outcomeOf(allowed, () => this.sendFile(api, route, located));
+    } finally {
+      answered();
+    }
     if (allowed) integrationAnswered(response, api);
-    return `${render(response, api)}${await this.afterWrites.afterWrite(taskId, target, route, response)}`;
+    return `${render(response, api)}${await this.sentWrites.afterWrite(taskId, target, route, response)}`;
   }
 
   /**
    * Whether a number is an open issue of an unsafe data reader's own project
-   * on GitHub, read through the project's own sign-in as one call of the
-   * task's allowance (docs/agents-reach.md, "A reader's offer rows"). A
+   * on GitHub, read through the project's own sign-in as one of the
+   * task's calls (docs/agents-reach.md, "A reader's offer rows"). A
    * pull request shares the numbering and is never one; only GitHub's
    * issues are offered, since only they read the closing line a change
    * names its issue with.
@@ -683,12 +769,11 @@ export class GithubGatewayService {
       return { refused: BUILD_ROW_GITHUB_ONLY };
     let response: ForgeApiResponse;
     try {
-      this.spend(taskId, target.api);
       const route = target.api.route(
         "GET",
         `/repos/${origin.owner}/${origin.name}/issues/${issue}`,
       );
-      response = await target.api.call("GET", route.path);
+      response = await this.send(taskId, target.api, "GET", route.path);
     } catch (caught) {
       // i18n-exempt: a refusal the reader's model hears in its tool answer
       return { refused: `Could not read issue #${issue}: ${messageOf(caught)}` };
@@ -718,8 +803,8 @@ export class GithubGatewayService {
    * the kept write once - marked taken before anything is sent - and send
    * exactly what was kept, through the sign-in it was asked through. A call
    * that may have reached the host without an answer is unknown, and like
-   * every taken ask it is never sent again. Spends one call of the task's
-   * budget only when it is sent.
+   * every taken ask it is never sent again. The click's call takes nothing
+   * of the task's share (`HostCallShare.admit`).
    */
   sendAsk(taskId: string, askId: string): Promise<WriteAskSent> {
     return this.sendTaken(taskId, this.options.tasks.delivery.takeWriteAsk(taskId, askId));
@@ -735,6 +820,7 @@ export class GithubGatewayService {
     taskId: string,
     taken: { ask: WriteAsk } | { refused: string },
     choice: IntegrationApprovalChoice = "once",
+    clicked = true,
   ): Promise<WriteAskSent> {
     if ("refused" in taken) {
       return { ok: false, call: "", place: "", outcome: { kind: "refused", why: taken.refused } };
@@ -784,16 +870,14 @@ export class GithubGatewayService {
     let target: Target;
     let route: ApiRoute;
     let located: LocatedReleaseFile | undefined;
+    let answered = () => {};
     try {
       // A write asked through the github.com sign-in goes through it, as
       // asked - the GitHub integration's included, whatever the task's
       // project became (docs/integrations.md).
-      target = ask.via === "account" ? this.accountTarget(ask.host) : this.targetOf(taskId);
-      if (
-        target.via !== ask.via ||
-        target.forge.kind !== ask.kind ||
-        (target.forge.host ?? GITHUB_HOST) !== ask.host
-      ) {
+      target =
+        ask.via === "account" ? this.accountTarget(ask.signIn ?? ask.host) : this.targetOf(taskId);
+      if (!sameAskTarget(ask, target, this.accountOf(target))) {
         return done({
           kind: "refused",
           why: `where it goes changed since it was asked (now ${target.api.place}), so it was not sent`,
@@ -825,7 +909,7 @@ export class GithubGatewayService {
         route,
         ask.body === undefined ? undefined : JSON.parse(ask.body),
       );
-      this.spend(taskId, target.api);
+      answered = this.admit(taskId, target.api, route, clicked || startsAnyRun(forge, route));
       await this.beforeValidationWrite(
         taskId,
         ask.validationEffect,
@@ -835,12 +919,13 @@ export class GithubGatewayService {
         ask.body,
       );
     } catch (caught) {
+      answered();
       return done({ kind: "refused", why: messageOf(caught) });
     }
     let response: ForgeApiResponse;
     try {
       response = located
-        ? await this.sendFile(taskId, target.api, route, located, { spent: true })
+        ? await this.sendFile(target.api, route, located)
         : await target.api.call(route.method, route.path, ask.body);
     } catch (caught) {
       // beforeSend is set only when nothing was sent. A later refusal may already have reached the host.
@@ -848,13 +933,108 @@ export class GithubGatewayService {
       return isSignInForgeFailure(caught) || beforeSend
         ? done({ kind: "refused", why: messageOf(caught) })
         : done({ kind: "unknown", why: messageOf(caught) });
+    } finally {
+      answered();
     }
-    const answer = `${render(response, target.api)}${await this.afterWrites.afterWrite(taskId, target, route, response)}`;
+    const answer = `${render(response, target.api)}${await this.sentWrites.afterWrite(taskId, target, route, response)}`;
     // A reader's sent write answers with words strangers wrote, such as an
     // issue's body, and reaches it under the captain's click.
     return done(
       { kind: "answered", status: response.status, requestId: response.requestId },
       this.isReader(taskId) ? this.readerFenced(answer, target.forge.kind) : answer,
+    );
+  }
+
+  /**
+   * The answer a task's integrations call gets in place of an approval card
+   * (docs/integrations.md, "The rules"): the call the crewmate's own
+   * `github_read` or `github_write` makes at once with no card. That tool's
+   * own check decides, so a call it would keep or refuse asks as its rule
+   * says; nothing is sent here. The tool sends through the task's own
+   * sign-in, so a call through another account asks too, unless it only
+   * starts a run. A path that keeps a placeholder in a project's name is
+   * answered with its refusal, since a click on its card could only be
+   * refused too.
+   */
+  async ownCall(
+    taskId: string,
+    input: { method?: string; path: string; body?: string },
+    through: "account" | { host: string },
+  ): Promise<string | undefined> {
+    if (
+      this.isReader(taskId) ||
+      !holdsGithubPair(this.options.tasks.get(taskId), this.options.repos)
+    )
+      return undefined;
+    const { method = "GET", path, body } = input;
+    try {
+      const target = this.targetOf(taskId);
+      const asked = this.targetOf(taskId, through);
+      if ((target.forge.host ?? GITHUB_HOST) !== (asked.forge.host ?? GITHUB_HOST))
+        return undefined;
+      const route = target.api.route(
+        method,
+        path,
+        body === undefined ? 0 : Buffer.byteLength(body),
+      );
+      if (sendingSignIn(target) !== sendingSignIn(asked) && !startsRun(target.forge, route))
+        return undefined;
+      if (route.write) {
+        await this.guardWrite(
+          taskId,
+          target,
+          route,
+          body === undefined ? undefined : JSON.parse(body),
+        );
+        const write = { method: route.method, path, body } as GithubWriteInput;
+        if (!isOwnProject(await this.cover(taskId, route, target, write, false))) return undefined;
+      }
+      return ownCallWords(route, body !== undefined);
+    } catch (error) {
+      if (error instanceof PlaceholderPathError) return placeholderPathWords(error.message);
+      // The crewmate's own tool would refuse it, so there is no call to name and it asks as before.
+      return undefined;
+    }
+  }
+
+  /** Merges and default-branch moves keep the merge card, asked or not (piece 1), and a story its own publication. */
+  private async guardWrite(
+    taskId: string,
+    target: Target,
+    route: ApiRoute,
+    body: unknown,
+  ): Promise<void> {
+    await this.guardMerges(target, route, body);
+    this.guardPresentationWrite(taskId, target.forge, route, body);
+  }
+
+  /**
+   * Refuse a merge or a move of a protected branch, before the write is kept
+   * or sent (docs/forge.md, "The gateway"). A write that names another project
+   * stays the captain's click; one that names its project by id is judged
+   * here, since that project may be the task's own.
+   */
+  private async guardMerges(
+    { api, forge, via }: Pick<Target, "api" | "forge" | "via">,
+    route: ApiRoute,
+    body: unknown,
+  ): Promise<void> {
+    const kind = apiDialectAt(forge.kind, forge.host);
+    if (!kind) return;
+    const own = via === "project" && route.own;
+    if (via === "project" && !own && !namesProjectById(kind, route.path)) return;
+    await guardApiWrite(
+      kind,
+      route,
+      body,
+      () => (own ? forge.defaultBranch() : defaultBranchAt(api, kind, route.path)),
+      routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
+      async (below) => {
+        const answer = await api.call("GET", `${projectAt(kind, route.path)}/${below}`);
+        if (answer.status >= 300)
+          throw new ForgeError("not-found", `${api.place} answered ${answer.status}.`);
+        return JSON.parse(answer.body);
+      },
     );
   }
 
@@ -912,90 +1092,64 @@ export class GithubGatewayService {
   }
 
   /**
-   * Refuse a merge or a move of a protected branch, before the write is kept
-   * or sent (docs/forge.md, "The gateway"). A write that names another project
-   * stays the captain's click; one that names its project by id is judged
-   * here, since that project may be the task's own.
+   * What the one check (`cover`, src/core/yeses/outsideYeses.ts) answers
+   * for a write from this task: the sign-in that carries it, whether it
+   * stays on the task's own project or starts a run there, the task's own
+   * facts, and the yes the crewmate named.
    */
-  private async guardMerges(
-    { api, forge, via }: Pick<Target, "api" | "forge" | "via">,
+  private cover(
+    taskId: string,
     route: ApiRoute,
-    body: unknown,
-  ): Promise<void> {
-    const kind = apiDialectAt(forge.kind, forge.host);
-    if (!kind) return;
-    const own = via === "project" && route.own;
-    if (via === "project" && !own && !namesProjectById(kind, route.path)) return;
-    await guardApiWrite(
-      kind,
-      route,
-      body,
-      () => (own ? forge.defaultBranch() : defaultBranchAt(api, kind, route.path)),
-      routeWorkingBranches(this.options.repos, route.path, this.options.tasks),
-      async (below) => {
-        const answer = await api.call("GET", `${projectAt(kind, route.path)}/${below}`);
-        if (answer.status >= 300)
-          throw new ForgeError("not-found", `${api.place} answered ${answer.status}.`);
-        return JSON.parse(answer.body);
+    target: Target,
+    input: GithubWriteInput,
+    plain: boolean,
+  ): Promise<ApiCover> {
+    const allowance = input.allowance;
+    const record = this.options.tasks.get(taskId);
+    // A JSON write alone fits the connection's write action; a reader's
+    // writes keep its own approval card (docs/agents-reach.md).
+    const keptWrites = this.keptWrites;
+    const connection =
+      keptWrites && plain && !target.integration && !this.isReader(taskId)
+        ? () => keptWrites.connection(taskId, sendingSignIn(target))
+        : undefined;
+    return coverReviewed(
+      {
+        kind: "api",
+        signIn: target.integration
+          ? { via: "connection", name: integrationName(target.forge) }
+          : target.via === "account"
+            ? { via: "account" }
+            : { via: "project" },
+        own: route.own,
+        runStart: () => startsRun(target.forge, route),
+        ...(allowance !== undefined ? { allowance } : {}),
+        standing: (task, named) =>
+          standingYes(this.options.tasks, task, named, this.options.directions),
+        ...(connection !== undefined ? { connection } : {}),
       },
+      {
+        kind: "task",
+        taskId,
+        reader: this.isReader(taskId),
+        mode: keptWrites?.mode(taskId) ?? "full",
+        answers: record?.shape?.deliverable === "answer",
+        sideEffect: record?.shape?.side_effect === true,
+        project: Boolean(record?.repoId),
+      },
+      () =>
+        keptWrites?.review(taskId, {
+          tool: appTool("github_write"),
+          input: JSON.stringify({
+            method: route.method,
+            path: route.path,
+            ...(input.body !== undefined ? { body: input.body } : {}),
+            ...(input.file !== undefined ? { file: input.file } : {}),
+            ...(allowance !== undefined ? { allowance } : {}),
+            ...(input.reason !== undefined ? { reason: input.reason } : {}),
+          }),
+        }) ?? Promise.resolve("failed"),
     );
-  }
-
-  /**
-   * Why a write waits on the captain instead of going at once, or undefined
-   * when it goes: it reaches past the task's own project, the task only
-   * answers or does an outside action and the write is not a run start or
-   * rerun on its own project (INF-729 way D), or it goes through the
-   * github.com sign-in. It is soft (`kept-write`) where the captain's yes may
-   * stand in for the click: a write on the task's own project, or through the
-   * github.com sign-in, from a task that is no unsafe data reader. A reader's
-   * writes, the GitHub integration's and a write to another project through
-   * the project's own API keep the click alone (INF-6987's picks: the
-   * reader's route A, and each integration action keeps its Settings rule).
-   */
-  private askReason(taskId: string, route: ApiRoute, target: Target): KeepReason | undefined {
-    if (this.isReader(taskId))
-      return {
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-        why: "this task reads words strangers can write, so every write it makes, run starts included, waits for the captain",
-        soft: false,
-      };
-    if (target.integration) {
-      return {
-        why: `it goes through the ${integrationName(target.forge)} integration, and every change there asks the captain`,
-        soft: false,
-      };
-    }
-    if (target.via === "account") {
-      return {
-        why: this.options.tasks.get(taskId)?.repoId
-          ? "this task's project has no API where it lives, so its writes go through the captain's github.com sign-in, and each one asks the captain"
-          : "this task has no project, so its writes go through the captain's github.com sign-in, and each one asks the captain",
-        soft: true,
-      };
-    }
-    const shape = this.options.tasks.get(taskId)?.shape;
-    if (shape?.deliverable === "answer" && !startsRun(target.forge, route)) {
-      return {
-        why: "this task only answers, so every write it makes but a run start or rerun on its own project asks the captain",
-        soft: route.own,
-      };
-    }
-    // An outside action's reply or close is the captain's to send (docs/task-graph.md,
-    // "A side-effect task"), whatever constraint the task was filed with.
-    if (shape?.side_effect && !startsRun(target.forge, route)) {
-      return {
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-        why: "this task does an outside action, so every write it makes but a run start or rerun on its own project asks the captain",
-        soft: route.own,
-      };
-    }
-    if (!route.own)
-      return {
-        why: "it goes outside this task's own project, so it asks the captain",
-        soft: false,
-      };
-    return undefined;
   }
 
   /**
@@ -1009,42 +1163,67 @@ export class GithubGatewayService {
   }
 
   /**
-   * A write the task keeps for the captain: kept for their click, or, when
-   * the crewmate names a yes for a soft keep, sent once on that yes while it
-   * still stands. The ask is kept first and taken before anything is sent,
-   * so like a clicked ask it is never sent again; a named yes that no longer
-   * stands keeps and sends nothing, and on a keep that is not soft it passes
-   * nothing and the write is kept as without it.
+   * Act on the one check's answer for a write it did not let go at once:
+   * keep it for the captain's click, or send it once on the yes the
+   * crewmate named. The ask is kept first and taken before anything is
+   * sent, so like a clicked ask it is never sent again; a named yes that no
+   * longer stands keeps and sends nothing, and on a keep that is not soft
+   * it passes nothing and the write is kept as without it.
    */
   private keepOrPass(
     taskId: string,
     target: Target,
     route: ApiRoute,
-    keep: KeepReason,
-    allowance: string | undefined,
-    call: { body?: string; file?: string; validationEffect?: string; replaces?: string },
+    covered: Exclude<ApiCover, { goes: "own-project" }>,
+    call: {
+      body?: string;
+      file?: string;
+      validationEffect?: string;
+      replaces?: string;
+      reason?: string;
+      standing?: string;
+    },
   ): Promise<string> | string {
-    if (allowance !== undefined && keep.soft)
-      return this.passOnYes(taskId, target, route, allowance, call);
-    const kept = this.keepAsk(taskId, target, route, keep, call);
-    return allowance === undefined ? kept : `${kept}\n${passedNothingWords(allowance)}`;
+    if ("refused" in covered)
+      return covered.refused === "hard-deny"
+        ? MODE_WORDS.refused
+        : covered.refused === "gate-yes"
+          ? gateYesWords(covered.allowance)
+          : notStandingWords(covered.allowance);
+    if ("goes" in covered) return this.passOnYes(taskId, target, route, covered.yes, call);
+    // A named yes the crew's mode kept passed nothing because of the mode, which the
+    // line says in place of where a yes in words may pass.
+    const mode = modeKeepOf(covered);
+    const passed =
+      covered.passedNothing === undefined
+        ? ""
+        : `\n${mode ? MODE_WORDS.passedNothing(covered.passedNothing, mode) : passedNothingWords(covered.passedNothing)}`;
+    if (covered.through !== undefined && this.keptWrites)
+      return askThrough(this.keptWrites, this.options.tasks, taskId, route, covered, call).then(
+        (answer) => `${answer}${passed}`,
+      );
+    const kept = this.keepAsk(taskId, target, route, covered.keep, call);
+    const modeLine =
+      mode && covered.passedNothing === undefined ? `\n${MODE_WORDS.keep(mode)}` : "";
+    return `${kept}${modeLine}${passed}`;
   }
 
   private async passOnYes(
     taskId: string,
     target: Target,
     route: ApiRoute,
-    allowance: string,
+    yes: { card: string; words: string },
     call: { body?: string; file?: string; validationEffect?: string },
   ): Promise<string> {
-    const yes = standingYes(this.options.tasks, taskId, allowance, this.options.directions);
-    if (!yes) return notStandingWords(allowance);
     const ask = this.askOf(target, route, call, yes.card);
     this.options.tasks.delivery.keepWriteAsk(taskId, ask);
     const sent = await this.sendTaken(
       taskId,
       this.options.tasks.delivery.takeWriteAsk(taskId, ask.id),
+      "once",
+      false,
     );
+    auditSentOnWords(this.keptWrites, taskId, sendingSignIn(target), route, call, sent);
     if (sent.ask) {
       const line = sentOnYesLine(sent, yes.words);
       this.options.tasks.note(taskId, line.text, {
@@ -1075,6 +1254,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: "account",
+      ...accountField(this.accountOf(target)),
       method: "POST",
       path: route.path,
       body: write.body,
@@ -1098,6 +1278,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: target.via,
+      ...(target.via === "account" ? accountAskFields(target.forge, this.accountOf(target)) : {}),
       ...(route.own && target.via === "project" ? { own: true as const } : {}),
       method: route.method as ForgeWriteAsk["method"],
       path: route.path,
@@ -1157,10 +1338,10 @@ export class GithubGatewayService {
         : "";
     return [
       `Not sent: ${why}. Kept as ask ${ask.id}: ${ask.method} ${ask.path} on ${ask.place}.${byNumber}`,
-      `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body why it is needed.`,
+      `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body what it does and why, for a captain who has forgotten the task, naming any choice of theirs it changes.`,
       // i18n-exempt: served to the crewmate as a tool answer
       keep.soft
-        ? `The captain's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate")}`
+        ? `The captain's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate", appTool("github_write"))}`
         : `Only the captain's click sends it, once, and you then hear ${ask.place}'s answer. Never send it another way.`,
     ].join("\n");
   }
@@ -1189,6 +1370,11 @@ export class GithubGatewayService {
     const account = this.options.accountForge?.();
     if (account?.api) return { api: account.api, forge: account, via: "account" };
     throw new ForgeError("unsupported", "This project's host has no JSON API the app can reach.");
+  }
+
+  /** The permanent number of the account a target's sign-in holds, where its host named one. */
+  private accountOf(target: Target): string | undefined {
+    return this.options.accountOfSignIn?.(sendingSignIn(target));
   }
 
   private accountTarget(host?: string): Target {
@@ -1223,15 +1409,12 @@ export class GithubGatewayService {
 
   /** Stream the file. The size is read again so a replaced file is not sent. */
   private async sendFile(
-    taskId: string,
     api: ForgeApi,
     route: ApiRoute,
     located: LocatedReleaseFile,
-    options: { spent?: boolean } = {},
   ): Promise<ForgeApiResponse> {
     if (!api.upload) throw new ForgeError("refused", "This host does not take a release file.");
     this.fileUnchanged(located);
-    if (!options.spent) this.spend(taskId, api);
     const source =
       located.size === 0
         ? Readable.from([])
@@ -1268,15 +1451,31 @@ export class GithubGatewayService {
     api: ForgeApi,
     method: Parameters<ForgeApi["call"]>[0],
     path: string,
-    body?: string,
-    validationEffect?: string,
-    host = GITHUB_HOST,
-    integrationCall = false,
-    form?: true,
+    call: {
+      body?: string;
+      validationEffect?: string;
+      host?: string;
+      integrationCall?: boolean;
+      /** A check's start or a click, which goes whatever is left (`HostCallShare.admit`). */
+      kept?: boolean;
+      form?: true;
+    } = {},
   ): Promise<ForgeApiResponse> {
-    this.spend(taskId, api);
-    await this.beforeValidationWrite(taskId, validationEffect, host, method, path, body);
-    return this.outcomeOf(integrationCall, () => api.call(method, path, body, form));
+    const {
+      body,
+      validationEffect,
+      host = GITHUB_HOST,
+      integrationCall = false,
+      kept,
+      form,
+    } = call;
+    const answered = this.admit(taskId, api, { method, path }, kept);
+    try {
+      await this.beforeValidationWrite(taskId, validationEffect, host, method, path, body);
+      return await this.outcomeOf(integrationCall, () => api.call(method, path, body, form));
+    } finally {
+      answered();
+    }
   }
 
   /** One send; an integration's that may have reached the host without an answer is unknown. */
@@ -1333,16 +1532,15 @@ export class GithubGatewayService {
     }
   }
 
-  private spend(taskId: string, api: ForgeApi): void {
-    if (taskId === LOOK_CALLS || taskId.startsWith(PANEL_CALLS)) return;
-    const used = this.calls.get(taskId) ?? 0;
-    if (used >= API_CALLS_PER_TASK) {
-      throw new ForgeError(
-        "refused",
-        `This task used its ${API_CALLS_PER_TASK} ${api.place} calls.`,
-      );
-    }
-    this.calls.set(taskId, used + 1);
+  /** Ask whether one call may go (`HostCalls`); its answer is called once the call has ended. */
+  private admit(
+    caller: string,
+    api: ForgeApi,
+    { method, path }: Pick<ApiRoute, "method" | "path">,
+    kept = false,
+  ): () => void {
+    if (!api.calls || caller === LOOK_CALLS || caller.startsWith(PANEL_CALLS)) return () => {};
+    return api.calls.admit({ caller, method, path, place: api.place, kept });
   }
 
   /** Run a call against the task's host; a failure is its answer, naming that host. */
@@ -1393,6 +1591,11 @@ function closed(stream: Readable): Promise<void> {
     stream.once("close", () => resolve());
     stream.destroy();
   });
+}
+
+/** The one check let the write go at once, as a shipping task's write to its own project. */
+function isOwnProject(covered: ApiCover): covered is { goes: "own-project" } {
+  return "goes" in covered && covered.goes === "own-project";
 }
 
 /** The integration a write through the captain's sign-in goes through, as the person names it. */

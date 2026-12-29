@@ -1,0 +1,597 @@
+{
+
+  "ar": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "de": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "es": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "fr": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "ja": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "ko": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "pt-br": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "ru": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "vi": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "zh-hans": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  },
+
+  "zh-hant": {
+
+    "start": "8eda106fe3ed5d1e",
+
+    "#where-integrations-live": "ac33adb435b8245a",
+
+    "#github-gitlab-github-enterprise-and-bitbucket": "5de6040bf889350e",
+
+    "#google-gmail-calendar-drive-docs-and-sheets": "c17c6ee30b0cc7e3",
+
+    "#banks": "c0adf1a8fe9e5f3d",
+
+    "#clickup": "711039585b97702a",
+
+    "#mcp-servers": "4aa583361a2f2889",
+
+    "#several-accounts-of-one-service": "b3affd772cd8322a",
+
+    "#use-on": "104e1a2f27f1e0c1",
+
+    "#on-a-computer-your-organization-manages": "2ade03fdccdd052d",
+
+    "#a-server-that-asks-you-to-sign-in": "31d072b56a176fe6",
+
+    "#slack": "f2d01e4f1210dab5",
+
+    "#outlook": "07336160525dbc1a",
+
+    "#mollie": "ed6dc0c6397e6402",
+
+    "#rentman": "740e4a173e2d2a05",
+
+    "#discord": "315bf1436fc4a122",
+
+    "#a-server-that-needs-an-app-of-your-own": "51e76670c86a2a44",
+
+    "#what-each-action-may-do-without-asking-you": "5f32c5970b91b727",
+
+    "#a-crewmate-that-reads-words-anyone-can-write": "0e9db82c221cf93e",
+
+    "#what-an-integration-can-tell": "f4005c7f84854bfb",
+
+    "#the-miko-crew-command": "ca5b9a73587e3e51",
+
+    "#private-sites": "2b9ff9c62d57a5ba",
+
+    "#next": "505f7c24335e55d4",
+
+    "#1password": "a6337d7ce7917d8d",
+
+    "#e-boekhouden": "065a21a0850e9c82"
+
+  }
+
+}

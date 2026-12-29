@@ -1,5 +1,6 @@
-import type { AndroidPart } from "./android-test-plan.ts";
-import type { PhonePart } from "./phone-test-plan.ts";
+// Type queries rather than imports: the Android check reads this file, and nothing of the iPhone plan.
+type AndroidPart = import("./android-test-plan.ts").AndroidPart;
+type PhonePart = import("./phone-test-plan.ts").PhonePart;
 
 /**
  * Marks a path the test home loads that no part owns: its own machinery, which every part's start or every request
@@ -64,6 +65,8 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/helpers/scratchDirs.ts",
     "tests/helpers/runScratchFolders.ts",
     "scripts/moduleRunner.ts",
+    "tests/helpers/phoneHomeEnv.ts",
+    "tests/helpers/phoneHomeUpdate.ts",
   ], iphone: SHARED, android: SHARED },
   // The model stand-in every crewmate and first mate turn of the test home runs on, and what it loads.
   { paths: [
@@ -71,9 +74,11 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
     "tests/e2e/mockModels.ts",
     "tests/e2e/crewScripts.ts",
     "tests/e2e/providerRequest.ts",
+    "tests/helpers/contextReader.ts",
     "tests/e2e/starters.ts",
     "tests/e2e/apiWriteCases.ts",
     "tests/e2e/githubStub.ts",
+    "tests/e2e/githubStubAutoMerge.ts",
     "tests/e2e/githubStubTypes.ts",
     "tests/e2e/savedData.ts",
     "tests/helpers/anthropicDialect.ts",
@@ -174,6 +179,26 @@ export const TEST_HOME_PARTS: readonly TestHomeRow[] = [
   { paths: ["tests/helpers/phoneTasksRest.ts"], iphone: ["tasks-rest"], android: ["tasks-rest"] },
   { paths: ["tests/helpers/replyReading.ts"], iphone: ["cards-media", "talk-compose"], android: ["cards-media"] },
   { paths: ["tests/helpers/architectureMap.ts", "tests/helpers/architectureMap.json"], iphone: ["cards-diagram"], android: ["cards-diagram"] },
+  // The choice card of the cards fixture: its stall, its relayed media and the library card it adds.
+  { paths: [
+    "tests/helpers/phoneChoiceCard.ts",
+    "tests/helpers/cardLibraryFixture.ts",
+    "tests/e2e/scenarios/cardWebRtc.ts",
+    "tests/e2e/stunStandIn.ts",
+  ], iphone: CARDS_FIXTURE, android: CARDS_FIXTURE },
+  // A call with the first mate: the stand-in voice the test home opens for it.
+  { paths: ["tests/helpers/phoneCall.ts", "tests/helpers/liveVoiceHome.ts"], iphone: ["call"], android: ["call"] },
+  { paths: ["tests/helpers/phoneCompareCard.ts"], iphone: ["cards-diagram"], android: ["cards-diagram"] },
+  // The cards whose font arrives late, and the font.
+  { paths: ["tests/helpers/phoneLateFontCards.ts", "tests/helpers/fontFixture.ts", "tests/fixtures/fonts/fredoka-latin.woff2"],
+    iphone: ["cards-swipe"], android: ["cards-form"] },
+  // The heavy cards and the full list, which only the iPhone's fold part asks for.
+  { paths: ["tests/helpers/phoneHeavyCards.ts", "tests/helpers/phoneFullList.ts"], iphone: ["fold"], android: [] },
+  // The card to share, and the person who votes on its link at the stand-in share page.
+  { paths: ["tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts", "tests/share-page/standIn.ts"],
+    iphone: ["cards-share"], android: ["cards-share"] },
+  // The notes tool the secret uses publish.
+  { paths: ["tests/helpers/mcpStandIn.ts"], iphone: ["rest"], android: ["secrets-approvals"] },
 ];
 
 const names = (path: string, owned: string) => owned.endsWith("/") ? path.startsWith(owned) : path === owned;

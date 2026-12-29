@@ -6,6 +6,11 @@ import type { CardPicture } from "@shared/cards";
 import { placedTaskFolders } from "@shared/work";
 import { describe, expect, it } from "vitest";
 import { fillMapPart, MAP_DATA } from "../../../tests/helpers/architectureMap";
+import {
+  ADDING_ENGINE,
+  HARBOUR_LIBRARY,
+  keptLibraryName,
+} from "../../../tests/helpers/cardLibraryFixture";
 import { expectBytesEqual } from "../../../tests/helpers/expectBytes";
 import { projectFontBytes } from "../../../tests/helpers/fontFixture";
 import { gif } from "../../../tests/helpers/gifFixture";
@@ -313,6 +318,67 @@ describe("a conversation held on a computer that runs work", () => {
     },
   );
 
+  // INF-17658's plan, section 3: a card a crewmate shows from another computer brings its library
+  // and engine home before it, and an older home, which would never run them, gets no such card.
+  it.each([
+    { homeChanges: ["card-libraries"], keeps: true },
+    { homeChanges: [], keeps: false },
+  ])(
+    "sends a card's code library and engine before the card only to a home that keeps them ($homeChanges)",
+    async ({ homeChanges, keeps }) => {
+      const at = await placed({ homeChanges });
+      await at.open();
+      const folders = placedTaskFolders(join(at.dataDir, "tasks"), TASK);
+      // Past one piece, so the engine crosses in two.
+      const engine = Buffer.concat([ADDING_ENGINE, Buffer.alloc(CARD_MEDIA_PIECE_BYTES)]);
+      writeFileSync(join(folders.evidence, "harbour.js"), HARBOUR_LIBRARY);
+      writeFileSync(join(folders.evidence, "engine.wasm"), engine);
+      model([
+        {
+          tools: [
+            {
+              name: "emit_card",
+              args: {
+                title: "An engine from another Mac",
+                body: `<p>Six boats.</p><script src="${join(folders.evidence, "harbour.js")}"></script><script type="application/octet-stream" src="${join(folders.evidence, "engine.wasm")}"></script>`,
+              },
+            },
+          ],
+        },
+        { text: "Done." },
+      ]);
+      await at.order("miko:session:prompt", [
+        { orderId: "rows:code", task: TASK, text: "Show it." },
+      ]);
+      await at.ended(1);
+
+      if (!keeps) {
+        expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
+        expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
+          "runs an older Miko Crew that cannot keep a card's code library or binary file",
+        );
+        return;
+      }
+      expect(at.home.effects.map((effect) => effect.channel)).toEqual([
+        "miko:work:media",
+        "miko:work:media",
+        "miko:work:media",
+        "miko:work:card",
+      ]);
+      const code = keptLibraryName(TASK, HARBOUR_LIBRARY, "js");
+      const binary = keptLibraryName(TASK, engine, "bin");
+      expectBytesEqual(
+        at.home.recordings.get(code.slice(0, -3)) as Buffer,
+        Buffer.from(HARBOUR_LIBRARY),
+      );
+      expectBytesEqual(at.home.recordings.get(binary.slice(0, -4)) as Buffer, engine);
+      const card = at.home.effects.at(-1)?.request.card as { body: string };
+      expect(card.body).toBe(
+        `<p>Six boats.</p><script src="app-frame://code/${code}"></script><script type="application/octet-stream" src="app-frame://binary/${binary}"></script>`,
+      );
+    },
+  );
+
   it.each([
     { homeChanges: ["plan-parts-uncapped"], count: 13, sent: true },
     { homeChanges: [], count: 12, sent: true },
@@ -413,6 +479,76 @@ describe("a conversation held on a computer that runs work", () => {
       expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
       const card = at.home.effects[0]?.request.card as { planParts?: { kind?: string }[] };
       expect(card.planParts?.map((part) => part.kind)).toEqual([kind]);
+    },
+  );
+
+  // INF-13003, finding 3: a step marked now goes only to a home that files it
+  // at once; an older home drops the mark and would keep the step for an
+  // approval that may never come (docs/required-actions.md, "A step the
+  // captain needs now").
+  it.each([
+    { homeChanges: ["card-steps-now"], sent: true },
+    { homeChanges: [], sent: false },
+  ])(
+    "sends a card with a step marked now only to a home that files it at once ($homeChanges)",
+    async ({ homeChanges, sent }) => {
+      const at = await placed({ homeChanges });
+      await at.open();
+      model([
+        {
+          tools: [
+            {
+              name: "emit_card",
+              args: {
+                title: "Run the disk report to find the rest",
+                body: "<p>A read-only report sizes every large folder.</p>",
+                actions: [
+                  { id: "ran", label: "I ran it", default: true },
+                  { id: "stop", label: "Stop here" },
+                ],
+                required_actions: [
+                  {
+                    id: "run-deep-disk-report",
+                    target: "this Mac",
+                    title: "Run the read-only disk report in Terminal",
+                    consequence: "Without it I cannot see the folders that hold most of the space.",
+                    whyOnlyYou: "Reading the whole disk needs your administrator password",
+                    instructions: ["Press Run in Terminal, then enter your password."],
+                    criterion: "The command prints Done",
+                    prerequisites: [],
+                    completion: { kind: "terminal" },
+                    terminal: {
+                      command: "sudo du -xak / | sort -rn | head -400",
+                      on: ["this-mac"],
+                    },
+                    now: true,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        { text: "Shown." },
+      ]);
+      await at.order("miko:session:prompt", [
+        {
+          orderId: `rows:steps-now-${homeChanges.length}`,
+          task: TASK,
+          text: "Show the report step.",
+        },
+      ]);
+      await at.ended(1);
+
+      if (!sent) {
+        expect(at.home.effects.map((effect) => effect.channel)).toEqual([]);
+        expect(JSON.stringify(api.requests.at(-1)?.body?.messages)).toContain(
+          "cannot file a step now, so step run-deep-disk-report would wait for an approval instead",
+        );
+        return;
+      }
+      expect(at.home.effects.map((effect) => effect.channel)).toEqual(["miko:work:card"]);
+      const card = at.home.effects[0]?.request.card as { stepsNow?: string[] };
+      expect(card.stepsNow).toEqual(["run-deep-disk-report"]);
     },
   );
 

@@ -48,6 +48,8 @@ export const PLACED_SESSION_MEMBERS = {
   promptOrJoin: "serves",
   // The steer order's `first` (`steer-first.md`); an older computer is sent a steer.
   steerFirst: "serves",
+  // Its own order (`background-commands.md`); an older computer is never asked.
+  backgroundCommands: "serves",
   letGoIdle: "serves",
   toolRunningAtTurnCut: {
     stays: "one-record",
@@ -56,6 +58,14 @@ export const PLACED_SESSION_MEMBERS = {
   cutSummary: {
     stays: "one-record",
     why: "only the watched time bounds' watcher calls it (`BoundsWatcher`), and only the first mate's seat, which the home alone holds, opens with watched bounds; a crewmate's conversation there carries none (`bounds` carries only `retries`)",
+  },
+  steersInQuestion: {
+    stays: "one-record",
+    why: "only the first mate's seat, which the home alone holds, asks after the steers a turn left with its client; a crewmate's go back on its lane at the turn's end (`takeUndeliveredSteers`)",
+  },
+  cutForLateTurn: {
+    stays: "one-record",
+    why: "only the first mate's seat, which the home alone holds, cuts a late turn's conversation",
   },
   shellCommands: {
     stays: "owns",
@@ -91,6 +101,7 @@ export const PLACED_SPEC_FIELDS = {
   binding: { carries: ["binding"] },
   model: { carries: ["model"] },
   speed: { carries: ["speed"] },
+  persistent: { carries: ["persistent"] },
   thinking: { carries: ["thinking"] },
   instructions: { carries: ["instructions"] },
   builtins: { home: "the home refuses any but the coding set before it sends (`refuseUnheld`)" },
@@ -98,6 +109,9 @@ export const PLACED_SPEC_FIELDS = {
   providerSearch: { carries: ["providerSearch"] },
   clientSearch: {
     home: "only the app's one-shot search opens with it, and the home refuses a one-shot before it sends (`refuseUnheld`)",
+  },
+  promptCache: {
+    home: "only a one-shot question opens with it, and the home refuses a one-shot before it sends (`refuseUnheld`)",
   },
   personalResources: { carries: ["personalResources"] },
   personalRoot: {
@@ -110,9 +124,19 @@ export const PLACED_SPEC_FIELDS = {
   runbooks: { carries: ["runbooks"] },
   tools: { carries: ["tools"] },
   appCommands: { carries: ["appCommands", "tools"] },
+  appCommandTool: { carries: ["appCommandTool", "tools"] },
+  shellCommands: { carries: ["tools"] },
   shape: { carries: ["resume", "reattach", "fresh"] },
   bounds: { carries: ["retries"] },
   compaction: { carries: ["compaction"] },
+  summaryInstructions: {
+    stays: "one-record",
+    why: "only the first mate's seat sets it, which the home alone holds; a crewmate's conversation keeps the client's default summary",
+  },
+  onRequestTokens: {
+    stays: "one-record",
+    why: "only the first mate's seat measures its conversation, which the home alone holds; a crewmate's point is the app's own",
+  },
   approval: { carries: ["approval"] },
   actionGate: {
     stays: "owns",

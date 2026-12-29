@@ -1,41 +1,4 @@
 ---
-source:
-  start:
-    "db66a3082a8aaf6b"
-  "#where-your-secrets-live":
-    "16852abef944707e"
-  "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
-  "#when-a-crewmate-needs-one-you-have-not-kept":
-    "9f5f0cbdc208377b"
-  "#copy-a-value":
-    "76b7a04d44a0d079"
-  "#allow-a-use":
-    "3e07b8bd066e1b9f"
-  "#when-several-runs-wait":
-    "f1e7b7beb5e9b469"
-  "#saved-decisions":
-    "764dcaf5f8b2a097"
-  "#always-allowed":
-    "7365781222a1c82b"
-  "#approve-from-your-phone":
-    "06cac97844a5c6b5"
-  "#move-secrets-from-another-tool":
-    "837515c25c92383b"
-  "#keys-for-your-integrations":
-    "b4c0f3000b081d4a"
-  "#use-history-and-backups":
-    "027ef3c0cb929478"
-  "#when-your-computer-cannot-confirm-you":
-    "44b4eb3914c7fc03"
-  "#when-secrets-cannot-open":
-    "6c0b2f06ded283c1"
-  "#signed-in-sites":
-    "3555cb855578838e"
-  "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
-  "#link-from-1password":
-    "a5a0a3ec56b94b0b"
 title: Secrets
 description: Gardez les mots de passe et les clés dont votre équipage a besoin, autorisez chaque utilisation sur une carte et voyez ce qui les a utilisés.
 ---
@@ -54,16 +17,24 @@ Ouvrez **Réglages**, puis **Secrets**, ou cherchez **Ouvrir Secrets** dans la r
 **Secrets protégés** liste chaque secret par son nom et son emplacement, et indique quelle tâche l’a utilisé en dernier, et quand.
 **Rechercher des secrets** en trouve un par son nom, son emplacement ou la tâche qui l’a utilisé en dernier.
 
-Sur un Mac, la ligne sous la liste indique « Conservés sur cet ordinateur. Votre équipage les utilise sans jamais les voir, sauf si vous en copiez un. »
+Quand votre second vit sur un Mac, la ligne sous la liste y indique « Conservés sur cet ordinateur. Votre équipage les utilise sans jamais les voir, sauf si vous en copiez un. »
+Sur un ordinateur qui le contrôle, la ligne nomme plutôt ce Mac-là, comme « Conservés sur Mac mini, là où vit votre second. Votre équipage les utilise sans jamais les voir. »
 Sous Linux et Windows, elle indique que votre équipage ne les utilise qu’avec votre approbation, mais que tout programme que vous exécutez peut y accéder tant que le stockage de secrets de votre système est déverrouillé.
+
+Sous Linux sans écran ou après un démarrage avec le trousseau verrouillé, Miko Crew utilise si possible le TPM de l’ordinateur dès que vous déverrouillez le trousseau.
+Sans stockage des secrets, un ordinateur qui utilise le TPM ne conserve aucune copie dans le trousseau.
+Le TPM ouvre les secrets au démarrage.
+Les programmes lancés sous votre compte peuvent alors les lire.
+Chiffrez le disque pour les protéger en cas de vol de l’ordinateur.
+systemd 250–255: Les autres membres du groupe tss peuvent aussi les ouvrir.
 
 Les secrets restent sur l’ordinateur où vit votre second.
 Sur un ordinateur qui contrôle votre second depuis ailleurs, **Réglages**, puis **Secrets** affiche les mêmes secrets.
 Vous pouvez y ajouter, remplacer et oublier un secret, mettre fin à un accès, examiner ou annuler une demande en attente, et exporter ou supprimer l’**Historique d’utilisation**.
-**Déverrouiller ou revérifier**, **Sauvegarde et restauration**, **Tout recommencer** et configurer les appareils qui approuvent restent sur l’ordinateur où vit votre second.
+Vous devez toujours déverrouiller KWallet et KeePassXC sur l’écran de l’ordinateur où ils fonctionnent.
 Si le stockage des secrets de votre second est GNOME Keyring sous Linux, vous pouvez aussi le déverrouiller ou le configurer depuis là ([Quand Secrets ne s'ouvre pas](#when-secrets-cannot-open)).
-Tant que cet ordinateur ne peut pas confirmer que c’est vous, vous configurez plutôt un appareil qui approuve depuis un ordinateur qui le contrôle ([Quand votre ordinateur ne peut pas confirmer que c’est vous](#when-your-computer-cannot-confirm-you)).
-**Copier la valeur** fonctionne aussi dans une fenêtre Mac liée et configurée pour approuver, après confirmation avec Touch ID sur ce Mac.
+Vous pouvez [configurer votre premier appareil pour les approbations](#when-your-computer-cannot-confirm-you) depuis tout ordinateur qui contrôle votre second, même sous Linux.
+Un Mac ou un PC Windows configuré pour approuver propose aussi **Copier la valeur**, **Sauvegarde et restauration** et **Tout recommencer**.
 Dans une fenêtre liée d’un Mac ou d’un PC Windows déjà configuré pour approuver, vous pouvez retirer une décision enregistrée ou arrêter les approbations d’un appareil avec Touch ID, le mot de passe ou Windows Hello de cet ordinateur.
 Les changements de secrets, d’accès ou d’historique apparaissent dans **Activité**, avec le nom de l’ordinateur.
 
@@ -97,7 +68,7 @@ Ne tapez un secret que dans un champ dessiné par Miko Crew, jamais dans le cham
 
 Quand vous avez vous-même besoin d’une valeur, par exemple pour coller une clé dans un site web, ouvrez la ligne du secret et choisissez **Copier la valeur**.
 Sur l’ordinateur du second, macOS accepte Touch ID ou votre mot de passe, Linux demande votre mot de passe et Windows accepte Windows Hello ou votre mot de passe Windows.
-Dans une fenêtre Mac liée et configurée pour approuver, Touch ID est requis sur ce Mac ; un mot de passe ne confirme pas cette copie.
+Sur un ordinateur lié et configuré pour approuver, utilisez Touch ID sur Mac ou Windows Hello sur PC. Un mot de passe seul ne suffit pas pour autoriser cette copie.
 
 La valeur va uniquement dans le presse-papiers de l’ordinateur où vous avez confirmé la copie.
 Sur un Mac et sous Windows, elle ne part pas vers vos autres appareils.
@@ -107,7 +78,7 @@ La ligne indique alors « Copiée. Elle quitte le presse-papiers à » suivi d
 Miko Crew l’efface du presse-papiers à ce moment-là, ou quand vous choisissez **Effacer maintenant**, ou quand vous quittez Miko Crew.
 Si vous avez copié autre chose entre-temps, il ne touche pas à votre presse-papiers.
 
-Sur l’ordinateur du second, la ligne du secret et l’[historique d’utilisation](#use-history-and-backups) indiquent **Copiée par vous**. Sur un Mac lié, la ligne indique quand vous avez autorisé la copie et l’historique nomme le Mac qui l’a autorisée, sans confirmer que la valeur est arrivée dans son presse-papiers.
+Sur l’ordinateur du second, la ligne du secret et l’[historique d’utilisation](#use-history-and-backups) indiquent **Copiée par vous**. Sur un Mac ou un PC Windows lié, la ligne indique quand vous avez autorisé la copie et l’historique nomme l’ordinateur qui l’a autorisée, sans confirmer que la valeur est arrivée dans son presse-papiers.
 Quand votre ordinateur ne peut pas confirmer que c’est vous, le bouton est désactivé et la ligne dit pourquoi.
 
 Votre second ne copie jamais de valeur.
@@ -161,8 +132,18 @@ Une seule confirmation autorise chaque exécution cochée, chacune exactement co
 **Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que lorsque chaque exécution de la carte pourrait les recevoir, et chaque exécution garde la sienne.
 Une exécution qui demande pendant que la carte est affichée la rejoint, et un clic sur la carte telle qu’elle était avant ne fait rien : relisez-la, puis choisissez.
 Une demande que Miko Crew fait pour lui-même, et non pour un équipier, garde sa propre carte.
-Un téléphone, un Mac ou un PC Windows qui approuve pour cet ordinateur autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
+Un téléphone, un Mac ou un PC Windows qui approuve pour l’ordinateur où vit votre second autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
 Un appareil dont Miko Crew est plus ancien autorise une exécution cochée par clic.
+
+### Quand une connexion en a besoin {#when-a-connection-needs-one}
+
+Un serveur MCP qui exécute un programme peut avoir besoin d’une clé que vous gardez déjà dans Secrets.
+Demandez à votre second de la lui donner : Miko Crew affiche une carte qui nomme le secret, la connexion, son programme et la variable dans laquelle la clé arrive.
+**Autoriser** vous demande de confirmer une fois, puis la connexion reçoit la clé à chaque démarrage sans autre question.
+Appuyez dessus sur l’ordinateur où vit votre second : un téléphone ou un autre ordinateur ne peut pas l’autoriser.
+Ce que vous y aviez réglé sur Toujours autoriser reste, et vous pouvez ajouter un nouveau serveur d’une même pression.
+Si le programme ne démarre pas avec la clé, rien ne change.
+La connexion garde sa propre copie : **Remplacer** la met aussi à jour là-bas, tandis que **Oublier** l’y laisse jusqu’à ce que vous retiriez la connexion.
 
 ## Décisions enregistrées {#saved-decisions}
 
@@ -170,7 +151,7 @@ Ouvrez **Accès, historique et récupération** sous la liste des secrets, puis 
 Chaque décision que vous avez enregistrée avec **Toujours autoriser** est listée en une phrase.
 
 Vous n’enregistrez une décision que sur la carte d’une demande.
-Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
+Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
 
 ## Toujours autorisé {#always-allowed}
 
@@ -194,7 +175,7 @@ Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vo
 
 1. Dans Réglages → **Appareils**, activez **Approuve l’utilisation des secrets** sur la ligne de votre téléphone.
 2. Ouvrez Miko Crew sur le téléphone, qui affiche alors son code.
-3. Choisissez **Comparer les codes**, et vérifiez que le code de la carte sur votre ordinateur correspond à celui des Réglages du téléphone.
+3. Choisissez **Comparer les codes**, et vérifiez que le code de la carte sur votre ordinateur correspond à celui des Réglages du téléphone → **Ce téléphone** → **Approbations des secrets**.
 4. Choisissez **Confirmer et autoriser** sur votre ordinateur, qui vous demande de confirmer.
 
 Dès lors, la carte d’une demande sur le téléphone propose **Seulement cette fois** et **Pas maintenant**, ainsi que **Autoriser pour cette tâche** quand la carte le propose.
@@ -227,9 +208,22 @@ Quand vous choisissez **Importer dans Secrets**, cet ordinateur exécute la comm
 **Le lire** envoie une fois chaque valeur que contient le fichier, pour que la carte puisse lister leurs noms, et Secrets ne garde toujours que ce que vous cochez.
 Quand cette commande a besoin d’une clé que Secrets conserve, vous confirmez de la même façon, et Miko Crew envoie la clé à cet ordinateur pour cette seule exécution.
 
+## Importer une clé depuis un site web {#move-a-key-from-a-website}
+
+Quand vous créez une nouvelle clé sur un site dans le navigateur d’une tâche, l’équipier voit que la page montre une clé, jamais la clé elle-même.
+Il peut afficher une carte qui importe la clé dans Secrets, et vous ne copiez rien.
+
+1. Lisez la carte : elle nomme le site, la page, les mots à côté de la clé, le nom sous lequel la garder, et pourquoi.
+2. Choisissez **Importer dans Secrets**, ou **Ne pas importer**.
+
+Quand vous choisissez, Miko Crew relit la clé sur la page, et ne garde rien si la page a changé.
+L’équipier reçoit le nom de la clé, jamais la clé.
+Un texte saisi dans une page, comme un numéro de carte, un code ou un mot de passe, n’est jamais importé ainsi.
+Quand un site ne donne sa clé que par son propre bouton Copier ou dans une zone de texte, l’équipier vous demande sur une carte de la coller dans Secrets.
+
 ## Les clés de vos intégrations {#keys-for-your-integrations}
 
-Quand vous vous connectez à Google ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, Miko Crew garde ces clés dans Secrets.
+Quand vous vous connectez à Google, GitHub, GitLab, Bitbucket ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, Miko Crew garde ces clés dans Secrets.
 Il garde aussi le secret du client Google que vous y configurez.
 Secrets les liste avec **Gérer dans Intégrations** à la place de Remplacer et Oublier.
 La clé d’un serveur propose aussi **Copier la valeur** ; l’entrée d’une connexion ne le propose pas.
@@ -241,26 +235,30 @@ Voir [Intégrations](/fr/integrations/).
 ## Historique d’utilisation et sauvegardes {#use-history-and-backups}
 
 **Historique d’utilisation** liste chaque utilisation : quels secrets, la raison, le programme, comment elle a été autorisée et comment elle s’est terminée, jamais une valeur.
+Quand l’exécution d’un membre d’équipage échoue pour une raison que Miko Crew sait reconnaître, comme un fichier dont elle a besoin et que sa copie a laissé de côté, la ligne indique aussi cette raison, jamais la sortie de l’exécution.
 Les utilisations que l’app fait d’elle-même avec une clé ou une connexion que vous lui avez donnée, comme **Recherche web** ou un modèle de décision, affichent les dix plus récentes une par une et comptent les plus anciennes sur une ligne par jour, avec leur issue.
 Il reste jusqu’à ce que vous le supprimiez, avec **Exporter l’historique** et **Supprimer l’historique**.
 
 **Sauvegarde et restauration** propose **Enregistrer une sauvegarde chiffrée**, qui enregistre une copie chiffrée et une clé de récupération séparée.
 Conservez-les à l’écart l’une de l’autre : quiconque a les deux peut lire les valeurs enregistrées, et il n’existe aucune réinitialisation de la clé.
-**Restaurer depuis une sauvegarde** remplace vos valeurs stockées, et efface les décisions enregistrées, les approbations par téléphone et les accès temporaires.
+Sur un Mac ou un PC Windows configuré pour approuver, choisissez les deux fichiers et confirmez sur cet ordinateur. La sauvegarde reste là où vous l’enregistrez.
+**Restaurer depuis une sauvegarde** remplace vos valeurs stockées, et efface les décisions enregistrées, Toujours autorisée, les approbations des appareils et les accès temporaires.
 
 ## Quand votre ordinateur ne peut pas confirmer que c’est vous {#when-your-computer-cannot-confirm-you}
 
-Certains ordinateurs n’ont aucun moyen de confirmer que c’est vous, comme un ordinateur Linux qui exécute l’AppImage.
+Certains ordinateurs n’ont aucun moyen de confirmer que c’est vous, comme un ordinateur Linux qui exécute l’AppImage, ou un PC Windows sans Windows Hello dont le compte n’a pas de mot de passe.
 Là, Secrets garde toujours les connexions d’**Intégrations**, mais aucune nouvelle utilisation par votre équipage ne peut être autorisée.
 Un avis en haut de la section Secrets le dit, et comment changer cela, par exemple en installant le paquet .deb, .rpm ou Arch.
 Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de bureau sur son propre écran, ou auquel vous accédez par un bureau à distance ou SSH, l’avis indique plutôt de configurer un appareil qui approuve l’utilisation des secrets, comme décrit ci-dessous.
+Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
+Après chaque démarrage de Miko Crew, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
 Une utilisation que vous avez enregistrée avec **Toujours autoriser** s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
 Répondez à la question, puis ouvrez Secrets sur l’ordinateur nommé et confirmez avec son Touch ID, son mot de passe ou Windows Hello.
 
-Pour configurer un appareil qui approuve, utilisez un Mac, un PC Windows ou un ordinateur Linux qui contrôle votre second :
+Pour le premier appareil, utilisez un ordinateur qui contrôle votre second et peut confirmer votre identité. Pour en ajouter un autre, utilisez un Mac ou un PC Windows qui contrôle votre second et peut déjà approuver les utilisations. Si aucun n’est configuré et que l’ordinateur de votre second ne peut pas confirmer votre identité, vous pouvez confirmer sur tout Mac ou PC Windows qui le contrôle.
 
 1. Dans Réglages → **Appareils** sur cet ordinateur, activez **Approuve l’utilisation des secrets** sur la ligne du téléphone, du Mac ou du PC Windows qui doit approuver.
 2. Quand la carte apparaît, vérifiez que son code correspond à celui qu’affiche cet appareil.
@@ -270,11 +268,28 @@ Pour configurer un appareil qui approuve, utilisez un Mac, un PC Windows ou un o
 
 ## Quand Secrets ne peut pas s’ouvrir {#when-secrets-cannot-open}
 
+Si Secrets reste verrouillé au démarrage de votre second sous Linux, une carte apparaît dans chaque fenêtre.
+Tant que vous ne les déverrouillez pas, l’équipage ne peut pas utiliser les secrets enregistrés, les connexions des Intégrations ni les clés Google et MCP.
+Avec GNOME Keyring, saisissez le mot de passe du trousseau sur la carte, même depuis un autre ordinateur.
+Avec KWallet ou KeePassXC, déverrouillez le stockage sur l’ordinateur Linux lui-même.
+La carte disparaît de toutes les fenêtres dès que Secrets s’ouvre.
+
+Si le TPM change ou est effacé, choisissez **Récupérer les secrets** sur la carte ou dans Réglages → Secrets, puis saisissez votre mot de passe GNOME Keyring.
+Miko Crew verrouille le trousseau pour vérifier votre mot de passe.
+En cas d’erreur, il reste verrouillé.
+La récupération conserve les valeurs mais réinitialise les autorisations enregistrées, « Toujours autorisée » et les appareils d’approbation.
+Si vous avez oublié le mot de passe, utilisez KWallet ou KeePassXC ou n’avez pas de copie exploitable, restaurez une sauvegarde ou choisissez **Recommencer** dans Réglages → Secrets. L’ordinateur doit confirmer votre identité. Recommencer efface les valeurs. Si votre ordinateur utilise un trousseau, Miko Crew y enregistre une nouvelle copie de récupération. Si celui-ci est verrouillé, Miko Crew enregistre la copie à la prochaine lecture des secrets avec le trousseau déverrouillé.
+
+Si le TPM ouvre les secrets mais que le trousseau empêche leur remplacement, choisissez **Déverrouiller**, puis réessayez. Après une panne du TPM sur un ordinateur qui exécute du travail, reconnectez-vous sur cet ordinateur à votre hébergeur de code.
+
 Si le stockage de secrets de votre ordinateur est verrouillé, Secrets affiche **Stockage verrouillé**, avec **Déverrouiller ou revérifier**.
 Les demandes attendent jusqu’à son ouverture.
 
+Si Secrets n’a pas pu confirmer qu’un enregistrement a été gardé, il s’arrête jusqu’à ce que vous redémarriez Miko Crew : les Réglages vous demandent de redémarrer et ne proposent pas **Déverrouiller ou revérifier**, car déverrouiller ne le rétablit pas.
+Après le redémarrage, Secrets garde l’enregistrement seulement si votre stockage de secrets l’a accepté.
+
 Sous Linux, si le stockage des secrets n'a pas encore de trousseau, Secrets affiche **Aucun trousseau**, avec **Configurer le trousseau** : votre système demande, sur l'ordinateur Linux lui-même, le mot de passe du nouveau trousseau ; choisissez votre mot de passe de session pour que le trousseau s'ouvre à chaque connexion.
-Si aucun stockage des secrets n'est lancé, Secrets affiche **Aucun stockage des secrets** : installez GNOME Keyring, ou activez le stockage des secrets dans KWallet ou KeePassXC, puis appuyez sur **Vérifier à nouveau**.
+Si ni le stockage des secrets ni le TPM ne sont disponibles, Secrets affiche **Aucun stockage des secrets** : installez GNOME Keyring, ou activez le stockage des secrets dans KWallet ou KeePassXC, puis appuyez sur **Vérifier à nouveau**.
 Une carte qui vous demande d'ajouter un secret affiche la même étape à la place de **Enregistrer le secret**.
 
 Si votre second vit sur un ordinateur Linux sans écran, l'invite du stockage des secrets n'a nulle part où s'afficher.
@@ -284,13 +299,14 @@ Avec un autre stockage des secrets, Secrets indique que seul l'écran de cet ord
 
 Si Miko Crew ne peut plus lire ce qu’il a gardé, Secrets affiche **Récupération nécessaire** et n’autorise aucune utilisation.
 **Options de récupération** ouvre **Sauvegarde et restauration**, pour restaurer depuis une sauvegarde.
-**Tout recommencer** efface vos secrets stockés, vos décisions enregistrées, vos approbations par téléphone et vos accès temporaires, et ne peut pas être annulé.
-Sur un ordinateur qui ne peut pas confirmer que c’est vous, **Restaurer depuis une sauvegarde** et **Tout recommencer** sont désactivés, et l’avis indique ce qu’il faut changer pour que cet ordinateur puisse vous confirmer.
+**Tout recommencer** efface vos secrets stockés, vos décisions enregistrées, vos approbations des appareils et vos accès temporaires, et ne peut pas être annulé.
+Vous pouvez confirmer **Restaurer depuis une sauvegarde** ou **Tout recommencer** sur un Mac ou un PC Windows configuré pour approuver si votre second peut encore vérifier son approbation. Sans cet enregistrement, vous devez confirmer sur l’ordinateur de votre second.
 
 ## Sites connectés {#signed-in-sites}
 
 Le pied de Secrets liste les **Sites connectés** : les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche.
 Ils restent dans le profil de navigateur de cet ordinateur, pas dans le stockage protégé.
+Sur un ordinateur qui ne conserve aucun secret protégé, Secrets ne contient que cette liste.
 Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#signed-in-sites).
 
 ## Quand votre second déménage {#when-your-first-mate-moves}

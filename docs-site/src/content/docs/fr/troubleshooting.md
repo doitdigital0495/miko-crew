@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: Dépannage
 description: Les problèmes courants dans Miko Crew, les mots que l’app affiche pour chacun et ce qu’il faut faire.
 ---
 
 Chaque problème ci-dessous commence par les mots que Miko Crew vous affiche.
+
+## Miko Crew ne répond pas {#miko-crew-is-not-answering}
+
+Attendez tant que les étapes avancent. Après 30 secondes à la même étape ou 3 minutes au total, essayez de redémarrer. En cas d’échec, lancez votre second ici.
+Si la fenêtre signale un refus de connexion locale après le démarrage, vérifiez si votre logiciel de sécurité autorise les connexions locales de Miko Crew.
+
+Copier les détails inclut jusqu’à 50 lignes de run.log. Signaler ce problème ouvre un brouillon à relire et à envoyer avec un compte GitHub.
+Vérifiez les données privées du journal copié avant de le partager. Le brouillon public sur GitHub ne contient pas le journal.
 
 ## Un abonnement vous demande de vous reconnecter {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ Une tâche qui s’exécute sur un autre ordinateur utilise la connexion propre 
 Votre second affiche une carte intitulée « Votre second a épuisé son allocation ».
 Une réponse à un équipier sur cet abonnement indique « Enregistrée, pas encore envoyée », avec le moment où l’allocation se renouvelle.
 Le travail reprend de lui-même une fois l’allocation renouvelée.
+Quand le renouvellement est lointain, votre second peut poursuivre plus tôt le travail commencé, avec un autre compte ou un autre modèle du même niveau.
+Dites-lui d’attendre, ou de vous demander d’abord, si vous préférez.
 
 Pour reprendre plus tôt :
 
@@ -134,7 +115,7 @@ L’écran indique : « Il s’est arrêté deux fois avant d’avoir fini de 
 - **Réessayer** démarre Miko Crew une fois de plus.
 - **Réinitialiser Miko Crew** repart comme s’il venait d’être installé.
   Il demande d’abord, avec **Tout garder** pour revenir en arrière, puis votre ordinateur confirme que c’est bien vous.
-  Il supprime tout ce que Miko Crew garde sur cet ordinateur, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
+  Il supprime tout ce que Miko Crew garde sur l’ordinateur que vous utilisez, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
 - **Quitter** ferme l’écran, qui s’affiche de nouveau au prochain démarrage de Miko Crew.
 
 Les écrans que Miko Crew affiche quand il ne peut pas ouvrir votre travail enregistré proposent aussi **Réinitialiser Miko Crew**.
@@ -150,7 +131,7 @@ infinitary reset
 
 Sur un Mac, tapez `/Applications/Infinitary.app/Contents/MacOS/Infinitary` à la place de `infinitary`, et pour une AppImage, tapez le chemin du fichier.
 Votre ordinateur confirme que c’est bien vous, et la commande répond : « Miko Crew est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois. »
-Tant que Miko Crew est ouvert sur cet ordinateur, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
+Tant que Miko Crew est ouvert sur cet ordinateur-là, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
 
 ## macOS pose une question sur les données d’autres apps {#macos-asks-about-other-apps-data}
 

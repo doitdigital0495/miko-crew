@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "5044e5a2239ed320"
-  "#start-a-round-on-a-schedule":
-    "007c29018e1e6e12"
-  "#the-crewmate-that-reads":
-    "9e770d9d9cdd5198"
-  "#let-plain-replies-go-without-your-click":
-    "8dc1de0f7f15e6fa"
-  "#answer-offers-to-start-work-once":
-    "b4bc1da4229d9b45"
-  "#what-still-waits-for-you":
-    "4bb662c9b91303be"
-  "#see-what-went-out":
-    "8c6b4bffce165db3"
-  "#stop-it":
-    "07deda20b6680a49"
-  "#next":
-    "889af31b9411279d"
 title: 접수 라운드
 description: 선원이 프로젝트의 새 이슈와 끌어오기 요청을 정해진 시간마다 읽고, 답장을 초안으로 쓰고, 선장님의 말로 된 지침 아래에서 간단한 답장을 올리게 해요.
 ---

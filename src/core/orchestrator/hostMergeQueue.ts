@@ -9,38 +9,11 @@ import {
 } from "../forge";
 import type { QueueApprovalRemoval, TaskRecord } from "../storage/taskRecords";
 import { candidateHead, standingAuthorization } from "./mergeAuthorization";
+import { hostQueued, hostRemoved } from "./mergeHostState";
 import type { MergeGuard, PrOutcome } from "./mergeOutcome";
-
-/** What a merge handed to the host's own merge queue says while the host holds it there. */
-export const HOST_QUEUE_WAITING_WORDS = "waiting for the merge queue";
 
 function hostPlace(forge: Forge): string {
   return forge.place ?? "the project's host";
-}
-
-/**
- * The host's own merge queue holds the change, or will once the branch's
- * rules let it (auto-merge on): nothing merged yet, and the host merges or
- * removes it.
- */
-export function hostQueued(forge: Forge, change: ForgeChange): PrOutcome {
-  const place = hostPlace(forge);
-  return {
-    ok: false,
-    text: `Cannot merge yet - ${HOST_QUEUE_WAITING_WORDS}: ${place} holds ${forge.label(change)} at ${change.headSha} for the branch's merge queue: queued there, or on GitHub's auto-merge, which adds it once the branch's rules let it. It is not merged: ${place} merges it once the queue's own checks pass, or removes it.`,
-    plain: HOST_QUEUE_WAITING_WORDS,
-    stop: "host-queue",
-  };
-}
-
-/** The host removed the change from its own merge queue without merging it: nothing is sent again unasked. */
-export function hostRemoved(forge: Forge, change: ForgeChange): PrOutcome {
-  return {
-    ok: false,
-    text: `Cannot merge: ${hostPlace(forge)} removed ${forge.label(change)} from the branch's merge queue without merging it, and its page there says why. Nothing is sent again at ${change.headSha} unasked: a new version goes to the queue once its repair is declared with ${appTool("check_change")} conflictRepair, and this one goes once more on its crewmate's answer to the removal (${appTool("check_change")}'s answered verdict at this version) when nothing in it is left to change.`,
-    plain: "it was removed from the merge queue without merging",
-    stop: "host-removed",
-  };
 }
 
 /**

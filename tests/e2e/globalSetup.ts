@@ -1,6 +1,8 @@
 import { dirname, join, relative } from "node:path";
 import type { FullConfig } from "@playwright/test";
 import { takeHeavyRunPlace } from "../../scripts/heavy-run-place";
+import { closeRun } from "../helpers/closedRun";
+import { holdRunnerGitSettings } from "../helpers/runnerGitSettings";
 import { leaveRunnerSession } from "../helpers/runnerSession";
 import { closeRunTempRoot, leakReport, openRunTempRoot } from "../helpers/runTempRoot";
 import { E2E_RUN_ROOT } from "../helpers/scratchDirs";
@@ -16,10 +18,12 @@ import { runDir, tidyRunEvidence } from "./runEvidence";
  * the TMPDIR; each worker removes what it made as it exits
  * (tests/helpers/scratchDirs.ts), and the run fails here if anything is left.
  * They inherit nothing of the session that started the run
- * (tests/helpers/runnerSession.ts).
+ * (tests/helpers/runnerSession.ts), and their git none of the person's
+ * signing (tests/helpers/runnerGitSettings.ts).
  */
 export default async function globalSetup(config: FullConfig): Promise<() => Promise<void>> {
   leaveRunnerSession();
+  holdRunnerGitSettings();
   // A work computer's helper runs in a worker's own process, and the commands
   // a spec starts inherit that process: neither takes `hermeticEnv`.
   Object.assign(process.env, CLOSED_PROVIDERS_ENV);
@@ -34,8 +38,12 @@ export default async function globalSetup(config: FullConfig): Promise<() => Pro
   console.log(`This run's evidence: ${relative(process.cwd(), join(workingCopy, evidence))}/`);
   const run = await openRunTempRoot("e2e");
   process.env[E2E_RUN_ROOT] = run.root;
+  // A work computer's helper runs in a worker's own process, and the commands a spec starts
+  // inherit that process: neither takes `hermeticEnv`, so the one owner closes this one too.
+  const reopen = closeRun({ dir: run.root });
   return async () => {
     try {
+      reopen();
       delete process.env[E2E_RUN_ROOT];
       const leaked = await closeRunTempRoot(run, 15_000);
       const report = leakReport("e2e", leaked);

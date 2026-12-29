@@ -23,16 +23,19 @@ const report: CallLine = {
   report: { text: "The footer holds." },
 };
 
-function load(status: TaskStatus, keep: (dir: string) => void): { placed: Placed; log: string[] } {
+async function load(
+  status: TaskStatus,
+  keep: (dir: string) => unknown,
+): Promise<{ placed: Placed; log: string[] }> {
   const paths = appPathsFor(scratchDir("placed-state-"));
-  keep(crewmatePlacedDir(paths, "t-footer"));
+  await keep(crewmatePlacedDir(paths, "t-footer"));
   const home = {
     paths,
     now: Date.now,
     tasks: { get: () => ({ status }), isClosed: TaskService.isClosed },
   } as unknown as PlacedHome;
   const log: string[] = [];
-  const placed = loadPlaced(new Map(), "t-footer", "mac-mini", home, (line) => log.push(line));
+  const placed = loadPlaced(new Map(), "t-footer", "mac-mini", home, (line) => log.push(line), 1);
   return { placed, log };
 }
 
@@ -41,15 +44,15 @@ describe("a placed task's load", () => {
   // A folder where the file belongs: any read of the answers fails and says so.
   const unreadable = (dir: string) => mkdirSync(join(dir, "calls.jsonl"), { recursive: true });
 
-  it("takes an unfinished turn's reports for a task still open", () => {
-    expect(load("active", unfinished).placed.replays).toEqual([report]);
-    expect(load("active", unreadable).log).toEqual([
+  it("takes an unfinished turn's reports for a task still open", async () => {
+    expect((await load("active", unfinished)).placed.replays).toEqual([report]);
+    expect((await load("active", unreadable)).log).toEqual([
       expect.stringContaining("could not read t-footer's kept answers"),
     ]);
   });
 
-  it.each(["done", "dropped"] as const)("reads none of a %s task's answers", (status) => {
-    expect(load(status, unreadable).log).toEqual([]);
-    expect(load(status, unfinished).placed.replays).toEqual([]);
+  it.each(["done", "dropped"] as const)("reads none of a %s task's answers", async (status) => {
+    expect((await load(status, unreadable)).log).toEqual([]);
+    expect((await load(status, unfinished)).placed.replays).toEqual([]);
   });
 });

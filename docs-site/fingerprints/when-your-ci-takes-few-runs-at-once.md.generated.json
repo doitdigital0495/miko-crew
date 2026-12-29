@@ -1,0 +1,223 @@
+{
+
+  "ar": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "de": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "es": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "fr": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "ja": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "ko": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "pt-br": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "ru": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "vi": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "zh-hans": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  },
+
+  "zh-hant": {
+
+    "start": "e9aac52235fe898d",
+
+    "#how-miko-crew-reads-a-waiting-run": "b9ea541d422bdbb0",
+
+    "#github-actions": "0f635130870f4b70",
+
+    "#keep-queue-max-on-a-shared-group": "27f29f7c9063d82a",
+
+    "#gitlab-ci": "96c8f3fd87c426ed",
+
+    "#bitbucket-pipelines": "c8e88d4382d57da3",
+
+    "#ask-the-first-mate": "7ee76a7b258a8421",
+
+    "#next": "a842488fff21d978"
+
+  }
+
+}

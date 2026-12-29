@@ -1,41 +1,4 @@
 ---
-source:
-  start:
-    "db66a3082a8aaf6b"
-  "#where-your-secrets-live":
-    "16852abef944707e"
-  "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
-  "#when-a-crewmate-needs-one-you-have-not-kept":
-    "9f5f0cbdc208377b"
-  "#copy-a-value":
-    "76b7a04d44a0d079"
-  "#allow-a-use":
-    "3e07b8bd066e1b9f"
-  "#when-several-runs-wait":
-    "f1e7b7beb5e9b469"
-  "#saved-decisions":
-    "764dcaf5f8b2a097"
-  "#always-allowed":
-    "7365781222a1c82b"
-  "#approve-from-your-phone":
-    "06cac97844a5c6b5"
-  "#move-secrets-from-another-tool":
-    "837515c25c92383b"
-  "#keys-for-your-integrations":
-    "b4c0f3000b081d4a"
-  "#use-history-and-backups":
-    "027ef3c0cb929478"
-  "#when-your-computer-cannot-confirm-you":
-    "44b4eb3914c7fc03"
-  "#when-secrets-cannot-open":
-    "6c0b2f06ded283c1"
-  "#signed-in-sites":
-    "3555cb855578838e"
-  "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
-  "#link-from-1password":
-    "a5a0a3ec56b94b0b"
 title: Geheimnisse
 description: Bewahre die Passwörter und Schlüssel auf, die deine Crew braucht, erlaube jede Nutzung auf einer Karte und sieh, was sie genutzt hat.
 ---
@@ -54,16 +17,24 @@ Jeder Wert geht direkt in Geheimnisse auf deinem Computer: Weder der erste Offiz
 **Geschützte Geheimnisse** listet jedes Geheimnis mit Namen und Ort auf und sagt, welche Aufgabe es zuletzt genutzt hat und wann.
 **Geheimnisse durchsuchen** findet eines über seinen Namen, seinen Ort oder die Aufgabe, die es zuletzt genutzt hat.
 
-Auf einem Mac steht in der Zeile unter der Liste: „Auf diesem Computer aufbewahrt. Deine Crew nutzt sie, sieht sie aber nie, außer du kopierst eines.“
+Wenn dein erster Offizier auf einem Mac lebt, steht dort in der Zeile unter der Liste: „Auf diesem Computer aufbewahrt. Deine Crew nutzt sie, sieht sie aber nie, außer du kopierst eines.“
+Auf einem Computer, der ihn steuert, nennt die Zeile stattdessen jenen Mac, etwa „Auf Mac mini aufbewahrt, wo dein erster Offizier lebt. Deine Crew nutzt sie, sieht sie aber nie.“
 Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe nutzt, dass aber jedes Programm, das du ausführst, sie erreichen kann, solange der Geheimnisspeicher deines Systems entsperrt ist.
+
+Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt Miko Crew nach dem Entsperren nach Möglichkeit das TPM des Computers.
+Ohne Geheimnisspeicher behält ein Computer mit aktivem TPM keine Kopie im Schlüsselbund.
+Das TPM öffnet die Geheimnisse beim Start.
+Ab dann können Programme, die unter deinem Konto laufen, sie lesen.
+Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.
+systemd 250–255: Auch andere Mitglieder der Gruppe tss können sie öffnen.
 
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen **Einstellungen**, dann **Geheimnisse** dieselben Geheimnisse.
 Dort kannst du ein Geheimnis hinzufügen, ersetzen und vergessen, Zugriff beenden, eine wartende Anfrage prüfen oder abbrechen und den **Nutzungsverlauf** exportieren oder löschen.
-**Entsperren oder erneut prüfen**, **Sichern und Wiederherstellen**, **Neu beginnen** und das Einrichten freigebender Geräte bleiben auf dem Computer, auf dem dein erster Offizier lebt.
+KWallet und KeePassXC musst du weiterhin direkt am jeweiligen Bildschirm entsperren.
 Ist der Geheimnisspeicher deines ersten Offiziers GNOME Keyring unter Linux, kannst du ihn auch von dort aus entsperren oder einrichten ([Wenn Geheimnisse sich nicht öffnen lassen](#when-secrets-cannot-open)).
-Solange dieser Computer nicht bestätigen kann, dass du es bist, richtest du ein freigebendes Gerät stattdessen von einem Computer aus ein, der ihn steuert ([Wenn dein Computer dich nicht bestätigen kann](#when-your-computer-cannot-confirm-you)).
-**Wert kopieren** funktioniert auch in einem verknüpften Mac-Fenster, das für Freigaben eingerichtet ist, nach Bestätigung mit Touch ID auf diesem Mac.
+Du kannst [dein erstes Gerät für Freigaben einrichten](#when-your-computer-cannot-confirm-you), auch von einem Linux-Computer aus, der deinen ersten Offizier steuert.
+Auf einem für Freigaben eingerichteten Mac oder Windows-PC stehen dir auch **Wert kopieren**, **Sichern und Wiederherstellen** und **Neu beginnen** zur Verfügung.
 In einem verknüpften Fenster eines Macs oder Windows-PCs, das bereits Freigaben erteilt, kannst du mit Touch ID, dem Passwort oder Windows Hello dieses Computers eine gespeicherte Entscheidung entfernen oder die Freigaben eines Geräts beenden.
 Änderungen an Geheimnissen, Zugriff und Nutzungsverlauf erscheinen in **Aktivität** mit dem Namen des Computers.
 
@@ -97,7 +68,7 @@ Gib ein Geheimnis nur in ein Feld ein, das Miko Crew zeichnet, nie in das Antwor
 
 Wenn du einen Wert selbst brauchst, etwa um einen Schlüssel auf einer Website einzufügen, öffne die Zeile des Geheimnisses und wähl **Wert kopieren**.
 Am Computer des ersten Offiziers akzeptiert macOS Touch ID oder dein Passwort, Linux fragt nach deinem Passwort und Windows akzeptiert Windows Hello oder dein Windows-Passwort.
-In einem verknüpften Mac-Fenster, das für Freigaben eingerichtet ist, ist Touch ID auf diesem Mac nötig; ein Passwort bestätigt diese Kopie nicht.
+Bestätige die Kopie auf einem verknüpften, für Freigaben eingerichteten Mac mit Touch ID oder auf einem solchen PC mit Windows Hello. Ein Passwort allein reicht nicht.
 
 Der Wert landet nur in der Zwischenablage des Computers, auf dem du das Kopieren bestätigt hast.
 Auf einem Mac und unter Windows wandert er nicht auf deine anderen Geräte.
@@ -107,7 +78,7 @@ Die Zeile sagt dann „Kopiert. Um … wird er aus der Zwischenablage entfernt.�
 Miko Crew entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du Miko Crew beendest.
 Hast du inzwischen etwas anderes kopiert, lässt es deine Zwischenablage unberührt.
 
-Auf dem Computer des Ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac zeigt die Zeile den Zeitpunkt der Autorisierung. Der Verlauf nennt den Mac, der die Kopie autorisiert hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
+Auf dem Computer des ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac oder Windows-PC zeigt die Zeile den Zeitpunkt der Freigabe. Der Verlauf nennt den Computer, der die Kopie freigegeben hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
 Wo dein Computer nicht bestätigen kann, dass du es bist, ist die Schaltfläche aus, und die Zeile sagt, warum.
 
 Dein erster Offizier kopiert nie einen Wert.
@@ -161,8 +132,18 @@ Eine Bestätigung erlaubt jeden angehakten Lauf, jeden genau so, wie seine Zeile
 **Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte, und jeder Lauf behält seine eigene Erlaubnis.
 Ein Lauf, der fragt, während die Karte offen ist, kommt dazu, und ein Klick auf die Karte, wie sie vorher war, bewirkt nichts; lies sie also noch einmal und wähle.
 Eine Anfrage, die Miko Crew für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
-Ein Telefon, ein Mac oder ein Windows-PC, der für diesen Computer bestätigt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
+Ein Telefon, ein Mac oder ein Windows-PC, der für den Computer bestätigt, auf dem dein erster Offizier lebt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
 Ein Gerät mit einer älteren Version von Miko Crew erlaubt pro Klick einen angehakten Lauf.
+
+### Wenn eine Verbindung eines braucht {#when-a-connection-needs-one}
+
+Ein MCP-Server, der ein Programm ausführt, braucht vielleicht einen Schlüssel, den du schon in den Geheimnissen aufbewahrst.
+Bitte deinen ersten Offizier, ihn zu geben: Miko Crew zeigt eine Karte mit dem Geheimnis, der Verbindung, ihrem Programm und der Variablen, in der der Schlüssel ankommt.
+**Erlauben** lässt dich einmal bestätigen, danach bekommt die Verbindung den Schlüssel bei jedem Start ohne weitere Rückfrage.
+Drücke es auf dem Computer, auf dem dein erster Offizier lebt: Ein Telefon oder ein anderer Computer kann das nicht erlauben.
+Was du dort auf „Immer erlauben“ gestellt hast, bleibt, und mit demselben Klick kannst du einen neuen Server hinzufügen.
+Startet das Programm mit dem Schlüssel nicht, ändert sich nichts.
+Die Verbindung behält eine eigene Kopie: **Ersetzen** aktualisiert sie auch dort, während **Vergessen** sie dort lässt, bis du die Verbindung entfernst.
 
 ## Gespeicherte Entscheidungen {#saved-decisions}
 
@@ -194,7 +175,7 @@ Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nic
 
 1. Schalte in Einstellungen → **Geräte** in der Zeile deines Telefons **Gibt Geheimnisse frei** ein.
 2. Öffne Miko Crew auf dem Telefon, das dann seinen Code zeigt.
-3. Wähl **Codes vergleichen** und prüf, ob der Code auf der Karte deines Computers mit dem in den Einstellungen des Telefons übereinstimmt.
+3. Wähl **Codes vergleichen** und prüf, ob der Code auf der Karte deines Computers mit dem in den Einstellungen des Telefons → **Dieses Telefon** → **Geheimnisfreigaben** übereinstimmt.
 4. Wähl auf deinem Computer **Bestätigen und erlauben**, der dich um eine Bestätigung bittet.
 
 Von da an bietet die Karte einer Anfrage auf dem Telefon **Nur dieses Mal** und **Nicht jetzt** an, und **Für diese Aufgabe erlauben**, wenn die Karte es anbietet.
@@ -227,9 +208,22 @@ Wenn du **In Geheimnisse übernehmen** wählst, führt dieser Computer den Befeh
 **Datei lesen** schickt jeden Wert der Datei einmal, damit die Karte ihre Namen auflisten kann, und Geheimnisse behält trotzdem nur, was du anhakst.
 Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und Miko Crew schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
 
+## Einen Schlüssel von einer Website übernehmen {#move-a-key-from-a-website}
+
+Wenn du auf einer Website im Browser einer Aufgabe einen neuen Schlüssel erstellst, sieht das Crewmitglied, dass die Seite einen Schlüssel zeigt, nie den Schlüssel selbst.
+Es kann eine Karte zeigen, die den Schlüssel in Geheimnisse übernimmt, sodass du nichts kopierst.
+
+1. Lies die Karte: Sie nennt die Website, die Seite, die Wörter neben dem Schlüssel, den Namen, unter dem er aufbewahrt wird, und den Grund.
+2. Wähl **In Geheimnisse übernehmen** oder **Nicht übernehmen**.
+
+Wenn du wählst, liest Miko Crew den Schlüssel erneut von der Seite und behält nichts, wenn sich die Seite geändert hat.
+Das Crewmitglied bekommt den Namen des Schlüssels, nie den Schlüssel.
+Text, der in eine Seite getippt wurde, etwa eine Kartennummer, ein Code oder ein Passwort, wird nie so übernommen.
+Wenn eine Website ihren Schlüssel nur über ihre eigene Kopieren-Taste oder in einem Textfeld herausgibt, bittet dich das Crewmitglied auf einer Karte, ihn in Geheimnisse einzufügen.
+
 ## Schlüssel für deine Integrationen {#keys-for-your-integrations}
 
-Wenn du dich in Einstellungen → **Integrationen** bei Google oder bei einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Miko Crew diese Schlüssel in Geheimnisse auf.
+Wenn du dich in Einstellungen → **Integrationen** bei Google, GitHub, GitLab, Bitbucket oder einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Miko Crew diese Schlüssel in Geheimnisse auf.
 Auch das Geheimnis des Google-Clients, den du dort einrichtest, bewahrt es auf.
 Geheimnisse listet sie mit **In Integrationen verwalten** statt Ersetzen und Vergessen auf.
 Der Schlüssel eines Servers bietet auch **Wert kopieren** an; der Eintrag einer Anmeldung nicht.
@@ -241,26 +235,30 @@ Siehe [Integrationen](/de/integrations/).
 ## Nutzungsverlauf und Sicherungen {#use-history-and-backups}
 
 Der **Nutzungsverlauf** listet jede Nutzung auf: welche Geheimnisse, den Grund, das Programm, wie sie erlaubt wurde und wie sie endete, nie einen Wert.
+Scheitert ein Lauf eines Crewmitglieds aus einem Grund, den Miko Crew erkennen kann, etwa an einer Datei, die es braucht und die seine Kopie nicht enthält, nennt die Zeile auch diesen Grund, nie die Ausgabe des Laufs.
 Nutzungen, die die App selbst mit einem Schlüssel oder einer Anmeldung macht, die du ihr gegeben hast, etwa **Websuche** oder ein Entscheidungsmodell, zeigen ihre neuesten zehn einzeln und zählen ältere in einer Zeile pro Tag, mit ihrem Ausgang.
 Er bleibt, bis du ihn löschst, mit **Verlauf exportieren** und **Verlauf löschen**.
 
 **Sichern und Wiederherstellen** hat **Verschlüsselte Sicherung speichern**, das eine verschlüsselte Kopie und einen separaten Wiederherstellungsschlüssel speichert.
 Bewahre sie getrennt auf: Wer beides hat, kann die gespeicherten Werte lesen, und der Schlüssel lässt sich nicht zurücksetzen.
-**Aus Sicherung wiederherstellen** ersetzt deine gespeicherten Werte und löscht gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff.
+Auf einem für Freigaben eingerichteten Mac oder Windows-PC wählst du beide Dateien aus und bestätigst dort. Die Sicherung bleibt am gewählten Speicherort.
+**Aus Sicherung wiederherstellen** ersetzt deine gespeicherten Werte und löscht gespeicherte Entscheidungen, Immer erlaubt, Gerätefreigaben und befristeten Zugriff.
 
 ## Wenn dein Computer dich nicht bestätigen kann {#when-your-computer-cannot-confirm-you}
 
-Manche Computer können nicht bestätigen, dass du es bist, etwa ein Linux-Computer, der das AppImage ausführt.
+Manche Computer können nicht bestätigen, dass du es bist, etwa ein Linux-Computer, der das AppImage ausführt, oder ein Windows-PC ohne Windows Hello, dessen Konto kein Passwort hat.
 Dort bewahrt Geheimnisse weiter die Anmeldungen in **Integrationen** auf, aber keine neue Nutzung deiner Crew kann erlaubt werden.
 Ein Hinweis oben im Bereich Geheimnisse sagt das und wie du es änderst, etwa indem du das .deb-, .rpm- oder Arch-Paket installierst.
 Auf einem Linux-Computer mit dem .deb-, .rpm- oder Arch-Paket, der keinen Desktop an seinem eigenen Bildschirm hat oder den du über einen Remote-Desktop oder SSH erreichst, nennt der Hinweis stattdessen, ein Gerät einzurichten, das Geheimnisse freigibt, wie unten beschrieben.
+Auf einem solchen Windows-PC nennt der Hinweis, ein Passwort in den Windows-Einstellungen unter Konten → Anmeldeoptionen festzulegen; dort kannst du auch Windows Hello einrichten.
+Nach jedem Start von Miko Crew erscheint er, sobald du in Windows-Sicherheit auf OK klickst, ohne ein Passwort einzugeben.
 **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** sind aus, ebenso **Gibt Geheimnisse frei** in Einstellungen → **Geräte** auf diesem Computer, **entfernen** in **Gespeicherte Entscheidungen** und **Freigaben beenden**.
 Eine Nutzung, die du mit **Immer erlauben** gespeichert hast, läuft weiter.
 Wenn ein Telefon, Mac oder Windows-PC schon Geheimnisse freigibt, nennen der Bereich und jede wartende Nutzung es: Erlaube jede Nutzung von dort, einmal oder für ihre Aufgabe, und **Geheimnis hinzufügen** und **Aus einem anderen Werkzeug übernehmen** bleiben an.
 Wenn ein verknüpftes Fenster eines Macs oder Windows-PCs Freigaben erteilen kann, sind Entfernen und Freigaben beenden in den Geheimniseinstellungen des ersten Offiziers wieder verfügbar.
 Beantworte dort die Frage und öffne dann Geheimnisse auf dem genannten Computer, um mit dessen Touch ID, Passwort oder Windows Hello zu bestätigen.
 
-Um ein freigebendes Gerät einzurichten, nutze einen Mac, Windows-PC oder Linux-Computer, der deinen ersten Offizier steuert:
+Nutze für das erste Gerät jeden Computer, der deinen ersten Offizier steuert und deine Identität bestätigen kann. Nimm für ein weiteres Gerät einen steuernden Mac oder Windows-PC, der bereits Freigaben erteilen kann. Ist keiner dafür eingerichtet und kann der Computer deines ersten Offiziers deine Identität nicht bestätigen, kann jeder steuernde Mac oder Windows-PC die Einrichtung bestätigen.
 
 1. Schalte in Einstellungen → **Geräte** auf diesem Computer **Gibt Geheimnisse frei** in der Zeile des Telefons, Macs oder Windows-PCs ein, das freigeben soll.
 2. Wenn die Karte erscheint, prüf, ob ihr Code mit dem übereinstimmt, den dieses Gerät zeigt.
@@ -270,11 +268,28 @@ Um ein freigebendes Gerät einzurichten, nutze einen Mac, Windows-PC oder Linux-
 
 ## Wenn Geheimnisse sich nicht öffnen lassen {#when-secrets-cannot-open}
 
+Sind die Geheimnisse beim Start deines ersten Offiziers unter Linux noch gesperrt, erscheint in jedem Fenster eine Karte.
+Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.
+Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch von einem anderen Computer aus.
+Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
+Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
+
+Wenn das TPM ausgetauscht oder gelöscht wurde, wähle auf der Karte oder unter Einstellungen → Geheimnisse **Geheimnisse wiederherstellen** und gib dein Passwort für GNOME Keyring ein.
+Miko Crew sperrt den Schlüsselbund, um dein Passwort zu prüfen.
+Bei einem falschen Passwort bleibt er gesperrt.
+Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.
+Wenn du das Passwort vergessen hast, KWallet oder KeePassXC nutzt oder keine brauchbare Kopie hast, stelle unter Einstellungen → Geheimnisse ein Backup wieder her oder wähle **Neu anfangen**. Der Computer muss deine Identität bestätigen. Beim Neuanfang gehen die Werte verloren. Wenn dein Computer einen Schlüsselbund nutzt, speichert Miko Crew dort eine neue Wiederherstellungskopie. Ist er gesperrt, holt Miko Crew das beim nächsten Lesen der Geheimnisse mit entsperrtem Schlüsselbund nach.
+
+Wenn das TPM die Geheimnisse noch öffnet, aber der Schlüsselbund das Ersetzen verhindert, wähle **Entsperren** und versuche es erneut. Melde dich nach einem TPM-Ausfall auf einem Computer, der Arbeit ausführt, dort wieder bei deinem Codehost an.
+
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.
 
+Wenn Geheimnisse nicht bestätigen konnte, ob ein Speichern behalten wurde, hält es an, bis du Miko Crew neu startest: Die Einstellungen sagen, dass du neu starten sollst, und bieten kein **Entsperren oder erneut prüfen** an, weil Entsperren es nicht zurückbringt.
+Nach dem Neustart behält Geheimnisse das Speichern nur, wenn dein Geheimnisspeicher es angenommen hat.
+
 Unter Linux zeigt Geheimnisse **Kein Schlüsselbund** mit **Schlüsselbund einrichten**, wenn der Geheimnisspeicher noch keinen Schlüsselbund hat: Dein System fragt direkt auf dem Linux-Computer nach dem Passwort des neuen Schlüsselbunds; wähle dein Anmeldepasswort, damit sich der Schlüsselbund bei jeder Anmeldung öffnet.
-Läuft kein Geheimnisspeicher, zeigt Geheimnisse **Kein Geheimnisspeicher**: Installiere GNOME Keyring oder schalte den Geheimnisspeicher in KWallet oder KeePassXC ein und drücke dann **Erneut prüfen**.
+Stehen weder ein Geheimnisspeicher noch das TPM zur Verfügung, zeigt Geheimnisse **Kein Geheimnisspeicher**: Installiere GNOME Keyring oder schalte den Geheimnisspeicher in KWallet oder KeePassXC ein und drücke dann **Erneut prüfen**.
 Eine Karte, die dich bittet, ein Geheimnis hinzuzufügen, zeigt denselben Schritt anstelle von **Geheimnis speichern**.
 
 Lebt dein erster Offizier auf einem Linux-Computer ohne Bildschirm, kann sich die Abfrage des Geheimnisspeichers nirgends zeigen.
@@ -284,13 +299,14 @@ Bei einem anderen Geheimnisspeicher sagt Geheimnisse, dass ihn nur der eigene Bi
 
 Wenn Miko Crew nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
 **Wiederherstellungsoptionen** öffnet **Sichern und Wiederherstellen**, um aus einer Sicherung wiederherzustellen.
-**Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff und lässt sich nicht rückgängig machen.
-Auf einem Computer, der nicht bestätigen kann, dass du es bist, sind **Aus Sicherung wiederherstellen** und **Neu beginnen** aus, und der Hinweis sagt, was du ändern musst, damit dieser Computer dich bestätigen kann.
+**Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff und lässt sich nicht rückgängig machen.
+Du kannst **Aus Sicherung wiederherstellen** oder **Neu beginnen** auf einem für Freigaben eingerichteten Mac oder Windows-PC bestätigen, solange dein erster Offizier dessen Freigabe prüfen kann. Fehlt dieser Eintrag, musst du am Computer deines ersten Offiziers bestätigen.
 
 ## Angemeldete Websites {#signed-in-sites}
 
 Am Ende von Geheimnisse stehen die **Angemeldeten Websites**: die Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast.
 Sie bleiben im Browserprofil dieses Computers, nicht im geschützten Speicher.
+Auf einem Computer, der keine geschützten Geheimnisse aufbewahrt, enthält Geheimnisse nur diese Liste.
 Siehe [Der Browser der Crew](/de/the-crews-browser/#signed-in-sites).
 
 ## Wenn dein erster Offizier umzieht {#when-your-first-mate-moves}

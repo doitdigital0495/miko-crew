@@ -890,6 +890,38 @@ describe("the update check's active mark", () => {
     ]);
   });
 
+  // Held (`WINDOWS_SENDS_MARK`): PRIVACY.md says a Windows copy sends no mark.
+  it("sends no mark from a Windows copy, which reads the builds file as before", async () => {
+    const sent: Sent[] = [];
+    let builds: () => Response | Error = () => new Error("offline");
+    const updates = createInstalledUpdateChecker({
+      app: {
+        version: "0.8.20-alpha.1",
+        packaged: true,
+        userDataDir: scratchDir("miko-windows-data-"),
+        platform: "win32",
+      },
+      openExternal: () => {},
+      env: {},
+      fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
+        sent.push({ url: String(url), mark: new Headers(init?.headers).get(ACTIVE_MARK_HEADER) });
+        const reply = builds();
+        if (reply instanceof Error) throw reply;
+        return reply;
+      }) as typeof fetch,
+    });
+    await updates.checkNow();
+    builds = answered;
+    await updates.checkNow();
+    await updates.checkNow();
+    // No fallback to the tap: the offline read sends nothing else (docs/alpha.md).
+    expect(sent).toEqual([
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
+    ]);
+  });
+
   it("sends nothing new from a Linux development run", async () => {
     const f = linuxCopy(false, answered);
     await f.updates.checkNow();

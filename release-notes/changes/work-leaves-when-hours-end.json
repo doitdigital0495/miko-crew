@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "work-leaves-when-hours-end",
+      "reason": "Upstream withdrew hours read from standing directions before any Miko Crew release; what a computer's own hours do is in the computer-work-hours note."
+    }
+  ]
+}

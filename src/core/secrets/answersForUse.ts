@@ -1,7 +1,19 @@
-import { randomUUID } from "node:crypto";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, type SecretUseAnswer } from "@shared/secrets";
-import { runWords, type SecretAllowsWhere, type SecretAsk, secretApprovers } from "./approvalCard";
-import type { Rule } from "./authority";
+import { SECRET_GIVE_WORDS } from "@shared/secretGive";
+import {
+  SECRET_APPROVAL_CARD_WORDS,
+  SECRETS_WORDS,
+  type SecretDecisionNotKept,
+  type SecretUseAnswer,
+} from "@shared/secrets";
+import {
+  type CardAllowsWhere,
+  offersLasting,
+  type SecretAsk,
+  secretStillWaiting,
+} from "./approvalCard";
+import type { Authority } from "./authority";
+import { allowingKeys, exactRunRules } from "./keptDecisions";
+import { inPressTurn } from "./pressTurns";
 import type { SecretPrompting } from "./prompts";
 import type { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
@@ -9,10 +21,14 @@ import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 /**
  * A use card's answers (docs/secrets.md, "Saved decisions"): Only this time,
  * Allow for this task and Allow for 10 minutes confirm the person for this
- * use; Always allow confirms the use and the saved Allow together; Not now
- * refuses this use and saves nothing. Each re-checks that the use still waits
- * and offers the card again when no confirmation was accepted. Only the allows
- * `offers.where` can carry out are offered.
+ * use; Always allow confirms the use and sets every secret it names to
+ * Always allowed together; Not now
+ * refuses this use and saves nothing. Each allow takes its turn
+ * (`inPressTurn`), re-checks then that the use still waits, and offers the
+ * card again when no confirmation was accepted. While the system asks, a
+ * waiting card stands in for this one (`SecretPrompts`). Only the allows
+ * `offers.where` can carry out are offered. A give
+ * takes one Allow, for good, whose confirmation says so.
  */
 export function answersForUse(context: {
   owner: { protected: ProtectedSecrets; requests: SecretRequests };
@@ -21,13 +37,27 @@ export function answersForUse(context: {
   refs: readonly string[];
   ask: SecretAsk & { operation: string; operations?: readonly string[] };
   now: () => number;
+  /** Says a line in the status line. */
   say: (message: string) => void;
-  reoffer: (message: string) => Promise<void>;
+  reoffer: (message: string | undefined) => Promise<void>;
   prompting: SecretPrompting;
-  offers: { where: SecretAllowsWhere; short: boolean; forTask: boolean };
+  /** `always` false while the administrator's policy turns Always allowed off. */
+  offers: {
+    where: CardAllowsWhere;
+    short: boolean;
+    forTask: boolean;
+    always: boolean;
+    /** The use hands its secret to a connection (`BrokerFacts.give`). */
+    give: boolean;
+  };
 }): { label: string; run: () => Promise<void>; kind: SecretUseAnswer }[] {
   const { owner, request, refs, ask } = context;
   const digest = context.pending.digest;
+  /** A confirmation's words, ending it unanswered once this use no longer waits. */
+  const asking = (reason: string) => ({
+    reason,
+    asked: () => owner.requests.pending(request) !== undefined,
+  });
   // A task's waiting use has no end of its own, so each confirmation takes the
   // window the use gives it now, never the one it gave when the card went up.
   const expires = () => owner.requests.pending(request)?.expires ?? context.pending.expires;
@@ -53,78 +83,102 @@ export function answersForUse(context: {
   };
   const stillWaiting = async () => {
     if (owner.requests.status(request)?.state === "waiting") {
-      const message = (await owner.protected.canConfirm())
-        ? words.unconfirmed
-        : words.confirmElsewhere(secretApprovers(owner.protected));
-      context.say(message);
+      const message = await secretStillWaiting(owner.protected);
+      if (message) context.say(message);
       await context.reoffer(message);
     }
   };
-  const confirm = async (kind: "once" | "short" | "task") => {
-    if (!(await waiting())) return;
-    const proof = await context.prompting([request], (signal) =>
-      kind === "short"
-        ? owner.protected.confirmShortRead(request, digest, expires(), words.confirmRead, signal)
-        : kind === "task"
-          ? owner.protected.confirmTaskUse(request, digest, expires(), words.confirmTask, signal)
-          : owner.protected.confirmUse(request, digest, expires(), words.confirmOnce, signal),
-    );
-    if (proof) await owner.requests.approve(request, proof);
+  const confirm = async (kind: "once" | "short" | "task" | "give") => {
+    const approved = await inPressTurn(owner.protected, async () => {
+      if (!(await waiting())) return undefined;
+      const secrets = owner.protected;
+      const proof = await context.prompting([request], (signal) => {
+        const reasoned = (reason: string) => ({ ...asking(reason), signal });
+        return kind === "short"
+          ? secrets.confirmShortRead(request, digest, expires(), reasoned(words.confirmRead))
+          : kind === "task"
+            ? secrets.confirmTaskUse(request, digest, expires(), reasoned(words.confirmTask))
+            : secrets.confirmUse(
+                request,
+                digest,
+                expires(),
+                reasoned(kind === "give" ? SECRET_GIVE_WORDS.confirm : words.confirmOnce),
+              );
+      });
+      if (!proof) {
+        await stillWaiting();
+        return undefined;
+      }
+      // The turn ends once the program starts: the next press must not wait out this run.
+      let started = () => {};
+      const begun = new Promise<void>((resolve) => {
+        started = resolve;
+      });
+      const run = owner.requests.approve(request, proof, "ended", () => started());
+      await Promise.race([run, begun]);
+      return { run };
+    });
+    if (!approved) return;
+    await approved.run;
     await stillWaiting();
   };
-  const always = async () => {
+  const always = async () => inPressTurn(owner.protected, alwaysInTurn);
+  const alwaysInTurn = async () => {
     if (!(await waiting())) return;
     const authority = owner.protected.authority();
     if (!authority || !ask.operation) return;
-    const keys = ask.operations ?? [ask.operation];
-    const covers = (rule: Rule) =>
-      refs.includes(rule.secret) && (rule.operation === undefined || keys.includes(rule.operation));
-    // An Ask that covers this run would outrank the new Allow; the person just answered it.
-    const rules: Rule[] = [
-      ...authority.rules.filter((rule) => !(rule.effect === "ask" && covers(rule))),
-      ...refs.map((secret) => ({
-        id: randomUUID(),
-        effect: "allow" as const,
-        secret,
-        operation: ask.operation,
-        note: runWords(ask.run),
-      })),
-    ];
-    const proposal = owner.protected.proposeAuthority({
-      rules: withoutKept(rules, await owner.protected.metadata()),
-      devices: authority.devices,
-    });
+    const metadata = await owner.protected.metadata();
+    const proposal = owner.protected.proposeAuthority(
+      owner.protected.widerApprovals
+        ? allowingKeys(authority, refs, metadata)
+        : exactRunRules(authority, [{ ask, refs }], metadata),
+    );
     if (!proposal) return;
     const proofs = await context.prompting([request], (signal) =>
       owner.protected.confirmUseAndAuthority(
         { request, digest, expires: expires() },
         { digest: proposal.digest, expires: context.now() + SECRET_REQUEST_LIFETIME_MS },
-        words.confirmAlways,
-        signal,
+        { ...asking(words.confirmAlways), signal },
       ),
     );
     if (!proofs) {
       await stillWaiting();
       return;
     }
-    // The run first: the new Allow meets this run, and a saved decision that
+    // The run first: the setting meets this run, and a saved decision that
     // meets a waiting use ends it. Save once the run has begun, while the confirmation is fresh,
     // never after a long run has ended.
-    await owner.requests.approve(request, proofs.use, "launched");
-    if (owner.requests.status(request)?.state === "waiting") {
+    let began = false;
+    await owner.requests.approve(request, proofs.use, "launched", () => {
+      began = true;
+    });
+    const state = owner.requests.status(request)?.state;
+    if (state === "waiting") {
       await stillWaiting();
       return;
     }
-    const saved = await owner.protected.saveAuthority(proposal.authority, proofs.authority);
-    context.say(saved === "stored" ? words.allowed : words.notKept);
+    // The yes was for this run: a use that ended before it could start, or
+    // whose last check before its program failed, saves nothing.
+    if (!began || state === "invalidated") {
+      context.say(state === "invalidated" ? words.changed : words.gone);
+      return;
+    }
+    context.say(await saveDecision(owner.protected, proposal.authority, proofs.authority));
   };
   const deny = async () => {
     await owner.requests.deny(request);
   };
-  const { where, short, forTask } = context.offers;
+  const { where, short, forTask, always: offersAlways } = context.offers;
   const allow = (label: string, run: () => Promise<void>, kind: SecretUseAnswer) =>
     [{ label, run, kind }] as const;
-  const lasting = where === "here";
+  if (context.offers.give)
+    return [
+      ...(where === "nowhere"
+        ? []
+        : allow(SECRET_GIVE_WORDS.allow, () => confirm("give"), "allow-give")),
+      { label: SECRETS_WORDS.deny, run: deny, kind: "deny" },
+    ];
+  const lasting = offersLasting(where);
   // The footer draws the default last, so this reads Not now, the lasting
   // allow, Allow for this task, then Only this time (INF-7339's plan).
   return [
@@ -134,26 +188,39 @@ export function answersForUse(context: {
       ? []
       : short
         ? allow(SECRETS_WORDS.short, () => confirm("short"), "allow-short")
-        : allow(SECRETS_WORDS.always, always, "allow-always")),
-    // An approving device signs Allow for this task too, so it stays wherever
-    // Only this time does: on a computer that cannot confirm the person it is
-    // the one lasting allow (INF-10968's plan, part 3).
+        : offersAlways
+          ? allow(SECRETS_WORDS.always, always, "allow-always")
+          : []),
+    // Phones can sign a task yes even when no computer can sign a lasting decision.
     ...(where !== "nowhere" && forTask
       ? allow(SECRETS_WORDS.task, () => confirm("task"), "allow-task")
       : []),
   ];
 }
 
+export const NOT_KEPT: Record<
+  Exclude<Awaited<ReturnType<ProtectedSecrets["saveAuthority"]>>, "stored">,
+  SecretDecisionNotKept
+> = { invalid: "changed", locked: "locked", unavailable: "unavailable", refused: "late" };
+
 /**
- * The saved decisions without those naming a hidden entry (docs/secrets.md,
- * "App sign-ins", "Programs that keep running"): signing in, or giving a key
- * with a program, is its consent, so such a decision no longer applies, is
- * not shown, and the next confirmed save leaves it out.
+ * Saves Always allow's decision once its run has begun, and says how that went
+ * (docs/secrets.md, "Saved decisions"). The run already has its secrets, so
+ * no answer here may say that no access was granted. A write that throws has
+ * an unknown outcome: the owner has retired itself so the next start
+ * reconciles it, and this answers `unconfirmed` instead of letting the
+ * rejection reach the click's catch-all, which would say storage never opened.
  */
-export function withoutKept(
-  rules: readonly Rule[],
-  entries: readonly { ref: string; discoverable?: boolean }[],
-): Rule[] {
-  const kept = new Set(entries.filter((entry) => !entry.discoverable).map((entry) => entry.ref));
-  return rules.filter((rule) => !kept.has(rule.secret));
+export async function saveDecision(
+  secrets: Pick<ProtectedSecrets, "saveAuthority">,
+  authority: Authority,
+  proof: unknown,
+): Promise<string> {
+  const words = SECRET_APPROVAL_CARD_WORDS;
+  try {
+    const saved = await secrets.saveAuthority(authority, proof);
+    return saved === "stored" ? words.allowed : words.notKept(NOT_KEPT[saved]);
+  } catch {
+    return words.notKept("unconfirmed");
+  }
 }

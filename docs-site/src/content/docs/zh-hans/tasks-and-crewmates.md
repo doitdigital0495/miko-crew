@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "efaed21c967abc09"
-  "#the-mark-beside-each-task":
-    "7efef94b801175d6"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "c785bee0ef72aedb"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "ef3bd6c097ab587b"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "d0c2bc351801c401"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "4476a2312b3ea6c7"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: 任务和船员
 description: 什么是任务，它如何从待办列表走到完成，在哪里跟进它，以及如何引导正在做它的船员。
 ---
@@ -57,6 +24,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 
 一行可能会在标题后加一个词，例如“受阻”“暂缓”“检查”或“无法开始”。
 无法开始的任务会提供“**重试**”。
+它的那一行会说明原因。如果它运行的电脑当时没有有余量的订阅，等那里的订阅有余量后，它会自动重新开始。你让它排在另一个任务之后等待的任务，会在那个任务关闭后回到你的大副那里，由大副来问你。
 
 点击一行即可打开任务。
 如果任务上有一张卡片在等你，这张卡片会先显示出来。
@@ -69,7 +37,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **待办列表**：它在等你点击“**开始**”。
   船员在处理另一个任务时创建的任务，当你把指针停在它或它在任务看板上的卡片上时，会告诉你大副是否已经看过；看过之后，会说明它为什么在等你。
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **排队中**：条件允许时，它会自动开始。
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **正在开始**：Miko Crew 正在为它准备船员。
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **启动中**：Miko Crew 正在为它准备船员。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **工作中**：现在有一名船员在做它。
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，在做后台工作**：它的船员启动的某件事（例如耗时较长的构建或测试运行）仍在运行。
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **工作中，正在等待检查**：它的船员在等它那项改动的检查完成。
@@ -81,7 +49,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 - <svg class="task-mark task-mark-lava" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **已中断**：它的船员这一轮在做完之前就停了。
   告诉它接下来该做什么。
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **等你处理**：任务上有一张卡片需要你决定。
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 6 12 14 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **完成**：它已经完成。
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 6 12 14 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> **已完成**：它已经完成。
 - <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13 M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> **已放弃**：它已被放弃。
   被放弃的工作显示在任务看板上，不显示在“任务”中。
 
@@ -91,6 +59,11 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 拆分成多个部分的任务，会在它下面列出它的各个部分。
 一旦其中一个部分开始，这个任务就会列在“工作中”下，它未完成的部分列在它下面。
 排队中的任务在那里保留排队中的标记；而由各部分做工作的待办列表任务，会显示它最紧迫的未完成部分的标记，比如某个部分的卡片在等待时显示“等你处理”。
+这也包括已完成部分之下仍未完成的工作，比如一个已作为已回答关闭的计划之下的构建工作。
+
+有部分的任务会显示它之下已完成的任务数量，比如 4/9，并且计入每一层：它的部分、这些部分的部分，依此类推。
+按下这个数字即可折叠任务：它的标题下方会出现一条进度条，其中每个任务各占一段，已完成的在前，然后工作中的为橙色，等你处理的为蓝色，其余为轮廓。
+把指针停在某一段上可以阅读该任务的摘要，点击它即可打开该任务。
 
 任务未开始或进行中时，紧急、高或低优先级会在状态标记旁加一个标记：<svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **紧急**、<svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **高**、<svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **低**。
 普通优先级的任务不显示标记。
@@ -109,6 +82,8 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="任务看板：一排项目的标签，顶部有一个等你处理的任务，下面是待办列表、排队中和工作中三列。" width="876" height="493" />
 
 它的视图还会列出整个待办列表、已完成 · 7 天，以及本周放弃的工作。
+**你的请求**按从新到旧列出你每条在看板上开始了工作的消息，以及它开始的任务。
+已合并的任务会说明你的应用是否已经有它，已完成的任务会收进一行，你可以展开。
 在“**查找任务**”中输入编号或标题，可以缩小每个分栏的范围，包括更早完成的工作。
 你的项目有标签时，看板会显示一排标签，点击其中一个，看板就只显示带有这个标签的任务；请参阅[标签](#tags)。
 
@@ -153,6 +128,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 
 待办列表中由各部分完成工作的任务，从不要求你为它本身点击 **开始**。
 它的 **信息** 标签页顶部会说明它的部分在等什么，例如“它的最后一个部分在等你点击“开始””，并且它的部分全部关闭后，任务会自动关闭。
+它也会计入已完成部分之下仍在进行的工作，例如一个已回答而关闭的计划下的构建。
 
 当你批准一个包含两个或更多部分、且不在任何其他任务之下的计划时，它的部分会归入计划本身之下。
 计划仍以已回答关闭，固定它会让它未关闭的部分在 **已固定** 中聚在它下面。
@@ -249,7 +225,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 它会保留自己的编号、分支、工作副本、记录和拉取请求；只有负责工作的模型会变。
 
 在任务的 **信息** 标签页上，点击 **模型** 的值，或在命令搜索中运行“**切换任务的模型**”。
-菜单列出难度的四个级别：顶级、困难、普通和简单。
+菜单列出难度的四个级别：按需、困难、普通和简单。
 每个级别旁边会打开一个列表：
 
 - **自动** 显示应用现在会在该级别选用的模型；选它就让应用来选。
@@ -271,6 +247,19 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 
 切换不同于要求更好的结果。
 在更强的模型上重试会开始一个接续工作的新任务，有它自己的编号；切换则保持同一个任务。
+
+## 更改任务的推理 {#change-a-tasks-reasoning}
+
+已经开始的任务可以换一个推理级别工作，比如 **低** 或 **极高**，并在同一个对话、同一个模型上继续。
+告诉你的大副，比如“给 WEB-12 用高推理”。
+
+正在进行一轮的船员会先完成这一轮：任务记录显示“这一轮结束后把推理改为”新的级别，在此之前船员按当前级别工作。
+等待期间：
+
+- **立即更改** 会停止这一轮，船员以新级别继续工作。
+- **保留** 加上当前级别，表示保持当前级别。
+
+退出应用后更改仍会保留，每一步都会在任务的 **动态** 中留下一行。
 
 ## 合并前先询问 {#asking-before-merging}
 
@@ -297,7 +286,9 @@ Miko Crew 不会在合并的改动里加入关闭议题的字样，所以议题�
 大多数任务会自行结束：
 
 - 合并它的改动就会结束任务。
-- 合并卡片上的“**丢弃**”会放弃这项工作。
+- 合并卡片上的**丢弃** 会先请你确认是否结束任务而不合并。
+  工作成果会保留。
+  要恢复已保存的工作，请打开任务记录，选择“**重新开始**”。新任务会从已保存的版本继续。
 - 回答你问题的便笺上的“**完成**”，会把它作为已回答来结束。
 
 你也可以在任务的卡片上结束它：

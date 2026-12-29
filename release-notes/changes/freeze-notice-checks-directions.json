@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "freeze-notice-checks-directions",
+      "reason": "Miko Crew holds this off: a standing direction starts no stall diagnosis by itself; the first mate still asks on a card."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "settings-community-tab",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Settings has a Community tab for the project on GitHub",
+      "body": "Community, in Settings, opens the project's GitHub page in your browser, where you can give it a star yourself. Open Community in command search takes you there.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "The picture taken for this change shows Discord and X rows, which this build does not show."
+    }
+  ],
+  "exclusions": []
+}

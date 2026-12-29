@@ -157,10 +157,22 @@ export const panelChannels = {
     request: z.tuple([personalIdSchema]),
     response: z.boolean(),
   },
+  // The status mark's Allow on a panel from a project's own folder whose
+  // newer version asks for more (docs/project-files.md, "Panels"): puts up
+  // its add card, which only the captain's click answers. False when
+  // nothing of this panel asks.
+  "miko:plugins:allow": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([personalIdSchema]),
+    response: z.boolean(),
+  },
   // Recovery reads metadata separately so an off inventory never mounts a panel.
   "miko:plugins:off-panels": {
     effect: "read",
     surface: "core",
+    // Held at the first mate's own computer: Miko Crew offered this to no paired view (docs/fork-brand.md).
     reach: "home",
     request: z.tuple([]),
     response: z.array(offPanelSchema),
@@ -183,6 +195,17 @@ export const panelChannels = {
   // looks into each failing read not asked about before. False when nothing
   // was told: nothing is failing, or every failing read was asked already.
   "miko:plugins:ask-firstmate": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([personalIdSchema]),
+    response: z.boolean(),
+  },
+  // The captain's first press in a panel's page, as the window that drew it
+  // counts the captain's gestures in a frame (docs/live-prototype-security.md,
+  // "Sound"): kept, so its pages may start sound from their next load on.
+  // False for a panel not served now or one pressed in before.
+  "miko:plugins:pressed": {
     effect: "change",
     surface: "core",
     reach: "views",

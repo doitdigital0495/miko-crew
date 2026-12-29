@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { FmEvent } from "@shared/events";
 import { isProgressTool } from "@shared/events";
 import type { UsageReportingRefusalReason, UsageWorkKind } from "@shared/usage";
@@ -16,6 +17,7 @@ import {
   type ReportedSpan,
   type ReportedWords,
   standardBodies,
+  USAGE_REPORT_NAMES_REQUESTS,
   type UsageReportFormat,
   type UsageRole,
   wordsAttributes,
@@ -104,6 +106,8 @@ export type UsageReporterOptions = {
   words?(taskId: string, since: number, until: number): TurnWords | null;
   /** Takes a kept destination's batch (`OrgTelemetry.keep`); without it, a kept one is sent as any other. */
   keep?(signal: OtlpSignal, body: unknown): void;
+  /** The format's own tests lift the hold the app keeps (`USAGE_REPORT_NAMES_REQUESTS`). */
+  namesRequests?: boolean;
 };
 
 /** A batch goes this long after its first row or span, as Claude's client batches its own reports. */
@@ -119,10 +123,19 @@ const TURN_FORGET_MS = 6 * 60 * 60 * 1000;
  */
 const WORDS_SETTLE_MS = 5_000;
 
+/**
+ * What a recording says beside its rows: the session that made the request,
+ * and the provider name a custom connection's model gives it
+ * (`FmUsage.providerName`).
+ */
+export type RecordedFacts = { sessionId?: string; providerName?: string };
+
 /** An ended turn whose words wait to be read, and what its span is grouped by. */
 type HeldTurn = {
   taskId: string;
   span: ReportedSpan;
+  promptId: string;
+  sessionId: string;
   /** Where its words begin: the task's previous turn's end, or the moment the switch was seen on. */
   since: number;
   role: UsageRole;
@@ -133,6 +146,8 @@ type HeldTurn = {
 type Turn = {
   traceId: string;
   spanId: string;
+  /** Every request and word event of the turn carries it, as Claude Code's `prompt.id`. */
+  promptId: string;
   start: number;
   /** The last call's moment, where the next call's span starts. */
   since: number;
@@ -156,6 +171,11 @@ export class UsageReporter {
   private spans: ReportedSpan[] = [];
   private batchSince: number;
   private readonly turns = new Map<string, Turn>();
+  /**
+   * Each task's session as its newest recording named it, or one named here
+   * for a task whose requests come from no session, such as a model question.
+   */
+  private readonly sessions = new Map<string, string>();
   private timer: ReturnType<typeof setTimeout> | undefined;
   private readonly connections = new CollectorConnections((line) =>
     console.warn(`[usage report] ${line}`),
@@ -195,6 +215,7 @@ export class UsageReporter {
     this.rows = [];
     this.spans = [];
     this.turns.clear();
+    this.sessions.clear();
     return false;
   }
 
@@ -204,15 +225,22 @@ export class UsageReporter {
     this.held = [];
   }
 
-  /** The rows `UsageStore.record` just wrote. */
-  recorded(rows: readonly UsageRow[]): void {
+  /** The rows `UsageStore.record` just wrote, with what that recording said beside them. */
+  recorded(rows: readonly UsageRow[], facts: RecordedFacts = {}): void {
     if (rows.length === 0 || !this.active()) return;
     for (const row of rows) {
+      if (facts.sessionId) this.sessions.set(row.taskId, facts.sessionId);
       const turn = this.turns.get(row.taskId);
       const reported: ReportedRow = {
         ...row,
         role: this.roleOf(row.taskId),
         workKind: this.options.workKind(row.taskId),
+        sessionId: this.sessionOf(row.taskId),
+        // A request no heard turn holds is a prompt of its own.
+        promptId: turn?.promptId ?? randomUUID(),
+        ...(facts.providerName && (this.options.namesRequests ?? USAGE_REPORT_NAMES_REQUESTS)
+          ? { providerName: facts.providerName }
+          : {}),
         ...(turn
           ? { parent: { traceId: turn.traceId, spanId: turn.spanId, since: turn.since } }
           : {}),
@@ -258,6 +286,7 @@ export class UsageReporter {
     if (event.type === "task_finished") {
       this.settle(event.taskId, at, event.status !== "completed");
       this.turns.delete(event.taskId);
+      this.sessions.delete(event.taskId);
       this.lastEnd.delete(event.taskId);
       return;
     }
@@ -302,6 +331,14 @@ export class UsageReporter {
     this.schedule();
   }
 
+  private sessionOf(taskId: string): string {
+    const held = this.sessions.get(taskId);
+    if (held) return held;
+    const named = randomUUID();
+    this.sessions.set(taskId, named);
+    return named;
+  }
+
   private roleOf(taskId: string): UsageRole {
     if (taskId === this.options.firstmateTaskId) return "firstmate";
     return this.options.isTask(taskId) ? "crewmate" : "other";
@@ -317,6 +354,7 @@ export class UsageReporter {
     const turn: Turn = {
       traceId: newTraceId(),
       spanId: newSpanId(),
+      promptId: randomUUID(),
       start: at,
       since: at,
       open: true,
@@ -352,6 +390,8 @@ export class UsageReporter {
     this.held.push({
       taskId,
       span,
+      promptId: turn.promptId,
+      sessionId: this.sessionOf(taskId),
       since: this.lastEnd.get(taskId) ?? this.wordsSince,
       role,
       workKind,
@@ -402,13 +442,21 @@ export class UsageReporter {
         turnSpans.push(turn.span);
         continue;
       }
-      words.push({ words: found, role: turn.role, workKind: turn.workKind, runs: turn.runs });
+      words.push({
+        words: found,
+        role: turn.role,
+        workKind: turn.workKind,
+        runs: turn.runs,
+        promptId: turn.promptId,
+        sessionId: turn.sessionId,
+      });
       turnSpans.push({
         ...turn.span,
         attributes: { ...turn.span.attributes, ...wordsAttributes(found) },
       });
     }
     const wordsSpans = [...spans.filter((span) => !held.has(span.spanId)), ...turnSpans];
+    const named = this.options.namesRequests ?? USAGE_REPORT_NAMES_REQUESTS;
     await Promise.all(
       destinations.map(async (destination) => {
         const sentSpans = destination.words ? wordsSpans : spans;
@@ -421,6 +469,7 @@ export class UsageReporter {
                 destination.person,
                 destination.claudeFromLedger,
                 destination.words ? words : [],
+                named,
               )
             : standardBodies(rows, sentSpans, destination.resource, since, destination.person);
         await Promise.all(

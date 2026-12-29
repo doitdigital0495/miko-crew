@@ -1,6 +1,7 @@
 import koffi from "koffi";
 import { hostPlatform } from "../../core/platform";
 import type { FreshAuthentication } from "../../core/secrets/approvals";
+import { outsideWords } from "./outsideWords";
 
 /**
  * Fresh system authentication on macOS (docs/secrets.md, "Trusted
@@ -56,8 +57,12 @@ export function createDarwinFreshAuthentication(
     },
     confirm: async (reason, signal) => {
       try {
-        const never = options.interactionNotAllowed === true;
-        return await bound.evaluate(policy, reason, never, signal);
+        return await bound.evaluate(
+          policy,
+          outsideWords(reason),
+          options.interactionNotAllowed === true,
+          signal,
+        );
       } catch {
         return false;
       }

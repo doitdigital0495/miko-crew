@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { describe, expect, it } from "vitest";
-import { buildNeeds, learningKind } from "../../../scripts/heavy-run-place";
+import { buildNeeds, learningKind, oneRunMostMib } from "../../../scripts/heavy-run-place";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { loadAxi, peakLine } from "../axi/loadCommands";
 import { JobManager, withJobStop } from "../jobs/jobManager";
@@ -584,7 +584,7 @@ describe("SQLite kept load runs and offline SuggestionCache", () => {
       stateFile,
       processes: async () => currentRows,
       groupExists: (pid: number) => currentRows.some((r) => r.pid === pid),
-      moving: () => moving,
+      moving: () => new Set(moving ? ["task-1"] : []),
       projectOf: () => "repo-a",
       suggest: (_taskId: string, kind: string) =>
         kind === "vitest-2p"
@@ -1052,7 +1052,10 @@ child.on("exit", () => process.exit(0));
     expect(learningKind("build", { processors: 2, memoryMib: 5632 })).toBe("build");
     // SCR-853 Fix 3: Linux builds ask 5632 MiB (from 5357 MiB measured peak) instead of Mac-sized 6144 MiB.
     expect(buildNeeds("linux")).toEqual({ processors: 2, memoryMib: 5632 });
-    expect(buildNeeds("darwin")).toEqual({ processors: 2, memoryMib: 6144 });
+    expect(buildNeeds("darwin")).toEqual({
+      processors: 2,
+      memoryMib: Math.min(8192, oneRunMostMib()),
+    });
   });
 
   it("formats peakLine and handles loadAxi suggest/claim with --kind", async () => {

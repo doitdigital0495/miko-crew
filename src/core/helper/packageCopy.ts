@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { accessSync, constants, existsSync, readFileSync, rmSync } from "node:fs";
+import { readFile, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { LINUX_APP_FILE, SANDBOX_PROBE } from "../devices/farSystems";
 import { writePrivate } from "../devices/identity";
@@ -209,7 +210,7 @@ export async function keepPackageCopy(
     { path: join(dataDir, "installed.json") },
   ]);
   if (pairs.length !== 2) {
-    rmSync(previous, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
     throw new Error("This run cannot save its package service and install record.");
   }
   let kept: string | undefined;
@@ -220,7 +221,7 @@ export async function keepPackageCopy(
     kept = keepApp(bundle, dataDir);
     const copy = fetchedLauncher(kept);
     if (!copy) throw new Error("This run could not keep the home's AppImage.");
-    savePackageRoute(dataDir, service, readFileSync(service.file, "utf8"));
+    savePackageRoute(dataDir, service, await readFile(service.file, "utf8"));
     beginTrial(dataDir, kept, previous, process.pid);
     trial = true;
     const restore = { restore: pairs, remove: [kept, route], commands: watch.reload(service) };
@@ -239,9 +240,9 @@ export async function keepPackageCopy(
   } catch (error) {
     if (trial && !disarmTrial(dataDir, switching)) throw error;
     if (switching) putBack(pairs, previous);
-    else rmSync(previous, { recursive: true, force: true });
-    if (kept) rmSync(kept, { force: true });
-    rmSync(route, { recursive: true, force: true });
+    else await rm(previous, { recursive: true, force: true });
+    if (kept) await rm(kept, { force: true });
+    await rm(route, { recursive: true, force: true });
     if (switching && !(await reload()).ok)
       throw new Error("The package unit is back on disk, but systemd could not reload it.", {
         cause: error,

@@ -1,7 +1,13 @@
 import { Worker } from "node:worker_threads";
 import { sourceIdentitySchema } from "@shared/selfSource";
 import { z } from "zod";
-import { type FreezeIncident, freezeIncidentSchema } from "./freezeRecorder";
+import {
+  type FreezeIncident,
+  type FreezeLine,
+  freezeIncidentSchema,
+  nativeStackSchema,
+} from "./freezeRecorder";
+import { RECORD_FILE_SOURCE } from "./recordFile";
 
 /**
  * The freeze recorder's per-version tally (docs/freeze-recorder.md, "The
@@ -36,6 +42,12 @@ const locationSchema = z.object({
   stalls: z.number().int().nonnegative(),
   stallMs: z.number().int().nonnegative(),
   cpuMs: z.number().int().nonnegative(),
+  /**
+   * Garbage collection time summed from its stalls' `gc` readings, part of
+   * `stallMs` and `cpuMs`, never added to them; absent on a location kept
+   * before it was counted, whose earlier stalls' collections are unknown.
+   */
+  gcMs: z.number().int().nonnegative().optional(),
   longestMs: z.number().int().nonnegative(),
   firstAt: z.string(),
   lastAt: z.string(),
@@ -44,6 +56,22 @@ const locationSchema = z.object({
   late: z.number().int().nonnegative(),
 });
 export type FreezeLocation = z.infer<typeof locationSchema>;
+
+/**
+ * A stall whose native stack was sampled (docs/freeze-recorder.md, "The
+ * native sample"). It is kept by stall, never by location: a location's
+ * JavaScript names are read after such a wait, so one location can hold many
+ * different waits. `wallMs` is absent for a stall that never finished.
+ */
+const sampledStallSchema = nativeStackSchema.extend({
+  incidentId: z.string(),
+  at: z.string(),
+  wallMs: z.number().int().nonnegative().optional(),
+});
+export type SampledStall = z.infer<typeof sampledStallSchema>;
+
+/** The sampled stalls each version keeps: the unfinished ones first, then the longest. */
+export const SAMPLED_STALLS_MAX = 20;
 
 const versionSchema = z.object({
   version: z.string(),
@@ -74,15 +102,40 @@ const versionSchema = z.object({
       cpuMs: z.number().int().nonnegative(),
     })
     .optional(),
+  /** How many times a location left, one that came back counted again. */
+  droppedLocations: z.number().int().positive().optional(),
+  /** Absent on a tally kept before stalls were sampled, and when none was. */
+  sampled: z.array(sampledStallSchema).optional(),
   /** The longest completed stall, or the newest unfinished one when none completed. */
   example: freezeIncidentSchema.optional(),
 });
 export type VersionTally = z.infer<typeof versionSchema>;
 
-/** One version's whole tally, its locations most time first, as the first mate hears it. */
-export type VersionSummary = VersionTally & { example: FreezeIncident };
+/**
+ * The locations a version's summary lists, those with the most time first.
+ * One alpha's 6,500 locations made a saved report of 13.46 million characters
+ * (INF-17426). In the 25 longest summaries one computer had kept, 200 held
+ * about half or more of the version's stall time, and each later location
+ * under a thousandth of it.
+ */
+export const SUMMARY_LOCATIONS_MAX = 200;
 
-const summarySchema = versionSchema.extend({ example: freezeIncidentSchema });
+/** The locations past `SUMMARY_LOCATIONS_MAX`, so what is listed and what is not add up to the version's stalls. */
+const otherLocationsSchema = z.object({
+  locations: z.number().int().positive(),
+  stalls: z.number().int().nonnegative(),
+  stallMs: z.number().int().nonnegative(),
+  cpuMs: z.number().int().nonnegative(),
+});
+
+const summarySchema = versionSchema.extend({
+  example: freezeIncidentSchema,
+  /** Absent when every location is listed, and on a summary saved before the list had a bound. */
+  otherLocations: otherLocationsSchema.optional(),
+});
+
+/** One version's tally, its locations most time first, as the first mate hears it. */
+export type VersionSummary = z.infer<typeof summarySchema>;
 
 /**
  * How long stopping waits for the tally's thread to write what is left. A
@@ -104,14 +157,16 @@ const STOP_WAIT_MS = 2_000;
  * Every thread's JavaScript objects share one 4 GB region in Electron, and
  * V8 ends the whole app when an object finds no unbroken gap there. So the
  * whole file is never one string or one parse, on the way in or out: a file
- * is read as bytes, which live outside that region, and each location is
- * parsed and written on its own.
+ * is read as bytes, which live outside that region, each location is parsed
+ * on its own, and the disk is handed each location's own bytes
+ * (./recordFile.ts; INF-17426).
  */
 // i18n-exempt: code the tally's thread runs
-const TALLY_SOURCE = `
+export const TALLY_SOURCE = String.raw`
 const { parentPort, workerData } = require("node:worker_threads");
 const fs = require("node:fs");
-const { path, current, build, stopped, kept, slack } = workerData;
+const { path, current, build, stopped, kept, slack, sampledMax, locationsMax } = workerData;
+${RECORD_FILE_SOURCE}
 // Each version's counts, its locations aside.
 const versions = new Map();
 // Each version's locations by call path.
@@ -128,6 +183,7 @@ function trim(tally, paths, room) {
   if (paths.size <= kept + room) return;
   const least = [...paths].sort(([, a], [, b]) => a.stallMs - b.stallMs).slice(0, paths.size - kept);
   tally.dropped ??= { stalls: 0, stallMs: 0, cpuMs: 0 };
+  tally.droppedLocations = (tally.droppedLocations ?? 0) + least.length;
   for (const [key, location] of least) {
     paths.delete(key);
     for (const name of DROPPED_COUNTS) tally.dropped[name] += location[name];
@@ -141,7 +197,7 @@ const QUOTE = 34, BACKSLASH = 92, OPEN_LIST = 91, CLOSE_LIST = 93, OPEN = 123, C
 const PIECE_MAX = 2 ** 20;
 
 // Reads {"versions":[{...,"locations":[{...}, ...],...}, ...]} one location at
-// a time: a list directly inside a version is its locations. The outline is
+// a time: a version's "locations" list is read so, and its other lists as outline. The outline is
 // the file with {} for each location read, so one parse of it refuses every
 // fault between them. Every byte compared is ASCII, which no part of a longer
 // UTF-8 character equals.
@@ -165,7 +221,7 @@ function read(bytes) {
     } else if (byte === QUOTE) quoted = true;
     else if (byte === OPEN || byte === OPEN_LIST) {
       depth += 1;
-      if (depth === LIST && byte === OPEN_LIST) {
+      if (depth === LIST && byte === OPEN_LIST && bytes.toString("latin1", at - 12, at) === '"locations":') {
         inList = true;
         // over takes what leaves the version while it is read.
         lists.push({ count: 0, over: {}, paths: new Map() });
@@ -201,6 +257,8 @@ function read(bytes) {
     if (over.dropped && one.dropped)
       for (const name of DROPPED_COUNTS) one.dropped[name] += over.dropped[name];
     else if (over.dropped) one.dropped = over.dropped;
+    if (over.droppedLocations)
+      one.droppedLocations = (one.droppedLocations ?? 0) + over.droppedLocations;
     // Every completed stall is in one location or among the dropped, so a
     // location lost, or read again after trim let it go, shows here.
     for (const name of DROPPED_COUNTS) {
@@ -245,6 +303,7 @@ function addLocation(tally, line) {
       stalls: 0,
       stallMs: 0,
       cpuMs: 0,
+      gcMs: 0,
       longestMs: 0,
       firstAt: line.at,
       lastAt: line.at,
@@ -256,11 +315,24 @@ function addLocation(tally, line) {
   location.stalls += 1;
   location.stallMs += line.wallMs;
   location.cpuMs += line.cpuMs;
+  if (typeof location.gcMs === "number") location.gcMs += line.gc?.ms ?? 0;
   location.longestMs = Math.max(location.longestMs, line.wallMs);
   seen(location, line.at);
   if (line.uncertain === "waited") location.waited += 1;
   if (line.uncertain === "late") location.late += 1;
   trim(tally, paths, slack);
+}
+
+// A stall's native sample, in the line that counts it or in one that follows.
+function keepSample(tally, line) {
+  if (!line.native || !line.incidentId) return;
+  const one = { incidentId: line.incidentId, at: line.at, ...line.native };
+  if ("wallMs" in line) one.wallMs = line.wallMs;
+  const length = (stall) => stall.wallMs ?? Number.POSITIVE_INFINITY;
+  tally.sampled = [...(tally.sampled ?? []).filter((kept) => kept.incidentId !== one.incidentId), one]
+    .sort((a, b) => (length(a) === length(b) ? 0 : length(b) - length(a)))
+    .slice(0, sampledMax);
+  if (tally.example?.incidentId === line.incidentId) tally.example = line;
 }
 
 // A completed stall, or a recovered unfinished one, counts toward its own build's version.
@@ -280,6 +352,7 @@ function add(line) {
     seen(tally, line.at);
     if (!tally.example || !("wallMs" in tally.example)) tally.example = line;
   }
+  keepSample(tally, line);
 }
 
 // Once taken, a version is never summarized again.
@@ -293,43 +366,51 @@ function takeEarlier() {
     dirty = true;
     if (!tally.example) continue;
     trim(tally, paths, 0);
-    ended.push({ ...tally, locations: [...paths.values()].sort((a, b) => b.stallMs - a.stallMs) });
+    const sorted = [...paths.values()].sort((a, b) => b.stallMs - a.stallMs);
+    const summary = { ...tally, locations: sorted.slice(0, locationsMax) };
+    const others = sorted.slice(locationsMax);
+    // What the record dropped is not listed either, so it counts among the others.
+    const unlisted = others.length + (tally.droppedLocations ?? 0);
+    if (unlisted) {
+      const sum = (name) =>
+        others.reduce((total, location) => total + location[name], tally.dropped?.[name] ?? 0);
+      summary.otherLocations = {
+        locations: unlisted,
+        stalls: sum("stalls"),
+        stallMs: sum("stallMs"),
+        cpuMs: sum("cpuMs"),
+      };
+    }
+    ended.push(summary);
   }
   flush();
   return ended;
+}
+
+// The file's lines, which read as one JSON value: each location has its own.
+function tallyLines() {
+  const lines = ['{"versions":['];
+  let after = "";
+  for (const [version, counted] of versions) {
+    lines.push(after + JSON.stringify(counted).slice(0, -1) + ',"locations":[');
+    let comma = "";
+    for (const location of locations.get(version).values()) {
+      lines.push(comma + JSON.stringify(location));
+      comma = ",";
+    }
+    lines.push("]}");
+    after = ",";
+  }
+  lines.push("]}");
+  return lines;
 }
 
 function flush() {
   if (!dirty) return;
   dirty = false;
   try {
-    const file = fs.openSync(path + ".next", "w", 0o600);
-    try {
-      writeTo(file);
-    } finally {
-      fs.closeSync(file);
-    }
-    fs.renameSync(path + ".next", path);
+    replaceRecord(path, tallyLines());
   } catch {}
-}
-
-function writeTo(file) {
-  // Unlike writeSync, appendFileSync goes on after a short write.
-  const put = (text) => fs.appendFileSync(file, text);
-  put('{"versions":[');
-  let next = "";
-  for (const [version, tally] of versions) {
-    const { example, ...rest } = tally;
-    put(next + JSON.stringify(rest).slice(0, -1) + ',"locations":[');
-    let comma = "";
-    for (const location of locations.get(version).values()) {
-      put(comma + JSON.stringify(location));
-      comma = ",";
-    }
-    put("]" + (example ? ',"example":' + JSON.stringify(example) : "") + "}");
-    next = ",";
-  }
-  put("]}");
 }
 
 parentPort.on("message", (message) => {
@@ -340,6 +421,7 @@ parentPort.on("message", (message) => {
   } else if (typeof message.ran === "number") {
     if (message.ran > 0) of(current).runningMs += message.ran;
   } else if (message.add) add(message.add);
+  else if (message.sampled) keepSample(of(message.sampled.build?.version ?? current), message.sampled);
   else if (message.flush) flush();
   else if (typeof message.earlier === "number")
     parentPort.postMessage({ earlier: message.earlier, summaries: takeEarlier() });
@@ -381,16 +463,18 @@ export class FreezeTally {
           stopped: this.stopped,
           kept: LOCATIONS_KEPT,
           slack: LOCATIONS_SLACK,
+          sampledMax: SAMPLED_STALLS_MAX,
+          locationsMax: SUMMARY_LOCATIONS_MAX,
         },
       });
     } catch {
       return;
     }
-    this.worker.unref();
     this.worker.on("message", (message: { earlier?: unknown; summaries?: unknown }) => {
       if (typeof message.earlier !== "number") return;
       const answer = this.answers.get(message.earlier);
       this.answers.delete(message.earlier);
+      if (this.answers.size === 0) this.worker?.unref();
       const summaries = z.array(summarySchema).safeParse(message.summaries);
       answer?.(summaries.success ? summaries.data : []);
     });
@@ -401,6 +485,10 @@ export class FreezeTally {
     };
     this.worker.on("error", end);
     this.worker.on("exit", end);
+    // An ask waiting keeps the process alive until it is answered, and an
+    // idle tally keeps none alive. After the listeners: adding a worker's
+    // first "message" listener refs it again in Node.
+    this.worker.unref();
   }
 
   private send(message: object): void {
@@ -420,9 +508,15 @@ export class FreezeTally {
     this.send({ add: line });
   }
 
+  /** Keeps the native sample that reached a stall already added; it counts nothing again. */
+  sampled(line: FreezeLine): void {
+    this.send({ sampled: line });
+  }
+
   /**
    * Takes every version but the current one out of the tally and answers
-   * the ones that had a stall, each with its locations most time first.
+   * the ones that had a stall, each with its locations most time first, at
+   * most `SUMMARY_LOCATIONS_MAX` of them.
    * Once taken, a version is never summarized again.
    */
   takeEarlier(): Promise<VersionSummary[]> {
@@ -430,6 +524,7 @@ export class FreezeTally {
     const asked = ++this.asked;
     return new Promise((resolve) => {
       this.answers.set(asked, resolve);
+      if (this.answers.size === 1) this.worker?.ref();
       this.send({ earlier: asked });
     });
   }
@@ -439,13 +534,25 @@ export class FreezeTally {
     this.send({ flush: true });
   }
 
-  /** Writes what is left and ends the thread, waiting at most `STOP_WAIT_MS` for it. */
-  stop(): void {
-    if (this.ended || !this.worker) return;
-    this.send({ stop: true });
-    this.ended = true;
-    Atomics.wait(this.stopped, 0, 0, STOP_WAIT_MS);
-    for (const answer of this.answers.values()) answer([]);
-    this.answers.clear();
+  /**
+   * Writes what is left, waiting at most `STOP_WAIT_MS` for that write, and
+   * ends the thread: it resolves once the thread has ended, so nothing it
+   * writes lands after that. A thread still writing when the wait runs out
+   * is cut there, and the tally keeps its last whole write.
+   */
+  stop(): Promise<void> {
+    const worker = this.worker;
+    if (!worker) return Promise.resolve();
+    if (!this.ended) {
+      this.send({ stop: true });
+      this.ended = true;
+      Atomics.wait(this.stopped, 0, 0, STOP_WAIT_MS);
+      for (const answer of this.answers.values()) answer([]);
+      this.answers.clear();
+    }
+    return worker.terminate().then(
+      () => undefined,
+      () => undefined,
+    );
   }
 }

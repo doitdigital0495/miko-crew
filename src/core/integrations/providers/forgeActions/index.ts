@@ -24,6 +24,8 @@ export type ForgeActionInput = {
   method: ApiReadMethod | ApiWriteMethod;
   path: string;
   body?: string;
+  /** A read's dot paths: only these fields of a successful answer's body are kept. */
+  fields?: string[];
   /** A file of the calling task's working copy, which is then the whole request. */
   file?: string;
 };
@@ -66,6 +68,12 @@ const FILES = new Set(["upload_download"]);
 const WRITE_METHODS = ["DELETE", "POST", "PATCH", "PUT"] as const;
 const pathSchema = z.string().min(1).max(2048);
 const bodySchema = z.string().max(API_REQUEST_MAX_BYTES);
+// Said here and not in each read's description, whose text a saved Always
+// allow is bound to.
+const fieldsSchema = z.array(z.string()).optional().describe(
+  // i18n-exempt: words served to the crew, which stay English
+  "Keep only these fields of a successful answer's body, as dot paths such as state, jobs.name or user.login; a list keeps them in each item. For any list, or a long record such as a pull request, name fields, so only the facts you need come back.",
+);
 
 const sets = new Map<ApiDialect, ForgeActionSet>();
 
@@ -122,11 +130,16 @@ function refuse(context: z.RefinementCtx, message: string): typeof z.NEVER {
 
 function readInput(sorter: ForgeSorter, action: string): z.ZodType<ForgeActionInput> {
   return z
-    .strictObject({ path: pathSchema, method: z.enum(["GET", "HEAD"]).optional() })
+    .strictObject({
+      path: pathSchema,
+      method: z.enum(["GET", "HEAD"]).optional(),
+      fields: fieldsSchema,
+    })
     .transform((input, context): ForgeActionInput => {
       const call = { method: input.method ?? ("GET" as const), path: input.path };
       const why = notIts(sorter, action, call);
-      return why === undefined ? call : refuse(context, why);
+      if (why !== undefined) return refuse(context, why);
+      return input.fields ? { ...call, fields: input.fields } : call;
     });
 }
 
@@ -274,6 +287,7 @@ const oldInput = z.strictObject({
   path: pathSchema,
   method: z.enum(["GET", "HEAD", ...WRITE_METHODS]).optional(),
   body: bodySchema.optional(),
+  fields: fieldsSchema,
 });
 
 /** The broad actions' own descriptions, which a yes kept for them is bound to. */

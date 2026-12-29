@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "1eab4abce4dbb0d5"
-  "#what-you-need":
-    "8a4ec5806dbd47cf"
-  "#1-install-miko-crew":
-    "937ecafc7e22e138"
-  "#2-start-it":
-    "f7fd95cbba35a988"
-  "#3-let-your-other-computer-in":
-    "bdd5e363563f9d38"
-  "#4-make-a-link":
-    "12446cf254b63911"
-  "#5-join-from-your-other-computer":
-    "a4d710db84eab6a7"
-  "#6-connect-a-subscription":
-    "303332e2e33e7a8c"
-  "#if-your-other-computer-already-has-a-first-mate":
-    "41015fc5fef7876c"
-  "#update-it":
-    "fd638df3f68f6b61"
-  "#stop-it":
-    "9c9f3a2f0e88f3e6"
-  "#when-something-goes-wrong":
-    "42d6c23ccb892030"
 title: Ein Computer ohne Bildschirm
 description: Starte Miko Crew per Befehl auf einem Linux-Server oder einem anderen Computer, an dem niemand sitzt, damit dein erster Offizier dort lebt, und steuere ihn von deinem Mac, Linux-Computer oder Windows-PC aus.
 ---
@@ -40,6 +15,11 @@ Es braucht vier Schritte auf dem Computer ohne Bildschirm, dann zwei auf deinem 
 4. Erstell einen Link.
 5. Füg den Link in Miko Crew auf deinem anderen Computer ein.
 6. Verbinde ein Abo von deinem anderen Computer aus.
+
+Miko Crew kann diese Einrichtung auch für dich übernehmen.
+Wähl beim ersten Start auf deinem anderen Computer **Ein anderer Computer** und tipp die Adresse ein, die du mit SSH für den Computer ohne Bildschirm benutzt, etwa `you@vps`.
+Siehe [Auf einem anderen Computer einrichten](/de/first-launch/#set-it-up-on-another-computer).
+Diese Seite zeigt dieselbe Einrichtung von Hand, mit Befehlen.
 
 ## Was du brauchst {#what-you-need}
 
@@ -126,14 +106,16 @@ Führ den Befehl für einen neuen erneut aus.
 ## 5. Von deinem anderen Computer aus beitreten {#5-join-from-your-other-computer}
 
 1. Öffne Miko Crew zum ersten Mal auf deinem anderen Computer.
-2. Wähl **Link einfügen**, füg den Link ein und drück **Weiter**.
-3. Miko Crew fragt einmal, ob du deinen ersten Offizier von dort aus steuern willst.
+   Dein erster Offizier fragt, wo er wohnen soll.
+2. Wähl **Einer, der schon läuft**.
+3. Wähl **Link einfügen**, füg den Link ein und drück **Weiter**.
+4. Miko Crew fragt einmal, ob du deinen ersten Offizier von dort aus steuern willst.
    Drück **Von hier aus steuern**.
 
 Dein anderer Computer zeigt jetzt deinen ersten Offizier.
 Seine Karten, Aufgaben und Unterhaltung bleiben auf dem Computer ohne Bildschirm.
 
-Statt eines Links kannst du **Über die Adresse beitreten** wählen und die Adresse eintippen, mit der du dich per SSH bei diesem Computer anmeldest, etwa `you@vps`.
+Statt eines Links kannst du, ebenfalls unter **Einer, der schon läuft**, **Über die Adresse beitreten** wählen und die Adresse eintippen, mit der du dich per SSH bei diesem Computer anmeldest, etwa `you@vps`.
 Miko Crew bittet dann das dort laufende Miko Crew von selbst um einen Link.
 Von einem Windows-PC aus muss dieser Computer deinen SSH-Schlüssel hereinlassen, da ein Windows-PC nach keinem Passwort fragt.
 
@@ -146,8 +128,11 @@ Siehe [Der erste Start](/de/first-launch/#connect-a-subscription).
 
 ## Wenn dein anderer Computer schon einen ersten Offizier hat {#if-your-other-computer-already-has-a-first-mate}
 
-Sobald auf einem Computer ein Abo antwortet, zeigt er seinen ersten Start nicht mehr und kann daher keinen Link einfügen.
-Behalte stattdessen diesen ersten Offizier und zieh ihn auf den Computer ohne Bildschirm um:
+Sobald auf einem Computer ein Abo antwortet, zeigt er seinen ersten Start nicht mehr.
+Um diesen ersten Offizier zu behalten und zusätzlich den auf dem Computer ohne Bildschirm zu steuern, öffne die Einstellungen → **Geräte** und wähl unter **Weiteren ersten Offizier hinzufügen** **Link einfügen** oder **Über die Adresse beitreten**.
+Siehe [Mehrere erste Offiziere behalten](/de/your-other-computers/#keep-several-first-mates).
+
+Wenn du nur einen ersten Offizier haben willst, zieh stattdessen den vorhandenen auf den Computer ohne Bildschirm um:
 
 1. Füg ihm den Computer ohne Bildschirm hinzu, wie unter [Einen Computer hinzufügen](/de/your-other-computers/#add-a-computer).
 2. Schalte in der Zeile dieses Computers [Führt deinen ersten Offizier aus](/de/your-other-computers/#move-your-first-mate) ein.
@@ -179,6 +164,12 @@ Das stoppt Miko Crew dort und verhindert, dass es wieder startet.
 Die gespeicherte Arbeit deines ersten Offiziers bleibt auf diesem Computer.
 
 ## Wenn etwas schiefgeht {#when-something-goes-wrong}
+
+Sind die Geheimnisse beim Start deines ersten Offiziers unter Linux noch gesperrt, erscheint in jedem Fenster eine Karte.
+Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.
+Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch von einem anderen Computer aus.
+Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
+Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
 - **`infinitary link` sagt „Miko Crew is not running here, as this user.“**
   Starte es wie in Schritt 2, als dasselbe Konto, und erstell den Link dann erneut.

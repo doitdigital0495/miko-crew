@@ -16,6 +16,11 @@ It takes four steps on the computer with no screen, then two on your other compu
 5. Paste the link into Miko Crew on your other computer.
 6. Connect a subscription from your other computer.
 
+Miko Crew can also do this setup for you.
+At its first launch on your other computer, choose **Another computer** and type the address you use with SSH for the computer with no screen, such as `you@vps`.
+See [Set it up on another computer](/first-launch/#set-it-up-on-another-computer).
+This page does the same setup by hand, with commands.
+
 ## What you need
 
 - **A Linux computer with an x64 or ARM64 processor and systemd**, such as Ubuntu or Fedora.
@@ -101,14 +106,16 @@ Run the command again for a new one.
 ## 5. Join from your other computer
 
 1. Open Miko Crew on your other computer for the first time.
-2. Choose **Paste its link**, paste the link and press **Continue**.
-3. Miko Crew asks once whether to control your first mate from there.
+   Your first mate asks where it should live.
+2. Choose **One already running**.
+3. Choose **Paste its link**, paste the link and press **Continue**.
+4. Miko Crew asks once whether to control your first mate from there.
    Press **Control it from here**.
 
 Your other computer now shows your first mate.
 Its cards, tasks and conversation stay on the computer with no screen.
 
-Instead of a link, you can choose **Join by its address** and type the address you sign in to that computer with over SSH, such as `you@vps`.
+Instead of a link, you can choose **Join by its address**, also under **One already running**, and type the address you sign in to that computer with over SSH, such as `you@vps`.
 Miko Crew then asks the Miko Crew running there for a link by itself.
 From a Windows PC, that computer must let your SSH key in, since a Windows PC asks for no password.
 
@@ -121,8 +128,11 @@ See [First launch](/first-launch/#connect-a-subscription).
 
 ## If your other computer already has a first mate
 
-Once a subscription answers on a computer, it no longer shows its first launch, so it cannot paste a link.
-Keep that first mate and move it to the computer with no screen instead:
+Once a subscription answers on a computer, it no longer shows its first launch.
+To keep that first mate and also control the one on the computer with no screen, open Settings → **Devices** and, under **Add another first mate**, choose **Paste its link** or **Join by its address**.
+See [Keep several first mates](/your-other-computers/#keep-several-first-mates).
+
+To have one first mate only, move the one you have to the computer with no screen instead:
 
 1. Add the computer with no screen to it, as in [Add a computer](/your-other-computers/#add-a-computer).
 2. On that computer's row, turn on [Runs your first mate](/your-other-computers/#move-your-first-mate).
@@ -154,6 +164,12 @@ This stops Miko Crew there and keeps it from starting again.
 Your first mate's saved work stays on that computer.
 
 ## When something goes wrong
+
+If Secrets is still locked when your first mate starts on Linux, a card appears in every window.
+Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.
+With GNOME Keyring, enter the keyring password on the card, even from another computer.
+With KWallet or KeePassXC, unlock the store on the Linux computer itself.
+The card disappears from every window as soon as Secrets opens.
 
 - **`infinitary link` says "Miko Crew is not running here, as this user."**
   Start it as in step 2, as the same account, then make the link again.

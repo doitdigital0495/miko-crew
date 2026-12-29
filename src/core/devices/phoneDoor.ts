@@ -1,5 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { chmodSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { rmSync } from "node:fs";
+import { chmod, mkdir, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -80,9 +81,9 @@ export class PhoneDoor {
   static async open(options: PhoneDoorOptions): Promise<PhoneDoor> {
     const { dir, signal } = options;
     signal?.throwIfAborted();
-    rmSync(dir, { recursive: true, force: true });
-    mkdirSync(dir, { recursive: true, mode: 0o700 });
-    chmodSync(dir, 0o700);
+    await rm(dir, { recursive: true, force: true });
+    await mkdir(dir, { recursive: true, mode: 0o700 });
+    await chmod(dir, 0o700);
     let door: PhoneDoor | undefined;
     const server = createServer((request, response) => {
       if (!door || signal?.aborted) response.destroy();
@@ -101,18 +102,20 @@ export class PhoneDoor {
       const { port } = server.address() as AddressInfo;
       const key = randomBytes(32).toString("hex");
       door = new PhoneDoor(options, digestOf(key), `${LOOPBACK}:${port}`, server);
-      writeFileSync(join(dir, PHONE_DOOR_FILES.key), `${PHONE_DOOR_KEY_HEADER}: ${key}\n`, {
+      await writeFile(join(dir, PHONE_DOOR_FILES.key), `${PHONE_DOOR_KEY_HEADER}: ${key}\n`, {
         mode: 0o600,
         flag: "wx",
       });
-      writeFileSync(join(dir, PHONE_DOOR_FILES.address), `${door.address}\n`, {
+      await writeFile(join(dir, PHONE_DOOR_FILES.address), `${door.address}\n`, {
         mode: 0o600,
         flag: "wx",
       });
+      // An abort during the writes has already closed the server.
+      signal?.throwIfAborted();
       return door;
     } catch (error) {
       server.close();
-      rmSync(dir, { recursive: true, force: true });
+      await rm(dir, { recursive: true, force: true });
       throw error;
     }
   }

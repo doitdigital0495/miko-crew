@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "1eab4abce4dbb0d5"
-  "#what-you-need":
-    "8a4ec5806dbd47cf"
-  "#1-install-miko-crew":
-    "937ecafc7e22e138"
-  "#2-start-it":
-    "f7fd95cbba35a988"
-  "#3-let-your-other-computer-in":
-    "bdd5e363563f9d38"
-  "#4-make-a-link":
-    "12446cf254b63911"
-  "#5-join-from-your-other-computer":
-    "a4d710db84eab6a7"
-  "#6-connect-a-subscription":
-    "303332e2e33e7a8c"
-  "#if-your-other-computer-already-has-a-first-mate":
-    "41015fc5fef7876c"
-  "#update-it":
-    "fd638df3f68f6b61"
-  "#stop-it":
-    "9c9f3a2f0e88f3e6"
-  "#when-something-goes-wrong":
-    "42d6c23ccb892030"
 title: 没有屏幕的电脑
 description: 在一台 Linux 服务器或另一台没人坐在前面的电脑上用命令启动 Miko Crew，让你的大副住在那里，再从你的 Mac、Linux 电脑或 Windows PC 控制它。
 ---
@@ -40,6 +15,11 @@ description: 在一台 Linux 服务器或另一台没人坐在前面的电脑上
 4. 生成一条链接。
 5. 把链接粘贴到你另一台电脑上的 Miko Crew 中。
 6. 从你的另一台电脑连接一个订阅。
+
+Miko Crew 也可以替你完成这些设置。
+在你的另一台电脑上首次启动时，选择 **另一台电脑**，输入你用 SSH 连接没有屏幕的电脑所用的地址，例如 `you@vps`。
+请参阅[在另一台电脑上设置](/zh-hans/first-launch/#set-it-up-on-another-computer)。
+本页用命令手动完成同样的设置。
 
 ## 你需要什么 {#what-you-need}
 
@@ -126,14 +106,16 @@ infinitary link
 ## 5. 从你的另一台电脑加入 {#5-join-from-your-other-computer}
 
 1. 在你的另一台电脑上首次打开 Miko Crew。
-2. 选择 **粘贴它的链接**，粘贴链接，然后点击 **继续**。
-3. Miko Crew 会问一次是否要从那里控制你的大副。
+   你的大副会问它应该住在哪里。
+2. 选择 **一台已在运行的电脑**。
+3. 选择 **粘贴它的链接**，粘贴链接，然后点击 **继续**。
+4. Miko Crew 会问一次是否要从那里控制你的大副。
    点击 **从这里控制它**。
 
 现在你的另一台电脑会显示你的大副。
 它的卡片、任务和对话仍留在没有屏幕的电脑上。
 
-除了链接，你也可以选择 **通过地址加入**，输入你用 SSH 登录那台电脑时所用的地址，例如 `you@vps`。
+除了链接，你也可以选择 **通过地址加入**（同样在 **一台已在运行的电脑** 下），输入你用 SSH 登录那台电脑时所用的地址，例如 `you@vps`。
 Miko Crew 随后会自己向在那里运行的 Miko Crew 要一条链接。
 从 Windows PC 加入时，那台电脑必须接受你的 SSH 密钥，因为 Windows PC 不会询问密码。
 
@@ -146,8 +128,11 @@ Miko Crew 随后会自己向在那里运行的 Miko Crew 要一条链接。
 
 ## 如果你的另一台电脑已经有大副 {#if-your-other-computer-already-has-a-first-mate}
 
-一台电脑上一旦有订阅回答过，它就不会再显示首次启动的界面，所以无法粘贴链接。
-请改为保留那位大副，并把它搬到没有屏幕的电脑上：
+一台电脑上一旦有订阅回答过，它就不会再显示首次启动的界面。
+要保留那位大副，同时也控制没有屏幕的电脑上的那位，请打开设置 → **设备**，在 **添加另一位大副** 下选择 **粘贴它的链接** 或 **通过地址加入**。
+请参阅[保留多位大副](/zh-hans/your-other-computers/#keep-several-first-mates)。
+
+如果只想要一位大副，请把你现有的那位搬到没有屏幕的电脑上：
 
 1. 按[添加一台电脑](/zh-hans/your-other-computers/#add-a-computer)中的方法，把没有屏幕的电脑添加给它。
 2. 在那台电脑那一行上，打开[运行你的大副](/zh-hans/your-other-computers/#move-your-first-mate)。
@@ -179,6 +164,12 @@ infinitary start-at-boot --off
 你的大副保存的工作会留在那台电脑上。
 
 ## 出问题时 {#when-something-goes-wrong}
+
+如果大副在 Linux 上启动后机密仍然锁着，每个窗口都会显示一张卡片。
+解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。
+如果使用 GNOME Keyring，你可以在卡片上输入密钥环密码，即使在另一台电脑上也可以。
+如果使用 KWallet 或 KeePassXC，请在那台 Linux 电脑上解锁存储。
+机密一打开，所有窗口中的卡片就会消失。
 
 - **`infinitary link` 显示“Miko Crew is not running here, as this user.”**
   按第 2 步启动它，使用同一个账户，然后重新生成链接。

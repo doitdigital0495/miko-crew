@@ -1,41 +1,4 @@
 ---
-source:
-  start:
-    "db66a3082a8aaf6b"
-  "#where-your-secrets-live":
-    "16852abef944707e"
-  "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
-  "#when-a-crewmate-needs-one-you-have-not-kept":
-    "9f5f0cbdc208377b"
-  "#copy-a-value":
-    "76b7a04d44a0d079"
-  "#allow-a-use":
-    "3e07b8bd066e1b9f"
-  "#when-several-runs-wait":
-    "f1e7b7beb5e9b469"
-  "#saved-decisions":
-    "764dcaf5f8b2a097"
-  "#always-allowed":
-    "7365781222a1c82b"
-  "#approve-from-your-phone":
-    "06cac97844a5c6b5"
-  "#move-secrets-from-another-tool":
-    "837515c25c92383b"
-  "#keys-for-your-integrations":
-    "b4c0f3000b081d4a"
-  "#use-history-and-backups":
-    "027ef3c0cb929478"
-  "#when-your-computer-cannot-confirm-you":
-    "44b4eb3914c7fc03"
-  "#when-secrets-cannot-open":
-    "6c0b2f06ded283c1"
-  "#signed-in-sites":
-    "3555cb855578838e"
-  "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
-  "#link-from-1password":
-    "a5a0a3ec56b94b0b"
 title: Segredos
 description: Guarde as senhas e chaves de que sua tripulação precisa, permita cada uso em um cartão e veja o que as usou.
 ---
@@ -54,16 +17,24 @@ Abra **Ajustes** e depois **Segredos**, ou procure **Abrir Segredos** na busca d
 **Segredos protegidos** lista cada segredo pelo nome e pelo lugar, e diz qual tarefa o usou por último, e quando.
 **Buscar segredos** encontra um pelo nome, pelo lugar ou pela tarefa que o usou por último.
 
-No Mac, a linha abaixo da lista diz “Guardados neste computador. Sua tripulação os usa, mas nunca os vê, a menos que você copie um.”
+Quando seu imediato mora em um Mac, a linha abaixo da lista nele diz “Guardados neste computador. Sua tripulação os usa, mas nunca os vê, a menos que você copie um.”
+Em um computador que o controla, a linha nomeia esse Mac, como “Guardados em Mac mini, onde vive seu imediato. Sua tripulação os usa, mas nunca os vê.”
 No Linux e no Windows, ela diz que sua tripulação só os usa com a sua aprovação, mas que qualquer programa que você executa pode alcançá-los enquanto o cofre de segredos do seu sistema estiver desbloqueado.
+
+No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o Miko Crew usa o TPM do computador, se disponível, assim que você desbloqueia o chaveiro.
+Se o computador usa o TPM sem armazenamento de segredos, não há cópia no chaveiro.
+O TPM abre os segredos na inicialização.
+A partir daí, os programas executados na sua conta podem lê-los.
+Criptografe o disco para protegê-los em caso de roubo do computador.
+systemd 250–255: Outros membros do grupo tss também podem abri-los.
 
 Os segredos ficam no computador onde seu imediato mora.
 Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois **Segredos** mostra os mesmos segredos.
 Ali você pode adicionar, substituir e esquecer um segredo, encerrar um acesso, revisar ou cancelar um pedido em espera, e exportar ou excluir o **Histórico de uso**.
-**Desbloquear ou verificar de novo**, **Backup e restauração**, **Começar do zero** e configurar dispositivos que aprovam ficam no computador onde seu imediato mora.
+Você ainda precisa desbloquear o KWallet e o KeePassXC na tela do computador onde eles rodam.
 Se o armazenamento de segredos do seu imediato for o GNOME Keyring no Linux, você também pode desbloqueá-lo ou configurá-lo de lá ([Quando Segredos não abre](#when-secrets-cannot-open)).
-Enquanto esse computador não puder confirmar que é você, você configura um dispositivo que aprova a partir de um computador que o controla ([Quando seu computador não consegue confirmar que é você](#when-your-computer-cannot-confirm-you)).
-**Copiar valor** também funciona em uma janela vinculada de um Mac configurado para aprovar, após a confirmação com o Touch ID desse Mac.
+Você pode [configurar o primeiro dispositivo para aprovações](#when-your-computer-cannot-confirm-you) em qualquer computador que controle seu imediato, inclusive com Linux.
+Um Mac ou PC com Windows configurado para aprovar também oferece **Copiar valor**, **Backup e restauração** e **Começar do zero**.
 Em uma janela vinculada de um Mac ou PC com Windows já configurado para aprovar, você pode remover uma decisão salva ou parar as aprovações de um dispositivo usando o Touch ID, a senha ou o Windows Hello desse computador.
 Mudanças nos segredos, acessos e histórico de uso aparecem em **Atividade** com o nome do computador.
 
@@ -97,7 +68,7 @@ Digite um segredo só em um campo que o Miko Crew desenha, nunca no campo de res
 
 Quando você mesmo precisar de um valor, por exemplo para colar uma chave em um site, abra a linha do segredo e escolha **Copiar valor**.
 No computador do imediato, o macOS aceita Touch ID ou sua senha, o Linux pede sua senha e o Windows aceita Windows Hello ou sua senha do Windows.
-Em uma janela vinculada de um Mac configurado para aprovar, é necessário usar o Touch ID desse Mac; uma senha não confirma essa cópia.
+Em um computador vinculado e configurado para aprovar, use o Touch ID no Mac ou o Windows Hello no PC. Só a senha não autoriza essa cópia.
 
 O valor vai apenas para a área de transferência do computador em que você confirmou a cópia.
 No Mac e no Windows, ele não passa para seus outros dispositivos.
@@ -107,7 +78,7 @@ A linha então diz “Copiado. Ele sai da área de transferência às” e um ho
 O Miko Crew tira o valor de lá nesse horário, ou quando você escolhe **Limpar agora**, ou quando você encerra o Miko Crew.
 Se você copiou outra coisa nesse meio-tempo, ele não mexe na sua área de transferência.
 
-No computador do imediato, a linha do segredo e o [Histórico de uso](#use-history-and-backups) mostram **Copiado por você**. Em um Mac vinculado, a linha mostra quando você autorizou a cópia, e o histórico identifica o Mac que a autorizou, sem confirmar se o valor chegou à área de transferência dele.
+No computador do imediato, a linha do segredo e o [Histórico de uso](#use-history-and-backups) mostram **Copiado por você**. Em um Mac ou PC com Windows vinculado, a linha mostra quando você autorizou a cópia, e o histórico identifica o computador que a autorizou, sem confirmar se o valor chegou à área de transferência dele.
 Onde seu computador não consegue confirmar que é você, o botão fica desativado e a linha diz por quê.
 
 Seu imediato nunca copia um valor.
@@ -161,8 +132,18 @@ Uma só confirmação permite cada execução marcada, cada uma exatamente como 
 **Permitir em cada tarefa** e **Sempre permitir** aparecem só quando todas as execuções do cartão poderiam recebê-los, e cada execução fica com o seu.
 Uma execução que pede enquanto o cartão está aberto entra nele, e tocar no cartão como ele era antes não faz nada; leia de novo e escolha.
 Um pedido que o Miko Crew faz para si mesmo, e não para um tripulante, fica com um cartão próprio.
-Um celular, Mac ou PC com Windows que aprova por este computador permite todas as execuções marcadas com um toque e uma confirmação nele, como Face ID, Touch ID ou Windows Hello, desta vez ou em cada tarefa.
+Um celular, Mac ou PC com Windows que aprova pelo computador onde seu imediato mora permite todas as execuções marcadas com um toque e uma confirmação nele, como Face ID, Touch ID ou Windows Hello, desta vez ou em cada tarefa.
 Um aparelho com uma versão mais antiga do Miko Crew permite uma execução marcada a cada toque.
+
+### Quando uma conexão precisa de um {#when-a-connection-needs-one}
+
+Um servidor MCP que executa um programa pode precisar de uma chave que você já guarda em Segredos.
+Peça ao seu imediato para dá-la: o Miko Crew mostra um cartão com o segredo, a conexão, o programa dela e a variável em que a chave chega.
+**Permitir** pede que você confirme uma vez, e a conexão passa a receber a chave em cada início sem mais perguntas.
+Pressione-o no computador onde o seu imediato está: um celular ou outro computador não pode permitir isso.
+O que você tinha ali em Sempre permitir continua, e você pode adicionar um novo servidor com o mesmo toque.
+Se o programa não iniciar com a chave, nada muda.
+A conexão guarda a própria cópia: **Substituir** a atualiza ali também, enquanto **Esquecer** a deixa ali até você remover a conexão.
 
 ## Decisões salvas {#saved-decisions}
 
@@ -194,7 +175,7 @@ Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do compu
 
 1. Em Ajustes → **Dispositivos**, ative **Aprova usos de segredos** na linha do seu celular.
 2. Abra o Miko Crew no celular, que então mostra o código dele.
-3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular.
+3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular → **Este celular** → **Aprovações de Segredos**.
 4. Escolha **Confirmar e permitir** no seu computador, que pede que você confirme.
 
 A partir daí, o cartão de um pedido no celular oferece **Só desta vez** e **Agora não**, e **Permitir nesta tarefa** quando o cartão oferece.
@@ -227,9 +208,22 @@ Quando você escolhe **Trazer para Segredos**, esse computador executa o comando
 **Ler** envia uma vez cada valor que o arquivo contém, para que o cartão possa listar os nomes, e Segredos continua guardando só o que você marcar.
 Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o Miko Crew envia a chave para esse computador só para essa execução.
 
+## Trazer uma chave de um site {#move-a-key-from-a-website}
+
+Quando você cria uma chave nova em um site no navegador de uma tarefa, o tripulante vê que a página mostra uma chave, nunca a chave em si.
+Ele pode mostrar um cartão que traz a chave para Segredos, e você não copia nada.
+
+1. Leia o cartão: ele diz o site, a página, as palavras ao lado da chave, o nome com que ela será guardada e por quê.
+2. Escolha **Trazer para Segredos**, ou **Não trazer**.
+
+Quando você escolhe, o Miko Crew lê a chave na página de novo, e não guarda nada se a página mudou.
+O tripulante recebe o nome da chave, nunca a chave.
+Texto digitado em uma página, como um número de cartão, um código ou uma senha, nunca é trazido assim.
+Quando um site só dá a chave pelo próprio botão Copiar ou dentro de uma caixa de texto, o tripulante pede em um cartão que você a cole em Segredos.
+
 ## Chaves das suas integrações {#keys-for-your-integrations}
 
-Quando você faz login no Google ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Miko Crew guarda essas chaves em Segredos.
+Quando você faz login no Google, GitHub, GitLab, Bitbucket ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Miko Crew guarda essas chaves em Segredos.
 Ele também guarda a chave secreta do cliente do Google que você configura lá.
 Segredos as lista com **Gerenciar em Integrações** no lugar de Substituir e Esquecer.
 A chave de um servidor também oferece **Copiar valor**; a entrada de um login, não.
@@ -241,26 +235,30 @@ Veja [Integrações](/pt-br/integrations/).
 ## Histórico de uso e backups {#use-history-and-backups}
 
 **Histórico de uso** lista cada uso: quais segredos, o motivo, o programa, como foi permitido e como terminou, nunca um valor.
+Quando a execução de um tripulante falha por um motivo que o Miko Crew consegue identificar, como um arquivo de que ela precisa e que a cópia deixou de fora, a linha também diz esse motivo, nunca a saída da execução.
 Os usos que o app faz por conta própria com uma chave ou um login que você deu a ele, como **Pesquisa na web** ou um modelo de decisão, mostram os dez mais recentes um a um e contam os mais antigos em uma linha por dia, com como terminaram.
 Ele fica até você excluí-lo, com **Exportar histórico** e **Excluir histórico**.
 
 **Backup e restauração** tem **Salvar backup criptografado**, que salva uma cópia criptografada e uma chave de recuperação separada.
 Guarde as duas em lugares diferentes: quem tiver as duas pode ler os valores salvos, e não há como redefinir a chave.
-**Restaurar do backup** substitui seus valores guardados e apaga as decisões salvas, as aprovações pelo celular e os acessos temporários.
+Em um Mac ou PC com Windows configurado para aprovar, escolha os dois arquivos e confirme nesse computador. O backup fica onde você o salvar.
+**Restaurar do backup** substitui seus valores guardados e apaga as decisões salvas, Sempre permitida, as aprovações de dispositivos e os acessos temporários.
 
 ## Quando seu computador não consegue confirmar que é você {#when-your-computer-cannot-confirm-you}
 
-Alguns computadores não têm como confirmar que é você, como um computador Linux que roda o AppImage.
+Alguns computadores não têm como confirmar que é você, como um computador Linux que roda o AppImage, ou um PC com Windows sem Windows Hello cuja conta não tem senha.
 Nele, Segredos continua guardando os logins de **Integrações**, mas nenhum novo uso da sua tripulação pode ser permitido.
 Um aviso no topo da seção Segredos diz isso e como mudar, por exemplo instalando o pacote .deb, .rpm ou Arch.
 Em um computador Linux com o pacote .deb, .rpm ou Arch que não tem desktop na própria tela, ou que você acessa por área de trabalho remota ou SSH, o aviso indica configurar um dispositivo que aprova usos de segredos, como descrito abaixo.
+Em um PC com Windows assim, o aviso indica definir uma senha nas Configurações do Windows, em Contas → Opções de entrada, onde você também pode configurar o Windows Hello.
+Depois de cada início do Miko Crew, ele aparece quando você clica em OK em Segurança do Windows sem digitar uma senha.
 **Adicionar segredo** e **Trazer de outra ferramenta** ficam desativados, assim como **Aprova usos de segredos** em Ajustes → **Dispositivos** nesse computador, **Remover** em **Decisões salvas** e **Parar aprovações**.
 Um uso que você salvou com **Sempre permitir** continua rodando.
 Se um celular, Mac ou PC com Windows já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso a partir dele, uma vez ou para a tarefa dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.
 Se uma janela vinculada de Mac ou de PC com Windows já pode aprovar, Remover e Parar aprovações voltam a ficar disponíveis nos Ajustes de Segredos do imediato.
 Responda à pergunta ali e abra Segredos no computador indicado para confirmar com o Touch ID, a senha ou o Windows Hello dele.
 
-Para configurar um dispositivo que aprova, use um Mac, PC com Windows ou computador Linux que controla seu imediato:
+Para o primeiro dispositivo, use qualquer computador que controle seu imediato e possa confirmar sua identidade. Para adicionar outro, use um Mac ou PC com Windows que controle seu imediato e já esteja configurado para aprovar. Se nenhum estiver configurado e o computador do seu imediato não puder confirmar sua identidade, você pode confirmar em qualquer Mac ou PC com Windows que controle seu imediato.
 
 1. Em Ajustes → **Dispositivos** nesse computador, ative **Aprova usos de segredos** na linha do celular, Mac ou PC com Windows que deve aprovar.
 2. Quando o cartão aparecer, verifique se o código dele é igual ao que esse dispositivo mostra.
@@ -270,11 +268,28 @@ Para configurar um dispositivo que aprova, use um Mac, PC com Windows ou computa
 
 ## Quando Segredos não abre {#when-secrets-cannot-open}
 
+Se Segredos continuar bloqueado quando seu imediato iniciar no Linux, um cartão aparecerá em cada janela.
+Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.
+Com o GNOME Keyring, digite a senha do chaveiro no cartão, mesmo em outro computador.
+Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador Linux.
+O cartão desaparece de todas as janelas assim que Segredos abre.
+
+Se o TPM for trocado ou apagado, escolha **Recuperar segredos** no cartão ou em Ajustes → Segredos e digite a senha do GNOME Keyring.
+O Miko Crew bloqueia o chaveiro para verificar sua senha.
+Se ela estiver errada, ele permanece bloqueado.
+A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.
+Se você esqueceu a senha, usa KWallet ou KeePassXC ou não tem uma cópia válida, restaure um backup ou escolha **Recomeçar** em Ajustes → Segredos. O computador precisa confirmar sua identidade. Recomeçar apaga os valores. Se o computador usa um chaveiro, o Miko Crew salva nele uma nova cópia de recuperação. Se ele estiver bloqueado, o Miko Crew salva a cópia na próxima vez que ler os segredos com o chaveiro desbloqueado.
+
+Se o TPM abre os segredos mas o chaveiro impede a substituição, escolha **Desbloquear** e tente de novo. Se o TPM falhar em um computador que executa trabalho, entre novamente no serviço de hospedagem de código nesse computador.
+
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.
 
+Se Segredos não conseguiu confirmar se um salvamento foi mantido, ele para até você reiniciar o Miko Crew: os Ajustes pedem que você reinicie e não oferecem **Desbloquear ou verificar de novo**, porque desbloquear não o traz de volta.
+Depois de reiniciar, Segredos mantém o salvamento só se o seu cofre de segredos o aceitou.
+
 No Linux, se o armazenamento de segredos ainda não tem chaveiro, Segredos mostra **Sem chaveiro**, com **Configurar chaveiro**: o sistema pede, no próprio computador Linux, a senha do novo chaveiro; escolha sua senha de login para que o chaveiro abra sempre que você entrar.
-Sem nenhum armazenamento de segredos em execução, Segredos mostra **Sem armazenamento de segredos**: instale o GNOME Keyring, ou ative o armazenamento de segredos no KWallet ou no KeePassXC, e pressione **Verificar de novo**.
+Se nem o armazenamento de segredos nem o TPM estiverem disponíveis, Segredos mostra **Sem armazenamento de segredos**: instale o GNOME Keyring, ou ative o armazenamento de segredos no KWallet ou no KeePassXC, e pressione **Verificar de novo**.
 Um cartão que pede para você adicionar um segredo mostra o mesmo passo no lugar de **Salvar segredo**.
 
 Se seu imediato mora em um computador Linux sem tela, o aviso do próprio armazenamento de segredos não tem onde aparecer.
@@ -284,13 +299,14 @@ Com outro armazenamento de segredos, Segredos diz que só a própria tela daquel
 
 Se o Miko Crew não conseguir mais ler o que guardou, Segredos mostra **Recuperação necessária** e não permite nenhum uso.
 **Opções de recuperação** abre **Backup e restauração**, para restaurar de um backup.
-**Começar do zero** apaga seus segredos guardados, as decisões salvas, as aprovações pelo celular e os acessos temporários, e não pode ser desfeito.
-Em um computador que não consegue confirmar que é você, **Restaurar do backup** e **Começar do zero** ficam desativados, e o aviso diz o que mudar para que esse computador consiga confirmar você.
+**Começar do zero** apaga seus segredos guardados, as decisões salvas, as aprovações de dispositivos e os acessos temporários, e não pode ser desfeito.
+Você pode confirmar **Restaurar do backup** ou **Começar do zero** em um Mac ou PC com Windows configurado para aprovar se o imediato ainda puder verificar a aprovação desse computador. Sem esse registro, você precisa confirmar no computador do imediato.
 
 ## Sites com login {#signed-in-sites}
 
 O fim de Segredos lista **Sites com login**: os sites em que você fez login no navegador de uma tarefa.
 Eles ficam no perfil do navegador daquele computador, não no armazenamento protegido.
+Em um computador que não guarda segredos protegidos, Segredos traz só esta lista.
 Veja [O navegador da tripulação](/pt-br/the-crews-browser/#signed-in-sites).
 
 ## Quando seu imediato muda de computador {#when-your-first-mate-moves}

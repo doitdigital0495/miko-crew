@@ -15,6 +15,7 @@ import { legacyJobName } from "./ci-job-names.mjs";
 import type { Reasons } from "./affected-journeys.ts";
 import { readJourneyTimings } from "./journey-groups.ts";
 import { balanceShards, fileWeights, type ShardTimings } from "./shard-balance.ts";
+import { journeyComparison, journeyRounds } from "./journey-runs.ts";
 
 // INF-658: the captain chose six minutes of journeys, not a job timeout; it sizes the Linux jobs.
 export const JOURNEY_BUDGET_MS = 6 * 60 * 1000;
@@ -360,10 +361,27 @@ function linuxReadings(observations: LinuxObservation[]) {
   return { measured, overhead, workerCounts };
 }
 
+function roundEstimate(
+  files: readonly string[],
+  edited: readonly string[],
+  estimate: (round: string[]) => number,
+): number {
+  // Each round starts a fresh worker pool; work cannot fill gaps in an earlier round.
+  return journeyRounds(files, edited).reduce((sum, round) => sum + estimate(round), 0);
+}
+
 /** INF-1987 change 2: estimate whole-file scheduling, never divide an indivisible file. */
-export function calibratedPlacement(fallback: LinuxBin[], observations: LinuxObservation[]) {
-  const { measured, overhead, workerCounts } = linuxReadings(observations);
+export function calibratedPlacement(
+  fallback: LinuxBin[],
+  observations: LinuxObservation[],
+  edited: readonly string[] = [],
+) {
   const selected = fallback.flatMap((bin) => bin.files.split(" ")).filter(Boolean);
+  // Affected reports can span several rounds without exposing their separate timings.
+  const comparable = selected.some((file) => edited.includes(file))
+    ? observations.filter(({ report }) => report.suite !== "affected")
+    : observations;
+  const { measured, overhead, workerCounts } = linuxReadings(comparable);
   const missing = selected.filter((file) => !measured.has(file)).sort();
   // Preserve modest selections' existing count and packing. Partial coverage
   // must not mix incomparable Mac sums and Linux elapsed observations.
@@ -374,19 +392,20 @@ export function calibratedPlacement(fallback: LinuxBin[], observations: LinuxObs
   );
   if (lanes.some((lane) => !overhead.has(lane) || workerCounts.get(lane)?.size !== 1))
     return { linux: fallback, source: "conservative" as const, missing };
-  const estimate = (lane: LinuxBin["lane"], files: string[]) => {
-    const workers = Array.from({ length: [...(workerCounts.get(lane) ?? [1])][0] ?? 1 }, () => 0);
-    for (const file of files) {
-      const worker = workers.indexOf(Math.min(...workers));
-      workers[worker] = (workers[worker] ?? 0) + (measured.get(file) ?? 0);
-    }
-    return Math.max(...workers) + (overhead.get(lane) ?? 0);
-  };
+  const estimate = (lane: LinuxBin["lane"], files: string[]) =>
+    roundEstimate(files, edited, (round) => {
+      const workers = Array.from({ length: [...(workerCounts.get(lane) ?? [1])][0] ?? 1 }, () => 0);
+      for (const file of round) {
+        const worker = workers.indexOf(Math.min(...workers));
+        workers[worker] = (workers[worker] ?? 0) + (measured.get(file) ?? 0);
+      }
+      return Math.max(...workers);
+    }) + (overhead.get(lane) ?? 0);
   const pack = (lane: LinuxBin["lane"], places: number): LinuxBin[] => {
     const bins: string[][] = Array.from({ length: places }, () => []);
     for (const file of selected
       .filter((file) => laneOf(file) === lane)
-      .sort((a, b) => (measured.get(b) ?? 0) - (measured.get(a) ?? 0) || a.localeCompare(b))) {
+      .sort((a, b) => estimate(lane, [b]) - estimate(lane, [a]) || a.localeCompare(b))) {
       // Prefer empty bins before equal-cost occupied bins, including skip-only files.
       const ranked = bins
         .map((files, index) => ({
@@ -421,9 +440,10 @@ export function calibratedPlacement(fallback: LinuxBin[], observations: LinuxObs
 }
 
 /**
- * The most parts a request starts on GitHub's hosted Ubuntu. The Team plan
- * runs 60 standard Linux jobs at once across the organization, so three
- * requests this wide still start together beside a batch and branch checks.
+ * The most parts a request starts on GitHub's hosted Ubuntu. Each part repeats
+ * the checkout, install and build, and takes one of the about 180 hosted jobs
+ * the organization was measured running at once, not the 500 GitHub documents
+ * (docs/testing.md, on `HOSTED_PARTS`).
  */
 export const HOSTED_PARTS = 20;
 
@@ -443,8 +463,9 @@ export const HOSTED_PARTS = 20;
 export function hostedPlacement(
   files: readonly string[],
   observations: LinuxObservation[],
+  edited: readonly string[] = [],
 ): { linux: LinuxBin[]; missing: string[] } | undefined {
-  return hostedParts(files, linuxReadings(observations));
+  return hostedParts(files, linuxReadings(observations), edited);
 }
 
 /**
@@ -452,19 +473,21 @@ export function hostedPlacement(
  * passing batch to read. Those are job seconds, a file's work already spread
  * over the workers that ran it, so each lane counts one worker.
  */
-export function recordedPlacement(files: readonly string[], seconds: ShardTimings) {
-  return hostedParts(files, {
+export function recordedPlacement(files: readonly string[], seconds: ShardTimings, edited: readonly string[] = []) {
+  const readings = {
     measured: new Map(Object.entries(seconds).map(([file, value]) => [file, value * 1000])),
-    workerCounts: new Map([
+    workerCounts: new Map<LinuxBin["lane"], Set<number>>([
       ["parallel", new Set([1])],
       ["desktop", new Set([1])],
     ]),
-  });
+  };
+  return hostedParts(files, readings, edited);
 }
 
 function hostedParts(
   files: readonly string[],
   { measured, workerCounts }: Pick<ReturnType<typeof linuxReadings>, "measured" | "workerCounts">,
+  edited: readonly string[],
 ): { linux: LinuxBin[]; missing: string[] } | undefined {
   const lanes = (["parallel", "desktop"] as const).filter((lane) =>
     files.some((file) => laneOf(file) === lane),
@@ -485,21 +508,25 @@ function hostedParts(
   }
   const cost = (file: string) => measured.get(file) ?? middle.get(laneOf(file)) ?? 0;
   const byCost = (a: string, b: string) => cost(b) - cost(a) || a.localeCompare(b);
-  const estimate = (lane: LinuxBin["lane"], chosen: readonly string[]) => {
-    const slots = Array.from({ length: workers(lane) ?? 1 }, () => 0);
-    for (const file of chosen.toSorted(byCost)) {
-      const slot = slots.indexOf(Math.min(...slots));
-      slots[slot] = (slots[slot] ?? 0) + cost(file);
-    }
-    return Math.max(...slots);
-  };
-  const limit = Math.max(JOURNEY_BUDGET_MS, ...files.map(cost));
+  const estimate = (lane: LinuxBin["lane"], chosen: readonly string[]) =>
+    roundEstimate(chosen, edited, (round) => {
+      const slots = Array.from({ length: workers(lane) ?? 1 }, () => 0);
+      for (const file of round.toSorted(byCost)) {
+        const slot = slots.indexOf(Math.min(...slots));
+        slots[slot] = (slots[slot] ?? 0) + cost(file);
+      }
+      return Math.max(...slots);
+    });
+  const solo = new Map(files.map((file) => [file, estimate(laneOf(file), [file])]));
+  const soloCost = (file: string) => solo.get(file) ?? 0;
+  const byTotal = (a: string, b: string) => soloCost(b) - soloCost(a) || a.localeCompare(b);
+  const limit = Math.max(JOURNEY_BUDGET_MS, ...solo.values());
   // Longest file first, each into the part it ends soonest in: within the
   // limit while `places` is unbounded, otherwise into exactly `places` parts.
   const pack = (lane: LinuxBin["lane"], places: number): string[][] => {
     const bounded = Number.isFinite(places);
     const parts: string[][] = [];
-    for (const file of files.filter((file) => laneOf(file) === lane).toSorted(byCost)) {
+    for (const file of files.filter((file) => laneOf(file) === lane).toSorted(byTotal)) {
       const best =
         bounded && parts.length < places
           ? undefined
@@ -536,7 +563,7 @@ function hostedParts(
   if (parts.reduce((sum, { parts }) => sum + parts.length, 0) > HOSTED_PARTS) {
     // Each lane takes parts by its share of the measured time, one at least.
     const work = (lane: LinuxBin["lane"]) =>
-      files.filter((file) => laneOf(file) === lane).reduce((sum, file) => sum + cost(file), 0) /
+      files.filter((file) => laneOf(file) === lane).reduce((sum, file) => sum + soloCost(file), 0) /
       (workers(lane) ?? 1);
     const total = lanes.reduce((sum, lane) => sum + work(lane), 0);
     const first = lanes[0] as LinuxBin["lane"];
@@ -574,6 +601,7 @@ export function budget(
   applyLinux = false,
   platforms: "linux" | "mac" | "both" = "both",
   hosted: LinuxObservation[] = [],
+  edited: readonly string[] = [],
   /** The committed hosted times, passed only when the Linux parts run on GitHub's hosted Ubuntu. */
   recorded?: ShardTimings,
 ) {
@@ -592,7 +620,8 @@ export function budget(
   const mac = ordered.filter((file) => everyOnMac || tagged(file));
   // INF-658's measured Linux rates: one Mac minute of parallel work per minute,
   // and 0.6 Mac minutes of serial work per minute. Sum is conservative for parallel files.
-  const linuxCost = (file: string) => cost(file) / (laneOf(file) === "desktop" ? 0.6 : 1);
+  const linuxCost = (file: string) =>
+    (cost(file) * journeyRounds([file], edited).length) / (laneOf(file) === "desktop" ? 0.6 : 1);
   type Bin = { lane: "parallel" | "desktop"; files: string; estimatedMs: number };
   // Longest file first, each into its lane's least loaded job: within six
   // minutes while `places` is unbounded, otherwise into exactly `places` jobs.
@@ -650,10 +679,10 @@ export function budget(
         : Math.min(LINUX_PLACES - 1, Math.max(1, Math.round((LINUX_PLACES * work(first)) / total)));
     linux = lanes.flatMap((lane) => pack(lane, lane === first ? share : LINUX_PLACES - share));
   }
-  const calibrated = calibratedPlacement(linux, observations);
+  const calibrated = calibratedPlacement(linux, observations, edited);
   // Observations made on GitHub's hosted Ubuntu, passed only when the parts run there.
-  const observed = hosted.length ? hostedPlacement(ordered, hosted) : undefined;
-  const measured = observed ?? (recorded ? recordedPlacement(ordered, recorded) : undefined);
+  const observed = hosted.length ? hostedPlacement(ordered, hosted, edited) : undefined;
+  const measured = observed ?? (recorded ? recordedPlacement(ordered, recorded, edited) : undefined);
   return {
     // A request that asks for its files on the Mac (mac_once, mac_all) gets
     // its Mac round even when it names only Linux: a Linux-only request with
@@ -679,7 +708,10 @@ export function budget(
 }
 
 function main() {
-  const value = (flag: string) => process.argv[process.argv.indexOf(flag) + 1] ?? "";
+  const value = (flag: string) => {
+    const index = process.argv.indexOf(flag);
+    return index < 0 ? "" : (process.argv[index + 1] ?? "");
+  };
   const reasons = new Map<string, string[]>(
     Object.entries(JSON.parse(readFileSync(value("--selection"), "utf8"))),
   );
@@ -695,6 +727,9 @@ function main() {
       return undefined;
     }
   };
+  const edited = reasons.size && platforms !== "mac"
+    ? journeyComparison(value("--base") || "origin/main").changed.filter((file) => reasons.has(file))
+    : [];
   const result = budget(
     reasons,
     times,
@@ -710,6 +745,7 @@ function main() {
     existsSync(value("--hosted-timings")) && existsSync(value("--hosted-jobs"))
       ? readLinuxObservations(value("--hosted-timings"), value("--hosted-jobs"))
       : [],
+    edited,
     process.argv.includes("--hosted") ? readJourneyTimings().linux : undefined,
   );
   const mac = macParts(result.mac);

@@ -4,9 +4,9 @@ import type { IntegrationPlaceGrant } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { actionSignature } from "../yeses/integrationYeses";
 import { IntegrationSettingsStore, IntegrationsService } from ".";
 import type { IntegrationActionSpec, IntegrationBinding } from "./binding";
-import { actionSignature } from "./yeses";
 
 /**
  * INA-574 Part 3 (cache-integration-approvals):

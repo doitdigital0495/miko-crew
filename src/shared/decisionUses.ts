@@ -1,6 +1,7 @@
 import { z } from "zod";
 // Types only: decisions.ts reads this module's values for its view.
 import type { DecisionConsentText, DecisionsSettings } from "./decisions";
+import { DIRECTIONS_DECIDE_MERGES } from "./directionsDecideMerges";
 import { englishOf, said } from "./i18n/said";
 
 /**
@@ -42,6 +43,7 @@ export const DECISION_USE_IDS = [
   "kind",
   "reply-checks",
   "computer",
+  "awake",
   "reviewer",
   "event-screen",
   "card-reader",
@@ -49,6 +51,7 @@ export const DECISION_USE_IDS = [
   "tags",
   "inside-job",
   "action-review",
+  "merge",
 ] as const;
 export type DecisionUseId = (typeof DECISION_USE_IDS)[number];
 
@@ -92,6 +95,15 @@ export const DECISION_USES: readonly DecisionUse[] = [
     approval: DECISION_APPROVAL_VERSION,
   },
   {
+    id: "awake",
+    name: englishOf(said("settingsDecisionUseAwakeName")),
+    reads: englishOf(said("settingsDecisionUseAwakeReads")),
+    // On like the computer use, whose kind of facts it reads, as the plan's
+    // answer kept the default to staying awake while plugged in (INF-14670).
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
+  },
+  {
     id: "reviewer",
     name: englishOf(said("settingsDecisionUseReviewerName")),
     reads: englishOf(said("settingsDecisionUseReviewerReads")),
@@ -121,7 +133,7 @@ export const DECISION_USES: readonly DecisionUse[] = [
     id: "card-reader",
     name: englishOf(said("settingsDecisionUseCardReaderName")),
     reads: englishOf(said("settingsDecisionUseCardReaderReads")),
-    // Two questions on every card a crewmate sends: on the person's own
+    // Three questions on every card a crewmate sends: on the person's own
     // models that is a few seconds and a little allowance a card, so it
     // waits for their OK (INF-4000).
     kind: "needs-ok",
@@ -174,6 +186,18 @@ export const DECISION_USES: readonly DecisionUse[] = [
       ],
     },
   },
+  // Held: not offered while no direction decides a merge (`directionsDecideMerges.ts`).
+  ...(DIRECTIONS_DECIDE_MERGES
+    ? ([
+        {
+          id: "merge",
+          name: englishOf(said("settingsDecisionUseMergeName")),
+          reads: englishOf(said("settingsDecisionUseMergeReads")),
+          kind: "default-on",
+          approval: DECISION_APPROVAL_VERSION,
+        },
+      ] as const)
+    : []),
   {
     id: "action-review",
     // The window shows the catalog's words in the person's language (DecisionsGroup).

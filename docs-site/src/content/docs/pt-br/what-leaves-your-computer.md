@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "0e1a6a2b36f21693"
-  "#your-work-goes-to-the-provider-you-chose":
-    "d159bace9a6be618"
-  "#web-searches-your-crew-makes":
-    "656d04118487165f"
-  "#pictures-your-crew-makes":
-    "1927d8d00f5b0645"
-  "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
-  "#your-other-computers-and-your-phone":
-    "d1c69b740b24ab1a"
-  "#integrations-you-connect":
-    "dd7b886dec3befd4"
-  "#decision-models-you-turn-on":
-    "de36c2cfc0a83ccd"
-  "#your-companys-usage-reporting":
-    "420acc0965cc97ce"
-  "#your-own-usage-reporting":
-    "aa2a3be168acf1f4"
-  "#your-organizations-policy-address":
-    "b304ab88b804a4af"
-  "#update-checks":
-    "38e2fe6339a03802"
-  "#dictation":
-    "50cb335e9e7c664b"
-  "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
-  "#feedback-you-send":
-    "b27bcffe049b62af"
-  "#secrets":
-    "0003fcc11dd777af"
 title: O que sai do seu computador
 description: O que o Miko Crew envia, para onde vai e o único botão que envia algo para nós.
 ---
@@ -70,7 +37,7 @@ Veja [Geração de imagens](/pt-br/subscriptions-and-quota/#image-generation).
 
 Um tripulante trabalha em uma cópia de trabalho do seu projeto no seu computador.
 Quando uma tarefa é oferecida como solicitação de pull, o branch dela recebe um push para onde seu projeto fica, como o GitHub, o GitLab ou o Bitbucket, e a solicitação de pull é aberta lá.
-Um projeto guardado só neste computador fica só neste computador.
+Um projeto guardado só no computador onde seu imediato mora fica lá.
 
 Quando um tripulante prepara uma cópia de trabalho ou faz a tarefa dele, ele pode buscar o que seu projeto precisa, como você faria à mão.
 
@@ -92,7 +59,7 @@ Veja [Integrações](/pt-br/integrations/).
 
 ## Os modelos de decisão que você ativa {#decision-models-you-turn-on}
 
-Em Ajustes → **Inteligência** → **Modelos** → **Decisões**, um modelo que você mesmo ativa pode responder às perguntas de decisão do Miko Crew, como o Jev da TypeSafe ou o Gemini Decision 1 do Google.
+Em Ajustes → **Inteligência** → **Decisões**, um modelo que você mesmo ativa pode responder às perguntas de decisão do Miko Crew, como o Jev da TypeSafe ou o Gemini Decision 1 do Google.
 Cada um fica desativado até você colar a sua própria chave e aceitar a tela de aprovação dele.
 Uma pergunta pode incluir detalhes de tarefas, suas respostas, a conversa ao redor e código.
 Ela vai do seu computador para o serviço do fabricante com a sua chave: o Jev para a TypeSafe e o Gemini Decision 1 para a API Gemini do Google, em `generativelanguage.googleapis.com`.
@@ -125,7 +92,7 @@ Ajustes → **Geral** mostra esse lugar em **Definido pela sua organização**, 
 
 Uma conexão de relatórios que você adiciona em Ajustes → **Inteligência** envia o uso da sua tripulação para a ferramenta de monitoramento ou rastreamento que você indicar, como Grafana, Datadog ou Langfuse, assim que você salva.
 Ela envia os mesmos registros: tempos, modelos, tokens e custo estimado, se o trabalho foi do seu imediato ou de um tripulante e o tipo de trabalho, nunca títulos de tarefas ou nomes de projetos.
-Cada registro leva também o e-mail do seu login no Claude Code, quando este computador tem um, para que a ferramenta conte o seu trabalho por pessoa.
+Cada registro leva também o e-mail do seu login no Claude Code, quando o computador onde seu imediato mora tem um, para que a ferramenta conte o seu trabalho por pessoa.
 Suas palavras só vão junto se você ligar **Enviar também prompts e respostas**: os prompts que sua tripulação recebe, as respostas dela e o que ela passa às ferramentas, com as chaves e senhas que o Miko Crew reconhece ocultadas antes.
 A configuração de relatórios de uma empresa nunca recebe suas palavras.
 Ela envia a cada dez minutos, e mais uma vez ao sair.
@@ -138,8 +105,8 @@ Em um computador que a sua organização gerencia, o administrador dela pode des
 
 Em um computador que sua organização gerencia, o administrador pode servir a política de um endereço próprio.
 O Miko Crew então pede a política a esse endereço ao iniciar e de novo com a frequência que o administrador definiu, a cada hora se ele não escolheu outra.
-O pedido leva a versão do app e nada sobre você, este computador ou seu trabalho.
-O Miko Crew só aplica uma política assinada com uma chave que o administrador definiu neste computador, e guarda a última que aplicou para que ela continue valendo enquanto o endereço não puder ser alcançado.
+O pedido leva a versão do app e nada sobre você, o computador ou seu trabalho.
+O Miko Crew só aplica uma política assinada com uma chave que o administrador definiu nesse computador, e guarda a última que aplicou para que ela continue valendo enquanto o endereço não puder ser alcançado.
 Ajustes → **Geral** mostra o endereço em **Definido pela sua organização**, com quando ele respondeu pela última vez.
 Os administradores configuram isso como descrito em [Gerenciar o Miko Crew na sua organização](/pt-br/manage-in-your-organization/#serve-the-policy-from-your-own-address).
 
@@ -147,21 +114,43 @@ Os administradores configuram isso como descrito em [Gerenciar o Miko Crew na su
 
 O Miko Crew verifica se há uma versão mais nova a cada poucas horas, no lugar onde as versões dele são publicadas.
 Essa verificação não envia nenhum conteúdo seu e nenhum ID.
-A primeira verificação de cada dia, e a primeira de cada mês, também diz que é a primeira, para que a Infinitary Labs possa contar quantos computadores usam o Miko Crew.
-Isso acontece seja qual for a posição do botão **Diagnóstico**, e uma cópia instalada com o Homebrew não envia esse aviso.
+A primeira verificação de cada dia, e a primeira de cada mês, também diz que é a primeira, para que o servidor que publica as versões possa contar quantos computadores usam o Miko Crew.
+Isso acontece seja qual for a posição do botão **Diagnóstico**, e nem uma cópia para Windows nem uma instalada com o Homebrew envia esse aviso.
 Ele só baixa uma nova versão quando você escolhe atualizar.
 Você também pode pressionar **Verificar atualizações** por conta própria.
 Veja [Atualizar e remover o Miko Crew](/pt-br/update-and-remove/).
+
+## Painéis e manuais compartilhados {#shared-panels-and-runbooks}
+
+O Miko Crew lê a lista pública de painéis e manuais que as pessoas compartilham, um único arquivo no GitHub, quando você a abre ou pede para adicionar um.
+A solicitação é igual em todos os computadores: não leva conta, ID nem contagem, nem nada sobre você ou seu trabalho.
+O GitHub vê o endereço de internet de onde ela vem, como qualquer site.
+Quando você pede para adicionar um da lista, os arquivos vêm do repositório público do autor no GitHub.
 
 ## Ditado {#dictation}
 
 O Ditado transforma sua voz em palavras no seu computador.
 Na primeira vez que você o usa, ele pergunta antes de baixar, uma única vez, o modelo de fala dele.
+Mesmo quando o imediato roda em outro computador, o áudio não sai do computador em que você dita.
+Cada computador tem sua própria tecla de ditado, seu próprio botão para ativá-lo e seu próprio modelo de fala.
+
+## Ligações com o seu imediato {#calls-with-your-first-mate}
+
+Uma ligação é a única vez em que a sua voz sai do seu computador.
+Durante uma ligação que você iniciou, o que você diz, o título, o texto e as opções do cartão à sua frente, o título, o título da tarefa e a chave da tarefa de cada cartão aberto e as respostas faladas do seu imediato vão para o modelo de voz ao vivo que você escolheu, com o seu próprio login ou chave: para a xAI no Grok Voice, o Google no Gemini, a OpenAI no GPT-Live e no GPT-Realtime, a Amazon no Nova Sonic, ou o OpenRouter, que os repassa à xAI.
+O GPT-Live, que só conversa, não recebe a lista dos seus cartões abertos.
+Escolher um modelo também faz uma breve ligação de teste, que envia palavras fixas, não a sua voz.
+**Ouvir**, nos ajustes da voz, também envia palavras fixas, não a sua voz, e só na primeira vez de cada voz e ritmo.
+Nada vai até você aceitar a tela de aprovação desse provedor em Ajustes → **Inteligência** → **Voz ao vivo**.
+Uma ligação do seu celular ou tablet envia a sua voz ao seu computador pela mesma conexão que o resto do trabalho dele ([Seus outros computadores e seu celular](#your-other-computers-and-your-phone)), e o seu computador a repassa.
+O Miko Crew guarda as palavras ouvidas e ditas como texto no seu computador e nunca guarda o som.
+Nas versões alfa, ele também guarda por uma semana uma nota dos primeiros 20 segundos de cada ligação, para descobrir por que uma ligação começa cortada: quão alto foi cada décimo de segundo e quando cada lado falou, com quantas palavras, mas nunca as palavras nem o som.
+Uma chave do Gemini fica no seu computador, em [Segredos](/pt-br/secrets/), e o Miko Crew só a envia ao Google, para listar os modelos ao vivo dele e abrir cada ligação.
 
 ## Diagnóstico, o único botão que envia para nós {#diagnostics-the-one-switch-that-sends-to-us}
 
 Ajustes → **Geral** → **Compartilhamento** tem o botão **Diagnóstico**.
-É o único botão que envia algo para nós; a única coisa que chega até nós sem ele é o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica.
+É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, e uma denúncia que você envia do seu celular (abaixo).
 Ele fica ligado a menos que você o desligue, e nada no app depende dele.
 
 Na sua primeira abertura, um aviso abaixo da caixa de mensagem diz o que ele envia, com **Desativar** e **OK**.
@@ -197,6 +186,24 @@ Seu clique em **Enviar feedback** a publica, publicamente, na sua própria conta
 - Antes do seu clique, uma única coisa vai para o GitHub: uma busca por issues parecidas, cujas palavras passam pela mesma verificação.
 
 Veja [Obter ajuda](/pt-br/get-help/#send-feedback-from-the-app).
+
+## Uma denúncia que você envia do seu celular {#a-report-you-send-from-your-phone}
+
+Em um iPhone, iPad ou telefone Android, **Denunciar** envia um aviso de que um modelo escreveu algo ofensivo ou prejudicial para o mesmo destino de **Diagnósticos**.
+Uma versão do Miko Crew não traz nenhum destino assim, então nada é enviado, a menos que um seja configurado para o app.
+Ele fica na barra superior de um cartão e no menu que se abre com um toque longo em uma resposta do seu imediato.
+Antes de você pressionar **Enviar denúncia**, o painel lista exatamente o que vai:
+
+- o motivo que você escolher: ofensivo ou de ódio, sexual, violento ou perigoso, ou outra coisa,
+- se era um cartão ou uma resposta, e se quem escreveu foi seu imediato ou um tripulante,
+- o tipo de modelo que escreveu, como Claude, ou apenas que era uma conexão personalizada,
+- o tipo do seu celular e a versão do app.
+
+As próprias palavras, seu trabalho, seus nomes e o ID de instalação nunca vão.
+Seu computador envia a denúncia uma vez, de forma privada, com um ID aleatório criado só para essa denúncia, seja qual for a posição do botão **Diagnóstico**, já que você escolheu enviá-la.
+Em um computador que a sua organização gerencia, com o Diagnóstico desativado, nada é enviado, e o painel avisa isso.
+Uma denúncia enviada aparece no que foi enviado, em **O que sairia deste computador**.
+Para contar mais, digite `/feedback`.
 
 ## Segredos {#secrets}
 

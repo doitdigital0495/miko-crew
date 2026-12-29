@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "settings-from-any-window",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Read a runbook folder from another computer",
+      "body": "In Runbooks, View and Open folder let you read the files on the computer where your first mate lives without changing them.",
+      "picture": {
+        "dark": "settings-from-any-window-dark.webp",
+        "light": "settings-from-any-window-light.webp",
+        "alt": "Your runbooks folder on Studio Mac, with the Field notes guide and manifest listed for reading in the controlling window"
+      },
+      "docsSite": [
+        "runbooks"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

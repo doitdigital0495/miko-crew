@@ -165,7 +165,12 @@ export function SharingSectionView({
             check's active mark (docs/sharing.md, "The update check's active mark"). */}
         <p
           data-sharing-update-check
-          style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
+          style={{
+            margin: 0,
+            fontSize: "var(--text-sm)",
+            color: SETTINGS_QUIET_TEXT,
+            overflowWrap: "anywhere",
+          }}
         >
           {BRAND_DETACHED ? m.settingsSharingUpdateCheckOwnFeed() : m.settingsSharingUpdateCheck()}
         </p>
@@ -314,7 +319,9 @@ function InstallId({ installId }: { installId: string | null }) {
  * ("Words still typed in the code", `docs/i18n.md`).
  */
 const CATALOG_DESCRIPTIONS: Partial<Record<DiagnosticEventName, () => string>> = {
+  card_link_created: m.settingsSharingEventCardLinkCreated,
   ios_scene_level: m.settingsSharingEventIosSceneLevel,
+  output_reported: m.settingsSharingEventOutputReported,
 };
 
 /**

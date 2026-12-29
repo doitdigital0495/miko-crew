@@ -146,7 +146,9 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
   await test.step("the chip's form adds the server and opens its row on its tools", async () => {
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
-    await expect(tab).toContainText(INTEGRATIONS_WORDS.intro);
+    // Nothing is connected yet, so nothing says what a connection does (INF-17677, candidate 19).
+    await expect(tab).toContainText(INTEGRATIONS_WORDS.title);
+    await expect(tab).not.toContainText(INTEGRATIONS_WORDS.intro);
     await pressKey(tab.locator('[data-integration-add="mcp"] button'), "Enter");
     const form = tab.locator("[data-integration-mcp-form]");
     const name = form.getByLabel(INTEGRATIONS_MCP_WORDS.name);
@@ -217,8 +219,8 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     await pressKey(trigger, "Enter");
     const item = page.getByRole("menu", { name: label }).getByRole("menuitem", { name: edit });
     await expect(item).toBeVisible();
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("ArrowDown");
+    // Paused, Use on and Check now come first (docs/integrations.md, "Settings -> Integrations").
+    for (let step = 0; step < 3; step++) await page.keyboard.press("ArrowDown");
     await expect(item).toBeFocused();
     await page.keyboard.press("Enter");
     const editor = tab.getByRole("form", { name: edit });
@@ -669,7 +671,9 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
  * A web MCP server whose sign-in lets no app register itself, connected
  * with an app the person registered there (docs/integrations.md, "An app of
  * the person's own"; the goal: "let the person enter their own app's ID and
- * secret, kept in Secrets, and sign in with it").
+ * secret, kept in Secrets, and sign in with it"). Miko Crew refuses a sign-in
+ * split over two hosts (docs/fork-brand.md, "What Miko Crew holds back"), so
+ * the token address here is the sign-in page's own.
  *
  * - Promised result: Connect is refused before the browser opens, naming
  *   "Use an app of your own"; that button, by keys, shows the fixed return
@@ -746,14 +750,17 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
       await typeInto(secretField, appSecret);
       await pressKey(secretField, "Enter");
 
-      await expect(
-        tab.locator(`[data-integration-mcp-signing-in="${MCP_NOTES_NAME}"]`),
-      ).toContainText(INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(MCP_NOTES_NAME), {
-        timeout: 30_000,
-      });
+      const waiting = tab.locator(`[data-integration-mcp-signing-in="${MCP_NOTES_NAME}"]`);
+      await expect(waiting).toContainText(
+        INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(MCP_NOTES_NAME),
+        {
+          timeout: 30_000,
+        },
+      );
       await expect.poll(async () => (await opened()).length).toBe(1);
       const [signInPage = ""] = await opened();
       const asked = new URL(signInPage);
+      await expect(waiting).toContainText(m.integrationsSignInPageAt({ host: asked.host }));
       expect(asked.searchParams.get("client_id")).toBe(appId);
       expect(asked.searchParams.get("redirect_uri")).toBe(mcpOwnAppReturn());
       expect(await stand.browse(signInPage)).toContain(

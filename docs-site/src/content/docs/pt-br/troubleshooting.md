@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "3e937ee46fc171ed"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
-  "#another-computer-is-out-of-reach":
-    "c873fd7b7573a83b"
-  "#a-computer-is-listed-twice":
-    "59d00f3046ccf9ee"
-  "#the-window-stops-answering":
-    "1f652a70d4a4d9f8"
-  "#miko-crew-could-not-start":
-    "f93fe6c72869d7f8"
-  "#reset-from-a-terminal":
-    "17690e33df906919"
-  "#macos-asks-about-other-apps-data":
-    "e76fca2752e19584"
-  "#claude-code-is-missing":
-    "4687a4165fafbc28"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: Solução de problemas
 description: Problemas comuns no Miko Crew, as palavras que o app mostra para cada um e o que fazer.
 ---
 
 Cada problema abaixo começa com as palavras que o Miko Crew mostra para você.
+
+## O Miko Crew não responde {#miko-crew-is-not-answering}
+
+Aguarde enquanto as etapas avançam. Após 30 segundos na mesma etapa ou 3 minutos no total, tente reiniciar. Se não funcionar, tente iniciar aqui.
+Se a janela indicar que a conexão local foi recusada após a inicialização, confira se o software de segurança permite conexões locais do Miko Crew.
+
+Copiar detalhes inclui até 50 linhas de run.log. Relatar este problema abre um rascunho para revisar e enviar com uma conta do GitHub.
+Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.
 
 ## Uma assinatura precisa que você faça login de novo {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ Uma tarefa que roda em outro computador usa o login próprio daquele computador,
 Seu imediato mostra um cartão chamado “Seu imediato usou toda a franquia”.
 Uma resposta a um tripulante nessa assinatura diz “Salva, ainda não enviada”, com o momento em que a franquia renova.
 O trabalho continua sozinho assim que ela renova.
+Quando a renovação está longe, seu imediato pode continuar antes o trabalho já começado, com outra conta ou outro modelo do mesmo nível.
+Diga a ele para esperar, ou para perguntar a você antes, se preferir.
 
 Para continuar antes:
 
@@ -134,7 +115,7 @@ A tela diz “Ele parou duas vezes antes de terminar de iniciar. Seu trabalho sa
 - **Tentar de novo** inicia o Miko Crew mais uma vez.
 - **Redefinir o Miko Crew** recomeça como se ele tivesse acabado de ser instalado.
   Ele pergunta primeiro, com **Manter tudo** para voltar, e depois seu computador confirma que é você.
-  Ele apaga tudo o que o Miko Crew guarda neste computador, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+  Ele apaga tudo o que o Miko Crew guarda no computador que você está usando, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
 - **Sair** fecha a tela, que aparece de novo na próxima vez que o Miko Crew iniciar.
 
 As telas que o Miko Crew mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o Miko Crew**.
@@ -150,7 +131,7 @@ infinitary reset
 
 Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lugar de `infinitary`, e para um AppImage, digite o caminho do arquivo.
 Seu computador confirma que é você, e o comando responde “O Miko Crew foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
-Enquanto o Miko Crew está aberto neste computador, ou quando você não confirma, o comando diz que nada foi redefinido.
+Enquanto o Miko Crew está aberto nesse computador, ou quando você não confirma, o comando diz que nada foi redefinido.
 
 ## O macOS pergunta sobre dados de outros apps {#macos-asks-about-other-apps-data}
 

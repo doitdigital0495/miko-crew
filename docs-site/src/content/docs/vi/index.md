@@ -1,13 +1,4 @@
 ---
-source:
-  start:
-    "108ff08e617910a7"
-  "#how-a-task-goes":
-    "d7909d8012fdfc1e"
-  "#your-own":
-    "f11ba510fa4740db"
-  "#next":
-    "a3c8a6199586efae"
 title: Miko Crew là gì
 description: Miko Crew là studio AI của riêng bạn, một ứng dụng máy tính nơi một thuyền phó và một thủy thủ đoàn gồm các thủy thủ AI làm việc ngay trên máy tính của bạn.
 ---

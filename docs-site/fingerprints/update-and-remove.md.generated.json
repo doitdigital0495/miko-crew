@@ -1,0 +1,289 @@
+{
+
+  "ar": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "de": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "es": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "fr": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "ja": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "ko": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "pt-br": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "ru": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "vi": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "zh-hans": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  },
+
+  "zh-hant": {
+
+    "start": "4467a90431a8b51d",
+
+    "#when-a-new-version-is-out": "60c47aa26b5e9584",
+
+    "#a-mac-copy-from-the-downloads-page": "8bce4d8078600ce1",
+
+    "#a-mac-copy-from-homebrew": "01543bf8dff334d3",
+
+    "#linux": "75bb3bfdfc7007aa",
+
+    "#windows": "98fb1f93516bb77f",
+
+    "#stable-or-alpha": "0f0cd436ad84740e",
+
+    "#your-other-computers-and-your-phone": "cc0d4cdf2b69f965",
+
+    "#remove-miko-crew": "3a0ff38754cb7e86",
+
+    "#what-deletes-your-saved-work": "f88a164f3e32925d",
+
+    "#reset-miko-crew": "10415518fc8fd14b"
+
+  }
+
+}

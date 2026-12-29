@@ -1,5 +1,5 @@
 import { createDecipheriv, randomBytes } from "node:crypto";
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Card } from "@shared/cards";
@@ -10,7 +10,7 @@ import {
   phonePushRelayRequestSchema,
   phonePushWithdrawalSchema,
 } from "@shared/phonePush";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   AT_FIRST_LAUNCH,
   fakeHost,
@@ -24,6 +24,9 @@ import type { BrowserViewer } from "./browser/browserViews";
 import type { startConnection } from "./connection/connection";
 import { claimLink } from "./devices/dial";
 import { type Core, startCore } from "./index";
+import type { Catalog, NoteEntry, ReleaseManifest } from "./releaseNotes/catalog";
+import { openDatabase } from "./storage/db";
+import { SettingsStore } from "./storage/settingsStore";
 import { seedTask } from "./tasks/seedTask";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -155,6 +158,9 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   let relay: import("node:http").Server;
   let relayStatus = 204;
   let focused = false;
+  // Whether this computer can show its own notifications, and the cards it showed.
+  let macShows = false;
+  const macShown: string[] = [];
   let relayUrl: string;
   const posted: string[] = [];
   const withdrawals: string[] = [];
@@ -194,10 +200,17 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const shell = fakeHost(userDataDir).host;
     try {
       // This computer cannot show notifications itself, as one with no
-      // window cannot: the phone still hears its cards.
+      // window cannot, unless a test says it can: the phone still hears its cards.
       core = await startCore({
         ...shell,
-        notifications: { ...shell.notifications, supported: () => false, focused: () => focused },
+        notifications: {
+          ...shell.notifications,
+          supported: () => macShows,
+          focused: () => focused,
+          show: (notice) => {
+            if (notice.cardId) macShown.push(notice.cardId);
+          },
+        },
       });
     } finally {
       delete process.env.INFINITARY_PUSH_RELAY_URL;
@@ -791,6 +804,66 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       await core.dispatch("miko:devices:remove", [grant.deviceId]);
     }
   }, 60_000);
+
+  // Upstream lets a phone follow its own setting alone. Miko Crew holds that: a
+  // person who turned the Notifications switch off hears nothing on any phone.
+  it("sends a phone nothing while the Notifications switch is off: no card, no held card and no withdrawal", async () => {
+    const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
+    await connection.settled();
+    const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
+    const phone = await connectClient(grant, { system: { system: "ios" } });
+    const pushes = { ...registration(), withdrawals: true as const };
+    expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
+    const macGrant = await claimLink(
+      (await core.dispatch("miko:devices:invite", [{ kind: "mac", at }])).link,
+      { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
+    );
+    const mac = await connectClient(macGrant, { system: { system: "macos", chip: "arm64" } });
+    const shown = new Map<string, Card>();
+    const detach = core.events.subscribe((channel, payload) => {
+      if (channel === "miko:cards")
+        for (const entry of payload as Card[]) shown.set(entry.id, entry);
+    });
+    const before = posted.length;
+    const withdrawnBefore = withdrawals.length;
+    const toIphone = () =>
+      posted
+        .slice(before)
+        .filter((raw) => phonePushRelayRequestSchema.parse(JSON.parse(raw)).token === pushes.token)
+        .map((raw) => opened(pushes.key, raw).card.cardId);
+    macShows = true;
+    try {
+      await card("card-switch-before", "Sent with the switch on");
+      await waitFor(() => toIphone().length === 1, 10_000);
+
+      await core.dispatch("miko:settings:notifications:set", [false]);
+      await card("card-switch-off", "Sent with the switch off");
+      const seen = shown.get("card-switch-before");
+      if (!seen?.lifecycleId || !seen.currentUpdateId) throw new Error("the card has an update");
+      await mac.invoke("miko:cards:seen-update", [seen.id, seen.lifecycleId, seen.currentUpdateId]);
+      await waitFor(() => shown.get("card-switch-before")?.currentUpdateSeen === true, 10_000);
+      await mac.invoke("miko:window:someone-here", [true]);
+      await card("card-switch-off-held", "Held while someone is here");
+      await mac.invoke("miko:window:someone-here", [false]);
+      expect(withdrawals.length).toBe(withdrawnBefore);
+
+      // The switch on again: the held withdrawal goes, and new cards are pushed.
+      await core.dispatch("miko:settings:notifications:set", [true]);
+      await waitFor(() => withdrawals.length === withdrawnBefore + 1, 10_000);
+      await card("card-switch-on", "Shown here with the switch on");
+      await waitFor(() => toIphone().includes("card-switch-on"), 10_000);
+      expect(toIphone()).toEqual(["card-switch-before", "card-switch-on"]);
+      expect(macShown).toEqual(["card-switch-before", "card-switch-on"]);
+    } finally {
+      macShows = false;
+      detach();
+      await core.dispatch("miko:settings:notifications:set", [true]);
+      await mac.close();
+      await phone.close();
+      await core.dispatch("miko:devices:remove", [grant.deviceId]);
+      await core.dispatch("miko:devices:remove", [macGrant.deviceId]);
+    }
+  }, 60_000);
 });
 
 // The plan's builder's spec for Android phones (contract change
@@ -952,4 +1025,183 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
       await core.dispatch("miko:devices:remove", [grant.deviceId]);
     }
   }, 90_000);
+});
+
+// #656: on an update, the reporter's computer showed a notification for the
+// What's new note, and turning every notification off was the only way to
+// stop it. The note goes up while the app starts, before any window is in
+// front, so both the computer's notifier and a paired phone's saw it as a
+// new card. The arrival of a note Miko Crew writes from its own copy makes
+// no notification on any surface, while a card arriving after it still does.
+
+/** The version `fakeHost` runs, and the one the profile last opened. */
+const VERSION = "9.9.9";
+const EARLIER = "9.9.8";
+const sha = (n: number) => n.toString(16).padStart(40, "0");
+const entry = (id: string, title: string): NoteEntry => ({
+  id,
+  kind: "fix",
+  area: "updates",
+  title,
+  provenance: { origin: "change" },
+});
+const manifest = (version: string, ids: string[], source: number): ReleaseManifest => ({
+  version,
+  channel: "stable",
+  sourceCommit: sha(source),
+  date: "2026-12-20",
+  promotedFrom: null,
+  entryIds: [...ids].sort(),
+});
+/** The catalog a packaged 9.9.9 carries: one change since the 9.9.8 the profile last opened. */
+const CATALOG: Catalog = {
+  schema: 1,
+  release: { version: VERSION, sourceCommit: sha(2) },
+  entries: [
+    entry("zoomed-diagram-sharp", "Card diagrams stay sharp when you zoom back out"),
+    entry("app-notes-quiet", "What's new no longer sends a notification"),
+  ],
+  releases: [
+    manifest(EARLIER, ["zoomed-diagram-sharp"], 1),
+    manifest(VERSION, ["zoomed-diagram-sharp", "app-notes-quiet"], 2),
+  ],
+};
+
+/** The profile last opened `EARLIER`, a day ago, so this launch is an update. */
+function lastOpened(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const settings = new SettingsStore(db);
+    settings.setReleaseTracking({
+      ...settings.getReleaseTracking(),
+      profile: "legacy",
+      baseline: { version: EARLIER, source: sha(1), recordedAt: Date.now() - 86_400_000 },
+      previous: { version: "9.9.7", source: null, recordedAt: Date.now() - 2 * 86_400_000 },
+    });
+  } finally {
+    db.close();
+  }
+}
+
+/** The card a sealed push carries, opened with the phone's key as the phone opens it. */
+function openedPush(key: string, raw: string) {
+  const request = phonePushRelayRequestSchema.parse(JSON.parse(raw));
+  const bytes = Buffer.from(request.sealed, "base64url");
+  const decipher = createDecipheriv(
+    "aes-256-gcm",
+    Buffer.from(key, "base64url"),
+    bytes.subarray(0, 12),
+  );
+  decipher.setAuthTag(bytes.subarray(bytes.length - 16));
+  const text = Buffer.concat([
+    decipher.update(bytes.subarray(12, bytes.length - 16)),
+    decipher.final(),
+  ]).toString("utf8");
+  return phonePushCardSchema.parse(JSON.parse(text));
+}
+
+describe("Miko Crew's own notes on an update launch (#656)", () => {
+  const owned: { dirs: string[]; relay?: import("node:http").Server; core?: Core } = { dirs: [] };
+  const env = ["PI_OFFLINE", "INFINITARY_PUSH_RELAY_URL", "INFINITARY_RELEASE_NOTES_DIR"] as const;
+  const saved = Object.fromEntries(env.map((name) => [name, process.env[name]]));
+
+  afterEach(async () => {
+    await owned.core?.dispose();
+    const relay = owned.relay;
+    if (relay) await new Promise<void>((resolve) => relay.close(() => resolve()));
+    for (const dir of owned.dirs) rmSync(dir, { recursive: true, force: true });
+    for (const name of env) {
+      if (saved[name] === undefined) delete process.env[name];
+      else process.env[name] = saved[name];
+    }
+  });
+
+  it("#656 shows and pushes nothing for What's new with no window in front, and still does for a later card", async () => {
+    const posted: string[] = [];
+    const { createServer } = await import("node:http");
+    owned.relay = createServer((request, response) => {
+      let raw = "";
+      request.on("data", (chunk: Buffer) => {
+        raw += chunk.toString("utf8");
+      });
+      request.on("end", () => {
+        if (request.method === "POST" && request.url === "/v1/push") posted.push(raw);
+        response.statusCode = 204;
+        response.end();
+      });
+    });
+    const relay = owned.relay;
+    await new Promise<void>((resolve) => relay.listen(0, "127.0.0.1", resolve));
+    const { port } = relay.address() as import("node:net").AddressInfo;
+    const userDataDir = scratchDir("miko-crew-core-app-notes-");
+    const notesDir = scratchDir("miko-crew-core-app-notes-catalog-");
+    owned.dirs.push(userDataDir, notesDir);
+    writeFileSync(join(notesDir, "release-notes.json"), JSON.stringify(CATALOG));
+    process.env.PI_OFFLINE = "1";
+    process.env.INFINITARY_PUSH_RELAY_URL = `http://127.0.0.1:${port}/v1/push`;
+    const pushes = {
+      token: randomBytes(32).toString("hex"),
+      environment: "development" as const,
+      grant: `1797811200.${randomBytes(32).toString("base64url")}`,
+      key: randomBytes(32).toString("base64url"),
+    };
+
+    // The earlier version's run: pair an iPhone that asks for pushes, then quit.
+    {
+      const core = await startCore(fakeHost(userDataDir).host);
+      owned.core = core;
+      const { connection, at } = await serveConnection(core);
+      const { link } = await core.dispatch("miko:devices:invite", [{ kind: "mac", at }]);
+      await connection.settled();
+      const phone = await connectClient(
+        await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" }),
+        {
+          system: { system: "ios" },
+        },
+      );
+      expect(await phone.invoke("miko:devices:push", [pushes])).toEqual({ kept: true });
+      await phone.close();
+      await connection.close();
+      await core.dispose();
+      owned.core = undefined;
+    }
+    const before = posted.length;
+
+    // The update: this launch runs 9.9.9 and carries its notes; Notifications
+    // is on and no window is in front, as when the app starts.
+    lastOpened(userDataDir);
+    process.env.INFINITARY_RELEASE_NOTES_DIR = notesDir;
+    const shell = fakeHost(userDataDir);
+    const core = await startCore(shell.host);
+    owned.core = core;
+    const stack = core.services.supervisor.cards.snapshot();
+    const note = stack[0];
+    expect(note).toMatchObject({ title: `What’s new in stable ${VERSION}`, appNote: true });
+
+    // A card about the person's work, after the note: its broadcast follows
+    // the note's, so a notice or push for the note would come before it.
+    let seen = false;
+    const detach = core.events.subscribe((channel, payload) => {
+      if (channel === "miko:cards" && (payload as Card[]).some((card) => card.id === "card-venue"))
+        seen = true;
+    });
+    core.services.supervisor.cards.hostCards.addSystemNoteCard(
+      "card-venue",
+      "Pick a venue for the launch",
+      "<p>Three venues are free that week.</p>",
+    );
+    await waitFor(() => seen, 10_000);
+    detach();
+    await waitFor(() => posted.length > before, 10_000);
+    await waitFor(() => shell.notified.length > 0, 10_000);
+
+    expect(core.services.supervisor.cards.has(note?.id ?? "")).toBe(true);
+    expect({
+      notified: shell.notified,
+      pushed: posted.slice(before).map((raw) => openedPush(pushes.key, raw).cardId),
+    }).toEqual({
+      notified: [expect.objectContaining({ cardId: "card-venue", title: m.uiCardKindNote() })],
+      pushed: ["card-venue"],
+    });
+  }, 120_000);
 });

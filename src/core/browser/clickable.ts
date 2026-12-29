@@ -285,6 +285,7 @@ function withUnread(
         role: "generic",
         name: "",
         ignored: true,
+        addedForClick: true,
         childIds,
         target: id,
         properties: {},

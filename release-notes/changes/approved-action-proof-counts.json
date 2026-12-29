@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "approved-action-proof-counts",
+      "reason": "Miko Crew holds this off: an approved action is not consent for its check's own run."
+    }
+  ]
+}

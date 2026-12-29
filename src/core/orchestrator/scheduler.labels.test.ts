@@ -4,9 +4,11 @@
  * label change is no edit, so it never raises the revision or takes back a
  * waiting run, and it works on a rule from a file and on the Heartbeat rule.
  */
+import { join } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import { expect, it } from "vitest";
+import { runbookRulesOf } from "../runbooks/runbookFiles";
 import { openInMemoryDatabase } from "../storage/db";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { Scheduler } from "./scheduler";
@@ -17,6 +19,13 @@ function setup(now = () => Date.UTC(2026, 11, 19, 12)) {
   const events: FmEvent[] = [];
   const scheduler = new Scheduler({
     store,
+    // The rule the Heartbeat runbook brings, as its folder gives it.
+    runbookRules: () => ({
+      serving: new Map([["heartbeat", { name: "Heartbeat", builtin: true }]]),
+      rules: runbookRulesOf(join(process.cwd(), "resources/runbooks/heartbeat"), "UTC").map(
+        (rule) => ({ id: HEARTBEAT_RULE_ID, runbook: "heartbeat", rule }),
+      ),
+    }),
     notify: () => {},
     broadcastEvent: (event) => events.push(event),
     now,
@@ -118,7 +127,7 @@ it("labels a rule from a project file and the Heartbeat rule, whose other fields
   scheduler.setLabels("from-file", ["Miko"]);
   expect(store.get("from-file")?.labels).toEqual(["Miko"]);
 
-  scheduler.keepBrought(true);
+  scheduler.keepRunbookRules();
   scheduler.setLabels(HEARTBEAT_RULE_ID, ["Fleet"]);
   expect(store.get(HEARTBEAT_RULE_ID)?.labels).toEqual(["Fleet"]);
   expect(() => scheduler.update(HEARTBEAT_RULE_ID, { name: "Beat" })).toThrow();

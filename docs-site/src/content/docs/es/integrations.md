@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "b2648c99873a2b68"
-  "#where-integrations-live":
-    "fc6ae2648e8add27"
-  "#github-gitlab-github-enterprise-and-bitbucket":
-    "41aae32384034c4c"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "31f4c4997f6f8786"
-  "#banks":
-    "c0adf1a8fe9e5f3d"
-  "#clickup":
-    "711039585b97702a"
-  "#mcp-servers":
-    "57a24d05280432f2"
-  "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
-  "#a-server-that-asks-you-to-sign-in":
-    "e378995d78a6fa5e"
-  "#slack":
-    "f2d01e4f1210dab5"
-  "#outlook":
-    "07336160525dbc1a"
-  "#mollie":
-    "ed6dc0c6397e6402"
-  "#rentman":
-    "740e4a173e2d2a05"
-  "#a-server-that-needs-an-app-of-your-own":
-    "79e414ed93a80e6c"
-  "#what-each-action-may-do-without-asking-you":
-    "72a2390e520ec575"
-  "#a-crewmate-that-reads-words-anyone-can-write":
-    "0e9db82c221cf93e"
-  "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
-  "#the-miko-crew-command":
-    "c8459506d9e5dbd9"
-  "#private-sites":
-    "2b9ff9c62d57a5ba"
-  "#next":
-    "505f7c24335e55d4"
-  "#1password":
-    "a6337d7ce7917d8d"
-  "#e-boekhouden":
-    "065a21a0850e9c82"
 title: Integraciones
 description: Conecta GitHub, GitLab, Bitbucket, Google y servidores MCP para que tu primer oficial y tu tripulación puedan alcanzarlos, y elige lo que cada uno puede hacer sin preguntarte.
 ---
@@ -52,8 +7,8 @@ Una integración es una conexión con algo fuera de tus proyectos, como GitHub, 
 Cada una tiene la sesión iniciada como tú.
 Tu primer oficial, tu tripulación, tus automatizaciones y tus paneles la alcanzan de la misma forma, con el mismo inicio de sesión y las mismas reglas.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Configuración, sección Integraciones: Donde se alojan tus proyectos, con el grupo de esta computadora, que tiene un inicio de sesión de GitHub, su fila Confirma como y botones para agregar GitHub Enterprise, GitLab o Bitbucket, luego el grupo de otra computadora con su propio inicio de sesión de GitHub, y luego Conexiones con un servidor Notes que se ejecuta en esta computadora y botones para agregar Google, un servidor MCP, Notion, Linear, Atlassian o Slack." width="1100" height="693" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Configuración, sección Integraciones: Donde se alojan tus proyectos, con el grupo de esta computadora, que tiene un inicio de sesión de GitHub, su fila Confirma como y botones para agregar GitHub Enterprise, GitLab o Bitbucket, luego el grupo de otra computadora con su propio inicio de sesión de GitHub, y luego Conexiones con un servidor Notes que se ejecuta en esta computadora y botones para agregar Google, un servidor MCP, Notion, Linear, Atlassian o Slack." width="1100" height="693" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Configuración, sección Integraciones: Donde se alojan tus proyectos, con el grupo de la computadora donde vive tu primer oficial, que tiene un inicio de sesión de GitHub, su fila Confirma como y botones para agregar GitHub Enterprise, GitLab o Bitbucket, luego el grupo de otra computadora con su propio inicio de sesión de GitHub, y luego Conexiones con un servidor Notes que se ejecuta en esa computadora y botones para agregar Google, un servidor MCP, Notion, Linear, Atlassian o Slack." width="1100" height="693" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Configuración, sección Integraciones: Donde se alojan tus proyectos, con el grupo de la computadora donde vive tu primer oficial, que tiene un inicio de sesión de GitHub, su fila Confirma como y botones para agregar GitHub Enterprise, GitLab o Bitbucket, luego el grupo de otra computadora con su propio inicio de sesión de GitHub, y luego Conexiones con un servidor Notes que se ejecuta en esa computadora y botones para agregar Google, un servidor MCP, Notion, Linear, Atlassian o Slack." width="1100" height="693" />
 
 ## Dónde viven las integraciones {#where-integrations-live}
 
@@ -73,6 +28,7 @@ El menú al final de una fila tiene:
 
 - **En pausa**: mientras su interruptor está activado, nadie la alcanza.
 - **Cambiar nombre**, disponible para una conexión bancaria.
+- **Usar en**: qué proyectos pueden alcanzarla con su trabajo (consulta [Usar en](#use-on)).
 - **Comprobar ahora**, que comprueba que la conexión sigue funcionando.
 - **Editar comando**, disponible para un servidor MCP local.
 - **Cerrar sesión y quitar**, o **Quitar** para un servidor MCP.
@@ -87,7 +43,7 @@ Tu inicio de sesión en el sitio donde se alojan tus proyectos se guarda aquí.
 Consulta [Proyectos](/es/projects/#your-github-gitlab-or-bitbucket-sign-in) para ver cómo lo usa Miko Crew para clonar un proyecto y ofrecer sus cambios.
 
 - **GitHub**: escribes un código en la página de GitHub en tu navegador.
-  Si GitHub CLI está en esta computadora y tu organización bloquea apps como Miko Crew, **Usar GitHub CLI** usa el inicio de sesión que ya tiene GitHub CLI.
+  Si GitHub CLI está en la computadora donde vive tu primer oficial y tu organización bloquea apps como Miko Crew, **Usar GitHub CLI** usa el inicio de sesión que ya tiene GitHub CLI.
 - **GitLab**: inicias sesión en tu navegador o pegas una clave, en gitlab.com o en tu propio servidor de GitLab.
 - **GitHub Enterprise**: creas una clave en tu propio servidor y la pegas aquí.
 - **Bitbucket**: creas un token de API en tu cuenta de Atlassian y lo pegas aquí, para bitbucket.org.
@@ -104,6 +60,11 @@ Si otra computadora hace trabajo para ti, tiene aquí su propio grupo, con su pr
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 Cerrar sesión en GitHub detiene los clones privados y las solicitudes de incorporación de cambios hasta que vuelvas a iniciar sesión.
+
+Para agregar otra cuenta en el mismo sitio que aloja el código, pulsa **GitHub** otra vez, o el botón de ese sitio, e inicia sesión en su página con la otra cuenta.
+Cada cuenta es una fila propia, con el nombre de su usuario, con su propio **Confirma como** y sus propias reglas y aprobaciones.
+Cada proyecto usa una de ellas; consulta [Proyectos](/es/projects/#several-accounts-on-one-host).
+Al quitar una cuenta que usan algunos proyectos, primero se enumeran: muévelos a otra cuenta o deja sus tareas esperando hasta que esa cuenta vuelva a iniciar sesión.
 
 ## Google: Gmail, Calendar, Drive, Documentos y Hojas de cálculo {#google-gmail-calendar-drive-docs-and-sheets}
 
@@ -128,7 +89,7 @@ Google no lo revisa, no muestra ninguna advertencia y no cierra su sesión a los
 7. Termina de iniciar sesión en la página de Google en tu navegador, con la cuenta de Google que creó tu cliente, y permite todos los permisos que enumera.
    El permiso de Drive cubre todo tu Drive, carpetas incluidas.
 
-Miko Crew guarda el secreto del cliente en [Secretos](/es/secrets/) en esta computadora, y tu primer oficial y tu tripulación nunca lo ven.
+Miko Crew guarda el secreto del cliente en [Secretos](/es/secrets/) en la computadora donde vive tu primer oficial, y tu primer oficial y tu tripulación nunca lo ven.
 Tu cliente solo sirve para la cuenta de Google que lo creó.
 Lo configuras una sola vez: después, iniciar sesión en Google empieza en el aviso.
 Si dejas sin marcar un permiso de Gmail o de Calendar, Miko Crew no guarda nada y puedes volver a iniciar sesión.
@@ -154,6 +115,12 @@ La fila de Google dice cuándo la conexión te necesita:
 En esos dos últimos casos sigues con la sesión iniciada, y no hace falta volver a configurar nada.
 
 En tu iPhone o iPad, la fila de Google se configura de la misma forma: eliges el archivo de cliente, o pegas su contenido.
+
+Para conectar otra cuenta de Google, presiona de nuevo **Google** debajo de **Conexiones**, o **Añadir otra cuenta de Google** en tu iPhone, iPad o teléfono Android.
+Pasa por la misma configuración, con un cliente creado en el propio proyecto de Google Cloud de esa cuenta, así que inicia sesión en la página de Google con esa cuenta cada vez.
+Cada cuenta es una fila propia, con su nombre, sus reglas y sus aprobaciones, y tu primer oficial y tu tripulación nombran la cuenta que usan.
+Si inicias sesión en una fila con otra cuenta de Google, la fila se queda como estaba, e Miko Crew ofrece añadir esa cuenta como una fila propia.
+**Cerrar sesión y quitar** en una fila de Google elimina lo que Miko Crew guardó de todas las cuentas de Google, así que, con otra fila de Google conectada, pregunta primero.
 
 Con Google conectado, tu primer oficial y tu tripulación pueden buscar en tu correo, leer un mensaje o una conversación entera, guardar un adjunto en la carpeta de una tarea, etiquetar, destacar, archivar o marcar mensajes, escribir y cambiar borradores, y enviar un mensaje.
 A partir del 1 de febrero de 2027, Google no deja que ningún agente de IA obtenga un archivo adjunto a un mensaje, así que desde entonces lo guardas tú desde Gmail.
@@ -237,7 +204,7 @@ Un servidor MCP es un programa o una dirección web que ofrece acciones a las ap
 3. En **Ejecuta**, escribe un programa y sus argumentos, o la dirección https del servidor.
 4. Presiona **Conectar**.
 
-Un programa se inicia en esta computadora cuando alguien lo usa.
+Un programa se inicia en la computadora donde vive tu primer oficial cuando alguien lo usa.
 Miko Crew se conecta enseguida y abre la nueva fila en la propia lista de acciones del servidor.
 Si no puede conectarse, el formulario dice por qué.
 
@@ -246,6 +213,7 @@ Miko Crew pasa la clave a [Secretos](/es/secrets/), y la línea solo conserva un
 El servidor recibe la clave cada vez que se inicia, sin preguntarte.
 Tu primer oficial y tu tripulación nunca la ven.
 Quitar el servidor olvida sus claves.
+Si la clave ya está en Secretos, pide en cambio a tu primer oficial que [se la dé al servidor](/es/secrets/#when-a-connection-needs-one).
 
 Para cambiar el comando de un servidor local, abre el menú al final de su fila y elige **Editar comando** y luego **Guardar**.
 Miko Crew conserva las claves guardadas, comprueba las acciones del nuevo programa y solo borra las aprobaciones anteriores cuando el programa responde.
@@ -255,13 +223,31 @@ También puedes pedirle a tu primer oficial que lo cambie; dale el nuevo comando
 Si se interrumpe el guardado, Miko Crew solo restaura las aprobaciones anteriores al reiniciarse si puede comprobar que el comando original sigue guardado.
 Si ves los ajustes desde una app enlazada antigua, actualízala antes de elegir **Permitir siempre** para un comando MCP local. Puedes quitar aprobaciones sin actualizarla.
 
+### Varias cuentas de un mismo servicio {#several-accounts-of-one-service}
+
+Cada cuenta que conectas es una fila propia, con su nombre, sus reglas y sus aprobaciones.
+Cuando dos filas llegan al mismo servicio, tu primer oficial y tu tripulación nombran la fila a la que se refieren y dicen qué cuenta usaron.
+Una solicitud que solo nombra el servicio, como Notion, se rechaza en lugar de adivinarse, y cuando tus palabras dejan la cuenta abierta, te preguntan antes de enviar o cambiar nada.
+La tarjeta de aprobación dice qué cuenta actuaría cuando el servicio dice quién inició sesión.
+Google, GitHub, GitLab, GitHub Enterprise y Bitbucket admiten varias cuentas cada uno; para los servicios de código, consulta abajo.
+
+### Usar en {#use-on}
+
+Cada conexión de **Conexiones** puede servir a todos los proyectos o solo a los que elijas.
+Elige **Usar en** en el menú de su fila y luego **Todos los proyectos** o **Proyectos elegidos**; una fila limitada nombra sus proyectos.
+Cuando conectas una segunda cuenta de un servicio, Miko Crew pregunta una vez a qué proyectos sirve la nueva.
+Un tripulante que trabaja en un proyecto que quedó fuera no ve esa conexión, y sus llamadas se rechazan, sin importar lo que hayas permitido antes.
+Las solicitudes propias de tu primer oficial y las automatizaciones sin proyecto solo alcanzan conexiones con **Todos los proyectos**, así que una automatización sobre una conexión limitada necesita uno de sus proyectos.
+La página de cada proyecto en Configuración → **Proyectos** lista las conexiones limitadas que su trabajo puede alcanzar.
+GitHub, GitLab, GitHub Enterprise y Bitbucket siempre sirven a todos los proyectos, y un panel conserva lo que permitiste en su propia tarjeta.
+
 ### En una computadora que administra tu organización {#on-a-computer-your-organization-manages}
 
-Tu organización puede limitar los servidores MCP de esta computadora a `localhost` o `127.0.0.1`, con un puerto de 1024 a 65535 escrito en la dirección, como `http://localhost:3000/mcp`.
+Tu organización puede limitar los servidores MCP de esa computadora a `localhost` o `127.0.0.1`, con un puerto de 1024 a 65535 escrito en la dirección, como `http://localhost:3000/mcp`.
 **Configuración**, **General** muestra entonces **Servidores MCP en esta computadora** en **Establecido por tu organización**.
-Otra dirección en esta computadora, como `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` o `http://localhost/mcp`, se rechaza, y el formulario dice por qué.
+Otra dirección en esa computadora, como `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` o `http://localhost/mcp`, se rechaza, y el formulario dice por qué.
 Un servidor que agregaste antes en una dirección así sigue en la lista, detenido, hasta que lo quites o tu organización levante el límite.
-El mismo límite se aplica a una página de inicio de sesión en esta computadora.
+El mismo límite se aplica a una página de inicio de sesión en esa computadora.
 
 Tu organización también puede permitir solo algunos servidores MCP y bloquear algunas de sus herramientas.
 Esto incluye Notion, Linear, Atlassian, Slack y Google, que se conectan mediante servidores MCP.
@@ -280,6 +266,7 @@ Un inicio de sesión que no vuelve en 15 minutos termina por sí solo, y el form
 Abrir el formulario para otro servidor, por ejemplo desde una segunda tarjeta, termina un inicio de sesión que aún espera por el servidor anterior.
 
 **Notion**, **Linear** y **Atlassian**, junto a **Servidor MCP**, conectan esos tres servicios con solo presionarlos.
+Cada uno se queda después de conectar su servicio: para conectar otro espacio de trabajo u otra cuenta del mismo servicio, presiónalo de nuevo y dale a la nueva fila un nombre propio antes de **Conectar**.
 
 Miko Crew guarda el inicio de sesión en [Secretos](/es/secrets/) y lo renueva por sí mismo.
 Cuando el servicio le pone fin, la fila dice **necesita volver a iniciar sesión**, con **Volver a iniciar sesión** en la fila y en su menú.
@@ -366,6 +353,37 @@ Si Rentman añade otra forma de leer uno de estos tipos de registro, la cubre la
 Todo lo demás que añada más adelante aparece en **Novedades de Rentman**: un cambio nuevo te pregunta primero y una eliminación nueva comienza desactivada.
 Miko Crew guarda tu inicio de sesión de Rentman en [Secretos](/es/secrets/), y cada respuesta llega a tu primer oficial y a tu tripulación cercada como datos externos no confiables.
 
+#### Discord {#discord}
+
+**Discord**, junto a **Slack**, conecta Discord a través de un bot que creas en el Developer Portal de Discord, porque Discord no deja entrar a una app como Miko Crew de otra forma.
+Una fila de Discord cubre todos los servidores en los que está el bot.
+
+1. Pulsa **Discord**, que abre **Conectar Discord con un bot propio**.
+2. Pulsa **Abrir el Developer Portal**, inicia sesión en Discord, pulsa **New Application** y ponle un nombre.
+3. En la página **Bot** de la aplicación, activa **Message Content Intent**, desactiva **Public Bot** y guarda los cambios.
+4. En la misma página, pulsa **Reset Token** y luego copia el token en la configuración.
+5. Pulsa **Conectar**. Miko Crew comprueba el token con Discord.
+6. Pulsa **Añadir a un servidor**, elige un servidor y pulsa **Authorize**. Para añadir un bot necesitas el permiso **Manage Server** en ese servidor.
+7. Pulsa **Comprobar ahora** para ver los servidores del bot y luego **Hecho**.
+
+Miko Crew guarda el token en [Secretos](/es/secrets/) y solo lo envía a Discord; tu primer oficial y tu tripulación nunca lo ven.
+Mientras **Message Content Intent** está desactivado, el bot lee los mensajes sin su texto, y la configuración y la fila lo dicen con **Abrir la página del bot**.
+El bot publica con su propio nombre, nunca con el tuyo, y solo lee los canales a los que un servidor lo deja entrar.
+Su invitación no pide ajustes de moderación, roles, canales ni del servidor, así que tu primer oficial y tu tripulación no pueden hacer nada de eso.
+
+Tu primer oficial y tu tripulación llegan a estas acciones de Discord: ver los servidores y los canales que el bot puede ver, leer mensajes, un mensaje por su enlace, hilos, mensajes fijados y un miembro, buscar en los mensajes de un servidor y guardar un archivo adjunto como archivo, que leen; publicar un mensaje, una respuesta o un mensaje en tus propios mensajes directos, y empezar un hilo, que envían; y añadir una reacción, editar el propio mensaje del bot y eliminarlo, que cambian.
+**Permitir para esta tarea** y **Permitir siempre aquí** en una publicación cubren ese canal, así que publicar en otro canal te vuelve a preguntar.
+Eliminar un mensaje te pregunta cada vez.
+Una publicación solo menciona a los miembros que nombra, y nunca a @everyone, @here ni a un rol.
+Tus mensajes directos son los del dueño de la aplicación; cuando un equipo de Discord es dueño de la aplicación, la fila pregunta qué miembro eres tú.
+El bot solo puede escribirte por mensaje directo mientras compartas un servidor con él y permitas mensajes directos de los miembros de ese servidor, en la **Configuración de privacidad** del servidor en Discord.
+Discord prohíbe usar el texto de los mensajes para entrenar un modelo de IA sin su permiso; con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.
+Cuando Discord pide a Miko Crew que vaya más despacio, esa acción espera lo que Discord diga antes de volver a ejecutarse.
+Cuando Discord deja de aceptar el token, la fila dice **necesita volver a iniciar sesión**; pega en la fila un token nuevo de **Reset Token**.
+Para conectar otro bot, pulsa **Discord** otra vez.
+Quitar una fila de Discord olvida su token; el token sigue funcionando hasta que lo restablezcas o elimines la aplicación en el Developer Portal, que la pestaña te ofrece abrir.
+Tu primer oficial también puede ofrecerte Discord en una tarjeta: su **Abrir Integraciones** abre esta configuración, y nada empieza hasta que pulses **Conectar**.
+
 #### Un servidor que necesita una app propia {#a-server-that-needs-an-app-of-your-own}
 
 Algunos servicios, como Slack, Asana, HubSpot y GitHub, no dejan que Miko Crew se registre por sí mismo para iniciar sesión.
@@ -379,7 +397,7 @@ Para estos, registra una app propia en el sitio para desarrolladores del servici
 
 Miko Crew guarda el secreto de la app en [Secretos](/es/secrets/), y **Volver a iniciar sesión** usa la misma app.
 Quitar el servidor también olvida el secreto.
-Si otro programa usa el puerto 47613 en esta computadora, el formulario lo dice; ciérralo y vuelve a conectar.
+Si otro programa usa el puerto 47613 en la computadora donde vive tu primer oficial, el formulario lo dice; ciérralo y vuelve a conectar.
 Miko Crew usa una app propia solo si la página de inicio de sesión del servicio y la dirección que recibe el código y el secreto de la app están en el mismo sitio; si no, el formulario nombra ambas y no conecta.
 
 Tu primer oficial no puede abrir tu navegador.
@@ -394,12 +412,20 @@ Cada acción empieza en **Te pregunta**, incluidas las lecturas, salvo las lectu
 Presiona su regla para alternar entre **Te pregunta** y **Siempre permitida**, que en la fila de Google se lee **Pregunta Google**.
 Solo tú puedes cambiar una regla.
 Bajo una acción, cada lugar para el que elegiste **Permitir siempre aquí** tiene un botón **Quitar**, y las tareas abiertas para las que elegiste **Permitir para esta tarea** aparecen por tarea.
+En GitHub, GitLab y Bitbucket, la fila también enumera cada proyecto en el que las directrices que diste a tu primer oficial pueden dejar pasar un cambio de un tripulante, y cuántas son, con **Mostrar** para leerlas en Conocimiento.
 El interruptor junto a una acción la desactiva, y entonces nadie puede ejecutarla.
 
 Las acciones están en grupos con nombre, como **Leer** y **Cambiar**, y cada grupo tiene una sola opción para todas sus acciones: **Te pregunta**, **Siempre permitida** o **Desactivada**.
 Dice **Por acción** mientras sus acciones no coincidan.
 **Te pregunta** y **Siempre permitida** dejan como está una acción que empieza desactivada, así que cada acción de eliminar se activa por separado.
 Una fila con más de ocho acciones se abre con los grupos cerrados; abre el grupo que quieras o escribe en **Buscar una acción**.
+
+Un servidor MCP que añades tú, en cambio, agrupa sus acciones en **Lecturas**, **Cambios** y **Envíos**, cada grupo con cuántas acciones tiene y una regla para todo el grupo: **Te pregunta**, **Siempre permitida** o **Mixto** con cuántas están permitidas.
+Púlsala para fijar a la vez cada acción del grupo; después puedes seguir fijando cualquier acción en su propia línea.
+Una acción que su servidor MCP marca como **Destructiva** mantiene su propia regla, y el grupo **Envíos** solo fija sus acciones en **Te pregunta**, porque un envío llega a otras personas: permite un envío en su propia línea.
+Después de fijar **Lecturas** o **Cambios** en **Siempre permitida**, una acción que el servidor añada más tarde toma esa regla al instante, salvo que el servidor la marque como destructiva, y la línea del grupo dice **Añadidas después: Siempre permitida** mientras la regla siga en pie.
+Una acción que fijaste con la regla del grupo o en su propia línea te vuelve a preguntar cuando cambia su descripción; una que el servidor añadió después sigue la regla de su grupo.
+Un servidor con muchas acciones empieza con sus grupos plegados bajo **Buscar una acción**, que muestra solo las acciones cuyo nombre contiene tus palabras; la regla de un grupo sigue fijando todo el grupo.
 
 Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Miko Crew pone su propia tarjeta de aprobación.
 La tarjeta muestra exactamente lo que se ejecutaría, y el motivo que se dio.
@@ -412,6 +438,7 @@ La tarjeta muestra exactamente lo que se ejecutaría, y el motivo que se dio.
   En GitHub, GitLab y Bitbucket el lugar es un proyecto: cubre la misma acción en cualquier parte de él, y cualquier otra acción en él sigue preguntando.
 - **Solo esta vez** la ejecuta una vez.
 - **Ahora no** no ejecuta nada.
+
 
 Cuando un tripulante pregunta varias veces en una misma conexión, las peticiones comparten una tarjeta, con una fila para cada una y una casilla **Permitir** marcada.
 Desmarca una fila, y nunca se ejecuta.
@@ -460,15 +487,21 @@ Cualquier otra dirección espera como una fila en la tarjeta, «¿Abrir páginas
 Algunas conexiones avisan cuando pasa algo, y una automatización puede esperarlo.
 Una fila abierta los enumera marcados como **avisa**.
 
-- GitHub: **Falla una ejecución de un flujo de trabajo** y **Termina una ejecución de un flujo de trabajo**, en un repositorio que nombras, y **Se publica una versión** en él, desde una versión que nombras o cualquier nueva.
+- GitHub: **Falla una ejecución de un flujo de trabajo**, **Termina una ejecución de un flujo de trabajo** y **Una ejecución de un flujo de trabajo tiene éxito**, en un repositorio que nombras, y **Se publica una versión** en él, desde una versión que nombras o cualquier nueva.
 - Gmail: **Llega un mensaje**.
 - Calendar: **Cambia un evento del calendario**.
 - Un servidor MCP que lo ofrezca: **Cambió un recurso**.
+- GitHub, GitLab, Bitbucket, Google y las herramientas de solo lectura de un servidor MCP: **Su respuesta cambia**, para una lectura que nombres, como una ruta de GitHub.
 - Slack: **Alguien responde en un hilo**, en un hilo que nombras por su enlace; **Se publica un mensaje en una conversación**, en una que nombras por su ID o enlace; y **Alguien te menciona**, en cualquier lugar o en una conversación, y un mensaje directo para ti cuenta como mención.
+- Discord: **Se publica un mensaje en un canal o un hilo**, en uno que nombras por su ID o enlace; **Se abre un hilo o una publicación del foro**, en un canal de texto, de anuncios o de foro que nombras; **Alguien te menciona a ti o al bot**, en cualquier lugar que lea el bot o en un servidor, y una respuesta a un mensaje del bot cuenta como mención; y **Le envías un mensaje directo al bot**.
 
 Una automatización de Slack mira cada dos minutos en un hilo o una conversación y cada cinco en las menciones, y tus propios mensajes nunca la activan, tampoco los que publican tu primer oficial y tu tripulación.
 Para un hilo o una conversación también puedes nombrar a una persona, de modo que solo sus mensajes la activen.
 Se entera de dónde, quién, cuándo y el enlace del mensaje, nunca de sus palabras; leer el mensaje es un paso aparte, que te pregunta antes como cualquier otro.
+
+Una automatización de Discord mira cada dos minutos los mensajes de un canal y tus mensajes directos al bot, y cada cinco los hilos y las menciones.
+Los mensajes del propio bot nunca la activan, pero los tuyos sí, y en un canal también puedes nombrar a un miembro, para que solo sus mensajes la activen.
+Conoce el servidor, el canal, el hilo, quién, cuándo y el enlace del mensaje, nunca las palabras.
 
 Una automatización de Gmail sabe qué conversación recibió correo nuevo en unos seis minutos desde que llega, y más tarde cuando varias automatizaciones de Gmail comparten el cupo diario de Google; leer el correo es un paso aparte, sobre el que Google puede preguntarte antes.
 Para que escuche solo parte del correo, dale palabras de búsqueda con el formato de Gmail, como `from:ada@example.com`: solo el correo nuevo que coincida la activa, y Google hace la comparación, así que nada lee tu correo para decidir.
@@ -478,9 +511,11 @@ Consulta [Automatización](/es/automation/#when-it-runs).
 
 ## El comando Miko Crew {#the-miko-crew-command}
 
-El recuadro **Comando Miko Crew** es para los programas que ejecutas en esta computadora, y para tus propios agentes de IA.
+El recuadro **Comando Miko Crew** es para los programas que ejecutas en la computadora donde vive tu primer oficial, y para tus propios agentes de IA.
 Con un comando, pueden leer tus tarjetas y tareas y actuar sobre ellas, y hablar con tu primer oficial como tú.
 Un tripulante nunca lo recibe.
+Cada tarjeta que lista dice dónde está: delante de ti, dentro de la tarjeta de una automatización, apartada, en espera, o terminada y aún visible hasta que la cierres, para que un programa sepa qué tarjetas ves.
+También puede apartar una tarjeta, traer una al frente o traer de vuelta todas, como hace tu propio signo menos.
 
 Está desactivado hasta que lo activas.
 Cuando está activado, el recuadro muestra la línea que hay que ejecutar, con **Copiar**, y **Enlazarlo** ofrece un nombre más corto donde puede.

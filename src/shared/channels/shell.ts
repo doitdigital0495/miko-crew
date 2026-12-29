@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { callAskSchema, sharedCallSchema } from "../callShare";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -12,11 +13,12 @@ import { offeredKeySchema } from "../keyboardOffer";
 import { keymapSnapshotSchema, panelCommandsSchema, savedKeymapSchema } from "../keymap";
 import { keyReminderChangeSchema, keyRemindersSchema } from "../keyReminders";
 import { OPEN_EXTERNAL_HREF_MAX } from "../linkify";
-import { keptDraftSchema, lentDraftSchema } from "../overlayDraft";
+import { keptDraftSchema, lentDraftSchema, mainDraftSchema } from "../overlayDraft";
 import { resetAnswerSchema } from "../reset";
 import { browserMenuPickSchema } from "../taskBrowser";
 import {
   micAccessSchema,
+  recognizerFailureSchema,
   recognizerPlaceSchema,
   voiceClipSchema,
   voiceStatusSchema,
@@ -109,6 +111,12 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "miko:app:start-details": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.enum(["copy", "report"])]),
     response: z.boolean(),
   },
   // Restart it, on that notice over a command that runs and does not answer
@@ -224,6 +232,14 @@ export const shellChannels = {
     request: z.tuple([]),
     response: keptDraftSchema,
   },
+  // Words a window could not take because words were typed in its box as they came back - the
+  // overlay's hand-back or kept words it asked for - go back to be kept, so neither is lost.
+  "miko:composer:keep": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([mainDraftSchema]),
+    response: okSchema,
+  },
   // The window answers the overlay's ask for its unsent message (`miko:composer:lend-ask`).
   "miko:composer:lent": {
     effect: "change",
@@ -264,6 +280,29 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([z.array(overlayBoxSchema)]),
+    response: okSchema,
+  },
+  // One call in every page of this program (docs/live-voice/one-call-in-every-page.md): the call
+  // another page holds now, if one does.
+  "miko:call:shared": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: sharedCallSchema.nullable(),
+  },
+  // The page holding a call tells how it stands, or that it holds none any more.
+  "miko:call:share": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([sharedCallSchema.nullable()]),
+    response: okSchema,
+  },
+  // A page that does not hold the call asks the one that does: mute, hold open, end, its card;
+  // the holder passes a voice move or browser hand-off on to the page naming its card.
+  "miko:call:ask": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([callAskSchema]),
     response: okSchema,
   },
   // The panels' commands the window has now (docs/keyboard.md, "A panel's
@@ -468,11 +507,26 @@ export const shellChannels = {
     request: z.tuple([]),
     response: okSchema,
   },
-  // One recording as 16 kHz mono PCM, held in memory only (D-13), and its words.
+  // One recording as 16 kHz mono PCM, held in memory only (D-13), and its
+  // words, or the typed reason it has none that the window words itself.
   "miko:voice:transcribe": {
     effect: "change",
     surface: "host",
     request: z.tuple([voiceClipSchema]),
-    response: z.object({ text: z.string() }),
+    response: z.union([
+      z.object({ text: z.string() }),
+      z.object({ failure: recognizerFailureSchema }),
+    ]),
+  },
+  // A failure of the window's own recognizer, for the voice log
+  // (AppPaths.voiceLogPath): its request and the speech library's error,
+  // never audio or words heard.
+  "miko:voice:window-failure": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([
+      z.object({ request: z.enum(["warm-up", "transcription"]), message: z.string().max(4000) }),
+    ]),
+    response: okSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

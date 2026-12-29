@@ -1,13 +1,6 @@
 import { spawn } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  realpathSync,
-  renameSync,
-  rmSync,
-} from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { mkdir, rename, rm } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 import type { Writable } from "node:stream";
 import { type BuildIdentity, buildIdentitySchema } from "@shared/buildIdentity";
@@ -267,10 +260,10 @@ async function build(
   const { dataDir, commit, log, signal } = options;
   const run = options.run ?? defaultRun;
   const builds = join(dataDir, SOURCE_DIR);
-  mkdirSync(builds, { recursive: true, mode: 0o700 });
+  await mkdir(builds, { recursive: true, mode: 0o700 });
   const partial = join(builds, `.${commit}.partial`);
-  rmSync(partial, { recursive: true, force: true });
-  mkdirSync(partial, { mode: 0o700 });
+  await rm(partial, { recursive: true, force: true });
+  await mkdir(partial, { mode: 0o700 });
   const failed = (step: SourceBuildStep, detail?: string): SourceBuilt => {
     rmSync(partial, { recursive: true, force: true });
     // i18n-exempt: a log line, never shown
@@ -318,8 +311,8 @@ async function build(
     return failed("install");
   }
   writePrivate(join(partial, SOURCE_BUILD_FILE), `${JSON.stringify({ version: 1, commit })}\n`);
-  rmSync(dir, { recursive: true, force: true });
-  renameSync(partial, dir);
+  await rm(dir, { recursive: true, force: true });
+  await rename(partial, dir);
   return null;
 }
 

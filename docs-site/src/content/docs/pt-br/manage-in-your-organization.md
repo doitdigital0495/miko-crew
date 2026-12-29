@@ -1,77 +1,4 @@
 ---
-source:
-  start:
-    "1d6f0ce589e3c883"
-  "#what-you-can-turn-off":
-    "c3cc2222332dcdb9"
-  "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
-  "#ask-the-person-before-another-device-drives-a-computer":
-    "c59de2616818d099"
-  "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
-  "#the-reviewers-rules":
-    "e5a1fb566fedc593"
-  "#run-your-organizations-hooks":
-    "f5f489c91234926a"
-  "#allow-only-some-mcp-servers":
-    "39591e9727aa6f41"
-  "#the-addresses-of-miko-crews-own-mcp-connections":
-    "b17270c1c624fc47"
-  "#mcp-servers-on-this-computer":
-    "0257b4e18a2e4e5c"
-  "#turn-off-skills-and-the-persons-own-resources":
-    "dbbbbe90fcbffbe4"
-  "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
-  "#keep-sign-ins-to-your-organizations-accounts":
-    "e0c30b9396bd948f"
-  "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "a0aaea66f52a6074"
-  "#download-the-samples":
-    "08f91a2323145966"
-  "#where-the-policy-lives":
-    "8a49d09f80b59470"
-  "#on-a-mac":
-    "645ff194b2de3ae1"
-  "#on-windows":
-    "a46e9f8ca7b2fde6"
-  "#on-linux-or-as-a-file-on-any-computer":
-    "eaa7155044bb5e4b"
-  "#the-strictest-value-wins":
-    "1318ffac50392861"
-  "#serve-the-policy-from-your-own-address":
-    "ee0604c45b0b09a0"
-  "#what-the-address-answers":
-    "4d92d93e26ab946a"
-  "#how-each-computer-reads-it":
-    "db14075d1d9f97cd"
-  "#what-people-see-on-a-managed-computer":
-    "c2d41335ce563c33"
-  "#what-the-keys-leave-out":
-    "7b93e2dbb48e464c"
-  "#send-usage-errors-and-an-audit-log-to-your-collector":
-    "49739d0076834062"
-  "#the-managed-settings-file":
-    "295633f80b4121ad"
-  "#keep-the-collectors-token-out-of-the-file":
-    "93e8f3e6a9ef470d"
-  "#what-arrives":
-    "929ea7fc3de68921"
-  "#the-audit-events":
-    "8abcad66d68bd04a"
-  "#forward-audit-events-to-your-siem":
-    "89c48ccf46b0e4fb"
-  "#notice-a-computer-that-stops-reporting":
-    "75b1c3455d39dc60"
-  "#what-the-audit-log-leaves-out":
-    "b8c39dcd133b423f"
-  "#miko-crew-is-its-own-harness":
-    "c06cfa972243a2f0"
-  "#carry-over-a-claude-code-or-codex-policy":
-    "f7f0e8d2b3d20afd"
-  "#what-claude-code-and-antigravity-still-enforce":
-    "dba99cbbaee5bf9e"
 title: Gerenciar o Miko Crew na sua organização
 description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, limite os sites que o navegador da tripulação abre e as contas em que ele faz login, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, limite os servidores MCP que ela alcança, as habilidades que ela lê e de onde vêm os manuais e painéis dela, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
 ---
@@ -87,13 +14,16 @@ Cada ajuste é um interruptor: `true` desativa a parte dele, e `false`, ou deix�
 | Chave | O que `true` desativa |
 | --- | --- |
 | `disableBrowser` | O navegador da tripulação. Nenhuma tarefa abre uma página da web em um navegador próprio, e uma tarefa não tem a aba **Navegador**. Um navegador já aberto é fechado. |
-| `disableRemoteAccess` | Toda conexão vinda de outro dispositivo ou para ele. Celulares, tablets e outros computadores não conseguem parear nem se conectar, e o Tailscale integrado, as conexões por SSH, as cópias do imediato mantidas em outro computador e os avisos no celular param. Só a própria janela e a linha de comando deste computador alcançam o imediato dele. |
-| `disableDiagnostics` | O Diagnóstico. O Miko Crew não guarda nem envia Diagnóstico deste computador nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
+| `disableRemoteAccess` | Toda conexão vinda de outro dispositivo ou para ele. Celulares, tablets e outros computadores não conseguem parear nem se conectar, e o Tailscale integrado, as conexões por SSH, as cópias do imediato mantidas em outro computador e os avisos no celular param. Só a própria janela e a linha de comando do computador gerenciado alcançam o imediato dele. |
+| `disableDiagnostics` | O Diagnóstico. O Miko Crew não guarda nem envia Diagnóstico do computador gerenciado nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
+| `disableCardSharing` | Compartilhar cartões como link, o que o Miko Crew não oferece. |
 | `disableUsageConnection` | Os relatórios de uso próprios da pessoa. Nenhuma conexão de relatórios pode ser adicionada ou editada nos Ajustes, e uma já salva não envia nada, enquanto **Remover** continua disponível. Uma configuração de relatórios da empresa nos ajustes gerenciados do Claude Code não é essa conexão e continua enviando relatórios. |
+| `disableSecretsWithoutAsking` | **Sempre permitida** para segredos guardados. Ajustes → **Segredos** mostra a opção desativada, o cartão de um segredo não oferece **Sempre permitir**, e cada segredo em Sempre permitida volta a perguntar antes de cada uso. O ajuste continua salvo e volta a valer quando a política é retirada. |
 
 Cada computador lê a própria política.
 Quando uma tarefa roda em outro dos computadores da pessoa, ela segue a mais rígida das políticas dos dois computadores, então uma política no computador onde o imediato mora também vale para o trabalho que ele manda para outro lugar.
 O Diagnóstico e a conexão de relatórios de uso enviam só do computador onde o imediato mora, então `disableDiagnostics` e `disableUsageConnection` valem lá.
+Segredos também decide cada uso nesse computador, então `disableSecretsWithoutAsking` vale lá.
 
 Uma versão do Miko Crew que não conhece uma chave a lista nos Ajustes e não desativa nada por ela.
 
@@ -104,9 +34,9 @@ Em vez de desativar toda conexão remota, `allowRemoteAccess` lista os tipos que
 | Tipo | O que ele permite |
 | --- | --- |
 | `phones` | Celulares e tablets: parear com eles, a conexão deles, o Tailscale integrado para um celular longe do computador e os avisos no celular. |
-| `computer-windows` | A janela de outro computador controlando este imediato, e a janela deste computador controlando o de outro. |
+| `computer-windows` | A janela de outro computador controlando o imediato do computador gerenciado, e a janela do computador gerenciado controlando o de outro. |
 | `work-computers` | Outros computadores que rodam trabalho: parear com eles por um link, um comando ou o endereço deles, encontrar computadores por perto, o Tailscale integrado, as cópias do imediato mantidas lá, e assumir e mover o imediato. |
-| `this-computer-users` | Outra conta neste computador que roda trabalho. Ela se conecta pelo loopback do próprio computador, então este tipo sozinho não abre nada para a rede. |
+| `this-computer-users` | Outra conta no computador gerenciado que roda trabalho. Ela se conecta pelo loopback do próprio computador, então este tipo sozinho não abre nada para a rede. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -129,6 +59,7 @@ Em um computador cuja própria política o define como `true`, nenhum outro disp
 - uma janela em outro computador, ou um celular ou tablet, controlando o imediato que vive ali.
 
 A pessoa responde na janela do Miko Crew nesse computador, em uma notificação do sistema com **Permitir** e **Agora não**, ou, em um computador sem tela, com `work allow` e `work end` em um terminal.
+Para permitir que uma janela ou um telefone controle um imediato sem tela, execute `infinitary allow` em um terminal no computador do imediato.
 Um programa que a tripulação iniciou não pode responder.
 Uma permissão nomeia o dispositivo que pediu e dura 8 horas, a menos que a pessoa a encerre antes nos Ajustes ou com `work end`.
 Uma atualização pergunta toda vez, nomeando a versão que está ali e a versão para a qual mudaria.
@@ -149,6 +80,7 @@ Cada pessoa escolhe **Ações da tripulação** em Ajustes → **Geral**: o quan
 
 Ler arquivos, e editar dentro da própria cópia do projeto do tripulante, rodam em todos os modos.
 O modo vale para todo modelo que a tripulação usa, seja qual for o provedor que o executa.
+Em todos os modos, uma tarefa que entrega seu trabalho continua escrevendo no próprio projeto no GitHub sem cartão e sem revisão.
 
 Enquanto nenhum lugar define `allowedApprovalModes`, todos os modos são permitidos e **Acesso total** é o padrão.
 Quando um lugar a define, um modo continua permitido só quando todo lugar que a define lista esse modo.
@@ -204,6 +136,7 @@ Eles rodam antes dos hooks próprios de cada pessoa, em cada ação que cobrem, 
 ```
 
 Cada evento guarda grupos de hooks, e o `matcher` de cada grupo nomeia as ações que ele cobre em todo modelo, como `Bash` para comandos de shell ou `Edit|Write` para edições e arquivos novos.
+Todo tripulante chama as ferramentas do próprio Miko Crew, como seus relatórios e cartões, como comandos de shell como `infinitary-task-axi report`, então um hook de `Bash` também vê essas chamadas; um guarda que recusa comandos que não conhece precisa deixá-las passar, ou a tripulação não consegue relatar.
 O Miko Crew executa hooks `command` em `PreToolUse`, antes de uma ação, e em `PostToolUse`, depois dela; Ajustes lista um hook de qualquer outro evento ou tipo como não executado.
 Um hook responde como no Claude Code: antes de uma ação, o código de saída 2 ou `deny` a para, e `ask` a segura até o sim da pessoa; depois de uma ação, o código de saída 2 ou `block` faz o resultado dela falhar.
 Um hook que não consegue iniciar, ou que passa do seu `timeout` em segundos (60 quando omitido), para a ação, ou faz o resultado dela falhar depois.
@@ -274,12 +207,12 @@ Um login do Google sem o Drive alcança só o Gmail e o Calendar, e a linha dele
 
 ### Servidores MCP neste computador {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp` definido como `true` limita um servidor MCP neste computador a um endereço escrito com `localhost` ou `127.0.0.1` e uma porta de 1024 a 65535, como `http://localhost:3000/mcp`.
-Qualquer outra forma de escrever um endereço neste computador é recusada antes de qualquer conexão: `[::1]`, outro endereço `127.`, `0.0.0.0`, outro nome para este computador, um endereço sem porta e uma porta abaixo de 1024.
+`restrictLoopbackMcp` definido como `true` limita um servidor MCP no computador gerenciado a um endereço escrito com `localhost` ou `127.0.0.1` e uma porta de 1024 a 65535, como `http://localhost:3000/mcp`.
+Qualquer outra forma de escrever um endereço nesse computador é recusada antes de qualquer conexão: `[::1]`, outro endereço `127.`, `0.0.0.0`, outro nome para esse computador, um endereço sem porta e uma porta abaixo de 1024.
 Um servidor adicionado antes em um endereço assim continua listado com **Remover**, mas não inicia, e um que já está rodando para, até a pessoa removê-lo ou a chave sair.
-Uma página de login neste computador que um servidor indica segue a mesma regra.
+Uma página de login nesse computador que um servidor indica segue a mesma regra.
 Um servidor que o Miko Crew inicia como programa não é alcançado por um endereço, então esta chave não mexe nele; `allowedMcpServers` o limita.
-As escutas do próprio Miko Crew neste computador, como aquela para onde um login volta, não são servidores MCP e continuam como estão.
+As escutas do próprio Miko Crew nesse computador, como aquela para onde um login volta, não são servidores MCP e continuam como estão.
 
 ## Desative as habilidades e os recursos próprios da pessoa {#turn-off-skills-and-the-persons-own-resources}
 
@@ -330,7 +263,7 @@ Um endereço com uma consulta, ou um endereço `file:`, aparece nos Ajustes como
 As listas julgam as páginas e os quadros que o navegador abre, como a lista do Chrome faz: uma imagem ou um script que uma página carrega de um endereço bloqueado continua carregando.
 Quando vários lugares definem uma lista de bloqueio, todo endereço que qualquer um deles lista fica bloqueado.
 Quando vários lugares definem uma lista de permitidos, só continuam permitidos os endereços que todos eles listam, então escreva as mesmas entradas em cada um.
-Uma lista de permitidos também impede o navegador de abrir as próprias páginas deste computador, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
+Uma lista de permitidos também impede o navegador de abrir as próprias páginas do computador gerenciado, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
 O Chrome costuma ser configurado com uma `URLBlocklist` de `*` e exceções em `URLAllowlist`; aqui um endereço que uma lista de bloqueio nomeia continua bloqueado, então coloque essas exceções só em `browserAllowedUrls` e deixe `*` fora de `browserBlockedUrls`.
 Um lugar que não pode ser lido desativa o navegador da tripulação.
 
@@ -452,6 +385,10 @@ Quando mais de um lugar define uma chave, o valor mais rígido vence: uma parte 
 Um lugar que define uma chave como `false` nunca reativa o que outro lugar desativou, então a única forma de suspender um ajuste é excluí-lo de todos os lugares que o definem.
 Para `allowedApprovalModes`, um modo continua permitido só quando todo lugar que define a chave o lista, `autoReview` soma as regras de todos os lugares, e `hooks` soma os hooks de todos os lugares.
 
+Em um Mac, uma chave que um perfil para o computador todo e um perfil para uma conta definem ao mesmo tempo é a única exceção.
+O macOS mantém só o valor do computador para essa conta, mesmo que seja menos rígido, e não soma nenhuma lista, então o Miko Crew nunca vê o valor da conta.
+Coloque o valor mais rígido no perfil do computador; uma chave que só o perfil da conta define continua valendo para essa conta.
+
 Um lugar que contém uma política mas não pode ser lido por inteiro, como um arquivo que não é JSON válido ou um valor do tipo errado, conta como desativando todas as partes e permite só **Perguntar antes**.
 Os Ajustes o mostram, para você ver qual lugar corrigir.
 
@@ -507,6 +444,7 @@ Para implantar em etapas, dê a cada grupo de computadores um perfil ou arquivo 
 Ajustes → **Geral** mostra **Definido pela sua organização**, só em um computador que você gerencia, com uma linha para cada chave que você define e o lugar de onde ela vem.
 Nada ali pode ser alterado no app.
 Um lugar que não pode ser lido, e chaves ou valores que esta versão não conhece, ganham cada um uma linha própria.
+A linha de um lugar que não pode ser lido também diz por quê, como nenhuma resposta em 10 segundos ou uma chave cujo valor é do tipo errado, e desde quando.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Miko Crew e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Miko Crew e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />
@@ -515,9 +453,12 @@ Um lugar que não pode ser lido, e chaves ou valores que esta versão não conhe
   Os logins em sites guardados de antes continuam listados nos Ajustes, com **Remover** ainda disponível.
 - Com o acesso remoto desativado, Ajustes → **Dispositivos** diz que sua organização o desativou e não oferece nenhuma forma de parear.
   Os dispositivos pareados continuam listados e se conectam de novo quando a política é suspensa, sem parear outra vez.
-  O iPhone ou iPad da pessoa mostra este computador como fora de alcance.
+  O iPhone ou iPad da pessoa mostra o computador gerenciado como fora de alcance.
+  A primeira abertura oferece só **Este computador** como lugar onde o imediato mora, com a linha da sua organização abaixo (veja [Primeira abertura](/pt-br/first-launch/#on-a-computer-your-organization-manages)).
 - Com só alguns tipos de conexão remota permitidos, Ajustes → **Dispositivos** mostra os tipos que sua organização permite e oferece adicionar só esses.
   O interruptor **Pode controlar seu imediato** ou **Pode aceitar trabalho** de um computador pareado aparece desativado quando o tipo dele fica de fora, com sua organização como motivo.
+  A primeira abertura oferece só as escolhas que esses tipos deixam abertas: **Este computador** sempre, e **Outro computador** e **Um que já está rodando** só quando `computer-windows` é permitido.
+  A linha sobre mudar o imediato depois só aparece quando `work-computers` é permitido.
 - Com o Diagnóstico desativado, a linha dele em Ajustes → **Geral** mostra **Desativado**, com o lugar que o define, no lugar do interruptor.
 - Com os relatórios de uso desativados, a linha deles em Ajustes → **Inteligência** mostra **Desativado** do mesmo jeito, e oferece só **Remover** para uma conexão já salva.
 - Com uma permissão exigida, a linha dela nomeia a regra, e cada permissão em vigor aparece listada com **Encerrar todas as permissões** ao lado.
@@ -772,6 +713,11 @@ Um modelo em qualquer um deles responde a duas políticas, a desta página e a d
   Uma ação que o Claude Code retém para uma pessoa só roda depois do sim da pessoa em um cartão.
   Quando sua política do Claude Code força o modo automático, o próprio revisor do Claude decide cada ação, com suas regras `autoReview` passadas a ele como a configuração `autoMode` dele, e o revisor do Miko Crew não é consultado também, então duas revisões nunca se somam.
   Ajustes → **Geral** mostra uma política do Claude Code que desativa a opção de ignorar permissões, e diz em qual modo os tripulantes do Claude trabalham.
+  Quando o sandbox dele não deixa nenhum comando sair (`allowUnsandboxedCommands` como `false`), os comandos de um tripulante não chegam ao Miko Crew, então um tripulante do Claude roda os comandos próprios do Miko Crew pela ferramenta `mcp__mikocrew__app_command` do Miko Crew, e todo outro comando continua no sandbox.
+  O Miko Crew executa esses comandos no próprio processo, fora do sandbox, como faz para cada tripulante, então as regras de rede e de arquivos do sandbox não os limitam: o navegador da tripulação abre páginas dentro dos [próprios limites dele](#limit-what-the-crews-browser-opens), as integrações chegam aos serviços delas, e o Miko Crew lê os arquivos que um comando nomeia, como o corpo de um cartão.
+  Ali o Miko Crew recusa cada comando que o faria iniciar um programa fora do sandbox.
+  Um hook vê essas chamadas pelo nome dessa ferramenta, e o Miko Crew verifica cada uma como verifica uma ação em qualquer outro modelo, já que o revisor do Claude deixa as ferramentas próprias do Miko Crew com o Miko Crew.
+  Quando sua política também aceita só as próprias regras de permissão (`allowManagedPermissionRulesOnly`), o revisor do Claude decide essas chamadas também, e o revisor do Miko Crew não é consultado.
 - O **Antigravity** roda o próprio loop de agente sob a conta Google da pessoa e os termos do Google.
   Ele pergunta ao Miko Crew antes de cada ação, e o Miko Crew responde a cada uma pela mesma verificação de todos os outros modelos, com o próprio revisor em **Revisão automática**.
   Uma ação que o Antigravity recusa por conta própria continua recusada.

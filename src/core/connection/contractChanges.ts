@@ -59,6 +59,20 @@ const CHANGE_FILE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md$/;
 const LAST_TYPED = { major: 10, minor: 1 } as const;
 
 /**
+ * Upstream changes this build does not offer: each opens to a paired view what
+ * Miko Crew did only at the first mate's own computer (docs/fork-brand.md). No
+ * hello or welcome lists them, so no view shows their controls; their channels
+ * keep `reach` "home". A fixed list: only the captain's decision, as a code
+ * change, takes a name off it.
+ */
+export const HELD_CONTRACT_CHANGES: readonly string[] = [
+  "admin-steps",
+  "home-settings",
+  "home-update-check",
+  "move-from-a-view",
+];
+
+/**
  * Reads a folder's file names, refusing one the rule does not allow: no
  * major file or more than one, or a file not named in lowercase words
  * joined by hyphens, starting with a letter.
@@ -76,7 +90,10 @@ export function readContractChanges(files: readonly string[]): ContractChanges {
     );
   return {
     major: Number(MAJOR_FILE.exec(majors[0] as string)?.[1]),
-    names: files.filter((file) => !MAJOR_FILE.test(file)).map((file) => file.slice(0, -3)),
+    names: files
+      .filter((file) => !MAJOR_FILE.test(file))
+      .map((file) => file.slice(0, -3))
+      .filter((name) => !HELD_CONTRACT_CHANGES.includes(name)),
   };
 }
 
@@ -137,7 +154,8 @@ export function contractChange(
   name: string,
   changes: ContractChanges = CONTRACT_CHANGES,
 ): ContractChangeName {
-  if (!changes.names.includes(name))
+  // A held change still has its name, so what waits for it loads and stays waiting.
+  if (!changes.names.includes(name) && !HELD_CONTRACT_CHANGES.includes(name))
     throw new Error(
       `No contract change is named ${name}: add src/shared/contract-changes/${name}.md, or wait for a change that has a file (src/shared/contract-changes/README.md).`,
     );

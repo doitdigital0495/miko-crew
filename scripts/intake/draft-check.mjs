@@ -3,7 +3,8 @@
  * docs/outside-intake.md and scripts/triage-mark.mjs (INF-9438 part 2).
  *
  * docs/outside-intake.md stays the sole home of the crewmate line, the alpha
- * sentence and the thank-you templates; scripts/triage-mark.mjs stays the sole
+ * sentence, the thank-you templates, the reply to a bug the crew does not take and the words that end a reply turning
+ * an idea down; scripts/triage-mark.mjs stays the sole
  * home of the mark grammar and dispositions.
  */
 
@@ -11,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { ACCEPTED, PR_WELCOME } from "../intake-labels.mjs";
 import { DISPOSITIONS, readMark } from "../triage-mark.mjs";
 
 export const DEFAULT_PAGE_PATH = fileURLToPath(
@@ -50,10 +52,18 @@ function extractBlockquoteAfter(sectionText, marker) {
 }
 
 /**
- * Reads the crewmate line, alpha sentence and thank-you templates directly from
- * docs/outside-intake.md so the page remains their single home.
+ * Reads the crewmate line, alpha sentence, thank-you templates and a turned-down idea's invitation
+ * directly from docs/outside-intake.md so the page remains their single home.
  */
 export function readMethodTemplates(pagePath = DEFAULT_PAGE_PATH) {
+  // The posting job asks once for each item it reads, and the page does not change under a process.
+  if (pagePath === DEFAULT_PAGE_PATH) return (defaultTemplates ??= templatesFrom(pagePath));
+  return templatesFrom(pagePath);
+}
+
+let defaultTemplates;
+
+function templatesFrom(pagePath) {
   const markdown = readFileSync(pagePath, "utf8");
   const sectionIdx = markdown.indexOf("### The thank-you send task");
   if (sectionIdx < 0) throw new Error("docs/outside-intake.md has no '### The thank-you send task' section");
@@ -81,12 +91,17 @@ export function readMethodTemplates(pagePath = DEFAULT_PAGE_PATH) {
     throw new Error("Could not read reproduced sentence from issue thank-you template");
   }
 
+  const rejectIdx = markdown.indexOf("### The reply that turns an idea down");
+  if (rejectIdx < 0) throw new Error("docs/outside-intake.md has no '### The reply that turns an idea down' section");
+  const [invitation] = extractBlockquoteAfter(markdown.slice(rejectIdx), "last, word for word:");
+
   return {
     crewmateLine,
     alphaSentence,
     issueTemplate,
     pullTemplate,
     releasedMark,
+    invitation,
   };
 }
 
@@ -118,6 +133,34 @@ export function renderThankYouBody({
   return body.replace(/ {2,}/g, " ").trim();
 }
 
+const NOT_REPRODUCED = "[The maintainer's crew has not reproduced it.]";
+const REPRODUCED_ON = "[The maintainer's crew reproduced it on version.]";
+/** A version as a reproduce step's result names it, such as "v0.8.14" or "main at 4f43d43f13f": one line with no markup. */
+const STEP_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9.+ -]{0,80}$/;
+
+/** The whole reply to a bug the crew does not take ("Which bugs the crew takes"), from the page's words. */
+export function renderBugWelcome({ author, reproducedOn, repo = DEFAULT_REPO, pagePath = DEFAULT_PAGE_PATH }) {
+  const markdown = readFileSync(pagePath, "utf8");
+  const at = markdown.indexOf("### Which bugs the crew takes");
+  if (at < 0) throw new Error("docs/outside-intake.md has no '### Which bugs the crew takes' section");
+  const [line, body, mark] = extractBlockquoteAfter(markdown.slice(at), "with one of the two bracketed sentences:");
+  if (!mark || !body.includes(NOT_REPRODUCED) || !body.includes(REPRODUCED_ON)) throw new Error("Unexpected shape of the pull-request-welcome reply in docs/outside-intake.md");
+  const said = body
+    .replace(reproducedOn ? NOT_REPRODUCED : REPRODUCED_ON, "")
+    .replace(NOT_REPRODUCED, NOT_REPRODUCED.slice(1, -1))
+    .replace(REPRODUCED_ON, `The maintainer's crew reproduced it on ${reproducedOn}.`)
+    .replace("@author", `@${author}`)
+    .replace(`github.com/${DEFAULT_REPO}/`, `github.com/${repo}/`)
+    .replace(/ {2,}/g, " ");
+  return `${line}\n\n${said}\n\n${mark.replace(/^`|`$/g, "")}`;
+}
+
+/**
+ * Whether a bug with these labels may still get that reply: never one that heard it, nor one the
+ * crew told its reporter it would fix.
+ */
+export const mayWelcomeBug = (labels) => !labels.some((name) => name === PR_WELCOME || name === ACCEPTED);
+
 /** Strips fenced code blocks and inline code spans so code examples do not trip prose checks. */
 function stripCode(text) {
   return text.replace(/```[\s\S]*?```/g, " ").replace(/`[^`\n]+`/g, " ");
@@ -137,6 +180,33 @@ function readStrategyText({ strategyFile, strategyRef = "main", cwd = process.cw
     throw new Error(
       `Could not read STRATEGY.md from ${strategyRef}: ${error instanceof Error ? error.message : String(error)}`,
     );
+  }
+}
+
+/** Pages every idea could link, so a link to one names no reason to welcome a pull request for this one. */
+const NAMES_NO_FIT = new Set(["CONTRIBUTING.md", "STRATEGY.md"]);
+
+/** The project's own files a draft links on `main`, as paths, without those that show no fit. */
+function linkedFiles(urls, repo) {
+  const prefix = `/${repo}/blob/main/`;
+  return urls.flatMap((url) => {
+    try {
+      const { origin, pathname } = new URL(url);
+      const path = origin === "https://github.com" && pathname.startsWith(prefix) ? decodeURIComponent(pathname.slice(prefix.length)) : "";
+      return path && !NAMES_NO_FIT.has(path) ? [path] : [];
+    } catch {
+      // A malformed address or escape names no file.
+      return [];
+    }
+  });
+}
+
+/** Whether `ref` holds a file at `path`; a folder is no file that says anything. */
+function holdsFile({ path, ref, cwd }) {
+  try {
+    return execFileSync("git", ["cat-file", "-t", `${ref}:${path}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === "blob";
+  } catch {
+    return false;
   }
 }
 
@@ -219,6 +289,10 @@ export function checkDraft({
   releaseUrl,
   reproducedOn,
   allowAnswerParagraph = false,
+  bug = false,
+  labels,
+  maintainerNamed = false,
+  stopped = false,
   repo = DEFAULT_REPO,
   docsOrigin = DEFAULT_DOCS_ORIGIN,
   pagePath = DEFAULT_PAGE_PATH,
@@ -325,7 +399,8 @@ export function checkDraft({
   }
 
   // 5. Links to project's own pages only
-  for (const url of extractUrls(normalized)) {
+  const urls = extractUrls(normalized);
+  for (const url of urls) {
     if (!isAllowedUrl(url, repo, docsOrigin)) {
       problems.push({
         check: "links",
@@ -421,7 +496,44 @@ export function checkDraft({
     }
   }
 
-  // 8. Quoted STRATEGY.md lines present verbatim on main
+  // 8. A bug's pull-request-welcome reply goes out with no click, so its words are the page's and it goes out once
+  if (bug && disposition === PR_WELCOME) {
+    const refuse = (message) => problems.push({ check: "bug-welcome", message });
+    if (!author) refuse("A bug's pull-request-welcome reply is checked with --author.");
+    else if (reproducedOn !== undefined && !STEP_VERSION_RE.test(reproducedOn)) refuse(`"${reproducedOn}" is not a version a reproduce step names.`);
+    else {
+      const expected = renderBugWelcome({ author: String(author).replace(/^@/, ""), reproducedOn, repo, pagePath });
+      const [line, body, mark] = expected.split("\n\n");
+      const said = normalized.split(/\n{2,}/).map((p) => p.trim());
+      // One paragraph before the mark answers a comment that says a shipped fix did not work.
+      const answered = allowAnswerParagraph && said.length === 4 && said[0] === line && said[1] === body && said[3] === mark;
+      if (normalized !== expected && !answered) refuse(`A bug's pull-request-welcome reply is word for word the page's. Expected: ${expected}`);
+    }
+    if (!labels) refuse("A bug's pull-request-welcome reply is checked against the issue's labels: pass --labels, empty for none.");
+    else if (!mayWelcomeBug(labels)) refuse(`The issue is labeled ${labels.filter((name) => !mayWelcomeBug([name])).join(" and ")}, so this bug never gets the reply (again).`);
+  }
+
+  // 9. An idea's pull-request-welcome reply names the line it fits (which 11 finds on main) or the file that already says it
+  if (!bug && disposition === PR_WELCOME && !maintainerNamed && extractStrategyQuotes(normalized).length === 0) {
+    const files = linkedFiles(urls, repo);
+    if (!files.some((path) => holdsFile({ path, ref: strategyRef, cwd }))) {
+      problems.push({
+        check: "idea-welcome",
+        message: files.length
+          ? `No file the reply links is on ${strategyRef}: ${files.join(", ")}.`
+          : "A pull request is welcome only for an idea that fits: quote the STRATEGY.md line it fits or link the file on main that already says what it puts right. Pass --bug for a bug, or --maintainer-named when the maintainer's own words name this issue as one that welcomes a pull request.",
+      });
+    }
+  }
+
+  // 10. A reply that turns an idea down can be wrong, so it asks its author what it missed
+  if (!bug && !stopped && itemKind !== "pull" && disposition === "declined" && !normalized.replace(/\s+/g, " ").includes(templates.invitation))
+    problems.push({
+      check: "idea-invitation",
+      message: `A reply that turns an idea down ends, before its mark, with: ${templates.invitation} Pass --bug for a bug, or --stopped when the maintainer stopped work the crew had promised.`,
+    });
+
+  // 11. Quoted STRATEGY.md lines present verbatim on main
   const quotes = extractStrategyQuotes(normalized, strategyQuotes);
   if (quotes.length > 0) {
     let strategyText;
@@ -470,6 +582,10 @@ function main() {
       "release-url": { type: "string" },
       "reproduced-on": { type: "string" },
       "allow-answer-paragraph": { type: "boolean", default: false },
+      bug: { type: "boolean", default: false },
+      labels: { type: "string" },
+      "maintainer-named": { type: "boolean", default: false },
+      stopped: { type: "boolean", default: false },
       repo: { type: "string", default: DEFAULT_REPO },
       "docs-origin": { type: "string", default: DEFAULT_DOCS_ORIGIN },
       page: { type: "string", default: DEFAULT_PAGE_PATH },
@@ -485,6 +601,9 @@ function main() {
       [
         "Usage: node scripts/intake/draft-check.mjs [--file PATH] --author LOGIN [--item-kind issue|pull]",
         "       [--no-mark] [--prerelease true|false] [--thank-you --release TAG --release-url URL [--reproduced-on TAG] [--allow-answer-paragraph]]",
+        "       [--bug --labels \"needs triage,bug\" [--reproduced-on VERSION] [--allow-answer-paragraph]] for a reply to a bug",
+        "       [--maintainer-named] for an idea's pr-welcome reply the maintainer's own words asked for",
+        "       [--stopped] for the declined reply to work the maintainer stopped",
         "Reads the draft from --file or stdin and prints JSON { ok, disposition, problems }. Exits 1 when any check fails.",
       ].join("\n"),
     );
@@ -512,6 +631,10 @@ function main() {
     releaseUrl: values["release-url"],
     reproducedOn: values["reproduced-on"],
     allowAnswerParagraph: values["allow-answer-paragraph"],
+    bug: values.bug,
+    maintainerNamed: values["maintainer-named"],
+    stopped: values.stopped,
+    labels: values.labels?.split(",").map((name) => name.trim()).filter(Boolean),
     repo: values.repo,
     docsOrigin: values["docs-origin"],
     pagePath: values.page,

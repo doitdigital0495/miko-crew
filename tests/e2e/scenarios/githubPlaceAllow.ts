@@ -1,13 +1,14 @@
 import { INTEGRATIONS_COMMAND } from "../../../src/core/integrations";
 import { WRITE_ANSWERED_LEAD } from "../../../src/core/orchestrator/deliveryWakes";
 import { browserShellMessages } from "../browserScript";
+import { STUB_OPEN_ISSUE } from "../githubStub";
 import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 
 /** One named GitHub action a crewmate calls, and the words of its input that tell it from the others. */
 export type GitHubCall = {
-  action: "create_issue" | "delete_comment";
-  method: "POST" | "DELETE";
+  action: "create_issue" | "delete_comment" | "get_issue";
+  method: "GET" | "POST" | "DELETE";
   path: string;
   body?: string;
   own: string;
@@ -32,8 +33,17 @@ export function deleteComment(project: string, comment: number): GitHubCall {
   return { action: "delete_comment", method: "DELETE", path, own: path };
 }
 
+export function getIssue(project: string, issue: number): GitHubCall {
+  const path = `${project}/issues/${issue}`;
+  return { action: "get_issue", method: "GET", path, own: path };
+}
+
 /** The call as the integrations command takes it. */
-export function inputOf({ method, path, body }: GitHubCall): object {
+export function inputOf({
+  method,
+  path,
+  body,
+}: GitHubCall): Pick<GitHubCall, "method" | "path" | "body"> {
   return { method, path, ...(body === undefined ? {} : { body }) };
 }
 
@@ -133,6 +143,19 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
     };
 }
 
+/**
+ * The crew's mode on an integration call (INF-8232's plan, part 6,
+ * `integration-crew-mode.spec.ts`): a crewmate reads one issue on GitHub,
+ * then files one, each through the integrations command.
+ */
+export const GITHUB_MODE_MARKER =
+  "read the open meter issue, then file the meter readings through GitHub";
+export const GITHUB_MODE_REASON = "File the meter readings you asked for in meterlab.";
+export const GITHUB_MODE_CALLS = [
+  getIssue(LAB, STUB_OPEN_ISSUE),
+  createIssue(LAB, "Meter readings"),
+] as const;
+
 export const githubPlaceAllow = githubWrites(
   GITHUB_PLACE_MARKER,
   GITHUB_PLACE_REASON,
@@ -148,3 +171,57 @@ export const githubLaterCalls = githubWrites(
   GITHUB_LATER_REASON,
   GITHUB_LATER_CALLS,
 );
+export const githubCrewMode = githubWrites(
+  GITHUB_MODE_MARKER,
+  GITHUB_MODE_REASON,
+  GITHUB_MODE_CALLS,
+);
+
+/**
+ * The same write through the `github_write` tool (INF-8232's plan, part 6:
+ * "The same holds for github_write's kept writes"): a crewmate whose brief
+ * carries this marker files one issue with `github_write` and its reason,
+ * reports that it waits on the card it was given, and reports again once the
+ * captain's click is answered.
+ */
+export const GITHUB_TOOL_MODE_MARKER = "file the meter readings with the GitHub write tool";
+export const GITHUB_TOOL_MODE_REPORT = "The GitHub write tool answered.";
+export const githubToolCrewMode: Scenario =
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
+    const [, write] = GITHUB_MODE_CALLS;
+    const { user, results, tail } = sinceLastUser(body);
+    if (calledTool(tail, "report")) return { text: "Waiting for the captain." };
+    if (!calledTool(body, "github_write"))
+      return {
+        calls: [
+          {
+            name: "github_write",
+            args: { ...inputOf(write), method: "POST", reason: GITHUB_MODE_REASON },
+          },
+        ],
+      };
+    if (user.includes(WRITE_ANSWERED_LEAD))
+      return { calls: [{ name: "report", args: { text: GITHUB_TOOL_MODE_REPORT } }] };
+    const ask = /approval card for ask (ia[a-f0-9]+)/.exec(results.join("\n"))?.[1];
+    return {
+      calls: [
+        {
+          name: "report",
+          args: {
+            text: results.join("\n"),
+            summary: "The issue waits on the app's approval card.",
+            ...(ask
+              ? {
+                  waiting_on_captain: {
+                    reason: "Choose whether the issue may be filed",
+                    card_id: `integration-ask-${ask}`,
+                  },
+                }
+              : {}),
+          },
+        },
+      ],
+    };
+  };

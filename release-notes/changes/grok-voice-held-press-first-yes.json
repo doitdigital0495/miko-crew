@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "grok-voice-held-press-first-yes",
+      "reason": "Miko Crew holds spoken yeses off, so no spoken yes presses a button that waits for your click."
+    }
+  ]
+}

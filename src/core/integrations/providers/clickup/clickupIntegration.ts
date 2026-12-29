@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { CLICKUP_DATA_FENCE, CLICKUP_DATA_KEPT } from "@shared/clickup";
 import type { ForgeSignInState } from "@shared/forges";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { INTEGRATION_NAME_MAX } from "@shared/integrations";
 import type { BrokerInput } from "../../../secrets/brokers";
@@ -208,7 +209,11 @@ export function clickupIntegration(options: ClickUpIntegrationOptions): ClickUpI
       if (who?.status === 401 || who?.status === 403)
         throw new Error(m.integrationsClickUpErrorRejected());
       if (!who.ok)
-        throw new Error(m.integrationsClickUpErrorRequestFailed({ status: String(who.status) }));
+        throw new Error(
+          m.integrationsClickUpErrorRequestFailed({
+            status: formatNumber(who.status, { useGrouping: false }),
+          }),
+        );
       // i18n-exempt: internal broker audit reason
       const listed = await send(
         keyRef,
@@ -218,7 +223,11 @@ export function clickupIntegration(options: ClickUpIntegrationOptions): ClickUpI
       teams = listed.response;
       if (!teams) throw noAnswer(listed);
       if (!teams.ok)
-        throw new Error(m.integrationsClickUpErrorRequestFailed({ status: String(teams.status) }));
+        throw new Error(
+          m.integrationsClickUpErrorRequestFailed({
+            status: formatNumber(teams.status, { useGrouping: false }),
+          }),
+        );
     } catch (error) {
       await forget();
       throw error;
@@ -279,7 +288,7 @@ export function clickupIntegration(options: ClickUpIntegrationOptions): ClickUpI
 
   return {
     kind: "clickup",
-    many: true,
+    plainNames: true,
     fence: CLICKUP_DATA_FENCE,
     kept: CLICKUP_DATA_KEPT,
 

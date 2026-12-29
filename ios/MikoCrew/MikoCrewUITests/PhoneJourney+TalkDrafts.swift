@@ -110,7 +110,7 @@ extension PhoneJourney {
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20))
         XCTAssertEqual(app.staticTexts["connection-refusal"].label,
-                       "Your first mate still hears your messages. Buttons come back once Miko Crew on your computer is updated.")
+                       "Your first mate still hears your messages. Buttons come back once Miko Crew on Test Mac mini is updated.")
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
         picture("older-home-draft")
         // INF-4012 piece 2: a phone newer than the home's reach still sends its words, as one plain string.
@@ -128,12 +128,16 @@ extension PhoneJourney {
         // stands in for an updater with a newer version out, and Update asks first, naming the running work.
         _ = try await home("home-update", body: #"{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"offered","waitingFor":[],"stops":{"tasks":["Check the phone connection"],"jobs":0},"problem":null}"#)
         let updateLine = app.staticTexts["home-update-line"]
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Test Mac mini has 0.7.2-alpha.590 ready."),
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Version 0.7.2-alpha.590 is available, from Test Mac mini's own check every 4 hours."),
                                              object: updateLine, timeout: 20), .completed, app.debugDescription)
         let update = app.buttons["home-update"]
         XCTAssertEqual(update.label, "Update Test Mac mini")
         verifyPhoneComposerBounds(app: app)
         picture("home-update-offered")
+        try await homeUpdateChecks()
+        _ = try await home("home-update", body: #"{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"offered","waitingFor":[],"stops":{"tasks":["Check the phone connection"],"jobs":0},"problem":null}"#)
+        XCTAssertTrue(update.waitForPresence(timeout: 20), app.debugDescription)
         waitForSteadyTarget(update)
         tapOnPhone(update, repeatDiscarded: false)
         let confirmUpdate = app.buttons["home-update-confirm"].firstMatch
@@ -142,7 +146,8 @@ extension PhoneJourney {
         picture("home-update-confirm")
         waitForSteadyTarget(confirmUpdate)
         tapOnPhone(confirmUpdate, repeatDiscarded: false)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label BEGINSWITH %@", "Saving work on Test Mac mini."),
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Saving work on Test Mac mini. Waiting for 1 running task to finish what it is running."),
                                              object: updateLine, timeout: 20), .completed, app.debugDescription)
         let updateLater = app.buttons["home-update-later"]
         XCTAssertTrue(updateLater.waitForPresence(timeout: 10), app.debugDescription)

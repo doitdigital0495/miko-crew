@@ -1,0 +1,201 @@
+{
+
+  "ar": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "de": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "es": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "fr": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "ja": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "ko": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "pt-br": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "ru": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "vi": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "zh-hans": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  },
+
+  "zh-hant": {
+
+    "start": "adb87bda3fb81720",
+
+    "#on-a-mac": "528be53e1395767f",
+
+    "#on-linux": "8fc23465bd0d874a",
+
+    "#on-windows": "a0dc2581dbcad09b",
+
+    "#on-iphone-and-ipad": "476cedd0282384ea",
+
+    "#what-you-need": "d6255e0fa569bf02",
+
+    "#your-first-launch": "e454e7b1ea30e1c3"
+
+  }
+
+}

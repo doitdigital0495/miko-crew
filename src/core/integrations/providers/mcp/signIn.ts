@@ -22,7 +22,7 @@ import {
   McpAddressError,
   type McpResolver,
 } from "./guardedFetch";
-import { oneHost } from "./ownApp";
+import { oneHost, tokenHostToName } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -97,7 +97,12 @@ export async function signInToServer(options: {
   server: string;
   network: CustomNetworkMode;
   challenge: McpChallenge;
-  open: (page: string, to: SignInReturnTo) => Promise<void>;
+  /**
+   * Opens the page and says the port the browser comes back to, and, for
+   * the person's own app, the host its code and secret go to when it is
+   * not the page's.
+   */
+  open: (page: string, to: SignInReturnTo, tokenHost?: string) => Promise<void>;
   signal: AbortSignal;
   now: () => number;
   resolve?: McpResolver;
@@ -107,6 +112,8 @@ export async function signInToServer(options: {
   app?: McpOwnApp;
   /** The fixed port the person's own app returns to (`MCP_OWN_APP_PORT`). */
   appPort: number;
+  /** Tests only (`mcpIntegration`'s `splitTokenHosts`). */
+  splitTokenHosts?: boolean;
   /**
    * The scopes the person's own app declares, when the app was made from a
    * fixed list (Slack's manifest): the sign-in asks only for those the server
@@ -165,7 +172,11 @@ export async function signInToServer(options: {
   // The person approves their own app on the sign-in page's site, so its
   // code and secret go to no other: a server could otherwise have a real
   // service's app approved there while the trade for keys reaches its own.
-  if (app && !oneHost(metadata.authorization_endpoint, metadata.token_endpoint))
+  if (
+    app &&
+    options.splitTokenHosts !== true &&
+    !oneHost(metadata.authorization_endpoint, metadata.token_endpoint)
+  )
     throw new McpSignInError(
       m.integrationsMcpOwnAppOtherSite({
         name,
@@ -173,6 +184,9 @@ export async function signInToServer(options: {
         token: new URL(metadata.token_endpoint).host,
       }),
     );
+  const tokenHost = app
+    ? tokenHostToName(metadata.authorization_endpoint, metadata.token_endpoint)
+    : undefined;
   const named =
     options.challenge.scope ?? info.resourceMetadata?.scopes_supported?.join(" ") ?? undefined;
   const declared = options.declared;
@@ -236,7 +250,11 @@ export async function signInToServer(options: {
         ...(resource ? { resource } : {}),
       },
     );
-    await options.open(authorizationUrl.href, { port: loopback.port, ended: ended.signal });
+    await options.open(
+      authorizationUrl.href,
+      { port: loopback.port, ended: ended.signal },
+      tokenHost,
+    );
     const answer = await loopback.answered;
     const kept = app?.kept;
     const tokens = await exchangeAuthorization(info.authorizationServerUrl, {

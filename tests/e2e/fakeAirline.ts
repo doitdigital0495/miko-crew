@@ -30,7 +30,9 @@ export const BOOKING_REFERENCE = "AUR-7K2Q";
 export const SYNTHETIC_EMAIL = "sam@aurora.example";
 export const SYNTHETIC_PASSWORD = "aurora-synthetic-pass-7";
 export const SYNTHETIC_CARD = "0000 1111 2222 3333";
-export const SYNTHETIC_EXPIRY = "12/29";
+// Month 39 is no date: the journeys search saved files for this value, and a browser log's
+// own timestamp holds "12/29" on that day.
+export const SYNTHETIC_EXPIRY = "12/39";
 export const SYNTHETIC_CODE = "7406";
 
 export type FakeAirline = {
