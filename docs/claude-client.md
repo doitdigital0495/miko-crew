@@ -715,6 +715,7 @@ The client offers no way to shorten a conversation it holds, so the app writes t
 
 - The client lets go first, since it writes the last of its transcript as it exits.
 - The copy starts at the last `compact_boundary` line, with the earlier lines that line's `preservedMessages` names, which the client reads from where they stand.
+- The transcript is read in pieces, back from its end to that line and on from there, so one past the 2 GiB a single read can hold is cut like any other (`linePiecesBack`, `src/core/storage/lineScan.ts`).
 - Each line keeps its bytes but for the session id,
   so uuids and the chain between them are the original's;
   a cut line changes only the text that goes,

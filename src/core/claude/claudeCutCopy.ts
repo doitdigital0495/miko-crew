@@ -1,3 +1,4 @@
+import type { FileHandle } from "node:fs/promises";
 import { isFramedInput } from "@shared/servedFrame";
 import {
   type AnsweredCall,
@@ -9,6 +10,7 @@ import {
   wholeFrom,
   worthCutting,
 } from "../session/lateTurnCut";
+import { linePieces, linePiecesBack, linesOf } from "../storage/lineScan";
 
 /**
  * The cut copy of a Claude client's transcript a late first mate turn goes on
@@ -41,20 +43,29 @@ const OWN_RECORDS = new Set([
   "last-prompt",
 ]);
 
-/** The copy of `transcript` under `to`, or undefined when a cut would take too little off. */
-export function cutCopyOf(transcript: Buffer, from: string, to: string): CutCopy | undefined {
-  const summary = transcript.lastIndexOf(BOUNDARY);
-  const start = summary < 0 ? 0 : transcript.lastIndexOf(0x0a, summary) + 1;
+/**
+ * The copy of the transcript open at `source` under `to`, or undefined when a
+ * cut would take too little off. It is read a piece at a time, and only the
+ * lines the copy keeps are held.
+ */
+export async function cutCopyOf(
+  source: FileHandle,
+  from: string,
+  to: string,
+): Promise<CutCopy | undefined> {
+  const summary = await lastSummary(source);
   const kept: { line: string; entry: Json }[] = [];
-  for (const line of linesOf(transcript.subarray(start))) {
-    const entry = parsed(line);
-    if (entry && !OWN_RECORDS.has(String(entry.type))) kept.push({ line, entry });
+  for await (const piece of linePieces(source, { from: summary ?? 0, unfinished: true })) {
+    for (const line of linesOf(piece.lines)) {
+      const entry = parsed(line);
+      if (entry && !OWN_RECORDS.has(String(entry.type))) kept.push({ line, entry });
+    }
   }
   const tally = newTally();
   const whole = wholeFrom(kept.flatMap(({ entry }, index) => (opensTurn(entry) ? [index] : [])));
   if (whole === undefined) return undefined;
   const calls = new Map<string, AnsweredCall>();
-  const lines = summary < 0 ? [] : preservedLines(transcript.subarray(0, start), kept[0]?.entry);
+  const lines = summary === undefined ? [] : await preservedLines(source, summary, kept[0]?.entry);
   for (const [index, { line, entry }] of kept.entries()) {
     collectCalls(entry, calls);
     const cut = index < whole ? cutEntry(entry, calls, tally) : undefined;
@@ -67,11 +78,13 @@ export function cutCopyOf(transcript: Buffer, from: string, to: string): CutCopy
   return { text, lines: lines.length };
 }
 
-function linesOf(bytes: Buffer): string[] {
-  return bytes
-    .toString("utf8")
-    .split("\n")
-    .filter((line) => line.length > 0);
+/** Where the line of the last summary starts, or undefined when the conversation has none. */
+async function lastSummary(source: FileHandle): Promise<number | undefined> {
+  for await (const { start, lines } of linePiecesBack(source, (await source.stat()).size)) {
+    const at = lines.lastIndexOf(BOUNDARY);
+    if (at >= 0) return start + lines.lastIndexOf(0x0a, at) + 1;
+  }
+  return undefined;
 }
 
 /** A torn last line, from a client stopped mid-write, is no entry and is left out. */
@@ -92,28 +105,42 @@ function record(value: unknown): Json | undefined {
  * the last messages it folded as they were, names them on the summary's own
  * line, and reads them from where they stand.
  */
-function preservedLines(before: Buffer, boundary: Json | undefined): string[] {
+async function preservedLines(
+  source: FileHandle,
+  summary: number,
+  boundary: Json | undefined,
+): Promise<string[]> {
   const preserved = record(record(boundary?.compactMetadata)?.preservedMessages);
-  const ids = new Set(
+  const missing = new Set(
     [preserved?.allUuids, preserved?.uuids].flatMap((list) => (Array.isArray(list) ? list : [])),
   );
-  const lines = new Map<number, string>();
-  for (const id of ids) {
-    const named = Buffer.from(`"uuid":"${id}"`);
-    // From the end: they are the last messages before the summary, after what can be many megabytes.
-    let at = before.lastIndexOf(named);
-    while (at >= 0) {
-      const start = before.lastIndexOf(0x0a, at) + 1;
-      const end = before.indexOf(0x0a, at);
-      const line = before.toString("utf8", start, end < 0 ? before.length : end);
-      if (parsed(line)?.uuid === id) {
-        lines.set(start, line);
-        break;
-      }
-      at = start === 0 ? -1 : before.lastIndexOf(named, start - 1);
+  const found = new Map<number, string>();
+  if (missing.size === 0) return [];
+  // From the end: they are the last messages before the summary, after what can be many megabytes.
+  for await (const { start, lines } of linePiecesBack(source, summary)) {
+    for (const id of missing) {
+      const line = lineOf(lines, id);
+      if (!line) continue;
+      found.set(start + line.start, line.text);
+      missing.delete(id);
     }
+    if (missing.size === 0) break;
   }
-  return [...lines].sort(([a], [b]) => a - b).map(([, line]) => line);
+  return [...found].sort(([a], [b]) => a - b).map(([, line]) => line);
+}
+
+/** The last of these lines that is the entry `id` names, not one that only mentions it. */
+function lineOf(lines: Buffer, id: unknown): { start: number; text: string } | undefined {
+  const named = Buffer.from(`"uuid":"${id}"`);
+  let at = lines.lastIndexOf(named);
+  while (at >= 0) {
+    const start = lines.lastIndexOf(0x0a, at) + 1;
+    const end = lines.indexOf(0x0a, at);
+    const text = lines.toString("utf8", start, end < 0 ? lines.length : end);
+    if (parsed(text)?.uuid === id) return { start, text };
+    at = start === 0 ? -1 : lines.lastIndexOf(named, start - 1);
+  }
+  return undefined;
 }
 
 function textBlocks(content: unknown): string[] {

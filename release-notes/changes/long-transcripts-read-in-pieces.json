@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "long-transcripts-read-in-pieces",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A very long conversation can be continued in a shorter copy again",
+      "body": "After a quiet hour, your first mate goes on in a shorter copy of its conversation to use less of your plan. Once the saved record passed about 2 GB that no longer happened, and each such turn read the whole conversation again. It now works whatever the record's size.",
+      "noPicture": "No screen changes: the shorter copy is made in the background.",
+      "noDocsSite": "No documented behavior changes; this restores how late turns already work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -224,6 +224,7 @@ S7c replaced the supervision session with the whose-turn rule in the host (`docs
 A report now reaches MAIN in its own words; there is no supervision session to observe.
 
 Reading cost: `ObserveService.read` reads files asynchronously, with one serialized read per session, so list and detail cannot race cache replacements.
+A file is read 1 MiB at a time and handed to its parser a line at a time (`linePieces`, `src/core/storage/lineScan.ts`), so a transcript past the 2 GiB one read can hold shows like any other.
 List reads use the same Pi and Claude parsers in summary mode: model, times and redacted errors retain their meaning without materializing or redacting unrelated conversation bodies.
 Only detail reads materialize turns; a full detail cache supplies subsequent list summaries too, and selecting a summary-only session upgrades its cache.
 Both parsers yield between batches of 64 Ki characters, letting input run during long reads rather than processing every file in one uninterrupted main-thread task.

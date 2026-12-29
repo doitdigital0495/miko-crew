@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { fenced } from "@shared/outsideData";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./outsideDataFiles";
+import { PIECE_BYTES } from "../storage/lineScan";
+import { ClearedFiles, type DueKind, dueRule, rewrite } from "./outsideDataFiles";
 
 // What this file checks ships switched off (`widerOutsideDeletion.ts`).
 vi.mock("../storage/widerOutsideDeletion", () => ({ WIDER_OUTSIDE_DELETION: true }));

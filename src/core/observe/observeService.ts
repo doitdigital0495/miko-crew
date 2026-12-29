@@ -1,4 +1,4 @@
-import { readFile, stat } from "node:fs/promises";
+import { open, stat } from "node:fs/promises";
 import { basename } from "node:path";
 import { setImmediate } from "node:timers/promises";
 import type { FmEvent } from "@shared/events";
@@ -17,7 +17,7 @@ import {
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import type { AppDatabase } from "../storage/db";
 import { DecisionStore, type RoutingDecision } from "../storage/decisionStore";
-import { linesOf } from "../storage/lineScan";
+import { linePieces, linesOf } from "../storage/lineScan";
 import { sessionDialectAt } from "../storage/sessionReader";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -27,7 +27,14 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import { claudeTranscript } from "./claudeTranscript";
 import { OBSERVE_DISABLED_MESSAGE } from "./gate";
 import { ObserveLiveBuffer } from "./liveBuffer";
-import { emptyParsedSession, type ParsedSession, sessionJsonl, userTurns } from "./transcript";
+import {
+  emptyParsedSession,
+  endTranscript,
+  type ParsedSession,
+  sessionJsonl,
+  type TranscriptParser,
+  userTurns,
+} from "./transcript";
 import {
   type CrewmateTranscriptResolver,
   type CrewmateTranscriptSource,
@@ -371,26 +378,10 @@ export class ObserveService {
       )
         return cached;
       this.transcriptParses += 1;
-      // As bytes, never `utf8`: read as text, a file fills the heap with twice its size.
-      const written = linesOf(await readFile(path));
       const backend = parser === "firstmate" ? (sessionDialectAt(path) ?? "pi") : parser;
       const lines =
-        backend === "claude"
-          ? claudeTranscript(written, summaryOnly)
-          : sessionJsonl(written, summaryOnly);
-      let work = 0;
-      let next = lines.next();
-      while (!next.done) {
-        work += next.value;
-        // Bound uninterrupted parser/redaction work, not the available history.
-        // Disk reads already use the filesystem pool; allow input between batches.
-        if (work >= 64 * 1024) {
-          await setImmediate();
-          work = 0;
-        }
-        next = lines.next();
-      }
-      const read = { parsed: next.value, readable: true, backend };
+        backend === "claude" ? claudeTranscript(summaryOnly) : sessionJsonl(summaryOnly);
+      const read = { parsed: await parseFile(path, lines), readable: true, backend };
       this.reads.set(id, { ...read, path, parser, summaryOnly, mtimeMs, ctimeMs, size, ino });
       return read;
     } catch {
@@ -444,6 +435,32 @@ export class ObserveService {
     if (!this.options.enabled) {
       throw new Error(OBSERVE_DISABLED_MESSAGE);
     }
+  }
+}
+
+/**
+ * Hand a session file to its parser, a piece at a time, whatever its size.
+ * The disk is read off the main thread, and the app's other work is let in
+ * between batches of lines: that bounds uninterrupted parsing and redaction,
+ * not the available history.
+ */
+async function parseFile(path: string, parser: TranscriptParser): Promise<ParsedSession> {
+  const file = await open(path);
+  try {
+    parser.next();
+    let work = 0;
+    for await (const piece of linePieces(file, { unfinished: true })) {
+      for (const line of linesOf(piece.lines)) {
+        parser.next(line);
+        work += line.length;
+        if (work < 64 * 1024) continue;
+        await setImmediate();
+        work = 0;
+      }
+    }
+    return endTranscript(parser);
+  } finally {
+    await file.close();
   }
 }
 
