@@ -3,9 +3,9 @@
 **Repo rule.**
 The Play workflow is reserved for the upstream repository.
 The fork never supplies a Play upload key.
-`fork-release.yml` builds an unsigned, non-debuggable R8 release APK on a hosted runner.
+After `go-back` proves the previous release can read the restored saved record, `fork-release.yml` builds an unsigned, non-debuggable R8 release APK on a hosted runner and starts the Android checks.
 `androidVersionCode` makes the Android version increase with the fork release version (`0.8.19-alpha.9001` is 8019001).
-The workflow checks native 16 KB alignment, runs the Android checks and exercises an in-place update on an emulator.
+The workflow checks native 16 KB alignment and exercises an in-place update on an emulator.
 The update job signs the unsigned release bytes and the version-1 debug test app with the same disposable certificate.
 It then joins the test home, installs the release APK over the first and checks that Home and Tasks still open without joining again.
 Dry-run bundles contain only the disposable-signed APK and cannot be published.
@@ -17,7 +17,7 @@ The home mirror verifies both before replacing the served file.
 
 ## Release runners
 
-The direct Linux jobs of `fork-release.yml` are `resolve`, `notes`, `android`, `android-update`, `android-sign`, `assemble` and `publish`.
+The direct Linux jobs of `fork-release.yml` are `resolve`, `notes`, `go-back`, `android`, `android-update`, `android-sign`, `assemble` and `publish`.
 Each runs on hosted Ubuntu.
 The workflow calls `linux-packages.yml` with `hosted: true`.
 It calls `windows.yml` with the same input unless `WINDOWS_CLEAN_RUNNER` is set, and only that variable enables `windows-update`.

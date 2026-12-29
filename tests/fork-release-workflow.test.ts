@@ -1372,9 +1372,10 @@ describe("the Android release app in a fork release", () => {
   const steps = jobs.android?.steps ?? [];
   const runs = (needle: string) => steps.filter((step) => step.run?.includes(needle));
 
-  it("builds the release app on hosted Ubuntu from the resolved commit, and the bundle waits for it and its checks", () => {
+  it("builds and checks the resolved release app on hosted Ubuntu only after the proof of going back", () => {
     expect(jobs.android?.["runs-on"]).toBe("ubuntu-24.04");
-    expect(jobs.android?.needs).toEqual(["resolve"]);
+    expect(jobs.android?.needs).toEqual(["resolve", "go-back"]);
+    expect(jobs["android-checks"]?.needs).toEqual(["resolve", "go-back"]);
     expect(steps[0]?.with?.ref).toBe(`\${{ needs.resolve.outputs.source_commit }}`);
     expect(jobs.assemble?.needs).toEqual(
       expect.arrayContaining(["android", "android-update", "android-checks"]),
