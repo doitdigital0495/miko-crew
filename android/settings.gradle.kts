@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "infinitary-android"
+rootProject.name = "miko-crew-android"
 include(":kit", ":app", ":benchmark")
