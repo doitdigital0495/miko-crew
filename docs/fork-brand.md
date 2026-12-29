@@ -132,6 +132,7 @@ After a merge, check that each is still off and still read where its behavior st
 - `widerApprovals` (`src/core/secrets/protected.ts`): a secret's allowance covers what its card names, on this home, and lasts no longer.
 - `reuseKeptApps` and `splitTokenHosts` (`mcpIntegrationOptions.ts`) and `X_OFFERED` (`src/shared/x.ts`): a kept app is not reused, and a sign-in split over two hosts, X's included, is refused.
 - `WIDER_OUTSIDE_DELETION` (`src/core/storage/widerOutsideDeletion.ts`): set-aside folders and copies left after a move are outside the deletion of outside content.
+  A conversation over 2 GiB is inside it, on the captain's decision; another text file that large is not.
 - `RESTING_PASS_HELD`,
   `WAIT_MOVES_HELD`,
   `LEFTOVER_REMOVAL_HELD`,

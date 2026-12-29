@@ -45,7 +45,11 @@ const TEXT_FILES = new Set([
   ...(WIDER_OUTSIDE_DELETION ? [".output"] : []),
 ]);
 
-/** The size a file read whole could not have: one this large was left as it was. */
+/**
+ * The size a file read whole could not have. A conversation is read in
+ * pieces whatever its size, on the captain's decision (INA-729); any other
+ * text file this large is left as it was, since one with due words is read whole.
+ */
 const WHOLE_READ_LIMIT = 2 ** 31;
 
 /** The Claude client's session id, as the app's copies are named (`SessionRecordStore`). */
@@ -339,7 +343,8 @@ async function readFor(
 ): Promise<DueFile | undefined> {
   const facts = await unlessGone(stat(file));
   if (!facts || (since !== undefined && facts.mtimeMs < since)) return undefined;
-  if (!WIDER_OUTSIDE_DELETION && facts.size >= WHOLE_READ_LIMIT) return undefined;
+  const inPieces = WIDER_OUTSIDE_DELETION || extname(file) === ".jsonl";
+  if (!inPieces && facts.size >= WHOLE_READ_LIMIT) return undefined;
   const source = await unlessGone(open(file));
   if (!source) return undefined;
   try {
