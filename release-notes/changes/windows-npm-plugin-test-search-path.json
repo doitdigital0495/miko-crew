@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "windows-npm-plugin-test-search-path",
+      "reason": "Internal: the Windows test for a computer without npm now sets the app's whole search path, so it passes on a machine that has Node installed; the app itself is unchanged."
+    }
+  ]
+}

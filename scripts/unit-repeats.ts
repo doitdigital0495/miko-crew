@@ -91,6 +91,8 @@ export const LINUX_SKIPS: Readonly<Record<string, string>> = {
   "src/core/claude/claudeLoginProbe.test.ts": "runs only when asked, on a real Claude sign-in",
   "src/core/claude/claudeModelProbe.test.ts": "runs only when asked, on a signed-in Claude",
   "src/core/claude/claudeTimedWait.live.test.ts": "runs only when asked, on a signed-in Claude",
+  "src/core/plugins/pluginSource.windows.integration.test.ts":
+    "runs only on Windows, as a step of its own in windows.yml's tests job",
   "src/main/host/chrome/chromeEngine.pointer.integration.test.ts":
     "needs a desktop with a window manager, which the check's runner has none of",
   "src/main/host/chrome/installedBrowserPolicy.integration.test.ts":
