@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "@shared/feed";
+import { browserShellMessages } from "./browserScript";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_USAGE, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { isTaskRequest, providerMessages, servedInstructions } from "./providerRequest";
@@ -68,7 +69,7 @@ test("a crewmate reads the last day's tasks through its commands, never the capt
   }
   // The reads' answer, as the crewmate's next request carries it back.
   const answer = crewmate
-    .flatMap((body) => providerMessages(body))
+    .flatMap((body) => browserShellMessages(providerMessages(body)).readings)
     .filter((message) => message.role === "tool")
     .map((message) => message.text)
     .find((text) => text.includes("matching:"));
