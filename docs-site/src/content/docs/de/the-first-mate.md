@@ -135,7 +135,7 @@ Drück **Anruf beenden** oder noch einmal ⌥⌘C, um aufzulegen; Esc beendet ni
 Wenn ein Anruf abbricht oder nicht starten kann, sagt eine Zeile unter dem Nachrichtenfeld, warum, mit einer Schaltfläche für den nächsten Schritt.
 Mit **Ausblenden** verschwindet die Zeile.
 Ist **Karten über anderen Apps zeigen** unter Einstellungen → Tastatur an, kannst du auch aus dem Nachrichtenfeld unter den Karten anrufen, sogar über einem Spiel im Vollbild. Dieser Anruf endet, wenn die Karten verschwinden. Ein Anruf aus dem Miko-Crew-Fenster geht weiter, und ein kleiner Chip oben am Bildschirm zeigt ihn, solange eine andere App vorne ist. Während eines Anrufs schaltet ⌃⇧M (Strg+Umschalt+M unter Windows) aus jeder App stumm und wieder laut.
-Die Apps für iPhone, iPad und Android rufen deinen ersten Offizier genauso an, über deinen Computer ([iPhone und iPad](/de/iphone-and-ipad/#talk-to-your-first-mate)).
+Die [Android-App](/de/iphone-and-ipad/) ruft deinen ersten Offizier genauso an, über deinen Computer.
 Was ein Anruf sendet und an wen, steht unter [Was deinen Computer verlässt](/de/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Auf einer Karte antworten {#answer-it-on-a-card}

@@ -80,6 +80,26 @@ export function portsOf(link: string, control: string): number[] {
   return [...new Set(ports)];
 }
 
+/**
+ * Whether a journey's result files say its test ran and none failed, and why not when they do not. Gradle exits 0 with
+ * `tests="0"` when its test runner loses the emulator mid-run, so its exit code alone cannot tell a pass from a run that
+ * tested nothing.
+ */
+export function judgeResults(files: readonly string[]): { passed: boolean; reason: string } {
+  if (files.length === 0) return { passed: false, reason: "Gradle wrote no result file, so no test ran" };
+  let ran = 0;
+  for (const xml of files) {
+    const root = /<testsuites\b[^>]*>/.exec(xml)?.[0];
+    const count = (name: string) => Number(new RegExp(`\\b${name}="(\\d+)"`).exec(root ?? "")?.[1]);
+    const [tests, failures, errors, skipped] = [count("tests"), count("failures"), count("errors"), count("skipped")] as [number, number, number, number];
+    if ([tests, failures, errors, skipped].some(Number.isNaN))
+      return { passed: false, reason: "A result file does not give its test counts" };
+    if (failures + errors > 0) return { passed: false, reason: `${failures + errors} test(s) failed in the result file` };
+    ran += tests - skipped;
+  }
+  return ran > 0 ? { passed: true, reason: "" } : { passed: false, reason: "The result files show no test ran" };
+}
+
 export function adb(...args: string[]) {
   const result = spawnSync("adb", args, { encoding: "utf8" });
   if (result.status !== 0) throw new Error(`adb ${args.join(" ")} failed: ${result.stderr || result.stdout}`);

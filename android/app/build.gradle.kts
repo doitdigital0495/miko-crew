@@ -116,8 +116,27 @@ val tailscaleLibrary = tasks.register<Exec>("tailscaleLibrary") {
         listOf(rootDir.resolve("../scripts/build-android-tailscale.sh").path, "--out", tailscaleLibs.path, "--sdk", sdk.get().asFile.path)
     })
 }
+abstract class RenderLauncherShortcuts : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val template: RegularFileProperty
+    @get:Input abstract val targetPackage: Property<String>
+    @get:OutputDirectory abstract val resources: DirectoryProperty
+
+    @TaskAction fun render() {
+        val file = resources.file("xml/shortcuts.xml").get().asFile
+        file.parentFile.mkdirs()
+        file.writeText(template.get().asFile.readText().replace("@APPLICATION_ID@", targetPackage.get()))
+    }
+}
+
 androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addStaticSourceDirectory(tailscaleLibs.path)
+    // Android parses a shortcut's Intent with system resources, not the app's package strings.
+    val shortcuts = tasks.register<RenderLauncherShortcuts>("render${variant.name.replaceFirstChar { it.uppercase() }}LauncherShortcuts") {
+        template.set(layout.projectDirectory.file("src/main/shortcuts.xml"))
+        targetPackage.set(variant.applicationId)
+    }
+    variant.sources.res?.addGeneratedSourceDirectory(shortcuts, RenderLauncherShortcuts::resources)
 }
 tasks.configureEach {
     if (name.startsWith("merge") && name.endsWith("JniLibFolders")) dependsOn(tailscaleLibrary)

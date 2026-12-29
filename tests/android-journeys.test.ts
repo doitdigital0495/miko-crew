@@ -1,7 +1,40 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type DeviceList, deviceLists } from "../scripts/android-adb-link.ts";
-import { failureLines, linkDrop, linkLines, runUnfinished } from "../scripts/android-journeys.ts";
+import {
+  failureLines,
+  judgeResults,
+  linkDrop,
+  linkLines,
+  runUnfinished,
+} from "../scripts/android-journeys.ts";
+
+const file = (tests: number, failures = 0, errors = 0, skipped = 0) =>
+  `<?xml version='1.0' encoding='UTF-8' ?>\n<testsuites tests="${tests}" failures="${failures}" errors="${errors}" skipped="${skipped}" time="0.000">\n</testsuites>`;
+
+describe("judgeResults", () => {
+  it("passes a result file whose test ran and did not fail", () => {
+    expect(judgeResults([file(1)])).toEqual({ passed: true, reason: "" });
+  });
+  it("fails when the runner lost the emulator and wrote no tests or no file", () => {
+    expect(judgeResults([file(0)])).toMatchObject({
+      passed: false,
+      reason: expect.stringContaining("no test ran"),
+    });
+    expect(judgeResults([])).toMatchObject({
+      passed: false,
+      reason: expect.stringContaining("no test ran"),
+    });
+  });
+  it("fails on a failure or error, and when every test was skipped", () => {
+    expect(judgeResults([file(1, 1)]).passed).toBe(false);
+    expect(judgeResults([file(1, 0, 1)]).passed).toBe(false);
+    expect(judgeResults([file(1, 0, 0, 1)]).passed).toBe(false);
+  });
+  it("fails on a file without counts", () => {
+    expect(judgeResults(["<testsuites/>"]).passed).toBe(false);
+  });
+});
 
 // The ask: a failed Android journey's words stay in its job's log after its reports' three-day artifact expires, since a
 // PanelsTabJourney failure could not be read back once its artifact had gone. The reports are real ones from the Android
