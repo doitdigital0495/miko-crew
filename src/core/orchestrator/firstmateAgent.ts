@@ -58,6 +58,7 @@ import {
   turnFailureReason,
   unreadSteerAsks,
 } from "./firstmateTurn";
+import { keepTurnDigest, releaseIfCloseThrows, servedAtClose } from "./firstmateTurnClose";
 import { isOutageRow } from "./outageRuns";
 
 export type { FirstmateTurn } from "./firstmateTurn";
@@ -72,7 +73,7 @@ import {
   type FirstmateThinkingLevel,
   keptMessageWords,
 } from "./seat";
-import { digestEntry, digestFor, keepDigest } from "./seatDigest";
+import { digestFor } from "./seatDigest";
 import { SourceFactsRead } from "./sourceFactsRead";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import { receiptOf, TakeBacks } from "./takeBack";
@@ -1473,23 +1474,22 @@ export class FirstmateAgent {
     // judged now. Its lane rows stay in flight and its messages open, so the
     // next boot reconciles it as it does a crash (docs/task-capture.md).
     (this.options.step ?? unstepped)("firstmate-turn-end", () => {
-      try {
-        if (this.disposed) this.running = false;
-        else
-          this.closeTurn(
-            session,
-            endedTurn(this.turn, threw, this.contextRecoveryAttempted),
-            inboxRows,
-          );
-      } catch (caught) {
-        // A close that throws never reaches its own release, and a first
-        // mate left busy reads nothing more from its lane.
-        console.warn("[firstmate] the turn could not be closed:", caught);
-        this.running = false;
-        this.options.broadcastEvent({ type: "firstmate_state", busy: false });
-      } finally {
-        this.options.supervisor.intake.firstmateTurnEnded(!this.disposed);
-      }
+      releaseIfCloseThrows(
+        () => {
+          if (this.disposed) this.running = false;
+          else
+            this.closeTurn(
+              session,
+              endedTurn(this.turn, threw, this.contextRecoveryAttempted),
+              inboxRows,
+            );
+        },
+        () => {
+          this.running = false;
+          this.options.broadcastEvent({ type: "firstmate_state", busy: false });
+        },
+      );
+      this.options.supervisor.intake.firstmateTurnEnded(!this.disposed);
     });
     this.ownTurns.turnClosed();
   }
@@ -1605,15 +1605,8 @@ export class FirstmateAgent {
     } catch (caught) {
       console.warn("[firstmate] ask capture failed at turn end:", caught);
     }
-    // Where the prompt landed is provenance only; the turn closes without it.
-    let served: ReturnType<ModelSession["servedState"]>;
-    try {
-      served = session.servedState();
-    } catch (caught) {
-      console.warn("[firstmate] the served record could not be read at turn end:", caught);
-    }
     const decision = this.decisions.finish({
-      served,
+      served: servedAtClose(session),
       outcome: failed ? "failed" : "clean",
       error: end.failure?.error,
       inbox: inboxRows && inboxRows.length > 0 ? (failed ? "released" : "acked") : "none",
@@ -1631,7 +1624,11 @@ export class FirstmateAgent {
     // A turn that read the captain's words answered the captain, whatever
     // else its batch carried.
     const trigger = this.heldWords().length > 0 ? "captain" : "operation";
-    this.recordDigest(failed);
+    keepTurnDigest(this.options.settings, this.seat.digestSeat, this.turn, {
+      at: this.now(),
+      asked: this.heldWords(),
+      failed,
+    });
     const recoverContext = end.failure?.recoverContext ?? false;
     if (!failed) this.contextRecoveryAttempted = false;
     if (recoverContext) {
@@ -1760,29 +1757,6 @@ export class FirstmateAgent {
     } catch (caught) {
       console.warn("[firstmate] the reply line could not be kept:", caught);
     }
-  }
-
-  /**
-   * One turn on the digest a seat move carries across (Q4 b,
-   * `seatDigest.ts`): who it answered, the captain's words, the tools it
-   * called and its closing words - capped, and never a turn's transcript.
-   */
-  private recordDigest(failed: boolean): void {
-    const seat = this.seat.digestSeat;
-    if (!seat) return;
-    const asked = this.heldWords();
-    keepDigest(
-      this.options.settings,
-      digestEntry({
-        seat: seat.identity,
-        at: this.now(),
-        trigger: asked.length > 0 ? "captain" : "operation",
-        asked,
-        tools: this.turn.tools,
-        ...(this.turn.closingText ? { said: this.turn.closingText } : {}),
-        failed,
-      }),
-    );
   }
 
   private async admitAfterCutOff(): Promise<void> {
