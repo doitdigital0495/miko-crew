@@ -24,8 +24,14 @@ A paired phone asks `miko:devices:push` (contract change `phone-push`) with its 
 | `key` | The phone's sealing key for this computer: 32 random bytes in base64url, for AES-256-GCM. |
 | `withdrawals` | Optional, `true` when the phone removes the notifications a withdrawal names ("Withdrawals" below, contract change `phone-push-withdraw`). The phone sends it only to a computer that lists that change, since an older computer refuses a registration with a field it does not know. |
 
-The phone gets its grant by asking the relay's `POST /v1/register` with its token, service and environment: the relay answers 202 and sends the grant to that push address as a background push, never in the answer, so only the phone that owns the address can hand it to a computer.
-The phone registers only when it holds no unexpired grant for its current push address and environment, when its grant nears its 30-day expiry, or when its computer answers that it did not keep the grant.
+The phone gets its grant by asking the relay's `POST /v1/register` with its token,
+service and environment:
+the relay answers 202 and sends the grant to that push address as a background push,
+never in the answer,
+so only the phone that owns the address can hand it to a computer.
+The phone registers only when it holds no unexpired grant for its current push address and environment,
+when its grant nears its 30-day expiry,
+or when its computer answers that it did not keep the grant.
 It hands the registration it holds on each welcome, which costs nothing.
 A phone that keeps several computers hands each the same token and grant but a key of its own, so no computer opens another's pushes; the phone tries each key it keeps and names the computer whose key opened a push (`docs/ios.md`, "Card pushes").
 It hands them directly only at each computer's own welcome; a computer the phone does not show learns a new grant or push address from the letter the phone leaves it at the relay ("Letters" below).
@@ -164,9 +170,17 @@ So only that computer and the phone can name the box or open its letter; the rel
 The sealed text is `{ "v": 1, "kind": "renew", "service", "token", "environment", "grant", "at" }` or `{ "v": 1, "kind": "stop", "at" }` (`phonePushLetterSchema`), where `at` is when the phone wrote it, in milliseconds, each letter later than the one before, and `service` is optional, a renew letter without it being Apple's, as in a registration.
 The phone writes a renew letter to every computer it keeps once a new grant arrives, and when it opens to each computer whose last letter it wrote under an older grant.
 It writes a stop letter to a computer it forgets, the last one included, before it lets go of that computer's key, and keeps it until the relay answers it.
-The phone posts `{ "token", "environment", "grant", "box", "sealed" }`, with `service` from an Android phone, to the relay's letter request beside `PHONE_PUSH_RELAY` (`/v1/letter`), which keeps the newest letter in each box and takes at most one write per box per second.
+The phone posts `{ "token", "environment", "grant", "box", "sealed" }`,
+with `service` from an Android phone,
+to the relay's letter request beside `PHONE_PUSH_RELAY` (`/v1/letter`),
+which keeps the newest letter in each box and takes at most one write per box per second.
 
-The computer posts `{ "box" }` to the relay's read request (`/v1/letter/read`, `phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for, at most once a day (`LETTER_READ_EVERY_MS`), at start and from an hourly pass, neither of which runs while the home is paused for a move, and once more right after the relay refuses that phone's grant with a 410 or a 403.
+The computer posts `{ "box" }` to the relay's read request (`/v1/letter/read`,
+`phoneLetterReadRelay`) for each phone it keeps a registration or a kept key for,
+at most once a day (`LETTER_READ_EVERY_MS`),
+at start and from an hourly pass,
+neither of which runs while the home is paused for a move,
+and once more right after the relay refuses that phone's grant with a 410 or a 403.
 The relay answers 200 with `{ "sealed" }`, or 204 for an empty box; a relay without letters answers 404, which means the same.
 Any other answer is one log line, and the box is read again at the next hourly pass.
 A letter that does not open with that phone's key, or names nothing the computer knows, is one log line and changes nothing.
@@ -184,7 +198,13 @@ The Android push contract is `phone-push-fcm`:
 
 - Its registration names `service: "fcm"`, its FCM registration token and `environment: "production"`; the computer refuses one with any other environment or a token outside FCM's form.
   It hands that registration only to a computer whose hello lists `phone-push-fcm`, since an older computer refuses a field it does not know; such a computer gets none, and the phone says it needs an update.
-- The relay checks the grant against the FCM token, and sends FCM HTTP v1's `messages:send` a data-only message whose data holds only the sealed text and a format number, `{ "sealed", "v": "1" }`: a card push at high priority and a withdrawal at normal priority, each kept for a day, since FCM drops a normal message with no time to live for a phone in Doze, and a grant at normal priority kept ten minutes.
+- The relay checks the grant against the FCM token,
+  and sends FCM HTTP v1's `messages:send` a data-only message whose data holds only the sealed text and a format number,
+  `{ "sealed", "v": "1" }`:
+  a card push at high priority and a withdrawal at normal priority,
+  each kept for a day,
+  since FCM drops a normal message with no time to live for a phone in Doze,
+  and a grant at normal priority kept ten minutes.
   FCM shows nothing of a data-only message itself: opening the sealed text and showing the card is the Android app's.
 - One fitted notice goes to every phone, each sealed under its own key, so it is sized for the larger of Apple's wrapping and FCM's data (`plainRoom`), each within 4,096 bytes; FCM's data, counted as its JSON, is the smaller.
 - Withdrawals go within a minute rather than 20 minutes apart ("Withdrawals" above).

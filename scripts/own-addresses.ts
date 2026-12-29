@@ -46,6 +46,7 @@ const EXCEPTIONS: readonly Exception[] = [
   ["packaging/app-store/app-review.config.json", "docs.getinfinitary.com", "disabled-upstream-tooling"],
   ["packaging/phone-release-archive.json", "infinitary-labs/infinitary", "disabled-upstream-tooling"],
   [".github/workflows/android-release.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
+  [".github/workflows/android.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store-preflight.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store-watch.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],
   [".github/workflows/app-store.yml", "infinitary-labs/infinitary-apps", "disabled-upstream-tooling"],

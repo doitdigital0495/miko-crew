@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "a5068cc8e3a43efa"
-  "#on-a-mac":
-    "528be53e1395767f"
-  "#on-linux":
-    "fde4398c6d62f791"
-  "#on-windows":
-    "225b8caebdb39382"
-  "#on-android":
-    "1c48a3f0687b7ddf"
-  "#what-you-need":
-    "d6255e0fa569bf02"
-  "#your-first-launch":
-    "d2ffca160c1f3265"
 title: 安裝
 description: 在 Mac、Linux、Windows 或 Android 上安裝 Miko Crew。
 ---

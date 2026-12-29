@@ -1,9 +1,4 @@
 ---
-source:
-  start:
-    "ca1089788d4b8eb8"
-  "#open-a-cards-files":
-    "fcf63280e13258b7"
 title: Miko Crew auf Android
 description: Installiere die Android-App aus der privaten Downloadquelle und verbinde sie mit deinem Computer.
 ---

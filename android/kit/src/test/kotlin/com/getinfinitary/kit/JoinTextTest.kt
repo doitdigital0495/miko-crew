@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * #2117: the in-app scanner read the App Store code Get the app shows as a damaged join link. Both kits read the same
+ * #2117: the in-app scanner must distinguish a download code from a damaged join link. Both kits read the same
  * list (the iPhone kit's `Fixtures/JoinTexts.json` and `JoinTextTests`), so both phones sort every text alike.
  */
 class JoinTextTest {
@@ -20,8 +20,8 @@ class JoinTextTest {
     }
 
     @Test
-    fun theCodeGetTheAppShowsIsTheAppsDownloadNotADamagedLink() {
-        assertEquals(JoinText.Download, JoinText.read("https://apps.apple.com/app/infinitary/id6838484382"))
+    fun theForkApkWithASlashIsStillADownload() {
+        assertEquals(JoinText.Download, JoinText.read(PhoneContract.androidDownloadPage + "/"))
     }
 
     /**

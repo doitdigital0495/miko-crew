@@ -248873,6 +248873,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تنزيل Miko Crew لنظام Android.`;
+      case "cs":
+        return `Stáhněte si Miko Crew pro Android.`;
       case "de":
         return `Miko Crew für Android herunterladen.`;
       case "es":
@@ -248883,6 +248885,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Android 用の Miko Crew をダウンロードします。`;
       case "ko":
         return `Android용 Miko Crew를 다운로드하세요.`;
+      case "pl":
+        return `Pobierz Miko Crew na Androida.`;
       case "pt-BR":
         return `Baixe o Miko Crew para Android.`;
       case "ru":
@@ -248905,7 +248909,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `امسح هذا الرمز بكاميرا هاتف Android لتنزيل Miko Crew.`;
       case "cs":
-        return `Naskenujte tento kód fotoaparátem telefonu a stáhněte si aplikaci Miko Crew z obchodu App Store.`;
+        return `Naskenujte tento kód fotoaparátem telefonu s Androidem a stáhněte si Miko Crew.`;
       case "de":
         return `Scanne diesen Code mit der Kamera deines Android-Smartphones, um Miko Crew herunterzuladen.`;
       case "es":
@@ -248917,7 +248921,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `Android 휴대전화 카메라로 이 코드를 스캔하여 Miko Crew를 다운로드하세요.`;
       case "pl":
-        return `Zeskanuj ten kod aparatem telefonu, aby pobrać Miko Crew z App Store.`;
+        return `Zeskanuj ten kod aparatem telefonu z Androidem, aby pobrać Miko Crew.`;
       case "pt-BR":
         return `Escaneie este código com a câmera do seu celular Android para baixar o Miko Crew.`;
       case "ru":
@@ -249325,7 +249329,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `امسح هذا الرمز لتنزيل Miko Crew لنظام Android`;
       case "cs":
-        return `Naskenujte tento kód fotoaparátem telefonu a otevřete aplikaci Miko Crew v obchodě App Store`;
+        return `Naskenujte tento kód a stáhněte si Miko Crew pro Android`;
       case "de":
         return `Diesen Code scannen, um Miko Crew für Android herunterzuladen`;
       case "es":
@@ -249337,7 +249341,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 코드를 스캔하여 Android용 Miko Crew 다운로드`;
       case "pl":
-        return `Zeskanuj ten kod aparatem telefonu, aby otworzyć Miko Crew w App Store`;
+        return `Zeskanuj ten kod, aby pobrać Miko Crew na Androida`;
       case "pt-BR":
         return `Escaneie este código para baixar o Miko Crew para Android`;
       case "ru":

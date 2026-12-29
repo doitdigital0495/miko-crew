@@ -5856,7 +5856,6 @@
     <string name="phoneSessionUpdateComputer">Chcete-li provádět změny, aktualizujte aplikaci Miko Crew na počítači %1$s.</string>
     <string name="phoneSessionUpdatePhone">Chcete-li provádět změny, aktualizujte aplikaci Miko Crew v tomto telefonu.</string>
     <string name="phoneSettingsAbout">O aplikaci</string>
-    <string name="phoneSettingsAppStore">Miko Crew v App Storu</string>
     <string name="phoneSettingsAppearance">Vzhled</string>
     <string name="phoneSettingsApprovalCode">Kód %1$s</string>
     <string name="phoneSettingsApprovalCodesDiffer">Pokud se kódy liší, zvolte tam „Teď ne“.</string>
@@ -9045,10 +9044,8 @@
     <string name="settingsDevicesPanelCopyCommand">Zkopírovat příkaz</string>
     <string name="settingsDevicesPanelCopyLink">Zkopírovat odkaz</string>
     <string name="settingsDevicesPanelLinkLabel">Nový odkaz</string>
-    <string name="settingsDevicesPanelPhoneAppScan">Naskenujte tento kód fotoaparátem telefonu a stáhněte si aplikaci Miko Crew z obchodu App Store.</string>
-    <string name="settingsDevicesPanelPhoneAppScanStores">Naskenujte kód fotoaparátem telefonu a stáhněte si aplikaci Miko Crew: z obchodu App Store pro iPhone nebo iPad, z Google Play pro telefon s Androidem.</string>
-    <string name="settingsDevicesPanelPhoneAppStore">Stáhněte si aplikaci Miko Crew pro iPhone a iPad z obchodu App Store.</string>
-    <string name="settingsDevicesPanelPhoneGooglePlay">Stáhněte si aplikaci Miko Crew pro telefony s Androidem z Google Play.</string>
+    <string name="settingsDevicesPanelPhoneAndroidDownload">Stáhněte si Miko Crew pro Android.</string>
+    <string name="settingsDevicesPanelPhoneAppScan">Naskenujte tento kód fotoaparátem telefonu s Androidem a stáhněte si Miko Crew.</string>
     <string name="settingsDevicesPanelPhoneHaveApp">Aplikaci už mám</string>
     <string name="settingsDevicesPanelPhoneHaveAppSay">Pokud už máte aplikaci Miko Crew v telefonu, stiskněte „Aplikaci už mám“.</string>
     <string name="settingsDevicesPanelPhoneLabel">Nový odkaz · telefon</string>
@@ -9060,9 +9057,8 @@
     <string name="settingsDevicesPanelUserCommandLogInWindows">Přihlaste se do Windows jako uživatel, pod kterým má práce běžet, nainstalujte tam Miko Crew a spusťte tento příkaz jednou v prostředí PowerShell.</string>
     <string name="settingsDevicesPanelUserCommandSwitchBack">Až ohlásí připojení, přepněte se zpět.</string>
     <string name="settingsDevicesPanelWorkOnly">Přidá počítač, který jen přijímá práci a nemůže ovládat vašeho prvního důstojníka.</string>
-    <string name="settingsDevicesPhoneAppCodeLabel">Naskenujte tento kód fotoaparátem telefonu a otevřete aplikaci Miko Crew v obchodě App Store</string>
+    <string name="settingsDevicesPhoneAppCodeLabel">Naskenujte tento kód a stáhněte si Miko Crew pro Android</string>
     <string name="settingsDevicesPhoneCodeLabel">Naskenujte tento kód v aplikaci Miko Crew na telefonu</string>
-    <string name="settingsDevicesPhonePlayCodeLabel">Naskenujte tento kód fotoaparátem telefonu a otevřete aplikaci Miko Crew v Google Play</string>
     <string name="settingsDevicesPreferredAddress">Upřednostňovaná adresa</string>
     <string name="settingsDevicesReachedTailscaleAs">spojeno přes Tailscale jako %1$s</string>
     <string name="settingsDevicesRemoveAway">Odebrat zařízení %1$s? Stav: %2$s.</string>

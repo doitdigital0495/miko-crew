@@ -1,9 +1,4 @@
 ---
-source:
-  start:
-    "ca1089788d4b8eb8"
-  "#open-a-cards-files":
-    "fcf63280e13258b7"
 title: Android의 Miko Crew
 description: 홈의 비공개 다운로드에서 Android 앱을 설치하고 컴퓨터에 연결하세요.
 ---

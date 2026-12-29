@@ -1,9 +1,4 @@
 ---
-source:
-  start:
-    "ca1089788d4b8eb8"
-  "#open-a-cards-files":
-    "fcf63280e13258b7"
 title: Android 版 Miko Crew
 description: 從主機的私人下載來源安裝 Android 應用程式，再連線到電腦。
 ---

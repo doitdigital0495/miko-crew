@@ -91,7 +91,9 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
   or Grok Voice at `openrouter.ai/api/alpha/realtime` with the OpenRouter account's key,
   which passes it on to xAI.
   It carries the person's speech, the card in front's title, words and choices, and the first mate's replies; nothing reaches any of them on a default install.
-  The home sends the paired Android phone's push address, relay grant and sealed card to its own tailnet relay, only while the phone asked for alerts and the Notifications switch is on (`docs/phone-push.md`).
+  The home sends the paired Android phone's push address,
+  relay grant and sealed card to its own tailnet relay,
+  only while the phone asked for alerts and the Notifications switch is on (`docs/phone-push.md`).
   While built-in Tailscale is turned on (off by default, INF-9620), each computer (Settings -> Devices, `infinitary-<computer>`) and phone (`docs/ios.md`) reaches Tailscale's coordination server, its relays (DERP), and its certificate authority for its own embedded Tailscale device, with Tailscale log upload compiled out (`ts_omit_logtail`).
   No other program's GitHub sign-in is ever read.
   A project kept on this Mac reaches no host.

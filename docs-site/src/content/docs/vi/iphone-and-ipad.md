@@ -1,9 +1,4 @@
 ---
-source:
-  start:
-    "ca1089788d4b8eb8"
-  "#open-a-cards-files":
-    "fcf63280e13258b7"
 title: Miko Crew trên Android
 description: Cài ứng dụng Android từ nguồn tải riêng và kết nối với máy tính.
 ---

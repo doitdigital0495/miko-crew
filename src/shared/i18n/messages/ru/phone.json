@@ -726,7 +726,6 @@
   "phoneSessionUpdateComputer": "Чтобы вносить изменения, обновите Miko Crew на компьютере {computer}.",
   "phoneSessionUpdatePhone": "Чтобы вносить изменения, обновите Miko Crew на этом телефоне.",
   "phoneSettingsAbout": "О программе",
-  "phoneSettingsAppStore": "Miko Crew в App Store",
   "phoneSettingsAppearance": "Оформление",
   "phoneSettingsApprovalCode": "Код {code}",
   "phoneSettingsApprovalCodesDiffer": "Если коды не совпадают, выберите там «Не сейчас».",

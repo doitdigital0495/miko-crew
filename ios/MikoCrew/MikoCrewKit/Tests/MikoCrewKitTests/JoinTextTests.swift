@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MikoCrewKit
 
-/// #2117: the in-app scanner read the App Store code Get the app shows as a damaged join link. Both kits read the same
+/// #2117: the in-app scanner must distinguish a download code from a damaged join link. Both kits read the same
 /// list (`Fixtures/JoinTexts.json`; the Android kit's `JoinTextTest`), so both phones sort every text alike.
 struct JoinTextTests {
     private struct Entry: Decodable { let text: String; let read: String; let `is`: String }
@@ -23,8 +23,8 @@ struct JoinTextTests {
         }
     }
 
-    @Test func theCodeGetTheAppShowsIsTheAppsDownloadNotADamagedLink() {
-        #expect(JoinText("https://apps.apple.com/app/infinitary/id6838484382") == .download)
+    @Test func theForkApkWithASlashIsStillADownload() {
+        #expect(JoinText(PhoneContract.androidDownloadPage + "/") == .download)
     }
 
     /// Formal verification, property test: every text JoinLink accepts reaches it, so the scanner and Paste its link

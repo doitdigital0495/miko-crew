@@ -58,6 +58,14 @@ describe("a class's raw instrumentation output", () => {
     expect(instrumentPassed(readInstrumentOutput(passing))).toBe(true);
   });
 
+  it("does not pass the fork proof when its only test is skipped", () => {
+    const skipped = capture.replace("INSTRUMENTATION_STATUS_CODE: -2", "INSTRUMENTATION_STATUS_CODE: -3");
+    const run = readInstrumentOutput(skipped);
+    expect(run.runFailure).toBeUndefined();
+    expect(run.tests.map((test) => test.code)).toEqual([-3]);
+    expect(instrumentPassed(run)).toBe(false);
+  });
+
   it("calls a run cut before its result unfinished, and its report holds the plugin's testRunFailed", () => {
     const cut = capture.slice(0, capture.indexOf("INSTRUMENTATION_STATUS: stack="));
     const run = readInstrumentOutput(cut);

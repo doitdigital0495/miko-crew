@@ -4869,7 +4869,6 @@
 "phoneSessionUpdateComputer" = "Chcete-li provádět změny, aktualizujte aplikaci Miko Crew na počítači %1$@.";
 "phoneSessionUpdatePhone" = "Chcete-li provádět změny, aktualizujte aplikaci Miko Crew v tomto telefonu.";
 "phoneSettingsAbout" = "O aplikaci";
-"phoneSettingsAppStore" = "Miko Crew v App Storu";
 "phoneSettingsAppearance" = "Vzhled";
 "phoneSettingsApprovalCode" = "Kód %1$@";
 "phoneSettingsApprovalCodesDiffer" = "Pokud se kódy liší, zvolte tam „Teď ne“.";
@@ -7494,10 +7493,8 @@
 "settingsDevicesPanelCopyCommand" = "Zkopírovat příkaz";
 "settingsDevicesPanelCopyLink" = "Zkopírovat odkaz";
 "settingsDevicesPanelLinkLabel" = "Nový odkaz";
-"settingsDevicesPanelPhoneAppScan" = "Naskenujte tento kód fotoaparátem telefonu a stáhněte si aplikaci Miko Crew z obchodu App Store.";
-"settingsDevicesPanelPhoneAppScanStores" = "Naskenujte kód fotoaparátem telefonu a stáhněte si aplikaci Miko Crew: z obchodu App Store pro iPhone nebo iPad, z Google Play pro telefon s Androidem.";
-"settingsDevicesPanelPhoneAppStore" = "Stáhněte si aplikaci Miko Crew pro iPhone a iPad z obchodu App Store.";
-"settingsDevicesPanelPhoneGooglePlay" = "Stáhněte si aplikaci Miko Crew pro telefony s Androidem z Google Play.";
+"settingsDevicesPanelPhoneAndroidDownload" = "Stáhněte si Miko Crew pro Android.";
+"settingsDevicesPanelPhoneAppScan" = "Naskenujte tento kód fotoaparátem telefonu s Androidem a stáhněte si Miko Crew.";
 "settingsDevicesPanelPhoneHaveApp" = "Aplikaci už mám";
 "settingsDevicesPanelPhoneHaveAppSay" = "Pokud už máte aplikaci Miko Crew v telefonu, stiskněte „Aplikaci už mám“.";
 "settingsDevicesPanelPhoneLabel" = "Nový odkaz · telefon";
@@ -7509,9 +7506,8 @@
 "settingsDevicesPanelUserCommandLogInWindows" = "Přihlaste se do Windows jako uživatel, pod kterým má práce běžet, nainstalujte tam Miko Crew a spusťte tento příkaz jednou v prostředí PowerShell.";
 "settingsDevicesPanelUserCommandSwitchBack" = "Až ohlásí připojení, přepněte se zpět.";
 "settingsDevicesPanelWorkOnly" = "Přidá počítač, který jen přijímá práci a nemůže ovládat vašeho prvního důstojníka.";
-"settingsDevicesPhoneAppCodeLabel" = "Naskenujte tento kód fotoaparátem telefonu a otevřete aplikaci Miko Crew v obchodě App Store";
+"settingsDevicesPhoneAppCodeLabel" = "Naskenujte tento kód a stáhněte si Miko Crew pro Android";
 "settingsDevicesPhoneCodeLabel" = "Naskenujte tento kód v aplikaci Miko Crew na telefonu";
-"settingsDevicesPhonePlayCodeLabel" = "Naskenujte tento kód fotoaparátem telefonu a otevřete aplikaci Miko Crew v Google Play";
 "settingsDevicesPreferredAddress" = "Upřednostňovaná adresa";
 "settingsDevicesReachedTailscaleAs" = "spojeno přes Tailscale jako %1$@";
 "settingsDevicesRemoveAway" = "Odebrat zařízení %1$@? Stav: %2$@.";

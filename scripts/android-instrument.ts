@@ -131,7 +131,7 @@ export function readInstrumentOutput(output: string): InstrumentRun {
 
 /** Whether a run passed: it finished, ran a test, and none of its tests errored or failed. */
 export const instrumentPassed = (run: InstrumentRun) =>
-  run.runFailure === undefined && run.tests.length > 0 && run.tests.every((test) => test.code !== -1 && test.code !== -2);
+  run.runFailure === undefined && run.tests.some((test) => test.code === 0) && run.tests.every((test) => test.code !== -1 && test.code !== -2);
 
 const xml = (text: string) =>
   text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!);

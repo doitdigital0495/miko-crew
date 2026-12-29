@@ -682,7 +682,6 @@
   "phoneSessionUpdateComputer": "Update Miko Crew on {computer} to make changes.",
   "phoneSessionUpdatePhone": "Update Miko Crew on this phone to make changes.",
   "phoneSettingsAbout": "About",
-  "phoneSettingsAppStore": "Miko Crew on the App Store",
   "phoneSettingsAppearance": "Appearance",
   "phoneSettingsApprovalCode": "Code {code}",
   "phoneSettingsApprovalCodesDiffer": "If the codes differ, choose Not now there.",
