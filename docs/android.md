@@ -1925,9 +1925,6 @@ It takes no time from the phone Macs, and Android jobs never go to their queues.
 `android/**` stays out of the desktop's branch check and `main`'s full check, as `ios/**` does.
 The swept batch runs the logic tests and pictures when a batch member changes `android/` or a phone generator; journeys stay on request.
 How a task requests it and how its journeys are chosen is `docs/testing.md`'s, "The Android check on request".
-For a no-secret hosted preflight, manually dispatch `android.yml` with `hosted_preflight` on.
-It verifies boot, installation and the installed app's Google Play services status before running the push journey against its local stand-in.
-The hosted runner does not join the tailnet or reach the real relay; only a phone on that network can prove real FCM delivery, withdrawal and notification after a relay restart.
 
 ## Releases on Google Play
 
@@ -2027,20 +2024,7 @@ Later APKs install over the new app and keep its join when their package and cer
 Settings → Devices and `infinitary link --phone` offer the same APK.
 The fork does not offer an iPhone join or an App Store link.
 
-**Repo rule.**
-The Play workflow is reserved for the upstream repository.
-The fork never supplies a Play upload key.
-`fork-release.yml` builds an unsigned, non-debuggable R8 release APK on a hosted runner.
-`androidVersionCode` makes the Android version increase with the fork release version (`0.8.19-alpha.9001` is 8019001).
-The workflow checks native 16 KB alignment, runs the Android checks and exercises an in-place update on an emulator.
-The update job signs the unsigned release bytes and the version-1 debug test app with the same disposable certificate.
-It then joins the test home, installs the release APK over the first and checks that Home and Tasks still open without joining again.
-Dry-run bundles contain only the disposable-signed APK and cannot be published.
-After the Android checks and update pass in a dry run, the release operator uses the dedicated offline signer on its unsigned artifact (`infra/android-signing/README.md`).
-The build from `main` accepts the result only when its certificate and ZIP payload match the expected release certificate and its own checked unsigned APK.
-The release workflow verifies the unsigned input digest, the signed output's package, version, certificate and non-debuggable flag, and that the unsigned build kept its R8 mapping.
-Assembly verifies the signed APK digest, then lists `miko-crew-<version>-android.apk` in the manifest and `SHA256SUMS`, outside the downloads archive.
-The home mirror verifies both before replacing the served file.
+See [Building and proving the fork’s APK](android/fork-releases.md) for the emulator preflight, signing and publication gates.
 
 The kit check `:kit:releaseBuildCheck` reads recorded saved facts through the kit as the release build's R8 renames it (`docs/android-build.md`, "The release build check").
 

@@ -11,7 +11,7 @@ import {
   languageProblems,
   readSiteLanguages,
   type SiteLanguages,
-  stamped,
+  sourceOf,
 } from "../scripts/docs-site-languages.ts";
 
 /**
@@ -135,8 +135,9 @@ describe("the docs site's languages check", () => {
       '<video src="/videos/join-your-computer.mp4" poster="/videos/join-your-computer.webp" controls preload="none" playsinline></video>';
     const english = `${site.english.get(name)}\n${video}\n`;
     const withVideo = (edit: (tag: string) => string) => ({
-      ...withPage(name, (text) => stamped(`${text}\n${edit(video)}\n`, english)),
+      ...withPage(name, (text) => `${text}\n${edit(video)}\n`),
       english: new Map(site.english).set(name, english),
+      recorded: new Map(site.recorded).set(`${language?.segment}/${name}`, sourceOf(english)),
     });
     const matchingVideo = withVideo((tag) => tag);
     expect(problemsOf(matchingVideo, name)).toEqual([]);

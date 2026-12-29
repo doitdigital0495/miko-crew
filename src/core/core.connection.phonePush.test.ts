@@ -23,10 +23,10 @@ import type { BrowserViewer } from "./browser/browserViews";
 import type { startConnection } from "./connection/connection";
 import { claimLink } from "./devices/dial";
 import { type Core, startCore } from "./index";
+import { letterBox, sealLetter } from "./phoneLetters";
 import type { Catalog, NoteEntry, ReleaseManifest } from "./releaseNotes/catalog";
 import { openDatabase } from "./storage/db";
 import { SettingsStore } from "./storage/settingsStore";
-import { letterBox, sealLetter } from "./phoneLetters";
 import { seedTask } from "./tasks/seedTask";
 
 // This file chains real git and is not about the utility-QoS clamp, so what

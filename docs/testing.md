@@ -1979,9 +1979,7 @@ The cost is GitHub's per-minute bill for those jobs.
 `batch-checks.yml` passes `hosted: true` to its sweep and its critical path, and opts only the sweep's eight Linux test groups into `LINUX_RUNNER` with `fleet_tests: true`; its startup fixtures name hosted Ubuntu themselves, and its own jobs but the Mac side of its confirm, and `main.yml`'s `sort` and `covered` jobs, name `ubuntu-24.04` ("The swept batch").
 
 `ios-release.yml`'s four Linux jobs, `resolve`, `preflight`, `availability` and `external`, name `ubuntu-24.04` for every dispatch, since each one checks or releases a phone build.
-`fork-release.yml`'s eight direct Linux jobs (`resolve`, `notes`, `go-back`, `android`, `android-update`, `android-sign`, `assemble`, `publish`) name `ubuntu-24.04` for every dispatch.
-Its `linux` job calls `linux-packages.yml` with `hosted: true`.
-Its `windows` job calls `windows.yml` with it unless `WINDOWS_CLEAN_RUNNER` is set; `windows-update` starts only when that variable is set (`docs/alpha.md`, "Fork releases").
+The eight direct Linux jobs in `fork-release.yml` use `ubuntu-24.04` (see [Fork release runners](android/fork-releases.md#release-runners)).
 A requested check and this project's own pull request keep `LINUX_RUNNER`: `hosted` is an input only a call takes, never a request's.
 An outside contributor's pull request runs on GitHub's machines whatever the variables say: `ci.yml`'s branch check and the docs site's check name `ubuntu-24.04` first for it, and `contributors.yml` calls `verify.yml` with `hosted: true` and every Mac runner input set to `macos-15`, `linux-startup.yml`, and `journeys.yml` and `windows.yml` with `hosted: true` (`docs/public-ci.md`, "Outside contributors").
 `tests/release-workflows-runners.test.ts` holds where each job starts with `LINUX_RUNNER` set and unset, publishing and in a dry run.
@@ -2450,7 +2448,7 @@ It saves Robolectric's framework only after its build passed: a failed build hol
 So the fill's `discard` job runs on GitHub's own machines with an Actions write token when the fill failed and deletes the Gradle home entry that run saved, and later runs restore the last whole one; the entries `setup-gradle` keeps apart by their contents stay unread until GitHub drops them.
 Maven Central answers bursts from GitHub's shared addresses with 429 Too Many Requests, and Gradle asks again for a refused file only twice, within three seconds, before it stops reading that repository for the rest of the build.
 A job that restores main's cache asks too: Gradle checks again for a file it recorded missing once a day has passed, such as the jar every plugin marker lacks, and a fill renews only the records already a day old when it ran, so no fill schedule keeps every job from asking.
-So every job that sets Gradle up, in `android.yml` and `fork-release.yml`, the fill's included, first writes Gradle's own `org.gradle.internal.repository.max.tentatives` and `initial.backoff` system properties into Gradle's home, which give a refused download seven tries over about five minutes.
+Gradle's `org.gradle.internal.repository.max.tentatives` and `initial.backoff` give a refused download seven tries over about five minutes.
 A fill that still fails is tried once more: once `discard` passed, since the failed fill's entry would hold the key the second try saves under, `refill` calls the same `checks` job on a new machine, never after a cancel, and `discard-refill` deletes what a failed second try saved.
 `tests/android-cache-workflow.test.ts` holds which runs write each cache and that every job that sets Gradle up gives that patience, runs each discard job's script against a stand-in for GitHub's cache list, and walks every result each job can end with, a newer push cancelling the run before or during any of them, to hold that a second fill starts only after the first failed and its entry was deleted, never after a cancel, and that no failed fill's entry stays once every discard passed.
 The `journeys` jobs write no Gradle cache and restore the `checks` job's from `main` through `setup-gradle`'s fallback key,
@@ -2466,10 +2464,7 @@ the Compose group mapping `produceReleaseComposeMapping` fetches and the lint `l
 the test holds that the fill runs every Gradle task that build runs.
 With no cache, each job downloads its plugins and libraries from Google, Maven Central and the Gradle Plugin Portal, any of which can refuse a burst of downloads with 429 Too Many Requests or miss a file for a moment and fail the job.
 On this fork, a request started on `android.yml` itself (never the cache fill, a batch, a contributor check or a Play release, which call it) keeps the debug APK and its SHA-256 as `android-apk` for 14 days once the `checks` job's build, JVM tests and alignment check passed, signed with `android/app/debug.keystore`; a rerun replaces the artifact, so one is found by name.
-That gate is the JVM one.
-On the fork's non-default branches, a manual `hosted_preflight` request that gives the exact reviewed commit in `unsigned_proof_head` also runs `:app:assembleRelease` for proof build codes 2 and 3 inside the hosted build job.
-The run keeps `android-unsigned-phone-proof` for three days with `unsigned.apk`, `mapping.txt` and `unsigned.apk.sha256` in each code's directory.
-It checks package, code and native alignment before uploading and publishes no release or signed APK.
+A separate [fork proof request](android/fork-releases.md#hosted-preflight) can also keep two unsigned release APKs.
 A file is handed over when the same run's emulator journeys for joining, cards, tasks, push and Tailscale also passed; any other journey that fails is reported with its log, not hidden.
 A failed run keeps the JVM test reports as `android-test-reports` and each failed journey job's reports as `android-journeys-job-<n>`, for three days.
 So the job's log outlasts them,

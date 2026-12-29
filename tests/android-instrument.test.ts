@@ -59,7 +59,10 @@ describe("a class's raw instrumentation output", () => {
   });
 
   it("does not pass the fork proof when its only test is skipped", () => {
-    const skipped = capture.replace("INSTRUMENTATION_STATUS_CODE: -2", "INSTRUMENTATION_STATUS_CODE: -3");
+    const skipped = capture.replace(
+      "INSTRUMENTATION_STATUS_CODE: -2",
+      "INSTRUMENTATION_STATUS_CODE: -3",
+    );
     const run = readInstrumentOutput(skipped);
     expect(run.runFailure).toBeUndefined();
     expect(run.tests.map((test) => test.code)).toEqual([-3]);

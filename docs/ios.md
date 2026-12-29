@@ -24,9 +24,7 @@ Scan the code and Paste its link read the text first (`JoinText` in `MikoCrewKit
 any `infinitary:` text goes to the link reader,
 whose damaged and unsupported words stay its own,
 so every link it accepted before is still offered.
-Miko Crew's own download address (the App Store code Get the app shows,
-the downloads page,
-and Google Play once listed) is named instead:
+The fork's Android APK and desktop downloads page are recognised as downloads instead:
 a scanned one says it gets the app and that the code to scan is under Join after I have the app,
 and a pasted one says to copy the link under Join.
 Any other scanned code says it joins no computer, and the scanner shows those words over the camera and keeps looking until an `infinitary:` code; any other pasted text keeps the damaged-link words.
