@@ -152,6 +152,7 @@ import { configurePermissions } from "./security/permissions";
 import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
 import { ownStartEntry } from "./startAtBootContext";
+import { onStopSignals } from "./stopSignals";
 import { showTrayIcon } from "./trayIcon";
 import {
   chooseUserDataDir,
@@ -296,6 +297,11 @@ export async function startApp(
     process.stderr.write(`${RUN_WORDS.usage.join("\n")}\n`, () => process.exit(2));
     return;
   }
+  // The window's own listener, before Electron is ready: Electron then puts its handler in Node's
+  // place, which quits. With no listener yet, the first module to add one later (Pi's sign-in
+  // store, through signal-exit) takes the signal from Electron and ends the process by it, before
+  // the core stops. A run listens for itself (./runLife.ts, ./runHandOver.ts).
+  if (!windowless) onStopSignals(() => app.quit());
   // No Dock icon, no menu bar, never brought forward: macOS lists a run as
   // background-only, as it does the work mode.
   // A click on the app that reaches the run - a development run's, or one
