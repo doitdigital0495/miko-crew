@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-long-conversation-hang",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate no longer stays busy on a very long conversation",
+      "body": "Once a conversation's saved record passed about 2 GB, your first mate could finish a turn and still show as busy, leaving later messages unread. The record is now read and copied in pieces, and a turn that fails while closing still frees your first mate. Nothing in your history is removed.",
+      "noPicture": "No screen changes: the first mate goes back to idle and reads the next message.",
+      "noDocsSite": "No documented behavior changes; this restores how the first mate already answers.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
