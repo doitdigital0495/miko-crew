@@ -35,7 +35,13 @@ The feed names the fork release page; installed copies that know both fork addre
 The home serves the feed from its own download address, so the sync's repository setting never reaches an installed copy's check.
 
 A fork cuts reviewed prereleases with the dispatch-only `.github/workflows/fork-release.yml` workflow (`scripts/fork-release.ts`).
-Its Linux jobs (`resolve`, `notes`, `assemble`) run on GitHub-hosted `ubuntu-24.04`, its `linux` job calls `linux-packages.yml` with `hosted: true`, and its `windows` job calls `windows.yml` with `hosted` set unless the repository variable `WINDOWS_CLEAN_RUNNER` is non-empty, so the installer and zip build on `windows-2025` and are checked there without the fresh Windows 11 desktop checks.
+Its Linux jobs (`resolve`,
+`notes`,
+`go-back`,
+`assemble`) run on GitHub-hosted `ubuntu-24.04`,
+its `linux` job calls `linux-packages.yml` with `hosted: true`,
+and its `windows` job calls `windows.yml` with `hosted` set unless the repository variable `WINDOWS_CLEAN_RUNNER` is non-empty,
+so the installer and zip build on `windows-2025` and are checked there without the fresh Windows 11 desktop checks.
 Those desktop checks (the install check, the card overlay's check and the update check) need a clean Windows 11 machine, which hosted Windows Server is not: it carries Git and runs as an administrator, and `windows.yml` states the checks' machine ("The checks" in `docs/windows.md`).
 A fork that registers a fresh Windows 11 machine as a self-hosted runner sets `WINDOWS_CLEAN_RUNNER`, the variable `windows.yml` already reads for the label its desktop checks run on (`shell-pc-win11`, say), to that label: `windows` then runs without `hosted`, `windows-update` (`update_check: true`) starts, and `assemble` waits for both.
 `assemble` accepts a skipped `windows-update`, which is how it stands while the variable is empty; every other job it needs must succeed.
@@ -46,8 +52,23 @@ The fork's download address is on its own tailnet, which GitHub's machines never
 `resolve` requires a strict `X.Y.Z-alpha.N` version with `N >= 9001` and a higher fork number than any existing fork tag or draft.
 It checks only this repository's published releases, tags and drafts.
 The rollback target is the previous published Miko Crew release, not a draft, an orphan tag or upstream's newest installer.
-The resolver requires the rollback commit to be an ancestor of the build commit and refuses changes to saved-data schema or format files since that release.
-Trial the downgrade on copies of the saved data before publishing; the resolver's file check does not prove that the profile opens.
+The resolver requires the rollback commit to be an ancestor of the build commit and refuses changes to saved-data schema or format files since that release, migration steps included.
+Such a release passes only when the build commit holds the copy before an update,
+the way back and its proof (`SAVED_DATA_GO_BACK_FILES`),
+and the repository owner's yes is given as the run's `saved_data_yes` input:
+exactly `<version> over <previous version>`,
+so a yes covers one release over one rollback target.
+The yes is written nowhere: the manifest and the draft name only the saved-data files that changed (`savedDataChanges`), and `publish` asks for the input again.
+A draft whose manifest does not say never publishes.
+The `go-back` job proves the way back on every build with the rollback commit's own source:
+it fills an invented record,
+updates it,
+goes back and compares (`scripts/prove-go-back.ts`),
+and `assemble` waits for it.
+Before publishing a release that changes saved data,
+also rehearse the way back with the packaged programs on a throwaway profile (`docs/saved-data/before-update-copy.md`,
+"Rehearsing a release's way back");
+going back means restoring that copy as well as installing the previous version.
 Its `android` job builds the Android app's release type on `ubuntu-24.04` beside them, and its `android-checks` job calls `android.yml` with every emulator journey, and its `android-update` job installs the first file on an emulator, joins a test home, then updates it to the release build, so each fork release carries an app that passed the Android check and keeps a phone joined (`docs/android.md`, "Fork releases"); `assemble` waits for all three.
 `dry-run` assembles `infinitary-builds.json`, `infinitary-<version>-downloads.tar.gz` (`feeds/` and `releases/v<version>/` with `.sha256` sidecars), `infinitary-<version>-android.apk` (a file of its own, never inside the archive), `fork-release-manifest.json` (which names the run and attempt that built it), and `SHA256SUMS`, and uploads the `fork-release-bundle` artifact, keeping that `SHA256SUMS` alone as the `fork-release-sums` artifact for 90 days, without creating a release.
 The bundle's installer and zip carry the app's name, `Miko-Crew-<version>-windows-x64-setup.exe` and `Miko-Crew-<version>-windows-x64.zip`, and the `.deb` keeps `infinitary-<version>-linux-amd64.deb` because the Linux updater builds that name, as the AppImage keeps `infinitary-<version>-linux-x86_64.AppImage`, the name an installed home asks for; a release made before the rename keeps its `Miko Crew-` Windows names, and verifying and mirroring accept both sets (`docs/fork-brand.md`).
@@ -60,7 +81,21 @@ That setting states an operating rule, that nobody edits a fork release except t
 The `fork-release-tags` ruleset on `refs/tags/v*` stops a version tag from being moved or deleted, and nothing in GitHub covers a draft's files.
 The workflow's own `fork-release` concurrency group queues its runs one at a time, publishes included.
 It finds exactly one draft prerelease for the tag holding exactly the nine files a build attaches, and reads only the two small files first: `SHA256SUMS` must list exactly the files a build checksums, and it and the manifest must match GitHub's digest of each and each other, with the manifest naming the repository, the version, the draft's target commit and the build run and attempt.
-It then reads that attempt: a dispatched `fork-release.yml` run of the fork from the default branch that passed, with no failed job, no skipped job outside the fresh Windows 11 desktop checks, the publish job and the update-check call that a build never starts, and the release inputs, notes catalog, Windows installer build, both Linux package builds, every Linux install test, the Android release build, the Android update check on an emulator and the Android check's build and chooser, and the assembly passed by name (`FORK_RELEASE_REQUIRED_JOBS`), and whose `fork-release-sums` equals the draft's `SHA256SUMS` byte for byte.
+It then reads that attempt:
+a dispatched `fork-release.yml` run of the fork from the default branch that passed,
+with no failed job,
+no skipped job outside the fresh Windows 11 desktop checks,
+the publish job and the update-check call that a build never starts,
+and the release inputs,
+the proof of going back,
+notes catalog,
+Windows installer build,
+both Linux package builds,
+every Linux install test,
+the Android release build,
+the Android update check on an emulator and the Android check's build and chooser,
+and the assembly passed by name (`FORK_RELEASE_REQUIRED_JOBS`),
+and whose `fork-release-sums` equals the draft's `SHA256SUMS` byte for byte.
 The manifest says which Windows path the build took, from the update-check job's own result: `fresh` when the fresh Windows 11 checks ran (`WINDOWS_CLEAN_RUNNER` was set), and then the install check, the card overlay's check and the update check on Alpha and on Stable must each have passed (`FORK_RELEASE_FRESH_WINDOWS_JOBS`), and `hosted` when they were skipped, which publishes without them as the fork chose.
 A fresh Windows 11 job that ran under `hosted`, or one that is missing under `fresh`, refuses.
 Only then does it download the large files and verify them as `assemble` verified the bundle, with GitHub's digest of each equal to its verified bytes.

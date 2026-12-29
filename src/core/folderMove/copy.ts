@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { constants, lstatSync, type Stats, statfsSync } from "node:fs";
+import { constants, lstatSync, type Stats } from "node:fs";
 import { join } from "node:path";
 import koffi from "koffi";
 import { hostEnv } from "../hostEnv";
@@ -87,12 +87,6 @@ export function clonesFrom(root: string, dir: string, platform: NodeJS.Platform)
   } catch {
     return false;
   }
-}
-
-/** The bytes free for this user on the disk that holds `dir`. */
-export function freeBytes(dir: string): number {
-  const stats = statfsSync(dir);
-  return Number(stats.bavail) * Number(stats.bsize);
 }
 
 type CopyProgress = { signal?: AbortSignal; copied?: (entries: number) => void };

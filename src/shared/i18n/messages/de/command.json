@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Anmeldungen lesen",
   "commandNoticeStepProjects": "Projekte öffnen",
   "commandNoticeStepSavedDataCheck": "Gespeicherte Daten prüfen",
+  "commandNoticeStepSavedDataCopy": "Kopie deiner gespeicherten Arbeit wird aufbewahrt",
   "commandNoticeStepSettingsRunbooks": "Einstellungen und Handbücher laden",
   "commandNoticeStepShellPath": "Shell-Einstellungen lesen",
   "commandNoticeStepStoresQuota": "Kontingente prüfen",

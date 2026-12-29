@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "Lecture des connexions";
 "commandNoticeStepProjects" = "Ouverture des projets";
 "commandNoticeStepSavedDataCheck" = "Vérification des données enregistrées";
+"commandNoticeStepSavedDataCopy" = "Conservation d’une copie de votre travail enregistré";
 "commandNoticeStepSettingsRunbooks" = "Chargement des réglages et des guides";
 "commandNoticeStepShellPath" = "Lecture des réglages du shell";
 "commandNoticeStepStoresQuota" = "Vérification des quotas";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "retirée car obsolète";
 "recordComparedComputers" = "Ordinateurs comparés au démarrage";
 "recordContinue" = "Poursuivre";
+"recordCopyFailed" = "Cette version garde une copie de votre travail enregistré avant de changer la façon dont il est enregistré, et cette copie n’a pas pu être faite. Votre travail enregistré n’a pas été modifié.";
+"recordCopyFailedNext" = "Fermez tout autre programme qui utilise le dossier de Miko Crew, puis rouvrez Miko Crew.";
+"recordCopyFailedTitle" = "Miko Crew n’a pas pu copier votre travail enregistré";
+"recordCopyNoRoom" = "Miko Crew fait d’abord une copie de votre travail enregistré. Il faut %2$@ libres, et cet ordinateur en a %1$@. Votre travail enregistré n’a pas été modifié.";
+"recordCopyNoRoomNext" = "Libérez de la place, puis rouvrez Miko Crew.";
+"recordCopyNoRoomTitle" = "Pas assez de place pour ouvrir votre travail enregistré";
 "recordCreated" = "Tâche créée : « %1$@ »";
 "recordCrewmateOnModel" = "%1$@ avec %2$@";
 "recordCrewmateReplied" = "L’équipier a répondu sous « %1$@ » : %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "de %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "Aucune mise à jour n’a modifié votre travail enregistré depuis la copie, rien n’a donc été remis.";
+"recordGoBackConfirm" = "Rien n’a encore changé. Pour revenir en arrière, lancez : %1$@";
+"recordGoBackDamaged" = "La copie d’avant la mise à jour est endommagée, rien n’a donc été modifié.";
+"recordGoBackDone" = "Votre travail enregistré est de nouveau comme le %1$@. Installez la version précédente avant de rouvrir Miko Crew. Le travail enregistré plus récent est dans %2$@.";
+"recordGoBackHelp" = "Remet votre travail enregistré comme il était avant la dernière mise à jour.";
+"recordGoBackNone" = "Il n’y a pas ici de copie datant d’avant une mise à jour, rien n’a donc été modifié.";
+"recordGoBackPlan" = "La copie date du %1$@. Revenir en arrière laisse de côté tout ce qui a été fait dans Miko Crew depuis, et garde le travail enregistré plus récent dans un dossier à part.";
+"recordGoBackRunning" = "Miko Crew est ouvert sur cet ordinateur, rien n’a donc été modifié. Quittez Miko Crew, puis relancez cette commande.";
+"recordGoBackUnfinished" = "Le retour en arrière n’a pas pu se terminer. Relancez cette commande avant d’ouvrir Miko Crew.";
 "recordGoCaptain" = "votre Démarrer lui a donné le feu vert";
 "recordGoFirstmate" = "votre second lui a donné le feu vert";
 "recordGoQueued" = "vous l'avez mise en attente, ce qui lui donne le feu vert quand ses attentes prennent fin";

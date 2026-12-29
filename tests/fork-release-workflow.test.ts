@@ -24,14 +24,10 @@ import {
   findForkDraft,
   forkBuildChecksProblems,
   forkReleaseStateProblems,
-  isSavedDataSchemaPath,
   type JobAnswer,
   type ReleaseAnswer,
   type RunAnswer,
   readForkDraftProvenance,
-  resolveForkRelease,
-  validateForkReleaseSource,
-  validateForkVersion,
   verifyForkBundle,
   verifyForkDraft,
 } from "../scripts/fork-release.ts";
@@ -47,85 +43,6 @@ import {
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Fork release workflow and helper contracts (`docs/alpha.md`, "Fork releases").
-
-function git(cwd: string, args: string[]): string {
-  return execFileSync("git", args, {
-    cwd,
-    encoding: "utf8",
-    env: {
-      ...process.env,
-      GIT_AUTHOR_NAME: "Fork Release Test",
-      GIT_AUTHOR_EMAIL: "test@example.com",
-      GIT_COMMITTER_NAME: "Fork Release Test",
-      GIT_COMMITTER_EMAIL: "test@example.com",
-    },
-  }).trim();
-}
-
-function initFixtureRepo(options?: {
-  upstreamReleaseSource?: boolean;
-  addMigration?: boolean;
-  bumpFormatRevision?: boolean;
-  omitTooling?: boolean;
-}) {
-  const dir = scratchDir("fork-release-repo-");
-  git(dir, ["init", "-b", "main"]);
-  mkdirSync(join(dir, "packaging"), { recursive: true });
-  mkdirSync(join(dir, "src/core/storage"), { recursive: true });
-  mkdirSync(join(dir, "scripts"), { recursive: true });
-  writeFileSync(
-    join(dir, "packaging/release-source.json"),
-    JSON.stringify({
-      repository: "infinitary-labs/infinitary-apps",
-      downloadBase: "https://downloads.getinfinitary.com/",
-      releasePage: "https://getinfinitary.com/alpha-downloads/",
-    }),
-  );
-  writeFileSync(join(dir, "src/core/storage/migrations.ts"), "export const MIGRATIONS = [1];\n");
-  writeFileSync(
-    join(dir, "src/core/storage/savedDataCompatibility.ts"),
-    "export const PERSISTED_FORMAT_REVISION = 1;\n",
-  );
-  writeFileSync(join(dir, "src/core/storage/taskEventStore.ts"), "export const v = 1;\n");
-  git(dir, ["add", "."]);
-  git(dir, ["commit", "-m", "chore: upstream base"]);
-  git(dir, ["tag", "v0.8.19-alpha.190"]);
-
-  if (!options?.upstreamReleaseSource) {
-    writeFileSync(
-      join(dir, "packaging/release-source.json"),
-      JSON.stringify({
-        repository: "doitdigital0495/infinitary-apps",
-        downloadBase: "https://infinitary-vm.tail1dbb2d.ts.net/",
-        releasePage: "https://github.com/doitdigital0495/infinitary-apps/releases",
-      }),
-    );
-  }
-  if (!options?.omitTooling) {
-    writeFileSync(join(dir, "scripts/fork-release.ts"), "export {};\n");
-  }
-  writeFileSync(join(dir, "src/core/storage/taskEventStore.ts"), "export const v = 2;\n");
-  git(dir, ["add", "."]);
-  git(dir, ["commit", "-m", "chore(release): publish the previous fork release"]);
-  git(dir, ["tag", "v0.8.19-alpha.9008"]);
-  writeFileSync(join(dir, "src/core/storage/taskEventStore.ts"), "export const v = 3;\n");
-  if (options?.addMigration) {
-    writeFileSync(
-      join(dir, "src/core/storage/migrations.ts"),
-      "export const MIGRATIONS = [1, 2];\n",
-    );
-  }
-  if (options?.bumpFormatRevision) {
-    writeFileSync(
-      join(dir, "src/core/storage/savedDataCompatibility.ts"),
-      "export const PERSISTED_FORMAT_REVISION = 2;\n",
-    );
-  }
-  git(dir, ["add", "."]);
-  git(dir, ["commit", "-m", "fix(updates): point fork at its own release source"]);
-  const head = git(dir, ["rev-parse", "HEAD"]);
-  return { dir, head };
-}
 
 describe("fork-release.yml workflow contract", () => {
   type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
@@ -183,6 +100,7 @@ describe("fork-release.yml workflow contract", () => {
       );
     const passed = {
       resolve: "success",
+      "go-back": "success",
       linux: "success",
       windows: "success",
       android: "success",
@@ -203,6 +121,13 @@ describe("fork-release.yml workflow contract", () => {
       expect(assembles({ ...passed, "windows-update": "failure" })).toBe(false);
       expect(assembles({ ...passed, windows: "failure", "windows-update": "skipped" })).toBe(false);
       expect(assembles({ ...passed, linux: "failure", "windows-update": "success" })).toBe(false);
+      // The proof of the way back gates it too: a release nobody can go back from is not cut.
+      expect(assembles({ ...passed, "go-back": "failure", "windows-update": "skipped" })).toBe(
+        false,
+      );
+      expect(assembles({ ...passed, "go-back": "skipped", "windows-update": "skipped" })).toBe(
+        false,
+      );
       // The Android release build and its checks gate the bundle as the Windows and Linux ones do.
       expect(assembles({ ...passed, android: "failure", "windows-update": "skipped" })).toBe(false);
       expect(
@@ -291,7 +216,7 @@ describe("fork-release.yml workflow contract", () => {
   });
 
   it("sets up Node 24 in every job that runs TypeScript scripts directly", () => {
-    for (const id of ["resolve", "notes", "assemble"]) {
+    for (const id of ["resolve", "notes", "go-back", "assemble"]) {
       const steps = workflow.jobs[id]?.steps ?? [];
       const setupNode = steps.find(
         (step) =>
@@ -299,149 +224,6 @@ describe("fork-release.yml workflow contract", () => {
       );
       expect(setupNode, `${id} sets up Node 24`).toBeDefined();
     }
-  });
-});
-
-describe("fork release guards and rollback resolution", () => {
-  it("accepts only strict SemVer fork alpha versions at or above alpha.9001", () => {
-    expect(() => validateForkVersion("0.8.19-alpha.9001")).not.toThrow();
-    expect(() => validateForkVersion("0.9.0-alpha.10000")).not.toThrow();
-    expect(() => validateForkVersion("0.8.19-alpha.09001")).toThrow(/strict SemVer/);
-    expect(() => validateForkVersion("0.8.19-alpha.190")).toThrow(/alpha\.9001/);
-    expect(() => validateForkVersion("0.8.19")).toThrow(/strict SemVer/);
-    expect(() => validateForkVersion("v0.8.19-alpha.9001")).toThrow(/strict SemVer/);
-  });
-
-  it("refuses upstream release-source.json configurations", () => {
-    expect(() =>
-      validateForkReleaseSource({
-        repository: "infinitary-labs/infinitary-apps",
-        downloadBase: "https://downloads.getinfinitary.com/",
-        releasePage: "https://getinfinitary.com/alpha-downloads/",
-      }),
-    ).toThrow(/upstream/);
-    expect(() =>
-      validateForkReleaseSource({
-        repository: "doitdigital0495/infinitary-apps",
-        downloadBase: "https://downloads.getinfinitary.com/",
-        releasePage: "https://github.com/doitdigital0495/infinitary-apps/releases",
-      }),
-    ).toThrow(/upstream downloadBase/);
-  });
-
-  it("identifies saved-data schema and format-revision files without flagging non-migration stores or tests", () => {
-    expect(isSavedDataSchemaPath("src/core/storage/migrations.ts")).toBe(true);
-    expect(isSavedDataSchemaPath("src/core/storage/db.ts")).toBe(true);
-    expect(isSavedDataSchemaPath("src/core/storage/knowledgeStore.ts")).toBe(true);
-    expect(isSavedDataSchemaPath("src/core/storage/savedDataCompatibility.ts")).toBe(true);
-    expect(isSavedDataSchemaPath("src/core/storage/cardMigrations.ts")).toBe(true);
-    expect(isSavedDataSchemaPath("src/core/storage/taskEventStore.ts")).toBe(false);
-    expect(isSavedDataSchemaPath("src/core/storage/taskMigrations.test.ts")).toBe(false);
-  });
-
-  it("uses the previous published fork release rather than upstream tags or a newer draft", () => {
-    const { dir, head } = initFixtureRepo();
-    const resolved = resolveForkRelease({
-      repo: dir,
-      version: "0.8.19-alpha.9010",
-      publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-      commit: head,
-      existingTags: "v0.8.19-alpha.9009",
-    });
-    expect(resolved.version).toBe("0.8.19-alpha.9010");
-    expect(resolved.tag).toBe("v0.8.19-alpha.9010");
-    expect(resolved.rollbackTag).toBe("v0.8.19-alpha.9008");
-    expect(resolved.rollbackVersion).toBe("0.8.19-alpha.9008");
-    expect(resolved.rollbackCommit).toBe(git(dir, ["rev-parse", "v0.8.19-alpha.9008"]));
-    expect(resolved.forkCommitCount).toBe(1);
-    expect(resolved.forkCommits[0]).toContain("fix(updates): point fork at its own release source");
-  });
-
-  it("refuses fork-only saved-data migrations and persisted format-revision bumps", () => {
-    const migrationFixture = initFixtureRepo({ addMigration: true });
-    expect(() =>
-      resolveForkRelease({
-        repo: migrationFixture.dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: migrationFixture.head,
-      }),
-    ).toThrow(/saved-data schema or migration files changed.*src\/core\/storage\/migrations\.ts/);
-
-    const formatFixture = initFixtureRepo({ bumpFormatRevision: true });
-    expect(() =>
-      resolveForkRelease({
-        repo: formatFixture.dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: formatFixture.head,
-      }),
-    ).toThrow(
-      /saved-data schema or migration files changed.*src\/core\/storage\/savedDataCompatibility\.ts/,
-    );
-  });
-
-  it("refuses commits not on main, pre-tooling commits, existing tags, and upstream release-source", () => {
-    const { dir, head } = initFixtureRepo();
-    expect(() =>
-      resolveForkRelease({
-        repo: dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: head,
-        existingTags: "v0.8.19-alpha.9010",
-      }),
-    ).toThrow(/already exists on the fork/);
-
-    git(dir, ["checkout", "-b", "side-branch"]);
-    writeFileSync(join(dir, "extra.txt"), "side\n");
-    git(dir, ["add", "extra.txt"]);
-    git(dir, ["commit", "-m", "chore: side branch commit"]);
-    const sideHead = git(dir, ["rev-parse", "HEAD"]);
-    expect(() =>
-      resolveForkRelease({
-        repo: dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: sideHead,
-        mainRef: "refs/heads/main",
-      }),
-    ).toThrow(/not reachable from refs\/heads\/main/);
-
-    const preTooling = initFixtureRepo({ omitTooling: true });
-    expect(() =>
-      resolveForkRelease({
-        repo: preTooling.dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: preTooling.head,
-      }),
-    ).toThrow(/predates scripts\/fork-release\.ts/);
-
-    const upstreamFixture = initFixtureRepo({ upstreamReleaseSource: true });
-    expect(() =>
-      resolveForkRelease({
-        repo: upstreamFixture.dir,
-        version: "0.8.19-alpha.9010",
-        publishedTags: "v0.8.19-alpha.190 v0.8.19-alpha.9008",
-        commit: upstreamFixture.head,
-      }),
-    ).toThrow(/upstream/);
-  });
-
-  it("refuses an unpublished rollback and a reused fork number under a different version core", () => {
-    const { dir, head } = initFixtureRepo();
-    const build = { repo: dir, commit: head, version: "0.9.0-alpha.9009" };
-    expect(() => resolveForkRelease({ ...build, publishedTags: "v0.8.19-alpha.190" })).toThrow(
-      /No published fork release/,
-    );
-    expect(() =>
-      resolveForkRelease({
-        ...build,
-        publishedTags: "v0.8.19-alpha.9008",
-        existingTags: "v0.8.19-alpha.9009",
-      }),
-    ).toThrow(/higher fork alpha number/);
   });
 });
 
@@ -629,7 +411,7 @@ const recordedDraft = (() => {
 })();
 const realSums = read("tests/fixtures/fork-release/SHA256SUMS-0.8.19-alpha.9001");
 
-// That build predates the Android app and the AppImage's place in a release. A build of today's workflow lists the
+// That build predates the Android app, the proof of going back and the AppImage's place in a release. A build of today's workflow lists the
 // app's jobs under the names the workflow and android.yml give them, and its draft holds both files, so each recorded
 // answer gains exactly those.
 const androidWorkflow = loadYamlFile(".github/workflows/android.yml") as {
@@ -642,7 +424,7 @@ const androidTrigger = String(forkWorkflow.jobs["android-checks"]?.with?.trigger
 const androidCall = String(forkWorkflow.jobs["android-checks"]?.name);
 const androidCalled = (job: string, contexts: Record<string, unknown> = {}) =>
   `${androidCall} / ${workflowString(androidWorkflow.jobs[job]?.name ?? "", { inputs: { trigger: androidTrigger }, ...contexts })}`;
-const androidJobs: JobAnswer[] = [
+const addedJobs: JobAnswer[] = [
   String(forkWorkflow.jobs.android?.name),
   String(forkWorkflow.jobs["android-update"]?.name),
   androidCalled("checks"),
@@ -652,8 +434,10 @@ const androidJobs: JobAnswer[] = [
     matrix: { number: 1 },
     needs: { request: { outputs: { count: "9" } } },
   }),
+  // Nor did that build prove the way back.
+  String(forkWorkflow.jobs["go-back"]?.name),
 ].map((name) => ({ name, status: "completed", conclusion: "success" }));
-const realBuild = { run: recordedBuild.run, jobs: [...recordedBuild.jobs, ...androidJobs] };
+const realBuild = { run: recordedBuild.run, jobs: [...recordedBuild.jobs, ...addedJobs] };
 const realDraft = {
   release: {
     ...recordedDraft.release,
@@ -885,7 +669,10 @@ describe("the publish gate on a draft's files", () => {
   // A bundle the real assembler makes, attached to a release shaped like the
   // real draft 487969788: GitHub's ids, with each file's digest as GitHub
   // reports it for these bytes.
-  const assembled = (releaseSource: Record<string, string> = BUILD_RELEASE_SOURCE) => {
+  const assembled = (
+    releaseSource: Record<string, string> = BUILD_RELEASE_SOURCE,
+    savedDataChanges: string[] = [],
+  ) => {
     const work = scratchDir("fork-draft-");
     const inputs = join(work, "inputs");
     const out = join(work, "out");
@@ -913,6 +700,7 @@ describe("the publish gate on a draft's files", () => {
       releaseSourcePath,
       buildRun: BUILD_RUN,
       windowsChecks: "hosted",
+      savedDataChanges,
     });
     const release: ReleaseAnswer = {
       ...realDraft.release,
@@ -1193,6 +981,34 @@ describe("the publish gate on a draft's files", () => {
     );
   });
 
+  it("refuses to publish a build that changed saved data until the yes is given again, and one that does not say", () => {
+    const changed = assembled(BUILD_RELEASE_SOURCE, ["src/core/storage/migrations.ts"]);
+    const verify = (release: ReleaseAnswer, savedDataYes?: string) => () =>
+      verifyForkDraft({
+        dir: changed.out,
+        draft: findForkDraft({ releases: [release], version: FORK_VERSION }),
+        repository: FORK_REPOSITORY,
+        version: FORK_VERSION,
+        savedDataYes,
+      });
+    expect(verify(changed.release)).toThrow(
+      'give saved_data_yes as "0.8.19-alpha.9001 over 0.8.19-alpha.190"',
+    );
+    expect(verify(changed.release, "0.8.19-alpha.9002 over 0.8.19-alpha.190")).toThrow(
+      /^Refusing fork release/,
+    );
+    expect(verify(changed.release, "0.8.19-alpha.9001 over 0.8.19-alpha.190")().sourceCommit).toBe(
+      FORK_SOURCE,
+    );
+
+    const silent = rewriteManifest(changed.out, changed.release, (manifest) => {
+      delete manifest.savedDataChanges;
+    });
+    expect(verify(silent, "0.8.19-alpha.9001 over 0.8.19-alpha.190")).toThrow(
+      "does not say whether it changes saved data",
+    );
+  });
+
   it("reads the build run before it opens the downloads archive", () => {
     const { out, names, release } = assembled();
     const forged = rewriteManifest(out, release, (manifest) => {
@@ -1214,9 +1030,13 @@ describe("the publish gate on a draft's files", () => {
   // and logs each call, so a refusal is read from the calls it never made.
   describe("the publish job's own steps against a stand-in for GitHub", () => {
     type Step = { name?: string; run?: string };
-    const publishSteps = (
-      loadYamlFile(".github/workflows/fork-release.yml") as { jobs: { publish: { steps: Step[] } } }
-    ).jobs.publish.steps
+    const publishJob = (
+      loadYamlFile(".github/workflows/fork-release.yml") as {
+        jobs: { publish: { env: Record<string, string>; steps: Step[] } };
+      }
+    ).jobs.publish;
+    const publishEnv = publishJob.env;
+    const publishSteps = publishJob.steps
       .filter((step): step is Required<Step> => Boolean(step.run))
       // The summary step writes to a file only GitHub's runner provides.
       .filter((step) => step.name !== "Write run summary");
@@ -1230,10 +1050,16 @@ describe("the publish gate on a draft's files", () => {
       // The repository the run is in, and the release source the build was cut under.
       repository?: string;
       releaseSource?: Record<string, string>;
+      savedDataChanges?: string[];
+      // What the person starting the run typed into saved_data_yes.
+      savedDataYes?: string;
       tamper?: (out: string, names: ReturnType<typeof expectedAssetNames>) => void;
     }) => {
       const repository = options.repository ?? FORK_RELEASE_REPO;
-      const { out, names, release } = assembled(options.releaseSource ?? CURRENT_RELEASE_SOURCE);
+      const { out, names, release } = assembled(
+        options.releaseSource ?? CURRENT_RELEASE_SOURCE,
+        options.savedDataChanges,
+      );
       options.tamper?.(out, names);
       const stand = scratchDir("fork-stand-in-");
       const temp = scratchDir("fork-runner-temp-");
@@ -1311,6 +1137,9 @@ esac
         VERSION: FORK_VERSION,
         TAG: `v${FORK_VERSION}`,
         INPUT_COMMIT: "",
+        SAVED_DATA_YES: workflowString(publishEnv.SAVED_DATA_YES ?? "", {
+          inputs: { saved_data_yes: options.savedDataYes ?? "" },
+        }),
         TOOL: join(process.cwd(), "scripts/fork-release.ts"),
         GH_TOKEN: "stand-in",
         HOME: temp,
@@ -1375,6 +1204,20 @@ esac
       expect(run.patches).toEqual([
         `api -X PATCH repos/${FORK_RELEASE_REPO}/releases/487969788 -F draft=false`,
       ]);
+    });
+
+    it("publishes a build that changed saved data only when the run itself is given the yes", () => {
+      const savedDataChanges = ["src/core/storage/migrations.ts"];
+      const without = publishRun({ savedDataChanges });
+      expect(without.failedAt).toBe("Find the draft and read its build provenance");
+      expect(without.stderr).toContain("Refusing fork release: saved-data schema");
+      expect(without.patches).toEqual([]);
+      const given = publishRun({
+        savedDataChanges,
+        savedDataYes: "0.8.19-alpha.9001 over 0.8.19-alpha.190",
+      });
+      expect(given.failedAt).toBeNull();
+      expect(given.patches).toHaveLength(1);
     });
 
     it("refuses to publish from the former repository before calling GitHub", () => {

@@ -1993,6 +1993,7 @@
     <string name="commandNoticeStepPiAccounts">Načítání přihlášení</string>
     <string name="commandNoticeStepProjects">Otevírání projektů</string>
     <string name="commandNoticeStepSavedDataCheck">Kontrola uložených dat</string>
+    <string name="commandNoticeStepSavedDataCopy">Ukládá se kopie vaší uložené práce</string>
     <string name="commandNoticeStepSettingsRunbooks">Načítání nastavení a postupů</string>
     <string name="commandNoticeStepShellPath">Načítání nastavení shellu</string>
     <string name="commandNoticeStepStoresQuota">Kontrola limitů</string>
@@ -6671,6 +6672,12 @@
     </plurals>
     <string name="recordComparedComputers">Počítače porovnané při spuštění</string>
     <string name="recordContinue">Pokračovat</string>
+    <string name="recordCopyFailed">Tato verze si před změnou způsobu ukládání ponechá kopii vaší uložené práce a tu se nepodařilo vytvořit. Vaše uložená práce se nezměnila.</string>
+    <string name="recordCopyFailedNext">Zavřete všechny ostatní programy, které používají složku aplikace Miko Crew, a pak ji znovu otevřete.</string>
+    <string name="recordCopyFailedTitle">Aplikaci Miko Crew se nepodařilo zkopírovat vaši uloženou práci</string>
+    <string name="recordCopyNoRoom">Aplikace Miko Crew nejdřív vytvoří kopii vaší uložené práce. Potřebuje na to %2$s volného místa a tento počítač má %1$s. Vaše uložená práce se nezměnila.</string>
+    <string name="recordCopyNoRoomNext">Uvolněte místo a pak aplikaci Miko Crew znovu otevřete.</string>
+    <string name="recordCopyNoRoomTitle">K otevření uložené práce není dost místa</string>
     <string name="recordCreated">vytvořen úkol „%1$s“</string>
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Člen posádky odpověděl pod kartou „%1$s“: %2$s</string>
@@ -6756,6 +6763,15 @@
     <string name="recordFromTask">z úkolu %1$s</string>
     <string name="recordFromVoice">%2$s %1$s.</string>
     <string name="recordFromVoiceStop">%2$s. %1$s.</string>
+    <string name="recordGoBackAlready">Od vytvoření kopie žádná aktualizace vaši uloženou práci nezměnila, takže se nic nevrátilo.</string>
+    <string name="recordGoBackConfirm">Zatím se nic nezměnilo. Pro návrat spusťte: %1$s</string>
+    <string name="recordGoBackDamaged">Kopie z doby před aktualizací je poškozená, takže se nic nezměnilo.</string>
+    <string name="recordGoBackDone">Vaše uložená práce je zase taková jako %1$s. Než aplikaci Miko Crew znovu otevřete, nainstalujte předchozí verzi. Novější uložená práce je v %2$s.</string>
+    <string name="recordGoBackHelp">Vrátí vaši uloženou práci do stavu před poslední aktualizací.</string>
+    <string name="recordGoBackNone">Není tu žádná kopie z doby před aktualizací, takže se nic nezměnilo.</string>
+    <string name="recordGoBackPlan">Kopie je z %1$s. Návrat vynechá vše, co se od té doby v aplikaci Miko Crew udělalo, a novější uloženou práci ponechá ve vlastní složce.</string>
+    <string name="recordGoBackRunning">Aplikace Miko Crew je na tomto počítači otevřená, takže se nic nezměnilo. Ukončete ji a pak tento příkaz spusťte znovu.</string>
+    <string name="recordGoBackUnfinished">Návrat se nepodařilo dokončit. Než aplikaci Miko Crew otevřete, spusťte tento příkaz znovu.</string>
     <string name="recordGoCaptain">zelenou mu dalo vaše „Spustit“</string>
     <string name="recordGoFirstmate">zelenou mu dal váš první důstojník</string>
     <string name="recordGoQueued">zařazen vámi do fronty, takže dostane zelenou, jakmile skončí jeho čekání</string>

@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "قراءة تسجيلات الدخول";
 "commandNoticeStepProjects" = "فتح المشاريع";
 "commandNoticeStepSavedDataCheck" = "التحقق من البيانات المحفوظة";
+"commandNoticeStepSavedDataCopy" = "جارٍ الاحتفاظ بنسخة من عملك المحفوظ";
 "commandNoticeStepSettingsRunbooks" = "تحميل الإعدادات والأدلة";
 "commandNoticeStepShellPath" = "قراءة إعدادات سطر الأوامر";
 "commandNoticeStepStoresQuota" = "التحقق من حدود الاستخدام";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "سُحبت لتقادمها";
 "recordComparedComputers" = "الحواسيب التي قورنت عند البدء";
 "recordContinue" = "متابعة";
+"recordCopyFailed" = "يحتفظ هذا الإصدار بنسخة من عملك المحفوظ قبل أن يغيّر طريقة حفظه، وتعذّر إنشاء تلك النسخة. لم يتغيّر عملك المحفوظ.";
+"recordCopyFailedNext" = "أغلق أي برنامج آخر يستخدم مجلد Miko Crew، ثم افتح Miko Crew مرة أخرى.";
+"recordCopyFailedTitle" = "تعذّر على Miko Crew نسخ عملك المحفوظ";
+"recordCopyNoRoom" = "ينشئ Miko Crew أولاً نسخة من عملك المحفوظ. يحتاج ذلك إلى %2$@ من المساحة الفارغة، وعلى هذا الحاسوب %1$@. لم يتغيّر عملك المحفوظ.";
+"recordCopyNoRoomNext" = "أفرغ بعض المساحة، ثم افتح Miko Crew مرة أخرى.";
+"recordCopyNoRoomTitle" = "لا توجد مساحة كافية لفتح عملك المحفوظ";
 "recordCreated" = "أُنشئت المهمة «%1$@»";
 "recordCrewmateOnModel" = "%1$@ باستخدام %2$@";
 "recordCrewmateReplied" = "ردّ فرد الطاقم في «%1$@»: %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "من %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "لم يغيّر أي تحديث عملك المحفوظ منذ إنشاء النسخة، لذا لم يُستعَد أي شيء.";
+"recordGoBackConfirm" = "لم يتغيّر أي شيء بعد. للرجوع، شغّل: %1$@";
+"recordGoBackDamaged" = "النسخة من قبل التحديث تالفة، لذا لم يتغيّر أي شيء.";
+"recordGoBackDone" = "عاد عملك المحفوظ كما كان في %1$@. ثبّت الإصدار السابق قبل أن تفتح Miko Crew مرة أخرى. العمل المحفوظ الأحدث موجود في %2$@.";
+"recordGoBackHelp" = "يعيد عملك المحفوظ كما كان قبل آخر تحديث.";
+"recordGoBackNone" = "لا توجد هنا نسخة من قبل تحديث، لذا لم يتغيّر أي شيء.";
+"recordGoBackPlan" = "النسخة من %1$@. الرجوع يترك كل ما أُنجز في Miko Crew منذ ذلك الحين، ويحتفظ بالعمل المحفوظ الأحدث في مجلد خاص به.";
+"recordGoBackRunning" = "Miko Crew مفتوح على هذا الحاسوب، لذا لم يتغيّر أي شيء. أغلق Miko Crew، ثم شغّل هذا الأمر مرة أخرى.";
+"recordGoBackUnfinished" = "تعذّر إكمال الرجوع. شغّل هذا الأمر مرة أخرى قبل أن تفتح Miko Crew.";
 "recordGoCaptain" = "أعطاه ضغطك على بدء الإذن بالبدء";
 "recordGoFirstmate" = "أعطاه نائب القبطان الإذن بالبدء";
 "recordGoQueued" = "وضعته في قائمة الانتظار، وهذا يمنحه الإذن بالبدء عند انتهاء ما ينتظره";

@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Чтение данных входа",
   "commandNoticeStepProjects": "Открытие проектов",
   "commandNoticeStepSavedDataCheck": "Проверка сохранённых данных",
+  "commandNoticeStepSavedDataCopy": "Сохраняем копию вашей работы",
   "commandNoticeStepSettingsRunbooks": "Загрузка настроек и инструкций",
   "commandNoticeStepShellPath": "Чтение настроек оболочки",
   "commandNoticeStepStoresQuota": "Проверка лимитов",

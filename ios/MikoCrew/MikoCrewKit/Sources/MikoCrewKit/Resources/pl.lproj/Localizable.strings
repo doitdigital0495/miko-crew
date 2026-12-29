@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "Odczytywanie logowań";
 "commandNoticeStepProjects" = "Otwieranie projektów";
 "commandNoticeStepSavedDataCheck" = "Sprawdzanie zapisanych danych";
+"commandNoticeStepSavedDataCopy" = "Zachowywanie kopii zapisanej pracy";
 "commandNoticeStepSettingsRunbooks" = "Wczytywanie ustawień i instrukcji";
 "commandNoticeStepShellPath" = "Odczytywanie ustawień powłoki";
 "commandNoticeStepStoresQuota" = "Sprawdzanie limitów";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "wycofane jako nieaktualne";
 "recordComparedComputers" = "Komputery porównane przy uruchomieniu";
 "recordContinue" = "Kontynuuj";
+"recordCopyFailed" = "Ta wersja zachowuje kopię zapisanej pracy, zanim zmieni sposób jej zapisywania, a tej kopii nie udało się utworzyć. Zapisana praca nie została zmieniona.";
+"recordCopyFailedNext" = "Zamknij inne programy używające folderu Miko Crew, a potem otwórz Miko Crew ponownie.";
+"recordCopyFailedTitle" = "Miko Crew nie udało się skopiować zapisanej pracy";
+"recordCopyNoRoom" = "Miko Crew najpierw tworzy kopię zapisanej pracy. Potrzeba na to %2$@ wolnego miejsca, a ten komputer ma %1$@. Zapisana praca nie została zmieniona.";
+"recordCopyNoRoomNext" = "Zwolnij trochę miejsca, a potem otwórz Miko Crew ponownie.";
+"recordCopyNoRoomTitle" = "Za mało miejsca, aby otworzyć zapisaną pracę";
 "recordCreated" = "Utworzono zadanie „%1$@”";
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
 "recordCrewmateReplied" = "Odpowiedź członka załogi na karcie „%1$@”: %2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "z zadania %1$@";
 "recordFromVoice" = "%2$@ %1$@.";
 "recordFromVoiceStop" = "%2$@. %1$@.";
+"recordGoBackAlready" = "Od utworzenia kopii żadna aktualizacja nie zmieniła zapisanej pracy, więc niczego nie przywrócono.";
+"recordGoBackConfirm" = "Nic się jeszcze nie zmieniło. Aby wrócić, uruchom: %1$@";
+"recordGoBackDamaged" = "Kopia sprzed aktualizacji jest uszkodzona, więc niczego nie zmieniono.";
+"recordGoBackDone" = "Zapisana praca jest znów taka jak %1$@. Zainstaluj poprzednią wersję, zanim ponownie otworzysz Miko Crew. Nowsza zapisana praca jest w %2$@.";
+"recordGoBackHelp" = "Przywraca zapisaną pracę do stanu sprzed ostatniej aktualizacji.";
+"recordGoBackNone" = "Nie ma tu kopii sprzed aktualizacji, więc niczego nie zmieniono.";
+"recordGoBackPlan" = "Kopia pochodzi z %1$@. Powrót pomija wszystko, co od tego czasu zrobiono w Miko Crew, a nowszą zapisaną pracę zachowuje w osobnym folderze.";
+"recordGoBackRunning" = "Miko Crew jest otwarte na tym komputerze, więc niczego nie zmieniono. Zakończ Miko Crew, a potem uruchom to polecenie ponownie.";
+"recordGoBackUnfinished" = "Nie udało się dokończyć powrotu. Uruchom to polecenie ponownie, zanim otworzysz Miko Crew.";
 "recordGoCaptain" = "zielone światło dało mu twoje „Uruchom”";
 "recordGoFirstmate" = "zielone światło dał mu twój pierwszy oficer";
 "recordGoQueued" = "dodano je do kolejki, więc dostanie zielone światło, gdy skończy się jego oczekiwanie";

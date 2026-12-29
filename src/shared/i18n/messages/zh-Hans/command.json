@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "正在读取登录信息",
   "commandNoticeStepProjects": "正在打开项目",
   "commandNoticeStepSavedDataCheck": "正在检查已保存的数据",
+  "commandNoticeStepSavedDataCopy": "正在保留已保存工作的副本",
   "commandNoticeStepSettingsRunbooks": "正在加载设置和操作手册",
   "commandNoticeStepShellPath": "正在读取命令行设置",
   "commandNoticeStepStoresQuota": "正在检查额度",

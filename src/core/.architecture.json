@@ -243,7 +243,7 @@
     {
       "name": "storage",
       "path": "src/core/storage",
-      "about": "The SQLite record, its stores and this computer’s dictation settings",
+      "about": "The SQLite record, its stores, the copy before an update and this computer’s dictation settings",
       "group": "Saved state"
     },
     {
@@ -1436,7 +1436,7 @@
     {
       "from": "storage",
       "to": "folderMove",
-      "why": "repairs moved task folders"
+      "why": "repairs moved task folders and asks how much room is free"
     },
     {
       "from": "storage",

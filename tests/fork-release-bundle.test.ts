@@ -57,6 +57,7 @@ describe("fork release bundle assembly and update-checker integration", () => {
       forkCommits: [`${sourceCommit} fix(updates): keep fork builds on their release source`],
       buildRun: { id: 50304474747, attempt: 1 },
       windowsChecks: "hosted",
+      savedDataChanges: [],
     });
     expect(manifest.version).toBe(version);
     expect(manifest.rollbackTarget.version).toBe("0.8.19-alpha.190");

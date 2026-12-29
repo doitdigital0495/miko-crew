@@ -833,6 +833,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // (docs/testing.md, "A release's hosted machines"; docs/alpha.md, "Fork releases").
     "fork-release.yml:resolve",
     "fork-release.yml:notes",
+    "fork-release.yml:go-back",
     "fork-release.yml:assemble",
     "fork-release.yml:publish",
     // Outside intake on GitHub, whose agent jobs hold the intake plan's token

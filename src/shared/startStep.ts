@@ -2,6 +2,7 @@
 export const START_STEPS = [
   "launch",
   "saved-data-check",
+  "saved-data-copy",
   "pi-accounts",
   "account-warm",
   "shell-path",

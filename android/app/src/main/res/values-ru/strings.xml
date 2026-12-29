@@ -1993,6 +1993,7 @@
     <string name="commandNoticeStepPiAccounts">Чтение данных входа</string>
     <string name="commandNoticeStepProjects">Открытие проектов</string>
     <string name="commandNoticeStepSavedDataCheck">Проверка сохранённых данных</string>
+    <string name="commandNoticeStepSavedDataCopy">Сохраняем копию вашей работы</string>
     <string name="commandNoticeStepSettingsRunbooks">Загрузка настроек и инструкций</string>
     <string name="commandNoticeStepShellPath">Чтение настроек оболочки</string>
     <string name="commandNoticeStepStoresQuota">Проверка лимитов</string>
@@ -6671,6 +6672,12 @@
     </plurals>
     <string name="recordComparedComputers">Сравнение компьютеров при запуске</string>
     <string name="recordContinue">Продолжить</string>
+    <string name="recordCopyFailed">Эта версия сохраняет копию вашей работы, прежде чем изменить способ её хранения, но сделать эту копию не удалось. Сохранённая работа не изменена.</string>
+    <string name="recordCopyFailedNext">Закройте другие программы, которые используют папку Miko Crew, затем снова откройте Miko Crew.</string>
+    <string name="recordCopyFailedTitle">Miko Crew не удалось скопировать сохранённую работу</string>
+    <string name="recordCopyNoRoom">Miko Crew сначала делает копию вашей сохранённой работы. Для этого нужно %2$s свободного места, а на этом компьютере %1$s. Сохранённая работа не изменена.</string>
+    <string name="recordCopyNoRoomNext">Освободите место, затем снова откройте Miko Crew.</string>
+    <string name="recordCopyNoRoomTitle">Недостаточно места, чтобы открыть сохранённую работу</string>
     <string name="recordCreated">Создана задача «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s на модели %2$s</string>
     <string name="recordCrewmateReplied">Член экипажа ответил в карточке «%1$s»: %2$s</string>
@@ -6756,6 +6763,15 @@
     <string name="recordFromTask">из задачи %1$s</string>
     <string name="recordFromVoice">%2$s %1$s.</string>
     <string name="recordFromVoiceStop">%2$s. %1$s.</string>
+    <string name="recordGoBackAlready">С момента создания копии обновления не меняли сохранённую работу, поэтому ничего не возвращено.</string>
+    <string name="recordGoBackConfirm">Пока ничего не изменено. Чтобы вернуться, выполните: %1$s</string>
+    <string name="recordGoBackDamaged">Копия, сделанная до обновления, повреждена, поэтому ничего не изменено.</string>
+    <string name="recordGoBackDone">Сохранённая работа снова такая, какой была %1$s. Установите предыдущую версию, прежде чем снова открыть Miko Crew. Более новая сохранённая работа находится в %2$s.</string>
+    <string name="recordGoBackHelp">Возвращает сохранённую работу к состоянию до последнего обновления.</string>
+    <string name="recordGoBackNone">Здесь нет копии, сделанной до обновления, поэтому ничего не изменено.</string>
+    <string name="recordGoBackPlan">Копия сделана %1$s. При возврате пропадёт всё, что сделано в Miko Crew с тех пор, а более новая сохранённая работа останется в отдельной папке.</string>
+    <string name="recordGoBackRunning">Приложение Miko Crew открыто на этом компьютере, поэтому ничего не изменено. Завершите Miko Crew, затем запустите эту команду снова.</string>
+    <string name="recordGoBackUnfinished">Не удалось завершить возврат. Запустите эту команду снова, прежде чем открыть Miko Crew.</string>
     <string name="recordGoCaptain">вы дали добро кнопкой «Запустить»</string>
     <string name="recordGoFirstmate">ваш старпом дал добро</string>
     <string name="recordGoQueued">вы поставили её в очередь, и она получит добро, когда закончится ожидание</string>

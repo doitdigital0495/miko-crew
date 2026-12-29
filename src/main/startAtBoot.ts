@@ -593,6 +593,8 @@ export function helpWords(
     "  start-at-boot    Starts it with no window whenever this computer starts.",
     // i18n-exempt: the command's own word; its line is in the catalog
     `  reset            ${m.resetCommandHelp()}`,
+    // i18n-exempt: the command's own word; its line is in the catalog
+    `  go-back          ${m.recordGoBackHelp()}`,
     "  help run         Lists ways to start it.",
   ];
   return { code: words.length === 0 ? 0 : 2, lines: usage };

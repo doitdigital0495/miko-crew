@@ -26,9 +26,10 @@ import { createManagedPolicy } from "@core/policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "@core/policy/policyAddress";
 import { policyChangeRecordPath } from "@core/policy/policyChangeRecord";
 import { readStandIns } from "@core/standIns";
-import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
+import { dataFolderRefusal, recordCopyRefusal } from "@core/storage/dataFolderRefusal";
 import { clearPrivateTemp, keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import {
+  RecordCopyError,
   SAVED_DATA_REFUSAL_TITLE,
   UnsupportedSavedDataError,
 } from "@core/storage/savedDataCompatibility";
@@ -1427,7 +1428,7 @@ export async function startApp(
         try {
           // Loaded here alone: it opens the record, which a window beside a run never does.
           const { keepRecordBeforeSourceRun } = await import("@core/storage/sourceRunCopy");
-          const kept = keepRecordBeforeSourceRun(dataDir);
+          const kept = await keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(
               `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Miko Crew and copy its files back into ${dataDir}.`,
@@ -1448,6 +1449,13 @@ export async function startApp(
         if (error instanceof JoinHeldError) {
           if (windowless) endRun(1, RUN_WORDS.refusal(error.refusal));
           else await showDataRefusal(hideWindow, error.refusal);
+          return;
+        }
+        if (error instanceof RecordCopyError) {
+          console.warn(`[data folder] ${error.message}`);
+          const refusal = recordCopyRefusal(error);
+          if (windowless) endRun(1, RUN_WORDS.refusal(refusal));
+          else await showDataRefusal(hideWindow, refusal);
           return;
         }
         if (!(error instanceof UnsupportedSavedDataError)) throw error;

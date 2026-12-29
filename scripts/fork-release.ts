@@ -7,11 +7,12 @@
  * Subcommands:
  *   node scripts/fork-release.ts resolve --version <v> --commit <sha>
  *       --published-tags <list> [--main-ref <ref>] [--repo <dir>] [--existing-tags <list>]
+ *       [--saved-data-yes "<version> over <previous version>"]    (only for a release that changes saved data)
  *   node scripts/fork-release.ts assemble --version <v> --source-commit <sha>
  *       --rollback-version <v> --rollback-tag <tag> --rollback-commit <sha>
  *       --deb <path> --appimage <path> --windows-exe <path> --windows-zip <path> --android-apk <path> --out <dir>
  *       --build-run-id <n> --build-run-attempt <n> --windows-checks fresh|hosted
- *       [--release-source <path>] [--fork-commits-file <path>]
+ *       --saved-data-changes <json list> [--release-source <path>] [--fork-commits-file <path>]
  *   node scripts/fork-release.ts verify-bundle --dir <dir> --version <v> --source-commit <sha>
  *
  * The Android app's release build (`docs/android.md`, "Fork releases"):
@@ -22,9 +23,9 @@
  * The publish mode's gate, each reading GitHub's own answers the job saved:
  *   node scripts/fork-release.ts find-draft --releases <ndjson> --version <v>
  *   node scripts/fork-release.ts read-provenance --draft <json> --dir <dir> --repository <owner/name>
- *       --version <v> [--commit <sha>]    (only SHA256SUMS and the manifest need be in <dir>)
+ *       --version <v> [--commit <sha>] [--saved-data-yes <words>]    (only SHA256SUMS and the manifest need be in <dir>)
  *   node scripts/fork-release.ts verify-draft --draft <json> --dir <dir> --repository <owner/name>
- *       --version <v> [--commit <sha>]
+ *       --version <v> [--commit <sha>] [--saved-data-yes <words>]
  *   node scripts/fork-release.ts verify-checks --run <json> --jobs <ndjson> --repository <owner/name>
  *       --build-run-id <n> --build-run-attempt <n> --default-branch <name> --windows-checks fresh|hosted --draft-sums <path> --kept-sums <path>
  *   node scripts/fork-release.ts check-release --draft <json> --release <json> --refs <json>
@@ -81,6 +82,8 @@ export type ResolvedForkRelease = {
   rollbackCommit: string;
   forkCommitCount: number;
   forkCommits: string[];
+  /** The saved-data files that changed since the rollback target; a release with any needed `savedDataYesFor`. */
+  savedDataChanges: string[];
 };
 
 export type ForkReleaseManifest = {
@@ -110,6 +113,11 @@ export type ForkReleaseManifest = {
    * them. A publish reads the path from here, never from which jobs skipped.
    */
   windowsChecks: WindowsChecks;
+  /**
+   * The saved-data files that changed since the rollback target. A publish of
+   * a release with any asks for the yes again; the yes itself is kept nowhere.
+   */
+  savedDataChanges: string[];
   files: Array<{ name: string; size: number; sha256: string }>;
 };
 
@@ -119,6 +127,13 @@ export type WindowsChecks = "fresh" | "hosted";
 function checkWindowsChecks(value: unknown): WindowsChecks {
   if (value !== "fresh" && value !== "hosted") {
     throw new Error(`Invalid windowsChecks ${JSON.stringify(value)}: expected fresh or hosted.`);
+  }
+  return value;
+}
+
+function checkSavedDataChanges(value: unknown): string[] {
+  if (!Array.isArray(value) || !value.every((file) => typeof file === "string" && isSavedDataSchemaPath(file))) {
+    throw new Error(`Invalid savedDataChanges ${JSON.stringify(value)}: expected a list of saved-data files.`);
   }
   return value;
 }
@@ -194,7 +209,39 @@ export function isSavedDataSchemaPath(filePath: string): boolean {
   ) {
     return true;
   }
+  if (/^src\/core\/storage\/migration-steps\/.+\.ts$/.test(filePath)) return true;
   return /^src\/core\/storage\/[^/]*migrat[^/]*\.ts$/i.test(filePath);
+}
+
+/** What a build commit must hold before a release may change saved data: the copy, the way back and their proof. */
+export const SAVED_DATA_GO_BACK_FILES = [
+  "src/core/storage/recordCopy.ts",
+  "src/core/storage/recordGoBack.ts",
+  "src/main/goBack/command.ts",
+  "scripts/prove-go-back.ts",
+] as const;
+
+/**
+ * The words that let one release change saved data. They name both versions,
+ * so a yes given for one release never covers another, or the same release
+ * over another rollback target.
+ */
+export function savedDataYesFor(version: string, rollbackVersion: string): string {
+  return `${version} over ${rollbackVersion}`;
+}
+
+/** Why a release that changed these saved-data files may not go on, or null when it may. */
+function savedDataRefusal(options: {
+  version: string;
+  rollbackVersion: string;
+  changes: readonly string[];
+  yes: string | undefined;
+}): string | null {
+  const { version, rollbackVersion, changes, yes } = options;
+  if (changes.length === 0) return null;
+  const needed = savedDataYesFor(version, rollbackVersion);
+  if (yes?.trim() === needed) return null;
+  return `Refusing fork release: saved-data schema or migration files changed since fork rollback target v${rollbackVersion}: ${changes.join(", ")}. Going back to ${rollbackVersion} loses everything saved after the update. Only the repository owner's yes for this release lets it pass: give saved_data_yes as "${needed}"${yes?.trim() ? `, not "${yes.trim()}"` : ""}.`;
 }
 
 function git(repo: string, args: string[]): string {
@@ -231,6 +278,8 @@ export function resolveForkRelease(options: {
   mainRef?: string;
   existingTags?: string;
   publishedTags: string;
+  /** The yes to changing saved data, given for this one release (`savedDataYesFor`). */
+  savedDataYes?: string;
 }): ResolvedForkRelease {
   const { repo, version, commit } = options;
   const mainRef = options.mainRef || "refs/heads/main";
@@ -320,10 +369,22 @@ export function resolveForkRelease(options: {
     .filter(Boolean);
 
   const migrationChanges = changedStorage.filter(isSavedDataSchemaPath);
+  const refusal = savedDataRefusal({
+    version,
+    rollbackVersion,
+    changes: migrationChanges,
+    yes: options.savedDataYes,
+  });
+  if (refusal) throw new Error(refusal);
   if (migrationChanges.length > 0) {
-    throw new Error(
-      `Refusing fork release: saved-data schema or migration files changed since fork rollback target ${rollbackTag}: ${migrationChanges.join(", ")}. Rollback to ${rollbackVersion} could lose data.`,
+    const missing = SAVED_DATA_GO_BACK_FILES.filter(
+      (file) => !gitOk(repo, ["cat-file", "-e", `${commit}:${file}`]),
     );
+    if (missing.length > 0) {
+      throw new Error(
+        `Refusing fork release: saved-data files changed since ${rollbackTag}, and commit ${commit} has no tested copy and way back: missing ${missing.join(", ")}.`,
+      );
+    }
   }
 
   const forkCommits = git(repo, ["log", "--format=%H %s", `${rollbackCommit}..${commit}`])
@@ -343,6 +404,7 @@ export function resolveForkRelease(options: {
     rollbackCommit,
     forkCommitCount: forkCommits.length,
     forkCommits,
+    savedDataChanges: migrationChanges,
   };
 }
 
@@ -558,6 +620,7 @@ export function assembleForkBundle(options: {
   forkCommits?: string[];
   buildRun: BuildRun;
   windowsChecks: WindowsChecks;
+  savedDataChanges: string[];
 }): ForkReleaseManifest {
   validateForkVersion(options.version);
   const buildRun = checkBuildRun(options.buildRun);
@@ -667,6 +730,7 @@ export function assembleForkBundle(options: {
     forkCommits: options.forkCommits ?? [],
     buildRun,
     windowsChecks: checkWindowsChecks(options.windowsChecks),
+    savedDataChanges: checkSavedDataChanges(options.savedDataChanges),
     files: manifestFiles,
   };
   writeFileSync(join(outDir, names.manifest), `${JSON.stringify(manifest, null, 2)}\n`);
@@ -913,6 +977,10 @@ export const FORK_RELEASE_REQUIRED_JOBS: ReadonlyArray<{ check: string; job: str
     check: "the choice of Android journeys",
     job: "Manual request · Android checks / Manual request · Choose the Android journeys (Linux)",
   },
+  {
+    check: "the proof of going back to the previous release",
+    job: "Manual request · Prove going back to the previous release",
+  },
   { check: "the bundle's assembly", job: "Manual request · Assemble fork release bundle" },
 ];
 
@@ -1046,6 +1114,8 @@ type DraftCheck = {
   repository: string;
   version: string;
   commit?: string;
+  /** The yes to changing saved data, asked again at publish (`savedDataYesFor`). */
+  savedDataYes?: string;
 };
 
 /**
@@ -1133,6 +1203,19 @@ export function readForkDraftProvenance(options: DraftCheck): {
       `The draft for ${draft.tag} does not say which Windows checks its build ran. Delete the draft and cut ${version} again with build.`,
     );
   }
+  if (manifest.savedDataChanges === undefined) {
+    throw new Error(
+      `The draft for ${draft.tag} does not say whether it changes saved data. Delete the draft and cut ${version} again with build.`,
+    );
+  }
+  const rollback = manifest.rollbackTarget as { version?: unknown } | undefined;
+  const refusal = savedDataRefusal({
+    version,
+    rollbackVersion: String(rollback?.version),
+    changes: checkSavedDataChanges(manifest.savedDataChanges),
+    yes: options.savedDataYes,
+  });
+  if (refusal) throw new Error(refusal);
   return {
     sourceCommit: draft.sourceCommit,
     buildRun: checkBuildRun(manifest.buildRun),
@@ -1336,6 +1419,7 @@ function main() {
         repo: { type: "string" },
         "existing-tags": { type: "string" },
         "published-tags": { type: "string" },
+        "saved-data-yes": { type: "string" },
       },
     });
     if (!values.version || !values.commit) {
@@ -1348,6 +1432,7 @@ function main() {
       mainRef: values["main-ref"],
       existingTags: values["existing-tags"],
       publishedTags: values["published-tags"] ?? "",
+      savedDataYes: values["saved-data-yes"],
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return;
@@ -1373,6 +1458,7 @@ function main() {
         "build-run-id": { type: "string" },
         "build-run-attempt": { type: "string" },
         "windows-checks": { type: "string" },
+        "saved-data-changes": { type: "string" },
       },
     });
     const required = [
@@ -1390,6 +1476,7 @@ function main() {
       "build-run-id",
       "build-run-attempt",
       "windows-checks",
+      "saved-data-changes",
     ] as const;
     for (const key of required) {
       if (!values[key]) throw new Error(`assemble requires --${key}`);
@@ -1419,6 +1506,7 @@ function main() {
         attempt: Number(values["build-run-attempt"]),
       },
       windowsChecks: checkWindowsChecks(values["windows-checks"]),
+      savedDataChanges: checkSavedDataChanges(JSON.parse(values["saved-data-changes"]!)),
     });
     process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);
     return;
@@ -1506,6 +1594,7 @@ function main() {
         repository: { type: "string" },
         version: { type: "string" },
         commit: { type: "string" },
+        "saved-data-yes": { type: "string" },
       },
     });
     if (!values.draft || !values.dir || !values.repository || !values.version) {
@@ -1517,6 +1606,7 @@ function main() {
       repository: values.repository,
       version: values.version,
       commit: values.commit || undefined,
+      savedDataYes: values["saved-data-yes"],
     });
     process.stdout.write(`${JSON.stringify(verified, null, 2)}\n`);
     return;

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "saved-work-copy-before-update",
+      "kind": "improvement",
+      "area": "updates",
+      "title": "An update keeps a copy of your saved work first",
+      "body": "When a new version changes how your work is saved, Miko Crew now keeps a copy before it changes anything. If the disk has no room for it, Miko Crew says how much it needs and leaves your saved work as it was. To return to the previous version, run infinitary go-back in a terminal before you install it.",
+      "noPicture": "The copy is made while the app starts, which shows one more step name in the notice it already had.",
+      "noDocsSite": "The update page already says an update keeps your saved work, and the command explains itself before it changes anything.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

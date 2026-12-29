@@ -1,6 +1,9 @@
+import { fileSizeWords } from "@shared/attachments";
+import * as m from "@shared/i18n/messages.generated";
 import { MOVE_LOCK_MESSAGE, MOVE_LOCK_TITLE, moveLockHeld, moveLockPathFor } from "./moveLock";
 import type { DataFolderPrivacy } from "./ownerOnly";
 import { isProfileRetired, RETIRED_PROFILE_MESSAGE, RETIRED_PROFILE_TITLE } from "./retiredProfile";
+import type { RecordCopyError } from "./savedDataCompatibility";
 
 /**
  * What a refusal window says: a title, the reason, and what the captain can do
@@ -88,4 +91,25 @@ export function dataFolderRefusal(
     };
   }
   return null;
+}
+
+/**
+ * What a start says when it could not copy the record before changing it.
+ * Not `forGood`: room made on the disk lets the same version's next start through.
+ */
+export function recordCopyRefusal(error: RecordCopyError): DataRefusal {
+  if (error.reason === "room" && error.room)
+    return {
+      title: m.recordCopyNoRoomTitle(),
+      message: m.recordCopyNoRoom({
+        needed: fileSizeWords(error.room.needed),
+        free: fileSizeWords(error.room.free),
+      }),
+      next: m.recordCopyNoRoomNext(),
+    };
+  return {
+    title: m.recordCopyFailedTitle(),
+    message: m.recordCopyFailed(),
+    next: m.recordCopyFailedNext(),
+  };
 }

@@ -1492,6 +1492,7 @@
 "commandNoticeStepPiAccounts" = "正在读取登录信息";
 "commandNoticeStepProjects" = "正在打开项目";
 "commandNoticeStepSavedDataCheck" = "正在检查已保存的数据";
+"commandNoticeStepSavedDataCopy" = "正在保留已保存工作的副本";
 "commandNoticeStepSettingsRunbooks" = "正在加载设置和操作手册";
 "commandNoticeStepShellPath" = "正在读取命令行设置";
 "commandNoticeStepStoresQuota" = "正在检查额度";
@@ -5492,6 +5493,12 @@
 "recordClosedWithdrawn" = "已因过时而撤回";
 "recordComparedComputers" = "开始时比较过的电脑";
 "recordContinue" = "继续";
+"recordCopyFailed" = "这个版本会在改变保存方式之前保留一份已保存工作的副本，但未能制作该副本。你已保存的工作没有改变。";
+"recordCopyFailedNext" = "请关闭其他正在使用 Miko Crew 文件夹的程序，然后重新打开 Miko Crew。";
+"recordCopyFailedTitle" = "Miko Crew 无法复制已保存的工作";
+"recordCopyNoRoom" = "Miko Crew 会先为已保存的工作制作一份副本。这需要 %2$@ 可用空间，而这台电脑有 %1$@。你已保存的工作没有改变。";
+"recordCopyNoRoomNext" = "请腾出一些空间，然后重新打开 Miko Crew。";
+"recordCopyNoRoomTitle" = "空间不足，无法打开已保存的工作";
 "recordCreated" = "创建了任务“%1$@”";
 "recordCrewmateOnModel" = "%1$@，使用 %2$@";
 "recordCrewmateReplied" = "船员在“%1$@”下回复：%2$@";
@@ -5553,6 +5560,15 @@
 "recordFromTask" = "来自 %1$@";
 "recordFromVoice" = "%2$@（%1$@）";
 "recordFromVoiceStop" = "%2$@（%1$@）";
+"recordGoBackAlready" = "自制作副本以来，没有更新改变过已保存的工作，所以没有恢复任何内容。";
+"recordGoBackConfirm" = "目前没有任何改变。要恢复，请运行：%1$@";
+"recordGoBackDamaged" = "更新之前的副本已损坏，所以没有改变任何内容。";
+"recordGoBackDone" = "已保存的工作已恢复到 %1$@ 的样子。请先安装上一个版本，再重新打开 Miko Crew。较新的已保存工作在 %2$@。";
+"recordGoBackHelp" = "将已保存的工作恢复到上次更新之前的样子。";
+"recordGoBackNone" = "这里没有更新之前的副本，所以没有改变任何内容。";
+"recordGoBackPlan" = "副本的时间是 %1$@。恢复后将不包含此后在 Miko Crew 中所做的一切，较新的已保存工作会保留在单独的文件夹中。";
+"recordGoBackRunning" = "Miko Crew 正在这台电脑上运行，所以没有改变任何内容。请退出 Miko Crew，然后再运行一次。";
+"recordGoBackUnfinished" = "恢复未能完成。请在打开 Miko Crew 之前再运行一次。";
 "recordGoCaptain" = "你按下开始，准许它开始";
 "recordGoFirstmate" = "你的大副准许它开始";
 "recordGoQueued" = "你把它放入队列，等待结束后即准许开始";

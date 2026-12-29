@@ -62057,6 +62057,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking saved data`;
   }
+  function commandNoticeStepSavedDataCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الاحتفاظ بنسخة من عملك المحفوظ`;
+      case "cs":
+        return `Ukládá se kopie vaší uložené práce`;
+      case "de":
+        return `Kopie deiner gespeicherten Arbeit wird aufbewahrt`;
+      case "es":
+        return `Guardando una copia de tu trabajo guardado`;
+      case "fr":
+        return `Conservation d’une copie de votre travail enregistré`;
+      case "ja":
+        return `保存した作業のコピーを保管しています`;
+      case "ko":
+        return `저장된 작업의 사본을 보관하는 중`;
+      case "pl":
+        return `Zachowywanie kopii zapisanej pracy`;
+      case "pt-BR":
+        return `Guardando uma cópia do seu trabalho salvo`;
+      case "ru":
+        return `Сохраняем копию вашей работы`;
+      case "vi":
+        return `Đang giữ một bản sao công việc đã lưu`;
+      case "zh-Hans":
+        return `正在保留已保存工作的副本`;
+      case "zh-Hant":
+        return `正在保留已儲存工作的副本`;
+      case "en-XA":
+        return `[Ķééþîñĝ á çöþý öƒ ýöûŕ šáṽéð ŵöŕķ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keeping a copy of your saved work‬`;
+    }
+    return `Keeping a copy of your saved work`;
+  }
   function commandNoticeStepSettingsRunbooks() {
     switch (currentLanguage()) {
       case "ar":
@@ -169535,6 +169570,218 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continue`;
   }
+  function recordCopyFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ هذا الإصدار بنسخة من عملك المحفوظ قبل أن يغيّر طريقة حفظه، وتعذّر إنشاء تلك النسخة. لم يتغيّر عملك المحفوظ.`;
+      case "cs":
+        return `Tato verze si před změnou způsobu ukládání ponechá kopii vaší uložené práce a tu se nepodařilo vytvořit. Vaše uložená práce se nezměnila.`;
+      case "de":
+        return `Diese Version bewahrt eine Kopie deiner gespeicherten Arbeit auf, bevor sie ändert, wie sie gespeichert wird. Diese Kopie konnte nicht angelegt werden. Deine gespeicherte Arbeit wurde nicht verändert.`;
+      case "es":
+        return `Esta versión guarda una copia de tu trabajo antes de cambiar la forma en que se guarda, y no se pudo hacer esa copia. Tu trabajo guardado no ha cambiado.`;
+      case "fr":
+        return `Cette version garde une copie de votre travail enregistré avant de changer la façon dont il est enregistré, et cette copie n’a pas pu être faite. Votre travail enregistré n’a pas été modifié.`;
+      case "ja":
+        return `このバージョンは、保存方法を変える前に保存した作業のコピーを保管しますが、そのコピーを作れませんでした。保存した作業は変更されていません。`;
+      case "ko":
+        return `이 버전은 저장 방식을 바꾸기 전에 저장된 작업의 사본을 보관하는데, 그 사본을 만들지 못했어요. 저장된 작업은 바뀌지 않았어요.`;
+      case "pl":
+        return `Ta wersja zachowuje kopię zapisanej pracy, zanim zmieni sposób jej zapisywania, a tej kopii nie udało się utworzyć. Zapisana praca nie została zmieniona.`;
+      case "pt-BR":
+        return `Esta versão guarda uma cópia do seu trabalho salvo antes de mudar como ele é salvo, e não foi possível fazer essa cópia. Seu trabalho salvo não foi alterado.`;
+      case "ru":
+        return `Эта версия сохраняет копию вашей работы, прежде чем изменить способ её хранения, но сделать эту копию не удалось. Сохранённая работа не изменена.`;
+      case "vi":
+        return `Phiên bản này giữ một bản sao công việc đã lưu trước khi thay đổi cách lưu, và không thể tạo bản sao đó. Công việc đã lưu của bạn chưa bị thay đổi.`;
+      case "zh-Hans":
+        return `这个版本会在改变保存方式之前保留一份已保存工作的副本，但未能制作该副本。你已保存的工作没有改变。`;
+      case "zh-Hant":
+        return `這個版本會在改變儲存方式之前保留一份已儲存工作的副本，但未能製作該副本。你已儲存的工作沒有改變。`;
+      case "en-XA":
+        return `[Ţĥîš ṽéŕšîöñ ķééþš á çöþý öƒ ýöûŕ šáṽéð ŵöŕķ ƀéƒöŕé îţ çĥáñĝéš ĥöŵ îţ îš šáṽéð, áñð ţĥáţ çöþý çöûļð ñöţ ƀé ɱáðé. Ýöûŕ šáṽéð ŵöŕķ ĥáš ñöţ ƀééñ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This version keeps a copy of your saved work before it changes how it is saved, and that copy could not be made. Your saved work has not been changed.‬`;
+    }
+    return `This version keeps a copy of your saved work before it changes how it is saved, and that copy could not be made. Your saved work has not been changed.`;
+  }
+  function recordCopyFailedNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلق أي برنامج آخر يستخدم مجلد Miko Crew، ثم افتح Miko Crew مرة أخرى.`;
+      case "cs":
+        return `Zavřete všechny ostatní programy, které používají složku aplikace Miko Crew, a pak ji znovu otevřete.`;
+      case "de":
+        return `Schließe andere Programme, die den Ordner von Miko Crew verwenden, und öffne Miko Crew dann erneut.`;
+      case "es":
+        return `Cierra cualquier otro programa que use la carpeta de Miko Crew y vuelve a abrir Miko Crew.`;
+      case "fr":
+        return `Fermez tout autre programme qui utilise le dossier de Miko Crew, puis rouvrez Miko Crew.`;
+      case "ja":
+        return `Miko Crew のフォルダを使っているほかのプログラムを閉じてから、もう一度 Miko Crew を開いてください。`;
+      case "ko":
+        return `Miko Crew의 폴더를 사용하는 다른 프로그램을 닫은 다음 Miko Crew를 다시 여세요.`;
+      case "pl":
+        return `Zamknij inne programy używające folderu Miko Crew, a potem otwórz Miko Crew ponownie.`;
+      case "pt-BR":
+        return `Feche qualquer outro programa que use a pasta do Miko Crew e abra o Miko Crew de novo.`;
+      case "ru":
+        return `Закройте другие программы, которые используют папку Miko Crew, затем снова откройте Miko Crew.`;
+      case "vi":
+        return `Hãy đóng mọi chương trình khác đang dùng thư mục của Miko Crew rồi mở lại Miko Crew.`;
+      case "zh-Hans":
+        return `请关闭其他正在使用 Miko Crew 文件夹的程序，然后重新打开 Miko Crew。`;
+      case "zh-Hant":
+        return `請關閉其他正在使用 Miko Crew 資料夾的程式，然後重新開啟 Miko Crew。`;
+      case "en-XA":
+        return `[Çļöšé áñý öţĥéŕ þŕöĝŕáɱ ûšîñĝ Ṁîķö Çŕéŵ'š ƒöļðéŕ, ţĥéñ öþéñ Ṁîķö Çŕéŵ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Close any other program using Miko Crew's folder, then open Miko Crew again.‬`;
+    }
+    return `Close any other program using Miko Crew's folder, then open Miko Crew again.`;
+  }
+  function recordCopyFailedTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Miko Crew نسخ عملك المحفوظ`;
+      case "cs":
+        return `Aplikaci Miko Crew se nepodařilo zkopírovat vaši uloženou práci`;
+      case "de":
+        return `Miko Crew konnte deine gespeicherte Arbeit nicht kopieren`;
+      case "es":
+        return `Miko Crew no pudo copiar tu trabajo guardado`;
+      case "fr":
+        return `Miko Crew n’a pas pu copier votre travail enregistré`;
+      case "ja":
+        return `Miko Crew は保存した作業をコピーできませんでした`;
+      case "ko":
+        return `Miko Crew가 저장된 작업을 복사하지 못했어요`;
+      case "pl":
+        return `Miko Crew nie udało się skopiować zapisanej pracy`;
+      case "pt-BR":
+        return `O Miko Crew não conseguiu copiar seu trabalho salvo`;
+      case "ru":
+        return `Miko Crew не удалось скопировать сохранённую работу`;
+      case "vi":
+        return `Miko Crew không thể sao chép công việc đã lưu`;
+      case "zh-Hans":
+        return `Miko Crew 无法复制已保存的工作`;
+      case "zh-Hant":
+        return `Miko Crew 無法複製已儲存的工作`;
+      case "en-XA":
+        return `[Ṁîķö Çŕéŵ çöûļð ñöţ çöþý ýöûŕ šáṽéð ŵöŕķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Miko Crew could not copy your saved work‬`;
+    }
+    return `Miko Crew could not copy your saved work`;
+  }
+  function recordCopyNoRoom(input2) {
+    const free = input2.free;
+    const needed = input2.needed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينشئ Miko Crew أولاً نسخة من عملك المحفوظ. يحتاج ذلك إلى ${needed} من المساحة الفارغة، وعلى هذا الحاسوب ${free}. لم يتغيّر عملك المحفوظ.`;
+      case "cs":
+        return `Aplikace Miko Crew nejdřív vytvoří kopii vaší uložené práce. Potřebuje na to ${needed} volného místa a tento počítač má ${free}. Vaše uložená práce se nezměnila.`;
+      case "de":
+        return `Miko Crew legt zuerst eine Kopie deiner gespeicherten Arbeit an. Dafür müssen ${needed} frei sein, auf diesem Computer sind es ${free}. Deine gespeicherte Arbeit wurde nicht verändert.`;
+      case "es":
+        return `Miko Crew hace primero una copia de tu trabajo guardado. Necesita ${needed} libres y este ordenador tiene ${free}. Tu trabajo guardado no ha cambiado.`;
+      case "fr":
+        return `Miko Crew fait d’abord une copie de votre travail enregistré. Il faut ${needed} libres, et cet ordinateur en a ${free}. Votre travail enregistré n’a pas été modifié.`;
+      case "ja":
+        return `Miko Crew は最初に、保存した作業のコピーを作ります。${needed} の空きが必要ですが、このコンピュータの空きは ${free} です。保存した作業は変更されていません。`;
+      case "ko":
+        return `Miko Crew는 먼저 저장된 작업의 사본을 만들어요. 빈 공간이 ${needed} 필요하지만 이 컴퓨터에는 ${free}가 있어요. 저장된 작업은 바뀌지 않았어요.`;
+      case "pl":
+        return `Miko Crew najpierw tworzy kopię zapisanej pracy. Potrzeba na to ${needed} wolnego miejsca, a ten komputer ma ${free}. Zapisana praca nie została zmieniona.`;
+      case "pt-BR":
+        return `O Miko Crew primeiro faz uma cópia do seu trabalho salvo. São necessários ${needed} livres, e este computador tem ${free}. Seu trabalho salvo não foi alterado.`;
+      case "ru":
+        return `Miko Crew сначала делает копию вашей сохранённой работы. Для этого нужно ${needed} свободного места, а на этом компьютере ${free}. Сохранённая работа не изменена.`;
+      case "vi":
+        return `Miko Crew tạo một bản sao công việc đã lưu trước tiên. Việc đó cần ${needed} trống, còn máy tính này có ${free}. Công việc đã lưu của bạn chưa bị thay đổi.`;
+      case "zh-Hans":
+        return `Miko Crew 会先为已保存的工作制作一份副本。这需要 ${needed} 可用空间，而这台电脑有 ${free}。你已保存的工作没有改变。`;
+      case "zh-Hant":
+        return `Miko Crew 會先為已儲存的工作製作一份副本。這需要 ${needed} 可用空間，而這台電腦有 ${free}。你已儲存的工作沒有改變。`;
+      case "en-XA":
+        return `[Ṁîķö Çŕéŵ ƒîŕšţ ɱáķéš á çöþý öƒ ýöûŕ šáṽéð ŵöŕķ. Ţĥáţ ñééðš ${needed} ƒŕéé, áñð ţĥîš çöɱþûţéŕ ĥáš ${free}. Ýöûŕ šáṽéð ŵöŕķ ĥáš ñöţ ƀééñ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Miko Crew first makes a copy of your saved work. That needs ‬${needed}‮ free, and this computer has ‬${free}‮. Your saved work has not been changed.‬`;
+    }
+    return `Miko Crew first makes a copy of your saved work. That needs ${needed} free, and this computer has ${free}. Your saved work has not been changed.`;
+  }
+  function recordCopyNoRoomNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أفرغ بعض المساحة، ثم افتح Miko Crew مرة أخرى.`;
+      case "cs":
+        return `Uvolněte místo a pak aplikaci Miko Crew znovu otevřete.`;
+      case "de":
+        return `Schaffe etwas Platz und öffne Miko Crew dann erneut.`;
+      case "es":
+        return `Libera espacio y vuelve a abrir Miko Crew.`;
+      case "fr":
+        return `Libérez de la place, puis rouvrez Miko Crew.`;
+      case "ja":
+        return `空き容量を増やしてから、もう一度 Miko Crew を開いてください。`;
+      case "ko":
+        return `공간을 비운 다음 Miko Crew를 다시 여세요.`;
+      case "pl":
+        return `Zwolnij trochę miejsca, a potem otwórz Miko Crew ponownie.`;
+      case "pt-BR":
+        return `Libere espaço e abra o Miko Crew de novo.`;
+      case "ru":
+        return `Освободите место, затем снова откройте Miko Crew.`;
+      case "vi":
+        return `Hãy giải phóng chỗ trống rồi mở lại Miko Crew.`;
+      case "zh-Hans":
+        return `请腾出一些空间，然后重新打开 Miko Crew。`;
+      case "zh-Hant":
+        return `請騰出一些空間，然後重新開啟 Miko Crew。`;
+      case "en-XA":
+        return `[Ƒŕéé šöɱé šþáçé, ţĥéñ öþéñ Ṁîķö Çŕéŵ áĝáîñ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Free some space, then open Miko Crew again.‬`;
+    }
+    return `Free some space, then open Miko Crew again.`;
+  }
+  function recordCopyNoRoomTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد مساحة كافية لفتح عملك المحفوظ`;
+      case "cs":
+        return `K otevření uložené práce není dost místa`;
+      case "de":
+        return `Nicht genug Platz, um deine gespeicherte Arbeit zu öffnen`;
+      case "es":
+        return `No hay espacio suficiente para abrir tu trabajo guardado`;
+      case "fr":
+        return `Pas assez de place pour ouvrir votre travail enregistré`;
+      case "ja":
+        return `保存した作業を開くための空き容量が足りません`;
+      case "ko":
+        return `저장된 작업을 열 공간이 부족해요`;
+      case "pl":
+        return `Za mało miejsca, aby otworzyć zapisaną pracę`;
+      case "pt-BR":
+        return `Não há espaço suficiente para abrir seu trabalho salvo`;
+      case "ru":
+        return `Недостаточно места, чтобы открыть сохранённую работу`;
+      case "vi":
+        return `Không đủ chỗ trống để mở công việc đã lưu`;
+      case "zh-Hans":
+        return `空间不足，无法打开已保存的工作`;
+      case "zh-Hant":
+        return `空間不足，無法開啟已儲存的工作`;
+      case "en-XA":
+        return `[Ñöţ éñöûĝĥ ŕööɱ ţö öþéñ ýöûŕ šáṽéð ŵöŕķ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not enough room to open your saved work‬`;
+    }
+    return `Not enough room to open your saved work`;
+  }
   function recordCreated(input2) {
     const title = input2.title;
     switch (currentLanguage()) {
@@ -172243,6 +172490,325 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${words2}‮. ‬${spoken}‮.‬`;
     }
     return `${words2}. ${spoken}.`;
+  }
+  function recordGoBackAlready() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يغيّر أي تحديث عملك المحفوظ منذ إنشاء النسخة، لذا لم يُستعَد أي شيء.`;
+      case "cs":
+        return `Od vytvoření kopie žádná aktualizace vaši uloženou práci nezměnila, takže se nic nevrátilo.`;
+      case "de":
+        return `Deine gespeicherte Arbeit wurde seit der Kopie von keinem Update verändert, also wurde nichts zurückgeholt.`;
+      case "es":
+        return `Ninguna actualización ha cambiado tu trabajo guardado desde que se hizo la copia, así que no se recuperó nada.`;
+      case "fr":
+        return `Aucune mise à jour n’a modifié votre travail enregistré depuis la copie, rien n’a donc été remis.`;
+      case "ja":
+        return `コピーを作ってから保存した作業はアップデートで変更されていないため、何も戻していません。`;
+      case "ko":
+        return `사본을 만든 뒤 업데이트가 저장된 작업을 바꾸지 않아서 아무것도 되돌리지 않았어요.`;
+      case "pl":
+        return `Od utworzenia kopii żadna aktualizacja nie zmieniła zapisanej pracy, więc niczego nie przywrócono.`;
+      case "pt-BR":
+        return `Nenhuma atualização alterou seu trabalho salvo desde que a cópia foi feita, então nada foi restaurado.`;
+      case "ru":
+        return `С момента создания копии обновления не меняли сохранённую работу, поэтому ничего не возвращено.`;
+      case "vi":
+        return `Chưa có bản cập nhật nào thay đổi công việc đã lưu kể từ khi tạo bản sao, nên không có gì được đưa trở lại.`;
+      case "zh-Hans":
+        return `自制作副本以来，没有更新改变过已保存的工作，所以没有恢复任何内容。`;
+      case "zh-Hant":
+        return `自製作副本以來，沒有更新改變過已儲存的工作，所以沒有恢復任何內容。`;
+      case "en-XA":
+        return `[Ýöûŕ šáṽéð ŵöŕķ ĥáš ñöţ ƀééñ çĥáñĝéð ƀý áñ ûþðáţé šîñçé ţĥé çöþý ŵáš ɱáðé, šö ñöţĥîñĝ ŵáš þûţ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your saved work has not been changed by an update since the copy was made, so nothing was put back.‬`;
+    }
+    return `Your saved work has not been changed by an update since the copy was made, so nothing was put back.`;
+  }
+  function recordGoBackConfirm(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتغيّر أي شيء بعد. للرجوع، شغّل: ${command}`;
+      case "cs":
+        return `Zatím se nic nezměnilo. Pro návrat spusťte: ${command}`;
+      case "de":
+        return `Noch hat sich nichts geändert. Zum Zurückgehen führe aus: ${command}`;
+      case "es":
+        return `Aún no ha cambiado nada. Para volver atrás, ejecuta: ${command}`;
+      case "fr":
+        return `Rien n’a encore changé. Pour revenir en arrière, lancez : ${command}`;
+      case "ja":
+        return `まだ何も変わっていません。戻すには、次を実行してください: ${command}`;
+      case "ko":
+        return `아직 아무것도 바뀌지 않았어요. 되돌리려면 다음을 실행하세요: ${command}`;
+      case "pl":
+        return `Nic się jeszcze nie zmieniło. Aby wrócić, uruchom: ${command}`;
+      case "pt-BR":
+        return `Nada foi alterado ainda. Para voltar, execute: ${command}`;
+      case "ru":
+        return `Пока ничего не изменено. Чтобы вернуться, выполните: ${command}`;
+      case "vi":
+        return `Chưa có gì thay đổi. Để quay lại, hãy chạy: ${command}`;
+      case "zh-Hans":
+        return `目前没有任何改变。要恢复，请运行：${command}`;
+      case "zh-Hant":
+        return `目前沒有任何改變。要恢復，請執行：${command}`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥáš çĥáñĝéð ýéţ. Ţö ĝö ƀáçķ, ŕûñ: ${command} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing has changed yet. To go back, run: ‬${command}`;
+    }
+    return `Nothing has changed yet. To go back, run: ${command}`;
+  }
+  function recordGoBackDamaged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة من قبل التحديث تالفة، لذا لم يتغيّر أي شيء.`;
+      case "cs":
+        return `Kopie z doby před aktualizací je poškozená, takže se nic nezměnilo.`;
+      case "de":
+        return `Die Kopie von vor dem Update ist beschädigt, also wurde nichts geändert.`;
+      case "es":
+        return `La copia anterior a la actualización está dañada, así que no se cambió nada.`;
+      case "fr":
+        return `La copie d’avant la mise à jour est endommagée, rien n’a donc été modifié.`;
+      case "ja":
+        return `アップデート前のコピーが壊れているため、何も変更していません。`;
+      case "ko":
+        return `업데이트 전 사본이 손상되어서 아무것도 바꾸지 않았어요.`;
+      case "pl":
+        return `Kopia sprzed aktualizacji jest uszkodzona, więc niczego nie zmieniono.`;
+      case "pt-BR":
+        return `A cópia de antes da atualização está danificada, então nada foi alterado.`;
+      case "ru":
+        return `Копия, сделанная до обновления, повреждена, поэтому ничего не изменено.`;
+      case "vi":
+        return `Bản sao từ trước lần cập nhật bị hỏng, nên chưa có gì bị thay đổi.`;
+      case "zh-Hans":
+        return `更新之前的副本已损坏，所以没有改变任何内容。`;
+      case "zh-Hant":
+        return `更新之前的副本已損壞，所以沒有改變任何內容。`;
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ƀéƒöŕé ţĥé ûþðáţé îš ðáɱáĝéð, šö ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from before the update is damaged, so nothing was changed.‬`;
+    }
+    return `The copy from before the update is damaged, so nothing was changed.`;
+  }
+  function recordGoBackDone(input2) {
+    const date2 = input2.date;
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاد عملك المحفوظ كما كان في ${date2}. ثبّت الإصدار السابق قبل أن تفتح Miko Crew مرة أخرى. العمل المحفوظ الأحدث موجود في ${folder}.`;
+      case "cs":
+        return `Vaše uložená práce je zase taková jako ${date2}. Než aplikaci Miko Crew znovu otevřete, nainstalujte předchozí verzi. Novější uložená práce je v ${folder}.`;
+      case "de":
+        return `Deine gespeicherte Arbeit ist wieder wie am ${date2}. Installiere die vorherige Version, bevor du Miko Crew wieder öffnest. Die neuere gespeicherte Arbeit liegt in ${folder}.`;
+      case "es":
+        return `Tu trabajo guardado vuelve a estar como el ${date2}. Instala la versión anterior antes de volver a abrir Miko Crew. El trabajo guardado más reciente está en ${folder}.`;
+      case "fr":
+        return `Votre travail enregistré est de nouveau comme le ${date2}. Installez la version précédente avant de rouvrir Miko Crew. Le travail enregistré plus récent est dans ${folder}.`;
+      case "ja":
+        return `保存した作業は ${date2} の状態に戻りました。Miko Crew を次に開く前に、前のバージョンをインストールしてください。新しいほうの保存した作業は ${folder} にあります。`;
+      case "ko":
+        return `저장된 작업이 ${date2} 상태로 돌아왔어요. Miko Crew를 다시 열기 전에 이전 버전을 설치하세요. 더 새로운 저장된 작업은 ${folder}에 있어요.`;
+      case "pl":
+        return `Zapisana praca jest znów taka jak ${date2}. Zainstaluj poprzednią wersję, zanim ponownie otworzysz Miko Crew. Nowsza zapisana praca jest w ${folder}.`;
+      case "pt-BR":
+        return `Seu trabalho salvo voltou a ser como em ${date2}. Instale a versão anterior antes de abrir o Miko Crew de novo. O trabalho salvo mais recente está em ${folder}.`;
+      case "ru":
+        return `Сохранённая работа снова такая, какой была ${date2}. Установите предыдущую версию, прежде чем снова открыть Miko Crew. Более новая сохранённая работа находится в ${folder}.`;
+      case "vi":
+        return `Công việc đã lưu đã trở lại như lúc ${date2}. Hãy cài phiên bản trước rồi mới mở lại Miko Crew. Công việc đã lưu mới hơn nằm trong ${folder}.`;
+      case "zh-Hans":
+        return `已保存的工作已恢复到 ${date2} 的样子。请先安装上一个版本，再重新打开 Miko Crew。较新的已保存工作在 ${folder}。`;
+      case "zh-Hant":
+        return `已儲存的工作已恢復到 ${date2} 的樣子。請先安裝上一個版本，再重新開啟 Miko Crew。較新的已儲存工作在 ${folder}。`;
+      case "en-XA":
+        return `[Ýöûŕ šáṽéð ŵöŕķ îš ƀáçķ áš îţ ŵáš öñ ${date2}. Îñšţáļļ ţĥé þŕéṽîöûš ṽéŕšîöñ ƀéƒöŕé ýöû öþéñ Ṁîķö Çŕéŵ áĝáîñ. Ţĥé ñéŵéŕ šáṽéð ŵöŕķ îš îñ ${folder}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your saved work is back as it was on ‬${date2}‮. Install the previous version before you open Miko Crew again. The newer saved work is in ‬${folder}‮.‬`;
+    }
+    return `Your saved work is back as it was on ${date2}. Install the previous version before you open Miko Crew again. The newer saved work is in ${folder}.`;
+  }
+  function recordGoBackHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعيد عملك المحفوظ كما كان قبل آخر تحديث.`;
+      case "cs":
+        return `Vrátí vaši uloženou práci do stavu před poslední aktualizací.`;
+      case "de":
+        return `Stellt deine gespeicherte Arbeit wieder her, wie sie vor dem letzten Update war.`;
+      case "es":
+        return `Recupera tu trabajo guardado tal como estaba antes de la última actualización.`;
+      case "fr":
+        return `Remet votre travail enregistré comme il était avant la dernière mise à jour.`;
+      case "ja":
+        return `保存した作業を、前回のアップデート前の状態に戻します。`;
+      case "ko":
+        return `저장된 작업을 마지막 업데이트 전 상태로 되돌려요.`;
+      case "pl":
+        return `Przywraca zapisaną pracę do stanu sprzed ostatniej aktualizacji.`;
+      case "pt-BR":
+        return `Restaura seu trabalho salvo como estava antes da última atualização.`;
+      case "ru":
+        return `Возвращает сохранённую работу к состоянию до последнего обновления.`;
+      case "vi":
+        return `Đưa công việc đã lưu trở lại như trước lần cập nhật gần nhất.`;
+      case "zh-Hans":
+        return `将已保存的工作恢复到上次更新之前的样子。`;
+      case "zh-Hant":
+        return `將已儲存的工作恢復到上次更新之前的樣子。`;
+      case "en-XA":
+        return `[Þûţš ƀáçķ ýöûŕ šáṽéð ŵöŕķ áš îţ ŵáš ƀéƒöŕé ţĥé ļášţ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Puts back your saved work as it was before the last update.‬`;
+    }
+    return `Puts back your saved work as it was before the last update.`;
+  }
+  function recordGoBackNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد هنا نسخة من قبل تحديث، لذا لم يتغيّر أي شيء.`;
+      case "cs":
+        return `Není tu žádná kopie z doby před aktualizací, takže se nic nezměnilo.`;
+      case "de":
+        return `Hier gibt es keine Kopie von vor einem Update, also wurde nichts geändert.`;
+      case "es":
+        return `Aquí no hay ninguna copia anterior a una actualización, así que no se cambió nada.`;
+      case "fr":
+        return `Il n’y a pas ici de copie datant d’avant une mise à jour, rien n’a donc été modifié.`;
+      case "ja":
+        return `アップデート前のコピーがここにないため、何も変更していません。`;
+      case "ko":
+        return `여기에 업데이트 전 사본이 없어서 아무것도 바꾸지 않았어요.`;
+      case "pl":
+        return `Nie ma tu kopii sprzed aktualizacji, więc niczego nie zmieniono.`;
+      case "pt-BR":
+        return `Não há aqui uma cópia de antes de uma atualização, então nada foi alterado.`;
+      case "ru":
+        return `Здесь нет копии, сделанной до обновления, поэтому ничего не изменено.`;
+      case "vi":
+        return `Ở đây không có bản sao từ trước lần cập nhật nào, nên chưa có gì bị thay đổi.`;
+      case "zh-Hans":
+        return `这里没有更新之前的副本，所以没有改变任何内容。`;
+      case "zh-Hant":
+        return `這裡沒有更新之前的副本，所以沒有改變任何內容。`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö çöþý ƒŕöɱ ƀéƒöŕé áñ ûþðáţé ĥéŕé, šö ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no copy from before an update here, so nothing was changed.‬`;
+    }
+    return `There is no copy from before an update here, so nothing was changed.`;
+  }
+  function recordGoBackPlan(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة من ${date2}. الرجوع يترك كل ما أُنجز في Miko Crew منذ ذلك الحين، ويحتفظ بالعمل المحفوظ الأحدث في مجلد خاص به.`;
+      case "cs":
+        return `Kopie je z ${date2}. Návrat vynechá vše, co se od té doby v aplikaci Miko Crew udělalo, a novější uloženou práci ponechá ve vlastní složce.`;
+      case "de":
+        return `Die Kopie ist vom ${date2}. Beim Zurückgehen fehlt alles, was seitdem in Miko Crew getan wurde; die neuere gespeicherte Arbeit bleibt in einem eigenen Ordner.`;
+      case "es":
+        return `La copia es del ${date2}. Al volver atrás queda fuera todo lo hecho en Miko Crew desde entonces, y el trabajo guardado más reciente se conserva en su propia carpeta.`;
+      case "fr":
+        return `La copie date du ${date2}. Revenir en arrière laisse de côté tout ce qui a été fait dans Miko Crew depuis, et garde le travail enregistré plus récent dans un dossier à part.`;
+      case "ja":
+        return `このコピーは ${date2} のものです。戻すと、それ以降に Miko Crew で行ったことは含まれません。新しいほうの保存した作業は、別のフォルダに残ります。`;
+      case "ko":
+        return `이 사본은 ${date2}에 만들어졌어요. 되돌리면 그 뒤에 Miko Crew에서 한 일은 모두 빠지고, 더 새로운 저장된 작업은 별도 폴더에 남아요.`;
+      case "pl":
+        return `Kopia pochodzi z ${date2}. Powrót pomija wszystko, co od tego czasu zrobiono w Miko Crew, a nowszą zapisaną pracę zachowuje w osobnym folderze.`;
+      case "pt-BR":
+        return `A cópia é de ${date2}. Voltar deixa de fora tudo o que foi feito no Miko Crew desde então e mantém o trabalho salvo mais recente em uma pasta própria.`;
+      case "ru":
+        return `Копия сделана ${date2}. При возврате пропадёт всё, что сделано в Miko Crew с тех пор, а более новая сохранённая работа останется в отдельной папке.`;
+      case "vi":
+        return `Bản sao được tạo lúc ${date2}. Quay lại sẽ bỏ mọi việc đã làm trong Miko Crew từ lúc đó, và giữ công việc đã lưu mới hơn trong một thư mục riêng.`;
+      case "zh-Hans":
+        return `副本的时间是 ${date2}。恢复后将不包含此后在 Miko Crew 中所做的一切，较新的已保存工作会保留在单独的文件夹中。`;
+      case "zh-Hant":
+        return `副本的時間是 ${date2}。恢復後將不包含此後在 Miko Crew 中所做的一切，較新的已儲存工作會保留在單獨的資料夾中。`;
+      case "en-XA":
+        return `[Ţĥé çöþý îš ƒŕöɱ ${date2}. Ĝöîñĝ ƀáçķ ļéáṽéš öûţ éṽéŕýţĥîñĝ ðöñé îñ Ṁîķö Çŕéŵ šîñçé ţĥéñ, áñð ķééþš ţĥé ñéŵéŕ šáṽéð ŵöŕķ îñ á ƒöļðéŕ öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy is from ‬${date2}‮. Going back leaves out everything done in Miko Crew since then, and keeps the newer saved work in a folder of its own.‬`;
+    }
+    return `The copy is from ${date2}. Going back leaves out everything done in Miko Crew since then, and keeps the newer saved work in a folder of its own.`;
+  }
+  function recordGoBackRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Miko Crew مفتوح على هذا الحاسوب، لذا لم يتغيّر أي شيء. أغلق Miko Crew، ثم شغّل هذا الأمر مرة أخرى.`;
+      case "cs":
+        return `Aplikace Miko Crew je na tomto počítači otevřená, takže se nic nezměnilo. Ukončete ji a pak tento příkaz spusťte znovu.`;
+      case "de":
+        return `Miko Crew ist auf diesem Computer geöffnet, also wurde nichts geändert. Beende Miko Crew und führe dies dann erneut aus.`;
+      case "es":
+        return `Miko Crew está abierto en este ordenador, así que no se cambió nada. Cierra Miko Crew y vuelve a ejecutar esto.`;
+      case "fr":
+        return `Miko Crew est ouvert sur cet ordinateur, rien n’a donc été modifié. Quittez Miko Crew, puis relancez cette commande.`;
+      case "ja":
+        return `このコンピュータで Miko Crew が開いているため、何も変更していません。Miko Crew を終了してから、もう一度実行してください。`;
+      case "ko":
+        return `이 컴퓨터에 Miko Crew가 열려 있어서 아무것도 바꾸지 않았어요. Miko Crew를 종료한 뒤 다시 실행하세요.`;
+      case "pl":
+        return `Miko Crew jest otwarte na tym komputerze, więc niczego nie zmieniono. Zakończ Miko Crew, a potem uruchom to polecenie ponownie.`;
+      case "pt-BR":
+        return `O Miko Crew está aberto neste computador, então nada foi alterado. Feche o Miko Crew e execute isto de novo.`;
+      case "ru":
+        return `Приложение Miko Crew открыто на этом компьютере, поэтому ничего не изменено. Завершите Miko Crew, затем запустите эту команду снова.`;
+      case "vi":
+        return `Miko Crew đang mở trên máy tính này, nên chưa có gì bị thay đổi. Hãy thoát Miko Crew rồi chạy lại lệnh này.`;
+      case "zh-Hans":
+        return `Miko Crew 正在这台电脑上运行，所以没有改变任何内容。请退出 Miko Crew，然后再运行一次。`;
+      case "zh-Hant":
+        return `Miko Crew 正在這台電腦上開啟，所以沒有改變任何內容。請結束 Miko Crew，然後再執行一次。`;
+      case "en-XA":
+        return `[Ṁîķö Çŕéŵ îš öþéñ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ŵáš çĥáñĝéð. Ǫûîţ Ṁîķö Çŕéŵ, ţĥéñ ŕûñ ţĥîš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Miko Crew is open on this computer, so nothing was changed. Quit Miko Crew, then run this again.‬`;
+    }
+    return `Miko Crew is open on this computer, so nothing was changed. Quit Miko Crew, then run this again.`;
+  }
+  function recordGoBackUnfinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إكمال الرجوع. شغّل هذا الأمر مرة أخرى قبل أن تفتح Miko Crew.`;
+      case "cs":
+        return `Návrat se nepodařilo dokončit. Než aplikaci Miko Crew otevřete, spusťte tento příkaz znovu.`;
+      case "de":
+        return `Das Zurückgehen konnte nicht abgeschlossen werden. Führe dies erneut aus, bevor du Miko Crew öffnest.`;
+      case "es":
+        return `No se pudo terminar de volver atrás. Vuelve a ejecutar esto antes de abrir Miko Crew.`;
+      case "fr":
+        return `Le retour en arrière n’a pas pu se terminer. Relancez cette commande avant d’ouvrir Miko Crew.`;
+      case "ja":
+        return `元に戻す作業を終えられませんでした。Miko Crew を開く前に、もう一度実行してください。`;
+      case "ko":
+        return `되돌리기를 끝내지 못했어요. Miko Crew를 열기 전에 다시 실행하세요.`;
+      case "pl":
+        return `Nie udało się dokończyć powrotu. Uruchom to polecenie ponownie, zanim otworzysz Miko Crew.`;
+      case "pt-BR":
+        return `Não foi possível terminar de voltar. Execute isto de novo antes de abrir o Miko Crew.`;
+      case "ru":
+        return `Не удалось завершить возврат. Запустите эту команду снова, прежде чем открыть Miko Crew.`;
+      case "vi":
+        return `Việc quay lại chưa thể hoàn tất. Hãy chạy lại lệnh này trước khi mở Miko Crew.`;
+      case "zh-Hans":
+        return `恢复未能完成。请在打开 Miko Crew 之前再运行一次。`;
+      case "zh-Hant":
+        return `恢復未能完成。請在開啟 Miko Crew 之前再執行一次。`;
+      case "en-XA":
+        return `[Ĝöîñĝ ƀáçķ çöûļð ñöţ ƒîñîšĥ. Ŕûñ ţĥîš áĝáîñ ƀéƒöŕé ýöû öþéñ Ṁîķö Çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Going back could not finish. Run this again before you open Miko Crew.‬`;
+    }
+    return `Going back could not finish. Run this again before you open Miko Crew.`;
   }
   function recordGoCaptain() {
     switch (currentLanguage()) {
@@ -382433,6 +382999,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandNoticeStepPiAccounts,
     commandNoticeStepProjects,
     commandNoticeStepSavedDataCheck,
+    commandNoticeStepSavedDataCopy,
     commandNoticeStepSettingsRunbooks,
     commandNoticeStepShellPath,
     commandNoticeStepStoresQuota,
@@ -385313,6 +385880,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCompacted,
     recordComparedComputers,
     recordContinue,
+    recordCopyFailed,
+    recordCopyFailedNext,
+    recordCopyFailedTitle,
+    recordCopyNoRoom,
+    recordCopyNoRoomNext,
+    recordCopyNoRoomTitle,
     recordCreated,
     recordCrewmateOnModel,
     recordCrewmateReplied,
@@ -385378,6 +385951,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordFromTask,
     recordFromVoice,
     recordFromVoiceStop,
+    recordGoBackAlready,
+    recordGoBackConfirm,
+    recordGoBackDamaged,
+    recordGoBackDone,
+    recordGoBackHelp,
+    recordGoBackNone,
+    recordGoBackPlan,
+    recordGoBackRunning,
+    recordGoBackUnfinished,
     recordGoCaptain,
     recordGoFirstmate,
     recordGoQueued,
@@ -392215,6 +392797,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandNoticeStepPiAccounts": [],
     "commandNoticeStepProjects": [],
     "commandNoticeStepSavedDataCheck": [],
+    "commandNoticeStepSavedDataCopy": [],
     "commandNoticeStepSettingsRunbooks": [],
     "commandNoticeStepShellPath": [],
     "commandNoticeStepStoresQuota": [],
@@ -395095,6 +395678,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCompacted": ["count"],
     "recordComparedComputers": [],
     "recordContinue": [],
+    "recordCopyFailed": [],
+    "recordCopyFailedNext": [],
+    "recordCopyFailedTitle": [],
+    "recordCopyNoRoom": ["free", "needed"],
+    "recordCopyNoRoomNext": [],
+    "recordCopyNoRoomTitle": [],
     "recordCreated": ["title"],
     "recordCrewmateOnModel": ["crewmate", "model"],
     "recordCrewmateReplied": ["title", "words"],
@@ -395160,6 +395749,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordFromTask": ["key"],
     "recordFromVoice": ["spoken", "words"],
     "recordFromVoiceStop": ["spoken", "words"],
+    "recordGoBackAlready": [],
+    "recordGoBackConfirm": ["command"],
+    "recordGoBackDamaged": [],
+    "recordGoBackDone": ["date", "folder"],
+    "recordGoBackHelp": [],
+    "recordGoBackNone": [],
+    "recordGoBackPlan": ["date"],
+    "recordGoBackRunning": [],
+    "recordGoBackUnfinished": [],
     "recordGoCaptain": [],
     "recordGoFirstmate": [],
     "recordGoQueued": [],
@@ -411673,6 +412271,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const START_STEPS = [
     "launch",
     "saved-data-check",
+    "saved-data-copy",
     "pi-accounts",
     "account-warm",
     "shell-path",

@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Database from "better-sqlite3";
+import { freeBytes, marginFor } from "../folderMove/room";
 import {
   repairForeignHomePaths,
   repairMovedTaskFolders,
@@ -33,6 +34,8 @@ import { createQueryIndexes, markDeferredQueryIndexes } from "./queryIndexes";
 import { moveReleaseWaitsToTags } from "./releaseWaitMigration";
 import {
   assertPersistedFormatsSupported,
+  isNoRoom,
+  RecordCopyError,
   recordPersistedFormat,
   UnsupportedSavedDataError,
 } from "./savedDataCompatibility";
@@ -174,20 +177,51 @@ export function schemaHistoryKnown(db: AppDatabase, known: number): boolean {
   );
 }
 
-/** Inspect before the first writable connection, including WAL setup and derived views. */
-export function assertSavedDataCompatible(userDataDir: string): void {
+/** The migrations a database's history names, read through a private copy of it. */
+export function appliedMigrations(path: string): Set<number> {
+  return readDatabaseSnapshot(path, migrationsIn);
+}
+
+function migrationsIn(db: AppDatabase): Set<number> {
+  const hasHistory = db
+    // i18n-exempt: SQL, never shown
+    .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migrations'")
+    .get();
+  if (!hasHistory) return new Set();
+  // i18n-exempt: SQL, never shown
+  const rows = db.prepare("SELECT version FROM schema_migrations").all() as { version: number }[];
+  return new Set(rows.map((row) => row.version));
+}
+
+/**
+ * Inspect before the first writable connection, including WAL setup and
+ * derived views. Answers how many migrations the record has had, or null when
+ * there is no record yet, so a start reads a large database once.
+ */
+export function assertSavedDataCompatible(userDataDir: string): number | null {
   assertPersistedFormatsSupported(userDataDir);
   const path = join(userDataDir, "firstmate.db");
-  if (!existsSync(path)) return;
+  if (!existsSync(path)) return null;
   // Startup owns the app's single-instance lock; no normal service writer is running.
-  let known: boolean;
+  let had: number | null;
   try {
-    known = readDatabaseSnapshot(path, (db) => schemaHistoryKnown(db, DATABASE_VERSION));
-  } catch {
+    had = readDatabaseSnapshot(path, (db) =>
+      schemaHistoryKnown(db, DATABASE_VERSION) ? migrationsIn(db).size : null,
+    );
+  } catch (error) {
+    // A full disk stops the private copy, and says nothing about which version wrote the record.
+    if (isNoRoom(error)) {
+      const bytes = statSync(path).size;
+      throw new RecordCopyError("room", {
+        needed: bytes + marginFor(bytes),
+        free: freeBytes(tmpdir()),
+      });
+    }
     // Unreadable/corrupt or unrecognized history is not permission to migrate.
     throw new UnsupportedSavedDataError("database");
   }
-  if (!known) throw new UnsupportedSavedDataError("database");
+  if (had === null) throw new UnsupportedSavedDataError("database");
+  return had;
 }
 
 export function openDatabase(userDataDir: string, throughVersion?: number): AppDatabase {

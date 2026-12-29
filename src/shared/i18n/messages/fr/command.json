@@ -179,6 +179,7 @@
   "commandNoticeStepPiAccounts": "Lecture des connexions",
   "commandNoticeStepProjects": "Ouverture des projets",
   "commandNoticeStepSavedDataCheck": "Vérification des données enregistrées",
+  "commandNoticeStepSavedDataCopy": "Conservation d’une copie de votre travail enregistré",
   "commandNoticeStepSettingsRunbooks": "Chargement des réglages et des guides",
   "commandNoticeStepShellPath": "Lecture des réglages du shell",
   "commandNoticeStepStoresQuota": "Vérification des quotas",

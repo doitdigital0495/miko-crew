@@ -1827,6 +1827,7 @@
     <string name="commandNoticeStepPiAccounts">Anmeldungen lesen</string>
     <string name="commandNoticeStepProjects">Projekte öffnen</string>
     <string name="commandNoticeStepSavedDataCheck">Gespeicherte Daten prüfen</string>
+    <string name="commandNoticeStepSavedDataCopy">Kopie deiner gespeicherten Arbeit wird aufbewahrt</string>
     <string name="commandNoticeStepSettingsRunbooks">Einstellungen und Handbücher laden</string>
     <string name="commandNoticeStepShellPath">Shell-Einstellungen lesen</string>
     <string name="commandNoticeStepStoresQuota">Kontingente prüfen</string>
@@ -6279,6 +6280,12 @@
     </plurals>
     <string name="recordComparedComputers">Beim Start verglichene Computer</string>
     <string name="recordContinue">Fortsetzen</string>
+    <string name="recordCopyFailed">Diese Version bewahrt eine Kopie deiner gespeicherten Arbeit auf, bevor sie ändert, wie sie gespeichert wird. Diese Kopie konnte nicht angelegt werden. Deine gespeicherte Arbeit wurde nicht verändert.</string>
+    <string name="recordCopyFailedNext">Schließe andere Programme, die den Ordner von Miko Crew verwenden, und öffne Miko Crew dann erneut.</string>
+    <string name="recordCopyFailedTitle">Miko Crew konnte deine gespeicherte Arbeit nicht kopieren</string>
+    <string name="recordCopyNoRoom">Miko Crew legt zuerst eine Kopie deiner gespeicherten Arbeit an. Dafür müssen %2$s frei sein, auf diesem Computer sind es %1$s. Deine gespeicherte Arbeit wurde nicht verändert.</string>
+    <string name="recordCopyNoRoomNext">Schaffe etwas Platz und öffne Miko Crew dann erneut.</string>
+    <string name="recordCopyNoRoomTitle">Nicht genug Platz, um deine gespeicherte Arbeit zu öffnen</string>
     <string name="recordCreated">Aufgabe „%1$s“ angelegt</string>
     <string name="recordCrewmateOnModel">%1$s mit %2$s</string>
     <string name="recordCrewmateReplied">Das Crewmitglied hat unter „%1$s“ geantwortet: %2$s</string>
@@ -6356,6 +6363,15 @@
     <string name="recordFromTask">aus %1$s</string>
     <string name="recordFromVoice">%2$s %1$s.</string>
     <string name="recordFromVoiceStop">%2$s. %1$s.</string>
+    <string name="recordGoBackAlready">Deine gespeicherte Arbeit wurde seit der Kopie von keinem Update verändert, also wurde nichts zurückgeholt.</string>
+    <string name="recordGoBackConfirm">Noch hat sich nichts geändert. Zum Zurückgehen führe aus: %1$s</string>
+    <string name="recordGoBackDamaged">Die Kopie von vor dem Update ist beschädigt, also wurde nichts geändert.</string>
+    <string name="recordGoBackDone">Deine gespeicherte Arbeit ist wieder wie am %1$s. Installiere die vorherige Version, bevor du Miko Crew wieder öffnest. Die neuere gespeicherte Arbeit liegt in %2$s.</string>
+    <string name="recordGoBackHelp">Stellt deine gespeicherte Arbeit wieder her, wie sie vor dem letzten Update war.</string>
+    <string name="recordGoBackNone">Hier gibt es keine Kopie von vor einem Update, also wurde nichts geändert.</string>
+    <string name="recordGoBackPlan">Die Kopie ist vom %1$s. Beim Zurückgehen fehlt alles, was seitdem in Miko Crew getan wurde; die neuere gespeicherte Arbeit bleibt in einem eigenen Ordner.</string>
+    <string name="recordGoBackRunning">Miko Crew ist auf diesem Computer geöffnet, also wurde nichts geändert. Beende Miko Crew und führe dies dann erneut aus.</string>
+    <string name="recordGoBackUnfinished">Das Zurückgehen konnte nicht abgeschlossen werden. Führe dies erneut aus, bevor du Miko Crew öffnest.</string>
     <string name="recordGoCaptain">dein Starten hat es freigegeben</string>
     <string name="recordGoFirstmate">dein erster Offizier hat es freigegeben</string>
     <string name="recordGoQueued">du hast es eingereiht, das gibt es frei, sobald seine Wartezeiten enden</string>
