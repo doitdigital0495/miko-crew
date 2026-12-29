@@ -421,7 +421,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   - **The record.**
     The client writes its transcript on its own schedule (at `idle` its file can still be empty; the rest lands a moment later, and on exit).
     The session copies it into the app's store (`SessionRecordStore`, `src/core/storage/sessionRecordStore.ts`; the seat's is `userData/firstmate/claude/<id>.jsonl`, byte for byte, never spliced when the client's file stops extending the copy) at every boundary where it can grow: idle, reattach, exit, each host tick while its client is attached, and a copy order's refresh from the home (`docs/helper.md`, "The record's copy").
-    A pass reads only what the copy gained (the tail it compares is read in place), in pieces, as every later read of the copy does, because Electron gives no single buffer much over 2 GiB and a long conversation's file outgrows that; and the copy's parsed entries are kept and extended rather than re-read at each turn.
+    A pass reads only what the copy gained (the tail it compares is read in place), in pieces, and the index reads the copy in pieces too, because Electron gives no single buffer much over 2 GiB and a long conversation's file outgrows that; and the copy's parsed entries are kept and extended rather than re-read at each turn.
     What is kept of an entry is its ids, its parent and where its line stands in the copy (`IndexedEntry`), never its words or a tool's output: a 268 MB transcript held whole took 321 MB of the main process's heap while its session was open (INA-484).
     The prefix fingerprint reads each line back from the copy once, as it hashes it.
     Passes run on the copy thread (`src/core/storage/sessionCopyThread.ts`),
