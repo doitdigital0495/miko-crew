@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "window-stop-signals",
+      "reason": "Internal: a stop signal, such as the one a Linux restart sends, quits the app with its window in order again; the fault was found in a draft that was never published, and the last published version stops the same way."
+    }
+  ]
+}

@@ -330,6 +330,7 @@ A crewmate turn can be what takes the app down, such as one that runs the comput
   A start that finds the note still there knows the last run ended without stopping in order: a crash, a kill or a power loss.
   It is a typed fact about the process, never read from a log or an error's words.
   A quit, an update and a restart the home asked all stop in order.
+  So does a stop signal (SIGINT, SIGTERM or SIGHUP), such as the SIGTERM a Linux restart or sign-out sends: the window's start (`startApp`, `src/main/app.ts`) listens for all three before Electron is ready, so they quit the app and no module that listens later ends it by the signal (`tests/e2e/window-stop-signals.spec.ts`).
 - **The count is kept on the lane's rows** (`crashes`, `stuck_crashes`, migration `addCrashCounts`).
   The boot's `resetInFlight` is told whether the last run ended unexpectedly.
   After an unexpected end each task lane whose turn it cut counts one more unexpected end on its cut rows, one past the most any row on that lane holds, and a lane with no turn running then keeps its count as it was.

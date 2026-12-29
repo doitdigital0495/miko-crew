@@ -1,7 +1,7 @@
 /**
- * The signals that stop a run of this app that a terminal or a service
- * manager started, `<app> run` and `<app> work` alike: Ctrl-C, its starter
- * or service stopping it, its terminal closing.
+ * The signals that stop this app, its window, `<app> run` and `<app> work`
+ * alike: Ctrl-C, its starter, service or the computer's restart stopping it,
+ * its terminal closing.
  */
 export const STOP_SIGNALS = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
 
