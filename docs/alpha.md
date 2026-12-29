@@ -86,7 +86,10 @@ a dispatched `fork-release.yml` run of the fork from the default branch that pas
 with no failed job,
 no skipped job outside the fresh Windows 11 desktop checks,
 the publish job and the update-check call that a build never starts,
-and the called workflows' jobs that start only in a run of their own (`FORK_RELEASE_NOT_STARTED_JOBS`: replacing an older Android request, the Play listing pictures, the wait for Windows 11 places and the Linux packages mark),
+and the called workflows' jobs that start only in a run of their own (`FORK_RELEASE_NOT_STARTED_JOBS`:
+replacing an older Android request,
+the Play listing pictures,
+the wait for Windows 11 places and the Linux packages mark),
 and the release inputs,
 the proof of going back,
 notes catalog,
