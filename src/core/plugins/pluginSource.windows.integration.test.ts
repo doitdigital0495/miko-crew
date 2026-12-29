@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join, win32 } from "node:path";
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 /**
  * A panel or runbook added from npm on a Windows computer with Node's
@@ -45,6 +45,7 @@ vi.mock("../utilityQos", async (importOriginal) => {
   };
 });
 
+import { configureSettingsPath, resetLoginPathForTests } from "../hostEnv";
 import { fetchPluginSource } from "./pluginSource";
 
 const windows = process.platform === "win32";
@@ -228,7 +229,12 @@ describe.runIf(windows)("a plugin added from npm through Windows' own npm launch
   });
 
   it("refuses before anything starts when no npm launcher is on the search path", async () => {
+    // PATH alone does not empty the app's search path: it also reads the
+    // Path Windows saved, which names Node's folder wherever Node's installer
+    // ran. Folders a settings file names stand in place of that reading.
     vi.stubEnv("PATH", SYSTEM);
+    configureSettingsPath([SYSTEM]);
+    onTestFinished(resetLoginPathForTests);
     await expect(fetchNpm(archive, "work-none")).rejects.toThrow(
       /no npm was found on this computer's search path/,
     );
