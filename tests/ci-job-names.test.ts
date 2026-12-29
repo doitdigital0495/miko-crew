@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import releaseSource from "../packaging/release-source.json" with { type: "json" };
 import { legacyJobName, splitLevel, TRIGGERS } from "../scripts/ci-job-names.mjs";
 import { coveringBatch, verifyMainEvidence } from "../scripts/main-alpha-proof.mjs";
 import { runJobNames, type Scenario } from "./helpers/ciJobNames";
@@ -45,6 +46,16 @@ const docsPublisher = {
   repository: "infinitary-labs/infinitary-apps",
   ref: "refs/heads/main",
   actor: "kunchenguid",
+};
+const playListing: Scenario = {
+  github: {
+    event_name: "workflow_dispatch",
+    repository: "infinitary-labs/infinitary-apps",
+    ref: "refs/heads/main",
+    workflow: "android",
+    run_attempt: "1",
+  },
+  inputs: { parts: "play-listing" },
 };
 const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   { file: "ci.yml", trigger: "Pull request", scenario: { github: { event_name: "pull_request" } } },
@@ -311,7 +322,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   {
     file: "android.yml",
     trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" }, inputs: { parts: "play-listing" } },
+    scenario: playListing,
   },
   // The Android app's Play release (android-release.yml, docs/android.md "Releases on Google Play"): an upload, whose
   // call of android.yml runs every journey part, and a move.
@@ -1036,6 +1047,15 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
       expect(new Set(names).size, names.join("\n")).toBe(names.length);
     },
   );
+
+  it("keeps the fork's manual Play listing request from starting store jobs (INA-553)", () => {
+    expect(
+      runJobNames("android.yml", {
+        ...playListing,
+        github: { ...playListing.github, repository: releaseSource.repository },
+      }),
+    ).toEqual([]);
+  });
 
   // INF-2480: main runs its checks part, with no Linux journeys, so the
   // alpha's proof reuses its checks and the alpha runs every journey itself.
