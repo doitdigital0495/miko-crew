@@ -7,7 +7,6 @@ The local dev bundle and isolated runs from source remain on `infinitary-dev`; n
 Each moves the Firstmate 3000 folder of its flavor, `firstmate-3000` or `firstmate-3000-dev`, into itself once ("The one-time move").
 An older app may open saved work only when it supports the persisted formats.
 Release names alone are not compatibility evidence.
-An installed update that changes how the record is saved keeps a copy first, and `<app> go-back` puts it back for the previous version (`docs/saved-data/before-update-copy.md`).
 
 ## Contribution routes
 
