@@ -24,6 +24,19 @@ It keeps two unsigned APKs with codes 2 and 3, their mapping files and SHA-256 c
 Build codes 2 and 3 are below the fork's published builds, so the first published app can update either proof build when signed with the same private certificate.
 Use these files for the private phone proof only; `fork-release.yml` rebuilds from main for publication.
 
+The [one-time release-key intake](bridge/README.md#one-time-release-key-intake) ends with the protected receipt and does not sign either proof APK.
+Before a separately approved signing operation, identify the two unsigned APKs by their held build hashes and package and version metadata.
+During signing, stage one reviewed input at a time and keep each verified result in its own private proof directory before using the fixed output slot again.
+Before keeping a result, run the checker with the reviewed input and public certificate digests, not values extracted from the signed APK:
+
+```sh
+python3 infra/android-signing/bridge/verify_proof.py /usr/bin/java /usr/local/libexec/miko-android-signing/apksigner.jar UNSIGNED_APK SIGNED_APK EXPECTED_UNSIGNED_SHA256 EXPECTED_CERTIFICATE_SHA256
+```
+
+This checker uses the installed signer JAR to require one verified v2 or v3 signature from the pinned certificate and compares every ZIP payload member to the held input.
+If the check fails, keep the output private and stop without retrying intake or replacing the key.
+Serving either APK to a phone is a separate step.
+
 ## Prepare a release
 
 1. Run `fork-release.yml` in `dry-run` from the exact source to be released, with the intended version.

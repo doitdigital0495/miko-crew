@@ -70,6 +70,35 @@ Before using the real key, the administrator removes the disposable bundle and b
 sudo /usr/bin/rm -- /var/lib/miko-android-signing/private/key.json /var/lib/miko-android-signing/in/unsigned.apk /var/lib/miko-android-signing/out/signed.apk
 ```
 
+## One-time release-key intake
+
+Do not change the installed bridge for this step.
+Before requesting intake, bind the reviewed installation, the exact Secrets reference and version, and the expected public certificate SHA-256 from the backed-up identity in the approval record.
+Confirm the disposable key was removed, the readable staging directories are empty, and there is no previous intake for this release identity.
+An empty input and output directory is not proof that the private slot is empty; if the cleanup or intake outcome is unclear, stop and reconcile it without reading the kept bundle.
+
+1. Run the exact read-only recipient check, substituting the kept reference for `REVIEWED_REFERENCE`:
+
+   ```sh
+   infinitary-secrets-axi check --env '{"MIKO_ANDROID_SIGNING_KEY":"REVIEWED_REFERENCE"}' -- /usr/local/libexec/miko-android-signing/miko-android-key-broker
+   ```
+
+2. After independent review and scoped approval, arrange a quiet window with the approver present, no unrelated work under the operator account, and no restart.
+   Recheck the installed recipient and staging slots before opening Secrets.
+   Keep the quiet window through the receipt or cancellation.
+3. Open one native Secrets request using the same mapping and the unique reviewed intent in place of `REVIEWED_INTENT`:
+
+   ```sh
+   infinitary-secrets-axi inject --env '{"MIKO_ANDROID_SIGNING_KEY":"REVIEWED_REFERENCE"}' --reason 'Keep the backed-up Android release key in the isolated signer' --id REVIEWED_INTENT -- /usr/local/libexec/miko-android-signing/miko-android-key-broker
+   ```
+
+4. After the approver confirms in Secrets, record the terminal receipt and release the quiet window.
+   Success establishes intake, not the signing certificate of any APK.
+   For a failure or unknown outcome, check the exact request status and readable staging slots, then escalate; do not retry, remove or replace the kept identity.
+
+No value enters the operator shell.
+Intake does not stage an APK, request a signature, attach a file, or publish a release.
+
 ## Remove access and the account
 
 Stop signing requests, confirm the production key is backed up in Secrets, and end any retained permission for the broker.
@@ -93,6 +122,8 @@ A replacement signer must use the same release certificate to update those APKs.
 ## Disposable proof without installing the policy
 
 Run `/usr/sbin/visudo -c -f infra/android-signing/bridge/sudoers` and `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s infra/android-signing/bridge -v` from the repository root.
-The bridge test uses a stand-in at the sudo slot, not the live system's sudo configuration.
+The bridge test uses a stand-in at the sudo slot that passes the broker's pipe to the receiver in a scratch directory, without changing the live system's sudo configuration.
+It checks that a second disposable identity cannot replace the first.
 Use `python3 infra/android-signing/bridge/prove_apk.py AAPT ANDROID_FRAMEWORK JAVA APKSIGNER_JAR SCRATCH` with absolute paths to sign and verify two versions and compare the payloads using a newly generated disposable PKCS #12 store.
+The rehearsal also checks that the verifier rejects another certificate, another pinned input hash, and a signed APK with a different payload.
 The ordinary-account run exercises the code paths against those scratch slots; it cannot prove the live privilege transition or journal policy.

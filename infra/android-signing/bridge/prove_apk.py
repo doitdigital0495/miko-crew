@@ -10,6 +10,7 @@ import tempfile
 
 import entry
 from test_bridge import disposable_bundle
+from verify_proof import verify
 
 
 def main():
@@ -28,8 +29,17 @@ def main():
                                               for path in (private, incoming, output))
         bundle, certificate = disposable_bundle(folder)
         entry.receive(private, private_fd, bundle)
-        certificate_bytes = subprocess.check_output(["openssl", "x509", "-in", certificate, "-outform", "DER"])
-        fingerprint = hashlib.sha256(certificate_bytes).hexdigest()
+
+        def fingerprint_of(path):
+            der = subprocess.check_output(["openssl", "x509", "-in", path, "-outform", "DER"])
+            return hashlib.sha256(der).hexdigest()
+
+        fingerprint = fingerprint_of(certificate)
+        other = folder / "other"
+        other.mkdir()
+        _, other_certificate = disposable_bundle(other)
+        wrong_fingerprint = fingerprint_of(other_certificate)
+        previous = folder / "previous.apk"
         for version in (1, 2):
             manifest = folder / "AndroidManifest.xml"
             manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -41,14 +51,36 @@ def main():
             subprocess.run([args.aapt, "package", "-f", "-M", manifest, "-I", args.framework, "-F", unsigned],
                            check=True)
             entry.sign(private, private_fd, incoming_fd, output, output_fd, java)
-            certs = subprocess.check_output([*java, "verify", "--print-certs", signed], text=True)
-            if f"Signer #1 certificate SHA-256 digest: {fingerprint}" not in certs:
-                raise SystemExit("The APK does not have the disposable certificate made for this run.")
+            digest = hashlib.sha256(unsigned.read_bytes()).hexdigest()
+            verify(java, unsigned, signed, digest, fingerprint)
             package = subprocess.check_output([args.aapt, "dump", "badging", signed], text=True)
             if f"name='com.mikocrew.signingproof' versionCode='{version}'" not in package:
                 raise SystemExit("The signed APK does not carry the staged package version.")
-            subprocess.run(["python3", str(Path(__file__).resolve().parents[1] / "compare-apks.py"),
-                            unsigned, signed], check=True)
+            if version == 1:
+                try:
+                    verify(java, unsigned, signed, digest, wrong_fingerprint)
+                except ValueError as error:
+                    if "expected single signer" not in str(error):
+                        raise
+                    print("Refused a verified APK when the other disposable certificate was expected.")
+                else:
+                    raise SystemExit("The verifier accepted the wrong certificate.")
+                previous.write_bytes(unsigned.read_bytes())
+            else:
+                try:
+                    verify(java, unsigned, signed, hashlib.sha256(previous.read_bytes()).hexdigest(), fingerprint)
+                except ValueError as error:
+                    if "differs from the held proof input" not in str(error):
+                        raise
+                    print("Refused an unsigned proof input whose pinned hash belongs to the previous version.")
+                else:
+                    raise SystemExit("The verifier accepted the wrong unsigned input hash.")
+                try:
+                    verify(java, previous, signed, hashlib.sha256(previous.read_bytes()).hexdigest(), fingerprint)
+                except subprocess.CalledProcessError:
+                    print("Refused the signed APK when its ZIP payload differed from the pinned input.")
+                else:
+                    raise SystemExit("The verifier accepted the wrong unsigned payload.")
             print(f"Version {version}: signature, package and unchanged payload verified.", flush=True)
         print("Both APKs have the same disposable certificate; no account or sudoers rule was used.", flush=True)
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-signer-intake-rehearsal",
+      "reason": "Documents and rehearses the offline Android signing intake and verifies private proof APKs without changing the app."
+    }
+  ]
+}

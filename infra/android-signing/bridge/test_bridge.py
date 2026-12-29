@@ -1,7 +1,6 @@
 import base64
 from contextlib import ExitStack
 import errno
-import hashlib
 import io
 import json
 import os
@@ -40,18 +39,23 @@ class BridgeTest(unittest.TestCase):
         cls.root = Path(folder.name)
         cls.bundle, _ = disposable_bundle(cls.root)
 
-    def test_broker_keeps_the_bundle_in_stdin_with_an_exact_command(self):
+    def test_broker_delivers_only_by_pipe_to_the_fixed_receiver(self):
         with tempfile.TemporaryDirectory(dir=self.root) as scratch:
             folder = Path(scratch)
-            result = folder / "digest"
+            key = folder / entry.KEY
             child = folder / "probe"
-            child.write_text(f'''#!/usr/bin/python3 -I
-import hashlib, os, sys
+            child.write_text(f'''#!/usr/bin/python3 -IB
+import os, stat, sys
 from pathlib import Path
+sys.path.insert(0, {str(HERE)!r})
+import entry
 assert sys.argv[1:] == ["-n", "-u", "miko-android-signer", "-g", "miko-android-signer", "--", "/usr/local/libexec/miko-android-signing/receive"]
 assert "MIKO_ANDROID_SIGNING_KEY" not in os.environ and "MIKO_PROBE_ONLY" not in os.environ
-assert not os.isatty(0)
-Path({str(result)!r}).write_bytes(hashlib.sha256(sys.stdin.buffer.read()).digest())
+assert stat.S_ISFIFO(os.fstat(0).st_mode)
+# The stand-in binds the receiver to a scratch directory without switching accounts.
+private = Path({str(folder)!r})
+with entry.directory(private) as fd:
+    entry.receive(private, fd, sys.stdin.buffer.read(entry.BUNDLE_LIMIT + 1))
 print("probe output must not leave the broker")
 print("probe errors must not leave the broker", file=sys.stderr)
 ''')
@@ -60,17 +64,24 @@ print("probe errors must not leave the broker", file=sys.stderr)
             subprocess.run(["cc", "-Wall", "-Wextra", "-Werror", "-O2", "-static",
                             f'-DMIKO_SUDO="{child}"', "-o", broker, HERE / "broker.c"], check=True)
             env = {"MIKO_ANDROID_SIGNING_KEY": self.bundle.decode(), "MIKO_PROBE_ONLY": "omit"}
-            run = subprocess.run([broker], env=env, stdin=subprocess.DEVNULL, capture_output=True, check=True)
-            self.assertEqual((run.stdout, run.stderr), (b"", b""))
-            self.assertEqual(result.read_bytes(), hashlib.sha256(self.bundle).digest())
-            result.unlink()
             forbidden = (([broker, "/tmp/key.json"], env), ([broker], {}),
                          ([broker], {**env, "GITHUB_ACTIONS": "true"}))
             for command, supplied in forbidden:
                 refused = subprocess.run(command, env=supplied, stdin=subprocess.DEVNULL, capture_output=True)
                 self.assertEqual(refused.returncode, 1)
                 self.assertEqual(refused.stderr, b"The Android signing credential was not accepted.\n")
-                self.assertFalse(result.exists())
+                self.assertFalse(key.exists())
+            run = subprocess.run([broker], env=env, stdin=subprocess.DEVNULL, capture_output=True, check=True)
+            self.assertEqual((run.stdout, run.stderr), (b"", b""))
+            self.assertEqual(key.read_bytes(), self.bundle)
+            self.assertEqual(key.stat().st_mode & 0o777, 0o600)
+            replacement, _ = disposable_bundle(folder)
+            self.assertNotEqual(replacement, self.bundle)
+            env["MIKO_ANDROID_SIGNING_KEY"] = replacement.decode()
+            refused = subprocess.run([broker], env=env, stdin=subprocess.DEVNULL, capture_output=True)
+            self.assertEqual(refused.returncode, 1)
+            self.assertEqual(refused.stderr, b"The Android signing credential was not accepted.\n")
+            self.assertEqual(key.read_bytes(), self.bundle)
 
     def test_receive_refuses_a_second_identity_and_a_symlink(self):
         with tempfile.TemporaryDirectory(dir=self.root) as scratch:
