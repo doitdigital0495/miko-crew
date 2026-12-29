@@ -353,7 +353,10 @@ export function touchTime(meta: ParsedSessionMeta, at: number): void {
 export function truncate(text: string): string {
   if (text.length <= TOOL_TEXT_LIMIT) return text;
   const omitted = text.length - TOOL_TEXT_LIMIT;
-  return `${cutText(text, TOOL_TEXT_LIMIT)}\n[truncated ${omitted} characters]`;
+  // V8 keeps a slice as a view of the whole text, so a long session's cached turns would hold
+  // every tool answer in full. Text made from bytes stands alone; UTF-16 keeps each code unit.
+  const kept = Buffer.from(cutText(text, TOOL_TEXT_LIMIT), "utf16le").toString("utf16le");
+  return `${kept}\n[truncated ${omitted} characters]`;
 }
 
 /** Synchronous offline readers use the very same line parser. */

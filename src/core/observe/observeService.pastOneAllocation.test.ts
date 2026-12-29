@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { afterEach, expect, it, vi } from "vitest";
 import { ALLOCATION_LIMIT, limitAllocations } from "../../../tests/helpers/allocationLimit";
+import { liveHeap } from "../../../tests/helpers/liveHeap";
 import { longSession } from "../../../tests/helpers/longSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openInMemoryDatabase } from "../storage/db";
@@ -47,6 +48,7 @@ it("shows a conversation larger than one allocation can hold", async () => {
     repos: new RepoRegistry(db, join(root, "fleet-unused")),
   });
   try {
+    const before = await liveHeap();
     limitAllocations();
     const detail = await service.detail(FIRSTMATE_SESSION_ID);
     vi.restoreAllMocks();
@@ -57,6 +59,8 @@ it("shows a conversation larger than one allocation can hold", async () => {
       mine,
     );
     expect(detail.turns.at(-1)?.text).toBe("The last words.");
+    // The shown turns are kept, never the whole of each tool answer they show the start of.
+    expect((await liveHeap()) - before).toBeLessThan(statSync(file).size / 4);
   } finally {
     db.close();
   }
