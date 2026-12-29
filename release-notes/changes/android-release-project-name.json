@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-release-project-name",
+      "reason": "Internal: the Android build's own project name is now Miko Crew's, so the names Kotlin generates from it pass the release build's old-name check. Nothing a person sees in the app changes."
+    }
+  ]
+}
