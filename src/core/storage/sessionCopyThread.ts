@@ -58,6 +58,13 @@ export type SessionCopier = {
 /** How much of the copy's tail a pass compares before it extends it. */
 export const PREFIX_CHECK_BYTES = 4096;
 
+/**
+ * The most one read of a transcript takes, here and in the record store.
+ * Electron gives no buffer much over 2 GiB, and a long conversation outgrows
+ * that: read whole, it failed every turn's close.
+ */
+export const READ_PIECE_BYTES = 8 * 1024 * 1024;
+
 /** How long a waiting pass holds the main thread at most; the copy is then read as it stands. */
 export const COPY_WAIT_MS = 5_000;
 
@@ -70,7 +77,7 @@ const MEASURES = 3;
  * needs no built file of its own, and a test can run it on its own thread.
  */
 const CORE = `
-function sessionCopier(fs, path, prefixBytes, measures) {
+function sessionCopier(fs, path, prefixBytes, measures, pieceBytes) {
   function readAt(fd, position, length) {
     const buffer = Buffer.alloc(length);
     let read = 0;
@@ -124,7 +131,6 @@ function sessionCopier(fs, path, prefixBytes, measures) {
           if (!readAt(input, copied - span, span).equals(tail)) return { kind: "diverged" };
         }
         if (available === copied) return { kind: "copied", bytes: copied };
-        const fresh = readAt(input, copied, available - copied);
         fs.mkdirSync(path.dirname(target), { recursive: true });
         const output = fs.openSync(target, "a");
         try {
@@ -132,13 +138,20 @@ function sessionCopier(fs, path, prefixBytes, measures) {
           // the copy was written again whole or removed since it was
           // measured: measure both files again.
           if (fs.fstatSync(output).size !== copied) continue;
-          let written = 0;
-          while (written < fresh.length)
-            written += fs.writeSync(output, fresh, written, fresh.length - written);
+          let bytes = copied;
+          while (bytes < available) {
+            const fresh = readAt(input, bytes, Math.min(pieceBytes, available - bytes));
+            if (fresh.length === 0) break;
+            // A pass that stops part way leaves a prefix, which the next one extends.
+            let written = 0;
+            while (written < fresh.length)
+              written += fs.writeSync(output, fresh, written, fresh.length - written);
+            bytes += fresh.length;
+          }
+          return { kind: "copied", bytes };
         } finally {
           fs.closeSync(output);
         }
-        return { kind: "copied", bytes: copied + fresh.length };
       } finally {
         fs.closeSync(input);
       }
@@ -151,7 +164,7 @@ function sessionCopier(fs, path, prefixBytes, measures) {
 
 const THREAD = `
 const { parentPort, workerData } = require("node:worker_threads");
-const copier = sessionCopier(require("node:fs"), require("node:path"), workerData.prefixBytes, workerData.measures);
+const copier = sessionCopier(require("node:fs"), require("node:path"), workerData.prefixBytes, workerData.measures, workerData.pieceBytes);
 parentPort.on("message", (ask) => {
   let answer;
   try {
@@ -202,13 +215,18 @@ export function sessionCopierCore(fs: typeof import("node:fs")): {
   pass(source: string, target: string): SessionMirrorOutcome;
 } {
   // i18n-exempt: the copier's own source, which no person reads
-  return new Function(`${CORE}\nreturn sessionCopier;`)()(fs, path, PREFIX_CHECK_BYTES, MEASURES);
+  const copier = new Function(`${CORE}\nreturn sessionCopier;`)();
+  return copier(fs, path, PREFIX_CHECK_BYTES, MEASURES, READ_PIECE_BYTES);
 }
 
 function startCopyWorker(events: CopyThreadEvents): CopyWorker {
   const worker = new Worker(`${CORE}\n${THREAD}`, {
     eval: true,
-    workerData: { prefixBytes: PREFIX_CHECK_BYTES, measures: MEASURES },
+    workerData: {
+      prefixBytes: PREFIX_CHECK_BYTES,
+      measures: MEASURES,
+      pieceBytes: READ_PIECE_BYTES,
+    },
   });
   // Passes handed on that answer through the "message" event; a waiting
   // pass answers on its own port, to a main thread held until it does.

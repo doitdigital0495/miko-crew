@@ -11,6 +11,7 @@ import { appendFile, mkdir, open, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { linesHolding } from "./lineScan";
 import {
+  READ_PIECE_BYTES,
   type SessionCopier,
   type SessionMirrorOutcome,
   sessionCopyThread,
@@ -282,25 +283,26 @@ export class SessionRecordStore {
   index(sessionId: string): SessionRecordIndex {
     const path = this.transcriptPath(sessionId);
     const { copy, size } = this.parsedCopy(path);
-    if (size > copy.offset) {
-      const fd = openSync(path, "r");
-      let fresh: Buffer;
-      try {
-        fresh = readAt(fd, copy.offset, size - copy.offset);
-      } finally {
-        closeSync(fd);
+    if (size <= copy.offset) return copy;
+    const fd = openSync(path, "r");
+    try {
+      while (copy.offset < size) {
+        const fresh = readAt(fd, copy.offset, Math.min(READ_PIECE_BYTES, size - copy.offset));
+        if (fresh.length === 0) break;
+        const bytes = Buffer.concat([copy.partial, fresh]);
+        const start = copy.offset - copy.partial.length;
+        copy.offset += fresh.length;
+        let from = 0;
+        for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, from)) {
+          take(copy, path, bytes.subarray(from, end), start + from);
+          from = end + 1;
+        }
+        // A copy of the unfinished line, never a view: a view keeps the whole
+        // read alive for as long as the copy is held (INF-2392).
+        copy.partial = Buffer.from(bytes.subarray(from));
       }
-      const bytes = Buffer.concat([copy.partial, fresh]);
-      const start = copy.offset - copy.partial.length;
-      copy.offset += fresh.length;
-      let from = 0;
-      for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, from)) {
-        take(copy, path, bytes.subarray(from, end), start + from);
-        from = end + 1;
-      }
-      // A copy of the unfinished line, never a view: a view keeps the whole
-      // read alive for as long as the copy is held (INF-2392).
-      copy.partial = Buffer.from(bytes.subarray(from));
+    } finally {
+      closeSync(fd);
     }
     return copy;
   }
@@ -379,7 +381,8 @@ export class SessionRecordStore {
   private async readLines(path: string, copy: ParsedCopy, size: number): Promise<void> {
     const start = copy.offset;
     const carried = copy.partial;
-    const fresh = await readRange(path, start, size - start);
+    // One piece; `catchUp` asks again until the copy holds the file's end.
+    const fresh = await readRange(path, start, Math.min(READ_PIECE_BYTES, size - start));
     const bytes = Buffer.concat([carried, fresh]);
     // The read stops wherever anything else read further or started the copy over.
     const ours = (at: number) => this.parsed.get(path) === copy && copy.offset === at;
