@@ -1455,7 +1455,7 @@ the iPhone's Shortcuts in Android's form (`docs/ios.md`,
 "Shortcuts"):
 Message your first mate,
 Check what's waiting and Open a waiting card,
-declared in `res/xml/shortcuts.xml` with the same words.
+declared in `android/app/src/main/shortcuts.xml` with the same words and built with each variant's package name.
 An app shortcut opens an activity,
 so Message and Check open `ShortcutActivity`,
 a small panel in the app's look over a dimmed screen,
