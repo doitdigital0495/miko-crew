@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ownturns-test-loaded-beats",
+      "reason": "Internal: the turns test in src/core/ownTurns.test.ts no longer fails on a busy computer where two freeze-recorder beats fall between two pieces; it collapses back-to-back beats in its order check. Nothing a person sees in the app changes."
+    }
+  ]
+}

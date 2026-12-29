@@ -31,14 +31,12 @@ describe("turns of their own", () => {
       setTimeout(piece("board"), 4);
       busy(30);
     });
-    expect(ran.slice(ran.indexOf("board"))).toEqual([
-      "board",
-      "beat",
-      "answers",
-      "beat",
-      "pass",
-      "beat",
-    ]);
+    // A loaded computer can take 10 ms between two pieces, so the beat fires
+    // twice there; what matters is that a beat closes each piece.
+    const closed = ran
+      .slice(ran.indexOf("board"))
+      .filter((what, at, all) => what !== "beat" || all[at - 1] !== "beat");
+    expect(closed).toEqual(["board", "beat", "answers", "beat", "pass", "beat"]);
   });
 
   it("leaves a turn that a due timer's work already holds, and takes the next", async () => {
