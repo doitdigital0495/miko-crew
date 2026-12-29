@@ -386,6 +386,14 @@ const recordedBuild = JSON.parse(
   run: RunAnswer;
   jobs: JobAnswer[];
 };
+// GitHub's answers for the build that saved the 0.8.22-alpha.9009 draft: every
+// job it started passed, and it lists eight as skipped.
+const recordedCurrentBuild = JSON.parse(
+  read("tests/fixtures/fork-release/build-run-52617703732.json"),
+) as {
+  run: RunAnswer;
+  jobs: JobAnswer[];
+};
 // The recorded draft was published under the previous download names; its
 // asset names move to the current ones so its ids and sizes stay real.
 const recordedDraft = (() => {
@@ -503,6 +511,10 @@ describe("the publish gate on a build run's checks", () => {
       ...FORK_RELEASE_FRESH_WINDOWS_JOBS.map((fresh) => ran(fresh.job)),
       ran(`${updateCall} / Manual request · Build the Windows installer`),
       { ...skippedInstall, name: skippedInstall.name.replace(windowsCall, updateCall) },
+      // Both calls into windows.yml skip its wait for places, as the recorded build lists it for one.
+      ...recordedCurrentBuild.jobs
+        .filter((job) => job.name.includes("Wait for Windows 11 places"))
+        .flatMap((job) => [job, { ...job, name: job.name.replace(windowsCall, updateCall) }]),
       ran(assembly),
     ];
   };
@@ -525,7 +537,7 @@ describe("the publish gate on a build run's checks", () => {
   const skipped = (jobs: JobAnswer[], name: string) =>
     jobs.map((job) => (job.name === name ? { ...job, conclusion: "skipped" } : job));
 
-  // A build made from this workflow also lists the publish job, skipped.
+  // A build made from this workflow also lists the jobs it never starts, skipped.
   const newBuildJobs = (): JobAnswer[] => [
     ...realBuild.jobs,
     ...FORK_RELEASE_NOT_STARTED_JOBS.map((name) => ({
@@ -535,12 +547,86 @@ describe("the publish gate on a build run's checks", () => {
     })),
   ];
 
-  it("lists the jobs a hosted-only build never starts under the names the workflow gives them", () => {
+  // The 0.8.22-alpha.9009 draft was refused over four jobs its build skips by design, and no
+  // job the build must run may ever be let off with them.
+  const checkCurrent = (jobs: JobAnswer[]) =>
+    check(jobs, {
+      run: recordedCurrentBuild.run,
+      repository: FORK_RELEASE_REPO,
+      buildRun: { id: 52617703732, attempt: 2 },
+    });
+
+  it("passes the recorded build of 0.8.22-alpha.9009 with the jobs it skips by design", () => {
+    expect(checkCurrent(recordedCurrentBuild.jobs)).toEqual([]);
+  });
+
+  it("refuses the recorded build of 0.8.22-alpha.9009 once any job it ran is skipped instead", () => {
+    const started = recordedCurrentBuild.jobs.filter((job) => job.conclusion === "success");
+    expect(started).toHaveLength(57);
+    for (const job of started) {
+      expect(checkCurrent(skipped(recordedCurrentBuild.jobs, job.name)), job.name).toContain(
+        `${job.name} was skipped, so its check never ran.`,
+      );
+    }
+  });
+
+  it("lets off only jobs whose own conditions keep them from starting when fork-release.yml calls them", () => {
+    type Called = { jobs: Record<string, { if?: string; name?: string }> };
+    const calls = loadYamlFile(".github/workflows/fork-release.yml") as {
+      jobs: Record<string, { name?: string; with?: Record<string, unknown> }>;
+    };
+    const workflows: Record<string, Called> = {
+      "android-checks": loadYamlFile(".github/workflows/android.yml") as Called,
+      linux: loadYamlFile(".github/workflows/linux-packages.yml") as Called,
+      windows: loadYamlFile(".github/workflows/windows.yml") as Called,
+      "windows-update": loadYamlFile(".github/workflows/windows.yml") as Called,
+    };
+    const passed = { result: "success", outputs: { commit: "a" } };
+    // Every other condition is met, so only the calling workflow keeps a job from starting.
+    const contexts = (inputs: Record<string, unknown>) => ({
+      inputs,
+      github: {
+        event_name: "workflow_dispatch",
+        workflow: "fork-release",
+        ref: "refs/heads/other",
+        run_attempt: "1",
+        sha: "a",
+      },
+      needs: { build: passed, check: passed, "build-arm64": passed, "check-arm64": passed },
+    });
+    const status = { success: true, failure: false, always: true, cancelled: false };
+    const calledNames = FORK_RELEASE_NOT_STARTED_JOBS.filter((name) => name.includes(" / "));
+    expect(calledNames).toHaveLength(5);
+    for (const name of calledNames) {
+      const [call = "", listed = ""] = name.split(" / ");
+      const label = listed.slice(listed.lastIndexOf(" · "));
+      const id = Object.keys(workflows).find((job) => calls.jobs[job]?.name === call) ?? "";
+      const job = Object.values(workflows[id]?.jobs ?? {}).find((candidate) =>
+        candidate.name?.includes(label),
+      );
+      expect(job?.if, name).toBeDefined();
+      expect(jobStarts(job?.if ?? "true", contexts(calls.jobs[id]?.with ?? {}), status), name).toBe(
+        false,
+      );
+    }
+  });
+
+  it("lists the jobs a hosted-only build never starts under the names GitHub gives them", () => {
+    const recorded = recordedCurrentBuild.jobs
+      .filter((job) => job.conclusion === "skipped" && !job.name.includes("(fresh Windows 11"))
+      .map((job) => job.name);
+    // The update-check call skipped whole in that build, so it lists none of the call's own jobs.
+    const updateCallWait = recorded
+      .filter((name) => name.includes("Wait for Windows 11 places"))
+      .map((name) =>
+        name.replace(
+          String(forkRelease.jobs.windows?.name),
+          String(forkRelease.jobs["windows-update"]?.name),
+        ),
+      );
+    expect(recorded).toHaveLength(6);
     expect([...FORK_RELEASE_NOT_STARTED_JOBS].sort()).toEqual(
-      [
-        String(forkRelease.jobs.publish?.name),
-        String(forkRelease.jobs["windows-update"]?.name),
-      ].sort(),
+      [...recorded, ...updateCallWait].sort(),
     );
   });
 
@@ -1204,6 +1290,12 @@ esac
       expect(run.patches).toEqual([
         `api -X PATCH repos/${FORK_RELEASE_REPO}/releases/487969788 -F draft=false`,
       ]);
+    });
+
+    it("publishes a draft whose build lists the jobs run 52617703732 did", () => {
+      const run = publishRun({ jobs: recordedCurrentBuild.jobs });
+      expect(run.failedAt).toBeNull();
+      expect(run.patches).toHaveLength(1);
     });
 
     it("publishes a build that changed saved data only when the run itself is given the yes", () => {

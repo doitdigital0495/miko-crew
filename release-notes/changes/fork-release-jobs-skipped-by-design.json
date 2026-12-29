@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-release-jobs-skipped-by-design",
+      "reason": "Publishing a release now accepts a build whose only skipped jobs are ones a build never starts; it changes only how a release is checked before it is published, nothing a person of the app sees."
+    }
+  ]
+}

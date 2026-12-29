@@ -1,0 +1,342 @@
+{
+  "source": "GET /repos/doitdigital0495/miko-crew/actions/runs/52617703732/attempts/2 and its jobs, read 2026-12-29, trimmed to the fields the publish gate reads",
+  "run": {
+    "id": 52617703732,
+    "path": ".github/workflows/fork-release.yml",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 2,
+    "repository": {
+      "full_name": "doitdigital0495/miko-crew"
+    }
+  },
+  "jobs": [
+    {
+      "name": "Manual request · Resolve fork release inputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows update check",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Replace an older request of the same Android check",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Release bundle launch / Manual request · Build the release bundle (Linux)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows installer / Manual request · Run the Windows-only tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android emulator SDK packages",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Build and check the Android release app",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Release bundle launch / Manual request · Launch the release bundle (emulator)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android build, JVM tests and pictures (Linux)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Choose the Android journeys (Linux)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Update the Android app from the first file (emulator)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Build Linux packages",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows installer / Manual request · Build the Windows installer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Ubuntu 24.04 container)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 3/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 1/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Build Linux packages (ARM64)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Ubuntu 26.04 container)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 2/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · ${{ ((((matrix.journey == 'card-overlay-windows') && 'Show the card overlay over a game') || 'Install and run the Windows app')) }} (fresh Windows 11${{ ((((needs.build.outputs.round_count != '1') && format('; round {0} of {1}', matrix.round, needs.build.outputs.round_count)) || '')) }})",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Ubuntu 24.04 host)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 4/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (openSUSE Tumbleweed; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Ubuntu 24.04 host)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Update the Windows app on ${{ matrix.channel }} (fresh Windows 11${{ ((((strategy.job-total > 2) && format('; round {0}', matrix.round)) || '')) }})",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Ubuntu 26.04 host)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Ubuntu 26.04 container)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 7/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Arch; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run AppImage (ARM64; Fedora; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 5/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Ubuntu 24.04 container)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (openSUSE Leap 16.0 container)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Nix on Ubuntu 24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; Fedora; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 12/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Arch; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 10/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 8/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 13/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Fedora; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 21/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 6/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 16/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (Nix on Ubuntu 24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 11/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run package (ARM64; openSUSE Tumbleweed; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 15/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 19/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / Manual request · Install and run AppImage (Fedora; latest image)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 9/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 18/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 14/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Linux packages / ${{ ((inputs.trigger || 'Manual request')) }} · Mark the Linux packages passed",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 20/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 17/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 22/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 23/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Android journeys (emulator; job 24/24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Publish the checked draft release",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Prove going back to the previous release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Build fork release notes catalog",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Manual request · Android checks / Manual request · Play listing pictures",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Manual request · Assemble fork release bundle",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

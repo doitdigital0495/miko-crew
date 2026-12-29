@@ -1012,12 +1012,20 @@ export const FORK_RELEASE_FRESH_WINDOWS_JOBS: ReadonlyArray<{ check: string; job
 
 /**
  * The jobs a build lists as skipped by design: only a publish run starts the
- * publish job, and the update-check call starts only when the fork registers a
- * clean Windows 11 runner.
+ * publish job, the update-check call starts only when the fork registers a
+ * clean Windows 11 runner, and the others start only in a run of their own
+ * workflow, never when fork-release.yml calls it. None of them checks the
+ * build. GitHub lists a skipped job of a called workflow whose name is an
+ * expression unexpanded, in its own spelling of it.
  */
 export const FORK_RELEASE_NOT_STARTED_JOBS: readonly string[] = [
   "Manual request · Publish the checked draft release",
   "Manual request · Windows update check",
+  "Manual request · Android checks / Manual request · Replace an older request of the same Android check",
+  "Manual request · Android checks / Manual request · Play listing pictures",
+  "Manual request · Windows installer / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+  "Manual request · Windows update check / ${{ ((inputs.trigger || 'Manual request')) }} · Wait for Windows 11 places (Linux)",
+  "Manual request · Linux packages / ${{ ((inputs.trigger || 'Manual request')) }} · Mark the Linux packages passed",
 ];
 
 const FRESH_WINDOWS_MARK = "(fresh Windows 11";
@@ -1656,7 +1664,7 @@ function main() {
     });
     if (problems.length > 0) {
       throw new Error(
-        `The draft cannot publish until its build passed every required check:\n- ${problems.join("\n- ")}\nDelete the draft and cut the version again with build from the default branch, then publish.`,
+        `The draft cannot publish until its build passed every required check:\n- ${problems.join("\n- ")}\nIf a check failed, never ran or read other files, delete the draft and cut the version again with build from the default branch, then publish. If the only problem is a skipped job that fork-release.yml never starts in a build, keep the draft: a new build would skip it too. Add its name to FORK_RELEASE_NOT_STARTED_JOBS on the default branch, then publish.`,
       );
     }
     process.stdout.write(
