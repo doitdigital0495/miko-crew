@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { open, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { ServedMessage, ServedState } from "../orchestrator/seat";
 import type { SessionClock } from "../session/bounds";
@@ -11,9 +11,18 @@ import type {
   SessionRecordStore,
   SessionSidecarRecord,
 } from "../storage/sessionRecordStore";
-import { cutCopyOf } from "./claudeCutCopy";
+import { type CutCopy, cutCopyOf } from "./claudeCutCopy";
 import type { ClaudeTranscriptLookup } from "./claudeTranscript";
 import { chainTo, PrefixDigest } from "./prefixDigest";
+
+async function cutCopyIn(path: string, from: string, to: string): Promise<CutCopy | undefined> {
+  const file = await open(path);
+  try {
+    return await cutCopyOf(file, from, to);
+  } finally {
+    await file.close();
+  }
+}
 
 /** A message a rolling session pushed to its client, and whether a turn took it in. */
 export type Pushed = {
@@ -206,11 +215,10 @@ export class ClaudeSessionRecord {
    */
   async cut(from: string, to: string, ready: () => Promise<boolean>): Promise<boolean> {
     const source = this.clientTranscript(from);
-    if (!source || !cutCopyOf(await readFile(source), from, to)) return false;
+    if (!source || !(await cutCopyIn(source, from, to))) return false;
     if (!(await ready())) return false;
     // Read again: the client writes the last of its transcript as it exits.
-    const transcript = await readFile(source);
-    const copy = cutCopyOf(transcript, from, to);
+    const copy = await cutCopyIn(source, from, to);
     if (!copy || this.clientTranscript(from) !== source) return false;
     const started = this.startedUnder(from);
     const opened = join(dirname(source), `${to}.jsonl`);

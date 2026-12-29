@@ -2,28 +2,13 @@ import * as fs from "node:fs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ALLOCATION_LIMIT, limitAllocations } from "../../../tests/helpers/allocationLimit";
 import { longSession } from "../../../tests/helpers/longSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type SessionCopier, sessionCopierCore } from "./sessionCopyThread";
 import { SessionRecordStore } from "./sessionRecordStore";
 
 const SESSION = "11111111-2222-4333-8444-555555555555";
-const LIMIT = 16 * 1024 * 1024;
-
-/**
- * Electron 43.8.13 gives no single buffer over 2,145,386,496 bytes, and a
- * 2.29 GB conversation was read in one. Its limit, scaled down to
- * 16 MiB so the check reads a small file.
- */
-function limitAllocations(): void {
-  for (const name of ["alloc", "allocUnsafe", "allocUnsafeSlow"] as const) {
-    const real = Buffer[name].bind(Buffer) as (size: number) => Buffer;
-    vi.spyOn(Buffer, name).mockImplementation(((size: number) => {
-      if (size > LIMIT) throw new RangeError("Array buffer allocation failed");
-      return real(size);
-    }) as never);
-  }
-}
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -32,7 +17,7 @@ afterEach(() => {
 /** A transcript half as large again as the limit. */
 function largeTranscript(): string {
   const once = longSession(1);
-  return longSession(Math.ceil((LIMIT * 1.5) / Buffer.byteLength(once)));
+  return longSession(Math.ceil((ALLOCATION_LIMIT * 1.5) / Buffer.byteLength(once)));
 }
 
 /**
@@ -54,7 +39,7 @@ describe("a conversation larger than one allocation can hold", () => {
     mkdirSync(dirname(path), { recursive: true });
     const text = largeTranscript();
     writeFileSync(path, text);
-    expect(Buffer.byteLength(text)).toBeGreaterThan(LIMIT);
+    expect(Buffer.byteLength(text)).toBeGreaterThan(ALLOCATION_LIMIT);
     const lines = text.trimEnd().split("\n");
     const last = JSON.parse(lines.at(-1) as string) as { uuid?: string; type: string };
 

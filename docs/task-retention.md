@@ -564,6 +564,7 @@ letting the app's other work run between pieces,
 and keeps only the lines it would change (`src/core/integrations/outsideDataFiles.ts`):
 a file read whole is held outside the JavaScript heap until a full collection,
 so a first mate's gigabytes of conversations would raise the app's memory by as much.
+A conversation is cleaned whatever its size, one over 2 GiB included.
 A text file, such as a spilled output, is looked through the same way and read whole only when it holds a mark, since a passage in it may run over any number of lines.
 Once the conversation is let go,
 it writes each file's replacement beside it,

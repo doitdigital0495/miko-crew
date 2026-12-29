@@ -27,6 +27,13 @@ export type ParsedSession = ParsedSessionMeta & {
   turns: ObserveTurn[];
 };
 
+/**
+ * A session parser: its first `next` starts it, each later one hands it a
+ * line, and `endTranscript` ends it. Whoever hands it lines may wait between
+ * them, for the disk or for the app's other work.
+ */
+export type TranscriptParser = Generator<undefined, ParsedSession, string | undefined>;
+
 export function emptyParsedSession(): ParsedSession {
   return {
     sessionId: null,
@@ -45,18 +52,16 @@ export function emptyParsedSession(): ParsedSession {
  * skips unknown / malformed lines (including a trailing partial write).
  */
 export function parseSessionJsonl(raw: string): ParsedSession {
-  return finishTranscript(sessionJsonl(raw.split("\n")));
+  return finishTranscript(sessionJsonl(), raw);
 }
 
-/** The same parser, pausable between lines; summaries never materialize message bodies. */
-export function* sessionJsonl(
-  lines: Iterable<string>,
-  summary = false,
-): Generator<number, ParsedSession> {
+/** The same parser, handed a line at a time; summaries never materialize message bodies. */
+export function* sessionJsonl(summary = false): TranscriptParser {
   const { turns, ...meta } = emptyParsedSession();
 
-  for (const line of lines) {
-    yield line.length;
+  for (;;) {
+    const line = yield;
+    if (line === undefined) break;
     const trimmed = line.trim();
     if (!trimmed) continue;
     let entry: Record<string, unknown>;
@@ -348,12 +353,22 @@ export function touchTime(meta: ParsedSessionMeta, at: number): void {
 export function truncate(text: string): string {
   if (text.length <= TOOL_TEXT_LIMIT) return text;
   const omitted = text.length - TOOL_TEXT_LIMIT;
-  return `${cutText(text, TOOL_TEXT_LIMIT)}\n[truncated ${omitted} characters]`;
+  // V8 keeps a slice as a view of the whole text, so a long session's cached turns would hold
+  // every tool answer in full. Text made from bytes stands alone; UTF-16 keeps each code unit.
+  const kept = Buffer.from(cutText(text, TOOL_TEXT_LIMIT), "utf16le").toString("utf16le");
+  return `${kept}\n[truncated ${omitted} characters]`;
 }
 
 /** Synchronous offline readers use the very same line parser. */
-export function finishTranscript(parser: Generator<number, ParsedSession>): ParsedSession {
-  let next = parser.next();
-  while (!next.done) next = parser.next();
-  return next.value;
+export function finishTranscript(parser: TranscriptParser, raw: string): ParsedSession {
+  parser.next();
+  for (const line of raw.split("\n")) parser.next(line);
+  return endTranscript(parser);
+}
+
+/** What a parser made of the lines it was handed. */
+export function endTranscript(parser: TranscriptParser): ParsedSession {
+  const end = parser.next(undefined);
+  if (!end.done) throw new Error("The transcript parser asked for a line past the end.");
+  return end.value;
 }

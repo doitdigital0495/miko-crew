@@ -4,7 +4,8 @@ import { fenced, fencedAnswer, fenceReminder } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PIECE_BYTES, rewrite } from "../integrations/outsideDataFiles";
+import { rewrite } from "../integrations/outsideDataFiles";
+import { PIECE_BYTES } from "./lineScan";
 import { type LegacyCalls, type ScrubRule, scrubText } from "./outsideDataScrub";
 
 // The tests that set this check what ships switched off (`widerOutsideDeletion.ts`).

@@ -6,6 +6,7 @@ import {
   emptyParsedSession,
   finishTranscript,
   type ParsedSession,
+  type TranscriptParser,
   timestampOf,
   touchTime,
   truncate,
@@ -31,13 +32,10 @@ import {
  *   attachments, system lines, sidechains) is skipped.
  */
 export function parseClaudeTranscript(raw: string): ParsedSession {
-  return finishTranscript(claudeTranscript(raw.split("\n")));
+  return finishTranscript(claudeTranscript(), raw);
 }
 
-export function* claudeTranscript(
-  lines: Iterable<string>,
-  summary = false,
-): Generator<number, ParsedSession> {
+export function* claudeTranscript(summary = false): TranscriptParser {
   const { turns, ...meta } = emptyParsedSession();
 
   const toolNames = new Map<string, string>();
@@ -49,8 +47,9 @@ export function* claudeTranscript(
     }
   };
 
-  for (const line of lines) {
-    yield line.length;
+  for (;;) {
+    const line = yield;
+    if (line === undefined) break;
     const trimmed = line.trim();
     if (!trimmed) continue;
     let entry: Record<string, unknown>;

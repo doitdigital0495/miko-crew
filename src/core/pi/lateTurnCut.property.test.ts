@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { type AgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
 import { fencedAnswer, fencedSpans } from "@shared/outsideData";
@@ -474,17 +475,19 @@ function claudeRows(lines: Line[]): Row[] {
   });
 }
 
-it(`keeps the late turn's cut to its rules over ${CASES} Claude conversations`, () => {
+it(`keeps the late turn's cut to its rules over ${CASES} Claude conversations`, async () => {
   const next = random(SEED);
+  const file = join(scratchDir("miko-crew-late-cut-claude-"), `${FROM}.jsonl`);
   let cuts = 0;
   for (let run = 0; run < CASES; run++) {
     const w = world(next);
     const { lines, from } = claudeTranscript(w);
     const original = `${lines.join("\n")}\n`;
-    const bytes = Buffer.from(original);
-    const copy = cutCopyOf(bytes, FROM, TO);
+    writeFileSync(file, original);
+    const source = await open(file);
+    const copy = await cutCopyOf(source, FROM, TO).finally(() => source.close());
     // Rule 3; the file itself is hashed in `claudeLateTurnCut.integration.test.ts`.
-    expect(bytes.toString("utf8"), `case ${run}: the original`).toBe(original);
+    expect(readFileSync(file, "utf8"), `case ${run}: the original`).toBe(original);
     const parse = (all: string[]) => all.map((line) => JSON.parse(line) as Line);
     if (!copy) {
       const read = parse(lines.slice(from)).filter((line) => line.type !== "queue-operation");

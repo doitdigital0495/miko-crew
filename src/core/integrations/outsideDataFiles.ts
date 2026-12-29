@@ -10,11 +10,11 @@ import {
 import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
+import { linePieces, PIECE_BYTES } from "../storage/lineScan";
 import {
   fenceMarks,
   JsonLineScrub,
   type LegacyCalls,
-  NEWLINE,
   type SavedEdit,
   type Scrubbed,
   type ScrubRule,
@@ -45,7 +45,11 @@ const TEXT_FILES = new Set([
   ...(WIDER_OUTSIDE_DELETION ? [".output"] : []),
 ]);
 
-/** The size a file read whole could not have: one this large was left as it was. */
+/**
+ * The size a file read whole could not have. A conversation is read in
+ * pieces whatever its size, on the captain's decision (INA-729); any other
+ * text file this large is left as it was, since one with due words is read whole.
+ */
 const WHOLE_READ_LIMIT = 2 ** 31;
 
 /** The Claude client's session id, as the app's copies are named (`SessionRecordStore`). */
@@ -216,46 +220,6 @@ export function sessionIdsIn(dir: string): string[] {
     .filter((id) => SESSION_ID.test(id) && !id.includes("_"));
 }
 
-/**
- * How much of a saved file is read at a time. A first mate keeps gigabytes
- * of conversations, and what a read holds lies outside the JavaScript heap,
- * where it is let go only at a full collection: files read whole added
- * gigabytes to the app's memory within one pass.
- */
-export const PIECE_BYTES = 1 << 20;
-
-/**
- * A saved JSONL record's whole lines, a piece at a time, each with where it
- * starts in the record. Every piece is read into the same buffer, so one is
- * gone once the next is asked for; only a line longer than the buffer makes
- * it grow. A newline is a byte no UTF-8 character holds inside it, so each
- * piece decodes on its own. The text after the record's last newline is given
- * last, and only when nothing writes the record any more (`noWriter`):
- * otherwise it may be a line still being written.
- */
-async function* linePieces(
-  source: FileHandle,
-  noWriter = false,
-): AsyncGenerator<{ start: number; lines: Buffer }> {
-  let held = Buffer.allocUnsafe(PIECE_BYTES);
-  let filled = 0;
-  let start = 0;
-  for (;;) {
-    if (filled === held.length) held = Buffer.concat([held], held.length * 2);
-    const { bytesRead } = await source.read(held, filled, held.length - filled, start + filled);
-    if (bytesRead === 0) break;
-    const newline = held.subarray(filled, filled + bytesRead).lastIndexOf(NEWLINE);
-    const whole = filled + newline + 1;
-    filled += bytesRead;
-    if (newline === -1) continue;
-    yield { start, lines: held.subarray(0, whole) };
-    held.copyWithin(0, whole, filled);
-    start += whole;
-    filled -= whole;
-  }
-  if (noWriter && filled > 0) yield { start, lines: held.subarray(0, filled) };
-}
-
 /** Whether a text file holds one of these marks, wherever a piece of it ends. */
 async function holdsMark(source: FileHandle, marks: readonly string[]): Promise<boolean> {
   const overlap = Math.max(0, ...marks.map((mark) => mark.length - 1));
@@ -297,7 +261,7 @@ async function* dueEdits(
 ): AsyncGenerator<SavedEdit> {
   if (extname(file) === ".jsonl") {
     const scrub = new JsonLineScrub(rule, at, legacy);
-    for await (const { start, lines } of linePieces(source, rule.noWriter))
+    for await (const { start, lines } of linePieces(source, { unfinished: rule.noWriter }))
       yield* scrub.edits(lines, start);
     return;
   }
@@ -379,7 +343,8 @@ async function readFor(
 ): Promise<DueFile | undefined> {
   const facts = await unlessGone(stat(file));
   if (!facts || (since !== undefined && facts.mtimeMs < since)) return undefined;
-  if (!WIDER_OUTSIDE_DELETION && facts.size >= WHOLE_READ_LIMIT) return undefined;
+  const inPieces = WIDER_OUTSIDE_DELETION || extname(file) === ".jsonl";
+  if (!inPieces && facts.size >= WHOLE_READ_LIMIT) return undefined;
   const source = await unlessGone(open(file));
   if (!source) return undefined;
   try {
