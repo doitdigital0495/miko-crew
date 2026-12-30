@@ -267,7 +267,7 @@ describe("Secret Approvals' key names", () => {
     );
   });
 
-  // He may wait for the update, or set the PC up again first on 9009.
+  // The PC may have waited for the update, or been set up again first on 9009.
   it("takes the key a Windows PC enrolled again under the new name", async () => {
     await hold("Infinitary Secret Approvals", "enrolled-on-9006");
     await hold("Miko Crew Secret Approvals", "enrolled-on-9009");
