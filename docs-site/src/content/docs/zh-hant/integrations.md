@@ -541,7 +541,8 @@ Gmail 自動化會在郵件抵達後約六分鐘內得知哪個對話收到了�
 ## 1Password {#1password}
 
 1Password 會連接 1Password 服務帳戶，作為 [Secrets](/zh-hant/secrets/#link-from-1password) 的即時來源。
-它不向代理開放任何動作：大副與船員不會瀏覽你的保險庫，也不會直接呼叫 1Password。
+它不提供任何代理操作，大副和船員也從不直接呼叫 1Password。
+船員可以在你[為此開啟](/zh-hant/secrets/#let-the-crew-find-1password-items)的保險庫中搜尋項目名稱；在你開啟之前，不會搜尋任何保險庫。
 
 暫不提供你自己的帳戶：在 1Password 能夠不讀取值而以穩定 ID 指明欄位之前，設定會關閉這個選項，Mac 上也一樣。目前請使用服務帳戶。
 

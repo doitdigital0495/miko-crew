@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Connecter 1Password";
 "integrationsOnePasswordConnectAccount" = "Lier mon compte";
 "integrationsOnePasswordConnecting" = "Connexion…";
+"integrationsOnePasswordCrewVaults" = "L’équipage peut trouver des éléments dans ces coffres";
+"integrationsOnePasswordCrewVaultsNote" = "L’équipage voit les noms des éléments et des champs, jamais les valeurs, et ces noms sont transmis au modèle d’IA dans les conversations des tâches. Chaque utilisation vous demande toujours.";
+"integrationsOnePasswordCrewVaultsSave" = "Enregistrer le choix des coffres";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Rien n’est partagé tant que vous n’enregistrez pas.";
 "integrationsOnePasswordDeferred" = "La liaison de votre propre compte attend que 1Password puisse désigner un champ par un identifiant stable sans lire sa valeur. Utilisez un compte de service pour l'instant.";
 "integrationsOnePasswordDisconnect" = "Déconnecter";
 "integrationsOnePasswordMode" = "Lier 1Password avec";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Cet ordinateur ne peut pas confirmer que c’est vous : autorisez donc depuis %1$@.";
 "secretsApprovalConfirmOnce" = "Autoriser une fois l’utilisation exacte des Secrets affichée dans Miko Crew.";
 "secretsApprovalConfirmTask" = "Autoriser le programme affiché dans Miko Crew à utiliser ces secrets pendant le reste de sa tâche.";
+"secretsApprovalFromOnePassword" = "depuis 1Password : coffre %3$@, élément %2$@, champ %1$@";
 "secretsApprovalGoesIn" = "entre en tant que";
 "secretsApprovalGone" = "Cette demande n’attend plus. Consultez son résultat actuel dans Secrets.";
 "secretsApprovalKeepMany" = "Ce qui les reçoit peut les garder.";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "Miko Crew cessera de partager cet élément 1Password avec votre équipage. L'élément reste dans 1Password.";
 "secretsStopSharingTitle" = "Arrêter de partager %1$@ ?";
 "secretsStoppedSharing" = "Partage depuis 1Password arrêté.";
+"secretsVaultsConfirm" = "Autoriser l’équipage à trouver des éléments dans ces coffres 1Password : %1$@. Chaque utilisation vous demande toujours.";
+"secretsVaultsConfirmNone" = "Empêcher l’équipage de trouver des éléments dans vos coffres 1Password.";
+"secretsVaultsSaved" = "Enregistré. L’équipage peut trouver des éléments dans les coffres cochés.";
+"secretsVaultsSavedNone" = "Enregistré. L’équipage ne peut plus trouver d’éléments dans aucun coffre.";
+"secretsVaultsUnchanged" = "Rien n’a changé. La confirmation a échoué, ou le réglage a changé pendant que vous décidiez.";
 "secretsWaitingBody" = "Répondez à la demande que votre système a ouverte sur %1$@. Au bout de 5 minutes au plus, la carte de la demande revient. Sous Linux, la demande du système se ferme aussi.";
 "secretsWaitingTitle" = "En attente de votre mot de passe sur %1$@";
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";

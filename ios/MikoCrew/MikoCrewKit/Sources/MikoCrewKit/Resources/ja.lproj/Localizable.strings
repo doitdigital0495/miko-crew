@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "1Password を接続";
 "integrationsOnePasswordConnectAccount" = "自分のアカウントをリンク";
 "integrationsOnePasswordConnecting" = "接続中…";
+"integrationsOnePasswordCrewVaults" = "乗組員がアイテムを検索できる保管庫";
+"integrationsOnePasswordCrewVaultsNote" = "乗組員に見えるのはアイテム名とフィールド名だけで、値は見えません。名前はタスクの会話で AI モデルに送られます。使用するたびに確認します。";
+"integrationsOnePasswordCrewVaultsSave" = "保管庫の選択を保存";
+"integrationsOnePasswordCrewVaultsUnsaved" = "保存するまで何も共有されません。";
 "integrationsOnePasswordDeferred" = "自分のアカウントのリンクは、1Password が値を読み取らずに安定した ID でフィールドを指定できるようになるまで利用できません。当面はサービスアカウントを使用してください。";
 "integrationsOnePasswordDisconnect" = "接続解除";
 "integrationsOnePasswordMode" = "1Password のリンク方法";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "このコンピュータではご本人の確認ができません。%1$@ で許可してください。";
 "secretsApprovalConfirmOnce" = "Miko Crew に表示されたシークレットの使い方を、そのまま1回だけ許可します。";
 "secretsApprovalConfirmTask" = "Miko Crew に表示されたプログラムに、このタスクが終わるまでこれらのシークレットの使用を許可します。";
+"secretsApprovalFromOnePassword" = "1Password より: 保管庫 %3$@、アイテム %2$@、フィールド %1$@";
 "secretsApprovalGoesIn" = "渡し先";
 "secretsApprovalGone" = "このリクエストはもう待機していません。現在の結果はシークレットで確認してください。";
 "secretsApprovalKeepMany" = "受け取った側はそれらを保持できます。";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "Miko Crew はこの 1Password 項目をクルーと共有しなくなります。項目は 1Password に残ります。";
 "secretsStopSharingTitle" = "%1$@ の共有を停止しますか？";
 "secretsStoppedSharing" = "1Password からの共有を停止しました。";
+"secretsVaultsConfirm" = "これらの 1Password 保管庫のアイテムを乗組員が検索できるようにします: %1$@。使用するたびに確認します。";
+"secretsVaultsConfirmNone" = "乗組員が 1Password 保管庫のアイテムを検索できないようにします。";
+"secretsVaultsSaved" = "保存しました。乗組員はチェックした保管庫のアイテムを検索できます。";
+"secretsVaultsSavedNone" = "保存しました。乗組員はどの保管庫のアイテムも検索できなくなりました。";
+"secretsVaultsUnchanged" = "何も変更されていません。確認に失敗したか、判断中に設定が変わりました。";
 "secretsWaitingBody" = "%1$@でシステムが開いた確認画面に応答してください。遅くとも5分後に依頼のカードが戻ります。Linuxでは確認画面も閉じます。";
 "secretsWaitingTitle" = "%1$@でパスワードの入力を待っています";
 "secretsWindowAdded" = "%1$@ がシークレットに %2$@ を追加しました。";

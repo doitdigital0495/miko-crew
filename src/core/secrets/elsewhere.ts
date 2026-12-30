@@ -112,6 +112,15 @@ export class SecretUsesElsewhere {
           }
         : null;
     switch (input.op) {
+      case "find":
+      case "item":
+        return {
+          find: owner
+            ? await owner.protected.vaultSearch.find(
+                input.op === "item" ? { item: input.item } : { words: input.words },
+              )
+            : { problem: "off" },
+        };
       case "check": {
         const check = owner
           ? await owner.requests.checkElsewhere(
@@ -318,6 +327,25 @@ export function forOlderComputer(answer: PlacedSecretUseAnswer): PlacedSecretUse
  */
 export function withoutPromptReason(answer: PlacedSecretUseAnswer): PlacedSecretUseAnswer {
   if ("receipt" in answer && answer.receipt?.reason === "onepassword-prompt") {
+    const { reason: _reason, where: _where, ...receipt } = answer.receipt;
+    return { receipt };
+  }
+  return answer;
+}
+
+/**
+ * The same answer for a computer whose build lists no `secrets-vault-search`:
+ * its strict schema has no word for why 1Password could not be read.
+ */
+export function withoutSourceReasons(answer: PlacedSecretUseAnswer): PlacedSecretUseAnswer {
+  const reason = "receipt" in answer ? answer.receipt?.reason : undefined;
+  if (
+    "receipt" in answer &&
+    answer.receipt &&
+    (reason === "onepassword-gone" ||
+      reason === "onepassword-limit" ||
+      reason === "onepassword-unreachable")
+  ) {
     const { reason: _reason, where: _where, ...receipt } = answer.receipt;
     return { receipt };
   }

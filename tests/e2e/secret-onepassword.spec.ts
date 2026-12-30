@@ -14,8 +14,13 @@ import { decode } from "@toon-format/toon";
 import { hostEnv } from "../../src/core/hostEnv";
 import type { StandInOnePasswordData } from "../../src/core/integrations/providers/onepassword/client";
 import { SECRETS_COMMAND } from "../../src/core/secrets/requests";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_RECOVERY_WORDS } from "../../src/shared/secrets";
+import {
+  SECRET_APPROVAL_CARD_WORDS,
+  SECRETS_RECOVERY_WORDS,
+  SECRETS_WORDS,
+} from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import {
   connectAccount,
@@ -95,8 +100,10 @@ test("1Password live linked credentials: connect, link, inject with rotation, as
     await intTab.locator("[data-onepassword-submit]").click();
 
     await expect(intTab.locator('[data-integration-row="onepassword"]')).toBeVisible();
-    await expect(intTab.locator("[data-onepassword-vaults]")).toContainText("Miko Crew Staging");
-    await expect(intTab.locator("[data-onepassword-vaults]")).toContainText("Extra Vault");
+    await expect(intTab.locator("[data-onepassword-crew-vaults]")).toContainText(
+      "Miko Crew Staging",
+    );
+    await expect(intTab.locator("[data-onepassword-crew-vaults]")).toContainText("Extra Vault");
     await expect(intTab.locator("[data-onepassword-readonly-advice]")).toBeVisible();
     await expect(intTab.locator("[data-onepassword-warn-multi]")).toBeVisible();
     await expect(intTab.locator("[data-onepassword-no-actions]")).toBeVisible();
@@ -456,5 +463,149 @@ test("a linked credential comes back from an encrypted backup on a new home and 
         expect(text, file).not.toContain(secret);
   } finally {
     for (const home of homes.reverse()) await home.close().catch(() => {});
+  }
+});
+
+// Intent: the crew finds a field in a vault the person ticked, with no hand-made
+// link, and each use still asks, naming the vault, item and field. A vault
+// choice is saved in Settings before anything is searched, a refused use leaves
+// no link, and unticking the vault, pausing 1Password or disconnecting it hides
+// its names and ends the waiting use. 1Password, custody and confirmation stand
+// in; no account or network is reached.
+test("the crew finds a 1Password field in a ticked vault and each use asks", async () => {
+  const project = realpathSync(scratchDir("secret-op-find-"));
+  const script = join(project, "check-found.sh");
+  writeFileSync(script, `#!/bin/sh\n[ "$FOUND" = "${LINKED.value}" ] && exit 11\nexit 99\n`);
+  chmodSync(script, 0o755);
+  const launched = await launchSecrets({
+    env: { INFINITARY_STAND_IN_ONEPASSWORD: linkedAccount() },
+  });
+  const { app, page, userDataDir } = launched;
+  try {
+    await connectAccount(launched);
+    const shell = await app.evaluate(async (_electron, task) => {
+      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
+      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+      services.tasks.create({ ...task, prompt: task.title, repoId: null });
+      return services.taskCommands.grant("secret-op-find", {
+        secrets: services.secrets.commandFor({ task: task.id }),
+      });
+    }, TASK);
+    const [bin] = shell.path;
+    if (!bin) throw new Error("No command bin folder.");
+    const env = { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") };
+    const run = async <T>(...args: string[]) => {
+      const { stdout } = await promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
+        cwd: project,
+        env,
+        encoding: "utf8",
+      });
+      return decode(stdout) as T;
+    };
+    type Found = { find: { fields?: { ref: string }[]; problem?: string } };
+
+    expect((await run<Found>("find", "grafana")).find.problem).toBe("off");
+
+    await runFromSearch(app, page, "settings.integrations");
+    const tab = settingsSection(page, "integrations");
+    const tick = tab.locator(`[data-onepassword-crew-vault="${LINKED.target.vaultId}"]`);
+    const save = tab.locator("[data-onepassword-crew-vaults-save]");
+    await expect(tick).toBeChecked();
+    await save.click();
+    await expect(save).toHaveAttribute("aria-disabled", "true");
+    await page.keyboard.press("Escape");
+
+    const listed = await run<{ find: { items: { item: string }[] } }>("find", "grafana");
+    expect(listed.find.items.map((item) => item.item)).toEqual([LINKED.target.itemId]);
+    const ref = (await run<Found>("find", "--item", LINKED.target.itemId)).find.fields?.[0]?.ref;
+    if (!ref) throw new Error("No field reference.");
+    const links = join(userDataDir, "secrets", "links");
+    const linked = () =>
+      existsSync(links) ? readdirSync(links).filter((file) => file.endsWith(".json")).length : 0;
+    expect(linked()).toBe(0);
+
+    const state = async (request: string) =>
+      (await run<{ receipt: { state: string } }>("status", request)).receipt.state;
+    const ask = async (id: string) => {
+      const asked = await run<{ receipt: { request: string; state: string } }>(
+        "inject",
+        "--env",
+        JSON.stringify({ FOUND: ref }),
+        "--reason",
+        "Read the staging dashboard",
+        "--id",
+        id,
+        "--",
+        script,
+      );
+      expect(asked.receipt.state).toBe("waiting");
+      return asked.receipt.request;
+    };
+    const use = async (id: string, choice: string) => {
+      const request = await ask(id);
+      const title = SECRET_APPROVAL_CARD_WORDS.titleProgram(
+        [LINKED.target.itemName],
+        "check-found.sh",
+      );
+      const card = shownCard(page, title);
+      await expect(cardBody(page, title).locator("body")).toContainText(
+        SECRET_APPROVAL_CARD_WORDS.fromOnePassword(
+          LINKED.target.vaultName,
+          LINKED.target.itemName,
+          LINKED.target.fieldName,
+        ),
+      );
+      await card.getByRole("button", { name: choice, exact: true }).click();
+      await expect(card).toHaveCount(0);
+      return request;
+    };
+
+    await use("found-refused", SECRETS_WORDS.deny);
+    await expect.poll(linked).toBe(0);
+
+    const allowed = await use("found-allowed", SECRETS_WORDS.once);
+    await expect
+      .poll(async () => (await run<{ receipt: object }>("status", allowed)).receipt)
+      .toEqual({ request: allowed, state: "completed", exitCode: 11 });
+    expect(linked()).toBe(1);
+
+    // Untick, Pause and Disconnect each end the use that waits, and hide the names.
+    const hidden = async (request: string) => {
+      await expect.poll(() => state(request)).not.toBe("waiting");
+      expect((await run<Found>("find", "grafana")).find.problem).toBe("off");
+    };
+    const choose = async (ticked: boolean) => {
+      await runFromSearch(app, page, "settings.integrations");
+      await tick.setChecked(ticked);
+      await save.click();
+      await expect(save).toHaveAttribute("aria-disabled", "true");
+      await page.keyboard.press("Escape");
+    };
+    const unticked = await ask("waiting-untick");
+    await choose(false);
+    await hidden(unticked);
+
+    await choose(true);
+    const paused = await ask("waiting-pause");
+    const pause = (value: boolean) =>
+      page.evaluate(
+        (paused) => window.mikocrew.integrations.configure("onepassword", { paused }),
+        value,
+      );
+    await pause(true);
+    await hidden(paused);
+    await pause(false);
+
+    const disconnected = await ask("waiting-disconnect");
+    await runFromSearch(app, page, "settings.integrations");
+    await tab.locator("[data-onepassword-disconnect]").click();
+    await expect(tab.locator('[data-integration-row="onepassword"]')).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await hidden(disconnected);
+
+    for (const { file, text } of savedText(userDataDir))
+      for (const secret of [LINKED.token, LINKED.value]) expect(text, file).not.toContain(secret);
+  } finally {
+    await launched.close();
   }
 });

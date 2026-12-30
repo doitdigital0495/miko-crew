@@ -90,12 +90,12 @@ async function linkedHome() {
 }
 
 /** Runs a program with the linked credential, allowed once; gives the request. */
-async function useLinked(owner: ProtectedSecrets): Promise<string> {
+async function useLinked(owner: ProtectedSecrets, ref = "grafana"): Promise<string> {
   const requests = new SecretRequests(owner);
   const asked = await requests.inject({
     id: "linked-use",
     reason: "Read the dashboard",
-    env: { GRAFANA_TOKEN: "grafana" },
+    env: { GRAFANA_TOKEN: ref },
     argv: ["/bin/sh", "-c", "exit 0"],
     cwd: realpathSync(scratchDir("secret-recovery-links-use-")),
   });
@@ -170,6 +170,33 @@ describe("linked credentials in a recovery backup", () => {
     const restored = await second.open();
     expect(await refs(restored)).toEqual(["grafana"]);
     expect(await restored.list()).toEqual([]);
+  });
+
+  // The vault choice is not carried, so a carried app-made link would read on the
+  // new home as hand-made; a link the person then picks by hand stays.
+  it("leaves out a link the app made for a found field, and carries it once linked by hand", async () => {
+    const ref = "op-0123456789abcdef01234567";
+    const first = await linkedHome();
+    const carried = async () => {
+      const files = await backup(first.owner);
+      return openRecovery(files.archive, files.key)?.links?.map((link) => link.ref);
+    };
+    // Its value reached a program, so it outlives a start.
+    await first.owner.putLink(ref, "Grafana Read-Only", TARGET, { discoverable: true });
+    await useLinked(first.owner, ref);
+    await first.owner.putLink(ref, "Grafana Read-Only", TARGET, {
+      discoverable: true,
+      found: true,
+    });
+    expect(await carried()).toEqual(["grafana"]);
+    // An ask answered with a new item keeps the reference.
+    await first.owner.putLink(
+      ref,
+      "Grafana Read-Only",
+      { ...TARGET, itemId: "item_picked" },
+      { discoverable: true },
+    );
+    expect(await carried()).toEqual(["grafana", ref]);
   });
 
   it("writes no links field when there are none, the shape every earlier version opens", async () => {

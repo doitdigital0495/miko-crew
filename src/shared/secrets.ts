@@ -441,6 +441,18 @@ export const secretsViewSchema = z.strictObject({
   saved: z.strictObject({ ref: secretRefSchema, version: z.number().int().positive() }).optional(),
   /** Whether a 1Password service account is connected in Integrations, so Link from 1Password is offered. */
   onepasswordConnected: z.boolean().optional(),
+  /**
+   * The service account's vaults and the ones shared with the crew's search;
+   * `chosen` is absent until a choice was saved (`secrets-vault-search.md`).
+   */
+  crewVaults: z
+    .strictObject({
+      vaults: z.array(z.strictObject({ id: z.string(), name: z.string() })),
+      chosen: z.array(z.string()).optional(),
+      /** Why this window may not change the choice. */
+      readOnly: z.string().optional(),
+    })
+    .optional(),
   /** The saved Always allowed grants; absent from a home that predates them, so no row offers the switch. */
   grants: z.array(secretGrantSchema).optional(),
   grantChoices: secretGrantChoicesSchema.optional(),
@@ -546,6 +558,11 @@ export const secretActionSchema = z.discriminatedUnion("kind", [
     computers: z.array(z.string().min(1).max(128)).min(1).max(200),
   }),
   z.strictObject({ kind: z.literal("stop-allow-always"), ref: secretRefSchema }),
+  // The 1Password vaults the crew's search may name, the whole choice at once.
+  z.strictObject({
+    kind: z.literal("crew-vaults"),
+    vaults: z.array(z.string().min(1).max(128)).max(200),
+  }),
   // A linked window signs the exact setting proposed on this row.
   z.strictObject({ kind: z.literal("always-on"), ref: secretRefSchema }),
   z.strictObject({ kind: z.literal("always-off"), ref: secretRefSchema }),
@@ -1338,6 +1355,9 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get goesIn() {
     return m.secretsApprovalGoesIn();
   },
+  /** Where 1Password keeps a linked credential, as the card names it. */
+  fromOnePassword: (vault: string, item: string, field: string) =>
+    m.secretsApprovalFromOnePassword({ vault, item, field }),
   get runs() {
     return m.secretsApprovalRuns();
   },

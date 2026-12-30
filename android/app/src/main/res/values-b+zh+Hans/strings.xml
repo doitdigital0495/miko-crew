@@ -3663,6 +3663,10 @@
     <string name="integrationsOnePasswordConnect">连接 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">链接我的账户</string>
     <string name="integrationsOnePasswordConnecting">正在连接…</string>
+    <string name="integrationsOnePasswordCrewVaults">船员可以在这些保险库中查找项目</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">船员只能看到项目和字段的名称，永远看不到值；名称会在任务对话中发送给 AI 模型。每次使用仍会询问你。</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">保存保险库选择</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">保存之前不会共享任何内容。</string>
     <string name="integrationsOnePasswordDeferred">在 1Password 能够不读取值而用稳定 ID 指明字段之前，暂不提供关联你自己的账户。目前请使用服务账户。</string>
     <string name="integrationsOnePasswordDisconnect">断开连接</string>
     <string name="integrationsOnePasswordMode">链接 1Password 的方式</string>
@@ -7152,6 +7156,7 @@
         <item quantity="other">允许这次完全相同的读取，持续 %1$s 分钟或 %2$s 次，以先到者为准。</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">允许 Miko Crew 中显示的程序在其任务剩余期间使用这些机密。</string>
+    <string name="secretsApprovalFromOnePassword">来自 1Password：保险库 %3$s，项目 %2$s，字段 %1$s</string>
     <string name="secretsApprovalGoesIn">传入为</string>
     <string name="secretsApprovalGone">此请求已不再等待。请在机密中查看它当前的结果。</string>
     <string name="secretsApprovalKeepMany">接收它们的一方可以保留它们。</string>
@@ -7427,6 +7432,11 @@
     <string name="secretsStopSharingBody">Miko Crew 将停止与你的船员共享此 1Password 项目。该项目仍保留在 1Password 中。</string>
     <string name="secretsStopSharingTitle">停止共享 %1$s？</string>
     <string name="secretsStoppedSharing">已停止从 1Password 共享。</string>
+    <string name="secretsVaultsConfirm">允许船员在这些 1Password 保险库中查找项目：%1$s。每次使用仍会询问你。</string>
+    <string name="secretsVaultsConfirmNone">不再允许船员在你的 1Password 保险库中查找项目。</string>
+    <string name="secretsVaultsSaved">已保存。船员可以在你勾选的保险库中查找项目。</string>
+    <string name="secretsVaultsSavedNone">已保存。船员无法再在任何保险库中查找项目。</string>
+    <string name="secretsVaultsUnchanged">未做任何更改。确认失败，或在你决定期间设置已变化。</string>
     <string name="secretsWaitingBody">请回应系统在%1$s上打开的确认窗口。最多 5 分钟后，请求的卡片会重新出现。在 Linux 上，该窗口也会关闭。</string>
     <string name="secretsWaitingTitle">正在等待你在%1$s上输入密码</string>
     <string name="secretsWindowAdded">%1$s 在机密中添加了 %2$s。</string>

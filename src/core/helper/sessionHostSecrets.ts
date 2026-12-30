@@ -26,6 +26,8 @@ const SECRET_GIVES_ELSEWHERE = contractChange("secret-gives-elsewhere");
 const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere");
 /** A home that takes a key this task's own browser shows (`secret-bring-pages.md`). */
 const SECRET_BRING_PAGES = contractChange("secret-bring-pages");
+/** The home's search of its shared 1Password vaults (`secrets-vault-search.md`). */
+const SECRETS_VAULT_SEARCH = contractChange("secrets-vault-search");
 /** A home that reads how many files a Secrets run left to be removed (`secret-run-files.md`). */
 const SECRET_RUN_FILES = contractChange("secret-run-files");
 /** A home that meets the earlier keys of a program run in place (`secret-first-run-in-place.md`). */
@@ -111,6 +113,7 @@ export class SessionHostSecrets {
     uses.offerGives(
       listsChange(this.options.homeChanges?.() ?? null, SECRET_GIVES_ELSEWHERE) ? asks : undefined,
     );
+    uses.offerFind(listsChange(this.options.homeChanges?.() ?? null, SECRETS_VAULT_SEARCH));
     // Its brings from another tool here, kept by the home's Secrets, while the home takes them.
     uses.offerBrings(
       spec.secretBrings

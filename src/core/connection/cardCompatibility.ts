@@ -136,6 +136,8 @@ const FIRST_GOOGLE = "google";
 export const SECRETS_ONEPASSWORD = contractChange("secrets-onepassword");
 /** 1Password's own-account connection, its `mode` and `account` on the row (`secrets-onepassword-desktop.md`). */
 export const SECRETS_ONEPASSWORD_DESKTOP = contractChange("secrets-onepassword-desktop");
+/** The 1Password vaults shared with the crew's search, on the Secrets view (`secrets-vault-search.md`). */
+export const SECRETS_VAULT_SEARCH = contractChange("secrets-vault-search");
 /** Always allowed on a Secrets row (`secrets-always-allowed.md`). */
 export const SECRETS_ALWAYS_ALLOWED = contractChange("secrets-always-allowed");
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
@@ -529,7 +531,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     return unread.includes(SETTINGS_READ) ? panelsWithoutSettingsRead(value) : value;
   }
   if (
-    (unread.includes("onepassword") || unread.includes("alwaysAllowed")) &&
+    (unread.includes("onepassword") ||
+      unread.includes("alwaysAllowed") ||
+      unread.includes("crewVaults")) &&
     (channel === "miko:secrets:view" ||
       channel === "miko:secrets:entry" ||
       channel === "miko:secrets:link" ||
@@ -541,6 +545,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     const onepassword = unread.includes("onepassword");
     const dropped = [
       ...(onepassword ? ["onepasswordConnected"] : []),
+      ...(unread.includes("crewVaults") ? ["crewVaults"] : []),
       ...(unread.includes("alwaysAllowed") ? ["grants", "grantChoices"] : []),
     ];
     // A grant question reads as the Forget question it is placed as.

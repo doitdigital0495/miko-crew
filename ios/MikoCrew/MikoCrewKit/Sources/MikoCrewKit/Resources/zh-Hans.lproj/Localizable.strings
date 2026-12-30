@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "连接 1Password";
 "integrationsOnePasswordConnectAccount" = "链接我的账户";
 "integrationsOnePasswordConnecting" = "正在连接…";
+"integrationsOnePasswordCrewVaults" = "船员可以在这些保险库中查找项目";
+"integrationsOnePasswordCrewVaultsNote" = "船员只能看到项目和字段的名称，永远看不到值；名称会在任务对话中发送给 AI 模型。每次使用仍会询问你。";
+"integrationsOnePasswordCrewVaultsSave" = "保存保险库选择";
+"integrationsOnePasswordCrewVaultsUnsaved" = "保存之前不会共享任何内容。";
 "integrationsOnePasswordDeferred" = "在 1Password 能够不读取值而用稳定 ID 指明字段之前，暂不提供关联你自己的账户。目前请使用服务账户。";
 "integrationsOnePasswordDisconnect" = "断开连接";
 "integrationsOnePasswordMode" = "链接 1Password 的方式";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "这台电脑无法确认是你本人，请在 %1$@ 上允许。";
 "secretsApprovalConfirmOnce" = "允许一次 Miko Crew 中显示的这次机密使用。";
 "secretsApprovalConfirmTask" = "允许 Miko Crew 中显示的程序在其任务剩余期间使用这些机密。";
+"secretsApprovalFromOnePassword" = "来自 1Password：保险库 %3$@，项目 %2$@，字段 %1$@";
 "secretsApprovalGoesIn" = "传入为";
 "secretsApprovalGone" = "此请求已不再等待。请在机密中查看它当前的结果。";
 "secretsApprovalKeepMany" = "接收它们的一方可以保留它们。";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "Miko Crew 将停止与你的船员共享此 1Password 项目。该项目仍保留在 1Password 中。";
 "secretsStopSharingTitle" = "停止共享 %1$@？";
 "secretsStoppedSharing" = "已停止从 1Password 共享。";
+"secretsVaultsConfirm" = "允许船员在这些 1Password 保险库中查找项目：%1$@。每次使用仍会询问你。";
+"secretsVaultsConfirmNone" = "不再允许船员在你的 1Password 保险库中查找项目。";
+"secretsVaultsSaved" = "已保存。船员可以在你勾选的保险库中查找项目。";
+"secretsVaultsSavedNone" = "已保存。船员无法再在任何保险库中查找项目。";
+"secretsVaultsUnchanged" = "未做任何更改。确认失败，或在你决定期间设置已变化。";
 "secretsWaitingBody" = "请回应系统在%1$@上打开的确认窗口。最多 5 分钟后，请求的卡片会重新出现。在 Linux 上，该窗口也会关闭。";
 "secretsWaitingTitle" = "正在等待你在%1$@上输入密码";
 "secretsWindowAdded" = "%1$@ 在机密中添加了 %2$@。";

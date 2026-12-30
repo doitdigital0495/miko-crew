@@ -3771,6 +3771,10 @@
     <string name="integrationsOnePasswordConnect">Connect 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Link my account</string>
     <string name="integrationsOnePasswordConnecting">Connecting…</string>
+    <string name="integrationsOnePasswordCrewVaults">The crew may find items in these vaults</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">The crew sees item and field names, never values, and the names go to the AI model in task conversations. Each use still asks you.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Save vault choice</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Nothing is shared until you save.</string>
     <string name="integrationsOnePasswordDeferred">Linking your own account waits until 1Password can name a field by a stable ID without reading its value. Use a service account for now.</string>
     <string name="integrationsOnePasswordDisconnect">Disconnect</string>
     <string name="integrationsOnePasswordMode">Link 1Password with</string>
@@ -7385,6 +7389,7 @@
         <item quantity="other">Allow this exact read for %1$s minutes or %2$s uses, whichever ends first.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Allow the program shown in Miko Crew to use these secrets for the rest of its task.</string>
+    <string name="secretsApprovalFromOnePassword">from 1Password: vault %3$s, item %2$s, field %1$s</string>
     <string name="secretsApprovalGoesIn">goes in as</string>
     <string name="secretsApprovalGone">This request is no longer waiting. Check its current result in Secrets.</string>
     <string name="secretsApprovalKeepMany">What receives them can keep them.</string>
@@ -7671,6 +7676,11 @@
     <string name="secretsStopSharingBody">Miko Crew will stop sharing this 1Password item with your crew. The item stays in 1Password.</string>
     <string name="secretsStopSharingTitle">Stop sharing %1$s?</string>
     <string name="secretsStoppedSharing">Stopped sharing from 1Password.</string>
+    <string name="secretsVaultsConfirm">Let the crew find items in these 1Password vaults: %1$s. Each use still asks you.</string>
+    <string name="secretsVaultsConfirmNone">Stop the crew from finding items in your 1Password vaults.</string>
+    <string name="secretsVaultsSaved">Saved. The crew can find items in the vaults you ticked.</string>
+    <string name="secretsVaultsSavedNone">Saved. The crew can no longer find items in any vault.</string>
+    <string name="secretsVaultsUnchanged">Nothing changed. Confirmation failed, or the setting changed while you were deciding.</string>
     <string name="secretsWaitingBody">Answer the prompt your system opened on %1$s. After at most 5 minutes the request\'s card comes back. On Linux the prompt also closes.</string>
     <string name="secretsWaitingTitle">Waiting for your password on %1$s</string>
     <string name="secretsWindowAdded">%1$s added %2$s to Secrets.</string>

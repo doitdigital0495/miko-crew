@@ -165954,6 +165954,41 @@
           "onepasswordConnected": {
             "type": "boolean"
           },
+          "crewVaults": {
+            "type": "object",
+            "properties": {
+              "vaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                }
+              },
+              "chosen": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "readOnly": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vaults"
+            ]
+          },
           "grants": {
             "type": "array",
             "items": {
@@ -167201,6 +167236,41 @@
           },
           "onepasswordConnected": {
             "type": "boolean"
+          },
+          "crewVaults": {
+            "type": "object",
+            "properties": {
+              "vaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                }
+              },
+              "chosen": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "readOnly": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vaults"
+            ]
           },
           "grants": {
             "type": "array",
@@ -168470,6 +168540,41 @@
           "onepasswordConnected": {
             "type": "boolean"
           },
+          "crewVaults": {
+            "type": "object",
+            "properties": {
+              "vaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                }
+              },
+              "chosen": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "readOnly": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vaults"
+            ]
+          },
           "grants": {
             "type": "array",
             "items": {
@@ -168955,6 +169060,29 @@
                 "required": [
                   "kind",
                   "ref"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "crew-vaults"
+                  },
+                  "vaults": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "vaults"
                 ],
                 "additionalProperties": false
               },
@@ -170304,6 +170432,41 @@
           },
           "onepasswordConnected": {
             "type": "boolean"
+          },
+          "crewVaults": {
+            "type": "object",
+            "properties": {
+              "vaults": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                }
+              },
+              "chosen": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "readOnly": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vaults"
+            ]
           },
           "grants": {
             "type": "array",
@@ -196768,6 +196931,42 @@
                     "properties": {
                       "op": {
                         "type": "string",
+                        "const": "find"
+                      },
+                      "words": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "words"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "item"
+                      },
+                      "item": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "item"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
                         "const": "check"
                       },
                       "facts": {
@@ -197317,6 +197516,139 @@
           {
             "type": "object",
             "properties": {
+              "find": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "item": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "vault": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "item",
+                            "name",
+                            "vault",
+                            "kind"
+                          ]
+                        }
+                      },
+                      "more": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "unread": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "properties": {
+                          "item": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "vault": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "item",
+                          "name",
+                          "vault",
+                          "kind"
+                        ]
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ref": {
+                              "type": "string"
+                            },
+                            "field": {
+                              "type": "string"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "section": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "ref",
+                            "field",
+                            "id"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "item",
+                      "fields"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "problem": {
+                        "type": "string",
+                        "enum": [
+                          "off",
+                          "no-item",
+                          "onepassword-prompt",
+                          "onepassword-gone",
+                          "onepassword-limit",
+                          "onepassword-unreachable"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "problem"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "find"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
               "check": {
                 "anyOf": [
                   {
@@ -197413,7 +197745,10 @@
                         "type": "string",
                         "enum": [
                           "confirmation",
-                          "onepassword-prompt"
+                          "onepassword-prompt",
+                          "onepassword-gone",
+                          "onepassword-limit",
+                          "onepassword-unreachable"
                         ]
                       },
                       "where": {

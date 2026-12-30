@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Conectar 1Password";
 "integrationsOnePasswordConnectAccount" = "Vincular minha conta";
 "integrationsOnePasswordConnecting" = "Conectando…";
+"integrationsOnePasswordCrewVaults" = "A tripulação pode encontrar itens nestes cofres";
+"integrationsOnePasswordCrewVaultsNote" = "A tripulação vê os nomes de itens e campos, nunca os valores, e os nomes vão para o modelo de IA nas conversas das tarefas. Cada uso continua pedindo sua permissão.";
+"integrationsOnePasswordCrewVaultsSave" = "Salvar escolha de cofres";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Nada é compartilhado até você salvar.";
 "integrationsOnePasswordDeferred" = "A vinculação da sua própria conta aguarda o 1Password poder nomear um campo por um ID estável sem ler o valor. Use uma conta de serviço por enquanto.";
 "integrationsOnePasswordDisconnect" = "Desconectar";
 "integrationsOnePasswordMode" = "Vincular o 1Password com";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Este computador não consegue confirmar que é você, então permita em %1$@.";
 "secretsApprovalConfirmOnce" = "Permitir uma vez o uso exato de Segredos mostrado no Miko Crew.";
 "secretsApprovalConfirmTask" = "Permitir que o programa mostrado no Miko Crew use estes segredos pelo resto da tarefa.";
+"secretsApprovalFromOnePassword" = "do 1Password: cofre %3$@, item %2$@, campo %1$@";
 "secretsApprovalGoesIn" = "entra como";
 "secretsApprovalGone" = "Este pedido não está mais aguardando. Veja o resultado atual em Segredos.";
 "secretsApprovalKeepMany" = "O que os recebe pode guardá-los.";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "O Miko Crew deixará de compartilhar este item do 1Password com sua equipe. O item continua no 1Password.";
 "secretsStopSharingTitle" = "Parar de compartilhar %1$@?";
 "secretsStoppedSharing" = "Compartilhamento do 1Password interrompido.";
+"secretsVaultsConfirm" = "Permitir que a tripulação encontre itens nestes cofres do 1Password: %1$@. Cada uso continua pedindo sua permissão.";
+"secretsVaultsConfirmNone" = "Impedir que a tripulação encontre itens nos seus cofres do 1Password.";
+"secretsVaultsSaved" = "Salvo. A tripulação pode encontrar itens nos cofres marcados.";
+"secretsVaultsSavedNone" = "Salvo. A tripulação não pode mais encontrar itens em nenhum cofre.";
+"secretsVaultsUnchanged" = "Nada mudou. A confirmação falhou ou a configuração mudou enquanto você decidia.";
 "secretsWaitingBody" = "Responda ao aviso que o sistema abriu em %1$@. Em no máximo 5 minutos o cartão do pedido volta. No Linux, o aviso também se fecha.";
 "secretsWaitingTitle" = "Aguardando sua senha em %1$@";
 "secretsWindowAdded" = "%1$@ adicionou %2$@ a Segredos.";

@@ -9,6 +9,7 @@ import type {
   ApprovalDevice,
   Authority,
   AuthorityChange,
+  CrewVaults,
   Rule,
 } from "./authority";
 import type { SecretChangeElsewhere } from "./fromAWindow";
@@ -269,6 +270,34 @@ export class SecretAuthorityChanges {
   }
 
   /**
+   * Saves which 1Password vaults the crew may search, under the same fresh
+   * confirmation as Always allowed, or an approving computer's signature where
+   * that cannot be given here. It runs outside the owner's change queue, so a
+   * prompt nobody answers holds up no other change.
+   */
+  async setCrewVaults(
+    owner: Owner,
+    crewVaults: CrewVaults,
+    reason: string,
+    after: { saved: string; unchanged: string },
+  ): Promise<boolean | { asked: string }> {
+    const authority = owner.protected.authority();
+    if (!authority) return false;
+    const next = { rules: authority.rules, devices: authority.devices, crewVaults };
+    if (askingView() === undefined && (await owner.protected.canConfirm()))
+      return this.confirmChange(owner, next, reason);
+    return this.sign(owner, authority, next, {
+      group: "crew-vaults",
+      // Every approving computer's build draws and signs a rule question, so
+      // the vault choice is asked as one, under a name no saved rule has.
+      about: { kind: "rule", rule: "crew-vaults" },
+      title: reason,
+      only: { vaults: true },
+      after,
+    });
+  }
+
+  /**
    * Asks the approving computer to sign one secret's Always allowed change: the
    * window that asked when it is an enrolled approving device, else a paired
    * Mac that approves (`removalMac`). The exact digest is what it signs, so
@@ -283,6 +312,35 @@ export class SecretAuthorityChanges {
     title: string,
     after: { saved: string; unchanged: string } | undefined,
   ): false | { asked: string } {
+    return this.sign(
+      owner,
+      authority,
+      { rules: authority.rules, devices: authority.devices, grants },
+      {
+        group: `grant-${secret}`,
+        // The question sits on the secret's row, where the switch is.
+        about: { kind: "forget", ref: secret },
+        title,
+        only: { grants: true, bound },
+        after,
+        grant: true,
+      },
+    );
+  }
+
+  private sign(
+    owner: Owner,
+    authority: Authority,
+    next: AuthorityChange,
+    ask: {
+      group: string;
+      about: Question["about"];
+      title: string;
+      only: NonNullable<Parameters<ProtectedSecrets["proposeAuthorityRemoval"]>[3]>;
+      after: { saved: string; unchanged: string } | undefined;
+      grant?: true;
+    },
+  ): false | { asked: string } {
     const remote = askingView();
     const target = remote ? undefined : this.removalMac(authority.devices);
     const paired = remote ?? target?.paired;
@@ -291,23 +349,22 @@ export class SecretAuthorityChanges {
       return { asked: m.secretsGrantMacBusy({ mac: target.label }) };
     }
     const signed = owner.protected.proposeAuthorityRemoval(
-      { rules: authority.rules, devices: authority.devices, grants },
+      next,
       paired,
       this.host.now() + SECRET_REQUEST_LIFETIME_MS,
-      { grants: true, bound },
+      ask.only,
     );
     if (!signed) return false;
-    if (!after) return false;
-    const { saved, unchanged } = after;
+    if (!ask.after) return false;
+    const { saved, unchanged } = ask.after;
     const status = (message: string) => {
       if (target) this.host.said.set("", message);
       this.host.say(message);
     };
     this.host.askInPlace(
-      `grant-${secret}`,
-      // The question sits on the secret's row, where the switch is.
-      { kind: "forget", ref: secret },
-      title,
+      ask.group,
+      ask.about,
+      ask.title,
       [m.secretsGrantSignedBody()],
       {
         confirm: {
@@ -317,7 +374,7 @@ export class SecretAuthorityChanges {
         keep: m.secretsGrantSignedKeep(),
         ...(target ? { onKeep: async () => status(unchanged), handedOff: true as const } : {}),
         removal: signed.challenge,
-        grant: true,
+        ...(ask.grant ? { grant: ask.grant } : {}),
       },
       ...(target ? [target.paired] : []),
     );

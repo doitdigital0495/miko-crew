@@ -130571,6 +130571,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connecting…`;
   }
+  function integrationsOnePasswordCrewVaults() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن للطاقم العثور على العناصر في هذه الخزائن`;
+      case "cs":
+        return `Posádka smí vyhledávat položky v těchto trezorech`;
+      case "de":
+        return `Die Crew darf Einträge in diesen Tresoren finden`;
+      case "es":
+        return `La tripulación puede encontrar elementos en estas cajas fuertes`;
+      case "fr":
+        return `L’équipage peut trouver des éléments dans ces coffres`;
+      case "ja":
+        return `乗組員がアイテムを検索できる保管庫`;
+      case "ko":
+        return `선원들이 항목을 찾을 수 있는 보관함`;
+      case "pl":
+        return `Załoga może wyszukiwać elementy w tych sejfach`;
+      case "pt-BR":
+        return `A tripulação pode encontrar itens nestes cofres`;
+      case "ru":
+        return `Экипаж может находить записи в этих сейфах`;
+      case "vi":
+        return `Thủy thủ đoàn được tìm mục trong các kho này`;
+      case "zh-Hans":
+        return `船员可以在这些保险库中查找项目`;
+      case "zh-Hant":
+        return `船員可以在這些保險庫中尋找項目`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵ ɱáý ƒîñð îţéɱš îñ ţĥéšé ṽáûļţš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crew may find items in these vaults‬`;
+    }
+    return `The crew may find items in these vaults`;
+  }
+  function integrationsOnePasswordCrewVaultsNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يرى الطاقم أسماء العناصر والحقول، لا القيم مطلقًا، وتصل الأسماء إلى نموذج الذكاء الاصطناعي في محادثات المهام. كل استخدام ما زال يطلب إذنك.`;
+      case "cs":
+        return `Posádka vidí názvy položek a polí, nikdy hodnoty, a názvy se dostanou k modelu AI v konverzacích k úkolům. Každé použití se vás stále zeptá.`;
+      case "de":
+        return `Die Crew sieht Namen von Einträgen und Feldern, nie Werte, und die Namen gehen in Aufgabengesprächen an das KI-Modell. Vor jeder Verwendung wirst du weiterhin gefragt.`;
+      case "es":
+        return `La tripulación ve los nombres de elementos y campos, nunca los valores, y los nombres llegan al modelo de IA en las conversaciones de las tareas. Cada uso te sigue pidiendo permiso.`;
+      case "fr":
+        return `L’équipage voit les noms des éléments et des champs, jamais les valeurs, et ces noms sont transmis au modèle d’IA dans les conversations des tâches. Chaque utilisation vous demande toujours.`;
+      case "ja":
+        return `乗組員に見えるのはアイテム名とフィールド名だけで、値は見えません。名前はタスクの会話で AI モデルに送られます。使用するたびに確認します。`;
+      case "ko":
+        return `선원들은 항목과 필드의 이름만 보고 값은 보지 못하며, 이름은 작업 대화에서 AI 모델에 전달됩니다. 사용할 때마다 계속 묻습니다.`;
+      case "pl":
+        return `Załoga widzi nazwy elementów i pól, nigdy wartości, a nazwy trafiają do modelu AI w rozmowach o zadaniach. Każde użycie nadal wymaga Twojej zgody.`;
+      case "pt-BR":
+        return `A tripulação vê os nomes de itens e campos, nunca os valores, e os nomes vão para o modelo de IA nas conversas das tarefas. Cada uso continua pedindo sua permissão.`;
+      case "ru":
+        return `Экипаж видит названия записей и полей, но не значения, и названия попадают в модель ИИ в беседах по задачам. Перед каждым использованием вас всё равно спросят.`;
+      case "vi":
+        return `Thủy thủ đoàn thấy tên mục và trường, không bao giờ thấy giá trị, và các tên đó được gửi tới mô hình AI trong hội thoại của tác vụ. Mỗi lần dùng vẫn hỏi bạn.`;
+      case "zh-Hans":
+        return `船员只能看到项目和字段的名称，永远看不到值；名称会在任务对话中发送给 AI 模型。每次使用仍会询问你。`;
+      case "zh-Hant":
+        return `船員只會看到項目與欄位的名稱，永遠看不到值；名稱會在任務對話中傳給 AI 模型。每次使用仍會詢問你。`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵ šééš îţéɱ áñð ƒîéļð ñáɱéš, ñéṽéŕ ṽáļûéš, áñð ţĥé ñáɱéš ĝö ţö ţĥé ÅÎ ɱöðéļ îñ ţášķ çöñṽéŕšáţîöñš. Éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crew sees item and field names, never values, and the names go to the AI model in task conversations. Each use still asks you.‬`;
+    }
+    return `The crew sees item and field names, never values, and the names go to the AI model in task conversations. Each use still asks you.`;
+  }
+  function integrationsOnePasswordCrewVaultsSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ اختيار الخزائن`;
+      case "cs":
+        return `Uložit výběr trezorů`;
+      case "de":
+        return `Tresorauswahl speichern`;
+      case "es":
+        return `Guardar la selección de cajas fuertes`;
+      case "fr":
+        return `Enregistrer le choix des coffres`;
+      case "ja":
+        return `保管庫の選択を保存`;
+      case "ko":
+        return `보관함 선택 저장`;
+      case "pl":
+        return `Zapisz wybór sejfów`;
+      case "pt-BR":
+        return `Salvar escolha de cofres`;
+      case "ru":
+        return `Сохранить выбор сейфов`;
+      case "vi":
+        return `Lưu lựa chọn kho`;
+      case "zh-Hans":
+        return `保存保险库选择`;
+      case "zh-Hant":
+        return `儲存保險庫選擇`;
+      case "en-XA":
+        return `[Šáṽé ṽáûļţ çĥöîçé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Save vault choice‬`;
+    }
+    return `Save vault choice`;
+  }
+  function integrationsOnePasswordCrewVaultsUnsaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تتم مشاركة أي شيء حتى تحفظ.`;
+      case "cs":
+        return `Dokud neuložíte, nic se nesdílí.`;
+      case "de":
+        return `Nichts wird geteilt, bis du speicherst.`;
+      case "es":
+        return `No se comparte nada hasta que guardes.`;
+      case "fr":
+        return `Rien n’est partagé tant que vous n’enregistrez pas.`;
+      case "ja":
+        return `保存するまで何も共有されません。`;
+      case "ko":
+        return `저장하기 전에는 아무것도 공유되지 않습니다.`;
+      case "pl":
+        return `Nic nie jest udostępniane, dopóki nie zapiszesz.`;
+      case "pt-BR":
+        return `Nada é compartilhado até você salvar.`;
+      case "ru":
+        return `Пока вы не сохраните, ничего не открыто.`;
+      case "vi":
+        return `Chưa chia sẻ gì cho đến khi bạn lưu.`;
+      case "zh-Hans":
+        return `保存之前不会共享任何内容。`;
+      case "zh-Hant":
+        return `儲存之前不會分享任何內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îš šĥáŕéð ûñţîļ ýöû šáṽé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing is shared until you save.‬`;
+    }
+    return `Nothing is shared until you save.`;
+  }
   function integrationsOnePasswordDeferred() {
     switch (currentLanguage()) {
       case "ar":
@@ -208366,6 +208506,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allow the program shown in Miko Crew to use these secrets for the rest of its task.`;
   }
+  function secretsApprovalFromOnePassword(input2) {
+    const field = input2.field;
+    const item = input2.item;
+    const vault = input2.vault;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من 1Password: الخزينة ${vault}، العنصر ${item}، الحقل ${field}`;
+      case "cs":
+        return `z 1Password: trezor ${vault}, položka ${item}, pole ${field}`;
+      case "de":
+        return `aus 1Password: Tresor ${vault}, Eintrag ${item}, Feld ${field}`;
+      case "es":
+        return `de 1Password: caja fuerte ${vault}, elemento ${item}, campo ${field}`;
+      case "fr":
+        return `depuis 1Password : coffre ${vault}, élément ${item}, champ ${field}`;
+      case "ja":
+        return `1Password より: 保管庫 ${vault}、アイテム ${item}、フィールド ${field}`;
+      case "ko":
+        return `1Password에서: 보관함 ${vault}, 항목 ${item}, 필드 ${field}`;
+      case "pl":
+        return `z 1Password: sejf ${vault}, element ${item}, pole ${field}`;
+      case "pt-BR":
+        return `do 1Password: cofre ${vault}, item ${item}, campo ${field}`;
+      case "ru":
+        return `из 1Password: сейф ${vault}, запись ${item}, поле ${field}`;
+      case "vi":
+        return `từ 1Password: kho ${vault}, mục ${item}, trường ${field}`;
+      case "zh-Hans":
+        return `来自 1Password：保险库 ${vault}，项目 ${item}，字段 ${field}`;
+      case "zh-Hant":
+        return `來自 1Password：保險庫 ${vault}，項目 ${item}，欄位 ${field}`;
+      case "en-XA":
+        return `[ƒŕöɱ 1Þáššŵöŕð: ṽáûļţ ${vault}, îţéɱ ${item}, ƒîéļð ${field} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮from 1Password: vault ‬${vault}‮, item ‬${item}‮, field ‬${field}`;
+    }
+    return `from 1Password: vault ${vault}, item ${item}, field ${field}`;
+  }
   function secretsApprovalGoesIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -218384,6 +218562,182 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Stopped sharing from 1Password.‬`;
     }
     return `Stopped sharing from 1Password.`;
+  }
+  function secretsVaultsConfirm(input2) {
+    const vaults = input2.vaults;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للطاقم بالعثور على العناصر في خزائن 1Password هذه: ${vaults}. كل استخدام ما زال يطلب إذنك.`;
+      case "cs":
+        return `Dovolit posádce vyhledávat položky v těchto trezorech 1Password: ${vaults}. Každé použití se vás stále zeptá.`;
+      case "de":
+        return `Die Crew darf Einträge in diesen 1Password-Tresoren finden: ${vaults}. Vor jeder Verwendung wirst du weiterhin gefragt.`;
+      case "es":
+        return `Permitir que la tripulación encuentre elementos en estas cajas fuertes de 1Password: ${vaults}. Cada uso te sigue pidiendo permiso.`;
+      case "fr":
+        return `Autoriser l’équipage à trouver des éléments dans ces coffres 1Password : ${vaults}. Chaque utilisation vous demande toujours.`;
+      case "ja":
+        return `これらの 1Password 保管庫のアイテムを乗組員が検索できるようにします: ${vaults}。使用するたびに確認します。`;
+      case "ko":
+        return `선원들이 다음 1Password 보관함의 항목을 찾을 수 있게 합니다: ${vaults}. 사용할 때마다 계속 묻습니다.`;
+      case "pl":
+        return `Pozwól załodze wyszukiwać elementy w tych sejfach 1Password: ${vaults}. Każde użycie nadal wymaga Twojej zgody.`;
+      case "pt-BR":
+        return `Permitir que a tripulação encontre itens nestes cofres do 1Password: ${vaults}. Cada uso continua pedindo sua permissão.`;
+      case "ru":
+        return `Разрешить экипажу находить записи в этих сейфах 1Password: ${vaults}. Перед каждым использованием вас всё равно спросят.`;
+      case "vi":
+        return `Cho phép thủy thủ đoàn tìm mục trong các kho 1Password này: ${vaults}. Mỗi lần dùng vẫn hỏi bạn.`;
+      case "zh-Hans":
+        return `允许船员在这些 1Password 保险库中查找项目：${vaults}。每次使用仍会询问你。`;
+      case "zh-Hant":
+        return `允許船員在這些 1Password 保險庫中尋找項目：${vaults}。每次使用仍會詢問你。`;
+      case "en-XA":
+        return `[Ļéţ ţĥé çŕéŵ ƒîñð îţéɱš îñ ţĥéšé 1Þáššŵöŕð ṽáûļţš: ${vaults}. Éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the crew find items in these 1Password vaults: ‬${vaults}‮. Each use still asks you.‬`;
+    }
+    return `Let the crew find items in these 1Password vaults: ${vaults}. Each use still asks you.`;
+  }
+  function secretsVaultsConfirmNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منع الطاقم من العثور على العناصر في خزائن 1Password.`;
+      case "cs":
+        return `Zakázat posádce vyhledávat položky ve vašich trezorech 1Password.`;
+      case "de":
+        return `Die Crew darf keine Einträge mehr in deinen 1Password-Tresoren finden.`;
+      case "es":
+        return `Impedir que la tripulación encuentre elementos en tus cajas fuertes de 1Password.`;
+      case "fr":
+        return `Empêcher l’équipage de trouver des éléments dans vos coffres 1Password.`;
+      case "ja":
+        return `乗組員が 1Password 保管庫のアイテムを検索できないようにします。`;
+      case "ko":
+        return `선원들이 1Password 보관함의 항목을 찾지 못하게 합니다.`;
+      case "pl":
+        return `Nie pozwalaj załodze wyszukiwać elementów w Twoich sejfach 1Password.`;
+      case "pt-BR":
+        return `Impedir que a tripulação encontre itens nos seus cofres do 1Password.`;
+      case "ru":
+        return `Запретить экипажу находить записи в ваших сейфах 1Password.`;
+      case "vi":
+        return `Không cho thủy thủ đoàn tìm mục trong các kho 1Password của bạn.`;
+      case "zh-Hans":
+        return `不再允许船员在你的 1Password 保险库中查找项目。`;
+      case "zh-Hant":
+        return `不再允許船員在你的 1Password 保險庫中尋找項目。`;
+      case "en-XA":
+        return `[Šţöþ ţĥé çŕéŵ ƒŕöɱ ƒîñðîñĝ îţéɱš îñ ýöûŕ 1Þáššŵöŕð ṽáûļţš. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stop the crew from finding items in your 1Password vaults.‬`;
+    }
+    return `Stop the crew from finding items in your 1Password vaults.`;
+  }
+  function secretsVaultsSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. يمكن للطاقم العثور على العناصر في الخزائن التي حددتها.`;
+      case "cs":
+        return `Uloženo. Posádka může vyhledávat položky v zaškrtnutých trezorech.`;
+      case "de":
+        return `Gespeichert. Die Crew kann Einträge in den angehakten Tresoren finden.`;
+      case "es":
+        return `Guardado. La tripulación puede encontrar elementos en las cajas fuertes marcadas.`;
+      case "fr":
+        return `Enregistré. L’équipage peut trouver des éléments dans les coffres cochés.`;
+      case "ja":
+        return `保存しました。乗組員はチェックした保管庫のアイテムを検索できます。`;
+      case "ko":
+        return `저장했습니다. 선원들은 선택한 보관함의 항목을 찾을 수 있습니다.`;
+      case "pl":
+        return `Zapisano. Załoga może wyszukiwać elementy w zaznaczonych sejfach.`;
+      case "pt-BR":
+        return `Salvo. A tripulação pode encontrar itens nos cofres marcados.`;
+      case "ru":
+        return `Сохранено. Экипаж может находить записи в отмеченных сейфах.`;
+      case "vi":
+        return `Đã lưu. Thủy thủ đoàn có thể tìm mục trong các kho bạn đã đánh dấu.`;
+      case "zh-Hans":
+        return `已保存。船员可以在你勾选的保险库中查找项目。`;
+      case "zh-Hant":
+        return `已儲存。船員可以在你勾選的保險庫中尋找項目。`;
+      case "en-XA":
+        return `[Šáṽéð. Ţĥé çŕéŵ çáñ ƒîñð îţéɱš îñ ţĥé ṽáûļţš ýöû ţîçķéð. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. The crew can find items in the vaults you ticked.‬`;
+    }
+    return `Saved. The crew can find items in the vaults you ticked.`;
+  }
+  function secretsVaultsSavedNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. لم يعد بإمكان الطاقم العثور على العناصر في أي خزنة.`;
+      case "cs":
+        return `Uloženo. Posádka už nemůže hledat položky v žádném trezoru.`;
+      case "de":
+        return `Gespeichert. Die Crew kann in keinem Tresor mehr Einträge finden.`;
+      case "es":
+        return `Guardado. La tripulación ya no puede encontrar elementos en ninguna caja fuerte.`;
+      case "fr":
+        return `Enregistré. L’équipage ne peut plus trouver d’éléments dans aucun coffre.`;
+      case "ja":
+        return `保存しました。乗組員はどの保管庫のアイテムも検索できなくなりました。`;
+      case "ko":
+        return `저장했습니다. 선원들은 이제 어떤 보관함에서도 항목을 찾을 수 없습니다.`;
+      case "pl":
+        return `Zapisano. Załoga nie może już wyszukiwać elementów w żadnym sejfie.`;
+      case "pt-BR":
+        return `Salvo. A tripulação não pode mais encontrar itens em nenhum cofre.`;
+      case "ru":
+        return `Сохранено. Экипаж больше не может находить записи ни в одном сейфе.`;
+      case "vi":
+        return `Đã lưu. Thủy thủ đoàn không còn tìm được mục trong kho nào.`;
+      case "zh-Hans":
+        return `已保存。船员无法再在任何保险库中查找项目。`;
+      case "zh-Hant":
+        return `已儲存。船員無法再在任何保險庫中查找項目。`;
+      case "en-XA":
+        return `[Šáṽéð. Ţĥé çŕéŵ çáñ ñö ļöñĝéŕ ƒîñð îţéɱš îñ áñý ṽáûļţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. The crew can no longer find items in any vault.‬`;
+    }
+    return `Saved. The crew can no longer find items in any vault.`;
+  }
+  function secretsVaultsUnchanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتغير شيء. فشل التأكيد، أو تغيّر الإعداد أثناء اتخاذ القرار.`;
+      case "cs":
+        return `Nic se nezměnilo. Potvrzení se nezdařilo, nebo se nastavení změnilo, zatímco jste se rozhodovali.`;
+      case "de":
+        return `Nichts geändert. Die Bestätigung ist fehlgeschlagen, oder die Einstellung hat sich während deiner Entscheidung geändert.`;
+      case "es":
+        return `No ha cambiado nada. La confirmación falló o el ajuste cambió mientras decidías.`;
+      case "fr":
+        return `Rien n’a changé. La confirmation a échoué, ou le réglage a changé pendant que vous décidiez.`;
+      case "ja":
+        return `何も変更されていません。確認に失敗したか、判断中に設定が変わりました。`;
+      case "ko":
+        return `변경된 것이 없습니다. 확인에 실패했거나, 결정하는 동안 설정이 바뀌었습니다.`;
+      case "pl":
+        return `Nic się nie zmieniło. Potwierdzenie się nie powiodło albo ustawienie zmieniło się, gdy podejmowano decyzję.`;
+      case "pt-BR":
+        return `Nada mudou. A confirmação falhou ou a configuração mudou enquanto você decidia.`;
+      case "ru":
+        return `Ничего не изменилось. Подтверждение не прошло, или настройка изменилась, пока вы принимали решение.`;
+      case "vi":
+        return `Không có gì thay đổi. Xác nhận không thành công, hoặc cài đặt đã đổi trong lúc bạn đang quyết định.`;
+      case "zh-Hans":
+        return `未做任何更改。确认失败，或在你决定期间设置已变化。`;
+      case "zh-Hant":
+        return `未做任何變更。確認失敗，或在你決定期間設定已變動。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ çĥáñĝéð. Çöñƒîŕɱáţîöñ ƒáîļéð, öŕ ţĥé šéţţîñĝ çĥáñĝéð ŵĥîļé ýöû ŵéŕé ðéçîðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing changed. Confirmation failed, or the setting changed while you were deciding.‬`;
+    }
+    return `Nothing changed. Confirmation failed, or the setting changed while you were deciding.`;
   }
   function secretsWaitingBody(input2) {
     const computer = input2.computer;
@@ -384596,6 +384950,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsOnePasswordConnect,
     integrationsOnePasswordConnectAccount,
     integrationsOnePasswordConnecting,
+    integrationsOnePasswordCrewVaults,
+    integrationsOnePasswordCrewVaultsNote,
+    integrationsOnePasswordCrewVaultsSave,
+    integrationsOnePasswordCrewVaultsUnsaved,
     integrationsOnePasswordDeferred,
     integrationsOnePasswordDisconnect,
     integrationsOnePasswordMode,
@@ -386602,6 +386960,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalConfirmOnce,
     secretsApprovalConfirmRead,
     secretsApprovalConfirmTask,
+    secretsApprovalFromOnePassword,
     secretsApprovalGoesIn,
     secretsApprovalGone,
     secretsApprovalKeepMany,
@@ -386855,6 +387214,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsStopSharingBody,
     secretsStopSharingTitle,
     secretsStoppedSharing,
+    secretsVaultsConfirm,
+    secretsVaultsConfirmNone,
+    secretsVaultsSaved,
+    secretsVaultsSavedNone,
+    secretsVaultsUnchanged,
     secretsWaitingBody,
     secretsWaitingTitle,
     secretsWindowAdded,
@@ -394394,6 +394758,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsOnePasswordConnect": [],
     "integrationsOnePasswordConnectAccount": [],
     "integrationsOnePasswordConnecting": [],
+    "integrationsOnePasswordCrewVaults": [],
+    "integrationsOnePasswordCrewVaultsNote": [],
+    "integrationsOnePasswordCrewVaultsSave": [],
+    "integrationsOnePasswordCrewVaultsUnsaved": [],
     "integrationsOnePasswordDeferred": [],
     "integrationsOnePasswordDisconnect": [],
     "integrationsOnePasswordMode": [],
@@ -396400,6 +396768,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalConfirmOnce": [],
     "secretsApprovalConfirmRead": ["minutes", "uses"],
     "secretsApprovalConfirmTask": [],
+    "secretsApprovalFromOnePassword": ["field", "item", "vault"],
     "secretsApprovalGoesIn": [],
     "secretsApprovalGone": [],
     "secretsApprovalKeepMany": [],
@@ -396653,6 +397022,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsStopSharingBody": [],
     "secretsStopSharingTitle": ["name"],
     "secretsStoppedSharing": [],
+    "secretsVaultsConfirm": ["vaults"],
+    "secretsVaultsConfirmNone": [],
+    "secretsVaultsSaved": [],
+    "secretsVaultsSavedNone": [],
+    "secretsVaultsUnchanged": [],
     "secretsWaitingBody": ["computer"],
     "secretsWaitingTitle": ["computer"],
     "secretsWindowAdded": ["computer", "secret"],

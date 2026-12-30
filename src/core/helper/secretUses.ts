@@ -248,6 +248,22 @@ export class SecretUsesThere implements SecretsCommand {
     return [...this.receiptsSeen.values()].map((receipt) => ({ ...receipt }));
   }
 
+  find?: SecretsCommand["find"];
+
+  /** The home holds the vaults and the search; only names and references cross. */
+  offerFind(takes: boolean): void {
+    this.find = takes
+      ? async (input) => {
+          const answer = await this.options.home.use(
+            "item" in input ? { op: "item", ...input } : { op: "find", ...input },
+          );
+          if (!("find" in answer))
+            throw new Error("The home answered a search with something else.");
+          return answer.find;
+        }
+      : undefined;
+  }
+
   /** The same checks a request meets, here and at the home, with nothing recorded, approved or run. */
   async check(input: UseCheckInput): Promise<UseCheck> {
     const copied: UseCheckInput = structuredClone(input);

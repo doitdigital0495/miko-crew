@@ -70,6 +70,7 @@ import {
 } from "./GoogleRowAsides";
 import { IntegrationRename } from "./IntegrationRename";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
+import { OnePasswordCrewVaults } from "./OnePasswordCrewVaults";
 import { OnePasswordSetup } from "./OnePasswordSetup";
 import { OutlookAreasEditor } from "./OutlookAreasEditor";
 import { OutlookSetup } from "./OutlookSetup";
@@ -1123,13 +1124,7 @@ export function IntegrationsTab(
               </>
             ) : (
               <>
-                <p style={{ margin: 0 }} data-onepassword-vaults="">
-                  {integration.onepassword.vaults.length > 0
-                    ? m.integrationsOnePasswordVaults({
-                        vaults: formatList(integration.onepassword.vaults.map((v) => v.name)),
-                      })
-                    : m.integrationsOnePasswordNoVaults()}
-                </p>
+                <OnePasswordCrewVaults named={integration.onepassword.vaults} />
                 <p style={{ margin: 0, color: "var(--fg-2)" }} data-onepassword-readonly-advice="">
                   {m.integrationsOnePasswordReadOnlyAdvice()}
                 </p>

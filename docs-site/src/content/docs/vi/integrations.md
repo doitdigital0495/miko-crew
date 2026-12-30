@@ -541,7 +541,8 @@ Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#private-si
 ## 1Password {#1password}
 
 1Password kết nối một tài khoản dịch vụ 1Password làm nguồn trực tiếp cho [Secrets](/vi/secrets/#link-from-1password).
-Tích hợp này không cung cấp hành động nào cho tác nhân: thuyền phó và đội của bạn không bao giờ duyệt kho hay gọi trực tiếp 1Password.
+Nó không cung cấp thao tác nào cho tác tử, và thuyền phó cùng đội không bao giờ gọi trực tiếp 1Password.
+Đội có thể tìm tên mục trong những kho bạn [bật cho việc này](/vi/secrets/#let-the-crew-find-1password-items); chưa bật thì không kho nào được tìm.
 
 1. Trong mục **Kết nối**, chọn **1Password**.
 2. Chọn **Tài khoản dịch vụ**, dán token của nó vào ô token được che và chọn **Kết nối 1Password**.

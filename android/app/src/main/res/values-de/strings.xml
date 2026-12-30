@@ -3771,6 +3771,10 @@
     <string name="integrationsOnePasswordConnect">1Password verbinden</string>
     <string name="integrationsOnePasswordConnectAccount">Mein Konto verknüpfen</string>
     <string name="integrationsOnePasswordConnecting">Verbinde…</string>
+    <string name="integrationsOnePasswordCrewVaults">Die Crew darf Einträge in diesen Tresoren finden</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">Die Crew sieht Namen von Einträgen und Feldern, nie Werte, und die Namen gehen in Aufgabengesprächen an das KI-Modell. Vor jeder Verwendung wirst du weiterhin gefragt.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Tresorauswahl speichern</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Nichts wird geteilt, bis du speicherst.</string>
     <string name="integrationsOnePasswordDeferred">Das Verknüpfen deines eigenen Kontos wartet darauf, dass 1Password ein Feld über eine stabile ID benennen kann, ohne seinen Wert zu lesen. Verwende vorerst ein Service-Konto.</string>
     <string name="integrationsOnePasswordDisconnect">Trennen</string>
     <string name="integrationsOnePasswordMode">1Password verknüpfen mit</string>
@@ -7385,6 +7389,7 @@
         <item quantity="other">Genau dieses Lesen für %1$s Minuten oder %2$s Nutzungen erlauben, je nachdem, was zuerst endet.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Erlaube dem in Miko Crew gezeigten Programm, diese Geheimnisse für den Rest seiner Aufgabe zu nutzen.</string>
+    <string name="secretsApprovalFromOnePassword">aus 1Password: Tresor %3$s, Eintrag %2$s, Feld %1$s</string>
     <string name="secretsApprovalGoesIn">geht hinein als</string>
     <string name="secretsApprovalGone">Diese Anfrage wartet nicht mehr. Ihr aktuelles Ergebnis findest du in Geheimnisse.</string>
     <string name="secretsApprovalKeepMany">Was sie empfängt, kann sie behalten.</string>
@@ -7671,6 +7676,11 @@
     <string name="secretsStopSharingBody">Miko Crew teilt diesen 1Password-Eintrag nicht mehr mit deiner Crew. Der Eintrag bleibt in 1Password.</string>
     <string name="secretsStopSharingTitle">Freigabe für %1$s beenden?</string>
     <string name="secretsStoppedSharing">Freigabe aus 1Password beendet.</string>
+    <string name="secretsVaultsConfirm">Die Crew darf Einträge in diesen 1Password-Tresoren finden: %1$s. Vor jeder Verwendung wirst du weiterhin gefragt.</string>
+    <string name="secretsVaultsConfirmNone">Die Crew darf keine Einträge mehr in deinen 1Password-Tresoren finden.</string>
+    <string name="secretsVaultsSaved">Gespeichert. Die Crew kann Einträge in den angehakten Tresoren finden.</string>
+    <string name="secretsVaultsSavedNone">Gespeichert. Die Crew kann in keinem Tresor mehr Einträge finden.</string>
+    <string name="secretsVaultsUnchanged">Nichts geändert. Die Bestätigung ist fehlgeschlagen, oder die Einstellung hat sich während deiner Entscheidung geändert.</string>
     <string name="secretsWaitingBody">Beantworte die Abfrage, die dein System auf %1$s geöffnet hat. Nach höchstens 5 Minuten kommt die Karte der Anfrage zurück. Unter Linux schließt sich außerdem die Abfrage.</string>
     <string name="secretsWaitingTitle">Warten auf dein Passwort auf %1$s</string>
     <string name="secretsWindowAdded">%1$s hat %2$s zu Geheimnisse hinzugefügt.</string>

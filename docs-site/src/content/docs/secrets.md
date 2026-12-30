@@ -342,3 +342,18 @@ Each time you allow a run, Miko Crew reads the current value live from 1Password
 Open a linked row and choose **Stop sharing** to remove the link; the item stays in 1Password.
 Your links are part of an encrypted backup, and they go along when your first mate moves or starts from a copy that keeps your secrets; the linked values stay in 1Password.
 After you restore a backup on another computer, connect 1Password there and the links work again.
+
+## Let the crew find 1Password items
+
+You do not have to link each item yourself.
+The crew can search the vaults you turn on, and Miko Crew still asks you before each use.
+
+1. Open **Settings**, then **Integrations**, then **1Password**.
+2. Tick the vaults the crew may search, then choose **Save vault choice** and confirm.
+
+Nothing is searched until you save, and a vault you add later starts off.
+A search shows item and field names to the AI models working on your tasks, never a value.
+When a crewmate asks to use a field it found, the card names the vault, item and field.
+If you allow it, Miko Crew adds the link for you; if you refuse, no link is kept.
+A backup, a move and a copy leave out the links Miko Crew added and your vault choice, so turn the vaults on again on the other computer.
+To stop the search, untick the vault and save, or pause 1Password.

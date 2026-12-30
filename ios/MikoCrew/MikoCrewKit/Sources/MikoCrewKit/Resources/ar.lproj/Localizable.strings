@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "ربط 1Password";
 "integrationsOnePasswordConnectAccount" = "ربط حسابي";
 "integrationsOnePasswordConnecting" = "جارٍ الاتصال…";
+"integrationsOnePasswordCrewVaults" = "يمكن للطاقم العثور على العناصر في هذه الخزائن";
+"integrationsOnePasswordCrewVaultsNote" = "يرى الطاقم أسماء العناصر والحقول، لا القيم مطلقًا، وتصل الأسماء إلى نموذج الذكاء الاصطناعي في محادثات المهام. كل استخدام ما زال يطلب إذنك.";
+"integrationsOnePasswordCrewVaultsSave" = "حفظ اختيار الخزائن";
+"integrationsOnePasswordCrewVaultsUnsaved" = "لا تتم مشاركة أي شيء حتى تحفظ.";
 "integrationsOnePasswordDeferred" = "ينتظر ربط حسابك الخاص حتى يتمكن 1Password من تسمية حقل بمعرّف ثابت دون قراءة قيمته. استخدم حساب خدمة في الوقت الحالي.";
 "integrationsOnePasswordDisconnect" = "قطع الاتصال";
 "integrationsOnePasswordMode" = "ربط 1Password باستخدام";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح من %1$@.";
 "secretsApprovalConfirmOnce" = "السماح مرة واحدة باستخدام الأسرار نفسه المعروض في Miko Crew.";
 "secretsApprovalConfirmTask" = "السماح للبرنامج المعروض في Miko Crew باستخدام هذه الأسرار طوال ما تبقى من مهمته.";
+"secretsApprovalFromOnePassword" = "من 1Password: الخزينة %3$@، العنصر %2$@، الحقل %1$@";
 "secretsApprovalGoesIn" = "يدخل باسم";
 "secretsApprovalGone" = "لم يعد هذا الطلب ينتظر. تحقّق من نتيجته الحالية في الأسرار.";
 "secretsApprovalKeepMany" = "ما يتلقّاها يمكنه الاحتفاظ بها.";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "سيتوقف Miko Crew عن مشاركة عنصر 1Password هذا مع طاقمك. يبقى العنصر في 1Password.";
 "secretsStopSharingTitle" = "إيقاف مشاركة %1$@؟";
 "secretsStoppedSharing" = "تم إيقاف المشاركة من 1Password.";
+"secretsVaultsConfirm" = "السماح للطاقم بالعثور على العناصر في خزائن 1Password هذه: %1$@. كل استخدام ما زال يطلب إذنك.";
+"secretsVaultsConfirmNone" = "منع الطاقم من العثور على العناصر في خزائن 1Password.";
+"secretsVaultsSaved" = "تم الحفظ. يمكن للطاقم العثور على العناصر في الخزائن التي حددتها.";
+"secretsVaultsSavedNone" = "تم الحفظ. لم يعد بإمكان الطاقم العثور على العناصر في أي خزنة.";
+"secretsVaultsUnchanged" = "لم يتغير شيء. فشل التأكيد، أو تغيّر الإعداد أثناء اتخاذ القرار.";
 "secretsWaitingBody" = "أجب عن المطالبة التي فتحها نظامك على %1$@. بعد 5 دقائق على الأكثر تعود بطاقة الطلب. وعلى Linux تُغلق المطالبة أيضًا.";
 "secretsWaitingTitle" = "في انتظار كلمة مرورك على %1$@";
 "secretsWindowAdded" = "أضاف %1$@ ‏%2$@ إلى الأسرار.";

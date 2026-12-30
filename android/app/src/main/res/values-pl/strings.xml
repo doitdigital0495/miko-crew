@@ -3987,6 +3987,10 @@
     <string name="integrationsOnePasswordConnect">Połącz 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Połącz moje konto</string>
     <string name="integrationsOnePasswordConnecting">Łączenie…</string>
+    <string name="integrationsOnePasswordCrewVaults">Załoga może wyszukiwać elementy w tych sejfach</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">Załoga widzi nazwy elementów i pól, nigdy wartości, a nazwy trafiają do modelu AI w rozmowach o zadaniach. Każde użycie nadal wymaga Twojej zgody.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Zapisz wybór sejfów</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Nic nie jest udostępniane, dopóki nie zapiszesz.</string>
     <string name="integrationsOnePasswordDeferred">Łączenie własnego konta musi poczekać, aż 1Password będzie mogło wskazać pole stałym identyfikatorem bez odczytywania jego wartości. Na razie użyj konta usługi.</string>
     <string name="integrationsOnePasswordDisconnect">Rozłącz</string>
     <string name="integrationsOnePasswordMode">Połącz 1Password przez</string>
@@ -7851,6 +7855,7 @@
         <item quantity="other">Zezwól na dokładnie ten odczyt przez %1$s min lub na %2$s użycia – zależnie od tego, co skończy się wcześniej.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Zezwól programowi pokazanemu w Miko Crew na używanie tych sekretów do końca jego zadania.</string>
+    <string name="secretsApprovalFromOnePassword">z 1Password: sejf %3$s, element %2$s, pole %1$s</string>
     <string name="secretsApprovalGoesIn">trafia jako</string>
     <string name="secretsApprovalGone">Ta prośba już nie czeka. Sprawdź jej aktualny wynik w Sekretach.</string>
     <string name="secretsApprovalKeepMany">To, co je otrzyma, może je zachować.</string>
@@ -8159,6 +8164,11 @@
     <string name="secretsStopSharingBody">Miko Crew przestanie udostępniać ten element 1Password twojej załodze. Element zostaje w 1Password.</string>
     <string name="secretsStopSharingTitle">Przestać udostępniać %1$s?</string>
     <string name="secretsStoppedSharing">Przestano udostępniać z 1Password.</string>
+    <string name="secretsVaultsConfirm">Pozwól załodze wyszukiwać elementy w tych sejfach 1Password: %1$s. Każde użycie nadal wymaga Twojej zgody.</string>
+    <string name="secretsVaultsConfirmNone">Nie pozwalaj załodze wyszukiwać elementów w Twoich sejfach 1Password.</string>
+    <string name="secretsVaultsSaved">Zapisano. Załoga może wyszukiwać elementy w zaznaczonych sejfach.</string>
+    <string name="secretsVaultsSavedNone">Zapisano. Załoga nie może już wyszukiwać elementów w żadnym sejfie.</string>
+    <string name="secretsVaultsUnchanged">Nic się nie zmieniło. Potwierdzenie się nie powiodło albo ustawienie zmieniło się, gdy podejmowano decyzję.</string>
     <string name="secretsWaitingBody">Odpowiedz na okno, które system otworzył na komputerze %1$s. Najpóźniej po 5 minutach karta prośby wróci. W Linuksie zamknie się też to okno.</string>
     <string name="secretsWaitingTitle">Oczekiwanie na twoje hasło na komputerze %1$s</string>
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>

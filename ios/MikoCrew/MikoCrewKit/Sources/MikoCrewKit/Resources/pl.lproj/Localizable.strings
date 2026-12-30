@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Połącz 1Password";
 "integrationsOnePasswordConnectAccount" = "Połącz moje konto";
 "integrationsOnePasswordConnecting" = "Łączenie…";
+"integrationsOnePasswordCrewVaults" = "Załoga może wyszukiwać elementy w tych sejfach";
+"integrationsOnePasswordCrewVaultsNote" = "Załoga widzi nazwy elementów i pól, nigdy wartości, a nazwy trafiają do modelu AI w rozmowach o zadaniach. Każde użycie nadal wymaga Twojej zgody.";
+"integrationsOnePasswordCrewVaultsSave" = "Zapisz wybór sejfów";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Nic nie jest udostępniane, dopóki nie zapiszesz.";
 "integrationsOnePasswordDeferred" = "Łączenie własnego konta musi poczekać, aż 1Password będzie mogło wskazać pole stałym identyfikatorem bez odczytywania jego wartości. Na razie użyj konta usługi.";
 "integrationsOnePasswordDisconnect" = "Rozłącz";
 "integrationsOnePasswordMode" = "Połącz 1Password przez";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Ten komputer nie może potwierdzić, że to ty, więc zezwól z innego urządzenia: %1$@.";
 "secretsApprovalConfirmOnce" = "Zezwól jeden raz na dokładnie to użycie Sekretów, które pokazuje Miko Crew.";
 "secretsApprovalConfirmTask" = "Zezwól programowi pokazanemu w Miko Crew na używanie tych sekretów do końca jego zadania.";
+"secretsApprovalFromOnePassword" = "z 1Password: sejf %3$@, element %2$@, pole %1$@";
 "secretsApprovalGoesIn" = "trafia jako";
 "secretsApprovalGone" = "Ta prośba już nie czeka. Sprawdź jej aktualny wynik w Sekretach.";
 "secretsApprovalKeepMany" = "To, co je otrzyma, może je zachować.";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "Miko Crew przestanie udostępniać ten element 1Password twojej załodze. Element zostaje w 1Password.";
 "secretsStopSharingTitle" = "Przestać udostępniać %1$@?";
 "secretsStoppedSharing" = "Przestano udostępniać z 1Password.";
+"secretsVaultsConfirm" = "Pozwól załodze wyszukiwać elementy w tych sejfach 1Password: %1$@. Każde użycie nadal wymaga Twojej zgody.";
+"secretsVaultsConfirmNone" = "Nie pozwalaj załodze wyszukiwać elementów w Twoich sejfach 1Password.";
+"secretsVaultsSaved" = "Zapisano. Załoga może wyszukiwać elementy w zaznaczonych sejfach.";
+"secretsVaultsSavedNone" = "Zapisano. Załoga nie może już wyszukiwać elementów w żadnym sejfie.";
+"secretsVaultsUnchanged" = "Nic się nie zmieniło. Potwierdzenie się nie powiodło albo ustawienie zmieniło się, gdy podejmowano decyzję.";
 "secretsWaitingBody" = "Odpowiedz na okno, które system otworzył na komputerze %1$@. Najpóźniej po 5 minutach karta prośby wróci. W Linuksie zamknie się też to okno.";
 "secretsWaitingTitle" = "Oczekiwanie na twoje hasło na komputerze %1$@";
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";

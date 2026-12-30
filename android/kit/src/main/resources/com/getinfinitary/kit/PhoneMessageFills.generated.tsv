@@ -3443,6 +3443,10 @@ integrationsOnePasswordCancel
 integrationsOnePasswordConnect		
 integrationsOnePasswordConnectAccount		
 integrationsOnePasswordConnecting		
+integrationsOnePasswordCrewVaults		
+integrationsOnePasswordCrewVaultsNote		
+integrationsOnePasswordCrewVaultsSave		
+integrationsOnePasswordCrewVaultsUnsaved		
 integrationsOnePasswordDeferred		
 integrationsOnePasswordDisconnect		
 integrationsOnePasswordMode		
@@ -6682,6 +6686,7 @@ secretsApprovalConfirmElsewhere	devices
 secretsApprovalConfirmOnce		
 secretsApprovalConfirmRead	minutes,uses	uses
 secretsApprovalConfirmTask		
+secretsApprovalFromOnePassword	field,item,vault	
 secretsApprovalGoesIn		
 secretsApprovalGone		
 secretsApprovalKeepMany		
@@ -6935,6 +6940,11 @@ secretsStopSharing
 secretsStopSharingBody		
 secretsStopSharingTitle	name	
 secretsStoppedSharing		
+secretsVaultsConfirm	vaults	
+secretsVaultsConfirmNone		
+secretsVaultsSaved		
+secretsVaultsSavedNone		
+secretsVaultsUnchanged		
 secretsWaitingBody	computer	
 secretsWaitingTitle	computer	
 secretsWindowAdded	computer,secret	

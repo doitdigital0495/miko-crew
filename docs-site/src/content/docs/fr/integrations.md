@@ -541,7 +541,8 @@ Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#private-sites).
 ## 1Password {#1password}
 
 1Password connecte un compte de service 1Password comme source en direct pour [Secrets](/fr/secrets/#link-from-1password).
-Il n'expose aucune action aux agents : votre second et votre équipage ne parcourent jamais vos coffres et n'appellent jamais 1Password directement.
+Il n’expose aucune action aux agents, et votre second et votre équipage n’appellent jamais 1Password directement.
+L’équipage peut chercher les noms des éléments dans les coffres que vous [activez pour lui](/fr/secrets/#let-the-crew-find-1password-items) ; aucun coffre n’est cherché avant.
 
 Votre propre compte n'est pas encore proposé : les réglages laissent ce choix désactivé tant que 1Password ne peut pas désigner un champ par un identifiant stable sans lire sa valeur, y compris sur un Mac. Utilisez un compte de service pour l'instant.
 

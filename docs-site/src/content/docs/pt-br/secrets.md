@@ -342,3 +342,18 @@ O **Histórico de uso** registra os nomes do cofre e do item, seus IDs e a data 
 Abra uma linha vinculada e escolha **Parar de compartilhar** para remover o vínculo; o item permanece no 1Password.
 Seus vínculos fazem parte do backup criptografado e vão junto quando seu imediato muda de computador ou começa a partir de uma cópia que guarda seus segredos; os valores vinculados ficam no 1Password.
 Depois de restaurar um backup em outro computador, conecte o 1Password lá e os vínculos voltam a funcionar.
+
+## Deixe a tripulação encontrar itens do 1Password {#let-the-crew-find-1password-items}
+
+Você não precisa vincular cada item por conta própria.
+A tripulação pode buscar nos cofres que você ativar, e o Miko Crew continua pedindo sua permissão antes de cada uso.
+
+1. **Configurações** → **Integrações** → **1Password**
+2. Marque os cofres em que a tripulação pode buscar, escolha **Salvar escolha de cofres** e confirme.
+
+Nada é buscado até você salvar, e um cofre adicionado depois começa desativado.
+Uma busca mostra nomes de itens e campos aos modelos de IA que trabalham nas suas tarefas, nunca um valor.
+Quando um membro da equipe pede para usar um campo que encontrou, o cartão informa o cofre, o item e o campo.
+Se você permitir, o Miko Crew adiciona o vínculo por você; se recusar, nenhum vínculo é mantido.
+O backup, a mudança e a cópia não levam os vínculos que o Miko Crew adicionou nem sua escolha de cofres; ative os cofres novamente no outro computador.
+Para parar a busca, desmarque o cofre e salve, ou pause o 1Password.

@@ -276,6 +276,39 @@ describe("an Always allowed change signed by an approving computer", () => {
     expect(propose({ rules: [], devices: [device], grants: [grant] })).toBeDefined();
   });
 
+  // Intent: the vaults the crew may search are saved under the same fresh
+  // confirmation as Always allowed, an approving computer's signature included.
+  it("stores a signed vault choice once, and signs nothing else along with it", async () => {
+    const { backend, device, signed } = await setup();
+    const choice = {
+      rules: [],
+      devices: [device],
+      crewVaults: { connection: "c-op", vaults: ["v-shared"] },
+    };
+    const propose = (
+      next: Parameters<typeof backend.proposeAuthorityRemoval>[0],
+      paired = device.paired ?? "",
+    ) => backend.proposeAuthorityRemoval(next, paired, Date.now() + 300_000, { vaults: true });
+    const rule = { id: "r1", effect: "allow" as const, secret: "deploy-key", operation: "op" };
+    const grant = {
+      id: "g1",
+      secret: "deploy-key",
+      projects: ["WEB"],
+      computers: [GRANT_HOME_COMPUTER],
+    };
+    expect(propose(choice, "other-window")).toBeUndefined();
+    expect(propose({ ...choice, rules: [rule] })).toBeUndefined();
+    expect(propose({ ...choice, grants: [grant] })).toBeUndefined();
+    expect(propose({ ...choice, alwaysAllowed: ["deploy-key"] })).toBeUndefined();
+
+    const change = propose(choice);
+    if (!change) throw new Error("No challenge");
+    const proof = signed(change.challenge);
+    expect(await change.save(proof)).toBe(true);
+    expect(await change.save(proof)).toBe(false);
+    expect(backend.authority()?.crewVaults).toEqual(choice.crewVaults);
+  });
+
   it("asks nothing of a window that is not an enrolled approving computer", async () => {
     const { settings, fromMac, allow, grants } = await setup();
     const view = await fromMac(async () => settings.action(await allow()), "other-window");

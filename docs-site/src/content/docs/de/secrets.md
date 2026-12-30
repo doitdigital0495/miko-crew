@@ -342,3 +342,18 @@ Der **Nutzungsverlauf** protokolliert Tresor- und Eintragsnamen, deren IDs sowie
 Öffne eine verknüpfte Zeile und wähle **Freigabe beenden**, um die Verknüpfung zu entfernen; der Eintrag bleibt in 1Password.
 Deine Verknüpfungen gehören zur verschlüsselten Sicherung und kommen mit, wenn dein erster Offizier umzieht oder von einer Kopie startet, die deine Geheimnisse aufbewahrt; die verknüpften Werte bleiben in 1Password.
 Nachdem du eine Sicherung auf einem anderen Computer wiederhergestellt hast, verbinde dort 1Password, und die Verknüpfungen funktionieren wieder.
+
+## Die Crew 1Password-Einträge finden lassen {#let-the-crew-find-1password-items}
+
+Du musst nicht jeden Eintrag selbst verknüpfen.
+Die Crew kann die Tresore durchsuchen, die du freigibst, und Miko Crew fragt dich weiterhin vor jeder Verwendung.
+
+1. **Einstellungen** → **Integrationen** → **1Password**
+2. Hake die Tresore an, die die Crew durchsuchen darf, wähle dann **Tresorauswahl speichern** und bestätige.
+
+Vor dem Speichern wird nichts durchsucht, und ein später hinzugefügter Tresor ist zunächst ausgeschaltet.
+Eine Suche zeigt den KI-Modellen, die an deinen Aufgaben arbeiten, Namen von Einträgen und Feldern, nie einen Wert.
+Bittet ein Crewmitglied darum, ein gefundenes Feld zu verwenden, nennt die Karte Tresor, Eintrag und Feld.
+Erlaubst du es, legt Miko Crew die Verknüpfung für dich an; lehnst du ab, bleibt keine Verknüpfung zurück.
+Eine Sicherung, ein Umzug und eine Kopie lassen die von Miko Crew angelegten Verknüpfungen und deine Tresorauswahl zurück; gib die Tresore auf dem anderen Computer also erneut frei.
+Um die Suche zu beenden, entferne den Haken beim Tresor und speichere, oder pausiere 1Password.

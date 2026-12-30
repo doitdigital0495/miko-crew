@@ -342,3 +342,18 @@ Mỗi lần bạn cho phép chạy, Miko Crew đọc trực tiếp giá trị hi
 Mở hàng đã liên kết và chọn **Ngừng chia sẻ** để gỡ liên kết; mục gốc vẫn ở nguyên trong 1Password.
 Các liên kết của bạn nằm trong bản sao lưu đã mã hóa, và đi cùng khi thuyền phó của bạn chuyển đi hoặc khởi động từ một bản sao có giữ bí mật của bạn; các giá trị được liên kết vẫn ở trong 1Password.
 Sau khi khôi phục bản sao lưu trên một máy tính khác, hãy kết nối 1Password ở đó và các liên kết sẽ hoạt động trở lại.
+
+## Cho phép đội tìm mục trong 1Password {#let-the-crew-find-1password-items}
+
+Bạn không cần tự liên kết từng mục.
+Đội có thể tìm trong những kho bạn bật, và Miko Crew vẫn hỏi bạn trước mỗi lần dùng.
+
+1. **Cài đặt** → **Tích hợp** → **1Password**
+2. Đánh dấu những kho đội được phép tìm, rồi chọn **Lưu lựa chọn kho** và xác nhận.
+
+Không có gì được tìm cho đến khi bạn lưu, và kho bạn thêm sau sẽ ở trạng thái tắt.
+Kết quả tìm kiếm cho các mô hình AI đang làm nhiệm vụ của bạn thấy tên mục và tên trường, không bao giờ thấy giá trị.
+Khi một thành viên đội xin dùng trường đã tìm thấy, thẻ nêu rõ kho, mục và trường.
+Nếu bạn cho phép, Miko Crew thêm liên kết giúp bạn; nếu bạn từ chối, không liên kết nào được giữ lại.
+Bản sao lưu, việc chuyển máy và bản sao không mang theo những liên kết Miko Crew đã thêm cũng như lựa chọn kho của bạn, nên hãy bật lại các kho trên máy tính kia.
+Để dừng tìm kiếm, bỏ đánh dấu kho rồi lưu, hoặc tạm dừng 1Password.

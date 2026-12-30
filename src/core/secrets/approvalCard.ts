@@ -9,6 +9,7 @@ import {
   secretProgramName,
   secretRowField,
 } from "@shared/secrets";
+import { hideKeys } from "../keyFormats";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { BrokerFacts } from "./brokers";
 import type { HistoryItem } from "./journal";
@@ -86,7 +87,25 @@ export async function secretStillWaiting(
     : SECRET_APPROVAL_CARD_WORDS.confirmElsewhere(secretApprovers(owner));
 }
 
-export type SecretIdentities = readonly { ref: string; label: string; environment: string }[];
+export type SecretIdentities = readonly {
+  ref: string;
+  label: string;
+  environment: string;
+  /** Where 1Password keeps a linked credential, so the card names vault, item and field. */
+  from?: { vaultName: string; itemName: string; fieldName: string };
+}[];
+
+/** A linked credential's place in 1Password after its name; nothing for a kept secret. */
+function fromWords(identities: SecretIdentities, ref: string): string {
+  const from = identities.find((one) => one.ref === ref)?.from;
+  if (!from) return "";
+  const words = SECRET_APPROVAL_CARD_WORDS.fromOnePassword(
+    hideKeys(from.vaultName),
+    hideKeys(from.itemName),
+    hideKeys(from.fieldName),
+  );
+  return ` <span class="secret-request-as">${escapeCardText(words)}</span>`;
+}
 
 /**
  * A program's run as a person reads it: the checked program's path, so a
@@ -345,7 +364,7 @@ export function secretApprovalBody(
   const secrets = `<ul aria-label="${text(words.listSecrets)}">${use.secrets
     .map((secret) => {
       const as = variables(secret.ref);
-      return `<li data-secret-ref="${text(secret.ref)}"><b data-secret-name>${text(secretName(identities, secret.ref))}</b>${as.length ? ` <span class="secret-request-as">${text(words.goesIn)} ${as.join(", ")}</span>` : ""}</li>`;
+      return `<li data-secret-ref="${text(secret.ref)}"><b data-secret-name>${text(secretName(identities, secret.ref))}</b>${as.length ? ` <span class="secret-request-as">${text(words.goesIn)} ${as.join(", ")}</span>` : ""}${fromWords(identities, secret.ref)}</li>`;
     })
     .join("")}</ul>`;
   const what =
@@ -505,7 +524,7 @@ export function secretRowsBody(
                 .filter(([, ref]) => ref === secret.ref)
                 .map(([variable]) => `<code>${text(variable)}</code>`)
             : [];
-        return `<li data-secret-ref="${text(secret.ref)}"><b data-secret-name>${text(secretName(identities, secret.ref))}</b>${as.length ? ` <span class="secret-request-as">${text(card.goesIn)} ${as.join(", ")}</span>` : ""}</li>`;
+        return `<li data-secret-ref="${text(secret.ref)}"><b data-secret-name>${text(secretName(identities, secret.ref))}</b>${as.length ? ` <span class="secret-request-as">${text(card.goesIn)} ${as.join(", ")}</span>` : ""}${fromWords(identities, secret.ref)}</li>`;
       })
       .join("");
     const checked = [

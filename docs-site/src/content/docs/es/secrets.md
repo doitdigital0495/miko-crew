@@ -342,3 +342,18 @@ El **Historial de uso** registra los nombres de la bóveda y del elemento, sus I
 Abre una fila vinculada y elige **Dejar de compartir** para quitar el enlace; el elemento permanece en 1Password.
 Tus enlaces forman parte de la copia de seguridad cifrada y se van con tu primer oficial cuando se muda o empieza desde una copia que guarda tus secretos; los valores vinculados se quedan en 1Password.
 Después de restaurar una copia de seguridad en otra computadora, conecta 1Password ahí y los enlaces vuelven a funcionar.
+
+## Deja que la tripulación encuentre elementos de 1Password {#let-the-crew-find-1password-items}
+
+No tienes que vincular cada elemento por tu cuenta.
+La tripulación puede buscar en las cajas fuertes que actives, y Miko Crew te sigue pidiendo permiso antes de cada uso.
+
+1. **Ajustes** → **Integraciones** → **1Password**
+2. Marca las cajas fuertes en las que puede buscar la tripulación, elige **Guardar la selección de cajas fuertes** y confirma.
+
+No se busca nada hasta que guardes, y una caja fuerte que añadas después empieza desactivada.
+Una búsqueda muestra nombres de elementos y campos a los modelos de IA que trabajan en tus tareas, nunca un valor.
+Cuando un compañero de equipo pide usar un campo que encontró, la tarjeta nombra la caja fuerte, el elemento y el campo.
+Si lo permites, Miko Crew añade el enlace por ti; si lo rechazas, no queda ningún enlace.
+La copia de seguridad, el traslado y la copia no incluyen los enlaces que añadió Miko Crew ni tu selección de cajas fuertes, así que vuelve a activar las cajas fuertes en el otro ordenador.
+Para detener la búsqueda, desmarca la caja fuerte y guarda, o pausa 1Password.

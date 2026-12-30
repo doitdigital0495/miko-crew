@@ -140,6 +140,9 @@ export class RecoverySealing {
       if (!linked) throw new Error("Linked credentials could not be listed.");
       const links: RecoveryLink[] = [];
       for (const entry of linked) {
+        // The crew finds these again once a vault is shared, while the archive's
+        // strict shape has no place for the mark that keeps them the app's own.
+        if (entry.found) continue;
         const opened = await ready.links.open(entry.ref);
         if (!opened || opened.entry.revision !== entry.revision)
           throw new Error("A linked credential changed while it was read.");

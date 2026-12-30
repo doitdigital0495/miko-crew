@@ -1593,6 +1593,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (Object.keys(next).length > 0) all[id] = next;
     else delete all[id];
     this.options.store.write(all);
+    if (patch.paused !== undefined) this.options.pausedChanged?.(id);
     const view = this.changed();
     // Only once the switch is saved, since a redrawn question reads it (`actionRule`).
     if (patch.actions) this.options.ruleChanged?.();

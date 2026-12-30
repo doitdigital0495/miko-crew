@@ -74,6 +74,13 @@ export type AlwaysAllowedRule = {
   computers: string[];
 };
 
+/**
+ * The 1Password vaults the crew may search (docs/secrets.md, "The crew's vault
+ * search"), by their ids, for the one connection they were picked on: another
+ * sign-in starts with none.
+ */
+export type CrewVaults = { connection: string; vaults: string[] };
+
 /** The protected record that produces authority: rules, approval devices and the home they bind to. */
 export type Authority = {
   /** This enforcing home. A remote decision names it, so it cannot be replayed at another. */
@@ -95,6 +102,11 @@ export type Authority = {
    * Absent when empty, so a record without it keeps its digest.
    */
   alwaysAllowed?: string[];
+  /**
+   * Absent until first saved: nothing is searched. A build that predates it
+   * drops it on its next save, which turns the search off, never on.
+   */
+  crewVaults?: CrewVaults;
 };
 
 /** Where a crew run comes from, as the host's own records say: never the request. */
@@ -217,12 +229,13 @@ export class ProtectedAuthority {
 
   /**
    * What the captain approves before a save: the digest of the next revision.
-   * A change that names no `grants` or `alwaysAllowed` keeps the current ones,
-   * so a rule or device change never drops a key's setting.
+   * A change that names no `grants`, `alwaysAllowed` or `crewVaults` keeps the
+   * current ones, so a rule or device change never drops a key's setting.
    */
   proposal(next: AuthorityChange): { authority: Authority; digest: string } {
     const grants = next.grants ?? this.current.grants;
     const allowed = next.alwaysAllowed ?? this.current.alwaysAllowed ?? [];
+    const crewVaults = next.crewVaults ?? this.current.crewVaults;
 
     const authority: Authority = {
       home: this.current.home,
@@ -231,6 +244,7 @@ export class ProtectedAuthority {
       devices: next.devices,
       ...(grants !== undefined ? { grants } : {}),
       ...(allowed.length > 0 ? { alwaysAllowed: [...allowed] } : {}),
+      ...(crewVaults ? { crewVaults: structuredClone(crewVaults) } : {}),
     };
     return { authority, digest: sha256(canonical(authority)) };
   }
@@ -280,7 +294,32 @@ export class ProtectedAuthority {
       !isSubsequence(current.rules, next.rules) ||
       !isSubsequence(current.devices, next.devices) ||
       !isSubsequence(allowed, nextAllowed) ||
-      (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? []))
+      (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? [])) ||
+      !this.keepsVaults(next)
+    )
+      return undefined;
+    return this.signedChange(next, paired, expires, now, "authority");
+  }
+
+  private keepsVaults(next: AuthorityChange): boolean {
+    return (
+      next.crewVaults === undefined ||
+      canonical(next.crewVaults) === canonical(this.current.crewVaults ?? null)
+    );
+  }
+
+  /** A change to the searched vaults alone, signed by an enrolled approving device. */
+  vaultsChange(next: AuthorityChange, paired: string, expires: number, now: () => number) {
+    const current = this.current;
+    if (
+      !paired ||
+      !current.devices.some((device) => device.paired === paired) ||
+      next.crewVaults === undefined ||
+      canonical(next.rules) !== canonical(current.rules) ||
+      canonical(next.devices) !== canonical(current.devices) ||
+      (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? [])) ||
+      (next.alwaysAllowed !== undefined &&
+        canonical(next.alwaysAllowed) !== canonical(current.alwaysAllowed ?? []))
     )
       return undefined;
     return this.signedChange(next, paired, expires, now, "authority");
@@ -299,7 +338,8 @@ export class ProtectedAuthority {
       next.grants === undefined ||
       canonical(next.rules) !== canonical(current.rules) ||
       canonical(next.devices) !== canonical(current.devices) ||
-      canonical(next.grants) === canonical(current.grants ?? [])
+      canonical(next.grants) === canonical(current.grants ?? []) ||
+      !this.keepsVaults(next)
     )
       return undefined;
     return this.signedChange(next, paired, expires, now, "authority");
@@ -386,6 +426,7 @@ export class ProtectedAuthority {
       (next.grants !== undefined && canonical(next.grants) !== canonical(current.grants ?? [])) ||
       (next.alwaysAllowed !== undefined &&
         canonical(next.alwaysAllowed) !== canonical(current.alwaysAllowed ?? [])) ||
+      !this.keepsVaults(next) ||
       canonical(others(next.devices)) !== canonical(others(current.devices)) ||
       device.generation !== (before?.generation ?? 0) + 1
     )
@@ -603,8 +644,8 @@ async function readKept(
   return valid ? kept : undefined;
 }
 
-/** A change to the saved authority; one that names no `grants` or `alwaysAllowed` keeps the current ones. */
-export type AuthorityChange = Pick<Authority, "rules" | "devices" | "grants"> & {
+/** A change to the saved authority; what it leaves out of `grants`, `alwaysAllowed` and `crewVaults` is kept. */
+export type AuthorityChange = Pick<Authority, "rules" | "devices" | "grants" | "crewVaults"> & {
   alwaysAllowed?: string[];
 };
 
@@ -637,6 +678,7 @@ function validAuthority(authority: Authority): boolean {
         authority.alwaysAllowed.every(
           (ref, index, all) => validRef(ref) && all.indexOf(ref) === index,
         ))) &&
+    (authority.crewVaults === undefined || validCrewVaults(authority.crewVaults)) &&
     Array.isArray(authority.devices) &&
     authority.devices.every((device) => {
       const fresh = typeof device.device === "string" && !devices.has(device.device);
@@ -655,6 +697,16 @@ function validAuthority(authority: Authority): boolean {
           (typeof device.confirmedOn === "string" && device.confirmedOn.length > 0))
       );
     })
+  );
+}
+
+function validCrewVaults({ connection, vaults }: CrewVaults): boolean {
+  return (
+    typeof connection === "string" &&
+    connection.length > 0 &&
+    Array.isArray(vaults) &&
+    new Set(vaults).size === vaults.length &&
+    vaults.every((vault) => typeof vault === "string" && vault.length > 0)
   );
 }
 

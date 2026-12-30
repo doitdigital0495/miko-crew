@@ -51,6 +51,7 @@ import {
   SECRETS_ALWAYS_ALLOWED,
   SECRETS_ONEPASSWORD,
   SECRETS_ONEPASSWORD_DESKTOP,
+  SECRETS_VAULT_SEARCH,
   SETTINGS_CURRENT,
   SIDE_BY_SIDE_VIEWS,
   SIGN_IN_ATTEMPTS,
@@ -195,6 +196,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, SECRETS_ONEPASSWORD) ? [] : ["onepassword"]),
     // 1Password's own-account connection, whose `mode` and `account` an older strict row cannot read.
     ...(listsChange(hello.changes, SECRETS_ONEPASSWORD_DESKTOP) ? [] : ["onepasswordDesktop"]),
+    // The shared 1Password vaults, which an older view's strict Secrets view cannot read.
+    ...(listsChange(hello.changes, SECRETS_VAULT_SEARCH) ? [] : ["crewVaults"]),
     // Always allowed on a Secrets row, whose fields an older view's strict Secrets view cannot read.
     ...(listsChange(hello.changes, SECRETS_ALWAYS_ALLOWED) ? [] : ["alwaysAllowed"]),
     // A row's Use on and its other rows of one service, which an older view's strict integrations view cannot read.

@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Kết nối 1Password";
 "integrationsOnePasswordConnectAccount" = "Liên kết tài khoản của tôi";
 "integrationsOnePasswordConnecting" = "Đang kết nối…";
+"integrationsOnePasswordCrewVaults" = "Thủy thủ đoàn được tìm mục trong các kho này";
+"integrationsOnePasswordCrewVaultsNote" = "Thủy thủ đoàn thấy tên mục và trường, không bao giờ thấy giá trị, và các tên đó được gửi tới mô hình AI trong hội thoại của tác vụ. Mỗi lần dùng vẫn hỏi bạn.";
+"integrationsOnePasswordCrewVaultsSave" = "Lưu lựa chọn kho";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Chưa chia sẻ gì cho đến khi bạn lưu.";
 "integrationsOnePasswordDeferred" = "Việc liên kết tài khoản của riêng bạn chờ đến khi 1Password có thể gọi tên một trường bằng ID ổn định mà không đọc giá trị của nó. Hiện hãy dùng tài khoản dịch vụ.";
 "integrationsOnePasswordDisconnect" = "Ngắt kết nối";
 "integrationsOnePasswordMode" = "Liên kết 1Password bằng";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từ %1$@.";
 "secretsApprovalConfirmOnce" = "Cho phép đúng lần dùng Bí mật đang hiển thị trong Miko Crew một lần.";
 "secretsApprovalConfirmTask" = "Cho phép chương trình hiển thị trong Miko Crew dùng các bí mật này trong phần còn lại của tác vụ.";
+"secretsApprovalFromOnePassword" = "từ 1Password: kho %3$@, mục %2$@, trường %1$@";
 "secretsApprovalGoesIn" = "được truyền vào dưới tên";
 "secretsApprovalGone" = "Yêu cầu này không còn chờ nữa. Hãy xem kết quả hiện tại trong mục Bí mật.";
 "secretsApprovalKeepMany" = "Bên nhận chúng có thể lưu giữ lại.";
@@ -6692,6 +6697,11 @@
 "secretsStopSharingBody" = "Miko Crew sẽ ngừng chia sẻ mục 1Password này với đội của bạn. Mục này vẫn ở nguyên trong 1Password.";
 "secretsStopSharingTitle" = "Ngừng chia sẻ %1$@?";
 "secretsStoppedSharing" = "Đã ngừng chia sẻ từ 1Password.";
+"secretsVaultsConfirm" = "Cho phép thủy thủ đoàn tìm mục trong các kho 1Password này: %1$@. Mỗi lần dùng vẫn hỏi bạn.";
+"secretsVaultsConfirmNone" = "Không cho thủy thủ đoàn tìm mục trong các kho 1Password của bạn.";
+"secretsVaultsSaved" = "Đã lưu. Thủy thủ đoàn có thể tìm mục trong các kho bạn đã đánh dấu.";
+"secretsVaultsSavedNone" = "Đã lưu. Thủy thủ đoàn không còn tìm được mục trong kho nào.";
+"secretsVaultsUnchanged" = "Không có gì thay đổi. Xác nhận không thành công, hoặc cài đặt đã đổi trong lúc bạn đang quyết định.";
 "secretsWaitingBody" = "Trả lời hộp thoại mà hệ thống đã mở trên %1$@. Sau tối đa 5 phút, thẻ của yêu cầu sẽ quay lại. Trên Linux, hộp thoại cũng đóng lại.";
 "secretsWaitingTitle" = "Đang chờ mật khẩu của bạn trên %1$@";
 "secretsWindowAdded" = "%1$@ đã thêm %2$@ vào Bí mật.";

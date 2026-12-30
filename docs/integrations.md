@@ -1715,6 +1715,8 @@ Older views that do not list `eboekhouden-integration` get no e-Boekhouden rows 
 ## 1Password
 
 1Password (`onepassword`, `src/core/integrations/providers/onepassword/`) connects a 1Password service account as a live source for [Secrets](secrets.md#linked-credentials), with no agent actions (`actions: []`) and no events.
+With a service account the crew can search the names in the vaults the person ticked on this row,
+through Secrets' own command and never as an integration action ([The crew's vault search](secrets.md#the-crews-vault-search)).
 The service account token is typed only into `SecretField`, kept as a hidden Secrets entry, and spent only through the `onepassword-service-account` `signIn` broker inside Miko Crew's own process via `@1password/sdk`.
 Setup lists the accessible vault names, recommends a read-only service account scoped to the fewest vaults needed, and warns when the token reaches more than one vault (`@1password/sdk` does not expose an API to identify the service account's own accessor UUID).
 Pausing the 1Password row stops both live credential reads and item picker calls until resumed.

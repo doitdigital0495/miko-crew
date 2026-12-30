@@ -3879,6 +3879,10 @@
     <string name="integrationsOnePasswordConnect">Conectar 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Vincular minha conta</string>
     <string name="integrationsOnePasswordConnecting">Conectando…</string>
+    <string name="integrationsOnePasswordCrewVaults">A tripulação pode encontrar itens nestes cofres</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">A tripulação vê os nomes de itens e campos, nunca os valores, e os nomes vão para o modelo de IA nas conversas das tarefas. Cada uso continua pedindo sua permissão.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Salvar escolha de cofres</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Nada é compartilhado até você salvar.</string>
     <string name="integrationsOnePasswordDeferred">A vinculação da sua própria conta aguarda o 1Password poder nomear um campo por um ID estável sem ler o valor. Use uma conta de serviço por enquanto.</string>
     <string name="integrationsOnePasswordDisconnect">Desconectar</string>
     <string name="integrationsOnePasswordMode">Vincular o 1Password com</string>
@@ -7618,6 +7622,7 @@
         <item quantity="other">Permitir esta leitura exata por %1$s minutos ou %2$s usos, o que acabar primeiro.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Permitir que o programa mostrado no Miko Crew use estes segredos pelo resto da tarefa.</string>
+    <string name="secretsApprovalFromOnePassword">do 1Password: cofre %3$s, item %2$s, campo %1$s</string>
     <string name="secretsApprovalGoesIn">entra como</string>
     <string name="secretsApprovalGone">Este pedido não está mais aguardando. Veja o resultado atual em Segredos.</string>
     <string name="secretsApprovalKeepMany">O que os recebe pode guardá-los.</string>
@@ -7915,6 +7920,11 @@
     <string name="secretsStopSharingBody">O Miko Crew deixará de compartilhar este item do 1Password com sua equipe. O item continua no 1Password.</string>
     <string name="secretsStopSharingTitle">Parar de compartilhar %1$s?</string>
     <string name="secretsStoppedSharing">Compartilhamento do 1Password interrompido.</string>
+    <string name="secretsVaultsConfirm">Permitir que a tripulação encontre itens nestes cofres do 1Password: %1$s. Cada uso continua pedindo sua permissão.</string>
+    <string name="secretsVaultsConfirmNone">Impedir que a tripulação encontre itens nos seus cofres do 1Password.</string>
+    <string name="secretsVaultsSaved">Salvo. A tripulação pode encontrar itens nos cofres marcados.</string>
+    <string name="secretsVaultsSavedNone">Salvo. A tripulação não pode mais encontrar itens em nenhum cofre.</string>
+    <string name="secretsVaultsUnchanged">Nada mudou. A confirmação falhou ou a configuração mudou enquanto você decidia.</string>
     <string name="secretsWaitingBody">Responda ao aviso que o sistema abriu em %1$s. Em no máximo 5 minutos o cartão do pedido volta. No Linux, o aviso também se fecha.</string>
     <string name="secretsWaitingTitle">Aguardando sua senha em %1$s</string>
     <string name="secretsWindowAdded">%1$s adicionou %2$s a Segredos.</string>

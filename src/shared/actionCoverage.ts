@@ -764,6 +764,11 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
     projects: ["consent", "The projects an Always allowed covers"],
     computers: ["consent", "The computers an Always allowed covers"],
+    "kind=crew-vaults": [
+      "consent",
+      "Which 1Password vaults the crew may search is the captain's consent",
+    ],
+    vaults: ["consent", "The vaults the crew may search"],
     "kind=end-allowance": [
       "consent",
       "Which task's program may use a secret is the captain's consent",

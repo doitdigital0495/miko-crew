@@ -541,7 +541,8 @@ Siehe [Der Browser der Crew](/de/the-crews-browser/#private-sites).
 ## 1Password {#1password}
 
 1Password verbindet einen 1Password-Service-Account als Live-Quelle für [Secrets](/de/secrets/#link-from-1password).
-Es stellt keine Agenten-Aktionen bereit: Weder der Erste Offizier noch die Crew durchsuchen deine Tresore oder sprechen 1Password direkt an.
+Es stellt keine Agenten-Aktionen bereit, und weder der Erste Offizier noch die Crew sprechen 1Password je direkt an.
+Die Crew kann Namen von Einträgen in den Tresoren durchsuchen, die du [dafür freigibst](/de/secrets/#let-the-crew-find-1password-items); vorher wird kein Tresor durchsucht.
 
 Dein eigenes Konto wird noch nicht angeboten: Die Einstellungen lassen diese Wahl aus, bis 1Password ein Feld über eine stabile ID benennen kann, ohne seinen Wert zu lesen, auch auf einem Mac. Verwende vorerst ein Service-Konto.
 

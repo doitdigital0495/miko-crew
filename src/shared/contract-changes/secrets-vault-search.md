@@ -1,0 +1,3 @@
+Adds the crew's search of the 1Password vaults the person shared: the Secrets view carries `crewVaults`, the service account's vaults and the ones chosen, `miko:secrets:action` takes `crew-vaults` to save the choice under the same fresh confirmation as other signed secret settings, and `miko:work:secret-use` takes `find` and `item`, answering item names or one item's field references, never a value.
+A use whose 1Password read failed carries `reason: "onepassword-gone"`, `"onepassword-limit"` or `"onepassword-unreachable"`.
+An older view is sent no `crewVaults`, a computer without the change hears `unavailable` with no reason, and a computer whose home lacks the change answers that it cannot search for the task.
