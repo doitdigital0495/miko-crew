@@ -3663,6 +3663,10 @@
     <string name="integrationsOnePasswordConnect">1Password を接続</string>
     <string name="integrationsOnePasswordConnectAccount">自分のアカウントをリンク</string>
     <string name="integrationsOnePasswordConnecting">接続中…</string>
+    <string name="integrationsOnePasswordCrewVaults">乗組員がアイテムを検索できる保管庫</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">乗組員に見えるのはアイテム名とフィールド名だけで、値は見えません。名前はタスクの会話で AI モデルに送られます。使用するたびに確認します。</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">保管庫の選択を保存</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">保存するまで何も共有されません。</string>
     <string name="integrationsOnePasswordDeferred">自分のアカウントのリンクは、1Password が値を読み取らずに安定した ID でフィールドを指定できるようになるまで利用できません。当面はサービスアカウントを使用してください。</string>
     <string name="integrationsOnePasswordDisconnect">接続解除</string>
     <string name="integrationsOnePasswordMode">1Password のリンク方法</string>
@@ -7152,6 +7156,7 @@
         <item quantity="other">この読み取りを、%1$s 分間または %2$s 回のうち、先に終わるほうまで許可します。</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Miko Crew に表示されたプログラムに、このタスクが終わるまでこれらのシークレットの使用を許可します。</string>
+    <string name="secretsApprovalFromOnePassword">1Password より: 保管庫 %3$s、アイテム %2$s、フィールド %1$s</string>
     <string name="secretsApprovalGoesIn">渡し先</string>
     <string name="secretsApprovalGone">このリクエストはもう待機していません。現在の結果はシークレットで確認してください。</string>
     <string name="secretsApprovalKeepMany">受け取った側はそれらを保持できます。</string>
@@ -7427,6 +7432,10 @@
     <string name="secretsStopSharingBody">Miko Crew はこの 1Password 項目をクルーと共有しなくなります。項目は 1Password に残ります。</string>
     <string name="secretsStopSharingTitle">%1$s の共有を停止しますか？</string>
     <string name="secretsStoppedSharing">1Password からの共有を停止しました。</string>
+    <string name="secretsVaultsConfirm">これらの 1Password 保管庫のアイテムを乗組員が検索できるようにします: %1$s。使用するたびに確認します。</string>
+    <string name="secretsVaultsConfirmNone">乗組員が 1Password 保管庫のアイテムを検索できないようにします。</string>
+    <string name="secretsVaultsSaved">保存しました。乗組員はチェックした保管庫のアイテムを検索できます。</string>
+    <string name="secretsVaultsUnchanged">何も変更されていません。確認に失敗したか、判断中に設定が変わりました。</string>
     <string name="secretsWaitingBody">%1$sでシステムが開いた確認画面に応答してください。遅くとも5分後に依頼のカードが戻ります。Linuxでは確認画面も閉じます。</string>
     <string name="secretsWaitingTitle">%1$sでパスワードの入力を待っています</string>
     <string name="secretsWindowAdded">%1$s がシークレットに %2$s を追加しました。</string>

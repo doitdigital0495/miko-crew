@@ -3879,6 +3879,10 @@
     <string name="integrationsOnePasswordConnect">Conectar 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Vincular mi cuenta</string>
     <string name="integrationsOnePasswordConnecting">Conectando…</string>
+    <string name="integrationsOnePasswordCrewVaults">La tripulación puede encontrar elementos en estas cajas fuertes</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">La tripulación ve los nombres de elementos y campos, nunca los valores, y los nombres llegan al modelo de IA en las conversaciones de las tareas. Cada uso te sigue pidiendo permiso.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Guardar la selección de cajas fuertes</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">No se comparte nada hasta que guardes.</string>
     <string name="integrationsOnePasswordDeferred">Vincular tu propia cuenta espera a que 1Password pueda nombrar un campo con un ID estable sin leer su valor. Usa una cuenta de servicio por ahora.</string>
     <string name="integrationsOnePasswordDisconnect">Desconectar</string>
     <string name="integrationsOnePasswordMode">Vincular 1Password con</string>
@@ -7618,6 +7622,7 @@
         <item quantity="other">Permitir esta lectura exacta durante %1$s minutos o %2$s usos, lo que termine primero.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Permite que el programa que muestra Miko Crew use estos secretos durante el resto de su tarea.</string>
+    <string name="secretsApprovalFromOnePassword">de 1Password: caja fuerte %3$s, elemento %2$s, campo %1$s</string>
     <string name="secretsApprovalGoesIn">entra como</string>
     <string name="secretsApprovalGone">Esta solicitud ya no está esperando. Consulta su resultado actual en Secretos.</string>
     <string name="secretsApprovalKeepMany">Lo que los recibe puede quedárselos.</string>
@@ -7915,6 +7920,10 @@
     <string name="secretsStopSharingBody">Miko Crew dejará de compartir este elemento de 1Password con tu equipo. El elemento permanece en 1Password.</string>
     <string name="secretsStopSharingTitle">¿Dejar de compartir %1$s?</string>
     <string name="secretsStoppedSharing">Se dejó de compartir desde 1Password.</string>
+    <string name="secretsVaultsConfirm">Permitir que la tripulación encuentre elementos en estas cajas fuertes de 1Password: %1$s. Cada uso te sigue pidiendo permiso.</string>
+    <string name="secretsVaultsConfirmNone">Impedir que la tripulación encuentre elementos en tus cajas fuertes de 1Password.</string>
+    <string name="secretsVaultsSaved">Guardado. La tripulación puede encontrar elementos en las cajas fuertes marcadas.</string>
+    <string name="secretsVaultsUnchanged">No ha cambiado nada. La confirmación falló o el ajuste cambió mientras decidías.</string>
     <string name="secretsWaitingBody">Responde al aviso que tu sistema abrió en %1$s. Como máximo a los 5 minutos vuelve la tarjeta de la solicitud. En Linux, además, el aviso se cierra.</string>
     <string name="secretsWaitingTitle">Esperando tu contraseña en %1$s</string>
     <string name="secretsWindowAdded">%1$s añadió %2$s a Secretos.</string>

@@ -134,6 +134,8 @@ export type IntegrationsServiceOptions = {
    * reads it, so its card is drawn again (`IntegrationAsks.redrawQuestions`).
    */
   ruleChanged?: () => void;
+  /** A connection was paused or resumed, once saved. */
+  pausedChanged?: (id: string) => void;
 };
 
 /** What the one check reads of the crew's mode for a task's write (`IntegrationsServiceOptions.crew`). */

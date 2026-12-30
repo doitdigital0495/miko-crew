@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "1Password 연결";
 "integrationsOnePasswordConnectAccount" = "내 계정 연결";
 "integrationsOnePasswordConnecting" = "연결 중…";
+"integrationsOnePasswordCrewVaults" = "선원들이 항목을 찾을 수 있는 보관함";
+"integrationsOnePasswordCrewVaultsNote" = "선원들은 항목과 필드의 이름만 보고 값은 보지 못하며, 이름은 작업 대화에서 AI 모델에 전달됩니다. 사용할 때마다 계속 묻습니다.";
+"integrationsOnePasswordCrewVaultsSave" = "보관함 선택 저장";
+"integrationsOnePasswordCrewVaultsUnsaved" = "저장하기 전에는 아무것도 공유되지 않습니다.";
 "integrationsOnePasswordDeferred" = "본인 계정 연결은 1Password가 값을 읽지 않고 안정적인 ID로 필드를 지정할 수 있게 될 때까지 제공되지 않습니다. 당분간 서비스 계정을 사용하세요.";
 "integrationsOnePasswordDisconnect" = "연결 해제";
 "integrationsOnePasswordMode" = "1Password 연결 방식";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "이 컴퓨터는 본인인지 확인할 수 없어요. %1$@에서 허용하세요.";
 "secretsApprovalConfirmOnce" = "Miko Crew에 표시된 비밀 정보 사용을 그대로 한 번 허용해요.";
 "secretsApprovalConfirmTask" = "Miko Crew에 표시된 프로그램이 작업이 끝날 때까지 이 비밀 정보를 쓰도록 허용합니다.";
+"secretsApprovalFromOnePassword" = "1Password에서: 보관함 %3$@, 항목 %2$@, 필드 %1$@";
 "secretsApprovalGoesIn" = "전달 위치";
 "secretsApprovalGone" = "이 요청은 더 이상 기다리지 않아요. 현재 결과는 비밀 정보에서 확인하세요.";
 "secretsApprovalKeepMany" = "받는 쪽은 그것들을 보관할 수 있어요.";
@@ -6692,6 +6697,10 @@
 "secretsStopSharingBody" = "Miko Crew는 이 1Password 항목을 크루와 더 이상 공유하지 않습니다. 항목은 1Password에 그대로 유지됩니다.";
 "secretsStopSharingTitle" = "%1$@ 공유를 중지할까요?";
 "secretsStoppedSharing" = "1Password 공유가 중지되었습니다.";
+"secretsVaultsConfirm" = "선원들이 다음 1Password 보관함의 항목을 찾을 수 있게 합니다: %1$@. 사용할 때마다 계속 묻습니다.";
+"secretsVaultsConfirmNone" = "선원들이 1Password 보관함의 항목을 찾지 못하게 합니다.";
+"secretsVaultsSaved" = "저장했습니다. 선원들은 선택한 보관함의 항목을 찾을 수 있습니다.";
+"secretsVaultsUnchanged" = "변경된 것이 없습니다. 확인에 실패했거나, 결정하는 동안 설정이 바뀌었습니다.";
 "secretsWaitingBody" = "%1$@에서 시스템이 연 확인 창에 응답하세요. 늦어도 5분 뒤에는 요청 카드가 다시 나타나요. Linux에서는 확인 창도 닫혀요.";
 "secretsWaitingTitle" = "%1$@에서 암호를 기다리는 중";
 "secretsWindowAdded" = "%1$@에서 비밀 정보에 %2$@을(를) 추가했습니다.";

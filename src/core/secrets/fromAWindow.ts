@@ -88,6 +88,7 @@ export function acceptsWindowAction(
     case "always-off":
     case "allow-always":
     case "stop-allow-always":
+    case "crew-vaults":
       return askingViewLists(SIGNED_SECRET_REMOVALS);
     default:
       return true;

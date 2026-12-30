@@ -3987,6 +3987,10 @@
     <string name="integrationsOnePasswordConnect">Подключить 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Связать мою учётную запись</string>
     <string name="integrationsOnePasswordConnecting">Подключение…</string>
+    <string name="integrationsOnePasswordCrewVaults">Экипаж может находить записи в этих сейфах</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">Экипаж видит названия записей и полей, но не значения, и названия попадают в модель ИИ в беседах по задачам. Перед каждым использованием вас всё равно спросят.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Сохранить выбор сейфов</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Пока вы не сохраните, ничего не открыто.</string>
     <string name="integrationsOnePasswordDeferred">Привязка собственной учётной записи станет доступна, когда 1Password сможет указывать поле по стабильному ID, не читая его значение. Пока используйте сервисную учётную запись.</string>
     <string name="integrationsOnePasswordDisconnect">Отключить</string>
     <string name="integrationsOnePasswordMode">Связать 1Password через</string>
@@ -7851,6 +7855,7 @@
         <item quantity="other">Разрешить именно это чтение на %1$s мин или %2$s использования — что закончится раньше.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Разрешить показанной в Miko Crew программе использовать эти секреты до конца её задачи.</string>
+    <string name="secretsApprovalFromOnePassword">из 1Password: сейф %3$s, запись %2$s, поле %1$s</string>
     <string name="secretsApprovalGoesIn">передаётся как</string>
     <string name="secretsApprovalGone">Этот запрос больше не ждёт. Проверьте его текущий результат в Секретах.</string>
     <string name="secretsApprovalKeepMany">Получатель может их сохранить.</string>
@@ -8159,6 +8164,10 @@
     <string name="secretsStopSharingBody">Miko Crew перестанет передавать этот элемент 1Password вашей команде. Сам элемент останется в 1Password.</string>
     <string name="secretsStopSharingTitle">Прекратить доступ к %1$s?</string>
     <string name="secretsStoppedSharing">Доступ из 1Password прекращён.</string>
+    <string name="secretsVaultsConfirm">Разрешить экипажу находить записи в этих сейфах 1Password: %1$s. Перед каждым использованием вас всё равно спросят.</string>
+    <string name="secretsVaultsConfirmNone">Запретить экипажу находить записи в ваших сейфах 1Password.</string>
+    <string name="secretsVaultsSaved">Сохранено. Экипаж может находить записи в отмеченных сейфах.</string>
+    <string name="secretsVaultsUnchanged">Ничего не изменилось. Подтверждение не прошло, или настройка изменилась, пока вы принимали решение.</string>
     <string name="secretsWaitingBody">Ответьте на запрос, который система открыла на компьютере «%1$s». Не позднее чем через 5 минут вернётся карточка запроса. В Linux запрос при этом закрывается.</string>
     <string name="secretsWaitingTitle">Ожидается ваш пароль на компьютере «%1$s»</string>
     <string name="secretsWindowAdded">Компьютер %1$s добавил %2$s в Секреты.</string>

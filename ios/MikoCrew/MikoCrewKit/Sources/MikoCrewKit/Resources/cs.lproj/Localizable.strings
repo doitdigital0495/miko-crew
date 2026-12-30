@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Připojit 1Password";
 "integrationsOnePasswordConnectAccount" = "Propojit můj účet";
 "integrationsOnePasswordConnecting" = "Připojování…";
+"integrationsOnePasswordCrewVaults" = "Posádka smí vyhledávat položky v těchto trezorech";
+"integrationsOnePasswordCrewVaultsNote" = "Posádka vidí názvy položek a polí, nikdy hodnoty, a názvy se dostanou k modelu AI v konverzacích k úkolům. Každé použití se vás stále zeptá.";
+"integrationsOnePasswordCrewVaultsSave" = "Uložit výběr trezorů";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Dokud neuložíte, nic se nesdílí.";
 "integrationsOnePasswordDeferred" = "Propojení vlastního účtu počká, dokud 1Password neumí pojmenovat pole stabilním ID bez čtení jeho hodnoty. Zatím použijte servisní účet.";
 "integrationsOnePasswordDisconnect" = "Odpojit";
 "integrationsOnePasswordMode" = "Propojit 1Password přes";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Tento počítač nemůže ověřit vaši totožnost, a proto to povolte ze zařízení %1$@.";
 "secretsApprovalConfirmOnce" = "Jednou povolit přesně to použití Tajných údajů, které zobrazuje aplikace Miko Crew.";
 "secretsApprovalConfirmTask" = "Povolit programu, který zobrazuje aplikace Miko Crew, používat tyto tajné údaje po zbytek jeho úkolu.";
+"secretsApprovalFromOnePassword" = "z 1Password: trezor %3$@, položka %2$@, pole %1$@";
 "secretsApprovalGoesIn" = "předá se jako";
 "secretsApprovalGone" = "Tento požadavek už nečeká. Jeho aktuální výsledek najdete v Tajných údajích.";
 "secretsApprovalKeepMany" = "Co je přijme, si je může ponechat.";
@@ -6692,6 +6697,10 @@
 "secretsStopSharingBody" = "Aplikace Miko Crew přestane tuto položku 1Password sdílet s vaší posádkou. Položka v 1Password zůstane.";
 "secretsStopSharingTitle" = "Ukončit sdílení %1$@?";
 "secretsStoppedSharing" = "Sdílení z 1Password bylo ukončeno.";
+"secretsVaultsConfirm" = "Dovolit posádce vyhledávat položky v těchto trezorech 1Password: %1$@. Každé použití se vás stále zeptá.";
+"secretsVaultsConfirmNone" = "Zakázat posádce vyhledávat položky ve vašich trezorech 1Password.";
+"secretsVaultsSaved" = "Uloženo. Posádka může vyhledávat položky v zaškrtnutých trezorech.";
+"secretsVaultsUnchanged" = "Nic se nezměnilo. Potvrzení se nezdařilo, nebo se nastavení změnilo, zatímco jste se rozhodovali.";
 "secretsWaitingBody" = "Odpovězte na výzvu, kterou váš systém otevřel na počítači %1$@. Nejpozději za 5 minut se karta požadavku vrátí. V Linuxu se výzva také zavře.";
 "secretsWaitingTitle" = "Čeká se na vaše heslo na počítači %1$@";
 "secretsWindowAdded" = "Počítač %1$@ přidal %2$@ do Tajných údajů.";

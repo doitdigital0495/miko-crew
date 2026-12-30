@@ -12,6 +12,7 @@ import {
   type OnePasswordFieldValue,
   type OnePasswordItemFields,
   type OnePasswordItemSummary,
+  OnePasswordRateLimited,
   type OnePasswordVault,
   parseSecretReference,
 } from "./client";
@@ -210,6 +211,8 @@ export function onePasswordIntegration(options: {
    * `waitId` names the use, since a failed broker run carries no reason of its own.
    */
   const timedOut = new Set<string>();
+  /** Broker runs that ended on 1Password's request limit, by `waitId`. */
+  const limited = new Set<string>();
   /** Calls waiting on the prompt: Disconnect ends each at once, since a native wait never settles on abort. */
   const inflight = new Set<() => void>();
   function withPromptLimit<T>(
@@ -306,7 +309,12 @@ export function onePasswordIntegration(options: {
                 signal,
               );
             };
-            return desktop ? withPromptLimit(parsed.waitId, call) : call();
+            const run = desktop ? withPromptLimit(parsed.waitId, call) : call();
+            return Promise.resolve(run).catch((error: unknown) => {
+              if (error instanceof OnePasswordRateLimited && parsed.waitId)
+                limited.add(parsed.waitId);
+              throw error;
+            });
           },
         };
       },
@@ -328,6 +336,7 @@ export function onePasswordIntegration(options: {
       input: { ...op, waitId },
     });
     if (timedOut.delete(waitId)) throw new PromptTimedOut();
+    if (limited.delete(waitId)) throw new LinkedSecretUnavailable("onepassword-limit", computer());
     if (used.state !== "completed") {
       throw new Error(
         mode === "desktop"
@@ -502,8 +511,10 @@ export function onePasswordIntegration(options: {
           "Read linked 1Password credential for an approved run",
           record.mode,
         );
-        if (!result || !Buffer.isBuffer(result.value) || result.value.length === 0)
-          return undefined;
+        if (!result || !Buffer.isBuffer(result.value) || result.value.length === 0) {
+          if (disconnecting || epoch !== startEpoch) return undefined;
+          throw new LinkedSecretUnavailable("onepassword-gone", computer());
+        }
         if (disconnecting || epoch !== startEpoch) {
           result.value.fill(0);
           return undefined;
@@ -511,14 +522,49 @@ export function onePasswordIntegration(options: {
         health = "ok";
         return result;
       } catch (error) {
-        // The use ends unavailable and the crew is told where 1Password waits.
-        if (error instanceof PromptTimedOut) {
-          throw new LinkedSecretUnavailable("onepassword-prompt", computer());
-        }
-        return undefined;
+        // A disconnect ends the read with nothing to report.
+        if (disconnecting || epoch !== startEpoch) return undefined;
+        // The use ends unavailable and the crew is told why, and where 1Password waits.
+        throw unavailable(error);
       }
     },
+    browse: {
+      connection: () => {
+        const record = activeRecord();
+        return record?.mode === "service-account" && !options.isPaused?.()
+          ? options.connectionRef()
+          : undefined;
+      },
+      vaults: () => activeRecord()?.vaults ?? [],
+      items: (vaultId) =>
+        listItems(vaultId).catch((error: unknown) => {
+          throw unavailable(error);
+        }),
+      async fields(vaultId, itemId) {
+        try {
+          return (await getItemFields(vaultId, itemId)).fields;
+        } catch (error) {
+          // The item list answering means 1Password was reached and the item is not there.
+          const reached = await listItems(vaultId).then(
+            () => true,
+            () => false,
+          );
+          if (reached && !(error instanceof LinkedSecretUnavailable))
+            throw new LinkedSecretUnavailable("onepassword-gone", computer());
+          throw unavailable(error);
+        }
+      },
+    },
   };
+
+  /** A failed read, as the typed reason the crew is told. */
+  function unavailable(error: unknown): LinkedSecretUnavailable {
+    if (error instanceof LinkedSecretUnavailable) return error;
+    // A prompt nobody answered, which only an own account has.
+    if (error instanceof PromptTimedOut)
+      return new LinkedSecretUnavailable("onepassword-prompt", computer());
+    return new LinkedSecretUnavailable("onepassword-unreachable", computer());
+  }
 
   async function listVaults(): Promise<OnePasswordVault[]> {
     assertNotPaused();

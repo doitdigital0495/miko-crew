@@ -17,12 +17,14 @@ import {
   type UseReceipt,
   validInjection,
 } from "../secrets/requests";
+import type { VaultFind } from "../secrets/vaultSearch";
 import type { AxiCommand, TaskAxiCli } from "./cli";
 import type { ChannelReply } from "./protocol";
 
 export type SecretsOp =
   | "secrets.list"
   | "secrets.show"
+  | "secrets.find"
   | "secrets.check"
   | "secrets.inject"
   | "secrets.status"
@@ -37,6 +39,8 @@ export type SecretsAnswer = {
   receipt?: InjectAnswer;
   /** The crew's pre-check: the failed check, or the checked run and its saved decision. */
   check?: UseCheck;
+  /** A search of the shared 1Password vaults: item names, or one item's field references; never a value. */
+  find?: VaultFind;
   /** An ask to keep secrets: waiting, kept with references, not kept, unavailable (its help beside it), or withdrawn. */
   ask?:
     | Exclude<SecretAskAnswer, { state: "unavailable" }>
@@ -122,6 +126,25 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
     run: async (args, connection) => {
       if (args.positional.length !== 1 || !args.positional[0]) invalid();
       return call(connection, "show", "secrets.show", { ref: args.positional[0] });
+    },
+  },
+  find: {
+    // i18n-exempt: served to the asking agent, which reads English
+    usage: "find <words...> | find --item <item>",
+    // i18n-exempt: served to the asking agent, which reads English
+    description:
+      "Search the 1Password vaults the captain shared with the crew, by item name, vault and kind; --item lists one found item's fields with the reference each is used by. Names only, never a value. Asks no one; using a found field still asks. 1Password limits reads per day, so search when the work needs a secret, not repeatedly.",
+    flags: { "--item": "value" },
+    run: async (args, connection) => {
+      const item = args.flags["--item"];
+      const words = args.positional.join(" ").trim();
+      if (item === undefined ? !words : words || !item) invalid();
+      return call(
+        connection,
+        "find",
+        "secrets.find",
+        item === undefined ? { words } : { item: String(item) },
+      );
     },
   },
   check: {

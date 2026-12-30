@@ -3663,6 +3663,10 @@
     <string name="integrationsOnePasswordConnect">Kết nối 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Liên kết tài khoản của tôi</string>
     <string name="integrationsOnePasswordConnecting">Đang kết nối…</string>
+    <string name="integrationsOnePasswordCrewVaults">Thủy thủ đoàn được tìm mục trong các kho này</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">Thủy thủ đoàn thấy tên mục và trường, không bao giờ thấy giá trị, và các tên đó được gửi tới mô hình AI trong hội thoại của tác vụ. Mỗi lần dùng vẫn hỏi bạn.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Lưu lựa chọn kho</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Chưa chia sẻ gì cho đến khi bạn lưu.</string>
     <string name="integrationsOnePasswordDeferred">Việc liên kết tài khoản của riêng bạn chờ đến khi 1Password có thể gọi tên một trường bằng ID ổn định mà không đọc giá trị của nó. Hiện hãy dùng tài khoản dịch vụ.</string>
     <string name="integrationsOnePasswordDisconnect">Ngắt kết nối</string>
     <string name="integrationsOnePasswordMode">Liên kết 1Password bằng</string>
@@ -7152,6 +7156,7 @@
         <item quantity="other">Cho phép đúng lần đọc này trong %1$s phút hoặc tối đa %2$s lần dùng, tùy điều kiện nào đến trước.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Cho phép chương trình hiển thị trong Miko Crew dùng các bí mật này trong phần còn lại của tác vụ.</string>
+    <string name="secretsApprovalFromOnePassword">từ 1Password: kho %3$s, mục %2$s, trường %1$s</string>
     <string name="secretsApprovalGoesIn">được truyền vào dưới tên</string>
     <string name="secretsApprovalGone">Yêu cầu này không còn chờ nữa. Hãy xem kết quả hiện tại trong mục Bí mật.</string>
     <string name="secretsApprovalKeepMany">Bên nhận chúng có thể lưu giữ lại.</string>
@@ -7427,6 +7432,10 @@
     <string name="secretsStopSharingBody">Miko Crew sẽ ngừng chia sẻ mục 1Password này với đội của bạn. Mục này vẫn ở nguyên trong 1Password.</string>
     <string name="secretsStopSharingTitle">Ngừng chia sẻ %1$s?</string>
     <string name="secretsStoppedSharing">Đã ngừng chia sẻ từ 1Password.</string>
+    <string name="secretsVaultsConfirm">Cho phép thủy thủ đoàn tìm mục trong các kho 1Password này: %1$s. Mỗi lần dùng vẫn hỏi bạn.</string>
+    <string name="secretsVaultsConfirmNone">Không cho thủy thủ đoàn tìm mục trong các kho 1Password của bạn.</string>
+    <string name="secretsVaultsSaved">Đã lưu. Thủy thủ đoàn có thể tìm mục trong các kho bạn đã đánh dấu.</string>
+    <string name="secretsVaultsUnchanged">Không có gì thay đổi. Xác nhận không thành công, hoặc cài đặt đã đổi trong lúc bạn đang quyết định.</string>
     <string name="secretsWaitingBody">Trả lời hộp thoại mà hệ thống đã mở trên %1$s. Sau tối đa 5 phút, thẻ của yêu cầu sẽ quay lại. Trên Linux, hộp thoại cũng đóng lại.</string>
     <string name="secretsWaitingTitle">Đang chờ mật khẩu của bạn trên %1$s</string>
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>

@@ -122,6 +122,7 @@ import { copiesOf } from "./secretGiveCopies";
 import { changeAlwaysAllowed, grantsReadOnly, grantsView } from "./settingsGrants";
 import { type SealHost, SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities } from "./settingsUseView";
+import { changeCrewVaults, crewVaultsView } from "./settingsVaults";
 import { SecretUseOffers } from "./useOffers";
 import type { VaultEntry } from "./vault";
 
@@ -843,6 +844,11 @@ export class SecretsSettings {
       ...((this.onepasswordCheck ?? this.options.onepasswordConnected)?.()
         ? { onepasswordConnected: true }
         : {}),
+      ...crewVaultsView(
+        this.linkedSources.get("onepassword")?.browse,
+        authority,
+        grantsReadOnly(authority, allows, removalMac),
+      ),
     };
     // Recovery can replace the owner; other changes can invalidate its snapshot
     // while native status or metadata is being read.
@@ -1106,6 +1112,7 @@ export class SecretsSettings {
       if (fromAnotherWindow() && action.proof && !askingViewLists(SIGNED_SECRET_REMOVALS))
         return this.view();
       await this.offers.decide(action.pass, "settings", action.proof);
+      await this.recheckWaiting();
       return this.view();
     }
     const remote = askingView();
@@ -1114,6 +1121,7 @@ export class SecretsSettings {
       action.kind === "forget-device" ||
       action.kind === "allow-always" ||
       action.kind === "stop-allow-always" ||
+      action.kind === "crew-vaults" ||
       action.kind === "always-off";
     if (remote && !acceptsWindowAction(action.kind, remote, this.options, !!ask)) {
       this.message = this.onlyThere();
@@ -1337,6 +1345,15 @@ export class SecretsSettings {
           this.options.grantChoices?.(),
           action,
         );
+        break;
+      case "crew-vaults":
+        this.message = await changeCrewVaults(
+          owner,
+          this.authorityChanges,
+          this.linkedSources.get("onepassword")?.browse,
+          action.vaults,
+        );
+        await this.recheckWaiting();
         break;
       case "always-on":
         await this.alwaysOn(owner, action.ref, true);
@@ -1594,6 +1611,8 @@ export class SecretsSettings {
           : answer;
       },
       status: async (request: string) => (await this.ready())?.requests.status(request),
+      find: async (input) =>
+        (await this.ready())?.protected.vaultSearch.find(input) ?? { problem: "off" },
       ask: (input: SecretAskInput) => this.askToKeep(context.task, input),
       cancelAsk: (id: string) => this.cancelAsk(context.task, id),
       askStatus: (id: string) => this.asks.askStatus(context.task, id),
@@ -1607,6 +1626,11 @@ export class SecretsSettings {
         return owner?.requests.cancel(request);
       },
     };
+  }
+
+  /** Ends waiting uses of a field no longer shared: a vault unticked, or 1Password paused or disconnected. */
+  async recheckWaiting(): Promise<void> {
+    await this.owner?.requests.recheckWaiting();
   }
 
   elsewhere(

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import type { SecretUseFailure } from "@shared/secretUseFailure";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
+import type { LinkedUnavailableReason } from "./linkedSource";
 import {
   type CopiedSlot,
   keepsHostVariable,
@@ -51,12 +52,12 @@ export type UseReceipt = {
   exitCode?: number;
   filesRemoved?: number;
   reason?: UseRefused["refused"] | UsePromptReason;
-  /** The computer a `onepassword-prompt` reason waits on; never part of the Settings view. */
+  /** The computer a `onepassword-*` reason names; never part of the Settings view. */
   where?: string;
   failure?: UseFailure;
 };
-/** A use that ended unavailable because 1Password's own prompt got no answer in the request lifetime. */
-export type UsePromptReason = "onepassword-prompt";
+/** A use that ended unavailable for a reason its linked source gave (`LinkedSecretUnavailable`). */
+export type UsePromptReason = LinkedUnavailableReason;
 
 /** Why a protected run failed (`secretUseFailureSchema`): a value of a closed list, never output text. */
 export type UseFailure = SecretUseFailure;
@@ -642,6 +643,12 @@ export class SecretRequests {
     return this.paused ? Promise.resolve(false) : this.track(this.recheckNow(request));
   }
 
+  /** Rechecks each waiting use, after a change to what one may read. */
+  async recheckWaiting(): Promise<void> {
+    for (const receipt of this.receipts())
+      if (receipt.state === "waiting") await this.recheck(receipt.request);
+  }
+
   private async recheckNow(request: string): Promise<boolean> {
     const kept = this.requests.get(request);
     if (!kept?.prepared || this.view(kept).state !== "waiting") return false;
@@ -917,6 +924,8 @@ function controlVariable(name: string): boolean {
 /** Closed command facade. Context is for organization only, never authority. */
 export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" | "cancel"> & {
   inject: (input: Injection) => Promise<InjectAnswer>;
+  /** Searches the 1Password vaults shared with the crew (docs/secrets.md, "The crew's vault search"). */
+  find?: (input: { words: string } | { item: string }) => Promise<VaultFind>;
   /** A lazy native owner may need to read its durable receipts before answering. */
   status: (request: string) => UseReceipt | undefined | Promise<UseReceipt | undefined>;
   /**
@@ -941,3 +950,4 @@ export { SECRETS_COMMAND } from "./commandWords";
 
 import type { SecretBringCommand } from "./bring";
 import type { SecretGiveCommand } from "./give";
+import type { VaultFind } from "./vaultSearch";

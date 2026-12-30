@@ -37,6 +37,9 @@ export type OnePasswordFieldValue = {
   itemUpdatedAt?: number;
 };
 
+/** The account's request limit is used up until 1Password lets it read again. */
+export class OnePasswordRateLimited extends Error {}
+
 /**
  * `signal` aborts when the caller stopped waiting: a call that was held up (1Password's
  * own prompt) starts no further SDK call once it is aborted and drops what it read.
@@ -101,6 +104,8 @@ export function parseSecretReference(input: string): ParsedSecretReference | und
 /** Shape of the JSON file read by `standInOnePasswordClient` in unpackaged E2E runs. */
 export type StandInOnePasswordData = {
   token: string;
+  /** Every item and field call fails as the service would: its limit used up, or not reached. */
+  fail?: "limit" | "unreachable";
   /**
    * The own-account sign-in: calls made with this account name read the same
    * vaults. `prompt: "hang"` never answers, like a 1Password prompt nobody
@@ -158,6 +163,14 @@ export function standInOnePasswordClient(
     if (mode === "desktop" && data.desktop?.prompt === "hang") await new Promise<never>(() => {});
     return data;
   };
+  const read = async (token: Buffer): Promise<StandInOnePasswordData> => {
+    const data = await prompt(token);
+    // i18n-exempt: stand-in errors, which the integration turns into a typed reason
+    if (data.fail === "limit") throw new OnePasswordRateLimited("1Password rate limit exceeded.");
+    // i18n-exempt: as above
+    if (data.fail === "unreachable") throw new Error("1Password could not be reached.");
+    return data;
+  };
 
   return {
     async listVaults(token) {
@@ -165,7 +178,7 @@ export function standInOnePasswordClient(
       return data.vaults.map(({ id, name }) => ({ id, name }));
     },
     async listItems(token, vaultId) {
-      const data = await prompt(token);
+      const data = await read(token);
       const vault = data.vaults.find((v) => v.id === vaultId);
       if (!vault) throw new Error("1Password vault not found.");
       return vault.items.map(({ id, title, category, updatedAt }) => ({
@@ -176,7 +189,7 @@ export function standInOnePasswordClient(
       }));
     },
     async getItemFields(token, vaultId, itemId) {
-      const data = await prompt(token);
+      const data = await read(token);
       const vault = data.vaults.find((v) => v.id === vaultId);
       const item = vault?.items.find((i) => i.id === itemId);
       if (!vault || !item) throw new Error("1Password item not found.");
@@ -196,7 +209,7 @@ export function standInOnePasswordClient(
       };
     },
     async readFieldValue(token, vaultId, itemId, fieldId, sectionId) {
-      const data = await prompt(token);
+      const data = await read(token);
       const vault = data.vaults.find((v) => v.id === vaultId);
       const item = vault?.items.find((i) => i.id === itemId);
       const field = item?.fields.find(

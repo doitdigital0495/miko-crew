@@ -4203,6 +4203,10 @@
     <string name="integrationsOnePasswordConnect">ربط 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">ربط حسابي</string>
     <string name="integrationsOnePasswordConnecting">جارٍ الاتصال…</string>
+    <string name="integrationsOnePasswordCrewVaults">يمكن للطاقم العثور على العناصر في هذه الخزائن</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">يرى الطاقم أسماء العناصر والحقول، لا القيم مطلقًا، وتصل الأسماء إلى نموذج الذكاء الاصطناعي في محادثات المهام. كل استخدام ما زال يطلب إذنك.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">حفظ اختيار الخزائن</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">لا تتم مشاركة أي شيء حتى تحفظ.</string>
     <string name="integrationsOnePasswordDeferred">ينتظر ربط حسابك الخاص حتى يتمكن 1Password من تسمية حقل بمعرّف ثابت دون قراءة قيمته. استخدم حساب خدمة في الوقت الحالي.</string>
     <string name="integrationsOnePasswordDisconnect">قطع الاتصال</string>
     <string name="integrationsOnePasswordMode">ربط 1Password باستخدام</string>
@@ -8317,6 +8321,7 @@
         <item quantity="other">السماح بهذه القراءة نفسها لمدة %1$s دقائق أو %2$s استخدام، أيهما ينتهي أولًا.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">السماح للبرنامج المعروض في Miko Crew باستخدام هذه الأسرار طوال ما تبقى من مهمته.</string>
+    <string name="secretsApprovalFromOnePassword">من 1Password: الخزينة %3$s، العنصر %2$s، الحقل %1$s</string>
     <string name="secretsApprovalGoesIn">يدخل باسم</string>
     <string name="secretsApprovalGone">لم يعد هذا الطلب ينتظر. تحقّق من نتيجته الحالية في الأسرار.</string>
     <string name="secretsApprovalKeepMany">ما يتلقّاها يمكنه الاحتفاظ بها.</string>
@@ -8647,6 +8652,10 @@
     <string name="secretsStopSharingBody">سيتوقف Miko Crew عن مشاركة عنصر 1Password هذا مع طاقمك. يبقى العنصر في 1Password.</string>
     <string name="secretsStopSharingTitle">إيقاف مشاركة %1$s؟</string>
     <string name="secretsStoppedSharing">تم إيقاف المشاركة من 1Password.</string>
+    <string name="secretsVaultsConfirm">السماح للطاقم بالعثور على العناصر في خزائن 1Password هذه: %1$s. كل استخدام ما زال يطلب إذنك.</string>
+    <string name="secretsVaultsConfirmNone">منع الطاقم من العثور على العناصر في خزائن 1Password.</string>
+    <string name="secretsVaultsSaved">تم الحفظ. يمكن للطاقم العثور على العناصر في الخزائن التي حددتها.</string>
+    <string name="secretsVaultsUnchanged">لم يتغير شيء. فشل التأكيد، أو تغيّر الإعداد أثناء اتخاذ القرار.</string>
     <string name="secretsWaitingBody">أجب عن المطالبة التي فتحها نظامك على %1$s. بعد 5 دقائق على الأكثر تعود بطاقة الطلب. وعلى Linux تُغلق المطالبة أيضًا.</string>
     <string name="secretsWaitingTitle">في انتظار كلمة مرورك على %1$s</string>
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>

@@ -3449,6 +3449,10 @@ public enum PhoneMessages {
     public static func `integrationsOnePasswordConnect`() -> String { PhoneWords.format("integrationsOnePasswordConnect", []) }
     public static func `integrationsOnePasswordConnectAccount`() -> String { PhoneWords.format("integrationsOnePasswordConnectAccount", []) }
     public static func `integrationsOnePasswordConnecting`() -> String { PhoneWords.format("integrationsOnePasswordConnecting", []) }
+    public static func `integrationsOnePasswordCrewVaults`() -> String { PhoneWords.format("integrationsOnePasswordCrewVaults", []) }
+    public static func `integrationsOnePasswordCrewVaultsNote`() -> String { PhoneWords.format("integrationsOnePasswordCrewVaultsNote", []) }
+    public static func `integrationsOnePasswordCrewVaultsSave`() -> String { PhoneWords.format("integrationsOnePasswordCrewVaultsSave", []) }
+    public static func `integrationsOnePasswordCrewVaultsUnsaved`() -> String { PhoneWords.format("integrationsOnePasswordCrewVaultsUnsaved", []) }
     public static func `integrationsOnePasswordDeferred`() -> String { PhoneWords.format("integrationsOnePasswordDeferred", []) }
     public static func `integrationsOnePasswordDisconnect`() -> String { PhoneWords.format("integrationsOnePasswordDisconnect", []) }
     public static func `integrationsOnePasswordMode`() -> String { PhoneWords.format("integrationsOnePasswordMode", []) }
@@ -6688,6 +6692,7 @@ public enum PhoneMessages {
     public static func `secretsApprovalConfirmOnce`() -> String { PhoneWords.format("secretsApprovalConfirmOnce", []) }
     public static func `secretsApprovalConfirmRead`(`minutes`: String, `uses`: Int) -> String { PhoneWords.format("secretsApprovalConfirmRead", [`minutes`, `uses`]) }
     public static func `secretsApprovalConfirmTask`() -> String { PhoneWords.format("secretsApprovalConfirmTask", []) }
+    public static func `secretsApprovalFromOnePassword`(`field`: String, `item`: String, `vault`: String) -> String { PhoneWords.format("secretsApprovalFromOnePassword", [`field`, `item`, `vault`]) }
     public static func `secretsApprovalGoesIn`() -> String { PhoneWords.format("secretsApprovalGoesIn", []) }
     public static func `secretsApprovalGone`() -> String { PhoneWords.format("secretsApprovalGone", []) }
     public static func `secretsApprovalKeepMany`() -> String { PhoneWords.format("secretsApprovalKeepMany", []) }
@@ -6941,6 +6946,10 @@ public enum PhoneMessages {
     public static func `secretsStopSharingBody`() -> String { PhoneWords.format("secretsStopSharingBody", []) }
     public static func `secretsStopSharingTitle`(`name`: String) -> String { PhoneWords.format("secretsStopSharingTitle", [`name`]) }
     public static func `secretsStoppedSharing`() -> String { PhoneWords.format("secretsStoppedSharing", []) }
+    public static func `secretsVaultsConfirm`(`vaults`: String) -> String { PhoneWords.format("secretsVaultsConfirm", [`vaults`]) }
+    public static func `secretsVaultsConfirmNone`() -> String { PhoneWords.format("secretsVaultsConfirmNone", []) }
+    public static func `secretsVaultsSaved`() -> String { PhoneWords.format("secretsVaultsSaved", []) }
+    public static func `secretsVaultsUnchanged`() -> String { PhoneWords.format("secretsVaultsUnchanged", []) }
     public static func `secretsWaitingBody`(`computer`: String) -> String { PhoneWords.format("secretsWaitingBody", [`computer`]) }
     public static func `secretsWaitingTitle`(`computer`: String) -> String { PhoneWords.format("secretsWaitingTitle", [`computer`]) }
     public static func `secretsWindowAdded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowAdded", [`computer`, `secret`]) }
@@ -14664,6 +14673,10 @@ extension PhoneWords {
         "integrationsOnePasswordConnect": [],
         "integrationsOnePasswordConnectAccount": [],
         "integrationsOnePasswordConnecting": [],
+        "integrationsOnePasswordCrewVaults": [],
+        "integrationsOnePasswordCrewVaultsNote": [],
+        "integrationsOnePasswordCrewVaultsSave": [],
+        "integrationsOnePasswordCrewVaultsUnsaved": [],
         "integrationsOnePasswordDeferred": [],
         "integrationsOnePasswordDisconnect": [],
         "integrationsOnePasswordMode": [],
@@ -17903,6 +17916,7 @@ extension PhoneWords {
         "secretsApprovalConfirmOnce": [],
         "secretsApprovalConfirmRead": ["minutes", "uses"],
         "secretsApprovalConfirmTask": [],
+        "secretsApprovalFromOnePassword": ["field", "item", "vault"],
         "secretsApprovalGoesIn": [],
         "secretsApprovalGone": [],
         "secretsApprovalKeepMany": [],
@@ -18156,6 +18170,10 @@ extension PhoneWords {
         "secretsStopSharingBody": [],
         "secretsStopSharingTitle": ["name"],
         "secretsStoppedSharing": [],
+        "secretsVaultsConfirm": ["vaults"],
+        "secretsVaultsConfirmNone": [],
+        "secretsVaultsSaved": [],
+        "secretsVaultsUnchanged": [],
         "secretsWaitingBody": ["computer"],
         "secretsWaitingTitle": ["computer"],
         "secretsWindowAdded": ["computer", "secret"],

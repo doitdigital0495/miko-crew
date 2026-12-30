@@ -3987,6 +3987,10 @@
     <string name="integrationsOnePasswordConnect">Připojit 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">Propojit můj účet</string>
     <string name="integrationsOnePasswordConnecting">Připojování…</string>
+    <string name="integrationsOnePasswordCrewVaults">Posádka smí vyhledávat položky v těchto trezorech</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">Posádka vidí názvy položek a polí, nikdy hodnoty, a názvy se dostanou k modelu AI v konverzacích k úkolům. Každé použití se vás stále zeptá.</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">Uložit výběr trezorů</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">Dokud neuložíte, nic se nesdílí.</string>
     <string name="integrationsOnePasswordDeferred">Propojení vlastního účtu počká, dokud 1Password neumí pojmenovat pole stabilním ID bez čtení jeho hodnoty. Zatím použijte servisní účet.</string>
     <string name="integrationsOnePasswordDisconnect">Odpojit</string>
     <string name="integrationsOnePasswordMode">Propojit 1Password přes</string>
@@ -7851,6 +7855,7 @@
         <item quantity="other">Povolit přesně toto čtení na %1$s min nebo pro %2$s použití, podle toho, co skončí dřív.</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">Povolit programu, který zobrazuje aplikace Miko Crew, používat tyto tajné údaje po zbytek jeho úkolu.</string>
+    <string name="secretsApprovalFromOnePassword">z 1Password: trezor %3$s, položka %2$s, pole %1$s</string>
     <string name="secretsApprovalGoesIn">předá se jako</string>
     <string name="secretsApprovalGone">Tento požadavek už nečeká. Jeho aktuální výsledek najdete v Tajných údajích.</string>
     <string name="secretsApprovalKeepMany">Co je přijme, si je může ponechat.</string>
@@ -8159,6 +8164,10 @@
     <string name="secretsStopSharingBody">Aplikace Miko Crew přestane tuto položku 1Password sdílet s vaší posádkou. Položka v 1Password zůstane.</string>
     <string name="secretsStopSharingTitle">Ukončit sdílení %1$s?</string>
     <string name="secretsStoppedSharing">Sdílení z 1Password bylo ukončeno.</string>
+    <string name="secretsVaultsConfirm">Dovolit posádce vyhledávat položky v těchto trezorech 1Password: %1$s. Každé použití se vás stále zeptá.</string>
+    <string name="secretsVaultsConfirmNone">Zakázat posádce vyhledávat položky ve vašich trezorech 1Password.</string>
+    <string name="secretsVaultsSaved">Uloženo. Posádka může vyhledávat položky v zaškrtnutých trezorech.</string>
+    <string name="secretsVaultsUnchanged">Nic se nezměnilo. Potvrzení se nezdařilo, nebo se nastavení změnilo, zatímco jste se rozhodovali.</string>
     <string name="secretsWaitingBody">Odpovězte na výzvu, kterou váš systém otevřel na počítači %1$s. Nejpozději za 5 minut se karta požadavku vrátí. V Linuxu se výzva také zavře.</string>
     <string name="secretsWaitingTitle">Čeká se na vaše heslo na počítači %1$s</string>
     <string name="secretsWindowAdded">Počítač %1$s přidal %2$s do Tajných údajů.</string>

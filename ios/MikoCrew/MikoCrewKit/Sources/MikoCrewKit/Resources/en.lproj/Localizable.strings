@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Connect 1Password";
 "integrationsOnePasswordConnectAccount" = "Link my account";
 "integrationsOnePasswordConnecting" = "Connecting…";
+"integrationsOnePasswordCrewVaults" = "The crew may find items in these vaults";
+"integrationsOnePasswordCrewVaultsNote" = "The crew sees item and field names, never values, and the names go to the AI model in task conversations. Each use still asks you.";
+"integrationsOnePasswordCrewVaultsSave" = "Save vault choice";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Nothing is shared until you save.";
 "integrationsOnePasswordDeferred" = "Linking your own account waits until 1Password can name a field by a stable ID without reading its value. Use a service account for now.";
 "integrationsOnePasswordDisconnect" = "Disconnect";
 "integrationsOnePasswordMode" = "Link 1Password with";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "This computer cannot confirm it is you, so allow from %1$@.";
 "secretsApprovalConfirmOnce" = "Allow the exact Secrets use shown in Miko Crew once.";
 "secretsApprovalConfirmTask" = "Allow the program shown in Miko Crew to use these secrets for the rest of its task.";
+"secretsApprovalFromOnePassword" = "from 1Password: vault %3$@, item %2$@, field %1$@";
 "secretsApprovalGoesIn" = "goes in as";
 "secretsApprovalGone" = "This request is no longer waiting. Check its current result in Secrets.";
 "secretsApprovalKeepMany" = "What receives them can keep them.";
@@ -6692,6 +6697,10 @@
 "secretsStopSharingBody" = "Miko Crew will stop sharing this 1Password item with your crew. The item stays in 1Password.";
 "secretsStopSharingTitle" = "Stop sharing %1$@?";
 "secretsStoppedSharing" = "Stopped sharing from 1Password.";
+"secretsVaultsConfirm" = "Let the crew find items in these 1Password vaults: %1$@. Each use still asks you.";
+"secretsVaultsConfirmNone" = "Stop the crew from finding items in your 1Password vaults.";
+"secretsVaultsSaved" = "Saved. The crew can find items in the vaults you ticked.";
+"secretsVaultsUnchanged" = "Nothing changed. Confirmation failed, or the setting changed while you were deciding.";
 "secretsWaitingBody" = "Answer the prompt your system opened on %1$@. After at most 5 minutes the request's card comes back. On Linux the prompt also closes.";
 "secretsWaitingTitle" = "Waiting for your password on %1$@";
 "secretsWindowAdded" = "%1$@ added %2$@ to Secrets.";

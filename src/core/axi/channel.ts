@@ -48,7 +48,9 @@ import {
   SECRET_GIVE_COMMAND_WORDS,
   SECRETS_CHECK_WORDS,
   SECRETS_ELSEWHERE_HELP,
+  SECRETS_FIND_WORDS,
   SECRETS_STATUS_WORDS,
+  sourceWords,
 } from "../secrets/commandWords";
 import type { SecretGiveRequest } from "../secrets/give";
 import {
@@ -59,6 +61,7 @@ import {
   type SecretsCommand,
   type UseCheckInput,
 } from "../secrets/requests";
+import type { VaultFind } from "../secrets/vaultSearch";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
 import { answerAppToolOp } from "./appToolCalls";
@@ -374,6 +377,16 @@ function stoppedOutcome(command: { tool: string; argv: string[] }): Outcome {
 
 /** One error line the launcher prints as it is, and its exit code. */
 /** A use's receipt, and where its files go or went beside it. */
+/** What a search answers beside its names, field references or problem. */
+function findWords(find: VaultFind): string {
+  if ("fields" in find) return SECRETS_FIND_WORDS.fields;
+  if ("items" in find)
+    return find.items.length ? SECRETS_FIND_WORDS.items : SECRETS_FIND_WORDS.none;
+  if (find.problem === "off") return SECRETS_FIND_WORDS.off;
+  if (find.problem === "no-item") return SECRETS_FIND_WORDS.noItem;
+  return sourceWords(find.problem) ?? SECRETS_CHECK_WORDS.problem.unavailable;
+}
+
 function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
   const help = receiptWords(receipt);
   return { receipt, ...(help ? { help } : {}) };
@@ -1361,6 +1374,11 @@ export class AxiChannel {
       }
       if (!secrets) return { unavailable: true, help: SECRETS_ELSEWHERE_HELP };
       switch (message.op) {
+        case "secrets.find": {
+          if (!secrets.find) return { unavailable: true, help: SECRETS_FIND_WORDS.notHere };
+          const find = await secrets.find(message.input as { words: string } | { item: string });
+          return { find, help: findWords(find) };
+        }
         case "secrets.check": {
           // The same working folder inject binds, so the check is of the same run.
           const check = await secrets.check({
@@ -1380,8 +1398,8 @@ export class AxiChannel {
           if (receipt.state !== "unavailable") return receiptAnswer(receipt);
           if (receipt.reason === "confirmation")
             return { receipt, help: SECRETS_CHECK_WORDS.cannotConfirm };
-          if (receipt.reason === "onepassword-prompt" && receipt.where)
-            return { receipt, help: SECRETS_CHECK_WORDS.onePasswordPrompt(receipt.where) };
+          const unread = sourceWords(receipt.reason, receipt.where);
+          if (unread) return { receipt, help: unread };
           // A request that failed a check raised no card. The same run's check,
           // from the same folder, names which one, so the asker is not sent to
           // guess at check's arguments (#791).
@@ -1422,12 +1440,13 @@ export class AxiChannel {
           const give = await secrets.giveStatus?.(id);
           if (give) return { give };
           const receipt = await secrets.status(id);
-          if (receipt)
-            return receipt.state === "unavailable" &&
-              receipt.reason === "onepassword-prompt" &&
-              receipt.where
-              ? { receipt, help: SECRETS_CHECK_WORDS.onePasswordPrompt(receipt.where) }
-              : receiptAnswer(receipt);
+          if (receipt) {
+            const unread =
+              receipt.state === "unavailable"
+                ? sourceWords(receipt.reason, receipt.where)
+                : undefined;
+            return unread ? { receipt, help: unread } : receiptAnswer(receipt);
+          }
           // An ask answers by the id it was asked with: waiting, or how it ended, never a value.
           const ask = await secrets.askStatus?.(id);
           if (ask)

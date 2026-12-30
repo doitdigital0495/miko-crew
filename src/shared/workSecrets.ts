@@ -72,7 +72,16 @@ export const placedSecretReceiptSchema = z.strictObject({
    * `secret-use-confirmation`) or ended waiting on 1Password's prompt
    * (`onepassword-prompt` with `where`, to one listing `secrets-onepassword-desktop`).
    */
-  reason: z.enum(["confirmation", "onepassword-prompt"]).optional(),
+  /** `onepassword-gone`, `-limit` and `-unreachable` only to a computer listing `secrets-vault-search`. */
+  reason: z
+    .enum([
+      "confirmation",
+      "onepassword-prompt",
+      "onepassword-gone",
+      "onepassword-limit",
+      "onepassword-unreachable",
+    ])
+    .optional(),
   where: z.string().min(1).optional(),
   /** Why the run failed, from the closed list, to a computer listing `secret-use-failure`. */
   failure: secretUseFailureSchema.optional(),
@@ -86,6 +95,9 @@ export const placedSecretReceiptSchema = z.strictObject({
  * and an end is taken once.
  */
 export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
+  /** Only to a home listing `secrets-vault-search`: the shared 1Password vaults, by words or by one item. */
+  z.strictObject({ op: z.literal("find"), words: z.string().min(1) }),
+  z.strictObject({ op: z.literal("item"), item: z.string().min(1) }),
   z.strictObject({
     op: z.literal("check"),
     facts: secretRecipientFactsSchema,
@@ -122,7 +134,41 @@ export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
   }),
 ]);
 export type PlacedSecretUseInput = z.infer<typeof placedSecretUseInputSchema>;
+const foundItemSchema = z.strictObject({
+  item: z.string(),
+  name: z.string(),
+  vault: z.string(),
+  kind: z.string(),
+});
+
+/** A search's answer as the home gives it there: names and references, never a value. */
+export const placedSecretFindSchema = z.union([
+  z.strictObject({ items: z.array(foundItemSchema), more: z.number().int().positive().optional() }),
+  z.strictObject({
+    item: foundItemSchema,
+    fields: z.array(
+      z.strictObject({
+        ref: z.string(),
+        field: z.string(),
+        id: z.string(),
+        section: z.string().optional(),
+      }),
+    ),
+  }),
+  z.strictObject({
+    problem: z.enum([
+      "off",
+      "no-item",
+      "onepassword-prompt",
+      "onepassword-gone",
+      "onepassword-limit",
+      "onepassword-unreachable",
+    ]),
+  }),
+]);
+
 export const placedSecretUseAnswerSchema = z.union([
+  z.strictObject({ find: placedSecretFindSchema }),
   z.strictObject({
     check: z.union([
       // `confirmation` only to a computer listing `secret-use-confirmation`.

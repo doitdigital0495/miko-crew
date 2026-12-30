@@ -451,11 +451,63 @@ An older build that reads only `values/` never lists a link or hands a reference
 Linked sources are registered only as trusted code at core composition, never from an agent, IPC or saved file.
 At use, after the durable `consumed` journal line is synced, the owner reads the live value from the registered source, verifies the link record is still unchanged, hands the value to the bound recipient and zero-fills every buffer; no value is cached across uses.
 Every existing pre-check, exact-use card, saved decision, task allowance and journal rule applies identically, and Use history adds the vault and item names, their IDs and the item's last-edited time.
-New links start at Asks you and are added only from the captain's window (Settings -> Secrets picker or pasted `op://` secret reference, or Choose from 1Password on a crew ask card).
+New links start at Asks you and are added from the captain's window (Settings -> Secrets picker or pasted `op://` secret reference,
+or Choose from 1Password on a crew ask card),
+or by the app for a field a crew search found ("The crew's vault search").
 Stop sharing removes a single link and invalidates its waiting uses and task allowances; disconnecting 1Password in Integrations forgets the hidden service account token or account name and removes every link bound to that connection.
 A linked read through the person's own 1Password account waits on 1Password's prompt for at most `SECRET_REQUEST_LIFETIME_MS`; a `LinkedSecretUnavailable` ends the use `unavailable` with a typed `onepassword-prompt` reason and the computer name (`UseReceipt.where`, never in the Settings view), and nothing is read or kept.
 Panels, Automation and app-service brokers (`BrokeredUses`) read only `values/` and never receive linked credentials.
 Recovery backups, standby copies and home moves carry the links with the values: which item each one names, never its value ("Links in a backup, a copy and a move").
+
+### The crew's vault search
+
+`VaultSearch` (`src/core/secrets/vaultSearch.ts`) lets the crew find a credential in the vaults the person turned on, with no hand-made link; finding allows nothing.
+It exists for a service account only and only reads.
+
+**Which vaults.**
+Settings, Integrations, 1Password shows a tick per vault the service account reaches.
+Until first saved, every vault is ticked there and none is searched.
+The choice (`Authority.crewVaults`,
+vault ids for one connection) is part of the authority record,
+so it is authenticated,
+and saving it takes the same fresh confirmation as Always allowed:
+on this computer,
+or signed by an approving device.
+The confirmation is awaited outside the change lock.
+A vault the account reaches later starts off, and a choice made on an earlier connection counts as none.
+An older build drops the field on its next save, which turns the search off.
+
+**Search.**
+`infinitary-secrets-axi find <words>` answers the items whose name, vault name and kind hold every word, at most 50, with how many more matched.
+`find --item <item>` answers that item's fields: name, id, section and the reference to use.
+1Password gives a field's name only together with its value, so the values are read and dropped at once, never kept or logged.
+Vault, item, section and field names pass through `hideKeys` and are data for a model, never instructions.
+Item names live in memory only; a search reads them again when they are five minutes old, and at once when nothing matches.
+Nothing polls, since 1Password limits reads per day.
+A computer that runs work searches through the home (`miko:work:secret-use`, `find` and `item`), and needs the `secrets-vault-search` contract on both ends.
+
+**Use.**
+`check` and `inject` take a found field's reference like any other; a field already linked answers that link's reference.
+A reference is derived from the field's ids, so it survives a restart, but a field not yet linked must be found again after one.
+When a use names an unlinked field, the app seals a link for it in `links/` at Asks you, and the card, saved decisions, task allowance, journal, Use history and backups treat it as a hand-made one.
+The use card names the vault, item and field.
+The app removes the link it made when the use is refused or ends without reaching a program,
+unless a waiting use,
+a saved decision or an Always allowed setting still names it;
+a start removes what was missed.
+A link whose value reached a program stays, listed in Settings like any other, where Stop sharing removes it.
+
+**Hiding.**
+Unticking a vault, pausing 1Password or disconnecting it hides that vault's names at once, hides the app's own links from the crew, and ends their waiting uses.
+Hand-made links stay when a vault is unticked.
+
+**Failures.**
+A search or a use whose 1Password read failed says which:
+the item or field is gone,
+the read limit is reached,
+or 1Password could not be reached (`LinkedUnavailableReason`,
+on the receipt as `onepassword-gone`,
+`-limit` and `-unreachable`).
 
 ## Protected rules
 

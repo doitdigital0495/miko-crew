@@ -54,16 +54,40 @@ export type LinkedSecretSource = {
   connection?: () => string | undefined;
   /** Reads the current value live from the source. Returns undefined when unavailable. */
   read(target: LinkedSecretTarget): Promise<LinkedSecretRead | undefined>;
+  /** Names only, for the crew's vault search; absent where the source offers none. */
+  browse?: VaultBrowser;
+};
+
+export type VaultBrowser = {
+  /** The connection the crew may search now; undefined while none is, or it is paused. */
+  connection(): string | undefined;
+  /** The vaults the connection reaches, as the source last listed them. */
+  vaults(): readonly { id: string; name: string }[];
+  /** Throws `LinkedSecretUnavailable` when the source cannot be read. */
+  items(vaultId: string): Promise<{ id: string; title: string; category?: string }[]>;
+  /** An item's field names and ids, never a value; throws `LinkedSecretUnavailable`. */
+  fields(
+    vaultId: string,
+    itemId: string,
+  ): Promise<{ id: string; label: string; sectionId?: string; sectionName?: string }[]>;
 };
 
 /**
- * A linked read that could not finish for a typed reason the crew is told: the
- * source waited on its own approval prompt and got no answer within the
- * request lifetime. `where` names the computer the prompt waits on.
+ * Why a linked read could not finish: the source waited on its own approval
+ * prompt and got no answer within the request lifetime, what was asked for is
+ * no longer there, the account's request limit is used up, or the source could
+ * not be reached.
  */
+export type LinkedUnavailableReason =
+  | "onepassword-prompt"
+  | "onepassword-gone"
+  | "onepassword-limit"
+  | "onepassword-unreachable";
+
+/** A linked read's typed failure; `where` names the computer that read. */
 export class LinkedSecretUnavailable extends Error {
   constructor(
-    readonly reason: "onepassword-prompt",
+    readonly reason: LinkedUnavailableReason,
     readonly where: string,
   ) {
     // i18n-exempt: an error's text, never shown; callers read `reason` and `where`

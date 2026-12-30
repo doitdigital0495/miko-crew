@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "Conectar 1Password";
 "integrationsOnePasswordConnectAccount" = "Vincular mi cuenta";
 "integrationsOnePasswordConnecting" = "Conectando…";
+"integrationsOnePasswordCrewVaults" = "La tripulación puede encontrar elementos en estas cajas fuertes";
+"integrationsOnePasswordCrewVaultsNote" = "La tripulación ve los nombres de elementos y campos, nunca los valores, y los nombres llegan al modelo de IA en las conversaciones de las tareas. Cada uso te sigue pidiendo permiso.";
+"integrationsOnePasswordCrewVaultsSave" = "Guardar la selección de cajas fuertes";
+"integrationsOnePasswordCrewVaultsUnsaved" = "No se comparte nada hasta que guardes.";
 "integrationsOnePasswordDeferred" = "Vincular tu propia cuenta espera a que 1Password pueda nombrar un campo con un ID estable sin leer su valor. Usa una cuenta de servicio por ahora.";
 "integrationsOnePasswordDisconnect" = "Desconectar";
 "integrationsOnePasswordMode" = "Vincular 1Password con";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Este ordenador no puede confirmar que eres tú, así que permítelo desde %1$@.";
 "secretsApprovalConfirmOnce" = "Permitir una vez el uso exacto de Secretos que muestra Miko Crew.";
 "secretsApprovalConfirmTask" = "Permite que el programa que muestra Miko Crew use estos secretos durante el resto de su tarea.";
+"secretsApprovalFromOnePassword" = "de 1Password: caja fuerte %3$@, elemento %2$@, campo %1$@";
 "secretsApprovalGoesIn" = "entra como";
 "secretsApprovalGone" = "Esta solicitud ya no está esperando. Consulta su resultado actual en Secretos.";
 "secretsApprovalKeepMany" = "Lo que los recibe puede quedárselos.";
@@ -6692,6 +6697,10 @@
 "secretsStopSharingBody" = "Miko Crew dejará de compartir este elemento de 1Password con tu equipo. El elemento permanece en 1Password.";
 "secretsStopSharingTitle" = "¿Dejar de compartir %1$@?";
 "secretsStoppedSharing" = "Se dejó de compartir desde 1Password.";
+"secretsVaultsConfirm" = "Permitir que la tripulación encuentre elementos en estas cajas fuertes de 1Password: %1$@. Cada uso te sigue pidiendo permiso.";
+"secretsVaultsConfirmNone" = "Impedir que la tripulación encuentre elementos en tus cajas fuertes de 1Password.";
+"secretsVaultsSaved" = "Guardado. La tripulación puede encontrar elementos en las cajas fuertes marcadas.";
+"secretsVaultsUnchanged" = "No ha cambiado nada. La confirmación falló o el ajuste cambió mientras decidías.";
 "secretsWaitingBody" = "Responde al aviso que tu sistema abrió en %1$@. Como máximo a los 5 minutos vuelve la tarjeta de la solicitud. En Linux, además, el aviso se cierra.";
 "secretsWaitingTitle" = "Esperando tu contraseña en %1$@";
 "secretsWindowAdded" = "%1$@ añadió %2$@ a Secretos.";

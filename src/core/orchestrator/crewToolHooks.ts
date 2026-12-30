@@ -46,6 +46,7 @@ import {
   withoutFirstInPlace,
   withoutPromptReason,
   withoutRunFiles,
+  withoutSourceReasons,
   withoutTaskAllowedBy,
 } from "../secrets/elsewhere";
 import { followCompletions } from "../session/followCompletions";
@@ -87,6 +88,8 @@ const AGENT_SQL = contractChange("agent-sql");
 const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
 /** The typed 1Password prompt reason on a receipt (`secrets-onepassword-desktop.md`). */
 const SECRETS_ONEPASSWORD_DESKTOP = contractChange("secrets-onepassword-desktop");
+/** The shared-vault search, and why a 1Password read failed (`secrets-vault-search.md`). */
+const SECRETS_VAULT_SEARCH = contractChange("secrets-vault-search");
 /** Allow for this task on a computer that runs work (`secret-task-yes-elsewhere.md`). */
 const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
 /** A receipt's count of removed files, and an in-place pre-check (`secret-run-files.md`). */
@@ -128,10 +131,12 @@ export function usesForComputer<
   const allowedBy = machines?.listsChange?.(machine, SECRET_ALWAYS_ALLOWED) === true;
   const byTask = machines?.listsChange?.(machine, SECRET_TASK_ANY_PROGRAM) === true;
   const promptReason = machines?.listsChange?.(machine, SECRETS_ONEPASSWORD_DESKTOP) === true;
+  const vaultSearch = machines?.listsChange?.(machine, SECRETS_VAULT_SEARCH) === true;
   if (
     !inPlace &&
     confirmation &&
     promptReason &&
+    vaultSearch &&
     runFiles &&
     firstInPlace &&
     failure &&
@@ -149,7 +154,8 @@ export function usesForComputer<
         : promptReason
           ? answer
           : withoutPromptReason(answer);
-      const shaped = runFiles ? read : withoutRunFiles(read);
+      const named = vaultSearch ? read : withoutSourceReasons(read);
+      const shaped = runFiles ? named : withoutRunFiles(named);
       const started = firstInPlace ? shaped : withoutFirstInPlace(shaped);
       const told = failure ? started : withoutFailure(started);
       if (!allowedBy) return withoutAllowedBy(told);

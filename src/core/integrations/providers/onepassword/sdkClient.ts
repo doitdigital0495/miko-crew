@@ -1,5 +1,19 @@
-import { createClient, DesktopAuth } from "@1password/sdk";
-import type { OnePasswordClient } from "./client";
+import { createClient, DesktopAuth, RateLimitExceededError } from "@1password/sdk";
+import { type OnePasswordClient, OnePasswordRateLimited } from "./client";
+
+/** Answers a failed call with nothing, except the rate limit, which the crew is told of. */
+function unlessLimited(error: unknown): undefined {
+  if (error instanceof RateLimitExceededError) throw new OnePasswordRateLimited(error.message);
+  return undefined;
+}
+
+/** The SDK's own limit error, as this client names it. */
+async function named<T>(call: Promise<T>): Promise<T> {
+  return call.catch((error: unknown) => {
+    unlessLimited(error);
+    throw error;
+  });
+}
 
 /**
  * Live 1Password client backed by `@1password/sdk` in Miko Crew's own process.
@@ -48,7 +62,7 @@ export function sdkOnePasswordClient(
 
     async listItems(token, vaultId, signal) {
       const client = await connect(token, signal);
-      const items = await client.items.list(vaultId);
+      const items = await named(client.items.list(vaultId));
       live(signal);
       return items.map((item) => ({
         id: item.id,
@@ -65,7 +79,7 @@ export function sdkOnePasswordClient(
       const client = await connect(token, signal);
       const [vault, item] = await Promise.all([
         client.vaults.getOverview(vaultId).catch(() => undefined),
-        client.items.get(vaultId, itemId),
+        named(client.items.get(vaultId, itemId)),
       ]);
       live(signal);
       const sections = new Map(item.sections.map((section) => [section.id, section.title]));
@@ -94,16 +108,21 @@ export function sdkOnePasswordClient(
       // outlast it, and nothing starts once the caller stopped waiting.
       const [vault, overviews] = await Promise.all([
         client.vaults.getOverview(vaultId).catch(() => undefined),
-        client.items.list(vaultId).catch(() => []),
+        client.items.list(vaultId).catch(unlessLimited),
       ]);
       live(signal);
-      const overview = overviews.find((one) => one.id === itemId);
+      const overview = overviews?.find((one) => one.id === itemId);
       // Resolves the one field's reference, so no sibling field of the item is read here.
       const reference = ["op:/", vaultId, itemId, ...(sectionId ? [sectionId] : []), fieldId]
         .map((part, index) => (index === 0 ? part : encodeURIComponent(part)))
         .join("/");
-      const value = await client.secrets.resolve(reference).catch(() => undefined);
-      if (signal?.aborted || typeof value !== "string" || value.length === 0) return undefined;
+      const value = await client.secrets.resolve(reference).catch(unlessLimited);
+      if (signal?.aborted) return undefined;
+      if (typeof value !== "string" || value.length === 0) {
+        // Where the item list answered, 1Password was reached and the field is not there.
+        if (!overviews) throw new Error("1Password could not be reached.");
+        return undefined;
+      }
       return {
         value: Buffer.from(value, "utf8"),
         vaultName: vault?.title || vaultId,

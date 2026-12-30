@@ -342,3 +342,17 @@ L'**Historique d'utilisation** enregistre les noms du coffre et de l'élément, 
 Ouvrez une ligne liée et choisissez **Arrêter le partage** pour retirer le lien ; l'élément reste dans 1Password.
 Vos liens font partie de la sauvegarde chiffrée, et ils suivent votre second quand il déménage ou démarre depuis une copie qui garde vos secrets ; les valeurs liées restent dans 1Password.
 Après avoir restauré une sauvegarde sur un autre ordinateur, connectez-y 1Password et les liens fonctionnent de nouveau.
+
+## Laisser l’équipage trouver des éléments 1Password {#let-the-crew-find-1password-items}
+
+Vous n’avez pas à lier chaque élément vous-même.
+L’équipage peut chercher dans les coffres que vous activez, et Miko Crew vous demande toujours avant chaque utilisation.
+
+1. **Réglages** → **Intégrations** → **1Password**
+2. Cochez les coffres dans lesquels l’équipage peut chercher, puis choisissez **Enregistrer le choix des coffres** et confirmez.
+
+Rien n’est cherché tant que vous n’avez pas enregistré, et un coffre ajouté plus tard reste désactivé.
+Une recherche montre les noms des éléments et des champs aux modèles d’IA qui travaillent sur vos tâches, jamais une valeur.
+Quand un équipier demande à utiliser un champ trouvé, la carte nomme le coffre, l’élément et le champ.
+Si vous l’autorisez, Miko Crew ajoute le lien pour vous ; si vous refusez, aucun lien n’est conservé.
+Pour arrêter la recherche, décochez le coffre et enregistrez, ou mettez 1Password en pause.

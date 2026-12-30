@@ -14,6 +14,7 @@ import {
   type Authority,
   type AuthorityChange,
   type Evaluation,
+  namedSecrets,
   ProtectedAuthority,
   type RunPlace,
 } from "./authority";
@@ -75,6 +76,7 @@ import {
   SecretVault,
   type VaultEntry,
 } from "./vault";
+import { foundEntry, VaultSearch } from "./vaultSearch";
 import { type WiderTaskUse, WiderTaskUses } from "./widerTaskUses";
 
 export type { BrokerUseDescription, PreparedSecret, RecoveryBackup, RecoverySave };
@@ -174,6 +176,9 @@ export class ProtectedSecrets implements SecretsBackend {
   private readonly sealing: RecoverySealing;
   private readonly checks: UseChecks;
   private readonly confirmations: UseConfirmations;
+  readonly vaultSearch: VaultSearch;
+  /** The uses prepared or preparing that name each link the app made, by reference. */
+  private readonly foundHolders = new Map<string, Set<string>>();
 
   private constructor(
     private readonly options: ProtectedSecretsOptions,
@@ -251,6 +256,12 @@ export class ProtectedSecrets implements SecretsBackend {
     });
     for (const broker of options.brokers ?? []) this.registerBroker(broker);
     for (const source of options.linkedSources ?? []) this.registerLinkedSource(source);
+    this.vaultSearch = new VaultSearch({
+      browser: () => this.linkedSources.get("onepassword")?.browse,
+      chosen: () => this.authority()?.crewVaults,
+      linked: (target) => this.linkedRef(target),
+      now: this.now,
+    });
   }
 
   registerBroker(broker: SecretBroker): void {
@@ -287,7 +298,7 @@ export class ProtectedSecrets implements SecretsBackend {
       return new ProtectedSecrets(options, authority);
     }
     const saved = new SavedTaskUses(home.dir, keys, home.custody);
-    return new ProtectedSecrets(options, "available", {
+    const opened = new ProtectedSecrets(options, "available", {
       home,
       keys,
       vault: new SecretVault(home.dir, keys, now),
@@ -300,14 +311,22 @@ export class ProtectedSecrets implements SecretsBackend {
       // on disk, unread and unchanged.
       taskUses: { saved, loaded: options.widerApprovals === true ? await saved.load() : [] },
     });
+    await opened.dropUnusedFound();
+    return opened;
   }
 
   async list(): Promise<SecretReference[]> {
     const entries = await this.metadata();
+    const hidden = new Set<string>();
+    for (const entry of entries)
+      if ("found" in entry && this.ready) {
+        const opened = await this.ready.links.open(entry.ref);
+        if (!opened || !this.vaultSearch.shows(opened.target)) hidden.add(entry.ref);
+      }
     return this.retired
       ? []
       : entries
-          .filter((entry) => entry.discoverable)
+          .filter((entry) => entry.discoverable && !hidden.has(entry.ref))
           .map(({ ref, label, version, environment }) => ({
             ref,
             label,
@@ -372,7 +391,37 @@ export class ProtectedSecrets implements SecretsBackend {
     _expires: number,
     asker?: UseAsker,
   ): Promise<Prepared> {
-    return this.crewUses.prepareProgram(input, request, undefined, asker);
+    return this.preparingFound(input.env, request, () =>
+      this.crewUses.prepareProgram(input, request, undefined, asker),
+    );
+  }
+
+  /** A use refused while preparing leaves no link behind; one that is prepared drops it when it ends. */
+  private async preparingFound(
+    env: Record<string, string>,
+    request: string,
+    prepare: () => Promise<Prepared>,
+  ): Promise<Prepared> {
+    await this.holdFound(env, request);
+    const prepared = await prepare().catch(async (error: unknown) => {
+      await this.dropUnusedFound(request);
+      throw error;
+    });
+    if (!prepared || !("dispose" in prepared)) {
+      await this.dropUnusedFound(request);
+      return prepared;
+    }
+    const { dispose } = prepared;
+    return {
+      ...prepared,
+      dispose: async (ended) => {
+        await dispose(ended);
+        // Not awaited: a recovery ends its waiting uses while it holds the change
+        // lock. A link this misses is removed at the next start.
+        if (ended !== "waiting" && ended !== "executing")
+          void this.dropUnusedFound(request).catch(() => undefined);
+      },
+    };
   }
 
   /** Bring is a one-time protected use: saved Allow never releases a key to an import. */
@@ -391,19 +440,100 @@ export class ProtectedSecrets implements SecretsBackend {
     expires: number,
     asker?: UseAsker,
   ): Promise<Prepared> {
-    return this.crewUses.prepareElsewhere(use, request, expires, asker);
+    return this.preparingFound(use.facts.env, request, () =>
+      this.crewUses.prepareElsewhere(use, request, expires, asker),
+    );
   }
 
   prepareBringElsewhere(use: ElsewhereUse, request: string): Promise<Prepared> {
     return this.crewUses.prepareBringElsewhere(use, request);
   }
 
-  /** Reads a secret entry from either the sealed vault or the separate links store. */
+  /**
+   * Reads a secret entry from either the sealed vault or the separate links
+   * store. A field the crew found has an entry before any link is written, and
+   * a link the app made is the crew's only while its vault is shared.
+   */
   private async anyEntry(
     ready: Pick<Ready, "vault" | "links">,
     ref: string,
   ): Promise<VaultEntry | LinkEntry | undefined> {
-    return (await ready.vault.entry(ref)) ?? (await ready.links.entry(ref));
+    const kept = await ready.vault.entry(ref);
+    if (kept) return kept;
+    const opened = await ready.links.open(ref);
+    if (opened)
+      return opened.entry.found && !this.vaultSearch.shows(opened.target)
+        ? { ...opened.entry, discoverable: false }
+        : opened.entry;
+    const target = this.vaultSearch.found(ref);
+    return target && foundEntry(ref, target);
+  }
+
+  private async linkedRef(target: LinkedSecretTarget): Promise<string | undefined> {
+    const links = this.ready?.links;
+    if (!links) return undefined;
+    for (const entry of await links.list()) {
+      if (entry.linked.connection !== target.connection) continue;
+      const held = (await links.open(entry.ref))?.target;
+      if (
+        held?.vaultId === target.vaultId &&
+        held.itemId === target.itemId &&
+        held.fieldId === target.fieldId &&
+        held.sectionId === target.sectionId
+      )
+        return entry.ref;
+    }
+    return undefined;
+  }
+
+  /** Seals the link for each found field a use names, so the use reads it like any other. */
+  private async holdFound(env: Record<string, string>, request: string): Promise<void> {
+    if (!this.ready) return;
+    const { links, vault } = this.ready;
+    for (const ref of new Set(Object.values(env))) {
+      await this.change(async () => {
+        if (!(await this.custodyCurrent()) || (await vault.entry(ref))) return;
+        let entry = await links.entry(ref);
+        const target = entry ? undefined : this.vaultSearch.found(ref);
+        if (target)
+          entry = await links.put(ref, target.itemName, target, {
+            discoverable: true,
+            found: true,
+          });
+        if (!entry?.found) return;
+        const holders = this.foundHolders.get(ref) ?? new Set();
+        this.foundHolders.set(ref, holders.add(request));
+      });
+    }
+  }
+
+  /**
+   * Removes the link the app made once no use of it reached a program and
+   * nothing still names it: a waiting use, a saved decision or an Always
+   * allowed setting. Without `request`, every such link, as at start.
+   */
+  async dropUnusedFound(request?: string): Promise<void> {
+    // Most uses hold no found link, and take no change lock to say so.
+    if (request && ![...this.foundHolders.values()].some((holders) => holders.has(request))) return;
+    if (!request && !(await this.ready?.links.list())?.some((entry) => entry.found)) return;
+    await this.change(async () => {
+      if (!this.ready || this.retired || !(await this.custodyCurrent())) return;
+      const { links, authority, journal } = this.ready;
+      const held = new Set<string>();
+      for (const [ref, holders] of this.foundHolders) {
+        if (request) holders.delete(request);
+        if (holders.size > 0) held.add(ref);
+        else this.foundHolders.delete(ref);
+      }
+      const named = new Set(namedSecrets(authority.authority));
+      for (const item of journal.history())
+        if (item.state === "completed" || item.state === "unknown")
+          for (const ref of item.secrets) named.add(ref);
+      for (const entry of await links.list()) {
+        if (!entry.found || held.has(entry.ref) || named.has(entry.ref)) continue;
+        await this.secretWrites.write(entry.ref, () => links.remove(entry.ref));
+      }
+    });
   }
 
   /**
@@ -810,7 +940,8 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /**
-   * A removal, or with `only.grants` one secret's Always allowed change, signed
+   * A removal, or with `only.grants` one secret's Always allowed change, or
+   * with `only.vaults` the searched vaults, signed
    * by an enrolled approving device. A `bound` credential is rechecked before
    * the signature is spent.
    */
@@ -818,12 +949,16 @@ export class ProtectedSecrets implements SecretsBackend {
     next: AuthorityChange,
     paired: string,
     expires: number,
-    only?: { grants: true; bound?: { ref: string; version: number; revision?: string } },
+    only?:
+      | { grants: true; bound?: { ref: string; version: number; revision?: string } }
+      | { vaults: true },
   ) {
     const authority = this.ready?.authority;
-    const removal = only
-      ? authority?.grantChange(next, paired, expires, this.now)
-      : authority?.removal(next, paired, expires, this.now);
+    const removal = !only
+      ? authority?.removal(next, paired, expires, this.now)
+      : "vaults" in only
+        ? authority?.vaultsChange(next, paired, expires, this.now)
+        : authority?.grantChange(next, paired, expires, this.now);
     if (!removal) return undefined;
     return {
       challenge: removal.challenge,
@@ -831,7 +966,7 @@ export class ProtectedSecrets implements SecretsBackend {
         (await this.writeAuthority(
           removal.authority,
           () => removal.consume(proof),
-          only?.bound,
+          only && "grants" in only ? only.bound : undefined,
         )) === "stored",
     };
   }

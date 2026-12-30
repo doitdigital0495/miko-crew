@@ -18,6 +18,8 @@ export type LinkEntry = VaultEntry & {
     itemName: string;
     fieldName: string;
   };
+  /** The app made this link for a field the crew found in a shared vault; a hand-made one has no mark. */
+  found?: true;
 };
 
 type StoredEntry = {
@@ -32,6 +34,7 @@ type StoredEntry = {
   vaultName: string;
   itemName: string;
   fieldName: string;
+  found?: true;
 };
 
 type SealedTarget = {
@@ -57,6 +60,7 @@ function metadata(stored: Stored): LinkEntry {
     vaultName,
     itemName,
     fieldName,
+    found,
   } = stored.entry;
   return {
     ref,
@@ -67,6 +71,7 @@ function metadata(stored: Stored): LinkEntry {
     updatedAt,
     ...(environment !== undefined ? { environment } : {}),
     linked: { source, connection, vaultName, itemName, fieldName },
+    ...(found ? { found } : {}),
   };
 }
 
@@ -135,7 +140,7 @@ export class SecretLinks {
     ref: string,
     label: string,
     target: LinkedSecretTarget,
-    options: { discoverable?: boolean; environment?: string } = {},
+    options: { discoverable?: boolean; environment?: string; found?: true } = {},
   ): Promise<LinkEntry> {
     if (!validRef(ref)) throw new Error("Invalid secret reference.");
     if (!validNonEmpty(label)) throw new Error("Invalid label.");
@@ -167,6 +172,10 @@ export class SecretLinks {
       vaultName: target.vaultName.trim(),
       itemName: target.itemName.trim(),
       fieldName: target.fieldName.trim(),
+      // A link written again (a rejoin) stays the app's own; one the person links by hand does not.
+      ...((options.found ?? (options.discoverable === undefined && previous?.found))
+        ? { found: true as const }
+        : {}),
     };
     const sealedTarget: SealedTarget = {
       vaultId: target.vaultId.trim(),

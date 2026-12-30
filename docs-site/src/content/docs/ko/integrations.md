@@ -541,7 +541,8 @@ Gmail 자동화는 새 메일이 온 대화가 어느 것인지 메일이 도착
 ## 1Password {#1password}
 
 1Password는 1Password 서비스 계정을 [Secrets](/ko/secrets/#link-from-1password)의 실시간 소스로 연결합니다.
-에이전트 작업은 제공하지 않으므로 일등항해사나 크루가 보관함을 탐색하거나 1Password를 직접 호출할 수 없습니다.
+에이전트 작업은 제공하지 않으며, 일등항해사나 크루가 1Password를 직접 호출하는 일은 없습니다.
+선원들은 [검색하도록 켜 둔](/ko/secrets/#let-the-crew-find-1password-items) 보관함의 항목 이름을 검색할 수 있으며, 켜기 전에는 어떤 보관함도 검색하지 않습니다.
 
 본인 계정은 아직 제공되지 않습니다. 1Password가 값을 읽지 않고 안정적인 ID로 필드를 지정할 수 있게 될 때까지 Mac을 포함해 설정에서 이 선택지를 끕니다. 당분간 서비스 계정을 사용하세요.
 

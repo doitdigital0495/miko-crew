@@ -20,7 +20,7 @@ import { behindNotePlain, type LineBehind } from "../batches/lineBehind";
 import { INTEGRATIONS_COMMAND } from "../integrations/commandWords";
 import type { SecretAskEnded } from "../secrets/asks";
 import type { SecretBringEnded } from "../secrets/bring";
-import { failureWords, SECRETS_CHECK_WORDS, SECRETS_FILES_WORDS } from "../secrets/commandWords";
+import { failureWords, SECRETS_FILES_WORDS, sourceNote } from "../secrets/commandWords";
 import type { SecretGiveEnded } from "../secrets/give";
 import type { SecretAnswerFacts } from "../secrets/requesters";
 import type { EndedUseReceipt } from "../secrets/requests";
@@ -1503,7 +1503,7 @@ export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
     `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.request}: started. The captain allowed it and its program is running, so it no longer waits on the captain. You hear once more when it ends. Where your request's reason named a check, the captain's Allow is kept on your Already allowed list as consent for that check; this receipt is not permission for another use or any other external action.`,
   // i18n-exempt: served to the crewmate as its steer, stays English
   "secrets-use-ended": (facts) =>
-    `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.receipt.request}: ${facts.receipt.state}.${facts.restarted ? ` ${SECRETS_USE_RESTARTED}` : ""}${facts.receipt.exitCode === undefined ? "" : ` The recipient exited with status ${facts.receipt.exitCode}.`}${facts.receipt.reason === "onepassword-prompt" && facts.receipt.where ? ` ${SECRETS_CHECK_WORDS.onePasswordPrompt(facts.receipt.where)}` : ""}${failureNotice(facts.receipt)}${facts.receipt.filesRemoved ? ` ${SECRETS_FILES_WORDS.removed(facts.receipt.filesRemoved)}` : ""} This is a receipt, not permission for another use or an external action.${facts.receipt.state === "unknown" ? " Do not repeat this request; reconcile what happened before depending on it." : ""}`,
+    `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.receipt.request}: ${facts.receipt.state}.${facts.restarted ? ` ${SECRETS_USE_RESTARTED}` : ""}${facts.receipt.exitCode === undefined ? "" : ` The recipient exited with status ${facts.receipt.exitCode}.`}${sourceNote(facts.receipt)}${failureNotice(facts.receipt)}${facts.receipt.filesRemoved ? ` ${SECRETS_FILES_WORDS.removed(facts.receipt.filesRemoved)}` : ""} This is a receipt, not permission for another use or an external action.${facts.receipt.state === "unknown" ? " Do not repeat this request; reconcile what happened before depending on it." : ""}`,
   "secrets-ask-ended": (facts) => secretsAskEndedWords(facts.ended),
   "secrets-bring-ended": (facts) => secretsBringEndedWords(facts.ended),
   "secrets-give-ended": (facts) => secretsGiveEndedWords(facts.ended),

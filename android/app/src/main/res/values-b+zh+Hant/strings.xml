@@ -3663,6 +3663,10 @@
     <string name="integrationsOnePasswordConnect">連線 1Password</string>
     <string name="integrationsOnePasswordConnectAccount">連結我的帳戶</string>
     <string name="integrationsOnePasswordConnecting">正在連線…</string>
+    <string name="integrationsOnePasswordCrewVaults">船員可以在這些保險庫中尋找項目</string>
+    <string name="integrationsOnePasswordCrewVaultsNote">船員只會看到項目與欄位的名稱，永遠看不到值；名稱會在任務對話中傳給 AI 模型。每次使用仍會詢問你。</string>
+    <string name="integrationsOnePasswordCrewVaultsSave">儲存保險庫選擇</string>
+    <string name="integrationsOnePasswordCrewVaultsUnsaved">儲存之前不會分享任何內容。</string>
     <string name="integrationsOnePasswordDeferred">在 1Password 能夠不讀取值而以穩定 ID 指明欄位之前，暫不提供連結你自己的帳戶。目前請使用服務帳戶。</string>
     <string name="integrationsOnePasswordDisconnect">中斷連線</string>
     <string name="integrationsOnePasswordMode">連結 1Password 的方式</string>
@@ -7152,6 +7156,7 @@
         <item quantity="other">允許這次完全相同的讀取，持續 %1$s 分鐘或 %2$s 次，以先到者為準。</item>
     </plurals>
     <string name="secretsApprovalConfirmTask">允許 Miko Crew 中顯示的程式在其任務剩餘期間使用這些機密。</string>
+    <string name="secretsApprovalFromOnePassword">來自 1Password：保險庫 %3$s，項目 %2$s，欄位 %1$s</string>
     <string name="secretsApprovalGoesIn">傳入為</string>
     <string name="secretsApprovalGone">此請求已不再等待。請在機密中查看它目前的結果。</string>
     <string name="secretsApprovalKeepMany">接收它們的一方可以保留它們。</string>
@@ -7427,6 +7432,10 @@
     <string name="secretsStopSharingBody">Miko Crew 將停止與你的船員分享此 1Password 項目。該項目仍保留在 1Password 中。</string>
     <string name="secretsStopSharingTitle">停止分享 %1$s？</string>
     <string name="secretsStoppedSharing">已停止從 1Password 分享。</string>
+    <string name="secretsVaultsConfirm">允許船員在這些 1Password 保險庫中尋找項目：%1$s。每次使用仍會詢問你。</string>
+    <string name="secretsVaultsConfirmNone">不再允許船員在你的 1Password 保險庫中尋找項目。</string>
+    <string name="secretsVaultsSaved">已儲存。船員可以在你勾選的保險庫中尋找項目。</string>
+    <string name="secretsVaultsUnchanged">未做任何變更。確認失敗，或在你決定期間設定已變動。</string>
     <string name="secretsWaitingBody">請回應系統在%1$s上開啟的確認視窗。最多 5 分鐘後，請求的卡片會重新出現。在 Linux 上，該視窗也會關閉。</string>
     <string name="secretsWaitingTitle">正在等待你在%1$s上輸入密碼</string>
     <string name="secretsWindowAdded">%1$s 在機密中新增了 %2$s。</string>

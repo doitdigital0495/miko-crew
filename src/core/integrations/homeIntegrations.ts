@@ -429,6 +429,10 @@ export function startHomeIntegrations(options: {
     now,
     push: (view) => options.emit("miko:integrations", view),
     ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),
+    pausedChanged: (id) => {
+      // A paused 1Password hides the shared vaults at once and ends uses waiting on them.
+      if (id === ONEPASSWORD_ID) options.onOnePasswordChanged?.();
+    },
   });
   integrationsChanged = () => integrations.changed();
   namesHeld = () => integrations.view().integrations.map((row) => row.name);

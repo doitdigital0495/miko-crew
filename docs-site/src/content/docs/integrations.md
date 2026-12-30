@@ -545,7 +545,8 @@ See [The crew's browser](/the-crews-browser/#private-sites).
 ## 1Password
 
 1Password connects a 1Password service account as a live source for [Secrets](/secrets/#link-from-1password).
-It exposes no agent actions: your first mate and crew never browse your vaults or call 1Password directly.
+It exposes no agent actions, and your first mate and crew never call 1Password directly.
+The crew can search item names in the vaults you [turn on for it](/secrets/#let-the-crew-find-1password-items); no vault is searched until you do.
 
 Your own account is not offered yet: Settings keeps that choice off until 1Password can name a field by a stable ID without reading its value, on a Mac too. Use a service account for now.
 

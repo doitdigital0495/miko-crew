@@ -541,7 +541,8 @@ Consulta [El navegador de la tripulación](/es/the-crews-browser/#private-sites)
 ## 1Password {#1password}
 
 1Password conecta una cuenta de servicio de 1Password como fuente en vivo para [Secrets](/es/secrets/#link-from-1password).
-No expone acciones para agentes: tu primer oficial y tu equipo nunca exploran tus bóvedas ni llaman a 1Password directamente.
+No expone acciones para agentes, y tu primer oficial y tu equipo nunca llaman a 1Password directamente.
+La tripulación puede buscar nombres de elementos en las cajas fuertes que [actives para ello](/es/secrets/#let-the-crew-find-1password-items); no se busca en ninguna hasta que lo hagas.
 
 Tu propia cuenta aún no se ofrece: Ajustes deja esa opción desactivada hasta que 1Password pueda nombrar un campo con un ID estable sin leer su valor, también en un Mac. Usa una cuenta de servicio por ahora.
 

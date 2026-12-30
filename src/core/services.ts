@@ -728,7 +728,10 @@ async function buildServices(
     forgetLinks: (connection) =>
       integrationSecrets?.forgetLinksForConnection(connection) ?? Promise.resolve([]),
     rejoinLinks: () => integrationSecrets?.rejoinLinks() ?? Promise.resolve(),
-    onOnePasswordChanged: () => emit("miko:secrets:changed", {}),
+    onOnePasswordChanged: () => {
+      void integrationSecrets?.recheckWaiting();
+      emit("miko:secrets:changed", {});
+    },
     computerName: () => devices.names.own() ?? sourceComputer,
     ...(options.humanScreen ? { screen: options.humanScreen } : {}),
     // The one consent check reads the crew's mode where the task runs, and

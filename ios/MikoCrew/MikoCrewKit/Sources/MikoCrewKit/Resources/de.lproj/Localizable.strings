@@ -3336,6 +3336,10 @@
 "integrationsOnePasswordConnect" = "1Password verbinden";
 "integrationsOnePasswordConnectAccount" = "Mein Konto verknüpfen";
 "integrationsOnePasswordConnecting" = "Verbinde…";
+"integrationsOnePasswordCrewVaults" = "Die Crew darf Einträge in diesen Tresoren finden";
+"integrationsOnePasswordCrewVaultsNote" = "Die Crew sieht Namen von Einträgen und Feldern, nie Werte, und die Namen gehen in Aufgabengesprächen an das KI-Modell. Vor jeder Verwendung wirst du weiterhin gefragt.";
+"integrationsOnePasswordCrewVaultsSave" = "Tresorauswahl speichern";
+"integrationsOnePasswordCrewVaultsUnsaved" = "Nichts wird geteilt, bis du speicherst.";
 "integrationsOnePasswordDeferred" = "Das Verknüpfen deines eigenen Kontos wartet darauf, dass 1Password ein Feld über eine stabile ID benennen kann, ohne seinen Wert zu lesen. Verwende vorerst ein Service-Konto.";
 "integrationsOnePasswordDisconnect" = "Trennen";
 "integrationsOnePasswordMode" = "1Password verknüpfen mit";
@@ -6450,6 +6454,7 @@
 "secretsApprovalConfirmElsewhere" = "Dieser Computer kann nicht bestätigen, dass du es bist. Erlaube es darum auf %1$@.";
 "secretsApprovalConfirmOnce" = "Die in Miko Crew gezeigte genaue Nutzung der Geheimnisse einmal erlauben.";
 "secretsApprovalConfirmTask" = "Erlaube dem in Miko Crew gezeigten Programm, diese Geheimnisse für den Rest seiner Aufgabe zu nutzen.";
+"secretsApprovalFromOnePassword" = "aus 1Password: Tresor %3$@, Eintrag %2$@, Feld %1$@";
 "secretsApprovalGoesIn" = "geht hinein als";
 "secretsApprovalGone" = "Diese Anfrage wartet nicht mehr. Ihr aktuelles Ergebnis findest du in Geheimnisse.";
 "secretsApprovalKeepMany" = "Was sie empfängt, kann sie behalten.";
@@ -6692,6 +6697,10 @@
 "secretsStopSharingBody" = "Miko Crew teilt diesen 1Password-Eintrag nicht mehr mit deiner Crew. Der Eintrag bleibt in 1Password.";
 "secretsStopSharingTitle" = "Freigabe für %1$@ beenden?";
 "secretsStoppedSharing" = "Freigabe aus 1Password beendet.";
+"secretsVaultsConfirm" = "Die Crew darf Einträge in diesen 1Password-Tresoren finden: %1$@. Vor jeder Verwendung wirst du weiterhin gefragt.";
+"secretsVaultsConfirmNone" = "Die Crew darf keine Einträge mehr in deinen 1Password-Tresoren finden.";
+"secretsVaultsSaved" = "Gespeichert. Die Crew kann Einträge in den angehakten Tresoren finden.";
+"secretsVaultsUnchanged" = "Nichts geändert. Die Bestätigung ist fehlgeschlagen, oder die Einstellung hat sich während deiner Entscheidung geändert.";
 "secretsWaitingBody" = "Beantworte die Abfrage, die dein System auf %1$@ geöffnet hat. Nach höchstens 5 Minuten kommt die Karte der Anfrage zurück. Unter Linux schließt sich außerdem die Abfrage.";
 "secretsWaitingTitle" = "Warten auf dein Passwort auf %1$@";
 "secretsWindowAdded" = "%1$@ hat %2$@ zu Geheimnisse hinzugefügt.";
