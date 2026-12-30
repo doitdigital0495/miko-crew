@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "long-conversations-finish-on-other-computers",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Long conversations on your other computers no longer stop at the end of a turn",
+      "body": "A task running on another computer could stand still after every turn once its conversation had saved more than about a thousand files. The turn now ends, and after that computer is updated too, the whole conversation is saved.",
+      "noPicture": "The change is in how a conversation is saved; no screen changes.",
+      "noDocsSite": "The docs site does not describe how a conversation is saved between computers.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

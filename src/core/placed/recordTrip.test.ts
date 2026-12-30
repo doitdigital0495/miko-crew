@@ -9,7 +9,12 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, sep } from "node:path";
-import { SESSION_COPY_FROM_MAX, type WorkOrderRequest, type WorkOrderResponse } from "@shared/work";
+import {
+  SESSION_COPY_FROM_MAX,
+  type WorkOrderRequest,
+  type WorkOrderResponse,
+  workOrders,
+} from "@shared/work";
 import { PLACED_COPY_CHUNK_BYTES } from "@shared/workIdentity";
 import { describe, expect, it } from "vitest";
 import {
@@ -49,8 +54,10 @@ type Answer = WorkOrderResponse<"miko:session:copy">;
 function homeCopy(
   recordDir: string,
   answer: (order: WorkOrderRequest<"miko:session:copy">[0]) => Promise<Answer>,
+  changes: readonly string[] = [],
 ): RecordCopy {
   const devices = new WorkDevices();
+  devices.version = () => ({ contract: "", changes: [...changes] }) as never;
   devices.attach({
     ask: async (_device, channel, args) => {
       if (channel !== "miko:session:copy") throw new Error(`asked ${channel}`);
@@ -215,6 +222,115 @@ describe("a placed task's record copied home", () => {
     expect(snapshot(outsideDir)).toEqual(before);
     expect(lstatSync(join(recordDir, "sub")).isSymbolicLink()).toBe(true);
   });
+});
+
+// INA-757: a turn's end waits for the copy, and past 1,024 files it was asked again for ever.
+describe("a record with more files than one order names", () => {
+  const BIG = 20_000;
+  const TRANSCRIPT = "f3c1a9d2-7b4e-4c8a-9e11-2d6f0a5b8c74.jsonl";
+  const step = (index: number) =>
+    `antigravity/antigravity-cli/brain/c1/.system_generated/steps/${String(index).padStart(5, "0")}/output.txt`;
+
+  /** An Antigravity record, a file per step, and its transcript, which sorts after them. */
+  function longRecord(count: number, bytes: (index: number) => number) {
+    const root = scratchDir("record-trip-long-");
+    const tasks = new PlacedTasks(join(root, "work"));
+    const sessions = tasks.ensure(TASK).sessions;
+    const names = [...Array.from({ length: count - 1 }, (_, index) => step(index)), TRANSCRIPT];
+    for (const [index, name] of names.entries()) {
+      mkdirSync(dirname(join(sessions, name)), { recursive: true });
+      writeFileSync(join(sessions, name), Buffer.alloc(bytes(index), "a"));
+    }
+    return { tasks, sessions, names, recordDir: join(root, "home", "sessions") };
+  }
+
+  /** The home's copy of `record`, held on a work computer with the change or one from before it. */
+  function copyOf(record: ReturnType<typeof longRecord>, computer: "current" | "older") {
+    const orders: number[] = [];
+    const copy = homeCopy(
+      record.recordDir,
+      async (order) => {
+        orders.push(order.from.length);
+        // A copy that never ends would otherwise hang the run rather than fail it.
+        if (orders.length > 30) throw new Error("still copying after 30 orders");
+        if (computer === "older" && order.from.length > SESSION_COPY_FROM_MAX)
+          throw new Error("Rejected miko:session:copy: malformed request");
+        const [parsed] = workOrders["miko:session:copy"].request.parse([order]);
+        return record.tasks.copy(parsed.task, parsed.from);
+      },
+      computer === "current" ? ["record-copy-names-all"] : [],
+    );
+    return { copy, orders };
+  }
+
+  function expectWhole(record: ReturnType<typeof longRecord>) {
+    const sizes = (dir: string) => record.names.map((name) => statSync(join(dir, name)).size);
+    expect(sizes(record.recordDir)).toEqual(sizes(record.sessions));
+  }
+
+  // Small early steps and large later ones: the large ones are those the home
+  // must name to an older computer, which takes 1,024 names at most.
+  const mostlySmall = (count: number) => (index: number) => (index < count - 1_000 ? 200 : BIG);
+
+  it.each([
+    { count: 1_500, bytes: () => BIG },
+    { count: 5_200, bytes: () => 2_000 },
+  ])(
+    "brings all $count files home from a current work computer",
+    { timeout: 60_000 },
+    async ({ count, bytes }) => {
+      const record = longRecord(count, bytes);
+      const { copy } = copyOf(record, "current");
+
+      await copy.copy();
+
+      expectWhole(record);
+    },
+  );
+
+  it.each([1_500, 5_200])(
+    "brings %i files home from an older work computer when the smallest fit one answer",
+    { timeout: 60_000 },
+    async (count) => {
+      const record = longRecord(count, mostlySmall(count));
+      const { copy } = copyOf(record, "older");
+
+      await copy.copy();
+
+      expectWhole(record);
+    },
+  );
+
+  it.each([
+    { count: 1_500, bytes: BIG },
+    { count: 5_200, bytes: 2_000 },
+  ])(
+    "gives up on $count files an older work computer cannot finish sending",
+    { timeout: 60_000 },
+    async ({ count, bytes }) => {
+      const record = longRecord(count, () => bytes);
+      const { copy, orders } = copyOf(record, "older");
+
+      await expect(copy.copy()).rejects.toThrow("stopped arriving before it was whole");
+
+      expect(orders.every((named) => named <= SESSION_COPY_FROM_MAX)).toBe(true);
+    },
+  );
+
+  it.each(["current", "older"] as const)(
+    "replaces every file of a long record copied again from an %s work computer",
+    { timeout: 60_000 },
+    async (computer) => {
+      const record = longRecord(1_500, mostlySmall(1_500));
+      await copyOf(record, computer).copy.copy();
+      for (const name of record.names) writeFileSync(join(record.sessions, name), "b");
+
+      const whole = await copyOf(record, computer).copy.copyWhole(record.names);
+
+      expect(whole).toEqual({ absent: [], short: [] });
+      expectWhole(record);
+    },
+  );
 });
 
 describe("the Antigravity sign-in on a record's way home", () => {
