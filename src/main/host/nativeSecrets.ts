@@ -8,6 +8,7 @@ import { accountKeychainPath } from "../runEnvironment";
 import type { UserDataChoice } from "../userDataDir";
 import { createDarwinFreshAuthentication } from "./darwinFreshAuthentication";
 import { createDarwinSecretCustody, loadDarwinCustodyApi } from "./darwinSecretCustody";
+import { eitherNameCustody, eitherNameKeyring, eitherNameSigner } from "./formerCustodyNames";
 import type { KeychainFile } from "./keychainProcess";
 import { createLinuxFreshAuthentication, linuxDesktop } from "./linuxFreshAuthentication";
 import { linuxSealedCustody } from "./linuxSealedCustody";
@@ -34,7 +35,8 @@ export type HostSecrets = NonNullable<HostCapabilities["secrets"]>;
  * Credential Manager item's name on Windows. One per flavor, so the local
  * dev bundle never reads the release's root; `pnpm dev` on the person's own
  * data is the release flavor and reads it, as the installed app does. Renaming one loses every
- * secret that flavor kept: its sealed files then sit beside no root.
+ * secret that flavor kept, unless the old name is still read
+ * (`./formerCustodyNames.ts`): its sealed files then sit beside no root.
  */
 export const SECRETS_CUSTODY_NAMES: Readonly<Record<BuildFlavor, string>> = {
   release: "Miko Crew Secrets",
@@ -84,7 +86,10 @@ export function nativeStandbyLock(input: {
     const api = loadDarwinCustodyApi(accountKeychainPath());
     const authentication = createDarwinFreshAuthentication();
     if (!api || !authentication) return undefined;
-    return { custody: createDarwinSecretCustody(api, { service: name }), authentication };
+    return {
+      custody: eitherNameCustody(name, (service) => createDarwinSecretCustody(api, { service })),
+      authentication,
+    };
   }
   if (input.platform === "linux") {
     const api = loadLibsecretApi();
@@ -95,7 +100,7 @@ export function nativeStandbyLock(input: {
         name,
         standby: true,
         screen: input.screen ?? sessionScreen(process.env),
-        keyring: createLinuxSecretCustody(api, { store: name }),
+        keyring: eitherNameKeyring(name, (store) => createLinuxSecretCustody(api, { store })),
       }),
       authentication,
     };
@@ -104,7 +109,10 @@ export function nativeStandbyLock(input: {
     const api = loadWindowsCustodyApi();
     const authentication = createWindowsFreshAuthentication({ window: input.window });
     if (!api || !authentication) return undefined;
-    return { custody: createWindowsSecretCustody(api, { name }), authentication };
+    return {
+      custody: eitherNameCustody(name, (each) => createWindowsSecretCustody(api, { name: each })),
+      authentication,
+    };
   }
   return undefined;
 }
@@ -133,7 +141,9 @@ export function nativeApprover(input: {
     const custody = loadWindowsCustodyApi();
     if (!hello || !custody) return undefined;
     return {
-      signer: createWindowsHelloSigner(hello, createWindowsSecretCustody(custody, { name }), name),
+      signer: eitherNameSigner(name, (each) =>
+        createWindowsHelloSigner(hello, createWindowsSecretCustody(custody, { name: each }), each),
+      ),
     };
   }
   if (input.platform !== "darwin") return undefined;
@@ -143,7 +153,7 @@ export function nativeApprover(input: {
   const touchId = createDarwinFreshAuthentication({ touchIdOnly: true });
   return {
     ...(touchId ? { touchId } : {}),
-    custody: createDarwinSecretCustody(api, { service: name }),
+    custody: eitherNameCustody(name, (service) => createDarwinSecretCustody(api, { service })),
     authentication,
   };
 }
@@ -282,7 +292,8 @@ export const NATIVE_SECRETS: NativeSecretsPlatforms = {
     const api = loadDarwinCustodyApi(keychainPath);
     if (!api) return undefined;
     const authentication = createDarwinFreshAuthentication();
-    const custody = createDarwinSecretCustody(api, { service: name });
+    const silent = (service: string) => createDarwinSecretCustody(api, { service });
+    const custody = eitherNameCustody(name, silent);
     return {
       custody,
       ...(authentication ? { authentication } : {}),
@@ -290,7 +301,11 @@ export const NATIVE_SECRETS: NativeSecretsPlatforms = {
         keychainPath,
         host.keychainFile,
         interactiveUnlock(
-          createDarwinSecretCustody(api, { service: name, interactive: true }),
+          eitherNameCustody(
+            name,
+            (service) => createDarwinSecretCustody(api, { service, interactive: true }),
+            silent,
+          ),
           custody,
         ),
       ),
@@ -298,7 +313,7 @@ export const NATIVE_SECRETS: NativeSecretsPlatforms = {
   },
   linux: (name, host) => {
     const api = loadLibsecretApi();
-    const keyring = createLinuxSecretCustody(api, { store: name });
+    const keyring = eitherNameKeyring(name, (store) => createLinuxSecretCustody(api, { store }));
     const custody = linuxSealedCustody({ name, screen: host.screen, standby: false, keyring });
     const authentication = createLinuxFreshAuthentication();
     return {
@@ -317,7 +332,7 @@ export const NATIVE_SECRETS: NativeSecretsPlatforms = {
     if (!api) return undefined;
     const authentication = createWindowsFreshAuthentication({ window: host.window });
     return {
-      custody: createWindowsSecretCustody(api, { name }),
+      custody: eitherNameCustody(name, (each) => createWindowsSecretCustody(api, { name: each })),
       ...(authentication ? { authentication } : {}),
     };
   },

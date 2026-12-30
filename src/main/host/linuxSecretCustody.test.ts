@@ -38,6 +38,7 @@ import type { LibsecretApi } from "./linuxSecretCustody";
  * itself first, and there it never skips.
  */
 const ADAPTER = join(import.meta.dirname, "linuxSecretCustody.ts");
+const EITHER_NAME = join(import.meta.dirname, "formerCustodyNames.ts");
 const KEYRING_PASSWORD = "infinitary-scratch-keyring";
 
 const PACKAGES = ["gnome-keyring", "dbus-daemon", "libsecret-1-0", "libglib2.0-bin"];
@@ -56,7 +57,10 @@ import { createRequire } from "node:module";
 import { createInterface } from "node:readline";
 const { createLinuxSecretCustody, loadLibsecretApi } = await import(process.argv[2]);
 const api = loadLibsecretApi();
-const custody = createLinuxSecretCustody(api, { store: process.argv[3] });
+const under = (store) => createLinuxSecretCustody(api, { store });
+const custody = process.argv[4]
+  ? (await import(process.argv[4])).eitherNameKeyring(process.argv[3], under)
+  : under(process.argv[3]);
 const windowKey = (application) => {
   const koffi = createRequire(process.argv[2])("koffi");
   const secret = koffi.load("libsecret-1.so.0");
@@ -106,7 +110,8 @@ type KeyringSide = {
 type Session = {
   home: string;
   env: NodeJS.ProcessEnv;
-  custody: (store: string) => SecretCustody & KeyringSide;
+  /** With `eitherName`, as the app composes it: the store's former name is read too. */
+  custody: (store: string, eitherName?: boolean) => SecretCustody & KeyringSide;
   /** Restarts gnome-keyring, unlocking the login keyring only when `unlocked` sends its password. */
   restartKeyring: (unlocked?: boolean) => Promise<void>;
 };
@@ -169,8 +174,10 @@ async function session(bus: boolean, empty = false): Promise<Session> {
       keyring.stdin.end(unlocked ? KEYRING_PASSWORD : "");
       expect(await new Promise((resolve) => keyring.once("exit", resolve))).toBe(0);
     },
-    custody: (store) => {
-      const child = spawn(process.execPath, [script, pathToFileURL(ADAPTER).href, store], {
+    custody: (store, eitherName = false) => {
+      const modules = eitherName ? [pathToFileURL(EITHER_NAME).href] : [];
+      const args = [script, pathToFileURL(ADAPTER).href, store, ...modules];
+      const child = spawn(process.execPath, args, {
         env,
         stdio: ["pipe", "pipe", "inherit"],
       });
@@ -331,6 +338,27 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
   // Intent: INF-1109's explicit no-implicit-unlock instruction, and the live
   // proof's stale-session defect after the private keeper restarts. A real
   // Get Locked reading owns the state assertion, independent of our adapter.
+  // Intent: INA-751 - an update from 0.8.19-alpha.9006, which kept the keys
+  // under "Infinitary Secrets", still opens them, and never reads them as lost.
+  it("opens a secret kept under the former name, and reads it locked, not lost, after a locked start", async () => {
+    const { env, home, custody, restartKeyring } = await session(true);
+    const dir = join(home, "secrets");
+    const open = (held: SecretCustody, initialize = false) =>
+      ProtectedSecrets.open({ dir, custody: held, environment: () => hostEnv(env), initialize });
+    const old = await open(custody("Infinitary Secrets"), true);
+    await old.putSecret("kept", "Kept", Buffer.from("invented-value"), { discoverable: true });
+
+    const updated = custody("Miko Crew Secrets", true);
+    const opened = await open(updated);
+    expect(opened.availability).toBe("available");
+    expect((await opened.list()).map((entry) => entry.ref)).toEqual(["kept"]);
+
+    await restartKeyring(false);
+    expect((await open(updated)).availability).toBe("locked");
+    expect(await updated.open(KEYRING_PASSWORD, false)).toBe("unlocked");
+    expect((await open(updated)).availability).toBe("available");
+  });
+
   it("leaves locked native items locked and reads them again after the private keeper restarts", async () => {
     const { env, custody, restartKeyring } = await session(true);
     const store = custody("infinitary-locked-probe");
