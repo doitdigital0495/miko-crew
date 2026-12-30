@@ -529,7 +529,9 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/integrations/providers/standIn.ts": 4,
   "src/core/integrations/scopes.ts": 9,
   "src/core/integrations/secrets.ts": 1,
-  "src/core/integrations/service.ts": 37,
+  "src/core/integrations/service.ts": 36,
+  // Split out of service.ts with the words it held.
+  "src/core/integrations/shownRows.ts": 1,
   "src/core/jobs/jobManager.ts": 1,
   "src/core/keyFormats.ts": 1,
   "src/core/knowledge/access.ts": 13,

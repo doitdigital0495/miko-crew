@@ -3,7 +3,7 @@ import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
-import { formatList, formatNumber } from "@shared/i18n/format";
+import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -70,9 +70,10 @@ import {
 } from "./GoogleRowAsides";
 import { IntegrationRename } from "./IntegrationRename";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
-import { OnePasswordCrewVaults } from "./OnePasswordCrewVaults";
+import { OnePasswordRowDetail } from "./OnePasswordRowDetail";
 import { OnePasswordSetup } from "./OnePasswordSetup";
 import { OutlookAreasEditor } from "./OutlookAreasEditor";
+import { OutlookRemovedAside } from "./OutlookRemovedAside";
 import { OutlookSetup } from "./OutlookSetup";
 import { OutsideDataRow } from "./OutsideDataRow";
 import { PrivateSitesSection } from "./PrivateSitesSection";
@@ -1100,83 +1101,13 @@ export function IntegrationsTab(
             />
           )}
         {integration.kind === "onepassword" && integration.onepassword && (
-          <div
-            data-onepassword-details=""
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "var(--space-2)",
-              padding: "var(--space-2) var(--space-3)",
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-2)",
-            }}
-          >
-            {integration.onepassword.mode === "desktop" ? (
-              <>
-                <p style={{ margin: 0 }} data-onepassword-account-linked="">
-                  {m.integrationsOnePasswordAccountLinked({
-                    account: integration.onepassword.account ?? "",
-                  })}
-                </p>
-                <p style={{ margin: 0, color: "var(--fg-2)" }} data-onepassword-account-advice="">
-                  {m.integrationsOnePasswordAccountAdvice()}
-                </p>
-              </>
-            ) : (
-              <>
-                <OnePasswordCrewVaults named={integration.onepassword.vaults} />
-                <p style={{ margin: 0, color: "var(--fg-2)" }} data-onepassword-readonly-advice="">
-                  {m.integrationsOnePasswordReadOnlyAdvice()}
-                </p>
-                {integration.onepassword.multiVault && (
-                  <p
-                    style={{ margin: 0, color: "var(--warn)" }}
-                    role="status"
-                    data-onepassword-warn-multi=""
-                  >
-                    {m.integrationsOnePasswordWarnMultiVault({
-                      count: formatNumber(integration.onepassword.vaults.length),
-                    })}
-                  </p>
-                )}
-              </>
-            )}
-            <p style={{ margin: 0, color: "var(--fg-3)" }} data-onepassword-no-actions="">
-              {m.integrationsOnePasswordNoActions()}
-            </p>
-            <div style={{ display: "flex", gap: "var(--space-2)" }}>
-              {integration.onepassword.mode !== "desktop" && (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  data-onepassword-replace=""
-                  onClick={() => setOnePasswordSetup("replace")}
-                >
-                  {m.integrationsOnePasswordReplace()}
-                </Button>
-              )}
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                data-onepassword-disconnect=""
-                onClick={() => change(() => window.mikocrew.integrations.remove(integration.id))}
-              >
-                {m.integrationsOnePasswordDisconnect()}
-              </Button>
-            </div>
-            {onePasswordSetup === "replace" && (
-              <OnePasswordSetup
-                replace
-                onConnected={(next) => {
-                  setView(next);
-                  setOnePasswordSetup(null);
-                }}
-                onCancel={() => setOnePasswordSetup(null)}
-              />
-            )}
-          </div>
+          <OnePasswordRowDetail
+            onepassword={integration.onepassword}
+            replacing={onePasswordSetup === "replace"}
+            onReplacing={(replacing) => setOnePasswordSetup(replacing ? "replace" : null)}
+            onDisconnect={() => change(() => window.mikocrew.integrations.remove(integration.id))}
+            onView={setView}
+          />
         )}
         {open === integration.id && integration.kind !== "onepassword" && (
           <IntegrationActions
@@ -1694,32 +1625,7 @@ export function IntegrationsTab(
               />
             )}
             {outlookRemoved && !adding && (
-              <div
-                className="fm-connect-aside fm-forges-aside"
-                role="status"
-                aria-live="polite"
-                data-integration-outlook-removed=""
-              >
-                <div className="fm-integrations-notice">
-                  <p className="fm-integrations-notice-lead">
-                    {m.integrationsOutlookRemovedNotice({ name: outlookRemoved.name })}
-                  </p>
-                  <div className="fm-forges-aside-actions">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() =>
-                        void window.mikocrew.app.openExternal(outlookRemoved.revokeUrl)
-                      }
-                    >
-                      {m.integrationsOutlookRevokeOpen()}
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setOutlookRemoved(null)}>
-                      {m.settingsAddProjectClose()}
-                    </Button>
-                  </div>
-                </div>
-              </div>
+              <OutlookRemovedAside {...outlookRemoved} onClose={() => setOutlookRemoved(null)} />
             )}
             <EboekhoudenForm form={eboekhouden} />
             {bankOpen === true && (

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-files-grown-here",
+      "reason": "Internal: parts of the Secrets settings owner, the integrations service and the Integrations settings tab move to files of their own so each file stays below the size warning line; nothing people using the app would notice."
+    }
+  ]
+}

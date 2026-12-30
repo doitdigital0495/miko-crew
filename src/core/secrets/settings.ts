@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import type { Card } from "@shared/cards";
 import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
@@ -10,11 +10,8 @@ import {
   type PairedCopyAnswer,
   type PairedCopyInput,
   SAVED_DECISION_WORDS,
-  SECRET_APPROVAL_CARD_WORDS,
   SECRET_COPY_SECONDS,
   SECRET_COPY_WORDS,
-  SECRET_CUT_OFF_CARD,
-  SECRET_NOT_STARTED_CARD,
   SECRET_PROMPT_CARD,
   SECRET_QUESTION_WORDS,
   SECRETS_CREW_OFF_WORDS,
@@ -49,7 +46,7 @@ import type {
 } from "@shared/workSecrets";
 import { askingView, askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery } from "../host";
-import { checkedFacts, secretAllowsWhere, secretNotStartedBody } from "./approvalCard";
+import { checkedFacts, secretAllowsWhere } from "./approvalCard";
 import { approvalCode, type ChallengeNonce, type RemoteDecision } from "./approvals";
 import { type HiddenEntryInput, SecretAppServices } from "./appServices";
 import type { SecretAskAnswer, SecretAskEnded, SecretAskInput } from "./asks";
@@ -88,6 +85,7 @@ import {
   unlockStorage,
 } from "./keyringFromAWindow";
 import type { LinkedSecretSource, LinkedSecretTarget } from "./linkedSource";
+import { SecretNotStartedNotes } from "./notStartedNotes";
 import { type Offer, SecretOffers } from "./offers";
 import { SecretPresses } from "./presses";
 import { SecretPrompts } from "./prompts";
@@ -128,10 +126,6 @@ import type { VaultEntry } from "./vault";
 
 /** Why a card an earlier run left on the stack is taken down, as a window reads it. */
 const NO_LONGER_WAITING = "This Secrets request is no longer waiting.";
-
-/** Whether the person allowed this very use, here or from a device; a saved rule or a task's allowance is no press. */
-const allowedByPerson = (item: HistoryItem): boolean =>
-  item.approval === "local" || item.approval === "remote";
 
 export type SecretsSettingsOptions = {
   /** Waited on before a secret is used, which cannot be taken back (docs/devices.md). */
@@ -247,7 +241,8 @@ export { newReference } from "./references";
  * The passes that answer a card or a question are `SecretOffers`' (`offers.ts`) and the
  * approval card a waiting use is decided on is `SecretUseOffers`' (`useOffers.ts`).
  * Asks to keep a secret, their cards and their Keep are `SecretAsks`' (`askToKeep.ts`);
- * the waiting card of a system prompt is `SecretPrompts`' (`prompts.ts`),
+ * the waiting card of a system prompt is `SecretPrompts`' (`prompts.ts`), the notes on allowed
+ * uses that never started are `SecretNotStartedNotes`' (`notStartedNotes.ts`),
  * app services' brokers and hidden entries are `SecretAppServices`' (`appServices.ts`),
  * uses on a computer that runs work are `SecretUsesElsewhere`' (`elsewhere.ts`),
  * Backup, restore, Start over and the copies' sealed values are `SecretsRecovery`'
@@ -264,6 +259,7 @@ export class SecretsSettings {
   private readonly offers: SecretOffers;
   private readonly requesters = new UseRequesters();
   private readonly presses: SecretPresses;
+  private readonly notStarted: SecretNotStartedNotes;
   private readonly now: () => number;
   /** Each window's status line, by `askingWindow`: a line said to one window never shows in another. */
   private readonly said = new Map<string, string>();
@@ -307,6 +303,7 @@ export class SecretsSettings {
       say,
       said: this.said,
     });
+    this.notStarted = new SecretNotStartedNotes(this.presses, this.options);
     this.prompts = new SecretPrompts({
       raise: (card) => this.options.raise(card),
       withdraw: (card, reason) => this.options.withdraw(card, reason),
@@ -511,99 +508,13 @@ export class SecretsSettings {
           (task, since) => !open(task) || this.options.taskClosedSince?.(task, since) === true,
         );
       this.gives.cutOff(opened.protected.cutOff());
-      await this.tellCutOffPresses(opened, open);
+      await this.notStarted.tellCutOff(opened, open);
       await this.appServices.sweepUnnamed(opened);
       await this.rejoinLinksOf(opened);
       return this.owner;
     } finally {
       if (this.opening === opening) this.opening = undefined;
     }
-  }
-
-  /**
-   * Allows Miko Crew closed on before their uses started, confirmed or not:
-   * each card closed at the press, so one note says nothing ran and the uses
-   * cannot start any more (docs/secrets.md, "An allowed use that never
-   * started"). A device's Allow leaves no mark, only its approval in the
-   * journal. The marks wait for a store that is locked now. A use that had
-   * started ended `unknown` and gets no such note.
-   */
-  private async tellCutOffPresses(owner: Owner, open: (task: string) => boolean): Promise<void> {
-    if (owner.protected.availability !== "available") return;
-    const pressed = this.presses.cutOff();
-    const cut = new Set(owner.protected.cutOff().map(({ receipt }) => receipt.request));
-    if (pressed.length === 0 && cut.size === 0) return;
-    const uses = owner.protected
-      .history()
-      .filter(
-        (item) =>
-          item.reconciled &&
-          item.state === "invalidated" &&
-          (pressed.includes(item.request) || (cut.has(item.request) && allowedByPerson(item))),
-      );
-    if (uses.length > 0) {
-      const words = SECRET_APPROVAL_CARD_WORDS;
-      const told = uses.every((item) => {
-        const task = intentTask(item.intent);
-        return task !== undefined && open(task);
-      });
-      await this.noteNotStarted(owner, uses, SECRET_CUT_OFF_CARD, words.cutOffTitle, [
-        words.cutOffBody(uses.length),
-        ...(told ? [words.notStartedAskAgain] : []),
-      ]);
-    }
-    this.presses.told();
-  }
-
-  /**
-   * An allowed use on a computer that runs work ended before its program
-   * began, such as when that computer never collected its secrets: its card
-   * closed at the press, so a note says it can no longer start
-   * (docs/secrets.md, "An allowed use that never started"). `unknown` may
-   * have run, so it never gets one.
-   */
-  private async tellNotStarted(receipt: UseReceipt, told: boolean): Promise<void> {
-    const { request, state } = receipt;
-    const owner = this.owner;
-    if (!owner || (state !== "unavailable" && state !== "invalidated" && state !== "cancelled"))
-      return;
-    const pressed = this.presses.has(request);
-    const item = owner.protected.history().find((one) => one.request === request);
-    if (!item?.computer || !(pressed || allowedByPerson(item))) return;
-    const words = SECRET_APPROVAL_CARD_WORDS;
-    await this.noteNotStarted(
-      owner,
-      [item],
-      SECRET_NOT_STARTED_CARD,
-      words.notStartedTitle,
-      state === "invalidated"
-        ? [words.changed]
-        : [words.notStartedBody(item.computer), ...(told ? [words.notStartedAskAgain] : [])],
-    );
-  }
-
-  /** One note on allowed uses that can no longer start, naming each use. */
-  private async noteNotStarted(
-    owner: Owner,
-    uses: readonly HistoryItem[],
-    card: string,
-    title: string,
-    says: readonly string[],
-  ): Promise<void> {
-    const identities = await savedIdentities(owner);
-    const tasks = uses.map((item) => intentTask(item.intent));
-    const taskId = tasks.every((task) => task === tasks[0]) ? tasks[0] : undefined;
-    this.options.raise(
-      {
-        id: `${card}${uses[0]?.request}`,
-        title,
-        body: secretNotStartedBody(says.join(" "), uses, identities),
-        meta: (taskId && this.options.taskTitle?.(taskId)) ?? FIRSTMATE_CARD_META,
-        ...(taskId ? { answeredBy: "crewmate" as const, taskId } : {}),
-        actions: [],
-      },
-      { note: true },
-    );
   }
 
   private receiptChanged(receipt: UseReceipt): void {
@@ -619,7 +530,7 @@ export class SecretsSettings {
       }
       const told =
         tasks.length > 0 && tasks.every((task) => this.options.taskOpen?.(task) !== false);
-      void this.tellNotStarted(receipt, told);
+      void this.notStarted.tellEnded(this.owner, receipt, told);
     }
     this.options.changed();
   }
