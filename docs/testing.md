@@ -3250,7 +3250,7 @@ or that would lose their request when their file was split (`docs/testing/browse
 | `src/core/orchestrator/heldWords.ts` or `crewSteer.ts` | `claude-account-switch.spec.ts` |
 | `patches/@earendil-works__pi-*`, renamed by every Pi upgrade since the patches carry its version | `decision-models.spec.ts`, `bedrock-provider.spec.ts` |
 | `src/core/orchestrator/sourceFactsRead.ts` | `bedrock-provider.spec.ts` |
-| `src/core/integrations/service.ts` or `src/core/integrations/readerIntegrations.ts` | `reader-integrations.spec.ts` |
+| `src/core/integrations/service.ts`, `src/core/integrations/shownRows.ts` or `src/core/integrations/readerIntegrations.ts` | `reader-integrations.spec.ts` |
 | `src/core/orchestrator/firstmateTools.ts` or `src/core/orchestrator/firstmateTaskTools.ts` | `custom-context-compaction.spec.ts` |
 | `src/core/orchestrator/promptContext.ts`, whose prompt the stand-in reads | `dependency-wait.spec.ts` |
 | `src/core/tasks/taskDetail.ts`, which the journey reads through the running app | `card-action-feedback.spec.ts` |
