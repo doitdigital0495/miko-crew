@@ -62,7 +62,9 @@ const data = (): StandInOnePasswordData => ({
   ],
 });
 
-async function setup(options: { confirm?: () => boolean; isPaused?: () => boolean } = {}) {
+async function setup(
+  options: Pick<Parameters<typeof onePasswordHarness>[1] & object, "confirm" | "isPaused"> = {},
+) {
   // Ahead of the real clock only by what a test lets pass: confirmations expire by it.
   let ahead = 0;
   const cards: Pick<Card, "id" | "body" | "actions">[] = [];
@@ -126,6 +128,7 @@ async function setup(options: { confirm?: () => boolean; isPaused?: () => boolea
     find,
     share,
     inject,
+    run,
     answer,
     grafana,
     links,
@@ -138,6 +141,24 @@ async function setup(options: { confirm?: () => boolean; isPaused?: () => boolea
       ahead += ms;
     },
   };
+}
+
+/** The same task's Secrets on a computer that runs work, asking this home. */
+function workComputer(t: Awaited<ReturnType<typeof setup>>) {
+  const context = { task: TASK, computer: { id: "build-1", label: "Build Mac" } };
+  let takes = 0;
+  return new SecretUsesThere({
+    home: {
+      list: async () => [],
+      use: async (input) =>
+        placedSecretUseAnswerSchema.parse(
+          await t.secrets.elsewhere(context, placedSecretUseInputSchema.parse(input)),
+        ),
+      take: (request) => t.secrets.take(context, request, `take-${++takes}`),
+    },
+    runsDir: scratchDir("vault-search-there-"),
+    environment: hostEnv,
+  });
 }
 
 /** Everything the app wrote under its own folders, as one text. */
@@ -194,25 +215,36 @@ describe("the crew's search of shared 1Password vaults", () => {
   it("answers a computer that runs work with the same names and references", async () => {
     const t = await setup();
     await t.share("v-shared");
-    const context = { task: TASK, computer: { id: "build-1", label: "Build Mac" } };
-    const there = new SecretUsesThere({
-      home: {
-        list: async () => [],
-        use: async (input) =>
-          placedSecretUseAnswerSchema.parse(
-            await t.secrets.elsewhere(context, placedSecretUseInputSchema.parse(input)),
-          ),
-        take: async () => ({ state: "unavailable" }),
-      },
-      runsDir: scratchDir("vault-search-there-"),
-      environment: hostEnv,
-    });
+    const there = workComputer(t);
     there.offerFind(true);
     expect(await there.find?.({ words: "grafana" })).toEqual(await t.find({ words: "grafana" }));
     expect(await there.find?.({ item: "i-grafana" })).toEqual(await t.find({ item: "i-grafana" }));
     // A home without the change is never asked.
     there.offerFind(false);
     expect(there.find).toBeUndefined();
+  });
+
+  it("runs a found field's use for a task on another computer once it is allowed there", async () => {
+    const t = await setup();
+    await t.share("v-shared");
+    const there = workComputer(t);
+    there.offerFind(true);
+    const found = await there.find?.({ item: "i-grafana" });
+    const ref = found && "fields" in found ? found.fields[0]?.ref : undefined;
+    const asked = await there.inject({
+      id: "placed-use",
+      reason: "Check the dashboard",
+      env: { TOKEN: ref ?? "" },
+      ...t.run,
+    });
+    expect(asked.state).toBe("waiting");
+    expect(t.cards.at(-1)?.body).toContain("Build Mac");
+    await t.answer("allow");
+    await vi.waitFor(async () =>
+      expect((await there.status(asked.request))?.state).toBe("completed"),
+    );
+    expect(readFileSync(t.out, "utf8")).toBe(GRAFANA);
+    expect(savedText(t.dir)).not.toContain(GRAFANA);
   });
 
   it("answers one item's field names and references, keeping no value and saving no name", async () => {
@@ -267,6 +299,13 @@ describe("the crew's search of shared 1Password vaults", () => {
     await t.answer("deny");
     await vi.waitFor(async () => expect(await t.links()).toEqual([]));
 
+    const found = await t.find({ item: "i-grafana" });
+    const sectioned = "fields" in found ? found.fields.find((one) => one.section) : undefined;
+    await t.inject("use-section", sectioned?.ref ?? "");
+    expect(t.cards.at(-1)?.body).toContain("field Extra / note");
+    await t.answer("deny");
+    await vi.waitFor(async () => expect(await t.links()).toEqual([]));
+
     const allowed = await t.inject("use-2", ref);
     await t.answer("allow");
     await vi.waitFor(async () => expect(await t.state(allowed.request)).toBe("completed"));
@@ -276,19 +315,12 @@ describe("the crew's search of shared 1Password vaults", () => {
     expect(savedText(t.dir)).not.toContain(GRAFANA);
   });
 
-  it.each([
-    ["an unticked vault", (t: Awaited<ReturnType<typeof setup>>) => t.share("v-private")],
-    [
-      "a disconnect",
-      (t: Awaited<ReturnType<typeof setup>>) => t.binding.remove("onepassword", CONNECTION),
-    ],
-  ])("ends a waiting use of a found field and hides its names after %s", async (_what, revoke) => {
+  it("ends a waiting use of a found field and hides its names once its vault is unticked", async () => {
     const t = await setup();
     await t.share("v-shared");
     const ref = await t.grafana();
     const waiting = await t.inject("use-1", ref);
-    await revoke(t);
-    await t.secrets.recheckWaiting();
+    await t.share("v-private");
     expect(await t.state(waiting.request)).not.toBe("waiting");
     expect(names(await t.find({ words: "grafana" }))).not.toContain("Grafana");
     await vi.waitFor(async () => expect(await t.links()).toEqual([]));
@@ -296,15 +328,57 @@ describe("the crew's search of shared 1Password vaults", () => {
     expect(await t.check(ref)).toEqual({ problem: "secret" });
   });
 
-  it("ends a waiting use of a found field while 1Password is paused", async () => {
-    let paused = false;
-    const t = await setup({ isPaused: () => paused });
+  it("says the crew can no longer find items once every vault is unticked", async () => {
+    const t = await setup();
     await t.share("v-shared");
-    const waiting = await t.inject("use-1", await t.grafana());
-    paused = true;
-    await t.secrets.recheckWaiting();
-    expect(await t.state(waiting.request)).not.toBe("waiting");
-    expect(await t.find({ words: "grafana" })).toEqual({ problem: "off" });
+    expect((await t.share()).message).toBe(
+      "Saved. The crew can no longer find items in any vault.",
+    );
+  });
+
+  it("answers nothing from a vault unticked while 1Password was answering", async () => {
+    let release = () => {};
+    const answering = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let answered = () => {};
+    const read = new Promise<void>((resolve) => {
+      answered = resolve;
+    });
+    const t = await setup();
+    await t.share("v-shared");
+    // 1Password has answered, and the answer has not yet reached the search.
+    const browser = t.binding.linkedSource.browse;
+    if (!browser) throw new Error("No browser.");
+    const items = browser.items;
+    browser.items = async (vault) => {
+      const listed = await items(vault);
+      answered();
+      await answering;
+      return listed;
+    };
+    const search = t.find({ words: "grafana" });
+    await read;
+    await t.share();
+    release();
+    expect(await search).toEqual({ problem: "off" });
+  });
+
+  it("searches the vaults 1Password lists when another shared one is gone", async () => {
+    const t = await setup();
+    await t.share("v-shared", "v-private");
+    t.rewrite((stand) => {
+      stand.vaults.shift();
+    });
+    expect(await t.find({ words: "bank" })).toEqual({
+      items: [{ item: "i-bank", name: "Bank", vault: "Private", kind: "Login" }],
+      unread: ["Crew"],
+    });
+    t.rewrite((stand) => {
+      stand.vaults.length = 0;
+    });
+    t.later(5 * 60_000);
+    expect(await t.find({ words: "bank" })).toEqual({ problem: "onepassword-unreachable" });
   });
 
   it("keeps a hand-made link working after its vault is unticked", async () => {

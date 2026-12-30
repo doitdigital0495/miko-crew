@@ -7435,6 +7435,7 @@
     <string name="secretsVaultsConfirm">これらの 1Password 保管庫のアイテムを乗組員が検索できるようにします: %1$s。使用するたびに確認します。</string>
     <string name="secretsVaultsConfirmNone">乗組員が 1Password 保管庫のアイテムを検索できないようにします。</string>
     <string name="secretsVaultsSaved">保存しました。乗組員はチェックした保管庫のアイテムを検索できます。</string>
+    <string name="secretsVaultsSavedNone">保存しました。乗組員はどの保管庫のアイテムも検索できなくなりました。</string>
     <string name="secretsVaultsUnchanged">何も変更されていません。確認に失敗したか、判断中に設定が変わりました。</string>
     <string name="secretsWaitingBody">%1$sでシステムが開いた確認画面に応答してください。遅くとも5分後に依頼のカードが戻ります。Linuxでは確認画面も閉じます。</string>
     <string name="secretsWaitingTitle">%1$sでパスワードの入力を待っています</string>

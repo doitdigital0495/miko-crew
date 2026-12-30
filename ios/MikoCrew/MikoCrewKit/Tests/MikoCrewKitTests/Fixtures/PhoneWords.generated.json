@@ -6019,6 +6019,7 @@
   {"said":{"m":"secretsVaultsConfirm","a":{"vaults":"‹vaults›"}},"words":"Let the crew find items in these 1Password vaults: ‹vaults›. Each use still asks you."},
   {"said":{"m":"secretsVaultsConfirmNone"},"words":"Stop the crew from finding items in your 1Password vaults."},
   {"said":{"m":"secretsVaultsSaved"},"words":"Saved. The crew can find items in the vaults you ticked."},
+  {"said":{"m":"secretsVaultsSavedNone"},"words":"Saved. The crew can no longer find items in any vault."},
   {"said":{"m":"secretsVaultsUnchanged"},"words":"Nothing changed. Confirmation failed, or the setting changed while you were deciding."},
   {"said":{"m":"secretsWaitingBody","a":{"computer":"‹computer›"}},"words":"Answer the prompt your system opened on ‹computer›. After at most 5 minutes the request's card comes back. On Linux the prompt also closes."},
   {"said":{"m":"secretsWaitingTitle","a":{"computer":"‹computer›"}},"words":"Waiting for your password on ‹computer›"},

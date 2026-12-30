@@ -7923,6 +7923,7 @@
     <string name="secretsVaultsConfirm">Autoriser l’équipage à trouver des éléments dans ces coffres 1Password : %1$s. Chaque utilisation vous demande toujours.</string>
     <string name="secretsVaultsConfirmNone">Empêcher l’équipage de trouver des éléments dans vos coffres 1Password.</string>
     <string name="secretsVaultsSaved">Enregistré. L’équipage peut trouver des éléments dans les coffres cochés.</string>
+    <string name="secretsVaultsSavedNone">Enregistré. L’équipage ne peut plus trouver d’éléments dans aucun coffre.</string>
     <string name="secretsVaultsUnchanged">Rien n’a changé. La confirmation a échoué, ou le réglage a changé pendant que vous décidiez.</string>
     <string name="secretsWaitingBody">Répondez à la demande que votre système a ouverte sur %1$s. Au bout de 5 minutes au plus, la carte de la demande revient. Sous Linux, la demande du système se ferme aussi.</string>
     <string name="secretsWaitingTitle">En attente de votre mot de passe sur %1$s</string>

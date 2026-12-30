@@ -8655,6 +8655,7 @@
     <string name="secretsVaultsConfirm">السماح للطاقم بالعثور على العناصر في خزائن 1Password هذه: %1$s. كل استخدام ما زال يطلب إذنك.</string>
     <string name="secretsVaultsConfirmNone">منع الطاقم من العثور على العناصر في خزائن 1Password.</string>
     <string name="secretsVaultsSaved">تم الحفظ. يمكن للطاقم العثور على العناصر في الخزائن التي حددتها.</string>
+    <string name="secretsVaultsSavedNone">تم الحفظ. لم يعد بإمكان الطاقم العثور على العناصر في أي خزنة.</string>
     <string name="secretsVaultsUnchanged">لم يتغير شيء. فشل التأكيد، أو تغيّر الإعداد أثناء اتخاذ القرار.</string>
     <string name="secretsWaitingBody">أجب عن المطالبة التي فتحها نظامك على %1$s. بعد 5 دقائق على الأكثر تعود بطاقة الطلب. وعلى Linux تُغلق المطالبة أيضًا.</string>
     <string name="secretsWaitingTitle">في انتظار كلمة مرورك على %1$s</string>

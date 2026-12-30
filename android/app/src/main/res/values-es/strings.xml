@@ -7923,6 +7923,7 @@
     <string name="secretsVaultsConfirm">Permitir que la tripulación encuentre elementos en estas cajas fuertes de 1Password: %1$s. Cada uso te sigue pidiendo permiso.</string>
     <string name="secretsVaultsConfirmNone">Impedir que la tripulación encuentre elementos en tus cajas fuertes de 1Password.</string>
     <string name="secretsVaultsSaved">Guardado. La tripulación puede encontrar elementos en las cajas fuertes marcadas.</string>
+    <string name="secretsVaultsSavedNone">Guardado. La tripulación ya no puede encontrar elementos en ninguna caja fuerte.</string>
     <string name="secretsVaultsUnchanged">No ha cambiado nada. La confirmación falló o el ajuste cambió mientras decidías.</string>
     <string name="secretsWaitingBody">Responde al aviso que tu sistema abrió en %1$s. Como máximo a los 5 minutos vuelve la tarjeta de la solicitud. En Linux, además, el aviso se cierra.</string>
     <string name="secretsWaitingTitle">Esperando tu contraseña en %1$s</string>

@@ -469,8 +469,9 @@ test("a linked credential comes back from an encrypted backup on a new home and 
 // Intent: the crew finds a field in a vault the person ticked, with no hand-made
 // link, and each use still asks, naming the vault, item and field. A vault
 // choice is saved in Settings before anything is searched, a refused use leaves
-// no link, and unticking the vault hides its names. 1Password, custody and
-// confirmation stand in; no account or network is reached.
+// no link, and unticking the vault, pausing 1Password or disconnecting it hides
+// its names and ends the waiting use. 1Password, custody and confirmation stand
+// in; no account or network is reached.
 test("the crew finds a 1Password field in a ticked vault and each use asks", async () => {
   const project = realpathSync(scratchDir("secret-op-find-"));
   const script = join(project, "check-found.sh");
@@ -523,7 +524,9 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
       existsSync(links) ? readdirSync(links).filter((file) => file.endsWith(".json")).length : 0;
     expect(linked()).toBe(0);
 
-    const use = async (id: string, choice: string) => {
+    const state = async (request: string) =>
+      (await run<{ receipt: { state: string } }>("status", request)).receipt.state;
+    const ask = async (id: string) => {
       const asked = await run<{ receipt: { request: string; state: string } }>(
         "inject",
         "--env",
@@ -536,6 +539,10 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
         script,
       );
       expect(asked.receipt.state).toBe("waiting");
+      return asked.receipt.request;
+    };
+    const use = async (id: string, choice: string) => {
+      const request = await ask(id);
       const title = SECRET_APPROVAL_CARD_WORDS.titleProgram(
         [LINKED.target.itemName],
         "check-found.sh",
@@ -550,7 +557,7 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
       );
       await card.getByRole("button", { name: choice, exact: true }).click();
       await expect(card).toHaveCount(0);
-      return asked.receipt.request;
+      return request;
     };
 
     await use("found-refused", SECRETS_WORDS.deny);
@@ -562,12 +569,39 @@ test("the crew finds a 1Password field in a ticked vault and each use asks", asy
       .toEqual({ request: allowed, state: "completed", exitCode: 11 });
     expect(linked()).toBe(1);
 
+    // Untick, Pause and Disconnect each end the use that waits, and hide the names.
+    const hidden = async (request: string) => {
+      await expect.poll(() => state(request)).not.toBe("waiting");
+      expect((await run<Found>("find", "grafana")).find.problem).toBe("off");
+    };
+    const choose = async (ticked: boolean) => {
+      await runFromSearch(app, page, "settings.integrations");
+      await tick.setChecked(ticked);
+      await save.click();
+      await expect(save).toHaveAttribute("aria-disabled", "true");
+      await page.keyboard.press("Escape");
+    };
+    const unticked = await ask("waiting-untick");
+    await choose(false);
+    await hidden(unticked);
+
+    await choose(true);
+    const paused = await ask("waiting-pause");
+    const pause = (value: boolean) =>
+      page.evaluate(
+        (paused) => window.mikocrew.integrations.configure("onepassword", { paused }),
+        value,
+      );
+    await pause(true);
+    await hidden(paused);
+    await pause(false);
+
+    const disconnected = await ask("waiting-disconnect");
     await runFromSearch(app, page, "settings.integrations");
-    await tick.uncheck();
-    await save.click();
-    await expect(save).toHaveAttribute("aria-disabled", "true");
+    await tab.locator("[data-onepassword-disconnect]").click();
+    await expect(tab.locator('[data-integration-row="onepassword"]')).toHaveCount(0);
     await page.keyboard.press("Escape");
-    expect((await run<Found>("find", "grafana")).find.problem).toBe("off");
+    await hidden(disconnected);
 
     for (const { file, text } of savedText(userDataDir))
       for (const secret of [LINKED.token, LINKED.value]) expect(text, file).not.toContain(secret);

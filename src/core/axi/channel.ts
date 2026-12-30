@@ -375,18 +375,20 @@ function stoppedOutcome(command: { tool: string; argv: string[] }): Outcome {
   return interruptedOutcome(command, "The command stopped before it answered.");
 }
 
-/** One error line the launcher prints as it is, and its exit code. */
-/** A use's receipt, and where its files go or went beside it. */
 /** What a search answers beside its names, field references or problem. */
 function findWords(find: VaultFind): string {
   if ("fields" in find) return SECRETS_FIND_WORDS.fields;
-  if ("items" in find)
-    return find.items.length ? SECRETS_FIND_WORDS.items : SECRETS_FIND_WORDS.none;
+  if ("items" in find) {
+    const words = find.items.length ? SECRETS_FIND_WORDS.items : SECRETS_FIND_WORDS.none;
+    return find.unread ? `${words} ${SECRETS_FIND_WORDS.unread(find.unread)}` : words;
+  }
   if (find.problem === "off") return SECRETS_FIND_WORDS.off;
   if (find.problem === "no-item") return SECRETS_FIND_WORDS.noItem;
   return sourceWords(find.problem) ?? SECRETS_CHECK_WORDS.problem.unavailable;
 }
 
+/** One error line the launcher prints as it is, and its exit code. */
+/** A use's receipt, and where its files go or went beside it. */
 function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
   const help = receiptWords(receipt);
   return { receipt, ...(help ? { help } : {}) };

@@ -6949,6 +6949,7 @@ object PhoneMessages {
     fun `secretsVaultsConfirm`(`vaults`: String): String = PhoneWords.format("secretsVaultsConfirm", listOf(`vaults`))
     fun `secretsVaultsConfirmNone`(): String = PhoneWords.format("secretsVaultsConfirmNone", listOf())
     fun `secretsVaultsSaved`(): String = PhoneWords.format("secretsVaultsSaved", listOf())
+    fun `secretsVaultsSavedNone`(): String = PhoneWords.format("secretsVaultsSavedNone", listOf())
     fun `secretsVaultsUnchanged`(): String = PhoneWords.format("secretsVaultsUnchanged", listOf())
     fun `secretsWaitingBody`(`computer`: String): String = PhoneWords.format("secretsWaitingBody", listOf(`computer`))
     fun `secretsWaitingTitle`(`computer`: String): String = PhoneWords.format("secretsWaitingTitle", listOf(`computer`))

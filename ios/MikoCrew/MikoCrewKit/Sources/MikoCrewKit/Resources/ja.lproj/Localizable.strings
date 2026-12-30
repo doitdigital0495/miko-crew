@@ -6700,6 +6700,7 @@
 "secretsVaultsConfirm" = "これらの 1Password 保管庫のアイテムを乗組員が検索できるようにします: %1$@。使用するたびに確認します。";
 "secretsVaultsConfirmNone" = "乗組員が 1Password 保管庫のアイテムを検索できないようにします。";
 "secretsVaultsSaved" = "保存しました。乗組員はチェックした保管庫のアイテムを検索できます。";
+"secretsVaultsSavedNone" = "保存しました。乗組員はどの保管庫のアイテムも検索できなくなりました。";
 "secretsVaultsUnchanged" = "何も変更されていません。確認に失敗したか、判断中に設定が変わりました。";
 "secretsWaitingBody" = "%1$@でシステムが開いた確認画面に応答してください。遅くとも5分後に依頼のカードが戻ります。Linuxでは確認画面も閉じます。";
 "secretsWaitingTitle" = "%1$@でパスワードの入力を待っています";

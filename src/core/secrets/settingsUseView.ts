@@ -23,7 +23,17 @@ export function identitiesOf(
 
 /** Every saved secret, to name a use's secrets among as Settings does; an unreadable list names none. */
 export async function savedIdentities(owner: Owner): Promise<SecretIdentities> {
-  return identitiesOf(await owner.protected.metadata().catch(() => []));
+  const entries = await owner.protected.metadata().catch(() => []);
+  return identitiesOf(
+    await Promise.all(
+      entries.map(async (entry) => {
+        if (!("linked" in entry)) return entry;
+        // Two sections of an item can hold a field of one name.
+        const fieldName = await owner.protected.sectionedField(entry.ref, entry.linked.fieldName);
+        return { ...entry, linked: { ...entry.linked, fieldName } };
+      }),
+    ),
+  );
 }
 
 /**

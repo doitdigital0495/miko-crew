@@ -6700,6 +6700,7 @@
 "secretsVaultsConfirm" = "선원들이 다음 1Password 보관함의 항목을 찾을 수 있게 합니다: %1$@. 사용할 때마다 계속 묻습니다.";
 "secretsVaultsConfirmNone" = "선원들이 1Password 보관함의 항목을 찾지 못하게 합니다.";
 "secretsVaultsSaved" = "저장했습니다. 선원들은 선택한 보관함의 항목을 찾을 수 있습니다.";
+"secretsVaultsSavedNone" = "저장했습니다. 선원들은 이제 어떤 보관함에서도 항목을 찾을 수 없습니다.";
 "secretsVaultsUnchanged" = "변경된 것이 없습니다. 확인에 실패했거나, 결정하는 동안 설정이 바뀌었습니다.";
 "secretsWaitingBody" = "%1$@에서 시스템이 연 확인 창에 응답하세요. 늦어도 5분 뒤에는 요청 카드가 다시 나타나요. Linux에서는 확인 창도 닫혀요.";
 "secretsWaitingTitle" = "%1$@에서 암호를 기다리는 중";

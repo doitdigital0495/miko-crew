@@ -8167,6 +8167,7 @@
     <string name="secretsVaultsConfirm">Dovolit posádce vyhledávat položky v těchto trezorech 1Password: %1$s. Každé použití se vás stále zeptá.</string>
     <string name="secretsVaultsConfirmNone">Zakázat posádce vyhledávat položky ve vašich trezorech 1Password.</string>
     <string name="secretsVaultsSaved">Uloženo. Posádka může vyhledávat položky v zaškrtnutých trezorech.</string>
+    <string name="secretsVaultsSavedNone">Uloženo. Posádka už nemůže hledat položky v žádném trezoru.</string>
     <string name="secretsVaultsUnchanged">Nic se nezměnilo. Potvrzení se nezdařilo, nebo se nastavení změnilo, zatímco jste se rozhodovali.</string>
     <string name="secretsWaitingBody">Odpovězte na výzvu, kterou váš systém otevřel na počítači %1$s. Nejpozději za 5 minut se karta požadavku vrátí. V Linuxu se výzva také zavře.</string>
     <string name="secretsWaitingTitle">Čeká se na vaše heslo na počítači %1$s</string>

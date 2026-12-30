@@ -41,12 +41,13 @@ export async function changeCrewVaults(
   const picked = browser.vaults().filter(({ id }) => wanted.includes(id));
   if (picked.length !== new Set(wanted).size) return m.secretsVaultsUnchanged();
   const vaults = picked.map(({ name }) => hideKeys(name)).join(", ");
+  const done = picked.length ? m.secretsVaultsSaved() : m.secretsVaultsSavedNone();
   const saved = await changes.setCrewVaults(
     owner,
     { connection, vaults: picked.map(({ id }) => id) },
     picked.length ? m.secretsVaultsConfirm({ vaults }) : m.secretsVaultsConfirmNone(),
-    { saved: m.secretsVaultsSaved(), unchanged: m.secretsVaultsUnchanged() },
+    { saved: done, unchanged: m.secretsVaultsUnchanged() },
   );
   if (typeof saved === "object") return saved.asked;
-  return saved ? m.secretsVaultsSaved() : m.secretsVaultsUnchanged();
+  return saved ? done : m.secretsVaultsUnchanged();
 }

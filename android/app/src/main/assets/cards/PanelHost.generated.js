@@ -218941,6 +218941,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Saved. The crew can find items in the vaults you ticked.`;
   }
+  function secretsVaultsSavedNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. لم يعد بإمكان الطاقم العثور على العناصر في أي خزنة.`;
+      case "cs":
+        return `Uloženo. Posádka už nemůže hledat položky v žádném trezoru.`;
+      case "de":
+        return `Gespeichert. Die Crew kann in keinem Tresor mehr Einträge finden.`;
+      case "es":
+        return `Guardado. La tripulación ya no puede encontrar elementos en ninguna caja fuerte.`;
+      case "fr":
+        return `Enregistré. L’équipage ne peut plus trouver d’éléments dans aucun coffre.`;
+      case "ja":
+        return `保存しました。乗組員はどの保管庫のアイテムも検索できなくなりました。`;
+      case "ko":
+        return `저장했습니다. 선원들은 이제 어떤 보관함에서도 항목을 찾을 수 없습니다.`;
+      case "pl":
+        return `Zapisano. Załoga nie może już wyszukiwać elementów w żadnym sejfie.`;
+      case "pt-BR":
+        return `Salvo. A tripulação não pode mais encontrar itens em nenhum cofre.`;
+      case "ru":
+        return `Сохранено. Команда больше не может находить элементы ни в одном сейфе.`;
+      case "vi":
+        return `Đã lưu. Đội không còn tìm được mục trong kho nào.`;
+      case "zh-Hans":
+        return `已保存。船员无法再在任何保险库中查找项目。`;
+      case "zh-Hant":
+        return `已儲存。船員無法再在任何保險庫中查找項目。`;
+      case "en-XA":
+        return `[Šáṽéð. Ţĥé çŕéŵ çáñ ñö ļöñĝéŕ ƒîñð îţéɱš îñ áñý ṽáûļţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. The crew can no longer find items in any vault.‬`;
+    }
+    return `Saved. The crew can no longer find items in any vault.`;
+  }
   function secretsVaultsUnchanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -387454,6 +387489,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsVaultsConfirm,
     secretsVaultsConfirmNone,
     secretsVaultsSaved,
+    secretsVaultsSavedNone,
     secretsVaultsUnchanged,
     secretsWaitingBody,
     secretsWaitingTitle,
@@ -397261,6 +397297,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsVaultsConfirm": ["vaults"],
     "secretsVaultsConfirmNone": [],
     "secretsVaultsSaved": [],
+    "secretsVaultsSavedNone": [],
     "secretsVaultsUnchanged": [],
     "secretsWaitingBody": ["computer"],
     "secretsWaitingTitle": ["computer"],

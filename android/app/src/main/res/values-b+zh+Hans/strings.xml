@@ -7435,6 +7435,7 @@
     <string name="secretsVaultsConfirm">允许船员在这些 1Password 保险库中查找项目：%1$s。每次使用仍会询问你。</string>
     <string name="secretsVaultsConfirmNone">不再允许船员在你的 1Password 保险库中查找项目。</string>
     <string name="secretsVaultsSaved">已保存。船员可以在你勾选的保险库中查找项目。</string>
+    <string name="secretsVaultsSavedNone">已保存。船员无法再在任何保险库中查找项目。</string>
     <string name="secretsVaultsUnchanged">未做任何更改。确认失败，或在你决定期间设置已变化。</string>
     <string name="secretsWaitingBody">请回应系统在%1$s上打开的确认窗口。最多 5 分钟后，请求的卡片会重新出现。在 Linux 上，该窗口也会关闭。</string>
     <string name="secretsWaitingTitle">正在等待你在%1$s上输入密码</string>

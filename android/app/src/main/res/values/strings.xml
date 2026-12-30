@@ -7679,6 +7679,7 @@
     <string name="secretsVaultsConfirm">Let the crew find items in these 1Password vaults: %1$s. Each use still asks you.</string>
     <string name="secretsVaultsConfirmNone">Stop the crew from finding items in your 1Password vaults.</string>
     <string name="secretsVaultsSaved">Saved. The crew can find items in the vaults you ticked.</string>
+    <string name="secretsVaultsSavedNone">Saved. The crew can no longer find items in any vault.</string>
     <string name="secretsVaultsUnchanged">Nothing changed. Confirmation failed, or the setting changed while you were deciding.</string>
     <string name="secretsWaitingBody">Answer the prompt your system opened on %1$s. After at most 5 minutes the request\'s card comes back. On Linux the prompt also closes.</string>
     <string name="secretsWaitingTitle">Waiting for your password on %1$s</string>

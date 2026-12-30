@@ -773,7 +773,7 @@ export function onePasswordIntegration(options: {
     async call() {
       return {
         // i18n-exempt: refusal served to the agent, which reads English
-        text: "1Password has no agent actions. Link items in Settings -> Secrets instead.",
+        text: "1Password has no agent actions. The crew finds items in shared vaults with `infinitary-secrets-axi find`; a link can also be added in Settings -> Secrets.",
         refused: "refused",
       };
     },

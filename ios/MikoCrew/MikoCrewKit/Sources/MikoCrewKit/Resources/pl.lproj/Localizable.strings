@@ -6700,6 +6700,7 @@
 "secretsVaultsConfirm" = "Pozwól załodze wyszukiwać elementy w tych sejfach 1Password: %1$@. Każde użycie nadal wymaga Twojej zgody.";
 "secretsVaultsConfirmNone" = "Nie pozwalaj załodze wyszukiwać elementów w Twoich sejfach 1Password.";
 "secretsVaultsSaved" = "Zapisano. Załoga może wyszukiwać elementy w zaznaczonych sejfach.";
+"secretsVaultsSavedNone" = "Zapisano. Załoga nie może już wyszukiwać elementów w żadnym sejfie.";
 "secretsVaultsUnchanged" = "Nic się nie zmieniło. Potwierdzenie się nie powiodło albo ustawienie zmieniło się, gdy podejmowano decyzję.";
 "secretsWaitingBody" = "Odpowiedz na okno, które system otworzył na komputerze %1$@. Najpóźniej po 5 minutach karta prośby wróci. W Linuksie zamknie się też to okno.";
 "secretsWaitingTitle" = "Oczekiwanie na twoje hasło na komputerze %1$@";

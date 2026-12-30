@@ -6949,6 +6949,7 @@ public enum PhoneMessages {
     public static func `secretsVaultsConfirm`(`vaults`: String) -> String { PhoneWords.format("secretsVaultsConfirm", [`vaults`]) }
     public static func `secretsVaultsConfirmNone`() -> String { PhoneWords.format("secretsVaultsConfirmNone", []) }
     public static func `secretsVaultsSaved`() -> String { PhoneWords.format("secretsVaultsSaved", []) }
+    public static func `secretsVaultsSavedNone`() -> String { PhoneWords.format("secretsVaultsSavedNone", []) }
     public static func `secretsVaultsUnchanged`() -> String { PhoneWords.format("secretsVaultsUnchanged", []) }
     public static func `secretsWaitingBody`(`computer`: String) -> String { PhoneWords.format("secretsWaitingBody", [`computer`]) }
     public static func `secretsWaitingTitle`(`computer`: String) -> String { PhoneWords.format("secretsWaitingTitle", [`computer`]) }
@@ -18173,6 +18174,7 @@ extension PhoneWords {
         "secretsVaultsConfirm": ["vaults"],
         "secretsVaultsConfirmNone": [],
         "secretsVaultsSaved": [],
+        "secretsVaultsSavedNone": [],
         "secretsVaultsUnchanged": [],
         "secretsWaitingBody": ["computer"],
         "secretsWaitingTitle": ["computer"],

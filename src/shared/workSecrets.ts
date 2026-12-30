@@ -143,7 +143,11 @@ const foundItemSchema = z.strictObject({
 
 /** A search's answer as the home gives it there: names and references, never a value. */
 export const placedSecretFindSchema = z.union([
-  z.strictObject({ items: z.array(foundItemSchema), more: z.number().int().positive().optional() }),
+  z.strictObject({
+    items: z.array(foundItemSchema),
+    more: z.number().int().positive().optional(),
+    unread: z.array(z.string()).optional(),
+  }),
   z.strictObject({
     item: foundItemSchema,
     fields: z.array(

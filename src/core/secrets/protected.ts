@@ -469,6 +469,12 @@ export class ProtectedSecrets implements SecretsBackend {
     return target && foundEntry(ref, target);
   }
 
+  /** A linked field as a card names it: with its section, where it is in one. */
+  async sectionedField(ref: string, fieldName: string): Promise<string> {
+    const section = (await this.ready?.links.open(ref))?.target.sectionName;
+    return section ? `${section} / ${fieldName}` : fieldName;
+  }
+
   private async linkedRef(target: LinkedSecretTarget): Promise<string | undefined> {
     const links = this.ready?.links;
     if (!links) return undefined;
@@ -1114,6 +1120,7 @@ export class ProtectedSecrets implements SecretsBackend {
       environment?: string;
       expectedVersion?: number;
       expectedRevision?: string | null;
+      found?: true;
     } = {},
   ): Promise<LinkEntry | undefined> {
     return this.change(async () => {

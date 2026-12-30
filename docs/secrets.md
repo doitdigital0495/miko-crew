@@ -489,8 +489,10 @@ A computer that runs work searches through the home (`miko:work:secret-use`, `fi
 **Use.**
 `check` and `inject` take a found field's reference like any other; a field already linked answers that link's reference.
 A reference is derived from the field's ids, so it survives a restart, but a field not yet linked must be found again after one.
-When a use names an unlinked field, the app seals a link for it in `links/` at Asks you, and the card, saved decisions, task allowance, journal, Use history and backups treat it as a hand-made one.
-The use card names the vault, item and field.
+When a use names an unlinked field, the app seals a link for it in `links/` at Asks you, and the card, saved decisions, task allowance, journal and Use history treat it as a hand-made one.
+A backup, copy or move carries it too, and the new home knows it as the app's own link by its reference (`isFoundRef`), so it stays hidden there until its vault is shared again.
+The vault choice itself is not carried.
+The use card names the vault, item and field, with the field's section where it is in one.
 The app removes the link it made when the use is refused or ends without reaching a program,
 unless a waiting use,
 a saved decision or an Always allowed setting still names it;
@@ -508,6 +510,7 @@ the read limit is reached,
 or 1Password could not be reached (`LinkedUnavailableReason`,
 on the receipt as `onepassword-gone`,
 `-limit` and `-unreachable`).
+A search that could list some shared vaults and not others answers from those and names the others; it fails only when none could be listed or the read limit is reached.
 
 ## Protected rules
 

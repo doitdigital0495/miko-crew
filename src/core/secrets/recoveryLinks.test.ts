@@ -90,12 +90,12 @@ async function linkedHome() {
 }
 
 /** Runs a program with the linked credential, allowed once; gives the request. */
-async function useLinked(owner: ProtectedSecrets): Promise<string> {
+async function useLinked(owner: ProtectedSecrets, ref = "grafana"): Promise<string> {
   const requests = new SecretRequests(owner);
   const asked = await requests.inject({
     id: "linked-use",
     reason: "Read the dashboard",
-    env: { GRAFANA_TOKEN: "grafana" },
+    env: { GRAFANA_TOKEN: ref },
     argv: ["/bin/sh", "-c", "exit 0"],
     cwd: realpathSync(scratchDir("secret-recovery-links-use-")),
   });
@@ -170,6 +170,25 @@ describe("linked credentials in a recovery backup", () => {
     const restored = await second.open();
     expect(await refs(restored)).toEqual(["grafana"]);
     expect(await restored.list()).toEqual([]);
+  });
+
+  // The vault choice is not carried, so the app's own link stays hidden until
+  // its vault is shared again; an unmarked one would be listed as hand-made.
+  it("restores a used link the app made for a found field as the app's own", async () => {
+    const ref = "op-0123456789abcdef01234567";
+    const first = await linkedHome();
+    await first.owner.putLink(ref, "Grafana Read-Only", TARGET, { discoverable: true });
+    // Its value reached a program, so it outlives a start wherever it goes.
+    await useLinked(first.owner, ref);
+    await first.owner.putLink(ref, "Grafana Read-Only", TARGET, {
+      discoverable: true,
+      found: true,
+    });
+    const second = await home();
+    expect(await second.owner.restoreRecovery(await backup(first.owner), paused)).toBe("restored");
+    const restored = await second.open();
+    expect(await refs(restored)).toContain(ref);
+    expect((await restored.list()).map((entry) => entry.ref)).not.toContain(ref);
   });
 
   it("writes no links field when there are none, the shape every earlier version opens", async () => {

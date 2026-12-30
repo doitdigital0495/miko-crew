@@ -20,7 +20,8 @@ const ITEMS_SHOWN = 50;
 export type FoundItem = { item: string; name: string; vault: string; kind: string };
 export type FoundField = { ref: string; field: string; id: string; section?: string };
 export type VaultFind =
-  | { items: FoundItem[]; more?: number }
+  /** `unread` names shared vaults that could not be listed, so their items are missing. */
+  | { items: FoundItem[]; more?: number; unread?: string[] }
   | { item: FoundItem; fields: FoundField[] }
   /** Nothing is shared with the crew: no vault is ticked, or 1Password is not connected. */
   | { problem: "off" }
@@ -92,6 +93,8 @@ export class VaultSearch {
         ? await this.fields(shared, input.item)
         : await this.items(shared, input.words);
     } catch (error) {
+      // An untick or pause ends the read under way, which is no fault of 1Password's.
+      if (!this.shared()) return { problem: "off" };
       if (error instanceof LinkedSecretUnavailable) return { problem: error.reason };
       throw error;
     }
@@ -99,21 +102,34 @@ export class VaultSearch {
 
   private async items(shared: Shared, words: string): Promise<VaultFind> {
     const wanted = words.toLowerCase().split(/\s+/).filter(Boolean);
-    const matching = () =>
-      this.listed(shared).filter(({ name, vault, kind }) => {
+    // What is shared now: an untick or pause may come while 1Password is answering.
+    const matching = () => {
+      const now = this.shared();
+      if (now?.connection !== shared.connection) return [];
+      return this.listed(now).filter(({ name, vault, kind }) => {
         const text = `${name} ${vault} ${kind}`.toLowerCase();
         return wanted.every((word) => text.includes(word));
       });
+    };
     const before = this.options.now();
-    await this.read(shared, NAMES_FRESH_MS);
+    let unread = await this.read(shared, NAMES_FRESH_MS);
     let found = matching();
     // An item added since the last read is found without waiting it out.
     if (found.length === 0 && this.oldest(shared) < before) {
-      await this.read(shared, 0);
+      unread = await this.read(shared, 0);
       found = matching();
     }
+    const now = this.shared();
+    if (now?.connection !== shared.connection) return { problem: "off" };
+    const missing = now.vaults
+      .filter((vault) => unread.includes(vault.id))
+      .map((vault) => hideKeys(vault.name));
     const items = found.slice(0, ITEMS_SHOWN);
-    return found.length > items.length ? { items, more: found.length - items.length } : { items };
+    return {
+      items,
+      ...(found.length > items.length ? { more: found.length - items.length } : {}),
+      ...(missing.length > 0 ? { unread: missing } : {}),
+    };
   }
 
   private async fields(shared: Shared, itemId: string): Promise<VaultFind> {
@@ -168,12 +184,19 @@ export class VaultSearch {
     );
   }
 
+  /** When the names kept longest were read; a vault that could not be read keeps none. */
   private oldest(shared: Shared): number {
-    return Math.min(...shared.vaults.map((vault) => this.names.get(vault.id)?.at ?? 0));
+    return Math.min(...shared.vaults.flatMap((vault) => this.names.get(vault.id)?.at ?? []));
   }
 
-  private async read(shared: Shared, fresh: number): Promise<void> {
-    await Promise.all(
+  /**
+   * Reads the names of each shared vault older than `fresh`, and returns the ids
+   * of those that could not be listed, so one vault 1Password no longer offers
+   * never stops the search of the others. Throws when none could be read, or the
+   * read limit is reached.
+   */
+  private async read(shared: Shared, fresh: number): Promise<string[]> {
+    const reads = await Promise.allSettled(
       shared.vaults.map((vault) => {
         const kept = this.names.get(vault.id);
         if (kept && this.options.now() - kept.at < fresh) return undefined;
@@ -189,6 +212,18 @@ export class VaultSearch {
         return next;
       }),
     );
+    const failed = reads.flatMap((read, index) => {
+      const vault = shared.vaults[index];
+      return read.status === "rejected" && vault ? [{ id: vault.id, error: read.reason }] : [];
+    });
+    for (const { id } of failed) this.names.delete(id);
+    const stops =
+      failed.find(
+        ({ error }) =>
+          error instanceof LinkedSecretUnavailable && error.reason === "onepassword-limit",
+      ) ?? (failed.length === shared.vaults.length ? failed[0] : undefined);
+    if (stops) throw stops.error;
+    return failed.map(({ id }) => id);
   }
 }
 
@@ -208,6 +243,15 @@ export function foundEntry(ref: string, target: LinkedSecretTarget): LinkEntry {
     linked: { source, connection, vaultName, itemName, fieldName },
     found: true,
   };
+}
+
+/**
+ * Whether a reference is one `foundRef` made. A hand-made link's reference comes
+ * from its label, so this marks an app-made link wherever only the reference is
+ * carried, as in a recovery archive an older build must still open.
+ */
+export function isFoundRef(ref: string): boolean {
+  return /^op-[0-9a-f]{24}$/.test(ref);
 }
 
 /**
