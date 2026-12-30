@@ -377,7 +377,15 @@ A missing root beside sealed records is `lost`, never silently replaced; only a 
 [`../src/main/host/nativeSecrets.ts`](../src/main/host/nativeSecrets.ts) composes the capability the app hands its core (`startApp`, `src/main/app.ts`).
 Only a run on the person's own data folder gets it: a run on an isolated folder (`INFINITARY_USER_DATA_DIR`) or a folder Chromium was given (`--user-data-dir`) gets none, so no check opens a native store unless it injects its own capability.
 The custody name is one per flavor (`SECRETS_CUSTODY_NAMES`): `Miko Crew Secrets` for the release and for `pnpm dev` on the person's own data, and `Miko Crew Secrets (development)` for the local dev bundle and every isolated run from source.
-Renaming one loses every secret that flavor kept, because its sealed files then sit beside no root.
+Renaming one loses every secret that flavor kept, because its sealed files then sit beside no root, unless the app still reads the old name.
+[`../src/main/host/formerCustodyNames.ts`](../src/main/host/formerCustodyNames.ts) does that for 0.8.19-alpha.9006 and older,
+on macOS, Linux and Windows: `Infinitary Secrets`, `Infinitary Standby Secrets` and `Infinitary Secret Approvals`.
+The new name is looked at first;
+the name that holds a store's root serves all its slots (the sign-ins key is found on its own),
+a locked or unreachable item counts as held,
+and nothing is moved,
+so an earlier version still opens what it kept.
+A Windows PC's Windows Hello key is looked for the same way, and a reset or a removed item clears both names.
 On macOS the app composes the Keychain custody on the account's own login keychain, LocalAuthentication and an Unlock gesture in two parts.
 First a silent Keychain process reads that file's lock, and when it is locked, or its lock cannot be read, a fresh one unlocks that same file by its path with macOS's own dialog: the app's own process touched the store silently first, so it can never show that dialog itself ([architecture](architecture.md), "The latch").
 Unlock never searches for the store holding an item, so it opens the file custody uses even when another keychain holds an item of the same name.

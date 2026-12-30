@@ -28,6 +28,7 @@ import {
   inKeychainTurn,
   loadDarwinCustodyApi,
 } from "../host/darwinSecretCustody";
+import { eitherNameCustody, eitherNameKeyring } from "../host/formerCustodyNames";
 import { linuxSealedCustody } from "../host/linuxSealedCustody";
 import {
   createLinuxSecretCustody,
@@ -92,7 +93,12 @@ export function passwordStoreCustodies(input: {
   const names = passwordStoreNames(input.platform, input.flavor);
   if (input.platform === "darwin") {
     const api = loadDarwinCustodyApi(input.keychainPath ?? accountKeychainPath());
-    return api && names.map((service) => createDarwinSecretCustody(api, { service }));
+    return (
+      api &&
+      names.map((name) =>
+        eitherNameCustody(name, (service) => createDarwinSecretCustody(api, { service })),
+      )
+    );
   }
   if (input.platform === "linux") {
     const api = loadLibsecretApi();
@@ -100,14 +106,19 @@ export function passwordStoreCustodies(input: {
       linuxSealedCustody({
         name,
         standby: name === SECRET_STANDBY_NAMES[input.flavor],
-        keyring: createLinuxSecretCustody(api, { store: name }),
+        keyring: eitherNameKeyring(name, (store) => createLinuxSecretCustody(api, { store })),
         screen: async () => true,
       }),
     );
   }
   if (input.platform === "win32") {
     const api = loadWindowsCustodyApi();
-    return api && names.map((name) => createWindowsSecretCustody(api, { name }));
+    return (
+      api &&
+      names.map((each) =>
+        eitherNameCustody(each, (name) => createWindowsSecretCustody(api, { name })),
+      )
+    );
   }
   return [];
 }

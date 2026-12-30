@@ -73,6 +73,11 @@ export const HAND_WRITTEN: readonly {
 
 export const KEPT: readonly KeptName[] = [
   // --- never: the license's owner, addresses and records other systems hold ---
+  {
+    match: /Infinitary (Standby Secrets|Secret Approvals|Secrets)(?![A-Za-z])/g,
+    why: "password store names that keys kept up to 0.8.19-alpha.9006 are under, still read",
+    until: "old-versions-gone",
+  },
   { match: /Infinitary Labs/g, why: "the copyright holder's name", until: "never" },
   {
     match: /infinitary-labs(\/[A-Za-z0-9_.-]+)?|infinitary-archive/gi,
