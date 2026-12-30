@@ -236994,7 +236994,7 @@
                   "const": true
                 },
                 "from": {
-                  "maxItems": 1024,
+                  "maxItems": 65536,
                   "type": "array",
                   "items": {
                     "type": "object",

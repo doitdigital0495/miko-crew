@@ -1,7 +1,7 @@
 import { type Dirent, readdirSync, rmSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { speaksRecordRefresh } from "@shared/contractFeatures";
-import { SESSION_COPY_FROM_MAX } from "@shared/work";
+import { SESSION_COPY_FROM_MAX, SESSION_COPY_NAMES_MAX } from "@shared/work";
 import { CREW_HOME_NAME, isCrewSignIn } from "../antigravity/antigravityHomes";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { moveInside, plainFiles, writeInside } from "../files/noFollow";
@@ -25,11 +25,16 @@ import type { WorkDevices } from "./workDevices";
  * them, their offsets are kept in memory only, long enough for the copy to
  * finish. A computer whose copy leaves them out
  * (`record-copy-leaves-staged.md`) also has this Mac's earlier staged copies
- * removed (#1997).
+ * removed (#1997). A copy whose answer brings nothing new while the computer
+ * says there is more fails rather than ask again, so a turn's end never waits
+ * on it for ever.
  */
 
 /** Computers whose copy leaves staged skills out (`record-copy-leaves-staged.md`, #1997). */
 const RECORD_COPY_LEAVES_STAGED = contractChange("record-copy-leaves-staged");
+
+/** Computers that take every name of a record in one order (`record-copy-names-all.md`). */
+const RECORD_COPY_NAMES_ALL = contractChange("record-copy-names-all");
 
 /** Live copies share at most one start per second; a turn's end always flushes. */
 const LIVE_COPY_MS = 1_000;
@@ -163,6 +168,16 @@ export class RecordCopy {
     return true;
   }
 
+  /** How many files one order to that computer may name. */
+  private namesLimit(): number {
+    return listsChange(
+      this.options.devices.version(this.options.deviceId)?.changes,
+      RECORD_COPY_NAMES_ALL,
+    )
+      ? SESSION_COPY_NAMES_MAX
+      : SESSION_COPY_FROM_MAX;
+  }
+
   private skippedFor(dir: string): Map<string, number> {
     if (this.skippedStaged?.dir !== dir) this.skippedStaged = { dir, offsets: new Map() };
     return this.skippedStaged.offsets;
@@ -212,7 +227,8 @@ export class RecordCopy {
       this.copiedAt = this.options.now();
       const withoutStaged = await this.dropStaged(recordDir);
       let refresh = speaksRecordRefresh(devices.version(deviceId)?.contract ?? "");
-      const naming = new CopyNames(this.skippedFor(recordDir));
+      const limit = this.namesLimit();
+      const naming = new CopyNames(this.skippedFor(recordDir), limit);
       try {
         let more = true;
         while (more) {
@@ -230,14 +246,16 @@ export class RecordCopy {
             ];
           });
           let nonStaged = false;
+          let advanced = false;
           for (const file of answer.files) {
+            if (naming.brings(file)) advanced = true;
             if (naming.skipStaged(file)) continue;
             nonStaged = true;
             if (!(await writeAt(recordDir, file))) naming.refuse(file);
           }
           refresh = false;
-          more =
-            answer.more && answer.files.length > 0 && (nonStaged || named < SESSION_COPY_FROM_MAX);
+          more = answer.more && answer.files.length > 0 && (nonStaged || named < limit);
+          if (more && !advanced) throw new Error(STALLED);
         }
       } catch (caught) {
         this.failed = true;
@@ -311,23 +329,29 @@ export class RecordCopy {
     const run = this.copying.then(async () => {
       rmSync(staging, { recursive: true, force: true });
       const withoutStaged = await this.dropStaged(recordDir);
-      const naming = new CopyNames(this.skippedFor(recordDir));
+      const limit = this.namesLimit();
+      const naming = new CopyNames(this.skippedFor(recordDir), limit);
       try {
         let more = true;
         while (more) {
           let named = 0;
           const answer = await devices.askCopy(deviceId, async () => {
             const from = naming.from(
-              (await this.held(recordDir)).filter((file) => !wanted.has(file.name)),
+              (await this.held(recordDir)).filter(
+                (file) => !wanted.has(file.name) || whole.has(file.name),
+              ),
+              // A file not yet begun comes from its start whether it is named or not.
               [...wanted]
-                .filter(([name]) => !whole.has(name) && !naming.refused(name))
+                .filter(([name, offset]) => offset > 0 && !whole.has(name) && !naming.refused(name))
                 .map(([name, offset]) => ({ name, offset })),
             );
             named = from.length;
             return [{ task, from, ...(withoutStaged ? { withoutStaged: true as const } : {}) }];
           });
           let nonStaged = false;
+          let advanced = false;
           for (const file of answer.files) {
+            if (naming.brings(file)) advanced = true;
             if (naming.skipStaged(file)) continue;
             nonStaged = true;
             if (!wanted.has(file.name)) {
@@ -349,8 +373,8 @@ export class RecordCopy {
             }
             whole.add(file.name);
           }
-          more =
-            answer.more && answer.files.length > 0 && (nonStaged || named < SESSION_COPY_FROM_MAX);
+          more = answer.more && answer.files.length > 0 && (nonStaged || named < limit);
+          if (more && !advanced) throw new Error(STALLED);
         }
       } finally {
         rmSync(staging, { recursive: true, force: true });
@@ -374,10 +398,16 @@ export class RecordCopy {
   }
 }
 
+// i18n-exempt: kept in this Mac's log until the next contact tries again
+const STALLED = "its record stopped arriving before it was whole";
+
 /**
- * What one copy names in `from`, order by order: every file of this Mac's
- * copy, the files it refused, and, while one order has room, the staged files
- * an older computer sent, so it does not send them again.
+ * What one copy names in `from`, order by order: the files it refused, the
+ * files of this Mac's copy, and, while one order has room, the staged files an
+ * older computer sent, so it does not send them again. A computer that takes
+ * fewer names than this copy holds is named the largest, so what it sends
+ * again from the start is as small as can be and the rest of the record still
+ * fits beside it.
  */
 class CopyNames {
   /**
@@ -388,25 +418,38 @@ class CopyNames {
   private readonly refusals = new Map<string, number>();
   /** `skipped`: where each staged file that computer sent ends (`RecordCopy.skippedFor`). */
   private readonly skipped: Map<string, number>;
+  /** How many files one order may name. */
+  private readonly limit: number;
+  /** Where each file of this Mac's copy ends, named or not. */
+  private ends = new Map<string, number>();
 
-  constructor(skipped: Map<string, number>) {
+  constructor(skipped: Map<string, number>, limit: number) {
     this.skipped = skipped;
+    this.limit = limit;
   }
 
   from(
     held: readonly HeldFile[],
     also: readonly { name: string; offset: number }[] = [],
   ): { name: string; offset: number }[] {
-    const base = [
-      ...held.filter((file) => !this.refusals.has(file.name)),
-      ...[...this.refusals].map(([name, offset]) => ({ name, offset })),
-      ...also,
-    ];
-    const room = Math.max(0, SESSION_COPY_FROM_MAX - base.length);
+    this.ends = new Map([...held, ...also].map((file) => [file.name, file.offset]));
+    const refused = [...this.refusals].map(([name, offset]) => ({ name, offset }));
+    let files = held.filter((file) => !this.refusals.has(file.name));
+    const fit = Math.max(0, this.limit - refused.length - also.length);
+    if (files.length > fit) files = files.toSorted((a, b) => b.offset - a.offset).slice(0, fit);
+    const base = [...files, ...refused, ...also];
+    const room = Math.max(0, this.limit - base.length);
     return [
       ...base,
       ...[...this.skipped].slice(0, room).map(([name, offset]) => ({ name, offset })),
-    ].slice(0, SESSION_COPY_FROM_MAX);
+    ].slice(0, this.limit);
+  }
+
+  /** Whether a sent piece reaches past what this copy had of its file. */
+  brings(file: { name: string; offset: number; data: string }): boolean {
+    const end = file.offset + Buffer.byteLength(file.data, "base64");
+    const had = this.ends.get(file.name) ?? this.skipped.get(file.name);
+    return had === undefined || end > had;
   }
 
   /** Whether `file` is a staged one, which is noted and left unwritten. */

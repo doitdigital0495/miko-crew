@@ -119,12 +119,18 @@ export const SOURCE_REF_FROM = /^refs\/(heads|infinitary\/kept|fm3000\/kept)\/[A
 export const PLACED_EVENTS_MAX_PER_REQUEST = 512;
 
 /**
- * The most files one `miko:session:copy` order names in `from`; a computer
- * refuses an order that names more. Staged skill folders are omitted from
- * copies (`PlacedTasks.copy`, `RecordCopy`), and offsets of staged files from
- * an older work computer fill only the remaining room within this limit.
+ * The most files one `miko:session:copy` order names in `from` to a computer
+ * without `record-copy-names-all`, which refuses an order that names more.
  */
 export const SESSION_COPY_FROM_MAX = 1024;
+
+/**
+ * The most a computer with `record-copy-names-all` takes. A computer sends
+ * every file an order does not name again from its start, so a record's copy
+ * ends only when its order can name all of it: an Antigravity conversation
+ * keeps a file per step, thousands in a long one.
+ */
+export const SESSION_COPY_NAMES_MAX = 65_536;
 
 /** A card picture's or project font's bytes, base64: room for the card tool's 8 MiB cap. */
 const PICTURE_DATA_MAX_CHARS = 11_200_000;
@@ -1339,7 +1345,7 @@ export const workOrders = {
               offset: z.number().int().nonnegative(),
             }),
           )
-          .max(SESSION_COPY_FROM_MAX),
+          .max(SESSION_COPY_NAMES_MAX),
       }),
     ]),
     response: z.object({

@@ -1587,7 +1587,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     RECORDING_PIECE_MAX_CHARS: physical("none needed: the sender cuts recordings into 1 MiB pieces"),
     RECORDING_MAX_BYTES: physical("the card tool refuses first, naming 16MB: shorten or lower quality"),
     SESSION_COPY_FROM_MAX: physical(
-      "past it the home names staged skills only for sessions that computer still holds",
+      "past it the home names the largest files to a computer not yet updated, and the copy fails when that cannot finish",
+    ),
+    SESSION_COPY_NAMES_MAX: physical(
+      "one order stays within a frame of the link; past it the largest files are named, and the copy fails when that cannot finish",
     ),
   },
   "src/shared/workCopyOrders.ts": {
