@@ -172,23 +172,31 @@ describe("linked credentials in a recovery backup", () => {
     expect(await restored.list()).toEqual([]);
   });
 
-  // The vault choice is not carried, so the app's own link stays hidden until
-  // its vault is shared again; an unmarked one would be listed as hand-made.
-  it("restores a used link the app made for a found field as the app's own", async () => {
+  // The vault choice is not carried, so a carried app-made link would read on the
+  // new home as hand-made; a link the person then picks by hand stays.
+  it("leaves out a link the app made for a found field, and carries it once linked by hand", async () => {
     const ref = "op-0123456789abcdef01234567";
     const first = await linkedHome();
+    const carried = async () => {
+      const files = await backup(first.owner);
+      return openRecovery(files.archive, files.key)?.links?.map((link) => link.ref);
+    };
+    // Its value reached a program, so it outlives a start.
     await first.owner.putLink(ref, "Grafana Read-Only", TARGET, { discoverable: true });
-    // Its value reached a program, so it outlives a start wherever it goes.
     await useLinked(first.owner, ref);
     await first.owner.putLink(ref, "Grafana Read-Only", TARGET, {
       discoverable: true,
       found: true,
     });
-    const second = await home();
-    expect(await second.owner.restoreRecovery(await backup(first.owner), paused)).toBe("restored");
-    const restored = await second.open();
-    expect(await refs(restored)).toContain(ref);
-    expect((await restored.list()).map((entry) => entry.ref)).not.toContain(ref);
+    expect(await carried()).toEqual(["grafana"]);
+    // An ask answered with a new item keeps the reference.
+    await first.owner.putLink(
+      ref,
+      "Grafana Read-Only",
+      { ...TARGET, itemId: "item_picked" },
+      { discoverable: true },
+    );
+    expect(await carried()).toEqual(["grafana", ref]);
   });
 
   it("writes no links field when there are none, the shape every earlier version opens", async () => {

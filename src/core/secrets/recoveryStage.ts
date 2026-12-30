@@ -20,7 +20,6 @@ import {
   openSecretHome,
 } from "./recoveryHome";
 import { SecretVault } from "./vault";
-import { isFoundRef } from "./vaultSearch";
 
 /** A private staging capability, never serialized or supplied by a caller's data. */
 export type StagedRecovery = {
@@ -111,7 +110,6 @@ export async function stageRecovery(
       await links.put(link.ref, link.label, link.target, {
         discoverable: link.discoverable,
         environment: link.environment,
-        ...(isFoundRef(link.ref) ? { found: true as const } : {}),
       });
       const read = await links.open(link.ref);
       if (!read || canonical(read.target) !== canonical(link.target))

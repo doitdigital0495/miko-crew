@@ -218962,9 +218962,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Salvo. A tripulação não pode mais encontrar itens em nenhum cofre.`;
       case "ru":
-        return `Сохранено. Команда больше не может находить элементы ни в одном сейфе.`;
+        return `Сохранено. Экипаж больше не может находить записи ни в одном сейфе.`;
       case "vi":
-        return `Đã lưu. Đội không còn tìm được mục trong kho nào.`;
+        return `Đã lưu. Thủy thủ đoàn không còn tìm được mục trong kho nào.`;
       case "zh-Hans":
         return `已保存。船员无法再在任何保险库中查找项目。`;
       case "zh-Hant":

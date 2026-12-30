@@ -246,15 +246,6 @@ export function foundEntry(ref: string, target: LinkedSecretTarget): LinkEntry {
 }
 
 /**
- * Whether a reference is one `foundRef` made. A hand-made link's reference comes
- * from its label, so this marks an app-made link wherever only the reference is
- * carried, as in a recovery archive an older build must still open.
- */
-export function isFoundRef(ref: string): boolean {
-  return /^op-[0-9a-f]{24}$/.test(ref);
-}
-
-/**
  * One field has one reference, the same after a restart, so a saved decision or
  * a repeated request still names it.
  */
