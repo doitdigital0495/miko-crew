@@ -355,4 +355,5 @@ Nada é buscado até você salvar, e um cofre adicionado depois começa desativa
 Uma busca mostra nomes de itens e campos aos modelos de IA que trabalham nas suas tarefas, nunca um valor.
 Quando um membro da equipe pede para usar um campo que encontrou, o cartão informa o cofre, o item e o campo.
 Se você permitir, o Miko Crew adiciona o vínculo por você; se recusar, nenhum vínculo é mantido.
+O backup, a mudança e a cópia não levam os vínculos que o Miko Crew adicionou nem sua escolha de cofres; ative os cofres novamente no outro computador.
 Para parar a busca, desmarque o cofre e salve, ou pause o 1Password.

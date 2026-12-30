@@ -355,4 +355,5 @@ Nothing is searched until you save, and a vault you add later starts off.
 A search shows item and field names to the AI models working on your tasks, never a value.
 When a crewmate asks to use a field it found, the card names the vault, item and field.
 If you allow it, Miko Crew adds the link for you; if you refuse, no link is kept.
+A backup, a move and a copy leave out the links Miko Crew added and your vault choice, so turn the vaults on again on the other computer.
 To stop the search, untick the vault and save, or pause 1Password.

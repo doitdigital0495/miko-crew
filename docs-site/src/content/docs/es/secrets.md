@@ -355,4 +355,5 @@ No se busca nada hasta que guardes, y una caja fuerte que añadas después empie
 Una búsqueda muestra nombres de elementos y campos a los modelos de IA que trabajan en tus tareas, nunca un valor.
 Cuando un compañero de equipo pide usar un campo que encontró, la tarjeta nombra la caja fuerte, el elemento y el campo.
 Si lo permites, Miko Crew añade el enlace por ti; si lo rechazas, no queda ningún enlace.
+La copia de seguridad, el traslado y la copia no incluyen los enlaces que añadió Miko Crew ni tu selección de cajas fuertes, así que vuelve a activar las cajas fuertes en el otro ordenador.
 Para detener la búsqueda, desmarca la caja fuerte y guarda, o pausa 1Password.

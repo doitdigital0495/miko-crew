@@ -355,4 +355,5 @@ Vor dem Speichern wird nichts durchsucht, und ein später hinzugefügter Tresor 
 Eine Suche zeigt den KI-Modellen, die an deinen Aufgaben arbeiten, Namen von Einträgen und Feldern, nie einen Wert.
 Bittet ein Crewmitglied darum, ein gefundenes Feld zu verwenden, nennt die Karte Tresor, Eintrag und Feld.
 Erlaubst du es, legt Miko Crew die Verknüpfung für dich an; lehnst du ab, bleibt keine Verknüpfung zurück.
+Eine Sicherung, ein Umzug und eine Kopie lassen die von Miko Crew angelegten Verknüpfungen und deine Tresorauswahl zurück; gib die Tresore auf dem anderen Computer also erneut frei.
 Um die Suche zu beenden, entferne den Haken beim Tresor und speichere, oder pausiere 1Password.

@@ -355,4 +355,5 @@ Rien n’est cherché tant que vous n’avez pas enregistré, et un coffre ajout
 Une recherche montre les noms des éléments et des champs aux modèles d’IA qui travaillent sur vos tâches, jamais une valeur.
 Quand un équipier demande à utiliser un champ trouvé, la carte nomme le coffre, l’élément et le champ.
 Si vous l’autorisez, Miko Crew ajoute le lien pour vous ; si vous refusez, aucun lien n’est conservé.
+Une sauvegarde, un déménagement et une copie n’emportent ni les liens ajoutés par Miko Crew ni votre choix de coffres : activez à nouveau les coffres sur l’autre ordinateur.
 Pour arrêter la recherche, décochez le coffre et enregistrez, ou mettez 1Password en pause.

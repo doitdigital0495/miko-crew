@@ -355,4 +355,5 @@ Không có gì được tìm cho đến khi bạn lưu, và kho bạn thêm sau 
 Kết quả tìm kiếm cho các mô hình AI đang làm nhiệm vụ của bạn thấy tên mục và tên trường, không bao giờ thấy giá trị.
 Khi một thành viên đội xin dùng trường đã tìm thấy, thẻ nêu rõ kho, mục và trường.
 Nếu bạn cho phép, Miko Crew thêm liên kết giúp bạn; nếu bạn từ chối, không liên kết nào được giữ lại.
+Bản sao lưu, việc chuyển máy và bản sao không mang theo những liên kết Miko Crew đã thêm cũng như lựa chọn kho của bạn, nên hãy bật lại các kho trên máy tính kia.
 Để dừng tìm kiếm, bỏ đánh dấu kho rồi lưu, hoặc tạm dừng 1Password.

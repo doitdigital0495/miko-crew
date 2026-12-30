@@ -458,6 +458,7 @@ Stop sharing removes a single link and invalidates its waiting uses and task all
 A linked read through the person's own 1Password account waits on 1Password's prompt for at most `SECRET_REQUEST_LIFETIME_MS`; a `LinkedSecretUnavailable` ends the use `unavailable` with a typed `onepassword-prompt` reason and the computer name (`UseReceipt.where`, never in the Settings view), and nothing is read or kept.
 Panels, Automation and app-service brokers (`BrokeredUses`) read only `values/` and never receive linked credentials.
 Recovery backups, standby copies and home moves carry the links with the values: which item each one names, never its value ("Links in a backup, a copy and a move").
+The links the app made for found fields are the exception and stay behind.
 
 ### The crew's vault search
 
@@ -2124,7 +2125,11 @@ A link is carried as its reference, name, place and target, so nothing in a back
 A backup holds the links inside its archive, under `links`, and leaves the field out when there are none, so an archive without links keeps the shape every earlier version opens (`docs/saved-data-compatibility.md`, "Linked credentials in a recovery archive").
 A copy's and a move's archive holds the values alone, and the links are sealed beside it in the sealed file's own `links` field (`carriedLinks.ts`), under a key derived from the archive's key and bound to that exact archive (`besideArchive.ts`), as a move's approving devices are.
 They go beside it because a copy's computer on an earlier version refuses an archive holding a field it does not know, and would lose the values with the links; it ignores the field beside it.
-A damaged or unreadable link record refuses the backup, the copy or the move whole, as a damaged value does, so none is ever quietly missing a link.
+A damaged or unreadable link record refuses the backup, the copy or the move whole, as a damaged value does, so none is ever quietly missing a hand-made link.
+A link the app made for a found field (`LinkEntry.found`) is left out on purpose,
+as is the vault choice:
+the crew finds the field again once a vault is shared,
+and the archive's strict shape has no place for the mark.
 `adoptStandby` refuses the whole file when its links were altered, belong to another archive or repeat a reference; a kind of link it does not know, from a newer home, is left out.
 The links go into the same fresh generation as the values, before its one native activation.
 
