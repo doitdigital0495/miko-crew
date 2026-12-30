@@ -141,8 +141,10 @@ export function nativeApprover(input: {
     const custody = loadWindowsCustodyApi();
     if (!hello || !custody) return undefined;
     return {
-      signer: eitherNameSigner(name, (each) =>
-        createWindowsHelloSigner(hello, createWindowsSecretCustody(custody, { name: each }), each),
+      signer: eitherNameSigner(
+        name,
+        (each) => createWindowsSecretCustody(custody, { name: each }),
+        (each, items) => createWindowsHelloSigner(hello, items, each),
       ),
     };
   }

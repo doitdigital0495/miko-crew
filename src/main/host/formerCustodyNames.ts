@@ -85,20 +85,25 @@ export function eitherNameKeyring(
   };
 }
 
-/** A Windows PC's signer: the new name's key, else the one enrolled under the former name. */
+/**
+ * A Windows PC's signer. The name that holds the device id item also names the
+ * Windows Hello key, so the two never come from different names; a new key is
+ * made under the new name.
+ */
 export function eitherNameSigner(
   name: string,
-  make: (name: string) => ApproverSigner,
+  custodyFor: (name: string) => SecretCustody,
+  signerFor: (name: string, custody: SecretCustody) => ApproverSigner,
 ): ApproverSigner {
-  const current = make(name);
-  const former = make(formerName(name));
+  const items = custodyFor(name);
+  const formerItems = custodyFor(formerName(name));
+  const current = signerFor(name, items);
+  const former = signerFor(formerName(name), formerItems);
+  const names = eitherNameCustody(name, (each) => (each === name ? items : formerItems));
+  const held = async () => ((await names.at("root")) === items ? current : former);
   return {
     ...current,
-    read: async () => {
-      const held = await current.read();
-      return held === null ? former.read() : held;
-    },
-    sign: async (message, reason) =>
-      ((await current.read()) === null ? former : current).sign(message, reason),
+    read: async () => (await held()).read(),
+    sign: async (message, reason) => (await held()).sign(message, reason),
   };
 }

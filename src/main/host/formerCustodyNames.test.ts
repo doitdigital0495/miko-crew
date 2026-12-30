@@ -267,6 +267,7 @@ describe("Secret Approvals' key names", () => {
     );
   });
 
+  // He may wait for the update, or set the PC up again first on 9009.
   it("takes the key a Windows PC enrolled again under the new name", async () => {
     await hold("Infinitary Secret Approvals", "enrolled-on-9006");
     await hold("Miko Crew Secret Approvals", "enrolled-on-9009");
@@ -275,5 +276,21 @@ describe("Secret Approvals' key names", () => {
     expect(await signer().sign("a decision", "why")).toBe(
       Buffer.from("Miko Crew Secret Approvals").toString("base64"),
     );
+  });
+
+  it("never pairs one name's device id with the other name's Windows Hello key", async () => {
+    // A setup on 9009 that stopped after Windows Hello made its key, before the item was kept.
+    await hold("Infinitary Secret Approvals", "enrolled-on-9006");
+    await hold("Miko Crew Secret Approvals", "never-kept");
+    items.delete("Miko Crew Secret Approvals/root");
+    expect((await signer().read())?.device).toBe("enrolled-on-9006");
+    expect(await signer().sign("a decision", "why")).toBe(
+      Buffer.from("Infinitary Secret Approvals").toString("base64"),
+    );
+
+    // The new item with its Windows Hello key gone: no key, never the older one.
+    await hold("Miko Crew Secret Approvals", "enrolled-on-9009");
+    helloKeys.delete("Miko Crew Secret Approvals");
+    expect(await signer().read()).toBeNull();
   });
 });
