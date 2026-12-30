@@ -187,14 +187,16 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
-    // The continued merge republishes a change's story at its repaired
-    // version through these modules, which the journey reaches only through
-    // the running app (INF-7820's weekly audit).
+    // The continued merge shows a change's story on its merge card and
+    // republishes it at its repaired version through these modules, which the
+    // journey reaches only through the running app (INF-7820's weekly audit).
     paths: [
       "src/core/orchestrator/changePresentations.ts",
       "src/core/orchestrator/changePublication.ts",
       "src/core/orchestrator/storyAttachments.ts",
+      "src/core/orchestrator/storyCard.ts",
       "src/core/orchestrator/storyHostWords.ts",
+      "src/core/orchestrator/storyReconcile.ts",
       "src/core/orchestrator/storyRetainedMedia.ts",
       "src/core/orchestrator/storyProjectText.ts",
     ],
