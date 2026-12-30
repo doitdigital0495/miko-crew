@@ -80,19 +80,19 @@ import {
 } from "./connectionRows";
 import { connectionViewFields } from "./connectionViewFields";
 import { answerWithMedia, saveDeliveredFile } from "./deliveredFile";
-import { eventShown, eventView } from "./eventViews";
+import { eventView } from "./eventViews";
 import { heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { KeyHandOver } from "./keyHandOver";
 import { KEYS_NOT_READY_WORDS } from "./keysReady";
-import { type ActionLens, countedGroups, namedOnly, shownWhole } from "./listedActions";
+import type { ActionLens } from "./listedActions";
 import { mcpPolicyFor, mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { answerOtherAccount, keepClientFile, otherAccountOf, signInRow } from "./ownAccounts";
 import { PanelGrants } from "./panelGrants";
 import { panelReach, panelRefusalOf } from "./panelReach";
-import { chooseAsksAll, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
+import { chooseAsksAll, placeAsks, reasonRefusal } from "./placeAsks";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
 import { type BankServiceOps, createBankServiceOps } from "./providers/bank/serviceOps";
 import { type ClickUpServiceOps, createClickUpServiceOps } from "./providers/clickup/serviceOps";
@@ -116,7 +116,7 @@ import {
   type TaskIntegrations,
 } from "./serviceTypes";
 import { listedRow, shownAppEvents, shownRow } from "./shownRows";
-import { keptNames, reachedAction, splitNamed, splitWords } from "./splitActions";
+import { keptNames, reachedAction, splitNamed } from "./splitActions";
 import {
   actionEnabled,
   actionToolViewField,

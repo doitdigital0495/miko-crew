@@ -66,6 +66,7 @@ A plain `git merge` conflicts wherever this project changed a line the rename to
 The merge is left uncommitted with the other commit itself as its second parent, so the history keeps upstream's commits and tags.
 A generated file both sides changed keeps this side's copy, since a generator writes it whole.
 Resolve what conflicts, run the generators, and commit.
+After taking in an upstream commit, run `node scripts/upstream-long-files.ts <commit>` and commit the list it writes (`docs/testing/files-long-upstream.md`).
 A lowercase name no rule knows is named, and gets a rule or a rename in the same change.
 
 ## Downloads

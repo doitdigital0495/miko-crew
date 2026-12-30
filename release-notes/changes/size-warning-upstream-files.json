@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "size-warning-upstream-files",
+      "reason": "Internal: the size check's warning line passes over code files that were already long in the upstream commit last taken in; nothing people using the app would notice."
+    }
+  ]
+}

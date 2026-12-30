@@ -13,7 +13,8 @@
  * The warning line sits below the ceiling (docs/testing.md, "The size
  * check's warning line"). `--warn` fails naming each code file within
  * `SIZE_WARNING_LEAD` lines of it or past it, largest first, less the files
- * on `OVER_CEILING`, whose splits the list already owns; `size-warning.yml`
+ * on `OVER_CEILING`, whose splits the list already owns, and less the files
+ * `UPSTREAM_LONG_FILES` names, whose splits are upstream's; `size-warning.yml`
  * runs it after a change reaches main, and nothing waits on it, so a file is
  * split before the headroom refuses changes that grow it. `--splits` names
  * the warned files at or past the line, each of which a red run gives a
@@ -69,6 +70,20 @@ export const CODE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".
  * removes its entry in the same pull request.
  */
 export const OVER_CEILING: readonly string[] = ["tests/helpers/phoneHome.ts"];
+
+/**
+ * The code files that were already this long in the upstream commit last
+ * taken in, which only the warning passes over: the ceiling and the headroom
+ * hold them like any other file. `scripts/upstream-long-files.ts` writes it.
+ * Read only by the modes that use it, since a change's base may lack it.
+ */
+export const UPSTREAM_LONG_FILES = "scripts/upstream-long-files.json";
+
+/** The files the warning line leaves alone in the working copy at `root`. */
+export function unwarnedFiles(root: string): string[] {
+  const upstream = JSON.parse(readFileSync(resolve(root, UPSTREAM_LONG_FILES), "utf8")) as string[];
+  return [...OVER_CEILING, ...upstream];
+}
 
 export function isCodeFile(path: string): boolean {
   if (!CODE_EXTENSIONS.some((extension) => path.endsWith(extension))) return false;
@@ -228,9 +243,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [path, lines] of Object.entries(treeSizes(root)).filter(([, lines]) => lines > SIZE_CEILING).sort(([, a], [, b]) => b - a))
       console.log(`${String(lines).padStart(7)}  ${path}`);
   } else if (process.argv.includes("--splits")) {
-    for (const path of sizeSplits(treeSizes(root), OVER_CEILING)) console.log(path);
+    for (const path of sizeSplits(treeSizes(root), unwarnedFiles(root))) console.log(path);
   } else if (process.argv.includes("--warn")) {
-    const warnings = sizeWarnings(treeSizes(root), OVER_CEILING);
+    const warnings = sizeWarnings(treeSizes(root), unwarnedFiles(root));
     if (warnings.length) {
       printErrors(warnings, { title: "Size warning line" });
       process.exitCode = 1;
