@@ -1314,6 +1314,8 @@ describe("complete journey selection", () => {
     for (const file of [
       "src/core/orchestrator/changePresentations.ts",
       "src/core/orchestrator/changePublication.ts",
+      "src/core/orchestrator/storyCard.ts",
+      "src/core/orchestrator/storyReconcile.ts",
     ])
       expect(pick([file]).get("tests/e2e/continued-merge.spec.ts")).toEqual([
         `targeted fallback a request runs for ${file}`,

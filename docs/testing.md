@@ -518,7 +518,15 @@ The warning line, `SIZE_WARNING_LINE` at 1,800 lines, gives that split room befo
 - **The ceiling.**
   `pnpm check` refuses a code file over 2,000 lines, as above, so every check that merges or releases holds it.
 - **The warning line.**
-  `node scripts/file-sizes.ts --warn` fails naming each code file within `SIZE_WARNING_LEAD`, 25 lines, of the warning line or past it, largest first, less the files on `OVER_CEILING`, whose splits the list already owns (INF-8949's fix 4, the captain's pick: "have the size warning file a split once a code file is within 25 lines of the line").
+  `node scripts/file-sizes.ts --warn` fails naming each code file within `SIZE_WARNING_LEAD`,
+  25 lines,
+  of the warning line or past it,
+  largest first,
+  less the files on `OVER_CEILING`,
+  whose splits the list already owns,
+  and the files already long upstream (`docs/testing/files-long-upstream.md`) (INF-8949's fix 4,
+  the captain's pick:
+  "have the size warning file a split once a code file is within 25 lines of the line").
   The headroom below refuses every change that grows a file past the warning line, so a file that waited at the line for its split failed each change that touched it.
   `size-warning.yml` runs it on each push to main that changes a code file, and by hand.
   No pull request starts it, and the batch, main's release check, the alpha and every release never read it; `tests/size-warning-workflow.test.ts` holds that.
@@ -3250,7 +3258,7 @@ or that would lose their request when their file was split (`docs/testing/browse
 | `src/core/orchestrator/heldWords.ts` or `crewSteer.ts` | `claude-account-switch.spec.ts` |
 | `patches/@earendil-works__pi-*`, renamed by every Pi upgrade since the patches carry its version | `decision-models.spec.ts`, `bedrock-provider.spec.ts` |
 | `src/core/orchestrator/sourceFactsRead.ts` | `bedrock-provider.spec.ts` |
-| `src/core/integrations/service.ts` or `src/core/integrations/readerIntegrations.ts` | `reader-integrations.spec.ts` |
+| `src/core/integrations/service.ts`, `src/core/integrations/shownRows.ts` or `src/core/integrations/readerIntegrations.ts` | `reader-integrations.spec.ts` |
 | `src/core/orchestrator/firstmateTools.ts` or `src/core/orchestrator/firstmateTaskTools.ts` | `custom-context-compaction.spec.ts` |
 | `src/core/orchestrator/promptContext.ts`, whose prompt the stand-in reads | `dependency-wait.spec.ts` |
 | `src/core/tasks/taskDetail.ts`, which the journey reads through the running app | `card-action-feedback.spec.ts` |

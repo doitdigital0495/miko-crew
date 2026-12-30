@@ -80,19 +80,19 @@ import {
 } from "./connectionRows";
 import { connectionViewFields } from "./connectionViewFields";
 import { answerWithMedia, saveDeliveredFile } from "./deliveredFile";
-import { eventShown, eventView } from "./eventViews";
+import { eventView } from "./eventViews";
 import { heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { KeyHandOver } from "./keyHandOver";
 import { KEYS_NOT_READY_WORDS } from "./keysReady";
-import { type ActionLens, countedGroups, namedOnly, shownWhole } from "./listedActions";
+import type { ActionLens } from "./listedActions";
 import { mcpPolicyFor, mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { answerOtherAccount, keepClientFile, otherAccountOf, signInRow } from "./ownAccounts";
 import { PanelGrants } from "./panelGrants";
 import { panelReach, panelRefusalOf } from "./panelReach";
-import { chooseAsksAll, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
+import { chooseAsksAll, placeAsks, reasonRefusal } from "./placeAsks";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
 import { type BankServiceOps, createBankServiceOps } from "./providers/bank/serviceOps";
 import { type ClickUpServiceOps, createClickUpServiceOps } from "./providers/clickup/serviceOps";
@@ -115,7 +115,8 @@ import {
   type PanelIntegrationsReach,
   type TaskIntegrations,
 } from "./serviceTypes";
-import { keptNames, reachedAction, splitNamed, splitWords } from "./splitActions";
+import { listedRow, shownAppEvents, shownRow } from "./shownRows";
+import { keptNames, reachedAction, splitNamed } from "./splitActions";
 import {
   actionEnabled,
   actionToolViewField,
@@ -289,23 +290,7 @@ export class IntegrationsService {
 
   private rosterEntry(row: Row, lens?: ActionLens): Record<string, unknown> {
     const reads = this.options.store.ruleReads();
-    const view = this.viewOf(row, reads);
-    return {
-      name: view.name,
-      id: view.id,
-      connection: row.ref,
-      kind: view.kind,
-      ...(view.renamed ? { renamed: view.renamed } : {}),
-      ...(view.account ? { account: view.account } : {}),
-      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
-      ...(view.useOn || view.useOnUnread ? { useOn: USE_ON_ROSTER_WORDS } : {}),
-      ...(view.asker ? { asks: placeAsksWords(view.asker) } : {}),
-      health: view.health,
-      ...(view.paused ? { paused: true } : {}),
-      ...heldFacts(view),
-      groups: countedGroups(row.connection.actions, lens ?? this.lens(row, reads)),
-      ...(view.events ? { events: view.events.map((event) => event.name) } : {}),
-    };
+    return listedRow(row, this.viewOf(row, reads), lens ?? this.lens(row, reads));
   }
 
   /**
@@ -322,67 +307,14 @@ export class IntegrationsService {
     lens?: (row: Row) => ActionLens,
   ): Record<string, unknown> | IntegrationAnswer {
     const own = appEventSource(name);
-    if (own && action !== undefined)
-      return {
-        // i18n-exempt: words served to the crew, which stay English
-        text: `${own.name} has events and no actions. Show ${own.name} without an action for them.`,
-        refused: "invalid",
-      };
-    if (own)
-      return {
-        integration: own.name,
-        id: own.id,
-        kind: "app",
-        about: "The app's own events: always there, with nothing to connect and no actions.",
-        actions: [],
-        events: own.events.map((spec) => eventShown(own.id, spec)),
-      };
+    if (own) return shownAppEvents(own, action);
     const row = this.find(name, undefined, false, caller);
     if (!("connection" in row)) return row;
     const outside = caller && this.useOn.refused(caller, row);
     if (outside) return outside;
     const reads = this.options.store.ruleReads();
     const view = this.viewOf(row, reads);
-    const seen = lens ? lens(row) : this.lens(row, reads);
-    if (action !== undefined) {
-      const spec = row.connection.actions.find((entry) => entry.name === action);
-      if (spec)
-        return {
-          integration: view.name,
-          connection: row.ref,
-          ...(view.paused ? { paused: true } : {}),
-          ...heldFacts(view),
-          action: shownWhole(spec, seen),
-        };
-      const split = splitNamed(row.connection, action);
-      return {
-        // i18n-exempt: words served to the crew, which stay English
-        text: split
-          ? `${splitWords(view.name, split)} Show one of those.`
-          : `${view.name} has no action "${action}". Show ${view.name} without an action for its names.`,
-        refused: "invalid",
-      };
-    }
-    return {
-      integration: view.name,
-      id: view.id,
-      connection: row.ref,
-      kind: view.kind,
-      ...(view.renamed ? { renamed: view.renamed } : {}),
-      ...(view.account ? { account: view.account } : {}),
-      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
-      health: view.health,
-      ...(view.paused ? { paused: true } : {}),
-      ...heldFacts(view),
-      ...(view.asker ? { asks: placeAsksWords(view.asker) } : {}),
-      ...(row.connection.about ? { about: row.connection.about } : {}),
-      actions: namedOnly(row.connection.actions, seen),
-      ...(row.connection.events?.length
-        ? {
-            events: row.connection.events.map((spec) => eventShown(view.id, spec)),
-          }
-        : {}),
-    };
+    return shownRow(row, view, lens ? lens(row) : this.lens(row, reads), action);
   }
 
   /**

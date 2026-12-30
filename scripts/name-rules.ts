@@ -43,7 +43,7 @@ export const HAND_WRITTEN: readonly {
     why: "already written in Miko Crew's name, saying what it is based on",
   },
   {
-    path: /^(scripts\/(name-rules|rename-source|merge-renamed|packed-names|old-names)\.ts|tests\/(rename-source|merge-renamed|packed-names|old-names)\.test\.ts)$/,
+    path: /^(scripts\/(name-rules|rename-source|merge-renamed|packed-names|old-names)\.ts|tests\/(rename-source|merge-renamed|packed-names|old-names|upstream-long-files)\.test\.ts)$/,
     why: "the rename itself, which names the old names to find them",
   },
   {
