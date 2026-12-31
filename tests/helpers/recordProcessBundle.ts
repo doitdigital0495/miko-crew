@@ -1,6 +1,8 @@
 import { createRequire } from "node:module";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { contractChangeFiles } from "@core/connection/contractChanges";
+import { contractRevisionFiles } from "@core/prompts/contractVersion";
 import { build } from "vite";
 import { scratchDir } from "./scratchDirs";
 
@@ -23,6 +25,11 @@ export async function bundleNodeProcess(entry: string): Promise<string> {
     root,
     resolve: {
       alias: { "@core": resolve(root, "src/core"), "@shared": resolve(root, "src/shared") },
+    },
+    // As the shipped main bundle has them (electron.vite.config.ts): the bundle has no source folder to list.
+    define: {
+      __FM_CONTRACT_REVISIONS__: JSON.stringify(contractRevisionFiles()),
+      __INF_CONTRACT_CHANGES__: JSON.stringify(contractChangeFiles()),
     },
     ssr: { noExternal: true, target: "node" },
     build: {

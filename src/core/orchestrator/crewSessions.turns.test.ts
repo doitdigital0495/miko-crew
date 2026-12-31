@@ -237,4 +237,92 @@ describe("a computer coming back with many tasks", () => {
     await supervisor.disposeAll();
     await h.supervisor.disposeAll();
   });
+
+  // INA-772's crash: a computer came back with 84 conversations to open again, and the app asked
+  // for all of them at once. Its repair (INA-773): "reopen conversations a few at a time", keeping
+  // "every task's resume".
+  const RETURNING = Array.from({ length: 90 }, (_, index) => `task-${index + 1}`);
+  function returningWorld() {
+    const events = journal();
+    let answering = true;
+    const asked: string[] = [];
+    const unanswered = new Map<string, () => void>();
+    const world = workComputerCrew({
+      tasks: RETURNING.map((id) => ({ id, title: `Sort ${id}` })),
+      open: async (task) => {
+        if (answering) return;
+        asked.push(task);
+        await new Promise<void>((resolve) => unanswered.set(task, resolve));
+      },
+      heard: events.note,
+    });
+    return {
+      ...world,
+      events,
+      asked,
+      unanswered,
+      /** Every conversation held here, then lost there: from now on an open waits for its answer. */
+      restarted: async () => {
+        world.contact("in-reach");
+        await world.placed.settled();
+        await Promise.all(RETURNING.map((task) => world.supervisor.adoptPlaced(task)));
+        world.contact("gone");
+        world.restart();
+        answering = false;
+      },
+      answerAll: () => {
+        answering = true;
+        for (const resolve of unanswered.values()) resolve();
+      },
+    };
+  }
+
+  it("opens 90 conversations again four at a time, and each task's words wait for its own", async () => {
+    const world = returningWorld();
+    const { h, supervisor, events, asked, unanswered } = world;
+    await world.restarted();
+    const last = RETURNING.at(-1) as string;
+    await supervisor.steer.steerCrewmate(last, "Now the top shelf");
+
+    world.contact("in-reach");
+    let most = 0;
+    const soon = { interval: 1 };
+    while (events.tasks("reopened").length < RETURNING.length) {
+      await vi.waitFor(() => expect(unanswered.size).toBeGreaterThan(0), soon);
+      // Whatever else would be asked without an answer has its turn to be.
+      for (let turn = 0; turn < 5; turn += 1) await new Promise((go) => setImmediate(go));
+      most = Math.max(most, unanswered.size);
+      if (unanswered.has(last)) expect(events.tasks("prompt")).toEqual([]);
+      const [task, answer] = [...unanswered][0] as [string, () => void];
+      unanswered.delete(task);
+      answer();
+      await vi.waitFor(() => expect(events.tasks("reopened")).toContain(task), soon);
+    }
+
+    expect(most).toBe(4);
+    expect(asked).toEqual(RETURNING);
+    await vi.waitFor(() => expect(events.tasks("prompt")).toEqual([last]));
+    await supervisor.disposeAll();
+    await h.supervisor.disposeAll();
+  });
+
+  it("lets a reopen still waiting go when the computer goes again, and its task's words open it at the next return", async () => {
+    const world = returningWorld();
+    const { h, supervisor, events, asked, unanswered } = world;
+    await world.restarted();
+    world.contact("in-reach");
+    await vi.waitFor(() => expect(unanswered.size).toBe(4));
+    const waiting = RETURNING.at(-1) as string;
+
+    world.contact("gone");
+    await supervisor.steer.steerCrewmate(waiting, "Now the top shelf");
+    world.answerAll();
+    world.contact("in-reach");
+
+    await vi.waitFor(() => expect(events.tasks("prompt")).toEqual([waiting]));
+    // Nothing the first return still had waiting was asked for once that computer was gone.
+    expect(asked).toEqual(RETURNING.slice(0, 4));
+    await supervisor.disposeAll();
+    await h.supervisor.disposeAll();
+  });
 });

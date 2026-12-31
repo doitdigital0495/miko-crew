@@ -34,8 +34,41 @@ export type Roster = {
   taskCommands: boolean;
 };
 
+/**
+ * How many conversations a returned computer is asked to open again at once:
+ * each order carries the task's instructions and runbook skills, and a
+ * computer can hold about a hundred conversations.
+ */
+const REOPENS_AT_ONCE = 4;
+
+/** The reopens one computer is asked after a return, a few at a time in the order they came. */
+export class ReopenTurns {
+  private readonly waiting: { go: () => void; leave: (error: Error) => void }[] = [];
+  private taken = 0;
+
+  /** Runs `ask` at its turn, at once while one is free, and gives the turn on once it settles. */
+  async take<T>(ask: () => Promise<T>): Promise<T> {
+    if (this.taken < REOPENS_AT_ONCE) this.taken += 1;
+    else await new Promise<void>((go, leave) => this.waiting.push({ go, leave }));
+    try {
+      return await ask();
+    } finally {
+      const next = this.waiting.shift();
+      if (next) next.go();
+      else this.taken -= 1;
+    }
+  }
+
+  /** The computer went: every reopen still waiting fails now, as one already asked does. */
+  end(error: Error): void {
+    for (const { leave } of this.waiting.splice(0)) leave(error);
+  }
+}
+
 export type Device = {
   readonly id: string;
+  /** This contact's reopens, ended when the computer goes. */
+  reopens: ReopenTurns;
   /** Read once each time it comes into reach. */
   roster: Roster | undefined;
   /** Each contact counts, so a roster from an earlier one is let go. */
@@ -187,6 +220,7 @@ export function trackPlacedReopen(
 export function newDevice(deviceId: string, startedAt: number): Device {
   const device: Device = {
     id: deviceId,
+    reopens: new ReopenTurns(),
     roster: undefined,
     contact: 0,
     goneSince: startedAt,
