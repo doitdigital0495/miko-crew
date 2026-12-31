@@ -100,14 +100,15 @@ type Frame = { at: number; bytes: number; from: number; size: number };
 type Table = { frames: Frame[]; size: number };
 
 function malformed(why: string): Error {
-  return new Error(`A packed conversation cannot be read: ${why}.`);
+  // i18n-exempt: written to the log; a screen says only that the transcript is unreadable
+  return new Error(`A packed conversation cannot be read (${why}).`);
 }
 
 /** The frames a seek table names; throws unless they and the table fill the file exactly. */
 function tableOf(tail: Buffer, fileBytes: number): Table {
   const count = tail.readUInt32LE(tail.length - FOOTER_BYTES);
   const table = tail.subarray(tail.length - tableBytes(count));
-  if (table.readUInt32LE(0) !== TABLE_MAGIC) throw malformed("its table is not one");
+  if (table.readUInt32LE(0) !== TABLE_MAGIC) throw malformed("table-kind");
   const frames: Frame[] = [];
   let at = 0;
   let from = 0;
@@ -119,7 +120,7 @@ function tableOf(tail: Buffer, fileBytes: number): Table {
     at += bytes;
     from += size;
   }
-  if (at + table.length !== fileBytes) throw malformed("its table does not fit the file");
+  if (at + table.length !== fileBytes) throw malformed("table-size");
   return { frames, size: from };
 }
 
@@ -146,7 +147,7 @@ function readFully(fd: number, position: number, length: number): Buffer {
   let read = 0;
   while (read < length) {
     const count = readSync(fd, buffer, read, length - read, position + read);
-    if (count === 0) throw malformed("it ends early");
+    if (count === 0) throw malformed("ends-early");
     read += count;
   }
   return buffer;
@@ -158,7 +159,7 @@ async function readFullyApart(fd: number, position: number, length: number): Pro
   let filled = 0;
   while (filled < length) {
     const { bytesRead } = await readApart(fd, buffer, filled, length - filled, position + filled);
-    if (bytesRead === 0) throw malformed("it ends early");
+    if (bytesRead === 0) throw malformed("ends-early");
     filled += bytesRead;
   }
   return buffer;
@@ -190,13 +191,12 @@ function readTable(fd: number, file: string, facts: Stats): { key: string; table
   const key = keyOf(file, facts);
   const known = tables.get(key);
   if (known) return { key, table: known };
-  if (facts.size < tableBytes(0)) throw malformed("it is too short");
+  if (facts.size < tableBytes(0)) throw malformed("too-short");
   const footer = readFully(fd, facts.size - FOOTER_BYTES, FOOTER_BYTES);
   // Its descriptor byte says what else a table's entries hold; this writer adds nothing.
-  if (footer.readUInt32LE(5) !== FOOTER_MAGIC || footer[4] !== 0)
-    throw malformed("it has no table");
+  if (footer.readUInt32LE(5) !== FOOTER_MAGIC || footer[4] !== 0) throw malformed("no-table");
   const length = tableBytes(footer.readUInt32LE(0));
-  if (length > facts.size) throw malformed("its table does not fit the file");
+  if (length > facts.size) throw malformed("table-size");
   const table = tableOf(readFully(fd, facts.size - length, length), facts.size);
   return { key, table: remember(tables, key, table, TABLES_MAX) };
 }
@@ -288,7 +288,7 @@ class PackedFile implements KeptFile {
   }
 
   private keep({ frame, index }: { frame: Frame; index: number }, bytes: Buffer): Buffer {
-    if (bytes.length !== frame.size) throw malformed("a frame is not the size its table says");
+    if (bytes.length !== frame.size) throw malformed("frame-size");
     return remember(openedFrames, `${this.key}:${index}`, bytes, OPENED_FRAMES_MAX);
   }
 }
@@ -477,6 +477,7 @@ async function* piecesFrom(source: KeptHandle, length: number): AsyncGenerator<B
   for (let position = 0; position < length; ) {
     const wanted = Math.min(piece.length, length - position);
     const { bytesRead } = await source.read(piece, 0, wanted, position);
+    // i18n-exempt: written to the log, never shown to a person
     if (bytesRead === 0) throw new Error("A conversation was cut shorter while it was read.");
     yield piece.subarray(0, bytesRead);
     position += bytesRead;
@@ -594,6 +595,7 @@ export function packConversation(file: string, may: () => boolean): Promise<Pack
   });
 }
 
+// i18n-exempt: caught by the pack it stops, never shown to a person
 const STOPPED = new Error("A conversation is needed as it is.");
 
 async function* stoppable<T>(pieces: AsyncIterable<T>, allowed: () => boolean): AsyncGenerator<T> {

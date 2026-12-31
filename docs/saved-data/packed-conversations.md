@@ -16,7 +16,10 @@ The packed file keeps the conversation's mode and time of last change.
 ## Names
 
 Saved rows, resume tokens and screens keep the conversation's own name, `<name>.jsonl`, whichever form is on the disk.
-Every reader opens a conversation through `packedSession.ts` (`openKept`, `keptStat`, `readKept` and their asynchronous forms), which takes the plain file first and the packed one when it is not there.
+Every reader opens a conversation through `packedSession.ts` (`openKept`,
+`keptStat`,
+`readKept` and their asynchronous forms),
+which takes the plain file first and the packed one when it is not there.
 Sizes and byte positions are always the conversation's own.
 A listing of a sessions folder goes through `conversationNames`.
 A reader that opens `<name>.jsonl` itself shows a packed conversation as missing.
@@ -29,7 +32,9 @@ Two that differ both stay, and readers take the plain one.
 ## Older versions
 
 A version from before packing would show a packed conversation as missing, and would start a reopened task without it.
-So the first start of a version that packs moves the marker in `saved-data-format.json` from revision 1 to 2, and an older version refuses the folder (`docs/saved-data-compatibility.md`, "Non-database formats").
+So the first start of a version that packs moves the marker in `saved-data-format.json` from revision 1 to 2,
+and an older version refuses the folder (`docs/saved-data-compatibility.md`,
+"Non-database formats").
 
 Going back (`docs/saved-data/before-update-copy.md`) puts the record and its marker back and leaves conversations as they are.
 One packed since then stays packed, and the version gone back to does not show it.

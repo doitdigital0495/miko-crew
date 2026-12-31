@@ -415,7 +415,10 @@ A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool 
 
 ## A closed task's conversations
 
-An hour after a task closes, the home packs its saved conversations (`PackedConversations`, `src/core/tasks/packedConversations.ts`), which takes about a tenth to a third of their size and loses nothing.
+An hour after a task closes,
+the home packs its saved conversations (`PackedConversations`,
+`src/core/tasks/packedConversations.ts`),
+which takes about a tenth to a third of their size and loses nothing.
 The file and its readers are `docs/saved-data/packed-conversations.md`.
 
 - **Which.**
@@ -432,7 +435,11 @@ The file and its readers are `docs/saved-data/packed-conversations.md`.
   Only then does it take the conversation's place, in one step with a last look that neither the file nor the task changed.
   A failure leaves the conversation as it was, and the log names the task.
 - **Unpacked on use.**
-  Opening the task's session, moving the task to another computer and copying its record from one unpack its conversations first (`holdUnpacked`, `withUnpacked`), under their own names, sizes and times.
+  Opening the task's session,
+  moving the task to another computer and copying its record from one unpack its conversations first (`holdUnpacked`,
+  `withUnpacked`),
+  under their own names,
+  sizes and times.
   Reading one on any screen unpacks nothing on the disk.
 - **Words from outside** go from a packed conversation on the same day as from any other, and it stays packed.
 - **At a quit or a move of the home** the pass ends at once, and what it was writing is left out.

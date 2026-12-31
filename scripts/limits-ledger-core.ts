@@ -17,6 +17,21 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the launcher is ended and the caller goes on: a run that ends does end, and the task's repeat starts the work within a minute; a start Windows holds back reads held, with Try again",
     ),
   },
+  // A closed task's packed conversation is read by its table and its frames of
+  // 4 MB (docs/saved-data/packed-conversations.md).
+  "src/core/storage/packedSession.ts": {
+    TABLES_MAX: physical(
+      "the oldest remembered table past 512 files is dropped from memory; the next read of that conversation reads its table from the disk again",
+    ),
+    OPENED_FRAMES_MAX: physical(
+      "the oldest opened frame past two, 8 MB, is dropped from memory; the next read of it opens it from the disk again",
+    ),
+  },
+  "src/core/tasks/packedConversations.ts": {
+    REST_MAX_MS: physical(
+      "the pass goes on after five seconds however long the last conversation took; every closed task's conversations are still packed",
+    ),
+  },
   // Test counts are read from both versions of each changed test file inside
   // the merge question's 20-second deadline (docs/decision-models.md, "merge").
   "src/core/workspace/changeFileStats.ts": {
