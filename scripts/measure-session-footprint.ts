@@ -31,9 +31,10 @@
  */
 
 import Database from "better-sqlite3";
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { conversationNames, keptStat, readKept } from "../src/core/storage/packedSession.ts";
 import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 
 /**
@@ -233,7 +234,7 @@ export type FileFootprint = {
 };
 
 export function measureFile(path: string): FileFootprint {
-  const raw = readFileSync(path, "utf8");
+  const raw = readKept(path).toString("utf8");
   const classes = emptyBreakdown();
   let lines = 0;
   for (const line of raw.split("\n")) {
@@ -243,13 +244,12 @@ export function measureFile(path: string): FileFootprint {
   }
   // Newlines are framing too.
   classes.framing += Math.max(0, bytesOf(raw) - BYTE_CLASSES.reduce((n, key) => n + classes[key], 0));
-  return { path, bytes: bytesOf(raw), lines, modifiedAt: statSync(path).mtimeMs, classes };
+  return { path, bytes: bytesOf(raw), lines, modifiedAt: keptStat(path).mtimeMs, classes };
 }
 
 function jsonlFilesIn(dir: string): string[] {
   if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".jsonl"))
+  return conversationNames(readdirSync(dir))
     .sort()
     .map((name) => join(dir, name));
 }

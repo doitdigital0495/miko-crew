@@ -108,10 +108,11 @@ export async function quiesce(services: CoreServices, stopCopies: () => void): P
   const quotaSettled = services.quota.stop();
   const usageSent = services.stopLivenessSweep();
   const panels = services.personal.dispose();
+  const packing = services.stopPacking();
   services.sql.dispose();
   services.automaticPlacement.dispose();
   const records = services.recordReader.dispose();
-  await Promise.all([firstmate, crew, placedCopies, records, usageSent, panels]);
+  await Promise.all([firstmate, crew, placedCopies, records, usageSent, panels, packing]);
   // After the last turn and crewmate, which may still close a task as they
   // end: each close's sweep records the jobs it kept as this computer's,
   // which the stop then names under the entry it makes.

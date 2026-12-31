@@ -1,8 +1,14 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Advance this boundary before any incompatible non-database format is written. */
-export const PERSISTED_FORMAT_REVISION = 1;
+/**
+ * Advance this boundary before any incompatible non-database format is written.
+ * 2: a closed task's conversations may be packed (docs/saved-data/packed-conversations.md),
+ * which a build of revision 1 would show as missing.
+ */
+export const PERSISTED_FORMAT_REVISION = 2;
+/** The oldest revision this build opens; everything written since then reads as it stands. */
+const OLDEST_FORMAT_REVISION = 1;
 export const SAVED_DATA_REFUSAL_TITLE = "This version cannot open your saved work";
 export const SAVED_DATA_REFUSAL_MESSAGE =
   "Your saved work was opened by a newer version of Infinitary. Keep or reinstall a compatible alpha version, or wait for a compatible stable version. Your saved work has not been changed.";
@@ -59,7 +65,10 @@ export function assertPersistedFormatsSupported(userDataDir: string): void {
       !("schemaVersion" in value) ||
       value.schemaVersion !== 1 ||
       !("revision" in value) ||
-      value.revision !== PERSISTED_FORMAT_REVISION
+      typeof value.revision !== "number" ||
+      !Number.isInteger(value.revision) ||
+      value.revision < OLDEST_FORMAT_REVISION ||
+      value.revision > PERSISTED_FORMAT_REVISION
     ) {
       throw new Error("unsupported format");
     }
@@ -68,10 +77,18 @@ export function assertPersistedFormatsSupported(userDataDir: string): void {
   }
 }
 
-/** Only after compatibility succeeds and database initialization completes. */
+function markedRevision(path: string): number {
+  return (JSON.parse(readFileSync(path, "utf8")) as { revision: number }).revision;
+}
+
+/**
+ * Only after compatibility succeeds and database initialization completes. A
+ * supported older marker moves up, so a build that cannot read what this one
+ * writes refuses the folder.
+ */
 export function recordPersistedFormat(userDataDir: string): void {
   const path = join(userDataDir, FORMAT_FILE);
-  if (existsSync(path)) return;
+  if (existsSync(path) && markedRevision(path) >= PERSISTED_FORMAT_REVISION) return;
   const pending = `${path}.tmp`;
   writeFileSync(
     pending,

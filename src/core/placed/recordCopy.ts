@@ -9,6 +9,7 @@ import { dueIn, rewriteOutsideData, textFilesUnder } from "../integrations";
 import { errorText } from "../personal/errorText";
 import { lstat } from "../plainFs";
 import { isStagedRecordPath, removeStaging } from "../session/stagingFolders";
+import { conversationNameOf, stillAt, withUnpacked } from "../storage/packedSession";
 import { claudeCallsBetween } from "../storage/sessionReader";
 import type { WorkDevices } from "./workDevices";
 
@@ -223,7 +224,7 @@ export class RecordCopy {
     this.cancelLive();
     const { task, deviceId, devices } = this.options;
     const recordDir = this.dir;
-    const run = this.copying.then(async () => {
+    const run = this.unpacked(recordDir, async () => {
       this.copiedAt = this.options.now();
       const withoutStaged = await this.dropStaged(recordDir);
       let refresh = speaksRecordRefresh(devices.version(deviceId)?.contract ?? "");
@@ -278,7 +279,7 @@ export class RecordCopy {
    */
   async copyAgain(): Promise<void> {
     const names = textFilesUnder(this.dir)
-      .map((file) => relative(this.dir, file).split(sep).join("/"))
+      .map((file) => recordName(this.dir, file))
       .filter((name) => !isStagedRecordPath(name) && name.split("/")[0] !== CREW_HOME_NAME);
     if (names.length > 0) {
       const { short } = await this.copyWhole(names);
@@ -304,11 +305,11 @@ export class RecordCopy {
     const recordDir = this.dir;
     for (const file of textFilesUnder(recordDir))
       if (await dueIn(file, rule, legacy, undefined).catch(() => true))
-        names.add(relative(recordDir, file).split(sep).join("/"));
+        names.add(recordName(recordDir, file));
     if (names.size === 0) return { any: false, short: false };
     const copied = await this.copyWhole([...names]);
     for (const name of copied.absent)
-      await rewriteOutsideData(join(recordDir, ...name.split("/")), rule, legacy);
+      await rewriteOutsideData(stillAt(join(recordDir, ...name.split("/"))), rule, legacy);
     return { any: true, short: copied.short.length > 0 };
   }
 
@@ -326,7 +327,7 @@ export class RecordCopy {
     const wanted = new Map(names.map((name) => [name, 0]));
     const whole = new Set<string>();
     const seen = new Set<string>();
-    const run = this.copying.then(async () => {
+    const run = this.unpacked(recordDir, async () => {
       rmSync(staging, { recursive: true, force: true });
       const withoutStaged = await this.dropStaged(recordDir);
       const limit = this.namesLimit();
@@ -390,6 +391,15 @@ export class RecordCopy {
         this.options.log(`could not copy ${task}'s record home whole: ${errorText(caught)}`),
     );
     return run;
+  }
+
+  /**
+   * Runs a copy after the ones asked before it, with this Mac's copy unpacked:
+   * a closed task's may be packed (docs/task-retention.md), while the computer
+   * names each file, and says where it ends, as it stands there.
+   */
+  private unpacked<T>(dir: string, copy: () => Promise<T>): Promise<T> {
+    return this.copying.then(() => withUnpacked(dir, copy));
   }
 
   /** Every non-staged file of this Mac's copy, by its path under the record's folder. */
@@ -466,6 +476,11 @@ class CopyNames {
   refused(name: string): boolean {
     return this.refusals.has(name);
   }
+}
+
+/** A file's name in the record, the same whether this Mac keeps it packed or not. */
+function recordName(dir: string, file: string): string {
+  return relative(dir, conversationNameOf(file)).split(sep).join("/");
 }
 
 function transcripts(dir: string): { path: string; offset: number }[] {

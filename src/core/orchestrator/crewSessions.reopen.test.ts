@@ -7,8 +7,8 @@
  * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
  */
 import { createHash } from "node:crypto";
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { HOME } from "@shared/deviceNames";
 import type { FmEvent } from "@shared/events";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -27,11 +27,14 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import type { FakeSessionOptions } from "../../../tests/helpers/fakeSession";
+import { piConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { crewmateSessionsDir } from "../paths";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { CrewMachines } from "../placed/crewMachines";
 import type { SessionSpec } from "../session/session";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { packConversation } from "../storage/packedSession";
 import { carryOnWords, RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -386,6 +389,39 @@ describe("CrewSupervisor", () => {
     // The move is announced as a feed line, never silent.
     const note = events.find((event) => event.type === "firstmate_note");
     expect(note && "text" in note ? note.text : "").toContain('Task "Old task" moved to Work #2');
+  });
+
+  // The ask: "a reopened task resumes as before" its conversation was packed
+  // (docs/task-retention.md, "A closed task's conversations").
+  it("reopens a task whose conversation is packed on it whole, under its own name", async () => {
+    const text = piConversation("01a0cce0", 40);
+    let file = "";
+    const resumed: { files: string[]; text: string }[] = [];
+    const { supervisor, tasks, paths } = setup(fakeCrewmate(), {
+      open: async () => {
+        resumed.push({ files: readdirSync(dirname(file)), text: readFileSync(file, "utf8") });
+        return fakeCrewmate();
+      },
+    });
+    file = join(crewmateSessionsDir(paths, "t-packed"), "2026-12-13_01a0cce0.jsonl");
+    writeConversation(file, text);
+    await packConversation(file, () => true);
+    seedTask(tasks, {
+      id: "t-packed",
+      title: "Task active again",
+      prompt: "old work",
+      repoId: null,
+      repoDir: "/tmp/repo",
+      worktreeDir: "/tmp/wt",
+      branch: "fm/task-t-packed",
+      sessionFile: file,
+      status: "idle",
+      createdAt: Date.now(),
+    });
+
+    await supervisor.steer.steerCrewmate("t-packed", "carry on");
+    await vi.waitFor(() => expect(resumed).toHaveLength(1));
+    expect(resumed).toEqual([{ files: ["2026-12-13_01a0cce0.jsonl"], text }]);
   });
 
   // INF-1272, the captain: "a reopened task keeps its model". An update that

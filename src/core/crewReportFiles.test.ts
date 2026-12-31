@@ -6,6 +6,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { CrewReportFiles, crewStatusReport } from "./crewReportFiles";
 import { initOverflowDir, MESSAGE_EXCERPT_LIMIT } from "./overflow";
 import { type AppPaths, appPathsFor } from "./paths";
+import { packConversation } from "./storage/packedSession";
 
 /**
  * The ask (INF-17317): the files crew status readings wrote whose pointer no
@@ -154,6 +155,25 @@ describe("the files earlier crew status readings wrote", () => {
     });
     expect(await reportFiles(chunk).sweep()).toMatchObject({ removed: 0, kept: kept.length });
     expect(readdirSync(paths.overflowDir).sort()).toEqual(kept);
+  });
+
+  // A closed task's conversation is packed in 4 MB frames (docs/saved-data/packed-conversations.md).
+  it("keeps a file named only in a packed conversation, on either side of a frame and across it", async () => {
+    const frame = 4 * 1024 * 1024;
+    const session = join(paths.crewmatesDir, "t-closed", "sessions", `${SESSION}.jsonl`);
+    const names = [0, frame - 12, frame + 4096].map((offset, number) => {
+      const { name } = earlierFile(number);
+      return { name, offset };
+    });
+    const text = Buffer.alloc(frame + 8192, " ");
+    for (const { name, offset } of names) text.write(name, offset);
+    append(session, `${text.toString("latin1")}\n`);
+    await packConversation(session, () => true);
+    expect(readdirSync(dirname(session))).toEqual([`${SESSION}.jsonl.zst`]);
+    earlierFile(9);
+
+    expect(await reportFiles().sweep()).toMatchObject({ removed: 1, kept: 3 });
+    expect(readdirSync(paths.overflowDir).sort()).toEqual(names.map(({ name }) => name).sort());
   });
 
   it("removes nothing while a conversation cannot be read, and judges the files once it can", async () => {

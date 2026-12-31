@@ -70,10 +70,9 @@ A run from source reports the package.json version, which names no release, so i
 
 ## Non-database formats
 
-The closed marker schema is `{ "schemaVersion": 1, "revision": 1 }`.
-Missing means supported legacy state.
+The closed marker schema is `{ "schemaVersion": 1, "revision": 2 }`; revision 1 and a missing marker are supported older state (`docs/saved-data/packed-conversations.md`).
 Invalid, unreadable, extra-key or unknown revision metadata refuses startup rather than guessing.
-After a successful first database initialization, the app records the current boundary atomically.
+After a successful database initialization, the app records the current boundary atomically, over an older one too.
 The marker is never rewritten on a refusal.
 
 **Before writing any future incompatible non-database format**, increase `PERSISTED_FORMAT_REVISION` in `savedDataCompatibility.ts`, define exactly which older revisions are supported/migrated, and extend compatibility tests.

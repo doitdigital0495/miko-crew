@@ -1,5 +1,4 @@
-import { closeSync, openSync, readSync } from "node:fs";
-import type { FileHandle } from "node:fs/promises";
+import { type KeptFile, type KeptHandle, openKept } from "./packedSession.ts";
 
 /**
  * How much of a saved file is read at a time. A first mate keeps gigabytes
@@ -16,22 +15,24 @@ const NEWLINE = 0x0a;
  * has none. Each piece is written over by the next read.
  */
 export function* piecesOf(file: string): Generator<Buffer> {
-  let fd: number;
+  let kept: KeptFile;
   try {
-    fd = openSync(file, "r");
+    kept = openKept(file);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
     throw error;
   }
   try {
     const piece = Buffer.allocUnsafe(PIECE_BYTES);
+    let position = 0;
     let read: number;
     do {
-      read = readSync(fd, piece, 0, piece.length, null);
+      read = kept.read(piece, 0, piece.length, position);
+      position += read;
       yield piece.subarray(0, read);
     } while (read > 0);
   } finally {
-    closeSync(fd);
+    kept.close();
   }
 }
 
@@ -71,7 +72,7 @@ type LinePiece = { start: number; lines: Buffer };
  * still being written, so it is given, last, only when `unfinished` asks.
  */
 export async function* linePieces(
-  source: FileHandle,
+  source: Pick<KeptHandle, "read">,
   { from = 0, unfinished = false }: { from?: number; unfinished?: boolean } = {},
 ): AsyncGenerator<LinePiece> {
   let held = Buffer.allocUnsafe(PIECE_BYTES);
@@ -99,7 +100,10 @@ export async function* linePieces(
  * piece keep the file's order. The buffer is shared as in `linePieces`; what
  * it holds of a line whose start is still to be read stays at its end.
  */
-export async function* linePiecesBack(source: FileHandle, end: number): AsyncGenerator<LinePiece> {
+export async function* linePiecesBack(
+  source: Pick<KeptHandle, "read">,
+  end: number,
+): AsyncGenerator<LinePiece> {
   let held = Buffer.allocUnsafe(PIECE_BYTES);
   let at = held.length;
   let position = end;

@@ -1,4 +1,5 @@
 import { conversationOf } from "../session/tokenFile";
+import { heldAt } from "../storage/packedSession";
 import { sessionFilesIn } from "../storage/sessionReader";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -94,7 +95,9 @@ export class TaskArchive {
         current: resumes === conversation,
       });
     }
-    return rows;
+    // An agent opens the file itself, so its answer names the form on disk: a
+    // closed task's may be packed (docs/task-retention.md).
+    return folder ? rows.map((row) => ({ ...row, file: heldAt(row.file) })) : rows;
   }
 
   /** A spawn that failed before its crewmate ever ran leaves nothing behind. */

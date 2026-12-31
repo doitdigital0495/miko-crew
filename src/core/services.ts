@@ -135,6 +135,7 @@ import { startHomeLeftovers } from "./tasks/homeLeftovers";
 import { startHomeTaskFiles } from "./tasks/homeTaskFiles";
 import { attachCrewFacts, startHomeTaskProtocol } from "./tasks/homeTaskProtocol";
 import { startHomeWorkPresentation } from "./tasks/homeWorkPresentation";
+import { startPackedConversations } from "./tasks/packedConversations";
 import { TaskService } from "./tasks/taskService";
 import { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import { startTerminalSteps } from "./terminalStep/startTerminalSteps";
@@ -1173,6 +1174,7 @@ async function buildServices(
     settings,
     outsideReads,
   });
+  const stopPacking = startPackedConversations({ paths, tasks, supervisor, ticker });
   let firstmateForSeat: FirstmateAgent | undefined;
   const { flagship, localOrchestrator, localSeat } = await startHomeSeat({
     host,
@@ -1662,6 +1664,7 @@ async function buildServices(
     taskProtocol,
     askBoard: asks.board,
     stopAsks: asks.stop,
+    stopPacking,
     firstmate,
     firstRun: firstLaunch.firstRun,
     localOrchestrator,

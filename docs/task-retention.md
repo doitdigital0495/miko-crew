@@ -376,9 +376,9 @@ Once that computer lists the change, the next pass sends the orders it held with
 
 ## The session footprint (measured, not pruned)
 
-Session JSONL is the one unbounded store, by choice.
+Session JSONL is the one unbounded store, by choice; a closed task's is packed ("A closed task's conversations").
 The captain's words (D2): "the sessions are very valuable. i think later we would explore some scrubbing / pruning process that reduces the storage need, but we shouldn't remove the entire session JSONL altogether."
-The measurement below deletes and rewrites nothing.
+The measurement below deletes and rewrites nothing, and sizes a packed conversation as it reads unpacked.
 
 ### The measurement
 
@@ -410,8 +410,32 @@ Counts and bytes only - the tool never prints transcript content.
 Fixture-tested (`tests/measure-session-footprint.test.ts`) in Pi's format and the Claude client's, including a session the client recorded; a MacBook-exported userData runs identically.
 
 Sessions are never pruned automatically.
-The one automatic rewrite is words from outside (next section), which replaces passages and deletes no file.
+The one automatic change of what they say is words from outside ("Words from outside"), which replaces passages and deletes no file; packing keeps every byte.
 A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool results and the Claude client's copies of them, images and thinking in place and never deletes a session file.
+
+## A closed task's conversations
+
+An hour after a task closes, the home packs its saved conversations (`PackedConversations`, `src/core/tasks/packedConversations.ts`), which takes about a tenth to a third of their size and loses nothing.
+The file and its readers are `docs/saved-data/packed-conversations.md`.
+
+- **Which.**
+  The `.jsonl` files at the top of `crewmates/<taskId>/sessions/`, from 64 KB up, of a task that is done or dropped.
+  A session's `.served.jsonl` sidecar and everything in the folders below stay as they are.
+  A computer that runs work keeps its own copies unpacked.
+- **When.**
+  A pass runs at the start and every hour, over the tasks closed since the last one, and once a day over every closed task, as a file can come to a task closed long ago.
+  It rests as long as it works, so the first pass over years of tasks leaves the disk to the crew.
+- **Never one in use.**
+  A task whose session is open, whose move is under way or which is open again is passed over, and looked at again by the next pass.
+- **Checked first.**
+  The packed file is written beside the conversation, read back and compared with it byte for byte.
+  Only then does it take the conversation's place, in one step with a last look that neither the file nor the task changed.
+  A failure leaves the conversation as it was, and the log names the task.
+- **Unpacked on use.**
+  Opening the task's session, moving the task to another computer and copying its record from one unpack its conversations first (`holdUnpacked`, `withUnpacked`), under their own names, sizes and times.
+  Reading one on any screen unpacks nothing on the disk.
+- **Words from outside** go from a packed conversation on the same day as from any other, and it stays packed.
+- **At a quit or a move of the home** the pass ends at once, and what it was writing is left out.
 
 ## Crew status report files
 

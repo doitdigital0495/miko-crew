@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { sentFilesOf, sentPicturesOf, wordsWithFiles } from "@shared/attachments";
@@ -32,6 +32,7 @@ import { redactObserveText } from "../observe/redact";
 import { CAPTAIN_MESSAGE_OPENINGS, CAPTAIN_WORDS_HEAD } from "../orchestrator/captainWakes";
 import { shortCallId } from "../session/shortCallId";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
+import { isConversation, keptStat } from "../storage/packedSession";
 import { spanWords, steerFiles, steerTyped } from "../storage/sentFiles";
 import { steerPictures } from "../storage/sentPictureRead";
 import {
@@ -276,7 +277,7 @@ export class CrewTranscripts {
     const keptAt = this.options.keptWordsOf?.(taskId);
     const names = await readdir(dir).catch(() => []);
     await Promise.allSettled([
-      ...names.filter((name) => name.endsWith(".jsonl")).map((name) => stat(join(dir, name))),
+      ...names.filter(isConversation).map((name) => stat(join(dir, name))),
       ...(keptAt === undefined ? [] : [readFile(keptAt)]),
     ]);
   }
@@ -463,7 +464,7 @@ function recordMarks(marks: TranscriptMarks, closed: boolean): string[] {
  */
 function fileMark(path: string): string | undefined {
   try {
-    const { ino, size, mtimeMs } = statSync(path);
+    const { ino, size, mtimeMs } = keptStat(path);
     return `${path}:${ino}:${size}:${mtimeMs}`;
   } catch {
     return undefined;

@@ -1,4 +1,3 @@
-import { statSync } from "node:fs";
 import { basename } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { TaskActionLine } from "@shared/tasks";
@@ -9,6 +8,7 @@ import { CLAUDE_WEB_SEARCH_TOOL, WEB_SEARCH_OFF_REFUSAL } from "../claude/claude
 import { redactObserveText } from "../observe/redact";
 import { QUIET_LOOK_OPENING } from "../orchestrator/quietLook";
 import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
+import { keptStat } from "../storage/packedSession";
 import {
   bareToolName,
   nextLines,
@@ -144,7 +144,7 @@ export class CrewActions {
       let size: number;
       let ino: number;
       try {
-        ({ size, ino } = statSync(path));
+        ({ size, ino } = keptStat(path));
       } catch {
         return null;
       }

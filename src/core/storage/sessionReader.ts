@@ -1,16 +1,15 @@
-import {
-  closeSync,
-  existsSync,
-  fstatSync,
-  openSync,
-  readdirSync,
-  readFileSync,
-  readSync,
-  statSync,
-} from "node:fs";
-import { type FileHandle, open } from "node:fs/promises";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { linesHolding, linesOf } from "./lineScan.ts";
+import {
+  conversationNames,
+  type KeptFile,
+  type KeptHandle,
+  keptStat,
+  openKept,
+  openKeptApart,
+  readKept,
+} from "./packedSession.ts";
 
 /**
  * The one reader of a rolling session's record (W1 S11; the session
@@ -30,6 +29,9 @@ import { linesHolding, linesOf } from "./lineScan.ts";
  *   (`SessionRecordStore`: the seat's under `firstmate/claude/`, a
  *   crewmate's beside a Pi crewmate's under `crewmates/<task>/sessions/`),
  *   joined to its served sidecar.
+ *
+ * A closed task's session may be kept compressed; it keeps its one name and
+ * reads the same through here (`packedSession.ts`).
  *
  * The dialect is read from the file's own first line, never from its path.
  * A Claude session is mapped into the Pi dialect's entries - the one shape
@@ -168,7 +170,7 @@ export function sessionDialectAt(path: string): SessionDialect | null {
 }
 
 export function readSession(path: string): SessionRead {
-  const raw = readFileSync(path, "utf8");
+  const raw = readKept(path).toString("utf8");
   if (sessionDialectOf(raw) !== "claude") {
     // A Pi session, or a file no reader recognizes: read as Pi always was.
     const entries = parseLines(raw);
@@ -304,14 +306,16 @@ export function sessionAssistantLines(
  */
 export function sessionFilesIn(dir: string): string[] {
   return jsonlFilesIn(dir).filter((file) => {
-    const at = statSync(file);
-    return at.isFile() && !opensAsSidecar(file, at.ino);
+    // A folder may stand under such a name; a packed session is always a file.
+    const at = statSync(file, { throwIfNoEntry: false });
+    if (at && !at.isFile()) return false;
+    return !opensAsSidecar(file, (at ?? keptStat(file)).ino);
   });
 }
 
 /**
- * Every `.jsonl` name in a directory, served sidecars included, oldest name first, listed without
- * opening one; none when the directory is missing.
+ * Every `.jsonl` name in a directory, a packed session's and served sidecars' included, oldest name
+ * first, listed without opening one; none when the directory is missing.
  */
 export function jsonlFilesIn(dir: string): string[] {
   let names: string[];
@@ -321,8 +325,7 @@ export function jsonlFilesIn(dir: string): string[] {
     if ((caught as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw caught;
   }
-  return names
-    .filter((name) => name.endsWith(".jsonl"))
+  return conversationNames(names)
     .map((name) => join(dir, name))
     .sort();
 }
@@ -555,7 +558,7 @@ export type FollowerRead = {
 /** The file as it stands now; null when it cannot be read. */
 function fileLook(path: string): FollowerRead["file"] {
   try {
-    const { ino, size } = statSync(path);
+    const { ino, size } = keptStat(path);
     return { ino, size };
   } catch {
     return null;
@@ -682,9 +685,9 @@ export class SessionFollower {
    * answers as it always does. A file that cannot be read is left to `read`.
    */
   async readAhead(slice = AHEAD_SLICE): Promise<void> {
-    let file: FileHandle;
+    let file: KeptHandle;
     try {
-      file = await open(this.path, "r");
+      file = await openKeptApart(this.path);
     } catch {
       return;
     }
@@ -850,20 +853,20 @@ export function nextLines(path: string, from: number, size: number): WholeLines 
 
 /** The whole lines between byte `from` and `to`. */
 export function wholeLinesBetween(path: string, from: number, to: number): WholeLines {
-  let fd: number;
+  let file: KeptFile;
   try {
-    fd = openSync(path, "r");
+    file = openKept(path);
   } catch {
     return NO_LINES;
   }
   try {
     const buffer = Buffer.alloc(to - from);
-    const read = readSync(fd, buffer, 0, buffer.length, from);
+    const read = file.read(buffer, 0, buffer.length, from);
     return wholeLinesOf(buffer.subarray(0, read));
   } catch {
     return NO_LINES;
   } finally {
-    closeSync(fd);
+    file.close();
   }
 }
 
@@ -878,21 +881,21 @@ const TAIL_CHUNK = 256 * 1024;
  * is passed over, and a torn last line is not a line yet.
  */
 export function sessionOffsetAfter(path: string, since: number): number {
-  let fd: number;
+  let file: KeptFile;
   try {
-    fd = openSync(path, "r");
+    file = openKept(path);
   } catch {
     return 0;
   }
   try {
     /** The file's bytes from `bufStart`, read back so far. */
-    let bufStart = fstatSync(fd).size;
+    let bufStart = file.stat().size;
     let buf = Buffer.alloc(0);
     const more = (): boolean => {
       if (bufStart === 0) return false;
       const from = Math.max(0, bufStart - TAIL_CHUNK);
       const chunk = Buffer.alloc(bufStart - from);
-      const read = readSync(fd, chunk, 0, chunk.length, from);
+      const read = file.read(chunk, 0, chunk.length, from);
       buf = Buffer.concat([chunk.subarray(0, read), buf]);
       bufStart = from;
       return true;
@@ -926,7 +929,7 @@ export function sessionOffsetAfter(path: string, since: number): number {
   } catch {
     return 0;
   } finally {
-    closeSync(fd);
+    file.close();
   }
 }
 
@@ -948,19 +951,19 @@ export function sessionEntriesBetween(
   const dialect = sessionDialectAt(path);
   const none = { dialect, entries: [], offset: from };
   if (dialect === null) return none;
-  let fd: number;
+  let file: KeptFile;
   try {
-    fd = openSync(path, "r");
+    file = openKept(path);
   } catch {
     return none;
   }
   const lines: JsonRecord[] = [];
   let offset = from;
   try {
-    const size = fstatSync(fd).size;
+    const size = file.stat().size;
     if (size <= from) return none;
     const buffer = Buffer.alloc(size - from);
-    const read = readSync(fd, buffer, 0, buffer.length, from);
+    const read = file.read(buffer, 0, buffer.length, from);
     for (let start = 0; start < read; ) {
       const close = buffer.indexOf(0x0a, start);
       if (close < 0 || close >= read) break;
@@ -974,7 +977,7 @@ export function sessionEntriesBetween(
   } catch {
     return none;
   } finally {
-    closeSync(fd);
+    file.close();
   }
   const entries =
     dialect === "claude"
@@ -1202,9 +1205,9 @@ function opensAsSidecar(path: string, ino: number): boolean {
 
 /** A file's first non-blank line, read only as far as it goes; null when unreadable. */
 function firstLineAt(path: string): string | null {
-  let fd: number;
+  let file: KeptFile;
   try {
-    fd = openSync(path, "r");
+    file = openKept(path);
   } catch {
     return null;
   }
@@ -1212,7 +1215,7 @@ function firstLineAt(path: string): string | null {
     let head = Buffer.alloc(0);
     for (let position = 0; ; ) {
       const chunk = Buffer.alloc(FIRST_LINE_CHUNK);
-      const read = readSync(fd, chunk, 0, chunk.length, position);
+      const read = file.read(chunk, 0, chunk.length, position);
       position += read;
       head = Buffer.concat([head, chunk.subarray(0, read)]);
       const text = head.toString("utf8");
@@ -1223,7 +1226,7 @@ function firstLineAt(path: string): string | null {
   } catch {
     return null;
   } finally {
-    closeSync(fd);
+    file.close();
   }
 }
 

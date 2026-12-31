@@ -7,7 +7,7 @@ import {
   statSync,
   utimesSync,
 } from "node:fs";
-import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { linePieces, PIECE_BYTES } from "../storage/lineScan";
@@ -21,6 +21,15 @@ import {
   scrubText,
   scrubValue,
 } from "../storage/outsideDataScrub";
+import {
+  conversationIdOf,
+  isConversation,
+  isPacked,
+  type KeptHandle,
+  openKeptApart,
+  stillAt,
+  writePacked,
+} from "../storage/packedSession";
 import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 
 /**
@@ -28,7 +37,9 @@ import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
  * them (INF-952, INF-1094; docs/task-retention.md, "Words from outside"):
  * the pass on the home (`SavedOutsideData`) and a computer that runs work,
  * for the conversations it holds (`SessionHost`), read and write them the
- * same way.
+ * same way. A closed task's conversation may be packed
+ * (`../storage/packedSession.ts`): it is searched and written again packed,
+ * and one packed or unpacked since it was listed is taken as it stands.
  */
 
 /**
@@ -205,7 +216,7 @@ export function textFilesUnder(dir: string): string[] {
         continue;
       }
       if (kind.isDirectory()) walk(path);
-      else if (kind.isFile() && TEXT_FILES.has(extname(name))) files.push(path);
+      else if (kind.isFile() && (TEXT_FILES.has(extname(name)) || isPacked(name))) files.push(path);
     }
   };
   if (existsSync(dir)) walk(dir);
@@ -215,13 +226,13 @@ export function textFilesUnder(dir: string): string[] {
 /** The Claude session ids the app holds copies of in a record folder. */
 export function sessionIdsIn(dir: string): string[] {
   return entriesOf(dir)
-    .filter((name) => name.endsWith(".jsonl") && !name.endsWith(".served.jsonl"))
-    .map((name) => basename(name, ".jsonl"))
+    .filter((name) => isConversation(name) && !name.endsWith(".served.jsonl"))
+    .map(conversationIdOf)
     .filter((id) => SESSION_ID.test(id) && !id.includes("_"));
 }
 
 /** Whether a text file holds one of these marks, wherever a piece of it ends. */
-async function holdsMark(source: FileHandle, marks: readonly string[]): Promise<boolean> {
+async function holdsMark(source: KeptHandle, marks: readonly string[]): Promise<boolean> {
   const overlap = Math.max(0, ...marks.map((mark) => mark.length - 1));
   const held = Buffer.allocUnsafe(overlap + PIECE_BYTES);
   let kept = 0;
@@ -233,6 +244,17 @@ async function holdsMark(source: FileHandle, marks: readonly string[]): Promise<
     position += bytesRead;
     kept = Math.min(overlap, text.length);
     held.copyWithin(0, text.length - kept, text.length);
+  }
+}
+
+async function readWhole(source: KeptHandle): Promise<Buffer> {
+  const pieces: Buffer[] = [];
+  for (let position = 0; ; ) {
+    const piece = Buffer.allocUnsafe(PIECE_BYTES);
+    const { bytesRead } = await source.read(piece, 0, piece.length, position);
+    if (bytesRead === 0) return Buffer.concat(pieces);
+    pieces.push(piece.subarray(0, bytesRead));
+    position += bytesRead;
   }
 }
 
@@ -254,12 +276,12 @@ function scrubFile(file: string, content: string, rule: ScrubRule, at: number): 
 /** What is due in an open file, in the order it stands there. */
 async function* dueEdits(
   file: string,
-  source: FileHandle,
+  source: KeptHandle,
   rule: ScrubRule,
   legacy: readonly LegacyCalls[],
   at: number,
 ): AsyncGenerator<SavedEdit> {
-  if (extname(file) === ".jsonl") {
+  if (isConversation(file)) {
     const scrub = new JsonLineScrub(rule, at, legacy);
     for await (const { start, lines } of linePieces(source, { unfinished: rule.noWriter }))
       yield* scrub.edits(lines, start);
@@ -267,7 +289,7 @@ async function* dueEdits(
   }
   // A passage may run over any number of a text's lines, so one that holds a mark is read whole.
   if (!(await holdsMark(source, fenceMarks(rule)))) return;
-  const bytes = await source.readFile();
+  const bytes = await readWhole(source);
   const done = scrubFile(file, bytes.toString("utf8"), rule, at);
   if (done.replaced > 0)
     yield { from: 0, to: bytes.length, text: done.value, replaced: done.replaced };
@@ -335,19 +357,23 @@ export async function dueIn(
 
 /** `dueIn` for a file whatever it holds; undefined for one last written before `since` or gone. */
 async function readFor(
-  file: string,
+  listed: string,
   rule: ScrubRule,
   legacy: readonly LegacyCalls[],
   since: number | undefined,
   kept: KeptWrites | undefined,
 ): Promise<DueFile | undefined> {
+  const file = stillAt(listed);
   const facts = await unlessGone(stat(file));
-  if (!facts || (since !== undefined && facts.mtimeMs < since)) return undefined;
-  const inPieces = WIDER_OUTSIDE_DELETION || extname(file) === ".jsonl";
-  if (!inPieces && facts.size >= WHOLE_READ_LIMIT) return undefined;
-  const source = await unlessGone(open(file));
-  if (!source) return undefined;
+  const source = facts && (await unlessGone(openKeptApart(file)));
+  if (!source) {
+    // Packed or unpacked since it was looked for: its words stand under its other name.
+    return stillAt(listed) === file ? undefined : readFor(listed, rule, legacy, since, kept);
+  }
   try {
+    if (since !== undefined && facts.mtimeMs < since) return undefined;
+    const inPieces = WIDER_OUTSIDE_DELETION || isConversation(file);
+    if (!inPieces && facts.size >= WHOLE_READ_LIMIT) return undefined;
     let replaced = 0;
     let edits: SavedEdit[] | undefined = [];
     let room = kept?.bytes ?? 0;
@@ -543,7 +569,7 @@ export async function writeDue(
       // What was renamed into place is gone from beside its file already.
       await Promise.all(staged.map(({ temp }) => rm(temp, { force: true })));
     }
-    pending = again.map((file) => ({ file }));
+    pending = again.map((file) => ({ file: stillAt(file) }));
   }
   done.finished = pending.length === 0;
   return done;
@@ -566,17 +592,25 @@ async function stage(
   legacy: readonly LegacyCalls[],
 ): Promise<Staged | undefined> {
   const facts = await unlessGone(stat(file));
-  if (!facts) return undefined;
+  if (!facts) {
+    const held = stillAt(file);
+    return held === file ? undefined : stage(held, undefined, rule, legacy);
+  }
   const found =
     read?.edits && facts.size === read.size && facts.mtimeMs === read.mtimeMs
       ? read
       : await dueIn(file, rule, legacy, undefined, keptWhole());
   if (!found?.edits) return undefined;
-  const source = await unlessGone(open(file));
-  if (!source) return undefined;
+  // `dueIn` may have found it packed or unpacked since.
+  if (found.file !== file) return stage(found.file, found, rule, legacy);
+  const source = await unlessGone(openKeptApart(file));
+  if (!source) return stage(file, undefined, rule, legacy);
   const temp = `${file}.${process.pid}.outside`;
+  const mode = facts.mode & 0o777;
   try {
-    await writeFile(temp, withEdits(source, found.edits), { mode: facts.mode & 0o777 });
+    const next = withEdits(source, found.edits);
+    if (isPacked(file)) await writePacked(temp, next, mode);
+    else await writeFile(temp, next, { mode });
   } catch (error) {
     await rm(temp, { force: true });
     throw error;
@@ -592,7 +626,7 @@ async function stage(
  * there: `place` leaves it as it is.
  */
 async function* withEdits(
-  source: FileHandle,
+  source: KeptHandle,
   edits: readonly SavedEdit[],
 ): AsyncGenerator<Buffer | string> {
   const piece = Buffer.allocUnsafe(PIECE_BYTES);
@@ -626,7 +660,8 @@ function place(staged: Staged): number | undefined {
   try {
     facts = statSync(staged.file);
   } catch (error) {
-    return isGone(error) ? 0 : undefined;
+    // Packed or unpacked since, its words stand under its other name.
+    return isGone(error) && stillAt(staged.file) === staged.file ? 0 : undefined;
   }
   if (facts.size !== staged.size || facts.mtimeMs !== staged.mtimeMs) return undefined;
   renameSync(staged.temp, staged.file);
