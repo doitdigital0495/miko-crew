@@ -16,7 +16,7 @@ export const SPELLINGS = ["fm", "inf", "miko"] as const;
 export type Spelling = (typeof SPELLINGS)[number];
 
 /** Where two spellings of one name meet, the newest is the one that counts. */
-const NEWEST_FIRST: readonly Spelling[] = [...SPELLINGS].reverse();
+export const NEWEST_FIRST: readonly Spelling[] = [...SPELLINGS].reverse();
 
 /** The spelling this build writes its code names in: channels, card hooks, panel modules. */
 export const OWN_SPELLING: Spelling = "miko";

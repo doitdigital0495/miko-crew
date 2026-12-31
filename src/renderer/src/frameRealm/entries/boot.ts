@@ -1,6 +1,6 @@
 import { setComputerLocale, setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { bootPanel } from "../runtime";
+import { startPanel } from "../runtime";
 
 // The one module a panel document loads (`app-frame://lib/boot.mjs`).
 // The document is born with the app's language as its `lang`
@@ -10,4 +10,4 @@ import { bootPanel } from "../runtime";
 // (docs/i18n.md, "Dates and times").
 setCurrentLanguage(document.documentElement.lang || SOURCE_LANGUAGE);
 setComputerLocale(document.documentElement.getAttribute("data-locale"));
-void bootPanel();
+void startPanel();
