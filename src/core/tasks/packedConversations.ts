@@ -116,6 +116,7 @@ export class PackedConversations {
       } catch (caught) {
         whole = false;
         done.failed += 1;
+        // i18n-exempt: a line in the computer's own log, read in English like its others
         this.options.warn(`a conversation of closed task ${id} stays unpacked: ${String(caught)}`);
       }
       // At most half of the time, so the first pass over years of tasks leaves the disk to the crew.
@@ -197,10 +198,11 @@ export function startPacking({
       ({ packed, before, after, failed }) => {
         if (packed + failed > 0)
           options.log(
+            // i18n-exempt: a line in the computer's own log, read in English like its others
             `packed ${packed} conversations of closed tasks (${before} bytes to ${after}), left ${failed} as they were`,
           );
       },
-      // i18n-exempt: a line in the app's own log, read in English like its others
+      // i18n-exempt: a line in the computer's own log, read in English like its others
       (error) => options.warn(`the pass over closed tasks' conversations failed: ${String(error)}`),
     );
   void sweep();
