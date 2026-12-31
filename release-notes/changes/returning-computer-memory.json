@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "returning-computer-memory",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Miko Crew no longer crashes when a computer with many tasks comes back",
+      "body": "When a computer that runs work restarted while it held many conversations, Miko Crew prepared all of them to open again at the same moment, and could run out of memory and close. It now opens them a few at a time, and each task carries on where it was.",
+      "noPicture": "Nothing on screen changes; the app stays open where it could close.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

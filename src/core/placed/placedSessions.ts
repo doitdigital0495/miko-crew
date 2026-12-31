@@ -21,7 +21,7 @@ import {
 } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
-import type { WorkDeviceContact } from "../connection/connection";
+import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
 import {
   type ContractChangeName,
   contractChange,
@@ -81,6 +81,7 @@ import {
   newDevice,
   nextMark,
   type Placed,
+  ReopenTurns,
   recordedOn,
 } from "./placedState";
 import type { PlacedWork } from "./placedWork";
@@ -1000,6 +1001,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     awaitRoster(device);
     if (contact.contact === "gone") {
       device.roster = undefined;
+      device.reopens.end(new DeviceOutOfReachError());
+      device.reopens = new ReopenTurns();
       this.personal?.forget(contact.deviceId);
       device.goneSince = this.options.now();
       device.reachedAt = undefined;
@@ -1085,7 +1088,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       // again, and a Secrets program it started there tells nothing more.
       if (session && !entry.open) {
         this.requests.secretUsesGone(entry.task, device.id);
-        adopting.push(this.opens.reopen(placed, session, device.id));
+        const { reopens } = device;
+        adopting.push(
+          this.opens.reopen(placed, session, device.id, {
+            turn: (ask) => reopens.take(ask),
+          }),
+        );
       } else if (session) session.adopt(entry, entry.seq >= placed.through);
       // A turn this Mac does not follow: a restart here left it running there.
       else if (entry.running) adopting.push(this.requests.live(placed).catch(() => undefined));
@@ -1346,7 +1354,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const session = heldSession(placed);
     if (!placed.reopenOwed || !session || session.isStreaming()) return;
     placed.reopenOwed = false;
-    void this.opens.reopen(placed, session, placed.deviceId, true);
+    void this.opens.reopen(placed, session, placed.deviceId, { owed: true });
   }
 
   /**

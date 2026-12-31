@@ -1687,6 +1687,7 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   Its optional `interrupted` fact lets the home use its own interruption wording with that computer's name, without interpreting the helper's error text; a closed task records no extra ending.
   The task's local state keeps an optional `continuing` boundary across acknowledged outbox trimming, only as the end it still owes the home, never as whether the conversation works; older state without it is recovered from the typed continuation events still in its outbox.
   Letting go of a conversation for any reason records that owed end first, so a home never waits on a continuation whose client is gone.
+  The home asks for four of these reopens at once, in the roster's order, and for the next as each settles (`ReopenTurns`); a task's words wait for its own from the roster on, and a computer that goes again ends the ones still waiting.
   The reopen names the tools that computer's contract allows now, not the ones it allowed when the conversation opened, and keeps the instructions as they were, so a version-gated tool such as `prepare_change` arrives without this Mac restarting.
   The tools served beside the crewmate's own,
   the routed `web_search` and `generate_image` (`crewHostedTools`),

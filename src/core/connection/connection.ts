@@ -1621,23 +1621,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       const client = workClient(deviceId, askOptions?.anyVersion === true);
       if (!client) return Promise.reject(new DeviceOutOfReachError());
       const id = nextAsk++;
-      const frame = () =>
-        JSON.stringify({
-          t: "invoke",
-          id,
-          channel: channelIn(channel, client.spelling),
-          args: invokeArgs(args),
-        });
-      let text: string | undefined;
-      try {
-        if (!askOptions?.secret) text = frame();
-      } catch (error) {
-        return Promise.reject(error instanceof Error ? error : new Error(String(error)));
-      }
-      // The computer cuts the link on a longer frame, losing every order on it; this one alone is
-      // refused, and its sender keeps what it carried. A secret's order is framed only as it goes.
-      const bytes = text === undefined ? 0 : Buffer.byteLength(text, "utf8");
-      if (bytes > CONNECTION_MAX_FRAME_BYTES) return Promise.reject(new OrderTooLongError(bytes));
       return new Promise((resolve, reject) => {
         client.asked.set(id, { resolve, reject });
         // An order waits its turn for room rather than piling up behind the
@@ -1646,33 +1629,50 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // would pass `maxBufferedBytes` and cut a connection that works.
         client.out.whenClear(() => {
           if (!client.asked.has(id)) return;
-          if (behind(client)) {
+          const refuse = (error: unknown) => {
             client.asked.delete(id);
-            reject(new DeviceOutOfReachError());
+            reject(error instanceof Error ? error : new Error(String(error)));
+          };
+          // A connection that closes gives every waiting order its turn at once: none is framed.
+          if (client.closing || client.ws.readyState !== WebSocket.OPEN) {
+            refuse(new DeviceOutOfReachError());
+            return;
+          }
+          if (behind(client)) {
+            refuse(new DeviceOutOfReachError());
             cut(client, CONNECTION_CLOSE.behind, "behind");
             return;
           }
-          const sent = (error?: Error) => {
-            if (!error || !client.asked.has(id)) return;
-            client.asked.delete(id);
-            reject(new DeviceOutOfReachError());
-          };
-          if (text !== undefined) {
-            client.out.sendOrder(text, sent);
-            return;
-          }
-          // A credential's frame is made only now, never held while it waits its turn.
-          let bytes: Buffer;
+          // Framed only now, never while it waits: an order that opens a conversation can take
+          // 18 MB as text, and a returning computer is asked for every conversation it held.
+          let text: string;
           try {
-            bytes = Buffer.from(frame(), "utf8");
+            text = JSON.stringify({
+              t: "invoke",
+              id,
+              channel: channelIn(channel, client.spelling),
+              args: invokeArgs(args),
+            });
           } catch (error) {
-            client.asked.delete(id);
-            reject(error instanceof Error ? error : new Error(String(error)));
+            refuse(error);
             return;
           }
-          if (client.out.sendSecretOrder(bytes, sent)) return;
-          client.asked.delete(id);
-          reject(new Error("A credential's order is longer than SECRET_ORDER_MAX_BYTES."));
+          const sent = (error?: Error) => {
+            if (error && client.asked.has(id)) refuse(new DeviceOutOfReachError());
+          };
+          if (askOptions?.secret) {
+            if (!client.out.sendSecretOrder(Buffer.from(text, "utf8"), sent))
+              refuse(new Error("A credential's order is longer than SECRET_ORDER_MAX_BYTES."));
+            return;
+          }
+          // The computer cuts the link on a longer frame, losing every order on it; this one alone
+          // is refused, and its sender keeps what it carried.
+          const bytes = Buffer.byteLength(text, "utf8");
+          if (bytes > CONNECTION_MAX_FRAME_BYTES) {
+            refuse(new OrderTooLongError(bytes));
+            return;
+          }
+          client.out.sendOrder(text, sent);
         });
       });
     },

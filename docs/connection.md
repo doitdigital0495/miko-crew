@@ -520,7 +520,8 @@ A computer's link logs each close of a connection the home had welcomed,
 `[home-link] connection N closed after S s: ...`,
 naming why it closed it itself or what the home's close code means,
 and how many requests in flight it refused.
-An order the home asks a computer that runs work waits its turn outside the outbox until nothing waits in it (`Outbox.whenClear`), in the order asked, and only then is checked against `behind` and sent.
+An order the home asks a computer that runs work waits its turn outside the outbox until nothing waits in it (`Outbox.whenClear`), in the order asked, and only then is checked against `behind`, written as text, checked against the frame limit and sent.
+An order that opens a conversation can take 18 MB as text, so the ones still waiting hold none, and a connection that closes refuses them unwritten.
 Each order that carries a piece of a file - a source file, a seeded workspace, an artifact - carries up to 4 MiB of it, about 5.6 MB as text, and many tasks may each send one at once.
 Only one order waits in the outbox, so what waits never passes one order and the window, which stay under the limit together.
 An order may still be larger than half the limit, up to a whole frame: the personal set travels whole in one order (`docs/personal-resources.md`), about 42 MiB of text for a set of 31 MiB.

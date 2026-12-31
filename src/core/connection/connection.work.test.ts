@@ -9,6 +9,7 @@ import { HOME } from "@shared/deviceNames";
 import type { DeviceGrant } from "@shared/devices";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { describe, expect, it, vi } from "vitest";
+import type { WebSocket } from "ws";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { ANOTHER_USER, changed, home } from "../../../tests/helpers/connectionHome";
 import { claimLink, dialHome } from "../devices/dial";
@@ -28,6 +29,24 @@ function beforePlacedWork(): string {
   const [homeMajor = 1] = PROTOCOL_VERSION.split(".").map(Number);
   if (homeMajor > (major ?? 1)) return `${homeMajor - 1}.0.0`;
   return minor ? `${major}.${minor - 1}.0` : `${(major ?? 1) - 1}.99.0`;
+}
+
+/** A computer that joined, with its own TCP socket: pausing that socket's reads makes it a busy computer, which answers no ping. */
+async function pausable(
+  grant: DeviceGrant,
+  answer: NonNullable<Parameters<typeof connectClient>[1]>["answer"],
+) {
+  let dialed: WebSocket | undefined;
+  const mini = await connectClient(grant, {
+    open: async () => {
+      dialed = await dialHome(grant);
+      return dialed;
+    },
+    answer,
+  });
+  // ws keeps its TCP socket private, and has none before the connection is up.
+  const { _socket: socket } = dialed as unknown as { _socket: Socket };
+  return { mini, socket };
 }
 
 /** The connection and the computers that run work: new work by version, running versions, work requests and the home's own requests to them. */
@@ -118,21 +137,11 @@ describe("the home's connection", () => {
     const limit = 64 * 1024;
     const at = await home({ maxBufferedBytes: limit });
     const grant = await at.join("work", "Mini");
-    let socket: Socket | undefined;
-    const mini = await connectClient(grant, {
-      open: async () => {
-        const ws = await dialHome(grant);
-        // ws keeps its TCP socket private; pausing its reads stands in for a
-        // busy computer, which answers no ping, so the order waits in the outbox.
-        socket = (ws as unknown as { _socket: Socket })._socket;
-        return ws;
-      },
-      answer: (_channel, args) => {
-        const [{ version, since, files }] = args as [
-          { version: string; since: number; files: unknown[] },
-        ];
-        return { personal: { version, since, files: files.length } };
-      },
+    const { mini, socket } = await pausable(grant, (_channel, args) => {
+      const [{ version, since, files }] = args as [
+        { version: string; since: number; files: unknown[] },
+      ];
+      return { personal: { version, since, files: files.length } };
     });
     const order = {
       version: "b".repeat(64),
@@ -145,7 +154,7 @@ describe("the home's connection", () => {
       ],
     };
     expect(Buffer.byteLength(JSON.stringify(order))).toBeGreaterThan(limit);
-    socket?.pause();
+    socket.pause();
     const kept = at.connection.ask(grant.deviceId, "miko:session:personal", [order]);
     const progress = mini.invoke("miko:work:progress", [
       { task: "t1", callId: "c1", text: "Still working." },
@@ -153,7 +162,7 @@ describe("the home's connection", () => {
     await vi.waitFor(() =>
       expect(at.asked.map(({ channel }) => channel)).toContain("miko:work:progress"),
     );
-    socket?.resume();
+    socket.resume();
     const heard = await Promise.race([
       mini.closed.then((code) => ({ closed: code })),
       Promise.all([progress, kept]),
@@ -163,6 +172,57 @@ describe("the home's connection", () => {
       { personal: { version: order.version, since: 1, files: 1 } },
     ]);
     await mini.close();
+  });
+
+  // INA-772's crash: 84 orders to open a conversation, 17.8 MB each, were all text at once while
+  // each waited its turn, and the app ran out of memory. Its repair (INA-773): "build an order's
+  // whole text only when its turn comes". Scaled down: 90 orders of about 96 KiB.
+  describe("orders waiting behind one a busy computer has not taken", () => {
+    async function waitingOrders() {
+      const at = await home();
+      const grant = await at.join("work", "Mini");
+      const { mini, socket } = await pausable(grant, () => ({ needsOpen: true }));
+      socket.pause();
+      const written: string[] = [];
+      const instructions = "Sort the shelf. ".repeat(6 * 1024);
+      const orders = Array.from({ length: 90 }, (_, index) => {
+        const task = `t-${index}`;
+        const spec = {
+          // JSON reads this once each time the order is written as text.
+          toJSON: () => {
+            written.push(task);
+            return { instructions };
+          },
+        };
+        return at.connection.ask(grant.deviceId, "miko:session:open", [
+          { orderId: `open:${task}:1`, task, spec },
+        ]);
+      });
+      return { mini, socket, written, orders };
+    }
+
+    it("writes each one's text only at its turn, and sends all in the order asked", async () => {
+      const { mini, socket, written, orders } = await waitingOrders();
+      expect(written).toEqual(["t-0"]);
+      socket.resume();
+      await expect(Promise.all(orders)).resolves.toHaveLength(90);
+      const tasks = Array.from({ length: 90 }, (_, index) => `t-${index}`);
+      expect(written).toEqual(tasks);
+      expect(mini.asked.map(({ args }) => (args as [{ task: string }])[0].task)).toEqual(tasks);
+      await mini.close();
+    });
+
+    it("refuses them as out of reach when the connection goes, writing none", async () => {
+      const { socket, written, orders } = await waitingOrders();
+      const settled = Promise.allSettled(orders);
+      socket.destroy();
+      for (const order of await settled)
+        expect(order).toMatchObject({
+          status: "rejected",
+          reason: expect.any(DeviceOutOfReachError),
+        });
+      expect(written).toEqual(["t-0"]);
+    });
   });
 
   // A frame longer than the computer takes cuts its link, and every order on it with it: the home

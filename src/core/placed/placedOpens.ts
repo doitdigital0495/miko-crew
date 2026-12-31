@@ -259,7 +259,7 @@ export class PlacedOpens {
                 (spec.browserEligible === true || !!spec.callbacks?.browser),
               ...(acceptedReplacement ? { accepted: acceptedReplacement } : {}),
               replace: async (refresh) => {
-                await this.reopen(placed, session, deviceId, false, refresh);
+                await this.reopen(placed, session, deviceId, { refresh });
                 return placed.reopening;
               },
             });
@@ -332,8 +332,16 @@ export class PlacedOpens {
     placed: Placed,
     session: PlacedSession,
     deviceId: string,
-    owed = false,
-    refresh?: { browser: boolean; revocation?: string },
+    {
+      owed = false,
+      refresh,
+      turn = (ask) => ask(),
+    }: {
+      owed?: boolean;
+      refresh?: { browser: boolean; revocation?: string };
+      /** Runs the asking when its turn comes (`ReopenTurns`); words wait for the reopen meanwhile. */
+      turn?: <T>(ask: () => Promise<T>) => Promise<T>;
+    } = {},
   ): Promise<void> {
     // Still this computer's, in the session this Mac holds, after each wait.
     const ours = () => heldSession(placed) === session && placed.deviceId === deviceId;
@@ -380,16 +388,20 @@ export class PlacedOpens {
     // One that keeps only what it holds opens nothing before the home routed it (`reattach-only-open.md`).
     const reattachOnly = this.reach.listsChange(deviceId, REATTACH_ONLY_OPEN);
     const progress: ReopenProgress = { asked: opened, anew: false };
-    const asking = askReopen(progress, {
-      reattachOnly,
-      held: owed,
-      refused: placed.ledger.refused(),
-      replace: refresh !== undefined,
-      ours,
-      ask,
-      route: (attach) => this.reach.host()?.reopenModel?.(placed.task, deviceId, attach),
-      letGo,
-      creating: () => this.reach.refuseHeld(placed.task, true),
+    const asking = turn(async () => {
+      // Its session went while it waited its turn, as a close or a move lets it go.
+      if (!ours()) return undefined;
+      return askReopen(progress, {
+        reattachOnly,
+        held: owed,
+        refused: placed.ledger.refused(),
+        replace: refresh !== undefined,
+        ours,
+        ask,
+        route: (attach) => this.reach.host()?.reopenModel?.(placed.task, deviceId, attach),
+        letGo,
+        creating: () => this.reach.refuseHeld(placed.task, true),
+      });
     });
     // True once the conversation is open there for this session's words.
     const reopening: Promise<boolean> = asking
