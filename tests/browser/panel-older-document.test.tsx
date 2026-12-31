@@ -53,20 +53,22 @@ function bridge(): FrameBridgeApi {
 /** Puts one bridge on the page under each of these names, and under no other. */
 function install(names: readonly string[]): void {
   const api = bridge();
-  for (const name of SPELLINGS)
-    vi.stubGlobal(name, names.includes(name) ? api : undefined);
+  for (const name of SPELLINGS) vi.stubGlobal(name, names.includes(name) ? api : undefined);
 }
 
 const load = async () => ({ default: () => <p>Seats used: 3</p> });
 
 afterEach(() => vi.unstubAllGlobals());
 
-test.each(PEERS)("a panel draws in the document of a version spelling its names $document", async (peer) => {
-  install(peer.bridges);
-  const doc = panelDocument(peer.document);
-  await startPanel(doc, undefined, load);
-  await expect.poll(() => doc.body.textContent?.trim()).toBe("Seats used: 3");
-});
+test.each(PEERS)(
+  "a panel draws in the document of a version spelling its names $document",
+  async (peer) => {
+    install(peer.bridges);
+    const doc = panelDocument(peer.document);
+    await startPanel(doc, undefined, load);
+    await expect.poll(() => doc.body.textContent?.trim()).toBe("Seats used: 3");
+  },
+);
 
 test.each([
   { missing: "the bridge", bridges: [], document: "miko" },
