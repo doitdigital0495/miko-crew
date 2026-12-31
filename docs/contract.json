@@ -235222,6 +235222,62 @@
           ]
         }
       },
+      "miko:session:skills": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "files": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "digest",
+                      "files"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "skills"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
       "miko:session:open": {
         "effect": "change",
         "request": {
@@ -235404,6 +235460,26 @@
                         "required": [
                           "name",
                           "files"
+                        ]
+                      }
+                    },
+                    "runbookSkillRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9_-]+$"
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "digest"
                         ]
                       }
                     },
@@ -235910,6 +235986,14 @@
             "needsOpen": {
               "type": "boolean",
               "const": true
+            },
+            "needsSkills": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
             },
             "notOpened": {
               "type": "string"

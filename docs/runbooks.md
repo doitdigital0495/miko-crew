@@ -199,6 +199,10 @@ The global reader validates these plain folders through the same guidance-only b
 The reads the core asks on its own main thread answer from the last walk: the offers, asked for every project list; the runbook list behind the app panels' gates and the Programs switch, asked on every feed line, every project event and every crew brief; the wakes, asked on every pull request read; a card section ("Card sections"), asked for each open card each time the fact strip is drawn again and for each section each time a story is drawn; and the crew's sections and skills, asked each time a crew session opens.
 The last walk is dropped when the added runbooks differ, after an added runbook's files are replaced (`Runbooks.reread`), and when the watch of the personal folder hears a change; where that watch cannot start, nothing is kept and each of those reads walks afresh.
 The skill files a crew session is served, and the fingerprint of its text and skills, are kept with that walk and dropped with it (`CrewSkills`, `src/core/runbooks/crewSkills.ts`), once for each wording of the app's tools, so a session open reads no skill file twice.
+Skills whose files read the same are one held copy however often the kept files are dropped and read again,
+for as long as anything holds them (`SkillShelf`,
+`src/core/session/heldSkills.ts`),
+so the conversations opened before and after a fresh read share them.
 On Linux the watch holds one watcher for each folder and starts again after each change (`watchTree`, `src/core/runbooks/watchTree.ts`), because Node's recursive watch there misses a swapped folder and a second save by rename.
 A crew session that finds a file of the last walk gone, as while an added runbook is updated, walks afresh and is served what is there.
 Every other read walks them afresh and keeps its walk, so Settings → Runbooks, where a person looks right after editing a runbook by hand, shows the edit at once, and drops the kept skill files, so the next crew session is served what it showed.
@@ -328,7 +332,13 @@ The host no longer compares a relayed plan line's text to decide its kind.
 
 The crew section enters the prompt through the crew preset and the existing prompt builder.
 Project skills win a name, then opted-in personal skills, then runbook skills.
-Plain skill files travel in the work session specification, so a work computer stages its own files instead of receiving an unusable path on the home computer.
+A work computer stages skill files of its own instead of receiving an unusable path on the home computer.
+The work session specification names each skill by the SHA-256 of its files,
+and the home sends a skill's files (`miko:session:skills`) ahead of the first open that needs them (`SkillSends`,
+`src/core/placed/skillSends.ts`).
+The computer keeps one copy for all its conversations while any of them holds it (`ArrivedSkills`, `src/core/helper/arrivedSkills.ts`).
+It answers an open with the digests it no longer holds, as after its app restarted, and the home sends those again.
+A computer that does not list `runbook-skills-once` takes the files whole in every specification.
 Every work computer on the Secrets major supports these skills, and the existing work-major boundary refuses an older computer before it receives the task.
 Pi lists them through its existing resource loader, and Claude stages them through its existing explicit local-skill plugin door with settings sources off.
 Each session writes them in a staging folder of its own beside its record, so no session removes the files another open session of the task still reads (`src/core/session/stagingFolders.ts`, INF-2054).

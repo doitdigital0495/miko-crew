@@ -1007,8 +1007,9 @@ export class Runbooks {
     const roots = chosen.flatMap(({ entry }) =>
       entry.manifest.skills ? [this.path(entry, entry.manifest.skills)] : [],
     );
-    const skillFiles = this.scanned ? this.crewSkills : new CrewSkills();
-    const { skills, sha } = skillFiles.serve(text, roots);
+    // Unwatched, an edit would go unheard, so every open reads the files.
+    if (!this.scanned) this.crewSkills.clear();
+    const { skills, sha } = this.crewSkills.serve(text, roots);
     const served = chosen
       .filter(
         ({ entry, sections }) =>

@@ -86,6 +86,7 @@ import {
 } from "./placedState";
 import type { PlacedWork } from "./placedWork";
 import { RecordCopy } from "./recordCopy";
+import { RUNBOOK_SKILLS_ONCE, SkillSends } from "./skillSends";
 import { sendSourceFile } from "./sourceFiles";
 import { rosterRowOfStay, rosterStays, STAY_NUMBERS } from "./stays";
 import type { WorkDevices } from "./workDevices";
@@ -286,6 +287,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   private readonly closes: PlacedCloses;
   /** The home's personal set on each computer (docs/personal-resources.md). */
   private readonly personal: PersonalSync | undefined;
+  /** The runbook skills sent to each computer (`skillSends.ts`). */
+  private readonly skills: SkillSends;
   /** The opens it asks there (`placedOpens.ts`). */
   private readonly opens: PlacedOpens;
   /** The work requests it answers (`placedRequests.ts`). */
@@ -366,6 +369,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       load: (task, deviceId) => this.load(task, deviceId),
       reopen: (placed, session, deviceId) => this.opens.reopen(placed, session, deviceId),
     };
+    this.skills = new SkillSends({
+      devices: options.devices,
+      takes: (deviceId) => this.listsChange(deviceId, RUNBOOK_SKILLS_ONCE),
+    });
     this.opens = new PlacedOpens(options, {
       host: () => this.host,
       log: this.log,
@@ -376,6 +383,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       refuseHeld: (taskId, refused) => this.refuseHeld(taskId, refused),
       takes: this,
       personal: this.personal,
+      skills: this.skills,
       copies: this.copies,
     });
     this.requests = new PlacedRequests(options, {
@@ -1004,6 +1012,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       device.reopens.end(new DeviceOutOfReachError());
       device.reopens = new ReopenTurns();
       this.personal?.forget(contact.deviceId);
+      this.skills.forget(contact.deviceId);
       device.goneSince = this.options.now();
       device.reachedAt = undefined;
       for (const placed of this.placed.values())

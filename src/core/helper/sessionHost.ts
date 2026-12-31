@@ -35,6 +35,7 @@ import { type ModelSession, type SessionEvent, StoppedBeforeStartError } from ".
 import { withoutPacking } from "../storage/packedSession";
 import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
+import { ArrivedSkills } from "./arrivedSkills";
 import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
 import { keepOrdered } from "./personalCopy";
@@ -96,6 +97,8 @@ const JOINED_CREW_PROMPT = contractChange("joined-crew-prompt");
 const OUTSIDE_FILES_STAY = contractChange(OUTSIDE_FILES_STAY_CHANGE);
 
 export class SessionHost {
+  /** The runbook skills the home sent here, one copy of each for every conversation. */
+  private readonly skills = new ArrivedSkills();
   private readonly held = new Map<string, Held>();
   private readonly workingListeners = new Set<(working: boolean) => void>();
   private workingNow = false;
@@ -365,6 +368,10 @@ export class SessionHost {
       return this.updates.releaseUpdate() as Promise<WorkOrderResponse<C>>;
     if (channel === "miko:session:personal")
       return keepOrdered(this.options.personal, request as never) as WorkOrderResponse<C>;
+    if (channel === "miko:session:skills") {
+      this.skills.keep(request as WorkOrderRequest<"miko:session:skills">);
+      return { ok: true } as WorkOrderResponse<C>;
+    }
     // Outside the task's order of orders: an order waiting on the stuck turn never holds it.
     if (channel === "miko:session:answer-reads") {
       const [ask] = request as WorkOrderRequest<"miko:session:answer-reads">;
@@ -442,7 +449,8 @@ export class SessionHost {
     switch (channel) {
       case "miko:session:open": {
         const [open] = request as WorkOrderRequest<"miko:session:open">;
-        return this.opens.answer(held, open.spec);
+        const skilled = this.skills.resolve(open.spec);
+        return "spec" in skilled ? this.opens.answer(held, skilled.spec) : skilled;
       }
       case "miko:session:prompt": {
         const [prompt] = request as WorkOrderRequest<"miko:session:prompt">;

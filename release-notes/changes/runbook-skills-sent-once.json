@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "runbook-skills-sent-once",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Large runbooks no longer pile up in memory",
+      "body": "Miko Crew now keeps one copy of runbook skills for all crewmates, and sends them to another computer once instead of with every conversation it opens there.",
+      "noPicture": "Memory use and what travels between computers have no view of their own.",
+      "noDocsSite": "No page says how runbook skills are kept or sent between computers.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -120,7 +120,7 @@ export const PLACED_SPEC_FIELDS = {
   },
   noClaudePluginSkills: { carries: ["noClaudePluginSkills", "personalResources"] },
   noRepositorySkills: { carries: ["noRepositorySkills"] },
-  runbookSkills: { carries: ["runbookSkills"] },
+  runbookSkills: { carries: ["runbookSkills", "runbookSkillRefs"] },
   runbooks: { carries: ["runbooks"] },
   tools: { carries: ["tools"] },
   appCommands: { carries: ["appCommands", "tools"] },

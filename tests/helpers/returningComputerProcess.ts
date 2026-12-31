@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { getHeapStatistics } from "node:v8";
 import { startConnection } from "../../src/core/connection/connection";
+import { changeLists } from "../../src/core/connection/contractChanges";
 import { claimLink, dialHome } from "../../src/core/devices/dial";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import type { CoreDispatch } from "../../src/core/dispatcher";
@@ -26,8 +27,11 @@ import { liveHeap, liveHeapNow } from "./liveHeap";
  * `PlacedSessions`, holding `TASKS` conversations of one computer that runs
  * work, on a heap already `HELD_BYTES` full. The computer quits, comes back
  * holding none of them, and is asked to open each again. Prints as JSON the
- * tasks it was asked for, in order, and what the heap held at its fullest
- * reading above what it held before the return.
+ * tasks it was asked for, in order, what the heap held at its fullest
+ * reading above what it held before the return, how often the skills were
+ * sent to it after the return and the longest open order it then got. Its
+ * second argument is the contract changes that computer lists, comma-separated;
+ * with none it takes the skills in every open.
  *
  * The computer here reads each order's first bytes only, as they arrived:
  * parsed, an order would sit on this same heap.
@@ -40,7 +44,7 @@ const ORDER_CHARACTERS = 9_320_000;
 /** Under the size where V8 keeps a string outside its heap. */
 const HELD_PIECE = 512 * 1024;
 
-const [dir] = process.argv.slice(2);
+const [dir, changes = ""] = process.argv.slice(2);
 if (!dir) throw new Error("Name a scratch folder.");
 const say = (line: string) => process.stderr.write(`${line}\n`);
 
@@ -119,7 +123,11 @@ for (const id of ids)
   });
 
 /** The computer's side of one stay in reach, holding the conversations open or none of them. */
-async function arrive(holds: boolean, onOpen: (task: string) => void = () => {}) {
+async function arrive(
+  holds: boolean,
+  onOpen: (task: string, bytes: number) => void = () => {},
+  onSkills: () => void = () => {},
+) {
   const socket = await dialHome(grant);
   socket.on("message", (raw: Buffer) => {
     const head = raw.subarray(0, 512).toString("latin1");
@@ -129,7 +137,10 @@ async function arrive(holds: boolean, onOpen: (task: string) => void = () => {})
       socket.send(JSON.stringify({ t: "result", id: Number(id), ok: true, value }));
     const channel = ownChannel(spelled);
     if (channel === "miko:session:release-update") answer({ stopped: [], withdrawn: [] });
-    else if (channel === "miko:session:roster")
+    else if (channel === "miko:session:skills") {
+      onSkills();
+      answer({ ok: true });
+    } else if (channel === "miko:session:roster")
       answer({
         tasksDir: "/there/tasks",
         worktreesDir: "/there/worktrees",
@@ -145,7 +156,7 @@ async function arrive(holds: boolean, onOpen: (task: string) => void = () => {})
       });
     else if (channel === "miko:session:open") {
       const task = /"task":"([^"]+)"/.exec(head)?.[1] ?? "";
-      onOpen(task);
+      onOpen(task, raw.length);
       answer({
         state: {
           sessionId: `there-${task}`,
@@ -163,7 +174,12 @@ async function arrive(holds: boolean, onOpen: (task: string) => void = () => {})
     socket.once("error", reject);
   });
   socket.send(
-    JSON.stringify({ t: "hello", protocolVersion: PROTOCOL_VERSION, spellings: SPELLINGS }),
+    JSON.stringify({
+      t: "hello",
+      protocolVersion: PROTOCOL_VERSION,
+      spellings: SPELLINGS,
+      ...changeLists(changes.split(",").filter(Boolean)),
+    }),
   );
   return socket;
 }
@@ -176,6 +192,8 @@ const first = await arrive(true);
 await until(() => placed.ready(grant.deviceId, ids[0] as string));
 const factory = placed.factories(grant.deviceId)?.pi;
 if (!factory) throw new Error("No Pi factory for that computer.");
+// One object for every task, as the home's runbooks serve it (`CrewSkills`).
+const runbookSkills = [{ name: "runbooks", files: { "SKILL.md": skill } }];
 for (const taskId of ids)
   await factory.open({
     ...crewmateSessionSpec(
@@ -183,7 +201,7 @@ for (const taskId of ids)
       { taskId, machineId: grant.deviceId, cwd: `/there/${taskId}`, model: MODEL },
       fakeBinding(),
     ),
-    runbookSkills: [{ name: "runbooks", files: { "SKILL.md": skill } }],
+    runbookSkills,
   });
 
 const pieces: string[] = [];
@@ -199,11 +217,20 @@ let fullest = 0;
 const every = new Promise<void>((resolve) => {
   allReopened = resolve;
 });
-await arrive(false, (task) => {
-  asked.push(task);
-  // Reading takes a full collection of the whole heap, so a few of the returns are read.
-  if (asked.length % 15 === 1) fullest = Math.max(fullest, liveHeapNow());
-});
+let skillSends = 0;
+let longestOpen = 0;
+await arrive(
+  false,
+  (task, bytes) => {
+    asked.push(task);
+    longestOpen = Math.max(longestOpen, bytes);
+    // Reading takes a full collection of the whole heap, so a few of the returns are read.
+    if (asked.length % 15 === 1) fullest = Math.max(fullest, liveHeapNow());
+  },
+  () => {
+    skillSends += 1;
+  },
+);
 await every;
 
 process.stdout.write(
@@ -215,6 +242,8 @@ process.stdout.write(
     beforeMb: Math.round(before / 1024 / 1024),
     grewMb: Math.round((fullest - before) / 1024 / 1024),
     limitMb: Math.round(getHeapStatistics().heap_size_limit / 1024 / 1024),
+    skillSends,
+    longestOpen,
   })}\n`,
 );
 process.exit(0);
