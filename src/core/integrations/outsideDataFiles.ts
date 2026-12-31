@@ -247,17 +247,6 @@ async function holdsMark(source: KeptHandle, marks: readonly string[]): Promise<
   }
 }
 
-async function readWhole(source: KeptHandle): Promise<Buffer> {
-  const pieces: Buffer[] = [];
-  for (let position = 0; ; ) {
-    const piece = Buffer.allocUnsafe(PIECE_BYTES);
-    const { bytesRead } = await source.read(piece, 0, piece.length, position);
-    if (bytesRead === 0) return Buffer.concat(pieces);
-    pieces.push(piece.subarray(0, bytesRead));
-    position += bytesRead;
-  }
-}
-
 /** A saved text file other than a JSONL record, with its due words replaced. */
 function scrubFile(file: string, content: string, rule: ScrubRule, at: number): Scrubbed<string> {
   if (extname(file) === ".json") {
@@ -289,7 +278,7 @@ async function* dueEdits(
   }
   // A passage may run over any number of a text's lines, so one that holds a mark is read whole.
   if (!(await holdsMark(source, fenceMarks(rule)))) return;
-  const bytes = await readWhole(source);
+  const bytes = await source.readFile();
   const done = scrubFile(file, bytes.toString("utf8"), rule, at);
   if (done.replaced > 0)
     yield { from: 0, to: bytes.length, text: done.value, replaced: done.replaced };

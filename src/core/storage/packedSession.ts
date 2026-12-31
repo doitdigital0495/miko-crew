@@ -393,6 +393,8 @@ export type KeptHandle = {
     length: number,
     position: number,
   ): Promise<{ bytesRead: number }>;
+  /** All of it, on a handle read only at given positions before. */
+  readFile(): Promise<Buffer>;
   close(): Promise<void>;
 };
 
@@ -410,13 +412,7 @@ export async function openKeptApart(file: string): Promise<KeptHandle> {
     kept.close();
     return await open(file, "r");
   }
-  return {
-    stat: async () => kept.stat(),
-    read: async (buffer, offset, length, position) => ({
-      bytesRead: await kept.readApart(buffer, offset, length, position),
-    }),
-    close: async () => kept.close(),
-  };
+  return apart(kept);
 }
 
 /** `keptStat`, off the main thread. */
@@ -611,6 +607,11 @@ function apart(file: PackedFile): KeptHandle {
     read: async (buffer, offset, length, position) => ({
       bytesRead: await file.readApart(buffer, offset, length, position),
     }),
+    readFile: async () => {
+      const whole = Buffer.allocUnsafe(file.stat().size);
+      await file.readApart(whole, 0, whole.length, 0);
+      return whole;
+    },
     close: async () => file.close(),
   };
 }
