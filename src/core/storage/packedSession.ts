@@ -62,6 +62,16 @@ export function isPacked(file: string): boolean {
   return file.endsWith(CONVERSATION + PACKED_SUFFIX);
 }
 
+/** Whether a file is one a pack or an unpack is still writing, or left when it was cut off. */
+export function isHalfWritten(file: string): boolean {
+  return file.endsWith(NEXT_SUFFIX) && isConversation(file.slice(0, -NEXT_SUFFIX.length));
+}
+
+/** The name of the other form of a conversation. */
+export function otherFormOf(file: string): string {
+  return isPacked(file) ? conversationNameOf(file) : file + PACKED_SUFFIX;
+}
+
 /** The conversation's own name, whichever form `file` names. */
 export function conversationNameOf(file: string): string {
   return isPacked(file) ? file.slice(0, -PACKED_SUFFIX.length) : file;
@@ -215,13 +225,17 @@ class PackedFile implements KeptFile {
   private readonly key: string;
   private readonly table: Table;
 
-  constructor(file: string) {
-    this.fd = openSync(file, "r");
+  /** A `handle` already open on the file stays its opener's to close. */
+  constructor(
+    file: string,
+    private readonly handle?: FileHandle,
+  ) {
+    this.fd = handle?.fd ?? openSync(file, "r");
     try {
       this.facts = fstatSync(this.fd);
       ({ key: this.key, table: this.table } = readTable(this.fd, file, this.facts));
     } catch (error) {
-      closeSync(this.fd);
+      this.close();
       throw error;
     }
   }
@@ -267,7 +281,7 @@ class PackedFile implements KeptFile {
   }
 
   close(): void {
-    closeSync(this.fd);
+    if (!this.handle) closeSync(this.fd);
   }
 
   private frameAt(position: number): { frame: Frame; index: number } | undefined {
@@ -413,6 +427,20 @@ export async function openKeptApart(file: string): Promise<KeptHandle> {
     return await open(file, "r");
   }
   return apart(kept);
+}
+
+/**
+ * A conversation read through a `handle` its opener checked, such as one that
+ * follows no link; closing the answer closes the handle, and so does a throw.
+ */
+export async function keptFrom(handle: FileHandle, file: string): Promise<KeptHandle> {
+  if (!isPacked(file)) return handle;
+  try {
+    return { ...apart(new PackedFile(file, handle)), close: () => handle.close() };
+  } catch (error) {
+    await handle.close();
+    throw error;
+  }
 }
 
 /** `keptStat`, off the main thread. */
@@ -682,6 +710,29 @@ async function unpackConversation(packed: string): Promise<void> {
   if (!current) await unpackConversation(packed);
 }
 
+/** Lets nothing in a folder be packed until the answer is called. */
+function hold(dir: string): () => void {
+  held.set(dir, (held.get(dir) ?? 0) + 1);
+  let open = true;
+  return () => {
+    if (!open) return;
+    open = false;
+    const left = (held.get(dir) ?? 1) - 1;
+    if (left > 0) held.set(dir, left);
+    else held.delete(dir);
+  };
+}
+
+/** Runs `run` once nothing packs or unpacks in a folder, as before the folder is deleted. */
+export async function withoutPacking<T>(dir: string, run: () => T | Promise<T>): Promise<T> {
+  const release = hold(dir);
+  try {
+    return await inTurn(dir, async () => run());
+  } finally {
+    release();
+  }
+}
+
 function packedIn(dir: string): string[] {
   try {
     return readdirSync(dir)
@@ -699,15 +750,7 @@ function packedIn(dir: string): string[] {
  * another computer, a move. `ready` is there only while some are packed.
  */
 export function holdUnpacked(dir: string): { ready?: Promise<void>; release: () => void } {
-  held.set(dir, (held.get(dir) ?? 0) + 1);
-  let open = true;
-  const release = () => {
-    if (!open) return;
-    open = false;
-    const left = (held.get(dir) ?? 1) - 1;
-    if (left > 0) held.set(dir, left);
-    else held.delete(dir);
-  };
+  const release = hold(dir);
   if (packedIn(dir).length === 0) return { release };
   const ready = inTurn(dir, async () => {
     for (const packed of packedIn(dir)) await unpackConversation(packed);

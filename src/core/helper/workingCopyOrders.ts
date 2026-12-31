@@ -3,6 +3,7 @@ import { saidLine, saidPart } from "@shared/i18n/said";
 import { cutText } from "@shared/textCut";
 import type { WorkOrderChannel, WorkOrderRequest, WorkOrderResponse } from "@shared/work";
 import type { ModelSession } from "../session/session";
+import { withUnpacked } from "../storage/packedSession";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import type { MovedFolders } from "../workspace/workMove";
@@ -231,7 +232,11 @@ export async function workingCopyOrder<H extends CopyingConversation>(
           throw new Error("A command this task started is still running here.");
         await host.releaseConversation(held);
         const [out] = request as WorkOrderRequest<"miko:working-copy:move-out">;
-        answer = await copies.moveOut(held.task, movedFolders(host.tasks, held.task), out?.keep);
+        // An earlier stay's may be packed here, and the computer it moves to may not read that.
+        const leaving = movedFolders(host.tasks, held.task);
+        answer = await withUnpacked(leaving.sessions, () =>
+          copies.moveOut(held.task, leaving, out?.keep),
+        );
         break;
       }
       case "miko:working-copy:move-in": {
@@ -241,13 +246,17 @@ export async function workingCopyOrder<H extends CopyingConversation>(
             "This task's earlier conversation here was closed and is not removed yet, so it takes no moved work.",
           );
         const sources = host.tasks.folders(held.task).sourceCards;
-        answer = await copies.moveIn(
-          move,
-          {
-            ...(move.bundle ? { bundle: join(sources, move.bundle.name) } : {}),
-            ...(move.pack ? { pack: join(sources, move.pack.name) } : {}),
-          },
-          movedFolders(host.tasks, held.task),
+        // What arrives takes the place of an earlier stay's file by name, so none may stand packed.
+        const arriving = movedFolders(host.tasks, held.task);
+        answer = await withUnpacked(arriving.sessions, () =>
+          copies.moveIn(
+            move,
+            {
+              ...(move.bundle ? { bundle: join(sources, move.bundle.name) } : {}),
+              ...(move.pack ? { pack: join(sources, move.pack.name) } : {}),
+            },
+            arriving,
+          ),
         );
         break;
       }
@@ -268,7 +277,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
 }
 
 /** The task's own folders a move carries, here (`workMove.ts`). */
-function movedFolders(tasks: PlacedTasks, task: string): MovedFolders {
+function movedFolders(tasks: PlacedTasks, task: string): MovedFolders & { sessions: string } {
   const folders = tasks.ensure(task);
   return {
     evidence: folders.evidence,

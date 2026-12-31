@@ -42,9 +42,18 @@ import {
   removeStaging,
 } from "../session/stagingFolders";
 import { AppendLog } from "../storage/appendLog";
+import {
+  conversationNameOf,
+  isConversation,
+  isHalfWritten,
+  type KeptHandle,
+  keptFrom,
+  otherFormOf,
+} from "../storage/packedSession";
 import { receiveEvidenceFile } from "../tasks/evidenceFile";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { COMMAND_OUTPUT_DIR_NAME, KeptFilesStore } from "../tasks/keptFilesStore";
+import type { ClosedTasks } from "../tasks/packedConversations";
 import { APP_KEPT_PARTS, leftoverNames, removeTaskLeftovers } from "../tasks/taskLeftovers";
 import { provisionTaskTemp, removeOwnedTempFolder } from "../tasks/taskTemp";
 import { sha256Of } from "../workspace/bundles";
@@ -328,6 +337,25 @@ export class PlacedTasks {
   has(task: string): boolean {
     return existsSync(this.folders(task).root);
   }
+
+  /**
+   * The closed tasks here, each dated by its saved state: a close writes it,
+   * and only what the home still answers of the task after that writes it
+   * again. One not yet written is not dated, since the file on disk is older
+   * than the close.
+   */
+  readonly closed: ClosedTasks = {
+    between: (after, upTo) =>
+      [...this.knownTasks().closed].filter((task) => {
+        const at = this.closed.closedAt(task);
+        return at !== null && at <= upTo && (after === null || at > after);
+      }),
+    closedAt: (task) => {
+      if (!this.knownTasks().closed.has(task) || this.unsaved.has(task)) return null;
+      const state = join(this.folders(task).root, "state.json");
+      return statSync(state, { throwIfNoEntry: false })?.mtimeMs ?? null;
+    },
+  };
 
   /**
    * Removes the task's folder whole: its conversation's record, its orders
@@ -631,7 +659,9 @@ export class PlacedTasks {
    * `withoutStaged`: nothing at the home reads them. The Antigravity
    * folder's sign-in is never listed, whichever way it is there
    * (`isCrewSignIn`): a hard link on Windows reads as a plain file, and the
-   * program may write its own token there.
+   * program may write its own token there. A closed task's conversation may
+   * be packed here (docs/saved-data/packed-conversations.md): it goes by its
+   * own name, size and bytes, so the home's copy never learns of it.
    */
   async copy(
     task: string,
@@ -640,14 +670,15 @@ export class PlacedTasks {
   ): Promise<WorkOrderResponse<"miko:session:copy">> {
     const dir = this.folders(task).sessions;
     const offsets = new Map(from.map((entry) => [entry.name, entry.offset]));
-    const names = (await plainFiles(dir, isStagedRecordPath))
-      .filter((name) => !isCrewSignIn(name))
-      .sort();
+    const found = (await plainFiles(dir, isStagedRecordPath)).filter(
+      (name) => !isCrewSignIn(name) && !isHalfWritten(name),
+    );
+    const names = [...new Set(found.map(conversationNameOf))].sort();
     let budget = PLACED_COPY_CHUNK_BYTES;
     let more = false;
     const files: WorkOrderResponse<"miko:session:copy">["files"] = [];
     for (const [index, name] of names.entries()) {
-      const handle = await openFound(dir, name);
+      const handle = await openRecordFile(dir, name);
       if (!handle) continue;
       try {
         const size = (await handle.stat()).size;
@@ -796,4 +827,28 @@ export class PlacedTasks {
     if (!placedTaskIdSchema.safeParse(task).success) throw new Error(`No task is named ${task}.`);
     return task;
   }
+}
+
+/** `openFound` for a file of a record, a conversation in the form it stands in now. */
+async function openRecordFile(dir: string, name: string): Promise<KeptHandle | undefined> {
+  const open = async (form: string) => {
+    const handle = await openFound(dir, form);
+    return handle && keptFrom(handle, join(dir, ...form.split("/")));
+  };
+  try {
+    return await open(name);
+  } catch (error) {
+    if (!isConversation(name) || !isMissing(error)) throw error;
+  }
+  try {
+    return await open(otherFormOf(name));
+  } catch (error) {
+    // Unpacked between the two looks, it stands under its own name again.
+    if (!isMissing(error)) throw error;
+    return open(name);
+  }
+}
+
+function isMissing(error: unknown): boolean {
+  return (error as NodeJS.ErrnoException | undefined)?.code === "ENOENT";
 }

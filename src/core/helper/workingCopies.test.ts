@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -14,7 +15,9 @@ import { workingCopyOrders } from "@shared/workCopyOrders";
 import { describe, expect, it, vi } from "vitest";
 import { gitStops } from "../../../tests/helpers/gitStops";
 import { formats, repositoryTrip } from "../../../tests/helpers/repositoryTrip";
+import { claudeConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { packConversation } from "../storage/packedSession";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { bundleRef, takeBundle } from "../workspace/bundles";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
@@ -449,6 +452,65 @@ describe("the working copies a computer that runs work keeps", () => {
     const movedDir = ready.outcome === "ready" ? ready.dir : "";
     expect(await git(movedDir, ["symbolic-ref", "--short", "HEAD"])).toBe("miko/meter-unit");
     expect(await git(movedDir, ["rev-parse", "HEAD"])).toBe(head);
+  });
+
+  // INA-771: a closed task's conversation is packed on a computer that runs work. A move
+  // carries it under its own name, since the computer it goes to may be on an older version,
+  // and what arrives there replaces an earlier stay's by that name.
+  it("moves a packed conversation as itself, over one an earlier stay left packed", async () => {
+    const { origin } = await project();
+    const name = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411.jsonl";
+    const text = claudeConversation("b0cd136b-1ae0-4fc3-b4e1-3c8a17807411", 20);
+    const task = "t-packed";
+    const side = async (kept: string) => {
+      const { dataDir, copies } = computer();
+      const tasks = new PlacedTasks(dataDir);
+      const { sessions, sourceCards } = tasks.ensure(task);
+      writeConversation(join(sessions, name), kept);
+      await packConversation(join(sessions, name), () => true);
+      expect(readdirSync(sessions)).toEqual([`${name}.zst`]);
+      const host = new SessionHost({
+        tasks,
+        copies,
+        ask: async () => ({ ok: true }),
+        factories: {},
+        bind: async () => {
+          throw new Error("no session opens here");
+        },
+      });
+      return { dataDir, copies, sessions, sourceCards, host };
+    };
+    const from = await side(text);
+    const to = await side(text.slice(0, text.indexOf("\n", text.length / 2) + 1));
+    try {
+      await from.copies.prepare(task, { origin });
+      const out = (await from.host.answer("miko:working-copy:move-out", [
+        { orderId: "move-out:1", task },
+      ])) as { head: string; branch: string; pack: { size: number; sha256: string } };
+      expect(readdirSync(from.sessions)).toEqual([name]);
+
+      mkdirSync(to.sourceCards, { recursive: true });
+      copyFileSync(
+        join(from.dataDir, "bundles", `${task}-move.pack`),
+        join(to.sourceCards, "move.pack"),
+      );
+      const arrived = await to.host.answer("miko:working-copy:move-in", [
+        {
+          orderId: "move-in:1",
+          task,
+          project: { origin },
+          head: out.head,
+          branch: out.branch,
+          pack: { name: "move.pack", ...out.pack },
+        },
+      ]);
+      expect(arrived).toMatchObject({ outcome: "ready" });
+      expect(readdirSync(to.sessions)).toEqual([name]);
+      expect(readFileSync(join(to.sessions, name), "utf8")).toBe(text);
+    } finally {
+      await from.host.close();
+      await to.host.close();
+    }
   });
 
   it("returns host-measured lines for the requested remote revision, not its newer branch (INF-1235)", async () => {

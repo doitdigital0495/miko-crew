@@ -32,6 +32,7 @@ import {
   type Told,
 } from "../session/conversationRules";
 import { type ModelSession, type SessionEvent, StoppedBeforeStartError } from "../session/session";
+import { withoutPacking } from "../storage/packedSession";
 import { WIDER_OUTSIDE_DELETION } from "../storage/widerOutsideDeletion";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { jobEndForHome } from "./jobEndForHome";
@@ -946,7 +947,7 @@ export class SessionHost {
     // none makes it again; the held stays until then, so an order meanwhile
     // finds it removed instead of loading the folder again.
     await tasks.forgetOutbox(held.task);
-    tasks.remove(held.task);
+    await withoutPacking(tasks.folders(held.task).sessions, () => tasks.remove(held.task));
     this.held.delete(held.task);
     this.tellWorking();
   }

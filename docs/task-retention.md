@@ -416,15 +416,15 @@ A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool 
 ## A closed task's conversations
 
 An hour after a task closes,
-the home packs its saved conversations (`PackedConversations`,
+the home and each computer that ran it pack the conversations they saved of it (`PackedConversations`,
 `src/core/tasks/packedConversations.ts`),
 which takes about a tenth to a third of their size and loses nothing.
 The file and its readers are `docs/saved-data/packed-conversations.md`.
 
 - **Which.**
-  The `.jsonl` files at the top of `crewmates/<taskId>/sessions/`, from 64 KB up, of a task that is done or dropped.
+  The `.jsonl` files at the top of `crewmates/<taskId>/sessions/`, or of `work/tasks/<taskId>/sessions/` on a computer that runs work, from 64 KB up, of a task that is done or dropped.
   A session's `.served.jsonl` sidecar and everything in the folders below stay as they are.
-  A computer that runs work keeps its own copies unpacked.
+  A computer that runs work holds no task record, so it goes by what it saved of the conversation: closed, and when (`docs/helper/packed-conversations-there.md`).
 - **When.**
   A pass runs at the start and every hour, over the tasks closed since the last one, and once a day over every closed task, as a file can come to a task closed long ago.
   It rests as long as it works, so the first pass over years of tasks leaves the disk to the crew.

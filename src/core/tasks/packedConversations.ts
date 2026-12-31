@@ -9,10 +9,11 @@ import { SIDECAR_SUFFIX } from "../storage/sessionReader";
 import { TaskService } from "./taskService";
 
 /**
- * Packs the saved conversations of closed tasks on the home
- * (docs/task-retention.md, "A closed task's conversations"): nothing is
- * deleted, every reader opens them as before, and a session that opens on a
- * task has them unpacked first (`CrewSessions`).
+ * Packs the saved conversations of closed tasks, on the home and on each
+ * computer that runs work (docs/task-retention.md, "A closed task's
+ * conversations"): nothing is deleted, every reader opens them as before, and
+ * a session that opens on a task has them unpacked first (`CrewSessions`,
+ * `SessionHostOpen`).
  */
 
 /** Long enough after a close that its last turn's records have landed. */
@@ -24,12 +25,23 @@ const EVERY_TASK_MS = 24 * 60 * 60 * 1000;
 export const PACK_FROM_BYTES = 64 * 1024;
 const REST_MAX_MS = 5_000;
 
+/** The closed tasks whose conversations a computer keeps. */
+export type ClosedTasks = {
+  /** Those closed after `after`, or ever with none, up to `upTo`. */
+  between(after: number | null, upTo: number): string[];
+  /** When a task closed; null while it is open, or gone. */
+  closedAt(taskId: string): number | null;
+};
+
 export type PackedConversationsOptions = {
-  paths: Pick<AppPaths, "crewmatesDir">;
-  tasks: Pick<TaskService, "listClosedRetentionFields" | "retentionFields">;
+  closed: ClosedTasks;
+  sessionsDir: (taskId: string) => string;
   /** A session still holds the task's conversation, or a move carries it. */
   held: (taskId: string) => boolean;
   now: () => number;
+  /** Lines in this computer's own log: what a pass did, and what it could not. */
+  log: (line: string) => void;
+  warn: (line: string) => void;
 };
 
 export type PackPass = { packed: number; before: number; after: number; failed: number };
@@ -64,8 +76,7 @@ export class PackedConversations {
     const now = this.options.now();
     if (now - this.everyTaskAt >= EVERY_TASK_MS) this.closedUpTo = null;
     const upTo = now - PACK_AFTER_MS;
-    const closed = this.options.tasks.listClosedRetentionFields(this.closedUpTo, upTo);
-    const ids = new Set([...closed.map(({ id }) => id), ...this.retry]);
+    const ids = new Set([...this.options.closed.between(this.closedUpTo, upTo), ...this.retry]);
     if (this.closedUpTo === null) this.everyTaskAt = now;
     this.closedUpTo = upTo;
     this.retry = new Set();
@@ -78,13 +89,8 @@ export class PackedConversations {
 
   /** Read at each step, as a task can be opened again while its files are packed. */
   private closedLongEnough(id: string): boolean {
-    const [record] = this.options.tasks.retentionFields([id]);
-    return (
-      record !== undefined &&
-      TaskService.isClosed(record) &&
-      record.closedAt !== null &&
-      this.options.now() - record.closedAt >= PACK_AFTER_MS
-    );
+    const closedAt = this.options.closed.closedAt(id);
+    return closedAt !== null && this.options.now() - closedAt >= PACK_AFTER_MS;
   }
 
   /**
@@ -95,7 +101,7 @@ export class PackedConversations {
   private async pack(id: string, done: PackPass): Promise<boolean> {
     const may = () => !this.stopped && this.closedLongEnough(id) && !this.options.held(id);
     let whole = true;
-    for (const file of await conversationsIn(crewmateSessionsDir(this.options.paths, id))) {
+    for (const file of await conversationsIn(this.options.sessionsDir(id))) {
       // Opened again: its next close brings it to a pass anew.
       if (!this.closedLongEnough(id)) return true;
       if (!may()) return false;
@@ -110,7 +116,7 @@ export class PackedConversations {
       } catch (caught) {
         whole = false;
         done.failed += 1;
-        console.warn(`[tasks] a conversation of closed task ${id} stays unpacked:`, caught);
+        this.options.warn(`a conversation of closed task ${id} stays unpacked: ${String(caught)}`);
       }
       // At most half of the time, so the first pass over years of tasks leaves the disk to the crew.
       if (!this.stopped)
@@ -143,32 +149,59 @@ function sizeOf(file: string): number {
   return facts?.size ?? 0;
 }
 
-/** Home wiring: a pass at the start and each hour. Answers its stop, for a first mate that leaves this computer. */
+/** The home's closed tasks, as its record holds them. */
+export function homeClosedTasks(
+  tasks: Pick<TaskService, "listClosedRetentionFields" | "retentionFields">,
+): ClosedTasks {
+  return {
+    between: (after, upTo) => tasks.listClosedRetentionFields(after, upTo).map(({ id }) => id),
+    closedAt: (id) => {
+      const [record] = tasks.retentionFields([id]);
+      return record && TaskService.isClosed(record) ? record.closedAt : null;
+    },
+  };
+}
+
+/** Home wiring. */
 export function startPackedConversations({
   paths,
   tasks,
   supervisor,
   ticker,
-}: Pick<PackedConversationsOptions, "paths" | "tasks"> & {
+}: {
+  paths: Pick<AppPaths, "crewmatesDir">;
+  tasks: Parameters<typeof homeClosedTasks>[0];
   supervisor: { sessions: { conversationHeld(taskId: string): boolean } };
   ticker: Pick<Ticker, "now" | "register">;
 }): () => Promise<void> {
-  const conversations = new PackedConversations({
-    paths,
-    tasks,
+  return startPacking({
+    closed: homeClosedTasks(tasks),
+    sessionsDir: (taskId) => crewmateSessionsDir(paths, taskId),
     held: (taskId) => supervisor.sessions.conversationHeld(taskId),
-    now: ticker.now,
+    ticker,
+    log: (line) => console.info(`[tasks] ${line}`),
+    warn: (line) => console.warn(`[tasks] ${line}`),
   });
+}
+
+/** A pass at the start and each hour. Answers its stop, for a first mate or work that leaves this computer. */
+export function startPacking({
+  ticker,
+  ...options
+}: Omit<PackedConversationsOptions, "now"> & {
+  ticker: Pick<Ticker, "now" | "register">;
+}): () => Promise<void> {
+  const conversations = new PackedConversations({ ...options, now: ticker.now });
   const sweep = () =>
     conversations.sweep().then(
       ({ packed, before, after, failed }) => {
         if (packed + failed > 0)
-          console.info(
-            `[tasks] packed ${packed} conversations of closed tasks (${before} bytes to ${after}), left ${failed} as they were`,
+          options.log(
+            `packed ${packed} conversations of closed tasks (${before} bytes to ${after}), left ${failed} as they were`,
           );
       },
       // i18n-exempt: a line in the app's own log, read in English like its others
-      (error) => console.warn("[tasks] the pass over closed tasks' conversations failed:", error),
+      (error) => options.warn(`the pass over closed tasks' conversations failed: ${String(error)}`),
     );
   void sweep();
   ticker.register("packed-conversations", PASS_MS, sweep);

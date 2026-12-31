@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "packed-conversations-there",
+      "kind": "improvement",
+      "title": "Closed tasks take less space on every computer",
+      "body": "A computer that runs work now also compresses the saved conversations of its closed tasks, an hour after they close. Nothing is deleted: your first mate's computer still copies them, and a task that goes back there carries on with its conversation.",
+      "area": "tasks",
+      "noPicture": "Saved files take less room on the disk; nothing on screen changes.",
+      "noDocsSite": "Nothing to choose or do: it happens on its own and every screen reads the same.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

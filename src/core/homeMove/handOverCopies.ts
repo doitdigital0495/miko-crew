@@ -2,6 +2,7 @@ import { copyFileSync, cpSync, existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { kindAt, walk } from "../files/noFollow";
+import { isConversation, otherFormOf } from "../storage/packedSession";
 import { git } from "../workspace/git";
 import { gitPath } from "../workspace/linkFiles";
 import { OPERATION_UNDER_WAY } from "../workspace/operationUnderWay";
@@ -302,7 +303,9 @@ export const TASK_FOLDERS = [
  * Brings a task's folders on the service into the first mate's own for it.
  * A file only one side holds lands where it is; where both hold one, the
  * service's, where the conversation ran, takes the place and the first
- * mate's copy goes aside under `aside`. Nothing is written over. The walk
+ * mate's copy goes aside under `aside`, a conversation's in either form,
+ * packed or not (docs/saved-data/packed-conversations.md). Nothing is
+ * written over. The walk
  * never follows a link (`walk`): a staged skill is a link (a junction on
  * Windows) into a working copy or a person's own skill folder, so a link
  * moves as a link and only two real folders are walked.
@@ -314,10 +317,19 @@ export async function bringTaskFolders(
   journal: HandOverJournal,
 ): Promise<void> {
   const folders = new Set<string>(TASK_FOLDERS);
+  /** What the service brought, so its own two forms of a conversation both stay. */
+  const brought = new Set<string>();
   await walk(from, async (entry) => {
     if (!folders.has(entry.name.split("/")[0] as string)) return false;
     const at = join(to, ...entry.name.split("/"));
     const there = await kindAt(at);
+    if (entry.kind === "file" && isConversation(entry.name)) {
+      const other = otherFormOf(entry.name);
+      const otherAt = join(to, ...other.split("/"));
+      if (!brought.has(other) && (await kindAt(otherAt)) === "file")
+        journal.rename(otherAt, join(aside, ...other.split("/")));
+      brought.add(entry.name);
+    }
     if (there === undefined) {
       journal.rename(join(from, ...entry.name.split("/")), at);
       return false;

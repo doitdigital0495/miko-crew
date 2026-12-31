@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import type { PlacedEventRecord, PlacedSpec } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
@@ -16,6 +16,7 @@ import {
   TASK,
 } from "../../../tests/helpers/sessionHostWorld";
 import { createPiSessionFactory } from "../pi/sessionFactory";
+import { packConversation } from "../storage/packedSession";
 import { PlacedTasks } from "./placedTasks";
 import { SessionHost, type SessionHostOptions } from "./sessionHost";
 
@@ -59,6 +60,44 @@ describe("a conversation held on a computer that runs work", () => {
       await at.order("miko:session:prompt", [{ orderId: "rows:5", task: TASK, text: "Go." }]),
     ).toEqual({ turn: 1 });
     expect(at.home.events.filter((record) => record.event.type === "turn_ended")).toHaveLength(1);
+  });
+
+  // INA-771, the ask: a computer that runs work packs a closed task's conversation there
+  // "and a task still resumes there", in the later stay its home opens.
+  it("resumes a conversation it packed after its close, in a later stay", async () => {
+    const at = await placed();
+    const sessions = join(at.dataDir, "tasks", TASK, "sessions");
+    const open = (stay: number, resume?: string) =>
+      at.order("miko:session:open", [
+        {
+          orderId: `open:${TASK}:${stay}`,
+          task: TASK,
+          stay,
+          spec: { ...at.spec, ...(resume ? { resume } : {}) },
+        },
+      ]);
+    await open(1);
+    model([{ text: "The footer is teal." }]);
+    await at.order("miko:session:prompt", [
+      { orderId: "rows:1", task: TASK, stay: 1, text: "What color is the footer?" },
+    ]);
+    await at.ended(1);
+    const [name] = readdirSync(sessions).filter((file) => file.endsWith(".jsonl"));
+    if (!name) throw new Error("The conversation saved no record.");
+    await at.order("miko:session:close", [{ orderId: "close:1", task: TASK, stay: 1 }]);
+    await packConversation(join(sessions, name), () => true);
+    expect(readdirSync(sessions).filter((file) => file.startsWith(name))).toEqual([`${name}.zst`]);
+
+    await open(2, join(sessions, name));
+    model([{ text: "Still teal." }]);
+    await at.order("miko:session:prompt", [
+      { orderId: "rows:2", task: TASK, stay: 2, text: "And now?" },
+    ]);
+    await expect
+      .poll(() => JSON.stringify(api.requests.at(-1)?.body.messages))
+      .toContain("And now?");
+    expect(JSON.stringify(api.requests.at(-1)?.body.messages)).toContain("The footer is teal.");
+    expect(readdirSync(sessions).filter((file) => file.startsWith(name))).toEqual([name]);
   });
 
   // The claude-midtask answer "stay": a conversation reopens on the computer's

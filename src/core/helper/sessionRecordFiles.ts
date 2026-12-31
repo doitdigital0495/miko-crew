@@ -1,5 +1,6 @@
 import { isAbsolute, relative, sep } from "node:path";
 import { type DueFile, writeDueOutsideData } from "../integrations";
+import { conversationNameOf } from "../storage/packedSession";
 
 /** A record's path under its task's `sessions` folder, slash-separated; none outside it. */
 export function recordName(sessions: string, path: string | undefined): string | undefined {
@@ -11,7 +12,8 @@ export function recordName(sessions: string, path: string | undefined): string |
 
 /**
  * Names only the files it changed under `sessions`, the record the home
- * copies whole; the Claude client's own files it changed are not copied.
+ * copies whole, a packed conversation by its own name; the Claude client's
+ * own files it changed are not copied.
  */
 export async function rewriteSessionRecords(
   sessions: string,
@@ -20,6 +22,8 @@ export async function rewriteSessionRecords(
   legacy: Parameters<typeof writeDueOutsideData>[2],
 ): Promise<{ changed: string[]; replaced: number; finished: boolean }> {
   const written = await writeDueOutsideData(due, rule, legacy);
-  const changed = written.changed.flatMap((file) => recordName(sessions, file) ?? []);
+  const changed = written.changed.flatMap(
+    (file) => recordName(sessions, conversationNameOf(file)) ?? [],
+  );
   return { changed, replaced: written.replaced, finished: written.finished };
 }

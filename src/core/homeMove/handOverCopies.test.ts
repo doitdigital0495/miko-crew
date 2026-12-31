@@ -1,4 +1,11 @@
-import { chmodSync, mkdirSync, readlinkSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LINK_ROWS, outside, snapshot, writeFiles } from "../../../tests/helpers/folderTrip";
@@ -53,6 +60,31 @@ describe("handing a task's folders over to the first mate", () => {
     expect(snapshot(join(folders.aside, ...STAGED_SKILLS, "design"))).toEqual({
       "SKILL.md": "file content of SKILL.md\n",
     });
+  });
+
+  // INA-771: the first mate's copy and the service's may each be packed or not
+  // (docs/saved-data/packed-conversations.md), and a reader takes the plain one first: left
+  // beside the service's packed one, the first mate's shorter copy would be read in its place.
+  it.each([
+    { service: "s2.jsonl.zst", mate: "s2.jsonl" },
+    { service: "s2.jsonl", mate: "s2.jsonl.zst" },
+  ])("takes the service's $service in place of the first mate's $mate", async (row) => {
+    const root = scratchDir("infinitary-hand-over-packed-");
+    const folders = taskFolders(root);
+    writeFileSync(join(folders.work, "sessions", row.service), "the service's\n");
+    writeFileSync(join(folders.home, "sessions", row.mate), "the first mate's\n");
+
+    await handOver(root, folders);
+
+    const names = (dir: string) => readdirSync(dir).filter((name) => name.startsWith("s2"));
+    expect(names(join(folders.home, "sessions"))).toEqual([row.service]);
+    expect(readFileSync(join(folders.home, "sessions", row.service), "utf8")).toBe(
+      "the service's\n",
+    );
+    expect(names(join(folders.aside, "sessions"))).toEqual([row.mate]);
+    expect(readFileSync(join(folders.aside, "sessions", row.mate), "utf8")).toBe(
+      "the first mate's\n",
+    );
   });
 
   /**

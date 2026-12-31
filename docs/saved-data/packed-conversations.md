@@ -1,6 +1,9 @@
 # Packed conversations
 
-A closed task's saved conversation, `crewmates/<taskId>/sessions/<name>.jsonl`, may be kept packed beside its own name as `<name>.jsonl.zst` (`src/core/storage/packedSession.ts`).
+A closed task's saved conversation,
+`crewmates/<taskId>/sessions/<name>.jsonl`,
+or `work/tasks/<taskId>/sessions/<name>.jsonl` on a computer that runs work,
+may be kept packed beside its own name as `<name>.jsonl.zst` (`src/core/storage/packedSession.ts`).
 When it is packed, and what unpacks it, is `docs/task-retention.md`, "A closed task's conversations".
 
 ## The file
@@ -24,6 +27,7 @@ Sizes and byte positions are always the conversation's own.
 A listing of a sessions folder goes through `conversationNames`.
 A reader that opens `<name>.jsonl` itself shows a packed conversation as missing.
 A task's record, which agents read, names the file as it stands on the disk (`TaskArchive.sessions`).
+One on a computer that runs work it names by the conversation's own name, as the home does not know its form there: when that path is missing, the file is beside it with `.zst` added.
 
 Both forms stand side by side only after a stop between two steps, or when a copy came for a conversation already packed.
 The next pack or unpack keeps the one that holds the other whole.
@@ -39,3 +43,11 @@ and an older version refuses the folder (`docs/saved-data-compatibility.md`,
 Going back (`docs/saved-data/before-update-copy.md`) puts the record and its marker back and leaves conversations as they are.
 One packed since then stays packed, and the version gone back to does not show it.
 Nothing is lost: `zstd -d --rm` in that task's `sessions/` folder restores it, and so does updating again.
+
+A computer that runs work has no such marker, as its work folder is not the saved record.
+Put back to a version from before packing,
+it copies a packed conversation home as a file of its own,
+`<name>.jsonl.zst`,
+beside the home's `<name>.jsonl`,
+and a later stay of that task there starts without the conversation.
+The same `zstd -d --rm` restores it there.
