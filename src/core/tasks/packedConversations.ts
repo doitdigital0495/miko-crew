@@ -71,7 +71,6 @@ export class PackedConversations {
     this.retry = new Set();
     for (const id of ids) {
       if (this.stopped) break;
-      if (!this.closedLongEnough(id)) continue;
       if (!(await this.pack(id, done))) this.retry.add(id);
     }
     return done;
@@ -88,11 +87,17 @@ export class PackedConversations {
     );
   }
 
-  /** False when a conversation of the task is still to be packed. */
+  /**
+   * False when a conversation of the task is still to be packed. The folder is
+   * looked at before the task's row: the first pass meets every closed task, and
+   * a row read for each would hold the main thread while the app starts.
+   */
   private async pack(id: string, done: PackPass): Promise<boolean> {
     const may = () => !this.stopped && this.closedLongEnough(id) && !this.options.held(id);
     let whole = true;
     for (const file of await conversationsIn(crewmateSessionsDir(this.options.paths, id))) {
+      // Opened again: its next close brings it to a pass anew.
+      if (!this.closedLongEnough(id)) return true;
       if (!may()) return false;
       const started = performance.now();
       try {
