@@ -32,6 +32,7 @@ import {
 } from "../antigravity/antigravityFolder";
 import { antigravityCrewHome } from "../antigravity/antigravityHomes";
 import { PlacedTasks } from "../helper/placedTasks";
+import { packConversation } from "../storage/packedSession";
 import { RecordCopy } from "./recordCopy";
 import { WorkDevices } from "./workDevices";
 
@@ -110,6 +111,35 @@ function plainFilesUnder(dir: string): string[] {
 }
 
 describe("a placed task's record copied home", () => {
+  // A closed task's conversation is packed on the home alone (docs/task-retention.md),
+  // while the computer it ran on still names it by its own name and size.
+  it("goes on from a conversation the home packed, and replaces one asked for whole", async () => {
+    const { sessions, recordDir, copy, sent } = trip(scratchDir("record-trip-packed-"));
+    const name = "session-1.jsonl";
+    const first = '{"type":"user","text":"check the footer"}\n'.repeat(3000);
+    writeFileSync(join(sessions, name), first);
+    await copy.copy();
+    await packConversation(join(recordDir, name), () => true);
+    expect(plainFilesUnder(recordDir)).toEqual([`${name}.zst`]);
+
+    writeFileSync(join(sessions, name), `${first}{"type":"user","text":"one more"}\n`);
+    await copy.copy();
+    expect(plainFilesUnder(recordDir)).toEqual([name]);
+    expect(readFileSync(join(recordDir, name), "utf8")).toBe(
+      `${first}{"type":"user","text":"one more"}\n`,
+    );
+
+    await packConversation(join(recordDir, name), () => true);
+    writeFileSync(join(sessions, name), '{"type":"user","text":"[content deleted]"}\n');
+    sent.length = 0;
+    expect(await copy.copyWhole([name])).toEqual({ absent: [], short: [] });
+    expect(sent).toEqual([name]);
+    expect(plainFilesUnder(recordDir)).toEqual([name]);
+    expect(readFileSync(join(recordDir, name), "utf8")).toBe(
+      '{"type":"user","text":"[content deleted]"}\n',
+    );
+  });
+
   it.each(LINK_ROWS)(
     "brings the record home and nothing reached through $row on the work computer",
     async ({ plant, plain }) => {

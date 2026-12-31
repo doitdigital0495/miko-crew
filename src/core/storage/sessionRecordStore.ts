@@ -1,15 +1,15 @@
-import {
-  closeSync,
-  existsSync,
-  mkdirSync,
-  openSync,
-  readFileSync,
-  readSync,
-  statSync,
-} from "node:fs";
-import { appendFile, mkdir, open, rm, writeFile } from "node:fs/promises";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { linesHolding } from "./lineScan";
+import {
+  heldAt,
+  type KeptFile,
+  keptStat,
+  openKept,
+  openKeptApart,
+  readKept,
+} from "./packedSession";
 import {
   READ_PIECE_BYTES,
   type SessionCopier,
@@ -41,6 +41,10 @@ export type { SessionMirrorOutcome } from "./sessionCopyThread";
  * (The SDK's own session store is not used: resuming from it makes the SDK
  * read the person's Claude credential and copy it into a temporary config
  * dir, and the app never reads a provider token - docs/claude-client.md.)
+ *
+ * A closed task's copy may be kept compressed under the same name
+ * (`packedSession.ts`): it reads the same here, and is unpacked before a
+ * session that would add to it opens.
  *
  * One writer: this class is the only code that writes these files, and
  * nothing here deletes.
@@ -146,15 +150,15 @@ class IndexedEntry implements SessionRecordEntry {
   }
 
   toJSON(): SessionRecordEntry {
-    const fd = openSync(this.#path, "r");
+    const file = openKept(this.#path);
     try {
-      const [entry] = parseLines(readAt(fd, this.#start, this.#length).toString("utf8"));
+      const [entry] = parseLines(readAt(file, this.#start, this.#length).toString("utf8"));
       if (!entry || entry.uuid !== this.uuid) {
         throw new Error("The transcript copy no longer holds a line where it was read.");
       }
       return entry;
     } finally {
-      closeSync(fd);
+      file.close();
     }
   }
 }
@@ -188,7 +192,7 @@ export class SessionRecordStore {
 
   has(sessionId: string): boolean {
     const path = this.transcriptPath(sessionId);
-    return existsSync(path) && statSync(path).size > 0;
+    return isHeld(path) && keptStat(path).size > 0;
   }
 
   /**
@@ -270,8 +274,8 @@ export class SessionRecordStore {
   /** Every complete line of the copy, parsed whole and kept by nobody here. */
   entries(sessionId: string): readonly SessionRecordEntry[] {
     const path = this.transcriptPath(sessionId);
-    if (!existsSync(path)) return [];
-    const bytes = readFileSync(path);
+    if (!isHeld(path)) return [];
+    const bytes = readKept(path);
     return parseLines(bytes.toString("utf8", 0, bytes.lastIndexOf(0x0a) + 1));
   }
 
@@ -284,10 +288,10 @@ export class SessionRecordStore {
     const path = this.transcriptPath(sessionId);
     const { copy, size } = this.parsedCopy(path);
     if (size <= copy.offset) return copy;
-    const fd = openSync(path, "r");
+    const file = openKept(path);
     try {
       while (copy.offset < size) {
-        const fresh = readAt(fd, copy.offset, Math.min(READ_PIECE_BYTES, size - copy.offset));
+        const fresh = readAt(file, copy.offset, Math.min(READ_PIECE_BYTES, size - copy.offset));
         if (fresh.length === 0) break;
         const bytes = Buffer.concat([copy.partial, fresh]);
         const start = copy.offset - copy.partial.length;
@@ -302,7 +306,7 @@ export class SessionRecordStore {
         copy.partial = Buffer.from(bytes.subarray(from));
       }
     } finally {
-      closeSync(fd);
+      file.close();
     }
     return copy;
   }
@@ -405,7 +409,7 @@ export class SessionRecordStore {
 
   /** A copy's parsed state, started over when the file was written again whole. */
   private parsedCopy(path: string): { copy: ParsedCopy; size: number } {
-    const facts = existsSync(path) ? statSync(path) : undefined;
+    const facts = isHeld(path) ? keptStat(path) : undefined;
     const size = facts?.size ?? 0;
     const ino = facts?.ino ?? 0;
     let copy = this.parsed.get(path);
@@ -470,15 +474,19 @@ function checked(sessionId: string): string {
   return sessionId;
 }
 
-function readAt(fd: number, position: number, length: number): Buffer {
+function isHeld(path: string): boolean {
+  return existsSync(heldAt(path));
+}
+
+function readAt(file: KeptFile, position: number, length: number): Buffer {
   const buffer = Buffer.alloc(length);
-  const read = readSync(fd, buffer, 0, length, position);
+  const read = file.read(buffer, 0, length, position);
   return buffer.subarray(0, read);
 }
 
 /** `length` bytes of a file from `position`, read off the main thread. */
 async function readRange(path: string, position: number, length: number): Promise<Buffer> {
-  const file = await open(path, "r");
+  const file = await openKeptApart(path);
   try {
     const buffer = Buffer.alloc(length);
     const { bytesRead } = await file.read(buffer, 0, length, position);

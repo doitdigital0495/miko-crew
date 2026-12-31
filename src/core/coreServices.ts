@@ -231,6 +231,8 @@ export type CoreServices = {
   askBoard: AskBoard;
   /** Stops Your asks' release looks and its catch-up. */
   stopAsks: () => void;
+  /** Ends the pass that packs closed tasks' conversations; settles once it writes nothing more. */
+  stopPacking: () => Promise<void>;
   firstmate: FirstmateAgent;
   /** The first launch: the gate on the stage and the once-only welcome (docs/first-launch.md). */
   firstRun: FirstRunService;

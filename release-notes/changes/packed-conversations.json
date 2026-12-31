@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "packed-conversations",
+      "kind": "improvement",
+      "title": "Closed tasks take less disk space",
+      "body": "An hour after a task closes, Miko Crew compresses its saved conversations, which then take about a tenth to a third of their size. Nothing is deleted, and you read them as before. Earlier versions cannot open your saved work once this one has.",
+      "area": "tasks",
+      "noPicture": "Saved files take less room on the disk; nothing on screen changes.",
+      "noDocsSite": "Nothing to choose or do: it happens on its own and every screen reads the same.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

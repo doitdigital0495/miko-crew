@@ -1,10 +1,11 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { TranscriptDialect } from "@shared/observe";
 import type { BackendId } from "@shared/providers";
 import { clientTranscriptAt, locateClaudeTranscriptAsync } from "../claude/claudeTranscript";
 import { recordNameOf } from "../session/session";
 import { tokenFileName } from "../session/tokenFile";
+import { heldAt, keptStat } from "../storage/packedSession";
 import { sessionDialectAt } from "../storage/sessionReader";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -129,7 +130,7 @@ type ClientFileSearch = {
 
 function sizeOf(path: string): number {
   try {
-    return statSync(path).size;
+    return keptStat(path).size;
   } catch {
     return 0;
   }
@@ -142,7 +143,7 @@ function placedCopyOf(dir: string, token: string | null): string | null {
   const path = token.endsWith(".jsonl")
     ? join(dir, tokenFileName(token))
     : appCopyOf(dir, recordNameOf(token));
-  return path && existsSync(path) ? path : null;
+  return path && existsSync(heldAt(path)) ? path : null;
 }
 
 /** The app's copy of a Claude session's transcript in a record dir, once it holds one. */

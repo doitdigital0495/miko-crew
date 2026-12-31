@@ -48,6 +48,7 @@ import {
 import { waitMoveLine } from "../placed/waitingMoves";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { conversationOf } from "../session/tokenFile";
+import { withUnpacked } from "../storage/packedSession";
 import type { TaskRecord } from "../storage/taskRecords";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
@@ -728,6 +729,8 @@ export class ComputerMoves {
       );
       this.host.broadcastCrewCounts();
       mkdirSync(dirname(pack), { recursive: true, mode: 0o700 });
+      // The other computer reads each conversation by its own name, packed by none of its versions.
+      const sessions = crewmateSessionsDir(this.options.paths, taskId);
       let out: { head: string; branch: string; repoDir: string };
       try {
         if (away) {
@@ -736,22 +739,26 @@ export class ComputerMoves {
           if (!home) throw new SaidError(saidPart("crewmateMoveHoldsNone"));
           if (home.head !== away.head) throw new SaidError(saidPart("crewmateMoveCommitChanged"));
           if (move.to !== RUNS_ON_THIS_MAC)
-            await packHomeCopy(
-              home.repoDir,
-              home.head,
-              home.branch,
-              this.localMoveFolders(taskId),
-              pack,
+            await withUnpacked(sessions, () =>
+              packHomeCopy(
+                home.repoDir,
+                home.head,
+                home.branch,
+                this.localMoveFolders(taskId),
+                pack,
+              ),
             );
           out = { head: home.head, branch: home.branch, repoDir: home.repoDir };
         } else if (move.from === RUNS_ON_THIS_MAC) {
-          const { manifest } = await packWork(
-            record.worktreeDir || "",
-            record.branch || "",
-            this.localMoveFolders(taskId),
-            pack,
-            move.keep,
-            this.options.gitCreated?.createdBy(taskId),
+          const { manifest } = await withUnpacked(sessions, () =>
+            packWork(
+              record.worktreeDir || "",
+              record.branch || "",
+              this.localMoveFolders(taskId),
+              pack,
+              move.keep,
+              this.options.gitCreated?.createdBy(taskId),
+            ),
           );
           out = { head: manifest.head, branch: manifest.branch, repoDir: record.repoDir };
         } else {
@@ -793,7 +800,9 @@ export class ComputerMoves {
         );
         // Its folders here are already the ones a move off a computer out of reach carries.
         if (!away) {
-          const arrived = await unpackWork(workspace.cwd, pack, this.localMoveFolders(taskId));
+          const arrived = await withUnpacked(sessions, () =>
+            unpackWork(workspace.cwd, pack, this.localMoveFolders(taskId)),
+          );
           if (arrived.created) this.options.gitCreated?.carryCreated(taskId, arrived.created);
         }
         cwd = workspace.cwd;

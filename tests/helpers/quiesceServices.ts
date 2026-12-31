@@ -10,6 +10,7 @@ export function quiesceServices(quotaStop: () => Promise<boolean>) {
     corrections: undefined,
     stopWorkPresentation: vi.fn(),
     stopAsks: vi.fn(),
+    stopPacking: done,
     scheduler: { stop: vi.fn() },
     secrets: { dispose: vi.fn() },
     firstmate: { dispose: done },

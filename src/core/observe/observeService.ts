@@ -1,4 +1,3 @@
-import { open, stat } from "node:fs/promises";
 import { basename } from "node:path";
 import { setImmediate } from "node:timers/promises";
 import type { FmEvent } from "@shared/events";
@@ -18,6 +17,7 @@ import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import type { AppDatabase } from "../storage/db";
 import { DecisionStore, type RoutingDecision } from "../storage/decisionStore";
 import { linePieces, linesOf } from "../storage/lineScan";
+import { keptStatApart, openKeptApart } from "../storage/packedSession";
 import { sessionDialectAt } from "../storage/sessionReader";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -364,7 +364,7 @@ export class ObserveService {
       return { parsed: emptyParsedSession(), readable: false };
     }
     try {
-      const { mtimeMs, ctimeMs, size, ino } = await stat(path);
+      const { mtimeMs, ctimeMs, size, ino } = await keptStatApart(path);
       const cached = this.reads.get(id);
       if (
         cached &&
@@ -445,7 +445,7 @@ export class ObserveService {
  * not the available history.
  */
 async function parseFile(path: string, parser: TranscriptParser): Promise<ParsedSession> {
-  const file = await open(path);
+  const file = await openKeptApart(path);
   try {
     parser.next();
     let work = 0;

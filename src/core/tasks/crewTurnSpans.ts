@@ -1,6 +1,6 @@
-import { statSync } from "node:fs";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import type { TaskTimeSpan } from "@shared/taskTime";
+import { keptStat } from "../storage/packedSession";
 import type { FollowerRead } from "../storage/sessionReader";
 import { type SessionTurnsRead, SessionTurnsReader, turnSpansOf } from "../storage/sessionTurns";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -147,7 +147,7 @@ function oldestFirst(files: readonly TaskTimeSpan[][]): TaskTimeSpan[] {
 
 function fileAt(path: string): FileAt {
   try {
-    const { ino, size } = statSync(path);
+    const { ino, size } = keptStat(path);
     return { ino, size };
   } catch {
     return null;

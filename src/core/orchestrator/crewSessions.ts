@@ -45,6 +45,7 @@ import {
 } from "../session/session";
 import { isFileToken, tokenFileName } from "../session/tokenFile";
 import { INBOX_ATTEMPT_MAX, type InboxRow } from "../storage/inboxStore";
+import { heldAt, holdUnpacked } from "../storage/packedSession";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { provisionTaskTemp } from "../tasks/taskTemp";
@@ -318,7 +319,7 @@ export class CrewSessions {
       spec.shell = await this.core.toolHooks.homeShell(task.id, spec, commitName);
     if (this.core.disposed()) throw new Error("This computer is stopping.");
     beforeOpen?.(spec.model);
-    const session = await factory.open(spec);
+    const session = await this.openUnpacked(task.id, () => factory.open(spec));
     if (spec.personalResources)
       await notePersonalRead(this.core, task.id, crewmate.machineId, !spec.noClaudePluginSkills);
     // Unopenable: the backend could not take the recorded conversation, or
@@ -642,6 +643,22 @@ export class CrewSessions {
   }
 
   /**
+   * Opens a session with the task's saved conversations unpacked: a closed
+   * task's may be packed (docs/task-retention.md), and the clients resume from
+   * and add to the file by its own name. Nothing is waited for when none is,
+   * as a wait would let other work run inside the open.
+   */
+  private async openUnpacked(taskId: string, open: () => Promise<ModelSession>) {
+    const { ready, release } = holdUnpacked(crewmateSessionsDir(this.core.options.paths, taskId));
+    try {
+      if (ready) await ready;
+      return await open();
+    } finally {
+      release();
+    }
+  }
+
+  /**
    * Where the conversation `token` names is saved on the computer it runs
    * on, when that is known: on this Mac only once the file is there.
    */
@@ -653,7 +670,7 @@ export class CrewSessions {
       isFileToken(token) ? token : join(dir, `${recordNameOf(token)}.jsonl`);
     if (machine === LOCAL_MACHINE_ID) {
       const path = named(crewmateSessionsDir(this.core.options.paths, taskId));
-      return existsSync(path) ? path : undefined;
+      return existsSync(heldAt(path)) ? path : undefined;
     }
     const folders = this.core.options.machines?.folders(machine, taskId);
     return folders ? named(folders.sessions) : undefined;

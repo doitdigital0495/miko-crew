@@ -1,10 +1,10 @@
-import { statSync } from "node:fs";
 import { userTextOf } from "@shared/servedFrame";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { newestClientTranscript, seatSessionFiles } from "../claude/claudeTranscript";
 import { redactDeep, redactObserveText } from "../observe/redact";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
+import { keptStat } from "../storage/packedSession";
 import {
   CLIENT_INTERRUPT_NOTICE,
   CLIENT_NOTICE,
@@ -78,7 +78,7 @@ export class SessionWords {
     for (const path of this.filesOf(taskId, since)) {
       let stat: { ino: number; size: number; mtimeMs: number };
       try {
-        stat = statSync(path);
+        stat = keptStat(path);
       } catch {
         continue;
       }

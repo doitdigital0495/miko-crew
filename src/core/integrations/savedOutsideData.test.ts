@@ -34,6 +34,7 @@ import { renderWake } from "../orchestrator/wakes";
 import { crewmateSessionsDir, crewmateTempDir } from "../paths";
 import { createScheduleTools } from "../pi/scheduleTools";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { packConversation, readKept } from "../storage/packedSession";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
@@ -108,6 +109,37 @@ describe("words from outside in saved conversations", () => {
     expect(ledger).not.toContain("Lena");
     expect(w.reads.due(w.clock.now + 30 * DAY)).toEqual(["task-1"]);
   });
+
+  // "Google-derived content is not kept indefinitely" (INF-952) holds for a closed
+  // task's packed conversation too, also one packed after the pass listed it.
+  it.each(["before the pass", "while the pass reads it"])(
+    "go from a closed task's conversation packed %s",
+    async (when) => {
+      const w = await world();
+      w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+      const before = readFileSync(w.piFile, "utf8").split("\n");
+      const pack = () => packConversation(w.piFile, () => true);
+      if (when === "before the pass") await pack();
+      else
+        vi.mocked(open).mockImplementationOnce(async (...args) => {
+          await pack();
+          const { open: real } =
+            await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+          return real(...args);
+        });
+      w.clock.now += 30 * DAY + 60 * 60 * 1000;
+      await w.saved.sweep();
+
+      expect(existsSync(w.piFile)).toBe(false);
+      const after = readKept(w.piFile).toString("utf8").split("\n");
+      expect(after).toHaveLength(before.length);
+      expect(after[0]).toBe(before[0]);
+      expect(JSON.parse(after[1] ?? "").message.content).toEqual([
+        { type: "text", text: `exit 0\n${NOTE}` },
+      ]);
+      expect(w.reads.due(w.clock.now)).toEqual([]);
+    },
+  );
 
   // INF-2466, the captain's answer: a saved attachment stays "until day 30 or
   // the task closes, whichever is first; Delete Gmail and Calendar content

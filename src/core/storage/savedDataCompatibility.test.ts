@@ -28,9 +28,20 @@ describe("saved-data compatibility before writable initialization", () => {
       db.close();
       expect(JSON.parse(readFileSync(join(dir, "saved-data-format.json"), "utf8"))).toEqual({
         schemaVersion: 1,
-        revision: 1,
+        revision: 2,
       });
     }
+  });
+
+  // docs/saved-data/packed-conversations.md: a build that cannot read a packed
+  // conversation refuses the folder, so the first start that may pack one marks it.
+  it("opens a folder marked before conversations were packed, and marks it", () => {
+    const dir = scratchDir("fm-compat-before-packing-");
+    openDatabase(dir).close();
+    const marker = join(dir, "saved-data-format.json");
+    writeFileSync(marker, '{"schemaVersion":1,"revision":1}\n');
+    openDatabase(dir).close();
+    expect(JSON.parse(readFileSync(marker, "utf8"))).toEqual({ schemaVersion: 1, revision: 2 });
   });
 
   it("refuses future migrations without altering database, views or saved files", () => {
@@ -60,7 +71,8 @@ describe("saved-data compatibility before writable initialization", () => {
 
   it.each([
     "{",
-    '{"schemaVersion":1,"revision":2}',
+    '{"schemaVersion":1,"revision":0}',
+    '{"schemaVersion":1,"revision":3}',
     '{"schemaVersion":2,"revision":1}',
     '{"schemaVersion":1,"revision":1,"unknown":true}',
   ])("refuses unsupported format %s without writing", (format) => {

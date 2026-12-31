@@ -31,10 +31,11 @@
  *   node scripts/refusal-counts.ts --dir /path/to/sessions --all --json
  */
 
-import { type Dirent, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { type Dirent, existsSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appToolCommandSpec } from "../src/core/axi/appToolRegistry.ts";
+import { conversationNameOf, isConversation, readKept } from "../src/core/storage/packedSession.ts";
 import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 
 const APP_TOOL_PREFIX = "mcp__mikocrew__";
@@ -1163,7 +1164,7 @@ export function summarizeRefusals(
  * descending into unrelated task folders (`temp/`, `evidence/`, `staged/`, `antigravity/`).
  */
 export function discoverSessionFiles(roots: readonly string[], sinceMs?: number): string[] {
-  const files: string[] = [];
+  const files = new Set<string>();
   const collectDirectJsonl = (dir: string): void => {
     if (!existsSync(dir)) return;
     let entries: Dirent[];
@@ -1173,7 +1174,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
       return;
     }
     for (const entry of entries) {
-      if (!entry.isFile() || !entry.name.endsWith(".jsonl")) continue;
+      if (!entry.isFile() || !isConversation(entry.name)) continue;
       const full = join(dir, entry.name);
       if (sinceMs !== undefined) {
         try {
@@ -1182,7 +1183,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
           continue;
         }
       }
-      files.push(full);
+      files.add(conversationNameOf(full));
     }
   };
 
@@ -1196,7 +1197,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
     }
     for (const entry of entries) {
       const full = join(root, entry.name);
-      if (entry.isFile() && entry.name.endsWith(".jsonl")) {
+      if (entry.isFile() && isConversation(entry.name)) {
         if (sinceMs !== undefined) {
           try {
             if (statSync(full).mtimeMs < sinceMs) continue;
@@ -1204,7 +1205,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
             continue;
           }
         }
-        files.push(full);
+        files.add(conversationNameOf(full));
       } else if (entry.isDirectory()) {
         if (entry.name === "sessions") {
           collectDirectJsonl(full);
@@ -1214,7 +1215,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
       }
     }
   }
-  return files.sort();
+  return [...files].sort();
 }
 
 export function defaultSessionRoots(userDataDir = defaultUserDataDir()): string[] {
@@ -1230,7 +1231,7 @@ export function scanSessionDirectories(
   for (const file of files) {
     let text: string;
     try {
-      text = readFileSync(file, "utf8");
+      text = readKept(file).toString("utf8");
     } catch {
       continue;
     }

@@ -70,7 +70,7 @@ export type CrewReportPass = { removed: number; bytes: number; kept: number; ref
  *   leaves a busy disk to the app and the crew.
  */
 const CORE = `
-function crewReportPass(fs, path, Database, places, { prefix, nameLength, chunkBytes }) {
+function crewReportPass(fs, path, zlib, Database, places, { prefix, nameLength, chunkBytes }) {
   const judged = new Map();
   const held = new Set();
   const buffer = Buffer.alloc(nameLength + chunkBytes);
@@ -91,15 +91,25 @@ function crewReportPass(fs, path, Database, places, { prefix, nameLength, chunkB
       if (judged.has(name)) held.add(name);
     }
   }
-  function readFile(file) {
-    let fd;
+  function open(file) {
     try {
-      fd = fs.openSync(file, "r");
+      return fs.openSync(file, "r");
     } catch (error) {
-      if (gone(error)) return;
+      if (gone(error)) return undefined;
       throw error;
     }
+  }
+  function readFile(listed) {
+    // A conversation packed or unpacked since it was listed stands under its other name.
+    const other = listed.endsWith(".jsonl.zst")
+      ? listed.slice(0, -".zst".length)
+      : listed.endsWith(".jsonl") ? listed + ".zst" : undefined;
+    let file = listed;
+    let fd = open(file);
+    if (fd === undefined && other) fd = open((file = other));
+    if (fd === undefined) return;
     try {
+      if (file.endsWith(".jsonl.zst")) return readPacked(fd);
       let carried = 0;
       for (;;) {
         const count = fs.readSync(fd, buffer, carried, chunkBytes, null);
@@ -113,6 +123,32 @@ function crewReportPass(fs, path, Database, places, { prefix, nameLength, chunkB
       }
     } finally {
       fs.closeSync(fd);
+    }
+  }
+  function readAt(fd, position, length) {
+    const bytes = Buffer.alloc(length);
+    for (let read = 0; read < length; ) {
+      const count = fs.readSync(fd, bytes, read, length - read, position + read);
+      if (count === 0) throw new Error("a packed conversation ends early");
+      read += count;
+    }
+    return bytes;
+  }
+  // The frames of storage/packedSession.ts, by the table at the file's end.
+  function readPacked(fd) {
+    const size = fs.fstatSync(fd).size;
+    const footer = readAt(fd, size - 9, 9);
+    if (footer.readUInt32LE(5) !== 0x8f92eab1) throw new Error("a packed conversation has no table");
+    const count = footer.readUInt32LE(0);
+    const table = readAt(fd, size - 9 - count * 8, count * 8);
+    let carried = Buffer.alloc(0);
+    for (let frame = 0, at = 0; frame < count; frame++) {
+      const length = table.readUInt32LE(frame * 8);
+      const bytes = Buffer.concat([carried, zlib.zstdDecompressSync(readAt(fd, at, length))]);
+      at += length;
+      find(bytes);
+      carried = bytes.subarray(-Math.min(nameLength - 1, bytes.length));
+      rest();
     }
   }
   function entriesOf(dir) {
@@ -198,6 +234,7 @@ parentPort.postMessage(
   crewReportPass(
     require("node:fs"),
     require("node:path"),
+    require("node:zlib"),
     require(workerData.sqlite),
     workerData.places,
     workerData.reading,
