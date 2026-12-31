@@ -4,10 +4,11 @@ import { electronBinary } from "../../../tests/helpers/electronBundle";
 import { bundleNodeProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
-vi.setConfig({ testTimeout: 120_000 });
+// Five times the fastest run on Linux (28.8 s), rounded up (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 145_000 });
 
-// Integration budget (docs/test-cohorts.md): a vite build and the Electron
-// binary holding 1.5 GB, once.
+// Integration budget (docs/test-cohorts.md): a vite build and the Electron binary, once, its
+// process peaking at 2 GB of memory.
 //
 // Intent: INA-773, "Reopening about 90 conversations on one returning work
 // computer no longer runs Miko Crew out of its JavaScript memory", from
