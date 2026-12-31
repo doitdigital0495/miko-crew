@@ -5,6 +5,7 @@ import {
   openSync,
   readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   truncateSync,
   utimesSync,
@@ -26,6 +27,7 @@ import {
   openKeptApart,
   packConversation,
   readKept,
+  withoutPacking,
   withUnpacked,
 } from "./packedSession";
 import {
@@ -211,6 +213,24 @@ describe("packing a conversation", () => {
     expect(await packConversation(file, always)).toBeUndefined();
     hold?.release();
     expect(await packConversation(file, always)).toBeDefined();
+  });
+
+  // INA-771: a computer that runs work deletes a closed task's folder at its home's word,
+  // which may come while the pass writes into it.
+  it("lets a folder be deleted only once nothing is written into it", async () => {
+    const { dir, file } = conversation();
+    const packing = packConversation(file, always);
+    await expect
+      .poll(() => readdirSync(dir), { interval: 1 })
+      .toContain(`${SESSION}.jsonl.zst.next`);
+    const found = await withoutPacking(dir, () => {
+      const names = readdirSync(dir);
+      rmSync(dir, { recursive: true });
+      return names;
+    });
+    expect(found).toEqual([`${SESSION}.jsonl`]);
+    await packing;
+    expect(existsSync(dir)).toBe(false);
   });
 
   it("starts over what a quit left half written", async () => {

@@ -24,6 +24,7 @@ import {
   swapForLink,
   writeFiles,
 } from "../../../tests/helpers/folderTrip";
+import { claudeConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   ANTIGRAVITY_TOKEN_FILE_NAME,
@@ -111,8 +112,8 @@ function plainFilesUnder(dir: string): string[] {
 }
 
 describe("a placed task's record copied home", () => {
-  // A closed task's conversation is packed on the home alone (docs/task-retention.md),
-  // while the computer it ran on still names it by its own name and size.
+  // A closed task's conversation may be packed on the home, on the computer it ran on or on
+  // both (docs/task-retention.md); each side still names it by its own name and size.
   it("goes on from a conversation the home packed, and replaces one asked for whole", async () => {
     const { sessions, recordDir, copy, sent } = trip(scratchDir("record-trip-packed-"));
     const name = "session-1.jsonl";
@@ -138,6 +139,35 @@ describe("a placed task's record copied home", () => {
     expect(readFileSync(join(recordDir, name), "utf8")).toBe(
       '{"type":"user","text":"[content deleted]"}\n',
     );
+  });
+
+  // INA-771, the ask: a computer that runs work packs its closed conversations "while the
+  // home still copies them".
+  it("copies a conversation the work computer packed as if it stood there unpacked", async () => {
+    const { sessions, recordDir, copy, sent } = trip(scratchDir("record-trip-packed-there-"));
+    const name = "session-1.jsonl";
+    const text = claudeConversation("session-1", 100);
+    writeConversation(join(sessions, name), text);
+    writeConversation(join(sessions, "session-1.served.jsonl"), '{"kind":"served"}\n');
+    // The home holds the first part from before the close.
+    writeConversation(join(recordDir, name), text.slice(0, 5000));
+    await packConversation(join(sessions, name), () => true);
+    // What a pack cut off by a quit leaves.
+    writeFileSync(join(sessions, `${name}.zst.next`), "half a pack");
+    expect(plainFilesUnder(sessions)).toEqual([
+      `${name}.zst`,
+      `${name}.zst.next`,
+      "session-1.served.jsonl",
+    ]);
+
+    await copy.copy();
+    expect(plainFilesUnder(recordDir)).toEqual([name, "session-1.served.jsonl"]);
+    expect(readFileSync(join(recordDir, name), "utf8")).toBe(text);
+
+    // Copied whole already, it sends no byte of it again.
+    sent.length = 0;
+    await copy.copy();
+    expect(sent).toEqual([]);
   });
 
   it.each(LINK_ROWS)(

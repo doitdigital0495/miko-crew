@@ -25,6 +25,7 @@ import {
   says,
 } from "../../../tests/helpers/claudeCrewmateScript";
 import { expectBytesEqual } from "../../../tests/helpers/expectBytes";
+import { piConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { scriptedClaudeWorld } from "../../../tests/helpers/scriptedClaudeContract";
 import {
@@ -48,6 +49,7 @@ import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { ConversationFacts } from "../session/conversationRules";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
+import { packConversation, readKept } from "../storage/packedSession";
 import { PlacedTasks } from "./placedTasks";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { PLACED_REQUEST_WAIT_MS } from "./toolWait";
@@ -1002,6 +1004,38 @@ describe("a conversation held on a computer that runs work", () => {
     expect(answer).not.toHaveProperty("state");
     const roster = await at.order("miko:session:roster", []);
     expect(roster.tasks.find((entry) => entry.task === TASK)?.open).not.toBe(true);
+  });
+
+  // INA-771: a closed task's conversation is packed on this computer, and its home copies
+  // what a deletion changed by the names it knows, the conversation's own.
+  it("names a packed conversation it deleted words from by its own name, and keeps it packed", async () => {
+    const at = await placed();
+    const sessions = placedTaskFolders(join(at.dataDir, "tasks"), TASK).sessions;
+    const read = Date.parse("2026-11-01T00:00:00.000Z");
+    const fence = { label: "gmail", value: "0123456789abcdef", at: read };
+    const file = join(sessions, "2026_01a0.jsonl");
+    await at.open();
+    await at.order("miko:session:close", [{ orderId: "close:1", task: TASK }]);
+    writeConversation(
+      file,
+      `${piConversation("01a0", 20)}${JSON.stringify({ type: "note", text: `${fenceOpening(fence)} the rent is due ${fenceClosing(fence.label, fence.value)}` })}\n`,
+    );
+    await packConversation(file, () => true);
+    expect(readKept(file).toString()).toContain("the rent is due");
+
+    const answer = await at.order("miko:session:delete-outside", [
+      {
+        orderId: "outside:1",
+        task: TASK,
+        kinds: [{ label: fence.label, until: read + 1, note: "A message was removed." }],
+        legacy: [],
+      },
+    ]);
+    expect(answer).toEqual({ status: "changed", files: ["2026_01a0.jsonl"] });
+    expect(readdirSync(sessions).filter((name) => name.startsWith("2026_01a0"))).toEqual([
+      "2026_01a0.jsonl.zst",
+    ]);
+    expect(readKept(file).toString()).not.toContain("the rent is due");
   });
 
   // INF-17555: a saved attachment that cannot be removed "is tried again later". A home from before

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, utimesSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -7,9 +7,10 @@ import {
   writeConversation,
 } from "../../../tests/helpers/savedConversation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { PlacedTasks } from "../helper/placedTasks";
 import { appPathsFor, crewmateSessionsDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
-import { PACK_AFTER_MS, PackedConversations } from "./packedConversations";
+import { homeClosedTasks, PACK_AFTER_MS, PackedConversations } from "./packedConversations";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
@@ -28,10 +29,12 @@ function home() {
   const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
   const held = new Set<string>();
   const conversations = new PackedConversations({
-    paths,
-    tasks,
+    closed: homeClosedTasks(tasks),
+    sessionsDir: (id) => crewmateSessionsDir(paths, id),
     held: (id) => held.has(id),
     now: () => now,
+    log: () => {},
+    warn: () => {},
   });
   const sessions = (id: string) => crewmateSessionsDir(paths, id);
   return {
@@ -118,5 +121,71 @@ describe("the pass over closed tasks' conversations", () => {
     });
     expect(session).toMatchObject({ conversation: SESSION });
     expect(existsSync(session?.file ?? "")).toBe(true);
+  });
+});
+
+/**
+ * INA-771, the ask: "A computer that runs work also compresses the
+ * conversations of closed tasks in its own work folder". It holds no task
+ * record, only what it saved of each task's conversation (`PlacedTasks`).
+ */
+describe("the pass on a computer that runs work", () => {
+  const STATE = { turn: 3, seq: 41, kept: 41 };
+
+  function worker() {
+    const dataDir = scratchDir("packed-conversations-work-");
+    const tasks = new PlacedTasks(dataDir);
+    const stateFile = (id: string) => join(tasks.folders(id).root, "state.json");
+    let now = 100 * DAY;
+    return {
+      tasks,
+      files: (id: string) => readdirSync(tasks.folders(id).sessions).sort(),
+      later: (ms: number) => {
+        now += ms;
+      },
+      /** Saves the task's state, dated at this test's clock. */
+      save: (id: string, closed: boolean) => {
+        const { sessions } = tasks.ensure(id);
+        if (!existsSync(join(sessions, `${SESSION}.jsonl`)))
+          writeConversation(join(sessions, `${SESSION}.jsonl`), claudeConversation(SESSION, 20));
+        tasks.writeState(id, { ...STATE, closed });
+        utimesSync(stateFile(id), now / 1000, now / 1000);
+      },
+      /** A run of its conversations, as each start of the computer makes. */
+      pass: (over = tasks) =>
+        new PackedConversations({
+          closed: over.closed,
+          sessionsDir: (id) => over.folders(id).sessions,
+          held: () => false,
+          now: () => now,
+          log: () => {},
+          warn: () => {},
+        }),
+      restarted: () => new PlacedTasks(dataDir),
+    };
+  }
+
+  it("packs a task's an hour after its close and an open task's never, a restart between", async () => {
+    const at = worker();
+    at.save("closed01", true);
+    at.save("open0001", false);
+    at.later(PACK_AFTER_MS - 1);
+    await at.pass().sweep();
+    expect(at.files("closed01")).toEqual([`${SESSION}.jsonl`]);
+
+    at.later(1);
+    expect(await at.pass(at.restarted()).sweep()).toMatchObject({ packed: 1, failed: 0 });
+    expect(at.files("closed01")).toEqual([`${SESSION}.jsonl.zst`]);
+    expect(at.files("open0001")).toEqual([`${SESSION}.jsonl`]);
+  });
+
+  it("leaves a task a later stay opened again, however long ago the earlier one closed", async () => {
+    const at = worker();
+    at.save("again001", true);
+    at.later(30 * DAY);
+    at.save("again001", false);
+    at.later(PACK_AFTER_MS);
+    expect(await at.pass().sweep()).toMatchObject({ packed: 0, failed: 0 });
+    expect(at.files("again001")).toEqual([`${SESSION}.jsonl`]);
   });
 });

@@ -33,6 +33,7 @@ import {
 import { APP_TOOL_REQUESTS } from "../session/toolCrossing";
 import { bindTools } from "../session/tools";
 import { sameNames } from "../session/workRecovery";
+import { withUnpacked } from "../storage/packedSession";
 import { withCommitName } from "../workspace/commitName";
 import { conversationHostedTools } from "./besideHosted";
 import { homeActionGate, homeCrewHooks } from "./homeActionGate";
@@ -185,6 +186,10 @@ export class SessionHostOpen {
       if (this.options.copies && !this.options.copies.has(held.task))
         throw new Error("This task has no working copy here yet.");
       const folders = this.options.tasks.ensure(held.task);
+      // An earlier stay closed here may have been packed since
+      // (docs/task-retention.md, "A closed task's conversations"); this one is
+      // open, so nothing packs it again.
+      await withUnpacked(folders.sessions, async () => {});
       // Read before the personal copy and the granted commands: it fails
       // closed, and only a failed factory.open below releases the personal
       // copy's reader.

@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
@@ -7,6 +7,7 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { afterEach, describe, expect, it } from "vitest";
 import { fakeSessionFactory } from "../../../tests/helpers/fakeSession";
+import { claudeConversation, writeConversation } from "../../../tests/helpers/savedConversation";
 import { removeLater, scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type AccountBackend, statusFromHealth } from "../accounts/accountBackend";
 import type { CredentialHealth } from "../accounts/credentialHealth";
@@ -211,4 +212,37 @@ it("removes the command output earlier versions left in the temporary folder as 
   } finally {
     await run.close();
   }
+});
+
+// INA-771, the ask: "A computer that runs work also compresses the conversations of closed
+// tasks in its own work folder".
+it("packs the conversations of its closed tasks as its work starts, and leaves an open one's", async () => {
+  const dataDir = scratchDir("packing-run-");
+  const tasks = new PlacedTasks(dataDir);
+  const twoHoursAgo = Date.now() / 1000 - 2 * 60 * 60;
+  for (const [task, closed] of [
+    ["task-hull", true],
+    ["task-keel", false],
+  ] as const) {
+    const { root, sessions } = tasks.ensure(task);
+    writeConversation(join(sessions, "s1.jsonl"), claudeConversation("s1", 20));
+    tasks.writeState(task, { turn: 1, seq: 4, kept: 4, closed });
+    utimesSync(join(root, "state.json"), twoHoursAgo, twoHoursAgo);
+  }
+  const run = await startConversations({
+    dataDir,
+    tasks,
+    watchFactories: () => ({ claude: fakeSessionFactory("claude") }),
+    ask: async () => ({}),
+    belowUi: false,
+    log: () => {},
+  });
+  try {
+    await expect
+      .poll(() => readdirSync(tasks.folders("task-hull").sessions))
+      .toEqual(["s1.jsonl.zst"]);
+  } finally {
+    await run.close();
+  }
+  expect(readdirSync(tasks.folders("task-keel").sessions)).toEqual(["s1.jsonl"]);
 });

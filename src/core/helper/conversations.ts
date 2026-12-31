@@ -36,6 +36,7 @@ import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
+import { startPacking } from "../tasks/packedConversations";
 import { RestingTaskFiles, startRestingTaskFiles } from "../tasks/restingTaskFiles";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
@@ -585,6 +586,15 @@ export async function startConversations(options: {
     now: ticker.now,
   });
   startRestingTaskFiles(restingTaskFiles, ticker);
+  const stopPacking = startPacking({
+    closed: tasks.closed,
+    sessionsDir: (task) => tasks.folders(task).sessions,
+    // A task closed here opens no more in that stay, and a later stay is not closed.
+    held: () => false,
+    ticker,
+    log,
+    warn: log,
+  });
   return {
     host: held,
     ...(browsers ? { browsers } : {}),
@@ -596,7 +606,7 @@ export async function startConversations(options: {
       // a frozen Claude client's kill rides its ticks.
       browsers?.closeAll();
       jobs.disposeAll();
-      await closing;
+      await Promise.all([closing, stopPacking()]);
       ticker.stop();
     },
   };
