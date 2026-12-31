@@ -1,3 +1,4 @@
+import { SPELLINGS } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { FrameBridgeApi } from "@shared/plugins/bridge";
 import { buildPanelDocument } from "@shared/plugins/frameDocument";
@@ -12,12 +13,8 @@ import { startPanel } from "../../src/renderer/src/frameRealm/runtime";
  * page that cannot start says so.
  */
 
-/** The names the bridge script of each version installs on the page. */
-const PEERS = [
-  { version: "Firstmate 3000", document: "fm", bridges: ["fm"] },
-  { version: "Infinitary", document: "inf", bridges: ["fm", "inf"] },
-  { version: "Miko Crew", document: "miko", bridges: ["fm", "inf", "miko"] },
-] as const;
+/** A version's bridge script installs the bridge under its spelling and every older one. */
+const PEERS = SPELLINGS.map((document, at) => ({ document, bridges: SPELLINGS.slice(0, at + 1) }));
 
 /** The document as a version that spelled its code names `spelling` wrote it. */
 function panelDocument(spelling: string): Document {
@@ -56,7 +53,7 @@ function bridge(): FrameBridgeApi {
 /** Puts one bridge on the page under each of these names, and under no other. */
 function install(names: readonly string[]): void {
   const api = bridge();
-  for (const name of ["fm", "inf", "miko"])
+  for (const name of SPELLINGS)
     vi.stubGlobal(name, names.includes(name) ? api : undefined);
 }
 
@@ -64,7 +61,7 @@ const load = async () => ({ default: () => <p>Seats used: 3</p> });
 
 afterEach(() => vi.unstubAllGlobals());
 
-test.each(PEERS)("a panel draws in the document $version writes", async (peer) => {
+test.each(PEERS)("a panel draws in the document of a version spelling its names $document", async (peer) => {
   install(peer.bridges);
   const doc = panelDocument(peer.document);
   await startPanel(doc, undefined, load);
