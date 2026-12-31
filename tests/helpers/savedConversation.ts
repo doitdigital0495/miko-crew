@@ -12,7 +12,7 @@ function output(turn: number): string {
   ).join("\n");
 }
 
-/** A Claude client's transcript of `turns` turns, as its app's copy holds it: about 23 KB each. */
+/** A Claude client's transcript of `turns` turns, as its app's copy holds it: about 20 KB each. */
 export function claudeConversation(sessionId: string, turns: number, said = ""): string {
   const lines: unknown[] = [];
   for (let turn = 0; turn < turns; turn += 1) {

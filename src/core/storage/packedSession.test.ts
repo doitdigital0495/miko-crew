@@ -49,7 +49,7 @@ import { SessionRecordStore } from "./sessionRecordStore";
 
 const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
 /** Past two of the 4 MB frames a packed conversation is made of. */
-const TURNS = 420;
+const TURNS = 460;
 const always = () => true;
 
 function conversation(text = claudeConversation(SESSION, TURNS), name = `${SESSION}.jsonl`) {

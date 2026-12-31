@@ -24,7 +24,7 @@ import { launchApp } from "./launch";
 
 const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
 /** Past one of the frames a packed conversation is made of. */
-const TURNS = 200;
+const TURNS = 240;
 
 test("closed tasks' conversations are compressed at the start, and the record and Observe still read all of them", async () => {
   const userDataDir = scratchDir("miko-crew-packed-");
